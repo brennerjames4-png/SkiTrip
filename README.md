@@ -12,6 +12,7 @@ It's a single self-contained HTML page using three.js r128 from a CDN, with no b
 |---|---|
 | `index.html` | The built page that GitHub Pages serves. It's a copy of `source/app/index.html`. |
 | `source/app/template.html` | The app code, with `__DATA__`, `__HM__` and `__OSM__` placeholders |
+| `source/app/mapfx.js` | Official run lengths (from the resort's piste map table, with on-slope measurements as fallback), direction arrows on the runs, and route focus, which fades everything off the route while directions show |
 | `source/app/ui.js`, `ui.css` | The map-app shell: search, category chips, a side panel (desktop) or bottom sheet (phone), map buttons, and long-press to drop a pin. `assemble.py` inlines both. |
 | `source/data/` | `data.json` (runs, lifts, huts, towns, peaks, grid), `hm2.txt` (heightmap), `osm_towns.json`, `huts.json`, `meta.json` |
 | `source/data/raw/` | Pipeline inputs: OSM pistes (`all.json`), SAT trails, nodes, `H2.npy` terrain |

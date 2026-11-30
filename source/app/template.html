@@ -116,7 +116,7 @@ select{max-width:min(44vw,210px)}
 <div id="help" class="pill">
   <h1>The whole ski area in 3D</h1>
   <p>Madonna di Campiglio, Pinzolo and Folgarida–Marilleva: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in Campiglio right now, so you can see which slopes are in the sun and which are in the cold shade.</p>
-  <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, or on a phone by twisting two fingers or sliding two fingers up and down. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
+  <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, Shift+arrow keys, or the buttons by the compass (3D/2D tilts). On a phone, twist two fingers to rotate and slide two fingers up or down to tilt. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
   <small>Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
@@ -181,9 +181,9 @@ const W_RUN={B:36,S:20,R:36,K:30,P:40};
 const runs=D.runs.map((r,i)=>{const sp=[];for(let k=0;k<r.p.length;k+=2){const x=r.p[k],z=r.p[k+1];sp.push(new THREE.Vector3(x,hAt(x,z),z))}return{r,i,sp,vert:Math.round(sp[0].y-sp[sp.length-1].y),sun:0}});
 const pickables=[];
 const lineW={value:14};
-const lineMat=c=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,
- vertexShader:'attribute vec3 sd;uniform float uW;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
- fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,.92);}'});
+const lineMat=c=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:.92},uK:{value:1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,
+ vertexShader:'attribute vec3 sd;uniform float uW;uniform float uK;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*uK*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+ fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(uC,uA);}'});
 runs.forEach(o=>{const d=o.r.k,sp=o.sp,n=sp.length,P=new Float32Array(n*6),SD=new Float32Array(n*6),I=[],side=new THREE.Vector3();
  for(let i=0;i<n;i++){const a=sp[Math.max(0,i-1)],b=sp[Math.min(n-1,i+1)];side.set(-(b.z-a.z),0,b.x-a.x).normalize();o.sp[i].side=side.clone();
   for(let s=0;s<2;s++){const q=(i*2+s)*3;P[q]=sp[i].x;P[q+1]=sp[i].y;P[q+2]=sp[i].z;SD[q]=side.x;SD[q+1]=side.z;SD[q+2]=(s?.5:-.5)*(d==='S'?.7:1)}
@@ -360,19 +360,19 @@ const houses=[];
 ROADS.flatMap(outsideRuns).forEach(r=>{for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/25);for(let k=0;k<=n;k++)markDisc(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,10)}});
 
 // ---------- overview overlays: lifts & roads ----------
-const ribbonMat=(c,a)=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:a||1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,
- vertexShader:'attribute vec3 sd;uniform float uW;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+const ribbonMat=(c,a)=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:a||1},uK:{value:1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,
+ vertexShader:'attribute vec3 sd;uniform float uW;uniform float uK;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*uK*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
  fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(uC,uA);}'});
 function ribbon(pts,col,scale,order,alpha){const n=pts.length,P=new Float32Array(n*6),SD=new Float32Array(n*6),I=[],sd=new THREE.Vector3();
  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];sd.set(-(b.z-a.z),0,b.x-a.x).normalize();for(let s=0;s<2;s++){const q=(i*2+s)*3;P[q]=pts[i].x;P[q+1]=pts[i].y;P[q+2]=pts[i].z;SD[q]=sd.x;SD[q+1]=sd.z;SD[q+2]=(s?.5:-.5)*scale}if(i<n-1){const a0=i*2;I.push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('sd',new THREE.BufferAttribute(SD,3));g.setIndex(I);const m=new THREE.Mesh(g,ribbonMat(col,alpha));m.frustumCulled=false;m.renderOrder=order;scene.add(m);return m}
 const overlays=[];
 const LIFTCOL={g:'#7c3aed',c:'#111418',s:'#111418'};
-liftObjs.forEach(o=>{const pts=o.path.map(q=>new THREE.Vector3(q.x,q.y+3,q.z));overlays.push(ribbon(pts,'#ffffff',2.1,3),ribbon(pts,LIFTCOL[o.L.t],1.05,4))});
+liftObjs.forEach(o=>{const pts=o.path.map(q=>new THREE.Vector3(q.x,q.y+3,q.z));o.rib=[ribbon(pts,'#ffffff',2.1,3),ribbon(pts,LIFTCOL[o.L.t],1.05,4)];overlays.push(...o.rib)});
 {const st=[];liftObjs.forEach(o=>{st.push(o.path[0].clone().setY(o.path[0].y+8),o.path[o.path.length-1].clone().setY(o.path[o.path.length-1].y+8))});
  const g=new THREE.BufferGeometry().setFromPoints(st);const a=new THREE.Points(g,new THREE.PointsMaterial({color:0x111418,size:11,sizeAttenuation:false,depthWrite:false})),b=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:6,sizeAttenuation:false,depthWrite:false}));a.renderOrder=5;b.renderOrder=6;scene.add(a,b);overlays.push(a,b)}
 const townRib=[];[...ROADS.flatMap(outsideRuns).map(r=>({r,s:1})),...townStreets.filter(s=>s.c<=3).map(s=>({r:s.P,s:s.c<=2?1:.55,t:1}))].forEach(({r,s,t})=>{const pts=[];for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/30));for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n;pts.push(new THREE.Vector3(x,hAt(x,z),z))}}const L=r[r.length-1];pts.push(new THREE.Vector3(L[0],hAt(L[0],L[1]),L[1]));
- const a=ribbon(pts,'#fff8e6',1.1*s,1),b=ribbon(pts,'#c2410c',.55*s,1);overlays.push(a,b);if(t)townRib.push(a,b)});
+ const a=ribbon(pts,'#fff8e6',1.1*s,1),b=ribbon(pts,'#c2410c',.55*s,1);a.userData.road=b.userData.road=1;overlays.push(a,b);if(t)townRib.push(a,b)});
 // ---------- aerial ground texture ----------
 const SLP=new Float32Array(NX*NY);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,gx=(HM[j*NX+Math.min(NX-1,i+1)]-HM[j*NX+Math.max(0,i-1)])/(2*DX),gz=(HM[Math.min(NY-1,j+1)*NX+i]-HM[Math.max(0,j-1)*NX+i])/(2*DZ);SLP[k]=1/Math.sqrt(1+gx*gx+gz*gz)}
 function bil(A,x,z){let gx=(x-G.x0)/DX,gy=(G.y1+z)/DZ;gx=Math.max(0,Math.min(NX-1.0001,gx));gy=Math.max(0,Math.min(NY-1.0001,gy));const i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*NX+i;return A[k]*(1-fx)*(1-fy)+A[k+1]*fx*(1-fy)+A[k+NX]*(1-fx)*fy+A[k+NX+1]*fx*fy}
@@ -544,11 +544,13 @@ function route(src,dst,t0,day,modeR,ignoreClose){const n=V.length,cost=new Float
 
 let routeObj=null,lastRoute=null;
 const routeMat=new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.95,depthWrite:false});
-function drawRoute(pts){if(routeObj){scene.remove(routeObj);routeObj.traverse(o=>o.geometry&&o.geometry.dispose());routeObj=null}if(!pts||pts.length<2)return;
+function drawRoute(pts){if(routeObj){scene.remove(routeObj);routeObj.traverse(o=>o.geometry&&o.geometry.dispose());routeObj=null}if(!pts||pts.length<2){routeFocus(null);return}
  const V3=[];pts.forEach(q=>{const v=new THREE.Vector3(q.x,q.air?q.y+1:hAt(q.x,q.z)+6,q.z);if(!V3.length||V3[V3.length-1].distanceTo(v)>3)V3.push(v)});if(V3.length<2)return;
  const c=new THREE.CurvePath();for(let i=0;i<V3.length-1;i++)c.add(new THREE.LineCurve3(V3[i],V3[i+1]));
  routeObj=new THREE.Group();routeObj.add(new THREE.Mesh(new THREE.TubeGeometry(c,Math.min(5000,V3.length*2),5,6,false),routeMat));
- const L=c.getLength(),dp=c.getSpacedPoints(Math.max(2,Math.floor(L/22)));routeObj.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(dp.map(q=>q.clone().setY(q.y+4))),new THREE.PointsMaterial({color:0xffd23f,size:6,sizeAttenuation:false,depthWrite:false})));scene.add(routeObj)}
+ const L=c.getLength(),dp=c.getSpacedPoints(Math.max(2,Math.floor(L/22)));routeObj.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(dp.map(q=>q.clone().setY(q.y+4))),new THREE.PointsMaterial({color:0xffd23f,size:6,sizeAttenuation:false,depthWrite:false})));
+ // overview: the exact path as a constant-width line (dark edge + yellow core) drawn over the bold runs
+ [[ '#3b2a00',1.25,8],['#ffd23f',.78,9]].forEach(([col,sc,ord])=>{const r=ribbon(V3,col,sc,ord);scene.remove(r);r.material.depthTest=false;r.userData.routeRib=1;routeObj.add(r)});scene.add(routeObj)}
 const fmtDur=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const cleanN=n=>n.replace(' (après)','');
 function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[steps.length-1];
@@ -559,7 +561,7 @@ function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[st
 function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=italyNow();let t0=$('rTime').value==='now'?N.h*3600:+$('rTime').value*3600;
  let src,startName;if(fv==='me'){if(!hasMe&&mode==='over'){$('rOut').innerHTML='<p class="warn">Go into Walk or Follow, or tap “I\'m here” on a place, so the map knows where you are.</p>';return}src=nearestV(st.pos.x,st.pos.z)[0];startName='your position'}else{src=PL[+fv].v;startName=PL[+fv].n}
  const legs=[...stops.map(s=>({p:s.p,stay:s.stay})),{p:+$('rTo').value,stay:0}];
- let clock=t0,cur=src,closedAny=false;const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[];let nl=0,hasK=false,hasR=false;
+ let clock=t0,cur=src,closedAny=false;const fR=new Set(),fL=new Set();const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[];let nl=0,hasK=false,hasR=false;
  for(const leg of legs){const P=PL[leg.p];if(P.v!==cur){let R=route(cur,P.v,clock,day,rMode,false);if(!R){R=route(cur,P.v,clock,day,rMode,true);closedAny=true}
    if(!R){$('rOut').innerHTML=`<p class="warn">No way found to ${cleanN(P.n)} on the lift and run network.</p>`;drawRoute(null);return}
    legSteps(R).forEach(s=>{const at=clock;let html='';
@@ -570,7 +572,7 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
     else if(s.kind==='bus')html=`<li><i class="walk"></i><div><b>Ski bus / transfer</b><br><span>about ${fmtDur(s.t)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${Math.round(s.d)} m</span></div><span>${fmtT(at/3600)}</span></li>`;
     clock+=s.t;if(html)li.push(html)});
-   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
+   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run')fR.add(e.ref);else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
   if(P.walk>60){const wt=P.walk/1.1;li.push(`<li><i class="walk"></i><div><b>Walk to ${cleanN(P.n)}</b><br><span>about ${Math.round(P.walk)} m off the piste</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=wt*2*(leg.stay?1:0)}
   if(leg!==legs[legs.length-1]){li.push(`<li class="stopx"><i style="background:var(--gold)"></i><div><b>Stop: ${cleanN(P.n)}</b><br><span>${leg.stay?'stay '+leg.stay+' min':'pass by'}${P.hut!=null?' · '+huts[P.hut].hrs:''}</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=leg.stay*60}}
  const last=PL[legs[legs.length-1].p];li.push(`<li><i style="background:var(--gold)"></i><div><b>Arrive: ${cleanN(last.n)}</b></div><span>${fmtT(clock/3600)}</span></li>`);
@@ -578,9 +580,9 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
  if(shut.size)warns.push(`Not running on ${fmtD(day)}: ${[...shut].join(', ')}. Pinzolo and Folgarida–Marilleva open on 3 Dec; Campiglio's full area opens on 27 Nov.`);
  if(late.length)warns.push(`You'd reach these lifts after they close: ${late.join(', ')}. Leave earlier, cut a stop, or plan a ski bus or taxi.`);
  $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasR?' · includes red runs':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rSave">Save to plan</button><button id="rClear">Clear</button></div>`;
- lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);
+ lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);routeFocus(fR,fL);
  $('rRide').onclick=()=>startPathRide(lastRoute.pts,lastRoute.name,mode==='walk'?'walk':'follow');$('rClear').onclick=()=>{drawRoute(null);$('rOut').innerHTML='';lastRoute=null};$('rSave').onclick=planSaveRoute;
- if(mode==='over'){let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});st.orb.tx=mx/pts.length;st.orb.tz=mz/pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-st.orb.tx,q.z-st.orb.tz)));st.orb.r=Math.max(2500,Math.min(20000,r*2.6))}}
+ if(mode==='over'){let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});st.orb.tx=mx/pts.length;st.orb.tz=mz/pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-st.orb.tx,q.z-st.orb.tz)));st.orb.r=Math.max(2500,Math.min(20000,r*2.6));if(window.uiFitRoute)uiFitRoute()}}
 $('rGo').onclick=findRoute;$('rSwap').onclick=()=>{const a=$('rFrom').value,b=$('rTo').value;if(a!=='me'){$('rFrom').value=b;$('rTo').value=a}};
 
 // ---------- pins & cards ----------
@@ -596,14 +598,34 @@ function openRoute(){closePlan();$('routep').classList.remove('hide');$('bRoute'
 function setA(pi){openRoute();$('rFrom').value=String(pi);card.classList.add('hide');card.dataset.k=''}
 function setB(pi){openRoute();$('rTo').value=String(pi);card.classList.add('hide');card.dataset.k='';if($('rFrom').value)findRoute()}
 function addStop(pi,stay){openRoute();stops.push({p:pi,stay});renderStops();card.classList.add('hide');card.dataset.k=''}
-function runStats(o){const same=runs.filter(q=>q.r.n&&q.r.n===o.r.n&&q.r.a===o.r.a);const set=same.length?same:[o];let L=0,drop=0,mx=0,top=-1e9,bot=1e9;
+// On-slope run length: the main line from the run's start to its finish, measured along the terrain (3D), across all
+// OSM pieces of the run. Pieces are grouped by official number + name (OSM splits some runs across areas or spells them
+// differently); duplicate / parallel pieces are joined at junctions instead of summed; short gaps where a stretch is
+// tagged with another run's name are bridged; never less than the run's longest single piece.
+const runKey=r=>(r.no?r.no+'#':r.a+'#')+String(r.n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const isShared=r=>!r.no&&/,|\s\/\s/.test(r.n||'');   // stretches OSM tags with two runs' names
+const _runLen=new Map(),len3=sp=>sp.reduce((a,p,i)=>i?a+p.distanceTo(sp[i-1]):0,0);
+function runLen(o){if(!o.r.n)return len3(o.sp);const key=runKey(o.r);if(_runLen.has(key))return _runLen.get(key);
+ const set=runs.filter(q=>q.r.n&&runKey(q.r)===key),P=[],adj=[],piece=[],starts=[],ends=[];
+ set.forEach((q,k)=>{const b=P.length;q.sp.forEach((p,i)=>{P.push(p);piece.push(k);adj.push([]);if(i){const d=p.distanceTo(q.sp[i-1]);adj[b+i].push([b+i-1,d]);adj[b+i-1].push([b+i,d])}});starts.push(b);ends.push(b+q.sp.length-1)});
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)if(piece[i]!==piece[j]&&Math.abs(P[i].x-P[j].x)<30&&Math.abs(P[i].z-P[j].z)<30&&Math.hypot(P[i].x-P[j].x,P[i].z-P[j].z)<30){const d=P[i].distanceTo(P[j]);adj[i].push([j,d]);adj[j].push([i,d])}
+ const comp=new Int32Array(P.length).fill(-1),comps=[];for(let i=0;i<P.length;i++){if(comp[i]>=0)continue;const c=new Set([i]),stk=[i];comp[i]=comps.length;while(stk.length){const u=stk.pop();adj[u].forEach(([v])=>{if(comp[v]<0){comp[v]=comps.length;c.add(v);stk.push(v)}})}comps.push(c)}
+ const segs=comps.map((c,ci)=>{const ks=set.map((_,k)=>k).filter(k=>c.has(starts[k]));let top=starts[ks[0]],bot=ends[ks[0]],longest=0;
+  ks.forEach(k=>{if(P[starts[k]].y>P[top].y)top=starts[k];if(P[ends[k]].y<P[bot].y)bot=ends[k];longest=Math.max(longest,len3(set[k].sp))});
+  const dist=new Map([[top,0]]),done=new Set(),q=[[0,top]];let L=0;
+  while(q.length){let m=0;for(let i=1;i<q.length;i++)if(q[i][0]<q[m][0])m=i;const [d,u]=q.splice(m,1)[0];if(done.has(u))continue;done.add(u);if(u===bot){L=d;break}adj[u].forEach(([v,w])=>{const nd=d+w;if(nd<(dist.get(v)??1e18)){dist.set(v,nd);q.push([nd,v])}})}
+  return{len:Math.max(L,longest),top,bot}}).filter(x=>x.len>0).sort((a,b)=>P[b.top].y-P[a.top].y);
+ let L=0;segs.forEach((g,k)=>{L+=g.len;const n=segs[k+1];if(n){const gap=P[g.bot].distanceTo(P[n.top]);if(gap<350&&P[n.top].y<=P[g.bot].y+15)L+=gap}});
+ _runLen.set(key,L);return L}
+const fmtLen=m=>m>=995?(m/1000).toFixed(2).replace(/0$/,'').replace(/\.0$/,'')+' km':Math.round(m/10)*10+' m';
+function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey(o.r)):[];const set=same.length?same:[o];let L=0,drop=0,mx=0,top=-1e9,bot=1e9;
  set.forEach(q=>{const sp=q.sp;L+=q.r.L;drop+=Math.max(0,sp[0].y-sp[sp.length-1].y);top=Math.max(top,sp[0].y);bot=Math.min(bot,sp[sp.length-1].y);
   for(let k=0;k+3<sp.length;k++){const h=Math.hypot(sp[k+3].x-sp[k].x,sp[k+3].z-sp[k].z);if(h>30)mx=Math.max(mx,(sp[k].y-sp[k+3].y)/h)}});
  return{L,vert:Math.round(top-bot),avg:Math.round(drop/Math.max(1,L)*100),max:Math.round(mx*100)}}
 function sunWindow(o){const N=italyNow(),base=SEASON0+Math.max(0,N.day)*864e5,ts=[];for(let t=8;t<=17;t+=.5)ts.push(runSun(o,dirOf(sunPos(base+(t-tzOff(base))*36e5))));const a=ts.findIndex(f=>f>.5);if(a<0)return'mostly shaded today';const b=ts.length-1-[...ts].reverse().findIndex(f=>f>.5);return`sunny today about ${fmtT(8+a/2)}–${fmtT(8.5+b/2)}`}
 function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.remove('hide');let h='',acts='';
  if(k==='run'){const o=runs[i],r=o.r,pi=PL.findIndex(p=>p.run===i),pv=pi>=0?pi:(()=>{PL.push({n:'Top of '+runName(o)+' ('+r.a+')',g:'Top of a run',v:runV[i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:i});renderSelects();return PL.length-1})();
-  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}</p>${(()=>{const S=runStats(o);return`<p>${(S.L/1000).toFixed(2)} km · about ${S.vert} m drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
+  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${S.vert} m drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
   acts=`<button class="pri" data-a="ski">Ski it</button><button data-a="A" data-p="${pv}">Start at top</button><button data-a="B" data-p="${pv}">Go to its top</button><button data-a="S" data-p="${pv}">Add stop</button><button data-a="look">Look here</button>`}
  else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.zb.toLocaleString('en')} → ${L.zt.toLocaleString('en')} m · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
@@ -735,7 +757,7 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  animLifts(lt);animCrowd(dt,lt);if(routeObj)routeMat.opacity=.7+.25*Math.sin(lt*3);
  if(mode==='over'){const o=st.orb,ty=hAt(o.tx,o.tz);lineW.value=Math.max(12,o.r*.0042);scene.fog.near=o.r*1.4+6000;scene.fog.far=o.r*4+40000;
   cam.position.set(o.tx+Math.sin(o.th)*Math.cos(o.ph)*o.r,ty+Math.sin(o.ph)*o.r,o.tz+Math.cos(o.th)*Math.cos(o.ph)*o.r);const gy=hAt(cam.position.x,cam.position.z)+60;if(cam.position.y<gy)cam.position.y=gy;cam.lookAt(o.tx,ty,o.tz);
-  if(keys.ArrowLeft)pan(8,0);if(keys.ArrowRight)pan(-8,0);if(keys.ArrowUp)pan(0,8);if(keys.ArrowDown)pan(0,-8);if(keys.Equal||keys.NumpadAdd)o.r=Math.max(200,o.r*.98);if(keys.Minus||keys.NumpadSubtract)o.r=Math.min(30000,o.r*1.02)}
+  if(keys.ShiftLeft||keys.ShiftRight){if(keys.ArrowLeft)o.th-=.025;if(keys.ArrowRight)o.th+=.025;if(keys.ArrowUp)o.ph=Math.max(.12,o.ph-.015);if(keys.ArrowDown)o.ph=Math.min(1.5,o.ph+.015)}else{if(keys.ArrowLeft)pan(8,0);if(keys.ArrowRight)pan(-8,0);if(keys.ArrowUp)pan(0,8);if(keys.ArrowDown)pan(0,-8)}if(keys.Equal||keys.NumpadAdd)o.r=Math.max(200,o.r*.98);if(keys.Minus||keys.NumpadSubtract)o.r=Math.min(30000,o.r*1.02)}
  else{let moving=0,air=false;
   if(st.ride){const R=st.ride,P=R.P,cur=P[Math.min(R.i+1,P.length-1)],sp=cur.lift?15:cur.bus?60:(SPD[cur.k]||7)*1.5;let adv=sp*dt;
    while(adv>0&&R.i<P.length-1){const rem=R.seg[R.i]*(1-R.f);if(adv>=rem){adv-=rem;R.done+=rem;R.i++;R.f=0}else{R.f+=adv/R.seg[R.i];R.done+=adv;adv=0}}
@@ -760,6 +782,7 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   scene.fog.near=6000;scene.fog.far=45000;placeSun()}
  drawLabels();renderer.render(scene,cam);requestAnimationFrame(frame)}
 
+/*__FX__*/
 /*__PLAN__*/
 /*__UI__*/
 window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem};
