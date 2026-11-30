@@ -68,15 +68,30 @@ const memberName=id=>(plan.data.members.find(m=>m.id===id)||{}).name||'?';
 const ready=()=>authed()&&plan.data&&me();
 
 // Refresh who you are + your groups, use a pending invite, then the active group's plan.
+// ---------- gear (skis / snowboard): profile is the source of truth, cached on the device (urc_gear) ----------
+const GPK='urc_gear_pending';
+// A choice made offline is pushed first; otherwise the profile wins. Right after a fresh sign-in with no gear on the profile we ask once.
+async function gearSync(m){const P=m.profile;
+ if(lsGet(GPK)){try{await api('update_me',{gear:lsGet(GPK)});P.gear=lsGet(GPK);lsSet(GPK,null)}catch(e){}}
+ if(P.gear){setGear(P.gear,true);plan.needGear=false}
+ else if(plan.askGear||plan.needGear)plan.needGear=true;
+ plan.askGear=false}
+function gearChosen(k){if(!authed()||!plan.me)return;lsSet(GPK,k);api('update_me',{gear:k}).then(()=>{lsSet(GPK,null);if(plan.me)plan.me.profile.gear=k;if(plan.view==='account'&&!pp.classList.contains('hide'))renderAccount()}).catch(()=>{})}
+function renderGearAsk(){pp.innerHTML=`<div class="ph"><h3>One quick question</h3></div><p class="sub">Skis or snowboard? We'll remember it for next time. You can change it any time in your account.</p>
+  <div class="who"><button id="gaSki">Skis</button><button id="gaBoard">Snowboard</button></div><p class="note" id="pMsg"></p>`;
+ const pick=async k=>{pp.querySelectorAll('button').forEach(b=>b.disabled=true);setGear(k,true);try{await api('update_me',{gear:k});plan.me.profile.gear=k;lsSet(GPK,null)}catch(e){lsSet(GPK,k)}go(activeTrip()?'plan':'groups')};
+ $('gaSki').onclick=()=>pick('ski');$('gaBoard').onclick=()=>pick('board')}
 async function planLoad(){plan.err='';
  if(!authed()){renderPlan();return}
  try{const m=await api('me');plan.me=m;plan.trips=m.trips;
+  await gearSync(m);
   const jc=lsGet(JK);if(jc){lsSet(JK,null);try{const j=await api('join_trip',{code:jc});lsSet(GK,j.trip.id);plan.trips=(await api('me')).trips;
      if(j.unclaimed&&j.unclaimed.length){plan.claim={trip:j.trip,list:j.unclaimed};plan.view='claim'}else{plan.view='plan';showToast('You joined '+j.trip.name)}}
    catch(e){plan.err=e.message}}
   if(!activeTrip()&&plan.trips.length)lsSet(GK,plan.trips[0].id);
   if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d));syncShare()}else plan.data=null}
  catch(e){plan.err=e.message}
+ if(plan.needGear&&plan.me&&plan.view!=='claim'){plan.needGear=false;plan.view='gear'}
  renderPlan()}
 
 // ---------- location sharing (opt-in, per group) ----------
@@ -135,6 +150,7 @@ function renderPlan(){
  if(plan.view==='areas')return renderAreas();
  if(!authed())return renderSignIn();
  if(!plan.me){pp.innerHTML=`<div class="ph"><h3>Your group</h3></div><p class="note">${esc(plan.err||'Loading…')}</p>`;return}
+ if(plan.view==='gear')return renderGearAsk();
  if(plan.view==='account')return renderAccount();
  if(plan.view==='create')return renderCreate();
  if(plan.view==='join')return renderJoin();
@@ -146,11 +162,11 @@ function renderSignIn(){const email=lsGet(EK)||'';
  if(plan.step==='password'){pp.innerHTML=`<div class="ph"><h3>Test account</h3><button id="pBackE">Back</button></div><p class="sub">${esc(email)} is a test account: sign in with its password.</p>
    <input id="pPass" type="password" autocomplete="current-password" placeholder="Password"><button class="pri" id="pPw">Sign in</button><p class="note" id="pMsg"></p>`;
   $('pBackE').onclick=()=>{plan.step='email';renderPlan()};
-  $('pPw').onclick=async()=>{const b=$('pPw');b.disabled=true;try{const r=await api('auth_password',{email,password:$('pPass').value});lsSet(AK,r.token);plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};return}
+  $('pPw').onclick=async()=>{const b=$('pPw');b.disabled=true;try{const r=await api('auth_password',{email,password:$('pPass').value});lsSet(AK,r.token);plan.askGear=true;plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};return}
  if(plan.step==='code'){pp.innerHTML=`<div class="ph"><h3>Check your email</h3><button id="pBackE">Back</button></div><p class="sub">We sent a 6-digit code to <b>${esc(email)}</b>. It can take a minute; check spam too.</p>
    <input id="pCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••"><button class="pri" id="pVerify">Sign in</button><button class="lnk" id="pResend">Send a new code</button><p class="note" id="pMsg">${esc(plan.err)}</p>`;
   $('pBackE').onclick=()=>{plan.step='email';plan.err='';renderPlan()};
-  const verify=async()=>{const b=$('pVerify');b.disabled=true;$('pMsg').textContent='';try{const r=await api('auth_verify',{email,otp:$('pCode').value});lsSet(AK,r.token);plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};
+  const verify=async()=>{const b=$('pVerify');b.disabled=true;$('pMsg').textContent='';try{const r=await api('auth_verify',{email,otp:$('pCode').value});lsSet(AK,r.token);plan.askGear=true;plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};
   $('pVerify').onclick=verify;$('pCode').oninput=e=>{if(/^\d{6}$/.test(e.target.value))verify()};
   $('pResend').onclick=async()=>{try{await api('auth_send',{email});$('pMsg').textContent='New code sent.'}catch(e){$('pMsg').textContent=e.message}};setTimeout(()=>$('pCode')&&$('pCode').focus(),50);return}
  pp.innerHTML=`<div class="ph"><h3>Plan with your group</h3></div><p class="sub">Sign in to create or join a group, and share one day-by-day plan with routes, lunches and après. The maps stay free to use without signing in.</p>
@@ -195,9 +211,9 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
   <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
   <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p><div class="sep"></div>
   <button class="lnk" id="aGroups">Your groups</button><button class="lnk" id="aAreas">Ski areas</button><button class="lnk" id="aOut" style="color:#b42318">Sign out</button><button class="lnk" id="aDel" style="color:#b42318;background:transparent">Delete my account</button>`;
- $('aGear').value=P.gear||m.gear||'';$('aSkill').value=m.skill||'';
+ $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=m.skill||'';
  $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
- $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
+ $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
  $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
   stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
  $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
