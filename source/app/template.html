@@ -116,7 +116,7 @@ select{max-width:min(44vw,210px)}
 <div id="help" class="pill">
   <h1>The whole ski area in 3D</h1>
   <p>Madonna di Campiglio, Pinzolo and Folgarida–Marilleva: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in Campiglio right now, so you can see which slopes are in the sun and which are in the cold shade.</p>
-  <p><b>Overview:</b> drag to rotate, pinch or scroll to zoom, two fingers (or right-drag) to pan. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
+  <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, or on a phone by twisting two fingers or sliding two fingers up and down. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
   <small>Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
@@ -678,18 +678,51 @@ let frameN=0;function drawLabels(){frameN++;{const v=mode==='over'&&st.orb.r>320
 const keys={};addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;keys[e.code]=true;if(e.code==='Escape'){card.classList.add('hide');$('help').classList.add('hide')}});addEventListener('keyup',e=>{keys[e.code]=false});
 const cv=renderer.domElement,ptrs=new Map(),ray=new THREE.Raycaster(),nd=new THREE.Vector2();let down=null,pinch=0,mid=null;
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});down={x:e.clientX,y:e.clientY,t:performance.now(),moved:0,btn:e.button};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}}});
+cv.addEventListener('pointerdown',e=>{if(e.isPrimary||e.pointerType==='mouse')ptrs.clear();try{cv.setPointerCapture(e.pointerId)}catch(_){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});down={x:e.clientX,y:e.clientY,t:performance.now(),moved:0,btn:e.button};inert=null;gestStart(e)});
 function pan(dx,dy){const s=st.orb.r/900,th=st.orb.th;st.orb.tx-=(Math.cos(th)*dx+Math.sin(th)*dy)*s;st.orb.tz-=(-Math.sin(th)*dx+Math.cos(th)*dy)*s;st.orb.tx=Math.max(G.x0,Math.min(G.x1,st.orb.tx));st.orb.tz=Math.max(-G.y1,Math.min(-G.y0,st.orb.tz))}
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(down)down.moved+=Math.abs(dx)+Math.abs(dy);
- if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(mode==='over'){if(pinch)st.orb.r=Math.min(30000,Math.max(200,st.orb.r*pinch/d));if(mid)pan(m.x-mid.x,m.y-mid.y)}pinch=d;mid=m;return}
- if(mode==='over'){if(down&&down.btn===2)pan(dx,dy);else{st.orb.th-=dx*.005;st.orb.ph=Math.min(1.5,Math.max(.12,st.orb.ph-dy*.005))}}else{st.yaw-=dx*.005;st.pitch=Math.min(1.1,Math.max(-1.1,st.pitch-dy*.005))}});
+ if(mode!=='over'){if(ptrs.size===1){st.yaw-=dx*.005;st.pitch=Math.min(1.1,Math.max(-1.1,st.pitch-dy*.005))}return}
+ gestMove(e,dx,dy)});
 function groundHit(){const o=ray.ray.origin,d=ray.ray.direction;let t=0;for(let i=0;i<4000;i++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(inside(x,z)&&y<=hAt(x,z))return{x,z};t+=Math.max(10,t*.004)}return null}
-const up=e=>{ptrs.delete(e.pointerId);pinch=0;mid=null;
- if(down&&down.moved<8&&performance.now()-down.t<450&&ptrs.size===0){nd.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(nd,cam);const hit=ray.intersectObjects(pickables.filter(p=>p.visible!==false),false)[0];
+// ---------- map-style camera gestures (overview) ----------
+// Drag pans with the ground held under the pointer, scroll / pinch zoom towards the point, double-tap zooms in,
+// right-drag or Ctrl-drag (two-finger twist / two-finger slide on phones) rotates and tilts. Pans keep a little momentum.
+let gest=null,inert=null,lastTap=null,panHist=[];const ROT=1;
+const clampT=()=>{const o=st.orb;o.tx=Math.max(G.x0,Math.min(G.x1,o.tx));o.tz=Math.max(-G.y1,Math.min(-G.y0,o.tz))};
+function camSync(){const o=st.orb,ty=hAt(o.tx,o.tz);cam.position.set(o.tx+Math.sin(o.th)*Math.cos(o.ph)*o.r,ty+Math.sin(o.ph)*o.r,o.tz+Math.cos(o.th)*Math.cos(o.ph)*o.r);const gy=hAt(cam.position.x,cam.position.z)+60;if(cam.position.y<gy)cam.position.y=gy;cam.lookAt(o.tx,ty,o.tz);cam.updateMatrixWorld()}
+function rayAt(cx,cy){camSync();nd.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(nd,cam);return ray.ray}
+function planeHit(cx,cy,y){const R=rayAt(cx,cy),dy=R.direction.y;if(dy>-1e-3)return null;const t=(y-R.origin.y)/dy;if(t<=0||t>90000)return null;return{x:R.origin.x+R.direction.x*t,z:R.origin.z+R.direction.z*t}}
+function anchorAt(cx,cy){rayAt(cx,cy);const g=groundHit();if(g)return{x:g.x,z:g.z,y:hAt(g.x,g.z)};const ty=hAt(st.orb.tx,st.orb.tz),p=planeHit(cx,cy,ty);return p?{x:p.x,z:p.z,y:ty}:null}
+function holdAnchor(A,cx,cy){if(!A)return false;for(let k=0;k<3;k++){const p=planeHit(cx,cy,A.y);if(!p)return false;const ex=A.x-p.x,ez=A.z-p.z;st.orb.tx+=ex;st.orb.tz+=ez;clampT();if(Math.abs(ex)+Math.abs(ez)<.5)break}return true}
+function zoomAt(cx,cy,f){const o=st.orb,A=anchorAt(cx,cy);o.r=Math.min(30000,Math.max(200,o.r*f));holdAnchor(A,cx,cy)}
+function animZoom(cx,cy,f){let n=0;const N=12,k=Math.pow(f,1/N);(function s(){zoomAt(cx,cy,k);if(++n<N)requestAnimationFrame(s)})()}
+const angD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+const twoInfo=()=>{const [a,b]=[...ptrs.values()];return{d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),ang:Math.atan2(b.y-a.y,b.x-a.x),m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}};
+function gestStart(e){if(mode!=='over'){gest=null;return}
+ if(ptrs.size===1){const rot=e.button===2||e.ctrlKey||e.metaKey||e.altKey;gest=rot?{type:'rot'}:{type:'pan',A:anchorAt(e.clientX,e.clientY)};panHist=[]}
+ else if(ptrs.size===2){const t=twoInfo();gest=Object.assign({type:'two',s:t,lock:null},t)}else gest=null}
+function gestMove(e,dx,dy){if(!gest)return;const o=st.orb;
+ if(gest.type==='pan'&&ptrs.size===1){if(!holdAnchor(gest.A,e.clientX,e.clientY))pan(dx,dy);const now=performance.now();panHist.push({t:now,x:o.tx,z:o.tz});while(panHist.length>2&&now-panHist[0].t>100)panHist.shift()}
+ else if(gest.type==='rot'){o.th-=dx*.006;o.ph=Math.min(1.5,Math.max(.12,o.ph+dy*.005))}
+ else if(gest.type==='two'&&ptrs.size===2){const t=twoInfo();
+  if(!gest.lock){const my=t.m.y-gest.s.m.y,mx=t.m.x-gest.s.m.x,dd=t.d-gest.s.d,da=angD(t.ang,gest.s.ang)*t.d/2;
+   if(Math.abs(my)+Math.abs(mx)+Math.abs(dd)+Math.abs(da)<14)return;
+   gest.lock=Math.abs(my)>2*Math.abs(dd)&&Math.abs(my)>1.5*Math.abs(mx)&&Math.abs(da)<Math.abs(my)*.5&&Math.abs(Math.sin(t.ang))<.6?'tilt':'pinch';gest.A=anchorAt(t.m.x,t.m.y)}
+  if(gest.lock==='tilt')o.ph=Math.min(1.5,Math.max(.12,o.ph+(t.m.y-gest.m.y)*.004));
+  else{o.r=Math.min(30000,Math.max(200,o.r*gest.d/t.d));o.th+=ROT*angD(t.ang,gest.ang);holdAnchor(gest.A,t.m.x,t.m.y)}
+  gest.d=t.d;gest.ang=t.ang;gest.m=t.m}}
+function gestEnd(){if(mode!=='over'){gest=null;return}
+ if(ptrs.size===1){const [p]=[...ptrs.values()];gest={type:'pan',A:anchorAt(p.x,p.y)};panHist=[];return}
+ if(ptrs.size===0){if(gest&&gest.type==='pan'&&panHist.length>1){const a=panHist[0],b=panHist[panHist.length-1],dt=b.t-a.t;
+   if(dt>0&&performance.now()-b.t<60){const vx=(b.x-a.x)/dt,vz=(b.z-a.z)/dt;if(Math.hypot(vx,vz)*16>st.orb.r*.002)inert={vx,vz,t:performance.now()}}}gest=null}}
+function dblTap(e){const now=performance.now(),P=lastTap;lastTap={t:now,x:e.clientX,y:e.clientY};if(P&&now-P.t<320&&Math.hypot(e.clientX-P.x,e.clientY-P.y)<30){lastTap=null;animZoom(e.clientX,e.clientY,.45);return true}return false}
+(function inertia(now){if(inert){const dt=Math.min(40,now-inert.t);inert.t=now;st.orb.tx+=inert.vx*dt;st.orb.tz+=inert.vz*dt;clampT();const k=Math.pow(.9,dt/16);inert.vx*=k;inert.vz*=k;if(Math.hypot(inert.vx,inert.vz)*16<st.orb.r*.0004)inert=null}requestAnimationFrame(inertia)})(performance.now());
+const up=e=>{ptrs.delete(e.pointerId);pinch=0;mid=null;gestEnd();
+ if(down&&down.moved<8&&performance.now()-down.t<450&&ptrs.size===0){if(mode==='over'&&dblTap(e)){down=null;return}nd.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(nd,cam);const hit=ray.intersectObjects(pickables.filter(p=>p.visible!==false),false)[0];
   if(hit)showCard(hit.object.userData.kind,hit.object.userData.i);else if(mode==='over'){uiMapTap()}}
  if(ptrs.size===0)down=null};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='over')st.orb.r=Math.min(30000,Math.max(200,st.orb.r*Math.exp(e.deltaY*.0012)))},{passive:false});
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',e=>{if(ptrs.has(e.pointerId))up(e)});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(mode!=='over')return;inert=null;const d=e.deltaY*(e.deltaMode===1?33:1);zoomAt(e.clientX,e.clientY,Math.exp(d*(e.ctrlKey?.01:.0015)))},{passive:false});
 const joy=$('joy'),knob=$('knob');let jv={x:0,y:0},jid=null;
 joy.addEventListener('pointerdown',e=>{jid=e.pointerId;joy.setPointerCapture(jid);jmove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
 const jend=()=>{jid=null;jv={x:0,y:0};knob.style.left=knob.style.top='35px'};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);

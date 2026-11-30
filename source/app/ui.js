@@ -71,7 +71,7 @@ renderer.domElement.addEventListener('pointerdown',()=>{tw=null},true);
 const PAGES=[card,$('routep'),$('planp'),listp];
 let active=null,hist=[],snap='half',restoring=false;
 const SNAP=()=>({peek:Math.min(220,Math.round(innerHeight*.3)),half:Math.round(innerHeight*.52),full:sheet.offsetHeight||Math.round(innerHeight*.9)});
-function setSnap(s){snap=s;const h=isPhone()?SNAP()[s]:0;R.setProperty('--sheetH',h+'px');sheet.classList.toggle('full',s==='full'||!isPhone());B.classList.toggle('sheet-tall',isPhone()&&s!=='peek')}
+function setSnap(s){if(isPhone())snap=s;const h=isPhone()?SNAP()[snap]:0;R.setProperty('--sheetH',h+'px');sheet.classList.toggle('full',snap==='full'||!isPhone());B.classList.toggle('sheet-tall',isPhone()&&snap!=='peek')}
 function openSheet(s){B.classList.add('sheet-open');setSnap(isPhone()?s:'full')}
 function closeSheet(){B.classList.remove('sheet-open','sheet-tall');R.setProperty('--sheetH','0px');active=null;hist=[];sheet.classList.remove('can-back');setChip(null)}
 function hidePage(p){if(!p)return;p.classList.add('hide');if(p===card)card.dataset.k='';if(p.id==='routep')$('bRoute').classList.remove('on');if(p.id==='planp')closePlan()}
@@ -111,7 +111,7 @@ new MutationObserver(()=>{if(active&&active.id==='routep'&&isPhone()&&snap==='pe
  g.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&g.hasPointerCapture(e.pointerId))move(e.clientY,e)});
  g.addEventListener('pointerup',e=>{if(e.pointerType==='touch')return;if(drag)end();else setSnap(snap==='peek'?'half':snap==='half'?'full':'peek')});
  g.addEventListener('click',e=>{if(e.pointerType==='touch'||e.detail===0)setSnap(snap==='peek'?'half':snap==='half'?'full':'peek')})}
-addEventListener('resize',()=>{if(B.classList.contains('sheet-open'))setSnap(isPhone()?snap:'full')});
+addEventListener('resize',()=>{if(B.classList.contains('sheet-open'))setSnap(snap)});
 
 // ---------- search ----------
 const fmtM=e=>e?Math.round(e).toLocaleString('en')+' m':'';
@@ -199,7 +199,7 @@ window.uiMapTap=()=>{if(sugg.classList.contains('show')){closeSugg();sq.blur();r
 {const cv=renderer.domElement;let lp=null,n=0;
  const dropAt=(cx,cy)=>{nd.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(nd,cam);const g=groundHit();if(!g)return;const pi=addPin(g.x,g.z);showCard('pin',pi);if(navigator.vibrate)navigator.vibrate(15)};
  cv.addEventListener('pointerdown',e=>{n++;clearTimeout(lp&&lp.t);if(mode!=='over'||n>1){lp=null;return}
-  lp={x:e.clientX,y:e.clientY,btn:e.button,moved:0};if(e.button===0)lp.t=setTimeout(()=>{if(lp&&lp.moved<10&&n===1){lp.fired=true;dropAt(lp.x,lp.y)}},520)});
+  lp={x:e.clientX,y:e.clientY,btn:e.button,moved:0};if(e.button===0&&e.pointerType!=='mouse')lp.t=setTimeout(()=>{if(lp&&lp.moved<10&&n===1){lp.fired=true;dropAt(lp.x,lp.y)}},520)});
  cv.addEventListener('pointermove',e=>{if(lp){lp.moved=Math.max(lp.moved,Math.hypot(e.clientX-lp.x,e.clientY-lp.y));if(lp.moved>=10)clearTimeout(lp.t)}});
  const upH=e=>{n=Math.max(0,n-1);if(!lp)return;clearTimeout(lp.t);if(e.type==='pointerup'&&lp.btn===2&&lp.moved<6&&mode==='over')dropAt(e.clientX,e.clientY);lp=null};
  cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',upH)}
