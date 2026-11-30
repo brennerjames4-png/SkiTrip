@@ -1015,6 +1015,8 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=
 // Invite links: ?join=CODE (and the older ?trip=CODE links) are remembered until the person is signed in, then used.
 {const u=new URL(location.href),c=u.searchParams.get('join')||u.searchParams.get('trip');
  if(c){lsSet(JK,c);u.searchParams.delete('join');u.searchParams.delete('trip');if(/^https?:/.test(location.protocol))history.replaceState(null,'',u.pathname+u.search+u.hash)}}
+// People who used the trip link before sign-in existed still have its code saved: turn it into a pending invite.
+{const old=lsGet('urc_trip_code');if(old&&!lsGet(JK))lsSet(JK,old)}
 ['urc_trip_code','urc_member'].forEach(k=>lsSet(k,null));   // pre-login keys, no longer used
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugK=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
