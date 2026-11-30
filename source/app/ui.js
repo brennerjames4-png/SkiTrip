@@ -67,7 +67,7 @@ let tw=null;
 function fly(x,z,r){if(mode!=='over')$('bOver').click();const o=st.orb;let tx=x,tz=z;r=r||o.r;
  if(isPhone()){const k=r*.22;tx+=Math.sin(o.th)*k;tz+=Math.cos(o.th)*k}   // keep the place above the half-open sheet
  else{const px=204*r/900;tx-=Math.cos(o.th)*px;tz+=Math.sin(o.th)*px}     // centre it in the map area beside the side panel
- tw={t0:performance.now(),d:700,a:{x:o.tx,z:o.tz,r:o.r},b:{x:tx,z:tz,r}}}
+ tw={t0:performance.now(),d:700,a:{x:o.tx,z:o.tz,r:o.r},b:{x:tx,z:tz,r}};mapInvalidate()}
 renderer.domElement.addEventListener('pointerdown',()=>{tw=null},true);
 
 // ---------- sheet manager ----------
@@ -200,10 +200,10 @@ const CapGeo=NATIVE&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Geolocat
 if(NATIVE&&window.Capacitor.Plugins.StatusBar)window.Capacitor.Plugins.StatusBar.setStyle({style:'LIGHT'}).catch(()=>{});
 const gps={on:false,fix:null,inside:false,follow:false,warned:false,id:null};
 const locB=$('fLocate');
-const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow);if(typeof wake==='function')wake()};
+const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow);if(typeof wake==='function')wake();mapInvalidate()};
 const accRing=(()=>{const g=new THREE.CircleGeometry(1,48);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.15,depthTest:false,depthWrite:false}));m.renderOrder=19;m.visible=false;scene.add(m);return m})();
 const headCone=(()=>{const g=new THREE.CircleGeometry(1,20,Math.PI/2-.42,.84);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.35,depthTest:false,depthWrite:false}));m.renderOrder=20;m.visible=false;scene.add(m);return m})();
-function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);
+function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);mapInvalidate();
  gps.fix={x,z,acc:Math.max(5,c.accuracy||30),hd:(c.speed>.6&&c.heading!=null&&!isNaN(c.heading))?c.heading:null,t:Date.now()};
  if(!inside(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
  const first=!gps.inside;gps.inside=true;
@@ -232,7 +232,7 @@ lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click(
 $('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};$('lyrAreas').onclick=()=>{lyr.classList.remove('show');openPlan('areas')};
 $('sMe').onclick=()=>{closeSugg();openPlan(authed()?(activeTrip()?'account':'groups'):'plan')};
 // Account button shows your initials once signed in.
-(function meBtn(){const b=$('sMe');const n=authed()&&plan.me&&plan.me.profile&&plan.me.profile.name;b.classList.toggle('in',!!n);b.firstChild.innerHTML=n?initials(n):ic('person');setTimeout(meBtn,1500)})();
+(function meBtn(){const b=$('sMe');const n=authed()&&plan.me&&plan.me.profile&&plan.me.profile.name;b.classList.toggle('in',!!n);const h=n?initials(n):ic('person');if(b._h!==h){b._h=h;b.firstChild.innerHTML=h}setTimeout(meBtn,1500)})();
 backMap.onclick=()=>$('bOver').click();
 // Mirror the view mode from the (hidden) mode buttons.
 const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollow').classList.contains('on')?'follow':'over';
@@ -241,10 +241,12 @@ const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollo
  lyr.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==='b'+{over:'Over',walk:'Walk',follow:'Follow'}[m]))};
 ['bOver','bWalk','bFollow'].forEach(id=>new MutationObserver(syncMode).observe($(id),{attributes:true,attributeFilter:['class']}));syncMode();
 const needle=$('fCompass').querySelector('svg');const tiltB=$('fTilt').querySelector('b');
-(function tick(now){if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,o=st.orb;
+// Runs before every drawn frame (render scheduler hook): button / fly-to tweens, compass, GPS ring and heading wedge.
+let needleTh=null,tiltTxt='';
+mapHook(now=>{if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,o=st.orb;
   o.tx=tw.a.x+(tw.b.x-tw.a.x)*e;o.tz=tw.a.z+(tw.b.z-tw.a.z)*e;o.r=tw.a.r+(tw.b.r-tw.a.r)*e;if(tw.b.th!=null)o.th=tw.a.th+(tw.b.th-tw.a.th)*e;if(tw.b.ph!=null)o.ph=tw.a.ph+(tw.b.ph-tw.a.ph)*e;if(k>=1)tw=null}
- needle.style.transform=`rotate(${st.orb.th}rad)`;
- if(gps.inside&&gps.fix&&mode==='over'){const f=gps.fix,y=hAt(f.x,f.z)+4;accRing.position.set(f.x,y,f.z);accRing.scale.setScalar(f.acc);accRing.visible=true;headCone.visible=f.hd!=null;if(f.hd!=null){headCone.position.set(f.x,y+1,f.z);headCone.scale.setScalar(lineW.value*5);headCone.rotation.y=-f.hd*Math.PI/180}}else accRing.visible=headCone.visible=false;tiltB.textContent=st.orb.ph>1.2?'3D':'2D';requestAnimationFrame(tick)})(performance.now());
+ if(st.orb.th!==needleTh){needleTh=st.orb.th;needle.style.transform=`rotate(${needleTh}rad)`}
+ if(gps.inside&&gps.fix&&mode==='over'){const f=gps.fix,y=hAt(f.x,f.z)+4;accRing.position.set(f.x,y,f.z);accRing.scale.setScalar(f.acc);accRing.visible=true;headCone.visible=f.hd!=null;if(f.hd!=null){headCone.position.set(f.x,y+1,f.z);headCone.scale.setScalar(lineW.value*5);headCone.rotation.y=-f.hd*Math.PI/180}}else accRing.visible=headCone.visible=false;const tt=st.orb.ph>1.2?'3D':'2D';if(tt!==tiltTxt){tiltTxt=tt;tiltB.textContent=tt}return !!tw});
 
 // ---------- map gestures: tap empty map to dismiss, long-press / right-click to drop a pin ----------
 // Frame a freshly found route inside the visible map: beside the side panel, or above the half-open sheet.

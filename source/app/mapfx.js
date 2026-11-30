@@ -42,14 +42,15 @@ const runArrows=(()=>{const cell=60,grid=new Map(),key=(x,z)=>Math.floor(x/cell)
    'vec3 p=iPos+vec3(q.x,3.+uW*.3,q.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
   fragmentShader:'varying float vA;varying vec3 vC;void main(){if(vA<.02)discard;gl_FragColor=vec4(vC,vA);}'});
  const mesh=new THREE.Mesh(g,mat);mesh.frustumCulled=false;mesh.renderOrder=5;scene.add(mesh);
- (function vis(){uR.value=st.orb.r;mesh.visible=mode==='over'&&(st.orb.r<8000||routeObj!=null);
-  if(routeObj)routeObj.children.forEach(c=>{if(c.userData.routeRib)c.visible=mode==='over';else c.visible=mode!=='over'});requestAnimationFrame(vis)})();
+ // runs before every drawn frame (render scheduler hook), not in a loop of its own
+ mapHook(()=>{uR.value=st.orb.r;mesh.visible=mode==='over'&&(st.orb.r<8000||routeObj!=null);
+  if(routeObj)routeObj.children.forEach(c=>{if(c.userData.routeRib)c.visible=mode==='over';else c.visible=mode!=='over'})});
  return{items,onAttr,mesh}})();
 
 // Route focus: while directions are shown, fade every run and lift that isn't on the route and make the route's own
 // runs and lifts bold. routeFocus(null) restores the normal map.
 function routeFocus(fR,fL){const on=!!fR;
- runs.forEach(o=>{const m=o.mesh.material.uniforms,inR=on&&fR.has(o.i);m.uA.value=!on?.92:inR?1:.14;m.uK.value=inR?1.6:1});
- liftObjs.forEach((o,i)=>{const inR=on&&fL.has(i);(o.rib||[]).forEach((rb,k)=>{const u=rb.material.uniforms;u.uA.value=!on||inR?1:.12;u.uK.value=inR?1.7:1})});
+ runs.forEach(o=>{const inR=on&&fR.has(o.i);runBatch.set(o.piece,!on?.92:inR?1:.14,inR?1.6:1)});
+ liftObjs.forEach((o,i)=>{const inR=on&&fL.has(i);(o.rib||[]).forEach(pc=>liftBatch.set(pc,!on||inR?1:.12,inR?1.7:1))});
  overlays.forEach(rb=>{if(rb.userData.road)rb.material.uniforms.uA.value=on?.25:1});
- const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true}
+ const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true;invalidate()}

@@ -167,8 +167,25 @@ function forestD(x,z,h,ny){const tl=treeLine(x,z);if(h>tl)return 0;let d=Math.mi
 // ---------- renderer ----------
 const scene=new THREE.Scene();
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,coarse?1.5:2));renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+// Phones draw at a lower resolution while the overview map is moving and sharpen again once it settles.
+const PR_REST=Math.min(devicePixelRatio,coarse?1.5:2),PR_MOVE=coarse?Math.min(devicePixelRatio,1):PR_REST;
+renderer.setPixelRatio(PR_REST);renderer.setSize(innerWidth,innerHeight);
+// Shadows are redrawn only when needed: every frame in Walk/Follow, otherwise when the sun moves or the scene changes.
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+// ---------- render scheduler ----------
+// The map renders on demand: a frame is drawn only when something changed (camera, scene, labels, GPS, animation).
+// While a gesture, tween or ride is running, frames keep coming; when everything is still the loop stops, so an idle
+// map costs nothing. Code that changes the scene from outside a user event calls mapInvalidate().
+const RS={raf:0,need:true,until:0,ready:false,shadow:true,sig:'',lastMove:0,settle:0,hooks:[]};
+function kick(){if(RS.ready&&!RS.raf&&!document.hidden)RS.raf=requestAnimationFrame(frame)}
+function invalidate(ms){RS.need=true;if(ms)RS.until=Math.max(RS.until,performance.now()+ms);kick()}
+window.mapInvalidate=invalidate;
+// per-frame hooks (tweens, GPS marker, overlay visibility): run before each drawn frame; return true while animating
+window.mapHook=f=>RS.hooks.push(f);
+{const add=scene.add.bind(scene),rm=scene.remove.bind(scene);scene.add=(...o)=>{RS.shadow=true;invalidate();return add(...o)};scene.remove=(...o)=>{RS.shadow=true;invalidate();return rm(...o)}}
+// any user input or page change may move the camera or change what is drawn: draw for a moment after it
+['pointerdown','pointermove','pointerup','pointercancel','wheel','keydown','keyup','click','change','input','resize','orientationchange'].forEach(t=>addEventListener(t,()=>invalidate(300),{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){RS.shadow=true;invalidate(300)}});
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
 document.body.prepend(renderer.domElement);
 const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,1,90000);
@@ -191,18 +208,29 @@ const W_RUN={B:36,S:20,R:36,K:30,P:40};
 const runs=D.runs.map((r,i)=>{const sp=[];for(let k=0;k<r.p.length;k+=2){const x=r.p[k],z=r.p[k+1];sp.push(new THREE.Vector3(x,hAt(x,z),z))}return{r,i,sp,vert:Math.round(sp[0].y-sp[sp.length-1].y),sun:0}});
 const pickables=[];
 const lineW={value:14};
-const lineMat=c=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:.92},uK:{value:1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,
- vertexShader:'attribute vec3 sd;uniform float uW;uniform float uK;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*uK*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
- fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(uC,uA);}'});
-runs.forEach(o=>{const d=o.r.k,sp=o.sp,n=sp.length,P=new Float32Array(n*6),SD=new Float32Array(n*6),I=[],side=new THREE.Vector3();
- for(let i=0;i<n;i++){const a=sp[Math.max(0,i-1)],b=sp[Math.min(n-1,i+1)];side.set(-(b.z-a.z),0,b.x-a.x).normalize();o.sp[i].side=side.clone();
-  for(let s=0;s<2;s++){const q=(i*2+s)*3;P[q]=sp[i].x;P[q+1]=sp[i].y;P[q+2]=sp[i].z;SD[q]=side.x;SD[q+1]=side.z;SD[q+2]=(s?.5:-.5)*(d==='S'?.7:1)}
-  if(i<n-1){const a0=i*2;I.push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}markDisc(sp[i].x,sp[i].z,W_RUN[d]/2+10)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('sd',new THREE.BufferAttribute(SD,3));g.setIndex(I);
- const m=new THREE.Mesh(g,lineMat(COL[d]));m.frustumCulled=false;
- m.renderOrder=2;scene.add(m);o.mesh=m;
+// Batched ribbons: many constant-width ribbons drawn in one call. Each piece keeps its own colour, opacity and width
+// factor in vertex attributes, so route focus can fade or bolden single runs or lifts (set) without separate meshes.
+// Layer 0 pieces draw before layer 1 (outlines under cores).
+function ribbonBatch(order,polyF){const P=[],SD=[],C=[],F=[],L=[[],[]],c=new THREE.Color(),sd=new THREE.Vector3();let fA=null;
+ return{add(pts,col,scale,alpha=1,layer=0){const base=P.length/3,n=pts.length;c.set(col);
+   for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];sd.set(-(b.z-a.z),0,b.x-a.x).normalize();
+    for(let s=0;s<2;s++){P.push(pts[i].x,pts[i].y,pts[i].z);SD.push(sd.x,sd.z,(s?.5:-.5)*scale);C.push(c.r,c.g,c.b);F.push(alpha,1)}
+    if(i<n-1){const a0=base+i*2;L[layer].push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}}
+   return{s:base,n:n*2}},
+  build(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('sd',new THREE.Float32BufferAttribute(SD,3));g.setAttribute('aC',new THREE.Float32BufferAttribute(C,3));
+   fA=new THREE.Float32BufferAttribute(F,2);fA.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aF',fA);g.setIndex(L[0].concat(L[1]));
+   const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{uW:lineW,uA:{value:1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:polyF,
+    vertexShader:'attribute vec3 sd;attribute vec3 aC;attribute vec2 aF;uniform float uW;uniform float uA;varying vec4 vC;void main(){vC=vec4(aC,aF.x*uA);vec3 p=position+vec3(sd.x,0.,sd.y)*uW*aF.y*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+    fragmentShader:'varying vec4 vC;void main(){gl_FragColor=vC;}'}));
+   m.frustumCulled=false;m.renderOrder=order;scene.add(m);this.mesh=m;return m},
+  set(pc,alpha,k){const a=fA.array;for(let v=pc.s;v<pc.s+pc.n;v++){a[v*2]=alpha;a[v*2+1]=k}fA.needsUpdate=true;invalidate()}}}
+const runBatch=ribbonBatch(2,-4);
+runs.forEach(o=>{const d=o.r.k,sp=o.sp,n=sp.length,side=new THREE.Vector3();
+ for(let i=0;i<n;i++){const a=sp[Math.max(0,i-1)],b=sp[Math.min(n-1,i+1)];side.set(-(b.z-a.z),0,b.x-a.x).normalize();o.sp[i].side=side.clone();markDisc(sp[i].x,sp[i].z,W_RUN[d]/2+10)}
+ o.piece=runBatch.add(sp,COL[d],d==='S'?.7:1,.92);const I=[];for(let i=0;i<n-1;i++){const a0=i*2;I.push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}
  const W2=50,P2=new Float32Array(n*6);for(let i=0;i<n;i++)for(let s=0;s<2;s++){const q=(i*2+s)*3,sd=o.sp[i].side,sx=sp[i].x+sd.x*W2/2*(s?1:-1),sz=sp[i].z+sd.z*W2/2*(s?1:-1);P2[q]=sx;P2[q+1]=hAt(sx,sz)+3;P2[q+2]=sz}
  const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.BufferAttribute(P2,3));g2.setIndex(I);const pk=new THREE.Mesh(g2,new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide}));pk.userData={kind:'run',i:o.i};scene.add(pk);pickables.push(pk)});
+const runMesh=runBatch.build();
 const TOWN_OF={'Grostè':'Madonna di Campiglio','Spinale':'Madonna di Campiglio','Pradalago':'Madonna di Campiglio','5 Laghi':'Madonna di Campiglio','Pinzolo':'Pinzolo','Folgarida':'Folgarida','Marilleva':'Marilleva'};
 const gmURL=(name,town)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name.replace(/\s*\(.*?\)\s*/g,' ').trim()+', '+town+', Trentino');
 const gmBtn=(name,town)=>`<a class="gm" href="${gmURL(name,town)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`;
@@ -213,7 +241,9 @@ const runName=o=>o.r.n?(o.r.no?o.r.no+' · ':'')+o.r.n:'Connecting run';
  cnt.forEach((q,i)=>{m4.makeTranslation(q[0],hAt(q[0],q[1]),q[1]);im.setMatrixAt(i,m4);c.set(q[2]==='K'?'#111':q[2]==='R'?COL.R:q[2]==='P'?COL.P:COL.B);im.setColorAt(i,c)});im.castShadow=true;scene.add(im)}
 
 // ---------- lifts ----------
+// Towers, stations, roofs, cables and cabins of all lifts are pooled into a few instanced meshes (one draw call each).
 const liftObjs=[];const cabG=new THREE.BoxGeometry(2.2,2.4,2.2),chairG=new THREE.BoxGeometry(3.2,.5,.9);
+const LP={tow:[],st:[],rf:[],cab:[],cbl:[],nCab:0,nChair:0};
 const cabM=new THREE.MeshLambertMaterial({color:0xd8322d}),chairM=new THREE.MeshLambertMaterial({color:0x2b3640}),towerM=new THREE.MeshLambertMaterial({color:0x8a949c}),stM=new THREE.MeshLambertMaterial({color:0x6b4a32}),roofM=new THREE.MeshLambertMaterial({color:0xf4f6f8}),cableM=new THREE.LineBasicMaterial({color:0x1d262e}),pickM=new THREE.MeshBasicMaterial({visible:false});
 D.lifts.forEach((L,li)=>{
  const raw=[];for(let k=0;k<L.p.length;k+=2)raw.push(new THREE.Vector2(L.p[k],L.p[k+1]));
@@ -222,19 +252,27 @@ D.lifts.forEach((L,li)=>{
  if(L.t!=='s')for(let k=0;k<3;k++)for(let i=1;i<n;i++)path[i].y=Math.max(path[i].y,(path[i-1].y+path[i+1].y)/2);
  path.forEach(q=>markDisc(q.x,q.z,L.t==='g'?16:12));
  const off=new THREE.Vector3(-(B.y-A.y),0,B.x-A.x).normalize().multiplyScalar(L.t==='g'?5:4);
- [0,1].forEach(s=>{const lp=[];path.forEach(q=>lp.push(q.x+off.x*s,q.y,q.z+off.z*s));const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));scene.add(new THREE.Line(lg,cableM))});
- if(L.t!=='s'){const ts=Math.max(3,Math.round(n/Math.max(2,Math.round(D2/280))));for(let i=ts;i<n;i+=ts){const q=path[i],h0=hAt(q.x,q.z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.6,.9,q.y-h0+1,6),towerM);t.position.set(q.x+off.x/2,(q.y+h0)/2,q.z+off.z/2);t.castShadow=true;scene.add(t)}}
+ [0,1].forEach(s=>{for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1];LP.cbl.push(a.x+off.x*s,a.y,a.z+off.z*s,b.x+off.x*s,b.y,b.z+off.z*s)}});
+ if(L.t!=='s'){const ts=Math.max(3,Math.round(n/Math.max(2,Math.round(D2/280))));for(let i=ts;i<n;i+=ts){const q=path[i],h0=hAt(q.x,q.z);LP.tow.push([q.x+off.x/2,(q.y+h0)/2,q.z+off.z/2,q.y-h0+1])}}
  const ang=Math.atan2(B.x-A.x,B.y-A.y);
- [A,B].forEach(S=>{const h=hAt(S.x,S.y),big=L.t==='g'?1:L.t==='s'?.4:.7;const st=new THREE.Mesh(new THREE.BoxGeometry(18*big,9*big,26*big),stM);st.position.set(S.x+off.x/2,h+4.5*big-1,S.y+off.z/2);st.rotation.y=ang;st.castShadow=st.receiveShadow=true;scene.add(st);
-  const rf=new THREE.Mesh(new THREE.BoxGeometry(21*big,1.4,29*big),roofM);rf.position.set(S.x+off.x/2,h+9*big-.3,S.y+off.z/2);rf.rotation.y=ang;rf.castShadow=true;scene.add(rf);markDisc(S.x,S.y,30)});
+ [A,B].forEach(S=>{const h=hAt(S.x,S.y),big=L.t==='g'?1:L.t==='s'?.4:.7;LP.st.push([S.x+off.x/2,h+4.5*big-1,S.y+off.z/2,18*big,9*big,26*big,ang]);
+  LP.rf.push([S.x+off.x/2,h+9*big-.3,S.y+off.z/2,21*big,1.4,29*big,ang]);markDisc(S.x,S.y,30)});
  const cl=new THREE.CatmullRomCurve3(path,false,'centripetal'),len=cl.getLength(),spc=L.t==='g'?70:L.t==='s'?40:28,cnt=L.t==='s'?0:Math.floor(len*2/spc);
- let inst=null;if(cnt){inst=new THREE.InstancedMesh(L.t==='g'?cabG:chairG,L.t==='g'?cabM:chairM,cnt);inst.castShadow=true;scene.add(inst)}
+ let inst=null,base=0;if(cnt){inst=L.t==='g'?'cab':'chair';if(inst==='cab'){base=LP.nCab;LP.nCab+=cnt}else{base=LP.nChair;LP.nChair+=cnt}}
  const tube=new THREE.Mesh(new THREE.CylinderGeometry(30,30,D2,6,1,true),pickM);tube.position.set((A.x+B.x)/2,(path[0].y+path[n].y)/2,(A.y+B.y)/2);tube.lookAt(B.x,path[n].y,B.y);tube.rotateX(Math.PI/2);tube.userData={kind:'lift',i:li};scene.add(tube);pickables.push(tube);
- liftObjs.push({L,cl,len,inst,cnt,spc,off,path,ang,bot:new THREE.Vector3(A.x,hAt(A.x,A.y),A.y),top:new THREE.Vector3(B.x,hAt(B.x,B.y),B.y)})});
+ liftObjs.push({L,cl,len,inst,base,cnt,spc,off,path,ang,bot:new THREE.Vector3(A.x,hAt(A.x,A.y),A.y),top:new THREE.Vector3(B.x,hAt(B.x,B.y),B.y)})});
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3(1,1,1);
-function animLifts(ts){liftObjs.forEach(o=>{if(!o.inst)return;_e.set(0,o.ang,0);_q.setFromEuler(_e);
- for(let k=0;k<o.cnt;k++){const d=(k*o.spc+ts*5)%(o.len*2),up=d<o.len,u=up?d/o.len:2-d/o.len;o.cl.getPointAt(Math.min(.9999,Math.max(0,u)),_v);if(!up){_v.x+=o.off.x;_v.z+=o.off.z}_v.y-=o.L.t==='g'?2.6:2.2;_m.compose(_v,_q,_s);o.inst.setMatrixAt(k,_m)}
- o.inst.instanceMatrix.needsUpdate=true})}
+{const mk=(g,m,list,cs,rs)=>{if(!list.length)return null;const im=new THREE.InstancedMesh(g,m,list.length);list.forEach((q,i)=>{_e.set(0,q[6]||0,0);_q.setFromEuler(_e);_m.compose(_v.set(q[0],q[1],q[2]),_q,_s.set(q[3],q[4],q[5]));im.setMatrixAt(i,_m)});_s.set(1,1,1);im.castShadow=cs;im.receiveShadow=rs;im.frustumCulled=false;scene.add(im);return im};
+ // unit tower; side normals made horizontal so stretching it to each tower's height keeps the shading right
+ const tg=new THREE.CylinderGeometry(.6,.9,1,6),tn=tg.attributes.normal;for(let i=0;i<tn.count;i++)if(Math.abs(tn.getY(i))<.99){const x=tn.getX(i),z=tn.getZ(i),l=Math.hypot(x,z)||1;tn.setXYZ(i,x/l,0,z/l)}
+ mk(tg,towerM,LP.tow.map(t=>[t[0],t[1],t[2],1,t[3],1]),true,false);
+ const bg=new THREE.BoxGeometry(1,1,1);mk(bg,stM,LP.st,true,true);mk(bg,roofM,LP.rf,true,false);
+ const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(LP.cbl,3));scene.add(new THREE.LineSegments(cg,cableM));
+ LP.cabM=LP.nCab?new THREE.InstancedMesh(cabG,cabM,LP.nCab):null;LP.chairM=LP.nChair?new THREE.InstancedMesh(chairG,chairM,LP.nChair):null;
+ [LP.cabM,LP.chairM].forEach(im=>{if(im){im.castShadow=true;im.frustumCulled=false;scene.add(im)}});LP.tow=LP.st=LP.rf=LP.cbl=null}
+function animLifts(ts){liftObjs.forEach(o=>{if(!o.inst)return;const im=o.inst==='cab'?LP.cabM:LP.chairM;_e.set(0,o.ang,0);_q.setFromEuler(_e);
+ for(let k=0;k<o.cnt;k++){const d=(k*o.spc+ts*5)%(o.len*2),up=d<o.len,u=up?d/o.len:2-d/o.len;o.cl.getPointAt(Math.min(.9999,Math.max(0,u)),_v);if(!up){_v.x+=o.off.x;_v.z+=o.off.z}_v.y-=o.L.t==='g'?2.6:2.2;_m.compose(_v,_q,_s);im.setMatrixAt(o.base+k,_m)}});
+ if(LP.cabM)LP.cabM.instanceMatrix.needsUpdate=true;if(LP.chairM)LP.chairM.instanceMatrix.needsUpdate=true}
 
 // ---------- huts ----------
 {const g=D.huts.find(h=>/^Super G/.test(h.n));if(g){const p=LL(46.237863,10.815019);g.x=p[0];g.z=p[1];g.e=1630;g.n='Arena Super G';g.hrs='Mid-season (11 Jan–28 Mar): Sun–Fri 11:00–16:30, Sat 11:00–19:30 (festival-style après). 28 Dec–3 Jan: daily 11:00–19:30.';g.note='Above the village by slope 56. Same complex as Meraviglioso (live-music restaurant) and the Zangola night venue. Ski down slope 56 to town afterwards.'}}
@@ -378,11 +416,14 @@ function ribbon(pts,col,scale,order,alpha){const n=pts.length,P=new Float32Array
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('sd',new THREE.BufferAttribute(SD,3));g.setIndex(I);const m=new THREE.Mesh(g,ribbonMat(col,alpha));m.frustumCulled=false;m.renderOrder=order;scene.add(m);return m}
 const overlays=[];
 const LIFTCOL={g:'#7c3aed',c:'#111418',s:'#111418'};
-liftObjs.forEach(o=>{const pts=o.path.map(q=>new THREE.Vector3(q.x,q.y+3,q.z));o.rib=[ribbon(pts,'#ffffff',2.1,3),ribbon(pts,LIFTCOL[o.L.t],1.05,4)];overlays.push(...o.rib)});
+// all lift lines in one draw call (white casing under the coloured core); all road lines in two (outside towns / in towns)
+const liftBatch=ribbonBatch(3,-6),roadBatch=ribbonBatch(1,-6),townRoadBatch=ribbonBatch(1,-6);
+liftObjs.forEach(o=>{const pts=o.path.map(q=>new THREE.Vector3(q.x,q.y+3,q.z));o.rib=[liftBatch.add(pts,'#ffffff',2.1,1,0),liftBatch.add(pts,LIFTCOL[o.L.t],1.05,1,1)]});overlays.push(liftBatch.build());
 {const st=[];liftObjs.forEach(o=>{st.push(o.path[0].clone().setY(o.path[0].y+8),o.path[o.path.length-1].clone().setY(o.path[o.path.length-1].y+8))});
  const g=new THREE.BufferGeometry().setFromPoints(st);const a=new THREE.Points(g,new THREE.PointsMaterial({color:0x111418,size:11,sizeAttenuation:false,depthWrite:false})),b=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:6,sizeAttenuation:false,depthWrite:false}));a.renderOrder=5;b.renderOrder=6;scene.add(a,b);overlays.push(a,b)}
-const townRib=[];[...ROADS.flatMap(outsideRuns).map(r=>({r,s:1})),...townStreets.filter(s=>s.c<=3).map(s=>({r:s.P,s:s.c<=2?1:.55,t:1}))].forEach(({r,s,t})=>{const pts=[];for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/30));for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n;pts.push(new THREE.Vector3(x,hAt(x,z),z))}}const L=r[r.length-1];pts.push(new THREE.Vector3(L[0],hAt(L[0],L[1]),L[1]));
- const a=ribbon(pts,'#fff8e6',1.1*s,1),b=ribbon(pts,'#c2410c',.55*s,1);a.userData.road=b.userData.road=1;overlays.push(a,b);if(t)townRib.push(a,b)});
+[...ROADS.flatMap(outsideRuns).map(r=>({r,s:1})),...townStreets.filter(s=>s.c<=3).map(s=>({r:s.P,s:s.c<=2?1:.55,t:1}))].forEach(({r,s,t})=>{const pts=[];for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/30));for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n;pts.push(new THREE.Vector3(x,hAt(x,z),z))}}const L=r[r.length-1];pts.push(new THREE.Vector3(L[0],hAt(L[0],L[1]),L[1]));
+ const B=t?townRoadBatch:roadBatch;B.add(pts,'#fff8e6',1.1*s,1,0);B.add(pts,'#c2410c',.55*s,1,1)});
+const townRib=[townRoadBatch.build()];[roadBatch.build(),townRib[0]].forEach(m=>{m.userData.road=1;overlays.push(m)});
 // ---------- aerial ground texture ----------
 const SLP=new Float32Array(NX*NY);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,gx=(HM[j*NX+Math.min(NX-1,i+1)]-HM[j*NX+Math.max(0,i-1)])/(2*DX),gz=(HM[Math.min(NY-1,j+1)*NX+i]-HM[Math.max(0,j-1)*NX+i])/(2*DZ);SLP[k]=1/Math.sqrt(1+gx*gx+gz*gz)}
 function bil(A,x,z){let gx=(x-G.x0)/DX,gy=(G.y1+z)/DZ;gx=Math.max(0,Math.min(NX-1.0001,gx));gy=Math.max(0,Math.min(NY-1.0001,gy));const i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*NX+i;return A[k]*(1-fx)*(1-fy)+A[k+1]*fx*(1-fy)+A[k+NX]*(1-fx)*fy+A[k+NX+1]*fx*fy}
@@ -430,14 +471,20 @@ const treeG=(()=>{const parts=[];[[3.4,5,4],[2.8,5,7.5],[2.0,4.6,11],[1.2,3.6,14
  const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(P,3));m.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));m.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return m})();
 const treeMat=new THREE.MeshLambertMaterial({vertexColors:true,color:0xffffff});
 function treeAt(i,j,cs,keep,salt=0){const hx=hash2(i+salt,j);if(keep(hx))return null;const x=G.x0+(i+hash2(i+7+salt,j))*cs,z=-(G.y0+(j+hash2(i,j+9+salt))*cs);if(!inside(x,z)||masked(x,z))return null;const h=hAt(x,z),ny=bil(SLP,x,z),fd=forestD(x,z,h,ny);if(hash2(j,i)>fd*1.05)return null;return[x,h,z,.75+hash2(i*3,j*5)*.75]}
+// a tree geometry sharing treeG's buffers, with bounds that cover the given trees (for frustum culling)
+function treeGeo(list){const g=new THREE.BufferGeometry();['position','normal','color'].forEach(k=>g.setAttribute(k,treeG.attributes[k]));setTreeBounds(g,list);return g}
+function setTreeBounds(g,list){const c=new THREE.Vector3();list.forEach(q=>c.x+=q[0]/list.length);list.forEach(q=>{c.y+=q[1]/list.length;c.z+=q[2]/list.length});let r=0;list.forEach(q=>r=Math.max(r,Math.hypot(q[0]-c.x,q[1]-c.y,q[2]-c.z)));g.boundingSphere=new THREE.Sphere(c,r+25)}
 function fillTrees(im,list){const c=new THREE.Color();list.forEach((q,i)=>{_e.set(0,q[0]*.37,0);_q.setFromEuler(_e);_m.compose(_v.set(q[0],q[1]-.5,q[2]),_q,_s.set(q[3],q[3]*(.9+(q[3]%.1)*3),q[3]));im.setMatrixAt(i,_m);const k=(q[0]*13.1+q[2]*7.7)%1;c.setRGB(.2+Math.abs(k)*.06,.31+Math.abs(k)*.07,.25+Math.abs(k)*.05);im.setColorAt(i,c)});_s.set(1,1,1);im.count=list.length;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}
 const farTrees=(()=>{const cs=22,ni=Math.ceil((G.x1-G.x0)/cs),nj=Math.ceil((G.y1-G.y0)/cs),list=[],cap=coarse?22000:48000,keepP=coarse?.16:.3;
  for(let j=0;j<nj;j++)for(let i=0;i<ni;i++){const t=treeAt(i,j,cs,h=>h>keepP);if(t){list.push(t);if(list.length>=cap)break}}
- const im=new THREE.InstancedMesh(treeG,treeMat,list.length);fillTrees(im,list);im.castShadow=im.receiveShadow=true;scene.add(im);return im})();
-const NEAR_CAP=coarse?9000:20000,nearTrees=new THREE.InstancedMesh(treeG,treeMat,NEAR_CAP);nearTrees.setColorAt(0,new THREE.Color(1,1,1));nearTrees.count=0;nearTrees.castShadow=nearTrees.receiveShadow=true;scene.add(nearTrees);
+ // Split into a grid of chunks, each with its own bounds, so the renderer skips trees outside the view. (A single
+ // instanced mesh is culled by its one tree's bounds at the world origin, so trees came and went with the view.)
+ const NC=6,cw=(G.x1-G.x0)/NC,chT=(G.y1-G.y0)/NC,cells=[];list.forEach(t=>{const ci=Math.min(NC-1,Math.max(0,((t[0]-G.x0)/cw)|0)),cj=Math.min(NC-1,Math.max(0,((-t[2]-G.y0)/chT)|0)),k=cj*NC+ci;(cells[k]=cells[k]||[]).push(t)});
+ return cells.filter(Boolean).map(c=>{const im=new THREE.InstancedMesh(treeGeo(c),treeMat,c.length);fillTrees(im,c);im.castShadow=im.receiveShadow=true;scene.add(im);return im})})();
+const NEAR_CAP=coarse?9000:20000,nearTrees=new THREE.InstancedMesh(treeGeo([]),treeMat,NEAR_CAP);nearTrees.setColorAt(0,new THREE.Color(1,1,1));nearTrees.count=0;nearTrees.castShadow=nearTrees.receiveShadow=true;scene.add(nearTrees);
 let nearAt=null;function updateNearTrees(p){if(nearAt&&Math.hypot(p.x-nearAt.x,p.z-nearAt.z)<160)return;nearAt={x:p.x,z:p.z};const cs=8,R=coarse?520:750,list=[];const i0=Math.floor((p.x-R-G.x0)/cs),i1=Math.floor((p.x+R-G.x0)/cs),j0=Math.floor((-p.z-R-G.y0)/cs),j1=Math.floor((-p.z+R-G.y0)/cs),kp=coarse?.16:.3;
  for(let j=j0;j<=j1&&list.length<NEAR_CAP;j++)for(let i=i0;i<=i1;i++){const x=G.x0+i*cs,z=-(G.y0+j*cs);if((x-p.x)**2+(z-p.z)**2>R*R)continue;const t=treeAt(i,j,cs,h=>h<kp*.25,777);if(t){list.push(t);if(list.length>=NEAR_CAP)break}}
- fillTrees(nearTrees,list)}
+ fillTrees(nearTrees,list);setTreeBounds(nearTrees.geometry,list);RS.shadow=true}
 
 // ---------- other skiers ----------
 const crowd=(()=>{const n=coarse?90:220,g=new THREE.BoxGeometry(.5,1.6,.35);g.translate(0,.85,0);const im=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({color:0xffffff}),n),c=new THREE.Color();
@@ -599,7 +646,7 @@ $('rGo').onclick=findRoute;$('rSwap').onclick=()=>{const a=$('rFrom').value,b=$(
 let pinN=0;const pinLabels=[];
 function addPin(x,z){pinN++;const p={n:'Pin '+pinN+' · '+Math.round(hAt(x,z)).toLocaleString('en')+' m',g:'Pins',x,z,walk:0,pin:true};const [v,d]=nearestV(x,z);p.v=v;p.walk=d;PL.push(p);renderSelects();
  p.L=mkL('pin',p.n.replace(' · ','<small>')+'</small>',new THREE.Vector3(x,hAt(x,z)+25,z),95,'pin',()=>showCard('pin',PL.indexOf(p)));return PL.length-1}
-function dropLabel(L){if(!L)return;L.el.remove();const k=labels.indexOf(L);if(k>=0)labels.splice(k,1);order=[...labels].sort((a,b)=>b.pri-a.pri)}
+function dropLabel(L){if(!L)return;L.el.remove();const k=labels.indexOf(L);if(k>=0)labels.splice(k,1);order=[...labels].sort((a,b)=>b.pri-a.pri);invalidate()}
 function dropPlace(i){const f=$('rFrom').value,t=$('rTo').value;PL[i].g='Removed';for(let k=stops.length-1;k>=0;k--)if(stops[k].p===i)stops.splice(k,1);renderSelects();if(f===String(i))$('rFrom').value='';if(t===String(i))$('rTo').value='';card.classList.add('hide');card.dataset.k=''}
 function removePin(i){const p=PL[i];if(!p||!p.pin)return;dropLabel(p.L);dropPlace(i)}
 function clearPins(){PL.forEach((p,i)=>{if(p.pin&&p.g==='Pins'){dropLabel(p.L);dropPlace(i)}})}
@@ -660,7 +707,7 @@ function endRide(){st.ride=null;$('ride').classList.add('hide')}
 
 let mode='over';
 function setMode(m,keepRide){const was=mode;mode=m;if(m==='over'&&was&&was!=='over'&&st.pos.lengthSq()){saveMe();st.orb.tx=st.pos.x;st.orb.tz=st.pos.z;st.orb.r=Math.min(st.orb.r,3500)}if(!keepRide)endRide();['bOver','bWalk','bFollow'].forEach(id=>$(id).classList.toggle('on',id==='b'+{over:'Over',walk:'Walk',follow:'Follow'}[m]));
- runs.forEach(o=>o.mesh.visible=m==='over');overlays.forEach(o=>o.visible=m==='over');
+ runMesh.visible=m==='over';overlays.forEach(o=>o.visible=m==='over');RS.shadow=true;invalidate();
  $('joy').style.display=$('fast').style.display=m==='over'?'none':'block';skier.visible=m==='follow';cam.fov=m==='walk'?70:m==='follow'?60:50;cam.updateProjectionMatrix();
  if(m!=='over'&&!st.pos.lengthSq()){const r=runs.find(o=>o.r.n==='Spinale diretta')||runs[0],q=r.sp[Math.min(8,r.sp.length-1)],q2=r.sp[Math.min(12,r.sp.length-1)];st.pos.set(q.x,0,q.z);st.yaw=Math.atan2(-(q2.x-q.x),-(q2.z-q.z));keepRide=keepRide||'y'}
  if(m!=='over'&&!keepRide&&false)st.yaw=Math.atan2(-(0-st.pos.x),-(0-st.pos.z));
@@ -679,7 +726,7 @@ $('bHelp').onclick=()=>$('help').classList.remove('hide');const pickGear=k=>{gea
 
 // ---------- labels ----------
 const lbWrap=$('labels'),labels=[];let order=[];
-function mkL(cls,html,v,pri,kind,onclick){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=html;lbWrap.appendChild(el);if(onclick)el.onclick=onclick;const L={el,v,pri,kind,w:el.offsetWidth,h:el.offsetHeight};labels.push(L);order=[...labels].sort((a,b)=>b.pri-a.pri);return L}
+function mkL(cls,html,v,pri,kind,onclick){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=html;lbWrap.appendChild(el);if(onclick)el.onclick=onclick;const L={el,v,pri,kind,w:el.offsetWidth,h:el.offsetHeight};labels.push(L);order=[...labels].sort((a,b)=>b.pri-a.pri);invalidate();return L}
 D.towns.forEach(t=>mkL(t.k==='town'?'town':'',`${t.n}<small>${t.e.toLocaleString('en')} m</small>`,new THREE.Vector3(t.x,hAt(t.x,t.z)+45,t.z),t.k==='town'?100:60,'town'));
 D.peaks.forEach(p=>mkL('pk',`${p.n}<small>${p.e.toLocaleString('en')} m</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+40,p.z),30,'peak'));
 huts.forEach(h=>mkL('hut'+(h.ap?' ap':''),`${h.n}<small>${h.e.toLocaleString('en')} m${h.ap?' · après':''}${/Super G/.test(h.n)?' · + Meraviglioso & Zangola':''}</small>`,h.v.clone().setY(h.v.y+30),h.ap?80:50,'hut',()=>showCard('hut',h.i)));
@@ -692,7 +739,7 @@ function updateMe(){if(!meDots){const g=new THREE.BufferGeometry().setAttribute(
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(26,115,232,.25)';x.beginPath();x.arc(32,32,31,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(32,32,17,0,7);x.fill();x.fillStyle='#1a73e8';x.beginPath();x.arc(32,32,12,0,7);x.fill();
   const a=new THREE.Points(g,new THREE.PointsMaterial({map:new THREE.CanvasTexture(c),size:40,sizeAttenuation:false,depthTest:false,transparent:true}));a.renderOrder=21;a.frustumCulled=false;meDots=new THREE.Group();meDots.add(a);scene.add(meDots);
   meL=mkL('me','You are here',new THREE.Vector3(),140,'me',()=>{st.orb.tx=st.pos.x;st.orb.tz=st.pos.z;st.orb.r=Math.min(st.orb.r,1800)})}
- const y=hAt(st.pos.x,st.pos.z);meDots.position.set(st.pos.x,y+6,st.pos.z);meL.v.set(st.pos.x,y+40,st.pos.z);meDots.visible=hasMe&&mode==='over'}
+ const y=hAt(st.pos.x,st.pos.z);meDots.position.set(st.pos.x,y+6,st.pos.z);meL.v.set(st.pos.x,y+40,st.pos.z);meDots.visible=hasMe&&mode==='over';invalidate()}
 try{const m=JSON.parse(localStorage.getItem(ME_KEY)||'null');if(m&&inside(m.x,m.z)){st.pos.set(m.x,0,m.z);hasMe=true}}catch(e){}
 ROADDEF.forEach((r,ri)=>{const R=ROADS[ri];if(R.length<3||/^Via /.test(r[0]))return;const m=R[Math.floor(R.length/2)];mkL('road',r[0],new THREE.Vector3(m[0],hAt(m[0],m[1])+10,m[1]),25,'road')});
 liftObjs.forEach(o=>mkL('lift',o.L.n,o.top.clone().setY(o.top.y+25),20,'lift'));
@@ -704,7 +751,8 @@ let frameN=0;function drawLabels(){frameN++;{const v=mode==='over'&&st.orb.r>320
   let show=_v.z<1&&Math.abs(_v.x)<1.05&&Math.abs(_v.y)<1.05&&dist<lim&&dist>30,x=0,y=0;
   if(show&&mode!=='over'&&L.kind!=='me'){if(!L.occT||frameN-L.occT>12){L.occT=frameN;const o=cam.position,n=14;L.occ=false;for(let k=1;k<n;k++){const t=k/n,x2=o.x+(L.v.x-o.x)*t,z2=o.z+(L.v.z-o.z)*t,y2=o.y+(L.v.y-o.y)*t;if(hAt(x2,z2)>y2+2){L.occ=true;break}}}if(L.occ)show=false}
   if(show){if(!L.w){L.w=L.el.offsetWidth;L.h=L.el.offsetHeight}x=(_v.x*.5+.5)*W-L.w/2;y=(-_v.y*.5+.5)*H-L.h;for(const r of placed)if(x<r[2]&&x+L.w>r[0]&&y<r[3]&&y+L.h>r[1]){show=false;break}}
-  if(show){placed.push([x-2,y-2,x+L.w+2,y+L.h+2]);L.el.style.display='block';L.el.style.transform=`translate(${x}px,${y}px)`}else L.el.style.display='none'})}
+  if(show){placed.push([x-2,y-2,x+L.w+2,y+L.h+2]);const t=`translate(${Math.round(x)}px,${Math.round(y)}px)`;if(L._t!==t){L._t=t;L.el.style.transform=t}if(L._on!==1){L._on=1;L.el.style.display='block'}}
+  else if(L._on!==0){L._on=0;L.el.style.display='none'}})}
 
 // ---------- input ----------
 const keys={};addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;keys[e.code]=true;if(e.code==='Escape'){card.classList.add('hide');$('help').classList.add('hide')}});addEventListener('keyup',e=>{keys[e.code]=false});
@@ -727,7 +775,7 @@ function planeHit(cx,cy,y){const R=rayAt(cx,cy),dy=R.direction.y;if(dy>-1e-3)ret
 function anchorAt(cx,cy){rayAt(cx,cy);const g=groundHit();if(g)return{x:g.x,z:g.z,y:hAt(g.x,g.z)};const ty=hAt(st.orb.tx,st.orb.tz),p=planeHit(cx,cy,ty);return p?{x:p.x,z:p.z,y:ty}:null}
 function holdAnchor(A,cx,cy){if(!A)return false;for(let k=0;k<3;k++){const p=planeHit(cx,cy,A.y);if(!p)return false;const ex=A.x-p.x,ez=A.z-p.z;st.orb.tx+=ex;st.orb.tz+=ez;clampT();if(Math.abs(ex)+Math.abs(ez)<.5)break}return true}
 function zoomAt(cx,cy,f){const o=st.orb,A=anchorAt(cx,cy);o.r=Math.min(30000,Math.max(200,o.r*f));holdAnchor(A,cx,cy)}
-function animZoom(cx,cy,f){let n=0;const N=12,k=Math.pow(f,1/N);(function s(){zoomAt(cx,cy,k);if(++n<N)requestAnimationFrame(s)})()}
+let zAnim=null;function animZoom(cx,cy,f){const N=12;zAnim={cx,cy,k:Math.pow(f,1/N),n:N};invalidate()}
 const angD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const twoInfo=()=>{const [a,b]=[...ptrs.values()];return{d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),ang:Math.atan2(b.y-a.y,b.x-a.x),m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}};
 function gestStart(e){if(mode!=='over'){gest=null;return}
@@ -748,7 +796,10 @@ function gestEnd(){if(mode!=='over'){gest=null;return}
  if(ptrs.size===0){if(gest&&gest.type==='pan'&&panHist.length>1){const a=panHist[0],b=panHist[panHist.length-1],dt=b.t-a.t;
    if(dt>0&&performance.now()-b.t<60){const vx=(b.x-a.x)/dt,vz=(b.z-a.z)/dt;if(Math.hypot(vx,vz)*16>st.orb.r*.002)inert={vx,vz,t:performance.now()}}}gest=null}}
 function dblTap(e){const now=performance.now(),P=lastTap;lastTap={t:now,x:e.clientX,y:e.clientY};if(P&&now-P.t<320&&Math.hypot(e.clientX-P.x,e.clientY-P.y)<30){lastTap=null;animZoom(e.clientX,e.clientY,.45);return true}return false}
-(function inertia(now){if(inert){const dt=Math.min(40,now-inert.t);inert.t=now;st.orb.tx+=inert.vx*dt;st.orb.tz+=inert.vz*dt;clampT();const k=Math.pow(.9,dt/16);inert.vx*=k;inert.vz*=k;if(Math.hypot(inert.vx,inert.vz)*16<st.orb.r*.0004)inert=null}requestAnimationFrame(inertia)})(performance.now());
+// pan momentum and double-tap zoom: stepped by the main frame (render scheduler hook) while they run
+mapHook(now=>{if(zAnim){zoomAt(zAnim.cx,zAnim.cy,zAnim.k);if(--zAnim.n<=0)zAnim=null}
+ if(inert){const dt=Math.min(40,now-inert.t);inert.t=now;st.orb.tx+=inert.vx*dt;st.orb.tz+=inert.vz*dt;clampT();const k=Math.pow(.9,dt/16);inert.vx*=k;inert.vz*=k;if(Math.hypot(inert.vx,inert.vz)*16<st.orb.r*.0004)inert=null}
+ return !!(zAnim||inert)});
 const up=e=>{ptrs.delete(e.pointerId);pinch=0;mid=null;gestEnd();
  if(down&&down.moved<8&&performance.now()-down.t<450&&ptrs.size===0){if(mode==='over'&&dblTap(e)){down=null;return}nd.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(nd,cam);const hit=ray.intersectObjects(pickables.filter(p=>p.visible!==false),false)[0];
   if(hit)showCard(hit.object.userData.kind,hit.object.userData.i);else if(mode==='over'){uiMapTap()}}
@@ -759,12 +810,20 @@ const joy=$('joy'),knob=$('knob');let jv={x:0,y:0},jid=null;
 joy.addEventListener('pointerdown',e=>{jid=e.pointerId;joy.setPointerCapture(jid);jmove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
 const jend=()=>{jid=null;jv={x:0,y:0};knob.style.left=knob.style.top='35px'};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);
 function jmove(e){const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-60)/45,y=(e.clientY-r.top-60)/45;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}jv={x,y};knob.style.left=35+x*35+'px';knob.style.top=35+y*35+'px'}
-addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);invalidate()});
 
 // ---------- loop ----------
-let last=performance.now(),lt=0,phase=0,sunT=0;const fol={p:new THREE.Vector3(),init:false};
-function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;lt+=dt;sunT+=dt;if(sunT>60){sunT=0;updateSun()}
- animLifts(lt);animCrowd(dt,lt);if(routeObj)routeMat.opacity=.7+.25*Math.sin(lt*3);
+let last=performance.now(),lt=0,phase=0;const fol={p:new THREE.Vector3(),init:false};
+// the sun moves slowly: update light, sky and shadows once a minute (paused while the app is in the background)
+setInterval(()=>{if(!document.hidden){updateSun();RS.shadow=true;invalidate()}},60000);
+const _cs=[0,0,0,0,0,0,0,0];function camMovedSince(){const p=cam.position,q=cam.quaternion;let ch=false;
+ [p.x,p.y,p.z,q.x,q.y,q.z,q.w,cam.fov].forEach((v,i)=>{if(Math.abs(v-_cs[i])>1e-5){_cs[i]=v;ch=true}});return ch}
+const setPR=pr=>{renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight)};
+// Far trees are below a pixel when the overview is zoomed far out: skip drawing them there.
+const TREE_R=9500;let treesOn=true;const showTrees=v=>{if(v!==treesOn){treesOn=v;farTrees.forEach(im=>im.visible=v)}};
+function frame(now){RS.raf=0;const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;lt+=dt;
+ let busy=mode!=='over'||now<RS.until;
+ for(const h of RS.hooks)if(h(now,dt))busy=true;
  if(mode==='over'){const o=st.orb,ty=hAt(o.tx,o.tz);lineW.value=Math.max(12,o.r*.0042);scene.fog.near=o.r*1.4+6000;scene.fog.far=o.r*4+40000;
   cam.position.set(o.tx+Math.sin(o.th)*Math.cos(o.ph)*o.r,ty+Math.sin(o.ph)*o.r,o.tz+Math.cos(o.th)*Math.cos(o.ph)*o.r);const gy=hAt(cam.position.x,cam.position.z)+60;if(cam.position.y<gy)cam.position.y=gy;cam.lookAt(o.tx,ty,o.tz);
   if(keys.ShiftLeft||keys.ShiftRight){if(keys.ArrowLeft)o.th-=.025;if(keys.ArrowRight)o.th+=.025;if(keys.ArrowUp)o.ph=Math.max(.12,o.ph-.015);if(keys.ArrowDown)o.ph=Math.min(1.5,o.ph+.015)}else{if(keys.ArrowLeft)pan(8,0);if(keys.ArrowRight)pan(-8,0);if(keys.ArrowUp)pan(0,8);if(keys.ArrowDown)pan(0,-8)}if(keys.Equal||keys.NumpadAdd)o.r=Math.max(200,o.r*.98);if(keys.Minus||keys.NumpadSubtract)o.r=Math.min(30000,o.r*1.02)}
@@ -790,7 +849,21 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
    const dist=st.ride?9:7,h=st.ride?3.4:2.6,cx=st.pos.x+Math.sin(st.camYaw)*dist*Math.cos(st.pitch*.6),cz=st.pos.z+Math.cos(st.camYaw)*dist*Math.cos(st.pitch*.6);
    let cy=py+h-Math.sin(st.pitch)*dist*.8;cy=Math.max(cy,hAt(cx,cz)+1.5);_v.set(cx,cy,cz);if(!fol.init){fol.p.copy(_v);fol.init=true}fol.p.lerp(_v,Math.min(1,dt*6));cam.position.copy(fol.p);cam.lookAt(st.pos.x,py+1.4,st.pos.z)}
   scene.fog.near=6000;scene.fog.far=45000;placeSun()}
- drawLabels();renderer.render(scene,cam);requestAnimationFrame(frame)}
+ const moved=camMovedSince();if(moved)RS.lastMove=now;
+ let draw=busy||moved||RS.need,settling=false;
+ // phones: lower resolution while the overview camera moves, full resolution once it has been still for 200 ms
+ const pr=renderer.getPixelRatio();
+ if(mode==='over'&&PR_MOVE!==PR_REST){if(moved){if(pr!==PR_MOVE)setPR(PR_MOVE)}else if(pr!==PR_REST){if(now-RS.lastMove>200){setPR(PR_REST);draw=true}else settling=true}}
+ else if(pr!==PR_REST){setPR(PR_REST);draw=true}
+ if(draw){
+  // moving cabins and skiers are too small to see from far out on the overview, so they only animate close in
+  if(mode!=='over'||st.orb.r<6000){animLifts(lt);animCrowd(dt,lt)}
+  if(routeObj)routeMat.opacity=.7+.25*Math.sin(lt*3);
+  const shadowNow=mode!=='over'||RS.shadow;RS.shadow=false;
+  showTrees(mode!=='over'||st.orb.r<TREE_R||shadowNow);   // trees still cast their shadows into the cached shadow map
+  if(shadowNow)renderer.shadowMap.needsUpdate=true;
+  drawLabels();renderer.render(scene,cam);RS.need=false}
+ if(busy||moved)kick();else if(settling)setTimeout(kick,220)}
 
 /*__FX__*/
 /*__PLAN__*/
@@ -798,7 +871,7 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
 window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem};
 renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet (Fiat )?Spinale/.test(p.n)));
 if(coarse)st.orb.r=21000;updateSun();setMode('over');
-$('load').classList.add('hide');requestAnimationFrame(frame);
+$('load').classList.add('hide');RS.ready=true;invalidate(500);
 }
 </script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:'&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
