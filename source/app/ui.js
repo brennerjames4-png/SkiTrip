@@ -21,7 +21,8 @@ const P={search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3
  walk:'M13 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5 0-.8.1L6 8.3V13h2V9.6l1.8-.7z',
  follow:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 21l2.5-9H11l-1.5 9H6zm12 0h-3.5L13 12h2.5L18 21zM4 21h16v2H4z',
  map:'M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2V2.3l-6 2.2zM10 5l4 1.4v12.6L10 17.6V5z',dot:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
- info:'M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z'};
+ info:'M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z',
+ rotl:'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z',rotr:'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z'};
 const svgURL=(d,fill)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='${fill||'#000'}' d='${d}'/></svg>`)}")`;
 const R=document.documentElement.style;Object.entries(P).forEach(([k,d])=>R.setProperty('--i-'+k,svgURL(d)));
 R.setProperty('--bg-a',svgURL('M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z','#0f4c81'));
@@ -39,7 +40,7 @@ const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spo
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
 const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
 const listp=el('div',{id:'listp',class:'pill panel hide'});
-const fabs=el('div',{id:'fabs'},`<button class="fab" id="fCompass" aria-label="Point north" title="Point north"><svg viewBox="0 0 24 24"><path d="M12 2 8.5 12h7z" fill="#d8322d"/><path d="M12 22l3.5-10h-7z" fill="#9aa4ad"/></svg></button><button class="fab" id="fLocate" aria-label="Show where you are" title="You are here">${ic('locate')}</button><div id="zoomG"><button class="fab" id="fIn" aria-label="Zoom in">${ic('plus')}</button><button class="fab" id="fOut" aria-label="Zoom out">${ic('minus')}</button></div>`);
+const fabs=el('div',{id:'fabs'},`<div id="rotG"><button class="fab sm" id="fRotL" aria-label="Rotate left" title="Rotate left (Shift+←)">${ic('rotl')}</button><button class="fab" id="fCompass" aria-label="Point north" title="Point north"><svg viewBox="0 0 24 24"><path d="M12 2 8.5 12h7z" fill="#d8322d"/><path d="M12 22l3.5-10h-7z" fill="#9aa4ad"/></svg></button><button class="fab sm" id="fRotR" aria-label="Rotate right" title="Rotate right (Shift+→)">${ic('rotr')}</button></div><button class="fab" id="fTilt" aria-label="Switch between 3D and flat view" title="Tilt (Shift+↑/↓)"><b>2D</b></button><button class="fab" id="fLocate" aria-label="Show where you are" title="You are here">${ic('locate')}</button><div id="zoomG"><button class="fab" id="fIn" aria-label="Zoom in">${ic('plus')}</button><button class="fab" id="fOut" aria-label="Zoom out">${ic('minus')}</button></div>`);
 const fLayers=el('button',{id:'fLayers','aria-label':'Map view and legend'},`${ic('layers')}<span>Map</span>`);
 const lyr=el('div',{id:'lyr'},`<h4>View</h4><div class="modes"><button data-m="bOver">${ic('map')}Map</button><button data-m="bWalk">${ic('walk')}Walk</button><button data-m="bFollow">${ic('follow')}Follow</button></div>`);
 const backMap=el('button',{id:'backMap'},`${ic('back')}Back to map`);
@@ -120,8 +121,8 @@ let IDX=null;
 function index(){if(IDX)return IDX;IDX=[];
  huts.forEach((h,i)=>IDX.push({t:h.n,s:`${h.ap?'Après':'Mountain hut'} · ${h.a} · ${fmtM(h.e)}`,ic:h.ap?'apres':'hut',kind:h.ap?'apres':'hut',go:()=>{fly(h.x,h.z,2200);showCard('hut',i)}}));
  SPOTS.forEach((s,i)=>IDX.push({t:s.n,s:`${SPOTCAT[s.c]||'Town spot'} · ${s.t}`,ic:'food',kind:'spot',go:()=>{fly(s.x,s.z,1100);showCard('spot',i)}}));
- const seen=new Map();runs.forEach(o=>{if(!o.r.n)return;const k=o.r.n+'|'+o.r.a,c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
- [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}${o.r.no?' · no. '+o.r.no:''}`,dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,
+ const seen=new Map();runs.forEach(o=>{if(!o.r.n||isShared(o.r))return;const k=runKey(o.r),c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
+ [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,
   go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
  liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${L.cl}`,ic:'lift',kind:'lift',area:L.a,L,
   go:()=>{fly(m.x,m.z,2600);showCard('lift',i)}})});
@@ -163,7 +164,7 @@ function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas
  if(k==='apres'){title='Après';rows=all.filter(r=>r.kind==='apres'||(r.kind==='spot'&&/Après|Bar|Night/.test(r.s)))}
  else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
  else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
- else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea)).map(r=>Object.assign({},r,{e:r.no?'no. '+r.no:''}))}
+ else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
  else{title='Lifts';areas=['All','Campiglio','Pinzolo','Folgarida'];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>Object.assign({},r,{e:liftOpen(r.L,day)?'Open today':'Closed today'}))}
  listp._rows=rows;
  listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
@@ -174,6 +175,11 @@ chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)re
 // ---------- floating controls ----------
 $('fIn').onclick=()=>{tw=null;st.orb.r=Math.max(200,st.orb.r*.6)};
 $('fOut').onclick=()=>{tw=null;st.orb.r=Math.min(30000,st.orb.r/.6)};
+// Button animations stack: a new one starts from where the running one was heading.
+const goal=()=>{const o=st.orb,g=tw&&tw.b.th!=null?tw.b:null;return{th:g?g.th:o.th,ph:g&&g.ph!=null?g.ph:o.ph}};
+const turn=(dth,dph)=>{const o=st.orb,G=goal();tw={t0:performance.now(),d:350,a:{x:o.tx,z:o.tz,r:o.r,th:o.th,ph:o.ph},b:{x:o.tx,z:o.tz,r:o.r,th:G.th+dth,ph:Math.min(1.5,Math.max(.12,G.ph+dph))}}};
+$('fRotL').onclick=()=>turn(-Math.PI/4,0);$('fRotR').onclick=()=>turn(Math.PI/4,0);
+$('fTilt').onclick=()=>{const o=st.orb,G=goal(),flat=G.ph>1.2;tw={t0:performance.now(),d:500,a:{x:o.tx,z:o.tz,r:o.r,th:o.th,ph:o.ph},b:{x:o.tx,z:o.tz,r:o.r,th:G.th,ph:flat?.62:1.48}}};
 $('fCompass').onclick=()=>{const o=st.orb,t=Math.round(o.th/(2*Math.PI))*2*Math.PI;tw={t0:performance.now(),d:500,a:{x:o.tx,z:o.tz,r:o.r,th:o.th},b:{x:o.tx,z:o.tz,r:o.r,th:t}}};
 $('fLocate').onclick=()=>{if(hasMe){fly(st.pos.x,st.pos.z,1500);showToast('You are here (your last saved position, not GPS yet)')}
  else{const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b){fly(b.x,b.z,1800);showToast('Showing your basecamp. Tap “I\'m here” on any place to set where you are.')}
@@ -188,12 +194,14 @@ const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollo
  fLayers.querySelector('span').textContent={over:'Map',walk:'Walk',follow:'Follow'}[m];
  lyr.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==='b'+{over:'Over',walk:'Walk',follow:'Follow'}[m]))};
 ['bOver','bWalk','bFollow'].forEach(id=>new MutationObserver(syncMode).observe($(id),{attributes:true,attributeFilter:['class']}));syncMode();
-const needle=$('fCompass').querySelector('svg');
+const needle=$('fCompass').querySelector('svg');const tiltB=$('fTilt').querySelector('b');
 (function tick(now){if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,o=st.orb;
-  o.tx=tw.a.x+(tw.b.x-tw.a.x)*e;o.tz=tw.a.z+(tw.b.z-tw.a.z)*e;o.r=tw.a.r+(tw.b.r-tw.a.r)*e;if(tw.b.th!=null)o.th=tw.a.th+(tw.b.th-tw.a.th)*e;if(k>=1)tw=null}
- needle.style.transform=`rotate(${st.orb.th}rad)`;requestAnimationFrame(tick)})(performance.now());
+  o.tx=tw.a.x+(tw.b.x-tw.a.x)*e;o.tz=tw.a.z+(tw.b.z-tw.a.z)*e;o.r=tw.a.r+(tw.b.r-tw.a.r)*e;if(tw.b.th!=null)o.th=tw.a.th+(tw.b.th-tw.a.th)*e;if(tw.b.ph!=null)o.ph=tw.a.ph+(tw.b.ph-tw.a.ph)*e;if(k>=1)tw=null}
+ needle.style.transform=`rotate(${st.orb.th}rad)`;tiltB.textContent=st.orb.ph>1.2?'3D':'2D';requestAnimationFrame(tick)})(performance.now());
 
 // ---------- map gestures: tap empty map to dismiss, long-press / right-click to drop a pin ----------
+// Frame a freshly found route inside the visible map: beside the side panel, or above the half-open sheet.
+window.uiFitRoute=()=>{tw=null;const o=st.orb;if(isPhone()){o.r=Math.min(24000,o.r*1.35);const k=o.r*.2;o.tx+=Math.sin(o.th)*k;o.tz+=Math.cos(o.th)*k}else{o.r*=1.15;const px=204*o.r/900;o.tx-=Math.cos(o.th)*px;o.tz+=Math.sin(o.th)*px}};
 window.uiMapTap=()=>{if(sugg.classList.contains('show')){closeSugg();sq.blur();return}if(lyr.classList.contains('show')){lyr.classList.remove('show');return}
  if(active===card||active===listp)hidePage(active);else if(active&&isPhone())setSnap('peek')};
 {const cv=renderer.domElement;let lp=null,n=0;

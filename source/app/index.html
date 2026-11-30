@@ -182,6 +182,10 @@ body.sheet-open #sheet{transform:none}
 #zoomG{display:flex;flex-direction:column;background:var(--surf);border-radius:22px;box-shadow:0 2px 6px rgba(20,32,43,.25);overflow:hidden}
 #zoomG .fab{box-shadow:none;border-radius:0}#zoomG .fab+.fab{border-top:1px solid var(--line)}
 #fCompass svg{width:26px;height:26px;transition:transform .05s linear}
+#rotG{display:flex;align-items:center;gap:4px;background:var(--surf);border-radius:24px;box-shadow:0 2px 6px rgba(20,32,43,.25);padding:2px}
+#rotG .fab{box-shadow:none}#rotG .fab.sm{width:34px;height:34px;min-height:34px;color:var(--sub)}#rotG .fab.sm .ic{width:18px;height:18px}
+#fTilt b{font:800 14px Archivo,sans-serif;color:#3c4650}
+#fabs{align-items:flex-end}#zoomG,#fLocate,#fTilt{margin-right:2px}
 #fLayers{position:fixed;z-index:20;left:16px;bottom:calc(var(--safeB) + 24px);width:64px;height:64px;min-height:64px;padding:0;border-radius:12px;background:var(--surf);box-shadow:0 2px 6px rgba(20,32,43,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px Archivo,sans-serif;transition:left .25s,bottom .25s}
 body.sheet-open #fLayers{left:424px}
 #lyr{position:fixed;z-index:32;left:16px;bottom:calc(var(--safeB) + 98px);width:min(340px,calc(100vw - 32px));background:var(--surf);border-radius:16px;box-shadow:0 4px 18px rgba(20,32,43,.25);padding:14px;display:none}
@@ -227,7 +231,7 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
  #fLayers{left:12px;bottom:calc(var(--sheetH) + var(--safeB) + 14px);width:52px;height:52px;min-height:52px;font-size:11px}
  #lyr{left:12px;bottom:calc(var(--sheetH) + var(--safeB) + 76px)}
  body.sheet-tall #fabs,body.sheet-tall #fLayers{opacity:0;pointer-events:none}
- #fCompass,#zoomG{display:none}
+ #zoomG{display:none}
  #backMap{top:calc(var(--safeT) + 72px)}
 }
 
@@ -260,7 +264,7 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 <div id="help" class="pill">
   <h1>The whole ski area in 3D</h1>
   <p>Madonna di Campiglio, Pinzolo and Folgarida–Marilleva: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in Campiglio right now, so you can see which slopes are in the sun and which are in the cold shade.</p>
-  <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, or on a phone by twisting two fingers or sliding two fingers up and down. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
+  <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, Shift+arrow keys, or the buttons by the compass (3D/2D tilts). On a phone, twist two fingers to rotate and slide two fingers up or down to tilt. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
   <small>Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
@@ -325,9 +329,9 @@ const W_RUN={B:36,S:20,R:36,K:30,P:40};
 const runs=D.runs.map((r,i)=>{const sp=[];for(let k=0;k<r.p.length;k+=2){const x=r.p[k],z=r.p[k+1];sp.push(new THREE.Vector3(x,hAt(x,z),z))}return{r,i,sp,vert:Math.round(sp[0].y-sp[sp.length-1].y),sun:0}});
 const pickables=[];
 const lineW={value:14};
-const lineMat=c=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,
- vertexShader:'attribute vec3 sd;uniform float uW;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
- fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,.92);}'});
+const lineMat=c=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:.92},uK:{value:1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,
+ vertexShader:'attribute vec3 sd;uniform float uW;uniform float uK;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*uK*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+ fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(uC,uA);}'});
 runs.forEach(o=>{const d=o.r.k,sp=o.sp,n=sp.length,P=new Float32Array(n*6),SD=new Float32Array(n*6),I=[],side=new THREE.Vector3();
  for(let i=0;i<n;i++){const a=sp[Math.max(0,i-1)],b=sp[Math.min(n-1,i+1)];side.set(-(b.z-a.z),0,b.x-a.x).normalize();o.sp[i].side=side.clone();
   for(let s=0;s<2;s++){const q=(i*2+s)*3;P[q]=sp[i].x;P[q+1]=sp[i].y;P[q+2]=sp[i].z;SD[q]=side.x;SD[q+1]=side.z;SD[q+2]=(s?.5:-.5)*(d==='S'?.7:1)}
@@ -504,19 +508,19 @@ const houses=[];
 ROADS.flatMap(outsideRuns).forEach(r=>{for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/25);for(let k=0;k<=n;k++)markDisc(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,10)}});
 
 // ---------- overview overlays: lifts & roads ----------
-const ribbonMat=(c,a)=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:a||1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,
- vertexShader:'attribute vec3 sd;uniform float uW;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+const ribbonMat=(c,a)=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:a||1},uK:{value:1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,
+ vertexShader:'attribute vec3 sd;uniform float uW;uniform float uK;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*uK*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
  fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(uC,uA);}'});
 function ribbon(pts,col,scale,order,alpha){const n=pts.length,P=new Float32Array(n*6),SD=new Float32Array(n*6),I=[],sd=new THREE.Vector3();
  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];sd.set(-(b.z-a.z),0,b.x-a.x).normalize();for(let s=0;s<2;s++){const q=(i*2+s)*3;P[q]=pts[i].x;P[q+1]=pts[i].y;P[q+2]=pts[i].z;SD[q]=sd.x;SD[q+1]=sd.z;SD[q+2]=(s?.5:-.5)*scale}if(i<n-1){const a0=i*2;I.push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('sd',new THREE.BufferAttribute(SD,3));g.setIndex(I);const m=new THREE.Mesh(g,ribbonMat(col,alpha));m.frustumCulled=false;m.renderOrder=order;scene.add(m);return m}
 const overlays=[];
 const LIFTCOL={g:'#7c3aed',c:'#111418',s:'#111418'};
-liftObjs.forEach(o=>{const pts=o.path.map(q=>new THREE.Vector3(q.x,q.y+3,q.z));overlays.push(ribbon(pts,'#ffffff',2.1,3),ribbon(pts,LIFTCOL[o.L.t],1.05,4))});
+liftObjs.forEach(o=>{const pts=o.path.map(q=>new THREE.Vector3(q.x,q.y+3,q.z));o.rib=[ribbon(pts,'#ffffff',2.1,3),ribbon(pts,LIFTCOL[o.L.t],1.05,4)];overlays.push(...o.rib)});
 {const st=[];liftObjs.forEach(o=>{st.push(o.path[0].clone().setY(o.path[0].y+8),o.path[o.path.length-1].clone().setY(o.path[o.path.length-1].y+8))});
  const g=new THREE.BufferGeometry().setFromPoints(st);const a=new THREE.Points(g,new THREE.PointsMaterial({color:0x111418,size:11,sizeAttenuation:false,depthWrite:false})),b=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:6,sizeAttenuation:false,depthWrite:false}));a.renderOrder=5;b.renderOrder=6;scene.add(a,b);overlays.push(a,b)}
 const townRib=[];[...ROADS.flatMap(outsideRuns).map(r=>({r,s:1})),...townStreets.filter(s=>s.c<=3).map(s=>({r:s.P,s:s.c<=2?1:.55,t:1}))].forEach(({r,s,t})=>{const pts=[];for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/30));for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n;pts.push(new THREE.Vector3(x,hAt(x,z),z))}}const L=r[r.length-1];pts.push(new THREE.Vector3(L[0],hAt(L[0],L[1]),L[1]));
- const a=ribbon(pts,'#fff8e6',1.1*s,1),b=ribbon(pts,'#c2410c',.55*s,1);overlays.push(a,b);if(t)townRib.push(a,b)});
+ const a=ribbon(pts,'#fff8e6',1.1*s,1),b=ribbon(pts,'#c2410c',.55*s,1);a.userData.road=b.userData.road=1;overlays.push(a,b);if(t)townRib.push(a,b)});
 // ---------- aerial ground texture ----------
 const SLP=new Float32Array(NX*NY);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,gx=(HM[j*NX+Math.min(NX-1,i+1)]-HM[j*NX+Math.max(0,i-1)])/(2*DX),gz=(HM[Math.min(NY-1,j+1)*NX+i]-HM[Math.max(0,j-1)*NX+i])/(2*DZ);SLP[k]=1/Math.sqrt(1+gx*gx+gz*gz)}
 function bil(A,x,z){let gx=(x-G.x0)/DX,gy=(G.y1+z)/DZ;gx=Math.max(0,Math.min(NX-1.0001,gx));gy=Math.max(0,Math.min(NY-1.0001,gy));const i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*NX+i;return A[k]*(1-fx)*(1-fy)+A[k+1]*fx*(1-fy)+A[k+NX]*(1-fx)*fy+A[k+NX+1]*fx*fy}
@@ -688,11 +692,13 @@ function route(src,dst,t0,day,modeR,ignoreClose){const n=V.length,cost=new Float
 
 let routeObj=null,lastRoute=null;
 const routeMat=new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.95,depthWrite:false});
-function drawRoute(pts){if(routeObj){scene.remove(routeObj);routeObj.traverse(o=>o.geometry&&o.geometry.dispose());routeObj=null}if(!pts||pts.length<2)return;
+function drawRoute(pts){if(routeObj){scene.remove(routeObj);routeObj.traverse(o=>o.geometry&&o.geometry.dispose());routeObj=null}if(!pts||pts.length<2){routeFocus(null);return}
  const V3=[];pts.forEach(q=>{const v=new THREE.Vector3(q.x,q.air?q.y+1:hAt(q.x,q.z)+6,q.z);if(!V3.length||V3[V3.length-1].distanceTo(v)>3)V3.push(v)});if(V3.length<2)return;
  const c=new THREE.CurvePath();for(let i=0;i<V3.length-1;i++)c.add(new THREE.LineCurve3(V3[i],V3[i+1]));
  routeObj=new THREE.Group();routeObj.add(new THREE.Mesh(new THREE.TubeGeometry(c,Math.min(5000,V3.length*2),5,6,false),routeMat));
- const L=c.getLength(),dp=c.getSpacedPoints(Math.max(2,Math.floor(L/22)));routeObj.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(dp.map(q=>q.clone().setY(q.y+4))),new THREE.PointsMaterial({color:0xffd23f,size:6,sizeAttenuation:false,depthWrite:false})));scene.add(routeObj)}
+ const L=c.getLength(),dp=c.getSpacedPoints(Math.max(2,Math.floor(L/22)));routeObj.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(dp.map(q=>q.clone().setY(q.y+4))),new THREE.PointsMaterial({color:0xffd23f,size:6,sizeAttenuation:false,depthWrite:false})));
+ // overview: the exact path as a constant-width line (dark edge + yellow core) drawn over the bold runs
+ [[ '#3b2a00',1.25,8],['#ffd23f',.78,9]].forEach(([col,sc,ord])=>{const r=ribbon(V3,col,sc,ord);scene.remove(r);r.material.depthTest=false;r.userData.routeRib=1;routeObj.add(r)});scene.add(routeObj)}
 const fmtDur=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const cleanN=n=>n.replace(' (après)','');
 function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[steps.length-1];
@@ -703,7 +709,7 @@ function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[st
 function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=italyNow();let t0=$('rTime').value==='now'?N.h*3600:+$('rTime').value*3600;
  let src,startName;if(fv==='me'){if(!hasMe&&mode==='over'){$('rOut').innerHTML='<p class="warn">Go into Walk or Follow, or tap “I\'m here” on a place, so the map knows where you are.</p>';return}src=nearestV(st.pos.x,st.pos.z)[0];startName='your position'}else{src=PL[+fv].v;startName=PL[+fv].n}
  const legs=[...stops.map(s=>({p:s.p,stay:s.stay})),{p:+$('rTo').value,stay:0}];
- let clock=t0,cur=src,closedAny=false;const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[];let nl=0,hasK=false,hasR=false;
+ let clock=t0,cur=src,closedAny=false;const fR=new Set(),fL=new Set();const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[];let nl=0,hasK=false,hasR=false;
  for(const leg of legs){const P=PL[leg.p];if(P.v!==cur){let R=route(cur,P.v,clock,day,rMode,false);if(!R){R=route(cur,P.v,clock,day,rMode,true);closedAny=true}
    if(!R){$('rOut').innerHTML=`<p class="warn">No way found to ${cleanN(P.n)} on the lift and run network.</p>`;drawRoute(null);return}
    legSteps(R).forEach(s=>{const at=clock;let html='';
@@ -714,7 +720,7 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
     else if(s.kind==='bus')html=`<li><i class="walk"></i><div><b>Ski bus / transfer</b><br><span>about ${fmtDur(s.t)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${Math.round(s.d)} m</span></div><span>${fmtT(at/3600)}</span></li>`;
     clock+=s.t;if(html)li.push(html)});
-   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
+   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run')fR.add(e.ref);else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
   if(P.walk>60){const wt=P.walk/1.1;li.push(`<li><i class="walk"></i><div><b>Walk to ${cleanN(P.n)}</b><br><span>about ${Math.round(P.walk)} m off the piste</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=wt*2*(leg.stay?1:0)}
   if(leg!==legs[legs.length-1]){li.push(`<li class="stopx"><i style="background:var(--gold)"></i><div><b>Stop: ${cleanN(P.n)}</b><br><span>${leg.stay?'stay '+leg.stay+' min':'pass by'}${P.hut!=null?' · '+huts[P.hut].hrs:''}</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=leg.stay*60}}
  const last=PL[legs[legs.length-1].p];li.push(`<li><i style="background:var(--gold)"></i><div><b>Arrive: ${cleanN(last.n)}</b></div><span>${fmtT(clock/3600)}</span></li>`);
@@ -722,9 +728,9 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
  if(shut.size)warns.push(`Not running on ${fmtD(day)}: ${[...shut].join(', ')}. Pinzolo and Folgarida–Marilleva open on 3 Dec; Campiglio's full area opens on 27 Nov.`);
  if(late.length)warns.push(`You'd reach these lifts after they close: ${late.join(', ')}. Leave earlier, cut a stop, or plan a ski bus or taxi.`);
  $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasR?' · includes red runs':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rSave">Save to plan</button><button id="rClear">Clear</button></div>`;
- lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);
+ lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);routeFocus(fR,fL);
  $('rRide').onclick=()=>startPathRide(lastRoute.pts,lastRoute.name,mode==='walk'?'walk':'follow');$('rClear').onclick=()=>{drawRoute(null);$('rOut').innerHTML='';lastRoute=null};$('rSave').onclick=planSaveRoute;
- if(mode==='over'){let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});st.orb.tx=mx/pts.length;st.orb.tz=mz/pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-st.orb.tx,q.z-st.orb.tz)));st.orb.r=Math.max(2500,Math.min(20000,r*2.6))}}
+ if(mode==='over'){let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});st.orb.tx=mx/pts.length;st.orb.tz=mz/pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-st.orb.tx,q.z-st.orb.tz)));st.orb.r=Math.max(2500,Math.min(20000,r*2.6));if(window.uiFitRoute)uiFitRoute()}}
 $('rGo').onclick=findRoute;$('rSwap').onclick=()=>{const a=$('rFrom').value,b=$('rTo').value;if(a!=='me'){$('rFrom').value=b;$('rTo').value=a}};
 
 // ---------- pins & cards ----------
@@ -740,14 +746,34 @@ function openRoute(){closePlan();$('routep').classList.remove('hide');$('bRoute'
 function setA(pi){openRoute();$('rFrom').value=String(pi);card.classList.add('hide');card.dataset.k=''}
 function setB(pi){openRoute();$('rTo').value=String(pi);card.classList.add('hide');card.dataset.k='';if($('rFrom').value)findRoute()}
 function addStop(pi,stay){openRoute();stops.push({p:pi,stay});renderStops();card.classList.add('hide');card.dataset.k=''}
-function runStats(o){const same=runs.filter(q=>q.r.n&&q.r.n===o.r.n&&q.r.a===o.r.a);const set=same.length?same:[o];let L=0,drop=0,mx=0,top=-1e9,bot=1e9;
+// On-slope run length: the main line from the run's start to its finish, measured along the terrain (3D), across all
+// OSM pieces of the run. Pieces are grouped by official number + name (OSM splits some runs across areas or spells them
+// differently); duplicate / parallel pieces are joined at junctions instead of summed; short gaps where a stretch is
+// tagged with another run's name are bridged; never less than the run's longest single piece.
+const runKey=r=>(r.no?r.no+'#':r.a+'#')+String(r.n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const isShared=r=>!r.no&&/,|\s\/\s/.test(r.n||'');   // stretches OSM tags with two runs' names
+const _runLen=new Map(),len3=sp=>sp.reduce((a,p,i)=>i?a+p.distanceTo(sp[i-1]):0,0);
+function runLen(o){if(!o.r.n)return len3(o.sp);const key=runKey(o.r);if(_runLen.has(key))return _runLen.get(key);
+ const set=runs.filter(q=>q.r.n&&runKey(q.r)===key),P=[],adj=[],piece=[],starts=[],ends=[];
+ set.forEach((q,k)=>{const b=P.length;q.sp.forEach((p,i)=>{P.push(p);piece.push(k);adj.push([]);if(i){const d=p.distanceTo(q.sp[i-1]);adj[b+i].push([b+i-1,d]);adj[b+i-1].push([b+i,d])}});starts.push(b);ends.push(b+q.sp.length-1)});
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)if(piece[i]!==piece[j]&&Math.abs(P[i].x-P[j].x)<30&&Math.abs(P[i].z-P[j].z)<30&&Math.hypot(P[i].x-P[j].x,P[i].z-P[j].z)<30){const d=P[i].distanceTo(P[j]);adj[i].push([j,d]);adj[j].push([i,d])}
+ const comp=new Int32Array(P.length).fill(-1),comps=[];for(let i=0;i<P.length;i++){if(comp[i]>=0)continue;const c=new Set([i]),stk=[i];comp[i]=comps.length;while(stk.length){const u=stk.pop();adj[u].forEach(([v])=>{if(comp[v]<0){comp[v]=comps.length;c.add(v);stk.push(v)}})}comps.push(c)}
+ const segs=comps.map((c,ci)=>{const ks=set.map((_,k)=>k).filter(k=>c.has(starts[k]));let top=starts[ks[0]],bot=ends[ks[0]],longest=0;
+  ks.forEach(k=>{if(P[starts[k]].y>P[top].y)top=starts[k];if(P[ends[k]].y<P[bot].y)bot=ends[k];longest=Math.max(longest,len3(set[k].sp))});
+  const dist=new Map([[top,0]]),done=new Set(),q=[[0,top]];let L=0;
+  while(q.length){let m=0;for(let i=1;i<q.length;i++)if(q[i][0]<q[m][0])m=i;const [d,u]=q.splice(m,1)[0];if(done.has(u))continue;done.add(u);if(u===bot){L=d;break}adj[u].forEach(([v,w])=>{const nd=d+w;if(nd<(dist.get(v)??1e18)){dist.set(v,nd);q.push([nd,v])}})}
+  return{len:Math.max(L,longest),top,bot}}).filter(x=>x.len>0).sort((a,b)=>P[b.top].y-P[a.top].y);
+ let L=0;segs.forEach((g,k)=>{L+=g.len;const n=segs[k+1];if(n){const gap=P[g.bot].distanceTo(P[n.top]);if(gap<350&&P[n.top].y<=P[g.bot].y+15)L+=gap}});
+ _runLen.set(key,L);return L}
+const fmtLen=m=>m>=995?(m/1000).toFixed(2).replace(/0$/,'').replace(/\.0$/,'')+' km':Math.round(m/10)*10+' m';
+function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey(o.r)):[];const set=same.length?same:[o];let L=0,drop=0,mx=0,top=-1e9,bot=1e9;
  set.forEach(q=>{const sp=q.sp;L+=q.r.L;drop+=Math.max(0,sp[0].y-sp[sp.length-1].y);top=Math.max(top,sp[0].y);bot=Math.min(bot,sp[sp.length-1].y);
   for(let k=0;k+3<sp.length;k++){const h=Math.hypot(sp[k+3].x-sp[k].x,sp[k+3].z-sp[k].z);if(h>30)mx=Math.max(mx,(sp[k].y-sp[k+3].y)/h)}});
  return{L,vert:Math.round(top-bot),avg:Math.round(drop/Math.max(1,L)*100),max:Math.round(mx*100)}}
 function sunWindow(o){const N=italyNow(),base=SEASON0+Math.max(0,N.day)*864e5,ts=[];for(let t=8;t<=17;t+=.5)ts.push(runSun(o,dirOf(sunPos(base+(t-tzOff(base))*36e5))));const a=ts.findIndex(f=>f>.5);if(a<0)return'mostly shaded today';const b=ts.length-1-[...ts].reverse().findIndex(f=>f>.5);return`sunny today about ${fmtT(8+a/2)}–${fmtT(8.5+b/2)}`}
 function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.remove('hide');let h='',acts='';
  if(k==='run'){const o=runs[i],r=o.r,pi=PL.findIndex(p=>p.run===i),pv=pi>=0?pi:(()=>{PL.push({n:'Top of '+runName(o)+' ('+r.a+')',g:'Top of a run',v:runV[i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:i});renderSelects();return PL.length-1})();
-  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}</p>${(()=>{const S=runStats(o);return`<p>${(S.L/1000).toFixed(2)} km · about ${S.vert} m drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
+  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${S.vert} m drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
   acts=`<button class="pri" data-a="ski">Ski it</button><button data-a="A" data-p="${pv}">Start at top</button><button data-a="B" data-p="${pv}">Go to its top</button><button data-a="S" data-p="${pv}">Add stop</button><button data-a="look">Look here</button>`}
  else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.zb.toLocaleString('en')} → ${L.zt.toLocaleString('en')} m · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
@@ -879,7 +905,7 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  animLifts(lt);animCrowd(dt,lt);if(routeObj)routeMat.opacity=.7+.25*Math.sin(lt*3);
  if(mode==='over'){const o=st.orb,ty=hAt(o.tx,o.tz);lineW.value=Math.max(12,o.r*.0042);scene.fog.near=o.r*1.4+6000;scene.fog.far=o.r*4+40000;
   cam.position.set(o.tx+Math.sin(o.th)*Math.cos(o.ph)*o.r,ty+Math.sin(o.ph)*o.r,o.tz+Math.cos(o.th)*Math.cos(o.ph)*o.r);const gy=hAt(cam.position.x,cam.position.z)+60;if(cam.position.y<gy)cam.position.y=gy;cam.lookAt(o.tx,ty,o.tz);
-  if(keys.ArrowLeft)pan(8,0);if(keys.ArrowRight)pan(-8,0);if(keys.ArrowUp)pan(0,8);if(keys.ArrowDown)pan(0,-8);if(keys.Equal||keys.NumpadAdd)o.r=Math.max(200,o.r*.98);if(keys.Minus||keys.NumpadSubtract)o.r=Math.min(30000,o.r*1.02)}
+  if(keys.ShiftLeft||keys.ShiftRight){if(keys.ArrowLeft)o.th-=.025;if(keys.ArrowRight)o.th+=.025;if(keys.ArrowUp)o.ph=Math.max(.12,o.ph-.015);if(keys.ArrowDown)o.ph=Math.min(1.5,o.ph+.015)}else{if(keys.ArrowLeft)pan(8,0);if(keys.ArrowRight)pan(-8,0);if(keys.ArrowUp)pan(0,8);if(keys.ArrowDown)pan(0,-8)}if(keys.Equal||keys.NumpadAdd)o.r=Math.max(200,o.r*.98);if(keys.Minus||keys.NumpadSubtract)o.r=Math.min(30000,o.r*1.02)}
  else{let moving=0,air=false;
   if(st.ride){const R=st.ride,P=R.P,cur=P[Math.min(R.i+1,P.length-1)],sp=cur.lift?15:cur.bus?60:(SPD[cur.k]||7)*1.5;let adv=sp*dt;
    while(adv>0&&R.i<P.length-1){const rem=R.seg[R.i]*(1-R.f);if(adv>=rem){adv-=rem;R.done+=rem;R.i++;R.f=0}else{R.f+=adv/R.seg[R.i];R.done+=adv;adv=0}}
@@ -903,6 +929,57 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
    let cy=py+h-Math.sin(st.pitch)*dist*.8;cy=Math.max(cy,hAt(cx,cz)+1.5);_v.set(cx,cy,cz);if(!fol.init){fol.p.copy(_v);fol.init=true}fol.p.lerp(_v,Math.min(1,dt*6));cam.position.copy(fol.p);cam.lookAt(st.pos.x,py+1.4,st.pos.z)}
   scene.fog.near=6000;scene.fog.far=45000;placeSun()}
  drawLabels();renderer.render(scene,cam);requestAnimationFrame(frame)}
+
+// ---------- map effects: official run lengths, direction arrows, route focus ----------
+// Inlined into template.html by pipeline/assemble.py (placeholder /*__FX__*/), sharing the map's scope.
+
+// Official piste lengths (metres) from the ski area's own piste map table (ski.it "Ski_Map_Skiarea.pdf", 2026/27),
+// keyed by official run number, with the printed name so a number is only trusted when the names agree.
+const RUN_LEN_OFFICIAL={1:["Nera Folgarida",1850],2:["Azzurra",3000],3:["Belvedere",3000],4:["Spolverino",1600],5:["Provetti",1300],6:["Malghetto",1800],7:["Panoramica",1500],8:["Brenzi",1200],9:["Delle Rocce",1500],10:["Malghette",2000],11:["Orso Bruno",2200],12:["Busa Del Vigo",1400],13:["Skiweg Brenzi",170],14:["Malghet Aut",350],16:["Mastellina",1100],18:["Skiweg Malghet Aut",1800],20:["Doss Della Pesa",1700],21:["Doss Della Pesa Facile",500],22:["Sghirlat",700],23:["Panciana",2500],24:["Skiweg Panciana",500],25:["Orti",700],26:["Nera Marilleva",1800],27:["Biancaneve",320],28:["Skiweg Albarè",600],29:["Ometto 1",1020],30:["Ometto 2",992],31:["Campo Primi Passi",220],32:["Mastellissima",3100],33:["Stadio Slalom Ill.",400],34:["Bamby",400],35:["Skiweg Orti",1100],36:["Skiweg Mastellissima",2650],37:["Little Grizzly",810],38:["Snowpark Marilleva",200],39:["Skiweg Malghetto",305],45:["Genziana",1780],46:["Genziana Bassa",970],47:["Variante Genziana",540],48:["Fiocco Di Neve",1480],49:["Zeledria",1310],50:["Pradalago Facile",3740],51:["Larici",570],52:["Pradalago Provetti",1150],53:["Pradalago Diretta",1500],54:["Malga Zeledria-Fortini",1360],55:["Belvedere",1160],56:["Skiweg Campiglio",2200],57:["Amazzonia",1600],60:["Graffer",4830],61:["Corna Rossa",1760],62:["Ursus Snowpark",1200],63:["Cima Grostè",1550],64:["Lame",1020],65:["Vagliana",1150],66:["Pozza Vecia",3250],70:["Spinale Direttissima",2400],71:["Boch",1350],72:["Variante Boch",460],73:["Spinale Diretta",3500],74:["Nube D’Oro",1200],75:["Variante Marchi",550],76:["Nube D’Argento",1280],77:["Fortini",640],78:["Skiweg Fortini",890],79:["Grotte",1250],80:["Gendarme",760],81:["Montagnoli",300],85:["5 Laghi",3620],86:["5 Laghi Variante 1",440],87:["Canalino 5 Laghi",120],88:["F.I.S. 3-Tre",2360],89:["Nambino",1800],90:["Pancugolo",490],91:["Miramonti",610],92:["Skiweg Patascoss",150],93:["Centenario",550],94:["Patascoss",460],100:["Tulot",2600],101:["Rododendro",3100],102:["Competition",1300],103:["Grual Nera",600],104:["Grual Rossa",2100],105:["Valagola",1200],106:["Mandrel",500],107:["Cioca 1",1800],108:["Cioca 2",1700],109:["Fossadei",1900],110:["Campo Pra’ Rodont",200],111:["Clump",700],112:["Brenta",1500],113:["Variante Rododendro-Cioca2",300],114:["Skiweg Fossadei-Rododendro",200],115:["Variante Rododendro-Fossadei",300],116:["Brenta Snowpark",400],117:["Variante Tulot",800],118:["Skiweg Fossadei-Cioca2",200],119:["Campo Primi Passi",180]};
+const _tok=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[.’']/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>1&&!/^(campo|skiweg|variante|pista|ill|\d+)$/.test(w));
+function namesAgree(a,b){const A=_tok(a),Bt=_tok(b);if(!A.length||!Bt.length)return _tok(a).join()===_tok(b).join();const hit=A.filter(w=>Bt.some(v=>v.startsWith(w)||w.startsWith(v))).length;return hit/Math.max(A.length,Bt.length)>=.5}
+const _offByName=new Map();Object.entries(RUN_LEN_OFFICIAL).forEach(([n,[nm,L]])=>{const k=_tok(nm).join(' ');_offByName.set(k,_offByName.has(k)?null:L)});
+// {m, official}: the resort's printed length when there is one, else the on-slope model length.
+function runLenInfo(o){const r=o.r,f=r.no&&RUN_LEN_OFFICIAL[r.no];if(f&&namesAgree(f[0],r.n))return{m:f[1],official:true};
+ if(!r.no&&r.n){const L=_offByName.get(_tok(r.n).join(' '));if(L)return{m:L,official:true}}return{m:runLen(o),official:false}}
+const fmtRunLen=o=>{const i=runLenInfo(o);return(i.official?'':'≈ ')+fmtLen(i.m)};
+
+// Direction arrows: white chevrons riding on the run ribbons in the overview. Every run gets one to three spread
+// along its length, plus extra ones where runs bunch together (junctions, merges, busy base areas).
+const runArrows=(()=>{const cell=60,grid=new Map(),key=(x,z)=>Math.floor(x/cell)+','+Math.floor(z/cell);
+ runs.forEach((o,ri)=>o.sp.forEach((p,i)=>{const k=key(p.x,p.z);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(ri)}));
+ const busy=(p,ri)=>{const cx=Math.floor(p.x/cell),cz=Math.floor(p.z/cell);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const a=grid.get((cx+dx)+','+(cz+dz));if(a&&a.some(r=>r!==ri))return true}return false};
+ const items=[];
+ runs.forEach((o,ri)=>{const sp=o.sp,n=sp.length;if(n<4)return;const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+Math.hypot(sp[i].x-sp[i-1].x,sp[i].z-sp[i-1].z));const L=cum[n-1];if(L<60)return;
+  const at=[],place=d=>{if(at.some(a=>Math.abs(a-d)<90))return;at.push(d)};
+  const base=L<300?1:L<1300?2:3;for(let k=0;k<base;k++)place(L*(k+.5)/base);
+  let inBusy=false,last=-1e9;for(let i=1;i<n-1;i++){const b=busy(sp[i],ri);if(b&&(!inBusy||cum[i]-last>130)&&cum[i]>25&&L-cum[i]>25){place(cum[i]+15);last=cum[i]}inBusy=b}
+  at.slice(0,8).forEach(d=>{let i=1;while(i<n-1&&cum[i]<d)i++;const a=sp[i-1],b=sp[i],f=(d-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]);
+   const x=a.x+(b.x-a.x)*f,z=a.z+(b.z-a.z)*f,dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;items.push({ri,x,y:a.y+(b.y-a.y)*f,z,dx:dx/l,dz:dz/l})})});
+ // chevron arrowhead in "ribbon widths": tip forward (+v), notch at the back
+ const shape=[0,.62, -.46,-.34, 0,-.08,  0,.62, 0,-.08, .46,-.34];
+ const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(shape.flatMap((v,i)=>i%2?[]:[v,0,shape[i+1]]),3));
+ const iPos=new Float32Array(items.length*3),iDir=new Float32Array(items.length*2),iCol=new Float32Array(items.length*3),iOn=new Float32Array(items.length).fill(1),c=new THREE.Color();
+ items.forEach((a,k)=>{iPos.set([a.x,a.y,a.z],k*3);iDir.set([a.dx,a.dz],k*2);c.set(COL[runs[a.ri].r.k]||'#2f6fd6');iCol.set([c.r,c.g,c.b],k*3)});
+ g.setAttribute('iPos',new THREE.InstancedBufferAttribute(iPos,3));g.setAttribute('iDir',new THREE.InstancedBufferAttribute(iDir,2));g.setAttribute('iCol',new THREE.InstancedBufferAttribute(iCol,3));
+ const onAttr=new THREE.InstancedBufferAttribute(iOn,1);g.setAttribute('iOn',onAttr);g.instanceCount=items.length;
+ // Two passes: a white outline, then the arrowhead filled in the run's colour (like map-app direction markers).
+ const mk=(scale,fill,order)=>{const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{uW:lineW,uS:{value:scale},uF:{value:fill}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-8-order,
+  vertexShader:'attribute vec3 iPos;attribute vec2 iDir;attribute vec3 iCol;attribute float iOn;uniform float uW;uniform float uS;varying float vOn;varying vec3 vC;void main(){vOn=iOn;vC=iCol;vec2 f=iDir,r=vec2(-iDir.y,iDir.x);float s=uW*uS*(1.+.35*step(1.5,iOn));vec2 q=(r*position.x+f*(position.z-.12))*s;vec3 p=iPos+vec3(q.x,3.+uW*.34,q.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+  fragmentShader:'uniform float uF;varying float vOn;varying vec3 vC;void main(){if(vOn<.01)discard;gl_FragColor=vec4(mix(vec3(1.),vC,uF),vOn>1.5?1.:.96);}'}));m.frustumCulled=false;m.renderOrder=5+order;scene.add(m);return m};
+ const mesh=new THREE.Group(),outline=mk(5.2,0,0),fill=mk(3.5,1,1);
+ // Hidden when zoomed far out (they'd just be noise) and outside the overview.
+ (function vis(){outline.visible=fill.visible=mode==='over'&&st.orb.r<15000;
+  if(routeObj)routeObj.children.forEach(c=>{if(c.userData.routeRib)c.visible=mode==='over';else c.visible=mode!=='over'});requestAnimationFrame(vis)})();
+ return{items,onAttr,mesh}})();
+
+// Route focus: while directions are shown, fade every run and lift that isn't on the route and make the route's own
+// runs and lifts bold. routeFocus(null) restores the normal map.
+function routeFocus(fR,fL){const on=!!fR;
+ runs.forEach(o=>{const m=o.mesh.material.uniforms,inR=on&&fR.has(o.i);m.uA.value=!on?.92:inR?1:.14;m.uK.value=inR?1.6:1});
+ liftObjs.forEach((o,i)=>{const inR=on&&fL.has(i);(o.rib||[]).forEach((rb,k)=>{const u=rb.material.uniforms;u.uA.value=!on||inR?1:.12;u.uK.value=inR?1.7:1})});
+ overlays.forEach(rb=>{if(rb.userData.road)rb.material.uniforms.uA.value=on?.25:1});
+ const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true}
 
 // ---------- trip plan (shared itinerary, backed by Neon through the trip API) ----------
 // Inlined into template.html by pipeline/assemble.py (placeholder /*__PLAN__*/), so it shares scope with the map code.
@@ -1065,7 +1142,8 @@ const P={search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3
  walk:'M13 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5 0-.8.1L6 8.3V13h2V9.6l1.8-.7z',
  follow:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 21l2.5-9H11l-1.5 9H6zm12 0h-3.5L13 12h2.5L18 21zM4 21h16v2H4z',
  map:'M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2V2.3l-6 2.2zM10 5l4 1.4v12.6L10 17.6V5z',dot:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
- info:'M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z'};
+ info:'M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z',
+ rotl:'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z',rotr:'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z'};
 const svgURL=(d,fill)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='${fill||'#000'}' d='${d}'/></svg>`)}")`;
 const R=document.documentElement.style;Object.entries(P).forEach(([k,d])=>R.setProperty('--i-'+k,svgURL(d)));
 R.setProperty('--bg-a',svgURL('M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z','#0f4c81'));
@@ -1083,7 +1161,7 @@ const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spo
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
 const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
 const listp=el('div',{id:'listp',class:'pill panel hide'});
-const fabs=el('div',{id:'fabs'},`<button class="fab" id="fCompass" aria-label="Point north" title="Point north"><svg viewBox="0 0 24 24"><path d="M12 2 8.5 12h7z" fill="#d8322d"/><path d="M12 22l3.5-10h-7z" fill="#9aa4ad"/></svg></button><button class="fab" id="fLocate" aria-label="Show where you are" title="You are here">${ic('locate')}</button><div id="zoomG"><button class="fab" id="fIn" aria-label="Zoom in">${ic('plus')}</button><button class="fab" id="fOut" aria-label="Zoom out">${ic('minus')}</button></div>`);
+const fabs=el('div',{id:'fabs'},`<div id="rotG"><button class="fab sm" id="fRotL" aria-label="Rotate left" title="Rotate left (Shift+←)">${ic('rotl')}</button><button class="fab" id="fCompass" aria-label="Point north" title="Point north"><svg viewBox="0 0 24 24"><path d="M12 2 8.5 12h7z" fill="#d8322d"/><path d="M12 22l3.5-10h-7z" fill="#9aa4ad"/></svg></button><button class="fab sm" id="fRotR" aria-label="Rotate right" title="Rotate right (Shift+→)">${ic('rotr')}</button></div><button class="fab" id="fTilt" aria-label="Switch between 3D and flat view" title="Tilt (Shift+↑/↓)"><b>2D</b></button><button class="fab" id="fLocate" aria-label="Show where you are" title="You are here">${ic('locate')}</button><div id="zoomG"><button class="fab" id="fIn" aria-label="Zoom in">${ic('plus')}</button><button class="fab" id="fOut" aria-label="Zoom out">${ic('minus')}</button></div>`);
 const fLayers=el('button',{id:'fLayers','aria-label':'Map view and legend'},`${ic('layers')}<span>Map</span>`);
 const lyr=el('div',{id:'lyr'},`<h4>View</h4><div class="modes"><button data-m="bOver">${ic('map')}Map</button><button data-m="bWalk">${ic('walk')}Walk</button><button data-m="bFollow">${ic('follow')}Follow</button></div>`);
 const backMap=el('button',{id:'backMap'},`${ic('back')}Back to map`);
@@ -1164,8 +1242,8 @@ let IDX=null;
 function index(){if(IDX)return IDX;IDX=[];
  huts.forEach((h,i)=>IDX.push({t:h.n,s:`${h.ap?'Après':'Mountain hut'} · ${h.a} · ${fmtM(h.e)}`,ic:h.ap?'apres':'hut',kind:h.ap?'apres':'hut',go:()=>{fly(h.x,h.z,2200);showCard('hut',i)}}));
  SPOTS.forEach((s,i)=>IDX.push({t:s.n,s:`${SPOTCAT[s.c]||'Town spot'} · ${s.t}`,ic:'food',kind:'spot',go:()=>{fly(s.x,s.z,1100);showCard('spot',i)}}));
- const seen=new Map();runs.forEach(o=>{if(!o.r.n)return;const k=o.r.n+'|'+o.r.a,c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
- [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}${o.r.no?' · no. '+o.r.no:''}`,dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,
+ const seen=new Map();runs.forEach(o=>{if(!o.r.n||isShared(o.r))return;const k=runKey(o.r),c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
+ [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,
   go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
  liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${L.cl}`,ic:'lift',kind:'lift',area:L.a,L,
   go:()=>{fly(m.x,m.z,2600);showCard('lift',i)}})});
@@ -1207,7 +1285,7 @@ function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas
  if(k==='apres'){title='Après';rows=all.filter(r=>r.kind==='apres'||(r.kind==='spot'&&/Après|Bar|Night/.test(r.s)))}
  else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
  else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
- else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea)).map(r=>Object.assign({},r,{e:r.no?'no. '+r.no:''}))}
+ else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
  else{title='Lifts';areas=['All','Campiglio','Pinzolo','Folgarida'];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>Object.assign({},r,{e:liftOpen(r.L,day)?'Open today':'Closed today'}))}
  listp._rows=rows;
  listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
@@ -1218,6 +1296,11 @@ chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)re
 // ---------- floating controls ----------
 $('fIn').onclick=()=>{tw=null;st.orb.r=Math.max(200,st.orb.r*.6)};
 $('fOut').onclick=()=>{tw=null;st.orb.r=Math.min(30000,st.orb.r/.6)};
+// Button animations stack: a new one starts from where the running one was heading.
+const goal=()=>{const o=st.orb,g=tw&&tw.b.th!=null?tw.b:null;return{th:g?g.th:o.th,ph:g&&g.ph!=null?g.ph:o.ph}};
+const turn=(dth,dph)=>{const o=st.orb,G=goal();tw={t0:performance.now(),d:350,a:{x:o.tx,z:o.tz,r:o.r,th:o.th,ph:o.ph},b:{x:o.tx,z:o.tz,r:o.r,th:G.th+dth,ph:Math.min(1.5,Math.max(.12,G.ph+dph))}}};
+$('fRotL').onclick=()=>turn(-Math.PI/4,0);$('fRotR').onclick=()=>turn(Math.PI/4,0);
+$('fTilt').onclick=()=>{const o=st.orb,G=goal(),flat=G.ph>1.2;tw={t0:performance.now(),d:500,a:{x:o.tx,z:o.tz,r:o.r,th:o.th,ph:o.ph},b:{x:o.tx,z:o.tz,r:o.r,th:G.th,ph:flat?.62:1.48}}};
 $('fCompass').onclick=()=>{const o=st.orb,t=Math.round(o.th/(2*Math.PI))*2*Math.PI;tw={t0:performance.now(),d:500,a:{x:o.tx,z:o.tz,r:o.r,th:o.th},b:{x:o.tx,z:o.tz,r:o.r,th:t}}};
 $('fLocate').onclick=()=>{if(hasMe){fly(st.pos.x,st.pos.z,1500);showToast('You are here (your last saved position, not GPS yet)')}
  else{const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b){fly(b.x,b.z,1800);showToast('Showing your basecamp. Tap “I\'m here” on any place to set where you are.')}
@@ -1232,12 +1315,14 @@ const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollo
  fLayers.querySelector('span').textContent={over:'Map',walk:'Walk',follow:'Follow'}[m];
  lyr.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==='b'+{over:'Over',walk:'Walk',follow:'Follow'}[m]))};
 ['bOver','bWalk','bFollow'].forEach(id=>new MutationObserver(syncMode).observe($(id),{attributes:true,attributeFilter:['class']}));syncMode();
-const needle=$('fCompass').querySelector('svg');
+const needle=$('fCompass').querySelector('svg');const tiltB=$('fTilt').querySelector('b');
 (function tick(now){if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,o=st.orb;
-  o.tx=tw.a.x+(tw.b.x-tw.a.x)*e;o.tz=tw.a.z+(tw.b.z-tw.a.z)*e;o.r=tw.a.r+(tw.b.r-tw.a.r)*e;if(tw.b.th!=null)o.th=tw.a.th+(tw.b.th-tw.a.th)*e;if(k>=1)tw=null}
- needle.style.transform=`rotate(${st.orb.th}rad)`;requestAnimationFrame(tick)})(performance.now());
+  o.tx=tw.a.x+(tw.b.x-tw.a.x)*e;o.tz=tw.a.z+(tw.b.z-tw.a.z)*e;o.r=tw.a.r+(tw.b.r-tw.a.r)*e;if(tw.b.th!=null)o.th=tw.a.th+(tw.b.th-tw.a.th)*e;if(tw.b.ph!=null)o.ph=tw.a.ph+(tw.b.ph-tw.a.ph)*e;if(k>=1)tw=null}
+ needle.style.transform=`rotate(${st.orb.th}rad)`;tiltB.textContent=st.orb.ph>1.2?'3D':'2D';requestAnimationFrame(tick)})(performance.now());
 
 // ---------- map gestures: tap empty map to dismiss, long-press / right-click to drop a pin ----------
+// Frame a freshly found route inside the visible map: beside the side panel, or above the half-open sheet.
+window.uiFitRoute=()=>{tw=null;const o=st.orb;if(isPhone()){o.r=Math.min(24000,o.r*1.35);const k=o.r*.2;o.tx+=Math.sin(o.th)*k;o.tz+=Math.cos(o.th)*k}else{o.r*=1.15;const px=204*o.r/900;o.tx-=Math.cos(o.th)*px;o.tz+=Math.sin(o.th)*px}};
 window.uiMapTap=()=>{if(sugg.classList.contains('show')){closeSugg();sq.blur();return}if(lyr.classList.contains('show')){lyr.classList.remove('show');return}
  if(active===card||active===listp)hidePage(active);else if(active&&isPhone())setSnap('peek')};
 {const cv=renderer.domElement;let lp=null,n=0;
