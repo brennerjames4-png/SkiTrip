@@ -1726,8 +1726,9 @@ function navDrawPts(legs){const pts=[{x:V[legs[0].src].x,y:V[legs[0].src].y,z:V[
 
 // ---------- location feed (separate from the map's dot so it keeps running screen-locked in the app) ----------
 function navWatchStart(){if(nav.watchId!=null||nav.webId!=null)return;
- if(NAVP.BackgroundGeolocation){nav.watchId='pending';NAVP.BackgroundGeolocation.addWatcher({backgroundMessage:'Directions are on.',backgroundTitle:'SkiTrip',requestPermissions:true,stale:false,distanceFilter:3},
-   (loc,err)=>{if(err||!loc)return;const [x,z]=LL(loc.latitude,loc.longitude);navFix(x,z,loc.accuracy,loc.speed,loc.time)}).then(id=>{if(nav.on)nav.watchId=id;else NAVP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}).catch(()=>{nav.watchId=null});return}
+ // (through window.Capacitor.Plugins a callback method like addWatcher returns the id directly, not a promise)
+ if(NAVP.BackgroundGeolocation){nav.watchId='pending';Promise.resolve(NAVP.BackgroundGeolocation.addWatcher({backgroundMessage:'Directions are on.',backgroundTitle:'SkiTrip',requestPermissions:true,stale:false,distanceFilter:3},
+   (loc,err)=>{if(err||!loc)return;const [x,z]=LL(loc.latitude,loc.longitude);navFix(x,z,loc.accuracy,loc.speed,loc.time)})).then(id=>{if(nav.on)nav.watchId=id;else NAVP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}).catch(()=>{nav.watchId=null});return}
  if('geolocation' in navigator)nav.webId=navigator.geolocation.watchPosition(p=>{const c=p.coords,[x,z]=LL(c.latitude,c.longitude);navFix(x,z,c.accuracy,c.speed,p.timestamp)},()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 function navWatchStop(){if(nav.watchId!=null){if(nav.watchId!=='pending'&&NAVP.BackgroundGeolocation)NAVP.BackgroundGeolocation.removeWatcher({id:nav.watchId}).catch(()=>{});nav.watchId=null}
  if(nav.webId!=null){navigator.geolocation.clearWatch(nav.webId);nav.webId=null}}
@@ -1741,9 +1742,10 @@ function navSetRoute(legs,opts){opts=opts||{};navStop(true);if(!legs||!legs.leng
  const G=window.__gps,auto=opts.auto!=null?opts.auto:!!(G&&G.on&&G.inside);if(auto)navStart()}
 function navStart(){if(!nav.legs)return;nav.on=true;nav.engaged=false;navLoad(nav.legs);navUnlockVoice();
  const first=nav.segs.find(g=>g.kind==='run'&&g.id!=='run:~'),m=navNext();
- let intro='directions on';if(nav.segs[0]&&nav.segs[0].kind==='run'&&first===nav.segs[0]){const o=runs[first.ref];intro+=`. Follow ${navRunSay(o)}`+(m?` for ${navDistSay(m.at)}`:'')}
- else if(m&&m.at>60&&!m.arrive)intro+=`. In ${navDistSay(m.at)}, ${m.say}`;
- let folded=null;if(m&&m.at<=30&&!m.arrive){folded=m;intro+='. '+navCap(m.say)+(m.then?', then '+m.then.say:'');m.ann=m.annT=true;if(m.then)m.then.ann=m.then.annT=true;if(m.at<=10)m.now=m.done=true}
+ let intro='directions on';if(nav.segs[0]&&nav.segs[0].kind==='run'&&first===nav.segs[0]&&!(m&&m.at<=160)){const o=runs[first.ref];intro+=`. Follow ${navRunSay(o)}`+(m?` for ${navDistSay(m.at)}`:'')}
+ let folded=null;
+ if(m&&!m.arrive&&m.at<=160){folded=m;intro+=`. ${m.at>10?`In ${navDistSay(m.at)}, ${m.say}`:navCap(m.say)}`+(m.then?`, then ${m.then.say}`:'');m.ann=m.annT=true;if(m.then)m.then.ann=m.then.annT=true;if(m.at<=10)m.now=m.done=true}
+ else if(m&&!m.arrive&&!(nav.segs[0]&&nav.segs[0].kind==='run'&&first===nav.segs[0]))intro+=`. In ${navDistSay(m.at)}, ${m.say}`;
  navCue('start',folded,intro,folded?folded.at:null);navWatchStart();navPushState('');navBar();navStatus()}
 function navStop(keepRoute){const was=nav.on;nav.on=false;navWatchStop();navHush();if(was||nav.lastMsg&&nav.lastMsg.active)navWatch({active:false});nav.arrivedT=0;if(!keepRoute){nav.legs=null;nav.man=[];nav.P=[]}navBar()}
 function navUnlockVoice(){try{if(!NAVP.NavVoice&&window.speechSynthesis&&nav.voice){const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}}catch(e){}}

@@ -107,3 +107,20 @@ Background location is **not** requested in this build. Apple rejects "Always" l
 - a clear in-app explanation and an off switch.
 
 That's the step where the App Store version earns its keep over the website.
+
+## Turn-by-turn voice and the Apple Watch companion
+
+While directions are on, the app speaks each turn through the phone's audio, so it comes through AirPods, and shows it on an Apple Watch. The code is in `source/app/nav.js`, `mobile/ios/App/App/NavPlugins.swift` and `mobile/ios/App/SkiTripWatch/`.
+
+| Item | Value |
+|---|---|
+| Background modes | `location` and `audio`. Audio lets spoken directions continue with the screen locked. In App Review notes, say: "Audio is used for spoken turn-by-turn ski directions while directions are on." |
+| Watch app | Target **SkiTripWatch**, watchOS 10+, bundle ID `io.github.brennerjames4png.skitrip.watchkitapp`. It is embedded in the iPhone app (*Embed Watch Content*), so it installs with it. It isn't a standalone app. |
+| In-app plugins | `NavVoice` (speech that dips music) and `WatchBridge` (WatchConnectivity), registered in `MainViewController`. Neither needs an npm package. |
+
+**Your steps in Xcode**
+
+1. Select the **SkiTripWatch** target. In *Signing & Capabilities*, choose your Team and keep its bundle ID. Automatic signing creates the watch App ID. No extra capability is needed for WatchConnectivity.
+2. On the **App** target, check that *Background Modes* shows both *Location updates* and *Audio, AirPlay, and Picture in Picture*. They come from Info.plist.
+3. To try it, pair an Apple Watch with your iPhone and run the *App* scheme on the phone. The watch app installs automatically. If it doesn't, open the Watch app on the iPhone and install it from *Available Apps*.
+4. To get the watch app onto the App Store, add watch screenshots in App Store Connect.

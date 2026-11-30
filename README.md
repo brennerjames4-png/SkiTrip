@@ -100,6 +100,32 @@ Location stays on each person's own phone; nothing is uploaded.
 - **Battery:** watching pauses while the page is hidden.
 - **Not built yet:** sharing positions with the group (find-my-friends) is a separate step, using the `member_locations` tables.
 
+## Turn-by-turn guidance
+
+`source/app/nav.js` is inlined by `assemble.py`. While directions are shown, it turns the route into manoeuvres:
+
+- turn, fork or keep left or right, and continue straight, with run numbers and names;
+- take a lift, and get off at the top;
+- stops along the way, and "you have arrived".
+
+It then speaks each manoeuvre once:
+
+- an advance cue when the distance drops below max(30 m, 6 s at your current speed), up to 160 m. For example: "In 30 metres, fork left onto run 77, Fortini".
+- a short "Now fork left" at the point.
+
+If you're off the route for 8 seconds, it says "Off route" and works out a new route.
+
+**Turning it on**
+- The *Guide me* button starts guidance. It starts by itself if location is already on in the ski area.
+- *Voice on/off* is remembered on the phone.
+- *Clear* stops voice and clears the watch.
+
+**Where it plays**
+- In the iOS app it uses native speech that dips music and keeps going with the screen locked, and shows the next turn on the Apple Watch companion.
+- On the website it uses the browser's speech.
+
+**Test harness:** `source/test/nav_harness.cjs` replays fake GPS tracks along real routes and checks the cues. The instructions are at the top of the file.
+
 ## iOS app
 
 `mobile/` is a Capacitor 8 project that wraps the published page as the native SkiTrip iPhone app. It bundles three.js and the font for offline use and uses native location. Building it needs Xcode. See [docs/APP_STORE.md](docs/APP_STORE.md) for the full App Store checklist.
