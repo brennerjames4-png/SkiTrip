@@ -47,7 +47,7 @@ select{max-width:min(44vw,210px)}
 .stop{display:grid;grid-template-columns:minmax(0,1fr) 118px 40px;gap:6px;align-items:center}
 .stop select{min-height:40px}.stop button{min-height:40px;padding:0;box-shadow:none;background:rgba(15,76,129,.09);font-size:18px}
 .note{margin:0;font-size:13px;opacity:.82}
-#help .gq{margin:14px 0 6px;font-size:15px}#help .gearpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#help .gearpick button{min-height:50px;font-size:16px;font-weight:800;background:var(--accent);color:#fff}
+#help .gq{margin:14px 0 6px;font-size:15px}#help .gearpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#help .gearpick button{min-height:50px;font-size:16px;font-weight:800;background:rgba(15,76,129,.1);color:var(--ink,#16202a)}#help .gearpick button.on{background:var(--accent);color:#fff}
 #card{position:fixed;left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 74px);width:min(350px,calc(100vw - 24px));z-index:7;max-height:calc(100dvh - 220px);overflow-y:auto;user-select:text;-webkit-user-select:text}
 #card h2{font:800 18px/1.15 Archivo,sans-serif;margin:0 28px 4px 0;display:flex;gap:8px;align-items:center}
 #card .dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -281,14 +281,14 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
   <div id="rOut"></div>
 </div>
 <div id="card" class="pill hide"></div>
-<div id="help" class="pill">
+<div id="help" class="pill hide">
   <h1>The whole ski area in 3D</h1>
   <p>Madonna di Campiglio, Pinzolo and Folgarida–Marilleva: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in Campiglio right now, so you can see which slopes are in the sun and which are in the cold shade.</p>
   <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, Shift+arrow keys, or the buttons by the compass (3D/2D tilts). On a phone, twist two fingers to rotate and slide two fingers up or down to tilt. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
   <small>Map data © OpenStreetMap contributors (ODbL). Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
-  <p class="gq"><b>What are you riding today?</b></p><div class="gearpick"><button id="gSki" class="pri">Skis</button><button id="gBoard" class="pri">Snowboard</button></div>
+  <p class="gq"><b>Riding</b> (remembered on this device and in your profile)</p><div class="gearpick"><button id="gSki">Skis</button><button id="gBoard">Snowboard</button></div><button id="hClose">Done</button>
 </div>
 <div id="joy"><div id="knob"></div></div>
 <button id="fast">Fast</button>
@@ -668,7 +668,7 @@ const skier=new THREE.Group();{const M=c=>new THREE.MeshLambertMaterial({color:c
  b(.09,.03,1.7,ski,-.14,.1,.1);b(.09,.03,1.7,ski,.14,.1,.1);
  const pole=new THREE.CylinderGeometry(.012,.012,1.2,5);[-.36,.36].forEach(x=>{const o=new THREE.Mesh(pole,dark);o.position.set(x,.74,.2);o.rotation.x=-.35;skier.add(o)})}
 skier.children.forEach(c=>{c.position.z*=-1;c.rotation.x*=-1});scene.add(skier);
-const gear={kind:'ski',body:new THREE.Group(),skis:new THREE.Group(),board:new THREE.Group(),carrySki:new THREE.Group(),carryBoard:new THREE.Group()};
+const gear={kind:(()=>{try{return localStorage.getItem('urc_gear')==='board'?'board':'ski'}catch(e){return 'ski'}})(),body:new THREE.Group(),skis:new THREE.Group(),board:new THREE.Group(),carrySki:new THREE.Group(),carryBoard:new THREE.Group()};
 {[...skier.children].forEach(c=>{skier.remove(c);const isSki=c.material&&c.material.color&&c.material.color.getHex()===0xf2b632,isPole=c.geometry&&c.geometry.type==='CylinderGeometry';(isSki||isPole?gear.skis:gear.body).add(c)});
  const M=c=>new THREE.MeshLambertMaterial({color:c});const bm=M(0x13b5a6),bk=M(0x111418);
  const bd=new THREE.Mesh(new THREE.BoxGeometry(.3,.035,1.55),bm);bd.position.y=.06;bd.castShadow=true;gear.board.add(bd);[-.25,.25].forEach(z=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.26,.08,.16),bk);b.position.set(0,.1,z);gear.board.add(b)});
@@ -887,7 +887,11 @@ $('go').onchange=()=>{const p=PL[+$('go').value];$('go').value='';$('go').blur()
  '<optgroup label="Lifts">'+liftObjs.map((o,i)=>`<option value="l${i}">${o.L.n}</option>`).join('')+'</optgroup>'}
 $('rideS').onchange=()=>{const v=$('rideS').value;$('rideS').value='';$('rideS').blur();if(v)startRide(v,mode==='walk'?'walk':'follow')};
 $('bRoute').onclick=()=>{const on=$('routep').classList.toggle('hide');$('bRoute').classList.toggle('on',!on);if(!on)closePlan()};
-$('bHelp').onclick=()=>$('help').classList.remove('hide');const pickGear=k=>{gear.kind=k;st.onFoot=null;$('help').classList.add('hide')};$('gSki').onclick=()=>pickGear('ski');$('gBoard').onclick=()=>pickGear('board');
+$('bHelp').onclick=()=>$('help').classList.remove('hide');// Gear (skis or snowboard): no start screen. Remembered in localStorage ('urc_gear') and, when signed in, in the profile (plan.js).
+const GEARK='urc_gear';
+function setGear(k,quiet){if(k!=='ski'&&k!=='board')return;gear.kind=k;try{localStorage.setItem(GEARK,k)}catch(e){}st.onFoot=null;
+ $('gSki').classList.toggle('on',k==='ski');$('gBoard').classList.toggle('on',k==='board');if(!quiet&&typeof gearChosen==='function')gearChosen(k)}
+$('gSki').onclick=()=>setGear('ski');$('gBoard').onclick=()=>setGear('board');$('hClose').onclick=()=>$('help').classList.add('hide');setGear(gear.kind,true);
 
 // ---------- labels ----------
 const lbWrap=$('labels'),labels=[];let order=[];
@@ -1157,15 +1161,30 @@ const memberName=id=>(plan.data.members.find(m=>m.id===id)||{}).name||'?';
 const ready=()=>authed()&&plan.data&&me();
 
 // Refresh who you are + your groups, use a pending invite, then the active group's plan.
+// ---------- gear (skis / snowboard): profile is the source of truth, cached on the device (urc_gear) ----------
+const GPK='urc_gear_pending';
+// A choice made offline is pushed first; otherwise the profile wins. Right after a fresh sign-in with no gear on the profile we ask once.
+async function gearSync(m){const P=m.profile;
+ if(lsGet(GPK)){try{await api('update_me',{gear:lsGet(GPK)});P.gear=lsGet(GPK);lsSet(GPK,null)}catch(e){}}
+ if(P.gear){setGear(P.gear,true);plan.needGear=false}
+ else if(plan.askGear||plan.needGear)plan.needGear=true;
+ plan.askGear=false}
+function gearChosen(k){if(!authed()||!plan.me)return;lsSet(GPK,k);api('update_me',{gear:k}).then(()=>{lsSet(GPK,null);if(plan.me)plan.me.profile.gear=k;if(plan.view==='account'&&!pp.classList.contains('hide'))renderAccount()}).catch(()=>{})}
+function renderGearAsk(){pp.innerHTML=`<div class="ph"><h3>One quick question</h3></div><p class="sub">Skis or snowboard? We'll remember it for next time. You can change it any time in your account.</p>
+  <div class="who"><button id="gaSki">Skis</button><button id="gaBoard">Snowboard</button></div><p class="note" id="pMsg"></p>`;
+ const pick=async k=>{pp.querySelectorAll('button').forEach(b=>b.disabled=true);setGear(k,true);try{await api('update_me',{gear:k});plan.me.profile.gear=k;lsSet(GPK,null)}catch(e){lsSet(GPK,k)}go(activeTrip()?'plan':'groups')};
+ $('gaSki').onclick=()=>pick('ski');$('gaBoard').onclick=()=>pick('board')}
 async function planLoad(){plan.err='';
  if(!authed()){renderPlan();return}
  try{const m=await api('me');plan.me=m;plan.trips=m.trips;
+  await gearSync(m);
   const jc=lsGet(JK);if(jc){lsSet(JK,null);try{const j=await api('join_trip',{code:jc});lsSet(GK,j.trip.id);plan.trips=(await api('me')).trips;
      if(j.unclaimed&&j.unclaimed.length){plan.claim={trip:j.trip,list:j.unclaimed};plan.view='claim'}else{plan.view='plan';showToast('You joined '+j.trip.name)}}
    catch(e){plan.err=e.message}}
   if(!activeTrip()&&plan.trips.length)lsSet(GK,plan.trips[0].id);
   if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d));syncShare()}else plan.data=null}
  catch(e){plan.err=e.message}
+ if(plan.needGear&&plan.me&&plan.view!=='claim'){plan.needGear=false;plan.view='gear'}
  renderPlan()}
 
 // ---------- location sharing (opt-in, per group) ----------
@@ -1224,6 +1243,7 @@ function renderPlan(){
  if(plan.view==='areas')return renderAreas();
  if(!authed())return renderSignIn();
  if(!plan.me){pp.innerHTML=`<div class="ph"><h3>Your group</h3></div><p class="note">${esc(plan.err||'Loading…')}</p>`;return}
+ if(plan.view==='gear')return renderGearAsk();
  if(plan.view==='account')return renderAccount();
  if(plan.view==='create')return renderCreate();
  if(plan.view==='join')return renderJoin();
@@ -1235,11 +1255,11 @@ function renderSignIn(){const email=lsGet(EK)||'';
  if(plan.step==='password'){pp.innerHTML=`<div class="ph"><h3>Test account</h3><button id="pBackE">Back</button></div><p class="sub">${esc(email)} is a test account: sign in with its password.</p>
    <input id="pPass" type="password" autocomplete="current-password" placeholder="Password"><button class="pri" id="pPw">Sign in</button><p class="note" id="pMsg"></p>`;
   $('pBackE').onclick=()=>{plan.step='email';renderPlan()};
-  $('pPw').onclick=async()=>{const b=$('pPw');b.disabled=true;try{const r=await api('auth_password',{email,password:$('pPass').value});lsSet(AK,r.token);plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};return}
+  $('pPw').onclick=async()=>{const b=$('pPw');b.disabled=true;try{const r=await api('auth_password',{email,password:$('pPass').value});lsSet(AK,r.token);plan.askGear=true;plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};return}
  if(plan.step==='code'){pp.innerHTML=`<div class="ph"><h3>Check your email</h3><button id="pBackE">Back</button></div><p class="sub">We sent a 6-digit code to <b>${esc(email)}</b>. It can take a minute; check spam too.</p>
    <input id="pCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••"><button class="pri" id="pVerify">Sign in</button><button class="lnk" id="pResend">Send a new code</button><p class="note" id="pMsg">${esc(plan.err)}</p>`;
   $('pBackE').onclick=()=>{plan.step='email';plan.err='';renderPlan()};
-  const verify=async()=>{const b=$('pVerify');b.disabled=true;$('pMsg').textContent='';try{const r=await api('auth_verify',{email,otp:$('pCode').value});lsSet(AK,r.token);plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};
+  const verify=async()=>{const b=$('pVerify');b.disabled=true;$('pMsg').textContent='';try{const r=await api('auth_verify',{email,otp:$('pCode').value});lsSet(AK,r.token);plan.askGear=true;plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};
   $('pVerify').onclick=verify;$('pCode').oninput=e=>{if(/^\d{6}$/.test(e.target.value))verify()};
   $('pResend').onclick=async()=>{try{await api('auth_send',{email});$('pMsg').textContent='New code sent.'}catch(e){$('pMsg').textContent=e.message}};setTimeout(()=>$('pCode')&&$('pCode').focus(),50);return}
  pp.innerHTML=`<div class="ph"><h3>Plan with your group</h3></div><p class="sub">Sign in to create or join a group, and share one day-by-day plan with routes, lunches and après. The maps stay free to use without signing in.</p>
@@ -1284,9 +1304,9 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
   <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
   <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p><div class="sep"></div>
   <button class="lnk" id="aGroups">Your groups</button><button class="lnk" id="aAreas">Ski areas</button><button class="lnk" id="aOut" style="color:#b42318">Sign out</button><button class="lnk" id="aDel" style="color:#b42318;background:transparent">Delete my account</button>`;
- $('aGear').value=P.gear||m.gear||'';$('aSkill').value=m.skill||'';
+ $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=m.skill||'';
  $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
- $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
+ $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
  $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
   stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
  $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
@@ -1423,7 +1443,7 @@ const backMap=el('button',{id:'backMap'},`${ic('back')}Back to map`);
 const toast=el('div',{id:'toast',role:'status'});
 [sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
 B.appendChild($('clock'));lyr.appendChild($('legend'));
-lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
+lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
 lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 

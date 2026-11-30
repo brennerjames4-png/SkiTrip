@@ -47,7 +47,7 @@ select{max-width:min(44vw,210px)}
 .stop{display:grid;grid-template-columns:minmax(0,1fr) 118px 40px;gap:6px;align-items:center}
 .stop select{min-height:40px}.stop button{min-height:40px;padding:0;box-shadow:none;background:rgba(15,76,129,.09);font-size:18px}
 .note{margin:0;font-size:13px;opacity:.82}
-#help .gq{margin:14px 0 6px;font-size:15px}#help .gearpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#help .gearpick button{min-height:50px;font-size:16px;font-weight:800;background:var(--accent);color:#fff}
+#help .gq{margin:14px 0 6px;font-size:15px}#help .gearpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#help .gearpick button{min-height:50px;font-size:16px;font-weight:800;background:rgba(15,76,129,.1);color:var(--ink,#16202a)}#help .gearpick button.on{background:var(--accent);color:#fff}
 #card{position:fixed;left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 74px);width:min(350px,calc(100vw - 24px));z-index:7;max-height:calc(100dvh - 220px);overflow-y:auto;user-select:text;-webkit-user-select:text}
 #card h2{font:800 18px/1.15 Archivo,sans-serif;margin:0 28px 4px 0;display:flex;gap:8px;align-items:center}
 #card .dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -125,14 +125,14 @@ select{max-width:min(44vw,210px)}
   <div id="rOut"></div>
 </div>
 <div id="card" class="pill hide"></div>
-<div id="help" class="pill">
+<div id="help" class="pill hide">
   <h1>The whole ski area in 3D</h1>
   <p>Madonna di Campiglio, Pinzolo and Folgarida–Marilleva: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in Campiglio right now, so you can see which slopes are in the sun and which are in the cold shade.</p>
   <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, Shift+arrow keys, or the buttons by the compass (3D/2D tilts). On a phone, twist two fingers to rotate and slide two fingers up or down to tilt. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
   <small>Map data © OpenStreetMap contributors (ODbL). Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
-  <p class="gq"><b>What are you riding today?</b></p><div class="gearpick"><button id="gSki" class="pri">Skis</button><button id="gBoard" class="pri">Snowboard</button></div>
+  <p class="gq"><b>Riding</b> (remembered on this device and in your profile)</p><div class="gearpick"><button id="gSki">Skis</button><button id="gBoard">Snowboard</button></div><button id="hClose">Done</button>
 </div>
 <div id="joy"><div id="knob"></div></div>
 <button id="fast">Fast</button>
@@ -512,7 +512,7 @@ const skier=new THREE.Group();{const M=c=>new THREE.MeshLambertMaterial({color:c
  b(.09,.03,1.7,ski,-.14,.1,.1);b(.09,.03,1.7,ski,.14,.1,.1);
  const pole=new THREE.CylinderGeometry(.012,.012,1.2,5);[-.36,.36].forEach(x=>{const o=new THREE.Mesh(pole,dark);o.position.set(x,.74,.2);o.rotation.x=-.35;skier.add(o)})}
 skier.children.forEach(c=>{c.position.z*=-1;c.rotation.x*=-1});scene.add(skier);
-const gear={kind:'ski',body:new THREE.Group(),skis:new THREE.Group(),board:new THREE.Group(),carrySki:new THREE.Group(),carryBoard:new THREE.Group()};
+const gear={kind:(()=>{try{return localStorage.getItem('urc_gear')==='board'?'board':'ski'}catch(e){return 'ski'}})(),body:new THREE.Group(),skis:new THREE.Group(),board:new THREE.Group(),carrySki:new THREE.Group(),carryBoard:new THREE.Group()};
 {[...skier.children].forEach(c=>{skier.remove(c);const isSki=c.material&&c.material.color&&c.material.color.getHex()===0xf2b632,isPole=c.geometry&&c.geometry.type==='CylinderGeometry';(isSki||isPole?gear.skis:gear.body).add(c)});
  const M=c=>new THREE.MeshLambertMaterial({color:c});const bm=M(0x13b5a6),bk=M(0x111418);
  const bd=new THREE.Mesh(new THREE.BoxGeometry(.3,.035,1.55),bm);bd.position.y=.06;bd.castShadow=true;gear.board.add(bd);[-.25,.25].forEach(z=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.26,.08,.16),bk);b.position.set(0,.1,z);gear.board.add(b)});
@@ -731,7 +731,11 @@ $('go').onchange=()=>{const p=PL[+$('go').value];$('go').value='';$('go').blur()
  '<optgroup label="Lifts">'+liftObjs.map((o,i)=>`<option value="l${i}">${o.L.n}</option>`).join('')+'</optgroup>'}
 $('rideS').onchange=()=>{const v=$('rideS').value;$('rideS').value='';$('rideS').blur();if(v)startRide(v,mode==='walk'?'walk':'follow')};
 $('bRoute').onclick=()=>{const on=$('routep').classList.toggle('hide');$('bRoute').classList.toggle('on',!on);if(!on)closePlan()};
-$('bHelp').onclick=()=>$('help').classList.remove('hide');const pickGear=k=>{gear.kind=k;st.onFoot=null;$('help').classList.add('hide')};$('gSki').onclick=()=>pickGear('ski');$('gBoard').onclick=()=>pickGear('board');
+$('bHelp').onclick=()=>$('help').classList.remove('hide');// Gear (skis or snowboard): no start screen. Remembered in localStorage ('urc_gear') and, when signed in, in the profile (plan.js).
+const GEARK='urc_gear';
+function setGear(k,quiet){if(k!=='ski'&&k!=='board')return;gear.kind=k;try{localStorage.setItem(GEARK,k)}catch(e){}st.onFoot=null;
+ $('gSki').classList.toggle('on',k==='ski');$('gBoard').classList.toggle('on',k==='board');if(!quiet&&typeof gearChosen==='function')gearChosen(k)}
+$('gSki').onclick=()=>setGear('ski');$('gBoard').onclick=()=>setGear('board');$('hClose').onclick=()=>$('help').classList.add('hide');setGear(gear.kind,true);
 
 // ---------- labels ----------
 const lbWrap=$('labels'),labels=[];let order=[];
