@@ -1245,8 +1245,8 @@ const fmtM=e=>e?Math.round(e).toLocaleString('en')+' m':'';
 const SPOTCAT={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'};
 let IDX=null;
 function index(){if(IDX)return IDX;IDX=[];
- huts.forEach((h,i)=>IDX.push({t:h.n,s:`${h.ap?'Après':'Mountain hut'} · ${h.a} · ${fmtM(h.e)}`,ic:h.ap?'apres':'hut',kind:h.ap?'apres':'hut',go:()=>{fly(h.x,h.z,2200);showCard('hut',i)}}));
- SPOTS.forEach((s,i)=>IDX.push({t:s.n,s:`${SPOTCAT[s.c]||'Town spot'} · ${s.t}`,ic:'food',kind:'spot',go:()=>{fly(s.x,s.z,1100);showCard('spot',i)}}));
+ huts.forEach((h,i)=>IDX.push({x:h.x,z:h.z,t:h.n,s:`${h.ap?'Après':'Mountain hut'} · ${h.a} · ${fmtM(h.e)}`,ic:h.ap?'apres':'hut',kind:h.ap?'apres':'hut',go:()=>{fly(h.x,h.z,2200);showCard('hut',i)}}));
+ SPOTS.forEach((s,i)=>IDX.push({x:s.x,z:s.z,t:s.n,s:`${SPOTCAT[s.c]||'Town spot'} · ${s.t}`,ic:'food',kind:'spot',go:()=>{fly(s.x,s.z,1100);showCard('spot',i)}}));
  const seen=new Map();runs.forEach(o=>{if(!o.r.n||isShared(o.r))return;const k=runKey(o.r),c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
  [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,
   go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
@@ -1286,14 +1286,19 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))
 let listKind=null,listArea='All',curList=null;
 function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
 function openList(k){closeSugg();if(k==='plan'){openPlan();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
+// Where the user is, for "nearest first" lists. No GPS yet: saved "You are here", else basecamp, else the map centre.
+function userRef(){if(hasMe)return{x:st.pos.x,z:st.pos.z,what:'where you are'};const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b)return{x:b.x,z:b.z,what:'your basecamp'};
+ return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'}}
+const fmtDist=m=>m<950?Math.max(50,Math.round(m/50)*50)+' m':(m/1000).toFixed(m<9950?1:0)+' km';
 function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas=null;
  if(k==='apres'){title='Après';rows=all.filter(r=>r.kind==='apres'||(r.kind==='spot'&&/Après|Bar|Night/.test(r.s)))}
  else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
  else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
  else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
  else{title='Lifts';areas=['All','Campiglio','Pinzolo','Folgarida'];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>Object.assign({},r,{e:liftOpen(r.L,day)?'Open today':'Closed today'}))}
+ let near=null;if(k==='apres'||k==='huts'||k==='spots'){near=userRef();rows=rows.map(r=>Object.assign({},r,{d:Math.hypot(r.x-near.x,r.z-near.z)})).sort((a,b)=>a.d-b.d).map(r=>Object.assign(r,{e:fmtDist(r.d)}))}
  listp._rows=rows;
- listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
+ listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${near?' · nearest to '+near.what+' first':''}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
  listp.querySelectorAll('.lfil [data-a]').forEach(b=>b.onclick=()=>{listArea=b.dataset.a;renderList(k)});
  listp.querySelectorAll('.srow').forEach(b=>b.onclick=()=>listp._rows[+b.dataset.i].go())}
 chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.classList.contains('on')&&active){hidePage(active);return}openList(b.dataset.c)});
