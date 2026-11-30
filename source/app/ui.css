@@ -15,6 +15,8 @@
 #sq::-webkit-search-cancel-button,#sq::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 #sbox button{min-height:44px;width:44px;padding:0;border-radius:50%;box-shadow:none;background:transparent;display:grid;place-items:center;color:var(--sub)}
 #sbox #sDir{color:#fff;background:var(--accent)}
+#sbox #sMe>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eef2f6;color:var(--sub);font:800 13px Archivo,sans-serif}
+#sbox #sMe.in>span{background:#7c3aed;color:#fff}
 #sbox #sClr{display:none}#sbox.has #sClr{display:grid}
 #sugg{position:fixed;z-index:31;top:calc(var(--safeT) + 66px);left:12px;width:384px;max-height:min(62vh,520px);overflow-y:auto;background:var(--surf);border-radius:16px;box-shadow:0 4px 18px rgba(20,32,43,.22);padding:6px 0;display:none;-webkit-overflow-scrolling:touch}
 #sugg.show{display:block}

@@ -1,44 +1,52 @@
-// SkiTrip trip API: a Neon Function (slug "tripapi") between the static map page and Postgres.
-// No dependencies: it talks to Postgres through Neon's SQL-over-HTTP endpoint with plain fetch.
-// Every request carries the trip's invite code; nothing is reachable without it.
-// The page never sees a database credential: DATABASE_URL is injected into the function by Neon.
+// SkiTrip trip API: a Neon Function (slug "tripapi") between the map page / iOS app and Postgres + Neon Auth.
+// No dependencies: Postgres via Neon's SQL-over-HTTP endpoint, auth via Neon Auth (Managed Better Auth) server-to-server.
 //
-// POST JSON {code, action, member?, ...}. Actions:
-//   load                                    → trip, members, places, plan items
-//   update_member {member, name?, gear?, skill?}
-//   save_item     {member, item:{id?, day, start_time?, end_time?, kind, title, place_id?, notes?, route?}}
-//   delete_item   {member, id}               (soft delete: archived_at)
-//   rsvp          {member, id, status}       ('going' | 'maybe' | 'out')
+// Sign-in (email one-time code) goes through this function, because Safari blocks Neon Auth's cross-site cookie on the
+// github.io page. The function keeps the signed session cookie value and hands it to the client as an opaque token; the
+// client sends it back as `Authorization: Bearer <token>` and the function checks it with Neon Auth (cached briefly).
+//
+// POST JSON {action, ...}. Public: regions, auth_send {email}, auth_verify {email, otp}.
+// Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
+//   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id},
+//   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status}.
+// Groups are trips (one group per trip). Invite codes are only for joining; plans need membership.
 
 const ORIGINS = new Set([
   'https://brennerjames4-png.github.io',
   'http://localhost:8765', 'http://127.0.0.1:8765',
   'capacitor://localhost',            // the SkiTrip iOS app (Capacitor)
 ]);
+const SITE = 'https://brennerjames4-png.github.io';   // origin presented to Neon Auth (a trusted origin)
+const AUTH = process.env.NEON_AUTH_BASE_URL || 'https://ep-cold-rain-bg9qsluv.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
+const COOKIE = '__Secure-neon-auth.session_token';
 const KINDS = new Set(['ski_route', 'lunch', 'apres', 'dinner', 'lesson', 'rental', 'transfer', 'meetup', 'free', 'custom']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
 
 class Bad extends Error { constructor(msg, status = 400) { super(msg); this.status = status; } }
 
 const DB = process.env.DATABASE_URL;
 const SQL_URL = DB ? `https://${new URL(DB).hostname}/sql` : null;
-
+const enc = p => p == null ? null : typeof p === 'object' ? JSON.stringify(p) : String(p);
 async function sql(query, params = []) {
-  const r = await fetch(SQL_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Neon-Connection-String': DB },
-    body: JSON.stringify({ query, params: params.map(p => p == null ? null : typeof p === 'object' ? JSON.stringify(p) : String(p)) }),
-  });
+  const r = await fetch(SQL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Neon-Connection-String': DB },
+    body: JSON.stringify({ query, params: params.map(enc) }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.message || `db ${r.status}`);
   return j.rows;
 }
-// Wrap a query so it returns one JSON array (avoids per-type parsing on the HTTP endpoint).
+// Several statements in one transaction.
+async function tx(queries) {
+  const r = await fetch(SQL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Neon-Connection-String': DB, 'Neon-Batch-Isolation-Level': 'ReadCommitted' },
+    body: JSON.stringify({ queries: queries.map(([query, params = []]) => ({ query, params: params.map(enc) })) }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || `db ${r.status}`);
+  return j;
+}
 const many = async (q, p) => (await sql(`select coalesce(json_agg(t), '[]'::json) as j from (${q}) t`, p))[0].j;
 const one = async (q, p) => (await many(q, p))[0] || null;
-// Data-modifying statements can't sit in a subquery, so writes run as top-level CTEs ending in `select ... from t`.
 const write1 = async (ctes, p) => ((await sql(`with ${ctes} select coalesce(json_agg(t), '[]'::json) as j from t`, p))[0].j)[0] || null;
 
 const str = (v, max, name) => {
@@ -47,20 +55,47 @@ const str = (v, max, name) => {
   return v.trim().slice(0, max) || null;
 };
 
-async function tripFor(code) {
-  if (typeof code !== 'string' || code.length < 6 || code.length > 40) throw new Bad('Unknown trip code', 403);
-  const t = await one(`select tr.id, tr.name, tr.start_date, tr.end_date, tr.status, tr.basecamp_place_id,
-      json_build_object('slug', r.slug, 'name', r.name, 'timezone', r.timezone, 'map_version', r.map_version) as region,
-      tr.region_id
-    from trips tr join regions r on r.id = tr.region_id where tr.invite_code = $1`, [code]);
-  if (!t) throw new Bad('Unknown trip code', 403);
-  return t;
+// ---------- auth (Neon Auth, server-to-server) ----------
+async function authCall(path, { body, token } = {}) {
+  const headers = { Origin: SITE };
+  if (body) headers['Content-Type'] = 'application/json';
+  if (token) headers.Cookie = `${COOKIE}=${token}`;
+  const r = await fetch(AUTH + path, { method: body ? 'POST' : 'GET', headers, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => null);
+  return { r, j };
 }
-async function memberOf(trip, member) {
-  if (!UUID.test(member || '')) throw new Bad('Pick who you are first', 403);
-  const m = await one(`select profile_id from trip_members where trip_id = $1 and profile_id = $2`, [trip.id, member]);
-  if (!m) throw new Bad('Not a member of this trip', 403);
-  return member;
+const sessionCache = new Map();   // token -> {user, until}
+async function userFor(request) {
+  const h = request.headers.get('authorization') || '';
+  const token = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
+  if (!token || token.length > 400) throw new Bad('Sign in first', 401);
+  const c = sessionCache.get(token);
+  if (c && c.until > Date.now()) return { ...c.user, token };
+  const { r, j } = await authCall('/get-session', { token });
+  if (!r.ok || !j || !j.user) { sessionCache.delete(token); throw new Bad('Your sign-in has expired. Sign in again.', 401); }
+  const user = { id: j.user.id, email: j.user.email, name: j.user.name };
+  if (sessionCache.size > 500) sessionCache.clear();
+  sessionCache.set(token, { user, until: Date.now() + 120000 });
+  return { ...user, token };
+}
+// The person's profile row (created on first sign-in).
+async function profileFor(user) {
+  let p = await one(`select id, display_name as name, default_gear as gear from profiles where auth_user_id = $1`, [user.id]);
+  if (!p) {
+    const nm = (user.name && user.name.trim()) || String(user.email || 'Skier').split('@')[0].replace(/[._-]+/g, ' ').slice(0, 40);
+    p = await write1(`t as (insert into profiles (display_name, auth_user_id) values ($1, $2)
+      on conflict (auth_user_id) do update set auth_user_id = excluded.auth_user_id returning id, display_name as name, default_gear as gear)`, [nm, user.id]);
+  }
+  return p;
+}
+async function tripOf(profile, tripId) {
+  if (!UUID.test(tripId || '')) throw new Bad('Pick a group first', 400);
+  const t = await one(`select tr.id, tr.name, tr.start_date, tr.end_date, tr.status, tr.invite_code, tr.region_id, m.role,
+      json_build_object('slug', r.slug, 'name', r.name, 'timezone', r.timezone, 'map_version', r.map_version) as region
+    from trips tr join regions r on r.id = tr.region_id join trip_members m on m.trip_id = tr.id and m.profile_id = $2
+    where tr.id = $1`, [tripId, profile.id]);
+  if (!t) throw new Bad('You are not in this group', 403);
+  return t;
 }
 async function itemOf(trip, id) {
   if (!UUID.test(id || '')) throw new Bad('Bad item id');
@@ -68,39 +103,150 @@ async function itemOf(trip, id) {
   if (!it) throw new Bad('Plan item not found', 404);
   return id;
 }
+const newCode = () => 'ski-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 
 const ITEMS = `select i.id, i.day, to_char(i.start_time, 'HH24:MI') as start_time, to_char(i.end_time, 'HH24:MI') as end_time,
     i.kind, i.title, i.place_id, i.notes, i.route, i.sort_order, i.created_by, i.updated_at,
     coalesce((select json_agg(json_build_object('profile_id', pp.profile_id, 'status', pp.status))
               from plan_item_people pp where pp.plan_item_id = i.id), '[]'::json) as people
   from plan_items i where i.trip_id = $1 and i.archived_at is null`;
+const MEMBERS = `select p.id, p.display_name as name, m.role, m.gear, m.skill, (p.auth_user_id is not null) as claimed
+  from trip_members m join profiles p on p.id = m.profile_id where m.trip_id = $1 and m.status <> 'declined'
+  order by (m.role = 'owner') desc, p.created_at`;
+const MY_TRIPS = `select tr.id, tr.name, tr.start_date, tr.end_date, tr.status, tr.invite_code, m.role, r.slug as region_slug, r.name as region_name,
+    (select count(*) from trip_members x where x.trip_id = tr.id and x.status <> 'declined')::int as members
+  from trip_members m join trips tr on tr.id = m.trip_id join regions r on r.id = tr.region_id
+  where m.profile_id = $1 order by tr.start_date nulls last, tr.created_at`;
 
-const actions = {
-  async load(trip) {
+const PUBLIC = {
+  async regions() {
+    return { regions: await many(`select r.slug, r.name, r.country, r.center_lat, r.center_lon, r.map_version,
+        coalesce((select json_agg(json_build_object('name', a.name, 'open', a.season_open, 'close', a.season_close) order by a.name)
+                  from region_areas a where a.region_id = r.id), '[]'::json) as areas
+      from regions r order by r.name`) };
+  },
+  async auth_send(b) {
+    const email = str(b.email, 254, 'email');
+    if (!email || !EMAIL.test(email)) throw new Bad('Enter a valid email address');
+    const { r, j } = await authCall('/email-otp/send-verification-otp', { body: { email: email.toLowerCase(), type: 'sign-in' } });
+    if (!r.ok) throw new Bad((j && j.message) || 'Could not send the code. Try again in a minute.', r.status === 429 ? 429 : 400);
+    return { ok: true };
+  },
+  async auth_verify(b) {
+    const email = str(b.email, 254, 'email'), otp = str(b.otp, 12, 'code');
+    if (!email || !otp) throw new Bad('Enter the code from the email');
+    const r = await fetch(AUTH + '/sign-in/email-otp', { method: 'POST', headers: { Origin: SITE, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.toLowerCase(), otp: otp.replace(/\s+/g, '') }) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.user) throw new Bad(j && j.code === 'TOO_MANY_ATTEMPTS' ? 'Too many tries. Ask for a new code.' : 'That code didn\'t work. Check it or ask for a new one.', 400);
+    const ck = (r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get('set-cookie') || '']).find(c => c.startsWith(COOKIE + '='));
+    const token = ck && ck.slice(COOKIE.length + 1).split(';')[0];
+    if (!token) throw new Error('no session cookie from auth');
+    const user = { id: j.user.id, email: j.user.email, name: j.user.name };
+    sessionCache.set(token, { user, until: Date.now() + 120000 });
+    const profile = await profileFor(user);
+    return { token, email: user.email, profile };
+  },
+};
+
+const PRIVATE = {
+  async auth_signout(_b, user) { sessionCache.delete(user.token); await authCall('/sign-out', { body: {}, token: user.token }); return { ok: true }; },
+
+  // Delete your account (required by Apple for apps with sign-in): removes the login, takes you out of every group,
+  // hands groups you own to another signed-in member, and leaves plan items you added credited to "Former member".
+  async delete_account(b, user, me) {
+    if (b.confirm !== 'DELETE') throw new Bad('Confirm first');
+    await tx([
+      [`delete from trips t where exists (select 1 from trip_members m where m.trip_id = t.id and m.profile_id = $1)
+         and not exists (select 1 from trip_members m where m.trip_id = t.id and m.profile_id <> $1)`, [me.id]],
+      [`update trip_members m set role = 'owner' where m.trip_id in (select trip_id from trip_members where profile_id = $1 and role = 'owner')
+         and m.profile_id = (select x.profile_id from trip_members x join profiles p on p.id = x.profile_id
+           where x.trip_id = m.trip_id and x.profile_id <> $1 and p.auth_user_id is not null order by x.joined_at limit 1)`, [me.id]],
+      [`delete from trip_members where profile_id = $1`, [me.id]],
+      [`delete from plan_item_people where profile_id = $1`, [me.id]],
+      [`update profiles set auth_user_id = null, display_name = 'Former member', avatar_url = null, default_gear = null where id = $1`, [me.id]],
+      [`delete from neon_auth."user" where id::text = $1`, [user.id]],
+    ]);
+    sessionCache.delete(user.token);
+    return { ok: true };
+  },
+
+  async me(_b, user, me) { return { email: user.email, profile: me, trips: await many(MY_TRIPS, [me.id]) }; },
+
+  async update_me(b, user, me) {
+    const name = str(b.name, 40, 'name');
+    const gear = b.gear == null ? null : ['ski', 'board'].includes(b.gear) ? b.gear : (() => { throw new Bad('gear is ski or board'); })();
+    const skill = b.skill == null ? null : ['beginner', 'intermediate', 'advanced'].includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
+    await sql(`update profiles set display_name = coalesce($2, display_name), default_gear = coalesce($3, default_gear) where id = $1`, [me.id, name, gear]);
+    if (gear || skill) await sql(`update trip_members set gear = coalesce($2, gear), skill = coalesce($3, skill) where profile_id = $1`, [me.id, gear, skill]);
+    return { ok: true };
+  },
+
+  async create_trip(b, user, me) {
+    const name = str(b.name, 80, 'name'); if (!name) throw new Bad('Give the group a name');
+    const sd = b.start_date || null, ed = b.end_date || null;
+    if ((sd && !DAY.test(sd)) || (ed && !DAY.test(ed))) throw new Bad('Dates are YYYY-MM-DD');
+    if (sd && ed && ed < sd) throw new Bad('The trip ends before it starts');
+    const region = await one(`select id from regions where slug = $1`, [String(b.region || 'campiglio-dolomiti')]);
+    if (!region) throw new Bad('Unknown ski area');
+    const n = await one(`select count(*)::int as n from trip_members where profile_id = $1 and role = 'owner'`, [me.id]);
+    if (n.n >= 20) throw new Bad('You already run 20 groups');
+    const t = await write1(`ins as (insert into trips (region_id, name, start_date, end_date, created_by, invite_code)
+        values ($1, $2, $3::date, $4::date, $5, $6) returning id, invite_code),
+      t as (insert into trip_members (trip_id, profile_id, role) select id, $5, 'owner' from ins returning trip_id as id)`,
+      [region.id, name, sd, ed, me.id, newCode()]);
+    return { trip: (await many(MY_TRIPS, [me.id])).find(x => x.id === t.id) };
+  },
+
+  async join_trip(b, user, me) {
+    const code = str(b.code, 40, 'code');
+    const t = code && await one(`select id from trips where invite_code = $1`, [code]);
+    if (!t) throw new Bad('That invite link isn\'t valid any more. Ask for a new one.', 404);
+    await sql(`insert into trip_members (trip_id, profile_id, role) values ($1, $2, 'member') on conflict do nothing`, [t.id, me.id]);
+    const unclaimed = await many(`select p.id, p.display_name as name from trip_members m join profiles p on p.id = m.profile_id
+      where m.trip_id = $1 and p.auth_user_id is null order by p.created_at`, [t.id]);
+    return { trip: (await many(MY_TRIPS, [me.id])).find(x => x.id === t.id), unclaimed };
+  },
+
+  // Take over a placeholder member (e.g. "Rider 2" from before sign-in existed): their plan history becomes yours.
+  async claim_member(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
+    if (!UUID.test(b.profile_id || '')) throw new Bad('Pick a name');
+    const ph = await one(`select p.id from profiles p join trip_members m on m.profile_id = p.id and m.trip_id = $1
+      where p.id = $2 and p.auth_user_id is null`, [trip.id, b.profile_id]);
+    if (!ph) throw new Bad('Someone has already taken that name');
+    const auto = String(user.email || '').split('@')[0].replace(/[._-]+/g, ' ').slice(0, 40);
+    const keepName = me.name && me.name !== auto && me.name !== user.name;
+    // Move everything the signed-in profile has onto the placeholder, then give the placeholder this login.
+    await tx([
+      [`delete from trip_members m where m.profile_id = $1 and exists (select 1 from trip_members x where x.trip_id = m.trip_id and x.profile_id = $2)`, [me.id, ph.id]],
+      [`update trip_members set profile_id = $2 where profile_id = $1`, [me.id, ph.id]],
+      [`delete from plan_item_people pp where pp.profile_id = $1 and exists (select 1 from plan_item_people x where x.plan_item_id = pp.plan_item_id and x.profile_id = $2)`, [me.id, ph.id]],
+      [`update plan_item_people set profile_id = $2 where profile_id = $1`, [me.id, ph.id]],
+      [`update plan_items set created_by = $2 where created_by = $1`, [me.id, ph.id]],
+      [`update trips set created_by = $2 where created_by = $1`, [me.id, ph.id]],
+      [`update profiles set auth_user_id = null where id = $1`, [me.id]],
+      [`update profiles set auth_user_id = $2 where id = $1`, [ph.id, user.id]],
+      [`delete from profiles where id = $1`, [me.id]],
+      // Someone who already chose their own name keeps it; a brand-new sign-in takes the placeholder's name.
+      ...(keepName ? [[`update profiles set display_name = $2 where id = $1`, [ph.id, me.name]]] : []),
+    ]);
+    return { ok: true, profile: await one(`select id, display_name as name, default_gear as gear from profiles where id = $1`, [ph.id]) };
+  },
+
+  async load(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
     const [members, places, items] = await Promise.all([
-      many(`select p.id, p.display_name as name, m.role, m.gear, m.skill
-            from trip_members m join profiles p on p.id = m.profile_id
-            where m.trip_id = $1 and m.status <> 'declined' order by (m.role = 'owner') desc, p.created_at`, [trip.id]),
+      many(MEMBERS, [trip.id]),
       many(`select id, map_key, kind, name, lat, lon, elevation_m, is_apres from places where region_id = $1 order by name`, [trip.region_id]),
       many(ITEMS + ` order by i.day, i.start_time nulls last, i.sort_order, i.created_at`, [trip.id]),
     ]);
     delete trip.region_id;
-    return { trip, members, places, items };
+    return { trip, me: me.id, members, places, items };
   },
 
-  async update_member(trip, b) {
-    const me = await memberOf(trip, b.member);
-    const name = str(b.name, 40, 'name');
-    const gear = b.gear == null ? null : ['ski', 'board'].includes(b.gear) ? b.gear : (() => { throw new Bad('gear is ski or board'); })();
-    const skill = b.skill == null ? null : ['beginner', 'intermediate', 'advanced'].includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
-    if (name) await sql(`update profiles set display_name = $2 where id = $1`, [me, name]);
-    if (gear || skill) await sql(`update trip_members set gear = coalesce($3, gear), skill = coalesce($4, skill)
-                                  where trip_id = $1 and profile_id = $2`, [trip.id, me, gear, skill]);
-    return { ok: true };
-  },
-
-  async save_item(trip, b) {
-    const me = await memberOf(trip, b.member);
+  async save_item(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
     const it = b.item || {};
     if (!DAY.test(it.day || '')) throw new Bad('Pick a day');
     if (!KINDS.has(it.kind)) throw new Bad('Unknown kind');
@@ -128,29 +274,29 @@ const actions = {
                   (select coalesce(max(sort_order), 0) + 1 from plan_items where trip_id = $1 and day = $2::date))
           returning id),
         t as (insert into plan_item_people (plan_item_id, profile_id, status) select id, $10::uuid, 'going' from ins returning plan_item_id as id)`,
-        [trip.id, it.day, st, et, it.kind, title, place, notes, route, me]);
+        [trip.id, it.day, st, et, it.kind, title, place, notes, route, me.id]);
     }
     return { item: await one(ITEMS + ` and i.id = $2`, [trip.id, row.id]) };
   },
 
-  async delete_item(trip, b) {
-    await memberOf(trip, b.member);
+  async delete_item(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
     await sql(`update plan_items set archived_at = now() where id = $1 and trip_id = $2`, [await itemOf(trip, b.id), trip.id]);
     return { ok: true };
   },
 
-  async rsvp(trip, b) {
-    const me = await memberOf(trip, b.member);
+  async rsvp(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
     if (!['going', 'maybe', 'out'].includes(b.status)) throw new Bad('status is going, maybe or out');
     const id = await itemOf(trip, b.id);
     await sql(`insert into plan_item_people (plan_item_id, profile_id, status) values ($1, $2, $3)
-               on conflict (plan_item_id, profile_id) do update set status = excluded.status`, [id, me, b.status]);
+               on conflict (plan_item_id, profile_id) do update set status = excluded.status`, [id, me.id, b.status]);
     return { ok: true };
   },
 };
 
 function cors(origin) {
-  const h = { 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
+  const h = { 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' };
   if (ORIGINS.has(origin)) h['Access-Control-Allow-Origin'] = origin;
   return h;
 }
@@ -160,17 +306,18 @@ export default {
   async fetch(request) {
     const origin = request.headers.get('origin') || '';
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
-    if (request.method === 'GET') return json({ ok: true, service: 'urcskitrip trip api' }, 200, origin);
+    if (request.method === 'GET') return json({ ok: true, service: 'skitrip trip api' }, 200, origin);
     if (request.method !== 'POST') return json({ error: 'POST only' }, 405, origin);
     try {
       if (!SQL_URL) throw new Error('DATABASE_URL missing');
       const raw = await request.text();
       if (raw.length > 20000) throw new Bad('Request too large', 413);
       const b = JSON.parse(raw || '{}');
-      const fn = Object.hasOwn(actions, b.action) ? actions[b.action] : null;
-      if (!fn) throw new Bad('Unknown action');
-      const trip = await tripFor(b.code);
-      return json(await fn(trip, b), 200, origin);
+      if (Object.hasOwn(PUBLIC, b.action)) return json(await PUBLIC[b.action](b), 200, origin);
+      if (!Object.hasOwn(PRIVATE, b.action)) throw new Bad('Unknown action');
+      const user = await userFor(request);
+      const me = await profileFor(user);
+      return json(await PRIVATE[b.action](b, user, me), 200, origin);
     } catch (e) {
       if (e instanceof Bad) return json({ error: e.message }, e.status, origin);
       if (e instanceof SyntaxError) return json({ error: 'Bad JSON' }, 400, origin);

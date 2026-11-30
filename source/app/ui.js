@@ -22,6 +22,7 @@ const P={search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3
  follow:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 21l2.5-9H11l-1.5 9H6zm12 0h-3.5L13 12h2.5L18 21zM4 21h16v2H4z',
  map:'M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2V2.3l-6 2.2zM10 5l4 1.4v12.6L10 17.6V5z',dot:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
  info:'M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z',
+ person:'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z',
  rotl:'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z',rotr:'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z'};
 const svgURL=(d,fill)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='${fill||'#000'}' d='${d}'/></svg>`)}")`;
 const R=document.documentElement.style;Object.entries(P).forEach(([k,d])=>R.setProperty('--i-'+k,svgURL(d)));
@@ -34,7 +35,7 @@ const isPhone=()=>innerWidth<768;
 const B=document.body;B.dataset.mode='over';
 
 // ---------- build the shell ----------
-const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search huts, runs, lifts, towns" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button>`);
+const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Account and groups" title="Account and groups"><span>${ic('person')}</span></button>`);
 const sugg=el('div',{id:'sugg',role:'listbox'});
 const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['plan','Your plan','cal']];
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
@@ -47,7 +48,7 @@ const backMap=el('button',{id:'backMap'},`${ic('back')}Back to map`);
 const toast=el('div',{id:'toast',role:'status'});
 [sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
 B.appendChild($('clock'));lyr.appendChild($('legend'));
-lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
+lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
 lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 
@@ -59,7 +60,7 @@ const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.a
 // Typing in any field must not drive the 3D camera (the map listens for keys on window).
 ['keydown','keyup'].forEach(t=>document.addEventListener(t,e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.stopPropagation()}));
 
-const showToast=(msg,ms=3200)=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),ms)};
+const showToast=window.showToast=(msg,ms=3200)=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),ms)};
 
 // ---------- camera fly-to ----------
 let tw=null;
@@ -228,7 +229,10 @@ try{if(CapGeo)CapGeo.checkPermissions().then(r=>{if(r.location==='granted')start
 window.__gps=gps;
 fLayers.onclick=()=>lyr.classList.toggle('show');
 lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click();lyr.classList.remove('show')});
-$('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};
+$('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};$('lyrAreas').onclick=()=>{lyr.classList.remove('show');openPlan('areas')};
+$('sMe').onclick=()=>{closeSugg();openPlan(authed()?(activeTrip()?'account':'groups'):'plan')};
+// Account button shows your initials once signed in.
+(function meBtn(){const b=$('sMe');const n=authed()&&plan.me&&plan.me.profile&&plan.me.profile.name;b.classList.toggle('in',!!n);b.firstChild.innerHTML=n?initials(n):ic('person');setTimeout(meBtn,1500)})();
 backMap.onclick=()=>$('bOver').click();
 // Mirror the view mode from the (hidden) mode buttons.
 const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollow').classList.contains('on')?'follow':'over';
