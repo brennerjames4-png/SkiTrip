@@ -86,6 +86,7 @@ select{max-width:min(44vw,210px)}
 .hide{display:none!important}
 @media(max-width:600px){#where>span{display:none}#bot{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}.grp{justify-content:space-between}.grp>*{flex:1 1 0;padding:0 4px!important;font-size:14px!important;white-space:nowrap;overflow:hidden}#g1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 42px}#where b{font-size:15px}.grp.sel select{max-width:none}.lg{display:none}.sm{display:inline}#legend{display:none}.panel{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 108px)!important;max-height:calc(100dvh - 200px)}#joy{bottom:128px}#fast{bottom:150px}#card{max-height:calc(100dvh - 260px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/*__UICSS__*/
 </style>
 </head>
 <body>
@@ -115,8 +116,8 @@ select{max-width:min(44vw,210px)}
 <div id="help" class="pill">
   <h1>The whole ski area in 3D</h1>
   <p>Madonna di Campiglio, Pinzolo and Folgarida–Marilleva: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in Campiglio right now, so you can see which slopes are in the sun and which are in the cold shade.</p>
-  <p><b>Overview:</b> drag to rotate, pinch or scroll to zoom, two fingers (or right-drag) to pan. Tap a run, lift or hut, or tap anywhere on the snow to drop a pin.</p>
-  <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Go here</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
+  <p><b>Overview:</b> drag to rotate, pinch or scroll to zoom, two fingers (or right-drag) to pan. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
+  <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
   <small>Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
   <p class="gq"><b>What are you riding today?</b></p><div class="gearpick"><button id="gSki" class="pri">Skis</button><button id="gBoard" class="pri">Snowboard</button></div>
@@ -607,10 +608,10 @@ function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.rem
  else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.zb.toLocaleString('en')} → ${L.zt.toLocaleString('en')} m · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${u.e.toLocaleString('en')} m</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
  else if(k==='spot'){const u=SPOTS[i],pi=PL.findIndex(p=>p.spot===i);const cat={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'}[u.c];h=`<h2>${u.n}</h2><p><span class="tag">${cat}</span>${u.t} · in town</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
- else{const p=PL[i];h=`<h2>${p.n}</h2><p>${p.base?'Your basecamp. Saved on this phone. Tap a pin, spot or hut and choose “Set as basecamp” to move it.':'Dropped pin'}${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Go here</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button><button data-a="here" data-p="${i}">I'm here</button>${p.base?`<button class="rm" data-a="unbase">Clear basecamp</button>`:`<button data-a="base" data-p="${i}">Set as basecamp</button><button class="rm" data-a="rmpin">Remove pin</button>${PL.filter(q=>q.pin&&q.g==='Pins').length>1?'<button class="rm" data-a="rmall">Remove all pins</button>':''}`}`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
+ else{const p=PL[i];h=`<h2>${p.n}</h2><p>${p.base?'Your basecamp. Saved on this phone. Tap a pin, spot or hut and choose “Set as basecamp” to move it.':'Dropped pin'}${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Directions</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button><button data-a="here" data-p="${i}">I'm here</button>${p.base?`<button class="rm" data-a="unbase">Clear basecamp</button>`:`<button data-a="base" data-p="${i}">Set as basecamp</button><button class="rm" data-a="rmpin">Remove pin</button>${PL.filter(q=>q.pin&&q.g==='Pins').length>1?'<button class="rm" data-a="rmall">Remove all pins</button>':''}`}`}
  card.innerHTML='<button class="x" aria-label="Close">×</button>'+h+`<div class="acts">${acts}</div>`;card.querySelector('.x').onclick=()=>{card.classList.add('hide');card.dataset.k=''};
  card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,p=+b.dataset.p;
   if(a==='plan')planAddFromPlace(k,i);else if(a==='A')setA(p);else if(a==='B')setB(p);else if(a==='S')addStop(p,+(b.dataset.stay||0));else if(a==='here'){const q=PL[p];endRide();st.pos.set(q.x,0,q.z);saveMe();card.classList.add('hide');card.dataset.k=''}else if(a==='rmpin'){removePin(i)}else if(a==='rmall'){clearPins()}else if(a==='unbase'){clearBase()}else if(a==='base'){setBase(p);showCard('pin',PL.findIndex(q=>q.base))}
@@ -685,7 +686,7 @@ cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return
 function groundHit(){const o=ray.ray.origin,d=ray.ray.direction;let t=0;for(let i=0;i<4000;i++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(inside(x,z)&&y<=hAt(x,z))return{x,z};t+=Math.max(10,t*.004)}return null}
 const up=e=>{ptrs.delete(e.pointerId);pinch=0;mid=null;
  if(down&&down.moved<8&&performance.now()-down.t<450&&ptrs.size===0){nd.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(nd,cam);const hit=ray.intersectObjects(pickables.filter(p=>p.visible!==false),false)[0];
-  if(hit)showCard(hit.object.userData.kind,hit.object.userData.i);else if(mode==='over'){const g=groundHit();if(g){const pi=addPin(g.x,g.z);showCard('pin',pi)}else{card.classList.add('hide');card.dataset.k=''}}}
+  if(hit)showCard(hit.object.userData.kind,hit.object.userData.i);else if(mode==='over'){uiMapTap()}}
  if(ptrs.size===0)down=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='over')st.orb.r=Math.min(30000,Math.max(200,st.orb.r*Math.exp(e.deltaY*.0012)))},{passive:false});
@@ -707,7 +708,7 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
    while(adv>0&&R.i<P.length-1){const rem=R.seg[R.i]*(1-R.f);if(adv>=rem){adv-=rem;R.done+=rem;R.i++;R.f=0}else{R.f+=adv/R.seg[R.i];R.done+=adv;adv=0}}
    const a=P[R.i],b=P[Math.min(R.i+1,P.length-1)],f=R.f;st.pos.set(a.x+(b.x-a.x)*f,0,a.z+(b.z-a.z)*f);air=!!(b.air&&a.air);st.ry=a.y+(b.y-a.y)*f;
    const look=P[Math.min(R.i+4,P.length-1)],yaw=Math.atan2(-(look.x-st.pos.x),-(look.z-st.pos.z));if(Math.hypot(look.x-st.pos.x,look.z-st.pos.z)>.5)st.yaw+=((yaw-st.yaw+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*2.5);moving=air?0:1;
-   $('ride').classList.remove('hide');$('ride').innerHTML=`${R.name}<span>${Math.round(R.done/R.L*100)}% · ${air?'on the lift (3× speed)':b.bus?'transfer':'skiing'} · move or tap Map to stop</span>`;if(R.i>=P.length-1)endRide()}
+   $('ride').classList.remove('hide');$('ride').innerHTML=`${R.name}<span>${Math.round(R.done/R.L*100)}% · ${air?'on the lift (3× speed)':b.bus?'transfer':'skiing'} · move or tap Back to map to stop</span>`;if(R.i>=P.length-1)endRide()}
   const mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+jv.x,mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+jv.y;
   if((mx||mz)&&st.ride)endRide();
   if((mx||mz)&&mode==='walk'){const sp=(st.fast||keys.ShiftLeft?22:3.2)*dt,s=Math.sin(st.yaw),c=Math.cos(st.yaw),nx=st.pos.x+(-s*-mz+c*mx)*sp,nz=st.pos.z+(-c*-mz-s*mx)*sp;if(inside(nx,nz)){st.pos.x=nx;st.pos.z=nz}moving=1}
@@ -727,8 +728,9 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  drawLabels();renderer.render(scene,cam);requestAnimationFrame(frame)}
 
 /*__PLAN__*/
+/*__UI__*/
 window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem};
-renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet Spinale/.test(p.n)));
+renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet (Fiat )?Spinale/.test(p.n)));
 if(coarse)st.orb.r=21000;updateSun();setMode('over');
 $('load').classList.add('hide');requestAnimationFrame(frame);
 }

@@ -1,4 +1,4 @@
-// URCskitrip trip API: a Neon Function (slug "tripapi") between the static map page and Postgres.
+// SkiTrip trip API: a Neon Function (slug "tripapi") between the static map page and Postgres.
 // No dependencies: it talks to Postgres through Neon's SQL-over-HTTP endpoint with plain fetch.
 // Every request carries the trip's invite code; nothing is reachable without it.
 // The page never sees a database credential: DATABASE_URL is injected into the function by Neon.

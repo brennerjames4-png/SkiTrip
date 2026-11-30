@@ -1,4 +1,4 @@
--- URCskitrip schema v1
+-- SkiTrip schema v1
 -- Conventions: uuid ids, lat/lon (WGS84) never the app's local x/z, timestamptz,
 -- every trip-scoped table carries trip_id so RLS can later become "member of this trip",
 -- soft delete via archived_at where people might want to undo.
