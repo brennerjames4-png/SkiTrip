@@ -84,7 +84,7 @@ select{max-width:min(44vw,210px)}
 #ride span{display:block;font-weight:600;font-size:13px;opacity:.75}
 .grp{display:flex;gap:8px}.sm{display:none}
 .hide{display:none!important}
-@media(max-width:600px){#where>span{display:none}#bot{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}.grp{justify-content:space-between}.grp>*{flex:1 1 0;padding:0 4px!important;font-size:14px!important;white-space:nowrap;overflow:hidden}#g1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 42px}#where b{font-size:15px}.grp.sel select{max-width:none}.lg{display:none}.sm{display:inline}#legend{display:none}.panel{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 108px)!important;max-height:calc(100dvh - 200px)}#joy{bottom:128px}#fast{bottom:150px}#card{max-height:calc(100dvh - 260px)}}
+@media(max-width:600px){#where>span{display:none}#bot{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}.grp{justify-content:space-between}.grp>*{flex:1 1 0;padding:0 4px!important;font-size:14px!important;white-space:nowrap;overflow:hidden}#g1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 42px}#where b{font-size:15px}.grp.sel select{max-width:none}.lg{display:none}.sm{display:inline}#legend{display:none}.panel{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 108px)!important;max-height:calc(100dvh - 200px)}#joy{bottom:128px}#fast{bottom:150px}#card{max-height:calc(100dvh - 260px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -98,7 +98,7 @@ select{max-width:min(44vw,210px)}
 </div>
 <div id="ride" class="pill hide"></div>
 <div id="bot" class="bar">
-  <div class="grp" id="g1"><button id="bOver" class="on"><span class="lg">Overview</span><span class="sm">Map</span></button><button id="bWalk">Walk</button><button id="bFollow">Follow</button><button id="bRoute"><span class="lg">Route A→B</span><span class="sm">Route</span></button><button id="bHelp" aria-label="Help">?</button></div>
+  <div class="grp" id="g1"><button id="bOver" class="on"><span class="lg">Overview</span><span class="sm">Map</span></button><button id="bWalk">Walk</button><button id="bFollow">Follow</button><button id="bRoute"><span class="lg">Route A→B</span><span class="sm">Route</span></button><button id="bPlan">Plan</button><button id="bHelp" aria-label="Help">?</button></div>
   <div class="grp sel"><select id="go" aria-label="Go to a place"></select><select id="rideS" aria-label="Ski a run or ride a lift"></select></div>
 </div>
 <div id="routep" class="pill panel hide">
@@ -576,9 +576,9 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
  const warns=[];if(closedAny)warns.push('There is no open way at this date and time. This is the route on a normal ski day.');
  if(shut.size)warns.push(`Not running on ${fmtD(day)}: ${[...shut].join(', ')}. Pinzolo and Folgarida–Marilleva open on 3 Dec; Campiglio's full area opens on 27 Nov.`);
  if(late.length)warns.push(`You'd reach these lifts after they close: ${late.join(', ')}. Leave earlier, cut a stop, or plan a ski bus or taxi.`);
- $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasR?' · includes red runs':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rClear">Clear</button></div>`;
+ $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasR?' · includes red runs':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rSave">Save to plan</button><button id="rClear">Clear</button></div>`;
  lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);
- $('rRide').onclick=()=>startPathRide(lastRoute.pts,lastRoute.name,mode==='walk'?'walk':'follow');$('rClear').onclick=()=>{drawRoute(null);$('rOut').innerHTML='';lastRoute=null};
+ $('rRide').onclick=()=>startPathRide(lastRoute.pts,lastRoute.name,mode==='walk'?'walk':'follow');$('rClear').onclick=()=>{drawRoute(null);$('rOut').innerHTML='';lastRoute=null};$('rSave').onclick=planSaveRoute;
  if(mode==='over'){let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});st.orb.tx=mx/pts.length;st.orb.tz=mz/pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-st.orb.tx,q.z-st.orb.tz)));st.orb.r=Math.max(2500,Math.min(20000,r*2.6))}}
 $('rGo').onclick=findRoute;$('rSwap').onclick=()=>{const a=$('rFrom').value,b=$('rTo').value;if(a!=='me'){$('rFrom').value=b;$('rTo').value=a}};
 
@@ -591,7 +591,7 @@ function dropPlace(i){const f=$('rFrom').value,t=$('rTo').value;PL[i].g='Removed
 function removePin(i){const p=PL[i];if(!p||!p.pin)return;dropLabel(p.L);dropPlace(i)}
 function clearPins(){PL.forEach((p,i)=>{if(p.pin&&p.g==='Pins'){dropLabel(p.L);dropPlace(i)}})}
 function clearBase(){try{localStorage.removeItem(BASE_KEY)}catch(e){}const i=PL.findIndex(q=>q.base&&q.g==='Basecamp');dropLabel(baseL);baseL=null;if(i>=0){PL[i].base=false;dropPlace(i)}}
-function openRoute(){$('routep').classList.remove('hide');$('bRoute').classList.add('on')}
+function openRoute(){closePlan();$('routep').classList.remove('hide');$('bRoute').classList.add('on')}
 function setA(pi){openRoute();$('rFrom').value=String(pi);card.classList.add('hide');card.dataset.k=''}
 function setB(pi){openRoute();$('rTo').value=String(pi);card.classList.add('hide');card.dataset.k='';if($('rFrom').value)findRoute()}
 function addStop(pi,stay){openRoute();stops.push({p:pi,stay});renderStops();card.classList.add('hide');card.dataset.k=''}
@@ -607,13 +607,13 @@ function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.rem
  else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.zb.toLocaleString('en')} → ${L.zt.toLocaleString('en')} m · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${u.e.toLocaleString('en')} m</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
  else if(k==='spot'){const u=SPOTS[i],pi=PL.findIndex(p=>p.spot===i);const cat={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'}[u.c];h=`<h2>${u.n}</h2><p><span class="tag">${cat}</span>${u.t} · in town</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
  else{const p=PL[i];h=`<h2>${p.n}</h2><p>${p.base?'Your basecamp. Saved on this phone. Tap a pin, spot or hut and choose “Set as basecamp” to move it.':'Dropped pin'}${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Go here</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button><button data-a="here" data-p="${i}">I'm here</button>${p.base?`<button class="rm" data-a="unbase">Clear basecamp</button>`:`<button data-a="base" data-p="${i}">Set as basecamp</button><button class="rm" data-a="rmpin">Remove pin</button>${PL.filter(q=>q.pin&&q.g==='Pins').length>1?'<button class="rm" data-a="rmall">Remove all pins</button>':''}`}`}
  card.innerHTML='<button class="x" aria-label="Close">×</button>'+h+`<div class="acts">${acts}</div>`;card.querySelector('.x').onclick=()=>{card.classList.add('hide');card.dataset.k=''};
  card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,p=+b.dataset.p;
-  if(a==='A')setA(p);else if(a==='B')setB(p);else if(a==='S')addStop(p,+(b.dataset.stay||0));else if(a==='here'){const q=PL[p];endRide();st.pos.set(q.x,0,q.z);saveMe();card.classList.add('hide');card.dataset.k=''}else if(a==='rmpin'){removePin(i)}else if(a==='rmall'){clearPins()}else if(a==='unbase'){clearBase()}else if(a==='base'){setBase(p);showCard('pin',PL.findIndex(q=>q.base))}
+  if(a==='plan')planAddFromPlace(k,i);else if(a==='A')setA(p);else if(a==='B')setB(p);else if(a==='S')addStop(p,+(b.dataset.stay||0));else if(a==='here'){const q=PL[p];endRide();st.pos.set(q.x,0,q.z);saveMe();card.classList.add('hide');card.dataset.k=''}else if(a==='rmpin'){removePin(i)}else if(a==='rmall'){clearPins()}else if(a==='unbase'){clearBase()}else if(a==='base'){setBase(p);showCard('pin',PL.findIndex(q=>q.base))}
   else if(a==='ski')startRide((k==='run'?'r':'l')+i,mode==='walk'?'walk':'follow');
   else if(a==='walk'){const q=PL[i];endRide();st.pos.set(q.x,0,q.z);setMode('walk')}
   else if(a==='look'){const m=k==='spot'?new THREE.Vector3(SPOTS[i].x,0,SPOTS[i].z):k==='hut'?huts[i].v:k==='run'?runs[i].sp[runs[i].sp.length>>1]:liftObjs[i].path[liftObjs[i].path.length>>1];setMode('over');st.orb.tx=m.x;st.orb.tz=m.z;st.orb.r=k==='spot'?1100:2200}})}
@@ -641,7 +641,7 @@ $('go').onchange=()=>{const p=PL[+$('go').value];$('go').value='';$('go').blur()
  $('rideS').innerHTML='<option value="">Ski a run…</option>'+AREAS.map(a=>by[a]?`<optgroup label="${a} runs">${by[a].sort((x,y)=>(x.r.no||999)-(y.r.no||999)).map(o=>`<option value="r${o.i}">${runName(o)} (${({B:'blue',S:'path',R:'red',K:'black',P:'park'})[o.r.k]})</option>`).join('')}</optgroup>`:'').join('')+
  '<optgroup label="Lifts">'+liftObjs.map((o,i)=>`<option value="l${i}">${o.L.n}</option>`).join('')+'</optgroup>'}
 $('rideS').onchange=()=>{const v=$('rideS').value;$('rideS').value='';$('rideS').blur();if(v)startRide(v,mode==='walk'?'walk':'follow')};
-$('bRoute').onclick=()=>{const on=$('routep').classList.toggle('hide');$('bRoute').classList.toggle('on',!on)};
+$('bRoute').onclick=()=>{const on=$('routep').classList.toggle('hide');$('bRoute').classList.toggle('on',!on);if(!on)closePlan()};
 $('bHelp').onclick=()=>$('help').classList.remove('hide');const pickGear=k=>{gear.kind=k;st.onFoot=null;$('help').classList.add('hide')};$('gSki').onclick=()=>pickGear('ski');$('gBoard').onclick=()=>pickGear('board');
 
 // ---------- labels ----------
@@ -726,7 +726,8 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   scene.fog.near=6000;scene.fog.far=45000;placeSun()}
  drawLabels();renderer.render(scene,cam);requestAnimationFrame(frame)}
 
-window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB};
+/*__PLAN__*/
+window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem};
 renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet Spinale/.test(p.n)));
 if(coarse)st.orb.r=21000;updateSun();setMode('over');
 $('load').classList.add('hide');requestAnimationFrame(frame);
