@@ -31,6 +31,8 @@ canvas{display:block;touch-action:none}
 #top{top:max(12px,env(safe-area-inset-top));align-items:flex-start}
 #bot{bottom:max(12px,env(safe-area-inset-bottom));justify-content:center}
 .pill{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;box-shadow:0 4px 18px rgba(20,40,60,.16)}
+/* phones: no live blur behind the floating controls (it is recomputed on every map frame); they are near-opaque anyway */
+@media (pointer:coarse){.pill,button,select{backdrop-filter:none;-webkit-backdrop-filter:none}:root{--glass:rgba(255,255,255,.95)}}
 #where b{font-weight:800;font-size:17px;display:block}#where>span{font-size:13px;opacity:.75}
 #clock{margin-left:auto;text-align:right;font-weight:800;font-size:15px}#clock span{display:block;font-weight:600;font-size:12px;opacity:.75}
 button,select{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:0 14px;background:var(--glass);color:var(--ink);box-shadow:0 4px 18px rgba(20,40,60,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
@@ -183,8 +185,11 @@ window.mapInvalidate=invalidate;
 // per-frame hooks (tweens, GPS marker, overlay visibility): run before each drawn frame; return true while animating
 window.mapHook=f=>RS.hooks.push(f);
 {const add=scene.add.bind(scene),rm=scene.remove.bind(scene);scene.add=(...o)=>{RS.shadow=true;invalidate();return add(...o)};scene.remove=(...o)=>{RS.shadow=true;invalidate();return rm(...o)}}
-// any user input or page change may move the camera or change what is drawn: draw for a moment after it
-['pointerdown','pointermove','pointerup','pointercancel','wheel','keydown','keyup','click','change','input','resize','orientationchange'].forEach(t=>addEventListener(t,()=>invalidate(300),{capture:true,passive:true}));
+// Input that may move the camera or change what is drawn asks for a frame (the frame keeps going while the camera
+// moves). Touches and scrolls on the sheet or other panels do not touch the map, so they don't redraw it.
+addEventListener('pointerdown',e=>{if(e.target===renderer.domElement)invalidate()},{capture:true,passive:true});
+['pointermove','pointerup','pointercancel','wheel'].forEach(t=>renderer.domElement.addEventListener(t,e=>{if(t!=='pointermove'||e.buttons||e.pointerType!=='mouse')invalidate()},{capture:true,passive:true}));
+['keydown','keyup','click','change','resize','orientationchange'].forEach(t=>addEventListener(t,()=>invalidate(),{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){RS.shadow=true;invalidate(300)}});
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
 document.body.prepend(renderer.domElement);
@@ -270,8 +275,12 @@ const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=n
  const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(LP.cbl,3));scene.add(new THREE.LineSegments(cg,cableM));
  LP.cabM=LP.nCab?new THREE.InstancedMesh(cabG,cabM,LP.nCab):null;LP.chairM=LP.nChair?new THREE.InstancedMesh(chairG,chairM,LP.nChair):null;
  [LP.cabM,LP.chairM].forEach(im=>{if(im){im.castShadow=true;im.frustumCulled=false;scene.add(im)}});LP.tow=LP.st=LP.rf=LP.cbl=null}
+// Cabin positions come from a table of points every ~4 m along each cable (evenly spaced by length), so moving
+// thousands of cabins per frame is a lookup instead of a spline evaluation.
+liftObjs.forEach(o=>{if(!o.inst)return;const n=Math.max(8,Math.ceil(o.len/4)),pts=o.cl.getSpacedPoints(n),t=new Float32Array((n+1)*3);pts.forEach((p,i)=>{t[i*3]=p.x;t[i*3+1]=p.y;t[i*3+2]=p.z});o.lut=t;o.lutN=n});
+const lutAt=(o,u,out)=>{const f=u*o.lutN,i=Math.min(o.lutN-1,f|0),w=f-i,t=o.lut,k=i*3;return out.set(t[k]+(t[k+3]-t[k])*w,t[k+1]+(t[k+4]-t[k+1])*w,t[k+2]+(t[k+5]-t[k+2])*w)};
 function animLifts(ts){liftObjs.forEach(o=>{if(!o.inst)return;const im=o.inst==='cab'?LP.cabM:LP.chairM;_e.set(0,o.ang,0);_q.setFromEuler(_e);
- for(let k=0;k<o.cnt;k++){const d=(k*o.spc+ts*5)%(o.len*2),up=d<o.len,u=up?d/o.len:2-d/o.len;o.cl.getPointAt(Math.min(.9999,Math.max(0,u)),_v);if(!up){_v.x+=o.off.x;_v.z+=o.off.z}_v.y-=o.L.t==='g'?2.6:2.2;_m.compose(_v,_q,_s);im.setMatrixAt(o.base+k,_m)}});
+ for(let k=0;k<o.cnt;k++){const d=(k*o.spc+ts*5)%(o.len*2),up=d<o.len,u=up?d/o.len:2-d/o.len;lutAt(o,Math.min(.9999,Math.max(0,u)),_v);if(!up){_v.x+=o.off.x;_v.z+=o.off.z}_v.y-=o.L.t==='g'?2.6:2.2;_m.compose(_v,_q,_s);im.setMatrixAt(o.base+k,_m)}});
  if(LP.cabM)LP.cabM.instanceMatrix.needsUpdate=true;if(LP.chairM)LP.chairM.instanceMatrix.needsUpdate=true}
 
 // ---------- huts ----------
@@ -832,7 +841,7 @@ function frame(now){RS.raf=0;const dt=Math.max(0,Math.min(.05,(now-last)/1000));
    while(adv>0&&R.i<P.length-1){const rem=R.seg[R.i]*(1-R.f);if(adv>=rem){adv-=rem;R.done+=rem;R.i++;R.f=0}else{R.f+=adv/R.seg[R.i];R.done+=adv;adv=0}}
    const a=P[R.i],b=P[Math.min(R.i+1,P.length-1)],f=R.f;st.pos.set(a.x+(b.x-a.x)*f,0,a.z+(b.z-a.z)*f);air=!!(b.air&&a.air);st.ry=a.y+(b.y-a.y)*f;
    const look=P[Math.min(R.i+4,P.length-1)],yaw=Math.atan2(-(look.x-st.pos.x),-(look.z-st.pos.z));if(Math.hypot(look.x-st.pos.x,look.z-st.pos.z)>.5)st.yaw+=((yaw-st.yaw+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*2.5);moving=air?0:1;
-   $('ride').classList.remove('hide');$('ride').innerHTML=`${R.name}<span>${Math.round(R.done/R.L*100)}% · ${air?'on the lift (3× speed)':b.bus?'transfer':'skiing'} · move or tap Back to map to stop</span>`;if(R.i>=P.length-1)endRide()}
+   {const h=`${R.name}<span>${Math.round(R.done/R.L*100)}% · ${air?'on the lift (3× speed)':b.bus?'transfer':'skiing'} · move or tap Back to map to stop</span>`,el=$('ride');if(el._h!==h||el.classList.contains('hide')){el._h=h;el.innerHTML=h;el.classList.remove('hide')}}if(R.i>=P.length-1)endRide()}
   const mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+jv.x,mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+jv.y;
   if((mx||mz)&&st.ride)endRide();
   if((mx||mz)&&mode==='walk'){const sp=(st.fast||keys.ShiftLeft?22:3.2)*dt,s=Math.sin(st.yaw),c=Math.cos(st.yaw),nx=st.pos.x+(-s*-mz+c*mx)*sp,nz=st.pos.z+(-c*-mz-s*mx)*sp;if(inside(nx,nz)){st.pos.x=nx;st.pos.z=nz}moving=1}
