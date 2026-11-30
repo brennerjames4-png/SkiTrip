@@ -160,8 +160,10 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))
 let listKind=null,listArea='All',curList=null;
 function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
 function openList(k){closeSugg();if(k==='plan'){openPlan();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
-// Where the user is, for "nearest first" lists. No GPS yet: saved "You are here", else basecamp, else the map centre.
-function userRef(){if(hasMe)return{x:st.pos.x,z:st.pos.z,what:'where you are'};const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b)return{x:b.x,z:b.z,what:'your basecamp'};
+// Where the user is, for "nearest first" lists: GPS when inside the ski area (outside = viewing, so the map centre);
+// without GPS, the saved "You are here", else basecamp, else the map centre.
+function userRef(){if(gps.inside&&gps.fix)return{x:gps.fix.x,z:gps.fix.z,what:'your location'};if(gps.fix&&!gps.inside)return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'};
+ if(hasMe)return{x:st.pos.x,z:st.pos.z,what:'where you are'};const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b)return{x:b.x,z:b.z,what:'your basecamp'};
  return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'}}
 const fmtDist=m=>m<950?Math.max(50,Math.round(m/50)*50)+' m':(m/1000).toFixed(m<9950?1:0)+' km';
 function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas=null;
@@ -186,9 +188,34 @@ const turn=(dth,dph)=>{const o=st.orb,G=goal();tw={t0:performance.now(),d:350,a:
 $('fRotL').onclick=()=>turn(-Math.PI/4,0);$('fRotR').onclick=()=>turn(Math.PI/4,0);
 $('fTilt').onclick=()=>{const o=st.orb,G=goal(),flat=G.ph>1.2;tw={t0:performance.now(),d:500,a:{x:o.tx,z:o.tz,r:o.r,th:o.th,ph:o.ph},b:{x:o.tx,z:o.tz,r:o.r,th:G.th,ph:flat?.62:1.48}}};
 $('fCompass').onclick=()=>{const o=st.orb,t=Math.round(o.th/(2*Math.PI))*2*Math.PI;tw={t0:performance.now(),d:500,a:{x:o.tx,z:o.tz,r:o.r,th:o.th},b:{x:o.tx,z:o.tz,r:o.r,th:t}}};
-$('fLocate').onclick=()=>{if(hasMe){fly(st.pos.x,st.pos.z,1500);showToast('You are here (your last saved position, not GPS yet)')}
- else{const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b){fly(b.x,b.z,1800);showToast('Showing your basecamp. Tap “I\'m here” on any place to set where you are.')}
-  else showToast('Not GPS yet: open a place and tap “I\'m here”, or explore in Walk.')}};
+// ---------- GPS (own phone only) ----------
+// Starts the first time the locate button is tapped (or silently on later visits once allowed). Inside the mapped ski
+// area (towns included) it drives the blue "You are here" dot, an accuracy circle and a heading wedge; outside the area
+// the map is viewing-only. Nothing is sent anywhere. Watching pauses while the page is hidden to save battery.
+const gps={on:false,fix:null,inside:false,follow:false,warned:false,id:null};
+const locB=$('fLocate');
+const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow)};
+const accRing=(()=>{const g=new THREE.CircleGeometry(1,48);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.15,depthTest:false,depthWrite:false}));m.renderOrder=19;m.visible=false;scene.add(m);return m})();
+const headCone=(()=>{const g=new THREE.CircleGeometry(1,20,Math.PI/2-.42,.84);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.35,depthTest:false,depthWrite:false}));m.renderOrder=20;m.visible=false;scene.add(m);return m})();
+function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);
+ gps.fix={x,z,acc:Math.max(5,c.accuracy||30),hd:(c.speed>.6&&c.heading!=null&&!isNaN(c.heading))?c.heading:null,t:Date.now()};
+ if(!inside(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
+ const first=!gps.inside;gps.inside=true;
+ if(mode==='over'&&!st.ride){st.pos.set(x,0,z);hasMe=true;updateMe()}
+ if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn()}
+function onErr(e){if(e.code===1){showToast('Location is off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites.',6000);stopGps()}
+ else if(!gps.fix)showToast('Can\'t get a GPS fix yet. Keep the map open outdoors for a moment.');setLocBtn()}
+function watch(){if(gps.id==null)gps.id=navigator.geolocation.watchPosition(onFix,onErr,{enableHighAccuracy:true,maximumAge:5000,timeout:25000})}
+function startGps(follow){if(!('geolocation' in navigator)){showToast('This browser can\'t share your location.');return}gps.on=true;gps.follow=follow;watch();setLocBtn()}
+function stopGps(){if(gps.id!=null)navigator.geolocation.clearWatch(gps.id);gps.id=null;gps.on=false;gps.inside=false;setLocBtn()}
+document.addEventListener('visibilitychange',()=>{if(!gps.on)return;if(document.hidden){if(gps.id!=null){navigator.geolocation.clearWatch(gps.id);gps.id=null}}else watch()});
+locB.onclick=()=>{if(!gps.on){startGps(true);return}
+ if(gps.inside){gps.follow=true;fly(gps.fix.x,gps.fix.z,Math.min(st.orb.r,2200));setLocBtn()}
+ else if(gps.fix)showToast('You\'re outside the ski area, so the map is in viewing mode.');else showToast('Finding you…')};
+renderer.domElement.addEventListener('pointerdown',()=>{if(gps.follow){gps.follow=false;setLocBtn()}});
+// Already allowed on an earlier visit? Pick up GPS straight away (no prompt).
+try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')startGps(false)}).catch(()=>{})}catch(_){}
+window.__gps=gps;
 fLayers.onclick=()=>lyr.classList.toggle('show');
 lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click();lyr.classList.remove('show')});
 $('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};
@@ -202,7 +229,8 @@ const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollo
 const needle=$('fCompass').querySelector('svg');const tiltB=$('fTilt').querySelector('b');
 (function tick(now){if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,o=st.orb;
   o.tx=tw.a.x+(tw.b.x-tw.a.x)*e;o.tz=tw.a.z+(tw.b.z-tw.a.z)*e;o.r=tw.a.r+(tw.b.r-tw.a.r)*e;if(tw.b.th!=null)o.th=tw.a.th+(tw.b.th-tw.a.th)*e;if(tw.b.ph!=null)o.ph=tw.a.ph+(tw.b.ph-tw.a.ph)*e;if(k>=1)tw=null}
- needle.style.transform=`rotate(${st.orb.th}rad)`;tiltB.textContent=st.orb.ph>1.2?'3D':'2D';requestAnimationFrame(tick)})(performance.now());
+ needle.style.transform=`rotate(${st.orb.th}rad)`;
+ if(gps.inside&&gps.fix&&mode==='over'){const f=gps.fix,y=hAt(f.x,f.z)+4;accRing.position.set(f.x,y,f.z);accRing.scale.setScalar(f.acc);accRing.visible=true;headCone.visible=f.hd!=null;if(f.hd!=null){headCone.position.set(f.x,y+1,f.z);headCone.scale.setScalar(lineW.value*5);headCone.rotation.y=-f.hd*Math.PI/180}}else accRing.visible=headCone.visible=false;tiltB.textContent=st.orb.ph>1.2?'3D':'2D';requestAnimationFrame(tick)})(performance.now());
 
 // ---------- map gestures: tap empty map to dismiss, long-press / right-click to drop a pin ----------
 // Frame a freshly found route inside the visible map: beside the side panel, or above the half-open sheet.

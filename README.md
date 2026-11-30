@@ -82,6 +82,15 @@ set -a && . ./.env && set +a && psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/mi
 
 **Redeploy the API.** Zip `db/api/index.mjs` as `index.mjs`, then deploy it to function slug `tripapi` on the `main` branch with the Neon CLI, the API or the Neon connector.
 
+## GPS
+
+Location stays on each person's own phone; nothing is uploaded.
+- **Asking:** the browser asks for location the first time someone taps the locate button. Later visits pick it up silently once allowed.
+- **Inside the mapped ski area, towns included:** GPS drives the blue "You are here" dot, an accuracy circle and a heading wedge (while moving). It is also used for the nearest-first lists, the "You are here" start in Directions, and the starting point for Walk and Follow.
+- **Outside the area:** the map is viewing-only.
+- **Battery:** watching pauses while the page is hidden.
+- **Not built yet:** sharing positions with the group (find-my-friends) is a separate step, using the `member_locations` tables.
+
 ## Docs
 
 The full handover and the next-phase plan (database and trip planning) live with the project owner. Key constraints:
