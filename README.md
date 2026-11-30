@@ -21,11 +21,13 @@ It's a single self-contained HTML page using three.js r128 from a CDN, with no b
 
 ## Rebuild the page
 
-After editing `source/app/template.html`:
+After editing anything in `source/app/`:
 
 ```bash
-python3 source/pipeline/assemble.py && cp source/app/index.html index.html
+python3 source/pipeline/publish.py
 ```
+
+This builds the page and copies `index.html` and `source/app/static/*` (icons, app manifest, offline worker `sw.js`, `privacy.html`) to the repo root, which is what GitHub Pages serves.
 
 Running `assemble.py` on the current source rebuilds the deployed `index.html` byte for byte.
 
@@ -90,6 +92,14 @@ Location stays on each person's own phone; nothing is uploaded.
 - **Outside the area:** the map is viewing-only.
 - **Battery:** watching pauses while the page is hidden.
 - **Not built yet:** sharing positions with the group (find-my-friends) is a separate step, using the `member_locations` tables.
+
+## iOS app
+
+`mobile/` is a Capacitor 8 project that wraps the published page as the native SkiTrip iPhone app. It bundles three.js and the font for offline use and uses native location. Building it needs Xcode. See [docs/APP_STORE.md](docs/APP_STORE.md) for the full App Store checklist.
+
+```bash
+cd mobile && npm install && npm run sync && npm run open
+```
 
 ## Docs
 

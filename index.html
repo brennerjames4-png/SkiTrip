@@ -2,8 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Campiglio 3D ski map</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SkiTrip</title>
+<meta name="description" content="3D ski map and group trip planner for Madonna di Campiglio, Pinzolo and Folgarida–Marilleva.">
+<meta name="theme-color" content="#0f4c81">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SkiTrip">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +24,7 @@
    LAYOUT: map fills the screen, glass bars top and bottom, slide-up route panel */
 :root{color-scheme:light;--ink:#14202b;--glass:rgba(255,255,255,.9);--accent:#0f4c81;--gold:#f2b632}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#bcd3e6;color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#bcd3e6;color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 canvas{display:block;touch-action:none}
 .bar{position:fixed;left:12px;right:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none;z-index:5}
 .bar>*{pointer-events:auto}
@@ -101,7 +111,7 @@ select{max-width:min(44vw,210px)}
 #sq{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:500 16px Archivo,system-ui,sans-serif;color:var(--ink);padding:0 6px;-webkit-user-select:text;user-select:text}
 #sq::placeholder{color:#7b8691}
 #sq::-webkit-search-cancel-button,#sq::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-#sbox button{min-height:38px;width:38px;padding:0;border-radius:50%;box-shadow:none;background:transparent;display:grid;place-items:center;color:var(--sub)}
+#sbox button{min-height:44px;width:44px;padding:0;border-radius:50%;box-shadow:none;background:transparent;display:grid;place-items:center;color:var(--sub)}
 #sbox #sDir{color:#fff;background:var(--accent)}
 #sbox #sClr{display:none}#sbox.has #sClr{display:grid}
 #sugg{position:fixed;z-index:31;top:calc(var(--safeT) + 66px);left:12px;width:384px;max-height:min(62vh,520px);overflow-y:auto;background:var(--surf);border-radius:16px;box-shadow:0 4px 18px rgba(20,32,43,.22);padding:6px 0;display:none;-webkit-overflow-scrolling:touch}
@@ -118,7 +128,7 @@ select{max-width:min(44vw,210px)}
 /* category chips */
 #chips{position:fixed;z-index:20;top:calc(var(--safeT) + 19px);left:408px;right:200px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 2px 6px;transition:left .25s}
 #chips::-webkit-scrollbar{display:none}
-#chips button{flex:none;min-height:36px;height:36px;border-radius:18px;padding:0 14px 0 10px;display:flex;align-items:center;gap:6px;background:var(--surf);font:600 14px Archivo,sans-serif;box-shadow:0 1px 4px rgba(20,32,43,.2);backdrop-filter:none;-webkit-backdrop-filter:none}
+#chips button{flex:none;min-height:40px;height:40px;border-radius:20px;padding:0 14px 0 10px;display:flex;align-items:center;gap:6px;background:var(--surf);font:600 14px Archivo,sans-serif;box-shadow:0 1px 4px rgba(20,32,43,.2);backdrop-filter:none;-webkit-backdrop-filter:none}
 #chips button .ic{width:18px;height:18px;color:var(--sub)}
 #chips button.on{background:var(--accent);color:#fff}#chips button.on .ic{color:#fff}
 body.sheet-open #chips{left:424px}
@@ -128,7 +138,7 @@ body.sheet-open #chips{left:424px}
 body.sheet-open #sheet{transform:none}
 #shGrab{display:none}
 #shBar{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--safeT) + 72px) 8px 0;flex:none}
-#shBar button{min-height:40px;width:40px;padding:0;border-radius:50%;box-shadow:none;background:transparent;display:grid;place-items:center;color:var(--sub)}
+#shBar button{min-height:44px;width:44px;padding:0;border-radius:50%;box-shadow:none;background:transparent;display:grid;place-items:center;color:var(--sub)}
 #shBar button:hover{background:#f2f5f8}
 #shBack{visibility:hidden}#sheet.can-back #shBack{visibility:visible}
 #shBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -141,7 +151,7 @@ body.sheet-open #sheet{transform:none}
 #card>p:first-of-type{color:var(--sub)}
 #card .acts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 10px;padding:2px 18px 10px;border-bottom:1px solid var(--line)}
 #card .acts::-webkit-scrollbar{display:none}
-#card .acts button,#card .acts a.gm{flex:none;display:flex;align-items:center;gap:6px;min-height:38px;height:38px;border-radius:19px;padding:0 14px 0 11px;background:var(--tint);color:var(--accent);font:700 14px Archivo,sans-serif;box-shadow:none;border:0;white-space:nowrap;text-decoration:none;grid-column:auto}
+#card .acts button,#card .acts a.gm{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;height:44px;border-radius:22px;padding:0 14px 0 11px;background:var(--tint);color:var(--accent);font:700 14px Archivo,sans-serif;box-shadow:none;border:0;white-space:nowrap;text-decoration:none;grid-column:auto}
 #card .acts button.pri{background:var(--accent);color:#fff}
 #card .acts button.rm{background:#fdecea;color:#b42318}
 #card .acts button::before,#card .acts a.gm::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--ic,var(--i-dot)) center/contain no-repeat;mask:var(--ic,var(--i-dot)) center/contain no-repeat}
@@ -161,7 +171,7 @@ body.sheet-open #sheet{transform:none}
 #rSwap::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--i-swap) center/contain no-repeat;mask:var(--i-swap) center/contain no-repeat}
 #rAdd{justify-self:start;background:transparent!important;color:var(--accent);padding:0 4px;min-height:36px;font-size:14px}
 #rMode{justify-content:flex-start;gap:8px}
-#rMode button{flex:none!important;min-height:34px;border-radius:17px;padding:0 14px;background:var(--tint)!important;color:var(--accent);font-size:14px}
+#rMode button{flex:none!important;min-height:40px;border-radius:20px;padding:0 14px;background:var(--tint)!important;color:var(--accent);font-size:14px}
 #rMode button.on{background:var(--accent)!important;color:#fff}
 #routep .row select{min-height:42px;border:1px solid #d5dbe1;border-radius:10px;background:#fff;box-shadow:none;flex:1}
 #rGo{border-radius:22px!important}
@@ -173,7 +183,7 @@ body.sheet-open #sheet{transform:none}
 #planp h3,#listp h3{font:700 22px Archivo,sans-serif}
 #listp .srow{padding:10px 0;border-bottom:1px solid var(--line);min-height:60px}
 #listp .lfil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 4px}
-#listp .lfil button{flex:none;min-height:32px;border-radius:16px;padding:0 12px;background:var(--tint);color:var(--accent);box-shadow:none;font-size:13px}
+#listp .lfil button{flex:none;min-height:40px;border-radius:20px;padding:0 12px;background:var(--tint);color:var(--accent);box-shadow:none;font-size:13px}
 #listp .lfil button.on{background:var(--accent);color:#fff}
 
 /* floating map controls */
@@ -185,7 +195,7 @@ body.sheet-open #sheet{transform:none}
 #fLocate.wait .ic{animation:locpulse 1s ease-in-out infinite}@keyframes locpulse{50%{opacity:.25}}
 #fCompass svg{width:26px;height:26px;transition:transform .05s linear}
 #rotG{display:flex;align-items:center;gap:4px;background:var(--surf);border-radius:24px;box-shadow:0 2px 6px rgba(20,32,43,.25);padding:2px}
-#rotG .fab{box-shadow:none}#rotG .fab.sm{width:34px;height:34px;min-height:34px;color:var(--sub)}#rotG .fab.sm .ic{width:18px;height:18px}
+#rotG .fab{box-shadow:none}#rotG .fab.sm{width:44px;height:44px;min-height:44px;color:var(--sub)}#rotG .fab.sm .ic{width:18px;height:18px}
 #fTilt b{font:800 14px Archivo,sans-serif;color:#3c4650}
 #fabs{align-items:flex-end}#zoomG,#fLocate,#fTilt{margin-right:2px}
 #fLayers{position:fixed;z-index:20;left:16px;bottom:calc(var(--safeB) + 24px);width:64px;height:64px;min-height:64px;padding:0;border-radius:12px;background:var(--surf);box-shadow:0 2px 6px rgba(20,32,43,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px Archivo,sans-serif;transition:left .25s,bottom .25s}
@@ -237,6 +247,10 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
  #backMap{top:calc(var(--safeT) + 72px)}
 }
 
+#lyr .attr{margin:10px 0 0;font-size:11px;color:var(--sub)}#lyr .attr a{color:inherit}
+/* landscape phones: keep the sheet usable */
+@media (max-width:767px) and (orientation:landscape){#sheet{height:calc(100dvh - 20px)}}
+
 </style>
 </head>
 <body>
@@ -269,7 +283,7 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
   <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, Shift+arrow keys, or the buttons by the compass (3D/2D tilts). On a phone, twist two fingers to rotate and slide two fingers up or down to tilt. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
-  <small>Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
+  <small>Map data © OpenStreetMap contributors (ODbL). Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
   <p class="gq"><b>What are you riding today?</b></p><div class="gearpick"><button id="gSki" class="pri">Skis</button><button id="gBoard" class="pri">Snowboard</button></div>
 </div>
 <div id="joy"><div id="knob"></div></div>
@@ -995,8 +1009,9 @@ function routeFocus(fR,fL){const on=!!fR;
 const TRIP_API='https://br-nameless-darkness-bg308duf-tripapi.compute.c-9.eu-central-1.aws.neon.tech/';
 const TK='urc_trip_code',MK='urc_member',CK='urc_plan_cache',DK='urc_plan_day';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+// Keep ?trip=CODE in the address so "Add to Home Screen" (which has its own storage on iPhone) still opens the trip.
 {const u=new URL(location.href),c=u.searchParams.get('trip')||(location.hash.match(/trip=([\w-]+)/)||[])[1];
- if(c){lsSet(TK,c);u.searchParams.delete('trip');history.replaceState(null,'',u.pathname+u.search)}}
+ if(c)lsSet(TK,c);const k=lsGet(TK);if(k&&u.searchParams.get('trip')!==k&&/^https?:/.test(location.protocol)){u.searchParams.set('trip',k);u.hash='';history.replaceState(null,'',u.pathname+u.search)}}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugK=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const KIND={ski_route:'Ski route',lunch:'Lunch',apres:'Après',dinner:'Dinner',meetup:'Meet-up',lesson:'Lesson',rental:'Rental',transfer:'Transfer',free:'Free time',custom:'Other'};
@@ -1095,7 +1110,7 @@ function renderForm(it){const isNew=!it.id,day=it.day||lsGet(DK)||isoOfDay(Math.
  $('pPlace').onchange=()=>{if(!$('pTitle').value){const p=placeById($('pPlace').value);if(p)$('pTitle').value=(KIND[$('pKind').value]||'')+' at '+p.name}};
  $('pSave').onclick=async()=>{const item={id:it.id,day:$('pDay').value,start_time:$('pSt').value||null,end_time:$('pEt').value||null,kind:$('pKind').value,title:$('pTitle').value,place_id:$('pPlace').value||null,notes:$('pNotes').value,route:it.route||null};
   $('pSave').disabled=true;try{await api('save_item',{item});lsSet(DK,item.day);plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message;$('pSave').disabled=false}};
- if($('pDel'))$('pDel').onclick=async()=>{if(!confirm('Delete this from the plan for everyone?'))return;try{await api('delete_item',{id:it.id});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}}}
+ if($('pDel'))$('pDel').onclick=async()=>{const b=$('pDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},4000);return}try{await api('delete_item',{id:it.id});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}}}
 
 // From a hut or town-spot card: open the add form pre-filled with that place.
 function planAddFromPlace(k,i){const key=k==='hut'?'hut:'+slugK(huts[i].n):'spot:'+slugK(SPOTS[i].n);openPlan();
@@ -1176,6 +1191,7 @@ const toast=el('div',{id:'toast',role:'status'});
 [sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
 B.appendChild($('clock'));lyr.appendChild($('legend'));
 lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
+lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 
 // Directions panel: Google-style stacked fields with a swap button.
@@ -1320,9 +1336,13 @@ $('fCompass').onclick=()=>{const o=st.orb,t=Math.round(o.th/(2*Math.PI))*2*Math.
 // Starts the first time the locate button is tapped (or silently on later visits once allowed). Inside the mapped ski
 // area (towns included) it drives the blue "You are here" dot, an accuracy circle and a heading wedge; outside the area
 // the map is viewing-only. Nothing is sent anywhere. Watching pauses while the page is hidden to save battery.
+// Inside the iOS app (Capacitor) use the native location plugin; on the website, the browser's geolocation.
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const CapGeo=NATIVE&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Geolocation||null;
+if(NATIVE&&window.Capacitor.Plugins.StatusBar)window.Capacitor.Plugins.StatusBar.setStyle({style:'LIGHT'}).catch(()=>{});
 const gps={on:false,fix:null,inside:false,follow:false,warned:false,id:null};
 const locB=$('fLocate');
-const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow)};
+const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow);if(typeof wake==='function')wake()};
 const accRing=(()=>{const g=new THREE.CircleGeometry(1,48);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.15,depthTest:false,depthWrite:false}));m.renderOrder=19;m.visible=false;scene.add(m);return m})();
 const headCone=(()=>{const g=new THREE.CircleGeometry(1,20,Math.PI/2-.42,.84);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.35,depthTest:false,depthWrite:false}));m.renderOrder=20;m.visible=false;scene.add(m);return m})();
 function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);
@@ -1331,18 +1351,23 @@ function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);
  const first=!gps.inside;gps.inside=true;
  if(mode==='over'&&!st.ride){st.pos.set(x,0,z);hasMe=true;updateMe()}
  if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn()}
-function onErr(e){if(e.code===1){showToast('Location is off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites.',6000);stopGps()}
+function onErr(e){if(e.code===1){showToast(NATIVE?'Location is off for SkiTrip. Turn it on in Settings › SkiTrip › Location.':'Location is off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites.',6000);stopGps()}
  else if(!gps.fix)showToast('Can\'t get a GPS fix yet. Keep the map open outdoors for a moment.');setLocBtn()}
-function watch(){if(gps.id==null)gps.id=navigator.geolocation.watchPosition(onFix,onErr,{enableHighAccuracy:true,maximumAge:5000,timeout:25000})}
-function startGps(follow){if(!('geolocation' in navigator)){showToast('This browser can\'t share your location.');return}gps.on=true;gps.follow=follow;watch();setLocBtn()}
-function stopGps(){if(gps.id!=null)navigator.geolocation.clearWatch(gps.id);gps.id=null;gps.on=false;gps.inside=false;setLocBtn()}
-document.addEventListener('visibilitychange',()=>{if(!gps.on)return;if(document.hidden){if(gps.id!=null){navigator.geolocation.clearWatch(gps.id);gps.id=null}}else watch()});
+function watch(){if(gps.id!=null)return;const o={enableHighAccuracy:true,maximumAge:5000,timeout:25000};
+ if(CapGeo){gps.id='pending';CapGeo.requestPermissions().then(()=>CapGeo.watchPosition(o,(p,err)=>{if(err)onErr({code:/denied|permission/i.test(err.message||'')?1:2});else if(p)onFix(p)})).then(id=>{gps.id=id}).catch(()=>{gps.id=null;onErr({code:1})});return}
+ gps.id=navigator.geolocation.watchPosition(onFix,onErr,o)}
+function unwatch(){if(gps.id==null)return;if(CapGeo){if(gps.id!=='pending')CapGeo.clearWatch({id:gps.id})}else navigator.geolocation.clearWatch(gps.id);gps.id=null}
+function startGps(follow){if(!CapGeo&&!('geolocation' in navigator)){showToast('Location isn\'t available on this device.');return}gps.on=true;gps.follow=follow;watch();setLocBtn()}
+function stopGps(){unwatch();gps.on=false;gps.inside=false;setLocBtn();wake()}
+document.addEventListener('visibilitychange',()=>{if(!gps.on)return;if(document.hidden)unwatch();else{watch();wake()}});
+// Keep the screen awake while the map is following your GPS (like a navigation app); released otherwise.
+let wakeLock=null;function wake(){const want=gps.inside&&gps.follow&&!document.hidden;if(want&&!wakeLock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wakeLock=l;l.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{});else if(!want&&wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
 locB.onclick=()=>{if(!gps.on){startGps(true);return}
  if(gps.inside){gps.follow=true;fly(gps.fix.x,gps.fix.z,Math.min(st.orb.r,2200));setLocBtn()}
  else if(gps.fix)showToast('You\'re outside the ski area, so the map is in viewing mode.');else showToast('Finding you…')};
 renderer.domElement.addEventListener('pointerdown',()=>{if(gps.follow){gps.follow=false;setLocBtn()}});
 // Already allowed on an earlier visit? Pick up GPS straight away (no prompt).
-try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')startGps(false)}).catch(()=>{})}catch(_){}
+try{if(CapGeo)CapGeo.checkPermissions().then(r=>{if(r.location==='granted')startGps(false)}).catch(()=>{});else if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')startGps(false)}).catch(()=>{})}catch(_){}
 window.__gps=gps;
 fLayers.onclick=()=>lyr.classList.toggle('show');
 lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click();lyr.classList.remove('show')});
@@ -1381,5 +1406,6 @@ if(coarse)st.orb.r=21000;updateSun();setMode('over');
 $('load').classList.add('hide');requestAnimationFrame(frame);
 }
 </script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:'&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

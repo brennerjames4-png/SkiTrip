@@ -5,8 +5,9 @@
 const TRIP_API='https://br-nameless-darkness-bg308duf-tripapi.compute.c-9.eu-central-1.aws.neon.tech/';
 const TK='urc_trip_code',MK='urc_member',CK='urc_plan_cache',DK='urc_plan_day';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+// Keep ?trip=CODE in the address so "Add to Home Screen" (which has its own storage on iPhone) still opens the trip.
 {const u=new URL(location.href),c=u.searchParams.get('trip')||(location.hash.match(/trip=([\w-]+)/)||[])[1];
- if(c){lsSet(TK,c);u.searchParams.delete('trip');history.replaceState(null,'',u.pathname+u.search)}}
+ if(c)lsSet(TK,c);const k=lsGet(TK);if(k&&u.searchParams.get('trip')!==k&&/^https?:/.test(location.protocol)){u.searchParams.set('trip',k);u.hash='';history.replaceState(null,'',u.pathname+u.search)}}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugK=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const KIND={ski_route:'Ski route',lunch:'Lunch',apres:'Après',dinner:'Dinner',meetup:'Meet-up',lesson:'Lesson',rental:'Rental',transfer:'Transfer',free:'Free time',custom:'Other'};
@@ -105,7 +106,7 @@ function renderForm(it){const isNew=!it.id,day=it.day||lsGet(DK)||isoOfDay(Math.
  $('pPlace').onchange=()=>{if(!$('pTitle').value){const p=placeById($('pPlace').value);if(p)$('pTitle').value=(KIND[$('pKind').value]||'')+' at '+p.name}};
  $('pSave').onclick=async()=>{const item={id:it.id,day:$('pDay').value,start_time:$('pSt').value||null,end_time:$('pEt').value||null,kind:$('pKind').value,title:$('pTitle').value,place_id:$('pPlace').value||null,notes:$('pNotes').value,route:it.route||null};
   $('pSave').disabled=true;try{await api('save_item',{item});lsSet(DK,item.day);plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message;$('pSave').disabled=false}};
- if($('pDel'))$('pDel').onclick=async()=>{if(!confirm('Delete this from the plan for everyone?'))return;try{await api('delete_item',{id:it.id});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}}}
+ if($('pDel'))$('pDel').onclick=async()=>{const b=$('pDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},4000);return}try{await api('delete_item',{id:it.id});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}}}
 
 // From a hut or town-spot card: open the add form pre-filled with that place.
 function planAddFromPlace(k,i){const key=k==='hut'?'hut:'+slugK(huts[i].n):'spot:'+slugK(SPOTS[i].n);openPlan();

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SkiTrip privacy policy</title>
+<meta name="theme-color" content="#0f4c81">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{--ink:#14202b;--sub:#5b6773;--accent:#0f4c81;--bg:#f6f8fb;--card:#fff;--line:#e3e7ec}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf2;--sub:#a3afbb;--accent:#7fb3e6;--bg:#0f151b;--card:#18212a;--line:#2a3540}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+main{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+header img{width:56px;height:56px;border-radius:13px}
+h1{font-size:26px;line-height:1.2;margin:0}
+h2{font-size:18px;margin:28px 0 6px}
+p,li{color:var(--ink)}
+.sub{color:var(--sub);margin:0 0 18px;font-size:14px}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icons/icon-192.png" alt=""><div><h1>SkiTrip privacy policy</h1></div></header>
+<p class="sub">Last updated 30 November 2026. This applies to the SkiTrip app and the SkiTrip website.</p>
+
+<p>SkiTrip is a 3D ski map and a shared plan for a group ski trip. It has no advertising, no analytics, no tracking and no accounts. It doesn't sell or share data with anyone.</p>
+
+<h2>Your location</h2>
+<p>If you tap the locate button and allow it, SkiTrip uses your phone's location to:</p>
+<ul>
+<li>show where you are on the map;</li>
+<li>sort places by distance from you;</li>
+<li>start directions from where you are.</li>
+</ul>
+<p>Your location is only used on your phone, while the map is open. <strong>It is never sent to us or to anyone else.</strong> You can turn location off at any time in your phone's settings.</p>
+
+<h2>What the trip plan stores</h2>
+<p>When you use the shared trip plan, the following is saved so everyone in your trip sees the same plan:</p>
+<table>
+<tr><th>Data</th><th>Why</th></tr>
+<tr><td>The name you pick or type for yourself, and optionally skis/snowboard and level</td><td>So the group knows who is who</td></tr>
+<tr><td>Plan items: day, time, place, title and notes</td><td>To show the shared day-by-day plan</td></tr>
+<tr><td>Who is "in" for each item</td><td>To show who is going</td></tr>
+</table>
+<p>This is stored in a database run by Neon (Postgres), hosted in Frankfurt, Germany. Only people who have your trip's invite link can see or change it. Please don't put sensitive personal information in plan notes.</p>
+
+<h2>What stays on your phone</h2>
+<p>Your phone keeps a few things locally:</p>
+<ul>
+<li>your trip code;</li>
+<li>who you picked yourself as;</li>
+<li>your basecamp and pins;</li>
+<li>a copy of the plan so it works offline.</li>
+</ul>
+<p>Deleting the app, or clearing the website's data, removes them.</p>
+
+<h2>Services SkiTrip relies on</h2>
+<ul>
+<li><strong>Neon</strong> hosts the trip plan database and the small server that reads and writes it.</li>
+<li><strong>GitHub Pages</strong> hosts the website.</li>
+<li><strong>cdnjs</strong> and <strong>Google Fonts</strong> serve the 3D library and the font on the website. The app includes these itself.</li>
+</ul>
+<p>These services see standard connection details (such as your IP address) when your device connects to them.</p>
+<p>The map uses OpenStreetMap data © OpenStreetMap contributors.</p>
+
+<h2>Deleting your data</h2>
+<p>You can delete plan items yourself in the app. To have your name and everything you added to a trip removed, open a request on the page below and we'll delete it.</p>
+
+<h2>Children</h2>
+<p>SkiTrip isn't directed at children under 13.</p>
+
+<h2>Contact</h2>
+<p>Questions or deletion requests: <a href="https://github.com/brennerjames4-png/SkiTrip/issues">github.com/brennerjames4-png/SkiTrip/issues</a>.</p>
+</main>
+</body>
+</html>
