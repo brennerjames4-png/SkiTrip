@@ -64,18 +64,22 @@ Every time the website changes, run `python3 source/pipeline/publish.py` and the
 
 ## App Privacy answers ("nutrition label")
 
+- **Contact info › Email address:** *Collected*. It's used to sign in with an email code; maps work without it.
+  - Used for: **App Functionality**.
+  - Linked to identity: **Yes**.
+  - Used for tracking: **No**.
 - **Location:** *Not collected*. It's used only on the device and never sent anywhere; Apple only counts data that leaves the phone.
 - **User Content › Other user content:** *Collected*. This is the plan items and the display names people type.
   - Used for: **App Functionality** only.
-  - Linked to identity: **No** (there are no accounts).
+  - Linked to identity: **Yes** (it belongs to the signed-in member).
   - Used for tracking: **No**.
-- **Everything else** (contact info, identifiers, usage data, diagnostics): *Not collected*.
+- **Everything else** (identifiers, usage data, diagnostics): *Not collected*.
 
 ## Notes for the reviewer (App Review Information)
 
 > SkiTrip is a 3D map and group trip planner for the Campiglio Dolomiti ski area in Italy. You don't need to be there: outside the ski area, the map runs in viewing mode.
 >
-> To try the shared trip plan, tap the calendar chip "Your plan", paste this trip code: **DEMO-CODE**, pick any name, and add an item. Location is used only to show your position when you're in the ski area. It isn't sent anywhere.
+> The maps work without an account. To try groups, tap the round account button in the search bar, sign in with the demo email below (we'll provide the code on request, or use your own email), then open the invite link **DEMO-LINK** to join the demo group, and add a plan item. Location is used only to show your position when you're in the ski area. It isn't sent anywhere.
 
 **Before submitting, create a demo trip with realistic names** (not "Rider 2"), so reviewers don't see placeholders or edit the real plan. Ask Claude to add one; its code then replaces DEMO-CODE above.
 
@@ -87,7 +91,9 @@ Every time the website changes, run `python3 source/pipeline/publish.py` and the
 | 2.1 Completeness | Crashes, placeholder content, broken links | Use a demo trip with real names; test on a real phone first |
 | 4.0 Design | Web-page look | Native-style search, chips, bottom sheet, 44 pt tap targets, safe areas around the notch and home bar, no browser pop-ups, no long-press web callouts |
 | 5.1.1 Data | No privacy policy, or vague location purpose | Policy URL above; specific permission text; "when in use" only |
-| 5.1.2 Data use | Asking for more than needed | No tracking, no ads, no account required |
+| 5.1.2 Data use | Asking for more than needed | No tracking, no ads; an account is only needed for groups |
+| 5.1.1(v) Account deletion | Apps with sign-in must let people delete their account in the app | *Account › Delete my account* |
+| 4.8 Login services | Third-party logins require Sign in with Apple | Email code only (not a third-party login) |
 | Licences | OpenStreetMap attribution | Shown under the map's layers button and in About |
 
 ## Later: background location (find-my-friends)

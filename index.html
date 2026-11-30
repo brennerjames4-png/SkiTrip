@@ -113,6 +113,8 @@ select{max-width:min(44vw,210px)}
 #sq::-webkit-search-cancel-button,#sq::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 #sbox button{min-height:44px;width:44px;padding:0;border-radius:50%;box-shadow:none;background:transparent;display:grid;place-items:center;color:var(--sub)}
 #sbox #sDir{color:#fff;background:var(--accent)}
+#sbox #sMe>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eef2f6;color:var(--sub);font:800 13px Archivo,sans-serif}
+#sbox #sMe.in>span{background:#7c3aed;color:#fff}
 #sbox #sClr{display:none}#sbox.has #sClr{display:grid}
 #sugg{position:fixed;z-index:31;top:calc(var(--safeT) + 66px);left:12px;width:384px;max-height:min(62vh,520px);overflow-y:auto;background:var(--surf);border-radius:16px;box-shadow:0 4px 18px rgba(20,32,43,.22);padding:6px 0;display:none;-webkit-overflow-scrolling:touch}
 #sugg.show{display:block}
@@ -1002,94 +1004,185 @@ function routeFocus(fR,fL){const on=!!fR;
  overlays.forEach(rb=>{if(rb.userData.road)rb.material.uniforms.uA.value=on?.25:1});
  const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true}
 
-// ---------- trip plan (shared itinerary, backed by Neon through the trip API) ----------
+// ---------- groups & trip plan (sign-in with email code, groups = trips, shared itinerary) ----------
 // Inlined into template.html by pipeline/assemble.py (placeholder /*__PLAN__*/), so it shares scope with the map code.
-// Identity without login: pick yourself from the trip's members; remembered on this phone.
-// Access: the trip code comes from the shared link (?trip=CODE) and is remembered; the API rejects anything without it.
+// Maps stay free; signing in is only needed for groups. Sign-in runs through the trip API (Safari blocks Neon Auth's
+// cross-site cookie), which returns an opaque session token kept on this device and sent as a Bearer header.
 const TRIP_API='https://br-nameless-darkness-bg308duf-tripapi.compute.c-9.eu-central-1.aws.neon.tech/';
-const TK='urc_trip_code',MK='urc_member',CK='urc_plan_cache',DK='urc_plan_day';
+const SITE_URL='https://brennerjames4-png.github.io/SkiTrip/';
+const AK='urc_auth',EK='urc_email',GK='urc_group',JK='urc_join',CK='urc_plan_cache',DK='urc_plan_day';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-// Keep ?trip=CODE in the address so "Add to Home Screen" (which has its own storage on iPhone) still opens the trip.
-{const u=new URL(location.href),c=u.searchParams.get('trip')||(location.hash.match(/trip=([\w-]+)/)||[])[1];
- if(c)lsSet(TK,c);const k=lsGet(TK);if(k&&u.searchParams.get('trip')!==k&&/^https?:/.test(location.protocol)){u.searchParams.set('trip',k);u.hash='';history.replaceState(null,'',u.pathname+u.search)}}
+// Invite links: ?join=CODE (and the older ?trip=CODE links) are remembered until the person is signed in, then used.
+{const u=new URL(location.href),c=u.searchParams.get('join')||u.searchParams.get('trip');
+ if(c){lsSet(JK,c);u.searchParams.delete('join');u.searchParams.delete('trip');if(/^https?:/.test(location.protocol))history.replaceState(null,'',u.pathname+u.search+u.hash)}}
+['urc_trip_code','urc_member'].forEach(k=>lsSet(k,null));   // pre-login keys, no longer used
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugK=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const KIND={ski_route:'Ski route',lunch:'Lunch',apres:'Après',dinner:'Dinner',meetup:'Meet-up',lesson:'Lesson',rental:'Rental',transfer:'Transfer',free:'Free time',custom:'Other'};
 const KCOL={ski_route:'#ffd23f',lunch:'#7d5a3c',apres:'#f2b632',dinner:'#b42318',meetup:'#1a73e8',lesson:'#2f6fd6',rental:'#5a6672',transfer:'#c9d3dc',free:'#9fd3a8',custom:'#c9d3dc'};
 const dayLabel=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const dateRange=(a,b)=>a?(b&&b!==a?dayLabel(a)+' – '+dayLabel(b):dayLabel(a)):'Dates not set';
 const isoOfDay=i=>new Date(SEASON0+i*864e5).toISOString().slice(0,10);
 const dayIdx=iso=>Math.max(0,Math.min(141,Math.round((Date.parse(iso+'T00:00:00Z')-SEASON0)/864e5)));
 const hhmm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
-const plan={data:null,err:'',edit:null,busy:false,timer:0};
-try{plan.data=JSON.parse(lsGet(CK)||'null')}catch(e){}
+// view: plan | groups | create | join | claim | account | areas | form
+const plan={data:null,me:null,trips:null,regions:null,err:'',view:'plan',edit:null,claim:null,timer:0,step:'email'};
+try{const c=JSON.parse(lsGet(CK)||'null');if(c&&c.trip&&c.trip.id===lsGet(GK))plan.data=c}catch(e){}
 
 const css=document.createElement('style');css.textContent=`
-#planp h3{font:800 18px/1.15 Archivo,sans-serif;margin:0}
+#planp h3{font:800 20px/1.15 Archivo,sans-serif;margin:0}
 #planp .ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#planp .ph button,#planp .lnk{min-height:36px;font-size:13px;box-shadow:none;background:rgba(15,76,129,.09);padding:0 10px}
+#planp .ph button,#planp .lnk{min-height:40px;font-size:13px;box-shadow:none;background:rgba(15,76,129,.09);padding:0 12px}
+#planp .sub{font-size:13px;color:var(--sub,#5b6773);margin:2px 0 6px}
 #planp .day{font:800 14px Archivo,sans-serif;margin:10px 0 2px;opacity:.85}
-#planp .it{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;background:rgba(255,255,255,.7);border-radius:12px;padding:8px;border-left:5px solid var(--kc,#ccc)}
+#planp .it{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;background:rgba(15,76,129,.04);border-radius:12px;padding:8px;border-left:5px solid var(--kc,#ccc)}
 #planp .it .t{font-weight:800;font-size:14px}#planp .it .t small{display:block;font-weight:600;opacity:.6;font-size:11px}
 #planp .it b{display:block;font-size:15px;line-height:1.2}#planp .it p{margin:2px 0;font-size:13px;opacity:.82;overflow-wrap:anywhere}
 #planp .it .ia{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-#planp .it .ia button{min-height:34px;font-size:13px;padding:0 10px;box-shadow:none;background:rgba(15,76,129,.09)}
+#planp .it .ia button{min-height:40px;font-size:13px;padding:0 12px;box-shadow:none;background:rgba(15,76,129,.09)}
 #planp .it .ia button.in{background:var(--accent);color:#fff}
 #planp .who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #planp .who button{min-height:48px;font-weight:800;background:rgba(15,76,129,.09);box-shadow:none}
-#planp input,#planp textarea{font:600 15px Archivo,system-ui,sans-serif;width:100%;min-height:44px;border:0;border-radius:12px;padding:8px 12px;background:rgba(15,76,129,.08);color:var(--ink)}
+#planp input,#planp textarea{font:600 16px Archivo,system-ui,sans-serif;width:100%;min-height:46px;border:0;border-radius:12px;padding:8px 12px;background:rgba(15,76,129,.08);color:var(--ink);-webkit-user-select:text;user-select:text}
+#planp input.code{letter-spacing:.35em;font-size:22px;text-align:center}
 #planp textarea{min-height:64px;resize:vertical}
 #planp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #planp .pri{background:var(--accent);color:#fff;box-shadow:none}
 #planp .empty{font-size:14px;opacity:.75;margin:6px 0}
+#planp .card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(15,76,129,.05);text-align:left;width:100%;box-shadow:none;min-height:64px}
+#planp .card .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 18px Archivo,sans-serif}
+#planp .card b{display:block;font-size:15px}#planp .card small{display:block;font-size:12.5px;color:var(--sub,#5b6773);font-weight:600}
+#planp .card.on{outline:2px solid var(--accent)}
+#planp .mem{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#planp .mem span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08)}
+#planp .mem span.ph{opacity:.55;font-style:italic}
+#planp .sep{height:1px;background:rgba(15,76,129,.12);margin:8px 0}
 `;document.head.appendChild(css);
 const pp=document.createElement('div');pp.id='planp';pp.className='pill panel hide';document.body.appendChild(pp);
 
-async function api(action,body={}){const code=lsGet(TK);if(!code)throw new Error('No trip code');
- const r=await fetch(TRIP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,action,member:lsGet(MK),...body})});
- const j=await r.json().catch(()=>({error:'Server error'}));if(!r.ok)throw Object.assign(new Error(j.error||'Request failed'),{status:r.status});return j}
-async function planLoad(){if(!lsGet(TK))return renderPlan();try{const d=await api('load');plan.data=d;plan.err='';lsSet(CK,JSON.stringify(d));
-  if(lsGet(MK)&&!d.members.some(m=>m.id===lsGet(MK)))lsSet(MK,null)}
- catch(e){plan.err=e.status===403?'That trip code isn\'t valid. Ask for the trip link again.':'Offline: showing the last saved plan.';if(e.status===403){lsSet(TK,null);plan.data=null}}
- renderPlan()}
-const me=()=>plan.data&&plan.data.members.find(m=>m.id===lsGet(MK));
+const authed=()=>!!lsGet(AK);
+async function api(action,body={}){const h={'Content-Type':'application/json'},t=lsGet(AK);if(t)h.Authorization='Bearer '+t;
+ let r;try{r=await fetch(TRIP_API,{method:'POST',headers:h,body:JSON.stringify({action,...body})})}catch(e){throw Object.assign(new Error('You\'re offline. Showing what was saved on this phone.'),{offline:true})}
+ const j=await r.json().catch(()=>({error:'Server error'}));
+ if(r.status===401&&t){lsSet(AK,null);plan.me=null;plan.trips=null;plan.data=null}
+ if(!r.ok)throw Object.assign(new Error(j.error||'Request failed'),{status:r.status});return j}
+const activeTrip=()=>plan.trips&&plan.trips.find(t=>t.id===lsGet(GK));
+const me=()=>plan.data&&plan.data.members.find(m=>m.id===plan.data.me);
 const placeById=id=>plan.data&&plan.data.places.find(p=>p.id===id);
 const memberName=id=>(plan.data.members.find(m=>m.id===id)||{}).name||'?';
+const ready=()=>authed()&&plan.data&&me();
 
-function openPlan(){pp.classList.remove('hide');$('bPlan').classList.add('on');$('routep').classList.add('hide');$('bRoute').classList.remove('on');renderPlan();planLoad();
- clearInterval(plan.timer);plan.timer=setInterval(()=>{if(!pp.classList.contains('hide')&&!plan.edit)planLoad()},30000)}
+// Refresh who you are + your groups, use a pending invite, then the active group's plan.
+async function planLoad(){plan.err='';
+ if(!authed()){renderPlan();return}
+ try{const m=await api('me');plan.me=m;plan.trips=m.trips;
+  const jc=lsGet(JK);if(jc){lsSet(JK,null);try{const j=await api('join_trip',{code:jc});lsSet(GK,j.trip.id);plan.trips=(await api('me')).trips;
+     if(j.unclaimed&&j.unclaimed.length){plan.claim={trip:j.trip,list:j.unclaimed};plan.view='claim'}else{plan.view='plan';showToast('You joined '+j.trip.name)}}
+   catch(e){plan.err=e.message}}
+  if(!activeTrip()&&plan.trips.length)lsSet(GK,plan.trips[0].id);
+  if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d))}else plan.data=null}
+ catch(e){plan.err=e.message}
+ renderPlan()}
+
+function openPlan(view){if(view)plan.view=view;pp.classList.remove('hide');$('bPlan').classList.add('on');$('routep').classList.add('hide');$('bRoute').classList.remove('on');renderPlan();planLoad();
+ clearInterval(plan.timer);plan.timer=setInterval(()=>{if(!pp.classList.contains('hide')&&plan.view==='plan'&&!plan.edit&&authed())planLoad()},30000)}
 function closePlan(){pp.classList.add('hide');$('bPlan').classList.remove('on');clearInterval(plan.timer)}
+const go=v=>{plan.view=v;plan.edit=null;renderPlan()};
+const initials=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const errP=()=>plan.err?`<p class="warn">${esc(plan.err)}</p>`:'';
 
-function renderPlan(){const d=plan.data;let h='';
- if(!lsGet(TK)){h=`<div class="ph"><h3>Trip plan</h3></div><p class="note">Open the trip link from the group chat, or paste the trip code here.</p>
-  <input id="pCode" placeholder="Trip code, e.g. urc-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pri" id="pJoin">Join trip</button>${plan.err?`<p class="warn">${esc(plan.err)}</p>`:''}`;
-  pp.innerHTML=h;$('pJoin').onclick=()=>{const v=$('pCode').value.trim();if(v){lsSet(TK,v);plan.err='';planLoad()}};return}
- if(!d){pp.innerHTML=`<div class="ph"><h3>Trip plan</h3></div><p class="note">${esc(plan.err||'Loading the plan…')}</p>`;return}
- const m=me();
- if(!m||plan.edit==='who'){h=`<div class="ph"><h3>Who are you?</h3>${m?'<button id="pBack">Back</button>':''}</div><p class="note">${esc(d.trip.name)}. Pick yourself. This phone remembers it.</p>
-  <div class="who">${d.members.map(x=>`<button data-m="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`;
-  pp.innerHTML=h;pp.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{lsSet(MK,b.dataset.m);plan.edit=null;renderPlan()});if($('pBack'))$('pBack').onclick=()=>{plan.edit=null;renderPlan()};return}
- if(plan.edit==='rename'){pp.innerHTML=`<div class="ph"><h3>Your name</h3><button id="pBack">Back</button></div><input id="pName" maxlength="40" value="${esc(m.name)}">
-  <div class="two"><select id="pGear"><option value="">Skis or board?</option><option value="ski">Skis</option><option value="board">Snowboard</option></select>
-  <select id="pSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
-  <button class="pri" id="pSaveMe">Save</button><p class="note" id="pMsg"></p>`;$('pGear').value=m.gear||'';$('pSkill').value=m.skill||'';
-  $('pBack').onclick=()=>{plan.edit=null;renderPlan()};
-  $('pSaveMe').onclick=async()=>{try{await api('update_member',{name:$('pName').value,gear:$('pGear').value||null,skill:$('pSkill').value||null});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}};return}
+function renderPlan(){
  if(plan.edit&&typeof plan.edit==='object')return renderForm(plan.edit);
- const items=d.items||[],byDay={};items.forEach(it=>(byDay[it.day]=byDay[it.day]||[]).push(it));
- h=`<div class="ph"><h3>Trip plan</h3><button id="pWho" title="Switch person">You: ${esc(m.name)}</button></div>
-  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pRename">Edit me</button></div>${plan.err?`<p class="warn">${esc(plan.err)}</p>`:''}`;
+ if(plan.view==='areas')return renderAreas();
+ if(!authed())return renderSignIn();
+ if(!plan.me){pp.innerHTML=`<div class="ph"><h3>Your group</h3></div><p class="note">${esc(plan.err||'Loading…')}</p>`;return}
+ if(plan.view==='account')return renderAccount();
+ if(plan.view==='create')return renderCreate();
+ if(plan.view==='join')return renderJoin();
+ if(plan.view==='claim'&&plan.claim)return renderClaim();
+ if(plan.view==='groups'||!activeTrip())return renderGroups();
+ renderTrip()}
+
+function renderSignIn(){const email=lsGet(EK)||'';
+ if(plan.step==='code'){pp.innerHTML=`<div class="ph"><h3>Check your email</h3><button id="pBackE">Back</button></div><p class="sub">We sent a 6-digit code to <b>${esc(email)}</b>. It can take a minute; check spam too.</p>
+   <input id="pCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••"><button class="pri" id="pVerify">Sign in</button><button class="lnk" id="pResend">Send a new code</button><p class="note" id="pMsg">${esc(plan.err)}</p>`;
+  $('pBackE').onclick=()=>{plan.step='email';plan.err='';renderPlan()};
+  const verify=async()=>{const b=$('pVerify');b.disabled=true;$('pMsg').textContent='';try{const r=await api('auth_verify',{email,otp:$('pCode').value});lsSet(AK,r.token);plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};
+  $('pVerify').onclick=verify;$('pCode').oninput=e=>{if(/^\d{6}$/.test(e.target.value))verify()};
+  $('pResend').onclick=async()=>{try{await api('auth_send',{email});$('pMsg').textContent='New code sent.'}catch(e){$('pMsg').textContent=e.message}};setTimeout(()=>$('pCode')&&$('pCode').focus(),50);return}
+ pp.innerHTML=`<div class="ph"><h3>Plan with your group</h3></div><p class="sub">Sign in to create or join a group, and share one day-by-day plan with routes, lunches and après. The maps stay free to use without signing in.</p>
+  <input id="pEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email" value="${esc(email)}">
+  <button class="pri" id="pSend">Email me a code</button><p class="note">No password: we email you a 6-digit code. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>${lsGet(JK)?'<p class="note">You have a group invite waiting: sign in to join it.</p>':''}<p class="note" id="pMsg">${esc(plan.err)}</p>`;
+ const send=async()=>{const e=$('pEmail').value.trim(),b=$('pSend');b.disabled=true;$('pMsg').textContent='';try{await api('auth_send',{email:e});lsSet(EK,e);plan.step='code';plan.err='';renderPlan()}catch(x){$('pMsg').textContent=x.message;b.disabled=false}};
+ $('pSend').onclick=send;$('pEmail').onkeydown=e=>{if(e.key==='Enter')send()}}
+
+function tripCard(t,on){return `<button class="card${on?' on':''}" data-trip="${esc(t.id)}"><span class="av">${esc(initials(t.name))}</span><span><b>${esc(t.name)}</b><small>${esc(t.region_name)} · ${esc(dateRange(t.start_date,t.end_date))} · ${t.members} ${t.members===1?'person':'people'}</small></span><span>${t.role==='owner'?'<small>Owner</small>':''}</span></button>`}
+function renderGroups(){const T=plan.trips||[];
+ pp.innerHTML=`<div class="ph"><h3>Your groups</h3><button id="pAcct">${esc(initials(plan.me.profile.name))} · Account</button></div>${errP()}
+  ${T.length?T.map(t=>tripCard(t,t.id===lsGet(GK))).join(''):'<p class="empty">You\'re not in a group yet. Create one for your trip and invite your friends, or join with an invite link.</p>'}
+  <div class="row"><button class="pri" id="pNew">+ Create a group</button><button id="pJoin">Join with a code</button></div>`;
+ pp.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>{lsSet(GK,b.dataset.trip);plan.data=null;go('plan');planLoad()});
+ $('pNew').onclick=()=>go('create');$('pJoin').onclick=()=>go('join');$('pAcct').onclick=()=>go('account')}
+
+async function regions(){if(!plan.regions){try{plan.regions=(await api('regions')).regions}catch(e){plan.regions=[]}}return plan.regions}
+async function renderCreate(){const R=await regions();
+ pp.innerHTML=`<div class="ph"><h3>Create a group</h3><button id="pBackG">Cancel</button></div><p class="sub">One group per trip: who's going, where and when. You can invite people straight after.</p>
+  <label for="gName">Group name</label><input id="gName" maxlength="80" placeholder="e.g. URC Campiglio 2027">
+  <label for="gRegion">Ski area</label><select id="gRegion">${R.map(r=>`<option value="${esc(r.slug)}">${esc(r.name)}</option>`).join('')}</select>
+  <div class="two"><div><label for="gStart">From</label><input id="gStart" type="date"></div><div><label for="gEnd">Until</label><input id="gEnd" type="date"></div></div>
+  <button class="pri" id="gSave">Create group</button><p class="note" id="pMsg"></p>`;
+ $('pBackG').onclick=()=>go('groups');
+ $('gSave').onclick=async()=>{const b=$('gSave');b.disabled=true;try{const r=await api('create_trip',{name:$('gName').value,region:$('gRegion').value,start_date:$('gStart').value||null,end_date:$('gEnd').value||null});
+  lsSet(GK,r.trip.id);plan.data=null;plan.view='plan';await planLoad();invite()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}}}
+function renderJoin(){pp.innerHTML=`<div class="ph"><h3>Join a group</h3><button id="pBackG">Cancel</button></div><p class="sub">Paste the invite link or code a friend sent you.</p>
+  <input id="jCode" autocapitalize="off" spellcheck="false" placeholder="Invite link or code"><button class="pri" id="jGo">Join</button><p class="note" id="pMsg">${esc(plan.err)}</p>`;
+ $('pBackG').onclick=()=>go('groups');
+ $('jGo').onclick=()=>{const v=$('jCode').value.trim(),m=v.match(/[?&](?:join|trip)=([\w-]+)/);const c=m?m[1]:v;if(!c)return;lsSet(JK,c);plan.view='plan';planLoad()}}
+function renderClaim(){const C=plan.claim;
+ pp.innerHTML=`<div class="ph"><h3>Which of these is you?</h3></div><p class="sub">${esc(C.trip.name)} was planned before sign-in existed. Pick your name to keep your plan history, or carry on as a new member.</p>
+  <div class="who">${C.list.map(x=>`<button data-c="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div><button class="lnk" id="cNew">None of these: I'm new</button><p class="note" id="pMsg"></p>`;
+ pp.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('claim_member',{trip_id:C.trip.id,profile_id:b.dataset.c});plan.claim=null;plan.view='plan';showToast('Welcome, '+b.textContent);await planLoad();if(/^Rider \d|^Jimbo$/.test(b.textContent))go('account')}catch(e){$('pMsg').textContent=e.message;b.disabled=false}});
+ $('cNew').onclick=()=>{plan.claim=null;go('plan')}}
+function renderAccount(){const P=plan.me.profile,m=me()||{};
+ pp.innerHTML=`<div class="ph"><h3>Account</h3><button id="pBackG">Done</button></div><p class="sub">Signed in as ${esc(plan.me.email)}</p>
+  <label for="aName">Your name (what your group sees)</label><input id="aName" maxlength="40" value="${esc(P.name)}">
+  <div class="two"><select id="aGear"><option value="">Skis or board?</option><option value="ski">Skis</option><option value="board">Snowboard</option></select>
+  <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
+  <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p><div class="sep"></div>
+  <button class="lnk" id="aGroups">Your groups</button><button class="lnk" id="aAreas">Ski areas</button><button class="lnk" id="aOut" style="color:#b42318">Sign out</button><button class="lnk" id="aDel" style="color:#b42318;background:transparent">Delete my account</button>`;
+ $('aGear').value=P.gear||m.gear||'';$('aSkill').value=m.skill||'';
+ $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
+ $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
+ $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
+  try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
+ $('aOut').onclick=async()=>{try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
+async function renderAreas(){pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="note">Loading…</p>`;$('pBackG').onclick=()=>go(authed()?'account':'plan');
+ const R=await regions();if(plan.view!=='areas')return;
+ pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="sub">Every 3D ski map in SkiTrip. More areas are on the way.</p>
+  ${R.map(r=>`<button class="card on" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc(r.areas.map(a=>a.name).join(' · '))}</small><small>${r.areas[0]&&r.areas[0].open?'Season '+esc(dayLabel(r.areas.map(a=>a.open).sort()[0]))+' – '+esc(dayLabel(r.areas.map(a=>a.close).sort().pop())):''}</small></span><span><small>Open</small></span></button>`).join('')||'<p class="empty">Couldn\'t load the list. Check your connection.</p>'}`;
+ $('pBackG').onclick=()=>go(authed()?'account':'plan');
+ pp.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{closePlan();setMode('over');st.orb.tx=300;st.orb.tz=-1500;st.orb.r=17000;showToast('You\'re on the '+b.querySelector('b').textContent+' map')})}
+function invite(){const t=activeTrip()||(plan.data&&plan.data.trip);if(!t)return;const url=SITE_URL+'?join='+encodeURIComponent(t.invite_code),text='Join "'+t.name+'" on SkiTrip';
+ if(navigator.share)navigator.share({title:'SkiTrip',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>showToast('Invite link copied: send it to your group')).catch(()=>prompt('Copy this invite link',url));else prompt('Copy this invite link',url)}
+
+function renderTrip(){const d=plan.data;
+ if(!d){pp.innerHTML=`<div class="ph"><h3>${esc((activeTrip()||{}).name||'Your group')}</h3></div><p class="note">${esc(plan.err||'Loading the plan…')}</p>`;return}
+ const m=me(),items=d.items||[],byDay={};items.forEach(it=>(byDay[it.day]=byDay[it.day]||[]).push(it));
+ let h=`<div class="ph"><h3>${esc(d.trip.name)}</h3><button id="pGroups">Groups</button></div>
+  <p class="sub">${esc(d.trip.region.name.replace(/\s*\(.*\)/,''))} · ${esc(dateRange(d.trip.start_date,d.trip.end_date))}</p>
+  <div class="mem">${d.members.map(x=>`<span class="${x.claimed?'':'ph'}" title="${x.claimed?'':'Not signed in yet'}">${esc(x.name)}${x.id===d.me?' (you)':''}</span>`).join('')}</div>
+  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}`;
  const days=Object.keys(byDay).sort();
  if(!days.length)h+=`<p class="empty">Nothing planned yet. Add a lunch, an après or a ski route. From any hut or bar card, tap <b>Add to plan</b>; after finding a route, tap <b>Save to plan</b>.</p>`;
- days.forEach(day=>{h+=`<div class="day">${dayLabel(day)}</div>`;byDay[day].forEach(it=>{const pl=placeById(it.place_id),going=it.people.filter(p=>p.status==='going'),mine=it.people.find(p=>p.profile_id===m.id);
+ days.forEach(day=>{h+=`<div class="day">${dayLabel(day)}</div>`;byDay[day].forEach(it=>{const pl=placeById(it.place_id),going=it.people.filter(p=>p.status==='going'),mine=it.people.find(p=>p.profile_id===d.me);
   h+=`<div class="it" style="--kc:${KCOL[it.kind]||'#ccc'}"><div class="t">${it.start_time||'—'}${it.end_time?`<small>to ${it.end_time}</small>`:''}<small>${esc(KIND[it.kind]||it.kind)}</small></div><div>
    <b>${esc(it.title)}</b>${pl?`<p>${esc(pl.name)}</p>`:''}${it.notes?`<p>${esc(it.notes)}</p>`:''}
    <p>${going.length?`Going: ${going.map(p=>esc(memberName(p.profile_id))).join(', ')}`:'Nobody in yet'}</p>
    <div class="ia"><button data-in="${esc(it.id)}" class="${mine&&mine.status==='going'?'in':''}">${mine&&mine.status==='going'?'I\'m in ✓':'I\'m in'}</button>
    ${it.route||pl?`<button data-show="${esc(it.id)}">${it.route?'Show route':'Show on map'}</button>`:''}<button data-ed="${esc(it.id)}">Edit</button></div></div></div>`})});
  pp.innerHTML=h;
- $('pWho').onclick=()=>{plan.edit='who';renderPlan()};$('pRename').onclick=()=>{plan.edit='rename';renderPlan()};$('pAdd').onclick=()=>{plan.edit={};renderPlan()};
- pp.querySelectorAll('[data-in]').forEach(b=>b.onclick=async()=>{const it=items.find(x=>x.id===b.dataset.in),mine=it.people.find(p=>p.profile_id===m.id);
-  b.disabled=true;try{await api('rsvp',{id:it.id,status:mine&&mine.status==='going'?'out':'going'});await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
+ $('pGroups').onclick=()=>go('groups');$('pAcct').onclick=()=>go('account');$('pAdd').onclick=()=>{plan.edit={};renderPlan()};$('pInvite').onclick=invite;
+ pp.querySelectorAll('[data-in]').forEach(b=>b.onclick=async()=>{const it=items.find(x=>x.id===b.dataset.in),mine=it.people.find(p=>p.profile_id===d.me);
+  b.disabled=true;try{await api('rsvp',{trip_id:d.trip.id,id:it.id,status:mine&&mine.status==='going'?'out':'going'});await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
  pp.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{plan.edit=Object.assign({},items.find(x=>x.id===b.dataset.ed));renderPlan()});
  pp.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>showItem(items.find(x=>x.id===b.dataset.show)))}
 
@@ -1109,23 +1202,23 @@ function renderForm(it){const isNew=!it.id,day=it.day||lsGet(DK)||isoOfDay(Math.
  $('pBack').onclick=()=>{plan.edit=null;renderPlan()};
  $('pPlace').onchange=()=>{if(!$('pTitle').value){const p=placeById($('pPlace').value);if(p)$('pTitle').value=(KIND[$('pKind').value]||'')+' at '+p.name}};
  $('pSave').onclick=async()=>{const item={id:it.id,day:$('pDay').value,start_time:$('pSt').value||null,end_time:$('pEt').value||null,kind:$('pKind').value,title:$('pTitle').value,place_id:$('pPlace').value||null,notes:$('pNotes').value,route:it.route||null};
-  $('pSave').disabled=true;try{await api('save_item',{item});lsSet(DK,item.day);plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message;$('pSave').disabled=false}};
- if($('pDel'))$('pDel').onclick=async()=>{const b=$('pDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},4000);return}try{await api('delete_item',{id:it.id});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}}}
+  $('pSave').disabled=true;try{await api('save_item',{trip_id:plan.data.trip.id,item});lsSet(DK,item.day);plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message;$('pSave').disabled=false}};
+ if($('pDel'))$('pDel').onclick=async()=>{const b=$('pDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},4000);return}try{await api('delete_item',{trip_id:plan.data.trip.id,id:it.id});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}}}
 
 // From a hut or town-spot card: open the add form pre-filled with that place.
 function planAddFromPlace(k,i){const key=k==='hut'?'hut:'+slugK(huts[i].n):'spot:'+slugK(SPOTS[i].n);openPlan();
- const go=()=>{if(!plan.data||!me()){renderPlan();return}const p=plan.data.places.find(q=>q.map_key===key);
+ const go2=()=>{if(!ready()){renderPlan();return}const p=plan.data.places.find(q=>q.map_key===key);
   const kind=k==='hut'?(huts[i].ap&&italyNow().h>=14?'apres':'lunch'):SPOTS[i].c==='eat'?'dinner':'apres';
   plan.edit={kind,place_id:p?p.id:null,title:(KIND[kind])+' at '+(p?p.name:(k==='hut'?huts[i].n:SPOTS[i].n)),start_time:kind==='lunch'?'12:30':kind==='dinner'?'20:00':'16:00'};renderPlan()};
- plan.data?go():planLoad().then(go)}
+ ready()?go2():planLoad().then(go2)}
 
 // From the route planner: store what the planner needs to re-run the route (names + coords, never PL indexes).
 const plRef=i=>{const p=PL[i];return p?{n:p.n,x:Math.round(p.x),z:Math.round(p.z)}:null};
 function planSaveRoute(){if(!lastRoute)return;const fv=$('rFrom').value,tv=$('rTo').value,dI=+$('rDay').value,tm=$('rTime').value;
  const route={name:lastRoute.name,from:fv==='me'?'me':plRef(+fv),to:plRef(+tv),stops:stops.map(s=>Object.assign(plRef(s.p)||{},{stay:s.stay})),mode:rMode,leave:tm,day:isoOfDay(dI)};
  const dest=PL[+tv],key=dest&&(dest.hut!=null?'hut:'+slugK(huts[dest.hut].n):dest.spot!=null?'spot:'+slugK(SPOTS[dest.spot].n):null);
- openPlan();const go=()=>{if(!plan.data||!me()){renderPlan();return}const p=key&&plan.data.places.find(q=>q.map_key===key);
-  plan.edit={kind:'ski_route',day:route.day,start_time:tm==='now'?null:hhmm(+tm),title:lastRoute.name,place_id:p?p.id:null,route};renderPlan()};plan.data?go():planLoad().then(go)}
+ openPlan();const go2=()=>{if(!ready()){renderPlan();return}const p=key&&plan.data.places.find(q=>q.map_key===key);
+  plan.edit={kind:'ski_route',day:route.day,start_time:tm==='now'?null:hhmm(+tm),title:lastRoute.name,place_id:p?p.id:null,route};renderPlan()};ready()?go2():planLoad().then(go2)}
 
 const findPL=r=>{if(!r||r==='me')return r==='me'?'me':'';let i=PL.findIndex(p=>p.n===r.n&&p.g!=='Removed');
  if(i<0){let bd=1e9;PL.forEach((p,k)=>{if(p.g==='Removed')return;const d=Math.hypot(p.x-r.x,p.z-r.z);if(d<bd){bd=d;i=k}});if(bd>400)i=-1}return i<0?'':String(i)};
@@ -1165,6 +1258,7 @@ const P={search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3
  follow:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 21l2.5-9H11l-1.5 9H6zm12 0h-3.5L13 12h2.5L18 21zM4 21h16v2H4z',
  map:'M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2V2.3l-6 2.2zM10 5l4 1.4v12.6L10 17.6V5z',dot:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
  info:'M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z',
+ person:'M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z',
  rotl:'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z',rotr:'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z'};
 const svgURL=(d,fill)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='${fill||'#000'}' d='${d}'/></svg>`)}")`;
 const R=document.documentElement.style;Object.entries(P).forEach(([k,d])=>R.setProperty('--i-'+k,svgURL(d)));
@@ -1177,7 +1271,7 @@ const isPhone=()=>innerWidth<768;
 const B=document.body;B.dataset.mode='over';
 
 // ---------- build the shell ----------
-const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search huts, runs, lifts, towns" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button>`);
+const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Account and groups" title="Account and groups"><span>${ic('person')}</span></button>`);
 const sugg=el('div',{id:'sugg',role:'listbox'});
 const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['plan','Your plan','cal']];
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
@@ -1190,7 +1284,7 @@ const backMap=el('button',{id:'backMap'},`${ic('back')}Back to map`);
 const toast=el('div',{id:'toast',role:'status'});
 [sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
 B.appendChild($('clock'));lyr.appendChild($('legend'));
-lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
+lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
 lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 
@@ -1202,7 +1296,7 @@ const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.a
 // Typing in any field must not drive the 3D camera (the map listens for keys on window).
 ['keydown','keyup'].forEach(t=>document.addEventListener(t,e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.stopPropagation()}));
 
-const showToast=(msg,ms=3200)=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),ms)};
+const showToast=window.showToast=(msg,ms=3200)=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),ms)};
 
 // ---------- camera fly-to ----------
 let tw=null;
@@ -1371,7 +1465,10 @@ try{if(CapGeo)CapGeo.checkPermissions().then(r=>{if(r.location==='granted')start
 window.__gps=gps;
 fLayers.onclick=()=>lyr.classList.toggle('show');
 lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click();lyr.classList.remove('show')});
-$('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};
+$('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};$('lyrAreas').onclick=()=>{lyr.classList.remove('show');openPlan('areas')};
+$('sMe').onclick=()=>{closeSugg();openPlan(authed()?(activeTrip()?'account':'groups'):'plan')};
+// Account button shows your initials once signed in.
+(function meBtn(){const b=$('sMe');const n=authed()&&plan.me&&plan.me.profile&&plan.me.profile.name;b.classList.toggle('in',!!n);b.firstChild.innerHTML=n?initials(n):ic('person');setTimeout(meBtn,1500)})();
 backMap.onclick=()=>$('bOver').click();
 // Mirror the view mode from the (hidden) mode buttons.
 const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollow').classList.contains('on')?'follow':'over';
