@@ -4,6 +4,8 @@ A shareable 3D web map of the Skirama Dolomiti ski area (Madonna di Campiglio, P
 
 **Live:** https://brennerjames4-png.github.io/SkiTrip/
 
+The old address, `…/URCskitrip/`, is served by a tiny separate repo, [brennerjames4-png/URCskitrip](https://github.com/brennerjames4-png/URCskitrip). It forwards visitors here and keeps any `?trip=` or `?join=` part of the link.
+
 It's a single self-contained HTML page using three.js r128 from a CDN, with no build tooling or framework. It stays a web app: no App Store.
 
 ## Layout
@@ -97,6 +99,42 @@ Location stays on each person's own phone; nothing is uploaded.
 - **Outside the area:** the map is viewing-only.
 - **Battery:** watching pauses while the page is hidden.
 - **Not built yet:** sharing positions with the group (find-my-friends) is a separate step, using the `member_locations` tables.
+
+## Map rendering (battery)
+
+The 3D map draws on demand, not every frame. One scheduler in `template.html` (`frame()`) draws only when the camera, scene, labels, GPS marker or an animation changed. An idle map draws nothing. Walk and Follow still draw every frame.
+- Map input (touches, wheel, keys, clicks) and `scene.add`/`remove` request a frame automatically.
+- Code that changes the map later from outside an event, such as a timer or a network reply, must call `mapInvalidate()`.
+- Per-frame animations register with `mapHook(fn)`. The hook returns `true` while it is still animating.
+- On phones the overview drops to a lower resolution while it moves and sharpens again about 0.2 s after it stops.
+- The overview's shadow map is redrawn only when the sun moves (once a minute) or the scene changes.
+- Lift cabins and other skiers only move on the overview when zoomed in close.
+
+## Turn-by-turn guidance
+
+`source/app/nav.js` is inlined by `assemble.py`. While directions are shown, it turns the route into manoeuvres:
+
+- turn, fork or keep left or right, and continue straight, with run numbers and names;
+- take a lift, and get off at the top;
+- stops along the way, and "you have arrived".
+
+It then speaks each manoeuvre once:
+
+- an advance cue when the distance drops below max(30 m, 6 s at your current speed), up to 160 m. For example: "In 30 metres, fork left onto run 77, Fortini".
+- a short "Now fork left" at the point.
+
+If you're off the route for 8 seconds, it says "Off route" and works out a new route.
+
+**Turning it on**
+- The *Guide me* button starts guidance. It starts by itself if location is already on in the ski area.
+- *Voice on/off* is remembered on the phone.
+- *Clear* stops voice and clears the watch.
+
+**Where it plays**
+- In the iOS app it uses native speech that dips music and keeps going with the screen locked, and shows the next turn on the Apple Watch companion.
+- On the website it uses the browser's speech.
+
+**Test harness:** `source/test/nav_harness.cjs` replays fake GPS tracks along real routes and checks the cues. The instructions are at the top of the file.
 
 ## iOS app
 
