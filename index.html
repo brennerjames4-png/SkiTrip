@@ -70,6 +70,9 @@ select{max-width:min(44vw,210px)}
 .lb.pk{background:rgba(255,255,255,.6);pointer-events:none}
 .lb.run{color:#fff;font-size:12px;pointer-events:none}
 .lb.pin{background:#d6127e;color:#fff}
+.lb.spot::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0457b;margin-right:5px}
+.lb.road{background:rgba(194,65,12,.88);color:#fff;font-size:11px;pointer-events:none}
+.lb.base{background:#0f4c81;color:#fff;font-size:13px}
 .lb.hut::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7d5a3c;margin-right:5px}
 .lb.ap::before{background:var(--gold);box-shadow:0 0 0 2px rgba(242,182,50,.35)}
 #ride{position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 74px);transform:translateX(-50%);z-index:5;text-align:center;font-weight:700;max-width:calc(100vw - 24px)}
@@ -85,7 +88,7 @@ select{max-width:min(44vw,210px)}
 <div id="labels"></div>
 <div id="top" class="bar">
   <div id="where" class="pill"></div>
-  <div id="legend" class="pill"><span><i style="background:#2f6fd6"></i>Blue</span><span><i style="background:#d8322d"></i>Red</span><span><i style="background:#16181b"></i>Black</span><span><i style="background:#f2b632;border-radius:50%"></i>Après</span></div>
+  <div id="legend" class="pill"><span><i style="background:#2f6fd6"></i>Blue</span><span><i style="background:#d8322d"></i>Red</span><span><i style="background:#16181b"></i>Black</span><span><i style="background:#7c3aed;height:4px;vertical-align:3px"></i>Gondola</span><span><i style="background:#111418;height:4px;vertical-align:3px;box-shadow:0 0 0 2px #fff"></i>Chairlift</span><span><i style="background:#c2410c;height:4px;vertical-align:3px"></i>Road</span><span><i style="background:#f2b632;border-radius:50%"></i>Après</span><span><i style="background:#e0457b;border-radius:50%"></i>Town spot</span></div>
   <div id="clock" class="pill"></div>
 </div>
 <div id="ride" class="pill hide"></div>
@@ -215,6 +218,17 @@ function animLifts(ts){liftObjs.forEach(o=>{if(!o.inst)return;_e.set(0,o.ang,0);
  o.inst.instanceMatrix.needsUpdate=true})}
 
 // ---------- huts ----------
+{const g=D.huts.find(h=>/^Super G/.test(h.n));if(g){const p=LL(46.237863,10.815019);g.x=p[0];g.z=p[1];g.e=1630;g.n='Arena Super G';g.hrs='Mid-season (11 Jan–28 Mar): Sun–Fri 11:00–16:30, Sat 11:00–19:30 (festival-style après). 28 Dec–3 Jan: daily 11:00–19:30.';g.note='Above the village by slope 56. Same complex as Meraviglioso (live-music restaurant) and the Zangola night venue. Ski down slope 56 to town afterwards.'}}
+const SPOTS=[
+ {n:'Bar Suisse',t:'Madonna di Campiglio',lat:46.230843,lon:10.826829,c:'bar',hrs:'Daytime café to evening cocktails (no fixed weekly hours published).',note:'Historic café in the old imperial hunting lodge on Piazza Righi. Pastries, light meals and cocktails. The classic meeting point.'},
+ {n:'La Cantina del Suisse',t:'Madonna di Campiglio',lat:46.23062,lon:10.82712,c:'eat',hrs:'Lunch and dinner (book in high season).',note:'Typical Trentino cooking with a big wine and cocktail list, right in the centre by Piazza Righi. Lively and very popular.'},
+ {n:"Cafè d'Or",t:'Madonna di Campiglio',lat:46.23187,lon:10.827269,c:'bar',hrs:'About 16:00–02:00 (listing; confirm).',note:'Small, buzzy bar near the tourist office, popular with ski instructors. Known for sparkling cocktails and late nights.'},
+ {n:'Ober1 Après-Ski',t:'Madonna di Campiglio',lat:46.228867,lon:10.828952,c:'apres',hrs:'Daily 08:00–02:00 in season (listing; confirm).',note:'At the Spinale gondola base, at the bottom of Spinale Diretta / Direttissima. Terrace on the slope, DJ sets and events.'},
+ {n:'Meraviglioso',t:'Madonna di Campiglio',lat:46.23800,lon:10.81530,c:'eat',hrs:'Daily 12:00–15:00 and 19:00–22:00 (28 Nov–29 Mar).',note:'Italian “singing restaurant” in the Super G complex: pizza, handmade pasta, live music and a party atmosphere.'},
+ {n:'Zangola',t:'Madonna di Campiglio',lat:46.23772,lon:10.81475,c:'night',hrs:'Night venue; hours vary by date, so check before going.',note:'Renovated club and event space with DJs and live acts. Billed as “the new night of Madonna di Campiglio”.'},
+ {n:'Bar Nazionale',t:'Pinzolo',lat:46.158187,lon:10.763252,c:'bar',hrs:'Until about 02:00 most nights in season (listing; confirm).',note:'The historic bar in the centre of Pinzolo, run by and popular with young locals.'},
+ {n:'Pizzeria Dai Angioi',t:'Marilleva',lat:46.31512,lon:10.814318,c:'eat',hrs:'14 Dec–9 Apr: daily 11:00–14:00 and 16:00–24:00.',note:'Pizzeria and local cooking on the main street in Marilleva. Also does happy hour.'}];
+SPOTS.forEach(p=>{const q=LL(p.lat,p.lon);p.x=q[0];p.z=q[1]});
 const huts=D.huts.map((h,i)=>Object.assign({},h,{i,v:new THREE.Vector3(h.x,hAt(h.x,h.z),h.z)}));
 const winMats=[];
 function chaletMesh(n,wallCol,fn){const wallG=new THREE.BoxGeometry(1,1,1);wallG.translate(0,.5,0);const roofG=new THREE.CylinderGeometry(.5,.5,1,3,1);roofG.rotateZ(Math.PI/2);roofG.translate(0,.25,0);
@@ -224,9 +238,18 @@ function chaletMesh(n,wallCol,fn){const wallG=new THREE.BoxGeometry(1,1,1);wallG
 chaletMesh(huts.length,0x7d5a3c,i=>{const h=huts[i];markDisc(h.x,h.z,25);return[h.x,h.v.y,h.z,20,9,14,i]});
 
 // ---------- towns ----------
-const ROADS=[[[46.1500,10.7680],[46.1596,10.7645],[46.1700,10.7700],[46.1800,10.7820],[46.1880,10.7930],[46.1960,10.8060],[46.2050,10.8120],[46.2140,10.8170],[46.2220,10.8220],[46.2307,10.8263],[46.2380,10.8340],[46.2450,10.8429],[46.2550,10.8510],[46.2640,10.8601],[46.2760,10.8680],[46.2880,10.8740],[46.2990,10.8690],[46.3080,10.8730],[46.3180,10.8740],[46.3254,10.8722]],
- [[46.3190,10.7300],[46.3180,10.7600],[46.3163,10.7990],[46.3180,10.8150],[46.3192,10.8362],[46.3230,10.8550],[46.3254,10.8722],[46.3290,10.9000],[46.3320,10.9350]],
- [[46.1690,10.7590],[46.1640,10.7620],[46.1596,10.7645]],[[46.3141,10.8125],[46.3080,10.8090],[46.3020,10.8118]]].map(r=>r.map(p=>LL(...p)));
+const ROADDEF=[
+ ['SS239 · Pinzolo – Campiglio',[[46.1500,10.7680],[46.1596,10.7645],[46.1650,10.7672],[46.1710,10.7716],[46.1760,10.7780],[46.1805,10.7840],[46.1850,10.7895],[46.1890,10.7950],[46.1930,10.8010],[46.1960,10.8060],[46.2000,10.8095],[46.2030,10.8070],[46.2060,10.8125],[46.2100,10.8110],[46.2140,10.8170],[46.2185,10.8195],[46.2220,10.8220],[46.2265,10.8245],[46.2307,10.8263]]],
+ ['SS239 · Campiglio – Passo Campo Carlo Magno – Dimaro',[[46.2307,10.8263],[46.2345,10.8295],[46.2380,10.8340],[46.2415,10.8385],[46.2450,10.8429],[46.2505,10.8470],[46.2565,10.8530],[46.2620,10.8585],[46.2680,10.8640],[46.2740,10.8685],[46.2800,10.8720],[46.2860,10.8745],[46.2915,10.8755],[46.2980,10.8775],[46.3050,10.8790],[46.3120,10.8770],[46.3190,10.8745],[46.3254,10.8722]]],
+ ['Road to Folgarida',[[46.2915,10.8755],[46.2950,10.8710],[46.2985,10.8680],[46.3010,10.8650],[46.3033,10.8589]]],
+ ['SS42 · Val di Sole',[[46.3190,10.7300],[46.3180,10.7600],[46.3170,10.7800],[46.3163,10.7990],[46.3175,10.8150],[46.3185,10.8280],[46.3192,10.8362],[46.3215,10.8460],[46.3230,10.8550],[46.3245,10.8650],[46.3254,10.8722],[46.3275,10.8850],[46.3290,10.9000],[46.3320,10.9350]]],
+ ['Road to Marilleva 1400',[[46.3163,10.7990],[46.3141,10.8125],[46.3110,10.8060],[46.3090,10.8150],[46.3060,10.8070],[46.3040,10.8160],[46.3020,10.8118]]],
+ ['Pinzolo – Carisolo',[[46.1596,10.7645],[46.1640,10.7620],[46.1690,10.7590],[46.1730,10.7470]]],
+ ['Road to Vallesinella',[[46.2284,10.8294],[46.2250,10.8340],[46.2210,10.8385],[46.2160,10.8440],[46.2110,10.8490],[46.2061,10.8522]]],
+ ['Road to Patascoss',[[46.2307,10.8263],[46.2312,10.8225],[46.2302,10.8177]]],
+ ['Via Pradalago',[[46.2307,10.8263],[46.2320,10.8262],[46.2340,10.8256]]],
+ ['Road to Pinzolo lifts (Tulot)',[[46.1596,10.7645],[46.1635,10.7657],[46.1700,10.7690],[46.1763,10.7708]]]];
+const ROADS=ROADDEF.map(r=>r[1].map(p=>LL(...p)));
 const houses=[];
 {const N={town:170,place:22,pass:22};
  D.towns.forEach(t=>{const cnt=N[t.k]||40,R=t.k==='town'?560:200;let got=0;const seedR=hash2(t.x|0,t.z|0)*6;
@@ -238,6 +261,20 @@ const houses=[];
  chaletMesh(houses.length,0xffffff,i=>houses[i])}
 ROADS.forEach(r=>{for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/25);for(let k=0;k<=n;k++)markDisc(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,10)}});
 
+// ---------- overview overlays: lifts & roads ----------
+const ribbonMat=(c,a)=>new THREE.ShaderMaterial({uniforms:{uW:lineW,uC:{value:new THREE.Color(c)},uA:{value:a||1}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,
+ vertexShader:'attribute vec3 sd;uniform float uW;void main(){vec3 p=position+vec3(sd.x,0.,sd.y)*uW*sd.z+vec3(0.,2.+uW*.25,0.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+ fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(uC,uA);}'});
+function ribbon(pts,col,scale,order,alpha){const n=pts.length,P=new Float32Array(n*6),SD=new Float32Array(n*6),I=[],sd=new THREE.Vector3();
+ for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];sd.set(-(b.z-a.z),0,b.x-a.x).normalize();for(let s=0;s<2;s++){const q=(i*2+s)*3;P[q]=pts[i].x;P[q+1]=pts[i].y;P[q+2]=pts[i].z;SD[q]=sd.x;SD[q+1]=sd.z;SD[q+2]=(s?.5:-.5)*scale}if(i<n-1){const a0=i*2;I.push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('sd',new THREE.BufferAttribute(SD,3));g.setIndex(I);const m=new THREE.Mesh(g,ribbonMat(col,alpha));m.frustumCulled=false;m.renderOrder=order;scene.add(m);return m}
+const overlays=[];
+const LIFTCOL={g:'#7c3aed',c:'#111418',s:'#111418'};
+liftObjs.forEach(o=>{const pts=o.path.map(q=>new THREE.Vector3(q.x,q.y+3,q.z));overlays.push(ribbon(pts,'#ffffff',2.1,3),ribbon(pts,LIFTCOL[o.L.t],1.05,4))});
+{const st=[];liftObjs.forEach(o=>{st.push(o.path[0].clone().setY(o.path[0].y+8),o.path[o.path.length-1].clone().setY(o.path[o.path.length-1].y+8))});
+ const g=new THREE.BufferGeometry().setFromPoints(st);const a=new THREE.Points(g,new THREE.PointsMaterial({color:0x111418,size:11,sizeAttenuation:false,depthWrite:false})),b=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:6,sizeAttenuation:false,depthWrite:false}));a.renderOrder=5;b.renderOrder=6;scene.add(a,b);overlays.push(a,b)}
+ROADS.forEach(r=>{const pts=[];for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/30));for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n;pts.push(new THREE.Vector3(x,hAt(x,z),z))}}const L=r[r.length-1];pts.push(new THREE.Vector3(L[0],hAt(L[0],L[1]),L[1]));
+ overlays.push(ribbon(pts,'#fff8e6',1.1,1),ribbon(pts,'#c2410c',.55,1))});
 // ---------- aerial ground texture ----------
 const SLP=new Float32Array(NX*NY);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,gx=(HM[j*NX+Math.min(NX-1,i+1)]-HM[j*NX+Math.max(0,i-1)])/(2*DX),gz=(HM[Math.min(NY-1,j+1)*NX+i]-HM[Math.max(0,j-1)*NX+i])/(2*DZ);SLP[k]=1/Math.sqrt(1+gx*gx+gz*gz)}
 function bil(A,x,z){let gx=(x-G.x0)/DX,gy=(G.y1+z)/DZ;gx=Math.max(0,Math.min(NX-1.0001,gx));gy=Math.max(0,Math.min(NY-1.0001,gy));const i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*NX+i;return A[k]*(1-fx)*(1-fy)+A[k+1]*fx*(1-fy)+A[k+NX]*(1-fx)*fy+A[k+NX+1]*fx*fy}
@@ -367,7 +404,14 @@ D.towns.forEach(t=>{let best=-1,bd=1e9;liftV.forEach(([b])=>{const d=Math.hypot(
 liftObjs.forEach((o,i)=>{PL.push({n:'Top of '+o.L.n,g:'Lift tops',v:liftV[i][1],x:o.top.x,z:o.top.z,walk:0,lift:i});PL.push({n:'Bottom of '+o.L.n,g:'Lift bottoms',v:liftV[i][0],x:o.bot.x,z:o.bot.z,walk:0,liftB:i})});
 {const seen=new Map();runs.forEach(o=>{if(!o.r.n)return;const key=runName(o)+'|'+o.r.a,c=seen.get(key);if(!c||o.r.L>c.r.L)seen.set(key,o)});
  [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>PL.push({n:'Top of '+runName(o)+' ('+o.r.a+')',g:'Top of a run',v:runV[o.i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:o.i}))}
-const GROUPS=['Pins','Huts & après','Towns','Top of a run','Lift tops','Lift bottoms'];
+SPOTS.forEach((p,i)=>{const [v,d]=nearestV(p.x,p.z);PL.push({n:p.n+' · '+p.t,g:'Town spots',v,x:p.x,z:p.z,walk:d,spot:i})});
+const BASE_KEY='urc_basecamp';let baseL=null;
+function loadBase(){try{return JSON.parse(localStorage.getItem(BASE_KEY)||'null')}catch(e){return null}}
+function setBase(i){const p=PL[i];const b={n:p.n.replace(/ \(après\)$/,''),x:p.x,z:p.z};try{localStorage.setItem(BASE_KEY,JSON.stringify(b))}catch(e){}applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}
+function applyBase(b){let k=PL.findIndex(q=>q.base);if(!b)return;const [v,d]=nearestV(b.x,b.z),e={n:'Basecamp · '+b.n,g:'Basecamp',v,x:b.x,z:b.z,walk:d,base:true};if(k>=0)PL[k]=e;else PL.push(e);
+ if(baseL){baseL.el.remove();labels.splice(labels.indexOf(baseL),1);order=[...labels].sort((a,b)=>b.pri-a.pri)}
+ if(typeof mkL==='function')baseL=mkL('base','⌂ Basecamp<small>'+b.n+'</small>',new THREE.Vector3(b.x,hAt(b.x,b.z)+55,b.z),120,'town',()=>showCard('pin',PL.findIndex(q=>q.base)));renderSelects()}
+const GROUPS=['Basecamp','Pins','Town spots','Huts & après','Towns','Top of a run','Lift tops','Lift bottoms'];
 function placeOpts(){return GROUPS.map(g=>{const o=PL.map((p,i)=>p.g===g?`<option value="${i}">${p.n}</option>`:'').join('');return o?`<optgroup label="${g}">${o}</optgroup>`:''}).join('')}
 const stops=[];
 function renderSelects(){const fv=$('rFrom').value,tv=$('rTo').value;$('rFrom').innerHTML='<option value="me">Where I am now (Walk/Follow)</option>'+placeOpts();$('rTo').innerHTML=placeOpts();if(fv)$('rFrom').value=fv;if(tv)$('rTo').value=tv;renderStops();
@@ -448,14 +492,16 @@ function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.rem
  else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.zb.toLocaleString('en')} → ${L.zt.toLocaleString('en')} m · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${u.e.toLocaleString('en')} m</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="look">Look here</button>`}
- else{const p=PL[i];h=`<h2>${p.n}</h2><p>Dropped pin${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Go here</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button>`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button>`}
+ else if(k==='spot'){const u=SPOTS[i],pi=PL.findIndex(p=>p.spot===i);const cat={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'}[u.c];h=`<h2>${u.n}</h2><p><span class="tag">${cat}</span>${u.t} · in town</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>`;
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Go here</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button>`}
+ else{const p=PL[i];h=`<h2>${p.n}</h2><p>${p.base?'Your basecamp. Saved on this phone. Tap a pin, spot or hut and choose “Set as basecamp” to move it.':'Dropped pin'}${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Go here</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button>${p.base?'':`<button data-a="base" data-p="${i}">Set as basecamp</button>`}`}
  card.innerHTML='<button class="x" aria-label="Close">×</button>'+h+`<div class="acts">${acts}</div>`;card.querySelector('.x').onclick=()=>{card.classList.add('hide');card.dataset.k=''};
  card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,p=+b.dataset.p;
-  if(a==='A')setA(p);else if(a==='B')setB(p);else if(a==='S')addStop(p,+(b.dataset.stay||0));
+  if(a==='A')setA(p);else if(a==='B')setB(p);else if(a==='S')addStop(p,+(b.dataset.stay||0));else if(a==='base'){setBase(p);showCard('pin',PL.findIndex(q=>q.base))}
   else if(a==='ski')startRide((k==='run'?'r':'l')+i,mode==='walk'?'walk':'follow');
   else if(a==='walk'){const q=PL[i];endRide();st.pos.set(q.x,0,q.z);setMode('walk')}
-  else if(a==='look'){const m=k==='hut'?huts[i].v:k==='run'?runs[i].sp[runs[i].sp.length>>1]:liftObjs[i].path[liftObjs[i].path.length>>1];setMode('over');st.orb.tx=m.x;st.orb.tz=m.z;st.orb.r=2200}})}
+  else if(a==='look'){const m=k==='spot'?new THREE.Vector3(SPOTS[i].x,0,SPOTS[i].z):k==='hut'?huts[i].v:k==='run'?runs[i].sp[runs[i].sp.length>>1]:liftObjs[i].path[liftObjs[i].path.length>>1];setMode('over');st.orb.tx=m.x;st.orb.tz=m.z;st.orb.r=k==='spot'?1100:2200}})}
 
 // ---------- rides ----------
 function chaikin(P,it){for(let n=0;n<it;n++){const o=[P[0]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(a.air||b.air||a.bus||b.bus){o.push(b);continue}o.push(Object.assign({},a,{x:a.x*.75+b.x*.25,z:a.z*.75+b.z*.25,y:a.y*.75+b.y*.25}),Object.assign({},b,{x:a.x*.25+b.x*.75,z:a.z*.25+b.z*.75,y:a.y*.25+b.y*.75}))}o.push(P[P.length-1]);P=o}return P}
@@ -466,7 +512,7 @@ function endRide(){st.ride=null;$('ride').classList.add('hide')}
 
 let mode='over';
 function setMode(m,keepRide){mode=m;if(!keepRide)endRide();['bOver','bWalk','bFollow'].forEach(id=>$(id).classList.toggle('on',id==='b'+{over:'Over',walk:'Walk',follow:'Follow'}[m]));
- runs.forEach(o=>o.mesh.visible=m==='over');
+ runs.forEach(o=>o.mesh.visible=m==='over');overlays.forEach(o=>o.visible=m==='over');
  $('joy').style.display=$('fast').style.display=m==='over'?'none':'block';skier.visible=m==='follow';cam.fov=m==='walk'?70:m==='follow'?60:50;cam.updateProjectionMatrix();
  if(m!=='over'&&!st.pos.lengthSq()){const r=runs.find(o=>o.r.n==='Spinale diretta')||runs[0],q=r.sp[Math.min(8,r.sp.length-1)],q2=r.sp[Math.min(12,r.sp.length-1)];st.pos.set(q.x,0,q.z);st.yaw=Math.atan2(-(q2.x-q.x),-(q2.z-q.z));keepRide=keepRide||'y'}
  if(m!=='over'&&!keepRide&&false)st.yaw=Math.atan2(-(0-st.pos.x),-(0-st.pos.z));
@@ -488,13 +534,15 @@ const lbWrap=$('labels'),labels=[];let order=[];
 function mkL(cls,html,v,pri,kind,onclick){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=html;lbWrap.appendChild(el);if(onclick)el.onclick=onclick;const L={el,v,pri,kind,w:el.offsetWidth,h:el.offsetHeight};labels.push(L);order=[...labels].sort((a,b)=>b.pri-a.pri);return L}
 D.towns.forEach(t=>mkL(t.k==='town'?'town':'',`${t.n}<small>${t.e.toLocaleString('en')} m</small>`,new THREE.Vector3(t.x,hAt(t.x,t.z)+45,t.z),t.k==='town'?100:60,'town'));
 D.peaks.forEach(p=>mkL('pk',`${p.n}<small>${p.e.toLocaleString('en')} m</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+40,p.z),30,'peak'));
-huts.forEach(h=>mkL('hut'+(h.ap?' ap':''),`${h.n}<small>${h.e.toLocaleString('en')} m${h.ap?' · après':''}</small>`,h.v.clone().setY(h.v.y+30),h.ap?80:50,'hut',()=>showCard('hut',h.i)));
+huts.forEach(h=>mkL('hut'+(h.ap?' ap':''),`${h.n}<small>${h.e.toLocaleString('en')} m${h.ap?' · après':''}${/Super G/.test(h.n)?' · + Meraviglioso & Zangola':''}</small>`,h.v.clone().setY(h.v.y+30),h.ap?80:50,'hut',()=>showCard('hut',h.i)));
+SPOTS.forEach((p,i)=>/^(Meraviglioso|Zangola)$/.test(p.n)||mkL('spot',`${p.n}<small>${{bar:'bar',eat:'food',apres:'après',night:'night'}[p.c]}</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+18,p.z),70,'spot',()=>showCard('spot',i)));
+ROADDEF.forEach((r,ri)=>{const R=ROADS[ri];if(R.length<3||/^Via /.test(r[0]))return;const m=R[Math.floor(R.length/2)];mkL('road',r[0],new THREE.Vector3(m[0],hAt(m[0],m[1])+10,m[1]),25,'road')});
 liftObjs.forEach(o=>mkL('lift',o.L.n,o.top.clone().setY(o.top.y+25),20,'lift'));
 {const done=[];runs.forEach(o=>{if(!o.r.n||o.r.L<300)return;const p=o.sp[Math.min(3,o.sp.length-1)];if(done.some(q=>q.n===o.r.n&&Math.hypot(q.x-p.x,q.z-p.z)<500))return;done.push({n:o.r.n,x:p.x,z:p.z});
  const L=mkL('run',runName(o),p.clone().setY(p.y+6),40,'run');L.el.style.background=COL[o.r.k]})}
 function drawLabels(){const W=innerWidth,H=innerHeight,placed=[];
  order.forEach(L=>{_v.copy(L.v).project(cam);const dist=cam.position.distanceTo(L.v);
-  const lim=mode==='over'?{town:1e9,peak:30000,hut:Math.max(9000,st.orb.r*.9),lift:Math.min(6000,st.orb.r*.45),run:Math.min(3200,st.orb.r*.4),pin:1e9}[L.kind]:{town:9000,peak:12000,hut:3500,lift:1500,run:900,pin:1e9}[L.kind];
+  const lim=mode==='over'?{town:1e9,peak:30000,hut:Math.max(9000,st.orb.r*.9),lift:Math.min(6000,st.orb.r*.45),run:Math.min(3200,st.orb.r*.4),pin:1e9,spot:st.orb.r<7000?1e9:0,road:Math.max(6000,st.orb.r*.8)}[L.kind]:{town:9000,peak:12000,hut:3500,lift:1500,run:900,pin:1e9,spot:1500,road:0}[L.kind];
   let show=_v.z<1&&Math.abs(_v.x)<1.05&&Math.abs(_v.y)<1.05&&dist<lim&&dist>30,x=0,y=0;
   if(show){if(!L.w){L.w=L.el.offsetWidth;L.h=L.el.offsetHeight}x=(_v.x*.5+.5)*W-L.w/2;y=(-_v.y*.5+.5)*H-L.h;for(const r of placed)if(x<r[2]&&x+L.w>r[0]&&y<r[3]&&y+L.h>r[1]){show=false;break}}
   if(show){placed.push([x-2,y-2,x+L.w+2,y+L.h+2]);L.el.style.display='block';L.el.style.transform=`translate(${x}px,${y}px)`}else L.el.style.display='none'})}
@@ -551,8 +599,8 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   scene.fog.near=6000;scene.fog.far=45000;placeSun()}
  drawLabels();renderer.render(scene,cam);requestAnimationFrame(frame)}
 
-window.__crowd=crowd;window.__scene=scene;window.campiglio={showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB};
-renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));$('rTo').value=String(PL.findIndex(p=>/Chalet Spinale/.test(p.n)));
+window.__crowd=crowd;window.__scene=scene;window.campiglio={setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB};
+renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet Spinale/.test(p.n)));
 if(coarse)st.orb.r=21000;updateSun();setMode('over');
 $('load').classList.add('hide');requestAnimationFrame(frame);
 }
