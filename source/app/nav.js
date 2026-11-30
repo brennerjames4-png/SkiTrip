@@ -17,6 +17,7 @@
 // Watch message format (one dictionary, sent with WCSession updateApplicationContext + sendMessage when reachable):
 //   {type:'nav', active:true, icon:'fork-left', text:'Fork left onto 12 Spinale', distance_m:30, cue:'ahead', seq:7}
 //   {type:'nav', active:false, seq:8}
+//   seq rises with every message; sid is random per app launch (the watch resets its seq check when sid changes).
 //   icon: straight | turn-left | turn-right | fork-left | fork-right | keep-left | keep-right | lift | lift-off | walk | bus | stop | arrive | off-route
 //   distance_m: metres to the manoeuvre (integer, -1 unknown).  cue: 'ahead' | 'now' | 'arrive' | 'off' | '' (non-empty = tap the wrist)
 const NAV_VOICE_KEY='urc_nav_voice';
@@ -24,7 +25,7 @@ const NAV_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.
 const NAVP=NAV_NATIVE&&window.Capacitor.Plugins||{};
 const nav={on:false,legs:null,P:[],cum:[],man:[],prog:0,engaged:false,off:false,offN:0,offT0:0,lastReroute:0,spd:0,last:null,
  voice:(()=>{try{return localStorage.getItem(NAV_VOICE_KEY)!=='off'}catch(e){return true}})(),
- seq:0,lastSent:{t:0,d:-99,key:''},watchId:null,webId:null,arrivedT:0,log:[],day:0,mode:'fast',destName:''};
+ seq:0,sid:Math.floor(Math.random()*1e9),lastSent:{t:0,d:-99,key:''},watchId:null,webId:null,arrivedT:0,log:[],day:0,mode:'fast',destName:''};
 
 // ---------- geometry helpers (x east, z south, metres) ----------
 const navBear=(a,b)=>{const t=Math.atan2(b.x-a.x,-(b.z-a.z))*180/Math.PI;return(t+360)%360};
@@ -106,7 +107,7 @@ function navSpeak(text){if(!nav.voice||!text)return;text=navCap(text);
 function navHush(){try{if(NAVP.NavVoice)NAVP.NavVoice.stop().catch(()=>{});else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 
 // ---------- watch ----------
-function navWatch(msg,force){const W=NAVP.WatchBridge;msg=Object.assign({type:'nav'},msg,{seq:++nav.seq});nav.lastMsg=msg;
+function navWatch(msg,force){const W=NAVP.WatchBridge;msg=Object.assign({type:'nav'},msg,{seq:++nav.seq,sid:nav.sid});nav.lastMsg=msg;
  if(window.__navWatchLog)window.__navWatchLog.push(msg);if(!W)return;W.send(msg).catch(()=>{})}
 function navPushState(cue){const m=navNext();if(!m){return}const d=Math.max(0,Math.round(m.at-nav.prog));const key=m.icon+'|'+m.short+'|'+(nav.off?'off':'');const now=Date.now();
  if(!cue&&key===nav.lastSent.key&&(Math.abs(d-nav.lastSent.d)<5||now-nav.lastSent.t<1000))return;nav.lastSent={t:now,d,key};
