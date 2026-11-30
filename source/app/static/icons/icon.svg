@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3a66"/>
+      <stop offset="1" stop-color="#1f6fb2"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe9f3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="770" cy="250" r="78" fill="#f2b632" opacity=".95"/>
+  <!-- back range -->
+  <path d="M0 640 L150 470 L230 540 L360 360 L470 500 L560 420 L700 560 L820 440 L1024 620 L1024 1024 L0 1024 Z" fill="#9fc3e3" opacity=".55"/>
+  <!-- main Dolomite peaks -->
+  <path d="M0 760 L170 560 L250 620 L420 300 L520 470 L600 390 L760 640 L880 540 L1024 700 L1024 1024 L0 1024 Z" fill="url(#snow)"/>
+  <path d="M420 300 L470 400 L440 380 L410 430 L385 370 Z M600 390 L640 460 L612 450 L590 490 L575 440 Z" fill="#c8d8e8"/>
+  <!-- ski route -->
+  <path d="M430 330 C 470 470, 300 520, 360 640 S 640 700, 560 820 S 380 900, 470 1024" fill="none" stroke="#14202b" stroke-width="58" stroke-linecap="round" opacity=".18"/>
+  <path d="M430 330 C 470 470, 300 520, 360 640 S 640 700, 560 820 S 380 900, 470 1024" fill="none" stroke="#d8322d" stroke-width="40" stroke-linecap="round"/>
+  <path d="M430 330 C 470 470, 300 520, 360 640 S 640 700, 560 820 S 380 900, 470 1024" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 46"/>
+  <!-- pin at the top -->
+  <path d="M430 150 a70 70 0 0 1 70 70 c0 55 -70 130 -70 130 s-70 -75 -70 -130 a70 70 0 0 1 70 -70 z" fill="#f2b632" stroke="#14202b" stroke-width="10"/>
+  <circle cx="430" cy="220" r="26" fill="#14202b"/>
+</svg>

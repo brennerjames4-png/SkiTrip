@@ -1,0 +1,101 @@
+# Getting SkiTrip onto the App Store
+
+The iOS app is the same map and planner as the website, wrapped in a native shell with **Capacitor 8**. The project lives in `mobile/`, and the Xcode project in `mobile/ios/App`.
+
+## What's already prepared
+
+| Item | Where / value |
+|---|---|
+| App name | **SkiTrip** (on the home screen) |
+| Bundle ID | `io.github.brennerjames4png.skitrip` |
+| App icon | 1024 px, no transparency, from `source/app/static/icons/icon.svg` |
+| Splash screen | SkiTrip icon and name on the app blue |
+| Devices | iPhone only, portrait only (no iPad screenshots needed) |
+| Minimum iOS | 15.0 |
+| Location | Native location plugin, "when in use" only. The permission text explains why and says it stays on the phone. |
+| Export compliance | `ITSAppUsesNonExemptEncryption = false` (standard HTTPS only) |
+| Offline | three.js and the Archivo font are bundled inside the app, so it makes no CDN or Google Fonts calls |
+| Trip API | Accepts the app's origin (`capacitor://localhost`) |
+| Privacy policy | https://brennerjames4-png.github.io/SkiTrip/privacy.html |
+| Support URL | https://github.com/brennerjames4-png/SkiTrip/issues |
+
+## Your steps
+
+1. **Install Xcode.** It's free from the Mac App Store (about 10 GB). Open it once to accept the licence. Then run:
+   ```bash
+   sudo xcode-select -s /Applications/Xcode.app
+   ```
+2. **Join the Apple Developer Program** at developer.apple.com. It's US$99 a year; enrol as an individual.
+3. **Build and open the project:**
+   ```bash
+   cd mobile && npm install && npm run sync && npm run open
+   ```
+4. **In Xcode**, select the *App* target and open *Signing & Capabilities*.
+   - Choose your Team.
+   - Keep the bundle ID as it is.
+5. **Try it on your iPhone.** Plug the phone in, pick it as the run destination and press ▶. Check:
+   - location;
+   - the plan (paste the trip code);
+   - directions;
+   - the bottom sheet.
+6. **Create the app in App Store Connect** at appstoreconnect.apple.com: *Apps* › **+**.
+   - Use the same bundle ID.
+   - The name must be unique on the App Store. "SkiTrip" may be taken; fallbacks include "SkiTrip: Campiglio Ski Map" and "SkiTrip Dolomiti".
+7. **Upload a build.** In Xcode: *Product* › *Archive*, then *Distribute App* › *App Store Connect*.
+8. **Fill in the listing** (see below) and submit for review. Review usually takes 1–3 days.
+
+Every time the website changes, run `python3 source/pipeline/publish.py` and then `cd mobile && npm run sync` before archiving a new build. Increase the *Build* number in Xcode each time you upload.
+
+## Listing details
+
+- **Category:** Navigation (primary), Travel (secondary).
+- **Price:** Free.
+- **Age rating:** 4+ (answer "None" to everything).
+- **Subtitle (30 characters max):** e.g. *3D ski map & group trip plan*.
+- **Description:** suggested text:
+
+  > See the whole Campiglio Dolomiti ski area in 3D: every run and lift, the mountain huts and après bars with their hours, and the sun and shade at the real time of day. Plan routes between huts with lunch and après stops, and the routes respect lift closing times. Share one day-by-day plan with your group.
+
+- **Screenshots:** at least 3 at 6.9-inch size (1320 × 2868). The easiest way is the iPhone 16 Pro Max simulator in Xcode (*File* › *Save Screen*). Good shots:
+  - the 3D overview;
+  - a hut card;
+  - a route with the rest of the map faded;
+  - the trip plan.
+
+## App Privacy answers ("nutrition label")
+
+- **Location:** *Not collected*. It's used only on the device and never sent anywhere; Apple only counts data that leaves the phone.
+- **User Content › Other user content:** *Collected*. This is the plan items and the display names people type.
+  - Used for: **App Functionality** only.
+  - Linked to identity: **No** (there are no accounts).
+  - Used for tracking: **No**.
+- **Everything else** (contact info, identifiers, usage data, diagnostics): *Not collected*.
+
+## Notes for the reviewer (App Review Information)
+
+> SkiTrip is a 3D map and group trip planner for the Campiglio Dolomiti ski area in Italy. You don't need to be there: outside the ski area, the map runs in viewing mode.
+>
+> To try the shared trip plan, tap the calendar chip "Your plan", paste this trip code: **DEMO-CODE**, pick any name, and add an item. Location is used only to show your position when you're in the ski area. It isn't sent anywhere.
+
+**Before submitting, create a demo trip with realistic names** (not "Rider 2"), so reviewers don't see placeholders or edit the real plan. Ask Claude to add one; its code then replaces DEMO-CODE above.
+
+## Rejection risks this build is designed around
+
+| Guideline | Risk | How it's handled |
+|---|---|---|
+| 4.2 Minimum functionality | Apple rejects apps that are "just a website" | Interactive 3D map, offline use, routing with lift times, native location, shared planning |
+| 2.1 Completeness | Crashes, placeholder content, broken links | Use a demo trip with real names; test on a real phone first |
+| 4.0 Design | Web-page look | Native-style search, chips, bottom sheet, 44 pt tap targets, safe areas around the notch and home bar, no browser pop-ups, no long-press web callouts |
+| 5.1.1 Data | No privacy policy, or vague location purpose | Policy URL above; specific permission text; "when in use" only |
+| 5.1.2 Data use | Asking for more than needed | No tracking, no ads, no account required |
+| Licences | OpenStreetMap attribution | Shown under the map's layers button and in About |
+
+## Later: background location (find-my-friends)
+
+Background location is **not** requested in this build. Apple rejects "Always" location without a feature that clearly needs it. When find-my-friends is built, you'll need:
+
+- the background location capability;
+- an *Always* permission string;
+- a clear in-app explanation and an off switch.
+
+That's the step where the App Store version earns its keep over the website.

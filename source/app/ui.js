@@ -48,6 +48,7 @@ const toast=el('div',{id:'toast',role:'status'});
 [sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
 B.appendChild($('clock'));lyr.appendChild($('legend'));
 lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
+lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 
 // Directions panel: Google-style stacked fields with a swap button.
@@ -192,9 +193,13 @@ $('fCompass').onclick=()=>{const o=st.orb,t=Math.round(o.th/(2*Math.PI))*2*Math.
 // Starts the first time the locate button is tapped (or silently on later visits once allowed). Inside the mapped ski
 // area (towns included) it drives the blue "You are here" dot, an accuracy circle and a heading wedge; outside the area
 // the map is viewing-only. Nothing is sent anywhere. Watching pauses while the page is hidden to save battery.
+// Inside the iOS app (Capacitor) use the native location plugin; on the website, the browser's geolocation.
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const CapGeo=NATIVE&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Geolocation||null;
+if(NATIVE&&window.Capacitor.Plugins.StatusBar)window.Capacitor.Plugins.StatusBar.setStyle({style:'LIGHT'}).catch(()=>{});
 const gps={on:false,fix:null,inside:false,follow:false,warned:false,id:null};
 const locB=$('fLocate');
-const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow)};
+const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow);if(typeof wake==='function')wake()};
 const accRing=(()=>{const g=new THREE.CircleGeometry(1,48);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.15,depthTest:false,depthWrite:false}));m.renderOrder=19;m.visible=false;scene.add(m);return m})();
 const headCone=(()=>{const g=new THREE.CircleGeometry(1,20,Math.PI/2-.42,.84);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.35,depthTest:false,depthWrite:false}));m.renderOrder=20;m.visible=false;scene.add(m);return m})();
 function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);
@@ -203,18 +208,23 @@ function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);
  const first=!gps.inside;gps.inside=true;
  if(mode==='over'&&!st.ride){st.pos.set(x,0,z);hasMe=true;updateMe()}
  if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn()}
-function onErr(e){if(e.code===1){showToast('Location is off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites.',6000);stopGps()}
+function onErr(e){if(e.code===1){showToast(NATIVE?'Location is off for SkiTrip. Turn it on in Settings › SkiTrip › Location.':'Location is off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites.',6000);stopGps()}
  else if(!gps.fix)showToast('Can\'t get a GPS fix yet. Keep the map open outdoors for a moment.');setLocBtn()}
-function watch(){if(gps.id==null)gps.id=navigator.geolocation.watchPosition(onFix,onErr,{enableHighAccuracy:true,maximumAge:5000,timeout:25000})}
-function startGps(follow){if(!('geolocation' in navigator)){showToast('This browser can\'t share your location.');return}gps.on=true;gps.follow=follow;watch();setLocBtn()}
-function stopGps(){if(gps.id!=null)navigator.geolocation.clearWatch(gps.id);gps.id=null;gps.on=false;gps.inside=false;setLocBtn()}
-document.addEventListener('visibilitychange',()=>{if(!gps.on)return;if(document.hidden){if(gps.id!=null){navigator.geolocation.clearWatch(gps.id);gps.id=null}}else watch()});
+function watch(){if(gps.id!=null)return;const o={enableHighAccuracy:true,maximumAge:5000,timeout:25000};
+ if(CapGeo){gps.id='pending';CapGeo.requestPermissions().then(()=>CapGeo.watchPosition(o,(p,err)=>{if(err)onErr({code:/denied|permission/i.test(err.message||'')?1:2});else if(p)onFix(p)})).then(id=>{gps.id=id}).catch(()=>{gps.id=null;onErr({code:1})});return}
+ gps.id=navigator.geolocation.watchPosition(onFix,onErr,o)}
+function unwatch(){if(gps.id==null)return;if(CapGeo){if(gps.id!=='pending')CapGeo.clearWatch({id:gps.id})}else navigator.geolocation.clearWatch(gps.id);gps.id=null}
+function startGps(follow){if(!CapGeo&&!('geolocation' in navigator)){showToast('Location isn\'t available on this device.');return}gps.on=true;gps.follow=follow;watch();setLocBtn()}
+function stopGps(){unwatch();gps.on=false;gps.inside=false;setLocBtn();wake()}
+document.addEventListener('visibilitychange',()=>{if(!gps.on)return;if(document.hidden)unwatch();else{watch();wake()}});
+// Keep the screen awake while the map is following your GPS (like a navigation app); released otherwise.
+let wakeLock=null;function wake(){const want=gps.inside&&gps.follow&&!document.hidden;if(want&&!wakeLock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wakeLock=l;l.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{});else if(!want&&wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
 locB.onclick=()=>{if(!gps.on){startGps(true);return}
  if(gps.inside){gps.follow=true;fly(gps.fix.x,gps.fix.z,Math.min(st.orb.r,2200));setLocBtn()}
  else if(gps.fix)showToast('You\'re outside the ski area, so the map is in viewing mode.');else showToast('Finding you…')};
 renderer.domElement.addEventListener('pointerdown',()=>{if(gps.follow){gps.follow=false;setLocBtn()}});
 // Already allowed on an earlier visit? Pick up GPS straight away (no prompt).
-try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')startGps(false)}).catch(()=>{})}catch(_){}
+try{if(CapGeo)CapGeo.checkPermissions().then(r=>{if(r.location==='granted')startGps(false)}).catch(()=>{});else if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')startGps(false)}).catch(()=>{})}catch(_){}
 window.__gps=gps;
 fLayers.onclick=()=>lyr.classList.toggle('show');
 lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click();lyr.classList.remove('show')});

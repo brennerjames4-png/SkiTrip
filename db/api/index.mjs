@@ -13,6 +13,7 @@
 const ORIGINS = new Set([
   'https://brennerjames4-png.github.io',
   'http://localhost:8765', 'http://127.0.0.1:8765',
+  'capacitor://localhost',            // the SkiTrip iOS app (Capacitor)
 ]);
 const KINDS = new Set(['ski_route', 'lunch', 'apres', 'dinner', 'lesson', 'rental', 'transfer', 'meetup', 'free', 'custom']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
