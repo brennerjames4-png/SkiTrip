@@ -5,10 +5,11 @@
 // github.io page. The function keeps the signed session cookie value and hands it to the client as an opaque token; the
 // client sends it back as `Authorization: Bearer <token>` and the function checks it with Neon Auth (cached briefly).
 //
-// POST JSON {action, ...}. Public: regions, auth_send {email}, auth_verify {email, otp}.
+// POST JSON {action, ...}. Public: regions, auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
 // Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
 //   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id},
-//   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status}.
+//   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
+//   set_sharing {trip_id, on}, share_location {trip_id, points[]}, location_status {trip_id}.
 // Groups are trips (one group per trip). Invite codes are only for joining; plans need membership.
 
 const ORIGINS = new Set([
@@ -110,7 +111,7 @@ const ITEMS = `select i.id, i.day, to_char(i.start_time, 'HH24:MI') as start_tim
     coalesce((select json_agg(json_build_object('profile_id', pp.profile_id, 'status', pp.status))
               from plan_item_people pp where pp.plan_item_id = i.id), '[]'::json) as people
   from plan_items i where i.trip_id = $1 and i.archived_at is null`;
-const MEMBERS = `select p.id, p.display_name as name, m.role, m.gear, m.skill, (p.auth_user_id is not null) as claimed
+const MEMBERS = `select p.id, p.display_name as name, m.role, m.gear, m.skill, (p.auth_user_id is not null) as claimed, m.sharing_location as sharing
   from trip_members m join profiles p on p.id = m.profile_id where m.trip_id = $1 and m.status <> 'declined'
   order by (m.role = 'owner') desc, p.created_at`;
 const MY_TRIPS = `select tr.id, tr.name, tr.start_date, tr.end_date, tr.status, tr.invite_code, m.role, r.slug as region_slug, r.name as region_name,
@@ -131,6 +132,20 @@ const PUBLIC = {
     const { r, j } = await authCall('/email-otp/send-verification-otp', { body: { email: email.toLowerCase(), type: 'sign-in' } });
     if (!r.ok) throw new Bad((j && j.message) || 'Could not send the code. Try again in a minute.', r.status === 429 ? 429 : 400);
     return { ok: true };
+  },
+  // Test / App Review demo accounts: addresses at example.com (which can never receive mail) sign in with a password.
+  async auth_password(b) {
+    const email = str(b.email, 254, 'email'), password = typeof b.password === 'string' ? b.password : '';
+    if (!email || !/@example\.com$/i.test(email) || password.length < 8) throw new Bad('Password sign-in is only for test accounts');
+    const r = await fetch(AUTH + '/sign-in/email', { method: 'POST', headers: { Origin: SITE, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.toLowerCase(), password }) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.user) throw new Bad('Wrong email or password', 400);
+    const ck = (r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get('set-cookie') || '']).find(c => c.startsWith(COOKIE + '='));
+    const token = ck && ck.slice(COOKIE.length + 1).split(';')[0];
+    if (!token) throw new Error('no session cookie from auth');
+    const user = { id: j.user.id, email: j.user.email, name: j.user.name };
+    sessionCache.set(token, { user, until: Date.now() + 120000 });
+    return { token, email: user.email, profile: await profileFor(user) };
   },
   async auth_verify(b) {
     const email = str(b.email, 254, 'email'), otp = str(b.otp, 12, 'code');
@@ -232,6 +247,48 @@ const PRIVATE = {
       ...(keepName ? [[`update profiles set display_name = $2 where id = $1`, [ph.id, me.name]]] : []),
     ]);
     return { ok: true, profile: await one(`select id, display_name as name, default_gear as gear from profiles where id = $1`, [ph.id]) };
+  },
+
+  // ---------- location sharing (opt-in per group; also used to verify background tracking works) ----------
+  async set_sharing(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
+    await sql(`update trip_members set sharing_location = $3 where trip_id = $1 and profile_id = $2`, [trip.id, me.id, !!b.on]);
+    if (!b.on) await sql(`delete from member_locations where trip_id = $1 and profile_id = $2`, [trip.id, me.id]);
+    return { ok: true, on: !!b.on };
+  },
+  async share_location(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
+    const on = await one(`select sharing_location as on from trip_members where trip_id = $1 and profile_id = $2`, [trip.id, me.id]);
+    if (!on || !on.on) throw new Bad('Location sharing is off', 409);
+    const pts = (Array.isArray(b.points) ? b.points : []).slice(0, 100).map(p => ({
+      lat: +p.lat, lon: +p.lon, acc: p.acc == null ? null : +p.acc, heading: p.heading == null ? null : +p.heading,
+      speed: p.speed == null ? null : +p.speed, alt: p.alt == null ? null : +p.alt,
+      at: new Date(Number.isFinite(+p.at) ? +p.at : Date.now()).toISOString(),
+      state: p.state === 'background' ? 'background' : 'foreground', device: String(p.device || '').slice(0, 60) || null,
+      battery: p.battery == null ? null : Math.max(0, Math.min(1, +p.battery)), in_area: p.in_area == null ? null : !!p.in_area,
+      source: p.source === 'web' ? 'web' : 'app' }))
+      .filter(p => Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 && !(p.lat === 0 && p.lon === 0));
+    if (!pts.length) return { ok: true, stored: 0 };
+    await sql(`insert into member_location_history (trip_id, profile_id, lat, lon, accuracy_m, heading, speed, altitude, source, recorded_at, app_state, device, battery, in_area)
+      select $1, $2, x.lat, x.lon, x.acc, x.heading, x.speed, x.alt, x.source, x.at, x.state, x.device, x.battery, x.in_area
+      from json_to_recordset($3::json) as x(lat float8, lon float8, acc real, heading real, speed real, alt real, source text, at timestamptz, state text, device text, battery real, in_area boolean)`,
+      [trip.id, me.id, pts]);
+    const last = pts.reduce((a, p) => p.at > a.at ? p : a);
+    await sql(`insert into member_locations (trip_id, profile_id, lat, lon, accuracy_m, heading, speed, source, recorded_at, app_state, device, received_at)
+      values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, now())
+      on conflict (trip_id, profile_id) do update set lat = excluded.lat, lon = excluded.lon, accuracy_m = excluded.accuracy_m, heading = excluded.heading,
+        speed = excluded.speed, source = excluded.source, recorded_at = excluded.recorded_at, app_state = excluded.app_state, device = excluded.device, received_at = now()
+      where member_locations.recorded_at <= excluded.recorded_at`,
+      [trip.id, me.id, last.lat, last.lon, last.acc, last.heading, last.speed, last.source, last.at, last.state, last.device]);
+    return { ok: true, stored: pts.length };
+  },
+  async location_status(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
+    return { status: await one(`select m.sharing_location as on,
+        (select count(*) from member_location_history h where h.trip_id = m.trip_id and h.profile_id = m.profile_id and h.received_at > now() - interval '1 hour')::int as last_hour,
+        (select count(*) from member_location_history h where h.trip_id = m.trip_id and h.profile_id = m.profile_id and h.app_state = 'background' and h.received_at > now() - interval '1 hour')::int as last_hour_bg,
+        (select max(received_at) from member_location_history h where h.trip_id = m.trip_id and h.profile_id = m.profile_id) as last_received
+      from trip_members m where m.trip_id = $1 and m.profile_id = $2`, [trip.id, me.id]) };
   },
 
   async load(b, user, me) {

@@ -4,6 +4,8 @@ A shareable 3D web map of the Skirama Dolomiti ski area (Madonna di Campiglio, P
 
 **Live:** https://brennerjames4-png.github.io/SkiTrip/
 
+The old address, `…/URCskitrip/`, is served by a tiny separate repo, [brennerjames4-png/URCskitrip](https://github.com/brennerjames4-png/URCskitrip). It forwards visitors here and keeps any `?trip=` or `?join=` part of the link.
+
 It's a single self-contained HTML page using three.js r128 from a CDN, with no build tooling or framework. It stays a web app: no App Store.
 
 ## Layout

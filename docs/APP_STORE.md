@@ -14,6 +14,8 @@ The iOS app is the same map and planner as the website, wrapped in a native shel
 | Minimum iOS | 15.0 |
 | Location | Native location plugin, "when in use" only. The permission text explains why and says it stays on the phone. |
 | Export compliance | `ITSAppUsesNonExemptEncryption = false` (standard HTTPS only) |
+| Privacy manifest | `App/PrivacyInfo.xcprivacy`: no tracking; email address and user content collected for app functionality; UserDefaults reason CA92.1 |
+| Build check | Release archive builds cleanly with Xcode 27.2 (unsigned test archive, Nov 2026) |
 | Offline | three.js and the Archivo font are bundled inside the app, so it makes no CDN or Google Fonts calls |
 | Trip API | Accepts the app's origin (`capacitor://localhost`) |
 | Privacy policy | https://brennerjames4-png.github.io/SkiTrip/privacy.html |

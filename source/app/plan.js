@@ -75,9 +75,53 @@ async function planLoad(){plan.err='';
      if(j.unclaimed&&j.unclaimed.length){plan.claim={trip:j.trip,list:j.unclaimed};plan.view='claim'}else{plan.view='plan';showToast('You joined '+j.trip.name)}}
    catch(e){plan.err=e.message}}
   if(!activeTrip()&&plan.trips.length)lsSet(GK,plan.trips[0].id);
-  if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d))}else plan.data=null}
+  if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d));syncShare()}else plan.data=null}
  catch(e){plan.err=e.message}
  renderPlan()}
+
+// ---------- location sharing (opt-in, per group) ----------
+// iPhone app: native background location ("Always"), so positions keep arriving with the screen locked or the app closed
+// to the background; uploads use Capacitor's native HTTP so they aren't throttled with the web view. Website: browser
+// location while the page is open. Every point is tagged foreground/background and in/out of the ski area, so the
+// database shows whether background tracking really works (the map still only shows you inside the ski area).
+const SK='urc_share_q',NAT=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const share={on:false,trip:null,watcher:null,q:[],sent:0,lastSent:null,lastErr:'',flushing:false,timer:0};
+try{share.q=JSON.parse(lsGet(SK)||'[]')}catch(e){share.q=[]}
+const DEVICE=(()=>{const u=navigator.userAgent,m=u.match(/(iPhone|iPad).*?OS (\d+)_(\d+)/);return (NAT?'app ':'web ')+(m?m[1]+' iOS '+m[2]+'.'+m[3]:/Android/.test(u)?'Android':'desktop')})();
+function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon);
+ share.q.push({lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:acc==null?null:Math.round(acc),heading:heading==null||heading<0?null:Math.round(heading),speed:speed==null||speed<0?null:+speed.toFixed(1),alt:alt==null?null:Math.round(alt),
+  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:inside(x,z),source:NAT?'app':'web'});
+ if(share.q.length>500)share.q=share.q.slice(-500);lsSet(SK,JSON.stringify(share.q));
+ const since=Date.now()-(share.lastSent||0);if(!document.hidden||since>20000)flushShare()}
+async function postNative(body){const t=lsGet(AK),H=window.Capacitor.Plugins.CapacitorHttp;
+ const r=await H.request({url:TRIP_API,method:'POST',headers:{'Content-Type':'application/json','Origin':'capacitor://localhost',...(t?{Authorization:'Bearer '+t}:{})},data:body});
+ if(r.status>=400)throw Object.assign(new Error((r.data&&r.data.error)||'Upload failed'),{status:r.status});return r.data}
+async function flushShare(){if(share.flushing||!share.q.length||!share.trip||!authed())return;share.flushing=true;const batch=share.q.slice(0,100);
+ try{const body={action:'share_location',trip_id:share.trip,points:batch};const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative(body):await api('share_location',{trip_id:share.trip,points:batch});
+  share.q=share.q.slice(batch.length);lsSet(SK,JSON.stringify(share.q));share.sent+=batch.length;share.lastSent=Date.now();share.lastErr='';if(share.q.length)setTimeout(flushShare,500)}
+ catch(e){share.lastErr=e.message;if(e.status===409){stopShare(false)}}
+ finally{share.flushing=false;renderShareCard()}}
+async function startShare(tripId){share.trip=tripId;share.on=true;
+ if(NAT&&window.Capacitor.Plugins.BackgroundGeolocation){if(share.watcher)return;
+  try{share.watcher=await window.Capacitor.Plugins.BackgroundGeolocation.addWatcher({backgroundMessage:'Sharing your location with your SkiTrip group.',backgroundTitle:'SkiTrip',requestPermissions:true,stale:false,distanceFilter:10},
+   (loc,err)=>{if(err){share.lastErr=err.code==='NOT_AUTHORIZED'?'Location permission is off. Turn on "Always" in Settings › SkiTrip › Location.':(err.message||'Location error');renderShareCard();return}
+    if(loc)sharePoint(loc.latitude,loc.longitude,loc.accuracy,loc.bearing,loc.speed,loc.altitude,loc.time)})}catch(e){share.lastErr=e.message}}
+ else if('geolocation' in navigator){if(share.watcher==null)share.watcher=navigator.geolocation.watchPosition(p=>{const c=p.coords;sharePoint(c.latitude,c.longitude,c.accuracy,c.heading,c.speed,c.altitude,p.timestamp)},e=>{share.lastErr=e.code===1?'Location permission is off for this site.':'No GPS fix yet';renderShareCard()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
+ clearInterval(share.timer);share.timer=setInterval(flushShare,30000);renderShareCard()}
+function stopShare(){share.on=false;clearInterval(share.timer);
+ if(share.watcher!=null){if(NAT&&window.Capacitor.Plugins.BackgroundGeolocation)window.Capacitor.Plugins.BackgroundGeolocation.removeWatcher({id:share.watcher}).catch(()=>{});else navigator.geolocation.clearWatch(share.watcher);share.watcher=null}renderShareCard()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&share.on)flushShare()});
+// Keep sharing in step with the server's switch for the active group.
+function syncShare(){const d=plan.data,m=d&&me();const want=!!(m&&m.sharing);if(want&&(!share.on||share.trip!==d.trip.id))startShare(d.trip.id);else if(!want&&share.on)stopShare()}
+let shareStatus=null;
+async function refreshShareStatus(){if(!plan.data)return;try{shareStatus=(await api('location_status',{trip_id:plan.data.trip.id})).status}catch(e){}renderShareCard()}
+function renderShareCard(){const el=document.getElementById('pShare');if(!el)return;const m=me()||{},on=!!m.sharing,S=shareStatus||{};
+ const t=v=>v?new Date(v).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'never';
+ el.innerHTML=`<div class="ph"><b style="font-size:15px">Share my location</b><button id="pShareT" class="${on?'pri':''}" style="min-width:76px">${on?'On':'Off'}</button></div>
+  <p class="sub" style="margin:4px 0">${on?(NAT?'Your group can see where you are, even when SkiTrip is in the background.':'Shared while SkiTrip is open in your browser.'):(NAT?'Lets your group see you on the mountain. Uses iPhone background location; turn it off any time.':'Lets your group see you while SkiTrip is open.')}</p>
+  ${on?`<p class="note" style="margin:2px 0">This phone: ${share.sent} sent, ${share.q.length} waiting · last sent ${t(share.lastSent)}${share.lastErr?`<br><span style="color:#b42318">${esc(share.lastErr)}</span>`:''}</p>
+  <p class="note" style="margin:2px 0">Server: ${S.last_hour||0} points in the last hour (${S.last_hour_bg||0} in background) · last received ${t(S.last_received)}</p>`:''}`;
+ $('pShareT').onclick=async()=>{const b=$('pShareT');b.disabled=true;try{await api('set_sharing',{trip_id:plan.data.trip.id,on:!on});m.sharing=!on;if(!on)startShare(plan.data.trip.id);else stopShare();refreshShareStatus()}catch(e){share.lastErr=e.message}b.disabled=false;renderShareCard()}}
 
 function openPlan(view){if(view)plan.view=view;pp.classList.remove('hide');$('bPlan').classList.add('on');$('routep').classList.add('hide');$('bRoute').classList.remove('on');renderPlan();planLoad();
  clearInterval(plan.timer);plan.timer=setInterval(()=>{if(!pp.classList.contains('hide')&&plan.view==='plan'&&!plan.edit&&authed())planLoad()},30000)}
@@ -99,6 +143,10 @@ function renderPlan(){
  renderTrip()}
 
 function renderSignIn(){const email=lsGet(EK)||'';
+ if(plan.step==='password'){pp.innerHTML=`<div class="ph"><h3>Test account</h3><button id="pBackE">Back</button></div><p class="sub">${esc(email)} is a test account: sign in with its password.</p>
+   <input id="pPass" type="password" autocomplete="current-password" placeholder="Password"><button class="pri" id="pPw">Sign in</button><p class="note" id="pMsg"></p>`;
+  $('pBackE').onclick=()=>{plan.step='email';renderPlan()};
+  $('pPw').onclick=async()=>{const b=$('pPw');b.disabled=true;try{const r=await api('auth_password',{email,password:$('pPass').value});lsSet(AK,r.token);plan.step='email';plan.view='plan';await planLoad()}catch(e){$('pMsg').textContent=e.message;b.disabled=false}};return}
  if(plan.step==='code'){pp.innerHTML=`<div class="ph"><h3>Check your email</h3><button id="pBackE">Back</button></div><p class="sub">We sent a 6-digit code to <b>${esc(email)}</b>. It can take a minute; check spam too.</p>
    <input id="pCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••"><button class="pri" id="pVerify">Sign in</button><button class="lnk" id="pResend">Send a new code</button><p class="note" id="pMsg">${esc(plan.err)}</p>`;
   $('pBackE').onclick=()=>{plan.step='email';plan.err='';renderPlan()};
@@ -108,7 +156,9 @@ function renderSignIn(){const email=lsGet(EK)||'';
  pp.innerHTML=`<div class="ph"><h3>Plan with your group</h3></div><p class="sub">Sign in to create or join a group, and share one day-by-day plan with routes, lunches and après. The maps stay free to use without signing in.</p>
   <input id="pEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email" value="${esc(email)}">
   <button class="pri" id="pSend">Email me a code</button><p class="note">No password: we email you a 6-digit code. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>${lsGet(JK)?'<p class="note">You have a group invite waiting: sign in to join it.</p>':''}<p class="note" id="pMsg">${esc(plan.err)}</p>`;
- const send=async()=>{const e=$('pEmail').value.trim(),b=$('pSend');b.disabled=true;$('pMsg').textContent='';try{await api('auth_send',{email:e});lsSet(EK,e);plan.step='code';plan.err='';renderPlan()}catch(x){$('pMsg').textContent=x.message;b.disabled=false}};
+ const send=async()=>{const e=$('pEmail').value.trim(),b=$('pSend');b.disabled=true;$('pMsg').textContent='';
+  if(/@example\.com$/i.test(e)){lsSet(EK,e);plan.step='password';plan.err='';renderPlan();return}   // test / App Review demo accounts
+  try{await api('auth_send',{email:e});lsSet(EK,e);plan.step='code';plan.err='';renderPlan()}catch(x){$('pMsg').textContent=x.message;b.disabled=false}};
  $('pSend').onclick=send;$('pEmail').onkeydown=e=>{if(e.key==='Enter')send()}}
 
 function tripCard(t,on){return `<button class="card${on?' on':''}" data-trip="${esc(t.id)}"><span class="av">${esc(initials(t.name))}</span><span><b>${esc(t.name)}</b><small>${esc(t.region_name)} · ${esc(dateRange(t.start_date,t.end_date))} · ${t.members} ${t.members===1?'person':'people'}</small></span><span>${t.role==='owner'?'<small>Owner</small>':''}</span></button>`}
@@ -149,8 +199,8 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
  $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
  $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
  $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
-  try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
- $('aOut').onclick=async()=>{try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
+  stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
+ $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
 async function renderAreas(){pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="note">Loading…</p>`;$('pBackG').onclick=()=>go(authed()?'account':'plan');
  const R=await regions();if(plan.view!=='areas')return;
  pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="sub">Every 3D ski map in SkiTrip. More areas are on the way.</p>
@@ -166,7 +216,8 @@ function renderTrip(){const d=plan.data;
  let h=`<div class="ph"><h3>${esc(d.trip.name)}</h3><button id="pGroups">Groups</button></div>
   <p class="sub">${esc(d.trip.region.name.replace(/\s*\(.*\)/,''))} · ${esc(dateRange(d.trip.start_date,d.trip.end_date))}</p>
   <div class="mem">${d.members.map(x=>`<span class="${x.claimed?'':'ph'}" title="${x.claimed?'':'Not signed in yet'}">${esc(x.name)}${x.id===d.me?' (you)':''}</span>`).join('')}</div>
-  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}`;
+  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}
+  <div id="pShare" class="card" style="display:block;cursor:default"></div>`;
  const days=Object.keys(byDay).sort();
  if(!days.length)h+=`<p class="empty">Nothing planned yet. Add a lunch, an après or a ski route. From any hut or bar card, tap <b>Add to plan</b>; after finding a route, tap <b>Save to plan</b>.</p>`;
  days.forEach(day=>{h+=`<div class="day">${dayLabel(day)}</div>`;byDay[day].forEach(it=>{const pl=placeById(it.place_id),going=it.people.filter(p=>p.status==='going'),mine=it.people.find(p=>p.profile_id===d.me);
@@ -180,7 +231,8 @@ function renderTrip(){const d=plan.data;
  pp.querySelectorAll('[data-in]').forEach(b=>b.onclick=async()=>{const it=items.find(x=>x.id===b.dataset.in),mine=it.people.find(p=>p.profile_id===d.me);
   b.disabled=true;try{await api('rsvp',{trip_id:d.trip.id,id:it.id,status:mine&&mine.status==='going'?'out':'going'});await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
  pp.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{plan.edit=Object.assign({},items.find(x=>x.id===b.dataset.ed));renderPlan()});
- pp.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>showItem(items.find(x=>x.id===b.dataset.show)))}
+ pp.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>showItem(items.find(x=>x.id===b.dataset.show)));
+ renderShareCard();if(m&&m.sharing)refreshShareStatus()}
 
 function placeOptsDB(sel){const d=plan.data,g={hut:'Huts',apres:'Après',restaurant:'Town spots',bar:'Town spots',town_spot:'Town spots',town:'Towns'},grp={};
  d.places.forEach(p=>{const k=g[p.kind]||'Other';(grp[k]=grp[k]||[]).push(p)});
@@ -229,3 +281,5 @@ function showItem(it){if(!it)return;
  if(coarse)closePlan();setMode('over');st.orb.tx=x;st.orb.tz=z;st.orb.r=si>=0?1100:2200;if(hi>=0)showCard('hut',hi);else if(si>=0)showCard('spot',si)}
 
 $('bPlan').onclick=()=>pp.classList.contains('hide')?openPlan():closePlan();
+// Signed in with a group: load quietly at start so location sharing resumes without opening the panel.
+if(authed()&&lsGet(GK))setTimeout(()=>planLoad(),1500);
