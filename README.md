@@ -98,7 +98,32 @@ Location stays on each person's own phone; nothing is uploaded.
 - **Inside the mapped ski area, towns included:** GPS drives the blue "You are here" dot, an accuracy circle and a heading wedge (while moving). It is also used for the nearest-first lists, the "You are here" start in Directions, and the starting point for Walk and Follow.
 - **Outside the area:** the map is viewing-only.
 - **Battery:** watching pauses while the page is hidden.
-- **Not built yet:** sharing positions with the group (find-my-friends) is a separate step, using the `member_locations` tables.
+- **Shared watcher:** location sharing and Strava auto-record use one background location watcher (`geoSub` in `strava.js`), never two.
+
+## Strava (auto-record ski days)
+
+Optional, per person: **Account › Connect with Strava**, then **Auto-record ski days**.
+
+```
+Connect   app ──strava_start──▶ tripapi (signed state) ──▶ strava.com/oauth/authorize
+          strava.com ──redirect──▶ strava-callback.html ──(website: localStorage / app: URL scheme)──▶ app
+          app ──strava_connect {code,state}──▶ tripapi ──token exchange──▶ Strava   (tokens stay in strava_connections)
+Record    shared location watcher ─▶ SkiDay.recorder: armed 07:30–18:00 in the area ─▶ starts on the first lift/run
+          ─▶ track kept on the phone (localStorage chunks) ─▶ ends: left the area 20 min / still 90 min / 18:00 / Finish
+Send      GPX (gzipped) ──strava_upload──▶ tripapi ──/api/v3/uploads (AlpineSki or Snowboard from profile gear)──▶ Strava
+          poll until ready ─▶ "View on Strava" link; offline: retried; a day (track_id) is never sent twice
+```
+
+| Path | What it is |
+|---|---|
+| `source/app/skiday.js` | Pure detection: lift vs run vs town/idle from the map's lift and piste lines and terrain, run counting, activity title, GPX, the day recorder |
+| `source/app/strava.js` | The shared location watcher (`geoSub`, also used by location sharing), recorder persistence, uploads/retries, the Strava card |
+| `source/app/static/strava-callback.html` | Where Strava returns after connecting; hands the code to the website or the app |
+| `db/migrations/004_strava.sql` | `strava_connections` (tokens) and `strava_uploads` (one row per sent day) |
+| `tests/strava/` | `npm install && npm test` there: detection on a synthetic and on real lift/piste laps, GPX checks, the UI in headless Chromium, and the trip API's Strava actions against a throwaway local Postgres with Strava mocked |
+
+Strava's API only accepts finished activities (there is no live tracking), so a day appears on Strava when it ends.
+To switch it on: create the Strava API app (callback domain `brennerjames4-png.github.io`), set `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` on the `tripapi` function, run migration 004 and redeploy the function.
 
 ## Map rendering (battery)
 

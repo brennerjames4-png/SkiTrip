@@ -70,7 +70,11 @@ Every time the website changes, run `python3 source/pipeline/publish.py` and the
   - Used for: **App Functionality**.
   - Linked to identity: **Yes**.
   - Used for tracking: **No**.
-- **Location:** *Not collected*. It's used only on the device and never sent anywhere; Apple only counts data that leaves the phone.
+- **Location › Precise location:** *Collected* (only when someone turns on Share my location or Auto-record ski days; otherwise it stays on the phone).
+  - Used for: **App Functionality** (the group sees you; your ski day is posted to your own Strava).
+  - Linked to identity: **Yes**.
+  - Used for tracking: **No**.
+  - `PrivacyInfo.xcprivacy` declares it.
 - **User Content › Other user content:** *Collected*. This is the plan items and the display names people type.
   - Used for: **App Functionality** only.
   - Linked to identity: **Yes** (it belongs to the signed-in member).
@@ -97,6 +101,13 @@ Every time the website changes, run `python3 source/pipeline/publish.py` and the
 | 5.1.1(v) Account deletion | Apps with sign-in must let people delete their account in the app | *Account › Delete my account* |
 | 4.8 Login services | Third-party logins require Sign in with Apple | Email code only (not a third-party login) |
 | Licences | OpenStreetMap attribution | Shown under the map's layers button and in About |
+
+## Strava (auto-record ski days)
+
+- The app opens Strava's sign-in in an in-app browser sheet (`@capacitor/browser`). Strava returns to `https://brennerjames4-png.github.io/SkiTrip/strava-callback.html`, which opens the app through its URL scheme `io.github.brennerjames4png.skitrip://strava` (registered in `Info.plist` › `CFBundleURLTypes`; `@capacitor/app` delivers it).
+- Background location ("Always") is used while *Auto-record ski days* is on, during ski hours in the ski area. The permission text says so, and the switch is in Account.
+- Reviewer note to add: *"Auto-record ski days (Account › Strava) needs a Strava account and only records inside the Campiglio Dolomiti ski area, so it can't be tried from Cupertino. It records a ski day in the background and posts it to the user's own Strava account."*
+- Don't put "Strava" in the app name (Strava brand rules).
 
 ## Later: background location (find-my-friends)
 
