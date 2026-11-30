@@ -93,6 +93,8 @@ body.sheet-open #sheet{transform:none}
 #fabs{position:fixed;z-index:20;right:16px;bottom:calc(var(--safeB) + 24px);display:flex;flex-direction:column;gap:10px;align-items:center;transition:bottom .25s,opacity .2s}
 #zoomG{display:flex;flex-direction:column;background:var(--surf);border-radius:22px;box-shadow:0 2px 6px rgba(20,32,43,.25);overflow:hidden}
 #zoomG .fab{box-shadow:none;border-radius:0}#zoomG .fab+.fab{border-top:1px solid var(--line)}
+#fLocate.on{color:#1a73e8}#fLocate.follow{color:#fff;background:#1a73e8}
+#fLocate.wait .ic{animation:locpulse 1s ease-in-out infinite}@keyframes locpulse{50%{opacity:.25}}
 #fCompass svg{width:26px;height:26px;transition:transform .05s linear}
 #rotG{display:flex;align-items:center;gap:4px;background:var(--surf);border-radius:24px;box-shadow:0 2px 6px rgba(20,32,43,.25);padding:2px}
 #rotG .fab{box-shadow:none}#rotG .fab.sm{width:34px;height:34px;min-height:34px;color:var(--sub)}#rotG .fab.sm .ic{width:18px;height:18px}
