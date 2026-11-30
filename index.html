@@ -35,6 +35,7 @@ select{max-width:min(44vw,210px)}
 .stop{display:grid;grid-template-columns:minmax(0,1fr) 118px 40px;gap:6px;align-items:center}
 .stop select{min-height:40px}.stop button{min-height:40px;padding:0;box-shadow:none;background:rgba(15,76,129,.09);font-size:18px}
 .note{margin:0;font-size:13px;opacity:.82}
+#help .gq{margin:14px 0 6px;font-size:15px}#help .gearpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#help .gearpick button{min-height:50px;font-size:16px;font-weight:800;background:var(--accent);color:#fff}
 #card{position:fixed;left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 74px);width:min(350px,calc(100vw - 24px));z-index:7;max-height:calc(100dvh - 220px);overflow-y:auto;user-select:text;-webkit-user-select:text}
 #card h2{font:800 18px/1.15 Archivo,sans-serif;margin:0 28px 4px 0;display:flex;gap:8px;align-items:center}
 #card .dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -118,7 +119,7 @@ select{max-width:min(44vw,210px)}
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Go here</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
   <small>Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
-  <button id="hClose">Start</button>
+  <p class="gq"><b>What are you riding today?</b></p><div class="gearpick"><button id="gSki" class="pri">Skis</button><button id="gBoard" class="pri">Snowboard</button></div>
 </div>
 <div id="joy"><div id="knob"></div></div>
 <button id="fast">Fast</button>
@@ -171,7 +172,7 @@ scene.add(new THREE.Mesh(new THREE.SphereGeometry(80000,32,16),new THREE.ShaderM
 
 // clearance mask (runs, lifts, buildings)
 const MR=15,MW=Math.ceil((G.x1-G.x0)/MR),MH=Math.ceil((G.y1-G.y0)/MR),mask=new Uint8Array(MW*MH);
-function markDisc(x,z,r){const ci=(x-G.x0)/MR,cj=(-z-G.y0)/MR,rr=r/MR;for(let j=Math.floor(cj-rr);j<=cj+rr;j++)for(let i=Math.floor(ci-rr);i<=ci+rr;i++){if(i<0||j<0||i>=MW||j>=MH)continue;if((i-ci)**2+(j-cj)**2<=rr*rr)mask[j*MW+i]=1}}
+function markDisc(x,z,r){const ci=(x-G.x0)/MR,cj=(-z-G.y0)/MR,rr=r/MR;for(let j=Math.floor(cj-rr);j<=cj+rr;j++)for(let i=Math.floor(ci-rr);i<=ci+rr;i++){if(i<0||j<0||i>=MW||j>=MH)continue;if((i+.5-ci)**2+(j+.5-cj)**2<=(rr+.45)**2)mask[j*MW+i]=1}}
 const masked=(x,z)=>{const i=((x-G.x0)/MR)|0,j=((-z-G.y0)/MR)|0;return i<0||j<0||i>=MW||j>=MH||mask[j*MW+i]};
 
 // ---------- runs ----------
@@ -269,12 +270,13 @@ const townAreas=OSM.A.map(a=>({c:a[0],P:osmPts(a,1)}));
 const townBld=[];
 {const wP=[],wN=[],wC=[],rP=[],rN=[],col=new THREE.Color(),COLS=[0xf1e9da,0xe6d5b8,0xdcc6a4,0xf5f1ea,0xd2b691,0xeadfca,0xc9a77f];
  const tri=(A,B,C)=>{const ux=B[0]-A[0],uy=B[1]-A[1],uz=B[2]-A[2],vx=C[0]-A[0],vy=C[1]-A[1],vz=C[2]-A[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;if(ny<0){nx=-nx;ny=-ny;nz=-nz;rP.push(...A,...C,...B)}else rP.push(...A,...B,...C);for(let k=0;k<3;k++)rN.push(nx,ny,nz)};
+ const sP=[],sN=[],sU=[],sC=[];
  OSM.B.forEach((b,bi)=>{const lv=b[0],hh=b[1],ty=b[2],P=osmPts(b,3),n=P.length;let A=0;for(let k=0;k<n;k++){const p=P[k],q=P[(k+1)%n];A+=p[0]*q[1]-q[0]*p[1]}A=Math.abs(A/2);if(A<10)return;
   let cx=0,cz=0;P.forEach(p=>{cx+=p[0];cz+=p[1]});cx/=n;cz/=n;let h0=1e9,h1=-1e9;P.forEach(p=>{const h=hAt(p[0],p[1]);h0=Math.min(h0,h);h1=Math.max(h1,h)});
   const levels=lv||(ty===2?4:ty===3||ty===4?1:A>450?4:A>160?3:2);const H=hh||(ty===1?13:ty===4?4:levels*3+1.2);const base=h0-1.5,top=h1+H*.85;
   const sh=new THREE.Shape(P.map(p=>new THREE.Vector2(p[0]-cx,-(p[1]-cz))));const g=new THREE.ExtrudeGeometry(sh,{depth:top-base,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(cx,base,cz);
   const gp=g.attributes.position.array,gn=g.attributes.normal.array;col.setHex(ty===1?0xf4efe6:COLS[(hash2(bi,7)*COLS.length)|0]);const sn=new THREE.Color(0xf6f8fb);
-  for(let k=0;k<gp.length;k+=3){wP.push(gp[k],gp[k+1],gp[k+2]);wN.push(gn[k],gn[k+1],gn[k+2]);const c=gn[k+1]>.5?sn:col;wC.push(c.r,c.g,c.b)}g.dispose();
+  const gu=g.attributes.uv.array;g.groups.forEach(gr=>{for(let v=gr.start;v<gr.start+gr.count;v++){const k=v*3;if(gr.materialIndex===1){sP.push(gp[k],gp[k+1],gp[k+2]);sN.push(gn[k],gn[k+1],gn[k+2]);sU.push(gu[v*2],gu[v*2+1]);sC.push(col.r,col.g,col.b)}else{wP.push(gp[k],gp[k+1],gp[k+2]);wN.push(gn[k],gn[k+1],gn[k+2]);wC.push(sn.r,sn.g,sn.b)}}});g.dispose();
   // gable roof on roughly rectangular footprints
   let best=null;for(let k=0;k<n;k++){const p=P[k],q=P[(k+1)%n],an=Math.atan2(q[1]-p[1],q[0]-p[0]),ux=Math.cos(an),uz=Math.sin(an);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;P.forEach(r=>{const u=(r[0]-cx)*ux+(r[1]-cz)*uz,v=-(r[0]-cx)*uz+(r[1]-cz)*ux;a0=Math.min(a0,u);a1=Math.max(a1,u);b0=Math.min(b0,v);b1=Math.max(b1,v)});const ar=(a1-a0)*(b1-b0);if(!best||ar<best.ar)best={ar,ux,uz,a0,a1,b0,b1}}
   if(best&&A/best.ar>.8&&ty!==4){let {ux,uz,a0,a1,b0,b1}=best;const o=.7;a0-=o;a1+=o;b0-=o;b1+=o;if(b1-b0>a1-a0){[ux,uz]=[-uz,ux];[a0,a1,b0,b1]=[-b1,-b0,a0,a1]}
@@ -282,7 +284,13 @@ const townBld=[];
     const c00=W(a0,b0,y),c10=W(a1,b0,y),c11=W(a1,b1,y),c01=W(a0,b1,y),r0=W(a0,bm,yr),r1=W(a1,bm,yr);tri(c00,c10,r1);tri(c00,r1,r0);tri(c01,r0,r1);tri(c01,r1,c11);tri(c00,r0,c01);tri(c10,c11,r1)}}
   markDisc(cx,cz,Math.sqrt(A)*.75+4);townBld.push({x:cx,z:cz,P})});
  const mk=(p,nr,c,mat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));if(c)g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;scene.add(m);return m};
- const wm=mk(wP,wN,wC,new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x000000}));winMats.push(wm.material);
+ mk(wP,wN,wC,new THREE.MeshLambertMaterial({vertexColors:true}));
+ const facade=(em)=>{const c=document.createElement('canvas');c.width=128;c.height=96;const x=c.getContext('2d');x.fillStyle=em?'#000':'#fff';x.fillRect(0,0,128,96);
+  if(em){x.fillStyle='#ffcf7a';x.fillRect(48,26,32,40)}else{x.fillStyle='#e9e4dc';x.fillRect(0,88,128,8);x.fillStyle='#5e3f27';x.fillRect(44,22,40,48);x.fillStyle='#24313c';x.fillRect(48,26,32,40);x.fillStyle='#5e3f27';x.fillRect(63,26,2,40);x.fillRect(48,44,32,2);
+   x.fillStyle='#6f4a2c';x.fillRect(30,22,13,48);x.fillRect(85,22,13,48);x.fillStyle='rgba(0,0,0,.18)';for(let k=0;k<6;k++){x.fillRect(31,26+k*7,11,2);x.fillRect(86,26+k*7,11,2)}x.fillStyle='rgba(255,255,255,.9)';x.fillRect(44,20,40,3)}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/4.2,1/3);t.offset.set(0,-.5);if(!em)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sP,3));sg.setAttribute('normal',new THREE.Float32BufferAttribute(sN,3));sg.setAttribute('uv',new THREE.Float32BufferAttribute(sU,2));sg.setAttribute('color',new THREE.Float32BufferAttribute(sC,3));
+ const wmat=new THREE.MeshLambertMaterial({vertexColors:true,map:facade(0),emissiveMap:facade(1),emissive:0x000000});const wm=new THREE.Mesh(sg,wmat);wm.castShadow=wm.receiveShadow=true;scene.add(wm);winMats.push(wmat);
  mk(rP,rN,null,new THREE.MeshLambertMaterial({color:0xf2f4f7}))}
 townStreets.forEach(s=>{const w=[9,8,7,5.5,3.5,4,2][s.c];for(let i=0;i<s.P.length-1;i++){const a=s.P[i],b=s.P[i+1],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8);for(let k=0;k<=n;k++)markDisc(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,w/2+2)}});
 // detailed ground overlay for each town: cleared roads with snow banks, squares, car parks, building bases
@@ -304,6 +312,41 @@ OSM.boxes.forEach(bx=>{const W=bx[2]-bx[0],Hh=bx[3]-bx[1],mpp=coarse?2.2:1.1,cw=
  for(let j=0;j<nz-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i;ix.push(a,a+nx,a+1,a+1,a+nx,a+nx+1)}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pa,3));geo.setAttribute('uv',new THREE.BufferAttribute(ua,2));geo.setIndex(ix);geo.computeVertexNormals();
  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));m.receiveShadow=true;m.renderOrder=1;scene.add(m)});
+// ---------- 3D roads you can stand on: asphalt, markings, ploughed snow banks, lamps, snow poles ----------
+const walkCells=new Set(),wk=(x,z)=>Math.floor(x/8)+','+Math.floor(z/8);
+{const texOf=(kind)=>{const c=document.createElement('canvas');c.width=128;c.height=512;const x=c.getContext('2d');
+  const base={maj:'#4d5258',min:'#565b61',pav:'#8a8178',path:'#e6e9ee'}[kind];x.fillStyle=base;x.fillRect(0,0,128,512);
+  for(let k=0;k<2600;k++){const v=Math.random();x.fillStyle=kind==='path'?`rgba(${v<.5?180:255},${v<.5?188:255},${v<.5?200:255},.5)`:`rgba(${v<.5?0:255},${v<.5?0:255},${v<.5?0:255},${.05+Math.random()*.08})`;x.fillRect(Math.random()*128,Math.random()*512,1+Math.random()*2,1+Math.random()*2)}
+  if(kind==='pav'){x.strokeStyle='rgba(60,52,46,.45)';x.lineWidth=1;for(let yy=0;yy<512;yy+=11){x.beginPath();x.moveTo(0,yy);x.lineTo(128,yy);x.stroke()}for(let yy=0;yy<512;yy+=11)for(let xx=(yy/11%2)*6;xx<128;xx+=12){x.beginPath();x.moveTo(xx,yy);x.lineTo(xx,yy+11);x.stroke()}}
+  if(kind==='path'){x.fillStyle='rgba(150,160,175,.35)';x.fillRect(40,0,10,512);x.fillRect(78,0,10,512)}
+  if(kind==='maj'){x.fillStyle='rgba(245,245,240,.92)';for(let yy=0;yy<512;yy+=128)x.fillRect(62,yy,4,52);x.fillRect(7,0,3,512);x.fillRect(118,0,3,512)}
+  if(kind!=='path'){const g=x.createLinearGradient(0,0,128,0);g.addColorStop(0,'rgba(250,252,255,.95)');g.addColorStop(.07,'rgba(250,252,255,.35)');g.addColorStop(.16,'rgba(250,252,255,0)');g.addColorStop(.84,'rgba(250,252,255,0)');g.addColorStop(.93,'rgba(250,252,255,.35)');g.addColorStop(1,'rgba(250,252,255,.95)');x.fillStyle=g;x.fillRect(0,0,128,512);
+   x.fillStyle='rgba(20,22,26,.25)';x.fillRect(30,0,9,512);x.fillRect(89,0,9,512)}
+  const t=new THREE.CanvasTexture(c);t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t};
+ const B={};['maj','min','pav','path','bank'].forEach(k=>B[k]={p:[],u:[],i:[]});
+ const lamps=[],poles=[];
+ const strip=(P,w,kind,banks,lampEvery,poleEvery)=>{const D=[];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3));for(let k=0;k<n;k++)D.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}D.push(P[P.length-1]);if(D.length<2)return;
+  const R=B[kind],K=B.bank,base=R.p.length/3;let dist=0,nextL=lampEvery*.5,nextP=poleEvery*.5,side=1;
+  for(let i=0;i<D.length;i++){const a=D[Math.max(0,i-1)],b=D[Math.min(D.length-1,i+1)];let tx=b[0]-a[0],tz=b[1]-a[1];const l=Math.hypot(tx,tz)||1;tx/=l;tz/=l;const nx=-tz,nz=tx,[x,z]=D[i];if(i)dist+=Math.hypot(x-D[i-1][0],z-D[i-1][1]);
+   const hc=hAt(x,z),hw=w/2;[-1,1].forEach(sd=>{const ex=x+nx*hw*sd,ez=z+nz*hw*sd,y=Math.max(hAt(ex,ez),hc-.3)+.14;R.p.push(ex,y,ez);R.u.push(sd<0?0:1,dist/12)});
+   walkCells.add(wk(x,z));
+   if(banks){const kb=K.p.length/3;[-1,1].forEach(sd=>{[[hw+.05,.06],[hw+.75,.62],[hw+1.7,-.08]].forEach(([o,dy],q)=>{const ex=x+nx*o*sd,ez=z+nz*o*sd,y=(q===2?hAt(ex,ez):Math.max(hAt(ex,ez),hc-.3)+.1)+dy;K.p.push(ex,y,ez);K.u.push(q/2,dist/6)})});
+    if(i){const p0=kb-6;for(let sd=0;sd<2;sd++)for(let q=0;q<2;q++){const a0=p0+sd*3+q,b0=kb+sd*3+q;if(sd===0)K.i.push(a0,a0+1,b0,a0+1,b0+1,b0);else K.i.push(a0,b0,a0+1,a0+1,b0,b0+1)}}}
+   if(lampEvery&&dist>=nextL){nextL+=lampEvery;side=-side;lamps.push([x+nx*(hw+(banks?2.2:.9))*side,z+nz*(hw+(banks?2.2:.9))*side,Math.atan2(nx*side,nz*side)])}
+   if(poleEvery&&dist>=nextP){nextP+=poleEvery;[-1,1].forEach(sd=>poles.push([x+nx*(hw+2.3)*sd,z+nz*(hw+2.3)*sd]))}}
+  for(let i=0;i<D.length-1;i++){const a=base+i*2;R.i.push(a,a+2,a+1,a+1,a+2,a+3)}};
+ townStreets.forEach(st_=>{const c=st_.c,w=[9,8,7,5.5,3.6,4.5,1.8][c];strip(st_.P,w,c<=2?'maj':c<=4?'min':c===5?'pav':'path',c<=4,c<=3||c===5?32:0,0)});
+ ROADS.flatMap(outsideRuns).forEach(r=>strip(r,7,'maj',true,0,26));
+ const mats={maj:new THREE.MeshLambertMaterial({map:texOf('maj')}),min:new THREE.MeshLambertMaterial({map:texOf('min')}),pav:new THREE.MeshLambertMaterial({map:texOf('pav')}),path:new THREE.MeshLambertMaterial({map:texOf('path')}),bank:new THREE.MeshLambertMaterial({color:0xf4f7fb})};
+ Object.entries(B).forEach(([k,R])=>{if(!R.i.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(R.p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(R.u,2));g.setIndex(R.i);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,mats[k]);m.receiveShadow=true;m.castShadow=k==='bank';if(k!=='bank'){mats[k].polygonOffset=true;mats[k].polygonOffsetFactor=-2;mats[k].polygonOffsetUnits=-2}scene.add(m)});
+ if(lamps.length){const pg=new THREE.CylinderGeometry(.07,.1,6,6);pg.translate(0,3,0);const hg=new THREE.BoxGeometry(.28,.16,.9);hg.translate(0,6,.35);
+  const pm=new THREE.InstancedMesh(pg,new THREE.MeshLambertMaterial({color:0x2e3338}),lamps.length),hm=new THREE.InstancedMesh(hg,new THREE.MeshLambertMaterial({color:0x2e3338,emissive:0x000000}),lamps.length);winMats.push(hm.material);
+  lamps.forEach(([x,z,r],i)=>{_e.set(0,r+Math.PI,0);_q.setFromEuler(_e);_m.compose(_v.set(x,hAt(x,z)-.2,z),_q,_s.set(1,1,1));pm.setMatrixAt(i,_m);hm.setMatrixAt(i,_m)});pm.castShadow=true;scene.add(pm,hm)}
+ if(poles.length){const g=new THREE.CylinderGeometry(.03,.03,2.1,5);g.translate(0,1.05,0);const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({color:0xff6a13}),poles.length);
+  poles.forEach(([x,z],i)=>{_m.compose(_v.set(x,hAt(x,z)-.1,z),_q.set(0,0,0,1),_s.set(1,1,1));m.setMatrixAt(i,_m)});scene.add(m)}
+ _s.set(1,1,1)}
+const onFootAt=(x,z)=>walkCells.has(wk(x,z))||walkCells.has(wk(x+5,z))||walkCells.has(wk(x-5,z))||walkCells.has(wk(x,z+5))||walkCells.has(wk(x,z-5))||(inTown(x,z)&&!masked(x,z)&&false);
 const houses=[];
 {const N={town:170,place:22,pass:22};
  D.towns.forEach(t=>{const cnt=N[t.k]||40,R=t.k==='town'?560:200;let got=0;const seedR=hash2(t.x|0,t.z|0)*6;
@@ -402,6 +445,15 @@ const skier=new THREE.Group();{const M=c=>new THREE.MeshLambertMaterial({color:c
  b(.09,.03,1.7,ski,-.14,.1,.1);b(.09,.03,1.7,ski,.14,.1,.1);
  const pole=new THREE.CylinderGeometry(.012,.012,1.2,5);[-.36,.36].forEach(x=>{const o=new THREE.Mesh(pole,dark);o.position.set(x,.74,.2);o.rotation.x=-.35;skier.add(o)})}
 skier.children.forEach(c=>{c.position.z*=-1;c.rotation.x*=-1});scene.add(skier);
+const gear={kind:'ski',body:new THREE.Group(),skis:new THREE.Group(),board:new THREE.Group(),carrySki:new THREE.Group(),carryBoard:new THREE.Group()};
+{[...skier.children].forEach(c=>{skier.remove(c);const isSki=c.material&&c.material.color&&c.material.color.getHex()===0xf2b632,isPole=c.geometry&&c.geometry.type==='CylinderGeometry';(isSki||isPole?gear.skis:gear.body).add(c)});
+ const M=c=>new THREE.MeshLambertMaterial({color:c});const bm=M(0x13b5a6),bk=M(0x111418);
+ const bd=new THREE.Mesh(new THREE.BoxGeometry(.3,.035,1.55),bm);bd.position.y=.06;bd.castShadow=true;gear.board.add(bd);[-.25,.25].forEach(z=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.26,.08,.16),bk);b.position.set(0,.1,z);gear.board.add(b)});
+ [-.05,.05].forEach(x=>{const k=new THREE.Mesh(new THREE.BoxGeometry(.09,.03,1.7),M(0xf2b632));k.position.set(.27+x,1.42,.05);k.rotation.x=-.75;k.castShadow=true;gear.carrySki.add(k)});
+ const cb=new THREE.Mesh(new THREE.BoxGeometry(.035,1.4,.3),bm);cb.position.set(.38,.95,0);cb.castShadow=true;gear.carryBoard.add(cb);
+ skier.add(gear.body,gear.skis,gear.board,gear.carrySki,gear.carryBoard)}
+function poseGear(onFoot){const k=gear.kind;gear.skis.visible=k==='ski'&&!onFoot;gear.board.visible=k==='board'&&!onFoot;gear.carrySki.visible=k==='ski'&&onFoot;gear.carryBoard.visible=k==='board'&&onFoot;
+ gear.body.rotation.y=k==='board'&&!onFoot?1.25:0;skier.userData.armR.rotation.z=onFoot&&k==='ski'?-2.6:0;}
 
 // ---------- real-time sun ----------
 const LAT=46.2297,LON=10.8262,rad=Math.PI/180,SEASON0=Date.UTC(2026,10,21);
@@ -590,7 +642,7 @@ $('go').onchange=()=>{const p=PL[+$('go').value];$('go').value='';$('go').blur()
  '<optgroup label="Lifts">'+liftObjs.map((o,i)=>`<option value="l${i}">${o.L.n}</option>`).join('')+'</optgroup>'}
 $('rideS').onchange=()=>{const v=$('rideS').value;$('rideS').value='';$('rideS').blur();if(v)startRide(v,mode==='walk'?'walk':'follow')};
 $('bRoute').onclick=()=>{const on=$('routep').classList.toggle('hide');$('bRoute').classList.toggle('on',!on)};
-$('bHelp').onclick=()=>$('help').classList.remove('hide');$('hClose').onclick=()=>$('help').classList.add('hide');
+$('bHelp').onclick=()=>$('help').classList.remove('hide');const pickGear=k=>{gear.kind=k;st.onFoot=null;$('help').classList.add('hide')};$('gSki').onclick=()=>pickGear('ski');$('gBoard').onclick=()=>pickGear('board');
 
 // ---------- labels ----------
 const lbWrap=$('labels'),labels=[];let order=[];
@@ -613,10 +665,11 @@ ROADDEF.forEach((r,ri)=>{const R=ROADS[ri];if(R.length<3||/^Via /.test(r[0]))ret
 liftObjs.forEach(o=>mkL('lift',o.L.n,o.top.clone().setY(o.top.y+25),20,'lift'));
 {const done=[];runs.forEach(o=>{if(!o.r.n||o.r.L<300)return;const p=o.sp[Math.min(3,o.sp.length-1)];if(done.some(q=>q.n===o.r.n&&Math.hypot(q.x-p.x,q.z-p.z)<500))return;done.push({n:o.r.n,x:p.x,z:p.z});
  const L=mkL('run',runName(o),p.clone().setY(p.y+6),40,'run');L.el.style.background=COL[o.r.k]})}
-function drawLabels(){{const v=mode==='over'&&st.orb.r>3200;townRib.forEach(o=>o.visible=v)}const W=innerWidth,H=innerHeight,placed=[];
+let frameN=0;function drawLabels(){frameN++;{const v=mode==='over'&&st.orb.r>3200;townRib.forEach(o=>o.visible=v)}const W=innerWidth,H=innerHeight,placed=[];
  order.forEach(L=>{_v.copy(L.v).project(cam);const dist=cam.position.distanceTo(L.v);
   const lim=mode==='over'?{town:1e9,peak:30000,hut:Math.max(9000,st.orb.r*.9),lift:Math.min(6000,st.orb.r*.45),run:Math.min(3200,st.orb.r*.4),pin:1e9,spot:st.orb.r<7000?1e9:0,road:Math.max(6000,st.orb.r*.8),street:st.orb.r<2600?1e9:0,me:hasMe?1e9:0}[L.kind]:{town:9000,peak:12000,hut:3500,lift:1500,run:900,pin:1e9,spot:1500,road:0,street:350,me:0}[L.kind];
   let show=_v.z<1&&Math.abs(_v.x)<1.05&&Math.abs(_v.y)<1.05&&dist<lim&&dist>30,x=0,y=0;
+  if(show&&mode!=='over'&&L.kind!=='me'){if(!L.occT||frameN-L.occT>12){L.occT=frameN;const o=cam.position,n=14;L.occ=false;for(let k=1;k<n;k++){const t=k/n,x2=o.x+(L.v.x-o.x)*t,z2=o.z+(L.v.z-o.z)*t,y2=o.y+(L.v.y-o.y)*t;if(hAt(x2,z2)>y2+2){L.occ=true;break}}}if(L.occ)show=false}
   if(show){if(!L.w){L.w=L.el.offsetWidth;L.h=L.el.offsetHeight}x=(_v.x*.5+.5)*W-L.w/2;y=(-_v.y*.5+.5)*H-L.h;for(const r of placed)if(x<r[2]&&x+L.w>r[0]&&y<r[3]&&y+L.h>r[1]){show=false;break}}
   if(show){placed.push([x-2,y-2,x+L.w+2,y+L.h+2]);L.el.style.display='block';L.el.style.transform=`translate(${x}px,${y}px)`}else L.el.style.display='none'})}
 
@@ -661,6 +714,7 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if((mx||mz)&&mode==='follow'){const sp=(st.fast||keys.ShiftLeft?16:3.2)*dt,cy=st.camYaw??st.yaw,fx=-Math.sin(cy),fz=-Math.cos(cy),rx=Math.cos(cy),rz=-Math.sin(cy);let vx=fx*-mz+rx*mx,vz=fz*-mz+rz*mx;const l=Math.hypot(vx,vz);vx/=l;vz/=l;
    const nx=st.pos.x+vx*sp*Math.min(1,l),nz=st.pos.z+vz*sp*Math.min(1,l);if(inside(nx,nz)){st.pos.x=nx;st.pos.z=nz}skier.rotation.y+=((Math.atan2(-vx,-vz)-skier.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*8);moving=1}
   const gy=hAt(st.pos.x,st.pos.z),py=st.ride&&air?st.ry:gy;st.pos.y=py;updateNearTrees(st.pos);
+  {const R=st.ride,cp=R&&R.P[Math.min(R.i+1,R.P.length-1)];const foot=R?!!(cp&&cp.bus):onFootAt(st.pos.x,st.pos.z);if(foot!==st.onFoot){st.onFoot=foot;poseGear(foot)}}
   if(mode==='walk'){cam.position.set(st.pos.x,py+1.7,st.pos.z);cam.rotation.set(st.pitch,st.yaw,0,'YXZ')}
   else{if(st.ride)skier.rotation.y=st.yaw;skier.position.set(st.pos.x,py,st.pos.z);
    // lean into the slope direction and carve slightly
@@ -672,7 +726,7 @@ function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   scene.fog.near=6000;scene.fog.far=45000;placeSun()}
  drawLabels();renderer.render(scene,cam);requestAnimationFrame(frame)}
 
-window.__crowd=crowd;window.__scene=scene;window.campiglio={removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB};
+window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB};
 renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet Spinale/.test(p.n)));
 if(coarse)st.orb.r=21000;updateSun();setMode('over');
 $('load').classList.add('hide');requestAnimationFrame(frame);
