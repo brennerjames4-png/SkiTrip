@@ -12,32 +12,37 @@ function runLenInfo(o){const r=o.r,f=r.no&&RUN_LEN_OFFICIAL[r.no];if(f&&namesAgr
  if(!r.no&&r.n){const L=_offByName.get(_tok(r.n).join(' '));if(L)return{m:L,official:true}}return{m:runLen(o),official:false}}
 const fmtRunLen=o=>{const i=runLenInfo(o);return(i.official?'':'≈ ')+fmtLen(i.m)};
 
-// Direction arrows: white chevrons riding on the run ribbons in the overview. Every run gets one to three spread
-// along its length, plus extra ones where runs bunch together (junctions, merges, busy base areas).
+// Direction arrows: small, thin chevrons in a darker shade of the run's colour (visible on snow, still subtle) riding on the run ribbons, with detail that grows as you zoom in.
+// Level 0: one per run piece (middle distance). Level 1: extra spacing on longer pieces (closer). Level 2: extras where
+// runs bunch together at junctions (close up). Route arrows (while directions show) are a little stronger.
 const runArrows=(()=>{const cell=60,grid=new Map(),key=(x,z)=>Math.floor(x/cell)+','+Math.floor(z/cell);
- runs.forEach((o,ri)=>o.sp.forEach((p,i)=>{const k=key(p.x,p.z);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(ri)}));
+ runs.forEach((o,ri)=>o.sp.forEach(p=>{const k=key(p.x,p.z);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(ri)}));
  const busy=(p,ri)=>{const cx=Math.floor(p.x/cell),cz=Math.floor(p.z/cell);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const a=grid.get((cx+dx)+','+(cz+dz));if(a&&a.some(r=>r!==ri))return true}return false};
  const items=[];
- runs.forEach((o,ri)=>{const sp=o.sp,n=sp.length;if(n<4)return;const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+Math.hypot(sp[i].x-sp[i-1].x,sp[i].z-sp[i-1].z));const L=cum[n-1];if(L<60)return;
-  const at=[],place=d=>{if(at.some(a=>Math.abs(a-d)<90))return;at.push(d)};
-  const base=L<300?1:L<1300?2:3;for(let k=0;k<base;k++)place(L*(k+.5)/base);
-  let inBusy=false,last=-1e9;for(let i=1;i<n-1;i++){const b=busy(sp[i],ri);if(b&&(!inBusy||cum[i]-last>130)&&cum[i]>25&&L-cum[i]>25){place(cum[i]+15);last=cum[i]}inBusy=b}
-  at.slice(0,8).forEach(d=>{let i=1;while(i<n-1&&cum[i]<d)i++;const a=sp[i-1],b=sp[i],f=(d-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]);
-   const x=a.x+(b.x-a.x)*f,z=a.z+(b.z-a.z)*f,dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;items.push({ri,x,y:a.y+(b.y-a.y)*f,z,dx:dx/l,dz:dz/l})})});
- // chevron arrowhead in "ribbon widths": tip forward (+v), notch at the back
- const shape=[0,.62, -.46,-.34, 0,-.08,  0,.62, 0,-.08, .46,-.34];
- const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(shape.flatMap((v,i)=>i%2?[]:[v,0,shape[i+1]]),3));
- const iPos=new Float32Array(items.length*3),iDir=new Float32Array(items.length*2),iCol=new Float32Array(items.length*3),iOn=new Float32Array(items.length).fill(1),c=new THREE.Color();
- items.forEach((a,k)=>{iPos.set([a.x,a.y,a.z],k*3);iDir.set([a.dx,a.dz],k*2);c.set(COL[runs[a.ri].r.k]||'#2f6fd6');iCol.set([c.r,c.g,c.b],k*3)});
- g.setAttribute('iPos',new THREE.InstancedBufferAttribute(iPos,3));g.setAttribute('iDir',new THREE.InstancedBufferAttribute(iDir,2));g.setAttribute('iCol',new THREE.InstancedBufferAttribute(iCol,3));
+ runs.forEach((o,ri)=>{const sp=o.sp,n=sp.length;if(n<3)return;const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+Math.hypot(sp[i].x-sp[i-1].x,sp[i].z-sp[i-1].z));const L=cum[n-1];if(L<50)return;
+  const at=[],place=(d,lvl,gap)=>{if(at.some(a=>Math.abs(a.d-d)<gap))return;at.push({d,lvl})};
+  place(L/2,L<150?1:0,0);
+  if(L>=900){place(L*.18,1,200);place(L*.82,1,200)}
+  let nb=0,last=-1e9;for(let i=1;i<n-1&&nb<2;i++){if(cum[i]-last>150&&cum[i]>30&&L-cum[i]>30&&busy(sp[i],ri)&&!busy(sp[i-1],ri)){place(cum[i]+20,2,110);last=cum[i];nb++}}
+  at.forEach(({d,lvl})=>{let i=1;while(i<n-1&&cum[i]<d)i++;const a=sp[i-1],b=sp[i],f=Math.min(1,(d-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]));
+   const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;items.push({ri,lvl,x:a.x+dx*f,y:a.y+(b.y-a.y)*f,z:a.z+dz*f,dx:dx/l,dz:dz/l})})});
+ // slim chevron (an open "V"), tip forward; units are ribbon widths
+ const V=[[0,.32],[-.36,-.06],[-.36,-.28],[0,.1],[.36,-.28],[.36,-.06]],tri=[0,1,2, 0,2,3, 0,3,4, 0,4,5];
+ const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(tri.flatMap(i=>[V[i][0],0,V[i][1]]),3));
+ const iPos=new Float32Array(items.length*3),iDir=new Float32Array(items.length*2),iLvl=new Float32Array(items.length),iCol=new Float32Array(items.length*3),iOn=new Float32Array(items.length).fill(1),c=new THREE.Color();
+ items.forEach((a,k)=>{iPos.set([a.x,a.y,a.z],k*3);iDir.set([a.dx,a.dz],k*2);iLvl[k]=a.lvl;const kk=runs[a.ri].r.k;c.set(kk==='K'?'#2b2f33':COL[kk]||COL.B).multiplyScalar(kk==='K'?1:.72);iCol.set([c.r,c.g,c.b],k*3)});
+ g.setAttribute('iCol',new THREE.InstancedBufferAttribute(iCol,3));
+ g.setAttribute('iPos',new THREE.InstancedBufferAttribute(iPos,3));g.setAttribute('iDir',new THREE.InstancedBufferAttribute(iDir,2));g.setAttribute('iLvl',new THREE.InstancedBufferAttribute(iLvl,1));
  const onAttr=new THREE.InstancedBufferAttribute(iOn,1);g.setAttribute('iOn',onAttr);g.instanceCount=items.length;
- // Two passes: a white outline, then the arrowhead filled in the run's colour (like map-app direction markers).
- const mk=(scale,fill,order)=>{const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{uW:lineW,uS:{value:scale},uF:{value:fill}},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-8-order,
-  vertexShader:'attribute vec3 iPos;attribute vec2 iDir;attribute vec3 iCol;attribute float iOn;uniform float uW;uniform float uS;varying float vOn;varying vec3 vC;void main(){vOn=iOn;vC=iCol;vec2 f=iDir,r=vec2(-iDir.y,iDir.x);float s=uW*uS*(1.+.35*step(1.5,iOn));vec2 q=(r*position.x+f*(position.z-.12))*s;vec3 p=iPos+vec3(q.x,3.+uW*.34,q.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
-  fragmentShader:'uniform float uF;varying float vOn;varying vec3 vC;void main(){if(vOn<.01)discard;gl_FragColor=vec4(mix(vec3(1.),vC,uF),vOn>1.5?1.:.96);}'}));m.frustumCulled=false;m.renderOrder=5+order;scene.add(m);return m};
- const mesh=new THREE.Group(),outline=mk(5.2,0,0),fill=mk(3.5,1,1);
- // Hidden when zoomed far out (they'd just be noise) and outside the overview.
- (function vis(){outline.visible=fill.visible=mode==='over'&&st.orb.r<15000;
+ const uR={value:17000};
+ const mat=new THREE.ShaderMaterial({uniforms:{uW:lineW,uR},transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-8,
+  vertexShader:'attribute vec3 iPos;attribute vec2 iDir;attribute float iLvl;attribute float iOn;attribute vec3 iCol;uniform float uW;uniform float uR;varying float vA;varying vec3 vC;'+
+   'void main(){vC=iCol;float th=iLvl<.5?8000.:iLvl<1.5?4000.:2000.;float vis=1.-smoothstep(th*.8,th,uR);float route=step(1.5,iOn);'+
+   'vA=iOn<.01?0.:mix(vis*.8,iLvl<1.5?1.:vis,route);vec2 f=iDir,r=vec2(-iDir.y,iDir.x);float s=uW*(route>.5?3.6:3.);vec2 q=(r*position.x+f*position.z)*s;'+
+   'vec3 p=iPos+vec3(q.x,3.+uW*.3,q.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+  fragmentShader:'varying float vA;varying vec3 vC;void main(){if(vA<.02)discard;gl_FragColor=vec4(vC,vA);}'});
+ const mesh=new THREE.Mesh(g,mat);mesh.frustumCulled=false;mesh.renderOrder=5;scene.add(mesh);
+ (function vis(){uR.value=st.orb.r;mesh.visible=mode==='over'&&(st.orb.r<8000||routeObj!=null);
   if(routeObj)routeObj.children.forEach(c=>{if(c.userData.routeRib)c.visible=mode==='over';else c.visible=mode!=='over'});requestAnimationFrame(vis)})();
  return{items,onAttr,mesh}})();
 
