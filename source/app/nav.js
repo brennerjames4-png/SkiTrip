@@ -163,7 +163,7 @@ function navReroute(x,z){const legs=nav.legs;if(!legs)return;const ix=nav.cum.fi
  let R=route(src,leg.dst,t0,nav.day,nav.mode,false)||route(src,leg.dst,t0,nav.day,nav.mode,true);if(!R)return;
  const nl=[Object.assign({},leg,{path:R.path,src,from:{x,z}}),...legs.slice(li+1)];const keep=nav.last;navLoad(nl);nav.last=keep;nav.off=false;nav.engaged=true;
  navCue('reroute',null,'new route found',null);
- const pts=navDrawPts(nl);if(typeof drawRoute==='function'){drawRoute(pts);const fR=new Set(),fL=new Set();nl.forEach(L=>L.path.forEach(s=>{if(s.e.kind==='run')fR.add(s.e.ref);else if(s.e.kind==='lift')fL.add(s.e.ref)}));routeFocus(fR,fL);if(lastRoute)lastRoute.pts=pts}
+ const pts=navDrawPts(nl);if(typeof drawRoute==='function'){drawRoute(pts);const fR=new Set(),fL=new Set();nl.forEach(L=>L.path.forEach(s=>{if(s.e.kind==='run')fR.add(s.e.ref);else if(s.e.kind==='lift')fL.add(s.e.ref)}));routeFocus(fR,fL);if(lastRoute)lastRoute.pts=pts;if(typeof mapInvalidate==='function')mapInvalidate()}
  navTick()}
 function navDrawPts(legs){const pts=[{x:V[legs[0].src].x,y:V[legs[0].src].y,z:V[legs[0].src].z}];legs.forEach(L=>L.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];
  if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})}));return pts}
