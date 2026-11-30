@@ -31,7 +31,7 @@ function mock(action, b) {
     default: return { ok: true };
   }
 }
-async function context(browser, init) {
+async function context(browser, init, arg) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
     permissions: ['geolocation'], geolocation: { latitude: 46.2297, longitude: 10.8262 }, serviceWorkers: 'block' });
@@ -43,7 +43,7 @@ async function context(browser, init) {
     if (u.startsWith(BASE)) return route.continue();
     return route.fulfill({ status: 204, body: '' });
   });
-  await ctx.addInitScript(init);
+  await ctx.addInitScript(init, arg);
   return ctx;
 }
 async function open(ctx, url = BASE) {
@@ -64,7 +64,7 @@ const text = (page, sel) => page.$eval(sel, e => e.innerText);
 const browser = await chromium.launch();
 try {
   // 1) connect flow
-  {
+  if (!process.env.ONLY || process.env.ONLY === '1') {
     const ctx = await context(browser, () => { if (!localStorage.getItem('urc_auth')) { localStorage.setItem('urc_auth', 'tok-test'); localStorage.setItem('urc_group', '22222222-2222-4222-8222-222222222222'); } });
     const page = await open(ctx);
     await page.evaluate(() => window.campiglio.openPlan('account'));
@@ -81,8 +81,9 @@ try {
     await page.waitForSelector('#load.hide', { state: 'attached', timeout: 120000 });
     await page.waitForFunction(() => /Connected as/.test(document.getElementById('pStrava')?.innerText || ''), null, { timeout: 15000 });
     assert.equal(new URL(page.url()).hash, '', 'callback hash cleared');
-    assert.match(await text(page, '#pStrava'), /Connected as Alice Alpine/);
+    assert.match(await text(page, '#pStrava'), /Connected as\s+Alice Alpine/);
     assert.equal(await page.$eval('#pStrava a.svv', a => a.textContent), 'View on Strava');
+    if (await page.isVisible('#gSki')) await page.click('#gSki');   // the map asks skis or board on every open
     await page.click('#svAuto');
     assert.equal(await text(page, '#svAuto'), 'On');
     assert.match(await text(page, '#pStrava'), /only to your own Strava account/);
@@ -91,7 +92,7 @@ try {
     await ctx.close();
   }
   // 2) a ski day recorded earlier on this phone (app was closed): status line, Finish, upload
-  {
+  if (!process.env.ONLY || process.env.ONLY === '2') {
     SV = CONNECTED;
     const t0 = Date.UTC(2026, 11, 14, 9, 0) / 1000;      // 10:00 in Italy
     const pts = laps(t0, 2), last = pts.at(-1)[0];
@@ -105,12 +106,11 @@ try {
       localStorage.setItem('urc_ski_state', JSON.stringify(s.st)); localStorage.setItem('urc_ski_days', JSON.stringify(s.days));
       for (let k = 0; k * 250 < s.pts.length; k++) localStorage.setItem('urc_ski_p_2026-12-14_' + k, JSON.stringify(s.pts.slice(k * 250, (k + 1) * 250)));
     }, seed);
-    const page = await ctx.newPage();
-    await page.clock.setFixedTime(new Date(now));
-    await page.close();
+    await ctx.clock.setFixedTime(new Date(now));          // Date.now() is "10 minutes after the last point" from the first script on
     const p2 = await open(ctx);
-    await p2.clock.setFixedTime(new Date(now));
+    assert.equal(uploads.length, 0, 'the restored day keeps recording (not finished at start-up)');
     await p2.evaluate(() => window.campiglio.openPlan('plan'));
+    if (process.env.DEBUG) { await p2.waitForTimeout(4000); console.log(await p2.evaluate(() => [Date(), localStorage.getItem('urc_ski_state'), localStorage.getItem('urc_ski_days'), document.getElementById('planp').innerText.slice(0, 600)])); }
     await p2.waitForSelector('.svchip', { timeout: 15000 });
     assert.match(await text(p2, '.svchip'), /Recording your ski day · 2 runs/);
     await shot(p2, '4-plan-recording');
