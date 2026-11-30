@@ -97,7 +97,7 @@ function check(res) {
     const N = window.__nav, m = N.nav.man[0], pts = []; for (let d = 60; d >= -20; d -= 8) { const p = N.pointAt(Math.max(1, m.at - d)); pts.push({ latitude: 46.2297 - p.z / 111190, longitude: p.x / 77030 + 10.8262 }) }
     N.nav.log.length = 0; N.navStart(); return pts }, ROUTE);
   for (const q of ll) { await gctx.setGeolocation({ ...q, accuracy: 6 }); await gpg.waitForTimeout(1000) }
-  const geo = await gpg.evaluate(() => ({ cues: window.__nav.log().map(c => `${c.kind} ${c.dist}m "${c.text}"`), watching: window.__nav.nav.webId != null, prog: Math.round(window.__nav.nav.prog) }));
+  const geo = await gpg.evaluate(() => ({ cues: window.__nav.log().map(c => `${c.kind} ${c.dist}m "${c.text}"`), watching: window.__nav.nav.watchId != null, prog: Math.round(window.__nav.nav.prog) }));
   // Chromium's emulation delivers only some of the updates (with POSITION_UNAVAILABLE errors between), so this checks
   // the plumbing: the page's own watch received mocked fixes and guidance moved along the route.
   const geoOk = geo.watching && geo.prog >= 20;
