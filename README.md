@@ -1,8 +1,8 @@
-# URCskitrip
+# SkiTrip
 
 A shareable 3D web map of the Skirama Dolomiti ski area (Madonna di Campiglio, Pinzolo, Folgarida–Marilleva), built for a group ski trip in the 2026/27 season.
 
-**Live:** https://brennerjames4-png.github.io/URCskitrip/
+**Live:** https://brennerjames4-png.github.io/SkiTrip/
 
 It's a single self-contained HTML page using three.js r128 from a CDN, with no build tooling or framework. It stays a web app: no App Store.
 
@@ -12,6 +12,7 @@ It's a single self-contained HTML page using three.js r128 from a CDN, with no b
 |---|---|
 | `index.html` | The built page that GitHub Pages serves. It's a copy of `source/app/index.html`. |
 | `source/app/template.html` | The app code, with `__DATA__`, `__HM__` and `__OSM__` placeholders |
+| `source/app/ui.js`, `ui.css` | The map-app shell: search, category chips, a side panel (desktop) or bottom sheet (phone), map buttons, and long-press to drop a pin. `assemble.py` inlines both. |
 | `source/data/` | `data.json` (runs, lifts, huts, towns, peaks, grid), `hm2.txt` (heightmap), `osm_towns.json`, `huts.json`, `meta.json` |
 | `source/data/raw/` | Pipeline inputs: OSM pistes (`all.json`), SAT trails, nodes, `H2.npy` terrain |
 | `source/pipeline/` | Python scripts that build the data and assemble the page |
@@ -68,7 +69,7 @@ map page (GitHub Pages)  ──POST {code, action}──▶  Neon Function "trip
 | `db/api/index.mjs` | The trip API: a dependency-free Neon Function. The database URL is injected by Neon, so the page never holds a credential. |
 | `source/app/plan.js` | The Plan panel. `assemble.py` inlines it into the page. |
 
-**Access until real login exists.** Every API call needs the trip's invite code. The code is created by the database, so it isn't in this public repo. Share the map as `…/URCskitrip/?trip=<code>`. The page remembers the code and strips it from the address bar. Each person then picks who they are from the trip's members, and the phone remembers that too. There are no passwords.
+**Access until real login exists.** Every API call needs the trip's invite code. The code is created by the database, so it isn't in this public repo. Share the map as `…/SkiTrip/?trip=<code>`. The page remembers the code and strips it from the address bar. Each person then picks who they are from the trip's members, and the phone remembers that too. There are no passwords.
 
 Anyone who has the link can read and edit the plan, and can pick any member's name. Keep it to the group chat. The API only accepts calls from the GitHub Pages site and `localhost:8765`.
 

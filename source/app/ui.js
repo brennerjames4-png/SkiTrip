@@ -1,0 +1,207 @@
+// ---------- map-app shell (search, chips, side panel / bottom sheet, floating controls) ----------
+// Inlined into template.html by pipeline/assemble.py (placeholder /*__UI__*/), after plan.js. It re-hosts the existing
+// card, route and plan panels inside one sheet and drives the existing (now hidden) bottom-bar buttons, so routing,
+// cards and plan logic are untouched.
+{
+const P={search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
+ dir:'M12 1.6 1.6 12 12 22.4 22.4 12 12 1.6zM13 14.5V12h-3v3H8v-4a1 1 0 0 1 1-1h4V7.5l3.5 3.5-3.5 3.5z',
+ start:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',plus:'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z',minus:'M5 11h14v2H5z',
+ cal:'M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zM5 9v11h14V9H5zm2 2h4v4H7v-4z',
+ home:'M12 3 2 11h3v9h5v-6h4v6h5v-9h3L12 3z',eye:'M12 5C6.5 5 2.7 8.6 1 12c1.7 3.4 5.5 7 11 7s9.3-3.6 11-7c-1.7-3.4-5.5-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+ pin:'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z',play:'M8 5v14l11-7z',
+ trash:'M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z',ext:'M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+ locate:'M11 2h2v3.1A7 7 0 0 1 18.9 11H22v2h-3.1A7 7 0 0 1 13 18.9V22h-2v-3.1A7 7 0 0 1 5.1 13H2v-2h3.1A7 7 0 0 1 11 5.1V2zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',
+ layers:'M12 2 1 8l11 6 11-6-11-6zm0 15-8.8-4.8L1 13.4l11 6 11-6-2.2-1.2L12 17z',back:'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z',
+ close:'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z',swap:'M7 3 3 7h3v7h2V7h3L7 3zm10 18 4-4h-3v-7h-2v7h-3l4 4z',
+ apres:'M4 5h13v3h1a3 3 0 0 1 0 6h-1.3A6 6 0 0 1 11 18h-1a6 6 0 0 1-6-6V5zm13 5v2h1a1 1 0 0 0 0-2h-1zM3 20h15v2H3z',
+ hut:'M12 2 1 11h3v10h6v-6h4v6h6V11h3L12 2zm0 4.6 5 4V19h-1v-6H8v6H7v-8.4l5-4z',
+ food:'M11 2v7H9V2H7v7H5V2H3v8a3 3 0 0 0 3 3v9h2v-9a3 3 0 0 0 3-3V2zm6 0c-2 0-3 2.2-3 5v6h2v9h2V2h-1z',
+ lift:'M2 4.5 22 2v2l-9 1.1V7h4a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h4V5.4L2 6.5v-2zM7 9v4h4V9H7zm6 0v4h4V9h-4z',
+ run:'M14 5l-3.8 5.2 2.9 3.8-1.6 1.2L7.5 10 2 19h20L14 5z',town:'M3 21V9l6-4v3l6-4v6h6v11H3zm4-3h2v-3H7v3zm4 0h2v-3h-2v3zm4 0h2v-3h-2v3z',
+ walk:'M13 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5 0-.8.1L6 8.3V13h2V9.6l1.8-.7z',
+ follow:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 21l2.5-9H11l-1.5 9H6zm12 0h-3.5L13 12h2.5L18 21zM4 21h16v2H4z',
+ map:'M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2V2.3l-6 2.2zM10 5l4 1.4v12.6L10 17.6V5z',dot:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+ info:'M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z'};
+const svgURL=(d,fill)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='${fill||'#000'}' d='${d}'/></svg>`)}")`;
+const R=document.documentElement.style;Object.entries(P).forEach(([k,d])=>R.setProperty('--i-'+k,svgURL(d)));
+R.setProperty('--bg-a',svgURL('M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z','#0f4c81'));
+R.setProperty('--bg-b',svgURL(P.pin,'#d8322d'));R.setProperty('--bg-s',svgURL('M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z','#f2b632'));
+const ic=n=>`<span class="ic" style="--ic:var(--i-${n})"></span>`;
+const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));e.innerHTML=html;return e};
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const isPhone=()=>innerWidth<768;
+const B=document.body;B.dataset.mode='over';
+
+// ---------- build the shell ----------
+const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search huts, runs, lifts, towns" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button>`);
+const sugg=el('div',{id:'sugg',role:'listbox'});
+const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['plan','Your plan','cal']];
+const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
+const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
+const listp=el('div',{id:'listp',class:'pill panel hide'});
+const fabs=el('div',{id:'fabs'},`<button class="fab" id="fCompass" aria-label="Point north" title="Point north"><svg viewBox="0 0 24 24"><path d="M12 2 8.5 12h7z" fill="#d8322d"/><path d="M12 22l3.5-10h-7z" fill="#9aa4ad"/></svg></button><button class="fab" id="fLocate" aria-label="Show where you are" title="You are here">${ic('locate')}</button><div id="zoomG"><button class="fab" id="fIn" aria-label="Zoom in">${ic('plus')}</button><button class="fab" id="fOut" aria-label="Zoom out">${ic('minus')}</button></div>`);
+const fLayers=el('button',{id:'fLayers','aria-label':'Map view and legend'},`${ic('layers')}<span>Map</span>`);
+const lyr=el('div',{id:'lyr'},`<h4>View</h4><div class="modes"><button data-m="bOver">${ic('map')}Map</button><button data-m="bWalk">${ic('walk')}Walk</button><button data-m="bFollow">${ic('follow')}Follow</button></div>`);
+const backMap=el('button',{id:'backMap'},`${ic('back')}Back to map`);
+const toast=el('div',{id:'toast',role:'status'});
+[sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
+B.appendChild($('clock'));lyr.appendChild($('legend'));
+lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map'));
+const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
+
+// Directions panel: Google-style stacked fields with a swap button.
+{const rp=$('routep'),fields=el('div',{class:'rt-fields'});rp.insertBefore(el('div',{class:'rt-head'},'<h3>Directions</h3>'),rp.firstChild);
+ rp.insertBefore(fields,$('rFrom'));['rFrom','rStops','rAdd','rTo','rSwap'].forEach(id=>fields.appendChild($(id)));
+ $('rAdd').textContent='+ Add stop';$('rGo').textContent='Get directions';$('rFrom').setAttribute('aria-label','Start');$('rTo').setAttribute('aria-label','Destination')}
+
+// Typing in any field must not drive the 3D camera (the map listens for keys on window).
+['keydown','keyup'].forEach(t=>document.addEventListener(t,e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.stopPropagation()}));
+
+const showToast=(msg,ms=3200)=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),ms)};
+
+// ---------- camera fly-to ----------
+let tw=null;
+function fly(x,z,r){if(mode!=='over')$('bOver').click();const o=st.orb;let tx=x,tz=z;r=r||o.r;
+ if(isPhone()){const k=r*.22;tx+=Math.sin(o.th)*k;tz+=Math.cos(o.th)*k}   // keep the place above the half-open sheet
+ else{const px=204*r/900;tx-=Math.cos(o.th)*px;tz+=Math.sin(o.th)*px}     // centre it in the map area beside the side panel
+ tw={t0:performance.now(),d:700,a:{x:o.tx,z:o.tz,r:o.r},b:{x:tx,z:tz,r}}}
+renderer.domElement.addEventListener('pointerdown',()=>{tw=null},true);
+
+// ---------- sheet manager ----------
+const PAGES=[card,$('routep'),$('planp'),listp];
+let active=null,hist=[],snap='half',restoring=false;
+const SNAP=()=>({peek:Math.min(220,Math.round(innerHeight*.3)),half:Math.round(innerHeight*.52),full:sheet.offsetHeight||Math.round(innerHeight*.9)});
+function setSnap(s){snap=s;const h=isPhone()?SNAP()[s]:0;R.setProperty('--sheetH',h+'px');sheet.classList.toggle('full',s==='full'||!isPhone());B.classList.toggle('sheet-tall',isPhone()&&s!=='peek')}
+function openSheet(s){B.classList.add('sheet-open');setSnap(isPhone()?s:'full')}
+function closeSheet(){B.classList.remove('sheet-open','sheet-tall');R.setProperty('--sheetH','0px');active=null;hist=[];sheet.classList.remove('can-back');setChip(null)}
+function hidePage(p){if(!p)return;p.classList.add('hide');if(p===card)card.dataset.k='';if(p.id==='routep')$('bRoute').classList.remove('on');if(p.id==='planp')closePlan()}
+const defSnap=p=>p===card?'half':p.id==='routep'?'half':'half';
+const sheetObs=new MutationObserver(recs=>{const shown=recs.filter(r=>/\bhide\b/.test(r.oldValue||'')&&!r.target.classList.contains('hide')).map(r=>r.target);
+ if(shown.length){const p=shown[shown.length-1],prev=active;
+  if(restoring)restoring=false;else if(prev===listp&&p===card)hist.push(listp);else if(p!==card||prev!==card)hist=[];
+  active=p;PAGES.forEach(q=>{if(q!==p&&!q.classList.contains('hide'))hidePage(q)});
+  sheet.classList.toggle('can-back',hist.length>0);setChip(p===listp?curList:p.id==='planp'?'plan':null);
+  if(!B.classList.contains('sheet-open'))openSheet(defSnap(p));else if(isPhone()&&snap==='peek'&&p!==prev)setSnap(defSnap(p));
+  if(prev!==p)shBody.scrollTop=0;if(p===card)fitCard();return}
+ if(active&&active.classList.contains('hide')){const vis=PAGES.find(q=>!q.classList.contains('hide'));if(vis)active=vis;else closeSheet()}});
+// Short place cards: shrink the half-open sheet to the content, like a map app's place preview.
+function fitCard(){if(!isPhone()||snap!=='half')return;requestAnimationFrame(()=>{const S=SNAP(),h=Math.min(S.half,card.offsetHeight+34);R.setProperty('--sheetH',h+'px');B.classList.toggle('sheet-tall',h>S.peek+40)})}
+new MutationObserver(()=>{if(active===card){shBody.scrollTop=0;fitCard()}}).observe(card,{childList:true});
+PAGES.forEach(p=>sheetObs.observe(p,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
+$('shClose').onclick=()=>hidePage(active);
+$('shBack').onclick=()=>{const p=hist.pop();if(!p)return;restoring=true;p.classList.remove('hide')};
+// Route results arrive while the sheet may be collapsed: lift it so the steps show.
+new MutationObserver(()=>{if(active&&active.id==='routep'&&isPhone()&&snap==='peek'&&$('rOut').innerHTML)setSnap('half')}).observe($('rOut'),{childList:true});
+
+// Drag the bottom sheet (phone): grab anywhere when not fully open, or pull down from the top of the content.
+{let y0=0,h0=0,drag=null,lastY=0,lastT=0,v=0;
+ const cur=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheetH'))||0;
+ const begin=y=>{y0=lastY=y;lastT=performance.now();h0=cur();drag=null;v=0};
+ const move=(y,e)=>{const dy=y-y0;if(drag===null){if(Math.abs(dy)<7)return;const scrolled=shBody.scrollTop>0;drag=!(snap==='full'&&(scrolled||dy<0))||e.target.closest('#shGrab')!=null;if(drag)sheet.classList.add('dragging')}
+  if(!drag)return;if(e.cancelable)e.preventDefault();const now=performance.now();v=(y-lastY)/Math.max(1,now-lastT);lastY=y;lastT=now;
+  const S=SNAP();R.setProperty('--sheetH',Math.max(60,Math.min(S.full,h0-dy))+'px')};
+ const end=()=>{if(!drag){drag=null;return}sheet.classList.remove('dragging');const h=cur(),S=SNAP();drag=null;
+  if(v>.9||h<S.peek*.55){if(snap==='peek'||h<S.peek*.55){hidePage(active);return}}
+  const order=['peek','half','full'];let best=order.reduce((a,b)=>Math.abs(S[b]-h)<Math.abs(S[a]-h)?b:a);
+  if(v<-.6)best=order[Math.min(2,order.indexOf(best)+(S[best]<h?1:0))];else if(v>.6)best=order[Math.max(0,order.indexOf(best)-(S[best]>h?1:0))];setSnap(best)};
+ sheet.addEventListener('touchstart',e=>{if(!isPhone()||e.target.closest('input,select,textarea'))return;begin(e.touches[0].clientY)},{passive:true});
+ sheet.addEventListener('touchmove',e=>{if(!isPhone()||e.target.closest('input,select,textarea'))return;move(e.touches[0].clientY,e)},{passive:false});
+ sheet.addEventListener('touchend',()=>isPhone()&&end());
+ const g=$('shGrab');g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;g.setPointerCapture(e.pointerId);begin(e.clientY)});
+ g.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&g.hasPointerCapture(e.pointerId))move(e.clientY,e)});
+ g.addEventListener('pointerup',e=>{if(e.pointerType==='touch')return;if(drag)end();else setSnap(snap==='peek'?'half':snap==='half'?'full':'peek')});
+ g.addEventListener('click',e=>{if(e.pointerType==='touch'||e.detail===0)setSnap(snap==='peek'?'half':snap==='half'?'full':'peek')})}
+addEventListener('resize',()=>{if(B.classList.contains('sheet-open'))setSnap(isPhone()?snap:'full')});
+
+// ---------- search ----------
+const fmtM=e=>e?Math.round(e).toLocaleString('en')+' m':'';
+const SPOTCAT={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'};
+let IDX=null;
+function index(){if(IDX)return IDX;IDX=[];
+ huts.forEach((h,i)=>IDX.push({t:h.n,s:`${h.ap?'Après':'Mountain hut'} · ${h.a} · ${fmtM(h.e)}`,ic:h.ap?'apres':'hut',kind:h.ap?'apres':'hut',go:()=>{fly(h.x,h.z,2200);showCard('hut',i)}}));
+ SPOTS.forEach((s,i)=>IDX.push({t:s.n,s:`${SPOTCAT[s.c]||'Town spot'} · ${s.t}`,ic:'food',kind:'spot',go:()=>{fly(s.x,s.z,1100);showCard('spot',i)}}));
+ const seen=new Map();runs.forEach(o=>{if(!o.r.n)return;const k=o.r.n+'|'+o.r.a,c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
+ [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}${o.r.no?' · no. '+o.r.no:''}`,dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,
+  go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
+ liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${L.cl}`,ic:'lift',kind:'lift',area:L.a,L,
+  go:()=>{fly(m.x,m.z,2600);showCard('lift',i)}})});
+ D.towns.forEach(t=>IDX.push({t:t.n,s:`Town · ${fmtM(t.e)}`,ic:'town',kind:'town',go:()=>{hidePage(active);fly(t.x,t.z,3200)}}));
+ D.peaks.forEach(p=>IDX.push({t:p.n,s:`Peak · ${fmtM(p.e)}`,ic:'run',kind:'peak',go:()=>{hidePage(active);fly(p.x,p.z,4200)}}));
+ return IDX}
+const extras=()=>{const out=[];PL.forEach((p,i)=>{if((p.base&&p.g==='Basecamp')||(p.pin&&p.g==='Pins'))out.push({t:p.n.replace(/^Basecamp · /,''),s:p.base?'Your basecamp':'Dropped pin',ic:p.base?'home':'pin',go:()=>{fly(p.x,p.z,1600);showCard('pin',i)}})});return out};
+function rowHTML(r,i){return `<button class="srow" data-i="${i}" role="option"><span class="bub${r.dot?' dot':''}" style="${r.dot?'--c:'+r.dot:''}">${r.dot?'':ic(r.ic||'pin')}</span><span><b>${esc(r.t)}</b><small>${esc(r.s||'')}</small></span><em>${esc(r.e||'')}</em></button>`}
+let shown=[];
+function search(q){const n=norm(q).trim();
+ if(!n){shown=[];const ex=extras();let h='';
+  if(hasMe)ex.unshift({t:'You are here',s:'Your saved position',ic:'locate',go:()=>fly(st.pos.x,st.pos.z,1500)});
+  ex.forEach(r=>shown.push(r));
+  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':'Browse the list',ic:i,go:()=>openList(k)}));
+  h=(ex.length?'<div class="shead">Yours</div>'+ex.map((r,i)=>rowHTML(r,i)).join(''):'')+'<div class="shead">Browse</div>'+shown.slice(ex.length).map((r,i)=>rowHTML(r,i+ex.length)).join('');
+  sugg.innerHTML=h;sugg.classList.add('show');return}
+ const words=n.split(/\s+/);
+ shown=[...index(),...extras()].map(r=>{const t=norm(r.t),s=norm(r.s);let sc=0;
+  if(t.startsWith(n))sc=6;else if(t.split(/[\s'’-]+/).some(w=>w.startsWith(words[0])))sc=4;else if(t.includes(n))sc=3;
+  if(r.no&&String(r.no)===n)sc=7;if(!sc&&words.every(w=>t.includes(w)||s.includes(w)))sc=1;return [sc,r]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].t.localeCompare(b[1].t)).slice(0,12).map(x=>x[1]);
+ sugg.innerHTML=shown.length?shown.map(rowHTML).join(''):`<div class="shead">No matches</div><p class="note" style="padding:0 16px 10px">Try a hut, run number, lift or town.</p>`;sugg.classList.add('show')}
+const sq=$('sq');
+sq.addEventListener('focus',()=>{search(sq.value);lyr.classList.remove('show')});
+sq.addEventListener('input',()=>{sbox.classList.toggle('has',!!sq.value);search(sq.value)});
+sq.addEventListener('keydown',e=>{if(e.key==='Enter'&&shown[0]){pick(0)}else if(e.key==='Escape'){closeSugg();sq.blur()}});
+sugg.addEventListener('pointerdown',e=>e.preventDefault());   // keep focus so the click lands
+sugg.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pick(+b.dataset.i)});
+function pick(i){const r=shown[i];if(!r)return;sq.value=r.t;sbox.classList.add('has');closeSugg();sq.blur();r.go()}
+function closeSugg(){sugg.classList.remove('show')}
+$('sClr').onclick=()=>{sq.value='';sbox.classList.remove('has');sq.focus();search('')};
+$('sDir').onclick=()=>{closeSugg();openRoute()};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))closeSugg();if(!e.target.closest('#lyr,#fLayers'))lyr.classList.remove('show')});
+
+// ---------- category lists ----------
+let listKind=null,listArea='All',curList=null;
+function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
+function openList(k){closeSugg();if(k==='plan'){openPlan();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
+function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas=null;
+ if(k==='apres'){title='Après';rows=all.filter(r=>r.kind==='apres'||(r.kind==='spot'&&/Après|Bar|Night/.test(r.s)))}
+ else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
+ else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
+ else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea)).map(r=>Object.assign({},r,{e:r.no?'no. '+r.no:''}))}
+ else{title='Lifts';areas=['All','Campiglio','Pinzolo','Folgarida'];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>Object.assign({},r,{e:liftOpen(r.L,day)?'Open today':'Closed today'}))}
+ listp._rows=rows;
+ listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
+ listp.querySelectorAll('.lfil [data-a]').forEach(b=>b.onclick=()=>{listArea=b.dataset.a;renderList(k)});
+ listp.querySelectorAll('.srow').forEach(b=>b.onclick=()=>listp._rows[+b.dataset.i].go())}
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.classList.contains('on')&&active){hidePage(active);return}openList(b.dataset.c)});
+
+// ---------- floating controls ----------
+$('fIn').onclick=()=>{tw=null;st.orb.r=Math.max(200,st.orb.r*.6)};
+$('fOut').onclick=()=>{tw=null;st.orb.r=Math.min(30000,st.orb.r/.6)};
+$('fCompass').onclick=()=>{const o=st.orb,t=Math.round(o.th/(2*Math.PI))*2*Math.PI;tw={t0:performance.now(),d:500,a:{x:o.tx,z:o.tz,r:o.r,th:o.th},b:{x:o.tx,z:o.tz,r:o.r,th:t}}};
+$('fLocate').onclick=()=>{if(hasMe){fly(st.pos.x,st.pos.z,1500);showToast('You are here (your last saved position, not GPS yet)')}
+ else{const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b){fly(b.x,b.z,1800);showToast('Showing your basecamp. Tap “I\'m here” on any place to set where you are.')}
+  else showToast('Not GPS yet: open a place and tap “I\'m here”, or explore in Walk.')}};
+fLayers.onclick=()=>lyr.classList.toggle('show');
+lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click();lyr.classList.remove('show')});
+$('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};
+backMap.onclick=()=>$('bOver').click();
+// Mirror the view mode from the (hidden) mode buttons.
+const syncMode=()=>{const m=$('bWalk').classList.contains('on')?'walk':$('bFollow').classList.contains('on')?'follow':'over';
+ if(B.dataset.mode!==m){B.dataset.mode=m;if(m!=='over'&&isPhone()&&active)hidePage(active)}
+ fLayers.querySelector('span').textContent={over:'Map',walk:'Walk',follow:'Follow'}[m];
+ lyr.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==='b'+{over:'Over',walk:'Walk',follow:'Follow'}[m]))};
+['bOver','bWalk','bFollow'].forEach(id=>new MutationObserver(syncMode).observe($(id),{attributes:true,attributeFilter:['class']}));syncMode();
+const needle=$('fCompass').querySelector('svg');
+(function tick(now){if(tw){const k=Math.min(1,(now-tw.t0)/tw.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,o=st.orb;
+  o.tx=tw.a.x+(tw.b.x-tw.a.x)*e;o.tz=tw.a.z+(tw.b.z-tw.a.z)*e;o.r=tw.a.r+(tw.b.r-tw.a.r)*e;if(tw.b.th!=null)o.th=tw.a.th+(tw.b.th-tw.a.th)*e;if(k>=1)tw=null}
+ needle.style.transform=`rotate(${st.orb.th}rad)`;requestAnimationFrame(tick)})(performance.now());
+
+// ---------- map gestures: tap empty map to dismiss, long-press / right-click to drop a pin ----------
+window.uiMapTap=()=>{if(sugg.classList.contains('show')){closeSugg();sq.blur();return}if(lyr.classList.contains('show')){lyr.classList.remove('show');return}
+ if(active===card||active===listp)hidePage(active);else if(active&&isPhone())setSnap('peek')};
+{const cv=renderer.domElement;let lp=null,n=0;
+ const dropAt=(cx,cy)=>{nd.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(nd,cam);const g=groundHit();if(!g)return;const pi=addPin(g.x,g.z);showCard('pin',pi);if(navigator.vibrate)navigator.vibrate(15)};
+ cv.addEventListener('pointerdown',e=>{n++;clearTimeout(lp&&lp.t);if(mode!=='over'||n>1){lp=null;return}
+  lp={x:e.clientX,y:e.clientY,btn:e.button,moved:0};if(e.button===0)lp.t=setTimeout(()=>{if(lp&&lp.moved<10&&n===1){lp.fired=true;dropAt(lp.x,lp.y)}},520)});
+ cv.addEventListener('pointermove',e=>{if(lp){lp.moved=Math.max(lp.moved,Math.hypot(e.clientX-lp.x,e.clientY-lp.y));if(lp.moved>=10)clearTimeout(lp.t)}});
+ const upH=e=>{n=Math.max(0,n-1);if(!lp)return;clearTimeout(lp.t);if(e.type==='pointerup'&&lp.btn===2&&lp.moved<6&&mode==='over')dropAt(e.clientX,e.clientY);lp=null};
+ cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',upH)}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSugg();lyr.classList.remove('show');if(active)hidePage(active)}});
+}
