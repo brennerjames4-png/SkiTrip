@@ -100,6 +100,16 @@ Location stays on each person's own phone; nothing is uploaded.
 - **Battery:** watching pauses while the page is hidden.
 - **Not built yet:** sharing positions with the group (find-my-friends) is a separate step, using the `member_locations` tables.
 
+## Map rendering (battery)
+
+The 3D map draws on demand, not every frame. One scheduler in `template.html` (`frame()`) draws only when the camera, scene, labels, GPS marker or an animation changed. An idle map draws nothing. Walk and Follow still draw every frame.
+- Map input (touches, wheel, keys, clicks) and `scene.add`/`remove` request a frame automatically.
+- Code that changes the map later from outside an event, such as a timer or a network reply, must call `mapInvalidate()`.
+- Per-frame animations register with `mapHook(fn)`. The hook returns `true` while it is still animating.
+- On phones the overview drops to a lower resolution while it moves and sharpens again about 0.2 s after it stops.
+- The overview's shadow map is redrawn only when the sun moves (once a minute) or the scene changes.
+- Lift cabins and other skiers only move on the overview when zoomed in close.
+
 ## iOS app
 
 `mobile/` is a Capacitor 8 project that wraps the published page as the native SkiTrip iPhone app. It bundles three.js and the font for offline use and uses native location. Building it needs Xcode. See [docs/APP_STORE.md](docs/APP_STORE.md) for the full App Store checklist.

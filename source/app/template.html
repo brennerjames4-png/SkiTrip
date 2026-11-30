@@ -178,11 +178,11 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;r
 // The map renders on demand: a frame is drawn only when something changed (camera, scene, labels, GPS, animation).
 // While a gesture, tween or ride is running, frames keep coming; when everything is still the loop stops, so an idle
 // map costs nothing. Code that changes the scene from outside a user event calls mapInvalidate().
-const RS={raf:0,need:true,until:0,ready:false,shadow:true,sig:'',lastMove:0,settle:0,hooks:[]};
+const RS={raf:0,need:true,until:0,ready:false,shadow:true,lastMove:0,hooks:[]};
 function kick(){if(RS.ready&&!RS.raf&&!document.hidden)RS.raf=requestAnimationFrame(frame)}
 function invalidate(ms){RS.need=true;if(ms)RS.until=Math.max(RS.until,performance.now()+ms);kick()}
 window.mapInvalidate=invalidate;
-// per-frame hooks (tweens, GPS marker, overlay visibility): run before each drawn frame; return true while animating
+// per-frame hooks (tweens, GPS marker, overlay visibility): run at the start of every frame; return true while animating
 window.mapHook=f=>RS.hooks.push(f);
 {const add=scene.add.bind(scene),rm=scene.remove.bind(scene);scene.add=(...o)=>{RS.shadow=true;invalidate();return add(...o)};scene.remove=(...o)=>{RS.shadow=true;invalidate();return rm(...o)}}
 // Input that may move the camera or change what is drawn asks for a frame (the frame keeps going while the camera
@@ -877,7 +877,7 @@ function frame(now){RS.raf=0;const dt=Math.max(0,Math.min(.05,(now-last)/1000));
 /*__FX__*/
 /*__PLAN__*/
 /*__UI__*/
-window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem};
+window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem,st,invalidate};
 renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet (Fiat )?Spinale/.test(p.n)));
 if(coarse)st.orb.r=21000;updateSun();setMode('over');
 $('load').classList.add('hide');RS.ready=true;invalidate(500);
