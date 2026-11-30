@@ -1,0 +1,12 @@
+{
+  "name": "skitrip-strava-tests",
+  "private": true,
+  "type": "module",
+  "description": "Strava integration tests: ski-day detection, GPX, and the trip API's Strava actions against a throwaway local Postgres with a mocked Strava.",
+  "scripts": {
+    "test": "node --test skiday.test.mjs && sh run-server-test.sh"
+  },
+  "devDependencies": {
+    "pg": "8.23.1"
+  }
+}
