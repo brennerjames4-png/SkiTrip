@@ -11,14 +11,12 @@ const SkiDay=(()=>{
 const C={offPiste:false,offDrop:.4,stopMin:240,venueNear:110,maxAcc:60,win:20,liftNear:40,runNear:80,slack:25,liftProg:.6,liftClimb:.2,runSpeed:1.8,runClimbMax:.15,idleSpeed:.6,
  minSeg:25,liftMinDur:60,liftMinClimb:30,runMinDrop:50,startDrop:40,gap:300,cell:150,
  thinM:5,thinS:20,preS:480,moveM:30,stopS:90*60,leftS:20*60,cutH:18,armH:7.5};
-// Sub-areas in the map data -> the resort name used in the activity title.
-const RESORT={'Spinale':'Madonna di Campiglio','Grostè':'Madonna di Campiglio','5 Laghi':'Madonna di Campiglio','Pradalago':'Madonna di Campiglio',
- 'Pinzolo':'Pinzolo','Folgarida':'Folgarida–Marilleva','Marilleva':'Folgarida–Marilleva'};
 let G=null;
 const hyp=Math.hypot;
 
 // geo: {xy(lat,lon)->[x,z] metres, elev(x,z)->m|null, inside(x,z)->bool, runs:[{a,n,no,k,p:[x,z,...]}], lifts:[{n,a,m,p}],
-//       towns:[{n,k,x,z}], venues:[{n,x,z,ap}] (huts and bars, for naming stops), clock(ms)->{h} (local hour, for lunch / après)}
+//       towns:[{n,k,x,z}], venues:[{n,x,z,ap}] (huts and bars, for naming stops), clock(ms)->{h} (local hour, for lunch / après),
+//       resort:{subArea: resort name} (for the activity title), name (the ski area, when no run is matched)}
 // Expert skiers (setLevel('expert')): a steady descent away from any piste also counts as a run (off-piste).
 function init(geo){const idx=new Map(),R=C.runNear+C.slack+10,cs=C.cell;
  const add=(kind,id,P)=>{let s=0;const len=[0];for(let k=2;k<P.length;k+=2){s+=hyp(P[k]-P[k-2],P[k+1]-P[k-1]);len.push(s)}
@@ -27,7 +25,7 @@ function init(geo){const idx=new Map(),R=C.runNear+C.slack+10,cs=C.cell;
     const key=i+','+j;let a=idx.get(key);if(!a)idx.set(key,a=[]);a.push(sg)}}return s};
  const lifts=(geo.lifts||[]).map((L,id)=>({n:L.n,a:L.a,m:L.m||5,len:add('lift',id,L.p),top:[L.p[L.p.length-2],L.p[L.p.length-1]],bot:[L.p[0],L.p[1]]}));
  const runs=(geo.runs||[]).map((r,id)=>{add('run',id,r.p);return{a:r.a,n:r.n,no:r.no,k:r.k}});
- G={xy:geo.xy,elev:geo.elev||(()=>null),inside:geo.inside||(()=>true),towns:geo.towns||[],venues:geo.venues||[],clock:geo.clock||null,lifts,runs,idx};return G}
+ G={xy:geo.xy,elev:geo.elev||(()=>null),inside:geo.inside||(()=>true),towns:geo.towns||[],venues:geo.venues||[],clock:geo.clock||null,resort:geo.resort||{},name:geo.name||'the ski area',lifts,runs,idx};return G}
 function setLevel(k){C.offPiste=k==='expert'}
 // The lift a position is on, if any: how far along it (s, from the bottom station), its length, and the seconds left to the
 // top at the lift's own speed (ride time m minutes over its length). Used to keep GPS coarse during the ride.
@@ -97,7 +95,7 @@ function summarize(raw){const P=prep(raw),S=segments(P);let runs=0,vert=0,dist=0
  for(const s of S){if(s.k==='lift'){close();if(s.drop<0)lifts++;moving+=s.t1-s.t0}
   else if(s.k==='run'){const d=Math.max(0,s.drop),len=path(P,s.i0,s.i1);vert+=d;dist+=len;moving+=s.t1-s.t0;
    if(!cur)cur={t0:s.t0,t1:s.t1,drop:0,dist:0,top:0,names:{},first:{},off:0,kw:{},k:null};cur.t1=s.t1;cur.drop+=d;cur.dist+=len;
-   const m=P[(s.i0+s.i1)>>1],nb=near(m.x,m.z),r=nb.run&&G.runs[nb.run.id],res=r&&RESORT[r.a];if(res)area[res]=(area[res]||0)+d+1;
+   const m=P[(s.i0+s.i1)>>1],nb=near(m.x,m.z),r=nb.run&&G.runs[nb.run.id],res=r&&G.resort[r.a];if(res)area[res]=(area[res]||0)+d+1;
    for(let i=s.i0+1;i<=s.i1;i++){const step=hyp(P[i].x-P[i-1].x,P[i].z-P[i-1].z),q=near(P[i].x,P[i].z),rr=q.run&&q.run.d<=C.runNear?G.runs[q.run.id]:null;
     if(rr&&rr.n){const key=rr.n+(rr.no?' ('+rr.no+')':'');cur.names[key]=(cur.names[key]||0)+step;if(!(key in cur.first))cur.first[key]=P[i].t;cur.kw[rr.k]=(cur.kw[rr.k]||0)+step}
     else if(!rr)cur.off+=step;
@@ -118,7 +116,7 @@ function summarize(raw){const P=prep(raw),S=segments(P);let runs=0,vert=0,dist=0
  if(ski.length){for(let i=ski[0];i<=ski[ski.length-1];i++){const s=S[i];
   if(s.k==='lift'||s.k==='run'||(s.k!=='town'&&s.k!=='out'&&s.t1-s.t0<=C.gap)){const l=keep[keep.length-1];if(l&&l[1]===s.i0-1)l[1]=s.i1;else keep.push([s.i0,s.i1])}}}
  const ar=Object.entries(area).sort((a,b)=>b[1]-a[1]),tot=ar.reduce((s,a)=>s+a[1],0);
- const place=!ar.length?'Skirama Dolomiti':ar[1]&&ar[1][1]>=tot*.3?ar[0][0]+' & '+ar[1][0]:ar[0][0];
+ const place=!ar.length?G.name:ar[1]&&ar[1][1]>=tot*.3?ar[0][0]+' & '+ar[1][0]:ar[0][0];
  const first=keep.length?P[keep[0][0]].t:null,last=keep.length?P[keep[keep.length-1][1]].t:null;
  return{P,S,keep,runs,list,stops,lifts,vertical:Math.round(vert),distance:Math.round(dist),topSpeed:+top.toFixed(1),moving:Math.round(moving),
   start:first,end:last,place,name:`SkiTrip: ${place}, ${runs} run${runs===1?'':'s'}`,points:keep.reduce((s,k)=>s+k[1]-k[0]+1,0)}}
