@@ -1,7 +1,8 @@
 import json,base64,numpy as np,sys
-import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'data'; RAW=DATA/'raw'  # paths relative to the source bundle
+import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'regions/campiglio-dolomiti'; RAW=DATA/'raw'  # Campiglio's region folder (Phase 1 makes the slug an argument)
 D=json.load(open(DATA/'data.json'));G=D['grid'];NX,NY=G['nx'],G['ny'];x0,y1=G['x0'],G['y1'];ST=(G['x1']-G['x0'])/(NX-1)
-H=np.frombuffer(base64.b64decode(open(DATA/'hm2.txt').read()),dtype='<u2').reshape(NY,NX).astype(float)/10+700
+HB=json.load(open(DATA/'region.json'))['hBase']   # heightmap base (region.json), as the app decodes it
+H=np.frombuffer(base64.b64decode(open(DATA/'hm.txt').read()),dtype='<u2').reshape(NY,NX).astype(float)/10+HB
 def samp(H,P):
     gx=(P[:,0]-x0)/ST; gy=(y1+P[:,1])/ST
     i=np.clip(gx.astype(int),0,NX-2); j=np.clip(gy.astype(int),0,NY-2); fx=gx-i; fy=gy-j
@@ -51,7 +52,7 @@ for it in range(8):
 print('after:',stats(H))
 err=[abs(samp(H,p[None])[0][0]-z) for p,z in lift_ctrl];print('lift station error median %.1f max %.1f'%(np.median(err),max(err)))
 if '--write' in sys.argv:
-    open(DATA/'hm2.txt','w').write(base64.b64encode(np.round((np.clip(H,700,6000)-700)*10).astype('<u2').tobytes()).decode());print('written')
+    open(DATA/'hm.txt','w').write(base64.b64encode(np.round((np.clip(H,HB,HB+6500)-HB)*10).astype('<u2').tobytes()).decode());print('written')
 if '--diag' in sys.argv:
     bad=[]
     for r,P in runs:

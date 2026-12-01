@@ -1,5 +1,5 @@
 import json
-import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'data'; RAW=DATA/'raw'  # paths relative to the source bundle
+import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'regions/campiglio-dolomiti'; RAW=DATA/'raw'  # Campiglio's region folder (Phase 1 makes the slug an argument)
 T=json.load(open(RAW/'towns.json'))
 LL=lambda la,lo:(round((lo-10.8262)*77030,1),round(-(la-46.2297)*111190,1))
 RC={'primary':0,'secondary':1,'tertiary':2,'unclassified':3,'residential':3,'living_street':3,'service':4,'pedestrian':5,'footway':6,'steps':6,'cycleway':6}
