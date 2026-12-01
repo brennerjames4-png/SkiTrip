@@ -281,7 +281,7 @@ const PRIVATE = {
   async update_me(b, user, me) {
     const name = str(b.name, 40, 'name');
     const gear = b.gear == null ? null : ['ski', 'board'].includes(b.gear) ? b.gear : (() => { throw new Bad('gear is ski or board'); })();
-    const skill = b.skill == null ? null : ['beginner', 'intermediate', 'advanced'].includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
+    const skill = b.skill == null ? null : ['beginner', 'intermediate', 'advanced', 'expert'].includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
     await sql(`update profiles set display_name = coalesce($2, display_name), default_gear = coalesce($3, default_gear) where id = $1`, [me.id, name, gear]);
     if (gear || skill) await sql(`update trip_members set gear = coalesce($2, gear), skill = coalesce($3, skill) where profile_id = $1`, [me.id, gear, skill]);
     return { ok: true };

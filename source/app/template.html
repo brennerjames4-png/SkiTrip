@@ -140,6 +140,22 @@ select{max-width:min(44vw,210px)}
 <script>
 {
 const D=__DATA__;
+// ---------- units (Map › Settings): metric or imperial distances, °C or °F. Saved on this phone. ----------
+// Heights and drops: m / ft. Distances: m and km / ft and mi. Speeds: km/h / mph. Every height shown in a map label or a
+// card is wrapped by uAltH() (data-alt), so switching units updates the open screen without a reload.
+const UNIT_KEY='urc_units',FT=3.28084;
+const units=(()=>{let u=null;try{u=JSON.parse(localStorage.getItem(UNIT_KEY)||'null')}catch(e){}
+ const us=/^en-(US|LR)|^my\b/i.test(navigator.language||'');return Object.assign({t:us?'f':'c',d:us?'i':'m'},u||{})})();
+const uAlt=m=>units.d==='i'?Math.round(m*FT).toLocaleString('en')+' ft':Math.round(m).toLocaleString('en')+' m';
+const uAltH=m=>`<span data-alt="${Math.round(m)}">${uAlt(m)}</span>`;
+// precise: run lengths and route legs (to 10 m / 10 ft); otherwise rounder figures for "how far away"
+function uLen(m,precise){if(units.d==='i'){const f=m*FT;if(f<1000)return(precise?Math.round(f/10)*10:Math.max(100,Math.round(f/50)*50)).toLocaleString('en')+' ft';const mi=m/1609.34;return mi.toFixed(mi<9.95?1:0)+' mi'}
+ if(m<(precise?995:950))return(precise?Math.round(m/10)*10:Math.max(50,Math.round(m/50)*50))+' m';return(m/1000).toFixed(m<9950?(precise?2:1):0).replace(/(\.\d)0$/,'$1')+' km'}
+const uSpd=ms=>units.d==='i'?Math.round(ms*2.23694)+' mph':Math.round(ms*3.6)+' km/h';
+const uTemp=c=>Math.round(units.t==='f'?c*9/5+32:c)+'°';
+function setUnits(k,v){units[k]=v;try{localStorage.setItem(UNIT_KEY,JSON.stringify(units))}catch(e){}
+ document.querySelectorAll('[data-alt]').forEach(e=>e.textContent=uAlt(+e.dataset.alt));
+ window.dispatchEvent(new Event('units'))}
 const coarse=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 const $=id=>document.getElementById(id),card=$('card');
 // ---------- height field (upsampled, triangle-exact) ----------
@@ -540,7 +556,8 @@ function updateSun(){const N=italyNow(),S=sunPos(N.ms),d=dirOf(S);st.sunV.copy(d
  skyU.top.value.setRGB(.03+.21*up,.06+.41*up,.15+.63*up);skyU.bot.value.setRGB(.12+.7*up+.12*warm*up,.15+.73*up,.22+.72*up);skyU.sdir.value.copy(d);scene.fog.color.copy(skyU.bot.value);
  const night=Math.max(0,Math.min(1,(4-altd)/8));winMats.forEach(m=>m.emissive.setRGB(.55*night,.36*night,.12*night));
  const dirs=['north','north-east','east','south-east','south','south-west','west','north-west'];
- $('clock').innerHTML=`${fmtT(N.h)} in Campiglio<span>${N.label} · ${altd>0?`sun ${Math.round(altd)}° high, ${dirs[Math.round(S.az/rad/45)%8]}`:'sun has set'}</span>`;
+ if(window.wxClock)wxClock(`${fmtT(N.h)} · ${N.label}`,altd>0?`Sun in the ${dirs[Math.round(S.az/rad/45)%8]}`:'Sun has set');
+ else $('clock').innerHTML=`${fmtT(N.h)} in Campiglio<span>${N.label} · ${altd>0?`sun in the ${dirs[Math.round(S.az/rad/45)%8]}`:'sun has set'}</span>`;
  runs.forEach(o=>o.sun=runSun(o,d));if(card.dataset.k==='run')showCard('run',card.dataset.i)}
 function placeSun(){const d=st.sunV;let c,R;if(mode==='over'){c=new THREE.Vector3((G.x0+G.x1)/2,1800,-(G.y0+G.y1)/2);R=13500}else{c=st.pos.clone();R=900}
  sun.position.copy(c).addScaledVector(d,30000);sun.target.position.copy(c);const sc=sun.shadow.camera;sc.left=sc.bottom=-R;sc.right=sc.top=R;sc.near=14000;sc.far=48000;sc.updateProjectionMatrix()}
@@ -633,14 +650,14 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
    navLegs.push({path:R.path,src:cur,dst:P.v,name:cleanN(P.n)});
    legSteps(R).forEach(s=>{const at=clock;let html='';
     if(s.kind==='lift'){const L=liftObjs[s.ref].L;nl++;const wait=at<8.5*3600?8.5*3600-at:0;s.t+=wait;if(!liftOpen(L,day))shut.add(L.n);else if(at+wait>hm(L.cl)*3600)late.push(`${L.n} (last ride ${L.cl})`);
-     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · to ${L.zt.toLocaleString('en')} m · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
+     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · to ${uAltH(L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='ski'){if(s.d<80&&!s.names.length){clock+=s.t;return}if(s.ks.has('K'))hasK=true;if(s.ks.has('R'))hasR=true;const w=s.ks.has('K')?'K':s.ks.has('R')?'R':s.ks.has('P')?'P':'B';
-     html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${(s.d/1000).toFixed(1)} km · ${w==='K'?'includes black':w==='R'?'red':'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
+     html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${uLen(s.d,true)} · ${w==='K'?'includes black':w==='R'?'red':'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='bus')html=`<li><i class="walk"></i><div><b>Ski bus / transfer</b><br><span>about ${fmtDur(s.t)}</span></div><span>${fmtT(at/3600)}</span></li>`;
-    else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${Math.round(s.d)} m</span></div><span>${fmtT(at/3600)}</span></li>`;
+    else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${uLen(s.d,true)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     clock+=s.t;if(html)li.push(html)});
    R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run')fR.add(e.ref);else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
-  if(P.walk>60){const wt=P.walk/1.1;li.push(`<li><i class="walk"></i><div><b>Walk to ${cleanN(P.n)}</b><br><span>about ${Math.round(P.walk)} m off the piste</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=wt*2*(leg.stay?1:0)}
+  if(P.walk>60){const wt=P.walk/1.1;li.push(`<li><i class="walk"></i><div><b>Walk to ${cleanN(P.n)}</b><br><span>about ${uLen(P.walk,true)} off the piste</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=wt*2*(leg.stay?1:0)}
   if(leg!==legs[legs.length-1]){li.push(`<li class="stopx"><i style="background:var(--gold)"></i><div><b>Stop: ${cleanN(P.n)}</b><br><span>${leg.stay?'stay '+leg.stay+' min':'pass by'}${P.hut!=null?' · '+huts[P.hut].hrs:''}</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=leg.stay*60}}
  const last=PL[legs[legs.length-1].p];li.push(`<li><i style="background:var(--gold)"></i><div><b>Arrive: ${cleanN(last.n)}</b></div><span>${fmtT(clock/3600)}</span></li>`);
  const warns=[];if(closedAny)warns.push('There is no open way at this date and time. This is the route on a normal ski day.');
@@ -654,7 +671,7 @@ $('rGo').onclick=findRoute;$('rSwap').onclick=()=>{const a=$('rFrom').value,b=$(
 
 // ---------- pins & cards ----------
 let pinN=0;const pinLabels=[];
-function addPin(x,z){pinN++;const p={n:'Pin '+pinN+' · '+Math.round(hAt(x,z)).toLocaleString('en')+' m',g:'Pins',x,z,walk:0,pin:true};const [v,d]=nearestV(x,z);p.v=v;p.walk=d;PL.push(p);renderSelects();
+function addPin(x,z){pinN++;const p={n:'Pin '+pinN+' · '+uAlt(hAt(x,z)),g:'Pins',x,z,walk:0,pin:true};const [v,d]=nearestV(x,z);p.v=v;p.walk=d;PL.push(p);renderSelects();
  p.L=mkL('pin',p.n.replace(' · ','<small>')+'</small>',new THREE.Vector3(x,hAt(x,z)+25,z),95,'pin',()=>showCard('pin',PL.indexOf(p)));return PL.length-1}
 function dropLabel(L){if(!L)return;L.el.remove();const k=labels.indexOf(L);if(k>=0)labels.splice(k,1);order=[...labels].sort((a,b)=>b.pri-a.pri);invalidate()}
 function dropPlace(i){const f=$('rFrom').value,t=$('rTo').value;PL[i].g='Removed';for(let k=stops.length-1;k>=0;k--)if(stops[k].p===i)stops.splice(k,1);renderSelects();if(f===String(i))$('rFrom').value='';if(t===String(i))$('rTo').value='';card.classList.add('hide');card.dataset.k=''}
@@ -684,7 +701,7 @@ function runLen(o){if(!o.r.n)return len3(o.sp);const key=runKey(o.r);if(_runLen.
   return{len:Math.max(L,longest),top,bot}}).filter(x=>x.len>0).sort((a,b)=>P[b.top].y-P[a.top].y);
  let L=0;segs.forEach((g,k)=>{L+=g.len;const n=segs[k+1];if(n){const gap=P[g.bot].distanceTo(P[n.top]);if(gap<350&&P[n.top].y<=P[g.bot].y+15)L+=gap}});
  _runLen.set(key,L);return L}
-const fmtLen=m=>m>=995?(m/1000).toFixed(2).replace(/0$/,'').replace(/\.0$/,'')+' km':Math.round(m/10)*10+' m';
+const fmtLen=m=>uLen(m,true);
 function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey(o.r)):[];const set=same.length?same:[o];let L=0,drop=0,mx=0,top=-1e9,bot=1e9;
  set.forEach(q=>{const sp=q.sp;L+=q.r.L;drop+=Math.max(0,sp[0].y-sp[sp.length-1].y);top=Math.max(top,sp[0].y);bot=Math.min(bot,sp[sp.length-1].y);
   for(let k=0;k+3<sp.length;k++){const h=Math.hypot(sp[k+3].x-sp[k].x,sp[k+3].z-sp[k].z);if(h>30)mx=Math.max(mx,(sp[k].y-sp[k+3].y)/h)}});
@@ -692,15 +709,15 @@ function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey
 function sunWindow(o){const N=italyNow(),base=SEASON0+Math.max(0,N.day)*864e5,ts=[];for(let t=8;t<=17;t+=.5)ts.push(runSun(o,dirOf(sunPos(base+(t-tzOff(base))*36e5))));const a=ts.findIndex(f=>f>.5);if(a<0)return'mostly shaded today';const b=ts.length-1-[...ts].reverse().findIndex(f=>f>.5);return`sunny today about ${fmtT(8+a/2)}–${fmtT(8.5+b/2)}`}
 function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.remove('hide');let h='',acts='';
  if(k==='run'){const o=runs[i],r=o.r,pi=PL.findIndex(p=>p.run===i),pv=pi>=0?pi:(()=>{PL.push({n:'Top of '+runName(o)+' ('+r.a+')',g:'Top of a run',v:runV[i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:i});renderSelects();return PL.length-1})();
-  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${S.vert} m drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
+  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
   acts=`<button class="pri" data-a="ski">Ski it</button><button data-a="A" data-p="${pv}">Start at top</button><button data-a="B" data-p="${pv}">Go to its top</button><button data-a="S" data-p="${pv}">Add stop</button><button data-a="look">Look here</button>`}
- else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.zb.toLocaleString('en')} → ${L.zt.toLocaleString('en')} m · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
+ else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
- else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${u.e.toLocaleString('en')} m</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
+ else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${uAltH(u.e)}</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
   acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
  else if(k==='spot'){const u=SPOTS[i],pi=PL.findIndex(p=>p.spot===i);const cat={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'}[u.c];h=`<h2>${u.n}</h2><p><span class="tag">${cat}</span>${u.t} · in town</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>`;
   acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
- else{const p=PL[i];h=`<h2>${p.n}</h2><p>${p.base?'Your basecamp. Saved on this phone. Tap a pin, spot or hut and choose “Set as basecamp” to move it.':'Dropped pin'}${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Directions</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button><button data-a="here" data-p="${i}">I'm here</button>${p.base?`<button class="rm" data-a="unbase">Clear basecamp</button>`:`<button data-a="base" data-p="${i}">Set as basecamp</button><button class="rm" data-a="rmpin">Remove pin</button>${PL.filter(q=>q.pin&&q.g==='Pins').length>1?'<button class="rm" data-a="rmall">Remove all pins</button>':''}`}`}
+ else{const p=PL[i];h=`<h2>${p.n}</h2><p>${p.base?'Your basecamp. Saved on this phone. Tap a pin, spot or hut and choose “Set as basecamp” to move it.':'Dropped pin'}${p.walk>60?` · ${uLen(p.walk,true)} from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Directions</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button><button data-a="here" data-p="${i}">I'm here</button>${p.base?`<button class="rm" data-a="unbase">Clear basecamp</button>`:`<button data-a="base" data-p="${i}">Set as basecamp</button><button class="rm" data-a="rmpin">Remove pin</button>${PL.filter(q=>q.pin&&q.g==='Pins').length>1?'<button class="rm" data-a="rmall">Remove all pins</button>':''}`}`}
  card.innerHTML='<button class="x" aria-label="Close">×</button>'+h+`<div class="acts">${acts}</div>`;card.querySelector('.x').onclick=()=>{card.classList.add('hide');card.dataset.k=''};
  card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,p=+b.dataset.p;
   if(a==='plan')planAddFromPlace(k,i);else if(a==='A')setA(p);else if(a==='B')setB(p);else if(a==='S')addStop(p,+(b.dataset.stay||0));else if(a==='here'){const q=PL[p];endRide();st.pos.set(q.x,0,q.z);saveMe();card.classList.add('hide');card.dataset.k=''}else if(a==='rmpin'){removePin(i)}else if(a==='rmall'){clearPins()}else if(a==='unbase'){clearBase()}else if(a==='base'){setBase(p);showCard('pin',PL.findIndex(q=>q.base))}
@@ -741,9 +758,9 @@ $('gSki').onclick=()=>setGear('ski');$('gBoard').onclick=()=>setGear('board');$(
 // ---------- labels ----------
 const lbWrap=$('labels'),labels=[];let order=[];
 function mkL(cls,html,v,pri,kind,onclick){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=html;lbWrap.appendChild(el);if(onclick)el.onclick=onclick;const L={el,v,pri,kind,w:el.offsetWidth,h:el.offsetHeight};labels.push(L);order=[...labels].sort((a,b)=>b.pri-a.pri);invalidate();return L}
-D.towns.forEach(t=>mkL(t.k==='town'?'town':'',`${t.n}<small>${t.e.toLocaleString('en')} m</small>`,new THREE.Vector3(t.x,hAt(t.x,t.z)+45,t.z),t.k==='town'?100:60,'town'));
-D.peaks.forEach(p=>mkL('pk',`${p.n}<small>${p.e.toLocaleString('en')} m</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+40,p.z),30,'peak'));
-huts.forEach(h=>mkL('hut'+(h.ap?' ap':''),`${h.n}<small>${h.e.toLocaleString('en')} m${h.ap?' · après':''}${/Super G/.test(h.n)?' · + Meraviglioso & Zangola':''}</small>`,h.v.clone().setY(h.v.y+30),h.ap?80:50,'hut',()=>showCard('hut',h.i)));
+D.towns.forEach(t=>mkL(t.k==='town'?'town':'',`${t.n}<small>${uAltH(t.e)}</small>`,new THREE.Vector3(t.x,hAt(t.x,t.z)+45,t.z),t.k==='town'?100:60,'town'));
+D.peaks.forEach(p=>mkL('pk',`${p.n}<small>${uAltH(p.e)}</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+40,p.z),30,'peak'));
+huts.forEach(h=>mkL('hut'+(h.ap?' ap':''),`${h.n}<small>${uAltH(h.e)}${h.ap?' · après':''}${/Super G/.test(h.n)?' · + Meraviglioso & Zangola':''}</small>`,h.v.clone().setY(h.v.y+30),h.ap?80:50,'hut',()=>showCard('hut',h.i)));
 SPOTS.forEach((p,i)=>/^(Meraviglioso|Zangola)$/.test(p.n)||mkL('spot',`${p.n}<small>${{bar:'bar',eat:'food',apres:'après',night:'night'}[p.c]}</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+18,p.z),70,'spot',()=>showCard('spot',i)));
 {const best=new Map();townStreets.forEach(s=>{if(!s.n||s.c>5)return;let L=0;for(let i=1;i<s.P.length;i++)L+=Math.hypot(s.P[i][0]-s.P[i-1][0],s.P[i][1]-s.P[i-1][1]);const b=best.get(s.n);if(!b||L>b.L)best.set(s.n,{s,L})});
  best.forEach(({s,L},n)=>{if(L<60)return;const m=s.P[Math.floor(s.P.length/2)];mkL('street',n.replace('Strada Statale 239 di Campiglio','SS239').replace(/^Via Campiglio - /,''),new THREE.Vector3(m[0],hAt(m[0],m[1])+6,m[1]),s.c<=2?35:22,'street')})}

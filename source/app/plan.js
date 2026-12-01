@@ -68,6 +68,11 @@ const memberName=id=>(plan.data.members.find(m=>m.id===id)||{}).name||'?';
 const ready=()=>authed()&&plan.data&&me();
 
 // Refresh who you are + your groups, use a pending invite, then the active group's plan.
+// ---------- ski level: beginner / intermediate / advanced / expert. Kept on this phone too (urc_skill), because ski-day
+// recording uses it without an account: experts get off-piste descents counted as runs (SkiDay.setLevel).
+const SKK='urc_skill';
+function mySkill(){return lsGet(SKK)||''}
+function setMySkill(k){lsSet(SKK,k||null);if(typeof SkiDay!=='undefined'&&SkiDay.setLevel)SkiDay.setLevel(k);window.dispatchEvent(new Event('skill'))}
 // ---------- gear (skis / snowboard): profile is the source of truth, cached on the device (urc_gear) ----------
 const GPK='urc_gear_pending';
 // A choice made offline is pushed first; otherwise the profile wins. Right after a fresh sign-in with no gear on the profile we ask once.
@@ -210,13 +215,18 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
  pp.innerHTML=`<div class="ph"><h3>Account</h3><button id="pBackG">Done</button></div><p class="sub">Signed in as ${esc(plan.me.email)}</p>
   <label for="aName">Your name (what your group sees)</label><input id="aName" maxlength="40" value="${esc(P.name)}">
   <div class="two"><select id="aGear"><option value="">Skis or board?</option><option value="ski">Skis</option><option value="board">Snowboard</option></select>
-  <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
+  <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="expert">Expert: anything, off-piste too</option></select></div>
+  <p class="note" id="aSkillNote" style="margin:4px 0 0"></p>
   <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p>
   <div id="pStrava" class="card" style="display:block;cursor:default"></div><div class="sep"></div>
   <button class="lnk" id="aGroups">Your groups</button><button class="lnk" id="aAreas">Ski areas</button><button class="lnk" id="aOut" style="color:#b42318">Sign out</button><button class="lnk" id="aDel" style="color:#b42318;background:transparent">Delete my account</button>`;
- $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=m.skill||'';
+ $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=m.skill==null||(m.skill==='advanced'&&mySkill()==='expert')?mySkill():m.skill;
+ const skNote=()=>{$('aSkillNote').textContent=$('aSkill').value==='expert'?'Ski days also count off-piste descents as runs, and tracking stays precise away from the pistes.':''};skNote();$('aSkill').onchange=skNote;
  $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
- $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
+ $('aSave').onclick=async()=>{const sk=$('aSkill').value||null;setMySkill(sk);
+  // until the server knows "expert" (db/migrations/005), save it on this phone and show the group "advanced"
+  const up=k=>api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:k});
+  try{try{await up(sk)}catch(e){if(sk==='expert'&&/skill/i.test(e.message))await up('advanced');else throw e}$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
  $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
   stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
  renderStravaCard();svRefresh();

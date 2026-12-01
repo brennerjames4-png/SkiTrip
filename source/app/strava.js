@@ -45,7 +45,7 @@ const STRAVA_ASSETS=false;   // set true once Strava's official button + logo fi
 const SVK='urc_strava',SAK='urc_ski_auto',SSK='urc_ski_state',SDK='urc_ski_days',SK_CHUNK=250;
 const sv={status:null,busy:false,err:''};
 try{sv.status=JSON.parse(lsGet(SVK)||'null')}catch(e){}
-const ski={auto:lsGet(SAK)==='1',watch:'off',err:'',far:false,days:[],R:null,saved:0,lastOut:0,wakeUntil:0,wakeAt:null};
+const ski={ph:{k:'ski',a:null,at:Date.now(),lift:null},auto:lsGet(SAK)==='1',watch:'off',err:'',far:false,days:[],R:null,saved:0,lastOut:0,wakeUntil:0,wakeAt:null};
 try{ski.days=JSON.parse(lsGet(SDK)||'[]')}catch(e){ski.days=[]}
 const skiClock=ms=>{const d=new Date(ms+tzOff(ms)*36e5);return{day:d.toISOString().slice(0,10),h:d.getUTCHours()+d.getUTCMinutes()/60}};
 const skInSeason=day=>{const i=Math.round((Date.parse(day+'T00:00:00Z')-SEASON0)/864e5);return i>=-3&&i<=145};
@@ -53,8 +53,11 @@ const svOn=()=>!!(sv.status&&sv.status.configured&&sv.status.connected&&sv.statu
 const svBrowser=()=>NAT&&window.Capacitor.Plugins.Browser;
 const svOpenExt=url=>{if(svBrowser())svBrowser().open({url}).catch(()=>{location.href=url});else window.open(url,'_blank','noopener')};
 
-SkiDay.init({xy:LL,inside,runs:D.runs,lifts:D.lifts,towns:D.towns,
+SkiDay.init({xy:LL,inside,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:skiClock,
+ venues:[...D.huts.map(h=>({n:h.n,x:h.x,z:h.z,ap:!!h.ap})),...SPOTS.filter(p=>/apres|bar|night|eat/.test(p.c||'')).map(p=>({n:p.n,x:p.x,z:p.z,ap:/apres|bar|night/.test(p.c)}))],
  elev:(x,z)=>x>G.x0&&x<G.x1&&-z>G.y0&&-z<G.y1?hAt(x,z):null});
+SkiDay.setLevel(typeof mySkill==='function'?mySkill():'');
+const skExpert=()=>typeof mySkill==='function'&&mySkill()==='expert';
 
 // ---------- persistence: recorder state + the day's points in chunks (only the newest chunk is rewritten) ----------
 const skPtsKey=(tid,k)=>'urc_ski_p_'+tid+'_'+k;
@@ -76,15 +79,37 @@ function skRestore(){let s=null;try{s=JSON.parse(lsGet(SSK)||'null')}catch(e){}
 function skNewId(day){const used=new Set(ski.days.map(d=>d.id));if(!used.has(day))return day;for(let i=2;i<99;i++)if(!used.has(day+'-'+i))return day+'-'+i;return day+'-99'}
 function skOnStart(){const R=ski.R,tid=skNewId(R.s.track.day);R.s.track.id=tid;
  ski.days.push({id:tid,day:R.s.track.day,state:'recording',t0:R.s.track.t0});skSaveDays();skSavePts(true);skSaveState();skiGeoUpdate();
- showToast('Ski day started: SkiTrip is recording it for Strava')}
+ phSet('ski');showToast('Ski day started: SkiTrip is recording it. See it in Ski days.')}
 function skiFinish(reason){const R=ski.R;if(!R||R.s.mode!=='recording')return null;const tid=R.s.track.id,d=skDayOf(tid)||{id:tid,day:R.s.track.day};
  skSavePts(true);const sum=SkiDay.summarize(R.s.pts);
- Object.assign(d,{state:sum.runs?'queued':'empty',reason,name:sum.name,runs:sum.runs,vertical:sum.vertical,distance:sum.distance,top:sum.topSpeed,start:sum.start,end:sum.end,tries:0,next:0});
- if(!skDayOf(tid))ski.days.push(d);if(!sum.runs)skDropPts(tid);
+ Object.assign(d,{state:!sum.runs?'empty':svOn()?'queued':'saved',reason,list:sum.list,stops:sum.stops,moving:sum.moving,name:sum.name,runs:sum.runs,vertical:sum.vertical,distance:sum.distance,top:sum.topSpeed,start:sum.start,end:sum.end,tries:0,next:0});
+ if(!skDayOf(tid))ski.days.push(d);if(d.state!=='queued')skDropPts(tid);   // points are only kept to send to Strava
  R.reset();ski.saved=0;skSaveDays();skSaveState();skiGeoUpdate();
- showToast(sum.runs?`Ski day done (${reason}): ${sum.runs} run${sum.runs===1?'':'s'}. Sending to Strava…`:'Ski day ended: no runs recorded, so nothing goes to Strava');
+ showToast(sum.runs?`Ski day done (${reason}): ${sum.runs} run${sum.runs===1?'':'s'}.${d.state==='queued'?' Sending to Strava…':' See it in Ski days.'}`:'Ski day ended: no runs recorded.');
  if(sum.runs)skiSend(d);return d}
 function skiDiscard(){const R=ski.R;if(!R||R.s.mode!=='recording')return;const tid=R.s.track.id;skDropPts(tid);ski.days=ski.days.filter(d=>d.id!==tid);R.reset();ski.saved=0;skSaveDays();skSaveState();skiGeoUpdate()}
+// ---------- GPS while recording: precise when it matters, coarse (no GPS chip) when it can't change the day ----------
+// 'ski'  : precise. Moving, or just arrived somewhere.
+// 'still': coarse. Stopped long enough: 60 s by a lift's bottom station (the queue: next comes the lift), 6 min anywhere
+//          else (8 for experts), huts included: many top stations have a hut next door, and a pause of a few minutes at
+//          the top usually means skiing again, while lunch or après lasts much longer. (Stops are named by summarize.)
+// 'lift' : coarse while riding a lift, until 90 s before the top at the lift's own speed or once near its top station, so
+//          the arrival and the run after it are precise.
+// From 'still', coarse fixes that move more than their own error wake it: onto a lift ('lift'), otherwise skiing ('ski').
+const PH_MOVE=30;
+function phSet(k,o){ski.ph=Object.assign({k,t:Date.now(),a:null,at:Date.now(),lift:null},o||{});skiGeoUpdate()}
+function phLift(L,now){return L.eta>120?{until:now+(L.eta-90)*1000,top:L.top,max:now+(L.len/L.v)*1600+60e3,lid:L.id}:null}
+function skiPhase(p){const now=Date.now(),[x,z]=LL(p.lat,p.lon),acc=p.acc||30,P=ski.ph;
+ if(P.k==='ski'){if(acc>60)return;
+  if(!P.a||Math.hypot(x-P.a[0],z-P.a[1])>PH_MOVE){P.a=[x,z];P.at=now}
+  const L=SkiDay.liftAt(x,z,30);
+  if(L){if(P.lift&&P.lift.id===L.id&&now-P.lift.t<60e3){if(L.s-P.lift.s>=40){const o=phLift(L,now);if(o){phSet('lift',o);return}}}else P.lift={id:L.id,s:L.s,t:now}}else P.lift=null;
+  const wait=SkiDay.nearBottom(x,z)?60e3:skExpert()?480e3:360e3;
+  if(now-P.at>=wait)phSet('still',{a:P.a})}
+ else if(P.k==='still'){const a=P.a||[x,z];if(Math.hypot(x-a[0],z-a[1])<=Math.max(150,acc*1.5))return;
+  const L=SkiDay.liftAt(x,z,Math.max(60,acc)),L0=L&&SkiDay.liftAt(a[0],a[1],Math.max(80,acc)),o=L&&L0&&L0.id===L.id&&L.s-L0.s>=60?phLift(L,now):null;
+  if(o)phSet('lift',o);else phSet('ski')}
+ else if(P.k==='lift'){if(now>=P.until||now>=P.max||Math.hypot(x-P.top[0],z-P.top[1])<=Math.max(150,acc*1.2))phSet('ski')}}
 function skiOnFix(p,err){
  if(err){ski.err=err.code===1?(NAT?'Location permission is off. Turn on "Always" in Settings › SkiTrip › Location.':'Location permission is off for this site.'):'';renderStravaCard();return}
  ski.err='';const R=ski.R;if(!R||!isFinite(p.lat)||!isFinite(p.lon))return;
@@ -97,7 +122,7 @@ function skiOnFix(p,err){
  let r=R.point(pt);
  if(r==='start')skOnStart();
  else if(r&&r.startsWith('finish:')){const why=r.slice(7);skiFinish(why);if(why==='next day'){if(ski.R.point(pt)==='start')skOnStart()}}
- if(R.s.mode==='recording'&&R.s.pts.length>ski.saved)skSavePts();
+ if(R.s.mode==='recording'){skiPhase(p);if(R.s.pts.length>ski.saved)skSavePts()}
  skSaveState();
  if(Date.now()-ski.lastOut>60000)skiOutbox();
  if($('pStrava')&&!document.hidden)renderStravaCard()}
@@ -106,13 +131,13 @@ function skiOnFix(p,err){
 // none at night, far from the area, or when it's off. (Location sharing keeps its own subscription.)
 const SKI_WAKE_M=150,SKI_WAKE_MS=10*60e3;
 function skiGeoUpdate(){const R=ski.R,c=skiClock(Date.now()),rec=R&&R.s.mode==='recording';
- const armed=ski.auto&&svOn()&&authed()&&skInSeason(c.day)&&c.h>=6&&c.h<SkiDay.C.cutH&&!ski.far,awake=armed&&Date.now()<ski.wakeUntil;
- if(rec)geoSub('ski',{filter:10,msg:'Recording your ski day for Strava.'},skiOnFix);
- else if(armed)geoSub('ski',{filter:25,msg:'Watching for skiing to record your day for Strava.',acc:awake?'high':'low'},skiOnFix);
+ const armed=ski.auto&&skInSeason(c.day)&&c.h>=6&&c.h<SkiDay.C.cutH&&!ski.far,awake=armed&&Date.now()<ski.wakeUntil;
+ if(rec){const ph=ski.ph.k;geoSub('ski',{filter:ph==='ski'?(skExpert()?5:10):25,acc:ph==='ski'?'high':'low',msg:'Recording your ski day.'},skiOnFix)}
+ else if(armed)geoSub('ski',{filter:25,msg:'Watching for skiing to record your ski day.',acc:awake?'high':'low'},skiOnFix);
  else geoUnsub('ski');
  if(!armed||rec){ski.wakeUntil=0;ski.wakeAt=null}
  ski.watch=rec?'recording':armed?(awake?'awake':'armed'):'off'}
-function skiTick(){const R=ski.R;if(R&&R.s.mode==='recording'){const r=R.check(Date.now());if(r)skiFinish(r.slice(7))}skiGeoUpdate();skiOutbox()}
+function skiTick(){const R=ski.R;if(R&&R.s.mode==='recording'&&ski.ph.k==='lift'&&Date.now()>=Math.min(ski.ph.until,ski.ph.max))phSet('ski');if(R&&R.s.mode==='recording'){const r=R.check(Date.now());if(r)skiFinish(r.slice(7))}skiGeoUpdate();skiOutbox()}
 
 // ---------- sending ----------
 async function skPack(xml){const raw=new TextEncoder().encode(xml);let bytes=raw,dt='gpx';
@@ -182,15 +207,15 @@ const svLinkHtml=url=>url?` <a class="svv" href="${esc(url)}" target="_blank" re
 function skLive(){const R=ski.R;return R&&R.s.mode==='recording'&&R.s.pts.length?SkiDay.summarize(R.s.pts):null}
 // One line for the group plan while a day is being recorded.
 function stravaChip(){if(!ski.R||ski.R.s.mode!=='recording')return'';const s=skLive();
- return `<div class="svchip"><span>● Recording your ski day${s?` · ${s.runs} run${s.runs===1?'':'s'} · ${s.vertical.toLocaleString('en')} m down`:''}</span><button data-svfin="1">Finish</button></div>`}
-function svDayLine(d){const st={recording:'Recording…',queued:d.err?esc(d.err):'Waiting to send',sending:'Sending…',processing:'Strava is processing it…',sent:'On Strava ✓',failed:'Couldn\'t send: '+esc(d.err||''),empty:'No runs, nothing sent'}[d.state]||esc(d.state);
- return `<div class="svd"><span><b>${esc(dayLabel(d.day))}</b>${d.runs!=null?` · ${d.runs} run${d.runs===1?'':'s'} · ${(d.vertical||0).toLocaleString('en')} m`:''}<small>${st}${d.state==='sent'?svLinkHtml(d.url):''}</small></span>
+ return `<div class="svchip"><span>● Recording your ski day${s?` · ${s.runs} run${s.runs===1?'':'s'} · ${uAlt(s.vertical)} down`:''}</span><button data-svfin="1">Finish</button></div>`}
+function svDayLine(d){const st={saved:'Saved on this phone',recording:'Recording…',queued:d.err?esc(d.err):'Waiting to send',sending:'Sending…',processing:'Strava is processing it…',sent:'On Strava ✓',failed:'Couldn\'t send: '+esc(d.err||''),empty:'No runs, nothing sent'}[d.state]||esc(d.state);
+ return `<div class="svd"><span><b>${esc(dayLabel(d.day))}</b>${d.runs!=null?` · ${d.runs} run${d.runs===1?'':'s'} · ${uAlt(d.vertical||0)}`:''}<small>${st}${d.state==='sent'?svLinkHtml(d.url):''}</small></span>
   ${d.state==='queued'||d.state==='failed'?`<button data-svsend="${esc(d.id)}">Send now</button>`:''}</div>`}
 function renderStravaCard(){const el=document.getElementById('pStrava');if(!el)return;const S=sv.status,R=ski.R;
  const pw=STRAVA_ASSETS?'<span class="svpw"><img src="icons/strava/powered.svg" alt="Powered by Strava"></span>':'<span class="svpw">Powered by Strava</span>';
  let h=`<div class="ph"><b style="font-size:15px">Strava</b>${pw}</div>`;
  if(!S){h+=`<p class="note">${esc(sv.err||'Loading…')}</p>`}
- else if(!S.configured){h+=`<p class="sub" style="margin:4px 0">Record your ski days and post them to Strava automatically. Not switched on yet.</p>`}
+ else if(!S.configured){h+=`<p class="sub" style="margin:4px 0">Post your ski days to Strava automatically. Not switched on yet. Your days are recorded in Ski days either way.</p>`}
  else if(!S.connected||!S.can_upload){
   h+=`<p class="sub" style="margin:4px 0">Connect Strava and SkiTrip can notice when you're skiing, record the day and post it to your Strava when you're done.</p>
    <button class="svb" id="svConnect" ${sv.busy?'disabled':''}>${STRAVA_ASSETS?'<img src="icons/strava/connect.svg" alt="Connect with Strava">':'Connect with Strava'}</button>
@@ -201,7 +226,7 @@ function renderStravaCard(){const el=document.getElementById('pStrava');if(!el)r
    <p class="sub" style="margin:4px 0">${on?(NAT?'SkiTrip watches for skiing from 07:30 to 18:00 while you\'re in the ski area, records the day on this phone, even in the background, and posts it to your Strava when you finish.':'Records while SkiTrip stays open on screen in your browser. For whole days with the phone in your pocket, use the iPhone app.')
     :(NAT?'Records your ski days by itself and posts each one to your Strava. Uses iPhone background location during ski hours, which costs some battery; turn it off any time.':'Records your ski day while SkiTrip is open and posts it to your Strava.')}
     Your track goes only to your own Strava account (as ${sport}, from Skis or board above), not to your group.</p>`;
-  if(on||s){const st=s?`<b>Recording</b> since ${svHm(s.start||R.s.track.t0)} · ${s.runs} run${s.runs===1?'':'s'} · ${s.vertical.toLocaleString('en')} m down`
+  if(on||s){const st=s?`<b>Recording</b> since ${svHm(s.start||R.s.track.t0)} · ${s.runs} run${s.runs===1?'':'s'} · ${uAlt(s.vertical)} down`
     :ski.watch==='armed'||ski.watch==='awake'?'Watching for skiing: recording starts by itself on your first lift or run.'
     :ski.far?'You\'re far from the ski area, so SkiTrip stopped watching. It starts again when you open it there.'
     :'Paused for the night to save battery. Open SkiTrip in the morning and it starts watching again.';
@@ -241,4 +266,4 @@ setTimeout(()=>{
  setInterval(skiTick,60000)},1200);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){ski.far=false;skiTick();renderStravaCard()}});
 addEventListener('online',()=>skiOutbox(false));
-window.__ski={ski,skiFinish,skiOnFix,skiGeoUpdate};   // for the checks in tests/strava (geo.check.mjs)
+window.__ski={ski,skiFinish,skiOnFix,skiGeoUpdate,skLive,skiDiscard,skSaveDays,setAuto:on=>{ski.auto=on;lsSet(SAK,on?'1':null);ski.far=false;skiGeoUpdate()}};   // for the checks in tests/strava (geo.check.mjs)

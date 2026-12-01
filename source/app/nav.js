@@ -40,8 +40,9 @@ const navRunLeft=(ri,k)=>{const sp=runs[ri].sp;let d=0;for(let j=k;j<sp.length-1
 const navRunSay=o=>o.r.n?(o.r.no?`run ${o.r.no}, ${o.r.n}`:o.r.n):'';
 const navLiftSay=L=>L.n+(/cabinovia|gondola|seggiovia|chair|express$/i.test(L.n)?'':L.t==='g'?' gondola':L.t==='s'?' drag lift':' chairlift');
 const navRunShort=o=>o.r.n?(o.r.no?`${o.r.no} ${o.r.n}`:o.r.n):'';
-function navDistSay(m){if(m>=1000)return(Math.round(m/100)/10).toString().replace(/\.0$/,'')+' kilometres';if(m>=200)return Math.round(m/50)*50+' metres';return Math.max(10,Math.round(m/10)*10)+' metres'}
-const navDistShort=m=>m>=1000?(m/1000).toFixed(1)+' km':Math.round(m/10)*10+' m';
+function navDistSay(m){if(units.d==='i'){const f=m*FT;if(f>=1000){const mi=m/1609.34;return mi<.95?(Math.round(mi*4)/4===.5?'half a mile':Math.round(mi*4)/4===.75?'three quarters of a mile':'a quarter of a mile'):(Math.round(mi*10)/10).toString().replace(/\.0$/,'')+(mi<1.05?' mile':' miles')}return(f>=600?Math.round(f/100)*100:Math.max(30,Math.round(f/10)*10))+' feet'}
+ if(m>=1000)return(Math.round(m/100)/10).toString().replace(/\.0$/,'')+' kilometres';if(m>=200)return Math.round(m/50)*50+' metres';return Math.max(10,Math.round(m/10)*10)+' metres'}
+const navDistShort=m=>uLen(m,true);
 const navCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 // ---------- route → polyline with tags ----------

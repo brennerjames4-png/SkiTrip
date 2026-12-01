@@ -114,25 +114,34 @@ try {
   async function day(precision) {
     const { ctx, page, errors } = await open(browser, CONNECTED);
     await page.evaluate(() => window.__hide(true)); await settle(page);   // phone in the pocket: only the recorder watches
-    const armedMode = await mode(page); let coarseFixes = 0, startedAt = null;
+    const armedMode = await mode(page); let coarseFixes = 0, coarseRec = 0, startedAt = null; const phases = {};
     for (const [t, lat, lon, alt] of track) {
       await page.clock.setFixedTime(new Date(t * 1000));
       const m = precision === 'old' ? 'precise' : await mode(page);
-      if (m === 'coarse') { coarseFixes++; const r = 60 * rnd(), a = rnd() * 6.283; await push(page, { lat: lat + r * Math.cos(a) / 111190, lon: lon + r * Math.sin(a) / 77030, acc: 100, alt: null, t: t * 1000 }); }
+      if (m === 'coarse') { coarseFixes++; if (startedAt != null) coarseRec++; const r = 60 * rnd(), a = rnd() * 6.283; await push(page, { lat: lat + r * Math.cos(a) / 111190, lon: lon + r * Math.sin(a) / 77030, acc: 100, alt: null, t: t * 1000 }); }
       else await push(page, { lat, lon, acc: 5, alt, t: t * 1000 });
       await settle(page);
+      if (startedAt != null) { const ph = await page.evaluate(() => window.__ski.ski.ph.k); phases[ph] = (phases[ph] || 0) + 1; }
       if (startedAt == null && await page.evaluate(() => { const s = window.__ski.ski; return !!(s.R && s.R.s.mode === 'recording'); })) { startedAt = t; if (precision === 'new') assert.equal(await mode(page), 'precise', 'recording uses precise GPS'); }
     }
-    const d = await page.evaluate(() => { const d = window.__ski.skiFinish('test'); return d && { runs: d.runs, vertical: d.vertical, distance: d.distance }; });
+    const d = await page.evaluate(() => { const d = window.__ski.skiFinish('test'); return d && { runs: d.runs, vertical: d.vertical, distance: d.distance, list: d.list }; });
     assert.deepEqual(errors, []); await ctx.close();
-    return { armedMode, coarseFixes, startedAt, ...d };
+    return { armedMode, coarseFixes: coarseFixes - coarseRec, coarseRec, phases, startedAt, ...d };
   }
   const oldDay = await day('old'), newDay = await day('new');
+  if (process.env.DEBUG) console.log(JSON.stringify({ oldDay, newDay }, null, 1));
   assert.equal(newDay.armedMode, 'coarse', 'waiting for skiing uses coarse fixes');
   assert.ok(newDay.startedAt != null, 'the day started');
   assert.equal(newDay.runs, oldDay.runs); assert.equal(newDay.vertical, oldDay.vertical);
   assert.ok(Math.abs(newDay.distance - oldDay.distance) <= Math.max(30, oldDay.distance * .01), `distance ${newDay.distance} vs ${oldDay.distance}`);
   ok('Ski day: waiting for skiing on coarse fixes, precise once you move', `${newDay.coarseFixes} coarse fixes before the first lift`);
+  assert.ok(newDay.coarseRec > 0 && newDay.phases.lift > 0 && newDay.phases.still > 0, 'GPS eased off on lifts and in the queue: ' + JSON.stringify(newDay.phases));
+  const share = Math.round(100 * newDay.coarseRec / (Object.values(newDay.phases).reduce((a, b) => a + b, 0) || 1));
+  ok('While recording, GPS eases off in the lift queue and on lifts', `${share}% of fixes coarse · ${JSON.stringify(newDay.phases)}`);
+  assert.equal(newDay.list.length, oldDay.list.length);
+  newDay.list.forEach((r, i) => { const o = oldDay.list[i]; assert.equal(r.name, o.name); assert.equal(r.drop, o.drop);
+    assert.ok(Math.abs(r.dist - o.dist) <= Math.max(20, o.dist * .01), `run ${i + 1} distance ${r.dist} vs ${o.dist}`); assert.ok(Math.abs(r.top - o.top) <= .5, `run ${i + 1} top ${r.top} vs ${o.top}`); });
+  ok('Every run has the same piste, distance and top speed as before', newDay.list.map((r, i) => `run ${i + 1}: ${r.name}, ${r.dist} m, top ${(r.top * 3.6).toFixed(0)} km/h`).join(' · '));
   ok('Same day recorded as before', `old: ${oldDay.runs} runs, ${oldDay.vertical} m down, ${(oldDay.distance / 1000).toFixed(2)} km · new: ${newDay.runs} runs, ${newDay.vertical} m down, ${(newDay.distance / 1000).toFixed(2)} km`);
   console.log(`\ngeo.check: all ${results.length} checks passed`);
 } finally { await browser.close(); server.close(); }
