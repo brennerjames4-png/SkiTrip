@@ -1,0 +1,1671 @@
+{
+ "area": "livigno",
+ "checked": "2026-12-01",
+ "researcher": "E1 Runs",
+ "numbering": {
+  "answer": "Partly. Only Mottolino numbers its runs. Carosello 3000 / Sitas and the combined Skipass Livigno map number lifts only (1-30, incl. 17a/17b, 29a/29b), not runs.",
+  "mottolino": "Runs numbered on the Mottolino 2026/27 piste map legend (19 runs: 2,3,5,7,8,10,15-27) and on mottolino.com slopes page (21 runs: adds 11 Verdolin, 14 Paramountains). Numbers 1,4,6,9,12,13 are unused. Page text still says 27 runs (6 blue/16 red/5 black); the 2026/27 map legend shows 6 blue / 9 red / 4 black.",
+  "carosello_3000": "Carosello 3000 piste page lists runs by name only (with length/drop); its own map numbers only lifts 11-16, 19, 25, 27, 28.",
+  "combined_map": "Skipass Livigno 2026/27 map (livigno.eu PDF): circled numbers are lifts 1-30; runs are drawn by colour without numbers or names.",
+  "osm": "OSM carries the Mottolino numbers as piste:ref/ref on most Mottolino runs; no refs on the Carosello side.",
+  "sources": [
+   "https://www.mottolino.com/en/winter/mottolino-skiing/map/",
+   "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "https://www.carosello3000.com/en/winter/mountain-info/livigno-map",
+   "https://www.livigno.eu/hubfs/Mappa%2050x70-2026_2027-3mm%20abb.pdf"
+  ]
+ },
+ "official_lists": {
+  "skipass_livigno": {
+   "url": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "note": "Skipass Livigno (whole-area consortium) table: run name, lift no., colour. 82 rows, 74 distinct names (matches the '74 runs' on livigno.eu/en/skipass-online). No numbers, no lengths. Same table on livigno.eu/en/skiing-livigno (older copy: lift 16 still 'Blesaccia II', no 'Half Pipe')."
+  },
+  "mottolino": {
+   "url": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "map": "https://www.mottolino.com/en/winter/mottolino-skiing/map/",
+   "note": "Operator list with number, length, gradient, start/finish altitude, drop. Map image MOT-MAPPA-SKI-AREA-2027-MOTTOLINO.jpg viewed online for fact-checking (direct download refused, not saved)."
+  },
+  "carosello_3000": {
+   "url": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "note": "Operator 'hero' list for Carosello 3000 (14) and Sitas (8) areas: name, difficulty, length, drop, avg/max gradient. Not exhaustive."
+  },
+  "headline_counts": "livigno.eu/en/slopes: 115 km, 12 black / 37 red / 29 blue (78). livigno.eu/en/skipass-online: 74 runs. Combined map: 28% easy / 55% medium / 17% advanced."
+ },
+ "counts": {
+  "entries_total": 87,
+  "runs": 83,
+  "parks": 4,
+  "by_sub_area": {
+   "Mottolino": 27,
+   "Village nursery": 15,
+   "Carosello 3000": 23,
+   "Sitas–Tagliede": 18
+  },
+  "by_colour": {
+   "blue": 32,
+   "red": 39,
+   "black": 12
+  },
+  "numbered_mottolino": 21,
+  "with_official_length": 40,
+  "confirm_true": 10,
+  "not_in_osm": 23,
+  "likely_obsolete": 5,
+  "same_as": 1,
+  "runs_for_builder": 77
+ },
+ "runs": [
+  {
+   "sub_area": "Mottolino",
+   "no": "2",
+   "name": "Pemonte 2",
+   "colour": "blue",
+   "length_m": 735,
+   "drop_m": 225,
+   "top_m": 2040,
+   "bottom_m": 1815,
+   "on_2026_27_map": true,
+   "skipass_list_names": [],
+   "osm_names": [
+    "Pemonte 2"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Colour conflict: 2026/27 Mottolino map legend shows blue, Mottolino slopes page styles it red. Skipass list has only 'Pemonte I' (red); no Pemonte 2.",
+   "in_osm": true,
+   "status": "current",
+   "colour_settled": "2026/27 Mottolino map wins (see colour_conflicts_settled)"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "3",
+   "name": "Mottolino",
+   "colour": "red",
+   "length_m": 1950,
+   "drop_m": 565,
+   "top_m": 2380,
+   "bottom_m": 1815,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Mottolino I",
+    "Mottolino II"
+   ],
+   "osm_names": [
+    "Mottolino"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Skipass Livigno list splits this into Mottolino I and Mottolino II.",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "5",
+   "name": "Degli Amanti",
+   "colour": "blue",
+   "length_m": 2315,
+   "drop_m": 420,
+   "top_m": 2360,
+   "bottom_m": 1940,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Degli amanti"
+   ],
+   "osm_names": [
+    "Degli Amanti"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "2026/27 Mottolino map marks several sections of this run NEW (re-routed/new sections, upper woods and near Passo d'Eira).",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "7",
+   "name": "Passo d'Eira 2 – Yepi",
+   "colour": "blue",
+   "length_m": 293,
+   "drop_m": 40,
+   "top_m": 2250,
+   "bottom_m": 2210,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Passo Eira II"
+   ],
+   "osm_names": [
+    "Passo d'Eira"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Skipass list also has Passo Eira I (see unnumbered entry).",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "8",
+   "name": "Ermellini",
+   "colour": "blue",
+   "length_m": 813,
+   "drop_m": 75,
+   "top_m": 2250,
+   "bottom_m": 2175,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Ermellini"
+   ],
+   "osm_names": [
+    "Ermellini"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "10",
+   "name": "Trepalle 2",
+   "colour": "red",
+   "length_m": 758,
+   "drop_m": 270,
+   "top_m": 2390,
+   "bottom_m": 2120,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Trepalle II"
+   ],
+   "osm_names": [
+    "Trepalle 2"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "11",
+   "name": "Verdolin",
+   "colour": "red",
+   "length_m": 840,
+   "drop_m": 240,
+   "top_m": 2420,
+   "bottom_m": 2180,
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Verdolin"
+   ],
+   "osm_names": [],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "notes": "Listed on Mottolino slopes page but missing from the 2026/27 Mottolino map legend; may be dropped or unmarked this season.",
+   "confirm": true,
+   "in_osm": false,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "14",
+   "name": "Paramountains",
+   "colour": "black",
+   "length_m": 550,
+   "drop_m": null,
+   "top_m": 2430,
+   "bottom_m": 2215,
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Paramountains"
+   ],
+   "osm_names": [
+    "Paramountains"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "notes": "Listed on Mottolino slopes page but missing from the 2026/27 Mottolino map legend; may be dropped or unmarked this season. Mottolino page gives drop 550 m but start 2430 / finish 2215 m (215 m); drop left null. OSM tags it easy.",
+   "confirm": true,
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "15",
+   "name": "Sponda",
+   "colour": "red",
+   "length_m": 765,
+   "drop_m": 250,
+   "top_m": 2440,
+   "bottom_m": 2190,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Sponda"
+   ],
+   "osm_names": [
+    "Sponda"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "16",
+   "name": "Sponda FIS",
+   "colour": "red",
+   "length_m": 1650,
+   "drop_m": 445,
+   "top_m": 2565,
+   "bottom_m": 2120,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Sponda FIS"
+   ],
+   "osm_names": [
+    "Sponda FIS"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Colour conflict: 2026/27 Mottolino map legend shows red, Mottolino slopes page styles it black.",
+   "in_osm": true,
+   "status": "current",
+   "colour_settled": "2026/27 Mottolino map wins (see colour_conflicts_settled)"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "17",
+   "name": "Marmotta",
+   "colour": "red",
+   "length_m": 975,
+   "drop_m": 215,
+   "top_m": 2560,
+   "bottom_m": 2345,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Marmotta"
+   ],
+   "osm_names": [
+    "Marmotta"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "18",
+   "name": "Pernice",
+   "colour": "red",
+   "length_m": 630,
+   "drop_m": 130,
+   "top_m": 2490,
+   "bottom_m": 2360,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Pernice"
+   ],
+   "osm_names": [
+    "Pernice"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "19",
+   "name": "Autostrada",
+   "colour": "red",
+   "length_m": 2485,
+   "drop_m": 570,
+   "top_m": 2685,
+   "bottom_m": 2115,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Autostrada"
+   ],
+   "osm_names": [
+    "Autostrada"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "20",
+   "name": "Delle Cime",
+   "colour": "blue",
+   "length_m": 2270,
+   "drop_m": 335,
+   "top_m": 2730,
+   "bottom_m": 2395,
+   "on_2026_27_map": true,
+   "skipass_list_names": [],
+   "osm_names": [
+    "Delle Cime"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Not on the Skipass Livigno / livigno.eu run tables (those tables look older for Mottolino).",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "21",
+   "name": "Rondinella",
+   "colour": "red",
+   "length_m": 815,
+   "drop_m": 115,
+   "top_m": 2500,
+   "bottom_m": 2385,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Rondinella"
+   ],
+   "osm_names": [
+    "Rondinella"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "22",
+   "name": "Nera",
+   "colour": "black",
+   "length_m": 1025,
+   "drop_m": 360,
+   "top_m": 2650,
+   "bottom_m": 2290,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Nera"
+   ],
+   "osm_names": [
+    "Nera"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "23",
+   "name": "Scoiattolo",
+   "colour": "black",
+   "length_m": 1570,
+   "drop_m": 485,
+   "top_m": 2700,
+   "bottom_m": 2215,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Scoiattolo"
+   ],
+   "osm_names": [
+    "Scoiattolo"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "24",
+   "name": "Paradisin",
+   "colour": "black",
+   "length_m": 1450,
+   "drop_m": 465,
+   "top_m": 2680,
+   "bottom_m": 2215,
+   "on_2026_27_map": true,
+   "skipass_list_names": [],
+   "osm_names": [
+    "Paradisin"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Not on the Skipass Livigno / livigno.eu run tables (those tables look older for Mottolino).",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "25",
+   "name": "Planon",
+   "colour": "red",
+   "length_m": 850,
+   "drop_m": 220,
+   "top_m": 2530,
+   "bottom_m": 2310,
+   "on_2026_27_map": true,
+   "skipass_list_names": [],
+   "osm_names": [
+    "Planon"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Not on the Skipass Livigno / livigno.eu run tables (those tables look older for Mottolino).",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "26",
+   "name": "Giorgio Rocca",
+   "colour": "black",
+   "length_m": 1300,
+   "drop_m": 445,
+   "top_m": 2360,
+   "bottom_m": 1915,
+   "on_2026_27_map": true,
+   "skipass_list_names": [],
+   "osm_names": [
+    "Giorgio Rocca"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Not on the Skipass Livigno / livigno.eu run tables (those tables look older for Mottolino).",
+   "in_osm": true,
+   "status": "current"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": "27",
+   "name": "Ski Wegg",
+   "colour": "blue",
+   "length_m": 600,
+   "drop_m": 85,
+   "top_m": 2215,
+   "bottom_m": 2130,
+   "on_2026_27_map": true,
+   "skipass_list_names": [
+    "Ski Wegg"
+   ],
+   "osm_names": [
+    "Ski Wegg"
+   ],
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "colour_source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map legend)",
+   "notes": "Colour conflict: 2026/27 Mottolino map legend shows blue, Mottolino slopes page styles it red.",
+   "in_osm": true,
+   "status": "current",
+   "colour_settled": "2026/27 Mottolino map wins (see colour_conflicts_settled)"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Capriolo",
+   "colour": "red",
+   "length_m": null,
+   "lift": "3 Mottolino gondola",
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Capriolo"
+   ],
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "confirm": true,
+   "notes": "On the Skipass Livigno / livigno.eu run tables only; not on Mottolino's own numbered list or 2026/27 map.",
+   "in_osm": false,
+   "status": "likely_obsolete",
+   "osm_check": "No OSM way with this name/ref (no old_name/alt_name either).",
+   "status_reason": "Skipass list puts it on lift 3 Mottolino gondola. On the 2026/27 map the only pistes from the gondola top are numbered 3 Mottolino and 5 Degli Amanti; no unnumbered corridor drawn. Not on mottolino.com list. Could be an old name for part of no.3, but nothing shows that.",
+   "status_source": [
+    "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map image, viewed 2026-12-01)",
+    "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+    "Overpass bbox 46.45,10.05,46.65,10.25 piste:type=downhill, 2026-12-01"
+   ]
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Pemonte I",
+   "colour": "red",
+   "length_m": null,
+   "lift": "3 Mottolino gondola",
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Pemonte I"
+   ],
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "confirm": true,
+   "notes": "On the Skipass Livigno / livigno.eu run tables only; not on Mottolino's own numbered list or 2026/27 map.",
+   "in_osm": false,
+   "status": "likely_obsolete",
+   "osm_check": "No OSM way. OSM has only 'Pemonte 2' (ref 2, way 49774700).",
+   "status_reason": "Operator list and 2026/27 map legend have only 2 Pemonte 2; no 'Pemonte 1' drawn or listed. Skipass list has Pemonte I (red) but no Pemonte 2, so it may be the old name of no.2; colours differ (Skipass red, 2026/27 map blue), so not set as same_as.",
+   "status_source": [
+    "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map image, viewed 2026-12-01)",
+    "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+    "Overpass bbox 46.45,10.05,46.65,10.25 piste:type=downhill, 2026-12-01"
+   ]
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Intermonti",
+   "colour": "black",
+   "length_m": null,
+   "lift": "4 Valfin Monte Neve",
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Intermonti"
+   ],
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "confirm": true,
+   "notes": "On the Skipass Livigno / livigno.eu run tables only; not on Mottolino's own numbered list or 2026/27 map.",
+   "in_osm": false,
+   "status": "likely_obsolete",
+   "osm_check": "No OSM way.",
+   "status_reason": "Skipass list: black, lift 4 Valfin Monte Neve. On the 2026/27 map everything off the Valfin top (2708 m) is numbered: 19, 20, 22, 23, 24 plus the Natural Moguls zone. No unnumbered black run drawn. Mottolino's expert page names its Valfin black runs only as part of the numbered set.",
+   "status_source": [
+    "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map image, viewed 2026-12-01)",
+    "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+    "Overpass bbox 46.45,10.05,46.65,10.25 piste:type=downhill, 2026-12-01"
+   ]
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Libellula",
+   "colour": "red",
+   "length_m": null,
+   "lift": "5 Monte Sponda",
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Libellula"
+   ],
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "confirm": true,
+   "notes": "On the Skipass Livigno / livigno.eu run tables only; not on Mottolino's own numbered list or 2026/27 map.",
+   "in_osm": false,
+   "status": "likely_obsolete",
+   "osm_check": "No OSM way.",
+   "status_reason": "Skipass list: red, lift 5 Monte Sponda. 2026/27 map shows only numbered pistes around lift 5 (15, 16, 17, 18, 21, 27) and the Natural Pipe; no unnumbered corridor. Not on mottolino.com list.",
+   "status_source": [
+    "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map image, viewed 2026-12-01)",
+    "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+    "Overpass bbox 46.45,10.05,46.65,10.25 piste:type=downhill, 2026-12-01"
+   ]
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Passo Eira I",
+   "colour": "blue",
+   "length_m": null,
+   "lift": "7 Yepi Lift",
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Passo Eira I"
+   ],
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "confirm": true,
+   "notes": "On the Skipass Livigno / livigno.eu run tables only; not on Mottolino's own numbered list or 2026/27 map.",
+   "in_osm": false,
+   "status": "likely_obsolete",
+   "osm_check": "No OSM way. OSM has one 'Passo d'Eira' way, ref 7 (way 53129035, 273 m, matches no.7 293 m).",
+   "status_reason": "Skipass list: blue, lift 7 Yepi. At Passo d'Eira the 2026/27 map shows only 7 and 5 (plus 8 Ermellini); the Mottolino name '7 Passo d'Eira 2 – Yepi' suggests a '1' once existed, but it is not drawn or listed now. The Yepi kids area (red zone, marked NEW) is a fun area, not a numbered run.",
+   "status_source": [
+    "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map image, viewed 2026-12-01)",
+    "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+    "Overpass bbox 46.45,10.05,46.65,10.25 piste:type=downhill, 2026-12-01"
+   ]
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Trepalle I",
+   "colour": "red",
+   "length_m": null,
+   "lift": "8 Trepalle",
+   "on_2026_27_map": false,
+   "skipass_list_names": [
+    "Trepalle I"
+   ],
+   "osm_names": [
+    "Trepalle"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "confirm": true,
+   "notes": "On the Skipass Livigno / livigno.eu run tables only; not on Mottolino's own numbered list or 2026/27 map.",
+   "in_osm": true,
+   "status": "same_as:10",
+   "osm_check": "OSM way 761530515 'Trepalle' (no ref, intermediate, 215 m) is a short stub joining the bottom end of 'Trepalle 2' (ref 10, way 49772427); not a separate run.",
+   "status_reason": "2026/27 map (Trepalle inset) draws one wide piste beside lift 8 Trepalle, labelled only 10; no second run. Skipass list has Trepalle I and Trepalle II, both red, on lift 8: treated as the two sides of the same slope, now one run no.10. Do not add as a separate run.",
+   "status_source": [
+    "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map image, viewed 2026-12-01)",
+    "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+    "Overpass bbox 46.45,10.05,46.65,10.25 piste:type=downhill, 2026-12-01"
+   ]
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Palipert",
+   "colour": "blue",
+   "lift": "9 Palipert",
+   "osm_names": [
+    "Palipert"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Palipert Nord",
+   "colour": "blue",
+   "lift": "9 Palipert",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": false
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Palipert Sud",
+   "colour": "blue",
+   "lift": "9 Palipert",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": false
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Amerikan",
+   "colour": "blue",
+   "lift": "10 Amerikan",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": false
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Amerikan Nord",
+   "colour": "blue",
+   "lift": "10 Amerikan",
+   "osm_names": [
+    "Amerikan Nord"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Amerikan Sud",
+   "colour": "blue",
+   "lift": "10 Amerikan",
+   "osm_names": [
+    "Amerikan Sud"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Blesaccia II",
+   "colour": "red",
+   "lift": "11 Carosello 3000 I; 16 Altavista",
+   "osm_names": [
+    "Blesaccia"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Blesaccia",
+   "length_m": 617,
+   "drop_m": 210,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello page calls it 'Blesaccia'; Skipass list 'Blesaccia II'.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Canalino",
+   "colour": "black",
+   "lift": "11 Carosello 3000 I",
+   "osm_names": [
+    "Canalino"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Diagonale",
+   "colour": "red",
+   "lift": "11 Carosello 3000 I",
+   "osm_names": [
+    "Diagonale"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Polvere",
+   "colour": "red",
+   "lift": "12 Carosello 3000 II",
+   "osm_names": [
+    "Polvere"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Polvere",
+   "length_m": 2355,
+   "drop_m": 531,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Polvere destra",
+   "colour": "red",
+   "lift": "12 Carosello 3000 II; 14 Federia",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Polvere sinistra",
+   "colour": "red",
+   "lift": "11 Carosello 3000 I; 12 Carosello 3000 II",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Centrale",
+   "colour": "red",
+   "lift": "12 Carosello 3000 II",
+   "osm_names": [
+    "Centrale"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Centrale",
+   "length_m": 3380,
+   "drop_m": 771,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Delle Streghe",
+   "colour": "black",
+   "lift": "12 Carosello 3000 II",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Lac Salin destra",
+   "colour": "red",
+   "lift": "13 Baby Lac Salin",
+   "osm_names": [
+    "Lac Salin"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Lac Salin",
+   "length_m": null,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello 3000 gives 841 m / 169 m drop for 'Lac Salin' as one run; Skipass list splits it into destra/sinistra.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Lac Salin sinistra",
+   "colour": "red",
+   "lift": "13 Baby Lac Salin",
+   "osm_names": [
+    "Lac Salin"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Lac Salin",
+   "length_m": null,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello 3000 gives 841 m / 169 m drop for 'Lac Salin' as one run; Skipass list splits it into destra/sinistra.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Federia destra",
+   "colour": "red",
+   "lift": "14 Federia",
+   "osm_names": [
+    "Federia"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Federia",
+   "length_m": null,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello 3000 gives 1087 m / 285 m drop for 'Federia' as one run; Skipass list splits it into destra/sinistra.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Federia sinistra",
+   "colour": "red",
+   "lift": "14 Federia",
+   "osm_names": [
+    "Federia"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Federia",
+   "length_m": null,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello 3000 gives 1087 m / 285 m drop for 'Federia' as one run; Skipass list splits it into destra/sinistra.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Gessi",
+   "colour": "red",
+   "lift": "14 Federia",
+   "osm_names": [
+    "Gessi Alti",
+    "Gessi Bassi"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Gessi",
+   "length_m": null,
+   "drop_m": 283,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "confirm": true,
+   "notes": "Colour conflict: Skipass list red, Carosello 3000 page black. Length conflict on the Carosello page: summary table 1705 m, run card 1075 m; length left null.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "K.L.",
+   "colour": "red",
+   "lift": "14 Federia",
+   "osm_names": [
+    "KL"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "KL",
+   "length_m": 170,
+   "drop_m": 39,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Zuelli",
+   "colour": "black",
+   "lift": "15 Blesaccia I; 16 Altavista",
+   "osm_names": [
+    "Zuelli"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Zuelli",
+   "length_m": 2641,
+   "drop_m": 865,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Femminile",
+   "colour": "red",
+   "lift": "16 Altavista",
+   "osm_names": [
+    "Femminile"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Femminile",
+   "length_m": 1535,
+   "drop_m": 447,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Fontana sud",
+   "colour": "red",
+   "lift": "16 Altavista",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Mirko",
+   "colour": "black",
+   "lift": "16 Altavista",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Valle",
+   "colour": "black",
+   "lift": "16 Altavista; 19 Fontane Vetta",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Valle",
+   "length_m": 1083,
+   "drop_m": 307,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "confirm": true,
+   "notes": "Colour conflict: Skipass list black, Carosello 3000 page red. Skipass list puts Valle under both 16 Altavista and 19 Fontane Vetta.",
+   "in_osm": false
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Aquila",
+   "colour": "red",
+   "lift": "14 Federia (top) to Polvere",
+   "osm_names": [
+    "Aquila"
+   ],
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "carosello_page_name": "Aquila",
+   "length_m": 488,
+   "drop_m": 108,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "On Carosello 3000's own piste list only; not on the Skipass Livigno / livigno.eu tables.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Baby",
+   "colour": "blue",
+   "lift": "12 Carosello 3000 II (top)",
+   "osm_names": [
+    "Baby"
+   ],
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "carosello_page_name": "Baby",
+   "length_m": 325,
+   "drop_m": 42,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "On Carosello 3000's own piste list only; not on the Skipass Livigno / livigno.eu tables.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Slalom",
+   "colour": "red",
+   "lift": "14 Federia",
+   "osm_names": [
+    "Slalom"
+   ],
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "carosello_page_name": "Slalom",
+   "length_m": 601,
+   "drop_m": 157,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "On Carosello 3000's own piste list only; not on the Skipass Livigno / livigno.eu tables.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "Magu",
+   "colour": "red",
+   "lift": "14 Federia area",
+   "osm_names": [
+    "Magu"
+   ],
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "carosello_page_name": "Magu",
+   "length_m": 699,
+   "drop_m": 182,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "On Carosello 3000's own piste list only; not on the Skipass Livigno / livigno.eu tables.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "San Rocco",
+   "colour": "blue",
+   "lift": "17a/17b San Rocco",
+   "osm_names": [
+    "San Rocco"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "San Rocco Nord",
+   "colour": "blue",
+   "lift": "17a/17b San Rocco",
+   "osm_names": [
+    "San Rocco Nord"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Doss",
+   "colour": "blue",
+   "lift": "18 Doss 18",
+   "osm_names": [
+    "Doss 1"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Doss Sud",
+   "colour": "blue",
+   "lift": "18 Doss 18",
+   "osm_names": [
+    "Doss Sud"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Bob",
+   "colour": "blue",
+   "lift": "20 Ski School Area",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": false
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Ski School Area",
+   "colour": "blue",
+   "lift": "20 Ski School Area",
+   "osm_names": [
+    "Ski School Area 1",
+    "Ski School Area 2"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Del Sole",
+   "colour": "blue",
+   "lift": "21 Del Sole",
+   "osm_names": [
+    "Del Sole"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Campo Scuola",
+   "colour": "blue",
+   "lift": "23 Campo Scuola",
+   "osm_names": [
+    "Campo Scuola"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Village nursery",
+   "no": null,
+   "name": "Mini Lift",
+   "colour": "blue",
+   "lift": "24 Mini Lift Scuola",
+   "osm_names": [
+    "Mini Lift"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "Nursery/beginner lift in the village; operator not stated on the lists.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Bellavista",
+   "colour": "blue",
+   "lift": "19 Fontane Vetta",
+   "osm_names": [
+    "Bella Vista"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Bella Vista",
+   "length_m": 2820,
+   "drop_m": 398,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Rin",
+   "colour": "red",
+   "lift": "19 Fontane Vetta",
+   "osm_names": [
+    "Rin"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Rin (Fontane)",
+   "length_m": 1192,
+   "drop_m": 332,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Puffi",
+   "colour": "blue",
+   "lift": "25 Liv. Centro Tagliede",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Scoiattoli",
+   "colour": "blue",
+   "lift": "25 Liv. Centro Tagliede",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Zeta",
+   "colour": "red",
+   "lift": "25 Liv. Centro Tagliede",
+   "osm_names": [
+    "Li Zeta"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Le Zete",
+   "length_m": 676,
+   "drop_m": 200,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello page name 'Le Zete'; Skipass 'Zeta'; OSM 'Li Zeta'.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Costaccia",
+   "colour": "red",
+   "lift": "27 Tagliede Costaccia",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Costaccia",
+   "length_m": 1328,
+   "drop_m": 339,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": false
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Larice - FIS",
+   "colour": "black",
+   "lift": "27 Tagliede Costaccia",
+   "osm_names": [
+    "Larici"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Larici",
+   "length_m": 531,
+   "drop_m": 164,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Natale",
+   "colour": "red",
+   "lift": "27 Tagliede Costaccia",
+   "osm_names": [
+    "Natale"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Natale",
+   "length_m": 297,
+   "drop_m": 108,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Valandrea",
+   "colour": "blue",
+   "lift": "27 Tagliede Costaccia",
+   "osm_names": [
+    "Valandrea"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "OSM 'Valandrea' could be either Valandrea (lift 27) or Valandrea I (lift 29b).",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Valentina",
+   "colour": "blue",
+   "lift": "27 Tagliede Costaccia",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Cunabella",
+   "colour": "red",
+   "lift": "28 Valandrea Vetta",
+   "osm_names": [
+    "Cuna Bella"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "carosello_page_name": "Cuna Bella",
+   "length_m": 208,
+   "drop_m": 60,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Fontana nord",
+   "colour": "red",
+   "lift": "28 Valandrea Vetta",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Half Pipe",
+   "colour": "red",
+   "lift": "28 Valandrea Vetta",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Croce Valandrea",
+   "colour": "red",
+   "lift": "from Costaccia hut",
+   "osm_names": [
+    "La Croce"
+   ],
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "carosello_page_name": "Croce Valandrea",
+   "length_m": 841,
+   "drop_m": 176,
+   "length_source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "On Carosello 3000's own piste list only; not on the Skipass Livigno / livigno.eu tables. Possibly the same run as a Skipass-list name under lift 27/28 (e.g. Fontana nord); not confirmed.",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Valandrea I",
+   "colour": "blue",
+   "lift": "29b Valandrea",
+   "osm_names": [
+    "Valandrea"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "notes": "OSM 'Valandrea' could be either Valandrea (lift 27) or Valandrea I (lift 29b).",
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Valandrea II",
+   "colour": "blue",
+   "lift": "29b Valandrea",
+   "osm_names": [
+    "Valandrea 2"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": true
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Botarel I",
+   "colour": "blue",
+   "lift": "29a Botarel",
+   "osm_names": [],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": false
+  },
+  {
+   "sub_area": "Sitas–Tagliede",
+   "no": null,
+   "name": "Cassana",
+   "colour": "blue",
+   "lift": "29a Botarel; 30 Cassana",
+   "osm_names": [
+    "Cassana 1",
+    "Cassana 2"
+   ],
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "length_m": null,
+   "in_osm": true
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Mottolino Snowpark (Flow Park, Natural Pipe)",
+   "colour": "park",
+   "length_m": null,
+   "source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/",
+   "notes": "Shown on 2026/27 Mottolino map near lifts 2/5"
+  },
+  {
+   "sub_area": "Mottolino",
+   "no": null,
+   "name": "Olympic Livigno Snowpark",
+   "colour": "park",
+   "length_m": null,
+   "source": "https://www.livigno.eu/hubfs/Mappa%2050x70-2026_2027-3mm%20abb.pdf",
+   "notes": "Marked NEW on the 2026/27 combined map with lift 26 'Olympic Park'; also on the Mottolino 2026/27 map below the Mottolino gondola. Legacy of the Feb 2026 Olympic snowboard/freestyle venue."
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "The Beach – Snowpark",
+   "colour": "park",
+   "length_m": null,
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello 3000 fun park (Carosello 3000 II area per combined map legend)."
+  },
+  {
+   "sub_area": "Carosello 3000",
+   "no": null,
+   "name": "The Beach – Kids Cross",
+   "colour": "park",
+   "length_m": null,
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "notes": "Carosello 3000 kids cross / fun area."
+  }
+ ],
+ "validation_runs": [
+  {
+   "name": "Giorgio Rocca",
+   "no": "26",
+   "sub_area": "Mottolino",
+   "length_m": 1300,
+   "drop_m": 445,
+   "top_m": 2360,
+   "bottom_m": 1915,
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "osm_note": "OSM line ways 564076281 + 761530481 (ref 26) sum ~1349 m (4% over the official 1300 m). Other OSM objects named Giorgio Rocca are piste areas (area=yes), not lines."
+  },
+  {
+   "name": "Sponda FIS",
+   "no": "16",
+   "sub_area": "Mottolino",
+   "length_m": 1650,
+   "drop_m": 445,
+   "top_m": 2565,
+   "bottom_m": 2120,
+   "source": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "osm_note": "OSM ways sum ~1534 m (7% short)."
+  },
+  {
+   "name": "Centrale",
+   "no": null,
+   "sub_area": "Carosello 3000",
+   "length_m": 3380,
+   "drop_m": 771,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "osm_note": "OSM single way ~3059 m (9% short). Top/bottom altitudes not given on the official page (lift 12 top 2749 m, lift 11 bottom 1884 m per carosello3000.com open-lifts page, a 865 m difference, so Centrale probably does not run the full lift line).",
+   "confirm_top_bottom": true
+  }
+ ],
+ "flags": {
+  "official_not_in_osm": [
+   "Verdolin (#11)",
+   "Capriolo [likely_obsolete]",
+   "Pemonte I [likely_obsolete]",
+   "Intermonti [likely_obsolete]",
+   "Libellula [likely_obsolete]",
+   "Passo Eira I [likely_obsolete]",
+   "Palipert Nord",
+   "Palipert Sud",
+   "Amerikan",
+   "Polvere destra",
+   "Polvere sinistra",
+   "Delle Streghe",
+   "Fontana sud",
+   "Mirko",
+   "Valle",
+   "Bob",
+   "Puffi",
+   "Scoiattoli",
+   "Costaccia",
+   "Valentina",
+   "Fontana nord",
+   "Half Pipe",
+   "Botarel I"
+  ],
+  "osm_not_official": [
+   "Bambi",
+   "Cervo",
+   "Crocifisso",
+   "Diagonale Bellavista",
+   "Diagonale Rin",
+   "Genziana",
+   "Gipeto",
+   "Lepre",
+   "Volpe",
+   "Stambecco",
+   "Ski Cross",
+   "Freeride Cross",
+   "Giorgio Rocca Parte Bassa",
+   "femminile alta",
+   "Pian Della Volpe 1 (tagged 'Pian Della Vlope 1')",
+   "Pian Della Volpe 2",
+   "plus about 120 unnamed downhill piste ways in the bbox (connectors/variants)"
+  ],
+  "osm_partial_matches": "OSM has single ways for Polvere, Federia, Lac Salin where the Skipass list has destra/sinistra variants; OSM Gessi is split Gessi Alti/Gessi Bassi; Paramountains tagged easy in OSM (official black).",
+  "conflicts": [
+   "SETTLED: Mottolino colours follow the 2026/27 map (Pemonte 2 blue, Ski Wegg blue, Sponda FIS red); mottolino.com page values kept in each run's notes.",
+   "Mottolino count: page says 27 runs (6/16/5) but lists 21; 2026/27 map legend lists 19 (6/9/4). 11 Verdolin and 14 Paramountains missing from the 2026/27 map.",
+   "Mottolino vs Skipass list: Skipass list lacks 20 Delle Cime, 24 Paradisin, 25 Planon, 26 Giorgio Rocca and still has Capriolo, Pemonte I, Intermonti, Libellula, Passo Eira I (status likely_obsolete), Trepalle I (same_as:10), Mottolino I/II (folded into no.3).",
+   "Carosello colour: Gessi red (Skipass) vs hard/black (Carosello page); Valle black (Skipass) vs intermediate/red (Carosello page).",
+   "Gessi length: 1705 m (Carosello summary table) vs 1075 m (Carosello run card).",
+   "14 Paramountains: drop 550 m given but start/finish altitudes differ by 215 m."
+  ],
+  "new_or_changed_2026_27": [
+   "Olympic Livigno Snowpark + lift 26 'Olympic Park' marked NEW on the 2026/27 combined map (Feb 2026 Olympic snowboard/freestyle legacy, Mottolino base).",
+   "Run 5 Degli Amanti: several sections marked NEW on the 2026/27 Mottolino map.",
+   "Mottolino map also marks NEW items near lift 2 Planon/Camanel and lift 6 (lift/hut changes: for E2/E3).",
+   "Combined map shows a 'coming soon' cable car linking the two sides (not running in 2026/27).",
+   "Carosello side: lift 16 now 'Altavista' (was Blesaccia II chairlift); no new run names found on the Carosello list."
+  ]
+ },
+ "sources": [
+  {
+   "id": "skipass_table",
+   "url": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "what": "Whole-area run table (name, lift, colour)"
+  },
+  {
+   "id": "livigno_eu_table",
+   "url": "https://www.livigno.eu/en/skiing-livigno",
+   "what": "Same run table on the tourist board site (older copy)"
+  },
+  {
+   "id": "livigno_eu_counts",
+   "url": "https://www.livigno.eu/en/skipass-online",
+   "what": "'74 runs' headline"
+  },
+  {
+   "id": "livigno_eu_slopes",
+   "url": "https://www.livigno.eu/en/slopes",
+   "what": "12 black / 37 red / 29 blue headline"
+  },
+  {
+   "id": "mottolino_slopes",
+   "url": "https://www.mottolino.com/inverno/mottolino-sci/piste/",
+   "what": "Mottolino numbered run list with length/drop/altitudes (IT); EN: https://www.mottolino.com/en/slopes/"
+  },
+  {
+   "id": "mottolino_map",
+   "url": "https://www.mottolino.com/en/winter/mottolino-skiing/map/",
+   "what": "Mottolino 2026/27 piste map (image https://www.mottolino.com/app/uploads/2026/11/MOT-MAPPA-SKI-AREA-2027-MOTTOLINO.jpg), viewed only"
+  },
+  {
+   "id": "carosello_pistes",
+   "url": "https://www.carosello3000.com/en/winter/pistes-and-fun-parks/livigno-ski-pistes",
+   "what": "Carosello 3000 + Sitas run cards with length/drop/difficulty"
+  },
+  {
+   "id": "carosello_map",
+   "url": "https://www.carosello3000.com/en/winter/mountain-info/livigno-map",
+   "what": "Carosello interactive map (lifts numbered, runs not)"
+  },
+  {
+   "id": "combined_map",
+   "url": "https://www.livigno.eu/hubfs/Mappa%2050x70-2026_2027-3mm%20abb.pdf",
+   "what": "Skipass Livigno 2026/27 piste map PDF; saved as source/reference/livigno/Mappa-50x70-2026_2027.pdf"
+  },
+  {
+   "id": "osm",
+   "url": "https://overpass-api.de/ (queried via maps.mail.ru Overpass mirror), bbox 46.45,10.05,46.65,10.25, piste:type=downhill",
+   "what": "212 elements (way+relation), 2026-12-01"
+  }
+ ],
+ "colour_conflicts_settled": {
+  "rule": "Where Mottolino's 2026/27 piste map and mottolino.com slopes page disagree on colour, the 2026/27 map wins (Area Head decision, 2026-12-01).",
+  "settled": [
+   {
+    "no": "2",
+    "name": "Pemonte 2",
+    "colour": "blue",
+    "other_value": "red on mottolino.com page"
+   },
+   {
+    "no": "27",
+    "name": "Ski Wegg",
+    "colour": "blue",
+    "other_value": "red on mottolino.com page (Skipass list: blue)"
+   },
+   {
+    "no": "16",
+    "name": "Sponda FIS",
+    "colour": "red",
+    "other_value": "black on mottolino.com page (Skipass list: red)"
+   }
+  ],
+  "still_open": [
+   "Gessi (Skipass red vs Carosello page hard/black; also length 1705 vs 1075 m)",
+   "Valle (Skipass black vs Carosello page intermediate/red)"
+  ],
+  "source": "https://www.mottolino.com/en/winter/mottolino-skiing/map/ (2026/27 map image, viewed 2026-12-01)"
+ },
+ "builder_note": "Builder: add only runs whose status is 'current' (Mottolino) or that have no status (Carosello/Sitas/village). Skip 'likely_obsolete'; 'same_as:<no>' is an alias of that numbered run."
+}
