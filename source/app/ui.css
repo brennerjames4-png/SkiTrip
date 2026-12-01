@@ -153,6 +153,39 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 /* landscape phones: keep the sheet usable */
 @media (max-width:767px) and (orientation:landscape){#sheet{height:calc(100dvh - 20px)}}
 
+/* favourite places (favs.js): My places panel, add/edit form, pick-on-map bar, après question */
+#listp .favrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#listp .favrow .bub{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--accent)}
+#listp .favmain{all:unset;cursor:pointer;min-width:0}
+#listp .favmain b{display:block;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#listp .favmain small{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#listp .favrow em{font-style:normal;font-size:12px;color:var(--sub)}
+#listp .favacts{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}
+#listp .favacts button,#listp .favgrid button{min-height:40px;border-radius:20px;padding:0 14px;background:var(--tint);color:var(--accent);box-shadow:none;font-size:14px}
+#listp .favacts button.pri,#listp .favgrid button.pri{background:var(--accent);color:#fff}
+#listp .favrow .favchk{grid-column:1/4}
+#listp .favchk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);padding:6px 0;line-height:1.3}
+#listp .favchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+#listp .favlb{font-size:13px;font-weight:700;color:var(--sub);margin:8px 0 0}
+#listp .favin{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:500 16px Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-user-select:text;user-select:text}
+#listp .favin:focus{outline:2px solid var(--accent);outline-offset:-1px}
+#listp .favgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+#listp #fvRes .srow{padding:8px 0;min-height:52px}
+#favPick{position:fixed;z-index:40;left:50%;top:calc(var(--safeT) + 70px);transform:translate(-50%,-20px);opacity:0;pointer-events:none;transition:.2s;display:flex;gap:10px;align-items:center;background:#14202b;color:#fff;border-radius:24px;padding:6px 6px 6px 16px;font:600 14px Archivo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px)}
+#favPick.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#favPick button{min-height:36px;border-radius:18px;padding:0 14px;background:#fff;color:#14202b;box-shadow:none;font-size:14px;flex:none}
+#apresQ{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:center;background:rgba(10,18,26,.45);padding:16px;padding-bottom:calc(16px + var(--safeB))}
+#apresQ.show{display:flex}
+@media(min-width:768px){#apresQ{align-items:center}}
+#apresQ .apbox{width:min(400px,100%);background:var(--surf);border-radius:20px;padding:20px 18px 12px;display:grid;gap:8px;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:center}
+#apresQ .apic{width:52px;height:52px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#fdf3dc;color:#b07a00}
+#apresQ .apic .ic{width:28px;height:28px}
+#apresQ h3{font:800 22px Archivo,sans-serif;margin:4px 0 0}
+#apresQ p{margin:0 0 6px;color:var(--sub);font-size:15px}
+#apresQ button{min-height:56px;border-radius:14px;font-size:16px;font-weight:700;background:var(--tint);color:var(--accent);box-shadow:none;padding:8px 14px}
+#apresQ button small{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:2px}
+#apresQ button.pri{background:var(--accent);color:#fff}
+#apresQ button.lnk{min-height:44px;background:transparent;color:var(--sub);font-weight:600}
 /* ---------- weather chip (first in the chip row, sticky on the left; shrinks to a temperature circle on scroll) ---------- */
 #chips #wx{position:sticky;left:0;z-index:2;flex:none;display:flex;align-items:center;gap:7px;height:40px;max-width:240px;box-sizing:border-box;padding:0 12px 0 9px;border-radius:20px;background:var(--surf);box-shadow:0 1px 4px rgba(20,32,43,.2);overflow:hidden;white-space:nowrap;cursor:pointer;color:var(--ink);transition:max-width .28s ease,padding .28s ease,border-radius .28s ease}
 #chips #wx .wxi .ic{width:20px;height:20px;color:#e3a008}
@@ -282,3 +315,14 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 #planp .card.stay{margin:10px 0 4px;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow)}
 #planp .card.stay .av{background:var(--g-tint);font-size:22px}
 #planp .card.stay .go{font-size:22px;color:var(--sub)}
+/* My places and the après question in the glass look */
+#listp .favrow .bub{background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow)}
+#listp .favacts button:not(.pri),#listp .favgrid button:not(.pri){background:rgba(15,76,129,.08);box-shadow:var(--g-soft-shadow)}
+#listp .favacts button.pri,#listp .favgrid button.pri{background:var(--g-tint);box-shadow:var(--g-tint-shadow)}
+#favPick{background:rgba(20,28,36,.7);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.25)}
+#apresQ{background:rgba(10,18,26,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#apresQ .apbox{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.78));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 20px 50px rgba(0,0,0,.3)}
+#apresQ button:not(.pri):not(.lnk){background:rgba(15,76,129,.08);box-shadow:var(--g-soft-shadow)}
+#apresQ button.pri{background:var(--g-tint);box-shadow:var(--g-tint-shadow)}
+#apresQ button{transition:transform .45s var(--spring)}#apresQ button:active{transform:scale(.95);transition:transform .12s ease-out}
+#apresQ button.lnk{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}

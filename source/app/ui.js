@@ -3,7 +3,8 @@
 // card, route and plan panels inside one sheet and drives the existing (now hidden) bottom-bar buttons, so routing,
 // cards and plan logic are untouched.
 {
-const P={search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
+const P={lock:'M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z',star:'M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1-5.4-4.9L9 8.6z',
+ search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
  dir:'M12 1.6 1.6 12 12 22.4 22.4 12 12 1.6zM13 14.5V12h-3v3H8v-4a1 1 0 0 1 1-1h4V7.5l3.5 3.5-3.5 3.5z',
  start:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',plus:'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z',minus:'M5 11h14v2H5z',
  cal:'M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zM5 9v11h14V9H5zm2 2h4v4H7v-4z',
@@ -37,7 +38,7 @@ const B=document.body;B.dataset.mode='over';
 // ---------- build the shell ----------
 const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Account and groups" title="Account and groups"><span>${ic('person')}</span></button>`);
 const sugg=el('div',{id:'sugg',role:'listbox'});
-const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
+const CHIPS=[['favs','My places','home'],['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
 const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
 const listp=el('div',{id:'listp',class:'pill panel hide'});
@@ -164,7 +165,7 @@ function index(){if(IDX)return IDX;IDX=[];
  D.towns.forEach(t=>IDX.push({t:t.n,s:`Town · ${fmtM(t.e)}`,ic:'town',kind:'town',go:()=>{hidePage(active);fly(t.x,t.z,3200)}}));
  D.peaks.forEach(p=>IDX.push({t:p.n,s:`Peak · ${fmtM(p.e)}`,ic:'run',kind:'peak',go:()=>{hidePage(active);fly(p.x,p.z,4200)}}));
  return IDX}
-const extras=()=>{const out=[];PL.forEach((p,i)=>{if((p.base&&p.g==='Basecamp')||(p.pin&&p.g==='Pins'))out.push({t:p.n.replace(/^Basecamp · /,''),s:p.base?'Your basecamp':'Dropped pin',ic:p.base?'home':'pin',go:()=>{fly(p.x,p.z,1600);showCard('pin',i)}})});return out};
+const extras=()=>{const out=[];PL.forEach((p,i)=>{if((p.fav&&p.g==='My places')||(p.pin&&p.g==='Pins'))out.push({t:p.fav?p.n.replace(/^[^·]+ · /,''):p.n,s:p.fav?'Your '+FAVK[p.fav].t.toLowerCase():'Dropped pin',ic:p.fav?FAVK[p.fav].ic:'pin',go:()=>{fly(p.x,p.z,1600);showCard('pin',i)}})});return out};
 function rowHTML(r,i){return `<button class="srow" data-i="${i}" role="option"><span class="bub${r.dot?' dot':''}" style="${r.dot?'--c:'+r.dot:''}">${r.dot?'':ic(r.ic||'pin')}</span><span><b>${esc(r.t)}</b><small>${esc(r.s||'')}</small></span><em>${esc(r.e||'')}</em></button>`}
 let shown=[];
 function search(q){const n=norm(q).trim();
@@ -194,11 +195,11 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))
 // ---------- category lists ----------
 let listKind=null,listArea='All',curList=null;
 function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
-function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
+function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='favs'){openFavs();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
 // Where the user is, for "nearest first" lists: GPS when inside the ski area (outside = viewing, so the map centre);
-// without GPS, the saved "You are here", else basecamp, else the map centre.
+// without GPS, the saved "You are here", else your Home, else your base camp, else the map centre.
 function userRef(){if(gps.inside&&gps.fix)return{x:gps.fix.x,z:gps.fix.z,what:'your location'};if(gps.fix&&!gps.inside)return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'};
- if(hasMe)return{x:st.pos.x,z:st.pos.z,what:'where you are'};const b=PL.find(p=>p.base&&p.g==='Basecamp');if(b)return{x:b.x,z:b.z,what:'your basecamp'};
+ if(hasMe)return{x:st.pos.x,z:st.pos.z,what:'where you are'};for(const k of ['stay','base']){const b=PL.find(p=>p.fav===k&&p.g==='My places');if(b)return{x:b.x,z:b.z,what:k==='stay'?'where you\'re staying':'your base camp'}}
  return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'}}
 const fmtDist=m=>uLen(m);
 function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas=null;
@@ -246,12 +247,12 @@ function onFix(p){const [x,z]=LL(p.lat,p.lon),acc=Math.max(5,p.acc||30),hd=(p.sp
  const far=areaDist(x,z)>FAR_M;if(far!==gps.far){gps.far=far;if(gps.id!=null)geoSub('map',mapGeoOpt(),mapGeoCb)}   // coarse fixes while far away
  const m=gps.moveAt;if(!m||Math.hypot(x-m[0],z-m[1])>MOVE_M){gps.moveAt=[x,z];if(m){gps.movedAt=Date.now();if(!wakeLock)wake()}}
  // Same spot, same circle, same heading: keep the new time but skip the redraw (and the camera follow).
- if(prev&&gps.inside===inside(x,z)&&Math.hypot(x-prev.x,z-prev.z)<1.5&&Math.abs(acc-prev.acc)<prev.acc*.25&&(hd==null)===(prev.hd==null)&&(hd==null||Math.abs(((hd-prev.hd+540)%360)-180)<15)){prev.t=Date.now();return}
+ if(prev&&gps.inside===inside(x,z)&&Math.hypot(x-prev.x,z-prev.z)<1.5&&Math.abs(acc-prev.acc)<prev.acc*.25&&(hd==null)===(prev.hd==null)&&(hd==null||Math.abs(((hd-prev.hd+540)%360)-180)<15)){prev.t=Date.now();if(gps.inside)favFix(prev);return}   // the après check still counts the time spent here
  mapInvalidate();gps.fix={x,z,acc,hd,t:Date.now()};
  if(!inside(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
  const first=!gps.inside;gps.inside=true;
  if(mode==='over'&&!st.ride){st.pos.set(x,0,z);hasMe=true;updateMe()}
- if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn()}
+ if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn();favFix(gps.fix)}
 function onErr(e){if(e.code===1){showToast(NATIVE?'Location is off for SkiTrip. Turn it on in Settings › SkiTrip › Location.':'Location is off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites.',6000);stopGps()}
  else if(!gps.fix)showToast('Can\'t get a GPS fix yet. Keep the map open outdoors for a moment.');setLocBtn()}
 const mapGeoOpt=()=>({filter:2,acc:gps.far?'low':'high'});   // no background message: the dot never keeps watching with the screen locked
@@ -301,13 +302,14 @@ window.uiFitRoute=()=>{tw=null;const o=st.orb;if(isPhone()){o.r=Math.min(24000,o
 window.uiMapTap=()=>{if(sugg.classList.contains('show')){closeSugg();sq.blur();return}if(lyr.classList.contains('show')){lyr.classList.remove('show');return}
  if(active===card||active===listp)hidePage(active);else if(active&&isPhone())setSnap('peek')};
 {const cv=renderer.domElement;let lp=null,n=0;
- const dropAt=(cx,cy)=>{nd.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(nd,cam);const g=groundHit();if(!g)return;const pi=addPin(g.x,g.z);showCard('pin',pi);if(navigator.vibrate)navigator.vibrate(15)};
+ const dropAt=(cx,cy)=>{nd.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(nd,cam);const g=groundHit();if(!g)return;if(favPickAt(g.x,g.z))return;const pi=addPin(g.x,g.z);showCard('pin',pi);if(navigator.vibrate)navigator.vibrate(15)};
  cv.addEventListener('pointerdown',e=>{n++;clearTimeout(lp&&lp.t);if(mode!=='over'||n>1){lp=null;return}
   lp={x:e.clientX,y:e.clientY,btn:e.button,moved:0};if(e.button===0&&e.pointerType!=='mouse')lp.t=setTimeout(()=>{if(lp&&lp.moved<10&&n===1){lp.fired=true;dropAt(lp.x,lp.y)}},520)});
  cv.addEventListener('pointermove',e=>{if(lp){lp.moved=Math.max(lp.moved,Math.hypot(e.clientX-lp.x,e.clientY-lp.y));if(lp.moved>=10)clearTimeout(lp.t)}});
  const upH=e=>{n=Math.max(0,n-1);if(!lp)return;clearTimeout(lp.t);if(e.type==='pointerup'&&lp.btn===2&&lp.moved<6&&mode==='over')dropAt(e.clientX,e.clientY);lp=null};
  cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',upH)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeSugg();lyr.classList.remove('show');if(active)hidePage(active)}});
+/*__FAVS__*/
 /*__DAYS__*/
 /*__TRIP__*/
 }

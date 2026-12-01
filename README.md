@@ -16,6 +16,7 @@ It's a single self-contained HTML page using three.js r128 from a CDN, with no b
 | `source/app/template.html` | The app code, with `__DATA__`, `__HM__` and `__OSM__` placeholders |
 | `source/app/mapfx.js` | Official run lengths (from the resort's piste map table, with on-slope measurements as fallback), direction arrows on the runs, and route focus, which fades everything off the route while directions show |
 | `source/app/ui.js`, `ui.css` | The map-app shell: search, category chips, a side panel (desktop) or bottom sheet (phone), map buttons, and long-press to drop a pin. `assemble.py` inlines both. |
+| `source/app/favs.js` | My places (Home, Locker, Base camp) and the après check. `assemble.py` inlines it at the end of `ui.js`. |
 | `source/data/` | `data.json` (runs, lifts, huts, towns, peaks, grid), `hm2.txt` (heightmap), `osm_towns.json`, `huts.json`, `meta.json` |
 | `source/data/raw/` | Pipeline inputs: OSM pistes (`all.json`), SAT trails, nodes, `H2.npy` terrain |
 | `source/pipeline/` | Python scripts that build the data and assemble the page |
@@ -125,6 +126,28 @@ Send      GPX (gzipped) ──strava_upload──▶ tripapi ──/api/v3/uploa
 Strava's API only accepts finished activities (there is no live tracking), so a day appears on Strava when it ends.
 To switch it on: create the Strava API app (callback domain `brennerjames4-png.github.io`), set `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` on the `tripapi` function, run migration 004 and redeploy the function.
 
+## My places and the après check
+
+`source/app/favs.js`. Everything is saved on the phone only (`localStorage` keys `urc_favs` and `urc_dwell`).
+
+**My places** (the first chip) holds three favourites:
+- **Home**: where you're staying. Pick Hotel, Airbnb, Apartment or Chalet, and add a name and address.
+- **Locker**: your ski locker. Tick "My kit stays at my place" and routes home skip it.
+- **Base camp**: where you go drinking after the slopes. This replaces the old single "basecamp", and an old basecamp moves across by itself.
+
+You place each one by:
+- *Find the address*, which looks it up on OpenStreetMap. This is the only time anything leaves the phone, and only when tapped.
+- *Use my location*.
+- *Pick on the map*: press and hold where it is.
+
+Any hut, town spot or pin card also has **★ Save place**.
+
+Home and Locker join the run network at the nearest lift station, so a route home ends with a walk from the valley station.
+
+**Route home:** *Easiest* or *Quickest*, from where you are, stopping at the locker first unless your kit stays at your place.
+
+**Après check:** with location on, if you stay within 150 m of an après bar (a hut marked après, a town bar, après or night spot, or your base camp) for 30 minutes (`APRES_MIN`) and then move off, a screen asks: *Easiest route home* or *I'm happy to stick to my level*. Time with the phone locked counts as time there, unless the gap is over 6 hours. It doesn't ask if the bar is within 200 m of your Home. It can be switched off in My places.
+
 ## Map rendering (battery)
 
 The 3D map draws on demand, not every frame. One scheduler in `template.html` (`frame()`) draws only when the camera, scene, labels, GPS marker or an animation changed. An idle map draws nothing. Walk and Follow still draw every frame.
@@ -170,6 +193,8 @@ cd mobile && npm install && npm run sync && npm run open
 ```
 
 ## Docs
+
+- [docs/TRIP_FINDER_PLAN.md](docs/TRIP_FINDER_PLAN.md): plan for the future trip finder (dates and budget → ski areas → Booking.com and Airbnb links). Not built.
 
 The full handover and the next-phase plan (database and trip planning) live with the project owner. Key constraints:
 
