@@ -169,7 +169,8 @@ function skiOutbox(force){ski.lastOut=Date.now();if(!authed()||!svOn()||(navigat
  ski.days.filter(d=>(d.state==='queued'||d.state==='processing'||(force&&d.state==='failed'))&&(force||!d.next||d.next<=Date.now())).slice(0,3).forEach(d=>skiSend(d))}
 
 // ---------- connect / disconnect ----------
-async function svRefresh(){if(!authed())return;try{sv.status=await api('strava_status');lsSet(SVK,JSON.stringify(sv.status));sv.err=''}catch(e){sv.err=e.offline?'':e.message}
+async function svRefresh(){if(!authed())return;try{sv.status=await api('strava_status');lsSet(SVK,JSON.stringify(sv.status));sv.err=''}
+ catch(e){if(/unknown action/i.test(e.message||'')){sv.status={configured:false};sv.err=''}else sv.err=e.offline?'':e.message}   // server without Strava yet: "not switched on yet"
  skiGeoUpdate();renderStravaCard();skiOutbox()}
 async function svConnect(){sv.busy=true;sv.err='';renderStravaCard();
  try{const web=/^https?:/.test(location.protocol),r=await api('strava_start',{platform:NAT?'ios':'web',mobile:coarse,redirect:web?new URL('strava-callback.html',location.href).href:undefined});

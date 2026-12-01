@@ -5,16 +5,12 @@
 // github.io page. The function keeps the signed session cookie value and hands it to the client as an opaque token; the
 // client sends it back as `Authorization: Bearer <token>` and the function checks it with Neon Auth (cached briefly).
 //
-// POST JSON {action, ...}. Public: regions, auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
+// POST JSON {action, ...}. Public: regions, lift_status (live lifts and slopes from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
 // Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
 //   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id},
 //   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
-//   set_sharing {trip_id, on}, share_location {trip_id, points[]}, location_status {trip_id},
-//   strava_status, strava_start {platform, redirect?, mobile?}, strava_connect {code, state, scope?}, strava_disconnect,
-//   strava_upload {track_id, file (base64), data_type, name?, description?, stats?}, strava_upload_status {track_id?}.
+//   set_sharing {trip_id, on}, share_location {trip_id, points[]}, location_status {trip_id}.
 // Groups are trips (one group per trip). Invite codes are only for joining; plans need membership.
-// Strava: set STRAVA_CLIENT_ID and STRAVA_CLIENT_SECRET (optional STRAVA_REDIRECT_URI) on the function. Tokens stay in
-// strava_connections; the app never sees them.
 
 const ORIGINS = new Set([
   'https://brennerjames4-png.github.io',
@@ -110,89 +106,6 @@ async function itemOf(trip, id) {
 }
 const newCode = () => 'ski-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 
-// ---------- Strava (connect + upload ski days; tokens never leave this function) ----------
-const STRAVA = 'https://www.strava.com';
-const sv = () => ({ id: process.env.STRAVA_CLIENT_ID || '', secret: process.env.STRAVA_CLIENT_SECRET || '' });
-const stravaOn = () => !!(sv().id && sv().secret);
-// Where Strava sends people back to: a small page on the site that hands the code to the website or the iPhone app.
-// Strava only accepts redirects inside the app's "Authorization Callback Domain" (localhost is always allowed).
-const stravaRedirects = () => [process.env.STRAVA_REDIRECT_URI || SITE + '/SkiTrip/strava-callback.html',
-  'http://localhost:8765/strava-callback.html', 'http://127.0.0.1:8765/strava-callback.html'];
-const TRACK = /^\d{4}-\d{2}-\d{2}(-\d{1,2})?$/;
-const te = new TextEncoder();
-const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const unb64u = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-async function stateSig(body) {
-  const k = await crypto.subtle.importKey('raw', te.encode('skitrip-strava-state:' + sv().secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return b64u(new Uint8Array(await crypto.subtle.sign('HMAC', k, te.encode(body))));
-}
-// OAuth state: signed, 15-minute, tied to the signed-in profile, and says whether to return to the website or the app.
-async function makeState(me, pf) {
-  const body = b64u(te.encode(JSON.stringify({ p: me.id, pf, x: Math.floor(Date.now() / 1000) + 900, n: b64u(crypto.getRandomValues(new Uint8Array(8))) })));
-  return body + '.' + await stateSig(body);
-}
-async function readState(state, me) {
-  const [body, sig] = String(state || '').split('.'), want = body ? await stateSig(body) : '';
-  let diff = !sig || sig.length !== want.length ? 1 : 0; for (let i = 0; i < want.length; i++) diff |= (want.charCodeAt(i) ^ (sig || '').charCodeAt(i));
-  if (diff) throw new Bad('That Strava sign-in link isn\'t valid. Tap Connect with Strava again.');
-  const s = JSON.parse(new TextDecoder().decode(unb64u(body)));
-  if (s.p !== me.id) throw new Bad('That Strava sign-in was started on another SkiTrip account.', 403);
-  if (s.x < Date.now() / 1000) throw new Bad('That Strava sign-in took too long. Tap Connect with Strava again.');
-  return s;
-}
-async function stravaFetch(path, opts = {}) {
-  let r; try { r = await fetch(STRAVA + path, opts); } catch (e) { throw new Bad('Can\'t reach Strava right now. SkiTrip will try again.', 503); }
-  const txt = await r.text(); let j = {}; try { j = JSON.parse(txt) || {}; } catch (e) { }
-  return { r, j };
-}
-const stravaToken = params => stravaFetch('/oauth/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-  body: new URLSearchParams({ client_id: sv().id, client_secret: sv().secret, ...params }).toString() });
-const CONN = `select profile_id, athlete_id, athlete_name, scope, access_token, refresh_token, expires_at from strava_connections where profile_id = $1`;
-// A usable access token, refreshed when it has under 5 minutes left (Strava tokens last 6 h; the refresh token may rotate).
-async function stravaAccess(me, force = false) {
-  const c = await one(CONN, [me.id]);
-  if (!c) throw new Bad('Connect Strava first', 409);
-  if (!force && Date.parse(c.expires_at) - Date.now() > 300000) return c;
-  const { r, j } = await stravaToken({ grant_type: 'refresh_token', refresh_token: c.refresh_token });
-  const dead = (r.status === 400 || r.status === 401) && JSON.stringify(j.errors || j.message || '').match(/refresh_token|RefreshToken|invalid/i);
-  if (dead) { await sql(`delete from strava_connections where profile_id = $1`, [me.id]); throw new Bad('Strava access was removed. Connect Strava again.', 409); }
-  if (!r.ok || !j.access_token) throw new Bad('Strava isn\'t answering. SkiTrip will try again.', 503);
-  await sql(`update strava_connections set access_token = $2, refresh_token = $3, expires_at = to_timestamp($4), updated_at = now() where profile_id = $1`,
-    [me.id, j.access_token, j.refresh_token || c.refresh_token, j.expires_at || Math.floor(Date.now() / 1000) + 21600]);
-  return { ...c, access_token: j.access_token, refresh_token: j.refresh_token || c.refresh_token };
-}
-// Tell Strava to drop SkiTrip's access (new revoke endpoint, then the legacy deauthorize). Best effort.
-async function stravaRevoke(c) {
-  try {
-    const { r } = await stravaFetch('/oauth/revoke', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: 'Basic ' + btoa(sv().id + ':' + sv().secret) },
-      body: new URLSearchParams({ token: c.refresh_token, token_type_hint: 'refresh_token' }).toString() });
-    if (r.ok) return true;
-    const d = await stravaFetch('/oauth/deauthorize', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ access_token: c.access_token }).toString() });
-    return d.r.ok;
-  } catch (e) { return false; }
-}
-const UPL = `select track_id, to_char(day, 'YYYY-MM-DD') as day, name, sport_type, upload_id::text as upload_id, activity_id::text as activity_id, status, error,
-    runs, vertical_m, distance_m, updated_at from strava_uploads`;
-const uplView = u => u && ({ track_id: u.track_id, day: u.day, name: u.name, sport_type: u.sport_type, status: u.status, error: u.error,
-  activity_id: u.activity_id || null, url: u.activity_id ? `${STRAVA}/activities/${u.activity_id}` : null,
-  runs: u.runs, vertical_m: u.vertical_m, distance_m: u.distance_m, updated_at: u.updated_at });
-// Ask Strava how an upload is doing and record the answer. "duplicate of activity N" counts as done: it's already there.
-async function pollUpload(me, u) {
-  if (!u.upload_id) return u;
-  let c = await stravaAccess(me), { r, j } = await stravaFetch(`/api/v3/uploads/${u.upload_id}`, { headers: { Authorization: 'Bearer ' + c.access_token } });
-  if (r.status === 401) { c = await stravaAccess(me, true); ({ r, j } = await stravaFetch(`/api/v3/uploads/${u.upload_id}`, { headers: { Authorization: 'Bearer ' + c.access_token } })); }
-  if (r.status === 429 || r.status >= 500) return u;
-  let status = 'processing', act = null, err = null;
-  if (r.status === 404) { status = 'error'; err = 'Strava lost this upload. SkiTrip will send it again.'; }
-  else if (j.activity_id) { status = 'ready'; act = String(j.activity_id); }
-  else if (j.error) { const m = String(j.error).match(/duplicate of (?:activity )?(\d+)/i); if (m) { status = 'duplicate'; act = m[1]; } else { status = 'error'; err = String(j.error).slice(0, 300); } }
-  else if (/deleted/i.test(j.status || '')) { status = 'error'; err = 'The activity was deleted on Strava.'; }
-  if (status === 'processing') return u;
-  return await write1(`u as (update strava_uploads set status = $3, activity_id = $4::bigint, error = $5, updated_at = now()
-      where profile_id = $1 and track_id = $2 returning *), t as (${UPL.replace('from strava_uploads', 'from u')})`, [me.id, u.track_id, status, act, err]);
-}
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
 const ITEMS = `select i.id, i.day, to_char(i.start_time, 'HH24:MI') as start_time, to_char(i.end_time, 'HH24:MI') as end_time,
     i.kind, i.title, i.place_id, i.notes, i.route, i.sort_order, i.created_by, i.updated_at,
     coalesce((select json_agg(json_build_object('profile_id', pp.profile_id, 'status', pp.status))
@@ -284,9 +197,6 @@ const PRIVATE = {
   // hands groups you own to another signed-in member, and leaves plan items you added credited to "Former member".
   async delete_account(b, user, me) {
     if (b.confirm !== 'DELETE') throw new Bad('Confirm first');
-    // Strava: revoke SkiTrip's access and forget the tokens and upload records (skipped if Strava isn't set up).
-    try { const sc = await one(CONN, [me.id]); if (sc) await stravaRevoke(sc);
-      await tx([[`delete from strava_connections where profile_id = $1`, [me.id]], [`delete from strava_uploads where profile_id = $1`, [me.id]]]); } catch (e) { }
     await tx([
       [`delete from trips t where exists (select 1 from trip_members m where m.trip_id = t.id and m.profile_id = $1)
          and not exists (select 1 from trip_members m where m.trip_id = t.id and m.profile_id <> $1)`, [me.id]],
@@ -307,7 +217,7 @@ const PRIVATE = {
   async update_me(b, user, me) {
     const name = str(b.name, 40, 'name');
     const gear = b.gear == null ? null : ['ski', 'board'].includes(b.gear) ? b.gear : (() => { throw new Bad('gear is ski or board'); })();
-    const skill = b.skill == null ? null : ['beginner', 'intermediate', 'advanced', 'expert'].includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
+    const skill = b.skill == null ? null : ['beginner', 'intermediate', 'advanced'].includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
     await sql(`update profiles set display_name = coalesce($2, display_name), default_gear = coalesce($3, default_gear) where id = $1`, [me.id, name, gear]);
     if (gear || skill) await sql(`update trip_members set gear = coalesce($2, gear), skill = coalesce($3, skill) where profile_id = $1`, [me.id, gear, skill]);
     return { ok: true };
@@ -407,100 +317,6 @@ const PRIVATE = {
       from trip_members m where m.trip_id = $1 and m.profile_id = $2`, [trip.id, me.id]) };
   },
 
-  // ---------- Strava ----------
-  async strava_status(_b, user, me) {
-    if (!stravaOn()) return { configured: false, connected: false, uploads: [] };
-    const c = await one(`select athlete_id::text as athlete_id, athlete_name, scope from strava_connections where profile_id = $1`, [me.id]);
-    const uploads = await many(UPL + ` where profile_id = $1 order by created_at desc limit 10`, [me.id]);
-    return { configured: true, connected: !!c, athlete: c ? { id: c.athlete_id, name: c.athlete_name, url: `${STRAVA}/athletes/${c.athlete_id}` } : null,
-      can_upload: !!c && /activity:write/.test(c.scope), sport_type: me.gear === 'board' ? 'Snowboard' : 'AlpineSki', uploads: uploads.map(uplView) };
-  },
-  // Step 1 of connecting: the Strava authorize URL, with a signed state. The app opens it in a browser sheet.
-  async strava_start(b, user, me) {
-    if (!stravaOn()) throw new Bad('Strava isn\'t switched on for SkiTrip yet.', 503);
-    const pf = b.platform === 'ios' ? 'ios' : 'web', R = stravaRedirects();
-    const q = new URLSearchParams({ client_id: sv().id, redirect_uri: R.includes(b.redirect) ? b.redirect : R[0], response_type: 'code',
-      approval_prompt: 'auto', scope: 'read,activity:write', state: await makeState(me, pf) });
-    return { url: `${STRAVA}/oauth/${pf === 'ios' || b.mobile ? 'mobile/' : ''}authorize?${q}` };
-  },
-  // Step 2: the code Strava sent back to strava-callback.html. Swap it for tokens and keep them here.
-  async strava_connect(b, user, me) {
-    if (!stravaOn()) throw new Bad('Strava isn\'t switched on for SkiTrip yet.', 503);
-    await readState(b.state, me);
-    const code = str(b.code, 200, 'code'); if (!code) throw new Bad('Strava didn\'t send a sign-in code. Try again.');
-    const { r, j } = await stravaToken({ grant_type: 'authorization_code', code });
-    if (!r.ok || !j.access_token || !j.refresh_token || !j.athlete || !j.athlete.id) throw new Bad('Strava didn\'t accept that sign-in. Tap Connect with Strava again.');
-    const scope = String(j.scope || b.scope || '').trim().split(/[\s,]+/).filter(Boolean).join(',');
-    if (!/(^|,)activity:write(,|$)/.test(scope)) {
-      await stravaRevoke(j);
-      throw new Bad('SkiTrip needs permission to upload your activities. Connect again and leave "Upload your activities" ticked.');
-    }
-    const name = [j.athlete.firstname, j.athlete.lastname].filter(Boolean).join(' ').slice(0, 80) || null;
-    await tx([
-      [`delete from strava_connections where athlete_id = $1 and profile_id <> $2`, [String(j.athlete.id), me.id]],
-      [`insert into strava_connections (profile_id, athlete_id, athlete_name, scope, access_token, refresh_token, expires_at)
-         values ($1, $2::bigint, $3, $4, $5, $6, to_timestamp($7))
-         on conflict (profile_id) do update set athlete_id = excluded.athlete_id, athlete_name = excluded.athlete_name, scope = excluded.scope,
-           access_token = excluded.access_token, refresh_token = excluded.refresh_token, expires_at = excluded.expires_at, connected_at = now(), updated_at = now()`,
-        [me.id, String(j.athlete.id), name, scope, j.access_token, j.refresh_token, j.expires_at || Math.floor(Date.now() / 1000) + 21600]],
-    ]);
-    return PRIVATE.strava_status(b, user, me);
-  },
-  async strava_disconnect(_b, user, me) {
-    const c = await one(CONN, [me.id]);
-    const revoked = c ? await stravaRevoke(c) : true;
-    await tx([[`delete from strava_connections where profile_id = $1`, [me.id]], [`delete from strava_uploads where profile_id = $1`, [me.id]]]);
-    return { ok: true, revoked };
-  },
-  // Send one finished ski day. Safe to call again: a day that's already on Strava isn't sent twice.
-  async strava_upload(b, user, me) {
-    const tid = String(b.track_id || '');
-    if (!TRACK.test(tid)) throw new Bad('Bad track id');
-    const prev = await one(UPL + ` where profile_id = $1 and track_id = $2`, [me.id, tid]);
-    if (prev && (prev.status === 'ready' || prev.status === 'duplicate')) return { upload: uplView(prev), already: true };
-    if (prev && prev.status === 'processing' && prev.upload_id) return { upload: uplView(await pollUpload(me, prev)) };
-    const dt = b.data_type === 'gpx.gz' ? 'gpx.gz' : 'gpx';
-    let bytes; try { bytes = Uint8Array.from(atob(String(b.file || '')), c => c.charCodeAt(0)); } catch (e) { throw new Bad('The track file is damaged'); }
-    if (bytes.length < 100 || bytes.length > 2500000) throw new Bad('The track file is empty or too large');
-    if (dt === 'gpx.gz' ? !(bytes[0] === 0x1f && bytes[1] === 0x8b) : !/^<\?xml[^>]*\?>\s*<gpx[\s>]/.test(new TextDecoder().decode(bytes.subarray(0, 300)))) throw new Bad('That isn\'t a GPX track');
-    const sport = me.gear === 'board' ? 'Snowboard' : 'AlpineSki';
-    const name = str(b.name, 120, 'name') || 'SkiTrip ski day', desc = str(b.description, 1000, 'description');
-    const st = b.stats && typeof b.stats === 'object' ? b.stats : {}, int = v => Number.isFinite(+v) ? Math.max(0, Math.min(1e6, Math.round(+v))) : null;
-    const send = c => {
-      const fd = new FormData();
-      fd.append('file', new Blob([bytes], { type: dt === 'gpx' ? 'application/gpx+xml' : 'application/gzip' }), `skitrip-${tid}.${dt}`);
-      fd.append('data_type', dt); fd.append('sport_type', sport); fd.append('name', name);
-      if (desc) fd.append('description', desc);
-      fd.append('external_id', `skitrip-${me.id.slice(0, 8)}-${tid}`);
-      return stravaFetch('/api/v3/uploads', { method: 'POST', headers: { Authorization: 'Bearer ' + c.access_token }, body: fd });
-    };
-    let { r, j } = await send(await stravaAccess(me));
-    if (r.status === 401) ({ r, j } = await send(await stravaAccess(me, true)));
-    if (r.status === 429) throw new Bad('Strava is busy right now. SkiTrip will try again later.', 503);
-    if (r.status >= 500) throw new Bad('Strava isn\'t answering. SkiTrip will try again.', 503);
-    if (r.status === 401 || r.status === 403) throw new Bad('Strava refused the upload. Connect Strava again.', 409);
-    const dup = String(j.error || '').match(/duplicate of (?:activity )?(\d+)/i);
-    if (!r.ok && !dup) throw new Bad(String(j.error || j.message || 'Strava rejected the track').slice(0, 300), 400);
-    const row = await write1(`t as (insert into strava_uploads (profile_id, track_id, day, name, sport_type, upload_id, activity_id, status, error, runs, vertical_m, distance_m)
-        values ($1, $2, $3::date, $4, $5, $6::bigint, $7::bigint, $8, $9, $10, $11, $12)
-        on conflict (profile_id, track_id) do update set name = excluded.name, sport_type = excluded.sport_type, upload_id = excluded.upload_id,
-          activity_id = excluded.activity_id, status = excluded.status, error = excluded.error, runs = excluded.runs, vertical_m = excluded.vertical_m,
-          distance_m = excluded.distance_m, updated_at = now()
-        returning track_id, to_char(day, 'YYYY-MM-DD') as day, name, sport_type, upload_id::text as upload_id, activity_id::text as activity_id, status, error, runs, vertical_m, distance_m, updated_at)`,
-      [me.id, tid, tid.slice(0, 10), name, sport, j.id_str || (j.id != null ? String(j.id) : null), dup ? dup[1] : (j.activity_id ? String(j.activity_id) : null),
-        dup ? 'duplicate' : j.activity_id ? 'ready' : 'processing', null, int(st.runs), int(st.vertical), int(st.distance)]);
-    // Strava usually finishes in under 2 s: wait a moment so the app can show the link straight away.
-    let u = row;
-    for (let i = 0; i < 3 && u.status === 'processing'; i++) { await sleep(1500); u = await pollUpload(me, u); }
-    return { upload: uplView(u) };
-  },
-  async strava_upload_status(b, user, me) {
-    const rows = b.track_id ? [await one(UPL + ` where profile_id = $1 and track_id = $2`, [me.id, String(b.track_id)])].filter(Boolean)
-      : await many(UPL + ` where profile_id = $1 and status = 'processing' order by created_at desc limit 5`, [me.id]);
-    const out = []; for (const u of rows) out.push(uplView(u.status === 'processing' ? await pollUpload(me, u) : u));
-    return { uploads: out };
-  },
-
   async load(b, user, me) {
     const trip = await tripOf(me, b.trip_id);
     const [members, places, items] = await Promise.all([
@@ -578,9 +394,8 @@ export default {
     try {
       if (!SQL_URL) throw new Error('DATABASE_URL missing');
       const raw = await request.text();
-      if (raw.length > 3500000) throw new Bad('Request too large', 413);
+      if (raw.length > 20000) throw new Bad('Request too large', 413);
       const b = JSON.parse(raw || '{}');
-      if (raw.length > 20000 && b.action !== 'strava_upload') throw new Bad('Request too large', 413);   // only a ski-day track is big
       if (Object.hasOwn(PUBLIC, b.action)) return json(await PUBLIC[b.action](b), 200, origin);
       if (!Object.hasOwn(PRIVATE, b.action)) throw new Bad('Unknown action');
       const user = await userFor(request);

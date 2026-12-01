@@ -933,6 +933,16 @@ const LI=n=>liftObjs.findIndex(o=>o.L.n===n);
 [['Spinale Express','5 Laghi','walk',0],['Spinale Express','Pradalago','walk',0],['5 Laghi','Pradalago','walk',0],['5 Laghi','Miramonti','walk',0],['Spinale Express','Grostè 1 express','bus',720],['Pradalago','Grostè 1 express','bus',720],
  ['Grostè 1 express','Fortini Express','walk',0],['Grostè 1 express',"Nube d'Argento",'walk',0],['Folgarida','Belvedere','bus',600],['Pinzolo - Prà Rodont','Tulot - Malga Cioca','bus',600],['Marilleva 900','Daolasa 1','bus',900]].forEach(([a,b,k,t])=>{
  const i=LI(a),j=LI(b);if(i<0||j<0)return;const A=liftV[i][0],B=liftV[j][0],d=Math.hypot(V[A].x-V[B].x,V[A].z-V[B].z),tt=k==='walk'?d/1.1+30:t;E(A,B,{kind:k,t:tt,d});E(B,A,{kind:k,t:tt,d})});
+// Lifts that are also ridden downhill run top → bottom too, with walks to and from every lift station nearby and onto the pistes at both ends:
+// the Pinzolo–Campiglio Express (Colarin → Mavignola is downhill) and valley gondolas whose bottom station no piste reaches
+// (Marilleva 900, Daolasa 1, Pinzolo – Prà Rodont), which people ride down at the end of the day.
+{const inSki=new Uint8Array(V.length);adj.forEach(es=>es.forEach(e=>{if(e.kind!=='bus'&&e.kind!=='lift')inSki[e.to]=1}));
+ const lk=[];liftV.forEach(([b,t],li)=>{const o=liftObjs[li];if(o.L.a!=='Link'&&!(o.L.t==='g'&&!inSki[b]))return;lk.push(b,t);E(t,b,{kind:'lift',ref:li,t:o.L.m*60+120,dn:1});
+ near(V[t].x,V[t].z,130).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y>=V[t].y-20)E(j,t,{kind:'walk',t:8+d/1.3,d})});
+ // top stations can sit a little below the pistes beside them (Express at Ritorto: 22–40 m), so allow a short walk or skate up onto them
+ near(V[t].x,V[t].z,150).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y<=V[t].y+45)E(t,j,{kind:'walk',t:10+d/1.2+2*Math.max(0,V[j].y-V[t].y),d})});
+ near(V[b].x,V[b].z,110).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y<=V[b].y+20)E(b,j,{kind:'walk',t:5+d/2,d})})});
+ const ends=liftV.flat();lk.forEach(a=>ends.forEach(c=>{const d=Math.hypot(V[a].x-V[c].x,V[a].z-V[c].z);if(a!==c&&d<150){E(a,c,{kind:'walk',t:10+d/1.2,d});E(c,a,{kind:'walk',t:10+d/1.2,d})}}))}
 function nearestV(x,z,pref){let best=-1,bd=1e9;V.forEach((v,i)=>{let d=Math.hypot(v.x-x,v.z-z);if(pref==='lift'&&v.info.lift==null)d+=200;if(d<bd){bd=d;best=i}});return[best,bd]}
 
 // places
@@ -984,7 +994,7 @@ function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[st
   if(e.kind==='link'&&last){last.t+=e.t;last.d+=e.d||0;return}
   if(e.kind==='run'||(e.kind==='walk'&&last&&last.kind==='ski'&&(e.d||0)<60)){const o=e.kind==='run'?runs[e.ref]:null;if(last&&last.kind==='ski'){last.t+=e.t;last.d+=e.d||0;if(o){last.ks.add(o.r.k);if(o.r.n&&!last.names.includes(runName(o)))last.names.push(runName(o))}return}
    steps.push({kind:'ski',t:e.t,d:e.d||0,ks:new Set(o?[o.r.k]:[]),names:o&&o.r.n?[runName(o)]:[]});return}
-  const key=e.kind+':'+(e.ref??'');if(last&&last.key===key){last.t+=e.t;last.d+=e.d||0;return}steps.push({key,kind:e.kind,ref:e.ref,t:e.t,d:e.d||0})});return steps}
+  const key=e.kind+':'+(e.ref??'')+(e.dn?':dn':'');if(last&&last.key===key){last.t+=e.t;last.d+=e.d||0;return}steps.push({key,kind:e.kind,ref:e.ref,dn:!!e.dn,t:e.t,d:e.d||0})});return steps}
 function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=italyNow();let t0=$('rTime').value==='now'?N.h*3600:+$('rTime').value*3600;
  let src,startName;if(fv==='me'){if(!hasMe&&mode==='over'){$('rOut').innerHTML='<p class="warn">Go into Walk or Follow, or tap “I\'m here” on a place, so the map knows where you are.</p>';return}src=nearestV(st.pos.x,st.pos.z)[0];startName='your position'}else{src=PL[+fv].v;startName=PL[+fv].n}
  const legs=[...stops.map(s=>({p:s.p,stay:s.stay})),{p:+$('rTo').value,stay:0}];
@@ -994,13 +1004,13 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
    navLegs.push({path:R.path,src:cur,dst:P.v,name:cleanN(P.n)});
    legSteps(R).forEach(s=>{const at=clock;let html='';
     if(s.kind==='lift'){const L=liftObjs[s.ref].L,lv=liveLift(s.ref,day);nl++;const wait=at<8.5*3600?8.5*3600-at:0;s.t+=wait;if(lv?!lv.open:!liftOpen(L,day))(lv?shutLive:shut).add(L.n);else if(at+wait>hm(L.cl)*3600)late.push(`${L.n} (last ride ${L.cl})`);
-     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · to ${uAltH(L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
+     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${s.dn?'down ':''}to ${uAltH(s.dn?L.zb:L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='ski'){if(s.d<80&&!s.names.length){clock+=s.t;return}if(s.ks.has('K'))hasK=true;if(s.ks.has('R'))hasR=true;const w=s.ks.has('K')?'K':s.ks.has('R')?'R':s.ks.has('P')?'P':'B';
      html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${uLen(s.d,true)} · ${w==='K'?'includes black':w==='R'?'red':'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='bus')html=`<li><i class="walk"></i><div><b>Ski bus / transfer</b><br><span>about ${fmtDur(s.t)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${uLen(s.d,true)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     clock+=s.t;if(html)li.push(html)});
-   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run'){fR.add(e.ref);const lv=liveRun(e.ref,day);if(lv&&!lv.open&&runs[e.ref].r.n)shutRuns.add(runName(runs[e.ref]))}else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
+   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run'){fR.add(e.ref);const lv=liveRun(e.ref,day);if(lv&&!lv.open&&runs[e.ref].r.n)shutRuns.add(runName(runs[e.ref]))}else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')(e.dn?[...liftObjs[e.ref].path].reverse():liftObjs[e.ref].path).forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
   if(P.walk>60){const wt=P.walk/1.1;li.push(`<li><i class="walk"></i><div><b>Walk to ${cleanN(P.n)}</b><br><span>about ${uLen(P.walk,true)} off the piste</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=wt*2*(leg.stay?1:0)}
   if(leg!==legs[legs.length-1]){li.push(`<li class="stopx"><i style="background:var(--gold)"></i><div><b>Stop: ${cleanN(P.n)}</b><br><span>${leg.stay?'stay '+leg.stay+' min':'pass by'}${P.hut!=null?' · '+huts[P.hut].hrs:''}</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=leg.stay*60}}
  const last=PL[legs[legs.length-1].p];li.push(`<li><i style="background:var(--gold)"></i><div><b>Arrive: ${cleanN(last.n)}</b></div><span>${fmtT(clock/3600)}</span></li>`);
@@ -1961,7 +1971,8 @@ function skiOutbox(force){ski.lastOut=Date.now();if(!authed()||!svOn()||(navigat
  ski.days.filter(d=>(d.state==='queued'||d.state==='processing'||(force&&d.state==='failed'))&&(force||!d.next||d.next<=Date.now())).slice(0,3).forEach(d=>skiSend(d))}
 
 // ---------- connect / disconnect ----------
-async function svRefresh(){if(!authed())return;try{sv.status=await api('strava_status');lsSet(SVK,JSON.stringify(sv.status));sv.err=''}catch(e){sv.err=e.offline?'':e.message}
+async function svRefresh(){if(!authed())return;try{sv.status=await api('strava_status');lsSet(SVK,JSON.stringify(sv.status));sv.err=''}
+ catch(e){if(/unknown action/i.test(e.message||'')){sv.status={configured:false};sv.err=''}else sv.err=e.offline?'':e.message}   // server without Strava yet: "not switched on yet"
  skiGeoUpdate();renderStravaCard();skiOutbox()}
 async function svConnect(){sv.busy=true;sv.err='';renderStravaCard();
  try{const web=/^https?:/.test(location.protocol),r=await api('strava_start',{platform:NAT?'ios':'web',mobile:coarse,redirect:web?new URL('strava-callback.html',location.href).href:undefined});
@@ -2813,14 +2824,14 @@ const navCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // legs: [{path:[{v,e,from}], src, dst, name, last}] (path from route()). Each point carries the edge that arrives at it.
 function navBuild(legs){const P=[],legEnd=[];const add=(x,z,tag)=>{const q=P[P.length-1];if(q&&Math.hypot(q.x-x,q.z-z)<.5){if(tag.v!=null&&q.v==null)q.v=tag.v;return}P.push(Object.assign({x,z},tag))};
  legs.forEach((L,li)=>{if(!P.length){if(L.from)add(L.from.x,L.from.z,{kind:'start',leg:li});add(V[L.src].x,V[L.src].z,{kind:L.from?'link':'start',v:L.src,leg:li})}
-  L.path.forEach(s=>{const e=s.e;if(e.kind==='lift'){const p=liftObjs[e.ref].path;add(p[0].x,p[0].z,{kind:'walk',leg:li});for(let i=1;i<p.length;i++)add(p[i].x,p[i].z,{kind:'lift',ref:e.ref,leg:li});P[P.length-1].v=s.v}
+  L.path.forEach(s=>{const e=s.e;if(e.kind==='lift'){const p=e.dn?[...liftObjs[e.ref].path].reverse():liftObjs[e.ref].path;add(p[0].x,p[0].z,{kind:'walk',leg:li});for(let i=1;i<p.length;i++)add(p[i].x,p[i].z,{kind:'lift',ref:e.ref,dn:!!e.dn,leg:li});P[P.length-1].v=s.v}
    else add(V[s.v].x,V[s.v].z,{kind:e.kind,ref:e.ref,v:s.v,leg:li})});legEnd.push(P.length-1)});
  const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i].x-P[i-1].x,P[i].z-P[i-1].z));
  nav.P=P;nav.cum=cum;
  // segments: what you're on between decision points
- const ident=q=>{if(q.kind==='run'){const o=runs[q.ref];return o.r.n&&!isShared(o.r)?'run:'+runKey(o.r):'run:~'}if(q.kind==='lift')return'lift:'+q.ref;if(q.kind==='bus')return'bus';if(q.kind==='walk')return'walk';return null};
+ const ident=q=>{if(q.kind==='run'){const o=runs[q.ref];return o.r.n&&!isShared(o.r)?'run:'+runKey(o.r):'run:~'}if(q.kind==='lift')return'lift:'+q.ref+(q.dn?':dn':'');if(q.kind==='bus')return'bus';if(q.kind==='walk')return'walk';return null};
  let segs=[];for(let i=1;i<P.length;i++){const id=ident(P[i]);if(id==null)continue;const g=segs[segs.length-1];
-  if(g&&g.id===id&&g.leg===P[i].leg){g.i1=i;continue}segs.push({id,i0:i-1,i1:i,leg:P[i].leg,kind:P[i].kind,ref:P[i].ref})}
+  if(g&&g.id===id&&g.leg===P[i].leg){g.i1=i;continue}segs.push({id,i0:i-1,i1:i,leg:P[i].leg,kind:P[i].kind,ref:P[i].ref,dn:P[i].dn})}
  const segLen=g=>cum[g.i1]-cum[g.i0];
  // short walks between ski stretches and short unnamed connectors between named runs are just links
  segs=segs.filter((g,k)=>{const a=segs[k-1],b=segs[k+1];if(g.kind==='walk'&&segLen(g)<60&&a&&b&&a.kind==='run'&&b.kind==='run')return false;
@@ -2834,7 +2845,7 @@ function navBuild(legs){const P=[],legEnd=[];const add=(x,z,tag)=>{const q=P[P.l
    const after=Bn&&Bn.kind==='run'?runs[Bn.ref]:null;let tail='',tailS='';
    if(after&&after.r.n){const b0=navBear(P[Math.max(B.i0,B.i1-3)],P[B.i1]),b1=navBear(navAt(cum[B.i1]),navAt(cum[B.i1]+60)),r=navRel(b0,b1);
     tail=`, then take ${navRunSay(after)}${r<-60?' to the left':r>60?' to the right':''}`;tailS=` → ${navRunShort(after)}`}
-   M(B.i1,{icon:'lift-off',say:'get off at the top'+tail,short:'Get off at top'+tailS,nowSay:'get off'});continue}
+   const end=B.dn?'bottom':'top';M(B.i1,{icon:'lift-off',say:`get off at the ${end}`+tail,short:`Get off at ${end}`+tailS,nowSay:'get off',dn:B.dn});continue}
   if(B.kind==='bus'){M(B.i0,{icon:'bus',say:'take the ski bus',short:'Ski bus',nowSay:'take the ski bus'});continue}
   if(B.kind==='walk'){if(segLen(B)>=100){const nx=Bn&&Bn.leg===B.leg?(Bn.kind==='lift'?liftObjs[Bn.ref].L.n:Bn.kind==='bus'?'the ski bus':''):legs[B.leg].name,v=A&&A.kind==='run'?'leave the piste and walk':'walk';
    M(B.i0,{icon:'walk',say:nx?`${v} to ${nx}`:v,short:'Walk'+(nx?' to '+nx.replace(/^the /,''):''),nowSay:v})}continue}
@@ -2842,7 +2853,7 @@ function navBuild(legs){const P=[],legEnd=[];const add=(x,z,tag)=>{const q=P[P.l
  // stops and arrival
  legs.forEach((L,li)=>{const i=legEnd[li];M(i,L.last?{leg:li,icon:'arrive',say:`you have arrived at ${L.name}`,short:'Arrived',arrive:true}:{leg:li,icon:'stop',say:`you have reached your stop, ${L.name}`,short:'Stop: '+L.name,stop:true})});
  man.sort((a,b)=>a.at-b.at);
- for(let k=man.length-1;k>0;k--){const a=man[k-1],b=man[k];if(a.icon==='lift-off'&&(b.arrive||b.stop)&&b.at-a.at<45){b.aheadSay=`get off at the top, that's ${legs[b.leg].name}`;man.splice(k-1,1)}}
+ for(let k=man.length-1;k>0;k--){const a=man[k-1],b=man[k];if(a.icon==='lift-off'&&(b.arrive||b.stop)&&b.at-a.at<45){b.aheadSay=`get off at the ${a.dn?'bottom':'top'}, that's ${legs[b.leg].name}`;man.splice(k-1,1)}}
  // join manoeuvres that come close together into one announcement ("…, then take the …")
  for(let k=0;k<man.length-1;k++){const a=man[k],b=man[k+1];if(b.at-a.at<45&&!a.arrive&&!b.arrive){a.then=b}}
  nav.man=man;nav.segs=sg;return man}
@@ -2938,7 +2949,7 @@ function navReroute(x,z){const legs=nav.legs;if(!legs)return;const ix=nav.cum.fi
  const pts=navDrawPts(nl);if(typeof drawRoute==='function'){drawRoute(pts);const fR=new Set(),fL=new Set();nl.forEach(L=>L.path.forEach(s=>{if(s.e.kind==='run')fR.add(s.e.ref);else if(s.e.kind==='lift')fL.add(s.e.ref)}));routeFocus(fR,fL);if(lastRoute)lastRoute.pts=pts;if(typeof mapInvalidate==='function')mapInvalidate()}
  navTick()}
 function navDrawPts(legs){const pts=[{x:V[legs[0].src].x,y:V[legs[0].src].y,z:V[legs[0].src].z}];legs.forEach(L=>L.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];
- if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})}));return pts}
+ if(e.kind==='lift')(e.dn?[...liftObjs[e.ref].path].reverse():liftObjs[e.ref].path).forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})}));return pts}
 
 // ---------- location feed (the app's one shared watcher, geoSub in strava.js, so it keeps running screen-locked in the app) ----------
 function navWatchStart(){if(nav.watchId!=null)return;nav.watchId='hub';

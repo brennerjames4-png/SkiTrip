@@ -595,6 +595,16 @@ const LI=n=>liftObjs.findIndex(o=>o.L.n===n);
 [['Spinale Express','5 Laghi','walk',0],['Spinale Express','Pradalago','walk',0],['5 Laghi','Pradalago','walk',0],['5 Laghi','Miramonti','walk',0],['Spinale Express','Grostè 1 express','bus',720],['Pradalago','Grostè 1 express','bus',720],
  ['Grostè 1 express','Fortini Express','walk',0],['Grostè 1 express',"Nube d'Argento",'walk',0],['Folgarida','Belvedere','bus',600],['Pinzolo - Prà Rodont','Tulot - Malga Cioca','bus',600],['Marilleva 900','Daolasa 1','bus',900]].forEach(([a,b,k,t])=>{
  const i=LI(a),j=LI(b);if(i<0||j<0)return;const A=liftV[i][0],B=liftV[j][0],d=Math.hypot(V[A].x-V[B].x,V[A].z-V[B].z),tt=k==='walk'?d/1.1+30:t;E(A,B,{kind:k,t:tt,d});E(B,A,{kind:k,t:tt,d})});
+// Lifts that are also ridden downhill run top → bottom too, with walks to and from every lift station nearby and onto the pistes at both ends:
+// the Pinzolo–Campiglio Express (Colarin → Mavignola is downhill) and valley gondolas whose bottom station no piste reaches
+// (Marilleva 900, Daolasa 1, Pinzolo – Prà Rodont), which people ride down at the end of the day.
+{const inSki=new Uint8Array(V.length);adj.forEach(es=>es.forEach(e=>{if(e.kind!=='bus'&&e.kind!=='lift')inSki[e.to]=1}));
+ const lk=[];liftV.forEach(([b,t],li)=>{const o=liftObjs[li];if(o.L.a!=='Link'&&!(o.L.t==='g'&&!inSki[b]))return;lk.push(b,t);E(t,b,{kind:'lift',ref:li,t:o.L.m*60+120,dn:1});
+ near(V[t].x,V[t].z,130).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y>=V[t].y-20)E(j,t,{kind:'walk',t:8+d/1.3,d})});
+ // top stations can sit a little below the pistes beside them (Express at Ritorto: 22–40 m), so allow a short walk or skate up onto them
+ near(V[t].x,V[t].z,150).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y<=V[t].y+45)E(t,j,{kind:'walk',t:10+d/1.2+2*Math.max(0,V[j].y-V[t].y),d})});
+ near(V[b].x,V[b].z,110).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y<=V[b].y+20)E(b,j,{kind:'walk',t:5+d/2,d})})});
+ const ends=liftV.flat();lk.forEach(a=>ends.forEach(c=>{const d=Math.hypot(V[a].x-V[c].x,V[a].z-V[c].z);if(a!==c&&d<150){E(a,c,{kind:'walk',t:10+d/1.2,d});E(c,a,{kind:'walk',t:10+d/1.2,d})}}))}
 function nearestV(x,z,pref){let best=-1,bd=1e9;V.forEach((v,i)=>{let d=Math.hypot(v.x-x,v.z-z);if(pref==='lift'&&v.info.lift==null)d+=200;if(d<bd){bd=d;best=i}});return[best,bd]}
 
 // places
@@ -646,7 +656,7 @@ function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[st
   if(e.kind==='link'&&last){last.t+=e.t;last.d+=e.d||0;return}
   if(e.kind==='run'||(e.kind==='walk'&&last&&last.kind==='ski'&&(e.d||0)<60)){const o=e.kind==='run'?runs[e.ref]:null;if(last&&last.kind==='ski'){last.t+=e.t;last.d+=e.d||0;if(o){last.ks.add(o.r.k);if(o.r.n&&!last.names.includes(runName(o)))last.names.push(runName(o))}return}
    steps.push({kind:'ski',t:e.t,d:e.d||0,ks:new Set(o?[o.r.k]:[]),names:o&&o.r.n?[runName(o)]:[]});return}
-  const key=e.kind+':'+(e.ref??'');if(last&&last.key===key){last.t+=e.t;last.d+=e.d||0;return}steps.push({key,kind:e.kind,ref:e.ref,t:e.t,d:e.d||0})});return steps}
+  const key=e.kind+':'+(e.ref??'')+(e.dn?':dn':'');if(last&&last.key===key){last.t+=e.t;last.d+=e.d||0;return}steps.push({key,kind:e.kind,ref:e.ref,dn:!!e.dn,t:e.t,d:e.d||0})});return steps}
 function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=italyNow();let t0=$('rTime').value==='now'?N.h*3600:+$('rTime').value*3600;
  let src,startName;if(fv==='me'){if(!hasMe&&mode==='over'){$('rOut').innerHTML='<p class="warn">Go into Walk or Follow, or tap “I\'m here” on a place, so the map knows where you are.</p>';return}src=nearestV(st.pos.x,st.pos.z)[0];startName='your position'}else{src=PL[+fv].v;startName=PL[+fv].n}
  const legs=[...stops.map(s=>({p:s.p,stay:s.stay})),{p:+$('rTo').value,stay:0}];
@@ -656,13 +666,13 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
    navLegs.push({path:R.path,src:cur,dst:P.v,name:cleanN(P.n)});
    legSteps(R).forEach(s=>{const at=clock;let html='';
     if(s.kind==='lift'){const L=liftObjs[s.ref].L,lv=liveLift(s.ref,day);nl++;const wait=at<8.5*3600?8.5*3600-at:0;s.t+=wait;if(lv?!lv.open:!liftOpen(L,day))(lv?shutLive:shut).add(L.n);else if(at+wait>hm(L.cl)*3600)late.push(`${L.n} (last ride ${L.cl})`);
-     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · to ${uAltH(L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
+     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${s.dn?'down ':''}to ${uAltH(s.dn?L.zb:L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='ski'){if(s.d<80&&!s.names.length){clock+=s.t;return}if(s.ks.has('K'))hasK=true;if(s.ks.has('R'))hasR=true;const w=s.ks.has('K')?'K':s.ks.has('R')?'R':s.ks.has('P')?'P':'B';
      html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${uLen(s.d,true)} · ${w==='K'?'includes black':w==='R'?'red':'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='bus')html=`<li><i class="walk"></i><div><b>Ski bus / transfer</b><br><span>about ${fmtDur(s.t)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${uLen(s.d,true)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     clock+=s.t;if(html)li.push(html)});
-   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run'){fR.add(e.ref);const lv=liveRun(e.ref,day);if(lv&&!lv.open&&runs[e.ref].r.n)shutRuns.add(runName(runs[e.ref]))}else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
+   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run'){fR.add(e.ref);const lv=liveRun(e.ref,day);if(lv&&!lv.open&&runs[e.ref].r.n)shutRuns.add(runName(runs[e.ref]))}else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')(e.dn?[...liftObjs[e.ref].path].reverse():liftObjs[e.ref].path).forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
   if(P.walk>60){const wt=P.walk/1.1;li.push(`<li><i class="walk"></i><div><b>Walk to ${cleanN(P.n)}</b><br><span>about ${uLen(P.walk,true)} off the piste</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=wt*2*(leg.stay?1:0)}
   if(leg!==legs[legs.length-1]){li.push(`<li class="stopx"><i style="background:var(--gold)"></i><div><b>Stop: ${cleanN(P.n)}</b><br><span>${leg.stay?'stay '+leg.stay+' min':'pass by'}${P.hut!=null?' · '+huts[P.hut].hrs:''}</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=leg.stay*60}}
  const last=PL[legs[legs.length-1].p];li.push(`<li><i style="background:var(--gold)"></i><div><b>Arrive: ${cleanN(last.n)}</b></div><span>${fmtT(clock/3600)}</span></li>`);

@@ -49,14 +49,14 @@ const navCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // legs: [{path:[{v,e,from}], src, dst, name, last}] (path from route()). Each point carries the edge that arrives at it.
 function navBuild(legs){const P=[],legEnd=[];const add=(x,z,tag)=>{const q=P[P.length-1];if(q&&Math.hypot(q.x-x,q.z-z)<.5){if(tag.v!=null&&q.v==null)q.v=tag.v;return}P.push(Object.assign({x,z},tag))};
  legs.forEach((L,li)=>{if(!P.length){if(L.from)add(L.from.x,L.from.z,{kind:'start',leg:li});add(V[L.src].x,V[L.src].z,{kind:L.from?'link':'start',v:L.src,leg:li})}
-  L.path.forEach(s=>{const e=s.e;if(e.kind==='lift'){const p=liftObjs[e.ref].path;add(p[0].x,p[0].z,{kind:'walk',leg:li});for(let i=1;i<p.length;i++)add(p[i].x,p[i].z,{kind:'lift',ref:e.ref,leg:li});P[P.length-1].v=s.v}
+  L.path.forEach(s=>{const e=s.e;if(e.kind==='lift'){const p=e.dn?[...liftObjs[e.ref].path].reverse():liftObjs[e.ref].path;add(p[0].x,p[0].z,{kind:'walk',leg:li});for(let i=1;i<p.length;i++)add(p[i].x,p[i].z,{kind:'lift',ref:e.ref,dn:!!e.dn,leg:li});P[P.length-1].v=s.v}
    else add(V[s.v].x,V[s.v].z,{kind:e.kind,ref:e.ref,v:s.v,leg:li})});legEnd.push(P.length-1)});
  const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i].x-P[i-1].x,P[i].z-P[i-1].z));
  nav.P=P;nav.cum=cum;
  // segments: what you're on between decision points
- const ident=q=>{if(q.kind==='run'){const o=runs[q.ref];return o.r.n&&!isShared(o.r)?'run:'+runKey(o.r):'run:~'}if(q.kind==='lift')return'lift:'+q.ref;if(q.kind==='bus')return'bus';if(q.kind==='walk')return'walk';return null};
+ const ident=q=>{if(q.kind==='run'){const o=runs[q.ref];return o.r.n&&!isShared(o.r)?'run:'+runKey(o.r):'run:~'}if(q.kind==='lift')return'lift:'+q.ref+(q.dn?':dn':'');if(q.kind==='bus')return'bus';if(q.kind==='walk')return'walk';return null};
  let segs=[];for(let i=1;i<P.length;i++){const id=ident(P[i]);if(id==null)continue;const g=segs[segs.length-1];
-  if(g&&g.id===id&&g.leg===P[i].leg){g.i1=i;continue}segs.push({id,i0:i-1,i1:i,leg:P[i].leg,kind:P[i].kind,ref:P[i].ref})}
+  if(g&&g.id===id&&g.leg===P[i].leg){g.i1=i;continue}segs.push({id,i0:i-1,i1:i,leg:P[i].leg,kind:P[i].kind,ref:P[i].ref,dn:P[i].dn})}
  const segLen=g=>cum[g.i1]-cum[g.i0];
  // short walks between ski stretches and short unnamed connectors between named runs are just links
  segs=segs.filter((g,k)=>{const a=segs[k-1],b=segs[k+1];if(g.kind==='walk'&&segLen(g)<60&&a&&b&&a.kind==='run'&&b.kind==='run')return false;
@@ -70,7 +70,7 @@ function navBuild(legs){const P=[],legEnd=[];const add=(x,z,tag)=>{const q=P[P.l
    const after=Bn&&Bn.kind==='run'?runs[Bn.ref]:null;let tail='',tailS='';
    if(after&&after.r.n){const b0=navBear(P[Math.max(B.i0,B.i1-3)],P[B.i1]),b1=navBear(navAt(cum[B.i1]),navAt(cum[B.i1]+60)),r=navRel(b0,b1);
     tail=`, then take ${navRunSay(after)}${r<-60?' to the left':r>60?' to the right':''}`;tailS=` → ${navRunShort(after)}`}
-   M(B.i1,{icon:'lift-off',say:'get off at the top'+tail,short:'Get off at top'+tailS,nowSay:'get off'});continue}
+   const end=B.dn?'bottom':'top';M(B.i1,{icon:'lift-off',say:`get off at the ${end}`+tail,short:`Get off at ${end}`+tailS,nowSay:'get off',dn:B.dn});continue}
   if(B.kind==='bus'){M(B.i0,{icon:'bus',say:'take the ski bus',short:'Ski bus',nowSay:'take the ski bus'});continue}
   if(B.kind==='walk'){if(segLen(B)>=100){const nx=Bn&&Bn.leg===B.leg?(Bn.kind==='lift'?liftObjs[Bn.ref].L.n:Bn.kind==='bus'?'the ski bus':''):legs[B.leg].name,v=A&&A.kind==='run'?'leave the piste and walk':'walk';
    M(B.i0,{icon:'walk',say:nx?`${v} to ${nx}`:v,short:'Walk'+(nx?' to '+nx.replace(/^the /,''):''),nowSay:v})}continue}
@@ -78,7 +78,7 @@ function navBuild(legs){const P=[],legEnd=[];const add=(x,z,tag)=>{const q=P[P.l
  // stops and arrival
  legs.forEach((L,li)=>{const i=legEnd[li];M(i,L.last?{leg:li,icon:'arrive',say:`you have arrived at ${L.name}`,short:'Arrived',arrive:true}:{leg:li,icon:'stop',say:`you have reached your stop, ${L.name}`,short:'Stop: '+L.name,stop:true})});
  man.sort((a,b)=>a.at-b.at);
- for(let k=man.length-1;k>0;k--){const a=man[k-1],b=man[k];if(a.icon==='lift-off'&&(b.arrive||b.stop)&&b.at-a.at<45){b.aheadSay=`get off at the top, that's ${legs[b.leg].name}`;man.splice(k-1,1)}}
+ for(let k=man.length-1;k>0;k--){const a=man[k-1],b=man[k];if(a.icon==='lift-off'&&(b.arrive||b.stop)&&b.at-a.at<45){b.aheadSay=`get off at the ${a.dn?'bottom':'top'}, that's ${legs[b.leg].name}`;man.splice(k-1,1)}}
  // join manoeuvres that come close together into one announcement ("…, then take the …")
  for(let k=0;k<man.length-1;k++){const a=man[k],b=man[k+1];if(b.at-a.at<45&&!a.arrive&&!b.arrive){a.then=b}}
  nav.man=man;nav.segs=sg;return man}
@@ -174,7 +174,7 @@ function navReroute(x,z){const legs=nav.legs;if(!legs)return;const ix=nav.cum.fi
  const pts=navDrawPts(nl);if(typeof drawRoute==='function'){drawRoute(pts);const fR=new Set(),fL=new Set();nl.forEach(L=>L.path.forEach(s=>{if(s.e.kind==='run')fR.add(s.e.ref);else if(s.e.kind==='lift')fL.add(s.e.ref)}));routeFocus(fR,fL);if(lastRoute)lastRoute.pts=pts;if(typeof mapInvalidate==='function')mapInvalidate()}
  navTick()}
 function navDrawPts(legs){const pts=[{x:V[legs[0].src].x,y:V[legs[0].src].y,z:V[legs[0].src].z}];legs.forEach(L=>L.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];
- if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})}));return pts}
+ if(e.kind==='lift')(e.dn?[...liftObjs[e.ref].path].reverse():liftObjs[e.ref].path).forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})}));return pts}
 
 // ---------- location feed (the app's one shared watcher, geoSub in strava.js, so it keeps running screen-locked in the app) ----------
 function navWatchStart(){if(nav.watchId!=null)return;nav.watchId='hub';
