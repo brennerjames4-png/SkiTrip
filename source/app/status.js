@@ -5,14 +5,16 @@
 // Folgarida–Marilleva): https://www.ski.it/en/info-live/lift-status and /slopes. Each row has the lift or slope number,
 // name, open/closed, opening hours, season dates and (lifts) base and top height.
 //   iPhone app: fetched straight from ski.it with the native HTTP plugin (no browser cross-site limits).
-//   Website: the trip API's lift_status action reads the same tables (db/api/index.mjs) — needs that server release.
+//   Website: the trip API's lift_status action reads the same tables (db/api/index.mjs, released 1 Dec 2026).
 // Matching to the map: lifts by base and top height (within 30 m) plus name, slopes by piste number, else name in the
 // same area. Rows the map doesn't have (fun parks, magic carpets, the zip line) are ignored; runs ski.it doesn't list keep
 // the season calendar. The last reading is kept on the phone for the same day, so the map is right even offline.
 // Effects: closed runs and lifts stay on the map almost fully faded (routeFocus in mapfx.js), directions go around them
 // (route() in template.html), cards and the Runs / Lifts lists say Open now / Closed today, with an Open / Closed filter.
 const LIVE_KEY='urc_live',LIVE_EVERY=10*60e3;
-const LIVE_SERVER=false;   // website: switch on once the trip API's lift_status action is released (db/api/index.mjs)
+// The trip API's lift_status action (db/api/index.mjs), released 1 Dec 2026. Only from origins the API accepts (the live
+// site and the local preview on :8765), so other local test servers don't log refused requests.
+const LIVE_SERVER=/github\.io$/.test(location.hostname)||location.port==='8765';
 const LIVE_URLS=['https://www.ski.it/en/info-live/lift-status','https://www.ski.it/en/info-live/slopes'];
 const liveNrm=s=>(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // ski.it table number -> our area names
@@ -47,15 +49,17 @@ function liveApply(items,at){const m=liveMatch(items);Object.assign(LIVE,{ok:tru
  if(typeof routeFocus==='function'&&typeof lastFocus!=='undefined')routeFocus(lastFocus[0],lastFocus[1]);
  if(typeof invalidate==='function')invalidate();window.dispatchEvent(new Event('live'));return m.counts}
 
+// iPhone app: straight from ski.it, with the trip API as a backup. Website: the trip API (browsers can't read ski.it).
 async function liveFetch(){const H=NAT&&window.Capacitor.Plugins.CapacitorHttp;
- if(H){const pages=await Promise.all(LIVE_URLS.map(url=>H.get({url,headers:{'Accept-Language':'en'},responseType:'text'})));
-  return pages.flatMap(p=>liveParse(typeof p.data==='string'?p.data:''))}
+ if(H){try{const pages=await Promise.all(LIVE_URLS.map(url=>H.get({url,headers:{'Accept-Language':'en'},responseType:'text'})));
+   const items=pages.flatMap(p=>liveParse(typeof p.data==='string'?p.data:''));if(items.length>=20)return items}catch(e){}
+  const r=await postNative({action:'lift_status'});return r&&r.items||[]}
  if(!LIVE_SERVER)throw new Error('no live source on the website yet');const r=await api('lift_status',{});return r&&r.items||[]}
 let liveBusy=false,liveErr='';
 async function liveRefresh(force){if(liveBusy||(document.hidden&&!force))return;if(!force&&LIVE.ok&&Date.now()-LIVE.at<LIVE_EVERY-5e3)return;liveBusy=true;
  try{const items=await liveFetch();if(items.length<20)throw new Error('the status page looked different');
   const at=Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items}))}
- catch(e){liveErr=NAT?'Couldn\'t reach the lift company for live status.':'Live status comes with the next server update; showing the season calendar.';window.dispatchEvent(new Event('live'))}
+ catch(e){liveErr='Couldn\'t get live status right now; showing the season calendar.';window.dispatchEvent(new Event('live'))}
  finally{liveBusy=false}}
 // Today's last reading first (offline, or before the first refresh lands).
 try{const c=JSON.parse(lsGet(LIVE_KEY)||'null');if(c&&c.items&&c.day===italyNow().day)setTimeout(()=>liveApply(c.items,c.at),0)}catch(e){}
