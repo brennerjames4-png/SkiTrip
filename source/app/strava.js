@@ -13,24 +13,30 @@
 // Strava's API takes finished activities only (no live tracking), so the activity appears when the day ends.
 
 // ---------- one location watcher for the whole app (location sharing + ski-day recording) ----------
-// Every feature subscribes here instead of starting its own watcher. Native: one background watcher with the smallest
-// distance filter anyone asked for; website: one watchPosition.
-const geoHub={subs:new Map(),id:null,key:'',chain:Promise.resolve()};
+// Every feature (the map's blue dot, location sharing, directions, ski-day recording) subscribes here instead of starting
+// its own watcher, so the phone only ever runs one. Native: one watcher with the smallest distance filter anyone asked
+// for; website: one watchPosition.
+// Battery: each subscriber says how precise it needs to be (opt.acc). 'high' keeps the GPS chip on; 'low' asks for
+// ~100 m fixes, which iOS serves from Wi-Fi and cell towers (needs the plugin patch in mobile/scripts/patch-plugins.mjs).
+// The watcher runs at 'high' only while someone needs it. It keeps running with the screen locked only while a
+// subscriber that gives a background message (sharing, directions, recording) is on; the map alone is foreground-only.
+const geoHub={subs:new Map(),id:null,key:'',chain:Promise.resolve(),want:null};
 const BGeo=()=>NAT&&window.Capacitor.Plugins.BackgroundGeolocation;
 function geoSub(name,opt,cb){geoHub.subs.set(name,{opt,cb});geoApply()}
 function geoUnsub(name){if(geoHub.subs.delete(name))geoApply()}
 function geoFix(p,err){for(const s of geoHub.subs.values()){try{s.cb(p,err)}catch(e){console.error(e)}}}
 function geoApply(){const S=[...geoHub.subs.values()];
- const want=S.length?{filter:Math.min(...S.map(s=>s.opt.filter||10)),msg:[...new Set(S.map(s=>s.opt.msg).filter(Boolean))].join(' ')}:null;
- const key=want?want.filter+'|'+want.msg:'';if(key===geoHub.key)return;geoHub.key=key;
+ const want=S.length?{filter:Math.min(...S.map(s=>s.opt.filter||10)),msg:[...new Set(S.map(s=>s.opt.msg).filter(Boolean))].join(' '),
+  acc:S.some(s=>s.opt.acc!=='low')?'high':'low'}:null;
+ const key=want?want.filter+'|'+want.msg+'|'+want.acc:'';if(key===geoHub.key)return;geoHub.key=key;geoHub.want=want;
  geoHub.chain=geoHub.chain.then(async()=>{const id=geoHub.id;geoHub.id=null;
   if(id!=null){if(BGeo())await BGeo().removeWatcher({id}).catch(()=>{});else navigator.geolocation.clearWatch(id)}
   if(!want)return;
-  if(BGeo()){try{geoHub.id=await BGeo().addWatcher({backgroundMessage:want.msg||'SkiTrip is using your location.',backgroundTitle:'SkiTrip',requestPermissions:true,stale:false,distanceFilter:want.filter},
+  if(BGeo()){try{geoHub.id=await BGeo().addWatcher({...(want.msg?{backgroundMessage:want.msg,backgroundTitle:'SkiTrip'}:{}),requestPermissions:true,stale:false,distanceFilter:want.filter,accuracy:want.acc},
     (loc,err)=>{if(err)geoFix(null,{code:err.code==='NOT_AUTHORIZED'?1:2,message:err.message});else if(loc)geoFix({lat:loc.latitude,lon:loc.longitude,acc:loc.accuracy,alt:loc.altitude,speed:loc.speed,heading:loc.bearing,t:loc.time||Date.now()})})}
    catch(e){geoFix(null,{code:2,message:e.message})}}
   else if('geolocation' in navigator)geoHub.id=navigator.geolocation.watchPosition(p=>{const c=p.coords;geoFix({lat:c.latitude,lon:c.longitude,acc:c.accuracy,alt:c.altitude,speed:c.speed,heading:c.heading,t:p.timestamp})},
-   e=>geoFix(null,{code:e.code,message:e.message}),{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
+   e=>geoFix(null,{code:e.code,message:e.message}),want.acc==='high'?{enableHighAccuracy:true,maximumAge:2000,timeout:30000}:{enableHighAccuracy:false,maximumAge:60000,timeout:60000});
   else geoFix(null,{code:2,message:'Location isn\'t available on this device.'})})}
 
 // ---------- state ----------
@@ -39,7 +45,7 @@ const STRAVA_ASSETS=false;   // set true once Strava's official button + logo fi
 const SVK='urc_strava',SAK='urc_ski_auto',SSK='urc_ski_state',SDK='urc_ski_days',SK_CHUNK=250;
 const sv={status:null,busy:false,err:''};
 try{sv.status=JSON.parse(lsGet(SVK)||'null')}catch(e){}
-const ski={auto:lsGet(SAK)==='1',watch:'off',err:'',far:false,days:[],R:null,saved:0,lastOut:0};
+const ski={auto:lsGet(SAK)==='1',watch:'off',err:'',far:false,days:[],R:null,saved:0,lastOut:0,wakeUntil:0,wakeAt:null};
 try{ski.days=JSON.parse(lsGet(SDK)||'[]')}catch(e){ski.days=[]}
 const skiClock=ms=>{const d=new Date(ms+tzOff(ms)*36e5);return{day:d.toISOString().slice(0,10),h:d.getUTCHours()+d.getUTCMinutes()/60}};
 const skInSeason=day=>{const i=Math.round((Date.parse(day+'T00:00:00Z')-SEASON0)/864e5);return i>=-3&&i<=145};
@@ -83,7 +89,10 @@ function skiOnFix(p,err){
  if(err){ski.err=err.code===1?(NAT?'Location permission is off. Turn on "Always" in Settings › SkiTrip › Location.':'Location permission is off for this site.'):'';renderStravaCard();return}
  ski.err='';const R=ski.R;if(!R||!isFinite(p.lat)||!isFinite(p.lon))return;
  // far from the ski area (home, the airport): stop watching until SkiTrip is opened again
- if(R.s.mode!=='recording'){const [x,z]=LL(p.lat,p.lon),dx=Math.max(G.x0-x,0,x-G.x1),dz=Math.max(G.y0+z,0,-z-G.y1);if(Math.hypot(dx,dz)>30000){ski.far=true;skiGeoUpdate();return}}
+ if(R.s.mode!=='recording'){const [x,z]=LL(p.lat,p.lon),dx=Math.max(G.x0-x,0,x-G.x1),dz=Math.max(G.y0+z,0,-z-G.y1);if(Math.hypot(dx,dz)>30000){ski.far=true;skiGeoUpdate();return}
+  // waiting on coarse fixes: once you've moved SKI_WAKE_M, switch to precise fixes for a while so the first lift is seen
+  const now=Date.now(),a=ski.wakeAt;if(!a||Math.hypot(x-a[0],z-a[1])>Math.max(SKI_WAKE_M,(p.acc||0)*1.5)){ski.wakeAt=[x,z];if(a){const was=now<ski.wakeUntil;ski.wakeUntil=now+SKI_WAKE_MS;if(!was)skiGeoUpdate()}}
+  else if(ski.watch==='awake'&&now>=ski.wakeUntil)skiGeoUpdate()}
  const pt=[Math.round((p.t||Date.now())/1000),+p.lat.toFixed(6),+p.lon.toFixed(6),p.alt==null||!isFinite(p.alt)?null:Math.round(p.alt),p.acc==null?null:Math.round(p.acc),p.speed==null||p.speed<0?null:+(+p.speed).toFixed(1)];
  let r=R.point(pt);
  if(r==='start')skOnStart();
@@ -92,14 +101,17 @@ function skiOnFix(p,err){
  skSaveState();
  if(Date.now()-ski.lastOut>60000)skiOutbox();
  if($('pStrava')&&!document.hidden)renderStravaCard()}
-// Which watcher the recorder needs right now: precise while recording, coarser while waiting for the first run,
+// Which watcher the recorder needs right now: precise while recording; while waiting for the first run, coarse (no GPS
+// chip, about 100 m) until you move SKI_WAKE_M, then precise for SKI_WAKE_MS so the recorder can spot the lift ride;
 // none at night, far from the area, or when it's off. (Location sharing keeps its own subscription.)
+const SKI_WAKE_M=150,SKI_WAKE_MS=10*60e3;
 function skiGeoUpdate(){const R=ski.R,c=skiClock(Date.now()),rec=R&&R.s.mode==='recording';
- const armed=ski.auto&&svOn()&&authed()&&skInSeason(c.day)&&c.h>=6&&c.h<SkiDay.C.cutH&&!ski.far;
+ const armed=ski.auto&&svOn()&&authed()&&skInSeason(c.day)&&c.h>=6&&c.h<SkiDay.C.cutH&&!ski.far,awake=armed&&Date.now()<ski.wakeUntil;
  if(rec)geoSub('ski',{filter:10,msg:'Recording your ski day for Strava.'},skiOnFix);
- else if(armed)geoSub('ski',{filter:25,msg:'Watching for skiing to record your day for Strava.'},skiOnFix);
+ else if(armed)geoSub('ski',{filter:25,msg:'Watching for skiing to record your day for Strava.',acc:awake?'high':'low'},skiOnFix);
  else geoUnsub('ski');
- ski.watch=rec?'recording':armed?'armed':'off'}
+ if(!armed||rec){ski.wakeUntil=0;ski.wakeAt=null}
+ ski.watch=rec?'recording':armed?(awake?'awake':'armed'):'off'}
 function skiTick(){const R=ski.R;if(R&&R.s.mode==='recording'){const r=R.check(Date.now());if(r)skiFinish(r.slice(7))}skiGeoUpdate();skiOutbox()}
 
 // ---------- sending ----------
@@ -190,7 +202,7 @@ function renderStravaCard(){const el=document.getElementById('pStrava');if(!el)r
     :(NAT?'Records your ski days by itself and posts each one to your Strava. Uses iPhone background location during ski hours, which costs some battery; turn it off any time.':'Records your ski day while SkiTrip is open and posts it to your Strava.')}
     Your track goes only to your own Strava account (as ${sport}, from Skis or board above), not to your group.</p>`;
   if(on||s){const st=s?`<b>Recording</b> since ${svHm(s.start||R.s.track.t0)} · ${s.runs} run${s.runs===1?'':'s'} · ${s.vertical.toLocaleString('en')} m down`
-    :ski.watch==='armed'?'Watching for skiing: recording starts by itself on your first lift or run.'
+    :ski.watch==='armed'||ski.watch==='awake'?'Watching for skiing: recording starts by itself on your first lift or run.'
     :ski.far?'You\'re far from the ski area, so SkiTrip stopped watching. It starts again when you open it there.'
     :'Paused for the night to save battery. Open SkiTrip in the morning and it starts watching again.';
    h+=`<p class="note" style="margin:2px 0">${st}${ski.err?`<br><span style="color:#b42318">${esc(ski.err)}</span>`:''}</p>`;
@@ -203,7 +215,7 @@ function renderStravaCard(){const el=document.getElementById('pStrava');if(!el)r
  const b=id=>document.getElementById(id);
  if(b('svConnect'))b('svConnect').onclick=svConnect;
  if(b('svAuto'))b('svAuto').onclick=()=>{ski.auto=!ski.auto;lsSet(SAK,ski.auto?'1':null);ski.far=false;skiGeoUpdate();renderStravaCard();
-  if(ski.auto)showToast(ski.watch==='armed'?'Auto-record is on: go skiing!':'Auto-record is on. It watches for skiing from 07:30 in the ski area.')};
+  if(ski.auto)showToast(ski.watch==='armed'||ski.watch==='awake'?'Auto-record is on: go skiing!':'Auto-record is on. It watches for skiing from 07:30 in the ski area.')};
  if(b('svFinish'))b('svFinish').onclick=()=>{if(!skiFinish('finished by you'))showToast('Nothing recorded yet');renderStravaCard()};
  if(b('svDiscard'))b('svDiscard').onclick=e=>{const x=e.currentTarget;if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Tap again to delete today\'s track';setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent='Discard'}},4000);return}skiDiscard();renderStravaCard();showToast('Today\'s track was deleted from this phone')};
  if(b('svDisc'))b('svDisc').onclick=e=>{const x=e.currentTarget;if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Tap again to disconnect Strava';setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent='Disconnect Strava'}},4000);return}svDisconnect()};
@@ -229,3 +241,4 @@ setTimeout(()=>{
  setInterval(skiTick,60000)},1200);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){ski.far=false;skiTick();renderStravaCard()}});
 addEventListener('online',()=>skiOutbox(false));
+window.__ski={ski,skiFinish,skiOnFix,skiGeoUpdate};   // for the checks in tests/strava (geo.check.mjs)

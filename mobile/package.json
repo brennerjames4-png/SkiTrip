@@ -5,8 +5,9 @@
   "description": "SkiTrip iOS app: the web map in a native Capacitor shell",
   "type": "module",
   "scripts": {
+    "postinstall": "node scripts/patch-plugins.mjs",
     "build:www": "node scripts/build-www.mjs",
-    "sync": "npm run build:www && npx cap sync ios",
+    "sync": "node scripts/patch-plugins.mjs && npm run build:www && npx cap sync ios",
     "open": "npx cap open ios"
   },
   "dependencies": {

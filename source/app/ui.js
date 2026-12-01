@@ -193,33 +193,47 @@ $('fCompass').onclick=()=>{const o=st.orb,t=Math.round(o.th/(2*Math.PI))*2*Math.
 // ---------- GPS (own phone only) ----------
 // Starts the first time the locate button is tapped (or silently on later visits once allowed). Inside the mapped ski
 // area (towns included) it drives the blue "You are here" dot, an accuracy circle and a heading wedge; outside the area
-// the map is viewing-only. Nothing is sent anywhere. Watching pauses while the page is hidden to save battery.
-// Inside the iOS app (Capacitor) use the native location plugin; on the website, the browser's geolocation.
+// the map is viewing-only. Nothing is sent anywhere.
+// Battery: the dot uses the app's one shared location watcher (geoSub in strava.js), so it never runs a second GPS
+// session next to sharing, directions or recording. Watching pauses while the page is hidden. More than FAR_M from the
+// ski area (at home, travelling) it asks for coarse fixes only. A fix that doesn't visibly change the dot doesn't redraw
+// the 3D map. The screen-awake lock lets go after IDLE_MS without moving, unless directions are on.
+// Inside the iOS app (Capacitor) the native permission check; on the website, the browser's.
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const CapGeo=NATIVE&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Geolocation||null;
 if(NATIVE&&window.Capacitor.Plugins.StatusBar)window.Capacitor.Plugins.StatusBar.setStyle({style:'LIGHT'}).catch(()=>{});
-const gps={on:false,fix:null,inside:false,follow:false,warned:false,id:null};
+const gps={on:false,fix:null,inside:false,follow:false,warned:false,id:null,far:false,movedAt:Date.now(),moveAt:null};
+const FAR_M=30000,IDLE_MS=2*60e3,MOVE_M=15;
+const areaDist=(x,z)=>Math.hypot(Math.max(G.x0-x,0,x-G.x1),Math.max(G.y0+z,0,-z-G.y1));
 const locB=$('fLocate');
 const setLocBtn=()=>{locB.classList.toggle('wait',gps.on&&!gps.fix);locB.classList.toggle('on',gps.inside);locB.classList.toggle('follow',gps.inside&&gps.follow);if(typeof wake==='function')wake();mapInvalidate()};
 const accRing=(()=>{const g=new THREE.CircleGeometry(1,48);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.15,depthTest:false,depthWrite:false}));m.renderOrder=19;m.visible=false;scene.add(m);return m})();
 const headCone=(()=>{const g=new THREE.CircleGeometry(1,20,Math.PI/2-.42,.84);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.35,depthTest:false,depthWrite:false}));m.renderOrder=20;m.visible=false;scene.add(m);return m})();
-function onFix(p){const c=p.coords,[x,z]=LL(c.latitude,c.longitude);mapInvalidate();
- gps.fix={x,z,acc:Math.max(5,c.accuracy||30),hd:(c.speed>.6&&c.heading!=null&&!isNaN(c.heading))?c.heading:null,t:Date.now()};
+function onFix(p){const [x,z]=LL(p.lat,p.lon),acc=Math.max(5,p.acc||30),hd=(p.speed>.6&&p.heading!=null&&!isNaN(p.heading)&&p.heading>=0)?p.heading:null,prev=gps.fix;
+ const far=areaDist(x,z)>FAR_M;if(far!==gps.far){gps.far=far;if(gps.id!=null)geoSub('map',mapGeoOpt(),mapGeoCb)}   // coarse fixes while far away
+ const m=gps.moveAt;if(!m||Math.hypot(x-m[0],z-m[1])>MOVE_M){gps.moveAt=[x,z];if(m){gps.movedAt=Date.now();if(!wakeLock)wake()}}
+ // Same spot, same circle, same heading: keep the new time but skip the redraw (and the camera follow).
+ if(prev&&gps.inside===inside(x,z)&&Math.hypot(x-prev.x,z-prev.z)<1.5&&Math.abs(acc-prev.acc)<prev.acc*.25&&(hd==null)===(prev.hd==null)&&(hd==null||Math.abs(((hd-prev.hd+540)%360)-180)<15)){prev.t=Date.now();return}
+ mapInvalidate();gps.fix={x,z,acc,hd,t:Date.now()};
  if(!inside(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
  const first=!gps.inside;gps.inside=true;
  if(mode==='over'&&!st.ride){st.pos.set(x,0,z);hasMe=true;updateMe()}
  if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn()}
 function onErr(e){if(e.code===1){showToast(NATIVE?'Location is off for SkiTrip. Turn it on in Settings › SkiTrip › Location.':'Location is off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites.',6000);stopGps()}
  else if(!gps.fix)showToast('Can\'t get a GPS fix yet. Keep the map open outdoors for a moment.');setLocBtn()}
-function watch(){if(gps.id!=null)return;const o={enableHighAccuracy:true,maximumAge:5000,timeout:25000};
- if(CapGeo){gps.id='pending';CapGeo.requestPermissions().then(()=>CapGeo.watchPosition(o,(p,err)=>{if(err)onErr({code:/denied|permission/i.test(err.message||'')?1:2});else if(p)onFix(p)})).then(id=>{gps.id=id}).catch(()=>{gps.id=null;onErr({code:1})});return}
- gps.id=navigator.geolocation.watchPosition(onFix,onErr,o)}
-function unwatch(){if(gps.id==null)return;if(CapGeo){if(gps.id!=='pending')CapGeo.clearWatch({id:gps.id})}else navigator.geolocation.clearWatch(gps.id);gps.id=null}
-function startGps(follow){if(!CapGeo&&!('geolocation' in navigator)){showToast('Location isn\'t available on this device.');return}gps.on=true;gps.follow=follow;watch();setLocBtn()}
+const mapGeoOpt=()=>({filter:2,acc:gps.far?'low':'high'});   // no background message: the dot never keeps watching with the screen locked
+const mapGeoCb=(p,err)=>{if(err)onErr(err);else if(p)onFix(p)};
+function watch(){if(gps.id!=null)return;gps.id='hub';
+ if(CapGeo){CapGeo.requestPermissions().then(()=>{if(gps.id==='hub')geoSub('map',mapGeoOpt(),mapGeoCb)}).catch(()=>{gps.id=null;onErr({code:1})});return}
+ geoSub('map',mapGeoOpt(),mapGeoCb)}
+function unwatch(){if(gps.id==null)return;gps.id=null;geoUnsub('map')}
+function startGps(follow){if(!CapGeo&&!('geolocation' in navigator)){showToast('Location isn\'t available on this device.');return}gps.on=true;gps.follow=follow;gps.movedAt=Date.now();watch();setLocBtn()}
 function stopGps(){unwatch();gps.on=false;gps.inside=false;setLocBtn();wake()}
-document.addEventListener('visibilitychange',()=>{if(!gps.on)return;if(document.hidden)unwatch();else{watch();wake()}});
-// Keep the screen awake while the map is following your GPS (like a navigation app); released otherwise.
-let wakeLock=null;function wake(){const want=gps.inside&&gps.follow&&!document.hidden;if(want&&!wakeLock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wakeLock=l;l.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{});else if(!want&&wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
+document.addEventListener('visibilitychange',()=>{if(!gps.on)return;if(document.hidden)unwatch();else{gps.movedAt=Date.now();watch();wake()}});
+// Keep the screen awake while the map is following your GPS (like a navigation app), but only while you're moving or
+// directions are on: standing in a lift queue or at a hut for IDLE_MS lets the screen sleep. Released otherwise.
+let wakeLock=null;function wake(){const navOn=!!(window.__nav&&window.__nav.nav.on),want=gps.inside&&gps.follow&&!document.hidden&&(navOn||Date.now()-gps.movedAt<IDLE_MS);if(want&&!wakeLock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wakeLock=l;l.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{});else if(!want&&wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
+setInterval(()=>{if(wakeLock)wake()},20e3);
 locB.onclick=()=>{if(!gps.on){startGps(true);return}
  if(gps.inside){gps.follow=true;fly(gps.fix.x,gps.fix.z,Math.min(st.orb.r,2200));setLocBtn()}
  else if(gps.fix)showToast('You\'re outside the ski area, so the map is in viewing mode.');else showToast('Finding you…')};

@@ -103,11 +103,15 @@ const SK='urc_share_q',NAT=!!(window.Capacitor&&window.Capacitor.isNativePlatfor
 const share={on:false,trip:null,watcher:null,q:[],sent:0,lastSent:null,lastErr:'',flushing:false,timer:0};
 try{share.q=JSON.parse(lsGet(SK)||'[]')}catch(e){share.q=[]}
 const DEVICE=(()=>{const u=navigator.userAgent,m=u.match(/(iPhone|iPad).*?OS (\d+)_(\d+)/);return (NAT?'app ':'web ')+(m?m[1]+' iOS '+m[2]+'.'+m[3]:/Android/.test(u)?'Android':'desktop')})();
-function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon);
+// Battery: a point is kept only when you've moved (more than the fix's own error) or every 2 minutes when you stand still,
+// and the queue goes up at most once a minute: each upload wakes the phone's radio.
+const SHARE_EVERY=60e3,SHARE_STILL=120e3;
+function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon),t=at||Date.now(),L=share.lastPt;
+ if(L&&Math.hypot(x-L.x,z-L.z)<Math.max(15,(acc||0)/2)&&t-L.t<SHARE_STILL)return;share.lastPt={x,z,t};
  share.q.push({lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:acc==null?null:Math.round(acc),heading:heading==null||heading<0?null:Math.round(heading),speed:speed==null||speed<0?null:+speed.toFixed(1),alt:alt==null?null:Math.round(alt),
   at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:inside(x,z),source:NAT?'app':'web'});
  if(share.q.length>500)share.q=share.q.slice(-500);lsSet(SK,JSON.stringify(share.q));
- const since=Date.now()-(share.lastSent||0);if(!document.hidden||since>20000)flushShare()}
+ if(Date.now()-(share.lastSent||0)>=SHARE_EVERY)flushShare()}
 async function postNative(body){const t=lsGet(AK),H=window.Capacitor.Plugins.CapacitorHttp;
  const r=await H.request({url:TRIP_API,method:'POST',headers:{'Content-Type':'application/json','Origin':'capacitor://localhost',...(t?{Authorization:'Bearer '+t}:{})},data:body});
  if(r.status>=400)throw Object.assign(new Error((r.data&&r.data.error)||'Upload failed'),{status:r.status});return r.data}
@@ -118,11 +122,11 @@ async function flushShare(){if(share.flushing||!share.q.length||!share.trip||!au
  finally{share.flushing=false;renderShareCard()}}
 // One shared location watcher (geoSub in strava.js) serves both location sharing and ski-day recording.
 async function startShare(tripId){share.trip=tripId;share.on=true;share.watcher='hub';
- geoSub('share',{filter:10,msg:'Sharing your location with your SkiTrip group.'},(p,err)=>{
+ geoSub('share',{filter:15,acc:'low',msg:'Sharing your location with your SkiTrip group.'},(p,err)=>{   // coarse is enough to find friends; precise whenever the map, directions or recording are on
   if(err){share.lastErr=err.code===1?(NAT?'Location permission is off. Turn on "Always" in Settings › SkiTrip › Location.':'Location permission is off for this site.'):(err.message||'No GPS fix yet');renderShareCard();return}
   sharePoint(p.lat,p.lon,p.acc,p.heading,p.speed,p.alt,p.t)});
- clearInterval(share.timer);share.timer=setInterval(flushShare,30000);renderShareCard()}
-function stopShare(){share.on=false;clearInterval(share.timer);if(share.watcher!=null){geoUnsub('share');share.watcher=null}renderShareCard()}
+ clearInterval(share.timer);share.timer=setInterval(flushShare,SHARE_EVERY);renderShareCard()}
+function stopShare(){share.on=false;share.lastPt=null;clearInterval(share.timer);if(share.watcher!=null){geoUnsub('share');share.watcher=null}renderShareCard()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&share.on)flushShare()});
 // Keep sharing in step with the server's switch for the active group.
 function syncShare(){const d=plan.data,m=d&&me();const want=!!(m&&m.sharing);if(want&&(!share.on||share.trip!==d.trip.id))startShare(d.trip.id);else if(!want&&share.on)stopShare()}
