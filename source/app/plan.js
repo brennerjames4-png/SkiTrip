@@ -53,7 +53,7 @@ const css=document.createElement('style');css.textContent=`
 #planp .card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(15,76,129,.05);text-align:left;width:100%;box-shadow:none;min-height:64px}
 #planp .card .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 18px Archivo,sans-serif}
 #planp .card b{display:block;font-size:15px}#planp .card small{display:block;font-size:12.5px;color:var(--sub,#5b6773);font-weight:600}
-#planp .card.on{outline:2px solid var(--accent)}
+#planp .card.on{outline:2px solid var(--accent)}#planp .card.on[data-area]{color:var(--ink)}
 #planp .mem{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#planp .mem span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08)}
 #planp .mem span.ph{opacity:.55;font-style:italic}
 #planp .sep{height:1px;background:rgba(15,76,129,.12);margin:8px 0}
