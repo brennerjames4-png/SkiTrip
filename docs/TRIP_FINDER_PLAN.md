@@ -1,6 +1,6 @@
 # Trip finder: plan (future work)
 
-Status: **planning only. Nothing here is built.** This file is the starting point for a separate chat.
+Status: **Step 1 (links only) is built** on local branch `local/trip-finder` (module `source/app/trip.js`). Not live. Steps 2–4 are still plans.
 
 ## What the owner wants
 
@@ -16,15 +16,17 @@ The app never takes the booking or the payment. It sends people to the booking s
 
 ## Facts to check before building
 
-These decide how the search can work. Confirm them first. A research prompt is at the end of this file.
+Checked on 1 Dec 2026 with web search, and the link formats were tested live in a browser. Sources are listed under the table.
 
-| Question | What I believe (Dec 2026, **not checked**) | Why it matters |
+| Question | What is true now (checked 1 Dec 2026) | What it means for us |
 |---|---|---|
-| Can an app get Booking.com prices by API? | Only through Booking.com's **Demand API** (formerly the Affiliate Partner API). That needs an approved affiliate account. | Without approval, the app can't show live prices. It can only link to a ready-made search. |
-| Can an app get Airbnb prices by API? | **No public API.** As far as I know, Airbnb also closed its affiliate programme in 2021. Scraping is against its terms. | The Airbnb part will probably have to be links only. |
-| Do Booking.com and Airbnb search links accept dates, guests and price? | Yes. Both search pages take check-in and check-out dates, number of adults and a price range in the web address. | This works with **no API and no approval**, so it's the safe first version. |
-| Is there a legal API with prices from both sites? | Unclear. Options to look at: Expedia Rapid, Hotelbeds, Travelpayouts, and the Booking.com affiliate programme. | Decides whether "find all the prices" can mean live prices inside the app. |
-| Can the app earn a commission on links? | Booking.com has an affiliate programme. Airbnb probably doesn't now. | Possible income: see the business notes in the handover check. |
+| Can an app get Booking.com prices by API? | **Yes, but only as a Managed Affiliate Partner.** The API is the **Demand API** (versions 3.1 and 3.2). You need a signed contract, then your Account Manager turns on Partner Centre, where you make an API key; every call sends the key and your affiliate id. There is no self-service sign-up and no published price: it's free to partners, paid by commission. | Unchanged: live prices need the owner's affiliate account (Step 2). |
+| Can an app get Airbnb prices by API? | **No.** Airbnb's API is only for invited partners (property managers and channel managers) under an NDA. There is no public search or price API. Airbnb's help pages still mention an affiliate programme for "select" publishers and creators, by invitation; third-party sites say the old open programme is closed. Scraping is against Airbnb's terms. | Airbnb stays links only. |
+| Do Booking.com and Airbnb search links accept dates, guests and price? | **Yes, tested live.** Booking.com: `searchresults.html?ss=Pinzolo, Trentino, Italy&checkin=2027-01-16&checkout=2027-01-23&group_adults=6&no_rooms=1&selected_currency=EUR&nflt=price=EUR-300-600-1` (the last `1` means per night; the price is for the whole booking, not per person). Airbnb: `/s/Pinzolo--Italy/homes?checkin=…&checkout=…&adults=6&price_min=300&price_max=600&currency=EUR` (per night, whole place). | Step 1 works with no API and no approval. Booking.com searches only the named town, so Folgarida and Marilleva get a button each. Airbnb searches the area around the town. |
+| Is there a legal API with prices from both sites? | **No single API has both.** Options: **Travelpayouts** (free, no company needed, joins you to Booking.com, Agoda, Hotellook and others; each brand still approves you); **Expedia Rapid** (needs a registered business, approval and certification; terms not public); **Hotelbeds** (B2B bed bank for travel companies, contract needed). None includes Airbnb. | If live prices matter more than the Booking.com brand, Travelpayouts is the easiest door for a one-person app. |
+| Can the app earn a commission on links? | **Booking.com: yes.** Since mid-2025 new affiliates apply through the **CJ (Commission Junction)** network (one guide; not confirmed on Booking.com's own pages). The pay is a share of Booking.com's commission, quoted as 25–40% of it by tier; some sites quote 4–8% of the stay, which is about the same thing. **Airbnb: no**, unless invited. | Possible small income from Booking.com links once the owner is approved. Adding the affiliate id to our links is a one-line change. |
+
+Sources: [Demand API prerequisites](https://developers.booking.com/demand/docs/getting-started/prerequisites), [Airbnb API terms](https://www.airbnb.com/terms/api), [Airbnb affiliate help page](https://www.airbnb.com/help/article/3952), [Booking.com affiliate teardown 2026 (Track360)](https://track360.io/blog/booking-com-affiliate-partner-program-operator-teardown-2026), [Hotel affiliate APIs for individual developers (dev.to)](https://dev.to/kouta222/complete-guide-for-individual-developers-recommended-hotel-affiliate-apis-by-region-4c1e), [Expedia Rapid launch requirements](https://developers.expediagroup.com/rapid/setup/launch-requirements/lodging-launch-reqs), [Travelpayouts brands with APIs](https://support.travelpayouts.com/hc/en-us/articles/20384016664594-Brands-that-provide-access-to-APIs-and-data-feeds-for-Travelpayouts-partners).
 
 ## Suggested approach (smallest solid steps)
 
@@ -76,6 +78,9 @@ The area cards should show these grouped by town, because people book a town, no
 - The level mix (worked out from `data.json`, as above).
 
 ## Open decisions for the owner
+
+Step 1 picked these defaults (easy to change): links only first; the price is entered **per person** by default, with a switch to **for the whole group** (the links always send the whole-group nightly price, which is what both sites filter on); group size 6; one region for now.
+
 
 1. Links only first (Step 1), or wait for Booking.com approval?
 2. Is the price per night **per room** or **per person**? The booking sites filter per night for the whole stay.
