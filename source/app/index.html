@@ -378,6 +378,10 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 /* form fields in the list panel (trip finder dates and prices), glass look */
 #listp .favin{width:100%;box-sizing:border-box;min-height:46px;border:1px solid rgba(20,32,43,.12);border-radius:14px;padding:0 12px;font:500 16px Archivo,system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.7);box-shadow:var(--g-soft-shadow);-webkit-user-select:text;user-select:text}
 #listp .favin:focus{outline:2px solid var(--accent);outline-offset:-1px}
+/* "Where are you staying?" card in an upcoming trip's plan */
+#planp .card.stay{margin:10px 0 4px;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow)}
+#planp .card.stay .av{background:var(--g-tint);font-size:22px}
+#planp .card.stay .go{font-size:22px;color:var(--sub)}
 
 </style>
 </head>
@@ -1475,13 +1479,18 @@ async function renderAreas(){pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><bu
 function invite(){const t=activeTrip()||(plan.data&&plan.data.trip);if(!t)return;const url=SITE_URL+'?join='+encodeURIComponent(t.invite_code),text='Join "'+t.name+'" on SkiTrip';
  if(navigator.share)navigator.share({title:'SkiTrip',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>showToast('Invite link copied: send it to your group')).catch(()=>prompt('Copy this invite link',url));else prompt('Copy this invite link',url)}
 
+// "Where are you staying?" while the trip is still ahead: opens the trip finder (trip.js) with the trip's dates and group
+// size. Gone from the day the trip starts: by then the stay is booked.
+const romeToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Rome'});
+function stayCard(d){const t=d.trip,up=!t.start_date||t.start_date>romeToday();if(!up)return'';const n=d.members.length;
+ return `<button class="card stay" id="pStay"><span class="av">⌂</span><span><b>Where are you staying?</b><small>${t.start_date&&t.end_date?`Compare places on Booking.com and Airbnb for ${dateRange(t.start_date,t.end_date)}${n>1?`, ${n} people`:''}`:'Add the trip dates, then compare places on Booking.com and Airbnb'}</small></span><span class="go">›</span></button>`}
 function renderTrip(){const d=plan.data;
  if(!d){pp.innerHTML=`<div class="ph"><h3>${esc((activeTrip()||{}).name||'Your group')}</h3></div><p class="note">${esc(plan.err||'Loading the plan…')}</p>`;return}
  const m=me(),items=d.items||[],byDay={};items.forEach(it=>(byDay[it.day]=byDay[it.day]||[]).push(it));
  let h=`<div class="ph"><h3>${esc(d.trip.name)}</h3><button id="pGroups">Groups</button></div>
   <p class="sub">${esc(d.trip.region.name.replace(/\s*\(.*\)/,''))} · ${esc(dateRange(d.trip.start_date,d.trip.end_date))}</p>
   <div class="mem">${d.members.map(x=>`<span class="${x.claimed?'':'ph'}" title="${x.claimed?'':'Not signed in yet'}">${esc(x.name)}${x.id===d.me?' (you)':''}</span>`).join('')}</div>
-  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}
+  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}${stayCard(d)}
   <div id="pShare" class="card" style="display:block;cursor:default"></div>${stravaChip()}`;
  const days=Object.keys(byDay).sort();
  if(!days.length)h+=`<p class="empty">Nothing planned yet. Add a lunch, an après or a ski route. From any hut or bar card, tap <b>Add to plan</b>; after finding a route, tap <b>Save to plan</b>.</p>`;
@@ -1493,6 +1502,7 @@ function renderTrip(){const d=plan.data;
    ${it.route||pl?`<button data-show="${esc(it.id)}">${it.route?'Show route':'Show on map'}</button>`:''}<button data-ed="${esc(it.id)}">Edit</button></div></div></div>`})});
  pp.innerHTML=h;
  $('pGroups').onclick=()=>go('groups');$('pAcct').onclick=()=>go('account');$('pAdd').onclick=()=>{plan.edit={};renderPlan()};$('pInvite').onclick=invite;
+ if($('pStay'))$('pStay').onclick=()=>{if(window.__trip)window.__trip.openTrip({in:d.trip.start_date,out:d.trip.end_date,n:d.members.length,name:d.trip.name})};
  pp.querySelectorAll('[data-in]').forEach(b=>b.onclick=async()=>{const it=items.find(x=>x.id===b.dataset.in),mine=it.people.find(p=>p.profile_id===d.me);
   b.disabled=true;try{await api('rsvp',{trip_id:d.trip.id,id:it.id,status:mine&&mine.status==='going'?'out':'going'});await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
  pp.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{plan.edit=Object.assign({},items.find(x=>x.id===b.dataset.ed));renderPlan()});
@@ -2026,7 +2036,7 @@ const B=document.body;B.dataset.mode='over';
 // ---------- build the shell ----------
 const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Account and groups" title="Account and groups"><span>${ic('person')}</span></button>`);
 const sugg=el('div',{id:'sugg',role:'listbox'});
-const CHIPS=[['stays','Find a stay','bed'],['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
+const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
 const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
 const listp=el('div',{id:'listp',class:'pill panel hide'});
@@ -2160,7 +2170,7 @@ function search(q){const n=norm(q).trim();
  if(!n){shown=[];const ex=extras();let h='';
   if(hasMe)ex.unshift({t:'You are here',s:'Your saved position',ic:'locate',go:()=>fly(st.pos.x,st.pos.z,1500)});
   ex.forEach(r=>shown.push(r));
-  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':k==='days'?'Your recorded days, run by run':k==='stays'?'Places to stay on Booking.com and Airbnb':'Browse the list',ic:i,go:()=>openList(k)}));
+  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':k==='days'?'Your recorded days, run by run':'Browse the list',ic:i,go:()=>openList(k)}));
   h=(ex.length?'<div class="shead">Yours</div>'+ex.map((r,i)=>rowHTML(r,i)).join(''):'')+'<div class="shead">Browse</div>'+shown.slice(ex.length).map((r,i)=>rowHTML(r,i+ex.length)).join('');
   sugg.innerHTML=h;sugg.classList.add('show');return}
  const words=n.split(/\s+/);
@@ -2407,9 +2417,12 @@ function tripResults(){const q=tripQ,bad=tripProblem(q),box=$('tRes');if(!box)re
  // In the iPhone app, open the booking site in an in-app Safari sheet so SkiTrip stays one swipe away.
  const Br=NATIVE&&window.Capacitor.Plugins.Browser;if(Br)box.querySelectorAll('a.tbtn:not(.off)').forEach(a=>a.onclick=e=>{e.preventDefault();Br.open({url:a.href}).catch(()=>{location.href=a.href})})}
 
-function openTrip(){closeSugg();card.classList.add('hide');curList='stays';const q=tripQ;
+// Opened from a group's plan while the trip is still ahead (plan.js), with that trip's dates and group size filled in.
+// pre: {in, out, n, name}. Not on the top row: finding a stay belongs to planning a trip, not to the trip itself.
+function openTrip(pre){closeSugg();card.classList.add('hide');curList='stays';const q=tripQ;
+ if(pre){const today=isoDay(new Date());if(pre.in&&pre.out&&pre.out>pre.in&&pre.in>today){q.in=pre.in;q.out=pre.out}if(pre.n>1)q.n=Math.min(30,pre.n);q.trip=pre.name||'';tripSave()}
  const seg=(name,val,opts)=>`<div class="tseg" data-ts="${name}">${opts.map(([v,l])=>`<button data-v="${v}" class="${String(q[name])===v?'on':''}">${l}</button>`).join('')}</div>`;
- listp.innerHTML=`<div class="lh"><h3 style="margin:0">Find a stay</h3></div><p class="note">Places to stay near every ski area on the map, on Booking.com and Airbnb.</p>
+ listp.innerHTML=`<div class="lh"><h3 style="margin:0">Find a stay</h3></div><p class="note">${q.trip?`For <b>${esc(q.trip)}</b>: places`:'Places'} to stay near every ski area on the map, on Booking.com and Airbnb.</p>
   <div class="tform">
    <label class="tf"><span>Check in</span><input class="favin" type="date" id="tIn" value="${q.in}" min="${isoDay(new Date())}"></label>
    <label class="tf"><span>Check out</span><input class="favin" type="date" id="tOut" value="${q.out}" min="${addDays(q.in,1)}"></label>

@@ -37,7 +37,7 @@ const B=document.body;B.dataset.mode='over';
 // ---------- build the shell ----------
 const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Account and groups" title="Account and groups"><span>${ic('person')}</span></button>`);
 const sugg=el('div',{id:'sugg',role:'listbox'});
-const CHIPS=[['stays','Find a stay','bed'],['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
+const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
 const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
 const listp=el('div',{id:'listp',class:'pill panel hide'});
@@ -171,7 +171,7 @@ function search(q){const n=norm(q).trim();
  if(!n){shown=[];const ex=extras();let h='';
   if(hasMe)ex.unshift({t:'You are here',s:'Your saved position',ic:'locate',go:()=>fly(st.pos.x,st.pos.z,1500)});
   ex.forEach(r=>shown.push(r));
-  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':k==='days'?'Your recorded days, run by run':k==='stays'?'Places to stay on Booking.com and Airbnb':'Browse the list',ic:i,go:()=>openList(k)}));
+  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':k==='days'?'Your recorded days, run by run':'Browse the list',ic:i,go:()=>openList(k)}));
   h=(ex.length?'<div class="shead">Yours</div>'+ex.map((r,i)=>rowHTML(r,i)).join(''):'')+'<div class="shead">Browse</div>'+shown.slice(ex.length).map((r,i)=>rowHTML(r,i+ex.length)).join('');
   sugg.innerHTML=h;sugg.classList.add('show');return}
  const words=n.split(/\s+/);

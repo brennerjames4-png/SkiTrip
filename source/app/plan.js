@@ -240,13 +240,18 @@ async function renderAreas(){pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><bu
 function invite(){const t=activeTrip()||(plan.data&&plan.data.trip);if(!t)return;const url=SITE_URL+'?join='+encodeURIComponent(t.invite_code),text='Join "'+t.name+'" on SkiTrip';
  if(navigator.share)navigator.share({title:'SkiTrip',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>showToast('Invite link copied: send it to your group')).catch(()=>prompt('Copy this invite link',url));else prompt('Copy this invite link',url)}
 
+// "Where are you staying?" while the trip is still ahead: opens the trip finder (trip.js) with the trip's dates and group
+// size. Gone from the day the trip starts: by then the stay is booked.
+const romeToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Rome'});
+function stayCard(d){const t=d.trip,up=!t.start_date||t.start_date>romeToday();if(!up)return'';const n=d.members.length;
+ return `<button class="card stay" id="pStay"><span class="av">⌂</span><span><b>Where are you staying?</b><small>${t.start_date&&t.end_date?`Compare places on Booking.com and Airbnb for ${dateRange(t.start_date,t.end_date)}${n>1?`, ${n} people`:''}`:'Add the trip dates, then compare places on Booking.com and Airbnb'}</small></span><span class="go">›</span></button>`}
 function renderTrip(){const d=plan.data;
  if(!d){pp.innerHTML=`<div class="ph"><h3>${esc((activeTrip()||{}).name||'Your group')}</h3></div><p class="note">${esc(plan.err||'Loading the plan…')}</p>`;return}
  const m=me(),items=d.items||[],byDay={};items.forEach(it=>(byDay[it.day]=byDay[it.day]||[]).push(it));
  let h=`<div class="ph"><h3>${esc(d.trip.name)}</h3><button id="pGroups">Groups</button></div>
   <p class="sub">${esc(d.trip.region.name.replace(/\s*\(.*\)/,''))} · ${esc(dateRange(d.trip.start_date,d.trip.end_date))}</p>
   <div class="mem">${d.members.map(x=>`<span class="${x.claimed?'':'ph'}" title="${x.claimed?'':'Not signed in yet'}">${esc(x.name)}${x.id===d.me?' (you)':''}</span>`).join('')}</div>
-  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}
+  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}${stayCard(d)}
   <div id="pShare" class="card" style="display:block;cursor:default"></div>${stravaChip()}`;
  const days=Object.keys(byDay).sort();
  if(!days.length)h+=`<p class="empty">Nothing planned yet. Add a lunch, an après or a ski route. From any hut or bar card, tap <b>Add to plan</b>; after finding a route, tap <b>Save to plan</b>.</p>`;
@@ -258,6 +263,7 @@ function renderTrip(){const d=plan.data;
    ${it.route||pl?`<button data-show="${esc(it.id)}">${it.route?'Show route':'Show on map'}</button>`:''}<button data-ed="${esc(it.id)}">Edit</button></div></div></div>`})});
  pp.innerHTML=h;
  $('pGroups').onclick=()=>go('groups');$('pAcct').onclick=()=>go('account');$('pAdd').onclick=()=>{plan.edit={};renderPlan()};$('pInvite').onclick=invite;
+ if($('pStay'))$('pStay').onclick=()=>{if(window.__trip)window.__trip.openTrip({in:d.trip.start_date,out:d.trip.end_date,n:d.members.length,name:d.trip.name})};
  pp.querySelectorAll('[data-in]').forEach(b=>b.onclick=async()=>{const it=items.find(x=>x.id===b.dataset.in),mine=it.people.find(p=>p.profile_id===d.me);
   b.disabled=true;try{await api('rsvp',{trip_id:d.trip.id,id:it.id,status:mine&&mine.status==='going'?'out':'going'});await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
  pp.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{plan.edit=Object.assign({},items.find(x=>x.id===b.dataset.ed));renderPlan()});

@@ -66,9 +66,12 @@ function tripResults(){const q=tripQ,bad=tripProblem(q),box=$('tRes');if(!box)re
  // In the iPhone app, open the booking site in an in-app Safari sheet so SkiTrip stays one swipe away.
  const Br=NATIVE&&window.Capacitor.Plugins.Browser;if(Br)box.querySelectorAll('a.tbtn:not(.off)').forEach(a=>a.onclick=e=>{e.preventDefault();Br.open({url:a.href}).catch(()=>{location.href=a.href})})}
 
-function openTrip(){closeSugg();card.classList.add('hide');curList='stays';const q=tripQ;
+// Opened from a group's plan while the trip is still ahead (plan.js), with that trip's dates and group size filled in.
+// pre: {in, out, n, name}. Not on the top row: finding a stay belongs to planning a trip, not to the trip itself.
+function openTrip(pre){closeSugg();card.classList.add('hide');curList='stays';const q=tripQ;
+ if(pre){const today=isoDay(new Date());if(pre.in&&pre.out&&pre.out>pre.in&&pre.in>today){q.in=pre.in;q.out=pre.out}if(pre.n>1)q.n=Math.min(30,pre.n);q.trip=pre.name||'';tripSave()}
  const seg=(name,val,opts)=>`<div class="tseg" data-ts="${name}">${opts.map(([v,l])=>`<button data-v="${v}" class="${String(q[name])===v?'on':''}">${l}</button>`).join('')}</div>`;
- listp.innerHTML=`<div class="lh"><h3 style="margin:0">Find a stay</h3></div><p class="note">Places to stay near every ski area on the map, on Booking.com and Airbnb.</p>
+ listp.innerHTML=`<div class="lh"><h3 style="margin:0">Find a stay</h3></div><p class="note">${q.trip?`For <b>${esc(q.trip)}</b>: places`:'Places'} to stay near every ski area on the map, on Booking.com and Airbnb.</p>
   <div class="tform">
    <label class="tf"><span>Check in</span><input class="favin" type="date" id="tIn" value="${q.in}" min="${isoDay(new Date())}"></label>
    <label class="tf"><span>Check out</span><input class="favin" type="date" id="tOut" value="${q.out}" min="${addDays(q.in,1)}"></label>
