@@ -896,7 +896,7 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
  if(shut.size)warns.push(`Not running on ${fmtD(day)}: ${[...shut].join(', ')}. Pinzolo and Folgarida–Marilleva open on 3 Dec; Campiglio's full area opens on 27 Nov.`);
  if(late.length)warns.push(`You'd reach these lifts after they close: ${late.join(', ')}. Leave earlier, cut a stop, or plan a ski bus or taxi.`);
  $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasR?' · includes red runs':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rSave">Save to plan</button><button id="rClear">Clear</button></div>`;
- lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);routeFocus(fR,fL);if(typeof navSetRoute==='function')navSetRoute(navLegs,{day,mode:rMode});
+ lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);routeFocus(fR,fL);if(typeof navSetRoute==='function')navSetRoute(navLegs,{day,mode:rMode,dest:cleanN(last.n)});
  $('rRide').onclick=()=>startPathRide(lastRoute.pts,lastRoute.name,mode==='walk'?'walk':'follow');$('rClear').onclick=()=>{drawRoute(null);$('rOut').innerHTML='';lastRoute=null};$('rSave').onclick=planSaveRoute;
  if(mode==='over'){let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});st.orb.tx=mx/pts.length;st.orb.tz=mz/pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-st.orb.tx,q.z-st.orb.tz)));st.orb.r=Math.max(2500,Math.min(20000,r*2.6));if(window.uiFitRoute)uiFitRoute()}}
 $('rGo').onclick=findRoute;$('rSwap').onclick=()=>{const a=$('rFrom').value,b=$('rTo').value;if(a!=='me'){$('rFrom').value=b;$('rTo').value=a}};
@@ -2402,9 +2402,16 @@ function navSpeak(text){if(!nav.voice||!text)return;text=navCap(text);
  try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=1.05;if(speechSynthesis.speaking&&speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function navHush(){try{if(NAVP.NavVoice)NAVP.NavVoice.stop().catch(()=>{});else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 
-// ---------- watch ----------
-function navWatch(msg,force){const W=NAVP.WatchBridge;msg=Object.assign({type:'nav'},msg,{seq:++nav.seq,sid:nav.sid});nav.lastMsg=msg;
- if(window.__navWatchLog)window.__navWatchLog.push(msg);if(!W)return;W.send(msg).catch(()=>{})}
+// ---------- watch, Live Activity and Siri ----------
+// Every state message goes to the Apple Watch app (WatchBridge) and to NavLive, which shows it as a Live Activity on the
+// Lock Screen / Dynamic Island / Apple Watch Smart Stack (a cue makes it pop up) and keeps it for Siri ("next direction").
+function navWatch(msg,force){const W=NAVP.WatchBridge,L=NAVP.NavLive;msg=Object.assign({type:'nav'},msg,{seq:++nav.seq,sid:nav.sid});nav.lastMsg=msg;
+ if(window.__navWatchLog)window.__navWatchLog.push(msg);if(L)L.update(Object.assign({dest:nav.destName||''},msg)).catch(()=>{});if(!W)return;W.send(msg).catch(()=>{})}
+// Siri commands (SiriIntents.swift -> NavLive 'command' event): stop, repeat the next direction, voice on / off.
+function navCommand(cmd){if(cmd==='stop'){if(nav.on)navStop(true)}
+ else if(cmd==='repeat'){const m=nav.on&&navNext();if(!m)return;const d=Math.max(0,m.at-nav.prog),v=nav.voice;nav.voice=true;navSpeak(nav.off?'off route, finding a new way':m.arrive||d<=10?m.say:`in ${navDistSay(d)}, ${m.say}`);nav.voice=v}
+ else if(cmd==='voice-on'||cmd==='voice-off')navSetVoice(cmd==='voice-on')}
+if(NAVP.NavLive&&NAVP.NavLive.addListener)NAVP.NavLive.addListener('command',e=>navCommand(e&&e.cmd));
 function navPushState(cue){const m=navNext();if(!m){return}const d=Math.max(0,Math.round(m.at-nav.prog));const key=m.icon+'|'+m.short+'|'+(nav.off?'off':'');const now=Date.now();
  if(!cue&&key===nav.lastSent.key&&(Math.abs(d-nav.lastSent.d)<5||now-nav.lastSent.t<1000))return;nav.lastSent={t:now,d,key};
  navWatch(nav.off?{active:true,icon:'off-route',text:'Off route',distance_m:-1,cue:cue||''}:{active:true,icon:m.icon,text:m.short,distance_m:d,cue:cue||''})}
@@ -2474,7 +2481,7 @@ function navLoad(legs){nav.legs=legs;navBuild(legs);nav.prog=0;nav.offN=0;nav.of
 // Called by findRoute() with the route it just drew. Guidance starts by itself if location is already on; otherwise the
 // "Guide me" button starts it (so planning a route at home never asks for location or starts talking).
 function navSetRoute(legs,opts){opts=opts||{};navStop(true);if(!legs||!legs.length){nav.legs=null;navBar();return}legs.forEach((L,i)=>L.last=i===legs.length-1);
- nav.day=opts.day||0;nav.mode=opts.mode||'fast';navLoad(legs);navBar();
+ nav.day=opts.day||0;nav.mode=opts.mode||'fast';nav.destName=opts.dest||'';navLoad(legs);navBar();
  const G=window.__gps,auto=opts.auto!=null?opts.auto:!!(G&&G.on&&G.inside);if(auto)navStart()}
 function navStart(){if(!nav.legs)return;nav.on=true;nav.engaged=false;navLoad(nav.legs);navUnlockVoice();
  const first=nav.segs.find(g=>g.kind==='run'&&g.id!=='run:~'),m=navNext();
@@ -2497,7 +2504,7 @@ function navStatus(msg){const el=$('navNext');if(!el)return;if(!nav.on){el.inner
  if(msg){el.innerHTML=msg;return}if(nav.off){el.innerHTML='Off route<span> · finding a new way</span>';return}
  const m=navNext();el.innerHTML=m?`${m.short}<span> · ${nav.engaged?navDistShort(Math.max(0,m.at-nav.prog)):'waiting for GPS on the route'}</span>`:'Arrived'}
 
-window.__nav={nav,navFix,navStart,navStop,navSetRoute,navSetVoice,manoeuvres:()=>nav.man.map(m=>({at:Math.round(m.at),icon:m.icon,say:m.say,short:m.short,opts:m.opts})),
+window.__nav={nav,navFix,navCommand,navStart,navStop,navSetRoute,navSetVoice,manoeuvres:()=>nav.man.map(m=>({at:Math.round(m.at),icon:m.icon,say:m.say,short:m.short,opts:m.opts})),
  pointAt:s=>navAt(s),kindAt:s=>{const c=nav.cum;let i=c.findIndex(v=>v>=s);if(i<1)i=1;return(nav.P[i]||{}).kind},length:()=>nav.cum.length?nav.cum[nav.cum.length-1]:0,log:()=>nav.log};
 
 window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem,st,invalidate};
