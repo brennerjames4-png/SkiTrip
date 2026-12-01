@@ -5,7 +5,7 @@
 // github.io page. The function keeps the signed session cookie value and hands it to the client as an opaque token; the
 // client sends it back as `Authorization: Bearer <token>` and the function checks it with Neon Auth (cached briefly).
 //
-// POST JSON {action, ...}. Public: regions, lift_status (live lifts and slopes from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
+// POST JSON {action, ...}. Public: regions, lift_status {region?} (live lifts and slopes; Campiglio from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
 // Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
 //   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id},
 //   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
@@ -119,10 +119,11 @@ const MY_TRIPS = `select tr.id, tr.name, tr.start_date, tr.end_date, tr.status, 
   from trip_members m join trips tr on tr.id = m.trip_id join regions r on r.id = tr.region_id
   where m.profile_id = $1 order by tr.start_date nulls last, tr.created_at`;
 
-// Live lift and slope status for the website (the iPhone app reads ski.it itself, see source/app/status.js): the lift
-// company's real-time tables, parsed into the same rows as status.js, cached for 5 minutes per server instance.
+// Live lift and slope status for the website (the iPhone app reads the source itself, see source/app/status.js): each area's
+// lift company tables, parsed into the same rows as status.js, cached for 5 minutes per area and server instance.
+// {region} picks the area; without it (the app before areas existed) it is Campiglio. One adapter per area: {urls, parse, minItems}.
 const LIVE_URLS = ['https://www.ski.it/en/info-live/lift-status', 'https://www.ski.it/en/info-live/slopes'];
-let liveCache = { at: 0, items: null };
+const liveCache = new Map();   // region slug -> {at, items}
 const unhtml = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 function liveParse(html) {
   const out = [];
@@ -136,15 +137,20 @@ function liveParse(html) {
   }
   return out;
 }
+// Live status sources per area slug (region.json live.adapter). Campiglio: ski.it.
+const LIVE_SOURCES = { 'campiglio-dolomiti': { urls: LIVE_URLS, parse: liveParse, minItems: 20 } };
 const PUBLIC = {
-  async lift_status() {
-    if (!liveCache.items || Date.now() - liveCache.at > 5 * 60e3) {
-      const pages = await Promise.all(LIVE_URLS.map(u => fetch(u, { headers: { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' } }).then(r => r.ok ? r.text() : '')));
-      const items = pages.flatMap(liveParse);
-      if (items.length >= 20) liveCache = { at: Date.now(), items };
-      else if (!liveCache.items) throw new Bad('Live status is unavailable right now', 503);
+  async lift_status(b) {
+    const region = (b && str(b.region, 64, 'region')) || 'campiglio-dolomiti', src = LIVE_SOURCES[region];
+    if (!src) throw new Bad('No live status for this area yet', 404);
+    let c = liveCache.get(region);
+    if (!c || Date.now() - c.at > 5 * 60e3) {
+      const pages = await Promise.all(src.urls.map(u => fetch(u, { headers: { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' } }).then(r => r.ok ? r.text() : '')));
+      const items = pages.flatMap(src.parse);
+      if (items.length >= src.minItems) liveCache.set(region, c = { at: Date.now(), items });
+      else if (!c) throw new Bad('Live status is unavailable right now', 503);
     }
-    return { at: liveCache.at, items: liveCache.items };
+    return { region, at: c.at, items: c.items };
   },
   async regions() {
     return { regions: await many(`select r.slug, r.name, r.country, r.center_lat, r.center_lon, r.map_version,
