@@ -189,3 +189,44 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 #listp .dtag{font-style:normal;font-size:11px;font-weight:700;color:#7a5b2e;background:#f3ead9;border-radius:6px;padding:1px 5px;margin-left:4px}
 #listp .dstop{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
 #listp .dstop .ic{width:16px;height:16px;color:#c98a1a}
+
+/* ---------- Liquid Glass: the iOS look. Controls float over the map as translucent, blurred glass that catches the light
+   (a bright top edge and soft inner glow), the sheet is a thicker pane of the same glass, and buttons spring when pressed.
+   One block, so it can be tuned in one place. ---------- */
+:root{--g-fill:linear-gradient(165deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.52) 55%,rgba(255,255,255,.62) 100%);
+ --g-blur:blur(20px) saturate(190%);
+ --g-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 -10px 18px -12px rgba(255,255,255,.5),0 10px 28px -6px rgba(20,32,43,.24),0 1px 2px rgba(20,32,43,.14);
+ --g-tint:linear-gradient(165deg,rgba(38,112,182,.92),rgba(15,76,129,.86));
+ --g-tint-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.25),0 8px 22px -6px rgba(15,76,129,.5),0 1px 2px rgba(15,76,129,.3);
+ --g-soft:rgba(255,255,255,.5);--g-soft-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(20,32,43,.06);
+ --spring:cubic-bezier(.34,1.56,.64,1)}
+#sbox,#chips button,#chips #wx,#rotG,#zoomG,#fLocate,#fTilt,#fLayers,#lyr,#sugg,#backMap{background:var(--g-fill);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-shadow);border:0}
+#rotG .fab,#zoomG .fab{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#zoomG .fab+.fab{border-top:.5px solid rgba(20,32,43,.12)}
+#chips button.on{background:var(--g-tint);box-shadow:var(--g-tint-shadow);color:#fff}
+#sbox #sDir{background:var(--g-tint);box-shadow:var(--g-tint-shadow)}#sbox #sDir .ic{color:#fff}
+#sbox #sMe>span{background:var(--g-soft);box-shadow:var(--g-soft-shadow)}
+#fLocate.follow{background:linear-gradient(165deg,#3b8bf0,#1a6fe0);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px -6px rgba(26,111,224,.55)}
+#sugg,#lyr{border-radius:22px}
+/* the sheet: a thicker pane, so text stays easy to read over the snow */
+#sheet{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.78));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.6),2px 0 24px rgba(20,32,43,.18)}
+@media (max-width:767px){#sheet{border-radius:28px 28px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.6),0 -8px 30px rgba(20,32,43,.2)}
+ #shGrab::after{background:rgba(60,70,80,.3)}
+ #shBar button{background:var(--g-soft);box-shadow:var(--g-soft-shadow);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+/* buttons inside the sheet and panels: soft tinted glass; the main action is solid glass blue */
+#card .acts button,#card .acts a.gm,#rMode button,#listp .lfil button,#listp .favacts button,#listp .drec button,#lyr .seg,#lyr .lnk,#lyr .modes button,.row button,#rOut .row button{box-shadow:var(--g-soft-shadow)}
+#card .acts button,#card .acts a.gm,#listp .lfil button,#listp .drec button,.row button{background:rgba(15,76,129,.08)}
+#card .acts button.pri,#rMode button.on,#listp .lfil button.on,#listp .drec button.pri,.row button.on,#rGo,button.pri{background:var(--g-tint)!important;box-shadow:var(--g-tint-shadow);color:#fff}
+#lyr .modes button,#lyr .lnk,#lyr .seg{background:rgba(255,255,255,.55)}
+#lyr .modes button.on{background:rgba(232,239,247,.85)}
+#lyr .seg button.on{background:var(--g-tint);box-shadow:var(--g-tint-shadow)}
+.rt-fields select,.rt-fields .stop select,#routep .row select,#listp .favin{background-color:rgba(255,255,255,.7);border-color:rgba(20,32,43,.12)}
+#listp .dday{background:rgba(255,255,255,.55);border-color:rgba(20,32,43,.08);box-shadow:var(--g-soft-shadow)}
+#toast{background:rgba(28,36,44,.66);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.25)}
+/* press: a quick squash and spring back, like iOS */
+#sbox button,#chips button,#chips #wx,.fab,#fLayers,#card .acts button,#card .acts a.gm,#rMode button,#listp .lfil button,#listp .drec button,#lyr .modes button,#lyr .seg button,#lyr .lnk,.row button,#rGo,#shBar button{transition:transform .45s var(--spring),background .2s,box-shadow .2s}
+#sbox button:active,#chips button:active,#chips #wx:active,.fab:active,#fLayers:active,#card .acts button:active,#card .acts a.gm:active,#rMode button:active,#listp .lfil button:active,#listp .drec button:active,#lyr .modes button:active,#lyr .seg button:active,#lyr .lnk:active,.row button:active,#rGo:active,#shBar button:active{transform:scale(.93);transition:transform .12s ease-out}
+#chips #wx.mini{transition:max-width .28s ease,padding .28s ease,border-radius .28s ease,transform .45s var(--spring)}
+/* without blur support (old browsers), fall back to solid white so nothing turns see-through */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#sbox,#chips button:not(.on),#chips #wx,#rotG,#zoomG,#fLocate:not(.follow),#fTilt,#fLayers,#lyr,#sugg,#sheet{background:#fff}}
+#rAdd,#sbox #sClr{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
