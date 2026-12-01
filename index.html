@@ -427,6 +427,16 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 #apresQ button{transition:transform .45s var(--spring)}#apresQ button:active{transform:scale(.95);transition:transform .12s ease-out}
 #apresQ button.lnk{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 
+/* ---------- live lift and slope status (status.js) ---------- */
+.lvo{color:#137333}.lvc{color:#b42318}
+#listp .lvsum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow)}
+#listp .lvsum b{display:block;font-size:15px}#listp .lvsum small{display:block;font-size:12px;color:var(--sub)}
+#listp .lvseg{display:flex;background:rgba(255,255,255,.55);border-radius:18px;padding:3px;gap:2px;box-shadow:var(--g-soft-shadow);flex:none}
+#listp .lvseg button{min-height:32px;border-radius:15px;padding:0 9px;background:none;box-shadow:none;font-size:13px;font-weight:600;color:var(--accent)}
+#listp .lvseg button.on{background:var(--g-tint);box-shadow:var(--g-tint-shadow);color:#fff}
+#listp .srow.shut{opacity:.45}
+#lyr .lvleg{margin:6px 0 0;font-size:12px;color:var(--sub)}
+
 </style>
 </head>
 <body>
@@ -481,6 +491,14 @@ function uLen(m,precise){if(units.d==='i'){const f=m*FT;if(f<1000)return(precise
  if(m<(precise?995:950))return(precise?Math.round(m/10)*10:Math.max(50,Math.round(m/50)*50))+' m';return(m/1000).toFixed(m<9950?(precise?2:1):0).replace(/(\.\d)0$/,'$1')+' km'}
 const uSpd=ms=>units.d==='i'?Math.round(ms*2.23694)+' mph':Math.round(ms*3.6)+' km/h';
 const uTemp=c=>Math.round(units.t==='f'?c*9/5+32:c)+'°';
+// ---------- live lift and slope status: status.js fills LIVE from the lift company's real-time tables (ski.it) ----------
+// LIVE.lifts / LIVE.runs: Map of our lift index / run index -> {open, from?, to? (opening hours, seconds)}. Trusted only on
+// the ski-area day it was fetched (LIVE.day); other days, and lifts it doesn't list, fall back to the season calendar.
+var LIVE={ok:false,day:null,at:0,lifts:new Map(),runs:new Map(),counts:null};
+function liveLift(i,day){return LIVE.ok&&day===LIVE.day?LIVE.lifts.get(i)||null:null}
+function liveRun(i,day){return LIVE.ok&&day===LIVE.day?LIVE.runs.get(i)||null:null}
+function liveRunClosedNow(i){if(!LIVE.ok)return false;const s=LIVE.runs.get(i);return !!(s&&!s.open&&LIVE.day===italyNow().day)}
+function liveLiftClosedNow(i){if(!LIVE.ok)return false;const s=LIVE.lifts.get(i);return !!(s&&!s.open&&LIVE.day===italyNow().day)}
 function setUnits(k,v){units[k]=v;try{localStorage.setItem(UNIT_KEY,JSON.stringify(units))}catch(e){}
  document.querySelectorAll('[data-alt]').forEach(e=>e.textContent=uAlt(+e.dataset.alt));
  window.dispatchEvent(new Event('units'))}
@@ -908,7 +926,9 @@ function near(x,z,r){const out=[],c0=Math.floor(x/cell),c1=Math.floor(z/cell),n=
 V.forEach((v,i)=>{near(v.x,v.z,32).forEach(([j,d])=>{const w=V[j];if(w.info.run===v.info.run||w.y>v.y+8)return;E(i,j,{kind:'link',t:3+d/3,d})})});
 const liftV=liftObjs.map((o,li)=>{const b=addV(o.bot.x,o.bot.y,o.bot.z,{lift:li,end:0}),t=addV(o.top.x,o.top.y,o.top.z,{lift:li,end:1});E(b,t,{kind:'lift',ref:li,t:o.L.m*60+120});return[b,t]});
 liftV.forEach(([b,t])=>{near(V[b].x,V[b].z,110).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y>=V[b].y-20)E(j,b,{kind:'walk',t:8+d/1.3,d})});near(V[t].x,V[t].z,130).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y<=V[t].y+20)E(t,j,{kind:'walk',t:5+d/2,d})})});
-liftV.forEach(([b1,t1])=>liftV.forEach(([b2])=>{const d=Math.hypot(V[t1].x-V[b2].x,V[t1].z-V[b2].z);if(b1!==b2&&d<150)E(t1,b2,{kind:'walk',t:10+d/1.2,d});const d2=Math.hypot(V[b1].x-V[b2].x,V[b1].z-V[b2].z);if(b1!==b2&&d2<150)E(b1,b2,{kind:'walk',t:10+d2/1.2,d:d2})}));
+liftV.forEach(([b1,t1])=>liftV.forEach(([b2,t2])=>{const d=Math.hypot(V[t1].x-V[b2].x,V[t1].z-V[b2].z);if(b1!==b2&&d<150)E(t1,b2,{kind:'walk',t:10+d/1.2,d});const d2=Math.hypot(V[b1].x-V[b2].x,V[b1].z-V[b2].z);if(b1!==b2&&d2<150)E(b1,b2,{kind:'walk',t:10+d2/1.2,d:d2});
+ // lift tops side by side (e.g. Spinale Express and Nube d'Oro at the top of Spinale): walk across, don't ski down and ride back up
+ const d3=Math.hypot(V[t1].x-V[t2].x,V[t1].z-V[t2].z);if(t1!==t2&&d3<150&&Math.abs(V[t1].y-V[t2].y)<40)E(t1,t2,{kind:'walk',t:10+d3/1.2,d:d3})}));
 const LI=n=>liftObjs.findIndex(o=>o.L.n===n);
 [['Spinale Express','5 Laghi','walk',0],['Spinale Express','Pradalago','walk',0],['5 Laghi','Pradalago','walk',0],['5 Laghi','Miramonti','walk',0],['Spinale Express','Grostè 1 express','bus',720],['Pradalago','Grostè 1 express','bus',720],
  ['Grostè 1 express','Fortini Express','walk',0],['Grostè 1 express',"Nube d'Argento",'walk',0],['Folgarida','Belvedere','bus',600],['Pinzolo - Prà Rodont','Tulot - Malga Cioca','bus',600],['Marilleva 900','Daolasa 1','bus',900]].forEach(([a,b,k,t])=>{
@@ -943,7 +963,8 @@ function route(src,dst,t0,day,modeR,ignoreClose){const n=V.length,cost=new Float
  cost[src]=0;tim[src]=t0;push(0,src);
  while(heap.length){const [c,i]=pop();if(c>cost[i])continue;if(i===dst)break;
   for(const e of adj[i]){let t=e.t;const now=tim[i];
-   if(e.kind==='lift'){const L=liftObjs[e.ref].L;if(!liftOpen(L,day)&&!ignoreClose)continue;const open=8.5*3600,close=hm(L.cl)*3600,wait=now<open?open-now:0;if(now+wait>close&&!ignoreClose)continue;t+=wait}
+   if(e.kind==='lift'){const L=liftObjs[e.ref].L,lv=liveLift(e.ref,day);if((lv?!lv.open:!liftOpen(L,day))&&!ignoreClose)continue;const open=lv&&lv.from?lv.from:8.5*3600,close=lv&&lv.to?lv.to:hm(L.cl)*3600,wait=now<open?open-now:0;if(now+wait>close&&!ignoreClose)continue;t+=wait}
+   else if(e.kind==='run'&&!ignoreClose){const lv=liveRun(e.ref,day);if(lv&&!lv.open)continue}   // closed today (live): find another way
    let w=t;if(e.kind==='run'){const k=e.k;if(modeR==='noblack'&&k==='K')w*=40;if(modeR==='easy')w*=k==='K'?60:k==='R'?3:1}
    const nc=c+w;if(nc<cost[e.to]){cost[e.to]=nc;tim[e.to]=now+t;prev[e.to]=i;pe[e.to]=e;push(nc,e.to)}}}
  if(cost[dst]===Infinity)return null;const path=[];for(let i=dst;i!==src;i=prev[i])path.push({v:i,e:pe[i],from:prev[i]});path.reverse();return{path,arr:tim[dst]}}
@@ -967,23 +988,24 @@ function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[st
 function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=italyNow();let t0=$('rTime').value==='now'?N.h*3600:+$('rTime').value*3600;
  let src,startName;if(fv==='me'){if(!hasMe&&mode==='over'){$('rOut').innerHTML='<p class="warn">Go into Walk or Follow, or tap “I\'m here” on a place, so the map knows where you are.</p>';return}src=nearestV(st.pos.x,st.pos.z)[0];startName='your position'}else{src=PL[+fv].v;startName=PL[+fv].n}
  const legs=[...stops.map(s=>({p:s.p,stay:s.stay})),{p:+$('rTo').value,stay:0}];
- let clock=t0,cur=src,closedAny=false;const fR=new Set(),fL=new Set();const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[],navLegs=[];let nl=0,hasK=false,hasR=false;
+ let clock=t0,cur=src,closedAny=false;const fR=new Set(),fL=new Set(),shutLive=new Set(),shutRuns=new Set();const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[],navLegs=[];let nl=0,hasK=false,hasR=false;
  for(const leg of legs){const P=PL[leg.p];if(P.v!==cur){let R=route(cur,P.v,clock,day,rMode,false);if(!R){R=route(cur,P.v,clock,day,rMode,true);closedAny=true}
    if(!R){$('rOut').innerHTML=`<p class="warn">No way found to ${cleanN(P.n)} on the lift and run network.</p>`;drawRoute(null);return}
    navLegs.push({path:R.path,src:cur,dst:P.v,name:cleanN(P.n)});
    legSteps(R).forEach(s=>{const at=clock;let html='';
-    if(s.kind==='lift'){const L=liftObjs[s.ref].L;nl++;const wait=at<8.5*3600?8.5*3600-at:0;s.t+=wait;if(!liftOpen(L,day))shut.add(L.n);else if(at+wait>hm(L.cl)*3600)late.push(`${L.n} (last ride ${L.cl})`);
+    if(s.kind==='lift'){const L=liftObjs[s.ref].L,lv=liveLift(s.ref,day);nl++;const wait=at<8.5*3600?8.5*3600-at:0;s.t+=wait;if(lv?!lv.open:!liftOpen(L,day))(lv?shutLive:shut).add(L.n);else if(at+wait>hm(L.cl)*3600)late.push(`${L.n} (last ride ${L.cl})`);
      html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · to ${uAltH(L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='ski'){if(s.d<80&&!s.names.length){clock+=s.t;return}if(s.ks.has('K'))hasK=true;if(s.ks.has('R'))hasR=true;const w=s.ks.has('K')?'K':s.ks.has('R')?'R':s.ks.has('P')?'P':'B';
      html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${uLen(s.d,true)} · ${w==='K'?'includes black':w==='R'?'red':'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='bus')html=`<li><i class="walk"></i><div><b>Ski bus / transfer</b><br><span>about ${fmtDur(s.t)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${uLen(s.d,true)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     clock+=s.t;if(html)li.push(html)});
-   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run')fR.add(e.ref);else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
+   R.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];if(e.kind==='run'){fR.add(e.ref);const lv=liveRun(e.ref,day);if(lv&&!lv.open&&runs[e.ref].r.n)shutRuns.add(runName(runs[e.ref]))}else if(e.kind==='lift')fL.add(e.ref);if(e.kind==='lift')liftObjs[e.ref].path.forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})});cur=P.v}
   if(P.walk>60){const wt=P.walk/1.1;li.push(`<li><i class="walk"></i><div><b>Walk to ${cleanN(P.n)}</b><br><span>about ${uLen(P.walk,true)} off the piste</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=wt*2*(leg.stay?1:0)}
   if(leg!==legs[legs.length-1]){li.push(`<li class="stopx"><i style="background:var(--gold)"></i><div><b>Stop: ${cleanN(P.n)}</b><br><span>${leg.stay?'stay '+leg.stay+' min':'pass by'}${P.hut!=null?' · '+huts[P.hut].hrs:''}</span></div><span>${fmtT(clock/3600)}</span></li>`);clock+=leg.stay*60}}
  const last=PL[legs[legs.length-1].p];li.push(`<li><i style="background:var(--gold)"></i><div><b>Arrive: ${cleanN(last.n)}</b></div><span>${fmtT(clock/3600)}</span></li>`);
- const warns=[];if(closedAny)warns.push('There is no open way at this date and time. This is the route on a normal ski day.');
+ const warns=[];if(closedAny)warns.push(LIVE.ok&&day===LIVE.day?'There is no way there on open lifts and slopes right now. This route uses some that are closed today:':'There is no open way at this date and time. This is the route on a normal ski day.');
+ if(shutLive.size||shutRuns.size)warns.push(`Closed right now (live from the lift company): ${[...shutLive,...shutRuns].join(', ')}.`);
  if(shut.size)warns.push(`Not running on ${fmtD(day)}: ${[...shut].join(', ')}. Pinzolo and Folgarida–Marilleva open on 3 Dec; Campiglio's full area opens on 27 Nov.`);
  if(late.length)warns.push(`You'd reach these lifts after they close: ${late.join(', ')}. Leave earlier, cut a stop, or plan a ski bus or taxi.`);
  $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasR?' · includes red runs':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rSave">Save to plan</button><button id="rClear">Clear</button></div>`;
@@ -1031,9 +1053,9 @@ function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey
 function sunWindow(o){const N=italyNow(),base=SEASON0+Math.max(0,N.day)*864e5,ts=[];for(let t=8;t<=17;t+=.5)ts.push(runSun(o,dirOf(sunPos(base+(t-tzOff(base))*36e5))));const a=ts.findIndex(f=>f>.5);if(a<0)return'mostly shaded today';const b=ts.length-1-[...ts].reverse().findIndex(f=>f>.5);return`sunny today about ${fmtT(8+a/2)}–${fmtT(8.5+b/2)}`}
 function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.remove('hide');let h='',acts='';
  if(k==='run'){const o=runs[i],r=o.r,pi=PL.findIndex(p=>p.run===i),pv=pi>=0?pi:(()=>{PL.push({n:'Top of '+runName(o)+' ('+r.a+')',g:'Top of a run',v:runV[i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:i});renderSelects();return PL.length-1})();
-  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
+  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}${(()=>{const lv=liveRun(i,italyNow().day);return lv?` · <b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>`:''})()}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
   acts=`<button class="pri" data-a="ski">Ski it</button><button data-a="A" data-p="${pv}">Start at top</button><button data-a="B" data-p="${pv}">Go to its top</button><button data-a="S" data-p="${pv}">Add stop</button><button data-a="look">Look here</button>`}
- else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
+ else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p>${(()=>{const lv=liveLift(i,italyNow().day);return lv?`<p><b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>${lv.hrs?` · ${lv.hrs}`:''} · live from the lift company</p>`:`<p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`})()}`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${uAltH(u.e)}</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
   acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
@@ -1270,11 +1292,13 @@ const runArrows=(()=>{const cell=60,grid=new Map(),key=(x,z)=>Math.floor(x/cell)
 
 // Route focus: while directions are shown, fade every run and lift that isn't on the route and make the route's own
 // runs and lifts bold. routeFocus(null) restores the normal map.
-function routeFocus(fR,fL){const on=!!fR;
- runs.forEach(o=>{const inR=on&&fR.has(o.i);runBatch.set(o.piece,!on?.92:inR?1:.14,inR?1.6:1)});
- liftObjs.forEach((o,i)=>{const inR=on&&fL.has(i);(o.rib||[]).forEach(pc=>liftBatch.set(pc,!on||inR?1:.12,inR?1.7:1))});
+// Runs and lifts closed today (live status, status.js) stay on the map but almost fully faded.
+let lastFocus=[null,null];
+function routeFocus(fR,fL){const on=!!fR;lastFocus=[fR||null,fL||null];
+ runs.forEach(o=>{const inR=on&&fR.has(o.i),shut=liveRunClosedNow(o.i);runBatch.set(o.piece,inR?(shut?.55:1):shut?.08:!on?.92:.14,inR?1.6:1)});
+ liftObjs.forEach((o,i)=>{const inR=on&&fL.has(i),shut=liveLiftClosedNow(i);(o.rib||[]).forEach(pc=>liftBatch.set(pc,inR?(shut?.55:1):shut?.08:!on?1:.12,inR?1.7:1))});
  overlays.forEach(rb=>{if(rb.userData.road)rb.material.uniforms.uA.value=on?.25:1});
- const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true;invalidate()}
+ const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=liveRunClosedNow(it.ri)&&!(on&&fR.has(it.ri))?0:!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true;invalidate()}
 
 // ---------- groups & trip plan (sign-in with email code, groups = trips, shared itinerary) ----------
 // Inlined into template.html by pipeline/assemble.py (placeholder /*__PLAN__*/), so it shares scope with the map code.
@@ -2036,6 +2060,77 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){ski.far=f
 addEventListener('online',()=>skiOutbox(false));
 window.__ski={ski,skiFinish,skiOnFix,skiGeoUpdate,skLive,skiDiscard,skSaveDays,setAuto:on=>{ski.auto=on;lsSet(SAK,on?'1':null);ski.far=false;skiGeoUpdate()}};   // for the checks in tests/strava (geo.check.mjs)
 
+// ---------- live lift and slope status ----------
+// Inlined by pipeline/assemble.py (placeholder /*__STATUS__*/, after strava.js, before ui.js), so it shares the map's scope
+// (runs, liftObjs, routeFocus, LIVE, italyNow) and plan.js's (api, NAT, lsGet/lsSet).
+// Source: the lift company's own real-time tables at ski.it (Funivie Madonna di Campiglio, which also runs Pinzolo and
+// Folgarida–Marilleva): https://www.ski.it/en/info-live/lift-status and /slopes. Each row has the lift or slope number,
+// name, open/closed, opening hours, season dates and (lifts) base and top height.
+//   iPhone app: fetched straight from ski.it with the native HTTP plugin (no browser cross-site limits).
+//   Website: the trip API's lift_status action reads the same tables (db/api/index.mjs) — needs that server release.
+// Matching to the map: lifts by base and top height (within 30 m) plus name, slopes by piste number, else name in the
+// same area. Rows the map doesn't have (fun parks, magic carpets, the zip line) are ignored; runs ski.it doesn't list keep
+// the season calendar. The last reading is kept on the phone for the same day, so the map is right even offline.
+// Effects: closed runs and lifts stay on the map almost fully faded (routeFocus in mapfx.js), directions go around them
+// (route() in template.html), cards and the Runs / Lifts lists say Open now / Closed today, with an Open / Closed filter.
+const LIVE_KEY='urc_live',LIVE_EVERY=10*60e3;
+const LIVE_URLS=['https://www.ski.it/en/info-live/lift-status','https://www.ski.it/en/info-live/slopes'];
+const liveNrm=s=>(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// ski.it table number -> our area names
+const LIVE_AREAS={1:['Spinale','Grostè','Pradalago','5 Laghi'],2:['Pinzolo'],3:['Folgarida','Marilleva']};
+
+// One ski.it page -> [{kind:'lifts'|'slopes', area:1|2|3, no, name, open, hrs, h:'1651 - 2085 mt.'}]
+function liveParse(html){const doc=new DOMParser().parseFromString(html,'text/html'),out=[];
+ doc.querySelectorAll('table.default-table[id^="tb-"]').forEach(tb=>{const m=tb.id.match(/^tb-(lifts|slopes)-.*-(\d)$/);if(!m)return;
+  const heads=[...tb.querySelectorAll('thead td')].map(td=>td.textContent.replace(/\s+/g,' ').trim().toLowerCase()),col=k=>heads.findIndex(h=>h.startsWith(k));
+  const cN=col('n.'),cName=col(m[1]==='lifts'?'lift name':'slope name'),cSt=col('status'),cH=col('hours'),cAlt=col('top and base');
+  tb.querySelectorAll('tr.tr-data').forEach(tr=>{const td=[...tr.children].map(c=>c.textContent.replace(/\s+/g,' ').trim()),st=tr.querySelector('[data-state]');
+   out.push({kind:m[1],area:+m[2],no:cN>=0?td[cN]:'',name:cName>=0?td[cName]:'',open:st?st.getAttribute('data-state')==='1':/^open/i.test(td[cSt]||''),hrs:cH>=0?td[cH]:'',h:cAlt>=0?td[cAlt]:''})})});
+ return out}
+
+// ski.it rows -> LIVE.lifts / LIVE.runs keyed by our indices, plus counts for the summary.
+function liveMatch(items){const lifts=new Map(),rs=new Map(),c={lifts:[0,0],slopes:[0,0],unmatched:[]};
+ items.filter(x=>x.kind==='lifts').forEach(x=>{const h=(x.h.match(/\d+/g)||[]).map(Number),xn=liveNrm(x.name);let best=-1,bs=1e9;
+  liftObjs.forEach((o,i)=>{const L=o.L,nm=liveNrm(L.n);let sc=h.length>=2?Math.abs(L.zb-h[0])+Math.abs(L.zt-h[1]):200;if(xn&&(nm===xn||nm.includes(xn)||xn.includes(nm)))sc-=40;if(sc<bs){bs=sc;best=i}});
+  if(best<0||bs>30){c.unmatched.push(x.name);return}
+  c.lifts[1]++;if(x.open)c.lifts[0]++;
+  const hr=x.hrs.match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/),v={open:x.open,hrs:x.hrs,from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?(+hr[3]*60+ +hr[4])*60:null};
+  const prev=lifts.get(best);if(!prev||x.open)lifts.set(best,v)});   // listed twice (the Pinzolo link): open wins
+ const S=items.filter(x=>x.kind==='slopes'),byNo=new Map();S.forEach(x=>{if(x.no&&!byNo.has(x.no))byNo.set(x.no,x)});
+ const used=new Set();
+ runs.forEach(o=>{const r=o.r;let x=r.no!=null&&r.no!==''?byNo.get(String(r.no)):null;
+  if(!x&&r.n){const rn=liveNrm(r.n);x=S.find(s=>liveNrm(s.name)===rn&&(LIVE_AREAS[s.area]||[]).includes(r.a))}
+  if(x){rs.set(o.i,{open:x.open});used.add(x)}});
+ S.forEach(x=>{if(!used.has(x))return;c.slopes[1]++;if(x.open)c.slopes[0]++});
+ return{lifts,runs:rs,counts:c}}
+
+function liveApply(items,at){const m=liveMatch(items);Object.assign(LIVE,{ok:true,day:italyNow().day,at:at||Date.now(),lifts:m.lifts,runs:m.runs,counts:m.counts});
+ if(typeof routeFocus==='function'&&typeof lastFocus!=='undefined')routeFocus(lastFocus[0],lastFocus[1]);
+ if(typeof invalidate==='function')invalidate();window.dispatchEvent(new Event('live'));return m.counts}
+
+async function liveFetch(){const H=NAT&&window.Capacitor.Plugins.CapacitorHttp;
+ if(H){const pages=await Promise.all(LIVE_URLS.map(url=>H.get({url,headers:{'Accept-Language':'en'},responseType:'text'})));
+  return pages.flatMap(p=>liveParse(typeof p.data==='string'?p.data:''))}
+ const r=await api('lift_status',{});return r&&r.items||[]}
+let liveBusy=false,liveErr='';
+async function liveRefresh(force){if(liveBusy||(document.hidden&&!force))return;if(!force&&LIVE.ok&&Date.now()-LIVE.at<LIVE_EVERY-5e3)return;liveBusy=true;
+ try{const items=await liveFetch();if(items.length<20)throw new Error('the status page looked different');
+  const at=Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items}))}
+ catch(e){liveErr=NAT?'Couldn\'t reach the lift company for live status.':'Live status comes with the next server update; showing the season calendar.';window.dispatchEvent(new Event('live'))}
+ finally{liveBusy=false}}
+// Today's last reading first (offline, or before the first refresh lands).
+try{const c=JSON.parse(lsGet(LIVE_KEY)||'null');if(c&&c.items&&c.day===italyNow().day)setTimeout(()=>liveApply(c.items,c.at),0)}catch(e){}
+setTimeout(()=>liveRefresh(true),1500);setInterval(()=>liveRefresh(false),60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveRefresh(false)});
+
+const liveHm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'});
+// The header of the Runs and Lifts lists: how many are open, when it was read, and an All / Open / Closed filter.
+function liveSummary(k,show){if(!LIVE.ok||LIVE.day!==italyNow().day)return`<p class="note lvnote">${esc(liveErr||'Getting live open / closed status…')}</p>`;
+ const [o,n]=LIVE.counts[k==='lifts'?'lifts':'slopes'];
+ return`<div class="lvsum"><div><b>${o} of ${n} ${k==='lifts'?'lifts':'slopes'} open now</b><small>Live from the lift company · ${liveHm(LIVE.at)}${Date.now()-LIVE.at>30*60e3?' (not updated for a while)':''}</small></div>
+  <div class="lvseg">${['all','open','closed'].map(v=>`<button data-live="${v}" class="${show===v?'on':''}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div></div>`}
+window.__live={LIVE,apply:liveApply,parse:liveParse,match:liveMatch,refresh:liveRefresh};
+
 // ---------- map-app shell (search, chips, side panel / bottom sheet, floating controls) ----------
 // Inlined into template.html by pipeline/assemble.py (placeholder /*__UI__*/), after plan.js. It re-hosts the existing
 // card, route and plan panels inside one sheet and drives the existing (now hidden) bottom-bar buttons, so routing,
@@ -2120,7 +2215,8 @@ lyr.appendChild($('legend'));
   $('uNote').textContent=units.d==='i'?'Heights in feet, distances in feet and miles, speeds in mph.':'Heights in metres, distances in metres and km, speeds in km/h.'};
  set.querySelectorAll('[data-u] button').forEach(b=>b.onclick=()=>{setUnits(b.parentElement.dataset.u,b.dataset.v);sync()});sync()}
 addEventListener('units',()=>{IDX=null});
-lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
+addEventListener('live',()=>{if(!listp.classList.contains('hide')&&(curList==='runs'||curList==='lifts'))renderList(curList);if(card.dataset.k==='run'||card.dataset.k==='lift')showCard(card.dataset.k,card.dataset.i)});
+lyr.appendChild(el('p',{class:'note lvleg'},'Faded runs and lifts are closed today (live from the lift company).'));lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
 lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 
@@ -2196,9 +2292,9 @@ function index(){if(IDX)return IDX;IDX=[];
  huts.forEach((h,i)=>IDX.push({x:h.x,z:h.z,t:h.n,s:`${h.ap?'Après':'Mountain hut'} · ${h.a} · ${fmtM(h.e)}`,ic:h.ap?'apres':'hut',kind:h.ap?'apres':'hut',go:()=>{fly(h.x,h.z,2200);showCard('hut',i)}}));
  SPOTS.forEach((s,i)=>IDX.push({x:s.x,z:s.z,t:s.n,s:`${SPOTCAT[s.c]||'Town spot'} · ${s.t}`,ic:'food',kind:'spot',go:()=>{fly(s.x,s.z,1100);showCard('spot',i)}}));
  const seen=new Map();runs.forEach(o=>{if(!o.r.n||isShared(o.r))return;const k=runKey(o.r),c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
- [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,
+ [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,ri:o.i,
   go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
- liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${L.cl}`,ic:'lift',kind:'lift',area:L.a,L,
+ liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${L.cl}`,ic:'lift',kind:'lift',area:L.a,L,li:i,
   go:()=>{fly(m.x,m.z,2600);showCard('lift',i)}})});
  D.towns.forEach(t=>IDX.push({t:t.n,s:`Town · ${fmtM(t.e)}`,ic:'town',kind:'town',go:()=>{hidePage(active);fly(t.x,t.z,3200)}}));
  D.peaks.forEach(p=>IDX.push({t:p.n,s:`Peak · ${fmtM(p.e)}`,ic:'run',kind:'peak',go:()=>{hidePage(active);fly(p.x,p.z,4200)}}));
@@ -2231,7 +2327,7 @@ $('sDir').onclick=()=>{closeSugg();openRoute()};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))closeSugg();if(!e.target.closest('#lyr,#fLayers'))lyr.classList.remove('show')});
 
 // ---------- category lists ----------
-let listKind=null,listArea='All',curList=null;
+let listKind=null,listArea='All',curList=null,liveShow='all';
 function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
 function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='favs'){openFavs();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
 // Where the user is, for "nearest first" lists: GPS when inside the ski area (outside = viewing, so the map centre);
@@ -2245,10 +2341,15 @@ function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas
  else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
  else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
  else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
- else{title='Lifts';areas=['All','Campiglio','Pinzolo','Folgarida'];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>Object.assign({},r,{e:liftOpen(r.L,day)?'Open today':'Closed today'}))}
+ else{title='Lifts';areas=['All','Campiglio','Pinzolo','Folgarida'];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>{const lv=liveLift(r.li,day);return Object.assign({},r,{e:lv?(lv.open?'Open now':'Closed'):liftOpen(r.L,day)?'Open today':'Closed today',shut:lv?!lv.open:!liftOpen(r.L,day)})})}
+ if(k==='runs')rows=rows.map(r=>{const lv=liveRun(r.ri,day);return lv?Object.assign({},r,{e:(lv.open?'Open · ':'Closed · ')+r.e,shut:!lv.open}):r});
+ // live status: show what's open first, or only open / only closed
+ if((k==='runs'||k==='lifts')&&LIVE.ok&&LIVE.day===day){if(liveShow==='open')rows=rows.filter(r=>!r.shut);else if(liveShow==='closed')rows=rows.filter(r=>r.shut);else rows=rows.slice().sort((a,b)=>(a.shut?1:0)-(b.shut?1:0))}
  let near=null;if(k==='apres'||k==='huts'||k==='spots'){near=userRef();rows=rows.map(r=>Object.assign({},r,{d:Math.hypot(r.x-near.x,r.z-near.z)})).sort((a,b)=>a.d-b.d).map(r=>Object.assign(r,{e:fmtDist(r.d)}))}
  listp._rows=rows;
- listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${near?' · nearest to '+near.what+' first':''}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
+ listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}${(k==='runs'||k==='lifts')&&typeof liveSummary==='function'?liveSummary(k,liveShow):''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${near?' · nearest to '+near.what+' first':''}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
+ listp.querySelectorAll('[data-live]').forEach(b=>b.onclick=()=>{liveShow=b.dataset.live;renderList(k)});
+ listp.querySelectorAll('.srow').forEach((b,j)=>{if(rows[j]&&rows[j].shut)b.classList.add('shut')});
  listp.querySelectorAll('.lfil [data-a]').forEach(b=>b.onclick=()=>{listArea=b.dataset.a;renderList(k)});
  listp.querySelectorAll('.srow').forEach(b=>b.onclick=()=>listp._rows[+b.dataset.i].go())}
 chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.classList.contains('on')&&active){hidePage(active);return}openList(b.dataset.c)});

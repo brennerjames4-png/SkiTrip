@@ -326,3 +326,13 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 #apresQ button.pri{background:var(--g-tint);box-shadow:var(--g-tint-shadow)}
 #apresQ button{transition:transform .45s var(--spring)}#apresQ button:active{transform:scale(.95);transition:transform .12s ease-out}
 #apresQ button.lnk{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ---------- live lift and slope status (status.js) ---------- */
+.lvo{color:#137333}.lvc{color:#b42318}
+#listp .lvsum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow)}
+#listp .lvsum b{display:block;font-size:15px}#listp .lvsum small{display:block;font-size:12px;color:var(--sub)}
+#listp .lvseg{display:flex;background:rgba(255,255,255,.55);border-radius:18px;padding:3px;gap:2px;box-shadow:var(--g-soft-shadow);flex:none}
+#listp .lvseg button{min-height:32px;border-radius:15px;padding:0 9px;background:none;box-shadow:none;font-size:13px;font-weight:600;color:var(--accent)}
+#listp .lvseg button.on{background:var(--g-tint);box-shadow:var(--g-tint-shadow);color:#fff}
+#listp .srow.shut{opacity:.45}
+#lyr .lvleg{margin:6px 0 0;font-size:12px;color:var(--sub)}
