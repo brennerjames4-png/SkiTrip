@@ -37,7 +37,7 @@ const B=document.body;B.dataset.mode='over';
 // ---------- build the shell ----------
 const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Account and groups" title="Account and groups"><span>${ic('person')}</span></button>`);
 const sugg=el('div',{id:'sugg',role:'listbox'});
-const CHIPS=[['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
+const CHIPS=[['stays','Find a stay','bed'],['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
 const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
 const listp=el('div',{id:'listp',class:'pill panel hide'});
@@ -171,7 +171,7 @@ function search(q){const n=norm(q).trim();
  if(!n){shown=[];const ex=extras();let h='';
   if(hasMe)ex.unshift({t:'You are here',s:'Your saved position',ic:'locate',go:()=>fly(st.pos.x,st.pos.z,1500)});
   ex.forEach(r=>shown.push(r));
-  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':k==='days'?'Your recorded days, run by run':'Browse the list',ic:i,go:()=>openList(k)}));
+  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':k==='days'?'Your recorded days, run by run':k==='stays'?'Places to stay on Booking.com and Airbnb':'Browse the list',ic:i,go:()=>openList(k)}));
   h=(ex.length?'<div class="shead">Yours</div>'+ex.map((r,i)=>rowHTML(r,i)).join(''):'')+'<div class="shead">Browse</div>'+shown.slice(ex.length).map((r,i)=>rowHTML(r,i+ex.length)).join('');
   sugg.innerHTML=h;sugg.classList.add('show');return}
  const words=n.split(/\s+/);
@@ -194,7 +194,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))
 // ---------- category lists ----------
 let listKind=null,listArea='All',curList=null;
 function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
-function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='days'){openDays();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
+function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
 // Where the user is, for "nearest first" lists: GPS when inside the ski area (outside = viewing, so the map centre);
 // without GPS, the saved "You are here", else basecamp, else the map centre.
 function userRef(){if(gps.inside&&gps.fix)return{x:gps.fix.x,z:gps.fix.z,what:'your location'};if(gps.fix&&!gps.inside)return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'};
@@ -309,4 +309,5 @@ window.uiMapTap=()=>{if(sugg.classList.contains('show')){closeSugg();sq.blur();r
  cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',upH)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeSugg();lyr.classList.remove('show');if(active)hidePage(active)}});
 /*__DAYS__*/
+/*__TRIP__*/
 }

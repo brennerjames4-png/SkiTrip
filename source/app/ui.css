@@ -230,3 +230,51 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 /* without blur support (old browsers), fall back to solid white so nothing turns see-through */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#sbox,#chips button:not(.on),#chips #wx,#rotG,#zoomG,#fLocate:not(.follow),#fTilt,#fLayers,#lyr,#sugg,#sheet{background:#fff}}
 #rAdd,#sbox #sClr{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ---------- trip finder (trip.js) ---------- */
+#listp .tform{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+#listp .tf{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px;font-weight:700;color:var(--sub)}
+#listp .tf.full{grid-column:1/3}
+#listp .trow{grid-column:1/3;display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px}
+#listp .trow .tseg button{padding:0 4px;font-size:13px}
+#listp .tf input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-width:0}
+#listp .tin{position:relative;display:block}
+#listp .tin em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:600;color:var(--sub);font-size:15px;pointer-events:none}
+#listp .tin input{padding-left:30px}
+#listp #tPm{padding-left:46px}
+#listp .tseg{display:flex;background:var(--tint);border-radius:22px;padding:3px;gap:2px}
+#listp .tseg button{flex:1;min-height:40px;border-radius:19px;padding:0 8px;background:none;box-shadow:none;color:var(--accent);font-size:14px;font-weight:600}
+#listp .tseg button.on{background:var(--accent);color:#fff}
+#listp .tstep{display:flex;align-items:center;justify-content:space-between;background:var(--tint);border-radius:22px;padding:3px;min-height:46px;box-sizing:border-box}
+#listp .tstep button{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:none;color:var(--accent);display:grid;place-items:center;padding:0}
+#listp .tstep b{font:700 18px Archivo,sans-serif;color:var(--ink)}
+#listp .tsum{margin:12px 0 4px;font-size:14px;line-height:1.4;color:var(--ink);font-weight:600}
+#listp .tsum.warn{color:#b3261e}
+#listp .tcard{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+#listp .tcard .th{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#listp .tcard h4{margin:0;font:700 18px Archivo,sans-serif;color:var(--ink)}
+#listp .tmap{min-height:34px;border-radius:17px;padding:0 10px;background:var(--tint);color:var(--accent);box-shadow:none;font-size:13px;display:flex;align-items:center;gap:4px}
+#listp .tsub{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+#listp .tbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 6px;background:var(--line)}
+#listp .tbar i{display:block;height:100%}
+#listp .tleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--ink)}
+#listp .tleg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#listp .tcard p{margin:8px 0 10px;font-size:14px;line-height:1.45;color:var(--ink)}
+#listp .tbtns{display:flex;flex-direction:column;gap:6px}
+#listp .tbtn{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:23px;padding:0 16px;font-weight:700;font-size:15px;text-decoration:none;color:#fff;background:#003b95}
+#listp .tbtn.ab{background:#e31c5f}
+#listp .tbtn.off{opacity:.45}
+#listp .tfoot{margin:6px 0 4px;color:var(--sub)}
+
+/* trip finder in the glass look */
+#listp .tseg,#listp .tstep{background:rgba(255,255,255,.55);box-shadow:var(--g-soft-shadow)}
+#listp .tseg button.on{background:var(--g-tint);box-shadow:var(--g-tint-shadow)}
+#listp .tstep button{background:rgba(255,255,255,.85);box-shadow:var(--g-soft-shadow)}
+#listp .tcard{background:rgba(255,255,255,.55);border-color:rgba(20,32,43,.08);box-shadow:var(--g-soft-shadow)}
+#listp .tmap{background:rgba(15,76,129,.08);box-shadow:var(--g-soft-shadow)}
+#listp .tbtn{background:linear-gradient(165deg,#1a56b8,#003b95);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -8px rgba(0,59,149,.6);transition:transform .45s var(--spring)}
+#listp .tbtn.ab{background:linear-gradient(165deg,#f0457a,#d81b5a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -8px rgba(216,27,90,.6)}
+#listp .tbtn:active,#listp .tseg button:active,#listp .tstep button:active,#listp .tmap:active{transform:scale(.95);transition:transform .12s ease-out}
+/* form fields in the list panel (trip finder dates and prices), glass look */
+#listp .favin{width:100%;box-sizing:border-box;min-height:46px;border:1px solid rgba(20,32,43,.12);border-radius:14px;padding:0 12px;font:500 16px Archivo,system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.7);box-shadow:var(--g-soft-shadow);-webkit-user-select:text;user-select:text}
+#listp .favin:focus{outline:2px solid var(--accent);outline-offset:-1px}
