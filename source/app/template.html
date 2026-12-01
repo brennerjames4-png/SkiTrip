@@ -586,13 +586,8 @@ liftObjs.forEach((o,i)=>{PL.push({n:'Top of '+o.L.n,g:'Lift tops',v:liftV[i][1],
 {const seen=new Map();runs.forEach(o=>{if(!o.r.n)return;const key=runName(o)+'|'+o.r.a,c=seen.get(key);if(!c||o.r.L>c.r.L)seen.set(key,o)});
  [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>PL.push({n:'Top of '+runName(o)+' ('+o.r.a+')',g:'Top of a run',v:runV[o.i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:o.i}))}
 SPOTS.forEach((p,i)=>{const [v,d]=nearestV(p.x,p.z);PL.push({n:p.n+' · '+p.t,g:'Town spots',v,x:p.x,z:p.z,walk:d,spot:i})});
-const BASE_KEY='urc_basecamp';let baseL=null;
-function loadBase(){try{return JSON.parse(localStorage.getItem(BASE_KEY)||'null')}catch(e){return null}}
-function setBase(i){const p=PL[i];const b={n:p.n.replace(/ \(après\)$/,''),x:p.x,z:p.z};try{localStorage.setItem(BASE_KEY,JSON.stringify(b))}catch(e){}applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}
-function applyBase(b){let k=PL.findIndex(q=>q.base);if(!b)return;const [v,d]=nearestV(b.x,b.z),e={n:'Basecamp · '+b.n,g:'Basecamp',v,x:b.x,z:b.z,walk:d,base:true};if(k>=0)PL[k]=e;else PL.push(e);
- if(baseL){baseL.el.remove();labels.splice(labels.indexOf(baseL),1);order=[...labels].sort((a,b)=>b.pri-a.pri)}
- if(typeof mkL==='function')baseL=mkL('base','⌂ Basecamp<small>'+b.n+'</small>',new THREE.Vector3(b.x,hAt(b.x,b.z)+55,b.z),120,'town',()=>showCard('pin',PL.findIndex(q=>q.base)));renderSelects()}
-const GROUPS=['Basecamp','Pins','Town spots','Huts & après','Towns','Top of a run','Lift tops','Lift bottoms'];
+// Favourite places (Home, Locker, Base camp) live in favs.js.
+const GROUPS=['My places','Pins','Town spots','Huts & après','Towns','Top of a run','Lift tops','Lift bottoms'];
 function placeOpts(){return GROUPS.map(g=>{const o=PL.map((p,i)=>p.g===g?`<option value="${i}">${p.n}</option>`:'').join('');return o?`<optgroup label="${g}">${o}</optgroup>`:''}).join('')}
 const stops=[];
 function renderSelects(){const fv=$('rFrom').value,tv=$('rTo').value;$('rFrom').innerHTML='<option value="me">You are here</option>'+placeOpts();$('rTo').innerHTML=placeOpts();if(fv)$('rFrom').value=fv;if(tv)$('rTo').value=tv;renderStops();
@@ -668,7 +663,6 @@ function dropLabel(L){if(!L)return;L.el.remove();const k=labels.indexOf(L);if(k>
 function dropPlace(i){const f=$('rFrom').value,t=$('rTo').value;PL[i].g='Removed';for(let k=stops.length-1;k>=0;k--)if(stops[k].p===i)stops.splice(k,1);renderSelects();if(f===String(i))$('rFrom').value='';if(t===String(i))$('rTo').value='';card.classList.add('hide');card.dataset.k=''}
 function removePin(i){const p=PL[i];if(!p||!p.pin)return;dropLabel(p.L);dropPlace(i)}
 function clearPins(){PL.forEach((p,i)=>{if(p.pin&&p.g==='Pins'){dropLabel(p.L);dropPlace(i)}})}
-function clearBase(){try{localStorage.removeItem(BASE_KEY)}catch(e){}const i=PL.findIndex(q=>q.base&&q.g==='Basecamp');dropLabel(baseL);baseL=null;if(i>=0){PL[i].base=false;dropPlace(i)}}
 function openRoute(){closePlan();$('routep').classList.remove('hide');$('bRoute').classList.add('on')}
 function setA(pi){openRoute();$('rFrom').value=String(pi);card.classList.add('hide');card.dataset.k=''}
 function setB(pi){openRoute();$('rTo').value=String(pi);card.classList.add('hide');card.dataset.k='';if($('rFrom').value)findRoute()}
@@ -705,12 +699,13 @@ function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.rem
  else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.zb.toLocaleString('en')} → ${L.zt.toLocaleString('en')} m · ${Math.round(L.m)} min ride</p><p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${u.e.toLocaleString('en')} m</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
  else if(k==='spot'){const u=SPOTS[i],pi=PL.findIndex(p=>p.spot===i);const cat={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'}[u.c];h=`<h2>${u.n}</h2><p><span class="tag">${cat}</span>${u.t} · in town</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="base" data-p="${pi}">Set as basecamp</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
- else{const p=PL[i];h=`<h2>${p.n}</h2><p>${p.base?'Your basecamp. Saved on this phone. Tap a pin, spot or hut and choose “Set as basecamp” to move it.':'Dropped pin'}${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Directions</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button><button data-a="here" data-p="${i}">I'm here</button>${p.base?`<button class="rm" data-a="unbase">Clear basecamp</button>`:`<button data-a="base" data-p="${i}">Set as basecamp</button><button class="rm" data-a="rmpin">Remove pin</button>${PL.filter(q=>q.pin&&q.g==='Pins').length>1?'<button class="rm" data-a="rmall">Remove all pins</button>':''}`}`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
+ else if(PL[i]&&PL[i].fav){const F=favCard(i);h=F.h;acts=F.acts}
+ else{const p=PL[i];h=`<h2>${p.n}</h2><p>${'Dropped pin'}${p.walk>60?` · ${Math.round(p.walk)} m from the nearest run or lift`:''}</p>`;acts=`<button class="pri" data-a="A" data-p="${i}">Start here</button><button data-a="B" data-p="${i}">Directions</button><button data-a="S" data-p="${i}">Add stop</button><button data-a="walk">Stand here</button><button data-a="here" data-p="${i}">I'm here</button><button data-a="favsave" data-p="${i}">★ Save place</button><button class="rm" data-a="rmpin">Remove pin</button>${PL.filter(q=>q.pin&&q.g==='Pins').length>1?'<button class="rm" data-a="rmall">Remove all pins</button>':''}`}
  card.innerHTML='<button class="x" aria-label="Close">×</button>'+h+`<div class="acts">${acts}</div>`;card.querySelector('.x').onclick=()=>{card.classList.add('hide');card.dataset.k=''};
- card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,p=+b.dataset.p;
+ card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,p=+b.dataset.p;if(favAct(a,b,k,i))return;
   if(a==='plan')planAddFromPlace(k,i);else if(a==='A')setA(p);else if(a==='B')setB(p);else if(a==='S')addStop(p,+(b.dataset.stay||0));else if(a==='here'){const q=PL[p];endRide();st.pos.set(q.x,0,q.z);saveMe();card.classList.add('hide');card.dataset.k=''}else if(a==='rmpin'){removePin(i)}else if(a==='rmall'){clearPins()}else if(a==='unbase'){clearBase()}else if(a==='base'){setBase(p);showCard('pin',PL.findIndex(q=>q.base))}
   else if(a==='ski')startRide((k==='run'?'r':'l')+i,mode==='walk'?'walk':'follow');
   else if(a==='walk'){const q=PL[i];endRide();st.pos.set(q.x,0,q.z);setMode('walk')}
@@ -891,8 +886,8 @@ function frame(now){RS.raf=0;const dt=Math.max(0,Math.min(.05,(now-last)/1000));
 /*__PLAN__*/
 /*__UI__*/
 /*__NAV__*/
-window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,clearBase,runStats,runs,setBase,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem,st,invalidate};
-renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const b=loadBase();if(b){applyBase(b);$('rFrom').value=String(PL.findIndex(q=>q.base))}}$('rTo').value=String(PL.findIndex(p=>/Chalet (Fiat )?Spinale/.test(p.n)));
+window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,runStats,runs,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem,st,invalidate};Object.assign(window.campiglio,{setBase:window.setBase,clearBase:window.clearBase});
+renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const h=favPL('stay')>=0?favPL('stay'):favPL('base');if(h>=0)$('rFrom').value=String(h)}$('rTo').value=String(PL.findIndex(p=>/Chalet (Fiat )?Spinale/.test(p.n)));
 if(coarse)st.orb.r=21000;updateSun();setMode('over');
 $('load').classList.add('hide');RS.ready=true;invalidate(500);
 }

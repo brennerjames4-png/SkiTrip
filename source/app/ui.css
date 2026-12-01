@@ -154,3 +154,37 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 #lyr .attr{margin:10px 0 0;font-size:11px;color:var(--sub)}#lyr .attr a{color:inherit}
 /* landscape phones: keep the sheet usable */
 @media (max-width:767px) and (orientation:landscape){#sheet{height:calc(100dvh - 20px)}}
+
+/* favourite places (favs.js): My places panel, add/edit form, pick-on-map bar, après question */
+#listp .favrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#listp .favrow .bub{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--accent)}
+#listp .favmain{all:unset;cursor:pointer;min-width:0}
+#listp .favmain b{display:block;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#listp .favmain small{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#listp .favrow em{font-style:normal;font-size:12px;color:var(--sub)}
+#listp .favacts{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}
+#listp .favacts button,#listp .favgrid button{min-height:40px;border-radius:20px;padding:0 14px;background:var(--tint);color:var(--accent);box-shadow:none;font-size:14px}
+#listp .favacts button.pri,#listp .favgrid button.pri{background:var(--accent);color:#fff}
+#listp .favrow .favchk{grid-column:1/4}
+#listp .favchk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);padding:6px 0;line-height:1.3}
+#listp .favchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+#listp .favlb{font-size:13px;font-weight:700;color:var(--sub);margin:8px 0 0}
+#listp .favin{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:500 16px Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-user-select:text;user-select:text}
+#listp .favin:focus{outline:2px solid var(--accent);outline-offset:-1px}
+#listp .favgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+#listp #fvRes .srow{padding:8px 0;min-height:52px}
+#favPick{position:fixed;z-index:40;left:50%;top:calc(var(--safeT) + 70px);transform:translate(-50%,-20px);opacity:0;pointer-events:none;transition:.2s;display:flex;gap:10px;align-items:center;background:#14202b;color:#fff;border-radius:24px;padding:6px 6px 6px 16px;font:600 14px Archivo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px)}
+#favPick.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#favPick button{min-height:36px;border-radius:18px;padding:0 14px;background:#fff;color:#14202b;box-shadow:none;font-size:14px;flex:none}
+#apresQ{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:center;background:rgba(10,18,26,.45);padding:16px;padding-bottom:calc(16px + var(--safeB))}
+#apresQ.show{display:flex}
+@media(min-width:768px){#apresQ{align-items:center}}
+#apresQ .apbox{width:min(400px,100%);background:var(--surf);border-radius:20px;padding:20px 18px 12px;display:grid;gap:8px;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:center}
+#apresQ .apic{width:52px;height:52px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#fdf3dc;color:#b07a00}
+#apresQ .apic .ic{width:28px;height:28px}
+#apresQ h3{font:800 22px Archivo,sans-serif;margin:4px 0 0}
+#apresQ p{margin:0 0 6px;color:var(--sub);font-size:15px}
+#apresQ button{min-height:56px;border-radius:14px;font-size:16px;font-weight:700;background:var(--tint);color:var(--accent);box-shadow:none;padding:8px 14px}
+#apresQ button small{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:2px}
+#apresQ button.pri{background:var(--accent);color:#fff}
+#apresQ button.lnk{min-height:44px;background:transparent;color:var(--sub);font-weight:600}
