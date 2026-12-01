@@ -1,0 +1,1024 @@
+{
+ "area": "tignes-val-disere",
+ "checked": "2026-12-01",
+ "method": "Official 2026/27 lists first: valdisere.com 'altitude restaurants' (14) and tignes.net 'restaurants d'altitude' (5), each venue page read one by one (hours, phones, pins), then the venues' own sites (La Folie Douce, Maison Bouvier, Le Bollin, Maison Louly). Completeness checked against the hut icons on the official 2026/27 Tignes–Val d'Isère piste map (one map for the whole area, tignes.net PDF): icons found by template matching and checked by eye, 24 in total. 18 icons are on the mountain and all are matched to huts below (some icons cover more than one venue in one building); 6 sit at village bases and are listed in village_base_handoff. Coordinates from OSM buildings or official pins; elevations aligned to the Lumiplan official lift altitudes where a hut sits at a lift station, otherwise published figures or EU-DEM 25 m.",
+ "piste_map_hut_icons": 24,
+ "huts": [
+  {
+   "name": "La Folie Douce",
+   "name_ascii": "La Folie Douce",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.45681,
+   "lon": 6.94374,
+   "ele_m": 2290,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TC Daille top station altitude, 2290 m (Lumiplan); DEM about 2276 m agrees. La Folie Douce publishes 2400 m (marketing figure).",
+   "hours": "Daily 09:00–17:00 from 28 Nov 2026 to 1 May 2027. Cabaret show at lunchtime from 12:45; après-ski with DJ on the terrace 14:00–17:00. Free entry; table or VIP (Club 1969) by booking.",
+   "phone": "+33 4 79 06 07 17",
+   "website": "https://www.lafoliedouce.com/fr/val-isere-tignes.html",
+   "apres": true,
+   "note": "The area's best-known après party: lunchtime cabaret then DJ and dancing on the terrace until the last run down to Val d'Isère. Also on site: Le Butcher (burgers, counter service 11:30–17:00, terrace or takeaway) and Les 3 Caves (cheese, wine and cigar cellars, 11:30–17:00). Non-skiers need a pedestrian pass for the Daille gondola.",
+   "near": "top of the La Daille gondola (TC Daille); Mont Blanc chairlift alongside",
+   "on_official_map": true,
+   "map_icon": 18,
+   "source": "https://www.lafoliedouce.com/fr/val-isere-tignes.html",
+   "sources": [
+    "https://www.lafoliedouce.com/fr/val-isere-tignes.html",
+    "https://www.lafoliedouce.com/fr/val-isere-spectacle-apres-ski-clubbing.html",
+    "https://www.lafoliedouce.com/fr/val-isere-contacts-reservation.html",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/767925373",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Cabaret start: 12:45 on the Folie Douce home page, 12:30–14:00 on its show page.",
+    "Season end: own site 1 May 2027; Val d'Isère resort season ends 2 May 2027."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m (hut publishes 2400 m; lift top used)"
+   ]
+  },
+  {
+   "name": "La Fruitière",
+   "name_ascii": "La Fruitiere",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.45682,
+   "lon": 6.94416,
+   "ele_m": 2290,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TC Daille top station altitude, 2290 m (Lumiplan); DEM about 2276 m agrees. La Folie Douce publishes 2400 m (marketing figure).",
+   "hours": "Lunch daily 12:00–15:30. Book online or by phone.",
+   "phone": "+33 4 79 06 07 17",
+   "website": "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+   "apres": false,
+   "note": "Sit-down French classics in a dairy-style dining room at La Folie Douce; terrace tables look straight onto the cabaret. Book ahead. Second number +33 7 72 29 17 83.",
+   "near": "top of the La Daille gondola (TC Daille), inside La Folie Douce",
+   "on_official_map": "shares the La Folie Douce hut icon",
+   "map_icon": 18,
+   "source": "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+   "sources": [
+    "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+    "https://www.lafoliedouce.com/fr/val-isere-contacts-reservation.html",
+    "https://www.valdisere.com/en/village-guide/la-fruitiere-la-folie-douce-val-disere-en-4041838/",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://www.openstreetmap.org/way/767925372",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Hours: own site 12:00–15:30; Val d'Isère tourism page 12:00–17:00."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m (hut publishes 2400 m; lift top used)"
+   ]
+  },
+  {
+   "name": "La Cucùcina",
+   "name_ascii": "La Cucucina",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.4569,
+   "lon": 6.94378,
+   "ele_m": 2290,
+   "ele_source": "Lumiplan lift altitude",
+   "hours": "Lunch daily 12:00–15:30. Book online or by phone.",
+   "phone": "+33 4 79 06 07 17",
+   "website": "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+   "apres": false,
+   "note": "Italian restaurant at La Folie Douce with chef Denny Imbroisi and live performers; terrace with a Mont Blanc view. Book ahead.",
+   "near": "top of the La Daille gondola (TC Daille), inside La Folie Douce",
+   "on_official_map": "shares the La Folie Douce hut icon",
+   "map_icon": 18,
+   "source": "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+   "sources": [
+    "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+    "https://www.lafoliedouce.com/fr/val-isere-contacts-reservation.html",
+    "https://www.valdisere.com/en/village-guide/la-cucucina-la-folie-douce-val-disere-en-4041860/",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Hours: own site 12:00–15:30; tourism page 12:00–17:00; seetignes 12:30–16:30."
+   ],
+   "ele_note": "Set to the TC Daille top station altitude, 2290 m (Lumiplan); DEM about 2276 m agrees. La Folie Douce publishes 2400 m (marketing figure).",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m (hut publishes 2400 m; lift top used)"
+   ]
+  },
+  {
+   "name": "La Petite Cuisine – Gare Centrale",
+   "name_ascii": "La Petite Cuisine  Gare Centrale",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.45681,
+   "lon": 6.94374,
+   "ele_m": 2290,
+   "ele_source": "Lumiplan lift altitude",
+   "hours": "Daily, lunch 12:00–15:30 (Folie Douce site). No booking.",
+   "phone": "+33 4 79 06 07 17",
+   "website": "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+   "apres": false,
+   "note": "La Folie Douce's self-service with live cooking, set in the old arrival station of the former Daille cable car. Quickest lunch at the Folie Douce site; no reservations.",
+   "near": "top of the La Daille gondola (TC Daille), La Folie Douce site",
+   "on_official_map": "shares the La Folie Douce hut icon",
+   "map_icon": 18,
+   "source": "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+   "sources": [
+    "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+    "https://www.valdisere.com/en/village-guide/la-petite-cuisine-gare-centrale-la-folie-douce-val-disere-en-6014606/",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Hours: own site lunch 12:00–15:30; tourism page all day 10:00–17:00; seetignes 12:00–17:00.",
+    "Position: the tourism page pin (45.46149, 6.96580) is at La Daille village, but the same page says it is in the old cable-car arrival station at the top; coordinates here use the La Folie Douce building."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat/lon (exact building at the top)",
+    "hours",
+    "ele_m (hut publishes 2400 m; lift top used)"
+   ],
+   "ele_note": "Set to the TC Daille top station altitude, 2290 m (Lumiplan); DEM about 2276 m agrees. La Folie Douce publishes 2400 m (marketing figure)."
+  },
+  {
+   "name": "Les Marmottes",
+   "name_ascii": "Les Marmottes",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.44877,
+   "lon": 6.9383,
+   "ele_m": 2395,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TSD Borsat departure, 2395 m (Lumiplan), since the hut is at the foot of that chairlift; DEM 2410 m. The hut's own altitude is not published.",
+   "hours": "Daily 09:00–16:30.",
+   "phone": "+33 4 82 53 05 38",
+   "website": "",
+   "apres": false,
+   "note": "Family-style traditional cooking by an open fire; upstairs room looks towards Mont Blanc and the terrace is sunny and out of the wind.",
+   "near": "foot of the Borsat chairlift and the snowpark, by the Marmottes Express",
+   "on_official_map": true,
+   "map_icon": 17,
+   "source": "https://www.valdisere.com/en/village-guide/les-marmottes-val-disere-en-4041833/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/les-marmottes-val-disere-en-4041833/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/94376895",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ]
+  },
+  {
+   "name": "L'Empreinte Avaline",
+   "name_ascii": "L'Empreinte Avaline",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.43053,
+   "lon": 6.94549,
+   "ele_m": 2491,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TS Grand Pré departure, 2491 m (Lumiplan), since the hut is at the foot of that chairlift; DEM 2484 m. The hut's own altitude is not published.",
+   "hours": "Daily 09:00–16:30. Book online, ideally by the day before.",
+   "phone": "+33 7 87 53 89 19",
+   "website": "https://www.lempreinte-avaline.com/",
+   "apres": false,
+   "note": "Big chalet where the Grand Pré runs meet, with a view back over Bellevarde. Quick lunches or a bistro-style meal; book a day ahead.",
+   "near": "foot of the Grand Pré chairlift; reached by the collet and génépi runs from the top of the Olympique / Funival",
+   "on_official_map": true,
+   "map_icon": 12,
+   "source": "https://www.valdisere.com/en/village-guide/lempreinte-avaline-val-disere-en-4041883/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/lempreinte-avaline-val-disere-en-4041883/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/1302835655",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ]
+  },
+  {
+   "name": "Maison Louly",
+   "name_ascii": "Maison Louly",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.44218,
+   "lon": 6.95053,
+   "ele_m": 2690,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the lift tops beside it: TPH Olympique 2689 m, Funival 2690 m (Lumiplan). The tourism office publishes 2800 m.",
+   "hours": "Restaurant daily 11:45–15:00 (book online). Café/brasserie side open 09:30–16:30.",
+   "phone": "+33 6 10 56 50 44",
+   "website": "https://www.maisonlouly.com/",
+   "apres": false,
+   "note": "Table-service restaurant at the summit of Bellevarde with a terrace above the valley; grills, pasta and a dessert buffet. Crêpes, waffles and hot chocolate all day on the café side. Book the restaurant.",
+   "near": "top of the Olympique gondola and the Funival (Daille funicular); Fontaine Froide and Marmottes chairlifts arrive here",
+   "on_official_map": true,
+   "map_icon": 13,
+   "source": "https://www.valdisere.com/en/village-guide/maison-louly-val-disere-en-4041816/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/maison-louly-val-disere-en-4041816/",
+    "https://www.maisonlouly.com/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/46827651",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Hours: own site 11:45–15:00 (restaurant); tourism page 09:30–16:30 (whole venue)."
+   ]
+  },
+  {
+   "name": "Brasserie Le Bellevarde",
+   "name_ascii": "Brasserie Le Bellevarde",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.44218,
+   "lon": 6.95053,
+   "ele_m": 2690,
+   "ele_source": "Lumiplan lift altitude",
+   "hours": "Daily 09:30–16:30. No booking.",
+   "phone": "+33 6 10 56 50 44",
+   "website": "https://www.maisonlouly.com/",
+   "apres": false,
+   "note": "Self-service brasserie in the same building as Maison Louly at the top of Bellevarde, with a fireside lounge. Walk-in only. Phone is Maison Louly's.",
+   "near": "top of the Olympique gondola and the Funival",
+   "on_official_map": "shares the Maison Louly hut icon",
+   "map_icon": 13,
+   "source": "https://www.valdisere.com/en/village-guide/maison-louly-val-disere-en-4041816/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/maison-louly-val-disere-en-4041816/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://www.openstreetmap.org/way/46827651",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Hours: seetignes 09:00–16:30; tourism page 09:30–16:30."
+   ],
+   "ele_note": "Set to the lift tops beside it: TPH Olympique 2689 m, Funival 2690 m (Lumiplan). The tourism office publishes 2800 m for the building."
+  },
+  {
+   "name": "La Peau de Vache",
+   "name_ascii": "La Peau de Vache",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.44532,
+   "lon": 6.9641,
+   "ele_m": 2208,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TSD Bellevarde top station, 2208 m (Lumiplan), which is next to the hut; DEM 2218 m. The hut's own altitude is not published.",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Restaurant on the lower Bellevarde face. Not in the 2026/27 tourism office list and no own site found, so details are thin.",
+   "near": "Bellevarde Express chairlift station on the lower Bellevarde face, by the joseray run",
+   "on_official_map": true,
+   "map_icon": 11,
+   "source": "https://www.openstreetmap.org/way/210033095",
+   "sources": [
+    "https://www.openstreetmap.org/way/210033095",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "https://alotea.com/val-disere/restaurants/la-peau-de-vache",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "open in 2026/27",
+    "hours",
+    "phone",
+    "website",
+    "near"
+   ]
+  },
+  {
+   "name": "Trifollet",
+   "name_ascii": "Trifollet",
+   "sub_area": "Bellevarde–La Daille",
+   "side": "Val d'Isère",
+   "lat": 45.45963,
+   "lon": 6.95439,
+   "ele_m": 2009,
+   "ele_source": "EU-DEM 25 m via api.opentopodata.org",
+   "ele_note": "Hut altitude not published; DEM 2009 m. The tourism page puts its free play area in the Etroit forest at about 2000 m.",
+   "hours": "Daily 09:00–16:30.",
+   "phone": "+33 4 79 41 96 99",
+   "website": "",
+   "apres": false,
+   "note": "Forest restaurant on the way down to La Daille, with a free outdoor play and relaxation area next to it; handy family stop.",
+   "near": "where the OK run meets the blue run down to La Daille (Etroit forest)",
+   "on_official_map": true,
+   "map_icon": 16,
+   "source": "https://www.valdisere.com/en/village-guide/trifollet-val-disere-en-4041812/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/trifollet-val-disere-en-4041812/",
+    "https://www.valdisere.com/en/val-disere-in-winter/skiing-winter-fun/mountain-restaurants/?listpage=2",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/212028755",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Run: tourism page says junction of OK and the blue run; seetignes says on the Verte run towards La Daille."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "near (run name)"
+   ]
+  },
+  {
+   "name": "Restaurant du Refuge de Solaise",
+   "name_ascii": "Restaurant du Refuge de Solaise",
+   "sub_area": "Solaise",
+   "side": "Val d'Isère",
+   "lat": 45.434649,
+   "lon": 6.992598,
+   "ele_m": 2551,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Matches the TC Solaise top station, 2551 m (Lumiplan), and the tourism office figure; DEM 2528 m.",
+   "hours": "Lunch daily 12:00–15:00. Dinner 19:00–21:00 by booking: open to all on Wed, Thu and Sat (Savoyard dinner on Wed); other nights hotel guests only. Evening gondola up 19:00–20:00, down 21:30–22:30.",
+   "phone": "+33 4 58 83 00 91",
+   "website": "https://www.lerefuge-valdisere.com/",
+   "apres": false,
+   "note": "Savoyard restaurant of the Refuge de Solaise mountain hotel, with a large sunny terrace at the top of Solaise. Only reachable by the Solaise gondola in winter.",
+   "near": "top of the Solaise gondola",
+   "on_official_map": true,
+   "map_icon": 6,
+   "source": "https://www.valdisere.com/en/village-guide/restaurant-of-the-refuge-de-solaise-val-disere-en-4113793/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/restaurant-of-the-refuge-de-solaise-val-disere-en-4113793/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ]
+  },
+  {
+   "name": "Le Petit Refuge / La Cabane",
+   "name_ascii": "Le Petit Refuge / La Cabane",
+   "sub_area": "Solaise",
+   "side": "Val d'Isère",
+   "lat": 45.43447,
+   "lon": 6.99279,
+   "ele_m": 2551,
+   "ele_source": "Lumiplan lift altitude",
+   "hours": "Daily 11:30–15:30. No booking.",
+   "phone": "+33 4 58 83 00 90",
+   "website": "https://www.lerefuge-valdisere.com/",
+   "apres": false,
+   "note": "The Refuge de Solaise's casual corners: Le Petit Refuge for pizza and pasta, La Cabane for quick hot sandwiches (diot hot dog, raclette sandwich). Walk-in.",
+   "near": "top of the Solaise gondola, at the Refuge de Solaise",
+   "on_official_map": "shares the Refuge de Solaise hut icon",
+   "map_icon": 6,
+   "source": "https://www.valdisere.com/en/village-guide/le-petit-refuge-la-cabane-val-disere-en-4501304/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/le-petit-refuge-la-cabane-val-disere-en-4501304/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://www.openstreetmap.org/way/322629462",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "ele_note": "Matches the TC Solaise top station, 2551 m (Lumiplan)."
+  },
+  {
+   "name": "La Plage de l'Ouillette",
+   "name_ascii": "La Plage de l'Ouillette",
+   "sub_area": "Solaise",
+   "side": "Val d'Isère",
+   "lat": 45.42996,
+   "lon": 6.99456,
+   "ele_m": 2508,
+   "ele_source": "EU-DEM 25 m via api.opentopodata.org",
+   "ele_note": "DEM 2508 m kept. Lumiplan gives the TSD Madeleine departure as 2600 m, which does not fit the DEM at the OSM station (2517 m), so not aligned.",
+   "hours": "Daily 09:00–16:30.",
+   "phone": "+33 4 79 06 63 10",
+   "website": "https://www.restaurant-ouillette.com/",
+   "apres": true,
+   "note": "Light-wood chalet on the shore of Lac de l'Ouillette with wide terraces, deckchairs and a barbecue; snack bar, brasserie and a sit-down room. Its bar is listed by the tourism office for après in the sun. Second number +33 6 29 26 15 28.",
+   "near": "bottom of the Madeleine run by Lac de l'Ouillette, at the Madeleine Express bottom station",
+   "on_official_map": true,
+   "map_icon": 7,
+   "source": "https://www.valdisere.com/en/village-guide/la-plage-de-louillette-val-disere-en-4044886/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/la-plage-de-louillette-val-disere-en-4044886/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://www.valdisere.com/en/events-entertainment-calendar/apres-ski",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/209386596",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "La Datcha",
+   "name_ascii": "La Datcha",
+   "sub_area": "Solaise",
+   "side": "Val d'Isère",
+   "lat": 45.42748,
+   "lon": 7.00128,
+   "ele_m": 2505,
+   "ele_source": "EU-DEM 25 m via api.opentopodata.org",
+   "ele_note": "DEM 2505 m kept. The TSD Glacier departure nearby is 2484 m (Lumiplan), about 160 m away, so not aligned.",
+   "hours": "Opens with the lifts, call ahead (an older listing gave 10:00–16:00).",
+   "phone": "+33 4 79 00 23 46",
+   "website": "",
+   "apres": false,
+   "note": "Bar, rotisserie and self-service with a terrace at a Solaise run crossroads, about 10 minutes on foot from the Solaise gondola. Not in the 2026/27 tourism office list.",
+   "near": "crossroads of the Glacier, Col de la Madeleine, Fourche and Marais runs, by the Glacier chairlift",
+   "on_official_map": true,
+   "map_icon": 5,
+   "source": "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/27758/datcha.pdf?portal=4",
+   "sources": [
+    "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/27758/datcha.pdf?portal=4",
+    "https://savoie-mont-blanc.com/?p=673459",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/210067168",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "The OSM building at this spot is an unnamed café; the name is matched from the run crossroads in the regional listing and the map icon position."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "open in 2026/27",
+    "hours",
+    "phone",
+    "lat/lon",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Le Signal",
+   "name_ascii": "Le Signal",
+   "sub_area": "Le Fornet–Pissaillas",
+   "side": "Val d'Isère",
+   "lat": 45.44247,
+   "lon": 7.01759,
+   "ele_m": 2327,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TPH Fornet top station, 2327 m (Lumiplan); the tourism office publishes 2330 m; DEM 2302 m.",
+   "hours": "Daily 09:15–16:45. Upstairs restaurant: booking required; downstairs brasserie: walk-in.",
+   "phone": "+33 4 79 06 03 38",
+   "website": "",
+   "apres": true,
+   "note": "Two-level mountain brasserie at the top of the Fornet cable car. Seetignes lists après drinks 14:30–17:00 with DJ sets on the rooftop.",
+   "near": "top of the Fornet cable car; Vallon de l'Iseran gondola and Pyramides chairlift alongside",
+   "on_official_map": true,
+   "map_icon": 4,
+   "source": "https://www.valdisere.com/en/village-guide/signal-val-disere-en-4041927/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/signal-val-disere-en-4041927/",
+    "https://www.valdisere.com/en/val-disere-in-winter/skiing-winter-fun/mountain-restaurants/?listpage=2",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/node/631747919",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "apres (DJ only in a third-party guide)"
+   ]
+  },
+  {
+   "name": "Edelweiss",
+   "name_ascii": "Edelweiss",
+   "sub_area": "Le Fornet–Pissaillas",
+   "side": "Val d'Isère",
+   "lat": 45.44934,
+   "lon": 7.02005,
+   "ele_m": 2070,
+   "ele_source": "EU-DEM 25 m via api.opentopodata.org",
+   "ele_note": "Hut altitude not published; DEM 2070 m; Fornet cable car bottom station (OSM node 339242897) DEM about 1945 m.",
+   "hours": "Daily 08:30–17:00. Booking recommended (from 08:30).",
+   "phone": "+33 6 10 28 70 64",
+   "website": "",
+   "apres": false,
+   "note": "Chalet tucked along the Mangard run above Le Fornet, with a sunny terrace and big windows over the valley; fresh seasonal cooking. Book ahead.",
+   "near": "on the Mangard run, about 200 m from the Fornet cable car",
+   "on_official_map": true,
+   "map_icon": 1,
+   "source": "https://www.valdisere.com/en/village-guide/edelweiss-val-disere-en-4041826/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/edelweiss-val-disere-en-4041826/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/node/339346920",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "René",
+   "name_ascii": "Rene",
+   "sub_area": "Le Fornet–Pissaillas",
+   "side": "Val d'Isère",
+   "lat": 45.449294,
+   "lon": 7.019401,
+   "ele_m": 2059,
+   "ele_source": "EU-DEM 25 m via api.opentopodata.org",
+   "ele_note": "Hut altitude not published; DEM 2059 m at the tourism office pin.",
+   "hours": "Daily 09:00–17:00.",
+   "phone": "+33 7 71 00 18 17",
+   "website": "",
+   "apres": false,
+   "note": "Bistro-style table on the Mangard run overlooking Le Fornet, with a charcoal oven in an open kitchen; second restaurant of the Edelweiss team.",
+   "near": "on the Mangard run, about 200 m from the Fornet cable car, next to Edelweiss",
+   "on_official_map": "shares the Edelweiss hut icon (one icon on the Mangard run)",
+   "map_icon": 1,
+   "source": "https://www.valdisere.com/en/village-guide/rene-val-disere-en-4041807/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/rene-val-disere-en-4041807/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://fr.gaultmillau.com/en/restaurants/rene---chalet-du-fornet",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat/lon (not in OSM)",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "La Cascade",
+   "name_ascii": "La Cascade",
+   "sub_area": "Le Fornet–Pissaillas",
+   "side": "Val d'Isère",
+   "lat": 45.42198,
+   "lon": 7.04026,
+   "ele_m": 2724,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the lift level beside it: TSD Cascade and TS Cema depart at 2724 m, TK Pays Désert tops out at 2726 m (Lumiplan); DEM 2730 m. The tourism office's 2770 m is the Col de l'Iseran road pass height.",
+   "hours": "Winter 09:00–16:30 (tourism office). No booking except groups of 25+.",
+   "phone": "+33 4 58 00 11 54",
+   "website": "",
+   "apres": false,
+   "note": "Self-service at the foot of the Pissaillas glacier (pasta, lasagne, burgers, daily specials) with a fireplace downstairs and a sheltered sunny terrace facing the Haute Maurienne peaks.",
+   "near": "foot of the Pissaillas glacier at Col de l'Iseran, by the Cascade and Pays Désert lifts (near the top of the Vallon de l'Iseran gondola)",
+   "on_official_map": true,
+   "map_icon": 3,
+   "source": "https://www.valdisere.com/en/village-guide/la-cascade-val-disere-en-4041884/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/la-cascade-val-disere-en-4041884/",
+    "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/768331368",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Tourism page also shows 06:30–16:00 and 07:30–16:30 time blocks (likely summer periods); 09:00–16:30 used for winter."
+   ]
+  },
+  {
+   "name": "L'Art des Mets",
+   "name_ascii": "L'Art des Mets",
+   "sub_area": "Vallée du Manchet",
+   "side": "Val d'Isère",
+   "lat": 45.430737,
+   "lon": 6.973693,
+   "ele_m": 1903,
+   "ele_source": "EU-DEM 25 m via api.opentopodata.org",
+   "ele_note": "Hut altitude not published; DEM 1903 m.",
+   "hours": "Daytime 10:00–17:30 for lunch and afternoon tea; dinners in the big yurt by booking.",
+   "phone": "+33 4 79 08 59 09",
+   "website": "",
+   "apres": false,
+   "note": "Restaurant with a south-facing terrace and a yurt in the quiet Manchet valley. Not on a groomed run: reached on the walking / cross-country trail or off-piste from the Arcelle. Yurt evenings by the fire, sometimes concerts.",
+   "near": "Vallée du Manchet pedestrian / cross-country trail (pink zone on the piste map), below the Manchet Express",
+   "on_official_map": true,
+   "map_icon": 10,
+   "source": "https://www.valdisere.com/en/village-guide/lart-des-mets-val-disere-en-4604141/",
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/lart-des-mets-val-disere-en-4604141/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/185296732",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "OSM still names this building 'Au Bout du Monde' (same spot, 45.43138, 6.97380).",
+    "Tourism page shows two hour blocks (10:00–17:30 and 09:00–22:00) without saying which season each is."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Le Panoramic",
+   "name_ascii": "Le Panoramic",
+   "sub_area": "Grande Motte glacier",
+   "side": "Tignes",
+   "lat": 45.423875,
+   "lon": 6.891695,
+   "ele_m": 3032,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Matches the funicular top, 3032 m (Lumiplan), and the hut's own figure; DEM 3012 m.",
+   "hours": "Lunch daily, 21 Nov 2026–2 May 2027. Snack opens from the first school holidays. Book La Table online.",
+   "phone": "+33 4 79 06 47 21",
+   "website": "https://maison-bouvier.com/le-panoramic-restaurant-tignes/",
+   "apres": false,
+   "note": "The highest restaurant in the area, on the Grande Motte glacier: La Table (open kitchen, wood fire), La Cantine self-service and a snack. Reached by the Perce-Neige funicular, also on foot. Glacier evenings on set dates with a guided ski descent by headlamp (booking required).",
+   "near": "top of the Perce-Neige funicular; Grande Motte cable car and Vanoise / Panoramic chairlifts start here",
+   "on_official_map": true,
+   "map_icon": 19,
+   "source": "https://maison-bouvier.com/le-panoramic-restaurant-tignes/",
+   "sources": [
+    "https://maison-bouvier.com/le-panoramic-restaurant-tignes/",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/panoramic",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants-d-altitude",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/node/12152825613",
+    "https://www.openstreetmap.org/node/12152865636",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Season: own site 21 Nov 2026–2 May 2027 (banner says opening 27 Nov); tignes.net 23 Nov 2026–3 May 2027."
+   ]
+  },
+  {
+   "name": "La Tovière",
+   "name_ascii": "La Toviere",
+   "sub_area": "Tovière",
+   "side": "Tignes",
+   "lat": 45.455539,
+   "lon": 6.920275,
+   "ele_m": 2687,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TC Tovière top station, 2687 m (Lumiplan); tignes.net publishes 2700 m; DEM 2670 m.",
+   "hours": "Daily 09:00–16:45, 28 Nov 2026–30 Apr 2027.",
+   "phone": "+33 6 08 11 46 86",
+   "website": "",
+   "apres": false,
+   "note": "Restaurant, self-service and bar at the top of Tovière, on the Tignes–Val d'Isère ridge, with a big panoramic terrace. Not to be confused with Hôtel La Tovière down in La Daille.",
+   "near": "top of the Tovière gondola (from Le Lac); Tufs and Tommeuses lifts close by",
+   "on_official_map": true,
+   "map_icon": 20,
+   "source": "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/la-toviere",
+   "sources": [
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/la-toviere",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants-d-altitude",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ]
+  },
+  {
+   "name": "Le Bollin",
+   "name_ascii": "Le Bollin",
+   "sub_area": "Val Claret",
+   "side": "Tignes",
+   "lat": 45.45237,
+   "lon": 6.90488,
+   "ele_m": 2214,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Set to the TSD Bollin top station, 2214 m (Lumiplan); DEM about 2202 m. The 2100 m quoted by the hut and tignes.net is about the Val Claret base level (lift departs 2107 m).",
+   "hours": "Daily 09:00–17:00; restaurant service until 15:00; DJ après 15:00–17:00. Season 21 Nov 2026–2 May 2027.",
+   "phone": "+33 4 79 06 46 44",
+   "website": "https://www.bollin-tignes.com/",
+   "apres": true,
+   "note": "Three spaces in one chalet above Val Claret: bistro restaurant (book, especially weekends), snack and a free-entry après terrace with DJ and cocktails. Non-skiers can ride up with a pedestrian pass. Special evening on Wednesdays (tignes.net).",
+   "near": "top of the Bollin chairlift, above Val Claret",
+   "on_official_map": true,
+   "map_icon": 21,
+   "source": "https://www.bollin-tignes.com/",
+   "sources": [
+    "https://www.bollin-tignes.com/",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/le-bollin-restaurant-de-montagne",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants-d-altitude",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/node/1096422608",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Position: tignes.net pin (45.456248, 6.90117) is in Val Claret centre; OSM building used."
+   ]
+  },
+  {
+   "name": "Le Palet",
+   "name_ascii": "Le Palet",
+   "sub_area": "Palet",
+   "side": "Tignes",
+   "lat": 45.453303,
+   "lon": 6.881387,
+   "ele_m": 2431,
+   "ele_source": "maison-bouvier.com",
+   "ele_note": "Hut's own figure 2431 m kept; DEM 2444 m. The TSD Tichot top station is 2468 m (Lumiplan), about 37 m higher. The hut sits a little below the arrival, so it was not aligned.",
+   "hours": "Lunch daily, 21 Nov 2026–2 May 2027. Opens with the lifts; call or email ahead for exact times.",
+   "phone": "",
+   "website": "https://maison-bouvier.com/le-palet-restaurant/",
+   "apres": true,
+   "note": "Maison Bouvier's mountain canteen in the Palet sector, serving all day, with live music on some afternoons. No phone published; email palet@maison-bouvier.com.",
+   "near": "top of the Tichot chairlift (Palet sector)",
+   "on_official_map": true,
+   "map_icon": 22,
+   "source": "https://maison-bouvier.com/le-palet-restaurant/",
+   "sources": [
+    "https://maison-bouvier.com/le-palet-restaurant/",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/le-palet",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants-d-altitude",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/way/769390146",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Season: own site 21 Nov–2 May; tignes.net 23 Nov–3 May."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours (times not published)",
+    "phone"
+   ]
+  },
+  {
+   "name": "Lo Soli",
+   "name_ascii": "Lo Soli",
+   "sub_area": "Aiguille Percée",
+   "side": "Tignes",
+   "lat": 45.482457,
+   "lon": 6.906168,
+   "ele_m": 2438,
+   "ele_source": "Lumiplan lift altitude",
+   "ele_note": "Matches the TSD Chaudannes top station, 2438 m (Lumiplan), and the tignes.net figure; DEM 2425 m.",
+   "hours": "Daily 09:00–16:30, 13 Dec 2026–25 Apr 2027.",
+   "phone": "+33 4 79 06 07 42",
+   "website": "https://www.restaurant-losoli.fr/",
+   "apres": false,
+   "note": "Homemade cooking under a new team since Dec 2024, in three formats: Lo Soli restaurant, a mountain snack (Savoyard hot diot) and a daily-changing bistro self-service. Faces the valley and the whole ski area.",
+   "near": "top of the Chaudannes chairlift (from Le Lac), Aiguille Percée sector",
+   "on_official_map": true,
+   "map_icon": 24,
+   "source": "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/lo-soli-lalpage-de-chaudannes",
+   "sources": [
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/lo-soli-lalpage-de-chaudannes",
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants-d-altitude",
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+    "https://www.openstreetmap.org/node/1197277188",
+    "EU-DEM 25 m via api.opentopodata.org",
+    "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+   ],
+   "conflicts": [
+    "Seetignes and OSM still list 'L'Alpage (des Chaudannes)' at this spot; tignes.net now files it as Lo Soli / L'Alpage de Chaudannes, one venue."
+   ]
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "Les Crozets",
+   "why": "At the Fornet cable car bottom station in Le Fornet village; this is the hut icon at the cable car base on the piste map (icon 2). Tourism office lists its sun terrace for après.",
+   "lat": 45.45031,
+   "lon": 7.01173,
+   "apres": true,
+   "near": "bottom of the Fornet cable car",
+   "on_official_map": true,
+   "map_icon": 2,
+   "sources": [
+    "https://www.valdisere.com/en/events-entertainment-calendar/apres-ski",
+    "https://www.openstreetmap.org/node/631747920",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "which venue the base icon means (L'Atelier d'Edmond is also near)"
+   ]
+  },
+  {
+   "name": "L'Étincelle",
+   "why": "Village address (300 chemin de la Chapelle St Jean) at the foot of the Legettaz / Rogoney slopes, reachable on foot from the village; tourism office puts it 'at the foot of the slopes' with a DJ terrace. Piste map icon 8. The official 'mountain restaurants' article also mentions it, so the Area Head may prefer it in the hut layer.",
+   "lat": 45.444153,
+   "lon": 6.97798,
+   "phone": "+33 4 79 41 13 11",
+   "apres": true,
+   "hours": "Daily, 6 Dec 2026–30 Apr 2027; evenings for groups.",
+   "near": "foot of the Legettaz and Rogoney lifts, by Rond-Point des Pistes",
+   "on_official_map": true,
+   "map_icon": 8,
+   "sources": [
+    "https://www.valdisere.com/en/village-guide/letincelle-val-disere-en-4041909/",
+    "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+    "https://www.valdisere.com/en/events-entertainment-calendar/apres-ski",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf"
+   ]
+  },
+  {
+   "name": "Sun Bar",
+   "why": "Val d'Isère front de neige (village), terrace listed for après by the tourism office; probably the hut icon at the Olympique / Bellevarde Express base (icon 9).",
+   "lat": 45.44694,
+   "lon": 6.97682,
+   "apres": true,
+   "near": "bottom of the Olympique gondola and Bellevarde Express, Val d'Isère centre",
+   "on_official_map": "probable",
+   "map_icon": 9,
+   "sources": [
+    "https://www.valdisere.com/en/events-entertainment-calendar/apres-ski",
+    "https://www.openstreetmap.org/node/1589746685",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "which venue the base icon means"
+   ]
+  },
+  {
+   "name": "La Daille base (two icons: 14 by the Lanches lift / bus station, 15 by the Daille gondola base)",
+   "why": "Both icons sit in La Daille village. Candidates from the tourism office après list and OSM: Barillon de la Rosée Blanche, Les Tontons (Val Square), Les Tuffs, La Vieille Maison. Not matched one to one.",
+   "lat": 45.4612,
+   "lon": 6.9646,
+   "apres": true,
+   "near": "base of the La Daille gondola and Funival",
+   "on_official_map": true,
+   "map_icon": [
+    14,
+    15
+   ],
+   "sources": [
+    "https://www.valdisere.com/en/events-entertainment-calendar/apres-ski",
+    "https://www.openstreetmap.org/node/6242326008",
+    "https://www.openstreetmap.org/node/6242326010",
+    "https://www.openstreetmap.org/node/6242326021",
+    "https://www.openstreetmap.org/node/6242326018",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "which venues the two icons mean"
+   ]
+  },
+  {
+   "name": "Le Chardonnet",
+   "why": "Edge of Tignes Le Lac by the Chardonnet drag lift; matches the hut icon there (icon 23). Only source is OSM; not in the tignes.net directory, so it may be closed or renamed.",
+   "lat": 45.46741,
+   "lon": 6.9027,
+   "apres": false,
+   "near": "bottom of the Chardonnet drag lift, Tignes Le Lac",
+   "on_official_map": true,
+   "map_icon": 23,
+   "sources": [
+    "https://www.openstreetmap.org/node/468716078",
+    "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "exists in 2026/27",
+    "which venue the icon means"
+   ]
+  },
+  {
+   "name": "Cocorico Après-Ski (Tignes)",
+   "why": "Val Claret, at the foot of the Grande Motte funicular (village base). Big après bar.",
+   "lat": 45.452236,
+   "lon": 6.897982,
+   "phone": "+33 4 79 06 34 42",
+   "website": "https://www.cocoricoapresski.com/",
+   "apres": true,
+   "hours": "Sun–Fri 14:30–20:30, 10 Dec 2026–17 Apr 2027; live music and DJ daily.",
+   "near": "bottom of the Perce-Neige funicular, Val Claret",
+   "sources": [
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/bars/cocorico-apres-ski"
+   ]
+  },
+  {
+   "name": "Loop Bar",
+   "why": "Tignes Le Lac, ski-in at the foot of the Trolles run (village).",
+   "lat": 45.467979,
+   "lon": 6.910079,
+   "phone": "+33 4 79 06 73 03",
+   "website": "https://www.loopbartignes.com/",
+   "apres": true,
+   "hours": "Daily 11:00–00:00, 21 Nov 2026–1 May 2027; live bands and DJs.",
+   "near": "foot of the Trolles run, Le Lac (Rosset)",
+   "sources": [
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/loop-bar",
+    "https://www.seetignes.com/restaurants/mountain/"
+   ]
+  },
+  {
+   "name": "Le Brasero",
+   "why": "Tignes Le Lavachet, ski-in bar-restaurant in the village.",
+   "lat": 45.471192,
+   "lon": 6.914477,
+   "phone": "+33 6 98 90 35 76",
+   "apres": true,
+   "near": "Le Lavachet, end of the runs into Lavachet",
+   "sources": [
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/le-brasero"
+   ]
+  },
+  {
+   "name": "La Taverne des Neiges",
+   "why": "Val Claret, at the bottom of the runs next to the Bollin / Fresse chairlift (village).",
+   "lat": 45.45322,
+   "lon": 6.89837,
+   "phone": "+33 4 79 06 56 01",
+   "website": "https://www.latavernedesneiges.fr/",
+   "apres": false,
+   "near": "bottom of the Bollin / Fresse chairlift; runs H, Double M and Carline end here",
+   "sources": [
+    "https://www.seetignes.com/restaurants/mountain/",
+    "https://www.openstreetmap.org/node/1754783399"
+   ]
+  },
+  {
+   "name": "Le Réservoir",
+   "why": "Les Brévières village, après bar for skiers coming down.",
+   "lat": 45.508867,
+   "lon": 6.920002,
+   "phone": "+33 7 71 78 94 48",
+   "website": "https://www.lereservoirtignes.com/",
+   "apres": true,
+   "near": "Les Brévières, bottom of the runs from Tignes 1800",
+   "sources": [
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/bars/le-reservoir"
+   ]
+  },
+  {
+   "name": "La Ferme des Trois Capucines",
+   "why": "Farm restaurant in Le Lavachet (village address), lunch and dinner.",
+   "lat": 45.47309,
+   "lon": 6.91122,
+   "phone": "+33 4 79 06 35 10",
+   "website": "https://www.ferme3capucines.com/",
+   "apres": false,
+   "sources": [
+    "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants/la-ferme-des-trois-capucines",
+    "https://www.openstreetmap.org/node/469104870"
+   ]
+  }
+ ],
+ "gaps": [
+  "Piste map icons: 24 = 18 on-mountain (all matched) + 6 at village bases (Le Fornet base, L'Étincelle, Val d'Isère front de neige, La Daille x2, Tignes Le Lac Chardonnet). Base icons are not named on the map; matches are best guesses and flagged confirm.",
+  "La Peau de Vache, La Datcha and L'Art des Mets have map icons but are not in the 2026/27 tourism office altitude list (L'Art des Mets is in its mountain-restaurants article). Kept, flagged confirm; Peau de Vache has no phone or site.",
+  "No hut icon and no listed on-slope restaurant at: Aiguille Percée top, Grattalu / Col du Palet, Tignes 1800, Les Boisses, Les Brévières slopes, top of the Grande Motte cable car (3456 m), Pissaillas glacier top. Places in those villages go to Town Spots.",
+  "Hut altitudes not published for Trifollet, La Plage de l'Ouillette, La Datcha, Edelweiss, René and L'Art des Mets: DEM values used and flagged. Les Marmottes, L'Empreinte Avaline and La Peau de Vache use the Lumiplan altitude of the lift station beside them.",
+  "OSM-only places near huts, not added: Gigi Val d'Isère and Le Bar du Refuge (Refuge de Solaise building, likely part of the Refuge), Le Self and a café at Le Panoramic (part of Le Panoramic).",
+  "Left out as off the ski area or not on the piste map: Restaurant du Col de l'Iseran (OSM, on the pass road; no hut icon and not in tourism lists), Ferme de l'Arsellaz (Manchet valley farm), Vanoise refuges (Col du Palet, Leisse, Fond des Fours, Prariond, La Martin), Italian refuges.",
+  "Run names: only Mangard (Edelweiss, René), Madeleine (Ouillette), OK (Trifollet), collet/génépi (Empreinte Avaline) and the Datcha crossroads are named by sources; other huts are tied to lifts. Area Head to cross-check with runs and lifts files.",
+  "No direct phone for Le Palet or La Peau de Vache; La Folie Douce venues share the Folie Douce line.",
+  "Elevations at lift stations aligned to the Lumiplan official lift altitudes (AH review, 1 Dec 2026): Folie Douce group 2290 (published 2400), Bellevarde top 2690 (published 2800), Le Bollin 2214 (published 2100), Le Signal 2327, La Tovière 2687, La Cascade 2724 (published 2770), Les Marmottes 2395, L'Empreinte Avaline 2491, La Peau de Vache 2208. Unchanged and matching: Solaise 2551, Panoramic 3032, Lo Soli 2438. Le Palet kept at its own 2431 (Tichot top 2468)."
+ ],
+ "sources": [
+  "https://www.valdisere.com/en/r/leaflet/altitude-restaurants/",
+  "https://www.valdisere.com/en/experiences/mountain-restaurants-in-val-disere",
+  "https://www.valdisere.com/en/val-disere-in-winter/skiing-winter-fun/mountain-restaurants/",
+  "https://www.valdisere.com/en/val-disere-in-winter/skiing-winter-fun/mountain-restaurants/?listpage=2",
+  "https://www.valdisere.com/en/events-entertainment-calendar/apres-ski",
+  "https://www.tignes.net/guide-station/annuaire/sortir-a-tignes/restaurants-d-altitude",
+  "https://www.tignes.net/articlesyatadata-sitemap.xml",
+  "https://public.tignes.net/TIGNES.NET/BROCHURES/PLAN_DES_PISTES.pdf",
+  "https://www.lafoliedouce.com/fr/val-isere-tignes.html",
+  "https://www.lafoliedouce.com/fr/restaurant-val-isere.html",
+  "https://www.lafoliedouce.com/fr/val-isere-spectacle-apres-ski-clubbing.html",
+  "https://www.lafoliedouce.com/fr/val-isere-contacts-reservation.html",
+  "https://maison-bouvier.com/le-panoramic-restaurant-tignes/",
+  "https://maison-bouvier.com/le-palet-restaurant/",
+  "https://www.bollin-tignes.com/",
+  "https://www.maisonlouly.com/",
+  "https://www.seetignes.com/restaurants/mountain/",
+  "https://geotrek.auvergnerhonealpes-tourisme.com/api/fr/touristiccontents/27758/datcha.pdf?portal=4",
+  "OpenStreetMap via Overpass API (bbox 45.38,6.84,45.53,7.12), © OpenStreetMap contributors, ODbL",
+  "EU-DEM 25 m elevations via api.opentopodata.org",
+  "Lumiplan static POI data (research/live_sample_lumiplay_static.json; https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr)"
+ ],
+ "reference_map_local": "source/reference/tignes-val-disere/tignes_net_PLAN_DES_PISTES_2026-10-22.pdf (git-ignored, facts only; page 1 is the whole-area map)",
+ "sub_area_names": [
+  "Bellevarde–La Daille",
+  "Solaise",
+  "Le Fornet–Pissaillas",
+  "Vallée du Manchet",
+  "Grande Motte glacier",
+  "Tovière",
+  "Val Claret",
+  "Palet",
+  "Aiguille Percée"
+ ]
+}

@@ -1,0 +1,2005 @@
+{
+ "area": "tignes-val-disere",
+ "checked": "2026-12-01",
+ "by": "E5 Live & Transport",
+ "summary": "Free shuttles. Tignes (operator ALTTA, which runs the Tignes lifts): Ligne Tignes 2100 (Le Lavachet – Le Lac – Val Claret), Ligne Tignes 1800 (Le Lac Gare Routière – Les Boisses – Tignes 1800), Ligne Tignes 1550 (Tignes 1800 – Les Brévières). Val d'Isère (Valbus, subsidiary of Val d'Isère Téléphériques): Train Rouge (La Daille – centre – Le Fornet, two directions), Train Bleu (Rond-Point des Pistes – Legettaz), Train Jaune (Le Coin – Le Manchet). Purple Tignes 1800 ↔ Val d'Isère Gare routière–Funival shuttle (7 runs a day each way, 28 Nov 2026–2 May 2027). Timetables change in steps through December; the line records hold the timetable valid on 1 Dec plus the next one. Stop coordinates: the official GTFS (Zenbus, transport.data.gouv.fr, Licence Ouverte) where a stop is in it (all Val d'Isère, purple-shuttle and Brévières stops), otherwise OpenStreetMap bus-stop nodes matched by name and ALTTA stop number (they agree with the GTFS within ~20 m). Only 'Centre (Les Brévières)' cannot be placed.",
+ "free_rule": {
+  "text": "All village shuttles in Tignes and Val d'Isère and the Tignes–Val d'Isère shuttle are free; no pass or card needed (none mentioned). The TCD8 Brévières gondola is free for pedestrians in the day from 12 Dec (it replaces the 1550 bus in the daytime).",
+  "source": [
+   "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+   "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+   "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_VDI_HIVER.pdf",
+   "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_HIVER.pdf"
+  ]
+ },
+ "realtime": {
+  "text": "Open GTFS and GTFS-RT feeds (Zenbus) for both networks, published by Communauté de Communes Haute-Tarentaise on transport.data.gouv.fr under Licence Ouverte v2.0 (lov2). Tignes GTFS covers 27 Nov–4 Dec 2026 only (republished per timetable period); Val d'Isère GTFS covers 27 Nov 2026–2 May 2027. Possible v2 source for live bus positions and for refreshing timetables.",
+  "gtfs": {
+   "tignes": "https://zenbus.net/gtfs/static/download.zip?dataset=tignes",
+   "valdisere": "https://zenbus.net/gtfs/static/download.zip?dataset=valdisere"
+  },
+  "gtfs_rt": {
+   "tignes": "https://zenbus.net/gtfs/rt/poll.proto?dataset=tignes",
+   "valdisere": "https://zenbus.net/gtfs/rt/poll.proto?dataset=valdisere"
+  },
+  "source": [
+   "https://transport.data.gouv.fr/datasets/navettes-tignes",
+   "https://transport.data.gouv.fr/datasets/navettes-val-disere"
+  ]
+ },
+ "walking_link": {
+  "text": "In winter the frozen Lac de Tignes is walked between Tignes le Lac and Val Claret (tourist office text). Not modelled; no path data.",
+  "source": "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+  "confirm": true
+ },
+ "lines": [
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "tignes-2100-lavachet-valclaret",
+   "name": "Ligne Tignes 2100 (Le Lavachet → Val Claret)",
+   "colour": null,
+   "operator": "ALTTA (SPL Alliance Locale pour la Transition des Territoires d'Altitude)",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2026-12-11"
+   },
+   "first": "07:30",
+   "last": "23:30",
+   "every_min": 15,
+   "every_note": "every 15 min 08:30–18:30 from Le Lavachet; half-hourly before and after",
+   "departures_from_first_stop": [
+    "07:30",
+    "08:00",
+    "08:30",
+    "(every 15 min to 18:30)",
+    "18:35",
+    "19:00",
+    "19:30",
+    "20:00",
+    "20:30",
+    "21:00",
+    "21:30",
+    "22:00",
+    "22:30",
+    "23:00",
+    "23:30"
+   ],
+   "last_arrival": "23:45 Val Claret",
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_21.11.pdf",
+   "stops": [
+    {
+     "code": "4",
+     "name": "Le Lavachet",
+     "name_ascii": "Le Lavachet Centre (OSM)",
+     "lat": 45.470987,
+     "lon": 6.914341,
+     "osm_node": 468737154,
+     "coord_source": "https://www.openstreetmap.org/node/468737154"
+    },
+    {
+     "code": "5",
+     "name": "Les Rives",
+     "lat": 45.471327,
+     "lon": 6.911204,
+     "osm_node": 469104899,
+     "coord_source": "https://www.openstreetmap.org/node/469104899",
+     "note": "for TSD Paquis / Chaudannes"
+    },
+    {
+     "code": "6",
+     "name": "Gare Routière (Maison de Tignes)",
+     "name_ascii": "Gare Routiere",
+     "lat": 45.46952,
+     "lon": 6.907423,
+     "osm_node": 469116225,
+     "coord_source": "https://www.openstreetmap.org/node/469116225",
+     "note": "connection to Tignes 1800 line (B0); OSM has 4 stop_position nodes here"
+    },
+    {
+     "code": "7",
+     "name": "Tignespace",
+     "lat": 45.467997,
+     "lon": 6.904297,
+     "osm_node": 603570519,
+     "coord_source": "https://www.openstreetmap.org/node/603570519"
+    },
+    {
+     "code": "8",
+     "name": "Crouze",
+     "lat": 45.467439,
+     "lon": 6.902367,
+     "osm_node": 468716084,
+     "coord_source": "https://www.openstreetmap.org/node/468716084"
+    },
+    {
+     "code": "9",
+     "name": "CIHM",
+     "lat": 45.462715,
+     "lon": 6.899019,
+     "osm_node": 623906337,
+     "coord_source": "https://www.openstreetmap.org/node/623906337"
+    },
+    {
+     "code": "10",
+     "name": "Les Chartreux",
+     "lat": 45.460392,
+     "lon": 6.90003,
+     "osm_node": 603582378,
+     "coord_source": "https://www.openstreetmap.org/node/603582378"
+    },
+    {
+     "code": "11",
+     "name": "Les Platières",
+     "name_ascii": "Les Platieres",
+     "lat": 45.457224,
+     "lon": 6.898616,
+     "osm_node": 468050082,
+     "coord_source": "https://www.openstreetmap.org/node/468050082",
+     "note": "towards Val Claret Centre"
+    },
+    {
+     "code": "11bis",
+     "name": "Ascenseur du Bollin",
+     "lat": 45.454306,
+     "lon": 6.898121,
+     "osm_node": 14148280407,
+     "coord_source": "https://www.openstreetmap.org/node/14148280407"
+    },
+    {
+     "code": "12",
+     "name": "Val Claret (Grande Motte)",
+     "lat": 45.453319,
+     "lon": 6.898037,
+     "osm_node": 603570500,
+     "coord_source": "https://www.openstreetmap.org/node/603570500",
+     "note": "ski passes; access to Grande Motte funicular"
+    }
+   ],
+   "next_timetable": {
+    "from": "2026-12-12",
+    "to": null,
+    "first": "06:30",
+    "last": "05:30 (night service)",
+    "every_note": "service continu 08:30–20:30; about every 15–30 min in the evening and night; runs marked * are 'horaires hors weekend'",
+    "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_HIVER.pdf",
+    "note": "winter stop 5 Les Rives is marked for TSD Paquis – Chaudannes, stop 6 for TC Tovière"
+   },
+   "source": [
+    "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_21.11.pdf"
+   ]
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "tignes-2100-valclaret-lavachet",
+   "name": "Ligne Tignes 2100 (Val Claret → Le Lavachet)",
+   "colour": null,
+   "operator": "ALTTA (SPL Alliance Locale pour la Transition des Territoires d'Altitude)",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2026-12-11"
+   },
+   "first": "07:45",
+   "last": "23:45",
+   "every_min": 15,
+   "every_note": "every 15 min 08:45–18:15 from Val Claret; half-hourly before and after",
+   "departures_from_first_stop": [
+    "07:45",
+    "08:15",
+    "08:45",
+    "(every 15 min to 18:15)",
+    "18:25",
+    "18:45",
+    "19:15",
+    "19:45",
+    "20:15",
+    "20:45",
+    "21:15",
+    "21:45",
+    "22:15",
+    "22:45",
+    "23:15",
+    "23:45"
+   ],
+   "last_arrival": "23:55 Le Lavachet",
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_21.11.pdf",
+   "stops": [
+    {
+     "code": "12",
+     "name": "Val Claret (Grande Motte)",
+     "lat": 45.453033,
+     "lon": 6.897877,
+     "osm_node": 10564464606,
+     "coord_source": "https://www.openstreetmap.org/node/10564464606"
+    },
+    {
+     "code": "13",
+     "name": "Chalet Club",
+     "lat": 45.455475,
+     "lon": 6.898439,
+     "osm_node": 603570501,
+     "coord_source": "https://www.openstreetmap.org/node/603570501"
+    },
+    {
+     "code": "14",
+     "name": "Les Platières",
+     "name_ascii": "Les Platieres",
+     "lat": 45.457511,
+     "lon": 6.898879,
+     "osm_node": 468050078,
+     "coord_source": "https://www.openstreetmap.org/node/468050078"
+    },
+    {
+     "code": "15",
+     "name": "Les Chartreux",
+     "lat": 45.46048,
+     "lon": 6.900339,
+     "osm_node": 623906335,
+     "coord_source": "https://www.openstreetmap.org/node/623906335"
+    },
+    {
+     "code": "16",
+     "name": "CIHM",
+     "lat": 45.463505,
+     "lon": 6.898984,
+     "osm_node": 603570503,
+     "coord_source": "https://www.openstreetmap.org/node/603570503"
+    },
+    {
+     "code": "17",
+     "name": "Crouze",
+     "lat": 45.467335,
+     "lon": 6.902436,
+     "osm_node": 623906338,
+     "coord_source": "https://www.openstreetmap.org/node/623906338"
+    },
+    {
+     "code": "18",
+     "name": "Tignespace",
+     "lat": 45.467966,
+     "lon": 6.904663,
+     "osm_node": 7931389637,
+     "coord_source": "https://www.openstreetmap.org/node/7931389637",
+     "coord_note": "OSM has two platforms tagged ref 7 at Tignespace; this one is the second (assumed direction B)",
+     "confirm": true
+    },
+    {
+     "code": "1",
+     "name": "Tovière (Maison de Tignes)",
+     "name_ascii": "Toviere",
+     "lat": 45.468757,
+     "lon": 6.907733,
+     "osm_way": 1510697896,
+     "coord_source": "https://www.openstreetmap.org/way/1510697896",
+     "note": "TC Tovière; connection to Tignes 1800 line (B0)"
+    },
+    {
+     "code": "2",
+     "name": "Le Rosset",
+     "lat": 45.468,
+     "lon": 6.91098,
+     "osm_node": 596334550,
+     "coord_source": "https://www.openstreetmap.org/node/596334550",
+     "note": "central pistes / ski patrol office"
+    },
+    {
+     "code": "3",
+     "name": "Les Roches Rouges",
+     "lat": 45.469632,
+     "lon": 6.913376,
+     "osm_node": 468737159,
+     "coord_source": "https://www.openstreetmap.org/node/468737159"
+    },
+    {
+     "code": "4",
+     "name": "Le Lavachet",
+     "lat": 45.470987,
+     "lon": 6.914341,
+     "osm_node": 468737154,
+     "coord_source": "https://www.openstreetmap.org/node/468737154"
+    }
+   ],
+   "next_timetable": {
+    "from": "2026-12-12",
+    "to": null,
+    "first": "06:45",
+    "last": "05:45 (night service)",
+    "every_note": "service continu 08:30–20:30; night service as above",
+    "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_HIVER.pdf"
+   },
+   "source": [
+    "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_21.11.pdf"
+   ]
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "tignes-1800-up",
+   "name": "Ligne Tignes 1800 (Tignes 2100 Gare Routière → Tignes 1800)",
+   "operator": "ALTTA (SPL Alliance Locale pour la Transition des Territoires d'Altitude)",
+   "season": {
+    "from": "2026-11-21",
+    "to": null
+   },
+   "first": "07:00",
+   "last": "21:00",
+   "every_min": 30,
+   "every_note": "values for 21 Nov–4 Dec; see periods",
+   "periods": [
+    {
+     "from": "2026-11-21",
+     "to": "2026-12-04",
+     "up": "07:00–21:00, every 30 min",
+     "down": "07:15–21:15, every 30 min",
+     "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_21.11.pdf"
+    },
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "up": "07:00, 07:30, 08:00, then every 15 min 08:30–12:30 and 13:30–17:30 (12:30, 13:00, 13:30 between), then half-hourly to 21:00",
+     "down": "07:15 … every 15 min 08:45–12:30 and 13:45–17:45 … last 21:15",
+     "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_05.12.pdf"
+    },
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "up": "as 5–11 Dec, plus 22:00, 00:00, 02:00",
+     "down": "as 5–11 Dec, plus 22:15, 00:15, 02:15 (last arrival printed 21h30 for the 02:15 run, a misprint; confirm)",
+     "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_12.12.pdf",
+     "confirm": true
+    },
+    {
+     "from": "2026-12-19",
+     "to": null,
+     "up": "07:00 first; every 15 min 09:00–12:00; 15-min timed runs 12:30–15:00; service continu 15:00–18:00; then about every 15–30 min to 20:30, then 21:15, 22:00, 23:15, 00:00, 02:00",
+     "down": "07:15 first; every 15 min 08:45–11:45; service continu 14:45–17:45; last 02:15",
+     "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_HIVER.pdf"
+    }
+   ],
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_21.11.pdf",
+   "stops": [
+    {
+     "code": "B0",
+     "name": "Tignes 2100 Gare Routière (Maison de Tignes)",
+     "name_ascii": "Gare Routiere",
+     "lat": 45.46952,
+     "lon": 6.907423,
+     "osm_node": 469116225,
+     "coord_source": "https://www.openstreetmap.org/node/469116225"
+    },
+    {
+     "code": "B1",
+     "name": "Maison Neuve",
+     "lat": 45.471935,
+     "lon": 6.909697,
+     "osm_node": 4559092753,
+     "coord_source": "https://www.openstreetmap.org/node/4559092753"
+    },
+    {
+     "code": "B2",
+     "name": "Tignes 1800",
+     "lat": 45.495601,
+     "lon": 6.927227,
+     "osm_node": 3016378784,
+     "coord_source": "https://www.openstreetmap.org/node/3016378784",
+     "note": "for TC Boisses & Brévières; connection to Tignes 1550 line and Tignes–Val d'Isère shuttle"
+    }
+   ],
+   "source": [
+    "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_21.11.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_05.12.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_12.12.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_HIVER.pdf"
+   ],
+   "frequency_decision": "AH decision 1 Dec: ALTTA's own timetable wins — every 30 min 21 Nov–4 Dec (GTFS agrees: 29 trips 07:00–21:00). The 'every 15 min' on the Tignes–Val d'Isère leaflet and valdisere.com applies from 5 Dec."
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "tignes-1800-down",
+   "name": "Ligne Tignes 1800 (Tignes 1800 → Tignes 2100 Gare Routière)",
+   "operator": "ALTTA (SPL Alliance Locale pour la Transition des Territoires d'Altitude)",
+   "season": {
+    "from": "2026-11-21",
+    "to": null
+   },
+   "first": "07:15",
+   "last": "21:15",
+   "every_min": 30,
+   "every_note": "values for 21 Nov–4 Dec; see periods of tignes-1800-up",
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_21.11.pdf",
+   "stops": [
+    {
+     "code": "B2",
+     "name": "Tignes 1800",
+     "lat": 45.495601,
+     "lon": 6.927227,
+     "osm_node": 3016378784,
+     "coord_source": "https://www.openstreetmap.org/node/3016378784"
+    },
+    {
+     "code": "B3",
+     "name": "Les Boisses",
+     "lat": 45.496343,
+     "lon": 6.92225,
+     "osm_node": 2548633316,
+     "coord_source": "https://www.openstreetmap.org/node/2548633316"
+    },
+    {
+     "code": "B4",
+     "name": "Maison Neuve",
+     "lat": 45.472533,
+     "lon": 6.91002,
+     "osm_node": 4559092754,
+     "coord_source": "https://www.openstreetmap.org/node/4559092754"
+    },
+    {
+     "code": "B0",
+     "name": "Tignes 2100 Gare Routière (Maison de Tignes)",
+     "lat": 45.46952,
+     "lon": 6.907423,
+     "osm_node": 469116225,
+     "coord_source": "https://www.openstreetmap.org/node/469116225"
+    }
+   ],
+   "source": [
+    "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_21.11.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_05.12.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_12.12.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_HIVER.pdf"
+   ]
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "tignes-1550-up",
+   "name": "Ligne Tignes 1550 (Les Brévières → Tignes 1800)",
+   "operator": "ALTTA (SPL Alliance Locale pour la Transition des Territoires d'Altitude)",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2026-12-11"
+   },
+   "first": "08:00",
+   "last": "17:30",
+   "every_min": 30,
+   "every_note": "08:00–11:30 and 14:00–17:30; no service 12:00–14:00",
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_28.11.pdf",
+   "stops": [
+    {
+     "code": "1",
+     "name": "Ascenseur des Brévières",
+     "name_ascii": "Ascenseur des Brevieres",
+     "lat": 45.50687,
+     "lon": 6.921583,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:6331406084997120:LOC",
+     "gtfs_stop_name": "Ascenseur des Brévières",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "1bis",
+     "name": "Centre (Les Brévières)",
+     "lat": null,
+     "lon": null,
+     "confirm": true,
+     "coord_note": "Not in the official GTFS (which runs Ascenseur des Brévières > Parking Brévières > Tignes 1800 only) and no OSM bus stop; printed only on the ALTTA PDF. Cannot be placed without a site visit or the operator; keep confirm."
+    },
+    {
+     "code": "2",
+     "name": "Les Brévières",
+     "name_ascii": "Les Brevieres",
+     "lat": 45.510612,
+     "lon": 6.919138,
+     "osm_node": 5777899957,
+     "coord_source": "https://www.openstreetmap.org/node/5777899957",
+     "gtfs_stop_name": "Parking Brévières",
+     "gtfs_stop_id": "zenbus:StopPoint:SP:5082539720966144:LOC",
+     "note": "GTFS name 'Parking Brévières' (45.51044, 6.919519), 20 m from the OSM node used"
+    },
+    {
+     "code": "3",
+     "name": "Tignes 1800",
+     "lat": 45.495601,
+     "lon": 6.927227,
+     "osm_node": 3016378784,
+     "coord_source": "https://www.openstreetmap.org/node/3016378784"
+    }
+   ],
+   "next_timetable": {
+    "from": "2026-12-12",
+    "to": null,
+    "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_HIVER.pdf",
+    "departures": [
+     "08:00",
+     "08:30",
+     "16:30",
+     "17:00",
+     "17:30",
+     "18:00",
+     "18:30",
+     "19:00",
+     "20:15",
+     "20:45",
+     "21:45",
+     "22:15",
+     "22:45",
+     "23:45"
+    ],
+    "note": "by day use the TCD8 Brévières gondola (Tignes 1800 ↔ Les Brévières), free for pedestrians in the day; 20:45 and 22:45 runs continue to Tignes le Lac (21:15, 23:15)"
+   },
+   "source": [
+    "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_28.11.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_HIVER.pdf"
+   ],
+   "gtfs_conflict": "Official GTFS (valid 27 Nov–4 Dec) has 8 trips up 08:30–18:00 and 7 down 08:20–17:50 with 3 stops; the ALTTA PDF for 28 Nov–11 Dec has half-hourly runs 08:00–17:30 / 08:15–17:45 with 4 stops. PDF used; confirm.",
+   "confirm": true
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "tignes-1550-down",
+   "name": "Ligne Tignes 1550 (Tignes 1800 → Les Brévières)",
+   "operator": "ALTTA (SPL Alliance Locale pour la Transition des Territoires d'Altitude)",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2026-12-11"
+   },
+   "first": "08:15",
+   "last": "17:45",
+   "every_min": 30,
+   "every_note": "08:15–11:45 and 13:45–17:45",
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_28.11.pdf",
+   "stops": [
+    {
+     "code": "3",
+     "name": "Tignes 1800",
+     "lat": 45.495601,
+     "lon": 6.927227,
+     "osm_node": 3016378784,
+     "coord_source": "https://www.openstreetmap.org/node/3016378784"
+    },
+    {
+     "code": "4",
+     "name": "Les Brévières",
+     "lat": 45.510612,
+     "lon": 6.919138,
+     "osm_node": 5777899957,
+     "coord_source": "https://www.openstreetmap.org/node/5777899957",
+     "gtfs_stop_name": "Parking Brévières",
+     "gtfs_stop_id": "zenbus:StopPoint:SP:5082539720966144:LOC",
+     "note": "GTFS name 'Parking Brévières' (45.51044, 6.919519), 20 m from the OSM node used"
+    },
+    {
+     "code": "4bis",
+     "name": "Centre (Les Brévières)",
+     "lat": null,
+     "lon": null,
+     "confirm": true,
+     "coord_note": "Not in the official GTFS (which runs Ascenseur des Brévières > Parking Brévières > Tignes 1800 only) and no OSM bus stop; printed only on the ALTTA PDF. Cannot be placed without a site visit or the operator; keep confirm."
+    },
+    {
+     "code": "1",
+     "name": "Ascenseur des Brévières",
+     "lat": 45.50687,
+     "lon": 6.921583,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:6331406084997120:LOC",
+     "gtfs_stop_name": "Ascenseur des Brévières",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)"
+    }
+   ],
+   "next_timetable": {
+    "from": "2026-12-12",
+    "to": null,
+    "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_HIVER.pdf",
+    "departures": [
+     "08:15",
+     "16:45",
+     "17:15",
+     "17:45",
+     "18:15",
+     "18:45",
+     "19:15",
+     "20:30",
+     "21:30",
+     "22:00",
+     "22:30",
+     "23:30",
+     "00:00"
+    ],
+    "note": "21:30 and 23:30 runs start at Tignes le Lac 21:15 / 23:15"
+   },
+   "source": [
+    "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_28.11.pdf",
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_HIVER.pdf"
+   ],
+   "gtfs_conflict": "Official GTFS (valid 27 Nov–4 Dec) has 8 trips up 08:30–18:00 and 7 down 08:20–17:50 with 3 stops; the ALTTA PDF for 28 Nov–11 Dec has half-hourly runs 08:00–17:30 / 08:15–17:45 with 4 stops. PDF used; confirm.",
+   "confirm": true
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "tignes-vdi",
+   "name": "Navette Tignes – Val d'Isère (Tignes 1800 → Val d'Isère)",
+   "colour": "purple",
+   "operator": "STVI / Valbus (route published in both the Tignes and the STVI GTFS feeds, agency 'STVI' in the Val d'Isère feed); funded by Tignes and Val d'Isère",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "first": "08:15",
+   "last": "18:30",
+   "every_min": null,
+   "departures_from_first_stop": [
+    "08:15",
+    "08:45",
+    "11:00",
+    "14:30",
+    "16:35",
+    "17:35",
+    "18:30"
+   ],
+   "journey_min": 10,
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_VDI_HIVER.pdf",
+   "stops": [
+    {
+     "code": "T1800",
+     "name": "Tignes 1800",
+     "lat": 45.495632,
+     "lon": 6.927286,
+     "osm_node": 3016378784,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "first": "08:15",
+     "last": "18:30",
+     "gtfs_stop_id": "zenbus:StopPoint:SP:838090003:LOC",
+     "gtfs_stop_name": "Tignes 1800 Les Boisses"
+    },
+    {
+     "code": "CHEV",
+     "name": "Le Chevril",
+     "lat": 45.496105,
+     "lon": 6.933665,
+     "request_stop": true,
+     "note": "request stop; Tignes → Val d'Isère direction only",
+     "gtfs_stop_id": "zenbus:StopPoint:SP:6317800534573056:LOC",
+     "gtfs_stop_name": "Le Chevril",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "VNIAL",
+     "name": "Le Villaret du Nial",
+     "lat": 45.481391,
+     "lon": 6.945784,
+     "osm_node": 11509197014,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "request_stop": true,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:838080004:LOC",
+     "gtfs_stop_name": "Villaret du Nial"
+    },
+    {
+     "code": "RECU",
+     "name": "La Reculaz",
+     "lat": 45.476188,
+     "lon": 6.949148,
+     "osm_node": 5777915686,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "request_stop": true,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:849700004:LOC",
+     "gtfs_stop_name": "La Reculaz"
+    },
+    {
+     "code": "VDIGR",
+     "name": "Val d'Isère Gare routière – Funival",
+     "name_ascii": "Val d Isere Gare routiere - Funival",
+     "lat": 45.459903,
+     "lon": 6.965949,
+     "osm_node": 13369928915,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "first": "08:25",
+     "last": "18:40",
+     "note": "connection with the Train Rouge",
+     "gtfs_stop_id": "zenbus:StopPoint:SP:6390441122463744:LOC",
+     "gtfs_stop_name": "Gare routière - Funival"
+    }
+   ],
+   "source": [
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_VDI_HIVER.pdf",
+    "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+    "https://www.tignes.net/guide-station/mobilite/se-deplacer"
+   ]
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "vdi-tignes",
+   "name": "Navette Val d'Isère – Tignes (Val d'Isère → Tignes 1800)",
+   "colour": "purple",
+   "operator": "STVI / Valbus (route published in both the Tignes and the STVI GTFS feeds, agency 'STVI' in the Val d'Isère feed); funded by Tignes and Val d'Isère",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "first": "08:05",
+   "last": "18:20",
+   "every_min": null,
+   "departures_from_first_stop": [
+    "08:05",
+    "08:35",
+    "10:50",
+    "14:20",
+    "16:25",
+    "17:25",
+    "18:20"
+   ],
+   "journey_min": 10,
+   "timetable_url": "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_VDI_HIVER.pdf",
+   "stops": [
+    {
+     "code": "VDIGR",
+     "name": "Val d'Isère Gare routière – Funival",
+     "lat": 45.459903,
+     "lon": 6.965949,
+     "osm_node": 13369928915,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "first": "08:05",
+     "last": "18:20",
+     "gtfs_stop_id": "zenbus:StopPoint:SP:6390441122463744:LOC",
+     "gtfs_stop_name": "Gare routière - Funival"
+    },
+    {
+     "code": "RECU",
+     "name": "La Reculaz",
+     "lat": 45.476188,
+     "lon": 6.949148,
+     "osm_node": 5777915686,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "request_stop": true,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:849700004:LOC",
+     "gtfs_stop_name": "La Reculaz"
+    },
+    {
+     "code": "VNIAL",
+     "name": "Le Villaret du Nial",
+     "lat": 45.481391,
+     "lon": 6.945784,
+     "osm_node": 11509197014,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "request_stop": true,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:838080004:LOC",
+     "gtfs_stop_name": "Villaret du Nial"
+    },
+    {
+     "code": "T1800",
+     "name": "Tignes 1800",
+     "lat": 45.495632,
+     "lon": 6.927286,
+     "osm_node": 3016378784,
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-tignes (GTFS stops.txt, feed version 1795597549137)",
+     "first": "08:15",
+     "last": "18:30",
+     "gtfs_stop_id": "zenbus:StopPoint:SP:838090003:LOC",
+     "gtfs_stop_name": "Tignes 1800 Les Boisses"
+    }
+   ],
+   "note": "Both PDFs print the same Tignes 1800 times for arrivals from Val d'Isère and departures to Val d'Isère (e.g. 08:15); the bus that leaves Val d'Isère at 08:05 reaches Tignes 1800 at 08:15.",
+   "source": [
+    "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_VDI_HIVER.pdf",
+    "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/"
+   ]
+  },
+  {
+   "id": "vdi-train-rouge-fornet",
+   "name": "Train Rouge (Red), direction Le Fornet (RT)",
+   "kind": "bus",
+   "free": true,
+   "colour": "red",
+   "operator": "Valbus (subsidiary of Val d'Isère Téléphériques)",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "every_min": 10,
+   "every_note": "28 Nov–4 Dec 2026 and 19 Apr–2 May 2027: every 10 min in the day; 5 Dec 2026–18 Apr 2027: every 5 min in the day (La Daille to 17:40, Le Fornet to 17:55); evening and night about every 20 min until 02:30",
+   "timetable_url": "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+   "source": [
+    "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere"
+   ],
+   "first": "07:00",
+   "last": "02:30",
+   "departures_from_first_stop": [
+    "07:00",
+    "07:30",
+    "07:45",
+    "07:55",
+    "08:05",
+    "08:15",
+    "(then every 10 or 5 min to 17:40)"
+   ],
+   "stops": [
+    {
+     "code": "1",
+     "name": "La Daille",
+     "lat": 45.462112,
+     "lon": 6.964661,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:482120012:LOC",
+     "gtfs_stop_name": "Daille n°1",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "TC Daille"
+    },
+    {
+     "code": "2",
+     "name": "Gare routière – Funival",
+     "name_ascii": "Gare routiere - Funival",
+     "lat": 45.459777,
+     "lon": 6.96577,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:6552808066121728:LOC",
+     "gtfs_stop_name": "Gare routière – Funival n°2",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "Funival; Tignes shuttle"
+    },
+    {
+     "code": "3",
+     "name": "Parking du Crêt",
+     "lat": 45.45642,
+     "lon": 6.969044,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:478470012:LOC",
+     "gtfs_stop_name": "Parking du Crêt n°3",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "request_stop": true,
+     "note": "request stop, set-down only, this direction only (in front of the pump track)"
+    },
+    {
+     "code": "4",
+     "name": "Le Crêt",
+     "lat": 45.453823,
+     "lon": 6.971623,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:513360019:LOC",
+     "gtfs_stop_name": "Le Crêt n°4",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "5",
+     "name": "Portillo",
+     "lat": 45.452777,
+     "lon": 6.973296,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:505300011:LOC",
+     "gtfs_stop_name": "Portillo n°5",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "6",
+     "name": "Le Coin",
+     "lat": 45.450775,
+     "lon": 6.976233,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:490040013:LOC",
+     "gtfs_stop_name": "Le Coin n°6",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "7",
+     "name": "Office de Tourisme",
+     "lat": 45.449089,
+     "lon": 6.979568,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:480510013:LOC",
+     "gtfs_stop_name": "Office de Tourisme n°7",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "8",
+     "name": "Rond-Point des Pistes",
+     "lat": 45.445735,
+     "lon": 6.977506,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:486210016:LOC",
+     "gtfs_stop_name": "Rond-Point des Pistes n°8",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "Olympique, Bellevarde Express, Solaise, Village, Rogoney"
+    },
+    {
+     "code": "9",
+     "name": "Office de Tourisme",
+     "lat": 45.448791,
+     "lon": 6.98036,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:509300014:LOC",
+     "gtfs_stop_name": "Office de Tourisme n°9",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "second call after the Rond-Point loop"
+    },
+    {
+     "code": "10",
+     "name": "UCPA",
+     "lat": 45.447216,
+     "lon": 6.984701,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:478450015:LOC",
+     "gtfs_stop_name": "UCPA n°10",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "11",
+     "name": "Richardes",
+     "lat": 45.446586,
+     "lon": 6.988447,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:490060008:LOC",
+     "gtfs_stop_name": "Richardes n°11",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "12",
+     "name": "Laisinant",
+     "lat": 45.44733,
+     "lon": 6.994337,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:492790007:LOC",
+     "gtfs_stop_name": "Laisinant n°12",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "TSD Laisinant"
+    },
+    {
+     "code": "13",
+     "name": "Village du Fornet",
+     "lat": 45.44981,
+     "lon": 7.009943,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:509350012:LOC",
+     "gtfs_stop_name": "Village du Fornet n°13",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "14",
+     "name": "Téléphérique du Fornet",
+     "name_ascii": "Le Fornet",
+     "lat": 45.450515,
+     "lon": 7.011363,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:492780014:LOC",
+     "gtfs_stop_name": "Téléphérique du Fornet n°14",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "TPH Fornet"
+    }
+   ],
+   "gtfs": {
+    "route_id": "zenbus:Line:458610011:LOC",
+    "service_note": "GTFS: cal3 (28 Nov–4 Dec, 19 Apr–2 May) and cal4 (5 Dec–18 Apr); last trip start 26:30 = 02:30"
+   }
+  },
+  {
+   "id": "vdi-train-rouge-daille",
+   "name": "Train Rouge (Red), direction La Daille (RD)",
+   "kind": "bus",
+   "free": true,
+   "colour": "red",
+   "operator": "Valbus (subsidiary of Val d'Isère Téléphériques)",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "every_min": 10,
+   "every_note": "28 Nov–4 Dec 2026 and 19 Apr–2 May 2027: every 10 min in the day; 5 Dec 2026–18 Apr 2027: every 5 min in the day (La Daille to 17:40, Le Fornet to 17:55); evening and night about every 20 min until 02:30",
+   "timetable_url": "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+   "source": [
+    "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere"
+   ],
+   "first": "07:30",
+   "last": "02:30",
+   "departures_from_first_stop": [
+    "07:30",
+    "07:50",
+    "08:05",
+    "08:15",
+    "08:25",
+    "08:35",
+    "(then every 10 or 5 min to 17:55)"
+   ],
+   "stops": [
+    {
+     "code": "14",
+     "name": "Téléphérique du Fornet",
+     "lat": 45.450515,
+     "lon": 7.011363,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:492780014:LOC",
+     "gtfs_stop_name": "Téléphérique du Fornet n°14",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "15",
+     "name": "Laisinant",
+     "lat": 45.447452,
+     "lon": 6.993943,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:516800015:LOC",
+     "gtfs_stop_name": "Laisinant n°15",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "16",
+     "name": "Richardes",
+     "lat": 45.446723,
+     "lon": 6.98842,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:515150013:LOC",
+     "gtfs_stop_name": "Richardes n°16",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "17",
+     "name": "UCPA",
+     "lat": 45.447387,
+     "lon": 6.984601,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:486190012:LOC",
+     "gtfs_stop_name": "UCPA n°17",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "18",
+     "name": "Office de Tourisme",
+     "lat": 45.448875,
+     "lon": 6.980473,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:484450012:LOC",
+     "gtfs_stop_name": "Office de Tourisme n°18",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "19",
+     "name": "Rond-Point des Pistes",
+     "lat": 45.445785,
+     "lon": 6.977427,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:505290012:LOC",
+     "gtfs_stop_name": "Rond-Point des Pistes n°19",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "20",
+     "name": "Office de Tourisme",
+     "lat": 45.449176,
+     "lon": 6.979691,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:516810009:LOC",
+     "gtfs_stop_name": "Office de Tourisme n°20",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "21",
+     "name": "Le Coin",
+     "lat": 45.4505,
+     "lon": 6.977056,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:480530008:LOC",
+     "gtfs_stop_name": "Le Coin n°21",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "22",
+     "name": "Portillo",
+     "lat": 45.452297,
+     "lon": 6.974135,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:499760016:LOC",
+     "gtfs_stop_name": "Portillo n°22",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "23",
+     "name": "Le Crêt",
+     "lat": 45.453952,
+     "lon": 6.97168,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:482130013:LOC",
+     "gtfs_stop_name": "Le Crêt n°23",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "24",
+     "name": "Gare routière – Funival",
+     "lat": 45.459743,
+     "lon": 6.965923,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:5369038004813824:LOC",
+     "gtfs_stop_name": "Gare routière – Funival n°24",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "1",
+     "name": "La Daille",
+     "lat": 45.462112,
+     "lon": 6.964661,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:482120012:LOC",
+     "gtfs_stop_name": "Daille n°1",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    }
+   ],
+   "note": "Village du Fornet and Parking du Crêt are not served in this direction (GTFS).",
+   "gtfs": {
+    "route_id": "zenbus:Line:473590007:LOC",
+    "service_note": "GTFS: cal3 (28 Nov–4 Dec, 19 Apr–2 May) and cal4 (5 Dec–18 Apr); last trip start 26:30 = 02:30"
+   }
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "vdi-train-bleu",
+   "name": "Train Bleu (Blue): Rond-Point des Pistes ↔ Legettaz",
+   "colour": "blue",
+   "operator": "Valbus (subsidiary of Val d'Isère Téléphériques)",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "first": "08:30",
+   "last": "23:00",
+   "every_min": 15,
+   "timetable_url": "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+   "stops": [
+    {
+     "code": "1",
+     "name": "Rond-Point des Pistes",
+     "lat": 45.445598,
+     "lon": 6.977803,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:488100013:LOC",
+     "gtfs_stop_name": "Rond-Point des Pistes n°1",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "2",
+     "name": "Calabourdane",
+     "lat": 45.444328,
+     "lon": 6.976187,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:849670017:LOC",
+     "gtfs_stop_name": "Calabourdane n°2",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "3",
+     "name": "Praz de La Legettaz",
+     "lat": 45.442554,
+     "lon": 6.975523,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:461580027:LOC",
+     "gtfs_stop_name": "Praz de la Legettaz n°3",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "4",
+     "name": "Club Med",
+     "lat": 45.441604,
+     "lon": 6.976583,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:436600022:LOC",
+     "gtfs_stop_name": "Club Med n°4",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "5",
+     "name": "Legettaz",
+     "name_ascii": "La Legettaz",
+     "lat": 45.440208,
+     "lon": 6.977098,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:463620027:LOC",
+     "gtfs_stop_name": "Legettaz n°5",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "TK Legettaz"
+    }
+   ],
+   "stop_order_source": "https://www.valdisere.com/app/uploads/valdisere/2026/11/thumbs/51107/ratio_free/plan-lignes-bus-hiver-26-27-1920x1009.webp",
+   "source": [
+    "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere"
+   ],
+   "loop": "GTFS trips run 1 > 2 > 3 > 4 > 5 > 4 > 3 > 2 > 1 (out and back)",
+   "season_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (calendar cal1 28 Nov 2026–2 May 2027, 59 trips/day 08:30–23:00)"
+  },
+  {
+   "kind": "bus",
+   "free": true,
+   "id": "vdi-train-jaune",
+   "name": "Train Jaune (Yellow): Le Coin ↔ Le Manchet",
+   "colour": "yellow",
+   "operator": "Valbus (subsidiary of Val d'Isère Téléphériques)",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "first": "08:28",
+   "last": "23:08",
+   "every_min": 20,
+   "every_note": "first departure Le Coin 08:28, last arrival Rond-Point des Pistes 23:08 (page); GTFS has 45 loop trips 08:28–23:08",
+   "timetable_url": "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+   "stops": [
+    {
+     "code": "1",
+     "name": "Le Coin",
+     "lat": 45.450462,
+     "lon": 6.977125,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:507230010:LOC",
+     "gtfs_stop_name": "Le Coin n°1",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "2",
+     "name": "Forêt",
+     "name_ascii": "Foret",
+     "lat": 45.450096,
+     "lon": 6.974468,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:501660015:LOC",
+     "gtfs_stop_name": "Forêt n°2",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "3",
+     "name": "Centre aquasportif – Maison de Val",
+     "lat": 45.447418,
+     "lon": 6.975389,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:486200014:LOC",
+     "gtfs_stop_name": "Centre Aquasportif – Maison de Val n°3",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "4",
+     "name": "Pont du Joseray",
+     "lat": 45.444438,
+     "lon": 6.975358,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:513290014:LOC",
+     "gtfs_stop_name": "Pont du Joseray n°4",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "5",
+     "name": "Joseray",
+     "lat": 45.44355,
+     "lon": 6.974883,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:839940007:LOC",
+     "gtfs_stop_name": "Joseray n°5",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "6",
+     "name": "Châtelard",
+     "name_ascii": "Chatelard",
+     "lat": 45.43927,
+     "lon": 6.974853,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:467250022:LOC",
+     "gtfs_stop_name": "Châtelard n°6",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "7",
+     "name": "Le Manchet",
+     "lat": 45.438095,
+     "lon": 6.974657,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:444410025:LOC",
+     "gtfs_stop_name": "Le Manchet n°7",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)",
+     "note": "P7 Manchet; OSM names this platform \"Clochetons\" (node 6761768304)"
+    },
+    {
+     "code": "8",
+     "name": "Rond-Point des Pistes",
+     "lat": 45.445735,
+     "lon": 6.977506,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:486210016:LOC",
+     "gtfs_stop_name": "Rond-Point des Pistes n°8",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    },
+    {
+     "code": "9",
+     "name": "Office de Tourisme",
+     "lat": 45.448791,
+     "lon": 6.98036,
+     "gtfs_stop_id": "zenbus:StopPoint:SP:509300014:LOC",
+     "gtfs_stop_name": "Office de Tourisme n°9",
+     "coord_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (GTFS stops.txt, feed version 1795597549137)"
+    }
+   ],
+   "stop_order_source": "https://www.valdisere.com/app/uploads/valdisere/2026/11/thumbs/51107/ratio_free/plan-lignes-bus-hiver-26-27-1920x1009.webp",
+   "source": [
+    "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere"
+   ],
+   "loop": "GTFS: one-way loop 1 > 2 > … > 9 > back to Le Coin",
+   "season_source": "https://transport.data.gouv.fr/datasets/navettes-val-disere (calendar cal1)"
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "FUNICULAIRE (Perce-Neige)",
+   "osm_way": 30721456,
+   "osm_name": "Funiculaire Perce-Neige",
+   "stops": [
+    {
+     "stop": "Val Claret (Grande Motte)",
+     "stop_codes": "12",
+     "lines": "tignes-2100",
+     "walk_m_approx": 165
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/30721456",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD DES LANCHES",
+   "osm_way": 23139903,
+   "osm_name": "Lanches",
+   "stops": [
+    {
+     "stop": "Val Claret (Grande Motte)",
+     "stop_codes": "12",
+     "lines": "tignes-2100",
+     "walk_m_approx": 125
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139903",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD DU BOLLIN",
+   "osm_way": 23139602,
+   "osm_name": "TSD6 Bollin",
+   "stops": [
+    {
+     "stop": "Val Claret (Grande Motte)",
+     "stop_codes": "12",
+     "lines": "tignes-2100",
+     "walk_m_approx": 60
+    },
+    {
+     "stop": "Ascenseur du Bollin",
+     "stop_codes": "11bis",
+     "lines": "tignes-2100",
+     "walk_m_approx": 159
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139602",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD DU TICHOT",
+   "osm_way": 23139636,
+   "osm_name": "TSD6 Tichot",
+   "stops": [
+    {
+     "stop": "Val Claret (Grande Motte)",
+     "stop_codes": "12",
+     "lines": "tignes-2100",
+     "walk_m_approx": 122
+    },
+    {
+     "stop": "Chalet Club",
+     "stop_codes": "13",
+     "lines": "tignes-2100",
+     "walk_m_approx": 202
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139636",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD DES TUFS",
+   "osm_way": 23139614,
+   "osm_name": "Tufs",
+   "stops": [
+    {
+     "stop": "Ascenseur du Bollin",
+     "stop_codes": "11bis",
+     "lines": "tignes-2100",
+     "walk_m_approx": 232
+    },
+    {
+     "stop": "Val Claret (Grande Motte)",
+     "stop_codes": "12",
+     "lines": "tignes-2100",
+     "walk_m_approx": 280
+    },
+    {
+     "stop": "Les Platières",
+     "stop_codes": "11 / 14",
+     "lines": "tignes-2100",
+     "walk_m_approx": 339
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139614",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TC DE TOVIERE",
+   "osm_way": 23139559,
+   "osm_name": "Tovière",
+   "stops": [
+    {
+     "stop": "Tovière (Maison de Tignes)",
+     "stop_codes": "1",
+     "lines": "tignes-2100",
+     "walk_m_approx": 70
+    },
+    {
+     "stop": "Tignes 2100 Gare Routière (Maison de Tignes)",
+     "stop_codes": "B0",
+     "lines": "tignes-1800",
+     "walk_m_approx": 144
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139559",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD PALAFOUR",
+   "osm_way": 23139769,
+   "osm_name": "Palafour",
+   "stops": [
+    {
+     "stop": "Tovière (Maison de Tignes)",
+     "stop_codes": "1",
+     "lines": "tignes-2100",
+     "walk_m_approx": 124
+    },
+    {
+     "stop": "Tignespace",
+     "stop_codes": "18 / 7",
+     "lines": "tignes-2100",
+     "walk_m_approx": 209
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139769",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TS DES ALMES",
+   "osm_way": 47377567,
+   "osm_name": "Almes",
+   "stops": [
+    {
+     "stop": "Tignes 2100 Gare Routière (Maison de Tignes)",
+     "stop_codes": "B0",
+     "lines": "tignes-1800",
+     "walk_m_approx": 85
+    },
+    {
+     "stop": "Tovière (Maison de Tignes)",
+     "stop_codes": "1",
+     "lines": "tignes-2100",
+     "walk_m_approx": 170
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/47377567",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TK DU CHARDONNET",
+   "osm_way": 47374114,
+   "osm_name": "TKD1 Chardonnet",
+   "stops": [
+    {
+     "stop": "Tignespace",
+     "stop_codes": "18 / 7",
+     "lines": "tignes-2100",
+     "walk_m_approx": 163
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/47374114",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TS DU ROSSET",
+   "osm_way": 46658412,
+   "osm_name": "Rosset",
+   "stops": [
+    {
+     "stop": "Le Rosset",
+     "stop_codes": "2",
+     "lines": "tignes-2100",
+     "walk_m_approx": 125
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/46658412",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TK DU LAVACHET",
+   "osm_way": 23139705,
+   "osm_name": "Lavachet",
+   "stops": [
+    {
+     "stop": "Les Roches Rouges",
+     "stop_codes": "3",
+     "lines": "tignes-2100",
+     "walk_m_approx": 147
+    },
+    {
+     "stop": "Le Lavachet",
+     "stop_codes": "4",
+     "lines": "tignes-2100",
+     "walk_m_approx": 251
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139705",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD DU PAQUIS",
+   "osm_way": 52115230,
+   "osm_name": "Paquis",
+   "stops": [
+    {
+     "stop": "Les Rives",
+     "stop_codes": "5",
+     "lines": "tignes-2100",
+     "walk_m_approx": 91
+    },
+    {
+     "stop": "Le Lavachet",
+     "stop_codes": "4",
+     "lines": "tignes-2100",
+     "walk_m_approx": 305
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/52115230",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD DE CHAUDANNES",
+   "osm_way": 23139845,
+   "osm_name": "TSD6 Chaudannes",
+   "stops": [
+    {
+     "stop": "Les Rives",
+     "stop_codes": "5",
+     "lines": "tignes-2100",
+     "walk_m_approx": 124
+    },
+    {
+     "stop": "Le Lavachet",
+     "stop_codes": "4",
+     "lines": "tignes-2100",
+     "walk_m_approx": 320
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139845",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TC DES BOISSES",
+   "osm_way": 23139235,
+   "osm_name": "TCD10 des Boisses",
+   "stops": [
+    {
+     "stop": "Les Boisses",
+     "stop_codes": "B3",
+     "lines": "tignes-1800",
+     "walk_m_approx": 220
+    },
+    {
+     "stop": "Tignes 1800",
+     "stop_codes": "3 / B2 / T1800",
+     "lines": "tignes-1550, tignes-1800, tignes-vdi, vdi-tignes",
+     "walk_m_approx": 408
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139235",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ],
+   "note": "Timetables mark the Tignes 1800 stop 'vers/to TC Boisses & Brévières'."
+  },
+  {
+   "lift": "TC BREVIERES (top, Tignes 1800)",
+   "osm_way": 620140257,
+   "osm_name": "TCD8 des Brévières",
+   "stops": [
+    {
+     "stop": "Tignes 1800",
+     "stop_codes": "3 / B2 / T1800",
+     "lines": "tignes-1550, tignes-1800, tignes-vdi, vdi-tignes",
+     "walk_m_approx": 432
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/620140257",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ],
+   "confirm": true,
+   "note": "Timetables mark the Tignes 1800 stop 'vers/to TC Boisses & Brévières'."
+  },
+  {
+   "lift": "TC BREVIERES (base)",
+   "osm_way": 620140257,
+   "osm_name": "TCD8 des Brévières",
+   "stops": [
+    {
+     "stop": "Ascenseur des Brévières",
+     "stop_codes": "1",
+     "lines": "tignes-1550",
+     "walk_m_approx": 78
+    },
+    {
+     "stop": "Les Brévières",
+     "stop_codes": "2 / 4",
+     "lines": "tignes-1550",
+     "walk_m_approx": 511
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/620140257",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TC DAILLE",
+   "osm_way": 23139361,
+   "osm_name": "Daille",
+   "stops": [
+    {
+     "stop": "La Daille",
+     "stop_codes": "1",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 164
+    },
+    {
+     "stop": "Gare routière – Funival",
+     "stop_codes": "2 / 24",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 187
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139361",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "FUNIVAL",
+   "osm_way": 23139362,
+   "osm_name": "Funival",
+   "stops": [
+    {
+     "stop": "Gare routière – Funival",
+     "stop_codes": "2 / 24",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 138
+    },
+    {
+     "stop": "La Daille",
+     "stop_codes": "1",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 332
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/23139362",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TK LANCHES (La Daille)",
+   "osm_way": 1108001492,
+   "osm_name": "Lanche",
+   "stops": [
+    {
+     "stop": "Gare routière – Funival",
+     "stop_codes": "2 / 24",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 110
+    },
+    {
+     "stop": "La Daille",
+     "stop_codes": "1",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 344
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/1108001492",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TPH OLYMPIQUE",
+   "osm_way": 32359329,
+   "osm_name": "Olympique",
+   "stops": [
+    {
+     "stop": "Rond-Point des Pistes",
+     "stop_codes": "1 / 19 / 8",
+     "lines": "vdi-train-bleu, vdi-train-jaune, vdi-train-rouge",
+     "walk_m_approx": 149
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/32359329",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD BELLEVARDE",
+   "osm_way": 30721503,
+   "osm_name": "Bellevarde Express",
+   "stops": [
+    {
+     "stop": "Rond-Point des Pistes",
+     "stop_codes": "1 / 19 / 8",
+     "lines": "vdi-train-bleu, vdi-train-jaune, vdi-train-rouge",
+     "walk_m_approx": 197
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/30721503",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TC SOLAISE",
+   "osm_way": 450069764,
+   "osm_name": "Solaise",
+   "stops": [
+    {
+     "stop": "Rond-Point des Pistes",
+     "stop_codes": "1 / 19 / 8",
+     "lines": "vdi-train-bleu, vdi-train-jaune, vdi-train-rouge",
+     "walk_m_approx": 126
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/450069764",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TS VILLAGE",
+   "osm_way": 46821332,
+   "osm_name": "Village",
+   "stops": [
+    {
+     "stop": "Office de Tourisme",
+     "stop_codes": "18 / 20 / 7 / 9",
+     "lines": "vdi-train-jaune, vdi-train-rouge",
+     "walk_m_approx": 202
+    },
+    {
+     "stop": "Rond-Point des Pistes",
+     "stop_codes": "1 / 19 / 8",
+     "lines": "vdi-train-bleu, vdi-train-jaune, vdi-train-rouge",
+     "walk_m_approx": 209
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/46821332",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TS ROGONEY",
+   "osm_way": 46821359,
+   "osm_name": "Rogoney",
+   "stops": [
+    {
+     "stop": "Rond-Point des Pistes",
+     "stop_codes": "1 / 19 / 8",
+     "lines": "vdi-train-bleu, vdi-train-jaune, vdi-train-rouge",
+     "walk_m_approx": 65
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/46821359",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TK SAVONETTE",
+   "osm_way": 46821295,
+   "osm_name": "Savonnette 1",
+   "stops": [
+    {
+     "stop": "Rond-Point des Pistes",
+     "stop_codes": "1 / 19 / 8",
+     "lines": "vdi-train-bleu, vdi-train-jaune, vdi-train-rouge",
+     "walk_m_approx": 265
+    },
+    {
+     "stop": "UCPA",
+     "stop_codes": "10 / 17",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 325
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/46821295",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TK LEGETTAZ",
+   "osm_way": 56681497,
+   "osm_name": "Legettaz",
+   "stops": [
+    {
+     "stop": "Club Med",
+     "stop_codes": "4",
+     "lines": "vdi-train-bleu",
+     "walk_m_approx": 118
+    },
+    {
+     "stop": "Legettaz",
+     "stop_codes": "5",
+     "lines": "vdi-train-bleu",
+     "walk_m_approx": 268
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/56681497",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD LAISINANT",
+   "osm_way": 30700569,
+   "osm_name": "Laisinant",
+   "stops": [
+    {
+     "stop": "Laisinant",
+     "stop_codes": "12 / 15",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 25
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/30700569",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TPH FORNET",
+   "osm_way": 30676438,
+   "osm_name": "Fornet",
+   "stops": [
+    {
+     "stop": "Téléphérique du Fornet",
+     "stop_codes": "14",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 23
+    },
+    {
+     "stop": "Village du Fornet",
+     "stop_codes": "13",
+     "lines": "vdi-train-rouge",
+     "walk_m_approx": 141
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/30676438",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ]
+  },
+  {
+   "lift": "TSD MANCHET",
+   "osm_way": 30736404,
+   "osm_name": "Manchet Express",
+   "stops": [
+    {
+     "stop": "Le Manchet",
+     "stop_codes": "7",
+     "lines": "vdi-train-jaune",
+     "walk_m_approx": 1702
+    }
+   ],
+   "method": "straight-line from nearest end of the OSM aerialway/funicular way to the stop coordinate",
+   "source": [
+    "https://www.openstreetmap.org/way/30736404",
+    "https://www.openstreetmap.org (Overpass, 1 Dec 2026)",
+    "https://transport.data.gouv.fr/datasets/navettes-val-disere / navettes-tignes (GTFS stop coordinates where used)"
+   ],
+   "confirm": true,
+   "note": "The Le Manchet bus stop (GTFS, P7 Manchet) is ~1.7 km from the nearest end of the TSD Manchet lift; the bus serves skiers coming down the Manchet valley, not the lift. Do not use as lift access."
+  }
+ ],
+ "not_in_scope_v1": [
+  {
+   "name": "Cars Région Savoie S82 Bourg-Saint-Maurice → Val d'Isère",
+   "note": "regional paid coach; calls at Villaret du Nial, La Reculaz, La Daille, Val d'Isère Gare routière; does not call at Tignes. OSM relation 17013465. Fares and times not researched.",
+   "source": "https://www.openstreetmap.org/relation/17013465"
+  },
+  {
+   "name": "Cars Région Savoie S83 Bourg-Saint-Maurice → Tignes",
+   "note": "regional paid coach to Tignes 1800 and Tignes Gare Routière; OSM relation 17013466. Not researched.",
+   "source": "https://www.openstreetmap.org/relation/17013466"
+  },
+  {
+   "name": "Flixbus SKI71 Paris ↔ Tignes Val Claret",
+   "note": "long-distance; OSM relations 10741278/10741279",
+   "source": "https://www.openstreetmap.org/relation/10741278"
+  }
+ ],
+ "sources": [
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_28.11.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1550_HIVER.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_05.12.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_12.12.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_21.11.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_1800_HIVER.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_21.11.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_2100_HIVER.pdf",
+  "https://public.tignes.net/TIGNES.NET/NAVETTES/TIGNES_VDI_HIVER.pdf",
+  "https://transport.data.gouv.fr/datasets/navettes-tignes",
+  "https://transport.data.gouv.fr/datasets/navettes-val-disere",
+  "https://www.openstreetmap.org (Overpass, 1 Dec 2026: highway=bus_stop, route relations, aerialway ways)",
+  "https://www.openstreetmap.org/relation/2023055",
+  "https://www.openstreetmap.org/relation/3960475",
+  "https://www.openstreetmap.org/relation/9286018",
+  "https://www.skipass-tignes.com/fr/mentions-legales",
+  "https://www.tignes.net/guide-station/mobilite/se-deplacer",
+  "https://www.valdisere.com/app/uploads/valdisere/2026/11/thumbs/51107/ratio_free/plan-lignes-bus-hiver-26-27-1920x1009.webp",
+  "https://www.valdisere.com/en/village-guide/getting-around/free-shuttles/"
+ ]
+}
