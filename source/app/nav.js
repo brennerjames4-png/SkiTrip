@@ -40,8 +40,9 @@ const navRunLeft=(ri,k)=>{const sp=runs[ri].sp;let d=0;for(let j=k;j<sp.length-1
 const navRunSay=o=>o.r.n?(o.r.no?`run ${o.r.no}, ${o.r.n}`:o.r.n):'';
 const navLiftSay=L=>L.n+(/cabinovia|gondola|seggiovia|chair|express$/i.test(L.n)?'':L.t==='g'?' gondola':L.t==='s'?' drag lift':' chairlift');
 const navRunShort=o=>o.r.n?(o.r.no?`${o.r.no} ${o.r.n}`:o.r.n):'';
-function navDistSay(m){if(m>=1000)return(Math.round(m/100)/10).toString().replace(/\.0$/,'')+' kilometres';if(m>=200)return Math.round(m/50)*50+' metres';return Math.max(10,Math.round(m/10)*10)+' metres'}
-const navDistShort=m=>m>=1000?(m/1000).toFixed(1)+' km':Math.round(m/10)*10+' m';
+function navDistSay(m){if(units.d==='i'){const f=m*FT;if(f>=1000){const mi=m/1609.34;return mi<.95?(Math.round(mi*4)/4===.5?'half a mile':Math.round(mi*4)/4===.75?'three quarters of a mile':'a quarter of a mile'):(Math.round(mi*10)/10).toString().replace(/\.0$/,'')+(mi<1.05?' mile':' miles')}return(f>=600?Math.round(f/100)*100:Math.max(30,Math.round(f/10)*10))+' feet'}
+ if(m>=1000)return(Math.round(m/100)/10).toString().replace(/\.0$/,'')+' kilometres';if(m>=200)return Math.round(m/50)*50+' metres';return Math.max(10,Math.round(m/10)*10)+' metres'}
+const navDistShort=m=>uLen(m,true);
 const navCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 // ---------- route → polyline with tags ----------
@@ -106,9 +107,16 @@ function navSpeak(text){if(!nav.voice||!text)return;text=navCap(text);
  try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=1.05;if(speechSynthesis.speaking&&speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function navHush(){try{if(NAVP.NavVoice)NAVP.NavVoice.stop().catch(()=>{});else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 
-// ---------- watch ----------
-function navWatch(msg,force){const W=NAVP.WatchBridge;msg=Object.assign({type:'nav'},msg,{seq:++nav.seq,sid:nav.sid});nav.lastMsg=msg;
- if(window.__navWatchLog)window.__navWatchLog.push(msg);if(!W)return;W.send(msg).catch(()=>{})}
+// ---------- watch, Live Activity and Siri ----------
+// Every state message goes to the Apple Watch app (WatchBridge) and to NavLive, which shows it as a Live Activity on the
+// Lock Screen / Dynamic Island / Apple Watch Smart Stack (a cue makes it pop up) and keeps it for Siri ("next direction").
+function navWatch(msg,force){const W=NAVP.WatchBridge,L=NAVP.NavLive;msg=Object.assign({type:'nav'},msg,{seq:++nav.seq,sid:nav.sid});nav.lastMsg=msg;
+ if(window.__navWatchLog)window.__navWatchLog.push(msg);if(L)L.update(Object.assign({dest:nav.destName||''},msg)).catch(()=>{});if(!W)return;W.send(msg).catch(()=>{})}
+// Siri commands (SiriIntents.swift -> NavLive 'command' event): stop, repeat the next direction, voice on / off.
+function navCommand(cmd){if(cmd==='stop'){if(nav.on)navStop(true)}
+ else if(cmd==='repeat'){const m=nav.on&&navNext();if(!m)return;const d=Math.max(0,m.at-nav.prog),v=nav.voice;nav.voice=true;navSpeak(nav.off?'off route, finding a new way':m.arrive||d<=10?m.say:`in ${navDistSay(d)}, ${m.say}`);nav.voice=v}
+ else if(cmd==='voice-on'||cmd==='voice-off')navSetVoice(cmd==='voice-on')}
+if(NAVP.NavLive&&NAVP.NavLive.addListener)NAVP.NavLive.addListener('command',e=>navCommand(e&&e.cmd));
 function navPushState(cue){const m=navNext();if(!m){return}const d=Math.max(0,Math.round(m.at-nav.prog));const key=m.icon+'|'+m.short+'|'+(nav.off?'off':'');const now=Date.now();
  if(!cue&&key===nav.lastSent.key&&(Math.abs(d-nav.lastSent.d)<5||now-nav.lastSent.t<1000))return;nav.lastSent={t:now,d,key};
  navWatch(nav.off?{active:true,icon:'off-route',text:'Off route',distance_m:-1,cue:cue||''}:{active:true,icon:m.icon,text:m.short,distance_m:d,cue:cue||''})}
@@ -168,21 +176,17 @@ function navReroute(x,z){const legs=nav.legs;if(!legs)return;const ix=nav.cum.fi
 function navDrawPts(legs){const pts=[{x:V[legs[0].src].x,y:V[legs[0].src].y,z:V[legs[0].src].z}];legs.forEach(L=>L.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];
  if(e.kind==='lift')(e.dn?[...liftObjs[e.ref].path].reverse():liftObjs[e.ref].path).forEach(q=>pts.push({x:q.x,y:q.y-2.4,z:q.z,air:1,lift:1}));else if(e.kind==='bus')pts.push({x:a.x,y:a.y,z:a.z,bus:1},{x:b.x,y:b.y,z:b.z,bus:1});else pts.push({x:b.x,y:b.y,z:b.z,k:e.k||'B'})}));return pts}
 
-// ---------- location feed (separate from the map's dot so it keeps running screen-locked in the app) ----------
-function navWatchStart(){if(nav.watchId!=null||nav.webId!=null)return;
- // (through window.Capacitor.Plugins a callback method like addWatcher returns the id directly, not a promise)
- if(NAVP.BackgroundGeolocation){nav.watchId='pending';Promise.resolve(NAVP.BackgroundGeolocation.addWatcher({backgroundMessage:'Directions are on.',backgroundTitle:'SkiTrip',requestPermissions:true,stale:false,distanceFilter:3},
-   (loc,err)=>{if(err||!loc)return;const [x,z]=LL(loc.latitude,loc.longitude);navFix(x,z,loc.accuracy,loc.speed,loc.time)})).then(id=>{if(nav.on)nav.watchId=id;else NAVP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}).catch(()=>{nav.watchId=null});return}
- if('geolocation' in navigator)nav.webId=navigator.geolocation.watchPosition(p=>{const c=p.coords,[x,z]=LL(c.latitude,c.longitude);navFix(x,z,c.accuracy,c.speed,p.timestamp)},()=>{},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
-function navWatchStop(){if(nav.watchId!=null){if(nav.watchId!=='pending'&&NAVP.BackgroundGeolocation)NAVP.BackgroundGeolocation.removeWatcher({id:nav.watchId}).catch(()=>{});nav.watchId=null}
- if(nav.webId!=null){navigator.geolocation.clearWatch(nav.webId);nav.webId=null}}
+// ---------- location feed (the app's one shared watcher, geoSub in strava.js, so it keeps running screen-locked in the app) ----------
+function navWatchStart(){if(nav.watchId!=null)return;nav.watchId='hub';
+ geoSub('nav',{filter:3,msg:'Directions are on.'},(p,err)=>{if(err||!p)return;const [x,z]=LL(p.lat,p.lon);navFix(x,z,p.acc,p.speed,p.t)})}
+function navWatchStop(){if(nav.watchId!=null){geoUnsub('nav');nav.watchId=null}}
 
 // ---------- lifecycle ----------
 function navLoad(legs){nav.legs=legs;navBuild(legs);nav.prog=0;nav.offN=0;nav.off=false;nav.arrivedT=0;nav.last=null;nav.sf=null;nav.vs=0;nav.devSpd=null;nav.fixDt=0}
 // Called by findRoute() with the route it just drew. Guidance starts by itself if location is already on; otherwise the
 // "Guide me" button starts it (so planning a route at home never asks for location or starts talking).
 function navSetRoute(legs,opts){opts=opts||{};navStop(true);if(!legs||!legs.length){nav.legs=null;navBar();return}legs.forEach((L,i)=>L.last=i===legs.length-1);
- nav.day=opts.day||0;nav.mode=opts.mode||'fast';navLoad(legs);navBar();
+ nav.day=opts.day||0;nav.mode=opts.mode||'fast';nav.destName=opts.dest||'';navLoad(legs);navBar();
  const G=window.__gps,auto=opts.auto!=null?opts.auto:!!(G&&G.on&&G.inside);if(auto)navStart()}
 function navStart(){if(!nav.legs)return;nav.on=true;nav.engaged=false;navLoad(nav.legs);navUnlockVoice();
  const first=nav.segs.find(g=>g.kind==='run'&&g.id!=='run:~'),m=navNext();
@@ -205,5 +209,5 @@ function navStatus(msg){const el=$('navNext');if(!el)return;if(!nav.on){el.inner
  if(msg){el.innerHTML=msg;return}if(nav.off){el.innerHTML='Off route<span> · finding a new way</span>';return}
  const m=navNext();el.innerHTML=m?`${m.short}<span> · ${nav.engaged?navDistShort(Math.max(0,m.at-nav.prog)):'waiting for GPS on the route'}</span>`:'Arrived'}
 
-window.__nav={nav,navFix,navStart,navStop,navSetRoute,navSetVoice,manoeuvres:()=>nav.man.map(m=>({at:Math.round(m.at),icon:m.icon,say:m.say,short:m.short,opts:m.opts})),
+window.__nav={nav,navFix,navCommand,navStart,navStop,navSetRoute,navSetVoice,manoeuvres:()=>nav.man.map(m=>({at:Math.round(m.at),icon:m.icon,say:m.say,short:m.short,opts:m.opts})),
  pointAt:s=>navAt(s),kindAt:s=>{const c=nav.cum;let i=c.findIndex(v=>v>=s);if(i<1)i=1;return(nav.P[i]||{}).kind},length:()=>nav.cum.length?nav.cum[nav.cum.length-1]:0,log:()=>nav.log};

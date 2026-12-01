@@ -5,7 +5,7 @@
 // github.io page. The function keeps the signed session cookie value and hands it to the client as an opaque token; the
 // client sends it back as `Authorization: Bearer <token>` and the function checks it with Neon Auth (cached briefly).
 //
-// POST JSON {action, ...}. Public: regions, auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
+// POST JSON {action, ...}. Public: regions, lift_status (live lifts and slopes from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
 // Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
 //   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id},
 //   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
@@ -119,7 +119,33 @@ const MY_TRIPS = `select tr.id, tr.name, tr.start_date, tr.end_date, tr.status, 
   from trip_members m join trips tr on tr.id = m.trip_id join regions r on r.id = tr.region_id
   where m.profile_id = $1 order by tr.start_date nulls last, tr.created_at`;
 
+// Live lift and slope status for the website (the iPhone app reads ski.it itself, see source/app/status.js): the lift
+// company's real-time tables, parsed into the same rows as status.js, cached for 5 minutes per server instance.
+const LIVE_URLS = ['https://www.ski.it/en/info-live/lift-status', 'https://www.ski.it/en/info-live/slopes'];
+let liveCache = { at: 0, items: null };
+const unhtml = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+function liveParse(html) {
+  const out = [];
+  for (const tb of html.matchAll(/<table class="default-table" id="tb-(lifts|slopes)-[^"]*-(\d)">([\s\S]*?)<\/table>/g)) {
+    const [, kind, area, body] = tb, head = (body.match(/<thead>([\s\S]*?)<\/thead>/) || [, ''])[1];
+    const heads = [...head.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => unhtml(m[1]).toLowerCase()), col = k => heads.findIndex(h => h.startsWith(k));
+    for (const tr of body.matchAll(/<tr class="py-3 tr-data"[^>]*>([\s\S]*?)<\/tr>/g)) {
+      const td = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => unhtml(m[1])), st = tr[1].match(/data-state="(\d)"/), g = k => { const i = col(k); return i >= 0 ? td[i] || '' : ''; };
+      out.push({ kind, area: +area, no: g('n.'), name: g(kind === 'lifts' ? 'lift name' : 'slope name'), open: st ? st[1] === '1' : /^open/i.test(g('status')), hrs: g('hours'), h: g('top and base') });
+    }
+  }
+  return out;
+}
 const PUBLIC = {
+  async lift_status() {
+    if (!liveCache.items || Date.now() - liveCache.at > 5 * 60e3) {
+      const pages = await Promise.all(LIVE_URLS.map(u => fetch(u, { headers: { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' } }).then(r => r.ok ? r.text() : '')));
+      const items = pages.flatMap(liveParse);
+      if (items.length >= 20) liveCache = { at: Date.now(), items };
+      else if (!liveCache.items) throw new Bad('Live status is unavailable right now', 503);
+    }
+    return { at: liveCache.at, items: liveCache.items };
+  },
   async regions() {
     return { regions: await many(`select r.slug, r.name, r.country, r.center_lat, r.center_lon, r.map_version,
         coalesce((select json_agg(json_build_object('name', a.name, 'open', a.season_open, 'close', a.season_close) order by a.name)

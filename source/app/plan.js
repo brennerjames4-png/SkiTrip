@@ -68,6 +68,11 @@ const memberName=id=>(plan.data.members.find(m=>m.id===id)||{}).name||'?';
 const ready=()=>authed()&&plan.data&&me();
 
 // Refresh who you are + your groups, use a pending invite, then the active group's plan.
+// ---------- ski level: beginner / intermediate / advanced / expert. Kept on this phone too (urc_skill), because ski-day
+// recording uses it without an account: experts get off-piste descents counted as runs (SkiDay.setLevel).
+const SKK='urc_skill';
+function mySkill(){return lsGet(SKK)||''}
+function setMySkill(k){lsSet(SKK,k||null);if(typeof SkiDay!=='undefined'&&SkiDay.setLevel)SkiDay.setLevel(k);window.dispatchEvent(new Event('skill'))}
 // ---------- gear (skis / snowboard): profile is the source of truth, cached on the device (urc_gear) ----------
 const GPK='urc_gear_pending';
 // A choice made offline is pushed first; otherwise the profile wins. Right after a fresh sign-in with no gear on the profile we ask once.
@@ -103,11 +108,15 @@ const SK='urc_share_q',NAT=!!(window.Capacitor&&window.Capacitor.isNativePlatfor
 const share={on:false,trip:null,watcher:null,q:[],sent:0,lastSent:null,lastErr:'',flushing:false,timer:0};
 try{share.q=JSON.parse(lsGet(SK)||'[]')}catch(e){share.q=[]}
 const DEVICE=(()=>{const u=navigator.userAgent,m=u.match(/(iPhone|iPad).*?OS (\d+)_(\d+)/);return (NAT?'app ':'web ')+(m?m[1]+' iOS '+m[2]+'.'+m[3]:/Android/.test(u)?'Android':'desktop')})();
-function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon);
+// Battery: a point is kept only when you've moved (more than the fix's own error) or every 2 minutes when you stand still,
+// and the queue goes up at most once a minute: each upload wakes the phone's radio.
+const SHARE_EVERY=60e3,SHARE_STILL=120e3;
+function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon),t=at||Date.now(),L=share.lastPt;
+ if(L&&Math.hypot(x-L.x,z-L.z)<Math.max(15,(acc||0)/2)&&t-L.t<SHARE_STILL)return;share.lastPt={x,z,t};
  share.q.push({lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:acc==null?null:Math.round(acc),heading:heading==null||heading<0?null:Math.round(heading),speed:speed==null||speed<0?null:+speed.toFixed(1),alt:alt==null?null:Math.round(alt),
   at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:inside(x,z),source:NAT?'app':'web'});
  if(share.q.length>500)share.q=share.q.slice(-500);lsSet(SK,JSON.stringify(share.q));
- const since=Date.now()-(share.lastSent||0);if(!document.hidden||since>20000)flushShare()}
+ if(Date.now()-(share.lastSent||0)>=SHARE_EVERY)flushShare()}
 async function postNative(body){const t=lsGet(AK),H=window.Capacitor.Plugins.CapacitorHttp;
  const r=await H.request({url:TRIP_API,method:'POST',headers:{'Content-Type':'application/json','Origin':'capacitor://localhost',...(t?{Authorization:'Bearer '+t}:{})},data:body});
  if(r.status>=400)throw Object.assign(new Error((r.data&&r.data.error)||'Upload failed'),{status:r.status});return r.data}
@@ -116,15 +125,13 @@ async function flushShare(){if(share.flushing||!share.q.length||!share.trip||!au
   share.q=share.q.slice(batch.length);lsSet(SK,JSON.stringify(share.q));share.sent+=batch.length;share.lastSent=Date.now();share.lastErr='';if(share.q.length)setTimeout(flushShare,500)}
  catch(e){share.lastErr=e.message;if(e.status===409){stopShare(false)}}
  finally{share.flushing=false;renderShareCard()}}
-async function startShare(tripId){share.trip=tripId;share.on=true;
- if(NAT&&window.Capacitor.Plugins.BackgroundGeolocation){if(share.watcher)return;
-  try{share.watcher=await window.Capacitor.Plugins.BackgroundGeolocation.addWatcher({backgroundMessage:'Sharing your location with your SkiTrip group.',backgroundTitle:'SkiTrip',requestPermissions:true,stale:false,distanceFilter:10},
-   (loc,err)=>{if(err){share.lastErr=err.code==='NOT_AUTHORIZED'?'Location permission is off. Turn on "Always" in Settings › SkiTrip › Location.':(err.message||'Location error');renderShareCard();return}
-    if(loc)sharePoint(loc.latitude,loc.longitude,loc.accuracy,loc.bearing,loc.speed,loc.altitude,loc.time)})}catch(e){share.lastErr=e.message}}
- else if('geolocation' in navigator){if(share.watcher==null)share.watcher=navigator.geolocation.watchPosition(p=>{const c=p.coords;sharePoint(c.latitude,c.longitude,c.accuracy,c.heading,c.speed,c.altitude,p.timestamp)},e=>{share.lastErr=e.code===1?'Location permission is off for this site.':'No GPS fix yet';renderShareCard()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
- clearInterval(share.timer);share.timer=setInterval(flushShare,30000);renderShareCard()}
-function stopShare(){share.on=false;clearInterval(share.timer);
- if(share.watcher!=null){if(NAT&&window.Capacitor.Plugins.BackgroundGeolocation)window.Capacitor.Plugins.BackgroundGeolocation.removeWatcher({id:share.watcher}).catch(()=>{});else navigator.geolocation.clearWatch(share.watcher);share.watcher=null}renderShareCard()}
+// One shared location watcher (geoSub in strava.js) serves both location sharing and ski-day recording.
+async function startShare(tripId){share.trip=tripId;share.on=true;share.watcher='hub';
+ geoSub('share',{filter:15,acc:'low',msg:'Sharing your location with your SkiTrip group.'},(p,err)=>{   // coarse is enough to find friends; precise whenever the map, directions or recording are on
+  if(err){share.lastErr=err.code===1?(NAT?'Location permission is off. Turn on "Always" in Settings › SkiTrip › Location.':'Location permission is off for this site.'):(err.message||'No GPS fix yet');renderShareCard();return}
+  sharePoint(p.lat,p.lon,p.acc,p.heading,p.speed,p.alt,p.t)});
+ clearInterval(share.timer);share.timer=setInterval(flushShare,SHARE_EVERY);renderShareCard()}
+function stopShare(){share.on=false;share.lastPt=null;clearInterval(share.timer);if(share.watcher!=null){geoUnsub('share');share.watcher=null}renderShareCard()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&share.on)flushShare()});
 // Keep sharing in step with the server's switch for the active group.
 function syncShare(){const d=plan.data,m=d&&me();const want=!!(m&&m.sharing);if(want&&(!share.on||share.trip!==d.trip.id))startShare(d.trip.id);else if(!want&&share.on)stopShare()}
@@ -208,14 +215,21 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
  pp.innerHTML=`<div class="ph"><h3>Account</h3><button id="pBackG">Done</button></div><p class="sub">Signed in as ${esc(plan.me.email)}</p>
   <label for="aName">Your name (what your group sees)</label><input id="aName" maxlength="40" value="${esc(P.name)}">
   <div class="two"><select id="aGear"><option value="">Skis or board?</option><option value="ski">Skis</option><option value="board">Snowboard</option></select>
-  <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
-  <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p><div class="sep"></div>
+  <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="expert">Expert: anything, off-piste too</option></select></div>
+  <p class="note" id="aSkillNote" style="margin:4px 0 0"></p>
+  <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p>
+  <div id="pStrava" class="card" style="display:block;cursor:default"></div><div class="sep"></div>
   <button class="lnk" id="aGroups">Your groups</button><button class="lnk" id="aAreas">Ski areas</button><button class="lnk" id="aOut" style="color:#b42318">Sign out</button><button class="lnk" id="aDel" style="color:#b42318;background:transparent">Delete my account</button>`;
- $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=m.skill||'';
+ $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=m.skill==null||(m.skill==='advanced'&&mySkill()==='expert')?mySkill():m.skill;
+ const skNote=()=>{$('aSkillNote').textContent=$('aSkill').value==='expert'?'Ski days also count off-piste descents as runs, and tracking stays precise away from the pistes.':''};skNote();$('aSkill').onchange=skNote;
  $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
- $('aSave').onclick=async()=>{try{await api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:$('aSkill').value||null});$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
+ $('aSave').onclick=async()=>{const sk=$('aSkill').value||null;setMySkill(sk);
+  // until the server knows "expert" (db/migrations/005), save it on this phone and show the group "advanced"
+  const up=k=>api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:k});
+  try{try{await up(sk)}catch(e){if(sk==='expert'&&/skill/i.test(e.message))await up('advanced');else throw e}$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
  $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
   stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
+ renderStravaCard();svRefresh();
  $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
 async function renderAreas(){pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="note">Loading…</p>`;$('pBackG').onclick=()=>go(authed()?'account':'plan');
  const R=await regions();if(plan.view!=='areas')return;
@@ -226,14 +240,19 @@ async function renderAreas(){pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><bu
 function invite(){const t=activeTrip()||(plan.data&&plan.data.trip);if(!t)return;const url=SITE_URL+'?join='+encodeURIComponent(t.invite_code),text='Join "'+t.name+'" on SkiTrip';
  if(navigator.share)navigator.share({title:'SkiTrip',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>showToast('Invite link copied: send it to your group')).catch(()=>prompt('Copy this invite link',url));else prompt('Copy this invite link',url)}
 
+// "Where are you staying?" while the trip is still ahead: opens the trip finder (trip.js) with the trip's dates and group
+// size. Gone from the day the trip starts: by then the stay is booked.
+const romeToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Rome'});
+function stayCard(d){const t=d.trip,up=!t.start_date||t.start_date>romeToday();if(!up)return'';const n=d.members.length;
+ return `<button class="card stay" id="pStay"><span class="av">⌂</span><span><b>Where are you staying?</b><small>${t.start_date&&t.end_date?`Compare places on Booking.com and Airbnb for ${dateRange(t.start_date,t.end_date)}${n>1?`, ${n} people`:''}`:'Add the trip dates, then compare places on Booking.com and Airbnb'}</small></span><span class="go">›</span></button>`}
 function renderTrip(){const d=plan.data;
  if(!d){pp.innerHTML=`<div class="ph"><h3>${esc((activeTrip()||{}).name||'Your group')}</h3></div><p class="note">${esc(plan.err||'Loading the plan…')}</p>`;return}
  const m=me(),items=d.items||[],byDay={};items.forEach(it=>(byDay[it.day]=byDay[it.day]||[]).push(it));
  let h=`<div class="ph"><h3>${esc(d.trip.name)}</h3><button id="pGroups">Groups</button></div>
   <p class="sub">${esc(d.trip.region.name.replace(/\s*\(.*\)/,''))} · ${esc(dateRange(d.trip.start_date,d.trip.end_date))}</p>
   <div class="mem">${d.members.map(x=>`<span class="${x.claimed?'':'ph'}" title="${x.claimed?'':'Not signed in yet'}">${esc(x.name)}${x.id===d.me?' (you)':''}</span>`).join('')}</div>
-  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}
-  <div id="pShare" class="card" style="display:block;cursor:default"></div>`;
+  <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}${stayCard(d)}
+  <div id="pShare" class="card" style="display:block;cursor:default"></div>${stravaChip()}`;
  const days=Object.keys(byDay).sort();
  if(!days.length)h+=`<p class="empty">Nothing planned yet. Add a lunch, an après or a ski route. From any hut or bar card, tap <b>Add to plan</b>; after finding a route, tap <b>Save to plan</b>.</p>`;
  days.forEach(day=>{h+=`<div class="day">${dayLabel(day)}</div>`;byDay[day].forEach(it=>{const pl=placeById(it.place_id),going=it.people.filter(p=>p.status==='going'),mine=it.people.find(p=>p.profile_id===d.me);
@@ -244,6 +263,7 @@ function renderTrip(){const d=plan.data;
    ${it.route||pl?`<button data-show="${esc(it.id)}">${it.route?'Show route':'Show on map'}</button>`:''}<button data-ed="${esc(it.id)}">Edit</button></div></div></div>`})});
  pp.innerHTML=h;
  $('pGroups').onclick=()=>go('groups');$('pAcct').onclick=()=>go('account');$('pAdd').onclick=()=>{plan.edit={};renderPlan()};$('pInvite').onclick=invite;
+ if($('pStay'))$('pStay').onclick=()=>{if(window.__trip)window.__trip.openTrip({in:d.trip.start_date,out:d.trip.end_date,n:d.members.length,name:d.trip.name})};
  pp.querySelectorAll('[data-in]').forEach(b=>b.onclick=async()=>{const it=items.find(x=>x.id===b.dataset.in),mine=it.people.find(p=>p.profile_id===d.me);
   b.disabled=true;try{await api('rsvp',{trip_id:d.trip.id,id:it.id,status:mine&&mine.status==='going'?'out':'going'});await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
  pp.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{plan.edit=Object.assign({},items.find(x=>x.id===b.dataset.ed));renderPlan()});

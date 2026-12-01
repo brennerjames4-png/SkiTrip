@@ -49,8 +49,10 @@ const runArrows=(()=>{const cell=60,grid=new Map(),key=(x,z)=>Math.floor(x/cell)
 
 // Route focus: while directions are shown, fade every run and lift that isn't on the route and make the route's own
 // runs and lifts bold. routeFocus(null) restores the normal map.
-function routeFocus(fR,fL){const on=!!fR;
- runs.forEach(o=>{const inR=on&&fR.has(o.i);runBatch.set(o.piece,!on?.92:inR?1:.14,inR?1.6:1)});
- liftObjs.forEach((o,i)=>{const inR=on&&fL.has(i);(o.rib||[]).forEach(pc=>liftBatch.set(pc,!on||inR?1:.12,inR?1.7:1))});
+// Runs and lifts closed today (live status, status.js) stay on the map but almost fully faded.
+let lastFocus=[null,null];
+function routeFocus(fR,fL){const on=!!fR;lastFocus=[fR||null,fL||null];
+ runs.forEach(o=>{const inR=on&&fR.has(o.i),shut=liveRunClosedNow(o.i);runBatch.set(o.piece,inR?(shut?.55:1):shut?.08:!on?.92:.14,inR?1.6:1)});
+ liftObjs.forEach((o,i)=>{const inR=on&&fL.has(i),shut=liveLiftClosedNow(i);(o.rib||[]).forEach(pc=>liftBatch.set(pc,inR?(shut?.55:1):shut?.08:!on?1:.12,inR?1.7:1))});
  overlays.forEach(rb=>{if(rb.userData.road)rb.material.uniforms.uA.value=on?.25:1});
- const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true;invalidate()}
+ const a=runArrows.onAttr.array;runArrows.items.forEach((it,k)=>{a[k]=liveRunClosedNow(it.ri)&&!(on&&fR.has(it.ri))?0:!on?1:fR.has(it.ri)?2:0});runArrows.onAttr.needsUpdate=true;invalidate()}

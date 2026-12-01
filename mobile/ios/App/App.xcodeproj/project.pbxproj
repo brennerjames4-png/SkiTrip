@@ -22,6 +22,12 @@
 		7A11C0DE0000000000000008 /* SkiTripWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000006 /* SkiTripWatchApp.swift */; };
 		7A11C0DE0000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000007 /* Assets.xcassets */; };
 		7A11C0DE000000000000000A /* SkiTripWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000005 /* SkiTripWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7A11C0DE0000000000000021 /* NavLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000020 /* NavLive.swift */; };
+		7A11C0DE0000000000000023 /* SiriIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000022 /* SiriIntents.swift */; };
+		7A11C0DE0000000000000025 /* NavActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000024 /* NavActivity.swift */; };
+		7A11C0DE0000000000000026 /* NavActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000024 /* NavActivity.swift */; };
+		7A11C0DE0000000000000028 /* SkiTripLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000027 /* SkiTripLive.swift */; };
+		7A11C0DE000000000000002B /* SkiTripLive.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A11C0DE000000000000002A /* SkiTripLive.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,6 +37,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 7A11C0DE000000000000000F;
 			remoteInfo = SkiTripWatch;
+		};
+		7A11C0DE000000000000002D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A11C0DE000000000000002F;
+			remoteInfo = SkiTripLive;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -44,6 +57,17 @@
 				7A11C0DE000000000000000A /* SkiTripWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A11C0DE000000000000002C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7A11C0DE000000000000002B /* SkiTripLive.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -66,6 +90,12 @@
 		7A11C0DE0000000000000005 /* SkiTripWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SkiTripWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A11C0DE0000000000000006 /* SkiTripWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiTripWatchApp.swift; sourceTree = "<group>"; };
 		7A11C0DE0000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7A11C0DE0000000000000020 /* NavLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavLive.swift; sourceTree = "<group>"; };
+		7A11C0DE0000000000000022 /* SiriIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriIntents.swift; sourceTree = "<group>"; };
+		7A11C0DE0000000000000024 /* NavActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavActivity.swift; sourceTree = "<group>"; };
+		7A11C0DE0000000000000027 /* SkiTripLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiTripLive.swift; sourceTree = "<group>"; };
+		7A11C0DE0000000000000029 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7A11C0DE000000000000002A /* SkiTripLive.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SkiTripLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -84,6 +114,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A11C0DE0000000000000031 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -93,6 +130,8 @@
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
 				7A11C0DE000000000000000B /* SkiTripWatch */,
+				7A11C0DE0000000000000037 /* SkiTripLive */,
+				7A11C0DE0000000000000036 /* Shared */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -102,6 +141,7 @@
 			children = (
 				504EC3041FED79650016851F /* App.app */,
 				7A11C0DE0000000000000005 /* SkiTripWatch.app */,
+				7A11C0DE000000000000002A /* SkiTripLive.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -114,6 +154,8 @@
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				7A11C0DE0000000000000003 /* MainViewController.swift */,
 				7A11C0DE0000000000000001 /* NavPlugins.swift */,
+				7A11C0DE0000000000000020 /* NavLive.swift */,
+				7A11C0DE0000000000000022 /* SiriIntents.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				5A1B2C3D4E5F60718293A4B1 /* PrivacyInfo.xcprivacy */,
@@ -134,6 +176,23 @@
 			path = SkiTripWatch;
 			sourceTree = "<group>";
 		};
+		7A11C0DE0000000000000036 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7A11C0DE0000000000000024 /* NavActivity.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7A11C0DE0000000000000037 /* SkiTripLive */ = {
+			isa = PBXGroup;
+			children = (
+				7A11C0DE0000000000000027 /* SkiTripLive.swift */,
+				7A11C0DE0000000000000029 /* Info.plist */,
+			);
+			path = SkiTripLive;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -145,11 +204,13 @@
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
 				7A11C0DE0000000000000010 /* Embed Watch Content */,
+				7A11C0DE000000000000002C /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				7A11C0DE0000000000000012 /* PBXTargetDependency */,
+				7A11C0DE000000000000002E /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -176,6 +237,23 @@
 			productReference = 7A11C0DE0000000000000005 /* SkiTripWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7A11C0DE000000000000002F /* SkiTripLive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A11C0DE0000000000000035 /* Build configuration list for PBXNativeTarget "SkiTripLive" */;
+			buildPhases = (
+				7A11C0DE0000000000000030 /* Sources */,
+				7A11C0DE0000000000000031 /* Frameworks */,
+				7A11C0DE0000000000000032 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SkiTripLive;
+			productName = SkiTripLive;
+			productReference = 7A11C0DE000000000000002A /* SkiTripLive.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -191,6 +269,10 @@
 						ProvisioningStyle = Automatic;
 					};
 					7A11C0DE000000000000000F = {
+						CreatedOnToolsVersion = 27.2;
+						ProvisioningStyle = Automatic;
+					};
+					7A11C0DE000000000000002F = {
 						CreatedOnToolsVersion = 27.2;
 						ProvisioningStyle = Automatic;
 					};
@@ -214,6 +296,7 @@
 			targets = (
 				504EC3031FED79650016851F /* App */,
 				7A11C0DE000000000000000F /* SkiTripWatch */,
+				7A11C0DE000000000000002F /* SkiTripLive */,
 			);
 		};
 /* End PBXProject section */
@@ -241,6 +324,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A11C0DE0000000000000032 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -252,6 +342,9 @@
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 				7A11C0DE0000000000000004 /* MainViewController.swift in Sources */,
 				7A11C0DE0000000000000002 /* NavPlugins.swift in Sources */,
+				7A11C0DE0000000000000021 /* NavLive.swift in Sources */,
+				7A11C0DE0000000000000023 /* SiriIntents.swift in Sources */,
+				7A11C0DE0000000000000025 /* NavActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,6 +356,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A11C0DE0000000000000030 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A11C0DE0000000000000028 /* SkiTripLive.swift in Sources */,
+				7A11C0DE0000000000000026 /* NavActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -270,6 +372,11 @@
 			isa = PBXTargetDependency;
 			target = 7A11C0DE000000000000000F /* SkiTripWatch */;
 			targetProxy = 7A11C0DE0000000000000011 /* PBXContainerItemProxy */;
+		};
+		7A11C0DE000000000000002E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7A11C0DE000000000000002F /* SkiTripLive */;
+			targetProxy = 7A11C0DE000000000000002D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -411,6 +518,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					AppIntents,
+					"-weak_framework",
+					ActivityKit,
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -434,6 +548,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					AppIntents,
+					"-weak_framework",
+					ActivityKit,
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -508,6 +629,62 @@
 			};
 			name = Release;
 		};
+		7A11C0DE0000000000000033 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N48RJJPLLS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SkiTripLive/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiTrip;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.brennerjames4png.skitrip.live;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7A11C0DE0000000000000034 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N48RJJPLLS;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SkiTripLive/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SkiTrip;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.brennerjames4png.skitrip.live;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -534,6 +711,15 @@
 			buildConfigurations = (
 				7A11C0DE0000000000000013 /* Debug */,
 				7A11C0DE0000000000000014 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A11C0DE0000000000000035 /* Build configuration list for PBXNativeTarget "SkiTripLive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A11C0DE0000000000000033 /* Debug */,
+				7A11C0DE0000000000000034 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

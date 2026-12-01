@@ -38,7 +38,17 @@ th{color:var(--sub);font-weight:600}
 <li>sort places by distance from you;</li>
 <li>start directions from where you are.</li>
 </ul>
-<p>Your location is only used on your phone, while the map is open. <strong>It is never sent to us or to anyone else.</strong> You can turn location off at any time in your phone's settings.</p>
+<p>Your location is only used on your phone, while the map is open. <strong>It is never sent to us or to anyone else</strong>, unless you turn on one of the features below. You can turn location off at any time in your phone's settings.</p>
+
+<h2>Strava (optional)</h2>
+<p>If you connect Strava and turn on <em>Auto-record ski days</em>, SkiTrip records your ski day and posts it to your own Strava account:</p>
+<ul>
+<li>It watches your location from 07:30 to 18:00 while you're in the ski area (in the iPhone app also in the background; on the website only while SkiTrip is open), starts recording on your first lift or run, and keeps the track on your phone until the day ends.</li>
+<li>When the day ends (you leave the ski area, stop for 90 minutes, it's 18:00, or you tap Finish), the track goes through our server straight to Strava as one activity. We don't keep the track: we only keep a note of the day (its date, number of runs, vertical metres, distance and the Strava activity number) so the same day isn't sent twice.</li>
+<li>Your track goes only to your Strava account, never to your group. What happens to it on Strava is covered by <a href="https://www.strava.com/legal/privacy" rel="noopener">Strava's privacy policy</a> and your Strava privacy settings.</li>
+<li>Connecting gives SkiTrip permission to upload activities. Strava's access keys are kept on our server, never on your phone. SkiTrip never sees your Strava password.</li>
+<li>Tap <em>Disconnect Strava</em> in Account at any time: SkiTrip asks Strava to remove its access and deletes the keys and upload notes. Deleting your SkiTrip account does the same. Activities already posted stay on Strava until you delete them there.</li>
+</ul>
 
 <h2>Signing in</h2>
 <p>Maps work without an account. To create or join a group you sign in with your email address. We email you a one-time code, and there's no password. Your email address is stored by our sign-in service (Neon Auth, in the same database) so you can sign in again. It's used only for signing in and is never shown to other people or used for marketing.</p>
@@ -68,6 +78,7 @@ th{color:var(--sub);font-weight:600}
 <ul>
 <li><strong>Neon</strong> hosts the trip plan database and the small server that reads and writes it.</li>
 <li><strong>GitHub Pages</strong> hosts the website.</li>
+<li><strong>Strava</strong> receives your ski days, only if you connect it.</li>
 <li><strong>cdnjs</strong> and <strong>Google Fonts</strong> serve the 3D library and the font on the website. The app includes these itself.</li>
 </ul>
 <p>These services see standard connection details (such as your IP address) when your device connects to them.</p>
