@@ -24,10 +24,11 @@
 window.SKI_REGIONS=/*__REGIONS__*/[];
 (()=>{const R=window.SKI_REGIONS,by=s=>s&&R.find(r=>r.slug===s);let last=null;try{last=localStorage.getItem('urc_region')}catch(e){}
  const reg=by(new URLSearchParams(location.search).get('region'))||by(last)||R.find(r=>!r.hidden)||R[0];window.SKI_REGION=reg;
- const get=(f,text)=>fetch('regions/'+reg.slug+'/'+f+'?v='+reg.v).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return text?r.text():r.json()});
- const opt=(f,d)=>reg.files.includes(f)?get(f):Promise.resolve(d);
- window.__RG_P=Promise.all([get('data.json'),get('hm.txt',1),opt('osm_towns.json',{boxes:[],names:[],B:[],R:[],A:[]}),opt('spots.json',[]),opt('roads.json',{}),opt('patches.json',{}),opt('runs_official.json',{}),opt('lifts_official.json',{})])
-  .then(([data,hm,osm,spots,roads,patches,runsOff,liftsOff])=>({region:reg,data,hm:hm.trim(),osm,spots,roads,patches,runsOff,liftsOff}));
+ // one retry after a second, for a dropped request on a weak connection
+ const get=(f,text,again)=>fetch('regions/'+reg.slug+'/'+f+'?v='+reg.v).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return text?r.text():r.json()}).catch(e=>{if(again)throw e;return new Promise(ok=>setTimeout(ok,1000)).then(()=>get(f,text,1))});
+ const opt=(f,d,text)=>reg.files.includes(f)?get(f,text):Promise.resolve(d);
+ window.__RG_P=Promise.all([get('data.json'),get('hm.txt',1),opt('osm_towns.json',{boxes:[],names:[],B:[],R:[],A:[]}),opt('spots.json',[]),opt('roads.json',{}),opt('patches.json',{}),opt('runs_official.json',{}),opt('lifts_official.json',{}),opt('forest.txt',null,1)])
+  .then(([data,hm,osm,spots,roads,patches,runsOff,liftsOff,forest])=>({region:reg,data,hm:hm.trim(),osm,spots,roads,patches,runsOff,liftsOff,forest:forest&&forest.trim()}));
  window.__RG_P.catch(()=>{})})();
 </script>
 <style>
@@ -217,7 +218,8 @@ const dShort=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{day:'nu
 const SEASON_NOTE=REG.seasonNote||REG.areas.map(a=>`${a.label||a.name} opens on ${dShort(a.open)}`).join('; ')+'.';
 // help text and legend for this area
 $('hAbout').textContent=`${REG.placesText||REG.name}: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in ${REG.shortName} right now, so you can see which slopes are in the sun and which are in the cold shade.`;
-$('hSmall').textContent=`Map data © OpenStreetMap contributors (ODbL). ${REG.dataNotes?REG.dataNotes+' ':''}Seasons: ${REG.areas.map(a=>`${a.label||a.name} ${dShort(a.open)}–${dShort(a.close)}`).join(', ')}.`;
+const LIVE_CREDIT=REG.live&&REG.live.credit&&!(REG.dataNotes||'').includes(REG.live.credit)?`Live lift and slope status: ${REG.live.credit}. `:'';   // credited once
+$('hSmall').textContent=`Map data © OpenStreetMap contributors (ODbL). ${REG.dataNotes?REG.dataNotes+' ':''}${LIVE_CREDIT}Seasons: ${REG.areas.map(a=>`${a.label||a.name} ${dShort(a.open)}–${dShort(a.close)}`).join(', ')}.`;
 {const ks=new Set(D.runs.map(r=>r.k)),lg=$('legend'),sp=(c,t,x)=>{const e=document.createElement('span');e.innerHTML=`<i style="background:${c}${x||''}"></i>${t}`;return e};
  if(ks.has('G'))lg.insertBefore(sp(COL.G,'Green'),lg.children[0]);if(ks.has('U'))lg.insertBefore(sp(COL.U,'Ski route',';height:4px;vertical-align:3px'),[...lg.children].find(e=>/Black/.test(e.textContent)).nextSibling)}
 let rs=11;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
@@ -227,7 +229,14 @@ const NT=256,NOI=(()=>{const g=new Float32Array(NT*NT);[[16,.55],[32,.28],[64,.1
  const q=(a,b)=>r[((b%c+c)%c)*c+((a%c+c)%c)];g[y*NT+x]+=a*(q(i,j)*(1-u)*(1-v)+q(i+1,j)*u*(1-v)+q(i,j+1)*(1-u)*v+q(i+1,j+1)*u*v)}});return g})();
 const noise=(u,v)=>{u*=NT;v*=NT;const i=Math.floor(u),j=Math.floor(v),fx=u-i,fy=v-j,I=((i%NT)+NT)%NT,J=((j%NT)+NT)%NT,I1=(I+1)%NT,J1=(J+1)%NT;return NOI[J*NT+I]*(1-fx)*(1-fy)+NOI[J*NT+I1]*fx*(1-fy)+NOI[J1*NT+I]*(1-fx)*fy+NOI[J1*NT+I1]*fx*fy};
 const treeLine=(x,z)=>1960+110*(noise(x/5200,z/5200)-.5)*2;
-function forestD(x,z,h,ny){const tl=treeLine(x,z);if(h>tl)return 0;let d=Math.min(1,(tl-h)/150);if(ny<.78)d*=Math.max(0,(ny-.6)/.18);const p=noise(x/1400+3,z/1400+7),q=noise(x/430,z/430);
+// Forest: tree cover from the area's forest.txt when it has one (ESA WorldCover, base64 Uint8 0-255 per terrain-grid node,
+// rows north to south like hm.txt), with a little noise for texture and none on cliffs. Without it (Campiglio), the
+// altitude rule: a tree line about 1960 m, thinner on steep slopes and on the flat valley floor.
+const FOREST=RG.forest?(()=>{const b=atob(RG.forest),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.length===G.nx*G.ny?u:null})():null;
+function forestAt(x,z){const n=G.nx,gx=Math.max(0,Math.min(n-1.0001,(x-G.x0)/(G.x1-G.x0)*(n-1))),gy=Math.max(0,Math.min(G.ny-1.0001,(G.y1+z)/(G.y1-G.y0)*(G.ny-1))),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*n+i,F=FOREST;
+ return(F[k]*(1-fx)*(1-fy)+F[k+1]*fx*(1-fy)+F[k+n]*(1-fx)*fy+F[k+n+1]*fx*fy)/255}
+function forestD(x,z,h,ny){if(FOREST){const f=forestAt(x,z);if(f<.05)return 0;return Math.min(1,f*1.15)*(.7+.3*noise(x/430,z/430))*(ny<.6?Math.max(0,ny/.6):1)}
+ const tl=treeLine(x,z);if(h>tl)return 0;let d=Math.min(1,(tl-h)/150);if(ny<.78)d*=Math.max(0,(ny-.6)/.18);const p=noise(x/1400+3,z/1400+7),q=noise(x/430,z/430);
  d*=Math.min(1,Math.max(0,(p-.28)*3))*(.55+.45*q);if(h<1050&&ny>.97)d*=.15;return d}
 
 // ---------- renderer ----------
@@ -607,10 +616,14 @@ function placeSun(){const d=st.sunV;let c,R;if(mode==='over'){c=new THREE.Vector
 const SEAS=Object.fromEntries(REG.areas.map(a=>[a.name,[dayISO(a.open),dayISO(a.close)]]));
 const liftArea=L=>areaOf(L.a);
 const hm=s=>{const [h,m]=s.split(':');return +h+m/60};
-// lifts_official.json extras per lift: open (else region liftOpenDefault), rideDown, alsoOpenUntil (extra early days)
-const LOFF=new Map((RG.liftsOff.lifts||[]).map(l=>[l.n,Object.assign({},l,{alsoD:l.alsoOpenUntil?dayISO(l.alsoOpenUntil):null})]));
+// lifts_official.json extras per lift: open (else region liftOpenDefault), rideDown, alsoOpenUntil (extra early days),
+// season {from, to} (lifts that open in stages: the lift runs only inside its own dates and its area's season)
+const LOFF=new Map((RG.liftsOff.lifts||[]).map(l=>[l.n,Object.assign({},l,{alsoD:l.alsoOpenUntil?dayISO(l.alsoOpenUntil):null,
+ sD:l.season&&(l.season.from||l.season.to)?[l.season.from?dayISO(l.season.from):-1e9,l.season.to?dayISO(l.season.to):1e9]:null})]));
 const OPEN_HM=REG.liftOpenDefault||'08:30',liftOpenHM=L=>(LOFF.get(L.n)||{}).open||OPEN_HM;
-function liftOpen(L,day){const x=LOFF.get(L.n);if(x&&x.alsoD!=null&&day<=x.alsoD)return true;const s=SEAS[liftArea(L)];return day>=s[0]&&day<=s[1]}
+function liftOpen(L,day){const x=LOFF.get(L.n);if(x&&x.alsoD!=null&&day<=x.alsoD)return true;if(x&&x.sD&&(day<x.sD[0]||day>x.sD[1]))return false;const s=SEAS[liftArea(L)];return day>=s[0]&&day<=s[1]}
+// the season text on a lift card: the lift's own dates when it has them, else its area's
+const liftSeasonTxt=L=>{const x=LOFF.get(L.n);return x&&x.season&&(x.season.from||x.season.to)?`season ${x.season.from?dShort(x.season.from):''}–${x.season.to?dShort(x.season.to):''}`:liftArea(L)+' season'};
 
 // ---------- routing graph ----------
 const V=[],adj=[];const addV=(x,y,z,info)=>{V.push({x,y,z,info});adj.push([]);return V.length-1};
@@ -762,9 +775,9 @@ function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey
 function sunWindow(o){const N=italyNow(),base=SEASON0+Math.max(0,N.day)*864e5,ts=[];for(let t=8;t<=17;t+=.5)ts.push(runSun(o,dirOf(sunPos(base+(t-tzOff(base))*36e5))));const a=ts.findIndex(f=>f>.5);if(a<0)return'mostly shaded today';const b=ts.length-1-[...ts].reverse().findIndex(f=>f>.5);return`sunny today about ${fmtT(8+a/2)}–${fmtT(8.5+b/2)}`}
 function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.remove('hide');let h='',acts='';
  if(k==='run'){const o=runs[i],r=o.r,pi=PL.findIndex(p=>p.run===i),pv=pi>=0?pi:(()=>{PL.push({n:'Top of '+runName(o)+' ('+r.a+')',g:'Top of a run',v:runV[i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:i});renderSelects();return PL.length-1})();
-  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}${(()=>{const lv=liveRun(i,italyNow().day);return lv?` · <b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>`:''})()}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
+  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}${(()=>{const lv=liveRun(i,italyNow().day);return lv?` · <b class="${lv.open?'lvo':'lvc'}">${lv.via==='lift'?(lv.open?'Lift open':'Lifts closed'):lv.via==='run'?(lv.open?'Run open':'Run closed'):lv.open?'Open now':'Closed today'}</b>`:''})()}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
   acts=`<button class="pri" data-a="ski">Ski it</button><button data-a="A" data-p="${pv}">Start at top</button><button data-a="B" data-p="${pv}">Go to its top</button><button data-a="S" data-p="${pv}">Add stop</button><button data-a="look">Look here</button>`}
- else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p>${(()=>{const lv=liveLift(i,italyNow().day);return lv?`<p><b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>${lv.hrs?` · ${lv.hrs}`:''} · live from the lift company</p>`:`<p>Runs ${liftOpenHM(L)}–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`})()}`;
+ else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p>${(()=>{const lv=liveLift(i,italyNow().day);return lv?`<p><b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>${lv.hrs?` · ${lv.hrs}`:''} · live from the lift company</p>`:`<p>Runs ${liftOpenHM(L)}–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftSeasonTxt(L)})</p>`})()}`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${uAltH(u.e)}</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
   acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||TOWN0)}`}

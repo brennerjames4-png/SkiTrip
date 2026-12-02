@@ -121,7 +121,7 @@ const MY_TRIPS = `select tr.id, tr.name, tr.start_date, tr.end_date, tr.status, 
 
 // Live lift and slope status for the website (the iPhone app reads the source itself, see source/app/status.js): each area's
 // lift company tables, parsed into the same rows as status.js, cached for 5 minutes per area and server instance.
-// {region} picks the area; without it (the app before areas existed) it is Campiglio. One adapter per area: {urls, parse, minItems}.
+// {region} picks the area; without it (the app before areas existed) it is Campiglio. One source per area: {read, minItems}.
 const LIVE_URLS = ['https://www.ski.it/en/info-live/lift-status', 'https://www.ski.it/en/info-live/slopes'];
 const liveCache = new Map();   // region slug -> {at, items}
 const unhtml = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
@@ -138,18 +138,95 @@ function liveParse(html) {
   return out;
 }
 // Live status sources per area slug (region.json live.adapter). Campiglio: ski.it.
-const LIVE_SOURCES = { 'campiglio-dolomiti': { urls: LIVE_URLS, parse: liveParse, minItems: 20 } };
+// ---- live_parsers.js (copy of source/app/live_parsers.js: edit that file, then run `node db/sync_live_parsers.mjs`) ----
+// ---------- live status parsers (pure: strings in, rows out; no DOM, no network) ----------
+// Shared by the map (inlined by pipeline/assemble.py ahead of status.js), the trip API (db/api/index.mjs carries a copy
+// between the "live_parsers.js" markers, refreshed by `node db/sync_live_parsers.mjs`) and the Node tests in tests/live/.
+// A row: {kind:'lifts'|'slopes'|null, id, no, name, open:true|false|null (null = no information), state, hrs:'HH:MM - HH:MM'}.
+// Campiglio's ski.it tables are parsed in status.js (DOM) and in the trip API (regex) as before.
+const LiveParsers=(()=>{
+const un=s=>String(s||'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#0?39;|&rsquo;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&#8211;|&ndash;/g,'–').replace(/\s+/g,' ').trim();
+const hrsOf=s=>{const m=String(s||'').match(/(\d{1,2})[:.](\d\d)\s*[-–]\s*(\d{1,2})[:.](\d\d)/);return m?`${m[1].padStart(2,'0')}:${m[2]} - ${m[3].padStart(2,'0')}:${m[4]}`:''};
+
+// Livigno: https://www.skipasslivigno.com/en/lifts-and-slopes/ (server-rendered). The status table gives number, name and
+// opened/closed per lift ("runs today", a day-level flag); the lift cards' info modals give the opening hours.
+function skipasslivigno(html){const out=[],byNo=new Map();
+ for(const m of html.matchAll(/one-col-title-text-resorts-table__resort-number[^>]*>([\s\S]*?)<\/div>[\s\S]*?one-col-title-text-resorts-table__resort-name[^>]*>([\s\S]*?)<\/div>[\s\S]*?one-col-title-text-resorts-table__resort-state--(opened|closed)/g)){
+  const no=un(m[1]).replace(/^N\.?\s*/i,'').trim(),r={kind:'lifts',id:null,no,name:un(m[2]),open:m[3]==='opened',state:m[3],hrs:''};if(!no||byNo.has(no))continue;byNo.set(no,r);out.push(r)}
+ for(const seg of html.split(/class="resort-card card/).slice(1)){const n=seg.match(/resort-card__number[^>]*>([\s\S]*?)<\/span>/),h=seg.match(/Opening hours:[\s\S]*?<span>([\s\S]*?)<\/span>/);
+  if(!n||!h)continue;const r=byNo.get(un(n[1]).replace(/^N\.?\s*/i,'').trim());if(r)r.hrs=hrsOf(un(h[1]))}
+ return out}
+
+// Ski Arlberg: the skiarlberg.at live tables (POST /en/live-info/table/lifts and /table/slopes, X-Requested-With:
+// XMLHttpRequest; the reply is {success, html}). One <tbody> per lift or run; the id is in the map link (focus=L_41361,
+// focus=R_41167_group). State text: open / closed / Unknown. Hours only while a lift is open. Pass the html or the JSON.
+function skiarlberg(body,kind){let html=body;if(/^\s*\{/.test(body)){try{html=JSON.parse(body).html||''}catch(e){html=''}}
+ const out=[],cell=(b,h)=>{const m=b.match(new RegExp('<td[^>]*headers="liveInfoTable-'+h+'"[^>]*>([\\s\\S]*?)</td>'));return m?un(m[1]):''};
+ for(const t of html.split(/<tbody/).slice(1)){const b=t.split('</tbody>')[0],id=(b.match(/focus=([LR]_\d+)/)||[])[1]||null,st=cell(b,'state').toLowerCase(),name=cell(b,'name');if(!name&&!id)continue;
+  const k=kind||(id&&id[0]==='L'?'lifts':'slopes'),no=k==='slopes'?(name.match(/^(\d+[a-z]?)\s/i)||[])[1]||'':'';
+  out.push({kind:k,id,no,name:no?name.slice(no.length).trim():name,open:st==='open'?true:st==='closed'?false:null,state:st,hrs:k==='lifts'?hrsOf(cell(b,'uptime')):'',type:cell(b,'type'),diff:k==='slopes'?cell(b,'difficulty'):''})}
+ return out}
+
+// Tignes–Val d'Isère: Lumiplan's Lumiplay JSON (public.lumiplay.link .../dynamicPoiData), both resorts in one call. Items
+// carry the stable Lumiplan id, openingStatus and today's real hours. OPEN* = open; FORECAST* / DELAYED* = planned to
+// open today (open, later); STOPPED*, CLOSED*, OUT_OF_PERIOD* = closed; NONE = no information.
+const lumiOpen=s=>{s=String(s||'');return /^OPEN/.test(s)?true:/^(FORECAST|DELAYED)/.test(s)?true:/^(STOPPED|CLOSED|OUT_OF_PERIOD)/.test(s)?false:null};
+function lumiplay(body){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ return((j&&j.items)||[]).map(it=>{const t=(it.openingTimesReal||it.openingTimesTheoretic||[])[0];
+  return{kind:null,id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:t&&t.beginTime?`${t.beginTime} - ${t.endTime}`:''}})}
+
+// Fallback for Tignes–Val d'Isère: tignes.net admin-ajax (action=get_lumiplan_data_pistes), the same Lumiplan data as
+// HTML inside {success, data:{resume, details}}. No ids: names like "TSD DES LANCHES - Télésiège débrayable". The icon
+// says lift or run. Status classes: ouvert, prevision, retarde (open / later), ferme, hors-periode, arrete (closed).
+const LIFT_ICONS=/icon-(funiculaire|telepherique|telecabine|telesiege|telesiege-debrayable|teleski|tapis-roulant|telemix|fil-neige)\b/;
+function tignesnet(body){let html=body;if(/^\s*\{/.test(body)){try{const j=JSON.parse(body);html=(j.data&&(j.data.details||''))||''}catch(e){html=''}}
+ const out=[];
+ for(const seg of html.split(/<div class="datas__detail">/).slice(1)){const ic=(seg.match(/<i class="(icon-[^"]+)"/)||[])[1]||'',nm=seg.match(/datas__detail-name">((?:<span[^>]*><\/span>)?[\s\S]*?)<\/span>/),st=(seg.match(/datas__detail-status ([a-z-]+)/)||[])[1]||'';if(!nm)continue;
+  const full=un(nm[1]),name=full.split(' - ')[0].trim();
+  out.push({kind:LIFT_ICONS.test(ic)?'lifts':'slopes',id:null,no:'',name,open:/^(ouvert|prevision|retarde)/.test(st)?true:/^(ferme|hors-periode|arrete)/.test(st)?false:null,state:st,hrs:hrsOf(un((seg.match(/datas__detail-horaires">([\s\S]*?)<\/div>/)||[])[1]))})}
+ return out}
+
+return{skipasslivigno,skiarlberg,lumiplay,tignesnet,hrsOf,un}})();
+// ---- end live_parsers.js ----
+const UA = { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' };
+const getText = (u, o = {}) => fetch(u, { ...o, headers: { ...UA, ...(o.headers || {}) } }).then(r => r.ok ? r.text() : '');
+const postForm = (u, form, h = {}) => getText(u, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...h }, body: new URLSearchParams(form).toString() });
+// Live status sources per area slug (region.json live.adapter): read() -> rows; a reading is kept unless it has at least minItems.
+const LUMI = 'https://public.lumiplay.link/interactive-map/v1/map/';
+const LIVE_SOURCES = {
+  // Campiglio: ski.it lift and slope tables
+  'campiglio-dolomiti': { minItems: 20, read: async () => (await Promise.all(LIVE_URLS.map(u => getText(u)))).flatMap(liveParse) },
+  // Livigno: the joint ski-pass office's lifts page (no per-run status; the app works runs out from the lifts)
+  livigno: { minItems: 25, read: async () => LiveParsers.skipasslivigno(await getText('https://www.skipasslivigno.com/en/lifts-and-slopes/')) },
+  // Ski Arlberg: skiarlberg.at live tables (allowed by robots.txt; not the Intermaps feed)
+  'ski-arlberg': { minItems: 200, read: async () => {
+    const h = { 'X-Requested-With': 'XMLHttpRequest' }, base = 'https://www.skiarlberg.at/en/live-info/table/';
+    const [l, s] = await Promise.all([getText(base + 'lifts?regionId=3&loadMore=1&orderState=ASC', { method: 'POST', headers: h }),
+      getText(base + 'slopes?regionId=3&loadMore=1&orderState=ASC&orderDifficulty=ASC', { method: 'POST', headers: h })]);
+    return [...LiveParsers.skiarlberg(l, 'lifts'), ...LiveParsers.skiarlberg(s, 'slopes')];
+  } },
+  // Tignes–Val d'Isère: Lumiplan's Lumiplay feed (map id looked up by name if the stored one stops working); tignes.net fallback
+  'tignes-val-disere': { minItems: 30, read: async () => {   // Lumiplay ~340 rows; the tignes.net fallback fewer (in-period items only)
+    let rows = LiveParsers.lumiplay(await getText(LUMI + '2c0c9c6c-8f92-47e1-9840-c150288250ff/dynamicPoiData?lang=en'));
+    if (rows.length < 100) { try { const m = JSON.parse(await getText(LUMI + 'name/Tignes-Val-d-isere')); if (m && m.id) rows = LiveParsers.lumiplay(await getText(LUMI + encodeURIComponent(m.id) + '/dynamicPoiData?lang=en')); } catch (e) {} }
+    if (rows.length >= 100) return rows;
+    const pages = await Promise.all(['653', '664'].map(st => postForm('https://www.tignes.net/wp-admin/admin-ajax.php', { action: 'get_lumiplan_data_pistes', saison: 'hiver', station: st, type: 'all', lang: 'en_GB' })));
+    return pages.flatMap(LiveParsers.tignesnet);
+  } },
+};
+const LIVE_EVERY = 10 * 60e3;   // at most one read per area per 10 minutes, failed reads included
 const PUBLIC = {
   async lift_status(b) {
     const region = (b && str(b.region, 64, 'region')) || 'campiglio-dolomiti', src = LIVE_SOURCES[region];
     if (!src) throw new Bad('No live status for this area yet', 404);
-    let c = liveCache.get(region);
-    if (!c || Date.now() - c.at > 5 * 60e3) {
-      const pages = await Promise.all(src.urls.map(u => fetch(u, { headers: { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' } }).then(r => r.ok ? r.text() : '')));
-      const items = pages.flatMap(src.parse);
-      if (items.length >= src.minItems) liveCache.set(region, c = { at: Date.now(), items });
-      else if (!c) throw new Bad('Live status is unavailable right now', 503);
+    let c = liveCache.get(region) || { at: 0, items: null, tried: 0 };
+    if (Date.now() - c.tried > LIVE_EVERY) {
+      c.tried = Date.now(); liveCache.set(region, c);
+      let items = [];
+      try { items = await src.read(); } catch (e) { items = []; }
+      if (items.length >= src.minItems) Object.assign(c, { at: Date.now(), items });
     }
+    if (!c.items) throw new Bad('Live status is unavailable right now', 503);
     return { region, at: c.at, items: c.items };
   },
   async regions() {

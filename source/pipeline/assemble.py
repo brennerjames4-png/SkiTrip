@@ -1,7 +1,7 @@
 """Assemble app/index.html (the app shell) from app/template.html, the app modules and the region index.
 Run from anywhere:  python3 source/pipeline/assemble.py
 Placeholders: /*__FX__*/ (app/mapfx.js), /*__PLAN__*/ (app/plan.js), /*__NAV__*/ (app/nav.js), /*__STRAVA__*/ (app/skiday.js + app/strava.js),
-/*__STATUS__*/ (app/status.js, live status adapters), /*__UI__*/ + /*__UICSS__*/ (app/ui.js with app/favs.js at /*__FAVS__*/, app/days.js at
+/*__STATUS__*/ (app/live_parsers.js + app/status.js, live status parsers and adapters), /*__UI__*/ + /*__UICSS__*/ (app/ui.js with app/favs.js at /*__FAVS__*/, app/days.js at
 /*__DAYS__*/ and app/trip.js at /*__TRIP__*/, ui.css), /*__REGIONS__*/[] (the region index: every source/regions/<slug>/region.json).
 Ski-area data is not inlined: the page fetches regions/<slug>/<file>?v=<version> when an area is opened (publish.py copies
 source/regions/<slug>/ to the repo root regions/). Each index entry is that area's region.json plus
@@ -10,7 +10,7 @@ source/regions/<slug>/ to the repo root regions/). Each index entry is that area
 import pathlib, json, hashlib
 R = pathlib.Path(__file__).resolve().parent.parent
 # the files the app fetches for an area (data.json and hm.txt are required)
-APP_FILES = ['data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json', 'patches.json', 'runs_official.json', 'lifts_official.json']
+APP_FILES = ['data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json', 'patches.json', 'runs_official.json', 'lifts_official.json', 'forest.txt']
 
 def regions():
     out = []
@@ -34,7 +34,7 @@ if __name__ == '__main__':
     s = s.replace('/*__PLAN__*/', (R / 'app/plan.js').read_text())  # trip-plan module, shares the map's scope
     s = s.replace('/*__NAV__*/', (R / 'app/nav.js').read_text())  # turn-by-turn guidance: voice cues + Apple Watch
     s = s.replace('/*__STRAVA__*/', (R / 'app/skiday.js').read_text() + '\n' + (R / 'app/strava.js').read_text())  # ski-day recording + Strava upload
-    s = s.replace('/*__STATUS__*/', (R / 'app/status.js').read_text())  # live lift and slope status (an adapter per area)
+    s = s.replace('/*__STATUS__*/', (R / 'app/live_parsers.js').read_text() + '\n' + (R / 'app/status.js').read_text())  # live lift and slope status: parsers + an adapter per area
     s = s.replace('/*__UI__*/', (R / 'app/ui.js').read_text().replace('/*__FAVS__*/', (R / 'app/favs.js').read_text()).replace('/*__DAYS__*/', (R / 'app/days.js').read_text()).replace('/*__TRIP__*/', (R / 'app/trip.js').read_text())).replace('/*__UICSS__*/', (R / 'app/ui.css').read_text())  # map-app shell
     idx = regions()
     s = s.replace('/*__REGIONS__*/[]', json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
