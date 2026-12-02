@@ -33,3 +33,12 @@ Madonna di Campiglio, Pinzolo and Folgarida–Marilleva. This folder is the area
 - **Skirt.** The synthetic mountain outside the grid at x −12500, z 1000 (+1,100 m) is the Presanella massif; only this area has it.
 - **Time zone.** `Europe/Rome` through `Intl`. Before Phase 0 the offset was hard-coded (+1, +2 from 28 Mar 2027 01:00 UTC);
   that is the same for the whole season, and now also right outside it.
+
+## Rebuilding (Phase 1)
+
+`python3 source/pipeline/build_region.py campiglio-dolomiti` takes the **legacy path**: Campiglio has no `build.json`
+and keeps its reconstructed terrain (`raw/H2.npy`, `meta.json`); moving it to the Copernicus DEM is a separate owner
+decision. The command re-runs `export.py`, `fix_runs.py` and `profile_fix.py --write` and checks the result: on 2 Dec
+2026 `data.json` and `hm.txt` came out byte for byte identical. `osm_towns.json`, `spots.json`, `roads.json`,
+`runs_official.json` and `lifts_official.json` are not rebuilt (their raw inputs are not in the bundle) and stay as they are.
+

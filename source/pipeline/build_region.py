@@ -163,7 +163,7 @@ def main():
                '(no profile fitting; gradients are the DEM\'s). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.\n'
                f"- **Forests:** {landcover.ATTRIBUTION} (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.\n"
                f"- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). "
-               f"Overpass ({ometa['endpoint']}), OSM data as of {ometa['osm_base']}.\n"
+               f"Overpass ({ometa['endpoint']}), fetched {ometa['fetched']}, OSM data " + (f"as of {ometa['osm_base']}" if 'T' in str(ometa['osm_base']) else f"at replication sequence {ometa['osm_base']} (this instance reports no date)") + '.\n'
                '- **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).')
     sec.append('### Terrain\n\n'
                f"- Grid {fr.nx} × {fr.ny} = {fr.nx * fr.ny:,} nodes at {fr.step:.0f} m over bbox s {bb['s']} w {bb['w']} n {bb['n']} e {bb['e']}.\n"
