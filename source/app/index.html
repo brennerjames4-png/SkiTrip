@@ -994,22 +994,32 @@ const SLP=new Float32Array(NX*NY);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){con
 function bil(A,x,z){let gx=(x-G.x0)/DX,gy=(G.y1+z)/DZ;gx=Math.max(0,Math.min(NX-1.0001,gx));gy=Math.max(0,Math.min(NY-1.0001,gy));const i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*NX+i;return A[k]*(1-fx)*(1-fy)+A[k+1]*fx*(1-fy)+A[k+NX]*(1-fx)*fy+A[k+NX+1]*fx*fy}
 const TW=coarse?1536:2560,TH=Math.round(TW*(G.y1-G.y0)/(G.x1-G.x0));
 const tex=(()=>{const cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const g=cv.getContext('2d');const img=g.createImageData(TW,TH),px=img.data;
- // fast load: a texel in a coarse block is blended from the even texels around it (worked out once each, the same way as below)
- if(FAST){const SW=(TW>>1)+2,SH=(TH>>1)+2,S=new Float32Array(SW*SH*3),done=new Uint8Array(SW*SH),o=[0,0,0];
+ // fast load: coarse blocks are painted from a half-resolution image (texels worked out the same way as below, only in and next
+ // to coarse blocks), scaled up smoothly; every other texel is worked out in full and laid over it
+ if(FAST){const o=[0,0,0];
+  // the same sums as noise(), bil() and forestD() (same results), with bit masks for the 256 wrap and one cell lookup for both grids
+  const nz=(u,v)=>{u*=256;v*=256;const i=Math.floor(u),j=Math.floor(v),fx=u-i,fy=v-j,I=i&255,J=j&255,I1=(I+1)&255,J1=(J+1)&255;return NOI[J*NT+I]*(1-fx)*(1-fy)+NOI[J*NT+I1]*fx*(1-fy)+NOI[J1*NT+I]*(1-fx)*fy+NOI[J1*NT+I1]*fx*fy};
+  const fD=(x,z,h,ny)=>{if(!FOREST)return forestD(x,z,h,ny);const f=forestAt(x,z);if(f<.05)return 0;return Math.min(1,f*1.15)*(.7+.3*nz(x/430,z/430))*(ny<.6?Math.max(0,ny/.6):1)};
   const texel=(i,j,o)=>{const z=-(G.y1-(j+.5)/TH*(G.y1-G.y0)),x=G.x0+(i+.5)/TW*(G.x1-G.x0);
-   const h=bil(HM,x,z),ny=bil(SLP,x,z);
-   const n1=noise(x/900,z/900),n2=noise(x/120+.3,z/120+.7),r0=hash2(i,j);
-   const n3=noise(x/40+.1,z/40+.4);let R=222+n2*12+n3*8,Gc=229+n2*10+n3*7,B=241+n2*7+n3*5;
+   let gx=(x-G.x0)/DX,gy=(G.y1+z)/DZ;gx=Math.max(0,Math.min(NX-1.0001,gx));gy=Math.max(0,Math.min(NY-1.0001,gy));const ci=gx|0,cj=gy|0,ffx=gx-ci,ffy=gy-cj,ck=ci+cj*NX;
+   const h=HM[ck]*(1-ffx)*(1-ffy)+HM[ck+1]*ffx*(1-ffy)+HM[ck+NX]*(1-ffx)*ffy+HM[ck+NX+1]*ffx*ffy,ny=SLP[ck]*(1-ffx)*(1-ffy)+SLP[ck+1]*ffx*(1-ffy)+SLP[ck+NX]*(1-ffx)*ffy+SLP[ck+NX+1]*ffx*ffy;
+   const n1=nz(x/900,z/900),n2=nz(x/120+.3,z/120+.7),r0=hash2(i,j);
+   const n3=nz(x/40+.1,z/40+.4);let R=222+n2*12+n3*8,Gc=229+n2*10+n3*7,B=241+n2*7+n3*5;
    const sh=(n1-.5)*14;R+=sh*.6;Gc+=sh*.6;B+=sh*.3;
    let rk=Math.min(1,Math.max(0,(.86-ny)/.2));if(h>2450)rk=Math.min(1,rk+(h-2450)/700*(1-ny)*3);rk*=.55+.6*n2;if(ny<.6)rk=Math.max(rk,.85);
    if(rk>.08){const band=.5+.5*Math.sin(h/9+n1*6),rc=[118+42*n2-18*band,110+36*n2-16*band,102+30*n2-12*band];const t=Math.min(1,rk)*(r0<.85?1:.4);R=R*(1-t)+rc[0]*t;Gc=Gc*(1-t)+rc[1]*t;B=B*(1-t)+rc[2]*t}
-   const fd=forestD(x,z,h,ny);if(fd>0){if(r0<fd*.92){const c2=hash2(j*7+1,i*3+2),snow=c2<.22;R=snow?150:30+c2*26;Gc=snow?162:46+c2*28;B=snow?160:40+c2*20}else if(fd>.25){R-=26*fd;Gc-=20*fd;B-=12*fd}}
+   const fd=fD(x,z,h,ny);if(fd>0){if(r0<fd*.92){const c2=hash2(j*7+1,i*3+2),snow=c2<.22;R=snow?150:30+c2*26;Gc=snow?162:46+c2*28;B=snow?160:40+c2*20}else if(fd>.25){R-=26*fd;Gc-=20*fd;B-=12*fd}}
    o[0]=R;o[1]=Gc;o[2]=B;return o};
-  const sam=(u,v)=>{const k=v*SW+u;if(!done[k]){texel(Math.min(TW-1,2*u),Math.min(TH-1,2*v),o);S[k*3]=o[0];S[k*3+1]=o[1];S[k*3+2]=o[2];done[k]=1}return k*3};
-  for(let j=0;j<TH;j++){const z=-(G.y1-(j+.5)/TH*(G.y1-G.y0)),v0=j>>1,tv=(j&1)*.5;for(let i=0;i<TW;i++){const x=G.x0+(i+.5)/TW*(G.x1-G.x0),p=(j*TW+i)*4;
-   if(cbAt(x,z)){const u0=i>>1,tu=(i&1)*.5,a=sam(u0,v0),b=sam(u0+1,v0),c=sam(u0,v0+1),d=sam(u0+1,v0+1);
-    for(let q=0;q<3;q++)px[p+q]=(S[a+q]*(1-tu)+S[b+q]*tu)*(1-tv)+(S[c+q]*(1-tu)+S[d+q]*tu)*tv}
-   else{texel(i,j,o);px[p]=o[0];px[p+1]=o[1];px[p+2]=o[2]}px[p+3]=255}}}
+  const HW=(TW>>1)+2,HH=(TH>>1)+2,hc=document.createElement('canvas');hc.width=HW;hc.height=HH;const hx=hc.getContext('2d'),him=hx.createImageData(HW,HH),hp=him.data;
+  const CBN=new Uint8Array(CBW*CBH);for(let b=0;b<CBH;b++)for(let a=0;a<CBW;a++){if(!CB[b*CBW+a])continue;for(let q=-1;q<=1;q++)for(let r=-1;r<=1;r++){const aa=a+r,bb=b+q;if(aa>=0&&bb>=0&&aa<CBW&&bb<CBH)CBN[bb*CBW+aa]=1}}
+  const nearCB=(x,z)=>{const a=Math.floor((x-G.x0)/(G.x1-G.x0)*(G.nx-1)/2),b=Math.floor((G.y1+z)/(G.y1-G.y0)*(G.ny-1)/2);return a>=0&&b>=0&&a<CBW&&b<CBH&&CBN[b*CBW+a]===1};
+  for(let v=0;v<HH;v++){const j=Math.min(TH-1,2*v),z=-(G.y1-(j+.5)/TH*(G.y1-G.y0));for(let u=0;u<HW;u++){const i=Math.min(TW-1,2*u),x=G.x0+(i+.5)/TW*(G.x1-G.x0);if(!nearCB(x,z))continue;
+   texel(i,j,o);const p=(v*HW+u)*4;hp[p]=o[0];hp[p+1]=o[1];hp[p+2]=o[2];hp[p+3]=255}}
+  hx.putImageData(him,0,0);g.imageSmoothingEnabled=true;g.drawImage(hc,-.5,-.5,HW*2,HH*2);
+  const fc=document.createElement('canvas');fc.width=TW;fc.height=TH;const fx=fc.getContext('2d');
+  for(let j=0;j<TH;j++){const z=-(G.y1-(j+.5)/TH*(G.y1-G.y0));for(let i=0;i<TW;i++){const x=G.x0+(i+.5)/TW*(G.x1-G.x0);if(cbAt(x,z))continue;
+   texel(i,j,o);const p=(j*TW+i)*4;px[p]=o[0];px[p+1]=o[1];px[p+2]=o[2];px[p+3]=255}}
+  fx.putImageData(img,0,0);g.drawImage(fc,0,0)}
  else for(let j=0;j<TH;j++){const z=-(G.y1-(j+.5)/TH*(G.y1-G.y0));for(let i=0;i<TW;i++){const x=G.x0+(i+.5)/TW*(G.x1-G.x0);
   const h=bil(HM,x,z),ny=bil(SLP,x,z);
   const n1=noise(x/900,z/900),n2=noise(x/120+.3,z/120+.7),r0=hash2(i,j);
@@ -1022,7 +1032,7 @@ const tex=(()=>{const cv=document.createElement('canvas');cv.width=TW;cv.height=
   // forest canopy
   const fd=forestD(x,z,h,ny);if(fd>0){if(r0<fd*.92){const c2=hash2(j*7+1,i*3+2),snow=c2<.22;R=snow?150:30+c2*26;Gc=snow?162:46+c2*28;B=snow?160:40+c2*20}else if(fd>.25){R-=26*fd;Gc-=20*fd;B-=12*fd}}
   const p=(j*TW+i)*4;px[p]=R;px[p+1]=Gc;px[p+2]=B;px[p+3]=255}}
- g.putImageData(img,0,0);
+ if(!FAST)g.putImageData(img,0,0);
  const S=TW/(G.x1-G.x0),P=(x,z)=>[(x-G.x0)*S,(G.y1+z)*S];
  const stroke=(pts,w,col)=>{g.strokeStyle=col;g.lineWidth=w*S;g.lineJoin=g.lineCap='round';g.beginPath();pts.forEach((q,i)=>{const [a,b]=P(q[0],q[1]);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke()};
  ROADS.flatMap(outsideRuns).forEach(r=>{stroke(r,14,'rgba(210,214,220,1)');stroke(r,7,'#7b7f86')});townStreets.forEach(s=>{if(s.c<=3){stroke(s.P,[12,11,10,8][s.c],'rgba(210,214,220,1)');stroke(s.P,[7,6,6,4][s.c],'#7b7f86')}});
