@@ -1,5 +1,6 @@
 // Builds mobile/www from the published site: the same page, but with three.js and the Archivo font bundled
-// locally so the app works offline and makes no third-party requests for them.
+// locally so the app works offline and makes no third-party requests for them. Every ski area's files (regions/<slug>/,
+// written by publish.py) are bundled too, so any area opens offline in the app.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,4 +22,6 @@ for (const w of [400, 600, 800]) for (const sub of ['latin', 'latin-ext']) {
 fs.writeFileSync(path.join(WWW, 'vendor/archivo.css'), css);
 for (const f of ['manifest.webmanifest', 'privacy.html']) fs.copyFileSync(path.join(ROOT, f), path.join(WWW, f));
 fs.cpSync(path.join(ROOT, 'icons'), path.join(WWW, 'icons'), { recursive: true });
+if (!fs.existsSync(path.join(ROOT, 'regions'))) throw new Error('build-www: no regions/ at the repo root; run python3 source/pipeline/publish.py first');
+fs.cpSync(path.join(ROOT, 'regions'), path.join(WWW, 'regions'), { recursive: true });
 console.log('mobile/www built:', fs.readdirSync(WWW).join(', '));

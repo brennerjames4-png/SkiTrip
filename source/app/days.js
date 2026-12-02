@@ -5,10 +5,10 @@
 // (stops: lunch, après or a break, and at which hut or bar). Recording doesn't need Strava or an account; days stay on this
 // phone (the last 14). Units follow Map › Settings.
 R.setProperty('--i-days',svgURL('M3 17.6 9 11.6l4 4 6.6-6.6H17V7h6v6h-2v-2.6l-8 8-4-4-4.6 4.6z'));
-const dayHm=t=>t?new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}):'';
+const dayHm=t=>t?new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:REG.tz}):'';   // the open area's time zone (all areas so far are on Central European time)
 const dayDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 const dayDur=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
-const KCOL={B:'#2f6fd6',R:'#d8322d',K:'#16181b',S:'#5b8fe0',P:'#f08a1c'};
+const KCOL={G:'#1f9d55',B:'#2f6fd6',R:'#d8322d',K:'#16181b',U:'#e8590c',S:'#5b8fe0',P:'#f08a1c'};
 let dayOpen=null;   // which day is expanded
 
 // One run, and one stop, in the day's timeline.

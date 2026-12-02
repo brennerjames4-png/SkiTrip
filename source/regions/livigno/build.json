@@ -1,0 +1,29 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). step: terrain grid (m). liftAreas: canonical sub-area per official lift number (Area Head decision in STATUS.md). numberedAreas: sub-areas whose runs carry official numbers. villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels. walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "step": 30,
+ "stepNote": "30 m (the DEM's own resolution): the area is small, so 397 x 260 = 103k nodes, about Campiglio's 91k at 60 m.",
+ "liftAreas": {
+  "Mottolino": ["1", "2", "3", "4", "5", "6", "7", "8", "26"],
+  "Carosello 3000": ["11", "12", "13", "14", "15", "16"],
+  "Sitas–Tagliede": ["19", "25", "27", "28", "29a", "29b", "30"],
+  "Village nursery": ["9", "10", "17a", "17b", "18", "20", "21", "22", "23", "24"]
+ },
+ "numberedAreas": ["Mottolino"],
+ "villages": [
+  {"n": "Livigno – Florin and Forcola", "box": [46.496, 10.112, 46.517, 10.130]},
+  {"n": "Livigno – San Rocco and Saroch", "box": [46.517, 10.113, 46.533, 10.142]},
+  {"n": "Livigno – centre", "box": [46.533, 10.124, 46.547, 10.152]},
+  {"n": "Livigno – north (Pontiglia, Rasia, Li Pont)", "box": [46.547, 10.114, 46.559, 10.152]},
+  {"n": "Trepalle – north", "box": [46.524, 10.162, 46.546, 10.186]},
+  {"n": "Trepalle – south", "box": [46.505, 10.165, 46.524, 10.193]}
+ ],
+ "towns": [
+  {"n": "Livigno", "lat": 46.53817, "lon": 10.13599, "e": 1816, "k": "town"},
+  {"n": "Trepalle", "lat": 46.52657, "lon": 10.17594, "e": 2079, "k": "town"},
+  {"n": "San Rocco", "lat": 46.52445, "lon": 10.12677, "k": "place"},
+  {"n": "Passo d'Eira", "lat": 46.53832, "lon": 10.16642, "e": 2208, "k": "pass"}
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 14
+}

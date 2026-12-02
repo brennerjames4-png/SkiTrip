@@ -1,5 +1,5 @@
 import json, math, re, base64, numpy as np
-import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'data'; RAW=DATA/'raw'  # paths relative to the source bundle
+import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'regions/campiglio-dolomiti'; RAW=DATA/'raw'  # Campiglio's region folder (Phase 1 makes the slug an argument)
 H = np.load(RAW/'H2.npy'); M = json.load(open(DATA/'meta.json'))
 NX, NY, X0, X1, Y0, Y1, ST = M['grid']
 LAT0, LON0, KX, KY = 46.2297, 10.8262, 77.03, 111.19
@@ -84,7 +84,8 @@ for l in lifts:
     if l['n'].startswith('Pinzolo Campiglio express'): l['a'] = 'Link'
     if l['n'] in ('Genziana Express',): l['a'] = 'Pradalago'
     if l['n'] in ('Malghette', 'Vigo', 'Orso Bruno'): l['a'] = 'Marilleva' if l['n'] == 'Orso Bruno' else 'Folgarida'
-q = np.round((H - 700) * 10).astype('<u2')
+HB = json.load(open(DATA/'region.json'))['hBase']   # heightmap base, the same value the app decodes with
+q = np.round((H - HB) * 10).astype('<u2')
 TOWNS = [t for t in M['towns']]
 HUTS = json.load(open(DATA/'huts.json'))
 for h in HUTS:
@@ -104,5 +105,5 @@ D = dict(grid=dict(nx=NX, ny=NY, x0=round(X0 * 1000, 1), x1=round(X1 * 1000, 1),
          towns=[dict(n=t[0], x=round(xy(t[1], t[2])[0] * 1000), z=round(-xy(t[1], t[2])[1] * 1000), e=t[3], k=t[4]) for t in TOWNS],
          peaks=[dict(n=p[0], x=round(xy(p[1], p[2])[0] * 1000), z=round(-xy(p[1], p[2])[1] * 1000), e=p[3]) for p in M['peaks']])
 json.dump(D, open(DATA/'data.json', 'w'), separators=(',', ':'))
-open(DATA/'hm2.txt', 'w').write(base64.b64encode(q.tobytes()).decode())
-print('data.json', len(open(DATA/'data.json').read()), 'hm', len(open(DATA/'hm2.txt').read()))
+open(DATA/'hm.txt', 'w').write(base64.b64encode(q.tobytes()).decode())
+print('data.json', len(open(DATA/'data.json').read()), 'hm', len(open(DATA/'hm.txt').read()))
