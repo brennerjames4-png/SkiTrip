@@ -179,3 +179,83 @@ The table reads in the PLAN example style. It never says "safe".
 | Verifier page harness (375×812) | 38 cases; failures = M1, M2, M3 (+ S1) |
 
 Screenshots: `docs/next-update/screens/B-V-*.jpg`.
+
+---
+
+## Re-check after cf78c89 (3 Dec 2026)
+
+BB1's fix commit cf78c89 ("fail closed"), re-tried the same way as above: the running page at 375×812 and the logic in node.
+Lead decision on M4: the weather box may stay at danger 4–5 as long as nothing in it reads as off-piste advice.
+
+### Verdict: **PASS**
+
+Every must-fix is fixed, S1–S5 are fixed, and everything that passed before still passes. The new attempts to break the gates
+all failed closed. Four small should-fix items remain (below). None of them breaks §7 or a Lead decision.
+
+### The earlier list
+
+| Item | Re-tried | Result |
+|---|---|---|
+| M1: unrated danger called favourable | Page + node: `dangerRatings` empty, missing, `no_rating`, numeric `3`, unknown words | **Fixed.** A "Danger not rated" box with no verdict and no off-piste content (`B-V2-livigno-danger-not-rated-no-dangerRatings.jpg`). |
+| M2: one unrated region ignored | Page + node: Campiglio TN-19 `no_rating` with the rest at 2 or 3; one elevation band `no_rating`; `no_snow` below 2 | **Fixed.** Area "not rated" (`unrated:['IT-32-TN-19']`), `allowOffPiste:false`, no table, no toggle, and the server builds no table for that day. Next to a level-4 region: still the level-4 message, plus "no danger rating for part of this area". `no_snow` stays low (rated, danger 2). |
+| M3: overlay outlives the rules | Page: overlay on, panel closed, bulletin runs out; overlay on, level switched to Intermediate | **Fixed.** Off and flags cleared within the minute timer after expiry (`B-V2-overlay-off-after-bulletin-expired.jpg`), and at once on the level change (`B-V2-overlay-off-after-level-change.jpg`). |
+| M4: weather box at 4–5 (Lead: may stay) | Node: Livigno, Arlberg, Tignes high | **OK.** Labelled "forecast model, not measured; weather facts only, not an off-piste suggestion". It holds only numbers (temperatures, wind, freezing level, cloud, visibility, new snow), with no advice words (searched for powder / good / best / ideal / recommend / safe / go / ski). |
+| S1: `Conditions.state()` ignores level and rules | Page: Intermediate after a switch; old `expert` phone that declined; node: `riderGate` with 6 riders | **Fixed.** `allowOffPiste` is true only for `advanced_plus` with accepted exactly `true` (`'1'` in storage): false for intermediate, `expert`, accepted `false`/`'1'`-as-value, and no rider. |
+| S2: unknown or capitalised danger words | Node: "HIGH", "Very high", " Considerable " | **Fixed** (4, 5, 3). Unknown words are not rated. |
+| S3: bulletin day vs ski day | Node: AINEVA morning update (published 07:00Z) at 17:30 local | **Fixed.** The header names the bulletin's day, plus "This is the bulletin for Tuesday 10 March… no snow table for that day"; no table. |
+| S4: `?dev=1` overlay button ungated | Page on the public origin: Intermediate; Advanced Plus with a stale fixture; Advanced Plus with a current fixture | **Fixed.** Off, off, on. The sample-flags button is gone on non-local hosts. |
+| S5: misplaced comment | `db/api/index.mjs:28–29` | **Fixed.** |
+
+### All earlier cases, re-run
+
+- **Node harness, 51 cases**: 46 give exactly the same result as before. The other 5 changed only where intended: the four
+  unrated cases now show "Danger not rated" with no verdict and, for the region case, no off-piste content; "HIGH" is now read
+  as danger 4.
+- **Page harness, 38 cases**: every case that passed before gives the same result, including all 10 fixtures, validTime ±1 min,
+  24 h ± 1 min, level 4 in one region, treeline, missing problem fields, partial feed, the live path and offline kept copies,
+  the rules screen and "Not now", away-and-back, the old `expert` phone, other levels and `?dev=1`. Only the three failing
+  cases (M1, M2, M3) changed, and they now pass.
+
+### New ways tried to break the gates
+
+| # | Case | Result |
+|---|---|---|
+| N1 | Overlay on, then `urc_ap_accept_v1` removed from storage | `state()` false at once; the overlay goes off at the next minute tick (on for up to 60 s meanwhile). PASS (see S-a). |
+| N2 | Overlay on, level set to Intermediate in **another tab** | Off at the next minute tick (`B-V2-level-changed-in-other-tab.jpg`), but the first tab keeps its Off-piste chip until reload (S-a). |
+| N3 | Level switched to Intermediate **before** the conditions load (within 1 s of opening) | Chip gone; `allowOffPiste:false`. Opening the brief from code shows no table and no toggle, and `toggleOverlay()` refuses. The brief is still fetched once (S-c). PASS. |
+| N4 | Overlay on, then no network and the clock moves on 25 h | Overlay off with its flags cleared. The panel shows "No current avalanche bulletin", kept copy, no toggle (`B-V2-overlay-offline-25h.jpg`). PASS. |
+| N5 | Tampered storage: Intermediate + accepted `1`; Advanced Plus + accepted `"true"`; level `" advanced_plus"` | All `allowOffPiste:false`, and `toggleOverlay()` refuses. PASS. |
+| N6 | Dev overlay button on the public origin | See S4. PASS. |
+| N7 | Level 3 in most of Campiglio, TN-19 unrated | Fails closed: "Danger not rated" box first, no off-piste content. The level-3 "considerable… go with a qualified mountain guide" warning is not shown (S-b; `B-V2-level3-one-region-unrated.jpg`). |
+| N8 | Danger word `"__proto__"` / `"constructor"` in a feed | `state()` stays closed (`allowOffPiste:false`), but drawing the brief throws (S-d). |
+
+### Still open (should-fix, not blocking)
+
+- **S-a**: another tab changing the level or the rules flag is only noticed by the minute timer, and the first tab's chip stays
+  until reload. Listening to the `storage` event (`syncChip()` + `guard.check()`) next to `source/app/cond.js:101` would make it immediate.
+- **S-b (Lead call)**: when most of the area is at level 3 and one region is unrated, the "Danger not rated" box replaces the
+  level-3 warning (`source/app/condview.js:94`; builder's choice, tested in `gates.test.mjs`). It is safe (no off-piste
+  content), but §7 says "Level 3: warning first". Consider showing the level-3 headline above the not-rated box, as is already
+  done at level 4.
+- **S-c**: `load()` (`source/app/cond.js:65`) doesn't check the level, so a rider who just left Advanced Plus still triggers one
+  fetch. Harmless.
+- **S-d**: `levelOf` (`source/app/avalanche.js:20`) uses `LEVEL[k]`, so `"__proto__"`/`"constructor"` give an object, and
+  `lvTxt` (`source/app/condview.js:19`) then throws while rendering. This existed before the fix. Use `Object.hasOwn(LEVEL,k)`.
+  Official feeds won't send these, and state stays closed.
+
+### Suites (cf78c89)
+
+| Suite | Result |
+|---|---|
+| `node --test` snowrules, conditions (incl. the new `gates.test.mjs`), slope, runfacts, weather, live, strava/daylog | **96/96 pass** |
+| `chip.check.mjs` | passed |
+| `run-groups-test.sh` | **10/10** |
+| `tests/areas`: validate_check / run-db-test / app.check | pass / **5/5** / all remote-area checks passed |
+| `sync_wx --check`, `sync_conditions --check` | up to date |
+| `perf_verify.mjs`, `PAGE=http://127.0.0.1:8852/index.html` (this worktree) | **23 PASS, 3 FAIL**: the same known three; no regression |
+| fresh `publish.py` | `git status` clean (only the untracked `mobile/node_modules`) |
+| live API path, one pass (22:36Z, 12 requests, all 200) | same as before: Campiglio, Arlberg, 3V, Tignes current at danger 2; Livigno in its evening gap |
+| Verifier node: 51 earlier + 19 new cases | as above |
+| Verifier page: 38 earlier + 11 new cases | as above |
+
+Screenshots: `docs/next-update/screens/B-V2-*.jpg`.
