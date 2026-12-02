@@ -86,6 +86,12 @@ def main():
     lifts_off = R('lifts_official.json')
     lifts, lrep, lmiss = pistes.build_lifts(osm, fr, ter, lifts_off['lifts'], cfg, patches, log)
     runs_doc = R('runs_official.json')
+    # unmatched runs take the nearest lift's sub-area; runSubAreaLevel "area" lifts that to its region.json area (a village
+    # lift's runs go under the sector), runSubAreaOf maps names one by one (it wins)
+    sub = {}
+    if cfg.get('runSubAreaLevel') == 'area': sub = {s['name']: s['area'] for s in reg.get('subAreas', []) if s.get('area')}
+    sub.update(cfg.get('runSubAreaOf', {}))
+    cfg['_runSubAreaOf'] = sub
     runs, rrep = pistes.build_runs(osm, fr, ter, runs_doc, lifts, cfg, reg.get('difficulty', 'it'), patches, log)
     huts, hrep = places.huts(R('huts.json'), fr, ter, log)
     spots = places.spots(R('spots.json'), log)
@@ -120,18 +126,22 @@ def main():
                                       'from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season. The app reads open per lift. '
                                       'Built by build_region.py.',
                                       'lifts': [dict(n=L['n'], no=L['no'], bottom=L['zb'], top=L['zt'], minutes=L['m'], type=L['t'], open=o.get('opens'), lastRide=L['cl'],
-                                                     season=o.get('season'), closes=o.get('closes'), **({'minutesEstimated': True} if r['est'] else {}))
+                                                     season=o.get('season'), closes=o.get('closes'), **({'minutesEstimated': True} if r['est'] else {}),
+                                                     **{k: o[k] for k in ('rideDown', 'note', 'alsoOpenUntil') if o.get(k) not in (None, '', False)},
+                                                     **({'altitudesFromTerrain': True} if r['dem_alt'] else {}))
                                                 for L, r in zip(lifts, lrep) for o in [next(x for x in lifts_off['lifts'] if x['name'] == L['n'])]]}, True)
 
     # validation report
     rows, bad = [], 0
     for r in sorted(lrep, key=lambda r: (len(r['no'] or ''), r['no'] or '')):
         db, dt = r['hb'] - r['zb'], r['ht'] - r['zt']
-        flag = [x for x, c in (('base off > 15 m', abs(db) > 15), ('top off > 15 m', abs(dt) > 15), ('reversed in OSM', r['rev']), ('ride time estimated', r['est'])) if c]
-        bad += abs(db) > 15 or abs(dt) > 15
+        flag = [x for x, c in (('base off > 15 m', abs(db) > 15), ('top off > 15 m', abs(dt) > 15), ('reversed in OSM', r['rev']), ('ride time estimated', r['est']),
+                               ('no official altitude: terrain used', r['dem_alt'])) if c]
+        bad += (abs(db) > 15 or abs(dt) > 15) and not r['dem_alt']
         rows.append([r['no'], r['n'], r['t'], r['zb'], f"{r['hb']:.0f} ({db:+.0f})", r['zt'], f"{r['ht']:.0f} ({dt:+.0f})", ', '.join(flag)])
     lift_tab = report.table(['No', 'Lift', 'Type', 'Official base', 'Terrain base (Δ)', 'Official top', 'Terrain top (Δ)', 'Flags'], rows)
-    within = sum(1 for r in lrep for d in (r['hb'] - r['zb'], r['ht'] - r['zt']) if abs(d) <= 15)
+    chk = [r for r in lrep if not r['dem_alt']]          # lifts with official altitudes
+    within = sum(1 for r in chk for d in (r['hb'] - r['zb'], r['ht'] - r['zt']) if abs(d) <= 15)
     model = report.run_model(runs, ter, area_of)
     vrows = []
     for v in runs_doc.get('validation_runs', []):
@@ -170,7 +180,7 @@ def main():
                f"- Height range {H.min():.0f}–{H.max():.0f} m. `hm.txt` is Uint16 of (h − {reg['hBase']}) × 10, so it covers {reg['hBase']}–{reg['hBase'] + 6553} m: no clipping.\n"
                f"- Tree cover by height band (WorldCover): {'; '.join(fr_by_band)}.")
     sec.append(f'### Lifts: official altitudes vs terrain\n\n{len(lrep)} of {len(lifts_off["lifts"])} official lifts drawn from OSM. '
-               f'{within} of {2 * len(lrep)} stations are within ±15 m of the official altitude; {bad} lifts have a station further off. '
+               f'{within} of {2 * len(chk)} stations are within ±15 m of the official altitude; {bad} lifts have a station further off. '
                f'{sum(r["rev"] for r in lrep)} drawn the wrong way in OSM (flipped). Terrain = the {fr.step:.0f} m grid at the OSM end point, as the app shows it.\n\n'
                + lift_tab + ('\n\nMissing from OSM (not drawn): ' + ', '.join(f"{o.get('num')} {o['name']}" for o in lmiss) if lmiss else ''))
     sec.append('### Runs\n\n'
@@ -191,7 +201,7 @@ def main():
     sec.append('### Data sizes\n\n' + report.table(['File', 'Bytes'], [[f, f'{n:,}'] for f, n in sizes.items()]))
     sec.append('### Mismatch log\n\n' + report.log_section(log))
     report.write_notes(D / 'NOTES.md', reg.get('name', slug), sec)
-    print(f"  lifts {len(lifts)} ({within}/{2 * len(lrep)} stations within 15 m, {sum(r['rev'] for r in lrep)} reversed), runs {len(runs)} pieces, "
+    print(f"  lifts {len(lifts)} ({within}/{2 * len(chk)} stations within 15 m, {sum(r['rev'] for r in lrep)} reversed), runs {len(runs)} pieces, "
           f"official matched {rrep['matched']}/{rrep['official']}, huts {len(huts)}, spots {len(spots)}, links {len(links)}, buildings {len(osm_towns['B'])}")
     for v in vrows: print('  validation', v)
     print('  sizes', sizes)

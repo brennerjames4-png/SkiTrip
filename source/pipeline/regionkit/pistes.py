@@ -89,10 +89,16 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
         used.add(id(o))
         ha, hb = ter.at(*c[0]), ter.at(*c[-1])
         zb, zt = o.get('base_m'), o.get('top_m')
-        keep = abs(ha - zb) + abs(hb - zt); flip = abs(ha - zt) + abs(hb - zb)
-        rev = flip < keep
+        dem_alt = zb is None or zt is None
+        if dem_alt:                      # no official altitude: orient uphill by the terrain and use its heights (flagged)
+            rev = ha > hb
+            log.append(('lift', 'altitude-from-terrain', f"{o['name']}: no official base/top altitude, terrain heights used"))
+        else:
+            keep = abs(ha - zb) + abs(hb - zt); flip = abs(ha - zt) + abs(hb - zb)
+            rev = flip < keep
         if o['name'] in force_flip: rev = not rev; log.append(('lift', 'forced-flip', f"{o['name']}: flipped by patches.json"))
         if rev: c = c[::-1]; ha, hb = hb, ha
+        if dem_alt: zb, zt = (o.get('base_m') if o.get('base_m') is not None else round(ha)), (o.get('top_m') if o.get('top_m') is not None else round(hb))
         pts = [fr.xy(*p) for p in c]
         e = extend.get(o['name']) or extend.get(str(num_of(o)))
         if e:
@@ -112,7 +118,7 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
         if lid: L_['id'] = lid
         L_['p'] = [v for q in pts for v in (round(q[0]), round(-q[1]))]
         lifts.append(L_)
-        rep.append(dict(no=no, n=nm, t=typ, osm=w['id'], zb=zb, zt=zt, hb=ha, ht=hb, rev=rev, est=est, L=L))
+        rep.append(dict(no=no, n=nm, t=typ, osm=w['id'], zb=zb, zt=zt, hb=ha, ht=hb, rev=rev, est=est, L=L, dem_alt=dem_alt))
     missing = [o for o in official if id(o) not in used]
     for o in missing:
         log.append(('lift', 'missing-from-osm', f"official lift {num_of(o)} {o['name']} has no OSM line: not drawn"))
@@ -219,7 +225,9 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
         top = P[0]
         best = min(lift_xy, key=lambda lp: min(math.dist(top, lp[1][-1]) * .8, poly_dist(top, lp[1])))
         return best[0]['a']
-    for s in segs: s['a'] = near_area(s['P'])
+    sub_of = cfg.get('_runSubAreaOf', {})     # nearest lift's sub-area -> the run sub-area to use (build.json runSubAreaLevel / runSubAreaOf)
+    for s in segs:
+        a = near_area(s['P']); s['a'] = sub_of.get(a, a)
     # match to the official table
     matched = {}
     for s in segs:
@@ -253,7 +261,8 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
         if not o and s['k'] == 'P':        # snow parks: the area's official park whose name holds the OSM name, else the only one
             parks = [q for q in cur if _kind_of(q) == 'P' and q['sub_area'] == s['a']]
             hit = [q for q in parks if s['n'] and norm(s['n']) in norm(q['name'])]
-            o = (hit or (parks if len(parks) == 1 or 'park' in norm(s['n']) else [None]))[0]
+            pick = hit or (parks if len(parks) == 1 or 'park' in norm(s['n']) else [])
+            o = pick[0] if pick else None
             if o: how = 'park'; log.append(('run', 'park', f"OSM {s['id']} '{s['n']}' drawn as part of '{o['name']}'"))
         if o:
             if s['n'] and s['ref'] and how == 'number' and norm(o['name']) != norm(s['n']) and norm(s['n']) not in [norm(x) for x in o.get('osm_names') or []]:
