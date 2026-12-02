@@ -8,6 +8,7 @@
 // POST JSON {action, ...}. Public: regions (also GET ?action=regions, cacheable 5 min), lift_status {region?} (live lifts and slopes; Campiglio from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
 // Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
 //   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id}, leave_trip {trip_id}, delete_trip {trip_id, confirm:'DELETE'},
+//   remove_placeholder {trip_id, profile_id},
 //   save_item {trip_id, item (party_size on lunch / dinner / apres)}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
 //   set_sharing {trip_id, on}, share_location {trip_id, points[]}, location_status {trip_id}.
 // Groups are trips (one group per trip). Invite codes are only for joining; plans need membership.
@@ -106,6 +107,15 @@ const CAN_DELETE = `select (m.role = 'owner' and p.auth_user_id is not null) or 
     and $2 = (select x.profile_id from trip_members x join profiles q on q.id = x.profile_id
               where x.trip_id = $1 and q.auth_user_id is not null order by x.joined_at, x.profile_id limit 1)) as ok
   from trip_members m join profiles p on p.id = m.profile_id where m.trip_id = $1 and m.profile_id = $2`;
+// Placeholder profiles (no login) from $1 that no group and no record points at any more: removed.
+const DROP_PLACEHOLDERS = `delete from profiles p where p.id = any($1::uuid[]) and p.auth_user_id is null
+   and not exists (select 1 from trip_members m where m.profile_id = p.id)
+   and not exists (select 1 from trips t where t.created_by = p.id)
+   and not exists (select 1 from plan_items i where i.created_by = p.id)
+   and not exists (select 1 from reservations r where r.created_by = p.id or r.paid_by = p.id)
+   and not exists (select 1 from trip_pins x where x.created_by = p.id)
+   and not exists (select 1 from polls x where x.created_by = p.id)`;
+const uuids = a => '{' + a.join(',') + '}';
 async function itemOf(trip, id) {
   if (!UUID.test(id || '')) throw new Bad('Bad item id');
   const it = await one(`select id from plan_items where id = $1 and trip_id = $2 and archived_at is null`, [id, trip.id]);
@@ -407,13 +417,25 @@ const PRIVATE = {
     const ph = (await many(`select p.id from trip_members m join profiles p on p.id = m.profile_id where m.trip_id = $1 and p.auth_user_id is null`, [trip.id])).map(x => x.id);
     await tx([
       [`delete from trips where id = $1`, [trip.id]],
-      [`delete from profiles p where p.id = any($1::uuid[]) and p.auth_user_id is null
-         and not exists (select 1 from trip_members m where m.profile_id = p.id)
-         and not exists (select 1 from trips t where t.created_by = p.id)
-         and not exists (select 1 from plan_items i where i.created_by = p.id)
-         and not exists (select 1 from reservations r where r.created_by = p.id or r.paid_by = p.id)
-         and not exists (select 1 from trip_pins x where x.created_by = p.id)
-         and not exists (select 1 from polls x where x.created_by = p.id)`, ['{' + ph.join(',') + '}']],
+      [DROP_PLACEHOLDERS, [uuids(ph)]],
+    ]);
+    return { ok: true };
+  },
+
+  // Take a name nobody has claimed (e.g. "Rider 4" from before sign-in) off the group, so the group is the people really
+  // in it. Same people as delete_trip may do it. Their "going" marks in the group go; plan items they added stay.
+  async remove_placeholder(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
+    const ok = await one(CAN_DELETE, [trip.id, me.id]);
+    if (!ok || !ok.ok) throw new Bad('Only the group\'s owner can remove names', 403);
+    if (!UUID.test(b.profile_id || '')) throw new Bad('Pick a name');
+    const ph = await one(`select p.id from trip_members m join profiles p on p.id = m.profile_id
+      where m.trip_id = $1 and m.profile_id = $2 and p.auth_user_id is null and m.role <> 'owner'`, [trip.id, b.profile_id]);
+    if (!ph) throw new Bad('That name has signed in, is the group\'s owner, or isn\'t in this group', 409);
+    await tx([
+      [`delete from plan_item_people pp using plan_items i where i.id = pp.plan_item_id and i.trip_id = $1 and pp.profile_id = $2`, [trip.id, ph.id]],
+      [`delete from trip_members where trip_id = $1 and profile_id = $2`, [trip.id, ph.id]],
+      [DROP_PLACEHOLDERS, [uuids([ph.id])]],
     ]);
     return { ok: true };
   },
@@ -490,13 +512,16 @@ const PRIVATE = {
     if (route && JSON.stringify(route).length > 8000) throw new Bad('Route too large');
     const notes = str(it.notes, 2000, 'notes');
     // how many people the table is booked for (lunch, dinner, après); empty = not said
+    // an app from before this field doesn't send it: an edit from there keeps the stored number
+    const sent = Object.hasOwn(it, 'party_size');
     const ps = SEATED.has(it.kind) && it.party_size != null && it.party_size !== '' ? Number(it.party_size) : null;
     if (ps != null && !(Number.isInteger(ps) && ps >= 1 && ps <= 200)) throw new Bad('Booked for: a number of people from 1 to 200');
     let row;
     if (it.id) {
       await itemOf(trip, it.id);
       row = await write1(`t as (update plan_items set day = $3, start_time = $4, end_time = $5, kind = $6, title = $7, place_id = $8, notes = $9, route = $10::jsonb,
-                       party_size = $11::smallint where id = $1 and trip_id = $2 returning id)`, [it.id, trip.id, it.day, st, et, it.kind, title, place, notes, route, ps]);
+                       party_size = case when $12::boolean then $11::smallint else party_size end where id = $1 and trip_id = $2 returning id)`,
+                       [it.id, trip.id, it.day, st, et, it.kind, title, place, notes, route, ps, sent]);
     } else {
       row = await write1(`ins as (
           insert into plan_items (trip_id, day, start_time, end_time, kind, title, place_id, notes, route, created_by, party_size, sort_order)

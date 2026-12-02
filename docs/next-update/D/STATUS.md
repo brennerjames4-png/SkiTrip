@@ -37,4 +37,9 @@ The Lead built D directly (D touches `areas.js`, `plan.js` and `db/api/index.mjs
 `screens/1-refresh-button.jpg`, `2-refresh-up-to-date.png`, `3-seat-warning-and-group-buttons.jpg`, `4-booked-for-field.jpg`, `5-delete-group-confirm.jpg` (wording since changed to "for all 7 members. Nobody's account is deleted."), `6-group-deleted.jpg`.
 
 ## Verifier
-Pending.
+- Verifier found M1 (location kept uploading after a group was deleted) and S1–S3. All fixed.
+- Re-check found R-M1b and R-S1a. Both fixed by the Lead. Details are in `VERIFY.md`.
+- Added after review: `remove_placeholder {trip_id, profile_id}`. The owner can take an unclaimed name (e.g. "Rider 4") off the group, so the seed group isn't stuck at six. It never removes the owner's own name.
+- In the app: grey names are tap-twice-to-remove buttons for the owner, with a hint line.
+- The other members' phones stop sharing and show a notice when their group is gone.
+- An edit from the older iPhone app keeps the stored "booked for" number.

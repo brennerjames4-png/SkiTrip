@@ -54,6 +54,7 @@ test('setup: three people join the seed group; A claims Jimbo (owner), B claims 
   // before anyone claims Jimbo, the owner is a placeholder: the first signed-in member (A) may delete, the others may not
   assert.equal(ok(await A('load', { trip_id: seed.id })).trip.can_delete, true);
   assert.equal(ok(await B('load', { trip_id: seed.id })).trip.can_delete, false);
+  assert.equal((await A('remove_placeholder', { trip_id: seed.id, profile_id: ph.Jimbo })).status, 409);   // never the owner's name
   ok(await A('claim_member', { trip_id: seed.id, profile_id: ph.Jimbo }));
   ok(await B('claim_member', { trip_id: seed.id, profile_id: ph['Rider 2'] }));
   const d = ok(await A('load', { trip_id: seed.id }));
@@ -79,6 +80,26 @@ test('party_size: read before 014 is null; saved after 014 on lunch/dinner/aprè
   assert.equal(ok(await A('save_item', { trip_id: seed.id, item: { day: '2027-01-20', kind: 'apres', title: 'a', party_size: '' } })).item.party_size, null);
 });
 
+test('party_size: an edit from an app that doesn\'t send the field keeps the stored number', async () => {
+  const it = ok(await A('save_item', { trip_id: seed.id, item: { day: '2027-01-21', kind: 'dinner', title: 'Old-app dinner', party_size: 5 } })).item;
+  const ed = ok(await A('save_item', { trip_id: seed.id, item: { id: it.id, day: '2027-01-21', kind: 'dinner', title: 'Old-app dinner, renamed' } })).item;
+  assert.equal(ed.party_size, 5);
+  assert.equal(ok(await A('save_item', { trip_id: seed.id, item: { id: it.id, day: '2027-01-21', kind: 'dinner', title: 'cleared', party_size: null } })).item.party_size, null);
+});
+
+test('remove_placeholder: the owner takes an unclaimed name off; nobody else can, and claimed names can\'t be removed', async () => {
+  const r6 = ph['Rider 6'];
+  ok(await A('save_item', { trip_id: seed.id, item: { day: '2027-01-22', kind: 'lunch', title: 'l' } }));
+  await db.query(`insert into plan_item_people (plan_item_id, profile_id, status) select id, $1, 'going' from plan_items where title = 'l'`, [r6]);
+  assert.equal((await B('remove_placeholder', { trip_id: seed.id, profile_id: r6 })).status, 403);
+  assert.equal((await A('remove_placeholder', { trip_id: seed.id, profile_id: ph['Rider 2'] })).status, 409);   // B claimed it
+  assert.equal((await A('remove_placeholder', { trip_id: seed.id, profile_id: 'nope' })).status, 400);
+  ok(await A('remove_placeholder', { trip_id: seed.id, profile_id: r6 }));
+  assert.equal((await q1(`select count(*)::int n from profiles where id = $1`, [r6])).n, 0);
+  assert.equal(ok(await A('load', { trip_id: seed.id })).members.length, 6);
+  assert.equal((await A('remove_placeholder', { trip_id: seed.id, profile_id: r6 })).status, 409);
+});
+
 test('leave_trip: C leaves; their going marks and shared locations go, the plan stays', async () => {
   ok(await C('rsvp', { trip_id: seed.id, id: lunch.id, status: 'going' }));
   ok(await C('set_sharing', { trip_id: seed.id, on: true }));
@@ -89,7 +110,7 @@ test('leave_trip: C leaves; their going marks and shared locations go, the plan 
     assert.equal((await q1(`select count(*)::int n from ${t} where ${w}`, [seed.id, cid])).n, 0, t);
   assert.equal((await q1(`select count(*)::int n from plan_item_people where plan_item_id = $1 and profile_id = $2`, [lunch.id, cid])).n, 0);
   assert.equal((await C('load', { trip_id: seed.id })).status, 403);
-  assert.equal(ok(await A('load', { trip_id: seed.id })).members.length, 6);
+  assert.equal(ok(await A('load', { trip_id: seed.id })).members.length, 5);
 });
 
 test('delete_trip: needs the owner and the typed confirmation', async () => {
@@ -106,7 +127,7 @@ test('delete_trip: the owner deletes it; everything in it goes, unclaimed placeh
   ok(await A('delete_trip', { trip_id: seed.id, confirm: 'DELETE' }));
   for (const t of ['trips where id', 'trip_members where trip_id', 'plan_items where trip_id', 'member_locations where trip_id', 'member_location_history where trip_id'])
     assert.equal((await q1(`select count(*)::int n from ${t} = $1`, [seed.id])).n, 0, t);
-  assert.equal((await q1(`select count(*)::int n from profiles where display_name in ('Rider 3','Rider 4','Rider 5','Rider 6')`)).n, 0);
+  assert.equal((await q1(`select count(*)::int n from profiles where display_name in ('Rider 3','Rider 4','Rider 5')`)).n, 0);
   assert.equal((await q1(`select count(*)::int n from profiles where auth_user_id in ('user-a','user-b','user-c')`)).n, 3);
   assert.deepEqual(ok(await A('me')).trips, []);
 });

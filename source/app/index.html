@@ -1660,7 +1660,7 @@ const css=document.createElement('style');css.textContent=`
 #planp .adl button{min-height:34px;padding:0 14px;border-radius:17px;font-size:13px;box-shadow:none;background:rgba(15,76,129,.09);color:var(--accent)}#planp .adl button[data-sure]{background:rgba(200,30,30,.1);color:#b42318}
 #planp .abar{flex-basis:100%;display:block;height:6px;border-radius:3px;background:rgba(15,76,129,.12);overflow:hidden}#planp .abar b{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
 #planp .card.on{outline:2px solid var(--accent)}#planp .card.on[data-area]{color:var(--ink)}
-#planp .mem{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#planp .mem span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08)}
+#planp .mem{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#planp .mem button{min-height:0;box-shadow:none;border:0;font:inherit;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08);opacity:.55;font-style:italic;color:inherit;cursor:pointer}#planp .mem button[data-sure]{opacity:1;font-style:normal;background:rgba(200,30,30,.12);color:#b42318}#planp .mem span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08)}
 #planp .mem span.ph{opacity:.55;font-style:italic}
 #planp .sep{height:1px;background:rgba(15,76,129,.12);margin:8px 0}
 `;document.head.appendChild(css);
@@ -1710,8 +1710,10 @@ async function planLoad(){plan.err='';
   const jc=lsGet(JK);if(jc){lsSet(JK,null);try{const j=await api('join_trip',{code:jc});lsSet(GK,j.trip.id);plan.trips=(await api('me')).trips;
      if(j.unclaimed&&j.unclaimed.length){plan.claim={trip:j.trip,list:j.unclaimed};plan.view='claim'}else{plan.view='plan';showToast('You joined '+j.trip.name)}}
    catch(e){plan.err=e.message}}
+  const was=lsGet(GK);if(was&&!activeTrip()){let nm='';try{nm=JSON.parse(lsGet(CK)||'null').trip.name}catch(e){}lsSet(GK,null);lsSet(CK,null);plan.data=null;
+   showToast((nm||'Your group')+' isn\'t in your groups any more. Its owner may have deleted it.',5000)}
   if(!activeTrip()&&plan.trips.length)lsSet(GK,plan.trips[0].id);
-  if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d));syncShare()}else plan.data=null}
+  if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d));syncShare()}else{plan.data=null;syncShare()}}
  catch(e){plan.err=e.message}
  if(plan.needGear&&plan.me&&plan.view!=='claim'){plan.needGear=false;plan.view='gear'}
  renderPlan()}
@@ -1731,16 +1733,18 @@ const SHARE_EVERY=60e3,SHARE_STILL=120e3;
 function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon),t=at||Date.now(),L=share.lastPt;
  if(L&&Math.hypot(x-L.x,z-L.z)<Math.max(15,(acc||0)/2)&&t-L.t<SHARE_STILL)return;share.lastPt={x,z,t};
  share.q.push({lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:acc==null?null:Math.round(acc),heading:heading==null||heading<0?null:Math.round(heading),speed:speed==null||speed<0?null:+speed.toFixed(1),alt:alt==null?null:Math.round(alt),
-  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:tripOnThisMap()&&inArea(x,z),source:NAT?'app':'web'});
+  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:tripOnThisMap()&&inArea(x,z),source:NAT?'app':'web',trip:share.trip});
  if(share.q.length>500)share.q=share.q.slice(-500);lsSet(SK,JSON.stringify(share.q));
  if(Date.now()-(share.lastSent||0)>=SHARE_EVERY)flushShare()}
 async function postNative(body){const t=lsGet(AK),H=window.Capacitor.Plugins.CapacitorHttp;
  const r=await H.request({url:TRIP_API,method:'POST',headers:{'Content-Type':'application/json','Origin':'capacitor://localhost',...(t?{Authorization:'Bearer '+t}:{})},data:body});
  if(r.status>=400)throw Object.assign(new Error((r.data&&r.data.error)||'Upload failed'),{status:r.status});return r.data}
-async function flushShare(){if(share.flushing||!share.q.length||!share.trip||!authed())return;share.flushing=true;const batch=share.q.slice(0,100);
+async function flushShare(){if(share.flushing||!share.q.length||!share.trip||!authed())return;
+ const mine=share.q.filter(p=>!p.trip||p.trip===share.trip);if(mine.length!==share.q.length){share.q=mine;lsSet(SK,JSON.stringify(mine));if(!mine.length)return}
+ share.flushing=true;const batch=share.q.slice(0,100);
  try{const body={action:'share_location',trip_id:share.trip,points:batch};const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative(body):await api('share_location',{trip_id:share.trip,points:batch});
   share.q=share.q.slice(batch.length);lsSet(SK,JSON.stringify(share.q));share.sent+=batch.length;share.lastSent=Date.now();share.lastErr='';if(share.q.length)setTimeout(flushShare,500)}
- catch(e){share.lastErr=e.message;if(e.status===409){stopShare(false)}}
+ catch(e){share.lastErr=e.message;if(e.status===409||e.status===403){stopShare(false)}}
  finally{share.flushing=false;renderShareCard()}}
 // One shared location watcher (geoSub in strava.js) serves both location sharing and ski-day recording.
 async function startShare(tripId){share.trip=tripId;share.on=true;share.watcher='hub';
@@ -1748,10 +1752,10 @@ async function startShare(tripId){share.trip=tripId;share.on=true;share.watcher=
   if(err){share.lastErr=err.code===1?(NAT?'Location permission is off. Turn on "Always" in Settings › SkiTrip › Location.':'Location permission is off for this site.'):(err.message||'No GPS fix yet');renderShareCard();return}
   sharePoint(p.lat,p.lon,p.acc,p.heading,p.speed,p.alt,p.t)});
  clearInterval(share.timer);share.timer=setInterval(flushShare,SHARE_EVERY);renderShareCard()}
-function stopShare(){share.on=false;share.lastPt=null;clearInterval(share.timer);if(share.watcher!=null){geoUnsub('share');share.watcher=null}renderShareCard()}
+function stopShare(){share.on=false;share.lastPt=null;share.q=[];lsSet(SK,'[]');clearInterval(share.timer);if(share.watcher!=null){geoUnsub('share');share.watcher=null}renderShareCard()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&share.on)flushShare()});
 // Keep sharing in step with the server's switch for the active group.
-function syncShare(){const d=plan.data,m=d&&me();const want=!!(m&&m.sharing);if(want&&(!share.on||share.trip!==d.trip.id))startShare(d.trip.id);else if(!want&&share.on)stopShare()}
+function syncShare(){const d=plan.data,m=d&&me();const want=!!(m&&m.sharing);if(want&&(!share.on||share.trip!==d.trip.id))startShare(d.trip.id);else if(!want&&(share.on||share.q.length))stopShare()}
 let shareStatus=null;
 async function refreshShareStatus(){if(!plan.data)return;try{shareStatus=(await api('location_status',{trip_id:plan.data.trip.id})).status}catch(e){}renderShareCard()}
 function renderShareCard(){const el=document.getElementById('pShare');if(!el)return;const m=me()||{},on=!!m.sharing,S=shareStatus||{};
@@ -1900,7 +1904,8 @@ function renderTrip(){const d=plan.data;
  const m=me(),items=d.items||[],byDay={};items.forEach(it=>(byDay[it.day]=byDay[it.day]||[]).push(it));
  let h=`<div class="ph"><h3>${esc(d.trip.name)}</h3><button id="pGroups">Groups</button></div>
   <p class="sub">${esc(d.trip.region.name.replace(/\s*\(.*\)/,''))} · ${esc(dateRange(d.trip.start_date,d.trip.end_date))}</p>
-  <div class="mem">${d.members.map(x=>`<span class="${x.claimed?'':'ph'}" title="${x.claimed?'':'Not signed in yet'}">${esc(x.name)}${x.id===d.me?' (you)':''}</span>`).join('')}</div>
+  <div class="mem">${d.members.map(x=>!x.claimed&&d.trip.can_delete?`<button class="ph" data-rmph="${esc(x.id)}" title="Not signed in yet. Tap to take this name off the group">${esc(x.name)}</button>`:`<span class="${x.claimed?'':'ph'}" title="${x.claimed?'':'Not signed in yet'}">${esc(x.name)}${x.id===d.me?' (you)':''}</span>`).join('')}</div>
+  ${d.trip.can_delete&&d.members.some(x=>!x.claimed)?'<p class="note" style="margin:0 0 4px">Grey names haven\'t signed in yet. Tap one to take it off the group if that person isn\'t coming.</p>':''}
   <div class="row"><button class="pri" id="pAdd">+ Add to plan</button><button id="pInvite">Invite</button><button id="pAcct">${esc(initials(m&&m.name))}</button></div>${errP()}${stayCard(d)}
   <div id="pShare" class="card" style="display:block;cursor:default"></div>${stravaChip()}`;
  const days=Object.keys(byDay).sort();
@@ -1915,6 +1920,8 @@ function renderTrip(){const d=plan.data;
  h+=`<div class="gact">${others?'<button id="gLeave">Leave group</button>':''}${d.trip.can_delete?'<button id="gDel">Delete group</button>':''}</div><div id="gDelBox"></div>`;
  pp.innerHTML=h;
  $('pGroups').onclick=()=>go('groups');
+ pp.querySelectorAll('[data-rmph]').forEach(b=>b.onclick=async()=>{const nm=b.textContent;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Remove '+nm+'?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=nm}},4000);return}
+  b.disabled=true;try{await api('remove_placeholder',{trip_id:d.trip.id,profile_id:b.dataset.rmph});showToast(b.textContent.replace(/^Remove |\?$/g,'')+' is off the group');await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
  const gone=msg=>{lsSet(GK,null);lsSet(CK,null);plan.data=null;plan.trips=(plan.trips||[]).filter(t=>t.id!==d.trip.id);plan.view='groups';showToast(msg);planLoad()};
  if($('gLeave'))$('gLeave').onclick=async()=>{const b=$('gLeave');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to leave '+d.trip.name;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Leave group'}},4000);return}
   b.disabled=true;if(m&&m.sharing)stopShare();try{await api('leave_trip',{trip_id:d.trip.id});gone('You left '+d.trip.name)}catch(e){plan.err=e.message;renderPlan()}};
