@@ -1,0 +1,1309 @@
+{
+ "area": "les-3-vallees",
+ "part": "belleville",
+ "checked": "2026-12-02",
+ "revision": "AH fix 1 (2026-12-02): coordinates for Mont de la Chambre and L'Eskis; Roches Blanches still unplaced; Le Ski Drive and Le Chardon Bleu checked (gaps)",
+ "method": "Belleville valley only (Val Thorens, Orelle, Les Menuires incl. Reberty/Bruyères/Croisette, Saint-Martin-de-Belleville). Lists: lesmenuires.com 'Chalets d'altitude' filter (18 entries, one page each with phone/address/website), st-martin-belleville.com winter restaurants, and the three les3vallees.com dining guides (terraces, festive, unusual refuges). valthorens.com was NOT used: its robots.txt disallows Anthropic/Claude agents. Each venue then checked on its own website where one loads (hours, altitude, phone), and against OSM (Overpass, maps.mail.ru mirror, amenity restaurant/bar/cafe/pub/fast_food and alpine_hut in bbox 45.20–45.43 N, 6.44–6.66 E). Completeness: restaurant icons on the official 2026/27 Val Thorens–Orelle and Les Menuires–Saint-Martin piste maps were found by template matching the 'Restaurant d'altitude' pictogram and checked by eye (13 + 18 icons, one shared). Icons carry no names, so icon→venue matching uses the run/lift next to the icon plus OSM/official location text; uncertain matches are marked. Altitudes: published figure where the venue or map gives one, else EU-DEM 25 m at the OSM position (labelled).",
+ "counts": {
+  "huts": 30,
+  "by_sub_area": {
+   "Val Thorens": 11,
+   "Orelle": 1,
+   "Les Menuires": 12,
+   "Saint-Martin-de-Belleville": 6
+  },
+  "apres": 4,
+  "confirm": 27,
+  "on_official_map": 29
+ },
+ "piste_map_hut_icons": {
+  "total": 31,
+  "distinct": 30,
+  "covered_in_huts": 27,
+  "map_files": [
+   "official Val Thorens–Orelle piste map 2026/27 (source/reference/les-3-vallees/plan-vt-orelle-2026-27.pdf)",
+   "official Les Menuires–Saint-Martin piste map 2026/27 (source/reference/les-3-vallees/plan-menuires-saint-martin.pdf)"
+  ],
+  "map_source": "https://www.les3vallees.com/fr/guide/le-plus-grand-domaine-skiable-du-monde/plan-du-domaine-skiable",
+  "icons": [
+   {
+    "map": "VT map",
+    "where": "Cime Caron summit",
+    "matched": "Caron 3200"
+   },
+   {
+    "map": "VT map",
+    "where": "Péclet funitel top",
+    "matched": "Les Aiguilles de Péclet"
+   },
+   {
+    "map": "VT map",
+    "where": "between Moraine and Génépi",
+    "matched": "Chalet Le Caribou"
+   },
+   {
+    "map": "VT map",
+    "where": "on Dalles / Tête Ronde",
+    "matched": "Chalet de la Marine"
+   },
+   {
+    "map": "VT map",
+    "where": "top of Plein Sud / Pionniers",
+    "matched": "La Folie Douce Val Thorens"
+   },
+   {
+    "map": "VT map",
+    "where": "Col de la Chambre (3 Vallées VT4 top)",
+    "matched": "Le Mont de la Chambre"
+   },
+   {
+    "map": "VT map",
+    "where": "Moraine chairlift bottom, Combe de Thorens",
+    "matched": "Les Chalets du Thorens (+ 360 Bar)"
+   },
+   {
+    "map": "VT map",
+    "where": "Traversée des 2 Lacs",
+    "matched": "Chalet des 2 Lacs"
+   },
+   {
+    "map": "VT map",
+    "where": "VT25 Plateau / altisurface",
+    "matched": "Chalet de la Moutière (judgement)"
+   },
+   {
+    "map": "VT map",
+    "where": "Plan de l'Eau 2050 m, with parking",
+    "matched": "Chalet de Caron (judgement)"
+   },
+   {
+    "map": "VT map",
+    "where": "between Gentiane and Les Ours",
+    "matched": "Chalet des 2 Ours (judgement)"
+   },
+   {
+    "map": "VT map",
+    "where": "red run Chasse",
+    "matched": "Chez Pépé Nicolas"
+   },
+   {
+    "map": "VT map (Orelle inset)",
+    "where": "Plan Bouchet",
+    "matched": "Chalet Chinal Donat"
+   },
+   {
+    "map": "LM map",
+    "where": "Pointe de la Masse summit",
+    "matched": "Le 2800"
+   },
+   {
+    "map": "LM map",
+    "where": "Col de la Chambre",
+    "matched": "Le Mont de la Chambre (same as VT map)"
+   },
+   {
+    "map": "LM map",
+    "where": "Alpage / 4 Vents / Montaulever",
+    "matched": "L'Alpage"
+   },
+   {
+    "map": "LM map",
+    "where": "Bruyères 2 line near Pâturages",
+    "matched": "L'Antigel (judgement)"
+   },
+   {
+    "map": "LM map",
+    "where": "Roc des 3 Marches summit",
+    "matched": "Le Bouche à Oreille"
+   },
+   {
+    "map": "LM map",
+    "where": "Pâturages / David Douillet",
+    "matched": "Chalet du Sunny"
+   },
+   {
+    "map": "LM map",
+    "where": "Bd du France / Les Plans",
+    "matched": "Le France (Chez Alfred)"
+   },
+   {
+    "map": "LM map",
+    "where": "Lac des Combes, Roc 1 top",
+    "matched": "Roc Seven"
+   },
+   {
+    "map": "LM map",
+    "where": "La Masse sector, Longet/Rouge junction",
+    "matched": "Les Roches Blanches (judgement)"
+   },
+   {
+    "map": "LM map",
+    "where": "Bd Cumin above Les Bruyères",
+    "matched": "Le Setor (judgement)"
+   },
+   {
+    "map": "LM map",
+    "where": "La Croisette front de neige near La Montagnette",
+    "matched": "UNIDENTIFIED (in-resort, see village_base_handoff)"
+   },
+   {
+    "map": "LM map",
+    "where": "Chemin des Vallons / Bd du Doron, Masse gondola bottom",
+    "matched": "Le Chalet de la Masse (judgement)"
+   },
+   {
+    "map": "LM map",
+    "where": "Fémaz / Les Marières, Granges lift bottom",
+    "matched": "Le Grand Lac"
+   },
+   {
+    "map": "LM map",
+    "where": "Tougnète, Saint-Martin Express top",
+    "matched": "Le Maya Altitude (Méribel side, E3a)"
+   },
+   {
+    "map": "LM map",
+    "where": "Saint-Martin 1 top (with WC/picnic)",
+    "matched": "Le Corbeleys / L'Eskis"
+   },
+   {
+    "map": "LM map",
+    "where": "Planes run near Saint-Martin 1 top",
+    "matched": "Refuge du Trait d'Union (judgement)"
+   },
+   {
+    "map": "LM map",
+    "where": "Biolley / Loy",
+    "matched": "La Loy"
+   },
+   {
+    "map": "LM map",
+    "where": "Saint-Martin village edge, Village run",
+    "matched": "UNIDENTIFIED, likely La Ferme de la Choumette (village, handoff)"
+   }
+  ],
+  "note": "The Mont de la Chambre icon appears on both maps (counted once in 'distinct'). Not covered in huts: Le Maya Altitude (Méribel/Les Allues side, E3a), the La Croisette front-de-neige icon and the Saint-Martin village-edge icon (village spots, handed off). The Val Thorens village inset has no restaurant icons."
+ },
+ "huts": [
+  {
+   "name": "La Folie Douce Val Thorens",
+   "name_ascii": "La Folie Douce Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Plein Sud / Pionniers",
+   "lat": 45.30489,
+   "lon": 6.58811,
+   "ele_m": 2555,
+   "hours": "Winter daily 09:00–17:00 (venue site). Self-service, La Fruitière and the Folie Food snack sit in the same complex.",
+   "phone": "+33 6 49 76 70 82",
+   "website": "https://www.lafoliedouce.com/fr/val-thorens.html",
+   "apres": true,
+   "note": "Big party terrace with live DJs, dancers and cabaret from midday into the afternoon; La Fruitière is the sit-down restaurant inside (book ahead). South-facing.",
+   "near": "top of the Plein Sud (VT3) and Pionniers (VT2) chairlifts",
+   "on_official_map": true,
+   "source": "https://www.lafoliedouce.com/fr/val-thorens-contacts-reservation.html",
+   "sources": [
+    "https://www.lafoliedouce.com/fr/val-thorens-contacts-reservation.html",
+    "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.openstreetmap.org/way/469498456",
+    "https://www.openstreetmap.org/node/12979642275",
+    "https://www.openstreetmap.org/node/12979642273",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 469498456 (matches the map icon at the top of Plein Sud/Pionniers)",
+   "conflicts": [
+    "Phone: les3vallees.com gives +33 6 49 76 70 82 for La Fruitière; OSM gives +33 4 79 00 04 27 for La Fruitière."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "phone"
+   ]
+  },
+  {
+   "name": "Les Chalets du Thorens",
+   "name_ascii": "Les Chalets du Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Combe de Thorens",
+   "lat": 45.28622,
+   "lon": 6.5842,
+   "ele_m": 2361,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "A group of eight restaurants in one place (savoyard, modern, a sushi counter at lunch). The 360 Bar is next door.",
+   "near": "on the green run Combe de Thorens, by the bottom of the Moraine (VT21) chairlift",
+   "on_official_map": true,
+   "source": "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance",
+    "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques",
+    "https://www.openstreetmap.org/node/440263878",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM node 440263878 ('Chalet du Thorens'); matches the map icon by the Moraine chairlift bottom",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "website",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "360 Bar",
+   "name_ascii": "360 Bar",
+   "sub_area": "Val Thorens",
+   "part": "Combe de Thorens",
+   "lat": 45.28651,
+   "lon": 6.58397,
+   "ele_m": 2357,
+   "hours": "All season 14:00–18:00 (venue site).",
+   "phone": "",
+   "website": "https://360valthorens.com/",
+   "apres": true,
+   "note": "Open-air après-ski bar with an outdoor stage and guest DJs every afternoon; hosts big events such as Festival'Tho.",
+   "near": "on the green run Combe de Thorens, beside Les Chalets du Thorens",
+   "on_official_map": true,
+   "source": "https://360valthorens.com/",
+   "sources": [
+    "https://360valthorens.com/",
+    "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance",
+    "https://www.openstreetmap.org/node/11417060873",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM node; the venue says 2368 m",
+   "coord_source": "OSM node 11417060873 (shares the Chalets du Thorens map icon)",
+   "conflicts": [
+    "OSM tags opening_hours 11:00-18:00; the venue site says 14:00–18:00."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ]
+  },
+  {
+   "name": "Chalet de la Marine",
+   "name_ascii": "Chalet de la Marine",
+   "sub_area": "Val Thorens",
+   "part": "Dalles / Tête Ronde",
+   "lat": 45.2896,
+   "lon": 6.58936,
+   "ele_m": 2500,
+   "hours": "Daily 09:00–16:30; Thursday evening dinner 18:00–22:00 by booking (venue site).",
+   "phone": "+33 4 79 00 11 90",
+   "website": "https://www.chaletmarine.com/",
+   "apres": false,
+   "note": "Two-in-one: a sit-down restaurant and a quicker bistro. Evening dinners reached by snowcat; book ahead.",
+   "near": "on the blue run Dalles (also reached by the Marine footpath)",
+   "on_official_map": true,
+   "source": "https://www.chaletmarine.com/",
+   "sources": [
+    "https://www.chaletmarine.com/",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.openstreetmap.org/way/181942804",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (2500 m, venue site); DEM at the pin 2474 m",
+   "coord_source": "OSM way 181942804 (matches the map icon on Dalles)",
+   "conflicts": [],
+   "confirm": false,
+   "confirm_fields": []
+  },
+  {
+   "name": "Chalet des 2 Lacs",
+   "name_ascii": "Chalet des 2 Lacs",
+   "sub_area": "Val Thorens",
+   "part": "Deux Lacs / Moutière",
+   "lat": 45.287,
+   "lon": 6.57497,
+   "ele_m": 2445,
+   "hours": "Daily 09:00–16:30, November to May; Wednesday evening 18:00–22:00 by booking (venue site).",
+   "phone": "+33 4 79 00 28 54",
+   "website": "https://www.chalet2lacs.com/",
+   "apres": false,
+   "note": "Classic savoyard mountain bistro by the lakes; snowcat dinners on Wednesday. Walkers can come up the 2 Lacs path.",
+   "near": "on the green run Traversée des 2 Lacs, near the 2 Lacs gondola and Moutière chairlift",
+   "on_official_map": true,
+   "source": "https://www.chalet2lacs.com/",
+   "sources": [
+    "https://www.chalet2lacs.com/",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.openstreetmap.org/way/181948183",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (2445 m, venue site); DEM at the pin 2437 m",
+   "coord_source": "OSM way 181948183 (tagged 'Chalet du Lac'; DEM 2437 m matches the venue's 2445 m)",
+   "conflicts": [
+    "Venue site also says 'every day 9h to 17h' elsewhere on the page.",
+    "OSM name is 'Chalet du Lac', not 'Chalet des 2 Lacs'."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "coords"
+   ]
+  },
+  {
+   "name": "Chalet de la Moutière",
+   "name_ascii": "Chalet de la Moutiere",
+   "sub_area": "Val Thorens",
+   "part": "Moutière / Plateau",
+   "lat": 45.28084,
+   "lon": 6.57323,
+   "ele_m": 2482,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Slope-side chalet on the Moutière side of the resort.",
+   "near": "by the Plateau (VT25) area and the altisurface, Moutière sector",
+   "on_official_map": true,
+   "source": "https://www.openstreetmap.org/way/181947602",
+   "sources": [
+    "https://www.openstreetmap.org/way/181947602",
+    "https://auvergnerhonealpes-tourisme.com/en/fiches/chalet-de-la-moutiere",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 181947602; matched to the map icon by VT25 Plateau (judgement)",
+   "conflicts": [
+    "Regional tourism listing (2024/25, now removed) gave 09:00–17:00 daily; not current."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "website",
+    "ele_m",
+    "map_match"
+   ]
+  },
+  {
+   "name": "Chalet Le Caribou",
+   "name_ascii": "Chalet Le Caribou",
+   "sub_area": "Val Thorens",
+   "part": "Moraine / Génépi",
+   "lat": 45.27573,
+   "lon": 6.59769,
+   "ele_m": 2677,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 6 03 45 62 23",
+   "website": "",
+   "apres": false,
+   "note": "Mountain chalet high on the Moraine side; a snack bar (Le Petit Caribou) sits next to it.",
+   "near": "between the blue runs Moraine and Génépi",
+   "on_official_map": true,
+   "source": "https://www.openstreetmap.org/way/181947685",
+   "sources": [
+    "https://www.openstreetmap.org/way/181947685",
+    "https://www.openstreetmap.org/node/9503071281",
+    "https://www.sluurpy.fr/val-thorens/restaurant/2040396/chalet-le-caribou",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 181947685 ('La Caribou'); matches the map icon between Moraine and Génépi",
+   "conflicts": [
+    "Phone from an aggregator directory only (sluurpy.fr)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "phone",
+    "hours",
+    "website",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Les Aiguilles de Péclet",
+   "name_ascii": "Les Aiguilles de Peclet",
+   "sub_area": "Val Thorens",
+   "part": "Glacier de Péclet",
+   "lat": 45.29133,
+   "lon": 6.61444,
+   "ele_m": 3000,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 4 79 00 03 76",
+   "website": "https://lesaiguillesdepeclet.com/",
+   "apres": false,
+   "note": "Highest stop on the Péclet side, at the foot of the glacier, right by the funitel top station.",
+   "near": "top of the Péclet funitel (VT13)",
+   "on_official_map": true,
+   "source": "https://lesaiguillesdepeclet.com/",
+   "sources": [
+    "https://lesaiguillesdepeclet.com/",
+    "https://www.openstreetmap.org/way/674081697",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (3000 m, venue site); DEM at the pin 2925 m",
+   "coord_source": "OSM way 674081697 (matches the map icon at the Péclet funitel top)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Caron 3200",
+   "name_ascii": "Caron 3200",
+   "sub_area": "Val Thorens",
+   "part": "Cime Caron",
+   "lat": 45.26383,
+   "lon": 6.55975,
+   "ele_m": 3200,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Restaurant and panoramic rooftop terrace at the Cime Caron summit; sharing boards of local produce. Reached from Val Thorens (Caron cable car) and from Orelle.",
+   "near": "top of the Cime Caron cable car / Orelle–Caron gondola (OR2)",
+   "on_official_map": true,
+   "source": "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques",
+    "https://www.openstreetmap.org/node/12279358858",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (3200 m, les3vallees.com and the piste map); DEM at the OSM node 3145 m",
+   "coord_source": "OSM node 12279358858 (~500 m from the summit station as drawn; check)",
+   "conflicts": [
+    "OSM node sits south of the top station; position needs checking."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "coords",
+    "hours",
+    "phone",
+    "website"
+   ]
+  },
+  {
+   "name": "Chalet de Caron",
+   "name_ascii": "Chalet de Caron",
+   "sub_area": "Val Thorens",
+   "part": "Plan de l'Eau (2050 m)",
+   "lat": 45.29539,
+   "lon": 6.56474,
+   "ele_m": 2090,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Slope-side stop at the Plan de l'Eau lift junction below the resort, with a car park nearby.",
+   "near": "near the bottom of the Caron (VT32) and Boismint (VT35) chairlifts, on the Cairn/Cumin runs",
+   "on_official_map": true,
+   "source": "https://www.openstreetmap.org/way/46792084",
+   "sources": [
+    "https://www.openstreetmap.org/way/46792084",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 46792084 (tagged fast_food); matched to the map icon marked with parking at 2050 m (judgement)",
+   "conflicts": [
+    "Name/identity of this map icon not confirmed by an official list."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "name",
+    "hours",
+    "phone",
+    "website",
+    "map_match"
+   ]
+  },
+  {
+   "name": "Chalet des 2 Ours",
+   "name_ascii": "Chalet des 2 Ours",
+   "sub_area": "Val Thorens",
+   "part": "Les Ours / Gentiane",
+   "lat": 45.29427,
+   "lon": 6.55224,
+   "ele_m": 2195,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Small chalet on the runs between Val Thorens and Les Menuires.",
+   "near": "between the runs Les Ours and Gentiane",
+   "on_official_map": true,
+   "source": "https://www.openstreetmap.org/node/614909579",
+   "sources": [
+    "https://www.openstreetmap.org/node/614909579",
+    "https://wanderlog.com/place/details/3104702/chalet-des-2-ours",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM node 614909579; matched to the map icon between Gentiane and Les Ours",
+   "conflicts": [
+    "Only OSM and an aggregator confirm the name."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "website",
+    "map_match"
+   ]
+  },
+  {
+   "name": "Chalet Chinal Donat",
+   "name_ascii": "Chalet Chinal Donat",
+   "sub_area": "Orelle",
+   "part": "Plan Bouchet",
+   "lat": 45.24702,
+   "lon": 6.56987,
+   "ele_m": 2364,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 4 79 56 53 01",
+   "website": "https://www.facebook.com/chaletchinaldonat",
+   "apres": false,
+   "note": "South-facing terrace and relaxed mountain food; a lounge with fireplace can be booked privately.",
+   "near": "Plan Bouchet, at the top of the Orelle gondola (OR1)",
+   "on_official_map": true,
+   "source": "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.openstreetmap.org/way/317217116",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM way; the map labels Plan Bouchet 2350 m",
+   "coord_source": "OSM way 317217116 ('Restaurant Donat Chinal')",
+   "conflicts": [
+    "OSM also has 'Refuge de Plan-Bouchet' (node 324232144) a few metres away; not on any official list found."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Chez Pépé Nicolas",
+   "name_ascii": "Chez Pepe Nicolas",
+   "sub_area": "Les Menuires",
+   "part": "Chasse (towards Val Thorens)",
+   "lat": 45.30457,
+   "lon": 6.54791,
+   "ele_m": 2000,
+   "hours": "Winter season 28 Nov 2026 – 25 Apr 2027. Lunch 11:45–14:30, afternoon snacks 16:00–18:00, dinner 18:30–21:00; closed Sunday evening (venue site).",
+   "phone": "+33 6 09 45 28 35",
+   "website": "https://www.chezpepenicolas.com/",
+   "apres": false,
+   "note": "Family-run bistro with a farm shop and its own alpine cheese; quiet terrace away from the main runs. Also reachable by car. Torch-lit descent after dinner.",
+   "near": "on the red run Chasse, between Val Thorens and Les Menuires",
+   "on_official_map": true,
+   "source": "https://www.chezpepenicolas.com/",
+   "sources": [
+    "https://www.chezpepenicolas.com/",
+    "https://lesmenuires.com/fr/chez-pepe-nicolas",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques",
+    "https://www.openstreetmap.org/node/13059358001",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (≈2000 m, venue site); DEM at the pin 1901 m",
+   "coord_source": "OSM node 13059358001 (matches the Val Thorens map icon on the Chasse run)",
+   "conflicts": [
+    "les3vallees.com files it under 'Les Menuires / Val Thorens'; lesmenuires.com address is Les Menuires (Les Belleville)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Le Mont de la Chambre",
+   "name_ascii": "Le Mont de la Chambre",
+   "sub_area": "Les Menuires",
+   "part": "Mont de la Chambre summit",
+   "lat": 45.31832,
+   "lon": 6.57856,
+   "ele_m": 2822,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 4 79 00 67 68",
+   "website": "",
+   "apres": false,
+   "note": "At the summit of the Bruyères 2 gondola on the ridge to Méribel and Val Thorens; a key crossroads.",
+   "near": "top of the Bruyères 2 gondola, Col/Mont de la Chambre",
+   "on_official_map": true,
+   "source": "https://lesmenuires.com/fr/le-mont-de-la-chambre-2",
+   "sources": [
+    "https://lesmenuires.com/fr/le-mont-de-la-chambre-2",
+    "https://www.openstreetmap.org/node/254014173",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the Bruyères 2 top station; OSM tags the station ele 2841 m; the piste maps label the Col de la Chambre 2850 m",
+   "coord_source": "OSM top station of the Bruyères 2 gondola (node 254014173), because the official address is 'Sommet du Mont de La Chambre (télécabine Bruyères 2)'; the restaurant itself is not in OSM",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "coords",
+    "ele_m",
+    "hours"
+   ]
+  },
+  {
+   "name": "L'Alpage",
+   "name_ascii": "L'Alpage",
+   "sub_area": "Les Menuires",
+   "part": "Mont de la Chambre",
+   "lat": 45.31023,
+   "lon": 6.56857,
+   "ele_m": 2447,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 4 79 00 75 16",
+   "website": "https://www.facebook.com/people/Restaurant-LAlpage/100057567995104/",
+   "apres": false,
+   "note": "Savoyard food in a warm chalet with a panoramic terrace.",
+   "near": "on the Mont de la Chambre run, near the Alpage/4 Vents runs",
+   "on_official_map": true,
+   "source": "https://lesmenuires.com/fr/lalpage",
+   "sources": [
+    "https://lesmenuires.com/fr/lalpage",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.openstreetmap.org/node/616733395",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM node 616733395",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "L'Antigel",
+   "name_ascii": "L'Antigel",
+   "sub_area": "Les Menuires",
+   "part": "Bruyères 2 / Pâturages",
+   "lat": 45.31313,
+   "lon": 6.55764,
+   "ele_m": 2221,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 4 79 00 64 44",
+   "website": "https://www.facebook.com/lantigelmenuires/",
+   "apres": false,
+   "note": "Slope-side bar-restaurant on the Bruyères side.",
+   "near": "by the Bruyères 2 gondola, near the Pâturages and Alpage runs",
+   "on_official_map": true,
+   "source": "https://lesmenuires.com/fr/lantigel",
+   "sources": [
+    "https://lesmenuires.com/fr/lantigel",
+    "https://www.openstreetmap.org/way/181942737",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 181942737; matched to the map icon on the Bruyères 2 line (judgement)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "map_match"
+   ]
+  },
+  {
+   "name": "Chalet du Sunny",
+   "name_ascii": "Chalet du Sunny",
+   "sub_area": "Les Menuires",
+   "part": "Sunny Express / David Douillet",
+   "lat": 45.32206,
+   "lon": 6.56142,
+   "ele_m": 2500,
+   "hours": "Daily, lifts hours (OSM: 09:00–16:30); live music 14:00–16:30 (les3vallees.com). 'Sunny Nights' snowcat dinners Wednesday/Thursday, departures 17:45 or 18:15.",
+   "phone": "+33 6 20 81 71 19",
+   "website": "https://www.chalet-du-sunny.com",
+   "apres": true,
+   "note": "Lively bar-restaurant with live music every afternoon; snack menu too. Snowcat evening dinners must be booked.",
+   "near": "on the run David Douillet, near the top of the Sunny Express chairlift",
+   "on_official_map": true,
+   "source": "https://www.chalet-du-sunny.com",
+   "sources": [
+    "https://www.chalet-du-sunny.com",
+    "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance",
+    "https://lesmenuires.com/fr/le-chalet-du-sunny",
+    "https://www.openstreetmap.org/node/1240193289",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (2500 m, venue site); DEM at the OSM pin 2387 m",
+   "coord_source": "OSM node 1240193289",
+   "conflicts": [
+    "Venue says 2500 m; DEM at the OSM pin is 2387 m (pin or published figure may be off)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "coords"
+   ]
+  },
+  {
+   "name": "Le France (Chez Alfred)",
+   "name_ascii": "Le France (Chez Alfred)",
+   "sub_area": "Les Menuires",
+   "part": "Bruyères / Plan du Bouquet",
+   "lat": 45.31462,
+   "lon": 6.55031,
+   "ele_m": 2034,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 6 88 64 78 90",
+   "website": "https://www.facebook.com/p/Chez-Alfred-Le-France-Les-Menuires-100076386712802/",
+   "apres": false,
+   "note": "Bar-restaurant right on the Boulevard du France run above Les Bruyères.",
+   "near": "on the Boulevard du France run (Bruyères / Plan du Bouquet)",
+   "on_official_map": true,
+   "source": "https://lesmenuires.com/fr/le-france-chez-alfred",
+   "sources": [
+    "https://lesmenuires.com/fr/le-france-chez-alfred",
+    "https://www.openstreetmap.org/way/181942736",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 181942736",
+   "conflicts": [
+    "OSM opening_hours has a summer rule (14 Jul–31 Aug 12:00–17:00) and a truncated ski-season rule."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Roc Seven",
+   "name_ascii": "Roc Seven",
+   "sub_area": "Les Menuires",
+   "part": "Roc 1 top",
+   "lat": 45.32987,
+   "lon": 6.55487,
+   "ele_m": 2300,
+   "hours": "Daily: bar 09:00–16:30; lunch services 12:00–13:50 and 14:00–16:00; après-ski from 14:00 until the Roc 1 gondola closes (16:30–17:00) (venue site).",
+   "phone": "+33 9 79 99 87 87",
+   "website": "https://www.fahrenheitseven.com/les-destinations/restaurant-menuires-roc-seven.html",
+   "apres": true,
+   "note": "Italian restaurant with DJ sets and live shows every afternoon on a planted terrace. Walkers come up by the Roc 1 gondola from La Croisette. Book ahead.",
+   "near": "top of the Roc 1 gondola",
+   "on_official_map": true,
+   "source": "https://www.fahrenheitseven.com/les-destinations/restaurant-menuires-roc-seven.html",
+   "sources": [
+    "https://www.fahrenheitseven.com/les-destinations/restaurant-menuires-roc-seven.html",
+    "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance",
+    "https://lesmenuires.com/fr/roc-seven",
+    "https://www.openstreetmap.org/node/7475343038",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (2300 m, venue site); DEM at the pin 2308 m",
+   "coord_source": "OSM node 7475343038",
+   "conflicts": [],
+   "confirm": false,
+   "confirm_fields": []
+  },
+  {
+   "name": "Le 2800",
+   "name_ascii": "Le 2800",
+   "sub_area": "Les Menuires",
+   "part": "Pointe de la Masse summit",
+   "lat": 45.29715,
+   "lon": 6.50874,
+   "ele_m": 2800,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 6 11 74 58 05",
+   "website": "https://le2800.com/",
+   "apres": false,
+   "note": "Cosy summit restaurant with big views from one of the iconic 3 Vallées peaks; walkers can ride the gondola up.",
+   "near": "top of the Pointe de la Masse gondola",
+   "on_official_map": true,
+   "source": "https://le2800.com/",
+   "sources": [
+    "https://le2800.com/",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://lesmenuires.com/fr/le-2800",
+    "https://www.openstreetmap.org/node/347599313",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (2800 m, venue site); DEM at the pin 2767 m",
+   "coord_source": "OSM node 347599313",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Les Roches Blanches",
+   "name_ascii": "Les Roches Blanches",
+   "sub_area": "Les Menuires",
+   "part": "La Masse sector",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 6 26 53 20 77",
+   "website": "",
+   "apres": false,
+   "note": "Bar-restaurant in the La Masse sector.",
+   "near": "La Masse sector (matched to the map icon where the Longet and Rouge runs meet, judgement)",
+   "on_official_map": true,
+   "source": "https://lesmenuires.com/fr/les-roches-blanches",
+   "sources": [
+    "https://lesmenuires.com/fr/les-roches-blanches"
+   ],
+   "ele_source": "not found",
+   "coord_source": "none: not in OSM; the official page links only a Google Maps short link (not used); no lift top can be used (see conflicts)",
+   "conflicts": [
+    "One web guide puts it 'halfway down La Masse at the top of the Masse 1 lift', but Masse 1 no longer exists: the Pointe de la Masse gondola (OSM way 844436979, opened 2021) runs straight from Les Menuires to the summit with no mid-station in OSM. Position left empty."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "coords",
+    "ele_m",
+    "hours",
+    "website",
+    "map_match"
+   ]
+  },
+  {
+   "name": "Le Chalet de la Masse",
+   "name_ascii": "Le Chalet de la Masse",
+   "sub_area": "Les Menuires",
+   "part": "Pointe de la Masse base / Les Montagnettes",
+   "lat": 45.32063,
+   "lon": 6.53056,
+   "ele_m": 1808,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 4 79 00 74 04",
+   "website": "",
+   "apres": false,
+   "note": "Slope-side chalet near the bottom of the Pointe de la Masse gondola, beside the Montagnettes hamlet.",
+   "near": "near the Pointe de la Masse gondola bottom, Chemin des Vallons / Bd du Doron",
+   "on_official_map": true,
+   "source": "https://lesmenuires.com/fr/le-chalet-de-la-masse",
+   "sources": [
+    "https://lesmenuires.com/fr/le-chalet-de-la-masse",
+    "https://www.openstreetmap.org/node/1571250459",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM node 1571250459; matched to the map icon by the Masse gondola bottom (judgement)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "map_match"
+   ]
+  },
+  {
+   "name": "Le Setor",
+   "name_ascii": "Le Setor",
+   "sub_area": "Les Menuires",
+   "part": "Hameau des Bruyères",
+   "lat": 45.31338,
+   "lon": 6.53923,
+   "ele_m": 1775,
+   "hours": "Winter: daily, lunch and dinner (venue site).",
+   "phone": "+33 4 79 00 74 28",
+   "website": "https://www.lesetor.com/",
+   "apres": false,
+   "note": "Traditional food in a small alpine hamlet away from the bustle; reached on skis by the Boulevard Cumin run.",
+   "near": "off the Boulevard Cumin run, Bruyères hamlet",
+   "on_official_map": true,
+   "source": "https://www.lesetor.com/",
+   "sources": [
+    "https://www.lesetor.com/",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://www.openstreetmap.org/way/181947285",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 181947285; matched to the map icon by Bd Cumin above Les Bruyères (judgement)",
+   "conflicts": [
+    "lesmenuires.com files it under the Les Bruyères village restaurants; les3vallees.com calls it a hamlet reached by piste."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "map_match"
+   ]
+  },
+  {
+   "name": "Refuge du Lac du Lou",
+   "name_ascii": "Refuge du Lac du Lou",
+   "sub_area": "Les Menuires",
+   "part": "Vallon du Lou",
+   "lat": 45.29348,
+   "lon": 6.53069,
+   "ele_m": 2035,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 7 70 22 86 79",
+   "website": "https://refugedulacdulou.com",
+   "apres": false,
+   "note": "Simple refuge by a high lake in a quiet side valley between Les Menuires and Val Thorens; reached on skis or on foot. Ice diving on the lake in winter.",
+   "near": "Vallon du Lou, off the runs between Les Menuires and Val Thorens",
+   "on_official_map": false,
+   "source": "https://refugedulacdulou.com",
+   "sources": [
+    "https://refugedulacdulou.com",
+    "https://lesmenuires.com/fr/refuge-lac-lou",
+    "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques",
+    "https://www.openstreetmap.org/relation/12794328"
+   ],
+   "ele_source": "published by the venue/official source (2035 m, venue site; OSM ele 2045)",
+   "coord_source": "OSM relation 12794328",
+   "conflicts": [
+    "No restaurant icon on either official map at this spot (off-piste vallon)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Grand Lac",
+   "name_ascii": "Le Grand Lac",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Granges",
+   "lat": 45.35366,
+   "lon": 6.5534,
+   "ele_m": 2250,
+   "hours": "Daily 09:00–17:00; opening Saturday 5 Dec 2026 (venue site).",
+   "phone": "+33 4 79 08 25 78",
+   "website": "https://legrandlac.fr/",
+   "apres": false,
+   "note": "Simple, generous food and three terraces with big views.",
+   "near": "at the bottom of the Granges chairlift",
+   "on_official_map": true,
+   "source": "https://legrandlac.fr/",
+   "sources": [
+    "https://legrandlac.fr/",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://lesmenuires.com/fr/le-grand-lac",
+    "https://www.openstreetmap.org/node/614909834",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "published by the venue/official source (2250 m, venue site); DEM at the pin 2242 m",
+   "coord_source": "OSM node 614909834 (OSM hours Mo-Su 09:00-17:00 agree)",
+   "conflicts": [
+    "Venue site says 'Les Menuires 2250 m'; les3vallees.com lists it under Saint-Martin-de-Belleville (built on Saint-Martin land)."
+   ],
+   "confirm": false,
+   "confirm_fields": []
+  },
+  {
+   "name": "Le Corbeleys",
+   "name_ascii": "Le Corbeleys",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Saint-Martin 1 top",
+   "lat": 45.37213,
+   "lon": 6.52964,
+   "ele_m": 1795,
+   "hours": "Daily, December to April (venue site); times not published, opens with the lifts.",
+   "phone": "+33 4 79 08 95 31",
+   "website": "https://le-corbeleys.com/",
+   "apres": false,
+   "note": "Alpine chalet run by the same family for over a century; savoyard produce. Walkers reach it by the Saint-Martin 1 gondola. Book ahead.",
+   "near": "top of the Saint-Martin 1 gondola",
+   "on_official_map": true,
+   "source": "https://le-corbeleys.com/",
+   "sources": [
+    "https://le-corbeleys.com/",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://lesmenuires.com/fr/le-corbeleys",
+    "https://www.openstreetmap.org/node/2727582620",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM node 2727582620",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "L'Eskis",
+   "name_ascii": "L'Eskis",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Saint-Martin 1 top",
+   "lat": 45.3732,
+   "lon": 6.52861,
+   "ele_m": 1799,
+   "hours": "December to April; snack bar non-stop until 17:00 (st-martin-belleville.com article, March 2025).",
+   "phone": "+33 7 88 68 16 93",
+   "website": "https://leskisrestaurant.wixsite.com/leskis",
+   "apres": false,
+   "note": "Seasonal, simple cooking in a calm spot above the village; walkers can come up by gondola.",
+   "near": "top of the Saint-Martin 1 gondola (next to Le Corbeleys)",
+   "on_official_map": true,
+   "source": "https://lesmenuires.com/fr/eskis",
+   "sources": [
+    "https://lesmenuires.com/fr/eskis",
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://st-martin-belleville.com/en/2025-03-06-leskis-restaurant",
+    "https://www.openstreetmap.org/node/270329833",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the Saint-Martin 1 top station (OSM ele 1798 m)",
+   "coord_source": "OSM top station of the Saint-Martin 1 gondola (node 270329833), because the official address is 'Haut du télécabine Saint-Martin 1'; the restaurant itself is not in OSM under this name",
+   "conflicts": [
+    "Phone: lesmenuires.com +33 7 88 68 16 93 vs les3vallees.com and st-martin-belleville.com +33 4 79 08 95 36.",
+    "OSM restaurant 'Le Chardon Bleu' (node 1155318838) sits ~60 m away at the same top station; possibly an old name for this place (unconfirmed)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "coords",
+    "ele_m",
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Refuge du Trait d'Union",
+   "name_ascii": "Refuge du Trait d'Union",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "above Saint-Martin",
+   "lat": 45.36991,
+   "lon": 6.52567,
+   "ele_m": 1725,
+   "hours": "Daily 10:00–17:00 (venue site).",
+   "phone": "+33 7 70 28 85 77",
+   "website": "https://letraitdunion-les3vallees.fr/",
+   "apres": false,
+   "note": "Small alpine chalet with a log fire and a génépi welcome; outdoor Nordic bath and panoramic sauna.",
+   "near": "near the Saint-Martin 1 gondola top, above the village",
+   "on_official_map": true,
+   "source": "https://letraitdunion-les3vallees.fr/",
+   "sources": [
+    "https://letraitdunion-les3vallees.fr/",
+    "https://lesmenuires.com/fr/refuge-trait-union",
+    "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques",
+    "https://www.openstreetmap.org/way/1124937951"
+   ],
+   "ele_source": "published by the venue/official source (1725 m, venue site); DEM at the pin 1719 m",
+   "coord_source": "OSM way 1124937951",
+   "conflicts": [
+    "les3vallees.com says 'Piste de la Chasse' for its location (copied from Chez Pépé Nicolas?); the OSM position and the 1725 m altitude put it above Saint-Martin."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "near",
+    "map_match"
+   ]
+  },
+  {
+   "name": "La Loy",
+   "name_ascii": "La Loy",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Biolley",
+   "lat": 45.37574,
+   "lon": 6.51557,
+   "ele_m": 1618,
+   "hours": "Venue site lists 09:00–17:00 most days, Thursday to 21:00; one weekday closed (the table is inconsistent), call ahead.",
+   "phone": "+33 4 79 08 92 72",
+   "website": "https://www.restaurantlaloy.fr/",
+   "apres": false,
+   "note": "Alpine chalet run by two locals; savoyard food and a sunny terrace.",
+   "near": "on the blue run Biolley, below the Saint-Martin 1 gondola",
+   "on_official_map": true,
+   "source": "https://www.restaurantlaloy.fr/",
+   "sources": [
+    "https://www.restaurantlaloy.fr/",
+    "https://lesmenuires.com/fr/la-loy",
+    "https://www.openstreetmap.org/way/181942903",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM position; not published",
+   "coord_source": "OSM way 181942903",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Le Bouche à Oreille",
+   "name_ascii": "Le Bouche a Oreille",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Roc des 3 Marches",
+   "lat": 45.33823,
+   "lon": 6.57238,
+   "ele_m": 2704,
+   "hours": "Opens with the lifts, call ahead",
+   "phone": "+33 4 79 00 46 48",
+   "website": "https://www.facebook.com/people/Le-Bouche-%C3%A0-Oreille-Les-3-Vall%C3%A9es/100054309498719/",
+   "apres": false,
+   "note": "Summit restaurant with a menu signed by chef René Meilleur; huge Alpine panorama. Can be reached by snowcat or on skins (call for the day's conditions).",
+   "near": "summit of the Roc des 3 Marches",
+   "on_official_map": true,
+   "source": "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://lesmenuires.com/fr/le-bouche-a-oreille",
+    "https://www.openstreetmap.org/node/3990289159",
+    "https://www.openstreetmap.org/node/3991162412",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "official piste map (Roc des 3 Marches 2704 m); DEM at the OSM node 2690 m",
+   "coord_source": "OSM node 3990289159 ('Le Bouche à Oreilles'); OSM also has 'Le Ski Drive' snack next to it (node 3991162412)",
+   "conflicts": [
+    "Two Facebook pages are linked (les3vallees.com vs lesmenuires.com)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "La Ferme de la Choumette",
+   "village": "Saint-Martin-de-Belleville",
+   "why": "Farm restaurant at 280 chemin des Grands Bois on the village edge; probably the unlabelled map icon at the bottom of the Village run. Lunch and dinner (OSM: Tu-Sa 12:00-14:30, 19:00-21:30).",
+   "lat": 45.37785,
+   "lon": 6.50829,
+   "phone": "+33 4 79 40 00 42",
+   "apres": false,
+   "sources": [
+    "https://st-martin-belleville.com/fr/ferme-choumette",
+    "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques",
+    "https://www.openstreetmap.org/way/181947967"
+   ]
+  },
+  {
+   "name": "L'Étoile",
+   "village": "Les Menuires (Grand Reberty)",
+   "why": "les3vallees.com lists it as a terrace 'at the foot of the slopes'; lesmenuires.com files it under Grand Reberty village.",
+   "phone": "+33 4 79 00 75 58",
+   "website": "https://letoilelesmenuires.fr/",
+   "apres": false,
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+    "https://lesmenuires.com/fr/restaurants-hiver"
+   ]
+  },
+  {
+   "name": "La Croisette front-de-neige restaurants (unidentified map icon)",
+   "village": "Les Menuires (La Croisette)",
+   "why": "One restaurant icon sits on the front de neige by La Montagnette; candidates in OSM there include Là-Haut and Ti'Chalet. Town Spots to cover.",
+   "sources": [
+    "official Les Menuires–Saint-Martin piste map 2026/27 (source/reference/les-3-vallees/plan-menuires-saint-martin.pdf)",
+    "https://lesmenuires.com/fr/restaurants-hiver"
+   ]
+  },
+  {
+   "name": "Le Village Igloo",
+   "village": "Val Thorens",
+   "why": "Evening fondue-in-an-igloo experience on Combe de Thorens; booked dinners, not a daytime hut.",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques"
+   ]
+  },
+  {
+   "name": "Val Thorens front-de-neige bars (Le Zinc, The Frog and Roastbeef, Le 360's sister bars etc.)",
+   "village": "Val Thorens",
+   "why": "Val Thorens is ski-in/ski-out; bars and restaurants inside the resort are village spots, not huts.",
+   "sources": [
+    "https://www.openstreetmap.org/node/7475361743",
+    "https://www.openstreetmap.org/node/2096804657"
+   ]
+  }
+ ],
+ "boundary_check": [
+  {
+   "name": "Le Maya Altitude",
+   "reason": "Top of Tougnète / Saint-Martin Express; listed by lesmenuires.com and st-martin-belleville.com, but its own address is 73550 Les Allues and les3vallees.com files it under Méribel. Left OUT of this file for E3a.",
+   "phone": "+33 4 58 24 07 07",
+   "website": "https://www.maya-altitude.com/",
+   "sources": [
+    "https://www.maya-altitude.com/",
+    "https://lesmenuires.com/fr/maya-altitude",
+    "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance"
+   ]
+  },
+  {
+   "name": "Le Bouche à Oreille",
+   "reason": "Summit of Roc des 3 Marches (Méribel/Belleville ridge). Kept here as Saint-Martin per les3vallees.com and lesmenuires.com.",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees"
+   ]
+  },
+  {
+   "name": "Le Mont de la Chambre",
+   "reason": "Col/Mont de la Chambre ridge between Les Menuires, Val Thorens and Méribel-Mottaret. Kept as Les Menuires (top of Bruyères 2).",
+   "sources": [
+    "https://lesmenuires.com/fr/le-mont-de-la-chambre-2"
+   ]
+  },
+  {
+   "name": "Chez Pépé Nicolas",
+   "reason": "Between Les Menuires and Val Thorens; kept as Les Menuires (lesmenuires.com address).",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees"
+   ]
+  },
+  {
+   "name": "Caron 3200",
+   "reason": "Cime Caron is reached from Val Thorens and Orelle; kept as Val Thorens.",
+   "sources": [
+    "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees"
+   ]
+  }
+ ],
+ "gaps": [
+  "valthorens.com (the official Val Thorens restaurant list) blocks Claude/Anthropic agents in robots.txt, so the Val Thorens list was built from the piste map icons, les3vallees.com guides, venue sites and OSM. There may be Val Thorens huts not shown on the map that only valthorens.com lists. Area Head: decide whether a human check of that page is needed.",
+  "Map icons carry no names; 8 icon→venue matches are judgement calls (marked 'judgement' and confirm_fields 'map_match').",
+  "Le Mont de la Chambre and L'Eskis: no venue position published anywhere; placed at the OSM top station of the lift named in their official address (Bruyères 2, Saint-Martin 1), with confirm.",
+  "Les Roches Blanches: still no coordinates. Not in OSM; lesmenuires.com gives only 'Secteur de la Masse' and a Google Maps short link (not used); the only web hint ('top of Masse 1') refers to a lift that no longer exists. Area Head/Builder: leave it unpinned or get a position from the venue (+33 6 26 53 20 77).",
+  "Le Ski Drive (OSM node 3991162412, sandwich bar by Le Bouche à Oreille at Roc des 3 Marches; OSM edit 2016): not on the 2026/27 lesmenuires.com or st-martin-belleville.com winter lists, not in the les3vallees.com guides, no own site found. Not added; it may be Le Bouche à Oreille's own snack counter. Shares that summit map icon.",
+  "Le Chardon Bleu (OSM node 1155318838, restaurant at the Saint-Martin 1 top, OSM edit 2018; a savoie-mont-blanc.com listing with no year gives 16/12–14/04): not on the 2026/27 st-martin-belleville.com or lesmenuires.com winter lists. Not added; possibly the former name of L'Eskis, which has no OSM entry and sits at the same top station.",
+  "No published hours for Caron 3200, Les Chalets du Thorens, Moutière, Caribou, Aiguilles de Péclet, Chalet de Caron, 2 Ours, Chinal Donat, Mont de la Chambre, L'Alpage, L'Antigel, Le France, Le 2800, Roches Blanches, Chalet de la Masse, Lac du Lou, Bouche à Oreille: all 'Opens with the lifts, call ahead' with confirm.",
+  "No phone found for Caron 3200, Les Chalets du Thorens, 360 Bar, Moutière, Chalet de Caron, 2 Ours.",
+  "Chalet Le Caribou phone is from an aggregator only.",
+  "Refuge de Plan-Bouchet (OSM node 324232144, Orelle) is not on any official list or the map; not added.",
+  "OSM restaurant 'Restaurant' without name at 45.29533, 6.58735 (node 5436807278) and 45.31881, 6.57938 (node 602473753) not identified; not added.",
+  "Altitudes for 17 huts are EU-DEM 25 m values at the OSM pin (ele_source says so).",
+  "Après flag set only where the venue or les3vallees.com says DJ/live music/après: La Folie Douce, 360 Bar, Chalet du Sunny, Roc Seven."
+ ],
+ "sources": [
+  "https://lesmenuires.com/fr/restaurants-hiver",
+  "https://st-martin-belleville.com/fr/restaurants-hiver",
+  "https://www.les3vallees.com/fr/experiences/restaurant-terrasses-3-vallees",
+  "https://www.les3vallees.com/fr/experiences/restaurants-avec-ambiance",
+  "https://www.les3vallees.com/fr/experiences/restaurants-et-refuges-atypiques",
+  "https://www.les3vallees.com/fr/guide/le-plus-grand-domaine-skiable-du-monde/plan-du-domaine-skiable",
+  "https://www.lafoliedouce.com/fr/val-thorens-contacts-reservation.html",
+  "https://www.chaletmarine.com/",
+  "https://www.chalet2lacs.com/",
+  "https://360valthorens.com/",
+  "https://lesaiguillesdepeclet.com/",
+  "https://www.chezpepenicolas.com/",
+  "https://le2800.com/",
+  "https://www.chalet-du-sunny.com",
+  "https://le-corbeleys.com/",
+  "https://legrandlac.fr/",
+  "https://refugedulacdulou.com/",
+  "https://letraitdunion-les3vallees.fr/",
+  "https://www.restaurantlaloy.fr/",
+  "https://www.lesetor.com/",
+  "https://www.fahrenheitseven.com/les-destinations/restaurant-menuires-roc-seven.html",
+  "https://www.maya-altitude.com/",
+  "https://overpass-api.de/ (OSM via maps.mail.ru Overpass mirror)",
+  "https://api.opentopodata.org/v1/eudem25m"
+ ],
+ "conflicts_summary": [
+  "La Folie Douce / La Fruitière phone: les3vallees.com +33 6 49 76 70 82 vs OSM +33 4 79 00 04 27.",
+  "L'Eskis phone: lesmenuires.com +33 7 88 68 16 93 vs les3vallees.com and st-martin-belleville.com +33 4 79 08 95 36.",
+  "360 Bar hours: venue 14:00–18:00 vs OSM 11:00–18:00.",
+  "Le Grand Lac: venue says Les Menuires; les3vallees.com says Saint-Martin-de-Belleville (kept as Saint-Martin).",
+  "Refuge du Trait d'Union: les3vallees.com location text says Piste de la Chasse; OSM and its altitude place it above Saint-Martin.",
+  "Chalet du Sunny: published 2500 m vs DEM 2387 m at the OSM pin."
+ ],
+ "reference_map_local": "source/reference/les-3-vallees/plan-vt-orelle-2026-27.pdf and plan-menuires-saint-martin.pdf (git-ignored, facts only; already saved by another researcher, not overwritten)"
+}

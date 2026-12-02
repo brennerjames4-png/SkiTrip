@@ -1,0 +1,2784 @@
+{
+ "area": "les-3-vallees",
+ "checked": "2026-12-02",
+ "researcher": "E4 Town Spots",
+ "kinds": "bar / après / restaurant / night (maps to app codes bar / apres / eat / night)",
+ "scope_note": "Villages: Courchevel 1850, Moriond (1650), Village (1550), Le Praz (1300), La Tania, Méribel, Méribel-Mottaret, Méribel Village, Brides-les-Bains, Saint-Martin-de-Belleville, Les Menuires (Croisette / Bruyères / Reberty), Val Thorens, Orelle. On-slope huts and slope bars are left to the huts researchers. `sub_area` uses the canonical 8 sub-areas.",
+ "method": "Start list = each resort's 'where to go out' page on les3vallees.com (the area's own picks), plus the tourist-office listings (courchevel.com bars, meribel.net bars, lesmenuires.com bars, st-martin-belleville.com bars in winter, brides-les-bains.com restaurants/pubs/casino, orelle.net). Coordinates: tourist-office pin where the listing has one (courchevel.com, meribel.net, brides-les-bains.com, orelle.net), else OSM (Overpass extract of 1 Dec 2026, and Photon OSM search on 2 Dec 2026), else a venue site's schema.org pin. Where only an OSM address point or building was found this is said in coord_source and lat/lon are marked confirm. Hours only where a listing gives them; 2026/27 dates are rare. valthorens.com was not used: its robots.txt blocks this kind of agent.",
+ "spots": [
+  {
+   "name": "Les Caves de Courchevel",
+   "name_ascii": "Les Caves de Courchevel",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Rue des Tovets (centre)",
+   "lat": 45.415997,
+   "lon": 6.635897,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 12 74",
+   "website": "https://www.lescavesdecourchevel.com/",
+   "note": "The resort's best-known nightclub, in the centre of 1850. Late-night DJ sets and table service.",
+   "source": "https://courchevel.com/en/a/les-caves-5730506/",
+   "sources": [
+    "https://courchevel.com/en/a/les-caves-5730506/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-courchevel",
+    "https://www.lescavesdecourchevel.com/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Ferme Saint-Amour",
+   "name_ascii": "La Ferme Saint-Amour",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Route des Chenus",
+   "lat": 45.415989,
+   "lon": 6.630194,
+   "kind": "après",
+   "hours": "4 Dec–29 Mar, daily 19:00–03:00; the listing says dates to be confirmed. Confirm for 2026/27.",
+   "phone": "+33 4 79 01 46 86",
+   "website": "https://www.lafermesaintamour.com/courchevel",
+   "note": "Chalet-style restaurant that turns into a party venue later in the evening, with music and dancing. Listed by Les 3 Vallées among Courchevel's go-out spots.",
+   "source": "https://courchevel.com/en/a/la-ferme-saint-amour-5070811/",
+   "sources": [
+    "https://courchevel.com/en/a/la-ferme-saint-amour-5070811/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-courchevel",
+    "https://www.lafermesaintamour.com/courchevel"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "conflicts": [
+    "courchevel.com gives the same pin and street address (90 route des Chenus) as the Chabichou bar; the pin may be the hotel's, not the farm building."
+   ]
+  },
+  {
+   "name": "Prends ta luge et tire toi",
+   "name_ascii": "Prends ta luge et tire toi",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Place du Forum",
+   "lat": 45.415778,
+   "lon": 6.632984,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 78 68",
+   "website": "https://www.prendstalugeettiretoi.com/",
+   "note": "Bar on the Forum square at the foot of the 1850 slopes; a lively après spot with a fun name ('grab your sledge and go').",
+   "source": "https://www.openstreetmap.org/node/12630241731",
+   "sources": [
+    "https://www.openstreetmap.org/node/12630241731",
+    "https://courchevel.com/en/a/take-your-sled-and-pull-away-5075278/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-courchevel",
+    "https://www.prendstalugeettiretoi.com/"
+   ],
+   "coord_source": "OSM node 12630241731; the courchevel.com pin (45.389, 6.627) is a placeholder shared with other listings, so not used",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Tremplin",
+   "name_ascii": "Le Tremplin",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Rue du Rocher (foot of the slopes)",
+   "lat": 45.41493,
+   "lon": 6.634169,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 06 19",
+   "website": "https://www.tremplin-courchevel.com/",
+   "note": "Bar-brasserie with a big terrace right where the 1850 slopes end, by the cinema; a classic first stop after skiing.",
+   "source": "https://www.openstreetmap.org/node/13376570430",
+   "sources": [
+    "https://www.openstreetmap.org/node/13376570430",
+    "https://www.tremplin-courchevel.com/"
+   ],
+   "coord_source": "OSM node 13376570430",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "L'Equipe",
+   "name_ascii": "L'Equipe",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Place du Forum",
+   "lat": 45.415167,
+   "lon": 6.632137,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 15 98 23 48",
+   "note": "Brasserie of the Maison Tournier group on the Forum square, near the slopes; easy lunch or early-evening drink.",
+   "source": "https://courchevel.com/en/a/lequipe-5691656/",
+   "sources": [
+    "https://courchevel.com/en/a/lequipe-5691656/",
+    "https://www.openstreetmap.org/node/13376602477"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "conflicts": [
+    "OSM node 13376602477 'Maison Tournier' is about 270 m east (45.414388, 6.635458); may be a different part of the group."
+   ]
+  },
+  {
+   "name": "Chabichou Bar",
+   "name_ascii": "Chabichou Bar",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Route des Chenus (Hôtel Le Chabichou)",
+   "lat": 45.415989,
+   "lon": 6.630194,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 00 55",
+   "note": "Hotel bar of Le Chabichou, next to the Chenus slopes; quieter drinks.",
+   "source": "https://courchevel.com/en/a/chabichou-bar-5075399/",
+   "sources": [
+    "https://courchevel.com/en/a/chabichou-bar-5075399/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Bar de Madame",
+   "name_ascii": "Le Bar de Madame",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Route des Chenus",
+   "lat": 45.416624,
+   "lon": 6.628017,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 05 75",
+   "note": "Hotel bar on the Chenus side of 1850.",
+   "source": "https://courchevel.com/en/a/le-bar-de-madame-6296771/",
+   "sources": [
+    "https://courchevel.com/en/a/le-bar-de-madame-6296771/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "The Gatekeeper",
+   "name_ascii": "The Gatekeeper",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Rue Park City",
+   "lat": 45.415027,
+   "lon": 6.632144,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 72 82 09 64",
+   "note": "Pub-style bar in the centre of 1850.",
+   "source": "https://courchevel.com/en/a/the-gatekeeper-6450620/",
+   "sources": [
+    "https://courchevel.com/en/a/the-gatekeeper-6450620/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Kasbah",
+   "name_ascii": "La Kasbah",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Rue des Verdons",
+   "lat": 45.415322,
+   "lon": 6.635123,
+   "kind": "bar",
+   "hours": "Listed as temporarily closed on courchevel.com. Confirm.",
+   "phone": "+33 4 23 32 40 88",
+   "note": "Bar with a Moroccan-style setting in the centre of 1850.",
+   "source": "https://courchevel.com/en/a/la-kasbah-5691380/",
+   "sources": [
+    "https://courchevel.com/en/a/la-kasbah-5691380/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Carlibar",
+   "name_ascii": "Carlibar",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Rue de Bellecôte (Hôtel Carlina)",
+   "lat": 45.413336,
+   "lon": 6.635718,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 00 30",
+   "note": "Bar of the Carlina hotel, beside the Bellecôte slope.",
+   "source": "https://courchevel.com/en/a/carlibar-5075389/",
+   "sources": [
+    "https://courchevel.com/en/a/carlibar-5075389/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le 8611",
+   "name_ascii": "Le 8611",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Rue des Clarines (Le K2 Palace)",
+   "lat": 45.412155,
+   "lon": 6.63881,
+   "kind": "bar",
+   "hours": "11 Dec 2026–2 Apr 2027, daily 09:30–01:00 (courchevel.com).",
+   "phone": null,
+   "note": "Cocktail bar of the K2 Palace hotel with a fireplace and mountain view.",
+   "source": "https://courchevel.com/en/a/le-8611-5075139/",
+   "sources": [
+    "https://courchevel.com/en/a/le-8611-5075139/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Bar – Airelles Courchevel",
+   "name_ascii": "Le Bar - Airelles Courchevel",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Le Jardin Alpin",
+   "lat": 45.41003,
+   "lon": 6.634315,
+   "kind": "bar",
+   "hours": "6 Dec–7 Apr, daily; closed in summer (courchevel.com, year not stated). Confirm.",
+   "phone": "+33 4 79 00 38 38",
+   "note": "Cocktail and wine bar of the Airelles palace hotel in the Jardin Alpin.",
+   "source": "https://courchevel.com/en/a/le-bar-airelles-courchevel-5398002/",
+   "sources": [
+    "https://courchevel.com/en/a/le-bar-airelles-courchevel-5398002/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "The Bar – Cheval Blanc Courchevel",
+   "name_ascii": "The Bar - Cheval Blanc Courchevel",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Le Jardin Alpin",
+   "lat": 45.409429,
+   "lon": 6.633754,
+   "kind": "bar",
+   "hours": "Daily 09:00–01:00 in season (courchevel.com). Confirm season dates.",
+   "phone": "+33 4 79 00 50 50",
+   "note": "Bar of the Cheval Blanc hotel in the Jardin Alpin, on the slopes above the centre.",
+   "source": "https://courchevel.com/en/a/the-bar-cheval-blanc-courchevel-5075342/",
+   "sources": [
+    "https://courchevel.com/en/a/the-bar-cheval-blanc-courchevel-5075342/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le 1856",
+   "name_ascii": "Le 1856",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Route de l'Altiport",
+   "lat": 45.402805,
+   "lon": 6.637962,
+   "kind": "bar",
+   "hours": "10 Dec 2026–3 Apr 2027, daily 10:00–01:00 (courchevel.com).",
+   "phone": "+33 4 79 01 46 46",
+   "note": "Cocktail bar on the Altiport road, in the upper part of 1850.",
+   "source": "https://courchevel.com/en/a/le-1856-5075262/",
+   "sources": [
+    "https://courchevel.com/en/a/le-1856-5075262/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": false
+  },
+  {
+   "name": "Base Kamp by Aïnata",
+   "name_ascii": "Base Kamp by Ainata",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Route de l'Altiport (Le K2 Altitude)",
+   "lat": 45.402805,
+   "lon": 6.637962,
+   "kind": "restaurant",
+   "hours": "10 Dec 2026–3 Apr 2027, daily 12:30–14:30 (courchevel.com).",
+   "phone": "+33 4 79 01 46 44",
+   "note": "Lebanese lunch restaurant of the K2 Altitude hotel by the slopes on the Altiport side; handed over by the huts researchers as a foot-of-slope place.",
+   "source": "https://courchevel.com/en/a/base-kamp-by-ainata-5070722/",
+   "sources": [
+    "https://courchevel.com/en/a/base-kamp-by-ainata-5070722/"
+   ],
+   "coord_source": "courchevel.com venue pin (same building as Le 1856)",
+   "confirm": false
+  },
+  {
+   "name": "L'Altitude",
+   "name_ascii": "L'Altitude",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Route de l'Altiport (Le K2 Altitude)",
+   "lat": 45.402665,
+   "lon": 6.638038,
+   "kind": "restaurant",
+   "hours": "10 Dec 2026–3 Apr 2027, Mon, Tue, Thu, Fri, weekends and bank holidays 19:30–22:00 (courchevel.com).",
+   "phone": "+33 4 79 01 46 44",
+   "note": "Michelin-starred dinner restaurant of the K2 Altitude hotel (starred per the courchevel.com listing name).",
+   "source": "https://courchevel.com/en/a/laltitude-6642710/",
+   "sources": [
+    "https://courchevel.com/en/a/laltitude-6642710/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Grill Alpin",
+   "name_ascii": "Le Grill Alpin",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Le Jardin Alpin (Cheval Blanc)",
+   "lat": 45.409459,
+   "lon": 6.633596,
+   "kind": "restaurant",
+   "hours": "Winter season only; the listing's dates are for 2024/25. Confirm.",
+   "phone": "+33 4 79 23 15 17",
+   "note": "Brasserie of the Cheval Blanc hotel facing the Jardin Alpin slope, with a big sunny terrace (the 'Terrasse du Cheval Blanc').",
+   "source": "https://courchevel.com/en/a/le-grill-alpin-5071746/",
+   "sources": [
+    "https://courchevel.com/en/a/le-grill-alpin-5071746/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Brasserie de Laroche",
+   "name_ascii": "Brasserie de Laroche",
+   "village": "Courchevel 1850",
+   "sub_area": "Courchevel",
+   "part": "Lower 1850 (Altiport side)",
+   "lat": 45.404903,
+   "lon": 6.633679,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Brasserie in the lower part of 1850 by the slopes; handed over by the huts researchers.",
+   "source": "https://www.openstreetmap.org/node/6261614202",
+   "sources": [
+    "https://www.openstreetmap.org/node/6261614202",
+    "https://courchevel.com/en/a/brasserie-de-laroche-5071394/"
+   ],
+   "coord_source": "OSM node 6261614202 ('De Laroche'); the courchevel.com page now returns 404",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "open"
+   ]
+  },
+  {
+   "name": "Funky Fox",
+   "name_ascii": "Funky Fox",
+   "village": "Courchevel Moriond (1650)",
+   "sub_area": "Courchevel",
+   "part": "Rue Sainte-Blandine",
+   "lat": 45.415413,
+   "lon": 6.650764,
+   "kind": "après",
+   "hours": "All year, daily 15:00–02:00 (courchevel.com).",
+   "phone": "+33 6 99 76 83 50",
+   "website": "https://funkyfox-courchevel.com/",
+   "note": "Lively pub and après bar in Moriond with live music and sport on screens; open all year.",
+   "source": "https://courchevel.com/en/a/funky-fox-5725728/",
+   "sources": [
+    "https://courchevel.com/en/a/funky-fox-5725728/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-courchevel",
+    "https://www.openstreetmap.org/node/11015691200",
+    "https://funkyfox-courchevel.com/"
+   ],
+   "coord_source": "courchevel.com venue pin; OSM node 11015691200 agrees within 5 m",
+   "confirm": false
+  },
+  {
+   "name": "Copiña Courchevel",
+   "name_ascii": "Copina Courchevel",
+   "village": "Courchevel Moriond (1650)",
+   "sub_area": "Courchevel",
+   "part": "Rue du Marquis area",
+   "lat": 45.417903,
+   "lon": 6.652995,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 25 45",
+   "website": "https://www.copina.fr/courchevel/",
+   "note": "Courchevel branch of the Galician tapas-and-cocktails bar, in the centre of Moriond.",
+   "source": "https://www.openstreetmap.org/node/11043504161",
+   "sources": [
+    "https://www.openstreetmap.org/node/11043504161",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-courchevel",
+    "https://www.copina.fr/courchevel/"
+   ],
+   "coord_source": "OSM node 11043504161 ('La Copina')",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Zinc (Fahrenheit Seven)",
+   "name_ascii": "Le Zinc (Fahrenheit Seven)",
+   "village": "Courchevel Moriond (1650)",
+   "sub_area": "Courchevel",
+   "part": "Rue du Marquis",
+   "lat": 45.417572,
+   "lon": 6.652534,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar of the Fahrenheit Seven hotel in the centre of Moriond, by the slopes.",
+   "source": "https://www.openstreetmap.org/node/7475300382",
+   "sources": [
+    "https://www.openstreetmap.org/node/7475300382",
+    "https://www.fahrenheitseven.com/courchevel/rotisserie-restaurant-courchevel.html#zinc"
+   ],
+   "coord_source": "OSM node 7475300382",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Schuss",
+   "name_ascii": "Le Schuss",
+   "village": "Courchevel Moriond (1650)",
+   "sub_area": "Courchevel",
+   "part": "Centre",
+   "lat": 45.417615,
+   "lon": 6.651604,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar in the centre of Moriond, close to the foot of the slopes.",
+   "source": "https://www.openstreetmap.org/node/2163709996",
+   "sources": [
+    "https://www.openstreetmap.org/node/2163709996"
+   ],
+   "coord_source": "OSM node 2163709996",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Fire and Ice Bar – Le Portetta",
+   "name_ascii": "Fire and Ice Bar - Le Portetta",
+   "village": "Courchevel Moriond (1650)",
+   "sub_area": "Courchevel",
+   "part": "Rue du Marquis (Hôtel Le Portetta)",
+   "lat": 45.417527,
+   "lon": 6.654035,
+   "kind": "après",
+   "hours": "Listed as temporarily closed on courchevel.com. Confirm.",
+   "phone": "+33 4 79 08 01 47",
+   "note": "Ice-themed bar of the Portetta hotel at the foot of the Moriond slopes.",
+   "source": "https://courchevel.com/en/a/le-portetta-5075182/",
+   "sources": [
+    "https://courchevel.com/en/a/le-portetta-5075182/",
+    "https://www.openstreetmap.org/node/11014107400"
+   ],
+   "coord_source": "courchevel.com venue pin; OSM node 11014107400 agrees within 20 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "The Seven Kings",
+   "name_ascii": "The Seven Kings",
+   "village": "Courchevel Moriond (1650)",
+   "sub_area": "Courchevel",
+   "part": "Rue du Marquis",
+   "lat": 45.417693,
+   "lon": 6.652986,
+   "kind": "bar",
+   "hours": "Listed as temporarily closed on courchevel.com. Confirm.",
+   "phone": "+33 4 86 15 44 44",
+   "note": "Bar in the centre of Moriond.",
+   "source": "https://courchevel.com/en/a/the-seven-kings-6313246/",
+   "sources": [
+    "https://courchevel.com/en/a/the-seven-kings-6313246/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Catérail",
+   "name_ascii": "Le Caterail",
+   "village": "Courchevel Village (1550)",
+   "sub_area": "Courchevel",
+   "part": "Rue des Rois",
+   "lat": 45.421554,
+   "lon": 6.643204,
+   "kind": "bar",
+   "hours": "Daily 16:00–02:00 (courchevel.com). Confirm season dates.",
+   "phone": "+33 4 79 24 31 49",
+   "note": "The village bar of 1550, friendly and relaxed, a short walk from the gondola.",
+   "source": "https://courchevel.com/en/a/le-caterail-5075188/",
+   "sources": [
+    "https://courchevel.com/en/a/le-caterail-5075188/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-courchevel"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ],
+   "conflicts": [
+    "Phone: courchevel.com 04 79 24 31 49 vs les3vallees.com +33 4 79 23 22 82."
+   ]
+  },
+  {
+   "name": "La Chapelle 1550",
+   "name_ascii": "La Chapelle 1550",
+   "village": "Courchevel Village (1550)",
+   "sub_area": "Courchevel",
+   "part": "Rue des Rois",
+   "lat": 45.422004,
+   "lon": 6.642777,
+   "kind": "restaurant",
+   "hours": "Listing gives 1 Jun–30 Nov 2026, Mon–Fri lunch only; winter 2026/27 not published. Confirm.",
+   "phone": "+33 4 79 55 46 48",
+   "note": "Restaurant in the centre of 1550 with set lunches.",
+   "source": "https://courchevel.com/en/a/la-chapelle-1550-5071890/",
+   "sources": [
+    "https://courchevel.com/en/a/la-chapelle-1550-5071890/",
+    "https://www.openstreetmap.org/way/206366400"
+   ],
+   "coord_source": "courchevel.com venue pin; OSM way 206366400 agrees within 10 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "L'Oeil de Boeuf",
+   "name_ascii": "L'Oeil de Boeuf",
+   "village": "Courchevel Village (1550)",
+   "sub_area": "Courchevel",
+   "part": "Rue des Rois",
+   "lat": 45.4231,
+   "lon": 6.641483,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 22 10",
+   "note": "Grill restaurant in 1550, meat cooked over the fire.",
+   "source": "https://courchevel.com/en/a/loeil-de-boeuf-5071530/",
+   "sources": [
+    "https://courchevel.com/en/a/loeil-de-boeuf-5071530/",
+    "https://www.openstreetmap.org/node/5993713686"
+   ],
+   "coord_source": "courchevel.com venue pin; OSM node 5993713686 agrees",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "L'Elephant",
+   "name_ascii": "L'Elephant",
+   "village": "Courchevel Le Praz (1300)",
+   "sub_area": "Courchevel",
+   "part": "Galerie de l'Or Blanc",
+   "lat": 45.433013,
+   "lon": 6.623621,
+   "kind": "bar",
+   "hours": "4 Dec–18 Apr daily, 16:00–02:00; also open in summer (courchevel.com).",
+   "phone": "+33 4 79 08 43 44",
+   "note": "Bar-restaurant in Le Praz with pizzas, burgers and a wide beer list; the village's main evening spot.",
+   "source": "https://courchevel.com/en/a/lelephant-5730256/",
+   "sources": [
+    "https://courchevel.com/en/a/lelephant-5730256/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Cave des Lys",
+   "name_ascii": "Cave des Lys",
+   "village": "Courchevel Le Praz (1300)",
+   "sub_area": "Courchevel",
+   "part": "Centre",
+   "lat": 45.432231,
+   "lon": 6.622791,
+   "kind": "bar",
+   "hours": "OSM tag: daily 16:30–02:00. Confirm.",
+   "phone": "+33 4 79 00 23 96",
+   "note": "Wine bar and small-plates place in Le Praz.",
+   "source": "https://www.openstreetmap.org/node/8861241571",
+   "sources": [
+    "https://www.openstreetmap.org/node/8861241571",
+    "https://cavedeslys.com"
+   ],
+   "coord_source": "OSM node 8861241571",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "L'Étable des Lys",
+   "name_ascii": "L'Etable des Lys",
+   "village": "Courchevel Le Praz (1300)",
+   "sub_area": "Courchevel",
+   "part": "Village centre",
+   "lat": 45.432836,
+   "lon": 6.622773,
+   "kind": "restaurant",
+   "hours": "4 Dec 2026–10 Apr 2027, Mon, Wed–Fri, weekends and bank holidays 19:00–21:30 (courchevel.com).",
+   "phone": "+33 4 79 07 97 71",
+   "note": "Rustic cheese-focused restaurant in the heart of Le Praz; dinner only.",
+   "source": "https://courchevel.com/en/a/letable-des-lys-6747870/",
+   "sources": [
+    "https://courchevel.com/en/a/letable-des-lys-6747870/"
+   ],
+   "coord_source": "courchevel.com venue pin",
+   "confirm": false
+  },
+  {
+   "name": "Ski Lodge",
+   "name_ascii": "Ski Lodge",
+   "village": "La Tania",
+   "sub_area": "La Tania",
+   "part": "Immeuble Britannia (centre, foot of the slopes)",
+   "lat": 45.431834,
+   "lon": 6.594277,
+   "kind": "après",
+   "hours": "4 Dec–18 Apr daily; also open 4 Jul–30 Aug (courchevel.com, year not stated). Times not published. Confirm.",
+   "phone": "+33 4 79 08 81 49",
+   "note": "La Tania's best-known après bar, close to where the slopes come into the village; live music most evenings, food too.",
+   "source": "https://courchevel.com/en/a/le-ski-lodge-5579679/",
+   "sources": [
+    "https://courchevel.com/en/a/le-ski-lodge-5579679/",
+    "https://www.openstreetmap.org/node/646739364"
+   ],
+   "coord_source": "courchevel.com venue pin; OSM node 646739364 agrees within 10 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Taïga – Cocktail bar",
+   "name_ascii": "La Taiga - Cocktail bar",
+   "village": "La Tania",
+   "sub_area": "La Tania",
+   "part": "Route du Praz Juget",
+   "lat": 45.432162,
+   "lon": 6.596329,
+   "kind": "bar",
+   "hours": "10 Dec–14 Apr, 10:00–02:00 (courchevel.com; year not stated). Confirm.",
+   "phone": "+33 4 79 08 80 33",
+   "note": "Cocktail bar with a restaurant upstairs, across from the beginner slope in the centre.",
+   "source": "https://courchevel.com/en/a/la-taiga-cocktail-bar-257211/",
+   "sources": [
+    "https://courchevel.com/en/a/la-taiga-cocktail-bar-257211/",
+    "https://www.openstreetmap.org/node/646737513"
+   ],
+   "coord_source": "courchevel.com venue pin; OSM node 646737513 agrees within 10 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Chrome Bar",
+   "name_ascii": "Chrome Bar",
+   "village": "La Tania",
+   "sub_area": "La Tania",
+   "part": "Centre",
+   "lat": 45.431635,
+   "lon": 6.595054,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Small bar in the centre of La Tania.",
+   "source": "https://www.openstreetmap.org/node/646737693",
+   "sources": [
+    "https://www.openstreetmap.org/node/646737693"
+   ],
+   "coord_source": "OSM node 646737693",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Farçon",
+   "name_ascii": "Le Farcon",
+   "village": "La Tania",
+   "sub_area": "La Tania",
+   "part": "Centre",
+   "lat": 45.431582,
+   "lon": 6.594063,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Fine-dining restaurant in the village; book ahead.",
+   "source": "https://www.openstreetmap.org/node/8861226666",
+   "sources": [
+    "https://www.openstreetmap.org/node/8861226666"
+   ],
+   "coord_source": "OSM node 8861226666",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Jack's",
+   "name_ascii": "Jack's",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "La Chaudanne (foot of the slopes)",
+   "lat": 45.393377,
+   "lon": 6.567589,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 44 26",
+   "website": "https://www.jacksbar.fr/",
+   "note": "Big après and live-music bar at La Chaudanne, right by the main lifts; food from breakfast to late.",
+   "source": "https://www.meribel.net/en/apidae/jacks-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/jacks-2/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel",
+    "https://www.jacksbar.fr/"
+   ],
+   "coord_source": "meribel.net venue pin; OSM node 1936741286 agrees within 5 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Brasserie Le 80",
+   "name_ascii": "Brasserie Le 80",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "La Chaudanne (Hôtel La Chaudanne)",
+   "lat": 45.393982,
+   "lon": 6.567394,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 61 76",
+   "note": "Bar-brasserie of the Chaudanne hotel at the foot of the slopes, busy at après time.",
+   "source": "https://www.meribel.net/en/apidae/bar-le-80-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/bar-le-80-2/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel",
+    "https://www.chaudanne.com/fr/restaurant-bar-meribel-le-80"
+   ],
+   "coord_source": "meribel.net venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Taverne",
+   "name_ascii": "La Taverne",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Route du Centre",
+   "lat": 45.39708,
+   "lon": 6.566289,
+   "kind": "bar",
+   "hours": "Daily 08:00–02:00 (venue site); live music and DJs from 22:00.",
+   "phone": "+33 4 79 00 36 18",
+   "website": "https://latavernemeribel.com/",
+   "note": "Wood-panelled pub in the centre, known as 'The Tav'; live music every night.",
+   "source": "https://www.meribel.net/en/apidae/la-taverne-bar-bistro-et-chambres-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/la-taverne-bar-bistro-et-chambres-2/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel",
+    "https://latavernemeribel.com/",
+    "https://www.openstreetmap.org/node/1146457450"
+   ],
+   "coord_source": "meribel.net venue pin; OSM node 1146457450 agrees within 5 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Copiña",
+   "name_ascii": "Copina",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Route du Centre",
+   "lat": 45.397492,
+   "lon": 6.566106,
+   "kind": "bar",
+   "hours": "OSM tag: 16:00–24:00. Confirm.",
+   "phone": "+33 4 79 24 07 90",
+   "website": "https://www.copina.fr/meribel/",
+   "note": "Spanish tapas and cocktail bar in the centre of Méribel.",
+   "source": "https://www.meribel.net/en/apidae/copina-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/copina-2/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel",
+    "https://www.openstreetmap.org/node/8764900611",
+    "https://www.copina.fr/meribel/"
+   ],
+   "coord_source": "meribel.net venue pin; OSM node 8764900611 is 20 m away",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Barometer",
+   "name_ascii": "Barometer",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Centre",
+   "lat": 45.39657,
+   "lon": 6.566032,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Popular bar in the centre of Méribel.",
+   "source": "https://www.openstreetmap.org/node/1146457394",
+   "sources": [
+    "https://www.openstreetmap.org/node/1146457394"
+   ],
+   "coord_source": "OSM node 1146457394",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Scott's",
+   "name_ascii": "Scott's",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Centre",
+   "lat": 45.396508,
+   "lon": 6.566487,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Pub in the centre of Méribel.",
+   "source": "https://www.openstreetmap.org/node/1146457403",
+   "sources": [
+    "https://www.openstreetmap.org/node/1146457403"
+   ],
+   "coord_source": "OSM node 1146457403",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Fifty 50",
+   "name_ascii": "Fifty 50",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Centre",
+   "lat": 45.395306,
+   "lon": 6.566656,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar on the way down from the centre to La Chaudanne.",
+   "source": "https://www.openstreetmap.org/node/1146457475",
+   "sources": [
+    "https://www.openstreetmap.org/node/1146457475"
+   ],
+   "coord_source": "OSM node 1146457475",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Hide Club",
+   "name_ascii": "Hide Club",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Parc Olympique (Route Albert Gacon)",
+   "lat": 45.393997,
+   "lon": 6.565563,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "website": "https://hideclub-meribel.com/",
+   "note": "Small nightclub by the Parc Olympique with a carefully picked music line-up.",
+   "source": "https://www.meribel.net/en/apidae/hide-club-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/hide-club-2/",
+    "https://www.openstreetmap.org/node/13366571293",
+    "https://hideclub-meribel.com/"
+   ],
+   "coord_source": "meribel.net venue pin; OSM node 13366571293 agrees within 15 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Bowling (bar)",
+   "name_ascii": "Le Bowling (bar)",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Parc Olympique",
+   "lat": 45.39402,
+   "lon": 6.565989,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar at the bowling alley in the Parc Olympique; good for groups and families in the evening.",
+   "source": "https://www.meribel.net/en/apidae/bar-le-bowling-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/bar-le-bowling-2/",
+    "https://www.bowlingmeribel.fr"
+   ],
+   "coord_source": "meribel.net venue pin; OSM 'Bowling Méribel' node 13366575453 agrees within 10 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Dionysos Bar & Coffee",
+   "name_ascii": "Dionysos Bar & Coffee",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Route Albert Gacon (Résidence l'Hévana)",
+   "lat": 45.397677,
+   "lon": 6.565337,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar and coffee spot in the centre.",
+   "source": "https://www.meribel.net/en/apidae/dionysos-bar-coffee-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/dionysos-bar-coffee-2/",
+    "https://www.openstreetmap.org/node/9483663713"
+   ],
+   "coord_source": "meribel.net venue pin; OSM node 9483663713 agrees",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Vins Dieux",
+   "name_ascii": "Vins Dieux",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Rue des Glaciers (Les Soldanelles)",
+   "lat": 45.398315,
+   "lon": 6.566636,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Wine bar in the centre.",
+   "source": "https://www.meribel.net/en/apidae/wine-bar-vins-dieux/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/wine-bar-vins-dieux/",
+    "https://www.openstreetmap.org/node/13417837713"
+   ],
+   "coord_source": "meribel.net venue pin; OSM node 13417837713 agrees within 15 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Turbulence",
+   "name_ascii": "Turbulence",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Galerie des Cimes",
+   "lat": 45.397628,
+   "lon": 6.566544,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar in the Galerie des Cimes shopping arcade in the centre.",
+   "source": "https://www.meribel.net/en/apidae/turbulence/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/turbulence/",
+    "https://www.turbulenceconcept.com/"
+   ],
+   "coord_source": "meribel.net venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Coucou (bar)",
+   "name_ascii": "Le Coucou (bar)",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Route du Belvédère (Hôtel Le Coucou)",
+   "lat": 45.394924,
+   "lon": 6.5738,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar of the Coucou hotel on the Belvédère side, with a terrace above the slopes.",
+   "source": "https://www.meribel.net/en/apidae/bar-le-coucou/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/bar-le-coucou/",
+    "https://www.lecoucoumeribel.com"
+   ],
+   "coord_source": "meribel.net venue pin; OSM hotel way 725954955 centre is 40 m away",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Bar du Kaïla",
+   "name_ascii": "Bar du Kaila",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Rue des Jeux Olympiques (Hôtel Le Kaïla)",
+   "lat": 45.394404,
+   "lon": 6.567255,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Hotel bar near La Chaudanne.",
+   "source": "https://www.meribel.net/en/apidae/bar-of-le-kaila-hotel/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/bar-of-le-kaila-hotel/",
+    "https://www.lekaila.com"
+   ],
+   "coord_source": "meribel.net venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Refuge",
+   "name_ascii": "Le Refuge",
+   "village": "Méribel",
+   "sub_area": "Méribel",
+   "part": "Centre",
+   "lat": 45.396361,
+   "lon": 6.566305,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Restaurant-bar in the centre of Méribel; handed over by the huts researchers as a village place.",
+   "source": "https://www.openstreetmap.org/node/1146457407",
+   "sources": [
+    "https://www.openstreetmap.org/node/1146457407"
+   ],
+   "coord_source": "OSM node 1146457407",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Privilège",
+   "name_ascii": "Le Privilege",
+   "village": "Méribel-Mottaret",
+   "sub_area": "Méribel",
+   "part": "Centre (Le Ruitor)",
+   "lat": 45.373076,
+   "lon": 6.580495,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 16 14 75 72",
+   "note": "Mottaret's nightclub in the centre, house and techno, often free entry.",
+   "source": "https://www.openstreetmap.org/node/1134356947",
+   "sources": [
+    "https://www.openstreetmap.org/node/1134356947",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel"
+   ],
+   "coord_source": "OSM node 1134356947",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Downtown Bar",
+   "name_ascii": "Downtown Bar",
+   "village": "Méribel-Mottaret",
+   "sub_area": "Méribel",
+   "part": "Centre (Le Ruitor)",
+   "lat": 45.372958,
+   "lon": 6.580499,
+   "kind": "après",
+   "hours": "OSM tag: daily 17:00–02:00. Confirm.",
+   "phone": "+33 6 47 09 12 30",
+   "note": "Bar in the centre of Mottaret, by the foot of the slopes; après and late drinks.",
+   "source": "https://www.openstreetmap.org/node/1134356934",
+   "sources": [
+    "https://www.openstreetmap.org/node/1134356934",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel"
+   ],
+   "coord_source": "OSM node 1134356934",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Rambler",
+   "name_ascii": "Le Rambler",
+   "village": "Méribel-Mottaret",
+   "sub_area": "Méribel",
+   "part": "Centre commercial du Ruitor",
+   "lat": 45.373,
+   "lon": 6.5807,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 04 06 10",
+   "website": "https://lerambler.fr",
+   "note": "British-style pub in the Ruitor centre at the foot of the slopes, with sport on screens.",
+   "source": "https://www.meribel.net/en/apidae/le-rambler-3/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/le-rambler-3/",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel",
+    "https://www.openstreetmap.org/node/1134356918",
+    "https://lerambler.fr"
+   ],
+   "coord_source": "meribel.net venue pin (rounded); OSM node 1134356918 (45.373213, 6.58069) agrees within 25 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Bar de la Table du Ruitor",
+   "name_ascii": "Bar de la Table du Ruitor",
+   "village": "Méribel-Mottaret",
+   "sub_area": "Méribel",
+   "part": "Chemin des Bleuets (Hôtel Alpen Ruitor)",
+   "lat": 45.37336,
+   "lon": 6.580523,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Hotel bar of the Alpen Ruitor in the centre of Mottaret.",
+   "source": "https://www.meribel.net/en/apidae/bar-de-la-table-du-ruitor-2/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/bar-de-la-table-du-ruitor-2/",
+    "https://www.alpenruitor.com/en/the-bar/"
+   ],
+   "coord_source": "meribel.net venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Café Del Mott",
+   "name_ascii": "Cafe Del Mott",
+   "village": "Méribel-Mottaret",
+   "sub_area": "Méribel",
+   "part": "Front de neige (west side)",
+   "lat": 45.373536,
+   "lon": 6.578106,
+   "kind": "après",
+   "hours": "OSM tag: Dec–Apr daily 10:00–22:00. Confirm.",
+   "phone": null,
+   "note": "Café-restaurant at the foot of the Mottaret slopes; handed over by the huts researchers.",
+   "source": "https://www.openstreetmap.org/node/7231224964",
+   "sources": [
+    "https://www.openstreetmap.org/node/7231224964"
+   ],
+   "coord_source": "OSM node 7231224964",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "La Terrasse du Village",
+   "name_ascii": "La Terrasse du Village",
+   "village": "Méribel Village",
+   "sub_area": "Méribel",
+   "part": "Chemin de la Duis",
+   "lat": 45.416338,
+   "lon": 6.564744,
+   "kind": "après",
+   "hours": "OSM tag: daily 09:00–23:00. Confirm.",
+   "phone": null,
+   "note": "Bar-restaurant with a terrace in Méribel Village, next to the slope down into the village.",
+   "source": "https://www.meribel.net/en/apidae/the-terrace-of-the-village/",
+   "sources": [
+    "https://www.meribel.net/en/apidae/the-terrace-of-the-village/",
+    "https://www.openstreetmap.org/node/1643376481"
+   ],
+   "coord_source": "meribel.net venue pin; OSM node 1643376481 agrees within 5 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Lodge du Village",
+   "name_ascii": "Le Lodge du Village",
+   "village": "Méribel Village",
+   "sub_area": "Méribel",
+   "part": "Foot of the Lapin piste",
+   "lat": 45.416151,
+   "lon": 6.564481,
+   "kind": "après",
+   "hours": "Daily 12:00–02:00 (venue site). Confirm season dates.",
+   "phone": "+33 4 79 01 03 55",
+   "note": "Méribel Village's après bar at the bottom of the Lapin run, above La Terrasse du Village; live music and food.",
+   "source": "https://www.lodgeduvillage.com/",
+   "sources": [
+    "https://www.lodgeduvillage.com/",
+    "https://www.seemeribel.com/bars/lodge-du-village-bar-49191"
+   ],
+   "coord_source": "seemeribel.com map pin (local guide, not official); about 30 m from La Terrasse du Village",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Le Bo à Mil",
+   "name_ascii": "Le Bo a Mil",
+   "village": "Méribel Village",
+   "sub_area": "Méribel",
+   "part": "Village centre",
+   "lat": 45.416738,
+   "lon": 6.564731,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Restaurant in Méribel Village. Found only in OSM.",
+   "source": "https://www.openstreetmap.org/way/184004921",
+   "sources": [
+    "https://www.openstreetmap.org/way/184004921"
+   ],
+   "coord_source": "OSM way 184004921",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "open"
+   ]
+  },
+  {
+   "name": "Casino des 3 Vallées",
+   "name_ascii": "Casino des 3 Vallees",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Esplanade des Thermes",
+   "lat": 45.452334,
+   "lon": 6.567507,
+   "kind": "night",
+   "hours": "All year; the listing says 14:00–03:00 (written as '14am'); its bar and restaurant 11:00–03:00 all year.",
+   "phone": "+33 4 79 55 23 07",
+   "website": "http://www.casino3vallees.com/",
+   "note": "The casino by the spa, with a bar and restaurant; the main late-night place in Brides.",
+   "source": "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=216655&nom=casino-des-3-vallees",
+   "sources": [
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=216655&nom=casino-des-3-vallees",
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=7188340&nom=bar-du-casino",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-brides-les-bains",
+    "http://www.casino3vallees.com/"
+   ],
+   "coord_source": "brides-les-bains.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Fabrik",
+   "name_ascii": "La Fabrik",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Avenue Émile Machet",
+   "lat": 45.451996,
+   "lon": 6.567429,
+   "kind": "bar",
+   "hours": "All year (1 Dec–30 Nov) per one listing; another says 16 Apr–31 Oct 07:30–02:00. Confirm.",
+   "phone": "+33 6 50 83 66 04",
+   "website": "http://www.lafabrik-brides.fr/",
+   "note": "Bar and restaurant in the centre of Brides.",
+   "source": "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4613744&nom=la-fabrik",
+   "sources": [
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4613744&nom=la-fabrik",
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=5080021&nom=bar-et-restaurant-la-fabrik",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-brides-les-bains",
+    "http://www.lafabrik-brides.fr/"
+   ],
+   "coord_source": "brides-les-bains.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "conflicts": [
+    "Two brides-les-bains.com listings give different seasons (all year vs 16 Apr–31 Oct)."
+   ]
+  },
+  {
+   "name": "Le 26",
+   "name_ascii": "Le 26",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Avenue Émile Machet",
+   "lat": 45.451996,
+   "lon": 6.567429,
+   "kind": "restaurant",
+   "hours": "Daily all year (1 Dec–30 Nov) per brides-les-bains.com. Times not stated.",
+   "phone": "+33 9 83 83 00 46",
+   "note": "Restaurant in the centre; same address and pin as La Fabrik.",
+   "source": "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=7046001&nom=le-26",
+   "sources": [
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=7046001&nom=le-26"
+   ],
+   "coord_source": "brides-les-bains.com venue pin (shared with La Fabrik)",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Grand Ours",
+   "name_ascii": "Grand Ours",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Parc thermal",
+   "lat": 45.45204,
+   "lon": 6.568429,
+   "kind": "bar",
+   "hours": "16 Dec–30 Apr, daily 09:00–13:00 and 16:00–00:00 (brides-les-bains.com; year not stated). Confirm.",
+   "phone": "+33 4 79 55 38 38",
+   "note": "Bar by the spa park, open in winter.",
+   "source": "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4848314&nom=grand-ours",
+   "sources": [
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4848314&nom=grand-ours",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-brides-les-bains"
+   ],
+   "coord_source": "brides-les-bains.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Amélie Lounge Bar",
+   "name_ascii": "Amelie Lounge Bar",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Rue Émile Machet (Hôtel Amélie)",
+   "lat": 45.451867,
+   "lon": 6.566659,
+   "kind": "bar",
+   "hours": "Winter: daily 15:00–23:30 (listing dated 2017/18). Confirm.",
+   "phone": "+33 4 79 55 30 15",
+   "note": "Lounge bar of the Amélie hotel in the centre.",
+   "source": "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4602725&nom=amelie-lounge-bar",
+   "sources": [
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4602725&nom=amelie-lounge-bar"
+   ],
+   "coord_source": "brides-les-bains.com venue pin; OSM hotel way 43817084 agrees within 30 m",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Bar de l'Hermitage",
+   "name_ascii": "Bar de l'Hermitage",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Hôtel L'Hermitage",
+   "lat": 45.451763,
+   "lon": 6.56775,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 55 20 33",
+   "note": "Hotel bar in the centre, listed by Les 3 Vallées among Brides' places to go out.",
+   "source": "https://www.les3vallees.com/en/experiences/where-to-go-out-in-brides-les-bains",
+   "sources": [
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-brides-les-bains",
+    "https://www.openstreetmap.org/way/158358343",
+    "https://www.hotel-hermitage-brides.fr/en/"
+   ],
+   "coord_source": "OSM hotel way 158358343 (centre of the building)",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Relief",
+   "name_ascii": "Relief",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Rue Aristide Briand",
+   "lat": 45.452651,
+   "lon": 6.565803,
+   "kind": "restaurant",
+   "hours": "1 Jan–1 Nov; the listing names Monday and Tuesday without times. Confirm.",
+   "phone": "+33 6 21 69 38 66",
+   "note": "Bar-restaurant in the centre of Brides.",
+   "source": "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=7188002&nom=relief",
+   "sources": [
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=7188002&nom=relief",
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=7211294&nom=bar-relief",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-brides-les-bains"
+   ],
+   "coord_source": "brides-les-bains.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Ché La Rickette",
+   "name_ascii": "Che La Rickette",
+   "village": "Brides-les-Bains",
+   "sub_area": "Brides-les-Bains",
+   "part": "Rue Émile Machet",
+   "lat": 45.451834,
+   "lon": 6.566715,
+   "kind": "bar",
+   "hours": "All year (1 Jan–31 Dec) per brides-les-bains.com. Times not stated.",
+   "phone": "+33 6 24 53 84 17",
+   "note": "Small bar in the centre, open all year.",
+   "source": "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4865785&nom=che-la-rickette",
+   "sources": [
+    "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/?id=4865785&nom=che-la-rickette"
+   ],
+   "coord_source": "brides-les-bains.com venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Bar du Toré (Lodji)",
+   "name_ascii": "Bar du Tore (Lodji)",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village (Hôtel Lodji)",
+   "lat": 45.376969,
+   "lon": 6.503527,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 92 82",
+   "note": "Bar-restaurant of the Lodji hotel, listed by Les 3 Vallées as St Martin's go-out bar; terrace near the slopes.",
+   "source": "https://st-martin-belleville.com/en/au-tore",
+   "sources": [
+    "https://st-martin-belleville.com/en/au-tore",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+    "https://lodji.fr/en/restaurant-and-bar.html",
+    "https://www.openstreetmap.org/way/987284770"
+   ],
+   "coord_source": "OSM hotel way 987284770 (building centre)",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Voûte",
+   "name_ascii": "La Voute",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village centre",
+   "lat": 45.380015,
+   "lon": 6.504635,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 91 48",
+   "website": "https://www.lavoutesaintmartin.fr/en/",
+   "note": "Bar-restaurant under a vaulted ceiling in the old village; concerts at après time.",
+   "source": "https://st-martin-belleville.com/en/la-voute",
+   "sources": [
+    "https://st-martin-belleville.com/en/la-voute",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+    "https://www.openstreetmap.org/way/181942942",
+    "https://www.lavoutesaintmartin.fr/en/"
+   ],
+   "coord_source": "OSM way 181942942",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "L'Art B",
+   "name_ascii": "L'Art B",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village centre",
+   "lat": 45.379607,
+   "lon": 6.504966,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 94 07",
+   "note": "Bar-restaurant in the centre, a meeting place for locals.",
+   "source": "https://st-martin-belleville.com/en/art-b",
+   "sources": [
+    "https://st-martin-belleville.com/en/art-b",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+    "https://www.openstreetmap.org/way/181943005"
+   ],
+   "coord_source": "OSM way 181943005",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "L'Etoile des Neiges",
+   "name_ascii": "L'Etoile des Neiges",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village centre",
+   "lat": 45.379256,
+   "lon": 6.504303,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 92 80",
+   "note": "Restaurant and bar in the village centre, near the church.",
+   "source": "https://st-martin-belleville.com/en/letoile-des-neiges",
+   "sources": [
+    "https://st-martin-belleville.com/en/letoile-des-neiges",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+    "https://www.openstreetmap.org/way/181948095",
+    "https://restaurant-etoiledesneiges.com/"
+   ],
+   "coord_source": "OSM way 181948095",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Grenier",
+   "name_ascii": "Le Grenier",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village",
+   "lat": 45.377842,
+   "lon": 6.504664,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 88 00",
+   "note": "Bar-restaurant in an old barn-style building in the village.",
+   "source": "https://st-martin-belleville.com/en/le-grenier",
+   "sources": [
+    "https://st-martin-belleville.com/en/le-grenier",
+    "https://www.openstreetmap.org/node/2409279432",
+    "https://legrenier-stmartin.com/"
+   ],
+   "coord_source": "OSM node 2409279432",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Dahlia",
+   "name_ascii": "Le Dahlia",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village",
+   "lat": 45.377142,
+   "lon": 6.503997,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 9 83 69 28 27",
+   "note": "Bar-restaurant in the village.",
+   "source": "https://st-martin-belleville.com/en/le-dahlia",
+   "sources": [
+    "https://st-martin-belleville.com/en/le-dahlia",
+    "https://www.openstreetmap.org/node/12612664639",
+    "https://www.ledahlia.com/"
+   ],
+   "coord_source": "OSM node 12612664639",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Table du M (Bar du M)",
+   "name_ascii": "La Table du M (Bar du M)",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Rue Georges Cumin (M Lodge)",
+   "lat": 45.375261,
+   "lon": 6.50513,
+   "kind": "bar",
+   "hours": "Bar du M 17:00–19:00 (venue site). Confirm days.",
+   "phone": "+33 6 29 67 07 32",
+   "note": "Bar and restaurant of the M Lodge hotel at the lower end of the village.",
+   "source": "https://st-martin-belleville.com/en/table-m",
+   "sources": [
+    "https://st-martin-belleville.com/en/table-m",
+    "https://mlodge.fr/en/the-m-table.html"
+   ],
+   "coord_source": "OSM address point for 555 rue Georges Cumin (via Photon), not a venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Pourquoi Pas",
+   "name_ascii": "Pourquoi Pas",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village centre",
+   "lat": 45.379397,
+   "lon": 6.503954,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar in the village centre.",
+   "source": "https://www.openstreetmap.org/way/181947414",
+   "sources": [
+    "https://www.openstreetmap.org/way/181947414",
+    "https://st-martin-belleville.com/en/bars-in-winter"
+   ],
+   "coord_source": "OSM way 181947414",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Simple & Meilleur",
+   "name_ascii": "Simple & Meilleur",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village",
+   "lat": 45.376379,
+   "lon": 6.505681,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 86 80 02 91",
+   "note": "Bistro of the Meilleur family (Bib Gourmand), also listed among the village bars.",
+   "source": "https://st-martin-belleville.com/en/simple-et-meilleur",
+   "sources": [
+    "https://st-martin-belleville.com/en/simple-et-meilleur",
+    "https://www.openstreetmap.org/way/987049011",
+    "https://www.simple-meilleur.com/"
+   ],
+   "coord_source": "OSM way 987049011",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Montagnard",
+   "name_ascii": "Le Montagnard",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Village centre",
+   "lat": 45.380105,
+   "lon": 6.505345,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 01 08 40",
+   "note": "Savoyard restaurant in an old farmhouse in the village.",
+   "source": "https://st-martin-belleville.com/en/le-montagnard",
+   "sources": [
+    "https://st-martin-belleville.com/en/le-montagnard",
+    "https://www.openstreetmap.org/way/181946365",
+    "https://www.le-montagnard.com"
+   ],
+   "coord_source": "OSM way 181946365",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Bouitte (René et Maxime Meilleur)",
+   "name_ascii": "La Bouitte (Rene et Maxime Meilleur)",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Saint-Marcel hamlet",
+   "lat": 45.369095,
+   "lon": 6.513296,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 96 77",
+   "note": "Two-Michelin-star restaurant in the hamlet of Saint-Marcel, just below the village; book well ahead.",
+   "source": "https://st-martin-belleville.com/en/rene-et-maxime-meilleur",
+   "sources": [
+    "https://st-martin-belleville.com/en/rene-et-maxime-meilleur",
+    "https://www.openstreetmap.org/node/7043261981",
+    "https://www.la-bouitte.com/"
+   ],
+   "coord_source": "OSM node 7043261981",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Ferme de la Choumette",
+   "name_ascii": "La Ferme de la Choumette",
+   "village": "Saint-Martin-de-Belleville",
+   "sub_area": "Saint-Martin-de-Belleville",
+   "part": "Chemin des Grands Bois (east edge of the village)",
+   "lat": 45.377842,
+   "lon": 6.508329,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 21 52 79 16",
+   "note": "Farm restaurant on the edge of the village, serving its own produce; handed over by the huts researchers.",
+   "source": "https://st-martin-belleville.com/en/ferme-choumette",
+   "sources": [
+    "https://st-martin-belleville.com/en/ferme-choumette",
+    "https://www.openstreetmap.org/way/181947967",
+    "https://www.lafermedelachoumette.fr"
+   ],
+   "coord_source": "OSM way 181947967",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Leeberty",
+   "name_ascii": "Le Leeberty",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "Les Bruyères (Les Carlines 2)",
+   "lat": 45.314323,
+   "lon": 6.540858,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 68 49",
+   "note": "Bar and nightclub in Les Bruyères; the main club at this end of the resort.",
+   "source": "https://lesmenuires.com/en/le-leeberty",
+   "sources": [
+    "https://lesmenuires.com/en/le-leeberty",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville"
+   ],
+   "coord_source": "OSM address point for 479 rue des Bruyères (Les Carlines 2 building, via Photon), not a venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Zig Zag",
+   "name_ascii": "Zig Zag",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "Les Bruyères (Les Carlines 2)",
+   "lat": 45.314323,
+   "lon": 6.540858,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 85 70 91 37",
+   "note": "Bar-restaurant in Les Bruyères, in the same building as the Leeberty.",
+   "source": "https://lesmenuires.com/en/zig-zag",
+   "sources": [
+    "https://lesmenuires.com/en/zig-zag"
+   ],
+   "coord_source": "OSM address point for 479 rue des Bruyères (via Photon), not a venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "L'Atelier du Capricorne",
+   "name_ascii": "L'Atelier du Capricorne",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette",
+   "lat": 45.325047,
+   "lon": 6.537859,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 28 01 58 07",
+   "note": "Pub of the Capricorne chalet at La Croisette, the resort centre; a busy après spot.",
+   "source": "https://lesmenuires.com/en/l-atelier-du-capricorne",
+   "sources": [
+    "https://lesmenuires.com/en/l-atelier-du-capricorne",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+    "https://www.openstreetmap.org/node/2417484177"
+   ],
+   "coord_source": "OSM node 2417484177 ('L'Atelier')",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Capricorne",
+   "name_ascii": "Le Capricorne",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette",
+   "lat": 45.324987,
+   "lon": 6.537747,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 08 83 97",
+   "note": "Bar-restaurant at La Croisette, next to its pub L'Atelier.",
+   "source": "https://lesmenuires.com/en/le-capricorne",
+   "sources": [
+    "https://lesmenuires.com/en/le-capricorne",
+    "https://www.openstreetmap.org/way/181947968"
+   ],
+   "coord_source": "OSM way 181947968",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Lou-Bar",
+   "name_ascii": "Lou-Bar",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (Galerie de l'Oisans)",
+   "lat": 45.32405,
+   "lon": 6.537749,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 09 07 40 71",
+   "note": "Tapas bar in the Croisette shopping gallery.",
+   "source": "https://lesmenuires.com/en/lou-bar",
+   "sources": [
+    "https://lesmenuires.com/en/lou-bar",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville"
+   ],
+   "coord_source": "OSM address point for 1111 avenue de La Croisette (via Photon), not a venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Pub La Mousse",
+   "name_ascii": "Pub La Mousse",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette",
+   "lat": 45.324655,
+   "lon": 6.538118,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 22 66 71 24",
+   "note": "Pub at La Croisette with a big beer choice.",
+   "source": "https://lesmenuires.com/en/la-mousse",
+   "sources": [
+    "https://lesmenuires.com/en/la-mousse",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+    "https://www.openstreetmap.org/node/2417465592"
+   ],
+   "coord_source": "OSM node 2417465592 ('Le Mousse')",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Challenge",
+   "name_ascii": "Le Challenge",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (1035 avenue de La Croisette)",
+   "lat": 45.324631,
+   "lon": 6.538121,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 78 52",
+   "note": "Pub that runs late as a club, at La Croisette.",
+   "source": "https://lesmenuires.com/en/bar-pub-le-challenge",
+   "sources": [
+    "https://lesmenuires.com/en/bar-pub-le-challenge",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+    "https://www.openstreetmap.org/node/2417465591"
+   ],
+   "coord_source": "OSM node 2417465591",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "New Pop",
+   "name_ascii": "New Pop",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette",
+   "lat": 45.324612,
+   "lon": 6.538118,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Nightclub at La Croisette. Found only in OSM; not in the current tourist-office lists, so check it still opens.",
+   "source": "https://www.openstreetmap.org/node/2417465594",
+   "sources": [
+    "https://www.openstreetmap.org/node/2417465594"
+   ],
+   "coord_source": "OSM node 2417465594",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "open"
+   ]
+  },
+  {
+   "name": "Ninkasi",
+   "name_ascii": "Ninkasi",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette",
+   "lat": 45.324583,
+   "lon": 6.538302,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Brewpub-style bar at La Croisette. Found only in OSM.",
+   "source": "https://www.openstreetmap.org/node/3982063325",
+   "sources": [
+    "https://www.openstreetmap.org/node/3982063325"
+   ],
+   "coord_source": "OSM node 3982063325",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "open"
+   ]
+  },
+  {
+   "name": "Jacks",
+   "name_ascii": "Jacks",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (Immeuble Chavière)",
+   "lat": 45.324974,
+   "lon": 6.538584,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 69 66",
+   "note": "Bar-restaurant at La Croisette.",
+   "source": "https://lesmenuires.com/en/jacks",
+   "sources": [
+    "https://lesmenuires.com/en/jacks",
+    "https://www.openstreetmap.org/way/45850712"
+   ],
+   "coord_source": "OSM building way 45850712 ('Chavière', centre), not a venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Le Comptoir",
+   "name_ascii": "Le Comptoir",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (1111 avenue de La Croisette)",
+   "lat": 45.324152,
+   "lon": 6.53807,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 9 53 76 85 86",
+   "note": "Bar-restaurant at La Croisette.",
+   "source": "https://lesmenuires.com/en/le-comptoir",
+   "sources": [
+    "https://lesmenuires.com/en/le-comptoir",
+    "https://www.openstreetmap.org/node/3982066057"
+   ],
+   "coord_source": "OSM node 3982066057",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Grizzly's",
+   "name_ascii": "Grizzly's",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (1019 avenue de La Croisette)",
+   "lat": 45.324892,
+   "lon": 6.538401,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 13 28",
+   "note": "Bar-restaurant at La Croisette.",
+   "source": "https://lesmenuires.com/en/grizzlys",
+   "sources": [
+    "https://lesmenuires.com/en/grizzlys"
+   ],
+   "coord_source": "OSM address point for 1019 avenue de La Croisette (via Photon), not a venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Le Skilt",
+   "name_ascii": "Le Skilt",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (1223 avenue de La Croisette)",
+   "lat": 45.323332,
+   "lon": 6.537797,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 76 54",
+   "note": "Bar-restaurant of the Skilt hotel-club at the southern end of La Croisette, by the slopes.",
+   "source": "https://lesmenuires.com/en/le-skilt",
+   "sources": [
+    "https://lesmenuires.com/en/le-skilt",
+    "https://www.openstreetmap.org/way/181948184"
+   ],
+   "coord_source": "OSM way 181948184 (hotel building centre)",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Tilbury",
+   "name_ascii": "Le Tilbury",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (1199 avenue de La Croisette)",
+   "lat": 45.323447,
+   "lon": 6.537719,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 64 18",
+   "note": "Bar-restaurant at La Croisette.",
+   "source": "https://lesmenuires.com/en/le-tilbury",
+   "sources": [
+    "https://lesmenuires.com/en/le-tilbury",
+    "https://www.openstreetmap.org/node/2416559624"
+   ],
+   "coord_source": "OSM node 2416559624",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Brasserie des Belleville",
+   "name_ascii": "Brasserie des Belleville",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "La Croisette (169 rue des Flocons)",
+   "lat": 45.324956,
+   "lon": 6.539074,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 68 93",
+   "note": "Brasserie at La Croisette.",
+   "source": "https://lesmenuires.com/en/brasserie-des-belleville",
+   "sources": [
+    "https://lesmenuires.com/en/brasserie-des-belleville"
+   ],
+   "coord_source": "OSM address point for 169 rue des Flocons (via Photon), not a venue pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "La Ferme de Reberty",
+   "name_ascii": "La Ferme de Reberty",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "Reberty",
+   "lat": 45.317324,
+   "lon": 6.547159,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 77 01",
+   "note": "Bar-restaurant in an old farm at Reberty, close to the slopes; terrace for the afternoon sun.",
+   "source": "https://lesmenuires.com/en/la-ferme-de-reberty",
+   "sources": [
+    "https://lesmenuires.com/en/la-ferme-de-reberty",
+    "https://www.openstreetmap.org/node/4648366493"
+   ],
+   "coord_source": "OSM node 4648366493",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Peuf Daddy",
+   "name_ascii": "Peuf Daddy",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "Reberty",
+   "lat": 45.314626,
+   "lon": 6.543058,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 9 81 90 34 96",
+   "note": "Bar-restaurant in the Reberty area.",
+   "source": "https://lesmenuires.com/en/peuf-daddy",
+   "sources": [
+    "https://lesmenuires.com/en/peuf-daddy",
+    "https://www.openstreetmap.org/node/9484190661"
+   ],
+   "coord_source": "OSM node 9484190661",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Maison de Savoy",
+   "name_ascii": "La Maison de Savoy",
+   "village": "Les Menuires",
+   "sub_area": "Les Menuires",
+   "part": "Reberty 1850",
+   "lat": 45.31519,
+   "lon": 6.544275,
+   "kind": "restaurant",
+   "hours": "OSM tag: daily 09:00–22:00. Confirm.",
+   "phone": "+33 4 79 00 61 06",
+   "note": "Bar-restaurant at Reberty 1850.",
+   "source": "https://lesmenuires.com/en/la-maison-de-savoy",
+   "sources": [
+    "https://lesmenuires.com/en/la-maison-de-savoy",
+    "https://www.openstreetmap.org/node/11991893319",
+    "https://lamaisondesavoy.com/"
+   ],
+   "coord_source": "OSM node 11991893319",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Malaysia",
+   "name_ascii": "Malaysia",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Under the central square (Rue de Caron)",
+   "lat": 45.29803,
+   "lon": 6.581668,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 05 25",
+   "website": "https://www.malaysia-valthorens.com/",
+   "note": "Large underground club beneath the main square; DJ sets and live concerts. The best-known club in the resort.",
+   "source": "https://www.openstreetmap.org/node/597414807",
+   "sources": [
+    "https://www.openstreetmap.org/node/597414807",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens",
+    "https://www.malaysia-valthorens.com/"
+   ],
+   "coord_source": "OSM node 597414807",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Klub Summit",
+   "name_ascii": "Klub Summit",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Central bar district",
+   "lat": 45.296888,
+   "lon": 6.585348,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "website": "https://www.klubsummit.com/",
+   "note": "Club in the central bar area, electro and techno nights.",
+   "source": "https://www.openstreetmap.org/node/13575530757",
+   "sources": [
+    "https://www.openstreetmap.org/node/13575530757",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens",
+    "https://www.klubsummit.com/"
+   ],
+   "coord_source": "OSM node 13575530757",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Jackie",
+   "name_ascii": "Jackie",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Immeuble Le Val Thorens",
+   "lat": 45.297029,
+   "lon": 6.583758,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 6 36 17 10 95",
+   "website": "https://www.jackie-valthorens.com/",
+   "note": "Upmarket club paired with the Yuki Yama Asian restaurant, so dinner can roll into the night.",
+   "source": "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens",
+   "sources": [
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens",
+    "https://www.jackie-valthorens.com/",
+    "https://www.openstreetmap.org/node/13575452876"
+   ],
+   "coord_source": "OSM node 13575452876 of the partner restaurant Yuki Yama in the same building (Immeuble Le Val Thorens); no pin for the club itself",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Café Snesko",
+   "name_ascii": "Cafe Snesko",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Centre",
+   "lat": 45.296938,
+   "lon": 6.585238,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Après bar with live music and DJs, a favourite in the centre.",
+   "source": "https://www.cafesnesko.com/",
+   "sources": [
+    "https://www.cafesnesko.com/"
+   ],
+   "coord_source": "venue site schema.org pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Saloon",
+   "name_ascii": "Le Saloon",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Rue de Gebroulaz",
+   "lat": 45.297469,
+   "lon": 6.585059,
+   "kind": "après",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Big après bar with live bands and DJs and an international crowd.",
+   "source": "https://saloonbar.com/",
+   "sources": [
+    "https://saloonbar.com/"
+   ],
+   "coord_source": "venue site schema.org pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Wild and Savage",
+   "name_ascii": "Wild and Savage",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Centre",
+   "lat": 45.297899,
+   "lon": 6.580807,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 06 42 41",
+   "note": "Bar mixed with a clothing boutique; DJ sets and live acts.",
+   "source": "https://www.openstreetmap.org/node/7266477517",
+   "sources": [
+    "https://www.openstreetmap.org/node/7266477517",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens"
+   ],
+   "coord_source": "OSM node 7266477517",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Le Zinc (Fahrenheit Seven)",
+   "name_ascii": "Le Zinc (Fahrenheit Seven)",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Rue de la Lombarde",
+   "lat": 45.295298,
+   "lon": 6.584046,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": "+33 4 79 00 04 04",
+   "note": "Bar of the Fahrenheit Seven hotel, with long shared tables and Savoyard food.",
+   "source": "https://www.openstreetmap.org/node/7475361743",
+   "sources": [
+    "https://www.openstreetmap.org/node/7475361743",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens",
+    "https://www.fahrenheitseven.com/en/restaurant-bar-val-thorens/bar-restaurant-val-thorens-le-zinc.html"
+   ],
+   "coord_source": "OSM node 7475361743",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "The Shamrock",
+   "name_ascii": "The Shamrock",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Rue du Soleil",
+   "lat": 45.296718,
+   "lon": 6.581388,
+   "kind": "bar",
+   "hours": "OSM tag: daily 16:00–02:00. Confirm.",
+   "phone": "+33 4 79 00 20 27",
+   "website": "http://shamrock-pub-valthorens.com/",
+   "note": "Irish pub with live music and sing-alongs.",
+   "source": "https://www.openstreetmap.org/node/2419309090",
+   "sources": [
+    "https://www.openstreetmap.org/node/2419309090",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens",
+    "http://shamrock-pub-valthorens.com/"
+   ],
+   "coord_source": "OSM node 2419309090",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ],
+   "conflicts": [
+    "Phone: OSM +33 4 79 00 03 53 vs les3vallees.com +33 4 79 00 20 27."
+   ]
+  },
+  {
+   "name": "The Frog and Roastbeef",
+   "name_ascii": "The Frog and Roastbeef",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Rue de Gebroulaz",
+   "lat": 45.297686,
+   "lon": 6.584979,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "British pub, often called the highest pub in Europe; sport, quizzes and live music.",
+   "source": "https://www.openstreetmap.org/node/2096804657",
+   "sources": [
+    "https://www.openstreetmap.org/node/2096804657",
+    "https://www.thefrogvt.com/"
+   ],
+   "coord_source": "OSM node 2096804657",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "conflicts": [
+    "A second OSM node 'The Frog' (14377421801, restaurant) is about 600 m west at 45.298751, 6.577275; may be a second site or an error."
+   ]
+  },
+  {
+   "name": "O'Connells",
+   "name_ascii": "O'Connells",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Centre",
+   "lat": 45.297409,
+   "lon": 6.585209,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Irish pub in the centre.",
+   "source": "https://www.openstreetmap.org/node/11739088887",
+   "sources": [
+    "https://www.openstreetmap.org/node/11739088887"
+   ],
+   "coord_source": "OSM node 11739088887",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Red Fox",
+   "name_ascii": "Red Fox",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Centre (north)",
+   "lat": 45.300087,
+   "lon": 6.579441,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Pub in the upper part of the resort.",
+   "source": "https://www.openstreetmap.org/node/12369400000",
+   "sources": [
+    "https://www.openstreetmap.org/node/12369400000"
+   ],
+   "coord_source": "OSM node 12369400000",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Baramix",
+   "name_ascii": "Le Baramix",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Centre",
+   "lat": 45.298092,
+   "lon": 6.580003,
+   "kind": "night",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Bar that turns into a club late; usually free entry.",
+   "source": "https://www.openstreetmap.org/node/11048185720",
+   "sources": [
+    "https://www.openstreetmap.org/node/11048185720"
+   ],
+   "coord_source": "OSM node 11048185720",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Le Roy Bar (Hôtel Le Fitz Roy)",
+   "name_ascii": "Le Roy Bar (Hotel Le Fitz Roy)",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Centre",
+   "lat": 45.29822,
+   "lon": 6.583006,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Calm hotel bar of the Fitz Roy.",
+   "source": "https://www.openstreetmap.org/node/12633146240",
+   "sources": [
+    "https://www.openstreetmap.org/node/12633146240",
+    "https://www.beaumier.com/fr/proprietes/hotel-le-fitz-roy/gastronomie/"
+   ],
+   "coord_source": "OSM node 12633146240",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "La Cave",
+   "name_ascii": "La Cave",
+   "village": "Val Thorens",
+   "sub_area": "Val Thorens",
+   "part": "Centre",
+   "lat": 45.298874,
+   "lon": 6.585417,
+   "kind": "bar",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Pub and restaurant in the centre.",
+   "source": "https://www.openstreetmap.org/node/6404760468",
+   "sources": [
+    "https://www.openstreetmap.org/node/6404760468"
+   ],
+   "coord_source": "OSM node 6404760468",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Les 4 Vallées",
+   "name_ascii": "Les 4 Vallees",
+   "village": "Orelle",
+   "sub_area": "Orelle",
+   "part": "Francoz (gondola base)",
+   "lat": 45.207726,
+   "lon": 6.545848,
+   "kind": "bar",
+   "hours": "21 Nov 2026–2 May 2027, daily 08:00–19:30 (orelle.net).",
+   "phone": "+33 4 79 56 88 08",
+   "note": "Friendly village pub near the Orelle gondola base, sunny terrace from March; snacks. orelle.net files it under shops and services because it also sells bread to order and cigarettes, but it is a bar.",
+   "source": "https://orelle.net/item/village/shopping-and-services/312033",
+   "sources": [
+    "https://orelle.net/item/village/shopping-and-services/312033",
+    "https://www.les3vallees.com/en/experiences/where-to-go-out-in-orelle",
+    "https://www.openstreetmap.org/node/1211197369"
+   ],
+   "coord_source": "orelle.net map pin; OSM node 1211197369 agrees within 15 m",
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ],
+   "conflicts": [
+    "Phone taken from the les3vallees.com card order; orelle.net shows no phone. Confirm."
+   ]
+  },
+  {
+   "name": "Hôtel de Francoz (restaurant)",
+   "name_ascii": "Hotel de Francoz (restaurant)",
+   "village": "Orelle",
+   "sub_area": "Orelle",
+   "part": "Francoz (gondola base)",
+   "lat": 45.207908,
+   "lon": 6.544554,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Hotel restaurant beside Les 4 Vallées near the gondola base. Found only in OSM.",
+   "source": "https://www.openstreetmap.org/node/11446028240",
+   "sources": [
+    "https://www.openstreetmap.org/node/11446028240"
+   ],
+   "coord_source": "OSM node 11446028240",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "open"
+   ]
+  },
+  {
+   "name": "Chez Kathy",
+   "name_ascii": "Chez Kathy",
+   "village": "Orelle",
+   "sub_area": "Orelle",
+   "part": "Casse-Combe",
+   "lat": 45.208477,
+   "lon": 6.55149,
+   "kind": "restaurant",
+   "hours": "No hours published. Confirm.",
+   "phone": null,
+   "note": "Small restaurant in the Orelle valley, about 600 m east of the gondola base. Found only in OSM.",
+   "source": "https://www.openstreetmap.org/node/12480731547",
+   "sources": [
+    "https://www.openstreetmap.org/node/12480731547"
+   ],
+   "coord_source": "OSM node 12480731547",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "open"
+   ]
+  }
+ ],
+ "per_village": {
+  "Courchevel 1850": 18,
+  "Courchevel Moriond (1650)": 6,
+  "Courchevel Village (1550)": 3,
+  "Courchevel Le Praz (1300)": 3,
+  "La Tania": 4,
+  "Méribel": 15,
+  "Méribel-Mottaret": 5,
+  "Méribel Village": 3,
+  "Brides-les-Bains": 8,
+  "Saint-Martin-de-Belleville": 12,
+  "Les Menuires": 18,
+  "Val Thorens": 14,
+  "Orelle": 3
+ },
+ "per_village_kind": {
+  "Brides-les-Bains/bar": 5,
+  "Brides-les-Bains/night": 1,
+  "Brides-les-Bains/restaurant": 2,
+  "Courchevel 1850/après": 3,
+  "Courchevel 1850/bar": 9,
+  "Courchevel 1850/night": 1,
+  "Courchevel 1850/restaurant": 5,
+  "Courchevel Le Praz (1300)/bar": 2,
+  "Courchevel Le Praz (1300)/restaurant": 1,
+  "Courchevel Moriond (1650)/après": 2,
+  "Courchevel Moriond (1650)/bar": 4,
+  "Courchevel Village (1550)/bar": 1,
+  "Courchevel Village (1550)/restaurant": 2,
+  "La Tania/après": 1,
+  "La Tania/bar": 2,
+  "La Tania/restaurant": 1,
+  "Les Menuires/après": 5,
+  "Les Menuires/bar": 6,
+  "Les Menuires/night": 3,
+  "Les Menuires/restaurant": 4,
+  "Méribel Village/après": 2,
+  "Méribel Village/restaurant": 1,
+  "Méribel-Mottaret/après": 3,
+  "Méribel-Mottaret/bar": 1,
+  "Méribel-Mottaret/night": 1,
+  "Méribel/après": 2,
+  "Méribel/bar": 11,
+  "Méribel/night": 1,
+  "Méribel/restaurant": 1,
+  "Orelle/bar": 1,
+  "Orelle/restaurant": 2,
+  "Saint-Martin-de-Belleville/après": 1,
+  "Saint-Martin-de-Belleville/bar": 6,
+  "Saint-Martin-de-Belleville/restaurant": 5,
+  "Val Thorens/après": 2,
+  "Val Thorens/bar": 8,
+  "Val Thorens/night": 4
+ },
+ "confirm_count": 108,
+ "gaps": [
+  "Orelle: 3 spots. Les 4 Vallées is the only bar; the two restaurants (Hôtel de Francoz, Chez Kathy) come from OSM only. No other bar, après or night spot found in les3vallees.com, orelle.net or OSM.",
+  "Méribel Village: 3 spots (La Terrasse du Village, Le Lodge du Village with a local-guide pin, Le Bo à Mil from OSM). No other bar found.",
+  "Courchevel Village (1550): 3 spots (Le Catérail is the only bar; plus two restaurants). Courchevel Le Praz (1300): 3 spots. La Descente (Le Praz tapas bar, on the les3vallees.com list) left out: its courchevel.com page now returns 404 and its website domain does not resolve; may have closed.",
+  "Le Piaf (Courchevel 1850): on the les3vallees.com list as a nightclub, but no address, OSM point or courchevel.com page found, and its own website lists only Paris, Megève and Val d'Isère. Left out.",
+  "Sully's (Méribel): on the les3vallees.com list, but sullysmeribel.com now redirects to La Taverne's site, and no pin was found (an OSM 'O'Sullivan's' pub sits in Mussillon, 600 m north). Left out; may have closed or merged.",
+  "Les Saint-Pères (Méribel nightclub): on the les3vallees.com list at Route Albert Gacon, Parc Olympique, but no pin found. Hide Club (meribel.net) is at the same address and may be the same venue under a new name. Left out.",
+  "Val Thorens: Crewzer (pub on the les3vallees.com list), Rhum Box and Au Perchoir (named in guides) left out: no address or pin found outside valthorens.com, which this agent may not read.",
+  "Le Barillon (St Martin, on the st-martin-belleville.com bar list, phone +33 4 79 09 48 65): no pin found. Left out.",
+  "Le QG, La Marmite and La Chouette (Les Bruyères) share Zig Zag's address (479 rue des Bruyères); not added as separate pins.",
+  "Few spots have 2026/27 hours: only Le 1856, Le 8611 (Courchevel) and Les 4 Vallées (Orelle) carry dated 2026/27 times. Most hours need confirming."
+ ],
+ "left_out": [
+  "Le Rond Point (Méribel) and Le Setor (Les Menuires, Bruyères): removed; they are in the huts files (on-slope or on the official piste-map hut icon). Area Head decision, 2 Dec 2026.",
+  "Handed over by the huts researchers and not added: Chez Bif (Mottaret; OSM tags it fast food, a takeaway snack at the foot of the slopes, not a bar or restaurant), La Cima (third restaurant of the K2 Altitude hotel, same building and pin as Le 1856, Base Kamp and L'Altitude), Le Village Igloo (Val Thorens; a booked igloo dining experience, no pin found outside valthorens.com).",
+  "La Croisette front-de-neige restaurants (Les Menuires): covered by the Croisette entries already in the file (Le Skilt, Le Tilbury, Le Capricorne, Le Comptoir, Jacks, Brasserie des Belleville, Grizzly's); the other snack-type places on that front (e.g. La Trattoria, Brelin snack bar) were not added.",
+  "On-slope huts and slope bars (for the huts researchers): La Folie Douce Méribel-Courchevel (Saulire Express mid-station), Tipi Méribel (piste de l'Aigle), La Folie Douce Val Thorens, 360 Val Thorens (on the slopes, OSM node 11417060873), the Les Menuires 'mountain chalets' list (Chez Pépé Nicolas, L'Alpage, L'Antigel, L'Eskis, La Loy, Lake Lou Refuge, Le 2800, Le Bouche à Oreille, Le Chalet de la Masse, Le Chalet du Sunny, Le Corbeleys, Le Grand Lac, Le Maya Altitude, Le Mont de la Chambre, Les Roches Blanches, Roc Seven) and the same huts on the St Martin bar list.",
+  "Summer-only or out-of-season in Brides-les-Bains: Blue Night nightclub (1 Apr–31 Oct, Thu and Sat; on the les3vallees.com list but its listing is summer-only), Les Voûtes du Parc (listing June–November, dated 2020), Chez Dada restaurant and wine bar (1 May–31 Oct), La Maison de Marielle, Tisannerie de la Source. Le Jack Pub (Héliantis) is listed as temporarily closed.",
+  "Shops and services are not included (e.g. Les 4 Vallées' bread and cigarettes are only noted).",
+  "Hotel restaurants and many ordinary restaurants on the tourist-office lists were not all added; the file keeps the well-known bars, après and night spots and a few notable restaurants per village.",
+  "Mauricette in the Sky (Les Menuires, Pure Valley building at the north end of La Croisette): not on the les3vallees.com picks; left out for size."
+ ],
+ "conflicts_summary": [
+  "La Ferme Saint-Amour: courchevel.com gives the same pin and street address (90 route des Chenus) as the Chabichou bar; the pin may be the hotel's, not the farm building.",
+  "L'Equipe: OSM node 13376602477 'Maison Tournier' is about 270 m east (45.414388, 6.635458); may be a different part of the group.",
+  "Le Catérail: Phone: courchevel.com 04 79 24 31 49 vs les3vallees.com +33 4 79 23 22 82.",
+  "La Fabrik: Two brides-les-bains.com listings give different seasons (all year vs 16 Apr–31 Oct).",
+  "The Shamrock: Phone: OSM +33 4 79 00 03 53 vs les3vallees.com +33 4 79 00 20 27.",
+  "The Frog and Roastbeef: A second OSM node 'The Frog' (14377421801, restaurant) is about 600 m west at 45.298751, 6.577275; may be a second site or an error.",
+  "Les 4 Vallées: Phone taken from the les3vallees.com card order; orelle.net shows no phone. Confirm."
+ ],
+ "sources": [
+  "https://www.les3vallees.com/en/experiences/where-to-go-out-in-courchevel",
+  "https://www.les3vallees.com/en/experiences/where-to-go-out-in-meribel",
+  "https://www.les3vallees.com/en/experiences/where-to-go-out-in-les-menuires-and-saint-martin-de-belleville",
+  "https://www.les3vallees.com/en/experiences/where-to-go-out-in-brides-les-bains",
+  "https://www.les3vallees.com/en/experiences/where-to-go-out-in-orelle",
+  "https://www.les3vallees.com/en/experiences/where-to-go-out-in-val-thorens",
+  "https://courchevel.com/en/bars-et-discotheques/ and venue pages https://courchevel.com/en/a/<venue> (schema.org pins, phones, opening periods)",
+  "https://www.meribel.net/en/apidae/<venue>/ (pins and addresses; venue phones are hidden)",
+  "https://lesmenuires.com/en/<venue> (phones, addresses, categories; no pins)",
+  "https://st-martin-belleville.com/en/bars-in-winter and venue pages (phones, websites; no pins)",
+  "https://www.brides-les-bains.com/hiver/en/resort-guide/restaurant-pub-casino/ (pins, phones, opening periods)",
+  "https://orelle.net/item/village/shopping-and-services/312033",
+  "OpenStreetMap (Overpass extract 1 Dec 2026; Photon search https://photon.komoot.io on 2 Dec 2026)",
+  "Venue websites as cited per spot (saloonbar.com and cafesnesko.com for pins)"
+ ]
+}
