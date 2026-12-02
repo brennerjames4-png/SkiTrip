@@ -1,5 +1,5 @@
 {
- "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts (official lift names to flip after the altitude check), nameRuns ({osm: [way ids], run: official name, sub_area, why}: OSM ways that belong to an official run) and extendLift ({lift, end, m?}). removeRuns here: the 59 OSM freeride/backcountry lines that are not official ski routes (Builder decision, NOTES.md).",
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts (official lift names to flip after the altitude check), nameRuns ({osm: [way ids], run: official name, sub_area, why}: OSM ways that belong to an official run) and extendLift ({lift, end, m?}). removeRuns here: the 59 OSM freeride/backcountry lines that are not official ski routes (Builder decision, NOTES.md), and the Klösterle Sonnenkopf pistes the bbox clips (out of scope).",
  "huts": [],
  "streetRenames": [],
  "removeRuns": [
@@ -297,6 +297,156 @@
    "osm": 1471895853,
    "name_osm": "Hinteres Maroital",
    "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 49852975,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852979,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852980,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852982,
+   "name_osm": "Hintere Muriabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 3): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852987,
+   "name_osm": "Verbindung Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 3a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852988,
+   "name_osm": "Abfahrt Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852989,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852990,
+   "name_osm": "Verbindung zu Abfahrt 3",
+   "why": "Klösterle Sonnenkopf piste (ref 9a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852993,
+   "name_osm": "Abfahrt Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49853005,
+   "name_osm": "Skiroute Klösterle Dorfmitte",
+   "why": "Klösterle Sonnenkopf piste (ref 12): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 91269902,
+   "name_osm": "Slalomhang (WISBI Strecke)",
+   "why": "Klösterle Sonnenkopf piste (ref 6): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 148715729,
+   "name_osm": "Klostertaler Abfahrt (Bärenloch)",
+   "why": "Klösterle Sonnenkopf piste (ref 10): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 148715730,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 162890267,
+   "name_osm": "Mittlere Muriabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 2): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 580671988,
+   "name_osm": "Hintere Muriabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 3): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 580672002,
+   "name_osm": "Abfahrt Schlossboden",
+   "why": "Klösterle Sonnenkopf piste (ref 11): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 580672007,
+   "name_osm": "Skiroute Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 14): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1102901478,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978428,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978429,
+   "name_osm": "Skiroute Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 14): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978430,
+   "name_osm": "Abfahrt Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978431,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425241722,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425241724,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425626470,
+   "name_osm": "Talabfahrt Vermalen",
+   "why": "Klösterle Sonnenkopf piste (ref 4a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425626471,
+   "name_osm": "Talabfahrt Vermalen",
+   "why": "Klösterle Sonnenkopf piste (ref 4a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425658258,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1460165160,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1460165162,
+   "name_osm": "Verbindung Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 3a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1466689789,
+   "name_osm": "Rossfall",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed (second Rossfall way, inside the box since it was extended south)"
   }
  ],
  "forceFlipLifts": [],

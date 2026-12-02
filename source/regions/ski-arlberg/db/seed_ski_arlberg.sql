@@ -5,7 +5,7 @@
 -- number) at merge; Ski Arlberg is hidden in region.json, so db/gen_regions.mjs leaves it out of 006 until then.
 begin;
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('ski-arlberg', 'Ski Arlberg', 'AT', 'Europe/Vienna', 47.187, 10.187, 47.098, 10.062, 47.276, 10.312, 'ski-arlberg-v1')
+values ('ski-arlberg', 'Ski Arlberg', 'AT', 'Europe/Vienna', 47.187, 10.187, 47.088, 10.062, 47.276, 10.312, 'ski-arlberg-v1')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
@@ -139,7 +139,7 @@ from regions r cross join (values
   ('town:stuben', 'town', 'Stuben', 47.137301, 10.159995, 1409, null, null, null, 'Stuben', false, null, 'map bundle'),
   ('town:zurs', 'town', 'Zürs', 47.169004, 10.164001, 1717, null, null, null, 'Zürs', false, null, 'map bundle'),
   ('town:lech', 'town', 'Lech', 47.2097, 10.141596, 1444, null, null, null, 'Lech', false, null, 'map bundle'),
-  ('town:oberlech', 'town', 'Oberlech', 47.217003, 10.136996, 1642, null, null, null, 'Oberlech', false, null, 'map bundle'),
+  ('town:oberlech', 'town', 'Oberlech', 47.217003, 10.136996, 1641, null, null, null, 'Oberlech', false, null, 'map bundle'),
   ('town:zug', 'town', 'Zug', 47.200499, 10.109502, 1510, null, null, null, 'Zug', false, null, 'map bundle'),
   ('town:warth', 'town', 'Warth', 47.255999, 10.182995, 1495, null, null, null, 'Warth', false, null, 'map bundle'),
   ('town:schrocken', 'town', 'Schröcken', 47.257996, 10.092002, 1269, null, null, null, 'Schröcken', false, null, 'map bundle'),

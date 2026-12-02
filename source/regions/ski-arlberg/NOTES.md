@@ -3,36 +3,36 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 05:59 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 06:13 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
 - **Terrain:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Tiles: Copernicus_DSM_COG_10_N47_00_E010_00_DEM (AWS open data, `copernicus-dem-30m`). Sampled to the 45 m grid (no profile fitting; gradients are the DEM's). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.
 - **Forests:** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.
-- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass-api.de/api/interpreter), fetched 2026-12-02 05:34 UTC, OSM data as of 2026-12-02T05:33:36Z.
+- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass-api.de/api/interpreter), fetched 2026-12-02 06:13 UTC, OSM data as of 2026-12-02T06:11:28Z.
 - **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).
 
 ### Terrain
 
-- Grid 421 × 441 = 185,661 nodes at 45 m over bbox s 47.098 w 10.062 n 47.276 e 10.312.
-- Height range 1018–2794 m. `hm.txt` is Uint16 of (h − 900) × 10, so it covers 900–7453 m: no clipping.
-- Tree cover by height band (WorldCover): 1000: 34%; 1100: 60%; 1200: 71%; 1300: 73%; 1400: 65%; 1500: 60%; 1600: 52%; 1700: 40%; 1800: 29%; 1900: 17%; 2000: 6%; 2100: 1%; 2200: 0%; 2300: 0%; 2400: 0%; 2500: 0%; 2600: 0%; 2700: 0%.
+- Grid 421 × 466 = 196,186 nodes at 45 m over bbox s 47.088 w 10.062 n 47.276 e 10.312.
+- Height range 1018–2858 m. `hm.txt` is Uint16 of (h − 900) × 10, so it covers 900–7453 m: no clipping.
+- Tree cover by height band (WorldCover): 1000: 34%; 1100: 60%; 1200: 71%; 1300: 73%; 1400: 65%; 1500: 61%; 1600: 52%; 1700: 41%; 1800: 30%; 1900: 18%; 2000: 6%; 2100: 1%; 2200: 0%; 2300: 0%; 2400: 0%; 2500: 0%; 2600: 0%; 2700: 0%.
 
 ### Lifts: official altitudes vs terrain
 
-84 of 85 official lifts drawn from OSM. 154 of 168 stations are within ±15 m of the official altitude; 11 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 45 m grid at the OSM end point, as the app shows it.
+84 of 85 official lifts drawn from OSM. 153 of 168 stations are within ±15 m of the official altitude; 13 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 45 m grid at the OSM end point, as the app shows it.
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
 | None | Übungshangbahn | c | 1718 | 1716 (-2) | 1829 | 1823 (-6) |  |
 | None | Albonabahn I | g | 1408 | 1411 (+3) | 1845 | 1837 (-8) |  |
 | None | Valfagehrbahn | c | 1663 | 1661 (-2) | 2280 | 2271 (-9) |  |
-| None | Arlenmähderbahn | c | 1834 | 1825 (-9) | 2331 | 2321 (-10) |  |
-| None | Schindlergratbahn | g | 2039 | 2025 (-14) | 2642 | 2560 (-82) | top off > 15 m |
+| None | Arlenmähderbahn | c | 1834 | 1825 (-9) | 2331 | 2320 (-11) |  |
+| None | Schindlergratbahn | g | 2039 | 2025 (-14) | 2642 | 2561 (-81) | top off > 15 m |
 | None | Mattunbahn | c | 1675 | 1668 (-7) | 1885 | 1875 (-10) |  |
-| None | Kapallbahn | c | 1846 | 1839 (-7) | 2328 | 2321 (-7) |  |
-| None | Steffisalp-Express | c | 1518 | 1516 (-2) | 1887 | 1883 (-4) |  |
-| None | Wannenkopfbahn (Übungslift) | c | 1518 | 1514 (-4) | 1599 | 1595 (-4) |  |
+| None | Kapallbahn | c | 1846 | 1839 (-7) | 2328 | 2322 (-6) |  |
+| None | Steffisalp-Express | c | 1518 | 1515 (-3) | 1887 | 1884 (-3) |  |
+| None | Wannenkopfbahn (Übungslift) | c | 1518 | 1514 (-4) | 1599 | 1596 (-3) |  |
 | None | Wartherhorn-Express | c | 1762 | 1756 (-6) | 2046 | 2037 (-9) |  |
 | None | Jägeralp-Express | c | 1589 | 1585 (-4) | 2038 | 2027 (-11) |  |
 | None | Hochalpbahn | c | 1914 | 1909 (-5) | 2044 | 2034 (-10) |  |
@@ -40,83 +40,83 @@ Generated 02 Dec 2026 05:59 UTC by `python3 source/pipeline/build_region.py ski-
 | None | Sonnen-Jet | c | 1652 | 1648 (-4) | 2042 | 2033 (-9) |  |
 | None | Ski-Schaukel-Falken (Spielboden) | c | 1696 | 1694 (-2) | 1811 | 1802 (-9) |  |
 | None | Ski-Schaukel-Falken (Körbersee) | c | 1678 | 1675 (-3) | 1811 | 1802 (-9) |  |
-| None | Hexenbodenbahn | c | 1715 | 1713 (-2) | 2246 | 2236 (-10) |  |
+| None | Hexenbodenbahn | c | 1715 | 1713 (-2) | 2246 | 2238 (-8) |  |
 | None | Trittalpbahn | c | 1878 | 1876 (-2) | 2166 | 2156 (-10) |  |
-| None | Muggengratbahn | c | 2150 | 2148 (-2) | 2440 | 2422 (-18) | top off > 15 m |
-| None | Schafalplift | s | 1989 | 1985 (-4) | 2065 | 2051 (-14) |  |
+| None | Muggengratbahn | c | 2150 | 2148 (-2) | 2440 | 2423 (-17) | top off > 15 m |
+| None | Schafalplift | s | 1989 | 1985 (-4) | 2065 | 2049 (-16) | top off > 15 m |
 | None | Schlosskopfbahn | c | 1435 | 1432 (-3) | 1773 | 1766 (-7) |  |
-| None | Schlegelkopfbahn I | c | 1441 | 1439 (-2) | 1808 | 1803 (-5) |  |
+| None | Schlegelkopfbahn I | c | 1441 | 1439 (-2) | 1808 | 1804 (-4) |  |
 | None | Nassereinbahn | g | 1291 | 1285 (-6) | 1863 | 1852 (-11) |  |
 | None | Muldenlift | s | 1305 | 1308 (+3) | 1355 | 1354 (-1) |  |
-| None | Kindlisfeldlift | s | 1300 | 1314 (+14) | 1348 | 1366 (+18) | top off > 15 m |
+| None | Kindlisfeldlift | s | 1300 | 1314 (+14) | 1348 | 1365 (+17) | top off > 15 m |
 | None | Galzigbahn | g | 1320 | 1310 (-10) | 2086 | 2081 (-5) |  |
 | None | Osthangbahn | c | 1854 | 1844 (-10) | 2180 | 2168 (-12) |  |
-| None | Zammermoosbahn | c | 1695 | 1677 (-18) | 2183 | 2175 (-8) | base off > 15 m |
+| None | Zammermoosbahn | c | 1695 | 1676 (-19) | 2183 | 2174 (-9) | base off > 15 m |
 | None | Tanzbödenbahn | c | 1976 | 1964 (-12) | 2180 | 2170 (-10) |  |
 | None | Vallugabahn I | g | 2091 | 2085 (-6) | 2645 | 2631 (-14) |  |
-| None | Vallugabahn II | g | 2642 | 2620 (-22) | 2810 | 2786 (-24) | base off > 15 m, top off > 15 m |
-| None | Albonagratbahn | c | 2085 | 2080 (-5) | 2394 | 2380 (-14) |  |
-| None | St. Christophbahn | c | 1781 | 1775 (-6) | 2182 | 2171 (-11) |  |
-| None | Rendlbahn | g | 1309 | 1303 (-6) | 2030 | 2022 (-8) |  |
-| None | Gampbergbahn | c | 2009 | 1997 (-12) | 2400 | 2394 (-6) |  |
-| None | Riffelbahn I | c | 1888 | 1879 (-9) | 2432 | 2421 (-11) |  |
-| None | Riffelbahn II | c | 2293 | 2287 (-6) | 2645 | 2633 (-12) |  |
-| None | Gampenbahn | c | 1310 | 1308 (-2) | 1850 | 1841 (-9) |  |
-| None | Karhornbahn | c | 1930 | 1924 (-6) | 2056 | 2046 (-10) |  |
-| None | Sonnencruiser | c | 1718 | 1714 (-4) | 1992 | 1982 (-10) |  |
-| None | Kuchlbahn | c | 1649 | 1649 (-0) | 1720 | 1713 (-7) |  |
+| None | Vallugabahn II | g | 2642 | 2618 (-24) | 2810 | 2786 (-24) | base off > 15 m, top off > 15 m |
+| None | Albonagratbahn | c | 2085 | 2080 (-5) | 2394 | 2382 (-12) |  |
+| None | St. Christophbahn | c | 1781 | 1775 (-6) | 2182 | 2172 (-10) |  |
+| None | Rendlbahn | g | 1309 | 1304 (-5) | 2030 | 2024 (-6) |  |
+| None | Gampbergbahn | c | 2009 | 1998 (-11) | 2400 | 2394 (-6) |  |
+| None | Riffelbahn I | c | 1888 | 1881 (-7) | 2432 | 2421 (-11) |  |
+| None | Riffelbahn II | c | 2293 | 2288 (-5) | 2645 | 2633 (-12) |  |
+| None | Gampenbahn | c | 1310 | 1308 (-2) | 1850 | 1840 (-10) |  |
+| None | Karhornbahn | c | 1930 | 1923 (-7) | 2056 | 2046 (-10) |  |
+| None | Sonnencruiser | c | 1718 | 1714 (-4) | 1992 | 1981 (-11) |  |
+| None | Kuchlbahn | c | 1649 | 1648 (-1) | 1720 | 1713 (-7) |  |
 | None | Übungslift Oberlech | s | 1634 | 1630 (-4) | 1721 | 1714 (-7) |  |
-| None | Kriegerhornbahn | c | 1801 | 1799 (-2) | 2172 | 2157 (-15) |  |
+| None | Kriegerhornbahn | c | 1801 | 1799 (-2) | 2172 | 2158 (-14) |  |
 | None | Weibermahdbahn | c | 1786 | 1778 (-8) | 1923 | 1911 (-12) |  |
-| None | Maassbahn | c | 1710 | 1698 (-12) | 2054 | 2044 (-10) |  |
+| None | Maassbahn | c | 1710 | 1697 (-13) | 2054 | 2045 (-9) |  |
 | None | Übungslift Gampen I | s | 1840 | 1828 (-12) | 1911 | 1901 (-10) |  |
-| None | Schüttbodenlift | s | 1977 | 1976 (-1) | 2132 | 2123 (-9) |  |
-| None | Maienseelift I + II | s | 1750 | 1768 (+18) | 1857 | 1866 (+9) | base off > 15 m |
-| None | Maienseelift II | s | 1750 | 1769 (+19) | 1857 | 1866 (+9) | base off > 15 m |
-| None | Salzbödenlift | s | 1950 | 1942 (-8) | 2044 | 2042 (-2) |  |
-| None | Übungslift Gampen II | s | 1840 | 1828 (-12) | 1878 | 1865 (-13) |  |
+| None | Schüttbodenlift | s | 1977 | 1976 (-1) | 2132 | 2124 (-8) |  |
+| None | Maienseelift I + II | s | 1750 | 1768 (+18) | 1857 | 1864 (+7) | base off > 15 m |
+| None | Maienseelift II | s | 1750 | 1768 (+18) | 1857 | 1864 (+7) | base off > 15 m |
+| None | Salzbödenlift | s | 1950 | 1941 (-9) | 2044 | 2042 (-2) |  |
+| None | Übungslift Gampen II | s | 1840 | 1828 (-12) | 1878 | 1866 (-12) |  |
 | None | Nassereinlift | s | 1290 | 1294 (+4) | 1350 | 1341 (-9) |  |
 | None | Fangbahn | c | 1317 | 1315 (-2) | 1581 | 1580 (-1) |  |
-| None | Walchlift | s | 1408 | 1414 (+6) | 1532 | 1540 (+8) |  |
-| None | Rüfikopfbahn I | g | 1460 | 1448 (-12) | 2350 | 2324 (-26) | top off > 15 m |
+| None | Walchlift | s | 1408 | 1414 (+6) | 1532 | 1539 (+7) |  |
+| None | Rüfikopfbahn I | g | 1460 | 1448 (-12) | 2350 | 2322 (-28) | top off > 15 m |
 | None | Rüfikopfbahn II | g | 1457 | 1450 (-7) | 2345 | 2328 (-17) | top off > 15 m |
 | None | Schlegelkopfbahn II | c | 1441 | 1439 (-2) | 1829 | 1821 (-8) |  |
 | None | Übungslift St. Christoph | s | 1766 | 1768 (+2) | 1782 | 1778 (-4) |  |
-| None | Nasserein-Kinderpark (Übungslift) | s | 1315 | 1301 (-14) | 1323 | 1311 (-12) |  |
-| None | Angerlift | s | 1408 | 1407 (-1) | 1453 | 1438 (-15) |  |
-| None | Bergbahn Lech-Oberlech | g | 1442 | 1436 (-6) | 1659 | 1648 (-11) |  |
-| None | Petersbodenbahn | c | 1645 | 1646 (+1) | 1930 | 1923 (-7) |  |
-| None | Rotschrofenbahn | c | 1866 | 1857 (-9) | 2132 | 2123 (-9) |  |
+| None | Nasserein-Kinderpark (Übungslift) | s | 1315 | 1302 (-13) | 1323 | 1312 (-11) |  |
+| None | Angerlift | s | 1408 | 1407 (-1) | 1453 | 1438 (-15) | top off > 15 m |
+| None | Bergbahn Lech-Oberlech | g | 1442 | 1437 (-5) | 1659 | 1648 (-11) |  |
+| None | Petersbodenbahn | c | 1645 | 1645 (+0) | 1930 | 1923 (-7) |  |
+| None | Rotschrofenbahn | c | 1866 | 1857 (-9) | 2132 | 2122 (-10) |  |
 | None | Körbliftle | s | 1658 | 1659 (+1) | 1680 | 1686 (+6) |  |
-| None | Balmengratlift | s | 2099 | 2087 (-12) | 2094 | 2087 (-7) |  |
-| None | Seekopfbahn | c | 1698 | 1696 (-2) | 2212 | 2200 (-12) |  |
-| None | Zürserseebahn | c | 1720 | 1719 (-1) | 2211 | 2202 (-9) |  |
-| None | Schöngrabenlift | s | 2067 | 2091 (+24) | 2302 | 2323 (+21) | base off > 15 m, top off > 15 m |
-| None | Vallugalift | s | 2464 | 2456 (-8) | 2578 | 2571 (-7) |  |
-| None | Rauzlift | s | 1630 | 1638 (+8) | 1672 | 1661 (-11) |  |
-| None | Hasensprungbahn | c | 1869 | 1863 (-6) | 2050 | 2038 (-12) |  |
+| None | Balmengratlift | s | 2099 | 2086 (-13) | 2094 | 2087 (-7) |  |
+| None | Seekopfbahn | c | 1698 | 1697 (-1) | 2212 | 2201 (-11) |  |
+| None | Zürserseebahn | c | 1720 | 1719 (-1) | 2211 | 2201 (-10) |  |
+| None | Schöngrabenlift | s | 2067 | 2091 (+24) | 2302 | 2324 (+22) | base off > 15 m, top off > 15 m |
+| None | Vallugalift | s | 2464 | 2457 (-7) | 2578 | 2570 (-8) |  |
+| None | Rauzlift | s | 1630 | 1637 (+7) | 1672 | 1661 (-11) |  |
+| None | Hasensprungbahn | c | 1869 | 1864 (-5) | 2050 | 2038 (-12) |  |
 | None | Steinmähderbahn | c | 1822 | 1816 (-6) | 2309 | 2305 (-4) |  |
-| None | Zugerbergbahn | g | 1486 | 1489 (+3) | 2091 | 2084 (-7) |  |
+| None | Zugerbergbahn | g | 1486 | 1489 (+3) | 2091 | 2085 (-6) |  |
 | None | Auenfeldjet | g | 1719 | 1714 (-5) | 1786 | 1778 (-8) |  |
-| None | Kitzeliftle (Übungslift) | s | 1483 | 1483 (-0) | 1493 | 1495 (+2) |  |
+| None | Kitzeliftle (Übungslift) | s | 1483 | 1483 (-0) | 1493 | 1494 (+1) |  |
 | None | Hinterwieslift | s | 1475 | 1479 (+4) | 1662 | 1663 (+1) |  |
 | None | Übungslift Flühen | s | 1456 | 1450 (-6) | 1537 | 1533 (-4) |  |
 | None | Babylift Zürs | s | 1724 | 1719 (-5) | 1781 | 1791 (+10) |  |
-| None | Flexenbahn | g | 1665 | 1646 (-19) | 2227 | 2212 (-15) | base off > 15 m, top off > 15 m |
-| None | Trittkopfbahn II | g | 2227 | 2213 (-14) | 2420 | 2416 (-4) |  |
+| None | Flexenbahn | g | 1665 | 1646 (-19) | 2227 | 2214 (-13) | base off > 15 m |
+| None | Trittkopfbahn II | g | 2227 | 2213 (-14) | 2420 | 2414 (-6) |  |
 | None | Trittkopfbahn I | g | 1724 | 1717 (-7) | 2227 | 2213 (-14) |  |
-| None | Albonabahn II | g | 1641 | 1636 (-5) | 2321 | 2311 (-10) |  |
-| None | Dorfbahn Warth | g | 1499 | 1499 (-0) | 1575 | 1568 (-7) |  |
-| None | Madlochbahn | c | 2161 | 2158 (-3) | 2446 | 2435 (-11) |  |
+| None | Albonabahn II | g | 1641 | 1636 (-5) | 2321 | 2312 (-9) |  |
+| None | Dorfbahn Warth | g | 1499 | 1498 (-1) | 1575 | 1568 (-7) |  |
+| None | Madlochbahn | c | 2161 | 2159 (-2) | 2446 | 2434 (-12) |  |
 
 Missing from OSM (not drawn): None Superbabylift
 
 ### Runs
 
-- 630 OSM run ways in the box; 551 kept as run pieces (79 removed as phantoms or duplicates).
-- 201 of 206 current official runs matched to OSM; 5 missing from OSM: Riffelkar (St. Anton – St. Christoph – Stuben), Piste Rauzlift (St. Anton – St. Christoph – Stuben), Muggengrat (Lech – Oberlech – Zürs), Sichelmahd (Warth-Schröcken), Lech Familypark (Lech – Oberlech – Zürs).
-- Named OSM runs not on the official list (kept with OSM colour): Aufschließungsweg Hexenboden - Ochsenboden, Karhorn Funcross, Multifunktionsweg Ochsenboden, Speed Check, Speed slalom, Talabfahrt Vermalen, Verbindung Glattingrat, Verbindung zu Abfahrt 3.
-- Piste length on the map by kind: B 130.2 km, K 20.6 km, P 1.6 km, R 76.6 km, U 67.6 km.
+- 634 OSM run ways in the box; 529 kept as run pieces (105 removed as phantoms or duplicates).
+- 202 of 206 current official runs matched to OSM; 4 missing from OSM: Piste Rauzlift (St. Anton – St. Christoph – Stuben), Muggengrat (Lech – Oberlech – Zürs), Sichelmahd (Warth-Schröcken), Lech Familypark (Lech – Oberlech – Zürs).
+- Named OSM runs not on the official list (kept with OSM colour): Aufschließungsweg Hexenboden - Ochsenboden, Karhorn Funcross, Multifunktionsweg Ochsenboden, Speed Check, Speed slalom.
+- Piste length on the map by kind: B 127.4 km, K 19.5 km, P 1.6 km, R 68.8 km, U 64.0 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -124,11 +124,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Kriegeralpe-Petersboden-Oberlech-Lech (200) | Lech – Oberlech – Zürs | 4236 | 3557 | -16.0% | 4677 | 644 | 600 | -6.9% | — | 2038–1438 | outside 5% |
-| Hexenboden Direkte (125) | Lech – Oberlech – Zürs | 1798 | 1635 | -9.1% | 1799 | 466 | 435 | -6.7% | — | 2240–1805 | outside 5% |
-| Steinmännle (181) | Lech – Oberlech – Zürs | 1634 | 1699 | +4.0% | 1654 | 366 | 340 | -7.2% | — | 2328–1989 | outside 5% |
-| Schüttboden-Zürs (185) | Lech – Oberlech – Zürs | 1607 | 1531 | -4.7% | 1507 | 248 | 240 | -3.2% | — | 2116–1876 | within 5% |
-| Madloch - Zug (170) | Lech – Oberlech – Zürs | 4187 | 3810 | -9.0% | 3942 | 954 | 946 | -0.8% | — | 2435–1489 | outside 5% |
+| Kriegeralpe-Petersboden-Oberlech-Lech (200) | Lech – Oberlech – Zürs | 4236 | 3556 | -16.0% | 4677 | 644 | 600 | -6.8% | — | 2038–1438 | outside 5% |
+| Hexenboden Direkte (125) | Lech – Oberlech – Zürs | 1798 | 1635 | -9.1% | 1799 | 466 | 434 | -6.8% | — | 2239–1805 | outside 5% |
+| Steinmännle (181) | Lech – Oberlech – Zürs | 1634 | 1699 | +4.0% | 1654 | 366 | 339 | -7.3% | — | 2328–1989 | outside 5% |
+| Schüttboden-Zürs (185) | Lech – Oberlech – Zürs | 1607 | 1531 | -4.7% | 1507 | 248 | 239 | -3.4% | — | 2116–1876 | within 5% |
+| Madloch - Zug (170) | Lech – Oberlech – Zürs | 4187 | 3810 | -9.0% | 3942 | 954 | 946 | -0.8% | — | 2434–1488 | outside 5% |
 
 ### Huts
 
@@ -136,40 +136,40 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|---|
 | MooserWirt | 1414 | 1409 |
 | Krazy Kanguruh | 1457 | 1451 |
-| Taps | 1458 | 1452 |
+| Taps | 1458 | 1451 |
 | Griabli | 1424 | 1415 |
 | Sennhütte | 1495 | 1484 |
-| ARL ONE | 1502 | 1485 |
-| Thony's | 1483 | 1488 |
-| Gampen Restaurant | 1850 | 1844 |
-| Himmeleck | 1846 | 1843 |
-| Gampen Bar | 1846 | 1842 |
-| Kapall Restaurant | 2330 | 2311 |
+| ARL ONE | 1502 | 1486 |
+| Thony's | 1483 | 1487 |
+| Gampen Restaurant | 1850 | 1843 |
+| Himmeleck | 1846 | 1841 |
+| Gampen Bar | 1846 | 1840 |
+| Kapall Restaurant | 2330 | 2310 |
 | Galzig Restaurant | 2085 | 2081 |
 | Verwallstube | 2085 | 2080 |
 | Bella Vita | 2085 | 2080 |
 | Patteriol Bar | 2085 | 2083 |
-| Valluga View | 2650 | 2625 |
-| Rendl Restaurant | 2031 | 2030 |
-| Rendl Beach Bar | 2031 | 2016 |
+| Valluga View | 2650 | 2626 |
+| Rendl Restaurant | 2031 | 2029 |
+| Rendl Beach Bar | 2031 | 2017 |
 | Hospiz Alm | 1800 | 1785 |
 | Arlberg Thaja | 1798 | 1798 |
 | Ulmer Hütte | 2288 | 2275 |
-| Albona Mittelstation | 1816 | 1829 |
-| Albonagratstube | 2341 | 2352 |
+| Albona Mittelstation | 1816 | 1828 |
+| Albonagratstube | 2341 | 2353 |
 | Das Bistro (Alpe Rauz) | 1652 | 1649 |
-| Bergrestaurant Seekopf | 2191 | 2200 |
+| Bergrestaurant Seekopf | 2191 | 2201 |
 | Tritt-Alpe | 1942 | 1949 |
-| Trittkopf BBQ-Station | 2420 | 2419 |
+| Trittkopf BBQ-Station | 2420 | 2418 |
 | Flexenhäusl | — | 1774 |
-| Rüfikopf Panoramarestaurant | 2350 | 2328 |
+| Rüfikopf Panoramarestaurant | 2350 | 2329 |
 | Schlegelkopf Restaurant-Bar | 1800 | 1801 |
 | Rud-Alpe | 1560 | 1559 |
 | Kriegeralpe | 2000 | 1989 |
 | Skihütte Der Wolf | 1916 | 1916 |
 | Burg Treff | 1659 | 1648 |
 | Alter Goldener Berg | 1679 | 1673 |
-| Balmalp | 2100 | 2085 |
+| Balmalp | 2100 | 2087 |
 | Gasthaus Älpele | 1572 | 1562 |
 | Steffis Restaurant (Steffisalp) | 1513 | 1514 |
 | Burgermeisterei | 1508 | 1511 |
@@ -180,7 +180,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | S1 Ski Lounge | 1661 | 1664 |
 | S1 Schirmbar | 1661 | 1664 |
 | Salober Schirmbar | 1661 | 1662 |
-| Berghotel Körbersee | 1675 | 1668 |
+| Berghotel Körbersee | 1675 | 1669 |
 | Berggasthof Auenfelder Hütte | 1762 | 1736 |
 
 ### Villages (OSM buildings per box)
@@ -211,15 +211,15 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 266,176 |
-| hm.txt | 495,096 |
+| data.json | 254,949 |
+| hm.txt | 523,164 |
 | osm_towns.json | 527,177 |
 | spots.json | 22,066 |
 | roads.json | 44,937 |
-| patches.json | 16,899 |
+| patches.json | 24,067 |
 | runs_official.json | 20,637 |
 | lifts_official.json | 49,417 |
-| forest.txt | 247,548 |
+| forest.txt | 261,584 |
 
 ### Mismatch log
 
@@ -246,19 +246,15 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1476637265 magic_carpet  (magic carpet: not drawn)
 - **lift / type** (1)
   - Weibermahdbahn: OSM mixed_lift, official chair: official kept
-- **run / clipped** (12)
-  - OSM 29714207 'Skiroute - Riffelscharte' runs past the terrain box: clipped
-  - OSM 29714310 'Riffel' runs past the terrain box: clipped
-  - OSM 29714438 'Riffel' runs past the terrain box: clipped
-  - OSM 48199767 'Salzböden' runs past the terrain box: clipped
+- **run / clipped** (8)
   - OSM 49852979 'Muri Standardabfahrt' runs past the terrain box: clipped
   - OSM 49852980 'Muri Standardabfahrt' runs past the terrain box: clipped
   - OSM 49852988 'Abfahrt Glattingrat' runs past the terrain box: clipped
-  - OSM 92519645 'Salzböden' runs past the terrain box: clipped
   - OSM 148715729 'Klostertaler Abfahrt (Bärenloch)' runs past the terrain box: clipped
   - OSM 582461528 'Rossfall' runs past the terrain box: clipped
   - OSM 1425626470 'Talabfahrt Vermalen' runs past the terrain box: clipped
   - OSM 1425626471 'Talabfahrt Vermalen' runs past the terrain box: clipped
+  - OSM 1466689789 'Rossfall' runs past the terrain box: clipped
 - **run / colour** (48)
   - Schindlerkar: OSM R, official U (OSM 31776783)
   - Rennstrecke Wartherhorn: OSM B, official R (OSM 32567824)
@@ -308,8 +304,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Tobelroute: OSM R, official U (OSM 1425241722)
   - Gampberg Direkte: OSM B, official K (OSM 1425241724)
   - Seekopf Run: OSM K, official U (OSM 1551999949)
-- **run / missing-from-osm** (5)
-  - St. Anton – St. Christoph – Stuben 15 Riffelkar (blue): on the official list, not in OSM
+- **run / missing-from-osm** (4)
   - St. Anton – St. Christoph – Stuben  Piste Rauzlift (blue): on the official list, not in OSM
   - Lech – Oberlech – Zürs 150 Muggengrat (blue): on the official list, not in OSM
   - Warth-Schröcken 307 Sichelmahd (ski route): on the official list, not in OSM
@@ -336,7 +331,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **run / named** (2)
   - OSM 568535092 'Funslope Galzig' is 'Piste Fun Slope' (patches.json nameRuns: OSM's only fun slope at Galzig ('Funslope Galzig', piste:type=snow_park, 47.1335 N 10.2293…)
   - OSM 1383661654 'Paulis Schneewelt' is 'Paulis Abenteuerland' (patches.json nameRuns: OSM 'Paulis Schneewelt' (snow_park area by the Wannenkopfbahn practice lift in Warth, 47.2…)
-- **run / osm-not-official** (69)
+- **run / osm-not-official** (70)
   - OSM 49852987 'Verbindung Glattingrat' (R, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
   - OSM 49852990 'Verbindung zu Abfahrt 3' (R, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
   - OSM 251701334 'Skiroute 225 - Stockmahd' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
@@ -403,15 +398,32 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1425626471 'Talabfahrt Vermalen' (R, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
   - OSM 1453135100 'Schweinströge' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
   - OSM 1460165162 'Verbindung Glattingrat' (R, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 1466689789 'Rossfall' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
   - OSM 1471895853 'Hinteres Maroital' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
   - OSM 1551998079 'Aufschließungsweg Hexenboden - Ochsenboden' (R, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
   - OSM 1551998082 'Multifunktionsweg Ochsenboden' (R, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
-- **run / removed** (79)
+- **run / removed** (105)
+  - OSM 49852975 'Abfahrt Vermalen Obermoos' 1624 m: Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852979 'Muri Standardabfahrt' 128 m: Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852980 'Muri Standardabfahrt' 935 m: Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852982 'Hintere Muriabfahrt' 471 m: Klösterle Sonnenkopf piste (ref 3): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852987 'Verbindung Glattingrat' 411 m: Klösterle Sonnenkopf piste (ref 3a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852988 'Abfahrt Glattingrat' 1097 m: Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852989 '' 67 m: Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852990 'Verbindung zu Abfahrt 3' 357 m: Klösterle Sonnenkopf piste (ref 9a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49852993 'Abfahrt Glattingrat' 726 m: Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 49853005 'Skiroute Klösterle Dorfmitte' 1275 m: Klösterle Sonnenkopf piste (ref 12): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 148715729 'Klostertaler Abfahrt (Bärenloch)' 351 m: Klösterle Sonnenkopf piste (ref 10): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 148715730 'Abfahrt Vermalen Obermoos' 53 m: Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 162890267 'Mittlere Muriabfahrt' 822 m: Klösterle Sonnenkopf piste (ref 2): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
   - OSM 251701334 'Skiroute 225 - Stockmahd' 792 m: off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 225), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 251701335 'Skiroute - Gipsloch' 317 m: off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 230), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 255960744 'Albona Nord' 2276 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 255960778 'Schafgliger' 1528 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 255960780 'Albona Nord' 695 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 580671988 'Hintere Muriabfahrt' 704 m: Klösterle Sonnenkopf piste (ref 3): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 580672002 'Abfahrt Schlossboden' 698 m: Klösterle Sonnenkopf piste (ref 11): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 580672007 'Skiroute Glattingrat' 545 m: Klösterle Sonnenkopf piste (ref 14): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
   - OSM 581000067 'Star Wars' 1950 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 582024390 'Nasserein Schöngraben' 3143 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 582024391 'Waldschneise' 2902 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
@@ -435,7 +447,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 582349379 'Hinteres Rendl' 619 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 582349423 'Geißleger' 2012 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 582350943 'Kuhtäli' 6461 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
-  - OSM 582461528 'Rossfall' 1646 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582461528 'Rossfall' 2959 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 582583980 'Valluga - Pazieltal' 4433 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 582583982 'Valluga West' 2047 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 582583983 'Valluga West Variante' 1007 m: off-piste line in OSM (piste:difficulty=extreme, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
@@ -464,7 +476,18 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 695506824 'Hochkar' 5463 m: off-piste line in OSM (piste:difficulty=extreme, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 853516761 'Umfahrung Schüttboden' 478 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 1035408535 'Klemm' 5191 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1102901478 '' 10 m: Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1350978428 '' 258 m: Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1350978429 'Skiroute Glattingrat' 278 m: Klösterle Sonnenkopf piste (ref 14): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1350978430 'Abfahrt Glattingrat' 942 m: Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1350978431 'Abfahrt Vermalen Obermoos' 378 m: Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1425241722 'Abfahrt Vermalen Obermoos' 65 m: Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1425241724 'Muri Standardabfahrt' 108 m: Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1425626470 'Talabfahrt Vermalen' 1895 m: Klösterle Sonnenkopf piste (ref 4a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1425626471 'Talabfahrt Vermalen' 2340 m: Klösterle Sonnenkopf piste (ref 4a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
   - OSM 1453135100 'Schweinströge' 785 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1460165162 'Verbindung Glattingrat' 388 m: Klösterle Sonnenkopf piste (ref 3a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers
+  - OSM 1466689789 'Rossfall' 1335 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed (second Rossfall way, inside the box since it was extended south)
   - OSM 1471895853 'Hinteres Maroital' 95 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 1382629533 'Grubenalpe-Oberlech-Lech' 29 m: duplicate of OSM 130882824 'Grubenalpe-Oberlech-Lech'
   - OSM 203268982 'Grubenalpe-Oberlech-Lech' 12 m: duplicate of OSM 130882824 'Grubenalpe-Oberlech-Lech'
@@ -473,9 +496,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 138319919 'Hoppelweg' 350 m: duplicate of OSM 29713150 'Hopplweg'
   - OSM 462628688 '' 131 m: duplicate of OSM 1051578267 'Stallmähder - Fang'
   - OSM 169234246 'Sunnamahd' 20 m: duplicate of OSM 568804104 'Sunnamahd'
-  - OSM 1102901478 '' 10 m: duplicate of OSM 49852980 'Gampberg Direkte'
-  - OSM 110063196 '' 26 m: duplicate of OSM 110063207 'Maiensee'
   - OSM 710735699 '' 9 m: duplicate of OSM 92519645 'Salzböden'
+  - OSM 110063196 '' 26 m: duplicate of OSM 110063207 'Maiensee'
   - OSM 89863324 '' 11 m: duplicate of OSM 89863319 'Osthang'
   - OSM 1383854900 'Flühen' 9 m: duplicate of OSM 567909870 'Flühen'
   - OSM 1383848535 'Kriegeralpe-Oberlech-Lech' 14 m: duplicate of OSM 1383848536 'Kriegeralpe-Oberlech-Lech'
