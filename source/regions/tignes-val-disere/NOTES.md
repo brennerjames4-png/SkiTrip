@@ -610,3 +610,186 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 32359617 'Verte' 40 m: duplicate of OSM 1057189870 'Verte'
   - OSM 1312931129 '' 17 m: duplicate of OSM 149701279 ''
 <!-- build_region:end -->
+
+## Run facts (Session 2, builder F, 2 Dec 2026)
+**What it is.** `run_facts.json` (made by `python3 source/pipeline/run_facts.py tignes-val-disere`; the app loads it as an optional
+file) holds, for every run in `data.json` (same order, with the name repeated so the app can tell a stale file):
+`avg`, `max`, `pitch50`, `asp`, `zTop`, `zBot`, `len`, `sun` (share of the run in sun for each hour 08–17 on 15 Jan and
+15 Mar), `fit` (level + reason) and `src`. The run card's "Gradient about X% average, Y% at its steepest" and its drop now
+come from here, with "(approximate)" for GLO-30 runs and "(measured on survey terrain data)" otherwise.
+
+**Method.** Each run line is resampled every 5 m. Heights are the median of 5 points across the line (±10 m), read
+bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Hollows the line crosses (a stream bed, a
+road cut) are filled to the next point downhill that is higher, the way a groomed piste bridges them; without that a line
+dipping into a gully reads as an 80–90% pitch. Runs drawn uphill are read downhill.
+- `avg` = drop ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a 30% run the sine-based
+  figure some resorts publish is about 1.5 points lower.
+- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. `max` is never below `pitch50`, `pitch50` never
+  below `avg`.
+- `asp` = direction the slope faces: the downhill fall line of the terrain (cross-slope gradient over ±10 m), as a
+  length-weighted mean of unit vectors; flat bits (under 3%) don't vote.
+- `sun` uses the app's own sun position (`sunPos`) and shade test (`lit`, ported to numpy) on the app's own terrain
+  (`hm.txt`), points every 20 m, 3 m above the snow, mean of hh:00, hh:20 and hh:40. So the file agrees with the map. One
+  difference: the app stops its shade test at a fixed 3,300 m ceiling; here the ceiling is the area's highest point.
+- `fit`: beginner = `max` ≤ 25% and `pitch50` ≤ 22%; intermediate = `max` ≤ 40%; advanced = anything steeper on-piste;
+  advanced_plus = marked ski routes (`k: "U"`) only. Colour can only make a run harder (green/blue/path → at least
+  beginner, red/park → intermediate, black → advanced). On GLO-30 runs both beginner limits are 5 points tighter (GLO-30
+  smooths short pitches). The numbers are constants at the top of `run_facts.py`.
+
+**Terrain source.** IGN **RGE ALTI** through the Géoplateforme WMS-R, as for Les 3 Vallées (2 m reads, 2 km tiles,
+`source/.cache/ign-rgealti/`, 32 tiles for this area). Licence Ouverte 2.0; attribution "Altitudes: IGN – RGE ALTI®,
+Licence Ouverte 2.0". All 420 runs are covered (`src: "ign-rgealti"`).
+
+**Check of the frame and terrain: lift ends.** The source height at each lift's first and last point against `zb` / `zt` in `data.json` (128 ends): median difference -0.4 m, median absolute 1.3 m, 124 within 15 m. Largest: [(19.0, 'Borsat top'), (18.0, 'Montets top'), (-18.0, 'Aiguille Rouge top'), (-15.0, "Vallon de l'Iseran base")] (a station drawn a little off its real spot, or a lift altitude from an old list).
+
+**Spot-check result: 6 of 11 runs** (7 of 14 published figures; a run counts when one of its published figures
+is within ±5). Almost all published figures here are race lines
+(FFS homologation sheets, World Cup site), which are steeper and straighter than the marked pistes the app draws (e.g.
+Double M race line max 88% on a red; Stade de Lognan slalom 43% average over 195 m). So the published-gradient target of
+10 runs is **not met** here. The **derived check is strong instead: 57 of 76 runs** have official drop ÷ official length
+(Lumiplan) within ±5 of ours, and the official top and bottom altitudes match ours to a few metres (table below); most
+misses are runs whose app line is much longer or shorter than the official one.
+
+Runs drawn uphill in `data.json` (read downhill for the facts; the map draws them as they are): [Traversée du Rogoney, 297, Piste du Centre] (numbers are unnamed pieces, by `data.json` index).
+
+### Spot-check against `research/gradients.json`, colour disagreements
+
+Made by `run_facts.py` (columns: what was published, the stretch compared, ours as average / steepest 20 m / steepest 100 m). "Steeper than the colour suggests" lists runs worth a later "steep section" warning; `pitch50` is the better figure for that (a 20 m `max` can be one steep step, or a mapped line clipping a bank).
+
+Spot-check (tignes-val-disere): **7 of 14** published figures within ±5 points. Judged on the average where one is published (ours as tan or sine, whichever is closer, since sources differ); max-only rows on our 20 m max. Race-course rows are compared over the course's stated altitudes only.
+
+| Run (app sub-area) | Colour | Published avg / max % | Compared over | Ours avg / max 20 m / max 100 m % | Diff avg | Diff max (20 m / 100 m) | Result | Terrain; note |
+|---|---|---|---|---|---|---|---|---|
+| Face (Bellevarde) | black | 32.1 / 71 | 2807–1848 m (course) | 32.3 / 66 / 60 | +0.2 | -5.4 / -11.0 | pass | ign-rgealti; race course |
+| Face (Bellevarde) | black | 46 / 64 | 2300–1850 m (course) | 39.1 / 64 / 56 | -6.9 | +0.4 / -8.1 | fail | ign-rgealti; race course |
+| Grand Stade (Bellevarde) | red | 36 / 70 | whole app run | 23.1 / 48 / 45 | -12.9 | -22.2 / -24.7 | fail | ign-rgealti; race course |
+| Joseray (Bellevarde) | red | 38.1 / 70 | 2300–1850 m (course) | 29.1 / 55 / 47 | -9.0 | -14.5 / -23.2 | fail | ign-rgealti; race course |
+| OK haut (Bellevarde) | red | – / 52 | 2560–1810 m (course) | 26.2 / 47 / 42 | – | -4.6 / -10.0 | pass | ign-rgealti; race course |
+| OK haut (Bellevarde) | red | 25 / 42 | 2685–1808 m (course) | 26.1 / 55 / 48 | +0.3 | +13.5 / +6.1 | pass | ign-rgealti; race course |
+| Orange haut (Bellevarde) | red | 27 / 52 | whole app run | 33.3 / 64 / 53 | +4.6 | +12.1 / +0.8 | pass | ign-rgealti; race course |
+| G (Bellevarde) | red | 29 / 46 | 2263–1813 m (course) | 37.3 / 55 / 52 | +6.0 | +8.7 / +6.3 | fail | ign-rgealti; race course |
+| Diebold bas (Bellevarde) | blue | 29 / 53 | 2018–1798 m (course) | 23.4 / 42 / 35 | -5.6 | -10.9 / -18.3 | fail | ign-rgealti; race course |
+| Stade de Lognan-Compétitions (Aiguille Percée) | black | 31 / 59 | 2662–2105 m (course) | 26.1 / 53 / 47 | -4.9 | -5.8 / -12.5 | pass | ign-rgealti; race course |
+| Stade de Lognan-Compétitions (Aiguille Percée) | black | 43 / 75 | 2300–2105 m (course) | 36.1 / 53 / 47 | -6.9 | -21.8 / -28.5 | fail | ign-rgealti; race course |
+| Crocus (Tovière) | black | 32 / 62 | 2525–2340 m (course) | 25.7 / 47 / 39 | -6.3 | -15.3 / -23.5 | fail | ign-rgealti; race course |
+| Double M (Grande Motte) | red | 31 / 88 | 2870–2420 m (course) | 31.6 / 45 / 43 | +0.6 | -43.0 / -44.9 | pass | ign-rgealti; race course |
+| Anémone (Aiguille Percée) | blue | 22 / 31 | 2561–2311 m (course) | 20.8 / 36 / 33 | -1.2 | +5.0 / +1.6 | pass | ign-rgealti; race course |
+
+Derived check (tignes-val-disere): **57 of 76** runs whose official drop ÷ official length is within ±5 points of ours (official figures from research/runs_official.json; not a published gradient, and the official line can be longer or shorter than the app's).
+
+| Run | Colour | Official length, drop | Official avg % | Our length | Our avg % | Diff | Official top–bottom / ours (m) | Result |
+|---|---|---|---|---|---|---|---|---|
+| Cairn (Grande Motte) | blue | 1360 m, 207 m | 15.2 | 1457 m | 16.2 | +0.7 | 2823–2616 / 2853–2617 | pass |
+| Génépy (Grande Motte) | blue | 3958 m, 569 m | 14.4 | 4448 m | 15.3 | +0.8 | 3010–2441 / 3016–2334 | pass |
+| Isolée (Grande Motte) | blue | 818 m, 130 m | 15.9 | 1044 m | 12.8 | -3.1 | 2583–2453 / 2574–2441 | pass |
+| Prariond (Grande Motte) | blue | 1835 m, 348 m | 19.0 | 1810 m | 18.7 | -0.3 | 2588–2240 / 2583–2245 | pass |
+| Cirse (Grande Motte) | red | 392 m, 96 m | 24.5 | 544 m | 10.6 | -13.8 | 2242–2146 / 2166–2108 | fail |
+| Dahu (Grande Motte) | red | 392 m, 178 m | 45.4 | 1065 m | 18.8 | -26.6 | 3030–2852 / 3031–2867 | fail |
+| Double M (Grande Motte) | red | 2950 m, 753 m | 25.5 | 3189 m | 23.1 | -2.4 | 2859–2106 / 2818–2107 | pass |
+| Epena (Grande Motte) | red | 409 m, 38 m | 9.3 | 665 m | 15.3 | +5.8 | 2848–2810 / 2825–2724 | fail |
+| Face (Grande Motte) | red | 1008 m, 209 m | 20.7 | 1497 m | 20.6 | -0.1 | 2845–2636 / 2867–2642 | pass |
+| Glacier (Grande Motte) | red | 1612 m, 458 m | 28.4 | 1777 m | 25.4 | -3.0 | 3457–2999 / 3456–3005 | pass |
+| Rabotch (Grande Motte) | red | 827 m, 182 m | 22.0 | 1115 m | 18.2 | -3.8 | 3009–2827 / 3030–2827 | pass |
+| Rimaye (Grande Motte) | red | 1311 m, 196 m | 15.0 | 1078 m | 17.7 | +2.5 | 3036–2840 / 3005–2814 | pass |
+| Descente (Grande Motte) | black | 1097 m, 413 m | 37.6 | 2489 m | 24.1 | -13.5 | 3440–3027 / 3450–2848 | fail |
+| Boïu / Animaux super-héros (Tovière) | green | 683 m, 82 m | 12.0 | 709 m | 11.0 | -1.0 | 2207–2125 / 2211–2133 | pass |
+| Cafo (Tovière) | green | 350 m, 16 m | 4.6 | 157 m | 17.0 | +12.1 | 2147–2131 / 2158–2132 | fail |
+| Digues (Tovière) | green | 299 m, 33 m | 11.0 | 558 m | 11.4 | +0.3 | 2101–2068 / 2142–2078 | pass |
+| Lavachet (Tovière) | green | 504 m, 87 m | 17.3 | 753 m | 9.6 | -7.6 | 2144–2057 / 2111–2050 | fail |
+| Piste du Centre (Tovière) | green | 589 m, 41 m | 7.0 | 423 m | 6.6 | -0.4 | 2091–2050 / 2092–2070 | pass |
+| Bollin (Tovière) | blue | 630 m, 108 m | 17.1 | 609 m | 17.2 | +0.0 | 2213–2105 / 2211–2106 | pass |
+| Creux (Tovière) | blue | 1875 m, 422 m | 22.5 | 2089 m | 21.8 | -0.7 | 2657–2235 / 2694–2238 | pass |
+| Edelweiss (Tovière) | blue | 913 m, 165 m | 18.1 | 1979 m | 19.6 | +1.2 | 2597–2432 / 2604–2261 | pass |
+| Piste Henri (Tovière) | blue | 3000 m, 494 m | 16.5 | 2841 m | 19.4 | +2.6 | 2704–2210 / 2689–2131 | pass |
+| Rosset (Tovière) | blue | 387 m, 58 m | 15.0 | 325 m | 16.8 | +1.6 | 2143–2085 / 2141–2087 | pass |
+| Violettes (Tovière) | blue | 436 m, 66 m | 15.1 | 469 m | 12.9 | -2.3 | 2591–2525 / 2590–2529 | pass |
+| Rocs (Tovière) | red | 186 m, 148 m | 79.6 | 355 m | 38.2 | -41.4 | 2692–2544 / 2685–2550 | fail |
+| Aster (Tovière) | black | 352 m, 158 m | 44.9 | 660 m | 37.8 | -7.1 | 2354–2196 / 2422–2172 | fail |
+| Campanules (Tovière) | black | 808 m, 332 m | 41.1 | 885 m | 38.7 | -2.4 | 2606–2274 / 2612–2270 | pass |
+| Combe Folle (Tovière) | black | 957 m, 242 m | 25.3 | 668 m | 24.6 | -0.7 | 2593–2351 / 2589–2425 | pass |
+| Crêtes (Tovière) | black | 325 m, 107 m | 32.9 | 335 m | 31.2 | -1.7 | 2695–2588 / 2694–2589 | pass |
+| Crocus (Tovière) | black | 871 m, 258 m | 29.6 | 894 m | 28.0 | -1.6 | 2607–2349 / 2603–2353 | pass |
+| Envers Campanules (Tovière) | black | 1131 m, 382 m | 33.8 | 1140 m | 23.3 | -10.4 | 2657–2275 / 2650–2384 | fail |
+| Johan Clarey (Tovière) | black | 1542 m, 476 m | 30.9 | 1560 m | 30.1 | -0.8 | 2560–2084 / 2558–2086 | pass |
+| Pâquerettes (Tovière) | black | 352 m, 160 m | 45.5 | 352 m | 37.7 | -7.8 | 2692–2532 / 2692–2559 | fail |
+| Carline (Palet) | blue | 1662 m, 346 m | 20.8 | 1905 m | 21.4 | +0.1 | 2467–2121 / 2466–2106 | pass |
+| Grattalu (Palet) | blue | 1509 m, 325 m | 21.5 | 1582 m | 20.6 | -0.9 | 2747–2422 / 2747–2428 | pass |
+| Lac (Palet) | blue | 1435 m, 275 m | 19.2 | 1688 m | 16.8 | -2.3 | 2651–2376 / 2656–2378 | pass |
+| Prémou (Palet) | blue | 356 m, 97 m | 27.2 | 399 m | 26.5 | -0.8 | 2659–2562 / 2657–2551 | pass |
+| Signal (Palet) | blue | 1492 m, 255 m | 17.1 | 1557 m | 16.7 | -0.4 | 2683–2428 / 2688–2427 | pass |
+| Le Mur (Palet) | red | 389 m, 91 m | 23.4 | 416 m | 21.4 | -2.0 | 2745–2654 / 2746–2656 | pass |
+| Merles (Palet) | red | 1136 m, 200 m | 17.6 | 1075 m | 18.4 | +0.5 | 2663–2463 / 2663–2465 | pass |
+| Guerlain Chicherit (Palet) | black | 1550 m, 265 m | 17.1 | 785 m | 26.4 | +8.4 | 2765–2500 / 2709–2502 | fail |
+| Golf (Palet) | black | 1180 m, 397 m | 33.6 | 1288 m | 30.6 | -3.0 | 2493–2096 / 2492–2097 | pass |
+| Pramecou (Palet) | black | 2600 m, 290 m | 11.2 | 2907 m | 12.0 | +0.8 | 2711–2421 / 2777–2427 | pass |
+| Snowpark (Palet) | park | 735 m, 215 m | 29.3 | 2024 m | 22.8 | -6.4 | 2665–2450 / 2675–2437 | fail |
+| Boarder Cross (Palet) | park | 906 m, 150 m | 16.6 | 1301 m | 14.8 | -1.7 | 2632–2482 / 2629–2436 | pass |
+| Myrtilles (Aiguille Percée) | green | 2651 m, 208 m | 7.8 | 2688 m | 7.8 | -0.0 | 1769–1561 / 1770–1560 | pass |
+| Pitots (Aiguille Percée) | green | 110 m, 11 m | 10.0 | 333 m | 19.5 | +9.2 | 1570–1559 / 1624–1559 | fail |
+| Anémone (Aiguille Percée) | blue | 2288 m, 473 m | 20.7 | 2732 m | 20.3 | -0.4 | 2564–2091 / 2551–2092 | pass |
+| Beauplan (Aiguille Percée) | blue | 366 m, 61 m | 16.7 | 403 m | 14.9 | -1.7 | 2484–2423 / 2486–2426 | pass |
+| Bec Rouge (Aiguille Percée) | blue | 610 m, 67 m | 11.0 | 606 m | 11.3 | +0.3 | 2162–2095 / 2163–2094 | pass |
+| Bruyères (Aiguille Percée) | blue | 664 m, 117 m | 17.6 | 670 m | 17.2 | -0.4 | 2541–2424 / 2540–2425 | pass |
+| Colchique (Aiguille Percée) | blue | 750 m, 100 m | 13.3 | 508 m | 20.8 | +7.1 | 1880–1780 / 1877–1771 | fail |
+| Combe (Aiguille Percée) | blue | 820 m, 235 m | 28.7 | 773 m | 25.1 | -3.6 | 2435–2200 / 2400–2107 | pass |
+| Corniche (Aiguille Percée) | blue | 1406 m, 243 m | 17.3 | 606 m | 18.5 | +0.9 | 2726–2483 / 2727–2615 | pass |
+| Gentiane (Aiguille Percée) | blue | 1000 m, 290 m | 29.0 | 214 m | 31.8 | +1.3 | 2390–2100 / 2183–2115 | pass |
+| Joubarbe (Aiguille Percée) | blue | 485 m, 43 m | 8.9 | 998 m | 17.0 | +7.9 | 2276–2233 / 2404–2235 | fail |
+| Les Almes (Aiguille Percée) | blue | 907 m, 183 m | 20.2 | 524 m | 25.2 | +4.3 | 2275–2092 / 2275–2143 | pass |
+| Lys (Aiguille Percée) | blue | 1444 m, 170 m | 11.8 | 1523 m | 12.0 | +0.2 | 2546–2376 / 2562–2378 | pass |
+| Perce-Neige (Aiguille Percée) | blue | 846 m, 177 m | 20.9 | 988 m | 18.6 | -2.3 | 2598–2421 / 2598–2411 | pass |
+| Petit Col (Aiguille Percée) | blue | 2070 m, 289 m | 14.0 | 3527 m | 14.7 | +0.5 | 2339–2050 / 2483–2050 | pass |
+| Poney (Aiguille Percée) | blue | 127 m, 12 m | 9.4 | 1195 m | 16.0 | +6.4 | 2550–2538 / 2613–2483 | fail |
+| Rhododendron (Aiguille Percée) | blue | 1417 m, 321 m | 22.7 | 1495 m | 18.6 | -4.0 | 2483–2162 / 2346–2164 | pass |
+| Ancolie (Aiguille Percée) | red | 578 m, 145 m | 25.1 | 608 m | 23.0 | -2.1 | 2568–2423 / 2565–2425 | pass |
+| Arcosses (Aiguille Percée) | red | 1118 m, 40 m | 3.6 | 918 m | 13.1 | +9.4 | 2158–2118 / 2157–2044 | fail |
+| Bleuets (Aiguille Percée) | red | 817 m, 245 m | 30.0 | 854 m | 28.6 | -1.4 | 2439–2194 / 2436–2191 | pass |
+| Chardons (Aiguille Percée) | red | 1121 m, 281 m | 25.1 | 1095 m | 24.4 | -0.7 | 2093–1812 / 2083–1813 | pass |
+| Cyclamen (Aiguille Percée) | red | 1082 m, 304 m | 28.1 | 1188 m | 25.1 | -3.0 | 2728–2424 / 2724–2426 | pass |
+| Mélèzes (Aiguille Percée) | red | 2566 m, 448 m | 17.5 | 2876 m | 15.8 | -1.7 | 2217–1769 / 2206–1769 | pass |
+| Myosotis (Aiguille Percée) | red | 821 m, 276 m | 33.6 | 883 m | 31.3 | -2.3 | 2488–2212 / 2484–2207 | pass |
+| Pavots (Aiguille Percée) | red | 1355 m, 385 m | 28.4 | 1653 m | 30.3 | +0.6 | 1943–1558 / 1943–1559 | pass |
+| Épilobe (Aiguille Percée) | black | 352 m, 179 m | 50.9 | 465 m | 40.8 | -10.1 | 2421–2242 / 2424–2234 | fail |
+| Œillet (Aiguille Percée) | black | 730 m, 292 m | 40.0 | 733 m | 41.7 | -1.5 | 2562–2270 / 2472–2166 | pass |
+| Piste Aiguille Percée (Aiguille Percée) | black | 636 m, 210 m | 33.0 | 891 m | 22.1 | -10.9 | 2742–2532 / 2721–2524 | fail |
+| Primevères (Aiguille Percée) | black | 316 m, 138 m | 43.7 | 291 m | 43.2 | -0.5 | 2272–2134 / 2271–2145 | pass |
+| Sache (Aiguille Percée) | black | 2777 m, 804 m | 29.0 | 2813 m | 27.9 | -1.1 | 2616–1812 / 2614–1830 | pass |
+| Silène (Aiguille Percée) | black | 1318 m, 413 m | 31.3 | 1206 m | 31.1 | -0.3 | 2596–2183 / 2558–2184 | pass |
+
+Steeper than the colour suggests (blue/green/path with max > 30% or pitch50 > 27%; red with max > 45%): 96 named runs, steepest 30 shown (the full list: run_facts.py --check)
+
+| Run | Colour | Avg % | Max % (20 m) | Pitch 50 m % | Terrain |
+|---|---|---|---|---|---|
+| Saxifrage (Aiguille Percée) | red | 33 | 82 | 66 | ign-rgealti |
+| Cugnaï (Solaise) | red | 23 | 75 | 70 | ign-rgealti |
+| Table d'Orientation (Le Fornet) | red | 31 | 71 | 62 | ign-rgealti |
+| Orange haut (Bellevarde) | red | 33 | 64 | 58 | ign-rgealti |
+| Semanmille (Bellevarde) | red | 32 | 58 | 51 | ign-rgealti |
+| Pays Désert (Pissaillas) | blue | 20 | 56 | 53 | ign-rgealti |
+| Cognon (Le Fornet) | red | 18 | 56 | 51 | ign-rgealti |
+| OK haut (Bellevarde) | red | 26 | 56 | 54 | ign-rgealti |
+| Joseray (Bellevarde) | red | 27 | 56 | 53 | ign-rgealti |
+| G (Bellevarde) | red | 37 | 55 | 54 | ign-rgealti |
+| Aigle (Aiguille Percée) | red | 19 | 55 | 50 | ign-rgealti |
+| Signal (Palet) | blue | 17 | 54 | 44 | ign-rgealti |
+| L (Solaise) | red | 26 | 54 | 51 | ign-rgealti |
+| Petit Bois (Le Fornet) | red | 31 | 54 | 49 | ign-rgealti |
+| Pavots (Aiguille Percée) | red | 30 | 54 | 52 | ign-rgealti |
+| Santons (Bellevarde) | red | 20 | 54 | 49 | ign-rgealti |
+| Piste Henri (Tovière) | blue | 19 | 53 | 43 | ign-rgealti |
+| Myosotis (Aiguille Percée) | red | 31 | 52 | 46 | ign-rgealti |
+| Triffollet (Bellevarde) | red | 23 | 51 | 51 | ign-rgealti |
+| Germain Mattis (Solaise) | red | 22 | 51 | 48 | ign-rgealti |
+| Cyclamen (Aiguille Percée) | red | 25 | 51 | 50 | ign-rgealti |
+| OK bas (Bellevarde) | red | 25 | 50 | 47 | ign-rgealti |
+| Critérium (Bellevarde) | blue | 24 | 50 | 38 | ign-rgealti |
+| Glacier (Grande Motte) | red | 25 | 50 | 49 | ign-rgealti |
+| Ancolie (Aiguille Percée) | red | 23 | 50 | 49 | ign-rgealti |
+| Plan Millet (Solaise) | blue | 18 | 50 | 40 | ign-rgealti |
+| Rocs (Tovière) | red | 38 | 50 | 49 | ign-rgealti |
+| Stade de Slalom (Palet) | red | 21 | 50 | 48 | ign-rgealti |
+| Plan (Solaise) | red | 26 | 50 | 48 | ign-rgealti |
+| Face (Grande Motte) | red | 21 | 49 | 47 | ign-rgealti |
+
+Gentler than the colour suggests (black, longer than 200 m, max under 30%): 0
+

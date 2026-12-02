@@ -105,7 +105,7 @@ def lombardia_dtm5():
                 '&noData=-9999&interpolation=RSP_BilinearInterpolation&f=image')
     s = GridTiles('lombardia-dtm5', 32632, 5.0, 5000.0, url)
     s.meta = dict(id='lombardia-dtm5', name='Regione Lombardia DTM 5x5 (ed. 2015)', res='5 m', approx=False,
-                  licence='Regione Lombardia Geoportale: open data (see NOTES.md for the licence check)',
+                  licence='not confirmed: Geoportale della Lombardia datasets are CC BY 4.0 or CC BY-NC-ND 4.0, set per dataset record (owner to confirm, see livigno/NOTES.md)',
                   attribution='DTM 5x5: Regione Lombardia – Geoportale della Lombardia',
                   via='ArcGIS ImageServer cartografia.servizirl.it BaseMap/DTM5_RL_img, exportImage (float GeoTIFF, EPSG:32632)')
     return s
@@ -153,8 +153,9 @@ class PatLidar:
     def sample(self, lat, lon):
         x, y = to_crs(self.epsg, lat, lon)
         out = np.full(len(x), np.nan)
-        # newest first: a "-1"/"-2" tile is a later re-flight of the same sheet, so it wins where both have data
-        names = sorted(self.index, key=lambda n: (('-' in n), n), reverse=True)
+        # tiles touch with a few pixels of overlap; "-1"/"-2" files are extra pieces next to their sheet (checked: their
+        # extents differ), so the first tile that has the point is used
+        names = sorted(self.index)
         for nm in names:
             l, b, r, t = self.index[nm]
             sel = np.isnan(out) & (x > l + 4) & (x < r - 4) & (y > b + 4) & (y < t - 4)
