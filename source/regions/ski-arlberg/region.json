@@ -11,6 +11,8 @@
  "tz": "Europe/Vienna",
  "origin": {"lat": 47.187, "lon": 10.187},
  "bbox": {"s": 47.088, "w": 10.062, "n": 47.276, "e": 10.312},
+ "gpsExclude": [[47.088, 10.062, 47.160, 10.125]],
+ "gpsExcludeNote": "Klösterle Sonnenkopf (out of scope for v1): its east side (Glattingrat) lies inside the terrain box, so GPS there does not count as inside the ski area. The nearest drawn run is about 790 m from this box; Gasthaus Älpele (north-west) stays inside.",
  "hBase": 900,
  "difficulty": "at",
  "liftOpenDefault": "08:30",
