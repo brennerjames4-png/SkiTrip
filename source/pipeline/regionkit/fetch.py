@@ -39,6 +39,9 @@ def overpass(query, name, refresh=False):
                 with urllib.request.urlopen(req, timeout=400) as r:
                     data = json.loads(r.read())
                 if 'elements' not in data: raise ValueError('no elements')
+                # an empty reply is a failure, never cached: overpass.osm.ch (Switzerland and its borders only) answers 0
+                # elements for areas outside its extract, and a timed-out query can come back empty
+                if not data['elements']: raise ValueError('empty reply (0 elements)')
                 if 'remark' in data and 'error' in data['remark'].lower(): raise ValueError(data['remark'][:200])
                 meta = {'endpoint': ep, 'osm_base': data.get('osm3s', {}).get('timestamp_osm_base'),
                         'fetched': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'elements': len(data['elements'])}

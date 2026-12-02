@@ -53,7 +53,7 @@ const svOn=()=>!!(sv.status&&sv.status.configured&&sv.status.connected&&sv.statu
 const svBrowser=()=>NAT&&window.Capacitor.Plugins.Browser;
 const svOpenExt=url=>{if(svBrowser())svBrowser().open({url}).catch(()=>{location.href=url});else window.open(url,'_blank','noopener')};
 
-SkiDay.init({xy:LL,inside,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:skiClock,name:REG.resortName||REG.name,resort:Object.fromEntries((REG.subAreas||[]).filter(s=>s.resort).map(s=>[s.name,s.resort])),
+SkiDay.init({xy:LL,inside:inArea,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:skiClock,name:REG.resortName||REG.name,resort:Object.fromEntries((REG.subAreas||[]).filter(s=>s.resort).map(s=>[s.name,s.resort])),
  venues:[...D.huts.map(h=>({n:h.n,x:h.x,z:h.z,ap:!!h.ap})),...SPOTS.filter(p=>/apres|bar|night|eat/.test(p.c||'')).map(p=>({n:p.n,x:p.x,z:p.z,ap:/apres|bar|night/.test(p.c)}))],
  elev:(x,z)=>x>G.x0&&x<G.x1&&-z>G.y0&&-z<G.y1?hAt(x,z):null});
 SkiDay.setLevel(typeof mySkill==='function'?mySkill():'');

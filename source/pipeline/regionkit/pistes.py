@@ -82,10 +82,10 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
         if len(c) < 2 or not any(fr.inside(*p, 30) for p in c): continue
         o = by_id.get(w['id']) or by_no.get(str(t.get('ref') or '')) or by_name.get(norm(t.get('name')))
         if not o:
-            log.append(('lift', 'osm-not-official', f"OSM {w['id']} {at} '{t.get('name')}' not in the official list: left out"))
+            log.append(('lift', 'osm-not-official', f"OSM {w['id']} {at} '{t.get('name') or ''}' not in the official list: left out"))
             continue
         if id(o) in used:
-            log.append(('lift', 'duplicate', f"OSM {w['id']} is a second way for official lift {num_of(o)} {o['name']}: left out")); continue
+            log.append(('lift', 'duplicate', f"OSM {w['id']} is a second way for official lift {_no(o)}{o['name']}: left out")); continue
         used.add(id(o))
         ha, hb = ter.at(*c[0]), ter.at(*c[-1])
         zb, zt = o.get('base_m'), o.get('top_m')
@@ -109,8 +109,8 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
             log.append(('lift', 'type', f"{o['name']}: OSM {at}, official {o.get('type')}: official kept"))
         mins = o.get('ride_min'); est = mins is None
         if est: mins = round(math.hypot(L, zt - zb) / SPEED[typ] / 60 + .5, 1)
-        cls = o.get('closes')
-        cl = (cls if isinstance(cls, str) else ((cls or [{}])[0] or {}).get('time')) or cfg.get('liftCloseDefault', '16:30')
+        cls = o.get('closes')   # the first range with a time; the app picks the range for the day from lifts_official.json hours
+        cl = (cls if isinstance(cls, str) else next((r.get('time') for r in (cls or []) if r and r.get('time')), None)) or cfg.get('liftCloseDefault', '16:30')
         nm = o['name']; no = num_of(o)
         a = area_of.get(no) or o.get('sub_area')
         L_ = dict(n=nm, no=no, t=typ, zb=zb, zt=zt, m=mins, cl=cl, a=a)
@@ -121,8 +121,14 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
         rep.append(dict(no=no, n=nm, t=typ, osm=w['id'], zb=zb, zt=zt, hb=ha, ht=hb, rev=rev, est=est, L=L, dem_alt=dem_alt))
     missing = [o for o in official if id(o) not in used]
     for o in missing:
-        log.append(('lift', 'missing-from-osm', f"official lift {num_of(o)} {o['name']} has no OSM line: not drawn"))
+        log.append(('lift', 'missing-from-osm', f"official lift {_no(o)}{o['name']} has no OSM line: not drawn"))
     return lifts, rep, missing
+
+
+def _no(o):
+    """'12 ' for a numbered lift, '' when the area doesn't number its lifts (never the text None)"""
+    n = num_of(o)
+    return f'{n} ' if n not in (None, '') else ''
 
 
 def _extend(pts, ter, e, zb, zt, ha, hb, name, log):
@@ -181,6 +187,7 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
     for (a, n), q in numbered.items(): by_no.setdefault(n.lower(), []).append(q)
     remove = patches.get('removeRuns', [])
     by_osm = {i: q for q in cur for i in osm_ids(q)}
+    renamed = {int(e['osm']): e['name'] for e in patches.get('renameRuns', [])}   # patches.json renameRuns: OSM spelling fixes
     forced = {}                                          # patches.json nameRuns: unnamed / mis-named OSM ways -> official run
     for e in patches.get('nameRuns', []):
         q = [q for q in cur if norm(q['name']) == norm(e['run']) and (not e.get('sub_area') or q['sub_area'] == e['sub_area'])
@@ -217,6 +224,8 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
         if len(P) < 2: continue
         nm = (t.get('name') or t.get('piste:name') or '').strip()
         if nm.lower() == 'junction': nm = ''
+        if w['id'] in renamed:
+            log.append(('run', 'renamed', f"OSM {w['id']} '{nm}' shown as '{renamed[w['id']]}' (patches.json renameRuns)")); nm = renamed[w['id']]
         ref = str(t.get('piste:ref') or t.get('ref') or '').strip() or None
         segs.append(dict(id=w['id'], n=nm, ref=ref, k=k, P=P, osm_n=nm, osm_k=k))
     # sub-area of each segment: the lift whose top station (else line) is nearest the run's top
