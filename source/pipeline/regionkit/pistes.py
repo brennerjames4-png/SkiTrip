@@ -187,6 +187,7 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
     for (a, n), q in numbered.items(): by_no.setdefault(n.lower(), []).append(q)
     remove = patches.get('removeRuns', [])
     by_osm = {i: q for q in cur for i in osm_ids(q)}
+    renamed = {int(e['osm']): e['name'] for e in patches.get('renameRuns', [])}   # patches.json renameRuns: OSM spelling fixes
     forced = {}                                          # patches.json nameRuns: unnamed / mis-named OSM ways -> official run
     for e in patches.get('nameRuns', []):
         q = [q for q in cur if norm(q['name']) == norm(e['run']) and (not e.get('sub_area') or q['sub_area'] == e['sub_area'])
@@ -223,6 +224,8 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
         if len(P) < 2: continue
         nm = (t.get('name') or t.get('piste:name') or '').strip()
         if nm.lower() == 'junction': nm = ''
+        if w['id'] in renamed:
+            log.append(('run', 'renamed', f"OSM {w['id']} '{nm}' shown as '{renamed[w['id']]}' (patches.json renameRuns)")); nm = renamed[w['id']]
         ref = str(t.get('piste:ref') or t.get('ref') or '').strip() or None
         segs.append(dict(id=w['id'], n=nm, ref=ref, k=k, P=P, osm_n=nm, osm_k=k))
     # sub-area of each segment: the lift whose top station (else line) is nearest the run's top
