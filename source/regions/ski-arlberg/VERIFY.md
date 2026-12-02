@@ -41,7 +41,7 @@ records. Per sector: 2 numbered pistes and 1 ski route. Per lift region: 2 lifts
 | 292 Karhorn, red (Warth) | slopes table regionId 327 (medium difficulty) | ✓ |
 | 269 Dorfabfahrt, blue | slopes table (easy) | ✓ |
 | 310 Nesslegg – Schröcken, ski route | table row R_41872 is a ski route with a **blank name**; the official skiguide 2026/27 lists "310 Nesslegg – Schröcken" | ✓ |
-| Official run lengths for the 9 runs (1071, 1474, 823 … m) | Source is `skiarlberg.intermaps.com/skiarlberg/data`, which robots.txt disallows (see F8) | **not verifiable** compliantly. The OSM lines differ by −38 % to +24 % (run 120: 420 m vs 675 m official) |
+| Official run lengths for the 9 runs (figures removed, F8) | Source is `skiarlberg.intermaps.com/skiarlberg/data`, which robots.txt disallows (see F8) | **not verifiable** compliantly. The OSM lines differed by −38 % to +24 % from them. **Resolved by F8 (2 Dec):** these lengths were dropped; the cards show the OSM length |
 | Nassereinlift 1290 → 1350 m, 08:30–16:30 | Arlberger Bergbahnen lift list (Austria-Forum / Wikipedia table: 1.290 / 1.350); arlbergerbergbahnen.com hours; today's live table | ✓ |
 | Gampbergbahn 2009 → 2400 m, 09:00–16:00 | same list (2.009 / 2.400); arlbergerbergbahnen.com | ✓ |
 | Babylift Zürs, 09:00–16:30 | official detail page `detail-info-best-of/31/41375` (robots-allowed path): 09:00–16:30, with a lunch break 12:00–12:45 the app doesn't model | ✓ |
@@ -271,6 +271,11 @@ Fri 15 Jan 2027 unless stated.
   - **Effect:** I could not re-check them compliantly. Where I checked altitudes another way (6 stations), they matched.
   - **Decision needed:** keep them, or replace them from allowed sources: the lift companies' pages, the
     `detail-info-best-of` pages and the skiguide PDF.
+  - **Resolved (2 Dec, owner: replace):** replaced from the German Wikipedia lift table (150 altitude values, 25 lengths,
+    82 capacities), the official detail-info pages (3 top altitudes), the skiarlberg.at live table (types, chair seats) and the
+    Ski Guide 2026/27 (3 run names). **195 values fell back to OSM/DEM:** 192 run lengths (cards show the OSM length) and
+    3 lift altitudes (DEM: Übungslift Oberlech both ends, Rauzlift top). Removed with no replacement: Superbabylift's 2
+    altitudes (not drawn), 3 capacities and 5 park / fun-slope ids that existed only in the feed. Details: NOTES.md "Sources", research `lifts_official.json` `f8_replacement`.
 
 ## Possibly wrong, not proven
 
@@ -312,4 +317,4 @@ console errors. Ski Arlberg is still `hidden` in `region.json`.
 | **2b** lift stations | Schindlergrat fixed (F2). The other 12 are terrain-grid effects or doubtful official figures (Schöngraben), listed in NOTES. | 153 of 168 within ±15 m on the grid (Schindlergrat still −18 on the grid, now against the right station). |
 | shared request 6, 7 | Overpass: an empty reply is a failure and never cached. Report: no "None" for missing lift numbers or OSM names. | NOTES has no "None". |
 | Ski days | Shared `skiday.js` change (a run ends off the piste network). | `checks/skiday_lap.mjs` PASS; `tests/strava` 16/16, UI check pass. |
-| **F8** provenance (Intermaps lengths/altitudes) | **Not changed: needs the Lead's / owner's decision** (keep, or replace from allowed sources). | Open. |
+| **F8** provenance (Intermaps lengths/altitudes) | **Resolved: replaced from allowed sources** (Wikipedia lift table, official detail-info pages, skiarlberg.at table, Ski Guide). 192 run lengths dropped to OSM, 3 lift altitudes to the DEM (Superbabylift: none). `research/live_sample_intermaps_data.json` deleted. | 152 of 168 stations within ±15 m on the grid (Zugerbergbahn top −20, raw DEM −10, explained in NOTES); cards show OSM run lengths (≈). |

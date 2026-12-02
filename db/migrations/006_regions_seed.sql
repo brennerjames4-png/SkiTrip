@@ -30,7 +30,7 @@ where r.slug = 'livigno'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('ski-arlberg', 'Ski Arlberg', 'AT', 'Europe/Vienna', 47.187, 10.187, 47.088, 10.062, 47.276, 10.312, 'c15bfadcdeed')
+values ('ski-arlberg', 'Ski Arlberg', 'AT', 'Europe/Vienna', 47.187, 10.187, 47.088, 10.062, 47.276, 10.312, '770a10880ec2')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
