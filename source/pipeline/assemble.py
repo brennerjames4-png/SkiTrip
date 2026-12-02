@@ -1,7 +1,7 @@
 """Assemble app/index.html (the app shell) from app/template.html, the app modules and the region index.
 Run from anywhere:  python3 source/pipeline/assemble.py
 Placeholders: /*__FX__*/ (app/mapfx.js), /*__PLAN__*/ (app/plan.js), /*__NAV__*/ (app/nav.js), /*__STRAVA__*/ (app/skiday.js + app/strava.js),
-/*__STATUS__*/ (app/live_parsers.js + app/status.js, live status parsers and adapters), /*__UI__*/ + /*__UICSS__*/ (app/ui.js with app/favs.js at /*__FAVS__*/, app/days.js at
+/*__STATUS__*/ (app/live_parsers.js + app/status.js, live status parsers and adapters), /*__SLOPE__*/ (app/slope.js, slope overlay), /*__UI__*/ + /*__UICSS__*/ (app/ui.js with app/favs.js at /*__FAVS__*/, app/days.js at
 /*__DAYS__*/ and app/trip.js at /*__TRIP__*/, ui.css), /*__REGIONS__*/[] (the region index: every source/regions/<slug>/region.json), /*__AREAS__*/ (app/areas.js:
 picks the area and loads its files; in the iOS app it downloads them from the website and keeps them on the phone).
 Ski-area data is not inlined: the page fetches regions/<slug>/<file>?v=<version> when an area is opened (publish.py copies
@@ -14,13 +14,13 @@ import pathlib, json, hashlib, re, base64
 R = pathlib.Path(__file__).resolve().parent.parent
 # the files the app fetches for an area (data.json and hm.txt are required)
 APP_FILES = ['data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json', 'patches.json', 'runs_official.json', 'lifts_official.json', 'forest.txt',
-             'run_facts.json']
+             'run_facts.json', 'slope.json']
 # Optional files newer than installed app builds. An installed app (app/areas.js clean()) drops a catalogue entry that names a
 # file it doesn't know, so these are never listed in a catalogue entry's "files" (regions/catalogue.json and, from it, the
 # database catalogue): they go under "extra" instead, which old builds ignore and new builds read. New builds also ask for
 # them when downloading an area even when the catalogue doesn't list them (the trip API serves "files" only). The page's
 # built-in area list (index.html) lists them in "files" like any other file.
-EXTRA_FILES = ['run_facts.json']
+EXTRA_FILES = ['run_facts.json', 'slope.json']
 # The newest app build this code is. An area whose region.json says "minApp": N with N above an installed app's build is
 # shown in that app as "update the app" instead of opening. Raise it (here and SKI_APP_BUILD in app/areas.js) when the
 # app learns to draw something old builds can't. See docs/REMOTE_AREAS.md.
@@ -85,6 +85,11 @@ def validate(d, reg, files):
         if len(rf['facts']) != len(data['runs']) or any((f or {}).get('n', '') != (r.get('n') or '') for f, r in zip(rf['facts'], data['runs'])):
             warn.append(f'area {n}: run_facts.json does not match data.json (made for another version of the runs); the app ignores it '
                         f'and shows its own estimate until it is rebuilt (python3 source/pipeline/run_facts.py {n})')
+    if 'slope.json' in files:   # Advanced Plus slope overlay (pipeline/slope_grid.py); the app ignores a copy it can't decode
+        sg = json.loads((d / 'slope.json').read_text())
+        if sg.get('format') != 1 or sg.get('slug') != n or not (isinstance(sg.get('nx'), int) and isinstance(sg.get('nz'), int) and sg.get('cell', 0) > 0) \
+                or not isinstance(sg.get('cells'), str):
+            bad('slope.json has no valid header (format 1, slug, nx, nz, cell, cells)')
     ad = (reg.get('live') or {}).get('adapter')
     if ad and ad not in live_adapters():
         warn.append(f'area {n}: live source "{ad}" has no adapter in status.js; the map opens without live status until an app update adds it')
@@ -129,6 +134,7 @@ if __name__ == '__main__':
     s = s.replace('/*__FX__*/', (R / 'app/mapfx.js').read_text())  # run lengths, arrows, route focus
     s = s.replace('/*__PLAN__*/', (R / 'app/plan.js').read_text())  # trip-plan module, shares the map's scope
     s = s.replace('/*__NAV__*/', (R / 'app/nav.js').read_text())  # turn-by-turn guidance: voice cues + Apple Watch
+    s = s.replace('/*__SLOPE__*/', (R / 'app/slope.js').read_text())  # Advanced Plus slope overlay (regions/<slug>/slope.json)
     s = s.replace('/*__STRAVA__*/', (R / 'app/skiday.js').read_text() + '\n' + (R / 'app/strava.js').read_text())  # ski-day recording + Strava upload
     s = s.replace('/*__STATUS__*/', (R / 'app/live_parsers.js').read_text() + '\n' + (R / 'app/status.js').read_text())  # live lift and slope status: parsers + an adapter per area
     s = s.replace('/*__UI__*/', (R / 'app/ui.js').read_text().replace('/*__FAVS__*/', (R / 'app/favs.js').read_text()).replace('/*__DAYS__*/', (R / 'app/days.js').read_text()).replace('/*__TRIP__*/', (R / 'app/trip.js').read_text()).replace('/*__COND__*/', '\n'.join((R / f'app/{f}.js').read_text() for f in ('snowrules', 'avalanche', 'condview', 'cond'))).replace('/*__WX__*/', (R / 'app/wxpoint.js').read_text() + '\n' + (R / 'app/wx.js').read_text())).replace('/*__UICSS__*/', (R / 'app/ui.css').read_text())  # map-app shell (+ the Advanced Plus off-piste brief: snow rules, bulletins, markup, panel)

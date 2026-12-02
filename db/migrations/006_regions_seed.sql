@@ -3,7 +3,7 @@
 begin;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('campiglio-dolomiti', 'Campiglio Dolomiti (Skirama)', 'IT', 'Europe/Rome', 46.2297, 10.8262, 46.15, 10.73, 46.335, 10.935, '0a1672f0eaa0')
+values ('campiglio-dolomiti', 'Campiglio Dolomiti (Skirama)', 'IT', 'Europe/Rome', 46.2297, 10.8262, 46.15, 10.73, 46.335, 10.935, '714b43274ee7')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
@@ -16,7 +16,7 @@ where r.slug = 'campiglio-dolomiti'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('les-3-vallees', 'Les 3 Vallées', 'FR', 'Europe/Paris', 45.329, 6.585, 45.2, 6.49, 45.458, 6.68, '7f0b6c73e3e1')
+values ('les-3-vallees', 'Les 3 Vallées', 'FR', 'Europe/Paris', 45.329, 6.585, 45.2, 6.49, 45.458, 6.68, 'ff63d2bb5158')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
@@ -34,7 +34,7 @@ where r.slug = 'les-3-vallees'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('livigno', 'Livigno', 'IT', 'Europe/Rome', 46.53817, 10.13599, 46.495, 10.05, 46.565, 10.205, 'a17e5d0b8381')
+values ('livigno', 'Livigno', 'IT', 'Europe/Rome', 46.53817, 10.13599, 46.495, 10.05, 46.565, 10.205, '9e43eccbb730')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
@@ -48,7 +48,7 @@ where r.slug = 'livigno'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('ski-arlberg', 'Ski Arlberg', 'AT', 'Europe/Vienna', 47.187, 10.187, 47.088, 10.062, 47.276, 10.312, 'f9a57078632b')
+values ('ski-arlberg', 'Ski Arlberg', 'AT', 'Europe/Vienna', 47.187, 10.187, 47.088, 10.062, 47.276, 10.312, '40be33ae8ea8')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
@@ -61,7 +61,7 @@ where r.slug = 'ski-arlberg'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('tignes-val-disere', 'Tignes–Val d''Isère', 'FR', 'Europe/Paris', 45.4595, 6.9635, 45.403, 6.855, 45.516, 7.072, '1866604d533e')
+values ('tignes-val-disere', 'Tignes–Val d''Isère', 'FR', 'Europe/Paris', 45.4595, 6.9635, 45.403, 6.855, 45.516, 7.072, '0aa84ca01863')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
