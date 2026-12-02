@@ -17,7 +17,7 @@ APP_FILES = ['data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json'
 # The newest app build this code is. An area whose region.json says "minApp": N with N above an installed app's build is
 # shown in that app as "update the app" instead of opening. Raise it (here and SKI_APP_BUILD in app/areas.js) when the
 # app learns to draw something old builds can't. See docs/REMOTE_AREAS.md.
-APP_BUILD = 2
+APP_BUILD = 3
 MAX_FILE = 12 * 1024 * 1024      # one area file
 MAX_AREA = 25 * 1024 * 1024      # all of an area's files together
 MAX_REGION_JSON = 64 * 1024
