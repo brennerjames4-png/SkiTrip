@@ -1,5 +1,5 @@
 import sys,json,xml.etree.ElementTree as ET
-import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'data'; RAW=DATA/'raw'  # paths relative to the source bundle
+import pathlib; R=pathlib.Path(__file__).resolve().parent.parent; DATA=R/'regions/campiglio-dolomiti'; RAW=DATA/'raw'  # Campiglio's region folder (Phase 1 makes the slug an argument)
 out={}
 for fn in sys.argv[1:]:
     t=ET.parse(fn).getroot()

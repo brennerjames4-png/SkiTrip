@@ -1,5 +1,7 @@
 // Shared Playwright setup for the nav harness: opens the built page from the local server with three.js served from
-// mobile/node_modules (no CDN) and returns the page once the map has loaded.
+// mobile/node_modules (no CDN) and returns the page once the map has loaded. The page fetches the ski area's files from
+// regions/<slug>/ next to index.html (python3 source/pipeline/publish.py writes them), so serve the repo root over http.
+// NAV_URL=<url> opens another page (e.g. ...index.html?region=<slug>); the routes below are Campiglio's.
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
@@ -13,7 +15,7 @@ function exe() {
   for (const n of d) { const f = path.join(c, n, 'chrome-headless-shell-mac-arm64/chrome-headless-shell'); if (fs.existsSync(f)) return f }
   return undefined;
 }
-async function openPage(url = 'http://127.0.0.1:8773/index.html', opts = {}) {
+async function openPage(url = process.env.NAV_URL || 'http://127.0.0.1:8773/index.html', opts = {}) {
   const b = await chromium.launch({ executablePath: exe(), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, ...(opts.ctx || {}) });
   const pg = await ctx.newPage();
@@ -23,7 +25,7 @@ async function openPage(url = 'http://127.0.0.1:8773/index.html', opts = {}) {
   await pg.route(/cdnjs\.cloudflare\.com\/.*three\.min\.js/, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE, 'utf8') }));
   await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await pg.goto(url);
-  try { await pg.waitForFunction(() => window.campiglio && window.__nav, null, { timeout: 90000 }) }
+  try { await pg.waitForFunction(() => (window.skimap || window.campiglio) && window.__nav, null, { timeout: 90000 }) }
   catch (e) { console.error('page did not load:\n' + errs.join('\n')); await b.close(); throw e }
   return { b, ctx, pg, errs };
 }

@@ -50,9 +50,9 @@ const toast=el('div',{id:'toast',role:'status'});
 [sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
 lyr.appendChild($('legend'));
 // ---------- weather chip: first in the chip row, sticky on the left ----------
-// Temperature now at Madonna di Campiglio (Open-Meteo: free, no key; only the resort's coordinates are sent), the local
+// Temperature now at the area's weather point (region.json weather; Open-Meteo: free, no key; only those coordinates are sent), the local
 // time and where the sun is. Scrolling the chip row shrinks it to a circle with just the temperature; tap it to scroll back.
-{const W={c:null,code:null,day:1,t:0,at:0},ck=$('clock');ck.id='wx';ck.className='';ck.setAttribute('role','button');ck.setAttribute('aria-label','Weather and time in Campiglio');
+{const W={c:null,code:null,day:1,t:0,at:0},ck=$('clock');ck.id='wx';ck.className='';ck.setAttribute('role','button');ck.setAttribute('aria-label','Weather and time in '+REG.shortName);const WXP=Object.assign({lat:ORG.lat,lon:ORG.lon,name:REG.shortName},REG.weather||{}),WXK=RKEY('urc_wx');
  ck.innerHTML='<span class="wxi"></span><b class="wxt">--°</b><span class="wxd"><b></b><small></small></span>';chips.prepend(ck);
  const I={sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z',
   moon:'M14.5 2A9.5 9.5 0 1 0 22 15.3 8 8 0 0 1 14.5 2z',cloud:'M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.7 9a5 5 0 0 1-.2 10z',
@@ -63,15 +63,15 @@ lyr.appendChild($('legend'));
  const say={sun:'clear',moon:'clear',cloud:'cloudy',snow:'snowing',rain:'rain'};
  const render=()=>{ck.querySelector('.wxt').textContent=W.c==null?'--°':uTemp(W.c);ck.querySelector('.wxi').innerHTML=ic('wx'+kind(W.code))};
  window.wxClock=(time,sub)=>{ck.querySelector('.wxd b').textContent=time;ck.querySelector('.wxd small').textContent=sub};
- try{const o=JSON.parse(localStorage.getItem('urc_wx')||'null');if(o&&Date.now()-o.at<3*3600e3)Object.assign(W,o,{t:0})}catch(e){}   // last reading, for a quick start
+ try{const o=JSON.parse(localStorage.getItem(WXK)||'null');if(o&&Date.now()-o.at<3*3600e3)Object.assign(W,o,{t:0})}catch(e){}   // last reading, for a quick start
  async function load(){if(document.hidden||Date.now()-W.t<20*60e3)return;W.t=Date.now();
-  try{const j=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude=46.2297&longitude=10.8262&elevation=1550&current=temperature_2m,weather_code,is_day&timezone=Europe%2FRome')).json();
-   const c=j.current;if(c&&isFinite(c.temperature_2m)){Object.assign(W,{c:c.temperature_2m,code:c.weather_code,day:c.is_day,at:Date.now()});render();try{localStorage.setItem('urc_wx',JSON.stringify({c:W.c,code:W.code,day:W.day,at:W.at}))}catch(e){}}}
+  try{const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WXP.lat}&longitude=${WXP.lon}${WXP.elev!=null?'&elevation='+WXP.elev:''}&current=temperature_2m,weather_code,is_day&timezone=${encodeURIComponent(REG.tz)}`)).json();
+   const c=j.current;if(c&&isFinite(c.temperature_2m)){Object.assign(W,{c:c.temperature_2m,code:c.weather_code,day:c.is_day,at:Date.now()});render();try{localStorage.setItem(WXK,JSON.stringify({c:W.c,code:W.code,day:W.day,at:W.at}))}catch(e){}}}
   catch(e){W.t=Date.now()-15*60e3}}   // offline: try again in about 5 minutes
  render();load();setInterval(load,5*60e3);document.addEventListener('visibilitychange',load);addEventListener('units',render);
  chips.addEventListener('scroll',()=>{const m=chips.scrollLeft>6;ck.classList.toggle('mini',m);chips.classList.toggle('scrolled',m)},{passive:true});
  ck.onclick=()=>{if(ck.classList.contains('mini')){chips.scrollTo({left:0,behavior:'smooth'});return}
-  showToast(W.c==null?'Weather unavailable right now.':`Madonna di Campiglio: ${uTemp(W.c)}, ${say[kind(W.code)]}. Updated ${new Date(W.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`)};}
+  showToast(W.c==null?'Weather unavailable right now.':`${WXP.name}: ${uTemp(W.c)}, ${say[kind(W.code)]}. Updated ${new Date(W.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`)};}
 // ---------- settings (in the Map panel): units ----------
 {const set=el('div',{class:'set'},`<h4>Settings</h4>
   <div class="setrow"><span>Temperature</span><div class="seg" data-u="t"><button data-v="c">°C</button><button data-v="f">°F</button></div></div>
@@ -161,7 +161,7 @@ function index(){if(IDX)return IDX;IDX=[];
  const seen=new Map();runs.forEach(o=>{if(!o.r.n||isShared(o.r))return;const k=runKey(o.r),c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
  [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,ri:o.i,
   go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
- liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${L.cl}`,ic:'lift',kind:'lift',area:L.a,L,li:i,
+ liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${liftHM(L,italyNow().day).c}`,ic:'lift',kind:'lift',area:L.a,L,li:i,
   go:()=>{fly(m.x,m.z,2600);showCard('lift',i)}})});
  D.towns.forEach(t=>IDX.push({t:t.n,s:`Town · ${fmtM(t.e)}`,ic:'town',kind:'town',go:()=>{hidePage(active);fly(t.x,t.z,3200)}}));
  D.peaks.forEach(p=>IDX.push({t:p.n,s:`Peak · ${fmtM(p.e)}`,ic:'run',kind:'peak',go:()=>{hidePage(active);fly(p.x,p.z,4200)}}));
@@ -207,14 +207,14 @@ function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas
  if(k==='apres'){title='Après';rows=all.filter(r=>r.kind==='apres'||(r.kind==='spot'&&/Après|Bar|Night/.test(r.s)))}
  else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
  else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
- else if(k==='runs'){title='Runs';areas=['All','Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
- else{title='Lifts';areas=['All','Campiglio','Pinzolo','Folgarida'];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>{const lv=liveLift(r.li,day);return Object.assign({},r,{e:lv?(lv.open?'Open now':'Closed'):liftOpen(r.L,day)?'Open today':'Closed today',shut:lv?!lv.open:!liftOpen(r.L,day)})})}
+ else if(k==='runs'){title='Runs';areas=['All',...RUN_AREAS];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
+ else{title='Lifts';areas=['All',...REG.areas.map(a=>a.name)];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>{const lv=liveLift(r.li,day);return Object.assign({},r,{e:lv?(lv.open?'Open now':'Closed'):liftOpen(r.L,day)?'Open today':'Closed today',shut:lv?!lv.open:!liftOpen(r.L,day)})})}
  if(k==='runs')rows=rows.map(r=>{const lv=liveRun(r.ri,day);return lv?Object.assign({},r,{e:(lv.open?'Open · ':'Closed · ')+r.e,shut:!lv.open}):r});
  // live status: show what's open first, or only open / only closed
  if((k==='runs'||k==='lifts')&&LIVE.ok&&LIVE.day===day){if(liveShow==='open')rows=rows.filter(r=>!r.shut);else if(liveShow==='closed')rows=rows.filter(r=>r.shut);else rows=rows.slice().sort((a,b)=>(a.shut?1:0)-(b.shut?1:0))}
  let near=null;if(k==='apres'||k==='huts'||k==='spots'){near=userRef();rows=rows.map(r=>Object.assign({},r,{d:Math.hypot(r.x-near.x,r.z-near.z)})).sort((a,b)=>a.d-b.d).map(r=>Object.assign(r,{e:fmtDist(r.d)}))}
  listp._rows=rows;
- listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}${(k==='runs'||k==='lifts')&&typeof liveSummary==='function'?liveSummary(k,liveShow):''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${near?' · nearest to '+near.what+' first':''}${k==='lifts'?' · lifts run from 08:30':''}</p>${rows.map(rowHTML).join('')}`;
+ listp.innerHTML=`<div class="lh"><h3 style="margin:0">${title}</h3></div>${areas?`<div class="lfil">${areas.map(a=>`<button data-a="${esc(a)}" class="${a===listArea?'on':''}">${esc(a)}</button>`).join('')}</div>`:''}${(k==='runs'||k==='lifts')&&typeof liveSummary==='function'?liveSummary(k,liveShow):''}<p class="note">${rows.length} ${rows.length===1?'place':'places'}${near?' · nearest to '+near.what+' first':''}${k==='lifts'?' · lifts run from '+OPEN_HM:''}</p>${rows.map(rowHTML).join('')}`;
  listp.querySelectorAll('[data-live]').forEach(b=>b.onclick=()=>{liveShow=b.dataset.live;renderList(k)});
  listp.querySelectorAll('.srow').forEach((b,j)=>{if(rows[j]&&rows[j].shut)b.classList.add('shut')});
  listp.querySelectorAll('.lfil [data-a]').forEach(b=>b.onclick=()=>{listArea=b.dataset.a;renderList(k)});
@@ -253,9 +253,9 @@ function onFix(p){const [x,z]=LL(p.lat,p.lon),acc=Math.max(5,p.acc||30),hd=(p.sp
  const far=areaDist(x,z)>FAR_M;if(far!==gps.far){gps.far=far;if(gps.id!=null)geoSub('map',mapGeoOpt(),mapGeoCb)}   // coarse fixes while far away
  const m=gps.moveAt;if(!m||Math.hypot(x-m[0],z-m[1])>MOVE_M){gps.moveAt=[x,z];if(m){gps.movedAt=Date.now();if(!wakeLock)wake()}}
  // Same spot, same circle, same heading: keep the new time but skip the redraw (and the camera follow).
- if(prev&&gps.inside===inside(x,z)&&Math.hypot(x-prev.x,z-prev.z)<1.5&&Math.abs(acc-prev.acc)<prev.acc*.25&&(hd==null)===(prev.hd==null)&&(hd==null||Math.abs(((hd-prev.hd+540)%360)-180)<15)){prev.t=Date.now();if(gps.inside)favFix(prev);return}   // the après check still counts the time spent here
+ if(prev&&gps.inside===inArea(x,z)&&Math.hypot(x-prev.x,z-prev.z)<1.5&&Math.abs(acc-prev.acc)<prev.acc*.25&&(hd==null)===(prev.hd==null)&&(hd==null||Math.abs(((hd-prev.hd+540)%360)-180)<15)){prev.t=Date.now();if(gps.inside)favFix(prev);return}   // the après check still counts the time spent here
  mapInvalidate();gps.fix={x,z,acc,hd,t:Date.now()};
- if(!inside(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
+ if(!inArea(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
  const first=!gps.inside;gps.inside=true;
  if(mode==='over'&&!st.ride){st.pos.set(x,0,z);hasMe=true;updateMe()}
  if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn();favFix(gps.fix)}

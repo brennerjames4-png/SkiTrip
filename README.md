@@ -6,19 +6,20 @@ A shareable 3D web map of the Skirama Dolomiti ski area (Madonna di Campiglio, P
 
 The old address, `…/URCskitrip/`, is served by a tiny separate repo, [brennerjames4-png/URCskitrip](https://github.com/brennerjames4-png/URCskitrip). It forwards visitors here and keeps any `?trip=` or `?join=` part of the link.
 
-It's a single self-contained HTML page using three.js r128 from a CDN, with no build tooling or framework. It stays a web app: no App Store.
+It's one HTML page (the app shell) using three.js r128 from a CDN, with no build tooling or framework. Each ski area's data is a folder of files the page fetches when that area is opened. It stays a web app: no App Store.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `index.html` | The built page that GitHub Pages serves. It's a copy of `source/app/index.html`. |
-| `source/app/template.html` | The app code, with `__DATA__`, `__HM__` and `__OSM__` placeholders |
+| `regions/<slug>/` | The published ski-area files the page fetches (copied from `source/regions/` by `publish.py`) |
+| `source/app/template.html` | The app code. `assemble.py` fills in the modules and the region index (`/*__REGIONS__*/`). |
 | `source/app/mapfx.js` | Official run lengths (from the resort's piste map table, with on-slope measurements as fallback), direction arrows on the runs, and route focus, which fades everything off the route while directions show |
 | `source/app/ui.js`, `ui.css` | The map-app shell: search, category chips, a side panel (desktop) or bottom sheet (phone), map buttons, and long-press to drop a pin. `assemble.py` inlines both. |
 | `source/app/favs.js` | My places (Home, Locker, Base camp) and the après check. `assemble.py` inlines it at the end of `ui.js`. |
-| `source/data/` | `data.json` (runs, lifts, huts, towns, peaks, grid), `hm2.txt` (heightmap), `osm_towns.json`, `huts.json`, `meta.json` |
-| `source/data/raw/` | Pipeline inputs: OSM pistes (`all.json`), SAT trails, nodes, `H2.npy` terrain |
+| `source/regions/<slug>/` | One folder per ski area: `region.json` (config: names, time zone, origin, bbox, heightmap base, seasons, areas, live source…), `data.json` (runs, lifts, huts, towns, peaks, grid), `hm.txt` (heightmap), `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json`, `patches.json`, `NOTES.md`. Campiglio is `campiglio-dolomiti`; `_stub` is a tiny hidden test area. |
+| `source/regions/campiglio-dolomiti/raw/` | Pipeline inputs: OSM pistes (`all.json`), SAT trails, nodes, `H2.npy` terrain |
 | `source/pipeline/` | Python scripts that build the data and assemble the page |
 | `source/reference/` | The official piste map, used **only** to check facts. Don't reproduce it. |
 
@@ -30,9 +31,33 @@ After editing anything in `source/app/`:
 python3 source/pipeline/publish.py
 ```
 
-This builds the page and copies `index.html` and `source/app/static/*` (icons, app manifest, offline worker `sw.js`, `privacy.html`) to the repo root, which is what GitHub Pages serves.
+This builds the page and copies `index.html`, `source/app/static/*` (icons, app manifest, offline worker `sw.js`, `privacy.html`) and every area's app files (to `regions/<slug>/`) to the repo root, which is what GitHub Pages serves.
 
-Running `assemble.py` on the current source rebuilds the deployed `index.html` byte for byte.
+## Ski areas
+
+- The page opens `?region=<slug>`, else the last area opened, else the default (Campiglio). **Map › All ski areas** is the area picker; switching reloads the page with `?region=<slug>`. Areas marked `hidden` (the `_stub` test area) are listed only with `?dev=1`.
+- Only the open area's files are downloaded. The offline worker keeps every area you've opened; the iOS app bundles them all.
+- Per-area things saved on the phone use `urc_<name>:<slug>` keys (`urc_me`, `urc_favs`, `urc_dwell`, `urc_live`, `urc_wx`, `urc_ski_state`); preferences, account and trip keys stay global. The old Campiglio keys were moved into the Campiglio slot once.
+- Live status uses an adapter per area (`status.js`, `region.json` `live`); ski.it is Campiglio's. The trip API's `lift_status` takes `{region}` (Campiglio when it's missing). Parsers for the newer sources are in `source/app/live_parsers.js`; the trip API carries a copy (`node db/sync_live_parsers.mjs` after editing). Tests: `node --test tests/live/live.test.mjs`. Each source is read at most once per 10 minutes per area (trip API cache; the app keeps its last reading).
+
+### Region file fields the app reads (beyond Phase 0)
+
+| Where | Field | What it does |
+|---|---|---|
+| `forest.txt` | base64 Uint8 per terrain-grid node (0–255 tree cover, rows north to south like `hm.txt`) | Trees and the forest painting follow it. Without the file, Campiglio's altitude rule (tree line about 1960 m). |
+| `lifts_official.json` `lifts[]` | `season: {from, to}` | The lift runs only between those dates (and inside its area's season). The lift card shows its own dates. |
+| | `open` (HH:MM) | That lift's opening time (else `region.json` `liftOpenDefault`). |
+| | `hours: [{from, to, open, close}]` | Hours that change through the season (e.g. later from 6 Feb). Cards, lists and routing use the range covering the day in the area's time zone; when several cover it, the shortest wins (New Year's Eve), then the first. A `close` at or before `open` is after midnight. Without it: `open` and `data.json` `cl`. |
+| | `note` | Shown on the lift card (Valluga II guide-only, a suspended shuttle). |
+| | `season` with only `to` (or `from`) | The card says "season until 18 Apr" (or "season from …"). |
+| | `liveId` (or `intermaps_id`, `lumiplan_id`) | The live source's id for the lift, when `data.json` has no `id`. |
+| `data.json` lifts | `no` | Lift number (Livigno: the live source matches by it). |
+| `data.json` lifts and runs | `id` | The live source's id (Ski Arlberg `L_41361` / `R_41167`, Lumiplan `5333`), as text. Runs need it for per-run status; otherwise they fall back to number + name. |
+| `region.json` | `gpsExclude: [[s, w, n, e], …]` | Boxes inside the terrain box that don't count as "inside the ski area" for GPS (the blue dot, Ski days, location sharing): terrain the map draws but the area leaves out (Ski Arlberg: Klösterle Sonnenkopf). |
+| `region.json` `live` | `adapter` | `skiit` (Campiglio), `skipasslivigno` (Livigno), `skiarlberg` (Ski Arlberg), `lumiplan` (Tignes–Val d'Isère). Optional `urls`, `minItems` override the adapter's defaults. |
+| | `credit` | Credited in the help text ("Live lift and slope status: …") unless `dataNotes` already names it. |
+
+Run cards say *Open now / Closed today* (Campiglio), *Run open / Run closed* (sources with per-run status), or *Lift open / Lifts closed* (Livigno: a run counts as open when a lift it is reached from is open).
 
 ## Preview locally
 
@@ -42,23 +67,52 @@ python3 -m http.server 8765
 
 Then open http://localhost:8765. Test at an iPhone-sized viewport as well as desktop.
 
-## Data pipeline (only needed to change terrain or runs)
+## Data pipeline (only needed to change terrain, runs or towns)
 
 ```bash
 python3 -m venv source/.venv && source/.venv/bin/pip install -r source/requirements.txt
 ```
 
-Run the steps in this order, from anywhere. Paths resolve relative to `source/`.
+One command builds an area's app files from its region folder:
 
-1. `build.py`: RBF terrain reconstruction, giving `data/raw/H2.npy` and `data/meta.json`
-2. `export.py`: gives `data/data.json` and `data/hm2.txt`
-3. `fix_runs.py`: applies official run numbers and colours, and drops the phantom 16 km unnamed run
-4. `profile_fix.py --write`: fits run gradients to their difficulty (use `--diag` to inspect without writing)
-5. `assemble.py`: builds the page
+```bash
+python3 source/pipeline/build_region.py <slug> [--refresh-osm]
+```
 
-Town data (`osm_parse.py` then `osm_convert.py`) needs raw `.osm` downloads that are **not** in the bundle. `osm_towns.json` is already built, so only re-run these to refresh the town data.
+It reads `region.json`, `build.json` (pipeline settings: grid `step`, `liftAreas` by official number, `numberedAreas`,
+`numbersUnique`, `runSubAreaLevel`, `villages` boxes, `towns`, `walkLinkM`), `patches.json` and `research/*.json` (runs, lifts, huts,
+spots, transport). It writes `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `huts.json`, `spots.json`,
+`roads.json`, `runs_official.json`, `lifts_official.json`, and the validation report into `NOTES.md` (between the
+`build_region` markers; hand-written notes outside them stay). Downloads are cached in `source/.cache/` (git-ignored).
 
-`shot.py` is a headless screenshot harness. It needs Playwright and three.js r128 in `source/node_modules`, or `THREE_JS=<path>`. Usage: `shot.py [mobile] js:<code> wait:<ms> shot …`. Set `FAKE=<epoch ms>` to fake the clock.
+- **Terrain:** Copernicus GLO-30 (AWS open data) sampled to the grid; no profile fitting. **Forests:** ESA WorldCover tree cover → `forest.txt`.
+- **Pistes, lifts, towns, peaks, roads:** OpenStreetMap via Overpass (`overpass-api.de`, else `overpass.osm.ch`). An empty
+  reply counts as a failure and is never cached (osm.ch answers 0 elements outside its Swiss extract).
+- **Official tables:** matched by the OSM ids the research lists, then official number (`area + number`, or area-wide
+  with `numbersUnique`), then name (`osm_names`, a cut-short OSM name, group names such as "Amerikan" ↔ "Amerikan Nord/Sud",
+  "X destra/sinistra" ↔ one OSM way). Lifts are flipped when OSM draws them against the official base/top altitudes.
+  OSM freeride/backcountry pistes and official "ski route" runs become kind `U`.
+- **Live ids:** data.json lifts and runs get `id` (text) from the official tables: `id`, `live_id`, `liveId`,
+  `intermaps_id`, `map_id` (runs), `lumiplan_id`, in that order.
+- **`patches.json` for the pipeline:** `removeRuns` (`{osm}` or `{name}`, with `why`), `forceFlipLifts` (official names),
+  `nameRuns` (`{osm: [way ids], run, sub_area, why}`: OSM ways that belong to an official run), `renameRuns`
+  (`{osm: way id, name, why}`: an OSM spelling fix for a run that is not on the official list), `extendLift`
+  (`{lift: name or number, end: top|bottom, m?}`: carry the drawn line on, by `m` metres or to the official altitude).
+- **Buses:** lines from `research/transport.json` become walk/bus links between lift bottom stations in `roads.json`;
+  suspended lines go to `suspendedLinks` (not routed). `lift_access` names a lift by number, live id or name (a unique
+  short form is enough), its stop by the line stop's `name` or `osm_name`, and its lines by `ref` or line id.
+- **Lifts:** `lifts_official.json` carries `rideDown`, `note` and `alsoOpenUntil` from the research when set, and `hours`
+  (every `closes` / `opens` date range with a time) when the research has more than one range. A lift with
+  no official base/top altitude is oriented uphill and uses the terrain heights (flagged in the report).
+- **Run sub-areas:** an unmatched run takes the sub-area of the nearest lift. `build.json` `runSubAreaLevel: "area"`
+  puts it under that sub-area's `region.json` area instead (Arlberg: the sector, not the village); `runSubAreaOf` maps names one by one.
+
+Campiglio has no `build.json` and keeps its reconstructed terrain: `build_region.py campiglio-dolomiti` re-runs the old
+steps (`export.py`, `fix_runs.py`, `profile_fix.py --write`, from `raw/H2.npy` and `meta.json`) and checks that
+`data.json` and `hm.txt` come out unchanged. `build.py` (the RBF terrain) and the town scripts (`osm_parse.py`,
+`osm_convert.py`, which need raw `.osm` downloads not in the bundle) are only for Campiglio and are not re-run.
+
+`shot.py` is a headless screenshot harness. It serves the page over a local http server (the area files are fetched) and blocks every other host. It needs Playwright and three.js r128 (`source/node_modules`, `mobile/node_modules`, or `THREE_JS=<path>`). Usage: `shot.py [mobile] js:<code> wait:<ms> name:<file> shot …`. `FAKE=<epoch ms>` fakes the clock, `SEED=<n>` makes `Math.random` repeatable, `QUERY=?region=<slug>` opens another area.
 
 ## Trip plan (database)
 
@@ -71,7 +125,8 @@ map page (GitHub Pages)  ──POST {code, action}──▶  Neon Function "trip
 | Path | What it is |
 |---|---|
 | `db/migrations/001_schema.sql` | The full schema: regions, areas, places, profiles, trips, members, plan items, reservations, pins, polls, locations |
-| `db/migrations/002_seed.sql` | One region with 3 areas and season dates, 48 places, one trip and 6 members. Generated by `node db/gen_seed.mjs`. |
+| `db/migrations/002_seed.sql` | One region with 3 areas and season dates, 48 places, one trip and 6 members. Generated by `node db/gen_seed.mjs` from Campiglio's region folder (`node db/gen_seed.mjs <slug>` for another area). |
+| `db/migrations/006_regions_seed.sql`, `007_plan_item_region.sql` | Every visible area and its seasons (`node db/gen_regions.mjs`), and `plan_items.region_slug` from saved routes. Not applied yet. |
 | `db/api/index.mjs` | The trip API: a dependency-free Neon Function covering email-code sign-in, groups, invites, claiming placeholders, plans and account deletion. Neon injects the database URL, so the page never holds a credential. |
 | `source/app/plan.js` | The Plan panel. `assemble.py` inlines it into the page. |
 
@@ -117,7 +172,7 @@ Send      GPX (gzipped) ──strava_upload──▶ tripapi ──/api/v3/uploa
 
 | Path | What it is |
 |---|---|
-| `source/app/skiday.js` | Pure detection: lift vs run vs town/idle from the map's lift and piste lines and terrain, run counting, activity title, GPX, the day recorder |
+| `source/app/skiday.js` | Pure detection: lift vs run vs town/idle from the map's lift and piste lines and terrain, run counting, activity title, GPX, the day recorder. A run ends at the next lift or when you leave the piste network (town, outside the area, 300 m+ on the move away from any piste, so a bus ride is never added to a run) |
 | `source/app/strava.js` | The shared location watcher (`geoSub`, also used by location sharing), recorder persistence, uploads/retries, the Strava card |
 | `source/app/static/strava-callback.html` | Where Strava returns after connecting; hands the code to the website or the app |
 | `db/migrations/004_strava.sql` | `strava_connections` (tokens) and `strava_uploads` (one row per sent day) |

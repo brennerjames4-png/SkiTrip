@@ -7,22 +7,14 @@
 // Both sites filter on the nightly price of the whole booking, so a per-person price is multiplied by the group size.
 R.setProperty('--i-bed',svgURL('M3 5h2v8h6V8h7a3 3 0 0 1 3 3v8h-2v-3H5v3H3V5zm4 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z'));
 const TRIP_KEY='urc_trip';
-// People book a town, not a lift, so the map's ski areas are grouped by the town you'd stay in.
+// People book a town, not a lift, so the map's ski areas are grouped by the town you'd stay in (region.json bookingTowns).
 // b = the place name Booking.com's search box takes (it searches that town only); ab = Airbnb's place slug.
-const TRIP_TOWNS=[
- {k:'campiglio',t:'Madonna di Campiglio',areas:['Grostè','Pradalago','Spinale','5 Laghi'],map:'Madonna di Campiglio',
-  d:'The biggest and best-known of the three, high up under the Brenta Dolomites. Four linked ski areas, mostly blue and red, with the steepest blacks on Spinale, the liveliest après and the priciest beds.',
-  s:[{n:'Madonna di Campiglio',b:'Madonna di Campiglio, Trentino, Italy',ab:'Madonna-di-Campiglio--Italy'}]},
- {k:'pinzolo',t:'Pinzolo',areas:['Pinzolo'],map:'Pinzolo',
-  d:'A real valley town at 770 m, with a gondola from the edge of town up to Doss del Sabion and a lift link over to Campiglio. Mostly long reds and some serious blacks; quieter, and usually cheaper to stay.',
-  s:[{n:'Pinzolo',b:'Pinzolo, Trentino, Italy',ab:'Pinzolo--Italy'}]},
- {k:'folgarida',t:'Folgarida–Marilleva',areas:['Folgarida','Marilleva'],map:'Folgarida',
-  d:'Two linked resorts in Val di Sole, joined to Campiglio over Campo Carlo Magno. Wide blue and red runs through the woods, good for mixed groups and families, with lifts from the valley at Daolasa and Marilleva 900.',
-  s:[{n:'Folgarida',b:'Folgarida, Trentino, Italy',ab:'Folgarida--Italy'},{n:'Marilleva',b:'Marilleva, Trentino, Italy',ab:'Marilleva--Italy'}]}];
-// Level mix: share of named run length (unnamed bits are short links between runs). Other = ski paths and snowpark.
-const tripMix=areas=>{const m={B:0,R:0,K:0,O:0};D.runs.forEach(r=>{if(!r.n||!areas.includes(r.a))return;m[r.k in m?r.k:'O']+=r.L});
- const tot=m.B+m.R+m.K+m.O||1,pc=k=>Math.round(m[k]/tot*100);
- return{B:pc('B'),R:pc('R'),K:pc('K'),O:pc('O'),km:tot/1000,lifts:D.lifts.filter(l=>areas.includes(l.a)).length}};
+const TRIP_TOWNS=(REG.bookingTowns||[]).map(t=>({k:t.key,t:t.title,areas:t.subAreas,map:t.mapTown,d:t.desc,s:(t.stays||[]).map(x=>({n:x.name,b:x.booking,ab:x.airbnb}))}));
+// Level mix: share of named run length (unnamed bits are short links between runs). Green and ski routes where the area
+// has them; other = ski paths and snowpark.
+const tripMix=areas=>{const m={G:0,B:0,R:0,K:0,U:0,O:0};D.runs.forEach(r=>{if(!r.n||!areas.includes(r.a))return;m[r.k in m?r.k:'O']+=r.L});
+ const tot=m.G+m.B+m.R+m.K+m.U+m.O||1,pc=k=>Math.round(m[k]/tot*100);
+ return{G:pc('G'),B:pc('B'),R:pc('R'),K:pc('K'),U:pc('U'),O:pc('O'),km:tot/1000,lifts:D.lifts.filter(l=>areas.includes(l.a)).length}};
 TRIP_TOWNS.forEach(t=>t.mix=tripMix(t.areas));
 
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -52,8 +44,8 @@ function tripCard(t,q,bad){const m=t.mix,seg=(k,c)=>m[k]?`<i style="width:${m[k]
  const sites=q.site==='both'?['b','a']:[q.site];
  return`<div class="tcard"><div class="th"><h4>${esc(t.t)}</h4><button class="tmap" data-tm="${t.k}">${ic('pin')}Map</button></div>
   <small class="tsub">${t.areas.length>1?t.areas.length+' ski areas · ':''}${uLen(m.km*1000)} of named runs · ${m.lifts} lifts</small>
-  <div class="tbar" role="img" aria-label="Blue ${m.B}%, red ${m.R}%, black ${m.K}%, other ${m.O}%">${seg('B',COL.B)}${seg('R',COL.R)}${seg('K',COL.K)}${seg('O','#aab4bf')}</div>
-  <div class="tleg"><span><b style="background:${COL.B}"></b>Blue ${m.B}%</span><span><b style="background:${COL.R}"></b>Red ${m.R}%</span><span><b style="background:${COL.K}"></b>Black ${m.K}%</span>${m.O?`<span><b style="background:#aab4bf"></b>Other ${m.O}%</span>`:''}</div>
+  <div class="tbar" role="img" aria-label="${m.G?`Green ${m.G}%, `:''}Blue ${m.B}%, red ${m.R}%, black ${m.K}%, ${m.U?`ski route ${m.U}%, `:''}other ${m.O}%">${seg('G',COL.G)}${seg('B',COL.B)}${seg('R',COL.R)}${seg('K',COL.K)}${seg('U',COL.U)}${seg('O','#aab4bf')}</div>
+  <div class="tleg">${m.G?`<span><b style="background:${COL.G}"></b>Green ${m.G}%</span>`:''}<span><b style="background:${COL.B}"></b>Blue ${m.B}%</span><span><b style="background:${COL.R}"></b>Red ${m.R}%</span><span><b style="background:${COL.K}"></b>Black ${m.K}%</span>${m.U?`<span><b style="background:${COL.U}"></b>Ski route ${m.U}%</span>`:''}${m.O?`<span><b style="background:#aab4bf"></b>Other ${m.O}%</span>`:''}</div>
   <p>${esc(t.d)}</p><div class="tbtns">${sites.map(site=>t.s.map(s=>btn(site,s)).join('')).join('')}</div></div>`}
 
 function tripResults(){const q=tripQ,bad=tripProblem(q),box=$('tRes');if(!box)return;

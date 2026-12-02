@@ -19,11 +19,16 @@ const KCOL={ski_route:'#ffd23f',lunch:'#7d5a3c',apres:'#f2b632',dinner:'#b42318'
 const dayLabel=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
 const dateRange=(a,b)=>a?(b&&b!==a?dayLabel(a)+' – '+dayLabel(b):dayLabel(a)):'Dates not set';
 const isoOfDay=i=>new Date(SEASON0+i*864e5).toISOString().slice(0,10);
-const dayIdx=iso=>Math.max(0,Math.min(141,Math.round((Date.parse(iso+'T00:00:00Z')-SEASON0)/864e5)));
+const dayIdx=iso=>Math.max(0,Math.min(SEASON_N,Math.round((Date.parse(iso+'T00:00:00Z')-SEASON0)/864e5)));
 const hhmm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 // view: plan | groups | create | join | claim | account | areas | form
 const plan={data:null,me:null,trips:null,regions:null,err:'',view:'plan',edit:null,claim:null,timer:0,step:'email'};
 try{const c=JSON.parse(lsGet(CK)||'null');if(c&&c.trip&&c.trip.id===lsGet(GK))plan.data=c}catch(e){}
+// The trip's ski area (the API returns it with the trip) and whether it is the map that is open.
+const tripRegion=()=>{const t=plan.data&&plan.data.trip;return t&&((t.region&&t.region.slug)||t.region_slug)||null};
+const tripOnThisMap=()=>{const s=tripRegion();return !s||s===REG.slug};
+// Open another ski area: the page reloads with ?region=<slug> (remembered as the last area) and fetches that area's files.
+function openRegion(slug){lsSet('urc_region',slug);const u=new URL(location.href);u.searchParams.set('region',slug);location.href=u.pathname+u.search+u.hash}
 
 const css=document.createElement('style');css.textContent=`
 #planp h3{font:800 20px/1.15 Archivo,sans-serif;margin:0}
@@ -48,7 +53,7 @@ const css=document.createElement('style');css.textContent=`
 #planp .card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(15,76,129,.05);text-align:left;width:100%;box-shadow:none;min-height:64px}
 #planp .card .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 18px Archivo,sans-serif}
 #planp .card b{display:block;font-size:15px}#planp .card small{display:block;font-size:12.5px;color:var(--sub,#5b6773);font-weight:600}
-#planp .card.on{outline:2px solid var(--accent)}
+#planp .card.on{outline:2px solid var(--accent)}#planp .card.on[data-area]{color:var(--ink)}
 #planp .mem{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#planp .mem span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08)}
 #planp .mem span.ph{opacity:.55;font-style:italic}
 #planp .sep{height:1px;background:rgba(15,76,129,.12);margin:8px 0}
@@ -114,7 +119,7 @@ const SHARE_EVERY=60e3,SHARE_STILL=120e3;
 function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon),t=at||Date.now(),L=share.lastPt;
  if(L&&Math.hypot(x-L.x,z-L.z)<Math.max(15,(acc||0)/2)&&t-L.t<SHARE_STILL)return;share.lastPt={x,z,t};
  share.q.push({lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:acc==null?null:Math.round(acc),heading:heading==null||heading<0?null:Math.round(heading),speed:speed==null||speed<0?null:+speed.toFixed(1),alt:alt==null?null:Math.round(alt),
-  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:inside(x,z),source:NAT?'app':'web'});
+  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:tripOnThisMap()&&inArea(x,z),source:NAT?'app':'web'});
  if(share.q.length>500)share.q=share.q.slice(-500);lsSet(SK,JSON.stringify(share.q));
  if(Date.now()-(share.lastSent||0)>=SHARE_EVERY)flushShare()}
 async function postNative(body){const t=lsGet(AK),H=window.Capacitor.Plugins.CapacitorHttp;
@@ -231,18 +236,25 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
   stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
  renderStravaCard();svRefresh();
  $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
-async function renderAreas(){pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="note">Loading…</p>`;$('pBackG').onclick=()=>go(authed()?'account':'plan');
- const R=await regions();if(plan.view!=='areas')return;
+// Ski areas (the area picker): every map in this build, from the region index inlined in the page (works offline). Areas
+// marked hidden in region.json (the _stub test area) only show with ?dev=1. Picking another area reloads the map there.
+function renderAreas(){const dev=/[?&]dev=1\b/.test(location.search)||lsGet('urc_dev')==='1',R=(window.SKI_REGIONS||[]).filter(r=>!r.hidden||dev||r.slug===REG.slug);
+ const season=r=>{const a=r.areas||[];return a.length&&a[0].open?'Season '+dayLabel(a.map(x=>x.open).sort()[0])+' – '+dayLabel(a.map(x=>x.close).sort().pop()):''};
+ const card=r=>`<button class="card${r.slug===REG.slug?' on':''}" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc((r.areas||[]).map(a=>a.dbName||a.label||a.name).sort().join(' · '))}</small><small>${esc(season(r))}</small></span><span><small>${r.slug===REG.slug?'Open':'Switch'}</small></span></button>`;
  pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="sub">Every 3D ski map in SkiTrip. More areas are on the way.</p>
-  ${R.map(r=>`<button class="card on" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc(r.areas.map(a=>a.name).join(' · '))}</small><small>${r.areas[0]&&r.areas[0].open?'Season '+esc(dayLabel(r.areas.map(a=>a.open).sort()[0]))+' – '+esc(dayLabel(r.areas.map(a=>a.close).sort().pop())):''}</small></span><span><small>Open</small></span></button>`).join('')||'<p class="empty">Couldn\'t load the list. Check your connection.</p>'}`;
- $('pBackG').onclick=()=>go(authed()?'account':'plan');
- pp.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{closePlan();setMode('over');st.orb.tx=300;st.orb.tz=-1500;st.orb.r=17000;showToast('You\'re on the '+b.querySelector('b').textContent+' map')})}
+  <input id="aFind" class="favin" type="search" placeholder="Find a ski area or town" aria-label="Find a ski area or town" autocomplete="off" style="width:100%;margin:2px 0 8px"><div id="aList"></div>`;
+ const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const draw=()=>{const q=nrm($('aFind').value).trim(),L=R.filter(r=>!q||nrm([r.name,r.shortName,r.country,...(r.areas||[]).map(a=>a.label+' '+a.town),...(r.subAreas||[]).map(s=>s.name)].join(' ')).includes(q));
+  $('aList').innerHTML=L.map(card).join('')||'<p class="empty">No ski area matches that.</p>';
+  pp.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{const s=b.dataset.area;if(s!==REG.slug){openRegion(s);return}
+   closePlan();setMode('over');st.orb.tx=CAM.tx;st.orb.tz=CAM.tz;st.orb.r=CAM.r;showToast('You\'re on the '+b.querySelector('b').textContent+' map')})};
+ $('aFind').oninput=draw;draw();$('pBackG').onclick=()=>go(authed()?'account':'plan')}
 function invite(){const t=activeTrip()||(plan.data&&plan.data.trip);if(!t)return;const url=SITE_URL+'?join='+encodeURIComponent(t.invite_code),text='Join "'+t.name+'" on SkiTrip';
  if(navigator.share)navigator.share({title:'SkiTrip',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>showToast('Invite link copied: send it to your group')).catch(()=>prompt('Copy this invite link',url));else prompt('Copy this invite link',url)}
 
 // "Where are you staying?" while the trip is still ahead: opens the trip finder (trip.js) with the trip's dates and group
 // size. Gone from the day the trip starts: by then the stay is booked.
-const romeToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Rome'});
+const romeToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:(plan.data&&plan.data.trip&&plan.data.trip.region&&plan.data.trip.region.timezone)||REG.tz});
 function stayCard(d){const t=d.trip,up=!t.start_date||t.start_date>romeToday();if(!up)return'';const n=d.members.length;
  return `<button class="card stay" id="pStay"><span class="av">⌂</span><span><b>Where are you staying?</b><small>${t.start_date&&t.end_date?`Compare places on Booking.com and Airbnb for ${dateRange(t.start_date,t.end_date)}${n>1?`, ${n} people`:''}`:'Add the trip dates, then compare places on Booking.com and Airbnb'}</small></span><span class="go">›</span></button>`}
 function renderTrip(){const d=plan.data;
@@ -299,7 +311,7 @@ function planAddFromPlace(k,i){const key=k==='hut'?'hut:'+slugK(huts[i].n):'spot
 // From the route planner: store what the planner needs to re-run the route (names + coords, never PL indexes).
 const plRef=i=>{const p=PL[i];return p?{n:p.n,x:Math.round(p.x),z:Math.round(p.z)}:null};
 function planSaveRoute(){if(!lastRoute)return;const fv=$('rFrom').value,tv=$('rTo').value,dI=+$('rDay').value,tm=$('rTime').value;
- const route={name:lastRoute.name,from:fv==='me'?'me':plRef(+fv),to:plRef(+tv),stops:stops.map(s=>Object.assign(plRef(s.p)||{},{stay:s.stay})),mode:rMode,leave:tm,day:isoOfDay(dI)};
+ const route={region:REG.slug,name:lastRoute.name,from:fv==='me'?'me':plRef(+fv),to:plRef(+tv),stops:stops.map(s=>Object.assign(plRef(s.p)||{},{stay:s.stay})),mode:rMode,leave:tm,day:isoOfDay(dI)};
  const dest=PL[+tv],key=dest&&(dest.hut!=null?'hut:'+slugK(huts[dest.hut].n):dest.spot!=null?'spot:'+slugK(SPOTS[dest.spot].n):null);
  openPlan();const go2=()=>{if(!ready()){renderPlan();return}const p=key&&plan.data.places.find(q=>q.map_key===key);
   plan.edit={kind:'ski_route',day:route.day,start_time:tm==='now'?null:hhmm(+tm),title:lastRoute.name,place_id:p?p.id:null,route};renderPlan()};ready()?go2():planLoad().then(go2)}
@@ -307,6 +319,8 @@ function planSaveRoute(){if(!lastRoute)return;const fv=$('rFrom').value,tv=$('rT
 const findPL=r=>{if(!r||r==='me')return r==='me'?'me':'';let i=PL.findIndex(p=>p.n===r.n&&p.g!=='Removed');
  if(i<0){let bd=1e9;PL.forEach((p,k)=>{if(p.g==='Removed')return;const d=Math.hypot(p.x-r.x,p.z-r.z);if(d<bd){bd=d;i=k}});if(bd>400)i=-1}return i<0?'':String(i)};
 function showItem(it){if(!it)return;
+ // a route or place on another ski area's map: open that map
+ const other=it.route&&it.route.region||(!tripOnThisMap()&&tripRegion());if(other&&other!==REG.slug&&(window.SKI_REGIONS||[]).some(r=>r.slug===other)){closePlan();showToast('Opening the '+((window.SKI_REGIONS.find(r=>r.slug===other)||{}).name||'other')+' map…');openRegion(other);return}
  if(it.route){const R=it.route;closePlan();setMode('over');openRoute();$('rFrom').value=findPL(R.from)||$('rFrom').value;$('rTo').value=findPL(R.to);
   stops.length=0;(R.stops||[]).forEach(s=>{const i=findPL(s);if(i)stops.push({p:+i,stay:s.stay||0})});renderStops();
   rMode=R.mode||'fast';document.querySelectorAll('#rMode button').forEach(x=>x.classList.toggle('on',x.dataset.m===rMode));

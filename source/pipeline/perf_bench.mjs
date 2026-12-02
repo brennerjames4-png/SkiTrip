@@ -15,6 +15,8 @@ const THROTTLE = +(process.env.THROTTLE || 4);
 const GL = process.env.GL || 'metal';   // swiftshader is far too slow at 3x for gesture timing
 
 const init = () => {
+  // load time: from navigation start until the "Building the mountains…" cover is hidden (map ready), plus first paint
+  new MutationObserver((_, o) => { const l = document.getElementById('load'); if (l && l.classList.contains('hide')) { window.__loadMs = performance.now(); o.disconnect(); } }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
   window.__st = { frames: 0, renderMs: 0, calls: 0, tris: 0, maxCalls: 0, maxTris: 0, long: 0, longMs: 0, rafs: 0 };
   const oRAF = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = cb => { window.__st.rafs++; return oRAF(cb); };
@@ -39,10 +41,16 @@ await ctx.route('**/fonts.gstatic.com/**', r => r.abort());
 await ctx.addInitScript(init);
 const pg = await ctx.newPage();
 const errs = [];
+// the CPU throttle is on from the start, so the load time is measured on a phone-like CPU too
+const cdp0 = await ctx.newCDPSession(pg); await cdp0.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
 pg.on('pageerror', e => errs.push(String(e)));
 pg.on('console', m => { if (m.type() === 'error') errs.push('console:' + m.text()); });
 await pg.goto(PAGE);
 await pg.waitForFunction(() => document.getElementById('load').classList.contains('hide'), null, { timeout: 120000 });
+const loadRes = await pg.evaluate(() => { const p = performance.getEntriesByType('paint').find(e => e.name === 'first-contentful-paint'), n = performance.getEntriesByType('navigation')[0];
+  return { name: 'load', mapReadyMs: Math.round(window.__loadMs || 0), fcpMs: p ? Math.round(p.startTime) : null, domContentLoadedMs: n ? Math.round(n.domContentLoadedEventEnd) : null,
+    bytes: performance.getEntriesByType('resource').reduce((a, e) => a + (e.transferSize || 0), n ? n.transferSize || 0 : 0) }; });
+console.log(JSON.stringify(loadRes));
 await pg.evaluate(() => { const g = document.getElementById('gSki'); g && g.click(); });
 await pg.waitForTimeout(3000);
 const cdp = await ctx.newCDPSession(pg);
@@ -71,7 +79,7 @@ async function measure(name, fn, secs) {
   console.log(JSON.stringify(res));
   return res;
 }
-const results = [];
+const results = [loadRes];
 results.push(await measure('idle', () => pg.waitForTimeout(10000)));
 // Gestures: pan drags, wheel zoom in/out, right-drag rotate/tilt, a pause in the middle (lets inertia run out).
 results.push(await measure('gesture', async () => {
@@ -89,10 +97,10 @@ results.push(await measure('gesture', async () => {
   await pg.waitForTimeout(1500);
 }));
 results.push(await measure('ski', async () => {
-  await pg.evaluate(() => { const c = window.campiglio; const i = c.runs.findIndex(o => o.r.n === 'Spinale diretta'); c.startRide('r' + (i < 0 ? 0 : i), 'follow'); });
+  await pg.evaluate(() => { const c = window.skimap || window.campiglio; const i = c.runs.findIndex(o => o.r.n === 'Spinale diretta'); c.startRide('r' + (i < 0 ? 0 : i), 'follow'); });
   await pg.waitForTimeout(10000);
 }));
-results.push(await measure('back-idle', async () => { await pg.evaluate(() => window.campiglio.setMode('over')); await pg.waitForTimeout(8000); }));
+results.push(await measure('back-idle', async () => { await pg.evaluate(() => (window.skimap || window.campiglio).setMode('over')); await pg.waitForTimeout(8000); }));
 fs.writeFileSync(`${OUT}${label}.json`, JSON.stringify({ label, throttle: THROTTLE, gl: GL, results, errs }, null, 1));
 console.log(errs.length ? 'ERRORS:\n' + errs.slice(0, 10).join('\n') : 'no page errors');
 await b.close();
