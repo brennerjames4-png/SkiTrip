@@ -203,7 +203,7 @@ def main():
     sec.append(f'### Lifts: official altitudes vs terrain\n\n{len(lrep)} of {len(lifts_off["lifts"])} official lifts drawn from OSM. '
                f'{within} of {2 * len(chk)} stations are within ±15 m of the official altitude; {bad} lifts have a station further off. '
                f'{sum(r["rev"] for r in lrep)} drawn the wrong way in OSM (flipped). Terrain = the {fr.step:.0f} m grid at the OSM end point, as the app shows it.\n\n'
-               + lift_tab + ('\n\nMissing from OSM (not drawn): ' + ', '.join(f"{o.get('num')} {o['name']}" for o in lmiss) if lmiss else ''))
+               + lift_tab + ('\n\nMissing from OSM (not drawn): ' + ', '.join(f"{o.get('num') or ''} {o['name']}".strip() for o in lmiss) if lmiss else ''))
     sec.append('### Runs\n\n'
                f"- {rrep['segments']} OSM run ways in the box; {rrep['kept']} kept as run pieces ({len(rrep['removed'])} removed as phantoms or duplicates).\n"
                f"- {rrep['matched']} of {rrep['official']} current official runs matched to OSM; {len(rrep['missing'])} missing from OSM: "
