@@ -111,3 +111,10 @@ Branch `area/les-3-vallees`, worktree `.worktrees/area-les-3-vallees`. Details, 
   fine; time to the map about 5 s against Campiglio's 2.5 s (4× throttle). Shared fix suggested in NOTES "Performance".
 - **For the owner / Lead:** live status still waits on the association's permission; the slower first load (shared
   coarser-grid idea); 18 Mottaret lifts' hours to re-check on 5 Dec; cable cars show as "Gondola" (shared).
+
+## Fixer, 2 Dec 2026
+
+Fixed the Verifier's F1–F7 (details in `VERIFY.md` "Fixes"). Shared code (run seasons in routing, arrival warning, lift boarding
+time, Ski days bus rule, opt-in fast load) on `local/shared-fixes-3v`, merged here; F3, F4, F6, F7 in this area's data. Fast load
+switched on: time to the map 2.6–2.7 s against Campiglio's 2.5 s (was about 5 s). Still hidden. Validation runs and lift stations
+accepted as known gaps.

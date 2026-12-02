@@ -12,6 +12,8 @@ lesmenuires.com, le2800.com, chezpepenicolas.com and lafoliedouce.com. The Footm
 copies in `source/reference/les-3-vallees/`. **Not used:** api.lesmenuires.com, valthorens.com (or ski.valthorens.com),
 courchevel.com/api.
 
+**Fixes applied 2 Dec 2026:** F1–F7 fixed and load time improved; 2a and 2b accepted as known gaps. See "Fixes" below.
+
 ## Summary
 
 | # | Check | Result | Evidence (short) |
@@ -359,6 +361,34 @@ gzip as a static host would serve it. Each figure is the time until the "Buildin
   - **Change:** for these two, show the OSM length (≈) or no official length. Or the Lead accepts it as a known gap, as for Arlberg.
 
 Checks 2a and 2b fail only on the known gaps that NOTES already explains. I suggest the Lead accepts them, as for Arlberg.
+
+## Fixes (Fixer, 2 Dec 2026)
+
+Shared code on `local/shared-fixes-3v` (from origin/main 87bd9bb), merged into `area/les-3-vallees`; area data on this branch.
+Campiglio, Livigno and Ski Arlberg `regions/<slug>/*` and `catalogue.json` are byte-identical before and after `publish.py`.
+
+| # | Status | What was done |
+|---|---|---|
+| F1 | **Fixed** (shared) | `route()` skips a run whose sub-area's season area is closed that day (live status still wins where an area has it). The warning lists the shut areas, e.g. "Not running on Thu 3 Dec: … Les Menuires pistes (season 5 Dec–18 Apr)". Run cards and the runs list say "closed today (season …)". New arrival check: a route ending at a lift that isn't running says so and suggests a ski bus or taxi on. **Cases:** Val Thorens → Les Menuires on 28 Nov, 3 Dec and 20 Apr now ride only Val Thorens runs to the Cumin Haut foot and warn "Doron (Les Menuires) isn't running … season 5 Dec–18 Apr"; Courchevel 1850 → La Tania on 4 Dec and 13 Apr use Courchevel runs and the bus and warn "Tania isn't running". In-season routes are unchanged. 324 routes in Campiglio, Livigno and Arlberg compared: every in-season route is identical; only out-of-season days changed (Campiglio 28 Nov and 6 Apr, Livigno 1 Dec, Arlberg 3 Dec and 13 Apr), and they now carry the right warning. |
+| F2 | **Fixed** (shared `skiday.js`) | After a ride off the network (bus, car), a "run" counts only if it looks like skiing: at least 8 % average grade and at least 60 % of its length within 35 m of a piste. A ride on the D 117 beside the Cumin / Bd Masse lines fails both. `checks/verify_belleville_lap.mjs` **PASS** at every bus speed; `checks/skiday_lap.mjs` still PASS; `tests/strava` skiday and daylog pass. |
+| F3 | **Fixed** | `defaults.walkRun` is "Combe Saulire"; NOTES "Decisions" matches. Walk opens on Combe Saulire. |
+| F4 | **Fixed** | `rideDown` with the card note "pedestrians ride down" on Cime Caron, Mont Vallon and Orelle-Caron (Footmap 2026/27 pedestrian list: last ride down 15:45, 15:30, 15:45). Easiest from each top now rides the lift down. Croisette not changed (town gondola, not a summit lift). |
+| F5 | **Fixed** (shared) | A lift step uses that day's opening time: "Wait for Olympe 1 · first ride 08:30 · 30 min", then "08:30 Ride Olympe 1". Later times move on by the wait. |
+| F6 | **Fixed** | Le 2800: "Daily 09:00–17:00 during the 2026/27 season (venue site)", source le2800.com. |
+| F7 | **Fixed** | Couloir Tournier Vertical Xperience and Combe de Rosaël no longer show the official length; it is kept as `length_m_official` with a note. Their cards show the drawn line's length and drop, so both figures describe the same stretch. |
+| Perf | **Improved** (shared, opt-in) | build.json `fastLoad` (bufferM 1000): 20,328 of 50,232 2 × 2 blocks more than 1 km from any run, lift, hut, town, peak or village box are stored on the 92 m grid (61,339 nodes changed, mean 3.2 m, max 46 m, none near the map). The app draws them with 2 triangles instead of 8 and paints them at half resolution. Labels are measured in one pass and nearest-vertex lookups use a grid. Areas without `fastLoad` run exactly the old code. `perf_bench.mjs` (4× CPU, Metal), map ready: **4.7–5.3 s before → 2.64–2.72 s after**; Campiglio 2.50–2.53 s on the same server. Gesture 25.4 fps and Follow 60 fps as before; triangles 3.1 M → 3.0 M (gesture), 5.1 M → 5.0 M (Follow). Screenshots fast vs not fast show no seams near the slopes, only finer forest speckle more than 1 km out; no console errors. |
+
+**Accepted as known gaps (as for Arlberg):**
+
+- **2a Validation runs:** Combe du Vallon (−5.0 % length, −4.3 % drop) and Rocher Noir (+4.5 %, +0.5 %) are within 5 %. The
+  other four are OSM covering a different stretch and are explained in NOTES: Eclipse −11.7 % / −10.5 % (OSM ends above Le Praz),
+  Couloir Tournier +35 % / +51.5 % (OSM includes the run-out), Combe de Rosaël −28 % / −8 % (OSM starts below the Cime Caron
+  top), Masse −8 % / −18 % (official figures are round). After F7 no card mixes the two sources.
+- **2b Lift stations:** 217 of 234 stations with official heights are within ±15 m (218 rounding to whole metres: Gros Murger's
+  base is +15.4). The outliers are the 13 lifts in the 2b table above (Inuits −27 / −119, Bouchet −33, Cime Caron −28, Roys −25 /
+  −29, Verdons −26 / −25, Bellecôte −25, Tovets +19, Mûres Rouges +19, Péclet −18, Côtes −17 / −17, Rocher de l'Ombre +17,
+  Gros Murger +15.4, Mickey −15.3), mostly summit stations on crags that the 46 m grid smooths. Fast load does not touch any of
+  them (all lie within 1 km of the map).
 
 ## Possibly wrong, not proven
 

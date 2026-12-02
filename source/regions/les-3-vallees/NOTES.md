@@ -212,12 +212,12 @@ in 13 villages; boxes trimmed from 1.08 MB to get under the limit), `hm.txt` 540
 | Long tasks during gestures | 0 | 0 |
 
 Frame rates are fine (the gesture figure is higher than Campiglio's because the phone camera starts much further out, so the
-scripted pan moves fewer screen pixels; Follow holds 60 fps). **Time to the map is about twice Campiglio's** (about 5 s against
-2.5 s at 4× throttle): 2.8× the download and 2.2× the terrain nodes plus 4,624 buildings to extrude. Within the area's own files
-the only levers are a coarser grid (worse summits, already 10–35 m low) or fewer village buildings (fewer streets in town
-views). The better fix is shared: a coarser grid far from the pistes (keep 46 m within about 1 km of a lift or run, 90 m
-elsewhere) would roughly halve the mesh and `hm.txt`/`forest.txt` here. That is an app + pipeline change, so it is reported,
-not made.
+scripted pan moves fewer screen pixels; Follow holds 60 fps). Time to the map was about twice Campiglio's.
+
+**After fast load (2 Dec 2026, build.json `fastLoad`, 1 km buffer):** the same `perf_bench.mjs`, map ready **2641, 2724, 2714 ms**
+against Campiglio's 2497, 2525 ms on the same server; gesture 25.4 fps / 3.0 M triangles, Follow 59.8 fps / 5.0 M, no long tasks.
+Terrain more than 1 km from every run, lift, hut, town, peak and village box is stored on the 92 m grid (see the build report);
+nodes near the map are unchanged.
 
 ## Known gaps
 
@@ -231,8 +231,7 @@ not made.
 - **Lift hours:** 18 Méribel-Mottaret lifts have no published 2026/27 hours (16:30 default, `confirm`; re-check when Mottaret
   opens on 5 Dec). Spring times: only Grand Fond's change on 6 Feb is published for Val Thorens / Orelle; the others keep their
   winter time. 13 lifts use terrain altitudes (9 register figures that do not fit, 4 mid-stations).
-- **Runs into a closed resort:** before 5 Dec, Val Thorens → Les Menuires is routed down the Les Menuires runs (lifts are checked
-  against the season; runs are not). Shared routing behaviour.
+- **Runs into a closed resort:** fixed 2 Dec 2026 (shared routing now checks runs against their sub-area's season and warns).
 - **Hut data:** Les Roches Blanches has no position; most hut and spot hours are 2025/26 patterns or "call ahead" (`confirm`);
   Val Thorens huts rest on the map, les3vallees.com and venue sites (valthorens.com blocked).
 - **Buses:** Courchevel high-season timetable is one combined table; Orelle S42 times only as an image (not routed); Brides
