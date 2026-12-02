@@ -47,14 +47,15 @@ This checks every area (files present and parsing, heightmap matching the grid, 
 | Where | Field | What it does |
 |---|---|---|
 | `forest.txt` | base64 Uint8 per terrain-grid node (0–255 tree cover, rows north to south like `hm.txt`) | Trees and the forest painting follow it. Without the file, Campiglio's altitude rule (tree line about 1960 m). |
-| `lifts_official.json` `lifts[]` | `season: {from, to}` | The lift runs only between those dates (and inside its area's season). The lift card shows its own dates. |
-| | `open` (HH:MM) | That lift's opening time (else `region.json` `liftOpenDefault`). |
+| `lifts_official.json` `lifts[]` | `season: {from, to}` | The lift runs only between those dates (and inside its area's season). The lift card shows its own dates. Runs follow their sub-area's season area (`region.json` `areas` via `subAreas`): outside it routing avoids them (or warns "… pistes (season …)"), and run cards and the Runs list say closed today. |
+| | `open` (HH:MM) | That lift's opening time (else `region.json` `liftOpenDefault`). A route that reaches the lift before it opens shows "Wait for …, first ride HH:MM" and the boarding time. |
 | | `hours: [{from, to, open, close}]` | Hours that change through the season (e.g. later from 6 Feb). Cards, lists and routing use the range covering the day in the area's time zone; when several cover it, the shortest wins (New Year's Eve), then the first. A `close` at or before `open` is after midnight. Without it: `open` and `data.json` `cl`. |
 | | `note` | Shown on the lift card (Valluga II guide-only, a suspended shuttle). |
 | | `season` with only `to` (or `from`) | The card says "season until 18 Apr" (or "season from …"). |
 | | `liveId` (or `intermaps_id`, `lumiplan_id`) | The live source's id for the lift, when `data.json` has no `id`. |
 | `data.json` lifts | `no` | Lift number (Livigno: the live source matches by it). |
 | `data.json` lifts and runs | `id` | The live source's id (Ski Arlberg `L_41361` / `R_41167`, Lumiplan `5333`), as text. Runs need it for per-run status; otherwise they fall back to number + name. |
+| `data.json` `grid` | `lod: 2` | Written by `build.json` `fastLoad` (big areas). Far from the map the terrain is stored on a grid twice as coarse; the app draws those 2 × 2 blocks with 2 triangles instead of 8 on phones, paints them at half resolution, measures labels in one go and finds the nearest graph vertex from a grid. Areas without it take none of these paths. |
 | `region.json` | `gpsExclude: [[s, w, n, e], …]` | Boxes inside the terrain box that don't count as "inside the ski area" for GPS (the blue dot, Ski days, location sharing): terrain the map draws but the area leaves out (Ski Arlberg: Klösterle Sonnenkopf). |
 | `region.json` `live` | `adapter` | `skiit` (Campiglio), `skipasslivigno` (Livigno), `skiarlberg` (Ski Arlberg), `lumiplan` (Tignes–Val d'Isère). Optional `urls`, `minItems` override the adapter's defaults. |
 | | `credit` | Credited in the help text ("Live lift and slope status: …") unless `dataNotes` already names it. |
@@ -82,12 +83,15 @@ python3 source/pipeline/build_region.py <slug> [--refresh-osm]
 ```
 
 It reads `region.json`, `build.json` (pipeline settings: grid `step`, `liftAreas` by official number, `numberedAreas`,
-`numbersUnique`, `runSubAreaLevel`, `villages` boxes, `towns`, `walkLinkM`), `patches.json` and `research/*.json` (runs, lifts, huts,
+`numbersUnique`, `runSubAreaLevel`, `villages` boxes, `towns`, `walkLinkM`, `fastLoad`), `patches.json` and `research/*.json` (runs, lifts, huts,
 spots, transport). It writes `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `huts.json`, `spots.json`,
 `roads.json`, `runs_official.json`, `lifts_official.json`, and the validation report into `NOTES.md` (between the
 `build_region` markers; hand-written notes outside them stay). Downloads are cached in `source/.cache/` (git-ignored).
 
 - **Terrain:** Copernicus GLO-30 (AWS open data) sampled to the grid; no profile fitting. **Forests:** ESA WorldCover tree cover → `forest.txt`.
+  `fastLoad: {bufferM: 1000}` (opt-in, for big areas): every 2 × 2 block of grid cells more than `bufferM` from any run, lift,
+  hut, town, peak and village box has its inner nodes laid on the block's two triangles (`data.json` `grid.lod: 2`), so the app
+  can draw and paint it coarser. Nodes near the map keep their heights, so runs, lifts and stations are unchanged.
 - **Pistes, lifts, towns, peaks, roads:** OpenStreetMap via Overpass (`overpass-api.de`, else `overpass.osm.ch`). An empty
   reply counts as a failure and is never cached (osm.ch answers 0 elements outside its Swiss extract).
 - **Official tables:** matched by the OSM ids the research lists, then official number (`area + number`, or area-wide
@@ -175,7 +179,7 @@ Send      GPX (gzipped) ──strava_upload──▶ tripapi ──/api/v3/uploa
 
 | Path | What it is |
 |---|---|
-| `source/app/skiday.js` | Pure detection: lift vs run vs town/idle from the map's lift and piste lines and terrain, run counting, activity title, GPX, the day recorder. A run ends at the next lift or when you leave the piste network (town, outside the area, 300 m+ on the move away from any piste, so a bus ride is never added to a run) |
+| `source/app/skiday.js` | Pure detection: lift vs run vs town/idle from the map's lift and piste lines and terrain, run counting, activity title, GPX, the day recorder. A run ends at the next lift or when you leave the piste network (town, outside the area, 300 m+ on the move away from any piste, so a bus ride is never added to a run). Back near the pistes after leaving them, with no lift ride since, a stretch only counts as a run if it drops at least 8 % along its length and 60 % of it is within 35 m of a piste (a bus on a road beside the pistes doesn't) |
 | `source/app/strava.js` | The shared location watcher (`geoSub`, also used by location sharing), recorder persistence, uploads/retries, the Strava card |
 | `source/app/static/strava-callback.html` | Where Strava returns after connecting; hands the code to the website or the app |
 | `db/migrations/004_strava.sql` | `strava_connections` (tokens) and `strava_uploads` (one row per sent day) |
