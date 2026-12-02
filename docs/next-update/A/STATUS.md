@@ -18,7 +18,7 @@ pushed, nothing deployed, Neon untouched.
 
 | Area | Terrain (`src`) | Resolution | Licence | Runs | Spot-check (published) | Other checks |
 |---|---|---|---|---|---|---|
-| livigno | Regione Lombardia DTM 5x5 (`lombardia-dtm5`) | 5 m | **not confirmed** (CC BY 4.0 or CC BY-NC-ND 4.0, per record) | 172/172 | **32 of 40** ✓ | derived 31/37; lift ends median 4 m |
+| livigno | Regione Lombardia DTM 5x5 (`lombardia-dtm5`) | 5 m | CC BY 4.0 (RNDT record, settled by the Verifier) | 172/172 | **32 of 40** ✓ | derived 31/37; lift ends median 4 m |
 | ski-arlberg | Copernicus GLO-30 (`glo30`, "approximate") | 30 m | Copernicus (attribution) | 529/529 | **0 of 1** (only 1 published) | W1 derived averages 7/7; lift ends median 5 m |
 | campiglio-dolomiti | Trento LiDAR 2006/2009 (`pat-lidar2009`) | 1 m / 2 m | CC BY 3.0 IT | 219/219 | **7 of 8** (only 8 published, all black) | lift ends median 4 m |
 | les-3-vallees | IGN RGE ALTI (`ign-rgealti`) | 1 m product, read at 2 m | Licence Ouverte 2.0 | 1089/1089 | **12 of 18** ✓ | derived 4/4; lift ends median 3 m |
@@ -37,10 +37,20 @@ pushed, nothing deployed, Neon untouched.
 - [x] Campiglio's rendered terrain (`hm.txt`) untouched; only the numbers come from real terrain.
 
 ## Decisions (mine, tune later)
-- **avg is the tan** (drop ÷ horizontal length). Spot-checks compare our tan or sine, whichever is closer, since sources
-  differ.
-- **Heights**: median across the line (±10 m), Gaussian σ 7.5 m along it, hollows filled (a line dipping into a gully
-  otherwise reads 80–90%). Runs drawn uphill are read downhill.
+- **avg is the tan** (total descent ÷ horizontal length; drop ÷ length on a line that only goes down). Spot-checks compare
+  our tan or sine, whichever is closer, since sources differ.
+- **Heights**: median across the line (±10 m), Gaussian σ 7.5 m along it. Runs drawn uphill are read downhill.
+- **Hollows** (after Verifier S1): a hollow the line crosses is bridged only if it is up to 10 m deep, or up to 40 m deep
+  and no longer than 150 m (a gully or a bank; unbridged, these read 80–90%). A deeper or longer one is a real dip (a
+  snowpark, a fun slope, a run that climbs back out) and stays. `max` / `pitch50` count height change either way, and
+  `zTop` / `zBot` are the line's highest and lowest points. Before this, those lines were flattened to about 0% (e.g. a
+  Campiglio snowpark read 0% / 1%). The change moved the numbers of 0 / 3 / 2 / 3 / 6 runs (Livigno / Arlberg /
+  Campiglio / 3V / Tignes); every other run is unchanged. Two of those runs changed fit: the Campiglio snowpark (beginner
+  → intermediate) and 3V Speedy Run (intermediate → advanced). `FILL_*` in `run_facts.py`.
+- **Fit uses the numbers as shown** (Verifier N1): `max` and `pitch50` are rounded to 0.1 before banding, so a run shown
+  as "max 40.0" is no longer "over 40%". Fit changes from this, at the band edges only: Tignes Pont Abatte and Merles, 3V
+  Alpage Haut and Dalles (advanced → intermediate), and 3V Bellecôte-Pralong and Plan Fontaine (intermediate → beginner).
+  The bands themselves are unchanged (O1 is with the owner).
 - **Published "max" isn't our max.** Operator maxima (Carosello 3000) match our steepest ~100 m, not 20 m (20 m reads a
   median 7 points higher). Pass/fail is on the average where one is published; max-only rows on our 20 m max. The NOTES
   tables show 20 m and 100 m for every row.
@@ -57,22 +67,28 @@ pushed, nothing deployed, Neon untouched.
   never in a catalogue entry's `files`: it goes under `extra` (old builds ignore it). New builds ask for it when
   downloading an area even when the catalogue doesn't list it (the trip API serves `files` only); a missing file is
   fine. The page's built-in list has it in `files`. `assemble.EXTRA_FILES` / `areas.js EXTRA`.
+- **Optional means optional** (after Verifier S2): when an area downloads, `run_facts.json` is fetched last and kept only
+  if it arrives and parses. A 404, a network error or a garbled copy leaves it out (the card shows its own estimate),
+  and the area still downloads and opens. On the website, `build()` already ignored a broken copy.
 
 ## Files changed
 - `source/pipeline/run_facts.py` (new), `source/pipeline/regionkit/terrain_src.py` (new), `source/pipeline/assemble.py`
   (APP_FILES + EXTRA_FILES, catalogue `extra`, stale-file warning).
 - `source/app/areas.js`: `EXTRA`, `clean()` reads `extra`, `build()` loads `run_facts.json` (a broken copy is ignored),
-  `download()` probes it.
-- `source/app/template.html`: `RF` guard + `RF_CREDIT` (credits line), `runStats()` uses run facts, run card line.
+  `download()` fetches it as an optional file (missing, failing or unparsable: left out).
+- `source/app/template.html`: `RF` guard + `RF_CREDIT` (credits line), `runStats()` uses run facts (average = the facts'
+  total descent ÷ length), run card line.
 - `tests/runfacts/runfacts.test.mjs` (new); `tests/areas/app.check.mjs`: two picker size expectations now include the
   run facts file.
 - `source/regions/<slug>/run_facts.json` + a "Run facts" section at the end of each `NOTES.md`; publish output
   (`index.html`, `source/app/index.html`, `regions/`, `db/migrations/006` and `009` seeds, regenerated by publish.py).
 - Not touched: `ui.js`, weather code, `hm.txt`, any other area file.
 
-## Tests (2 Dec)
-- `node --test tests/runfacts/runfacts.test.mjs`: 13 pass.
-- `node --test tests/live/live.test.mjs`: 7 pass.
+## Tests (2 Dec, after the Verifier fixes)
+- `node --test tests/runfacts/*.test.mjs`: 15 pass. Use the file or glob form; on Node 24, `node --test tests/runfacts/`
+  (a bare directory) fails with "Cannot find module". The new tests cover the download with a missing, failing or garbled
+  `run_facts.json` (fails on the old `download()`), and V-shaped lines not reading 0%.
+- `node --test tests/live/live.test.mjs`: 7 pass. `sh tests/groups/run-groups-test.sh`: 9 pass.
 - `tests/areas`: `validate_check.py` pass; `run-db-test.sh` 5 pass; `app.check.mjs` all pass (after the two size
   expectations above).
 - `perf_verify.mjs` (script unchanged): same result as the pre-change build. 3 FAILs on both builds (pin label, route
@@ -80,7 +96,13 @@ pushed, nothing deployed, Neon untouched.
 - Headless check of run cards on the website build: numbers and source note shown, no page errors.
 
 ## Gaps and owner items
-- **Lombardia DTM licence**: confirm the DTM 5x5 record's "limitazioni d'uso". If NC-ND, run `run_facts.py livigno --glo30`.
+- **Lombardia DTM licence: settled, CC BY 4.0** (Verifier M1; record
+  https://data.europa.eu/data/datasets/r_lombar-dfc98d60-5f02-4a2b-8113-5ad24cc53a9c). The licence name is in
+  `run_facts.json` and in the app's credits line: "DTM 5x5 (ed. 2015): Regione Lombardia – Geoportale della Lombardia,
+  CC BY 4.0 (gradients computed from it)". Trento's credit now names the full office, as its `licenza.pdf` asks. IGN's
+  credit carries "read Dec 2026" (Etalab asks for the data's date). Copernicus: the full notice is in Arlberg's
+  `dataNotes`.
+- **Level bands (Verifier O1)**: with the owner; not changed here.
 - **Arlberg is GLO-30 ("approximate")**: Tirol's WCS and the geoland 10 m DGM were unreachable from this network; BEV's
   1 m tiles are disallowed by robots.txt for automated download. The owner could download the BEV tiles by hand.
 - **Trento**: the 2014+2018 LiDAR portal (siat.provincia.tn.it) timed out; used the 2006/2009 LiDAR instead.
