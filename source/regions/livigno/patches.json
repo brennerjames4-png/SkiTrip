@@ -1,7 +1,61 @@
 {
- "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why) and forceFlipLifts (official lift names to flip after the altitude check).",
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts (official lift names to flip after the altitude check), nameRuns ({osm: [way ids], run: official name, sub_area, why}: unnamed OSM ways that belong to an official run), renameRuns ({osm, name, why}: OSM spelling fixes for runs not on the official list) and extendLift ({lift, end: top|bottom, m?, maxM?, why}: carry a short OSM lift line on).",
  "huts": [],
  "streetRenames": [],
  "removeRuns": [],
- "forceFlipLifts": []
+ "forceFlipLifts": [],
+ "nameRuns": [
+  {
+   "osm": [
+    761566074
+   ],
+   "run": "Centrale",
+   "sub_area": "Carosello 3000",
+   "why": "Unnamed red way that starts 40 m from the bottom of OSM's Centrale (761566142, which stops at 2019 m) and carries on down to 1961 m. With it the run's modelled drop is 776 m (+0.7 %) against the official 771 m (carosello3000.com) and its modelled length 3568 m (+5.6 %) against 3380 m; without it 718 m (−6.8 %) and 3136 m (−7.2 %)."
+  },
+  {
+   "osm": [
+    1502772983,
+    1502772984
+   ],
+   "run": "The Beach – Snowpark",
+   "sub_area": "Carosello 3000",
+   "why": "The only snow-park ways on the Carosello side: unnamed piste:type=snow_park lines at the Carosello 3000 top (2740 to 2703 m), beside lift 13 Baby Lac Salin and below the lift 12 top. The 2026/27 Skipass Livigno map legend puts The Beach (snowpark and kids cross) at lift 12."
+  }
+ ],
+ "renameRuns": [
+  {
+   "osm": 472364201,
+   "name": "Pian della Volpe 1",
+   "why": "OSM typo 'Pian Della Vlope 1': the nursery run beside lift 22 Pian della Volpe (official lift name, skipasslivigno.com)."
+  },
+  {
+   "osm": 472364198,
+   "name": "Pian della Volpe 2",
+   "why": "Same spelling as lift 22 Pian della Volpe (OSM 'Pian Della Volpe 2')."
+  },
+  {
+   "osm": 1207280313,
+   "name": "Pian della Volpe 2",
+   "why": "Same spelling as lift 22 Pian della Volpe (OSM 'Pian Della Volpe 2')."
+  },
+  {
+   "osm": 917760042,
+   "name": "Femminile alta",
+   "why": "OSM writes it in lower case; the official list has Femminile under lift 16."
+  }
+ ],
+ "extendLift": [
+  {
+   "lift": "Doss",
+   "end": "top",
+   "why": "OSM's line is 397 m long against the official 468 m and ends at 1961 m; the terrain reaches the official 1996 m top about 60 m further along the same line."
+  },
+  {
+   "lift": "Planon",
+   "end": "top",
+   "maxM": 60,
+   "why": "The OSM top node sits on a narrow ridge the 30 m grid smooths (2556 m against the official 2572 m); carried on to the nearest point where the terrain is closest to the official altitude, at most 60 m."
+  }
+ ]
 }

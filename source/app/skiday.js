@@ -11,7 +11,7 @@
 const SkiDay=(()=>{
 const C={offPiste:false,offDrop:.4,stopMin:240,venueNear:110,maxAcc:60,win:20,liftNear:40,runNear:80,slack:25,liftProg:.6,liftClimb:.2,runSpeed:1.8,runClimbMax:.15,idleSpeed:.6,
  minSeg:25,offRunM:300,hopS:120,liftMinDur:60,liftMinClimb:30,runMinDrop:50,startDrop:40,gap:300,cell:150,
- thinM:5,thinS:20,preS:480,moveM:30,stopS:90*60,leftS:20*60,cutH:18,armH:7.5};
+ thinM:5,thinS:20,preS:480,moveM:30,stopS:90*60,leftS:20*60,cutH:18,armH:7.5,backGrade:.08,backNear:35,backOn:.6};
 let G=null;
 const hyp=Math.hypot;
 
@@ -97,8 +97,16 @@ function summarize(raw){const P=prep(raw),S=segments(P);let runs=0,vert=0,dist=0
  // from any piste (a bus or car on the road), and a short "run" between two of those with no lift ride since the last run
  // (the bus passing a piste on its way down the valley)
  const offNet=s=>s&&(s.k==='town'||s.k==='out'||(s.k==='other'&&path(P,s.i0,s.i1)>=C.offRunM));
- let lifted=true;const off=S.map((s,i)=>{if(s.k==='lift'){lifted=true;return false}
-  const o=offNet(s)||(s.k==='run'&&!lifted&&s.t1-s.t0<C.hopS&&offNet(S[i-1])&&(!S[i+1]||offNet(S[i+1])));if(s.k==='run'&&!o)lifted=false;return!!o});
+ // Back on the pistes after leaving them, with no lift ride since: a "run" only counts when it looks like skiing, i.e. it
+ // drops at least 8 % along its length (a bus or car holds 6-14 m/s on a 5 % road, which a skier can't) and at least 60 %
+ // of it is within 35 m of a piste line (a road beside the pistes is mostly further off). The first real descent ends this.
+ const skiLike=s=>{const len=path(P,s.i0,s.i1);if(len<1||s.drop/len<C.backGrade)return false;let on=0;
+  for(let i=s.i0+1;i<=s.i1;i++){const q=near(P[i].x,P[i].z).run;if(q&&q.d<=C.backNear)on+=hyp(P[i].x-P[i-1].x,P[i].z-P[i-1].z)}return on>=len*C.backOn};
+ let lifted=true,left=false;const off=S.map((s,i)=>{if(s.k==='lift'){lifted=true;left=false;return false}
+  if(offNet(s)){left=true;return true}
+  let o=s.k==='run'&&!lifted&&s.t1-s.t0<C.hopS&&offNet(S[i-1])&&(!S[i+1]||offNet(S[i+1]));
+  if(!o&&s.k==='run'&&left){if(skiLike(s)){if(s.drop>=C.runMinDrop)left=false}else o=true}
+  if(s.k==='run'&&!o)lifted=false;return o});
  for(const [i,s] of S.entries()){if(s.k==='lift'){close();if(s.drop<0)lifts++;moving+=s.t1-s.t0}
   // leaving the piste network ends the run (standing still on the piste doesn't)
   else if(off[i])close();

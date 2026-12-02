@@ -13,8 +13,10 @@ It's one HTML page (the app shell) using three.js r128 from a CDN, with no build
 | Path | What it is |
 |---|---|
 | `index.html` | The built page that GitHub Pages serves. It's a copy of `source/app/index.html`. |
-| `regions/<slug>/` | The published ski-area files the page fetches (copied from `source/regions/` by `publish.py`) |
+| `regions/<slug>/` | The published ski-area files the page fetches, and the iOS app downloads (copied from `source/regions/` by `publish.py`) |
+| `regions/catalogue.json` | The area list with content versions, files and byte sizes (written by `publish.py`). The app's fallback when the trip API can't serve the catalogue. |
 | `source/app/template.html` | The app code. `assemble.py` fills in the modules and the region index (`/*__REGIONS__*/`). |
+| `source/app/areas.js` | Picks the area to open and loads its files: on the website from `regions/` next to the page; in the iOS app from the copy kept on the phone, downloading it the first time. Also the app's area catalogue refresh. Inlined in `<head>` by `assemble.py`. See [docs/REMOTE_AREAS.md](docs/REMOTE_AREAS.md). |
 | `source/app/mapfx.js` | Official run lengths (from the resort's piste map table, with on-slope measurements as fallback), direction arrows on the runs, and route focus, which fades everything off the route while directions show |
 | `source/app/ui.js`, `ui.css` | The map-app shell: search, category chips, a side panel (desktop) or bottom sheet (phone), map buttons, and long-press to drop a pin. `assemble.py` inlines both. |
 | `source/app/favs.js` | My places (Home, Locker, Base camp) and the après check. `assemble.py` inlines it at the end of `ui.js`. |
@@ -31,12 +33,12 @@ After editing anything in `source/app/`:
 python3 source/pipeline/publish.py
 ```
 
-This builds the page and copies `index.html`, `source/app/static/*` (icons, app manifest, offline worker `sw.js`, `privacy.html`) and every area's app files (to `regions/<slug>/`) to the repo root, which is what GitHub Pages serves.
+This checks every area (files present and parsing, heightmap matching the grid, sizes sane, `region.json` plain data), builds the page and copies `index.html`, `source/app/static/*` (icons, app manifest, offline worker `sw.js`, `privacy.html`) and every area's app files (to `regions/<slug>/`) to the repo root, which is what GitHub Pages serves. It also writes `regions/catalogue.json` and regenerates the catalogue seeds (`db/migrations/006_regions_seed.sql`, `009_region_catalogue_seed.sql`). A broken area stops it before anything is written.
 
 ## Ski areas
 
 - The page opens `?region=<slug>`, else the last area opened, else the default (Campiglio). **Map › All ski areas** is the area picker; switching reloads the page with `?region=<slug>`. Areas marked `hidden` (the `_stub` test area) are listed only with `?dev=1`.
-- Only the open area's files are downloaded. The offline worker keeps every area you've opened; the iOS app bundles them all.
+- Only the open area's files are downloaded. On the website the offline worker keeps every area you've opened. The iOS app bundles no area files: it downloads an area the first time it's opened and keeps it on the phone (see *iOS app* below).
 - Per-area things saved on the phone use `urc_<name>:<slug>` keys (`urc_me`, `urc_favs`, `urc_dwell`, `urc_live`, `urc_wx`, `urc_ski_state`); preferences, account and trip keys stay global. The old Campiglio keys were moved into the Campiglio slot once.
 - Live status uses an adapter per area (`status.js`, `region.json` `live`); ski.it is Campiglio's. The trip API's `lift_status` takes `{region}` (Campiglio when it's missing). Parsers for the newer sources are in `source/app/live_parsers.js`; the trip API carries a copy (`node db/sync_live_parsers.mjs` after editing). Tests: `node --test tests/live/live.test.mjs`. Each source is read at most once per 10 minutes per area (trip API cache; the app keeps its last reading).
 
@@ -45,14 +47,15 @@ This builds the page and copies `index.html`, `source/app/static/*` (icons, app 
 | Where | Field | What it does |
 |---|---|---|
 | `forest.txt` | base64 Uint8 per terrain-grid node (0–255 tree cover, rows north to south like `hm.txt`) | Trees and the forest painting follow it. Without the file, Campiglio's altitude rule (tree line about 1960 m). |
-| `lifts_official.json` `lifts[]` | `season: {from, to}` | The lift runs only between those dates (and inside its area's season). The lift card shows its own dates. |
-| | `open` (HH:MM) | That lift's opening time (else `region.json` `liftOpenDefault`). |
+| `lifts_official.json` `lifts[]` | `season: {from, to}` | The lift runs only between those dates (and inside its area's season). The lift card shows its own dates. Runs follow their sub-area's season area (`region.json` `areas` via `subAreas`): outside it routing avoids them (or warns "… pistes (season …)"), and run cards and the Runs list say closed today. |
+| | `open` (HH:MM) | That lift's opening time (else `region.json` `liftOpenDefault`). A route that reaches the lift before it opens shows "Wait for …, first ride HH:MM" and the boarding time. |
 | | `hours: [{from, to, open, close}]` | Hours that change through the season (e.g. later from 6 Feb). Cards, lists and routing use the range covering the day in the area's time zone; when several cover it, the shortest wins (New Year's Eve), then the first. A `close` at or before `open` is after midnight. Without it: `open` and `data.json` `cl`. |
 | | `note` | Shown on the lift card (Valluga II guide-only, a suspended shuttle). |
 | | `season` with only `to` (or `from`) | The card says "season until 18 Apr" (or "season from …"). |
 | | `liveId` (or `intermaps_id`, `lumiplan_id`) | The live source's id for the lift, when `data.json` has no `id`. |
 | `data.json` lifts | `no` | Lift number (Livigno: the live source matches by it). |
 | `data.json` lifts and runs | `id` | The live source's id (Ski Arlberg `L_41361` / `R_41167`, Lumiplan `5333`), as text. Runs need it for per-run status; otherwise they fall back to number + name. |
+| `data.json` `grid` | `lod: 2` | Written by `build.json` `fastLoad` (big areas). Far from the map the terrain is stored on a grid twice as coarse; the app draws those 2 × 2 blocks with 2 triangles instead of 8 on phones, paints them at half resolution, measures labels in one go and finds the nearest graph vertex from a grid. Areas without it take none of these paths. |
 | `region.json` | `gpsExclude: [[s, w, n, e], …]` | Boxes inside the terrain box that don't count as "inside the ski area" for GPS (the blue dot, Ski days, location sharing): terrain the map draws but the area leaves out (Ski Arlberg: Klösterle Sonnenkopf). |
 | `region.json` `live` | `adapter` | `skiit` (Campiglio), `skipasslivigno` (Livigno), `skiarlberg` (Ski Arlberg), `lumiplan` (Tignes–Val d'Isère). Optional `urls`, `minItems` override the adapter's defaults. |
 | | `credit` | Credited in the help text ("Live lift and slope status: …") unless `dataNotes` already names it. |
@@ -80,12 +83,15 @@ python3 source/pipeline/build_region.py <slug> [--refresh-osm]
 ```
 
 It reads `region.json`, `build.json` (pipeline settings: grid `step`, `liftAreas` by official number, `numberedAreas`,
-`numbersUnique`, `runSubAreaLevel`, `villages` boxes, `towns`, `walkLinkM`), `patches.json` and `research/*.json` (runs, lifts, huts,
+`numbersUnique`, `runSubAreaLevel`, `villages` boxes, `towns`, `walkLinkM`, `fastLoad`), `patches.json` and `research/*.json` (runs, lifts, huts,
 spots, transport). It writes `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `huts.json`, `spots.json`,
 `roads.json`, `runs_official.json`, `lifts_official.json`, and the validation report into `NOTES.md` (between the
 `build_region` markers; hand-written notes outside them stay). Downloads are cached in `source/.cache/` (git-ignored).
 
 - **Terrain:** Copernicus GLO-30 (AWS open data) sampled to the grid; no profile fitting. **Forests:** ESA WorldCover tree cover → `forest.txt`.
+  `fastLoad: {bufferM: 1000}` (opt-in, for big areas): every 2 × 2 block of grid cells more than `bufferM` from any run, lift,
+  hut, town, peak and village box has its inner nodes laid on the block's two triangles (`data.json` `grid.lod: 2`), so the app
+  can draw and paint it coarser. Nodes near the map keep their heights, so runs, lifts and stations are unchanged.
 - **Pistes, lifts, towns, peaks, roads:** OpenStreetMap via Overpass (`overpass-api.de`, else `overpass.osm.ch`). An empty
   reply counts as a failure and is never cached (osm.ch answers 0 elements outside its Swiss extract).
 - **Official tables:** matched by the OSM ids the research lists, then official number (`area + number`, or area-wide
@@ -127,6 +133,7 @@ map page (GitHub Pages)  ──POST {code, action}──▶  Neon Function "trip
 | `db/migrations/001_schema.sql` | The full schema: regions, areas, places, profiles, trips, members, plan items, reservations, pins, polls, locations |
 | `db/migrations/002_seed.sql` | One region with 3 areas and season dates, 48 places, one trip and 6 members. Generated by `node db/gen_seed.mjs` from Campiglio's region folder (`node db/gen_seed.mjs <slug>` for another area). |
 | `db/migrations/006_regions_seed.sql`, `007_plan_item_region.sql` | Every visible area and its seasons (`node db/gen_regions.mjs`), and `plan_items.region_slug` from saved routes. Not applied yet. |
+| `db/migrations/008_region_catalogue.sql`, `009_region_catalogue_seed.sql` | The area catalogue the iOS app reads: per area its content version (`map_version`), files and sizes, `region.json`, `hidden` switch, `min_app` and sort order. 009 is generated by `node db/gen_regions.mjs` (run by `publish.py`). Not applied yet. |
 | `db/api/index.mjs` | The trip API: a dependency-free Neon Function covering email-code sign-in, groups, invites, claiming placeholders, plans and account deletion. Neon injects the database URL, so the page never holds a credential. |
 | `source/app/plan.js` | The Plan panel. `assemble.py` inlines it into the page. |
 
@@ -172,7 +179,7 @@ Send      GPX (gzipped) ──strava_upload──▶ tripapi ──/api/v3/uploa
 
 | Path | What it is |
 |---|---|
-| `source/app/skiday.js` | Pure detection: lift vs run vs town/idle from the map's lift and piste lines and terrain, run counting, activity title, GPX, the day recorder. A run ends at the next lift or when you leave the piste network (town, outside the area, 300 m+ on the move away from any piste, so a bus ride is never added to a run) |
+| `source/app/skiday.js` | Pure detection: lift vs run vs town/idle from the map's lift and piste lines and terrain, run counting, activity title, GPX, the day recorder. A run ends at the next lift or when you leave the piste network (town, outside the area, 300 m+ on the move away from any piste, so a bus ride is never added to a run). Back near the pistes after leaving them, with no lift ride since, a stretch only counts as a run if it drops at least 8 % along its length and 60 % of it is within 35 m of a piste (a bus on a road beside the pistes doesn't) |
 | `source/app/strava.js` | The shared location watcher (`geoSub`, also used by location sharing), recorder persistence, uploads/retries, the Strava card |
 | `source/app/static/strava-callback.html` | Where Strava returns after connecting; hands the code to the website or the app |
 | `db/migrations/004_strava.sql` | `strava_connections` (tokens) and `strava_uploads` (one row per sent day) |
@@ -247,8 +254,51 @@ If you're off the route for 8 seconds, it says "Off route" and works out a new r
 cd mobile && npm install && npm run sync && npm run open
 ```
 
+**Ski areas in the app (remote areas).** The app bundles no ski-area files, so it doesn't grow with each area (`mobile/www` went from 4.7 MB with three areas to 1.6 MB with none).
+- The first time an area is opened (Campiglio included), the app downloads its files from the website (`AREA_BASE` in `source/app/areas.js`, `https://brennerjames4-png.github.io/SkiTrip/regions/`) and keeps them on the phone with `@capacitor/filesystem` (Library/NoCloud: kept until removed, not backed up to iCloud). After that it opens with no signal.
+- Very first launch with no internet: "Connect to the internet once to download this ski area" with a *Try again* button.
+- **Map › All ski areas** shows each area as *Downloaded* (with *Remove*), or its download size (with *Download*), a progress bar while downloading, and a plain line when offline.
+- The area list comes from the trip API's `regions` (the catalogue in the database), saved on the phone; with no catalogue it uses the list built into the page. A new version of a kept area downloads in the background and is used from the next open.
+- Areas whose `min_app` is above the app's build (`APP_BUILD` in `areas.js` and `assemble.py`, now 2) say "Needs a newer SkiTrip".
+- The website is unchanged: it loads `regions/<slug>/` next to the page and its offline worker keeps them.
+- Design, Apple's rules and risks: [docs/REMOTE_AREAS.md](docs/REMOTE_AREAS.md).
+
+**Rebuild needed once:** this added the native plugin `@capacitor/filesystem` 8.1.6. Run `cd mobile && npm install && npm run sync`, then build in Xcode. (If an older build without the plugin runs this page, it falls back to IndexedDB, which iOS may clear when storage is low.)
+
+### Publish a new area so it reaches the app with no app update
+
+1. Build the area (`build_region.py <slug>`), then `python3 source/pipeline/publish.py`. That validates every area, copies the files to `regions/<slug>/`, writes `regions/catalogue.json` and regenerates `db/migrations/006_regions_seed.sql` and `009_region_catalogue_seed.sql`.
+2. Merge to `main`, so GitHub Pages serves the files.
+3. Apply the seeds to Neon (owner's OK): `006` and then `009` with the `psql` command below. The app picks the area up the next time it refreshes its list (a few seconds after any start), shows it in the picker and downloads it when opened.
+4. To switch an area off in the app without republishing: `update regions set hidden = true where slug = '<slug>';`. The next seed puts `region.json`'s value back.
+5. If the area needs code the installed app doesn't have (a new live-status adapter in `status.js`, a new `region.json` feature), it still opens (without live status) unless you set `"minApp": <next build>` in `region.json`. Old apps then say "Needs a newer SkiTrip". Raise `APP_BUILD` in the release that adds the code.
+
+### One-time Neon steps (need the owner's OK; nothing is applied yet)
+
+1. Run the migrations in order: `007_plan_item_region.sql` (if not yet), `008_region_catalogue.sql`, `006_regions_seed.sql`, `009_region_catalogue_seed.sql`. All are re-runnable.
+2. Redeploy the trip API (`db/api/index.mjs`, function `tripapi`). The new `regions` action keeps the old fields (the live app reads them), adds the catalogue fields, lists switched-off areas separately under `hidden`, sends `Cache-Control: public, max-age=300`, and also answers `GET ?action=regions`. Until 008 is applied it answers the old way.
+3. Until then the app still works: when the API answers the old way it uses the website's `regions/catalogue.json`, else the list built into the page.
+
+Tests: `cd tests/areas && npm install && npm test` (publish validation, the migrations and the `regions` action on a throwaway local Postgres, and the app's download / offline / update / remove flow in headless Chromium against a local area server).
+
+### Phone test build (areas from this Mac, before anything is live)
+
+The live website doesn't have the new areas' files yet, so a test build can download them from this Mac over Wi-Fi instead:
+
+1. `python3 source/pipeline/publish.py` (so `regions/` and `regions/catalogue.json` are current).
+2. Start the file server. It serves only the repo's `regions/` folder, on port 8790, bound to the Mac's Wi-Fi (LAN) address, with `Access-Control-Allow-Origin: *`:
+   ```bash
+   node mobile/scripts/serve-areas.mjs            # or: --host 192.168.1.20 --port 8790
+   ```
+   It prints the exact `AREA_BASE` to use, normally the Mac's Bonjour name, e.g. `http://Jamess-MacBook-Air.local:8790/`. The iPhone must be on the same Wi-Fi. macOS may ask once to allow incoming connections for `node`: allow it.
+3. Build the test app: `cd mobile && AREA_BASE=http://<that name>:8790/ npm run sync`, then build and install from Xcode.
+   - `build-www.mjs` points the app's downloads at the Mac, and `scripts/ios-test-ats.mjs` adds `NSAppTransportSecurity › NSAllowsLocalNetworking` (plain http to local names and addresses only; everything else stays https-only) and a Local Network usage text to `Info.plist`. iOS asks once to "find devices on your local network": allow it.
+   - The live trip API still answers `regions` the old way; the app then reads the catalogue from the Mac (`regions/catalogue.json`), else the built-in list. No errors either way.
+4. Switch back before any release: `cd mobile && npm run sync` (no `AREA_BASE`). That restores the github.io address and removes both `Info.plist` keys. Check with `plutil -p ios/App/App/Info.plist | grep -i transport` (no output). Areas downloaded by a test build stay on that phone until removed in the picker; reinstalling clears them.
+
 ## Docs
 
+- [docs/REMOTE_AREAS.md](docs/REMOTE_AREAS.md): how the iOS app gets ski areas from the server and keeps them for offline use; Apple's rules; risks.
 - [docs/TRIP_FINDER_PLAN.md](docs/TRIP_FINDER_PLAN.md): plan for the future trip finder (dates and budget → ski areas → Booking.com and Airbnb links). Not built.
 
 The full handover and the next-phase plan (database and trip planning) live with the project owner. Key constraints:

@@ -1,0 +1,13 @@
+{
+  "name": "skitrip-remote-areas-tests",
+  "private": true,
+  "type": "module",
+  "description": "Remote areas: publish-time validation, the catalogue migration + seed and the trip API's regions action on a throwaway local Postgres, and the iOS app's download / offline / update / remove flow in headless Chromium.",
+  "scripts": {
+    "test": "python3 -I validate_check.py && sh run-db-test.sh && node app.check.mjs"
+  },
+  "devDependencies": {
+    "pg": "8.23.1",
+    "playwright": "1.59.0"
+  }
+}
