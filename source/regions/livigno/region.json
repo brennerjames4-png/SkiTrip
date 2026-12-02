@@ -1,0 +1,43 @@
+{
+ "slug": "livigno",
+ "name": "Livigno",
+ "shortName": "Livigno",
+ "resortName": "Livigno (Mottolino, Carosello 3000, Sitas)",
+ "headline": "Livigno · Mottolino · Carosello 3000",
+ "headlineShort": "Livigno ski area",
+ "placesText": "Livigno and Trepalle: the Mottolino side and the Carosello 3000 / Sitas–Tagliede side",
+ "country": "IT",
+ "mapVersion": "livigno-v1",
+ "tz": "Europe/Rome",
+ "origin": {"lat": 46.53817, "lon": 10.13599},
+ "bbox": {"s": 46.495, "w": 10.05, "n": 46.565, "e": 10.205},
+ "hBase": 1700,
+ "difficulty": "it",
+ "liftOpenDefault": "08:30",
+ "season": {"start": "2026-11-28", "end": "2027-05-02"},
+ "weather": {"lat": 46.5280739, "lon": 10.1627255, "elev": 2402, "name": "Mottolino"},
+ "gmSuffix": "Livigno, Italy",
+ "camera": {"tx": -600, "tz": 700, "r": 10500, "rPhone": 13000, "th": -0.35, "ph": 0.92},
+ "skirt": {"base": 2300, "amp": 600, "bumps": []},
+ "defaults": {"walkRun": "Mottolino", "from": "Livigno", "to": "Camanel di Planon"},
+ "live": {"adapter": "skipasslivigno", "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/", "credit": "Skipass Livigno (skipasslivigno.com)"},
+ "areas": [
+  {"name": "Mottolino", "label": "Mottolino", "town": "Livigno", "dbName": "Mottolino", "open": "2026-11-28", "close": "2027-05-02", "notes": "Includes Trepalle (chair 8)"},
+  {"name": "Carosello 3000", "label": "Carosello 3000", "town": "Livigno", "dbName": "Carosello 3000", "open": "2026-11-28", "close": "2027-05-02"},
+  {"name": "Sitas–Tagliede", "label": "Sitas–Tagliede", "town": "Livigno", "dbName": "Sitas–Tagliede", "open": "2026-12-02", "close": "2027-05-02", "notes": "Planned 2 Dec; the live lists showed it open on 1 Dec"},
+  {"name": "Village nursery", "label": "Village lifts", "town": "Livigno", "dbName": "Livigno village lifts", "open": "2026-11-28", "close": "2027-05-02", "notes": "Valley-floor beginner lifts open in stages, 28 Nov to 10 Dec"}
+ ],
+ "subAreas": [
+  {"name": "Mottolino", "area": "Mottolino", "town": "Livigno", "resort": "Mottolino"},
+  {"name": "Carosello 3000", "area": "Carosello 3000", "town": "Livigno", "resort": "Carosello 3000"},
+  {"name": "Sitas–Tagliede", "area": "Sitas–Tagliede", "town": "Livigno", "resort": "Sitas"},
+  {"name": "Village nursery", "area": "Village nursery", "town": "Livigno", "resort": "Livigno"}
+ ],
+ "seasonNote": "Season 28 Nov 2026 to 2 May 2027. Lifts open in stages; Sitas–Tagliede is planned for 2 Dec and the Olympic Park chair for 20 Dec.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run colours and Mottolino's run numbers follow the lift companies' official lists; lift altitudes, times and hours come from the joint ski-pass office (skipasslivigno.com). Terrain is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. The Skilink shuttle is suspended, so directions between the two sides use the free town buses and walking. Most huts open with the lifts, so call ahead.",
+ "bookingTowns": [
+  {"key": "livigno", "title": "Livigno", "subAreas": ["Mottolino", "Carosello 3000", "Sitas–Tagliede", "Village nursery"], "mapTown": "Livigno",
+   "desc": "Livigno lies in a high, open valley at 1,816 m near the Swiss border, with lifts on both sides climbing to almost 2,800 m, so the snow is reliable from late November into early May. The east side (Mottolino, out to Trepalle) and the west side (Carosello 3000 and Sitas-Tagliede) are joined by a free ski shuttle, and the town is a duty-free zone, which keeps shopping and fuel cheap. It is a freestyle favourite: the snowboard and freestyle events of the Milano Cortina 2026 Olympics were held here.",
+   "stays": [{"name": "Livigno", "booking": "Livigno, Lombardy, Italy", "airbnb": "Livigno--Italy"}, {"name": "Trepalle", "booking": "Trepalle, Livigno, Italy", "airbnb": "Trepalle--Livigno--Italy"}]}
+ ]
+}
