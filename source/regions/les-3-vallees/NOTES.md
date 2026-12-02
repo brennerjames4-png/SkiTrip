@@ -79,7 +79,7 @@ build. Last Builder pass: 2 Dec 2026, branch `area/les-3-vallees` (shared pipeli
   away (another tow), so it is not this lift.
 - **Town labels** sit at the main lift base of each village so routes start and end where people board; Les Allues, Reberty,
   Méribel Altiport and the Col de la Loze are extra labels (place / pass).
-- **Default walk run:** Combe de la Saulire (Courchevel); default route Courchevel 1850 → Le Rond Point (Méribel).
+- **Default walk run:** Combe Saulire (Courchevel; the name the run is drawn under); default route Courchevel 1850 → Le Rond Point (Méribel).
 - **Camera:** opens on the whole area (r 31,000 m desktop, 42,000 m phone), looking north-west so all three valleys show.
 - **Research edits by the Builder** (marked `Builder 2 Dec 2026` in the files, with `builder_edits` notes): the lift renames,
   Olympe 3, `rideDown`, Rhodos 1/2 mid-station on terrain, Combes, the 9 terrain altitudes, `lift_access` lines joined into a
