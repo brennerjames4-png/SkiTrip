@@ -5,7 +5,8 @@ so run_facts.py can fall back to Copernicus GLO-30 (dem.py) run by run.
   ign-rgealti   France: IGN RGE ALTI (1 m / 5 m DTM) through the Géoplateforme WMS-R, read at 2 m as float GeoTIFF tiles.
                 Licence Ouverte / Open Licence 2.0 (Etalab). No key, no account.
   lombardia-dtm5  Lombardy: Regione Lombardia DTM 5x5 (ed. 2015) through the region's ArcGIS ImageServer
-                (BaseMap/DTM5_RL_img, exportImage as float GeoTIFF).
+                (BaseMap/DTM5_RL_img, exportImage as float GeoTIFF). CC BY 4.0 (the dataset's RNDT record, see
+                livigno/NOTES.md).
   pat-lidar2009 Trentino: Provincia autonoma di Trento LiDAR 2006/2009 DTM 2 m tiles (siatservices.provincia.tn.it,
                 CC BY 3.0 IT). Fixed tiles: an index of their bounds is built once from the tile headers.
   glo30         Copernicus GLO-30 (30 m surface model), the fallback everywhere.
@@ -93,7 +94,8 @@ def ign_rgealti():
     s = GridTiles('ign-rgealti', 2154, 2.0, 2000.0, url)
     s.meta = dict(id='ign-rgealti', name='IGN RGE ALTI (DTM)', res='1 m product, read at 2 m', approx=False,
                   licence='Licence Ouverte / Open Licence 2.0 (Etalab)',
-                  attribution='Altitudes: IGN – RGE ALTI®, Licence Ouverte 2.0',
+                  licence_url='https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
+                  attribution='Altitudes: IGN – RGE ALTI® (Géoplateforme, read Dec 2026), Licence Ouverte 2.0',
                   via='Géoplateforme WMS-R data.geopf.fr, layer ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES (float GeoTIFF, EPSG:2154)')
     return s
 
@@ -105,8 +107,10 @@ def lombardia_dtm5():
                 '&noData=-9999&interpolation=RSP_BilinearInterpolation&f=image')
     s = GridTiles('lombardia-dtm5', 32632, 5.0, 5000.0, url)
     s.meta = dict(id='lombardia-dtm5', name='Regione Lombardia DTM 5x5 (ed. 2015)', res='5 m', approx=False,
-                  licence='not confirmed: Geoportale della Lombardia datasets are CC BY 4.0 or CC BY-NC-ND 4.0, set per dataset record (owner to confirm, see livigno/NOTES.md)',
-                  attribution='DTM 5x5: Regione Lombardia – Geoportale della Lombardia',
+                  licence='CC BY 4.0',
+                  licence_url='https://creativecommons.org/licenses/by/4.0/',
+                  record='https://data.europa.eu/data/datasets/r_lombar-dfc98d60-5f02-4a2b-8113-5ad24cc53a9c',
+                  attribution='DTM 5x5 (ed. 2015): Regione Lombardia – Geoportale della Lombardia, CC BY 4.0 (gradients computed from it)',
                   via='ArcGIS ImageServer cartografia.servizirl.it BaseMap/DTM5_RL_img, exportImage (float GeoTIFF, EPSG:32632)')
     return s
 
@@ -118,8 +122,8 @@ class PatLidar:
         self.BASE = f'https://siatservices.provincia.tn.it/idt/raster/{folder}/'
         self.id = 'pat-lidar2009'; self.epsg = 25832; self.dir = CACHE / self.id / folder; self.mem = {}; self.fetched = 0
         self.meta = dict(id='pat-lidar2009', name='Provincia autonoma di Trento LiDAR DTM (2006/2009 flights)', res='2 m', approx=False,
-                         licence='CC BY 3.0 IT',
-                         attribution='DTM: Provincia autonoma di Trento – Ufficio Sistemi Informativi, rilievo lidar 2009 – PAT (CC BY 3.0 IT)',
+                         licence='CC BY 3.0 IT', licence_url='https://creativecommons.org/licenses/by/3.0/it/',
+                         attribution='DTM: Provincia autonoma di Trento – Ufficio Sistemi Informativi – Servizio autorizzazioni e valutazioni ambientali, rilievo lidar 2009 – PAT (CC BY 3.0 IT)',
                          via='siatservices.provincia.tn.it/idt/raster/lidar_2009_pat_dtm_2mX2m/ (GeoTIFF tiles)')
         self.index = self._index()
 

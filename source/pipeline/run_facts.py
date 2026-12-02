@@ -7,11 +7,13 @@ only for sun and shade so the file agrees with the map). Writes source/regions/<
 always, when research/gradients.json exists), prints the spot-check against published gradients as a Markdown table.
 
 Per run (data.json runs[i], same order; `n` repeats the name so the app can tell a stale file):
-  avg      % : drop ÷ horizontal length (the tan of the mean slope, not the sine), from the smoothed profile
-  max      % : steepest 20 m (horizontal) window going downhill
-  pitch50  % : steepest 50 m window
+  avg      % : total descent ÷ horizontal length (the tan of the mean slope, not the sine), from the smoothed profile;
+             on a line that only goes down this is simply drop ÷ length
+  max      % : steepest 20 m (horizontal) window (absolute height change, so a line that climbs back out of a deep
+             hollow still counts its slopes)
+  pitch50  % : steepest 50 m window, the same way
   asp      [compass label, degrees]: the direction the slope faces (downhill fall line of the terrain), length-weighted
-  zTop, zBot : metres, start and end of the run
+  zTop, zBot : metres, highest and lowest point of the run (its start and end unless the line climbs on the way)
   len      m : horizontal length of the line
   sun      {"01-15": [10 values], "03-15": [...]}: % of the run in sun for each hour 08..17 local time (mean of hh:00,
              hh:20 and hh:40), with terrain shadows, from the app's own sunPos / lit / terrain (hm.txt)
@@ -43,6 +45,13 @@ COLOUR_NAME = {'G': 'green', 'B': 'blue', 'S': 'ski path', 'R': 'red', 'P': 'sno
 STEP = 5.0               # m between samples along a run
 SMOOTH_M = 7.5           # Gaussian sigma along the line, m
 FILL_HOLLOWS = True
+# Hollows the line crosses are bridged only when they look like a gully crossing or a bank, not a real dip of the piste:
+# up to FILL_ANY_DEPTH m deep always, up to FILL_GULLY_DEPTH m deep when no longer than FILL_GULLY_LEN m. A deeper or
+# longer hollow is real (a snowpark or a run that goes down and climbs back out): the line is kept as it is, so it is not
+# flattened to 0% (Verifier S1).
+FILL_ANY_DEPTH = 10.0
+FILL_GULLY_DEPTH = 40.0
+FILL_GULLY_LEN = 150.0
 CORRIDOR_M = 10.0        # heights are the median across the line over ±CORRIDOR_M (5 m steps): a mapped line that runs along a
                          # piste edge or a bank would otherwise pick up the bank's steepness
 WIN_MAX, WIN_PITCH = 20, 50
@@ -135,12 +144,35 @@ def resample(P, step):
 
 
 def steepest(h, s, win):
-    """steepest downhill gradient (%) over windows of `win` m horizontal (the whole run if shorter)"""
-    if s[-1] <= win: return max(0.0, (h[0] - h[-1]) / max(s[-1], 1) * 100)
+    """steepest gradient (%) over windows of `win` m horizontal (the whole run if shorter). The height change is taken
+    either way: on a line that only goes down (nearly every run, after fill_hollows) that is the same as downhill only."""
+    if s[-1] <= win: return max(0.0, (h.max() - h.min()) / max(s[-1], 1) * 100)
     j = np.searchsorted(s, s + win)            # first sample at least `win` further on
     ok = j < len(s)
     i = np.nonzero(ok)[0]; j = j[ok]
-    return float(max(0.0, ((h[i] - h[j]) / (s[j] - s[i])).max() * 100))
+    return float(max(0.0, (np.abs(h[i] - h[j]) / (s[j] - s[i])).max() * 100))
+
+
+def descent(h):
+    """total height lost along the line, m (= drop when the line only goes down)"""
+    return float(np.clip(-np.diff(h), 0, None).sum()) if len(h) > 1 else 0.0
+
+
+def fill_hollows(h, s):
+    """Bridge the hollows the line crosses (a stream bed, a road cut, the far side of a bank), the way a groomed piste
+    does: a point is raised to the highest point still ahead of it. Without this a line that dips 20 m into a gully and
+    climbs out reads as an 80-90% pitch. Only shallow or short hollows are bridged (FILL_*); a deep, long one is a real
+    dip and stays."""
+    f = np.maximum.accumulate(h[::-1])[::-1]
+    d = f - h; hol = d > 0.01
+    if not hol.any(): return h
+    out = h.copy()
+    e = np.flatnonzero(np.diff(np.r_[0, hol.astype(np.int8), 0]))
+    for a, b in zip(e[::2], e[1::2]):                      # hollow = samples a..b-1
+        depth = d[a:b].max(); length = s[min(b, len(s) - 1)] - s[max(a - 1, 0)]
+        if depth <= FILL_ANY_DEPTH or (depth <= FILL_GULLY_DEPTH and length <= FILL_GULLY_LEN):
+            out[a:b] = f[a:b]
+    return out
 
 
 COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
@@ -263,14 +295,10 @@ def main():
         h = gaussian_filter1d(H[0], SMOOTH_M / STEP, mode='nearest') if n > 2 else H[0]
         if n >= 2 and h[0] < h[-1] - 2:          # drawn uphill: read it downhill
             ups.append(r.get('n') or i); h = h[::-1]; s = s[-1] - s[::-1]
-        # fill hollows the line crosses (a stream bed, a road cut, the far side of a bank): each point is raised to the
-        # highest point still ahead of it, the way a groomed piste bridges them. Without this a line that dips 20 m into
-        # a gully and climbs out reads as an 80-90% pitch.
-        if FILL_HOLLOWS and n >= 2: h = np.maximum.accumulate(h[::-1])[::-1]
+        if FILL_HOLLOWS and n >= 2: h = fill_hollows(h, s)
         profiles.append((h, s))
         L = float(s[-1]) if n else 0.0
-        drop = float(h[0] - h[-1]) if n else 0.0
-        avg = max(0.0, drop / max(L, 1) * 100)
+        avg = descent(h) / max(L, 1) * 100
         mx = steepest(h, s, WIN_MAX) if n >= 2 else 0.0
         p50 = steepest(h, s, WIN_PITCH) if n >= 2 else 0.0
         p50 = max(p50, avg)          # a window never reads gentler than the whole run (short runs: windows don't tile it)
@@ -282,9 +310,9 @@ def main():
         if w.sum() == 0: ex, ny_ = -gx.sum(), -gy.sum()
         deg = (math.degrees(math.atan2(ex, ny_)) + 360) % 360
         asp = [COMPASS[int((deg + 22.5) // 45) % 8], int(round(deg)) % 360]
-        lvl, why = fit_of(r['k'], mx, p50, src)
+        lvl, why = fit_of(r["k"], round(mx, 1), round(p50, 1), src)   # the fit follows the numbers shown
         f = {'n': r.get('n') or '', 'avg': round(avg, 1), 'max': round(mx, 1), 'pitch50': round(p50, 1), 'asp': asp,
-             'zTop': int(round(h[0])), 'zBot': int(round(h[-1])), 'len': int(round(L)),
+             'zTop': int(round(h.max())), 'zBot': int(round(h.min())), 'len': int(round(L)),
              'fit': [lvl, why], 'src': src}
         if sun: f['sun'] = {ds: [int(round(v * 100)) for v in sun[ds][i]] for ds in SUN_DATES}
         facts.append(f)
@@ -292,7 +320,8 @@ def main():
     srcs = {'glo30': glo.meta}
     if best is not None: srcs[best.id] = best.meta
     out = {'format': 1, 'slug': a.slug, 'runs': len(runs), 'made': datetime.date.today().isoformat(),
-           'method': {'step_m': STEP, 'smooth_m': SMOOTH_M, 'avg': 'drop / horizontal length (tan)', 'max_window_m': WIN_MAX,
+           'method': {'step_m': STEP, 'smooth_m': SMOOTH_M, 'avg': 'total descent / horizontal length (tan)',
+                      'hollows': f'bridged when <= {FILL_ANY_DEPTH:g} m deep, or <= {FILL_GULLY_DEPTH:g} m deep and <= {FILL_GULLY_LEN:g} m long', 'max_window_m': WIN_MAX,
                       'pitch_window_m': WIN_PITCH, 'sun': 'share of the run in sun, hours 08-17 local (mean of hh:00, hh:20, hh:40), app terrain shadows',
                       'bands': {'beginner_max': BEGINNER_MAX, 'beginner_pitch50': BEGINNER_PITCH50, 'intermediate_max': INTERMEDIATE_MAX, 'glo30_margin': GLO30_MARGIN}},
            'src': {k: v for k, v in srcs.items() if k in used}, 'facts': facts}
@@ -344,7 +373,7 @@ def part_stats(profiles, ix, top=None, bot=None):
             if len(ins) < 2: continue
             a, b = ins[0], ins[-1]; h, s = h[a:b + 1], s[a:b + 1] - s[a]
         if len(h) < 2: continue
-        L += s[-1]; drop += max(0.0, h[0] - h[-1]); zt = max(zt, h[0]); zb = min(zb, h[-1])
+        L += s[-1]; drop += descent(h); zt = max(zt, h.max()); zb = min(zb, h.min())
         m20 = max(m20, steepest(h, s, WIN_MAX)); m100 = max(m100, steepest(h, s, 100))
     if L < 20: return None
     return dict(avg=drop / L * 100, max=m20, p100=m100, len=L, zt=zt, zb=zb)
