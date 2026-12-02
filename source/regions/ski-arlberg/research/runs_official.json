@@ -1966,10 +1966,8 @@
    "osm_ids": [
     29712319,
     29712517,
-    92113113,
     92734995,
-    1385099880,
-    1385389978
+    1385099880
    ],
    "osm_len_m": 2574,
    "in_osm": true,
@@ -1977,7 +1975,16 @@
    "map_id": "R_41181",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
    "length_source": null,
-   "notes": "No length in the official interactive map data. Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\"."
+   "notes": "No length in the official interactive map data. Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\".",
+   "osm_ids_research": [
+    29712319,
+    29712517,
+    92113113,
+    92734995,
+    1385099880,
+    1385389978
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
   },
   {
    "key": "st-anton:103b",
@@ -1997,11 +2004,7 @@
     "Mittelstation - Rauz - Stuben"
    ],
    "osm_ids": [
-    29712319,
-    29712517,
     92113113,
-    92734995,
-    1385099880,
     1385389978
    ],
    "osm_len_m": 2574,
@@ -2010,7 +2013,16 @@
    "map_id": "R_41182",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
    "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "notes": "Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\"."
+   "notes": "Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\".",
+   "osm_ids_research": [
+    29712319,
+    29712517,
+    92113113,
+    92734995,
+    1385099880,
+    1385389978
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
   },
   {
    "key": "st-anton:104",
@@ -4271,8 +4283,7 @@
     "Skiroute - Geißrück (grooming occasionally)"
    ],
    "osm_ids": [
-    253933667,
-    253933668
+    253933667
    ],
    "osm_len_m": 1273,
    "in_osm": true,
@@ -4280,7 +4291,12 @@
    "map_id": "R_41532",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
    "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\")."
+   "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\").",
+   "osm_ids_research": [
+    253933667,
+    253933668
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
   },
   {
    "key": "lech-zuers:226b",
@@ -4302,7 +4318,6 @@
     "Skiroute - Geißrück (grooming occasionally)"
    ],
    "osm_ids": [
-    253933667,
     253933668
    ],
    "osm_len_m": 1273,
@@ -4311,7 +4326,12 @@
    "map_id": "R_41534",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
    "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\")."
+   "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\").",
+   "osm_ids_research": [
+    253933667,
+    253933668
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
   },
   {
    "key": "lech-zuers:227",
@@ -6413,6 +6433,30 @@
    "bottom_m": null,
    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
    "osm_note": "Interactive map 1660 m; OSM ~1660 m."
+  },
+  {
+   "name": "Schüttboden-Zürs",
+   "no": "185",
+   "key": "lech-zuers:185",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "length_m": 1607,
+   "drop_m": 248,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "osm_note": "Builder 2 Dec 2026: added from the White Ring facts table (suggested_loops step) so all five White Ring run legs are checked"
+  },
+  {
+   "name": "Madloch - Zug",
+   "no": "170",
+   "key": "lech-zuers:170",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "length_m": 4187,
+   "drop_m": 954,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "osm_note": "Builder 2 Dec 2026: added from the White Ring facts table (suggested_loops step) so all five White Ring run legs are checked"
   }
  ],
  "validation_note": "No official per-run drop is published for St. Anton or Warth runs (e.g. the Kandahar runs 42/52 have only the interactive-map length). St. Anton route-level check available: \"Der Weisse Rausch\" race course, Vallugagrat (start 2,640 m) to St. Anton, about 7.5 km and over 1,320 m drop, via Valfagehrjoch, Ulmer Hütte and Moos (interactive map highlight: runs 92, 85, 78, 56, 55, 50); it includes an ~150 m on-foot climb, so it is not a clean run (https://www.skiarlberg.at/en/st-anton/winter/highlights-in-the-ski-resort/the-white-thrill). Also official from the White Ring table: 185 Schüttboden-Zürs 1607 m / 248 m and 170 Madloch-Zug (ski route) 4187 m / 954 m.",

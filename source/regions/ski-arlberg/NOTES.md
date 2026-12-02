@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 05:45 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 602 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 05:55 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -113,10 +113,10 @@ Missing from OSM (not drawn): None Superbabylift
 
 ### Runs
 
-- 630 OSM run ways in the box; 610 kept as run pieces (20 removed as phantoms or duplicates).
-- 197 of 206 current official runs matched to OSM; 9 missing from OSM: Riffelkar (St. Anton – St. Christoph – Stuben), Mittelstation–Rauz-Stuben (St. Anton – St. Christoph – Stuben), Piste Rauzlift (St. Anton – St. Christoph – Stuben), Piste Fun Slope (St. Anton – St. Christoph – Stuben), Muggengrat (Lech – Oberlech – Zürs), Geißrück (Lech – Oberlech – Zürs), Sichelmahd (Warth-Schröcken), Paulis Abenteuerland (Warth-Schröcken), Lech Familypark (Lech – Oberlech – Zürs).
-- Named OSM runs not on the official list (kept with OSM colour): Abendweide, Albona Nord, Auenfelder Horn, Aufschließungsweg Hexenboden - Ochsenboden, Der Lange Tobel, Erzberg, Erzberg Standard, Flexenmähder, Funslope Galzig, Fürmesle, Gamshang, Geißleger, Großes Stierloch, Guggis, Guggis Sattel, Götzneralpe, Hasenfluhscharte, Heuwet, Heuwetrinne, Hexenboden Nord, Hexenboden Ost, Hinteres Maroital, Hinteres Rendl, Hinterrendl, Hochkar, Jungbrunntobel, Juppenspitze, Karhorn Funcross, Kleines Stierloch, Klemm, Knödel, Knödel - Alpe Rauz, Kuhtäli, Leitenalm, Maienplatt, Maienwasen, Milchböden, Multifunktionsweg Ochsenboden, Nasserein Schöngraben, Paulis Schneewelt, Pfanne, Rauzmähder, Rossfall, Schafgliger, Schimmelegg, Schindlerrinnen, Schweinströge, Skiroute - Gipsloch, Skiroute 225 - Stockmahd, Speed Check, Speed slalom, Star Wars, Stierfall, Talabfahrt Vermalen, The North Face, Trittkopf Antenne Pazieltal, Umfahrung Schüttboden, Valluga - Pazieltal, Valluga West, Valluga West Variante, Verbindung Glattingrat, Verbindung zu Abfahrt 3, Vorderes Maroital, Vorderrendl, Waldschneise, Wöster Bockbachtal.
-- Piste length on the map by kind: B 128.3 km, K 20.6 km, P 1.6 km, R 77.8 km, U 188.3 km.
+- 630 OSM run ways in the box; 551 kept as run pieces (79 removed as phantoms or duplicates).
+- 201 of 206 current official runs matched to OSM; 5 missing from OSM: Riffelkar (St. Anton – St. Christoph – Stuben), Piste Rauzlift (St. Anton – St. Christoph – Stuben), Muggengrat (Lech – Oberlech – Zürs), Sichelmahd (Warth-Schröcken), Lech Familypark (Lech – Oberlech – Zürs).
+- Named OSM runs not on the official list (kept with OSM colour): Aufschließungsweg Hexenboden - Ochsenboden, Karhorn Funcross, Multifunktionsweg Ochsenboden, Speed Check, Speed slalom, Talabfahrt Vermalen, Verbindung Glattingrat, Verbindung zu Abfahrt 3.
+- Piste length on the map by kind: B 130.2 km, K 20.6 km, P 1.6 km, R 76.6 km, U 67.6 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -127,6 +127,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Kriegeralpe-Petersboden-Oberlech-Lech (200) | Lech – Oberlech – Zürs | 4236 | 3557 | -16.0% | 4677 | 644 | 600 | -6.9% | — | 2038–1438 | outside 5% |
 | Hexenboden Direkte (125) | Lech – Oberlech – Zürs | 1798 | 1635 | -9.1% | 1799 | 466 | 435 | -6.7% | — | 2240–1805 | outside 5% |
 | Steinmännle (181) | Lech – Oberlech – Zürs | 1634 | 1699 | +4.0% | 1654 | 366 | 340 | -7.2% | — | 2328–1989 | outside 5% |
+| Schüttboden-Zürs (185) | Lech – Oberlech – Zürs | 1607 | 1531 | -4.7% | 1507 | 248 | 240 | -3.2% | — | 2116–1876 | within 5% |
+| Madloch - Zug (170) | Lech – Oberlech – Zürs | 4187 | 3810 | -9.0% | 3942 | 954 | 946 | -0.8% | — | 2435–1489 | outside 5% |
 
 ### Huts
 
@@ -209,12 +211,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 333,375 |
+| data.json | 264,805 |
 | hm.txt | 495,096 |
 | osm_towns.json | 472,387 |
 | spots.json | 22,066 |
 | roads.json | 29,433 |
-| patches.json | 118 |
+| patches.json | 16,899 |
 | runs_official.json | 20,637 |
 | lifts_official.json | 49,226 |
 | forest.txt | 247,548 |
@@ -261,9 +263,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 582461528 'Rossfall' runs past the terrain box: clipped
   - OSM 1425626470 'Talabfahrt Vermalen' runs past the terrain box: clipped
   - OSM 1425626471 'Talabfahrt Vermalen' runs past the terrain box: clipped
-- **run / colour** (53)
-  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 29712319)
-  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 29712517)
+- **run / colour** (48)
   - Schindlerkar: OSM R, official U (OSM 31776783)
   - Rennstrecke Wartherhorn: OSM B, official R (OSM 32567824)
   - Tobelroute: OSM R, official U (OSM 49852975)
@@ -272,7 +272,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Wannele: OSM R, official U (OSM 49852982)
   - Übungswiese: OSM R, official B (OSM 49852988)
   - Übungswiese: OSM R, official B (OSM 49852993)
-  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 92734995)
   - Maass: OSM K, official U (OSM 148715729)
   - Tobelroute: OSM R, official U (OSM 148715730)
   - Skiweg Trittkopf: OSM R, official U (OSM 149174683)
@@ -287,7 +286,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Madloch - Zug: OSM R, official U (OSM 208439205)
   - Madloch - Lech: OSM R, official U (OSM 251699531)
   - Sonnenberg: OSM K, official U (OSM 251699532)
-  - Geißrück: OSM R, official U (OSM 253933667)
   - Nasserein: OSM K, official R (OSM 441154331)
   - Nesslegg - Schröcken: OSM R, official U (OSM 527160812)
   - Ochsenboden: OSM K, official U (OSM 549661077)
@@ -311,19 +309,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Nesslegg - Schröcken: OSM R, official U (OSM 1383600032)
   - Zugertobel: OSM R, official U (OSM 1384291369)
   - Madloch - Zug: OSM R, official U (OSM 1384291371)
-  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 1385099880)
   - Tobelroute: OSM R, official U (OSM 1425241722)
   - Gampberg Direkte: OSM B, official K (OSM 1425241724)
   - Seekopf Run: OSM K, official U (OSM 1551999949)
-- **run / missing-from-osm** (9)
+- **run / missing-from-osm** (5)
   - St. Anton – St. Christoph – Stuben 15 Riffelkar (blue): on the official list, not in OSM
-  - St. Anton – St. Christoph – Stuben 103 Mittelstation–Rauz-Stuben (blue): on the official list, not in OSM
   - St. Anton – St. Christoph – Stuben  Piste Rauzlift (blue): on the official list, not in OSM
-  - St. Anton – St. Christoph – Stuben  Piste Fun Slope (blue): on the official list, not in OSM
   - Lech – Oberlech – Zürs 150 Muggengrat (blue): on the official list, not in OSM
-  - Lech – Oberlech – Zürs 226 Geißrück (red): on the official list, not in OSM
   - Warth-Schröcken 307 Sichelmahd (ski route): on the official list, not in OSM
-  - Warth-Schröcken  Paulis Abenteuerland (blue): on the official list, not in OSM
   - Lech – Oberlech – Zürs  Lech Familypark (park): on the official list, not in OSM
 - **run / name** (18)
   - OSM 49852975 ref 4 'Abfahrt Vermalen Obermoos' is official 4 'Tobelroute': official name used
@@ -344,7 +337,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1350978431 ref 4 'Abfahrt Vermalen Obermoos' is official 4 'Tobelroute': official name used
   - OSM 1425241722 ref 4 'Abfahrt Vermalen Obermoos' is official 4 'Tobelroute': official name used
   - OSM 1425241724 ref 5 'Muri Standardabfahrt' is official 5 'Gampberg Direkte': official name used
-- **run / osm-not-official** (71)
+- **run / named** (2)
+  - OSM 568535092 'Funslope Galzig' is 'Piste Fun Slope' (patches.json nameRuns: OSM's only fun slope at Galzig ('Funslope Galzig', piste:type=snow_park, 47.1335 N 10.2293…)
+  - OSM 1383661654 'Paulis Schneewelt' is 'Paulis Abenteuerland' (patches.json nameRuns: OSM 'Paulis Schneewelt' (snow_park area by the Wannenkopfbahn practice lift in Warth, 47.2…)
+- **run / osm-not-official** (69)
   - OSM 49852987 'Verbindung Glattingrat' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
   - OSM 49852990 'Verbindung zu Abfahrt 3' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
   - OSM 251701334 'Skiroute 225 - Stockmahd' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
@@ -352,7 +348,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 255960744 'Albona Nord' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
   - OSM 255960778 'Schafgliger' (U, St. Anton) is not on the official list: kept with OSM colour
   - OSM 255960780 'Albona Nord' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 568535092 'Funslope Galzig' (P, St. Anton) is not on the official list: kept with OSM colour
   - OSM 581000067 'Star Wars' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
   - OSM 582024390 'Nasserein Schöngraben' (U, St. Anton) is not on the official list: kept with OSM colour
   - OSM 582024391 'Waldschneise' (U, St. Christoph) is not on the official list: kept with OSM colour
@@ -408,7 +403,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1249870422 'Speed slalom' (B, Warth) is not on the official list: kept with OSM colour
   - OSM 1383225764 'Karhorn Funcross' (P, Warth) is not on the official list: kept with OSM colour
   - OSM 1383514968 'Speed Check' (B, Schröcken) is not on the official list: kept with OSM colour
-  - OSM 1383661654 'Paulis Schneewelt' (P, Warth) is not on the official list: kept with OSM colour
   - OSM 1425626470 'Talabfahrt Vermalen' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
   - OSM 1425626471 'Talabfahrt Vermalen' (R, Zürs) is not on the official list: kept with OSM colour
   - OSM 1453135100 'Schweinströge' (U, St. Anton) is not on the official list: kept with OSM colour
@@ -416,7 +410,66 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1471895853 'Hinteres Maroital' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
   - OSM 1551998079 'Aufschließungsweg Hexenboden - Ochsenboden' (R, Zürs) is not on the official list: kept with OSM colour
   - OSM 1551998082 'Multifunktionsweg Ochsenboden' (R, Zürs) is not on the official list: kept with OSM colour
-- **run / removed** (20)
+- **run / removed** (79)
+  - OSM 251701334 'Skiroute 225 - Stockmahd' 792 m: off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 225), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 251701335 'Skiroute - Gipsloch' 317 m: off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 230), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 255960744 'Albona Nord' 2276 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 255960778 'Schafgliger' 1528 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 255960780 'Albona Nord' 695 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 581000067 'Star Wars' 1950 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582024390 'Nasserein Schöngraben' 3143 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582024391 'Waldschneise' 2902 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582024392 'Maienplatt' 779 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582024393 'Maienwasen' 959 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582024394 'Jungbrunntobel' 1056 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582024395 'Der Lange Tobel' 433 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582173902 'Schindlerrinnen' 605 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582173905 'Schindlerrinnen' 363 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582173908 'Pfanne' 2717 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582173913 'Rauzmähder' 1549 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582201485 'Hinterrendl' 3784 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582201547 'Vorderrendl' 3639 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582201554 'Schimmelegg' 947 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582201561 'The North Face' 1706 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582201572 'Leitenalm' 948 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582232441 'Knödel' 2014 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582232445 'Knödel - Alpe Rauz' 427 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582232447 'Vorderes Maroital' 6206 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582232456 'Milchböden' 1236 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582349379 'Hinteres Rendl' 619 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582349423 'Geißleger' 2012 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582350943 'Kuhtäli' 6461 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582461528 'Rossfall' 1646 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582583980 'Valluga - Pazieltal' 4433 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582583982 'Valluga West' 2047 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582583983 'Valluga West Variante' 1007 m: off-piste line in OSM (piste:difficulty=extreme, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582583985 'Hexenboden Ost' 1371 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582583986 'Hexenboden Nord' 1006 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619194 'Guggis Sattel' 1954 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619195 'Flexenmähder' 1623 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619196 'Guggis' 866 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619197 'Erzberg Standard' 3386 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619199 'Erzberg' 1076 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619200 'Hasenfluhscharte' 2332 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619202 'Großes Stierloch' 5401 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619203 'Heuwetrinne' 796 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619204 'Kleines Stierloch' 1493 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619205 'Stierfall' 1119 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619206 'Heuwet' 1038 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582619207 'Gamshang' 1847 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582632354 'Götzneralpe' 1857 m: off-piste line in OSM (piste:difficulty=expert, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582632357 'Abendweide' 1717 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582632358 'Fürmesle' 3186 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582632361 'Juppenspitze' 2566 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582879531 'Auenfelder Horn' 1845 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 582924597 'Wöster Bockbachtal' 8384 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 583815975 'Waldschneise' 412 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 662969895 'Trittkopf Antenne Pazieltal' 1579 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 695506824 'Hochkar' 5463 m: off-piste line in OSM (piste:difficulty=extreme, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 853516761 'Umfahrung Schüttboden' 478 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1035408535 'Klemm' 5191 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1453135100 'Schweinströge' 785 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1471895853 'Hinteres Maroital' 95 m: off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 1382629533 'Grubenalpe-Oberlech-Lech' 29 m: duplicate of OSM 130882824 'Grubenalpe-Oberlech-Lech'
   - OSM 203268982 'Grubenalpe-Oberlech-Lech' 12 m: duplicate of OSM 130882824 'Grubenalpe-Oberlech-Lech'
   - OSM 1249887802 '' 7 m: duplicate of OSM 56222602 'Muggengrat - Zürsersee'
