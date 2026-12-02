@@ -1,7 +1,7 @@
 # Tignes–Val d'Isère: Area Head status
 
 Slug: `tignes-val-disere` · Scope: Tignes (Val Claret, Le Lac, Le Lavachet, Tignes 1800, Les Brévières, Grande Motte glacier) + Val d'Isère (La Daille, Centre, Le Fornet, Pissaillas glacier) · France, Europe/Paris.
-Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Phase: **built, published hidden, ready for the Verifier** (Area Builder, 2 Dec 2026; research complete 1 Dec). All six research files passed Area Head review; known gaps and open questions below.
+Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Phase: **built, verified, Verifier findings fixed or accepted; published hidden, ready for release** (Area Builder 2 Dec 2026, Verifier 2 Dec, fixes 2 Dec; research complete 1 Dec). All six research files passed Area Head review; known gaps and open questions below.
 
 ## Step log
 
@@ -128,11 +128,29 @@ gaps in `NOTES.md`.
 2. **Funiculars drawn as cable lifts** — `template.html` / lift drawing: both run in tunnels but get pylons and cabins and the
    card says "Gondola". A `tunnel` flag (or type `f`) drawn as a dashed ground line with "Funicular" on the card would fix it.
    Data: OSM tags `tunnel=yes` on Perce-Neige and on Funival's main piece (its short top piece is a bridge).
-3. **Runs are not season-gated in routing** — `template.html` route builder: lifts are checked against their season, runs only
+3. **Resolved by the Lead in 7774f0b** (routing closes runs outside their sub-area's season; 25 Nov / 2 Dec checks in NOTES). **Runs are not season-gated in routing** — `template.html` route builder: lifts are checked against their season, runs only
    against live status, so before 28 Nov a route can go up Tufs (open with Tignes) and down Val d'Isère runs. Suggest closing runs
    whose sub-area's season area is closed on the chosen day.
-4. **Validation uses slope length** — `build_region.py` validation table: official lengths here (Lumiplan) look like map lengths
+4. **Withdrawn** (the Verifier showed Lumiplan's lengths sit nearer slope length: median ratio plan 0.990 / slope 1.008 over 70 single-piece runs; slope is the right test). **Validation uses slope length** — `build_region.py` validation table: official lengths here (Lumiplan) look like map lengths
    (Sache: plan +1.3 %, slope +6.1 %). Suggest judging on the plan length too, or flagging which one the source uses.
 5. **Bus times** — not a code change: `research/transport.json` per-stop `first` times are estimates. The CCHT GTFS
    `stop_times.txt` (Licence Ouverte, transport.data.gouv.fr) would give real ones; I did not download it (no ad-hoc downloads).
 
+## Verifier fixes (Area Builder, 2 Dec 2026)
+
+The owner said "fix them" about the Verifier's findings (VERIFY.md, af34537). Each one is marked in VERIFY.md "Fixes, 2 Dec" with
+evidence; details in NOTES.md.
+
+- **Fixed:** hut opening dates (14 Val d'Isère huts; Les Marmottes 28 Dec, Trifollet and René 11 Dec) in the hours text; phone
+  first view (camera centre 1.75 km west / south, `rPhone` 26,000; Val d'Isère listed before La Daille so its label shows); the
+  Pitots park-coloured piece removed (verify_facts: 149 of 150 colours match, the other is the deliberate Boarder X); La Folie
+  Douce phone confirmed on the official contacts page; NOTES wording (magic carpets, Sache).
+- **Accepted as known gaps:** Double M drop −5.3 % (no OSM piece the pipeline can attach), Sache slope length +6.1 %, the 3
+  stations outside ±15 m.
+- **Run seasons:** handled by the Lead's 7774f0b; checked on 25 Nov (warning + bus, no Val d'Isère runs) and 2 Dec (normal).
+- **FORECAST by day:** fixed by the Lead (1146be9).
+- **DB:** `db/migrations/013_tignes_val_disere_places.sql` (places only, from the seed, as 3V's 010–012), applied after 001–012
+  and again on a throwaway local Postgres: clean, 92 places, every hut and spot with an area. Not applied to Neon. Release only
+  has to un-hide the area.
+- **Verifier screenshots** untracked (`git rm --cached`; files kept on disk, folder git-ignored).
+- **Published** hidden again: 1,486,748 bytes; the other areas' `regions/` files byte-identical to origin/main.

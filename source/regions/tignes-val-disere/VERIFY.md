@@ -5,6 +5,8 @@ Verifier: a fresh agent that did not research or build this area. Date: Wed 2 De
 source once (Lumiplan dynamic at 11:48, Lumiplan static at about 11:50). A helper agent fetched 13 hut, spot and season pages
 once each.
 
+**Follow-up:** the Area Builder fixed or accepted each finding the same day; see "Fixes, 2 Dec" at the end.
+
 ## Verdict
 
 | # | Check | Result |
@@ -255,3 +257,35 @@ is blocked. Screenshots are in `source/shots/tignes-val-disere/verify/`. Results
   `checks/verify_skiday.mjs`, `checks/verify_app.py` (+ `verify_app.json`)
 - **Screenshots:** `source/shots/tignes-val-disere/verify/*.jpg` (26). The folder is git-ignored and was force-added as the card
   asks.
+
+---
+
+## Fixes, 2 Dec
+
+Area Builder, after the owner said "fix them". Area data only (`source/regions/tignes-val-disere/` and the files the pipeline and
+`publish.py` write); no shared code. The Lead's 7774f0b (live main #17: run seasons, boarding times) and 1146be9 (FORECAST) were
+already on the branch. Re-run afterwards: `checks/verify_facts.py`, `verify_validation.py`, `verify_lifts.py`,
+`verify_skiday.mjs`, `verify_app.py` (screenshots rewritten in `source/shots/tignes-val-disere/verify/`, now untracked).
+
+| Finding | Status | What changed, and the evidence |
+|---|---|---|
+| Hut opening dates | **Fixed** | No hut season field exists (cards show `hrs`), so each venue's own period now leads its hours text, from its valdisere.com page (fetched 2 Dec): Les Marmottes "28 Dec 2026–2 May 2027, daily 09:00–16:30", Trifollet "11 Dec 2026–23 Apr 2027 …", René "11 Dec 2026–24 Apr 2027 …"; also Refuge de Solaise and Le Petit Refuge 4 Dec, Le Signal and Edelweiss 5 Dec, La Fruitière 2 Dec, 6 more 28 Nov. The other 10 huts checked: the 5 Tignes huts and La Folie Douce already carried their dates; La Cucùcina and La Petite Cuisine open with La Folie Douce (no own dates published); La Peau de Vache and La Datcha say "opens with the lifts, call ahead". Sources in `research/huts.json` (`season_source`, `season_text`; old text in `hours_research`). |
+| Phone overview camera | **Fixed** | `region.json` camera: centre tx −1750, tz 1750 (was 0 / 1500), `rPhone` 26,000 (was 39,000), desktop r 18,500 unchanged. All 8 villages now inside 390 × 844 (projected x 53–337); the map fills the screen width. Town labels overlapping at equal priority keep the first in the list, so `build.json` now lists Val d'Isère before La Daille: the main village shows its label in the first view. `00-overview-whole-area-website.jpg` (re-run): Tignes 1800, Tignes Le Lac, Val Claret, Val d'Isère, Le Fornet labelled; Les Brévières, Le Lavachet and La Daille points on screen with labels hidden by overlap. The outermost lift ends (Aiguille Percée side, Pissaillas) run off the edges. Desktop still shows the whole area. |
+| Pitots park colour | **Fixed** | OSM 236569507 (the `snow_park` area) is in `removeRuns`; the green run stays drawn from OSM 236569509. `verify_facts.py`: colour mismatches 1 of 150 (Boarder X des Experts, deliberate). Run pieces 421 → 420. |
+| La Folie Douce phone | **Fixed (confirmed)** | +33 4 79 06 07 17 is on the official contacts page, lafoliedouce.com/fr/val-isere-contacts-reservation.html, under "Nous appeler"; recorded as `phone_source` / `phone_note`. Phone kept. |
+| Double M drop −5.3 % | **Accepted known gap** | `nameRuns` can only rename whole OSM ways, and the pipeline can't extend or split one. The only ways at the Rabotch / Epena junction are Rabotch, Face, Cairn and Epena, each an official run in its own right, so there is no top piece to give Double M. Cards show the official length and drop. NOTES "Validation runs". |
+| Sache slope length +6.1 % | **Accepted known gap** | The "Lumiplan publishes plan lengths" claim is removed from NOTES and the Lead request about it withdrawn (your 70-run medians: plan 0.990, slope 1.008). `verify_validation.py` unchanged: plan 2813 (+1.3 %), slope 2947 (+6.1 %), drop −2.9 %. |
+| 3 stations outside ±15 m | **Accepted known gap** | `verify_lifts.py` unchanged: Vallon de l'Iseran base −19, Montets top +18, Aiguille Rouge top −21; 0 lifts drawn the wrong way. NOTES "Lift stations". |
+| Magic carpets wording | **Fixed** | NOTES Decisions: 7 of the 8 are in OSM as `magic_carpet` and skipped on purpose; Tapis Balme 1 & 2 is not in OSM. The build block's "Missing from OSM" heading is the pipeline's wording, explained there. |
+| FORECAST open by day | **Fixed by the Lead** (1146be9) | `verify_app.py` on your 11:48 read: Golf (Palet) is now among the closed runs; runs open 80 → 79. |
+| Run seasons (Builder's Request 3) | **Fixed by the Lead** (7774f0b), checked | Every official run and lift is in its own resort's sub-area (226 run pieces Tignes, 194 Val d'Isère, 0 unnamed pieces out of place). Wed 25 Nov 10:00, Tignes Le Lac → Val d'Isère: warning "L'Olympique isn't running on Wed 25 Nov (season 28 Nov–2 May)", then Chaudannes → Petit Col → Rhododendron → Mélèzes → Chardons and the bus (1 h 05), no Val d'Isère runs. Wed 2 Dec 10:00: normal, Tovière, Creux → Edelweiss → Les Tines, Marmottes, Fontaine Froide → Face (26 min). |
+| DB migration | **Done** | `db/migrations/013_tignes_val_disere_places.sql` from the seed by `db/make_seed.py` (same SQL, header as 3V's 010–012). On a throwaway local Postgres (TCP, deleted after): 001–013 clean, 013 again clean; 92 places (19 huts, 17 après, 29 bars, 19 restaurants, 8 towns), all 84 huts and spots with an area, towns none; `regions` has tignes-val-disere hidden. Not applied to Neon. |
+| Screenshots in git | **Fixed** | `git rm -r --cached source/shots/tignes-val-disere/verify` (26 files); kept on disk, the folder is git-ignored. |
+| Leissières direction | Unchanged | Owner check on the ground, as you suggest. |
+| Lift labels "Gondola", `node --test tests/live/` | Unchanged | Shared code, outside the Builder's scope. |
+
+**Other re-runs:** `verify_skiday.mjs` all passed (10 lifts, 2 lifts / 2 runs each, recorder starts on Tovière);
+`verify_app.py` routes, cards, GPS box, area picker and offline reload as before, 0 page errors (the same 4 SwiftShader warnings
+and the blocked weather host). **Publish:** `python3 source/pipeline/publish.py`: Tignes hidden, 1,486,748 bytes in 10 files;
+the other areas' `regions/` files and catalogue entries are byte-identical to origin/main; 006 unchanged, 009 differs only in
+the Tignes rows.
