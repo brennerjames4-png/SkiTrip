@@ -119,7 +119,7 @@ const SHARE_EVERY=60e3,SHARE_STILL=120e3;
 function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon),t=at||Date.now(),L=share.lastPt;
  if(L&&Math.hypot(x-L.x,z-L.z)<Math.max(15,(acc||0)/2)&&t-L.t<SHARE_STILL)return;share.lastPt={x,z,t};
  share.q.push({lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:acc==null?null:Math.round(acc),heading:heading==null||heading<0?null:Math.round(heading),speed:speed==null||speed<0?null:+speed.toFixed(1),alt:alt==null?null:Math.round(alt),
-  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:tripOnThisMap()&&inside(x,z),source:NAT?'app':'web'});
+  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:tripOnThisMap()&&inArea(x,z),source:NAT?'app':'web'});
  if(share.q.length>500)share.q=share.q.slice(-500);lsSet(SK,JSON.stringify(share.q));
  if(Date.now()-(share.lastSent||0)>=SHARE_EVERY)flushShare()}
 async function postNative(body){const t=lsGet(AK),H=window.Capacitor.Plugins.CapacitorHttp;
