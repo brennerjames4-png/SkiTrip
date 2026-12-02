@@ -137,7 +137,7 @@
   },
   {
    "num": null,
-   "name": "Altiport",
+   "name": "Altiport (Courchevel)",
    "name_ascii": "Altiport",
    "live_name": "Altiport.",
    "sub_area": "Courchevel",
@@ -196,7 +196,11 @@
    "confirm_fields": [
     "closes.spring_change"
    ],
-   "key": "courchevel:altiport"
+   "key": "courchevel:altiport",
+   "name_official": "Altiport",
+   "notes": [
+    "Builder 2 Dec 2026: shown as 'Altiport (Courchevel)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Altiport', live_name unchanged"
+   ]
   },
   {
    "num": null,
@@ -1390,7 +1394,7 @@
   },
   {
    "num": null,
-   "name": "Granges",
+   "name": "Granges (Moriond)",
    "name_ascii": "Granges",
    "live_name": "Granges.",
    "sub_area": "Courchevel",
@@ -1449,7 +1453,11 @@
    "confirm_fields": [
     "closes.spring_change"
    ],
-   "key": "courchevel:granges"
+   "key": "courchevel:granges",
+   "name_official": "Granges",
+   "notes": [
+    "Builder 2 Dec 2026: shown as 'Granges (Moriond)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Granges', live_name unchanged"
+   ]
   },
   {
    "num": null,
@@ -1511,7 +1519,8 @@
     "https://a.storyblok.com/f/206670/x/38c3fc5566/poteaua3-courchevel-avant-debut-saison2027-4.pdf"
    ],
    "notes": [
-    "official ride time on the Courchevel poster: Praz 8 min, Grangettes 6 min (Footmap 2026/27: 07:00 / 03:30)"
+    "official ride time on the Courchevel poster: Praz 8 min, Grangettes 6 min (Footmap 2026/27: 07:00 / 03:30)",
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; village link, free going down)"
    ],
    "confirm": false,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
@@ -1525,7 +1534,8 @@
     "closes.spring_change",
     "closes[0].time"
    ],
-   "key": "courchevel:grangettes"
+   "key": "courchevel:grangettes",
+   "rideDown": true
   },
   {
    "num": null,
@@ -1736,7 +1746,11 @@
     "closes.spring_change",
     "closes[0].time"
    ],
-   "key": "courchevel:jardin-alpin"
+   "key": "courchevel:jardin-alpin",
+   "rideDown": true,
+   "notes": [
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; village link, free going down)"
+   ]
   },
   {
    "num": null,
@@ -1750,9 +1764,9 @@
    "type_letter": "s",
    "official_type": "Téléski à perche débrayable (button/platter tow)",
    "cairn_category": "RDP",
-   "base_m": 1874,
-   "top_m": 2285,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: its base is in the centre of Courchevel 1850 about 100 m from the Verdons gondola (register 1784 m); the register's 1874 m reads about 100 m high at both ends (terrain 1771 -> 2184 m)",
    "length_m": 1354,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 4,
@@ -1794,12 +1808,15 @@
     "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
     "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
-   "key": "courchevel:loze-a"
+   "key": "courchevel:loze-a",
+   "register_base_m": 1874,
+   "register_top_m": 2285
   },
   {
    "num": null,
@@ -1813,9 +1830,9 @@
    "type_letter": "s",
    "official_type": "Téléski à perche débrayable (button/platter tow)",
    "cairn_category": "RDP",
-   "base_m": 1874,
-   "top_m": 2285,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: same line and register figures as Loze A; about 100 m high at both ends (terrain 1771 -> 2185 m)",
    "length_m": 1354,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 4,
@@ -1857,12 +1874,15 @@
     "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
     "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
-   "key": "courchevel:loze-b"
+   "key": "courchevel:loze-b",
+   "register_base_m": 1874,
+   "register_top_m": 2285
   },
   {
    "num": null,
@@ -2387,7 +2407,8 @@
     "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf"
    ],
    "notes": [
-    "short people-mover shuttle in Moriond (register type TMV)"
+    "short people-mover shuttle in Moriond (register type TMV)",
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; village link, free going down)"
    ],
    "confirm": false,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
@@ -2400,7 +2421,8 @@
    "confirm_fields": [
     "closes.spring_change"
    ],
-   "key": "courchevel:petit-moriond"
+   "key": "courchevel:petit-moriond",
+   "rideDown": true
   },
   {
    "num": null,
@@ -2651,7 +2673,8 @@
     "https://a.storyblok.com/f/206670/x/38c3fc5566/poteaua3-courchevel-avant-debut-saison2027-4.pdf"
    ],
    "notes": [
-    "official ride time on the Courchevel poster: Praz 8 min, Grangettes 6 min (Footmap 2026/27: 07:00 / 03:30)"
+    "official ride time on the Courchevel poster: Praz 8 min, Grangettes 6 min (Footmap 2026/27: 07:00 / 03:30)",
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; village link, free going down)"
    ],
    "confirm": false,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
@@ -2666,7 +2689,8 @@
     "closes[0].time",
     "season.from"
    ],
-   "key": "courchevel:praz"
+   "key": "courchevel:praz",
+   "rideDown": true
   },
   {
    "num": null,
@@ -3705,7 +3729,8 @@
     "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx"
    ],
    "notes": [
-    "rope tow added 2025 (register year 2025)"
+    "rope tow added 2025 (register year 2025)",
+    "Builder 2 Dec 2026: not in OSM. The OSM rope tow 'Télécorde' (way 329041282) is 1.2 km east of the Lac Bleu run at about 1860 m, not this 2227 m lift: not used"
    ],
    "confirm": false,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
@@ -3867,9 +3892,9 @@
    "type_letter": "c",
    "official_type": "Télésiège débrayable (detachable chairlift)",
    "cairn_category": "TSD",
-   "base_m": 1484,
-   "top_m": 2090,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: terrain about 100 m higher than the register at both ends (1585 -> 2185 m against 1484 -> 2090 m) while the Rhodos base 500 m away matches the register within 7 m",
    "length_m": 2027,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 5,
@@ -3912,12 +3937,15 @@
     "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx",
     "https://www.skipass-meribel.com/en/faq"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
-   "key": "meribel:adret"
+   "key": "meribel:adret",
+   "register_base_m": 1484,
+   "register_top_m": 2090
   },
   {
    "num": null,
@@ -3989,7 +4017,7 @@
   },
   {
    "num": null,
-   "name": "Altiport",
+   "name": "Altiport (Méribel)",
    "name_ascii": "Altiport",
    "live_name": "Altiport",
    "sub_area": "Méribel",
@@ -4049,7 +4077,11 @@
    "confirm_fields": [
     "closes.spring_change"
    ],
-   "key": "meribel:altiport"
+   "key": "meribel:altiport",
+   "name_official": "Altiport",
+   "notes": [
+    "Builder 2 Dec 2026: shown as 'Altiport (Méribel)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Altiport', live_name unchanged"
+   ]
   },
   {
    "num": null,
@@ -4400,7 +4432,11 @@
     "closes[0].time",
     "opens"
    ],
-   "key": "meribel:chalets"
+   "key": "meribel:chalets",
+   "rideDown": true,
+   "notes": [
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; village link, free going down)"
+   ]
   },
   {
    "num": null,
@@ -4536,7 +4572,7 @@
   },
   {
    "num": null,
-   "name": "Combes 1",
+   "name": "Combes",
    "name_ascii": "Combes 1",
    "live_name": "Combes 1",
    "sub_area": "Méribel",
@@ -4555,8 +4591,8 @@
    "seats": null,
    "capacity_pph": 3000,
    "year_built": 2015,
-   "ride_min": null,
-   "ride_min_source": null,
+   "ride_min": 10.3,
+   "ride_min_source": "official whole-lift journey 10:20 (research gaps, Footmap 2026/27)",
    "opens": null,
    "closes": [
     {
@@ -4595,7 +4631,8 @@
    "notes": [
     "official journey time for both sections together: 10:20 (Footmap 2026/27); per-section ride_min not published",
     "the national register has one record for the whole lift (both sections); base/top/length are for the whole lift, not this section",
-    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift"
+    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift",
+    "Builder 2 Dec 2026: OSM maps one line (way 328867567) for the two live-list sections Combes 1 and Combes 2; drawn once as 'Combes'"
    ],
    "confirm": true,
    "pedestrian_last_up_down": {
@@ -4611,7 +4648,8 @@
     "opens",
     "top_m"
    ],
-   "key": "meribel:combes-1"
+   "key": "meribel:combes-1",
+   "name_official": "Combes 1"
   },
   {
    "num": null,
@@ -4657,10 +4695,8 @@
    "night_operation_cairn": "Oui",
    "inter_valley_link": false,
    "new_2026_27": false,
-   "osm_id": 328867567,
-   "osm_ids": [
-    328867567
-   ],
+   "osm_id": null,
+   "osm_ids": [],
    "cairn_id": "737730",
    "live_id": null,
    "live_status_2026_12_02": "Closed (off season)",
@@ -4674,7 +4710,8 @@
    "notes": [
     "official journey time for both sections together: 10:20 (Footmap 2026/27); per-section ride_min not published",
     "the national register has one record for the whole lift (both sections); base/top/length are for the whole lift, not this section",
-    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift"
+    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift",
+    "Builder 2 Dec 2026: no own OSM line (the one OSM way is drawn as 'Combes'): not drawn"
    ],
    "confirm": true,
    "pedestrian_last_up_down": {
@@ -4892,7 +4929,7 @@
   },
   {
    "num": null,
-   "name": "Doron",
+   "name": "Doron (Mottaret)",
    "name_ascii": "Doron",
    "live_name": "Doron..",
    "sub_area": "Méribel",
@@ -4949,7 +4986,8 @@
    ],
    "notes": [
     "magic carpet: the register gives no altitudes (only length)",
-    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift"
+    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift",
+    "Builder 2 Dec 2026: shown as 'Doron (Mottaret)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Doron', live_name unchanged"
    ],
    "confirm": true,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
@@ -4965,7 +5003,8 @@
     "source": "DEM (OpenTopoData EU-DEM 25 m) at the OSM way ends",
     "osm_way": 102024136
    },
-   "key": "meribel:doron"
+   "key": "meribel:doron",
+   "name_official": "Doron"
   },
   {
    "num": null,
@@ -5317,9 +5356,9 @@
    "type_letter": "c",
    "official_type": "Télésiège débrayable (detachable chairlift)",
    "cairn_category": "TSD",
-   "base_m": 1750,
-   "top_m": 2239,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: (Rocher de la Loze, Méribel) terrain 58-67 m higher at both ends; its top is just below the Col de la Loze (2304 m), terrain 2297 m against the register's 2239 m",
    "length_m": 1489,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 5,
@@ -5363,7 +5402,7 @@
     "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
     "https://www.skipass-meribel.com/en/faq"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
    "pedestrian_last_up_down": {
     "up": "16h15",
@@ -5372,9 +5411,12 @@
     "note": "latest recommended times for pedestrians (Footmap 2026/27), not the lift closing time"
    },
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
-   "key": "meribel:loze"
+   "key": "meribel:loze",
+   "register_base_m": 1750,
+   "register_top_m": 2239
   },
   {
    "num": null,
@@ -5658,7 +5700,8 @@
    ],
    "notes": [
     "Brides-les-Bains official page: \"ouvert de 7h45 à 17h30\"; live list: Olympe 1 07:45-17:30, Olympe 2 07:55-17:30",
-    "conflict: Brides-les-Bains says about 22 min to reach the 3 Vallées; the Footmap 2026/27 journey times add up to 27 min (11:00 + 09:10 + 06:50)"
+    "conflict: Brides-les-Bains says about 22 min to reach the 3 Vallées; the Footmap 2026/27 journey times add up to 27 min (11:00 + 09:10 + 06:50)",
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; no piste reaches Brides-les-Bains)"
    ],
    "confirm": false,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
@@ -5671,7 +5714,8 @@
    "confirm_fields": [
     "closes.spring_change"
    ],
-   "key": "brides-les-bains:olympe-1"
+   "key": "brides-les-bains:olympe-1",
+   "rideDown": true
   },
   {
    "num": null,
@@ -5686,7 +5730,7 @@
    "official_type": "Télécabine (detachable gondola)",
    "cairn_category": "TCD",
    "base_m": 1112,
-   "top_m": 1442,
+   "top_m": null,
    "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
    "length_m": 3818,
    "length_source": "official (STRMTG CAIRN)",
@@ -5694,7 +5738,7 @@
    "seats": null,
    "capacity_pph": 920,
    "year_built": 1990,
-   "ride_min": 16.0,
+   "ride_min": 9.2,
    "ride_min_source": "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
    "opens": "07:55",
    "closes": [
@@ -5719,7 +5763,87 @@
    "new_2026_27": false,
    "osm_id": 43859682,
    "osm_ids": [
-    43859682,
+    43859682
+   ],
+   "cairn_id": "733060",
+   "live_id": null,
+   "live_status_2026_12_02": "Closed (off season)",
+   "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+   "sources": [
+    "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx",
+    "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
+    "https://www.brides-les-bains.com/hiver/ski/le-domaine-des-3-vallees/",
+    "https://www.skipass-meribel.com/en/faq"
+   ],
+   "notes": [
+    "Olympe 2 runs Les Allues - Le Raffort - Méribel (two journeys on the Footmap: 09:10 + 06:50); register altitudes 1112-1442 m",
+    "live-list \"Olympe 2\" = OSM ways \"Olympe 2\" (Les Allues - Le Raffort, 43859682) + \"Olympe 3\" (Le Raffort - Méribel, 1231054491); the national register has one record for both, 1112 -> 1442 m, 3818 m. ride_min 16.0 = Footmap 2026/27 section sum 09:10 + 06:50",
+    "the Méribel lift FAQ gives the 08:30 first-week start (5-11 Dec 2026) for \"the Olympe gondola\" without naming sections; Olympe 2 first ride in that week is presumably later than 07:55 but is not published",
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; no piste reaches Brides-les-Bains)",
+    "Builder 2 Dec 2026: drawn as its lower OSM section only (Les Allues -> Le Raffort, OSM 43859682, Footmap 09:10); the upper section is the separate entry 'Olympe 3'. Le Raffort altitude from the terrain (the register has one record 1112 -> 1442 m for both)"
+   ],
+   "confirm": false,
+   "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
+   "pedestrian_last_up_down": {
+    "up": "17h00",
+    "down": "17h30",
+    "source": "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
+    "note": "latest recommended times for pedestrians (Footmap 2026/27), not the lift closing time"
+   },
+   "confirm_fields": [
+    "closes.spring_change",
+    "closes[0].opens (5-11 Dec)"
+   ],
+   "key": "brides-les-bains:olympe-2",
+   "rideDown": true
+  },
+  {
+   "num": null,
+   "name": "Olympe 3",
+   "name_ascii": "Olympe 3",
+   "live_name": "Olympe 2",
+   "sub_area": "Brides-les-Bains",
+   "part": "Olympe gondola (Les Allues - Le Raffort - Méribel)",
+   "operator": "MERIBEL ALPINA",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Télécabine (detachable gondola)",
+   "cairn_category": "TCD",
+   "base_m": null,
+   "top_m": 1442,
+   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "length_m": 3818,
+   "length_source": "official (STRMTG CAIRN)",
+   "speed_ms": 5,
+   "seats": null,
+   "capacity_pph": 920,
+   "year_built": 1990,
+   "ride_min": 6.8,
+   "ride_min_source": "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
+   "opens": "07:55",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-09",
+     "opens": "07:55",
+     "time": "17:30",
+     "note": "current daily hours on the official 3 Vallées live list (read 1-2 Dec 2026); single value for the whole season so far: a later closing from February is usual in Les 3 Vallées (2025/26 Footmap: Pointe de la Masse 16:05 until 9 Feb, then 16:35) but no 2026/27 change date or value is published for this lift"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-09",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "days_note": "second section of the Olympe gondola (Les Allues - Le Raffort - Méribel); same day as Olympe 1, 07:55-17:30 on the live list",
+   "night_operation_cairn": "Non",
+   "inter_valley_link": false,
+   "new_2026_27": false,
+   "osm_id": 1231054491,
+   "osm_ids": [
     1231054491
    ],
    "cairn_id": "733060",
@@ -5736,7 +5860,9 @@
    "notes": [
     "Olympe 2 runs Les Allues - Le Raffort - Méribel (two journeys on the Footmap: 09:10 + 06:50); register altitudes 1112-1442 m",
     "live-list \"Olympe 2\" = OSM ways \"Olympe 2\" (Les Allues - Le Raffort, 43859682) + \"Olympe 3\" (Le Raffort - Méribel, 1231054491); the national register has one record for both, 1112 -> 1442 m, 3818 m. ride_min 16.0 = Footmap 2026/27 section sum 09:10 + 06:50",
-    "the Méribel lift FAQ gives the 08:30 first-week start (5-11 Dec 2026) for \"the Olympe gondola\" without naming sections; Olympe 2 first ride in that week is presumably later than 07:55 but is not published"
+    "the Méribel lift FAQ gives the 08:30 first-week start (5-11 Dec 2026) for \"the Olympe gondola\" without naming sections; Olympe 2 first ride in that week is presumably later than 07:55 but is not published",
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; no piste reaches Brides-les-Bains)",
+    "Builder 2 Dec 2026: upper OSM section of the register/live lift 'Olympe 2' (Le Raffort -> Méribel Chaudanne, OSM 'Olympe 3' 1231054491, Footmap 06:50); live status would come from the live 'Olympe 2' row. Le Raffort altitude from the terrain"
    ],
    "confirm": false,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
@@ -5750,7 +5876,8 @@
     "closes.spring_change",
     "closes[0].opens (5-11 Dec)"
    ],
-   "key": "brides-les-bains:olympe-2"
+   "key": "brides-les-bains:olympe-3",
+   "rideDown": true
   },
   {
    "num": null,
@@ -6198,7 +6325,7 @@
    "official_type": "Télécabine (detachable gondola)",
    "cairn_category": "TCD",
    "base_m": 1448,
-   "top_m": 1912,
+   "top_m": null,
    "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
    "length_m": 1543,
    "length_source": "official (STRMTG CAIRN)",
@@ -6247,7 +6374,8 @@
    "notes": [
     "official journey time for both sections together: 07:00 (Footmap 2026/27); per-section ride_min not published",
     "the national register has one record for the whole lift (both sections); base/top/length are for the whole lift, not this section",
-    "2026/27: last renovation phase (top station) finishing; lift itself unchanged"
+    "2026/27: last renovation phase (top station) finishing; lift itself unchanged",
+    "Builder 2 Dec 2026: the register altitudes (1448 -> 1912 m) are for the whole two-section lift; this section's mid-station end uses the terrain height"
    ],
    "confirm": false,
    "pedestrian_last_up_down": {
@@ -6276,7 +6404,7 @@
    "type_letter": "g",
    "official_type": "Télécabine (detachable gondola)",
    "cairn_category": "TCD",
-   "base_m": 1448,
+   "base_m": null,
    "top_m": 1912,
    "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
    "length_m": 1543,
@@ -6327,7 +6455,8 @@
     "official journey time for both sections together: 07:00 (Footmap 2026/27); per-section ride_min not published",
     "the national register has one record for the whole lift (both sections); base/top/length are for the whole lift, not this section",
     "2026/27: last renovation phase (top station) finishing; lift itself unchanged",
-    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift"
+    "second search (s3v.com, meribel.net, skipass-meribel.com FAQ and openings page, Footmap 2026/27, Méribel piste map) found no official 2026/27 hours for this lift",
+    "Builder 2 Dec 2026: the register altitudes (1448 -> 1912 m) are for the whole two-section lift; this section's mid-station end uses the terrain height"
    ],
    "confirm": true,
    "pedestrian_last_up_down": {
@@ -6557,7 +6686,7 @@
   },
   {
    "num": null,
-   "name": "Stade",
+   "name": "Stade (Méribel)",
    "name_ascii": "Stade",
    "live_name": "Stade",
    "sub_area": "Méribel",
@@ -6617,7 +6746,11 @@
    "confirm_fields": [
     "closes.spring_change"
    ],
-   "key": "meribel:stade"
+   "key": "meribel:stade",
+   "name_official": "Stade",
+   "notes": [
+    "Builder 2 Dec 2026: shown as 'Stade (Méribel)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Stade', live_name unchanged"
+   ]
   },
   {
    "num": null,
@@ -6779,9 +6912,9 @@
    "type_letter": "c",
    "official_type": "Télésiège débrayable (detachable chairlift)",
    "cairn_category": "TSD",
-   "base_m": 1959,
-   "top_m": 2450,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: its base is the Tougnète 1 top (register 1920 m, terrain 1919 m), so the register's 1959 m base is 40 m high; terrain 1919 -> 2400 m",
    "length_m": 1562,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 5.5,
@@ -6825,7 +6958,7 @@
     "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
     "https://www.skipass-meribel.com/en/faq"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
    "pedestrian_last_up_down": {
     "up": "16h00",
@@ -6834,9 +6967,12 @@
     "note": "latest recommended times for pedestrians (Footmap 2026/27), not the lift closing time"
    },
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
-   "key": "meribel:tougnete-2"
+   "key": "meribel:tougnete-2",
+   "register_base_m": 1959,
+   "register_top_m": 2450
   },
   {
    "num": null,
@@ -7416,7 +7552,7 @@
   },
   {
    "num": null,
-   "name": "Doron",
+   "name": "Doron (Les Menuires)",
    "name_ascii": "Doron",
    "live_name": "DORON",
    "sub_area": "Les Menuires",
@@ -7426,9 +7562,9 @@
    "type_letter": "c",
    "official_type": "Télésiège débrayable (detachable chairlift)",
    "cairn_category": "TSD",
-   "base_m": 1825,
-   "top_m": 2164,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: its base is at La Croisette next to the Croisette gondola (register 1723 m, terrain 1723 m), so the register's 1825 m reads about 100 m high at both ends (terrain 1723 -> 2055 m)",
    "length_m": 1231,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 5,
@@ -7470,19 +7606,24 @@
     "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
     "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
    "key": "les-menuires:doron",
    "notes": [
-    "part assigned from the OSM way position (own judgement; the official list groups only by valley)"
-   ]
+    "part assigned from the OSM way position (own judgement; the official list groups only by valley)",
+    "Builder 2 Dec 2026: shown as 'Doron (Les Menuires)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Doron', live_name unchanged"
+   ],
+   "name_official": "Doron",
+   "register_base_m": 1825,
+   "register_top_m": 2164
   },
   {
    "num": null,
-   "name": "Granges",
+   "name": "Granges (Les Menuires)",
    "name_ascii": "Granges",
    "live_name": "GRANGES",
    "sub_area": "Les Menuires",
@@ -7543,8 +7684,10 @@
    ],
    "key": "les-menuires:granges",
    "notes": [
-    "part assigned from the OSM way position (own judgement; the official list groups only by valley)"
-   ]
+    "part assigned from the OSM way position (own judgement; the official list groups only by valley)",
+    "Builder 2 Dec 2026: shown as 'Granges (Les Menuires)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Granges', live_name unchanged"
+   ],
+   "name_official": "Granges"
   },
   {
    "num": null,
@@ -7558,9 +7701,9 @@
    "type_letter": "s",
    "official_type": "Téléski à perche fixe",
    "cairn_category": "RFP",
-   "base_m": 1420,
-   "top_m": 1450,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: the register's 1420 -> 1450 m cannot be La Croisette (about 1820 m); terrain 1824 -> 1851 m",
    "length_m": 270,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 1.5,
@@ -7602,12 +7745,15 @@
     "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
     "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
-   "key": "les-menuires:jardin-d-enfants"
+   "key": "les-menuires:jardin-d-enfants",
+   "register_base_m": 1420,
+   "register_top_m": 1450
   },
   {
    "num": null,
@@ -8039,9 +8185,9 @@
    "type_letter": "g",
    "official_type": "Téléphérique bicâble va-et-vient (aerial tramway)",
    "cairn_category": "TBV",
-   "base_m": 1800,
-   "top_m": 1863,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: terrain 43-45 m lower at both ends (1755 -> 1820 m against 1800 -> 1863 m), next to the Croisette gondola base (register 1723 m)",
    "length_m": 358,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 8,
@@ -8099,7 +8245,7 @@
     "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
     "https://www.skipass-lesmenuires.com/fr/pietons-hiver"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
    "pedestrian_last_up_down": {
     "up": "18h*/23h",
@@ -8107,8 +8253,16 @@
     "source": "https://ski.valthorens.com/wp-content/uploads/2026/10/WEB_263147%E2%80%A23VALLEES_FootMap_Carte_2026-27_compressed.pdf",
     "note": "latest recommended times for pedestrians (Footmap 2026/27), not the lift closing time"
    },
-   "confirm_fields": [],
-   "key": "les-menuires:preyerand"
+   "confirm_fields": [
+    "base_m/top_m (register figure looks wrong)"
+   ],
+   "key": "les-menuires:preyerand",
+   "rideDown": true,
+   "notes": [
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; village link, free going down)"
+   ],
+   "register_base_m": 1800,
+   "register_top_m": 1863
   },
   {
    "num": null,
@@ -8619,7 +8773,7 @@
   },
   {
    "num": null,
-   "name": "Stade",
+   "name": "Stade (Les Menuires)",
    "name_ascii": "Stade",
    "live_name": "STADE",
    "sub_area": "Les Menuires",
@@ -8680,8 +8834,10 @@
    ],
    "key": "les-menuires:stade",
    "notes": [
-    "part assigned from the OSM way position (own judgement; the official list groups only by valley)"
-   ]
+    "part assigned from the OSM way position (own judgement; the official list groups only by valley)",
+    "Builder 2 Dec 2026: shown as 'Stade (Les Menuires)' because another 3 Vallées lift has the same name (the app keys lifts by name); official name 'Stade', live_name unchanged"
+   ],
+   "name_official": "Stade"
   },
   {
    "num": null,
@@ -8761,9 +8917,9 @@
    "type_letter": "s",
    "official_type": "Téléski à perche débrayable (button/platter tow)",
    "cairn_category": "RDP",
-   "base_m": 2125,
-   "top_m": 2413,
-   "altitude_source": "official (STRMTG CAIRN national lift register, extract 1 Aug 2026)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": "Builder 2 Dec 2026: terrain heights at the OSM line ends (Copernicus GLO-30 on the 46 m grid), not official: the national register figures (kept in register_base_m / register_top_m) do not fit this lift: terrain 126 m higher at both ends (2251 -> 2539 m against 2125 -> 2413 m), the same rise, so the register's level looks off",
    "length_m": 1044,
    "length_source": "official (STRMTG CAIRN)",
    "speed_ms": 3.5,
@@ -8805,15 +8961,18 @@
     "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
     "https://www.strmtg.developpement-durable.gouv.fr/IMG/xlsx/site_extract_cairn_appareils-2026-08-01.xlsx"
    ],
-   "confirm": false,
+   "confirm": true,
    "ride_min_note": "derived: official length / official operating speed (STRMTG CAIRN); line time only, no boarding",
    "confirm_fields": [
-    "closes.spring_change"
+    "closes.spring_change",
+    "base_m/top_m (register figure looks wrong)"
    ],
    "key": "les-menuires:teppes",
    "notes": [
     "part assigned from the OSM way position (own judgement; the official list groups only by valley)"
-   ]
+   ],
+   "register_base_m": 2125,
+   "register_top_m": 2413
   },
   {
    "num": null,
@@ -11208,7 +11367,8 @@
     "https://ski.valthorens.com/wp-content/uploads/2026/08/Plan-Caisses-RM-Horraires-2026-2027.pdf"
    ],
    "notes": [
-    "valley gondola from Orelle village (890 m) to Plan Bouchet (2352 m); the Orelle valley station is outside the OSM bbox used, so no OSM id"
+    "valley gondola from Orelle village (890 m) to Plan Bouchet (2352 m); the Orelle valley station is outside the OSM bbox used, so no OSM id",
+    "Builder 2 Dec 2026: rideDown (pedestrians ride it down; no piste reaches the Orelle valley station)"
    ],
    "confirm": false,
    "ride_min_note": "official average journey time, 3 Vallées Footmap 2026/27",
@@ -11221,7 +11381,8 @@
    "confirm_fields": [
     "closes[1].time"
    ],
-   "key": "orelle:telecabine-d-orelle"
+   "key": "orelle:telecabine-d-orelle",
+   "rideDown": true
   }
  ],
  "flags": {
@@ -11914,5 +12075,9 @@
   "OpenStreetMap via Overpass (way ids; positions used to assign parts), bbox 45.25-45.48 N, 6.45-6.70 E",
   "OpenTopoData EU-DEM 25 m (terrain height at OSM way ends for 16 lifts with no official altitude)",
   "remontees-mecaniques.net forum (only the 2027 3 Vallées chair rumour, confirm)"
+ ],
+ "builder_edits": [
+  "Builder 2 Dec 2026: 8 repeated names given a resort suffix; rideDown on the Olympe, Orelle, Praz, Grangettes, Jardin Alpin, Petit Moriond, Preyerand and Chalets lifts; Olympe 2 split into its two OSM sections (Olympe 2 + Olympe 3); Rhodos 1/2 mid-station ends from the terrain; Combes 1 drawn as 'Combes' (one OSM line), Combes 2 not drawn",
+  "Builder 2 Dec 2026: 9 lifts (Doron (Les Menuires), Loze A, Loze B, Adret, Teppes, Loze, Tougnète 2, Preyerand, Jardin d'Enfants) use terrain heights: their register altitudes are 40-400 m off at both ends, against neighbouring stations that match (register values kept)"
  ]
 }

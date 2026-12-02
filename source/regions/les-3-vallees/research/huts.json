@@ -1686,7 +1686,7 @@
    "part": "Glacier de Péclet",
    "lat": 45.29133,
    "lon": 6.61444,
-   "ele_m": 3000,
+   "ele_m": 2938,
    "hours": "Opens with the lifts, call ahead",
    "phone": "+33 4 79 00 03 76",
    "website": "https://lesaiguillesdepeclet.com/",
@@ -1700,13 +1700,14 @@
     "https://www.openstreetmap.org/way/674081697",
     "https://api.opentopodata.org/v1/eudem25m"
    ],
-   "ele_source": "published by the venue/official source (3000 m, venue site); DEM at the pin 2925 m",
+   "ele_source": "Builder 2 Dec 2026: terrain at its position (Copernicus GLO-30, 46 m grid); the published figure is a rounded marketing height",
    "coord_source": "OSM way 674081697 (matches the map icon at the Péclet funitel top)",
    "conflicts": [],
    "confirm": true,
    "confirm_fields": [
     "hours"
-   ]
+   ],
+   "ele_published_m": 3000
   },
   {
    "name": "Caron 3200",
@@ -1715,7 +1716,7 @@
    "part": "Cime Caron",
    "lat": 45.26383,
    "lon": 6.55975,
-   "ele_m": 3200,
+   "ele_m": 3186,
    "hours": "Opens with the lifts, call ahead",
    "phone": "",
    "website": "",
@@ -1730,7 +1731,7 @@
     "https://www.openstreetmap.org/node/12279358858",
     "https://api.opentopodata.org/v1/eudem25m"
    ],
-   "ele_source": "published by the venue/official source (3200 m, les3vallees.com and the piste map); DEM at the OSM node 3145 m",
+   "ele_source": "Builder 2 Dec 2026: Cime Caron top station (register 3186 m); the name is the venue's, not its height",
    "coord_source": "OSM node 12279358858 (~500 m from the summit station as drawn; check)",
    "conflicts": [
     "OSM node sits south of the top station; position needs checking."
@@ -1741,7 +1742,8 @@
     "hours",
     "phone",
     "website"
-   ]
+   ],
+   "ele_published_m": 3200
   },
   {
    "name": "Chalet de Caron",
@@ -1849,7 +1851,7 @@
    "part": "Chasse (towards Val Thorens)",
    "lat": 45.30457,
    "lon": 6.54791,
-   "ele_m": 2000,
+   "ele_m": 1907,
    "hours": "Winter season 28 Nov 2026 – 25 Apr 2027. Lunch 11:45–14:30, afternoon snacks 16:00–18:00, dinner 18:30–21:00; closed Sunday evening (venue site).",
    "phone": "+33 6 09 45 28 35",
    "website": "https://www.chezpepenicolas.com/",
@@ -1866,7 +1868,7 @@
     "https://www.openstreetmap.org/node/13059358001",
     "https://api.opentopodata.org/v1/eudem25m"
    ],
-   "ele_source": "published by the venue/official source (≈2000 m, venue site); DEM at the pin 1901 m",
+   "ele_source": "Builder 2 Dec 2026: terrain at its position (Copernicus GLO-30, 46 m grid); the published figure is a rounded marketing height",
    "coord_source": "OSM node 13059358001 (matches the Val Thorens map icon on the Chasse run)",
    "conflicts": [
     "les3vallees.com files it under 'Les Menuires / Val Thorens'; lesmenuires.com address is Les Menuires (Les Belleville)."
@@ -1874,7 +1876,8 @@
    "confirm": true,
    "confirm_fields": [
     "ele_m"
-   ]
+   ],
+   "ele_published_m": 2000
   },
   {
    "name": "Le Mont de la Chambre",
@@ -1976,7 +1979,7 @@
    "part": "Sunny Express / David Douillet",
    "lat": 45.32206,
    "lon": 6.56142,
-   "ele_m": 2500,
+   "ele_m": 2395,
    "hours": "Daily, lifts hours (OSM: 09:00–16:30); live music 14:00–16:30 (les3vallees.com). 'Sunny Nights' snowcat dinners Wednesday/Thursday, departures 17:45 or 18:15.",
    "phone": "+33 6 20 81 71 19",
    "website": "https://www.chalet-du-sunny.com",
@@ -1992,7 +1995,7 @@
     "https://www.openstreetmap.org/node/1240193289",
     "https://api.opentopodata.org/v1/eudem25m"
    ],
-   "ele_source": "published by the venue/official source (2500 m, venue site); DEM at the OSM pin 2387 m",
+   "ele_source": "Builder 2 Dec 2026: terrain at its position (Copernicus GLO-30, 46 m grid); the published figure is a rounded marketing height",
    "coord_source": "OSM node 1240193289",
    "conflicts": [
     "Venue says 2500 m; DEM at the OSM pin is 2387 m (pin or published figure may be off)."
@@ -2001,7 +2004,8 @@
    "confirm_fields": [
     "ele_m",
     "coords"
-   ]
+   ],
+   "ele_published_m": 2500
   },
   {
    "name": "Le France (Chez Alfred)",
@@ -2799,5 +2803,8 @@
   "https://www.maya-altitude.com/",
   "https://overpass-api.de/ (OSM via maps.mail.ru Overpass mirror)",
   "https://api.opentopodata.org/v1/eudem25m"
+ ],
+ "builder_edits": [
+  "Builder 2 Dec 2026: 4 hut altitudes: Chez Pépé Nicolas, Chalet du Sunny, Les Aiguilles de Péclet from the terrain, Caron 3200 = Cime Caron top (published round figures kept in ele_published_m)"
  ]
 }

@@ -1,0 +1,604 @@
+# Les 3 Vallées: region notes
+
+<!-- build_region:start -->
+## Build report (build_region.py)
+
+Generated 02 Dec 2026 09:14 UTC by `python3 source/pipeline/build_region.py les-3-vallees` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+
+### Sources and attribution
+
+- **Terrain:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Tiles: Copernicus_DSM_COG_10_N45_00_E006_00_DEM (AWS open data, `copernicus-dem-30m`). Sampled to the 46 m grid (no profile fitting; gradients are the DEM's). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.
+- **Forests:** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.
+- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass-api.de/api/interpreter), fetched 2026-12-02 08:55 UTC, OSM data as of 2026-12-02T08:54:03Z.
+- **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).
+
+### Terrain
+
+- Grid 324 × 625 = 202,500 nodes at 46 m over bbox s 45.2 w 6.49 n 45.458 e 6.68.
+- Height range 550–3526 m. `hm.txt` is Uint16 of (h − 500) × 10, so it covers 500–7053 m: no clipping.
+- Tree cover by height band (WorldCover): 500: 74%; 600: 84%; 700: 86%; 800: 82%; 900: 85%; 1000: 83%; 1100: 82%; 1200: 80%; 1300: 81%; 1400: 75%; 1500: 71%; 1600: 68%; 1700: 58%; 1800: 48%; 1900: 34%; 2000: 19%; 2100: 8%; 2200: 3%; 2300: 1%; 2400: 0%; 2500: 0%; 2600: 0%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%.
+
+### Lifts: official altitudes vs terrain
+
+130 of 159 official lifts drawn from OSM. 218 of 234 stations are within ±15 m of the official altitude; 12 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 46 m grid at the OSM end point, as the app shows it.
+
+| No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
+|---|---|---|---|---|---|---|---|
+|  | Cascades | c | 2248 | 2255 (+7) | 2567 | 2564 (-3) |  |
+|  | Portette | c | 2360 | 2356 (-4) | 2800 | 2788 (-12) |  |
+|  | Caron | g | 2105 | 2102 (-3) | 2325 | 2319 (-6) |  |
+|  | Cime Caron | g | 2320 | 2321 (+1) | 3186 | 3160 (-26) | top off > 15 m |
+|  | Boismint | c | 2081 | 2078 (-3) | 2672 | 2663 (-9) |  |
+|  | Tortollet | c | 1661 | 1662 (+1) | 1869 | 1861 (-8) |  |
+|  | Roc 1 | g | 1820 | 1822 (+2) | 2315 | 2313 (-2) |  |
+|  | Cairn | g | 2105 | 2102 (-3) | 2294 | 2292 (-2) |  |
+|  | Masse | s | 2280 | 2280 (-0) | 2534 | 2527 (-7) |  |
+|  | Moutière | c | 2077 | 2079 (+2) | 2511 | 2502 (-9) |  |
+|  | Grand Fond | g | 2461 | 2458 (-3) | 3003 | 3000 (-3) |  |
+|  | Rosaël | c | 2356 | 2352 (-4) | 2987 | 2985 (-2) |  |
+|  | Peyron | c | 2355 | 2348 (-7) | 2791 | 2778 (-13) |  |
+|  | Bouchet | c | 2754 | 2751 (-3) | 3242 | 3209 (-33) | top off > 15 m |
+|  | Plateau | s | 2480 | 2480 (-0) | 2646 | 2642 (-4) |  |
+|  | Moraine | g | 2354 | 2348 (-6) | 2820 | 2812 (-8) |  |
+|  | Plein Sud | c | 2208 | 2208 (-0) | 2585 | 2582 (-3) |  |
+|  | 3 Vallées (funitel) | g | 2537 | 2539 (+2) | 2803 | 2794 (-9) |  |
+|  | 3 Vallées (chairlift) | c | 2544 | 2543 (-1) | 2831 | 2819 (-12) |  |
+|  | Mont de la Chambre | c | 2058 | 2057 (-1) | 2834 | 2827 (-7) |  |
+|  | Becca | c | 2243 | 2242 (-1) | 2670 | 2664 (-6) |  |
+|  | Roc 2 | c | 2293 | 2295 (+2) | 2699 | 2688 (-11) |  |
+|  | Plan des Mains | c | 2115 | 2116 (+1) | 2407 | 2406 (-1) |  |
+|  | Bruyères 2 | g | 2225 | 2224 (-1) | 2840 | 2830 (-10) |  |
+|  | Mont Vallon | g | 2120 | 2115 (-5) | 2914 | 2902 (-12) |  |
+|  | Bouquetin | c | 2402 | 2398 (-4) | 2704 | 2693 (-11) |  |
+|  | Granges (Les Menuires) | c | 2252 | 2252 (+0) | 2702 | 2693 (-9) |  |
+|  | Doron (Les Menuires) | c | 1723 | 1723 (-0) | 2055 | 2055 (+0) | no official altitude: terrain used |
+|  | Menuires | c | 1815 | 1816 (+1) | 2084 | 2079 (-5) |  |
+|  | Pas du Lac 1 | g | 1689 | 1689 (-0) | 2213 | 2210 (-3) |  |
+|  | Pas du Lac 2 | g | 2214 | 2210 (-4) | 2680 | 2677 (-3) |  |
+|  | Aiguille du Fruit | c | 1832 | 1831 (-1) | 2243 | 2234 (-9) |  |
+|  | Marmottes | c | 2109 | 2110 (+1) | 2659 | 2649 (-10) |  |
+|  | Suisses | c | 2090 | 2095 (+5) | 2655 | 2648 (-7) |  |
+|  | Vizelle | g | 2078 | 2080 (+2) | 2659 | 2647 (-12) |  |
+|  | Chanrossa | c | 2100 | 2107 (+7) | 2530 | 2537 (+7) |  |
+|  | Saint-Martin Express | c | 1796 | 1795 (-1) | 2404 | 2392 (-12) |  |
+|  | Pionniers | c | 2281 | 2279 (-2) | 2557 | 2549 (-8) |  |
+|  | Tania | g | 1350 | 1349 (-1) | 1887 | 1886 (-1) |  |
+|  | Dou des Lanches | c | 1865 | 1868 (+3) | 2304 | 2302 (-2) |  |
+|  | Sources | s | 1886 | 1891 (+5) | 2093 | 2100 (+7) |  |
+|  | Rocher de l'Ombre | s | 1885 | 1891 (+6) | 2084 | 2101 (+17) | top off > 15 m |
+|  | Chenus | g | 1760 | 1763 (+3) | 2240 | 2238 (-2) |  |
+|  | Tougnète 1 | g | 1446 | 1439 (-7) | 1920 | 1911 (-9) |  |
+|  | Rhodos 1 | g | 1448 | 1441 (-7) | 1700 | 1700 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Saint-Martin 1 | g | 1427 | 1425 (-2) | 1801 | 1797 (-4) |  |
+|  | Caves | s | 1959 | 1959 (-0) | 2016 | 2019 (+3) |  |
+|  | Loze | c | 1817 | 1817 (-0) | 2297 | 2297 (+0) | no official altitude: terrain used |
+|  | Roc Mugnier | c | 1829 | 1830 (+1) | 2189 | 2182 (-7) |  |
+|  | Signal | c | 1880 | 1889 (+9) | 2247 | 2245 (-2) |  |
+|  | Biollay | c | 1865 | 1864 (-1) | 2229 | 2221 (-8) |  |
+|  | Pralong | c | 1867 | 1869 (+2) | 2226 | 2218 (-8) |  |
+|  | Golf | c | 1422 | 1420 (-2) | 1724 | 1716 (-8) |  |
+|  | Altiport (Méribel) | c | 1720 | 1721 (+1) | 1994 | 1988 (-6) |  |
+|  | Inuits | s | 1746 | 1719 (-27) | 1920 | 1801 (-119) | base off > 15 m, top off > 15 m |
+|  | Jardin Alpin | g | 1764 | 1758 (-6) | 1998 | 1990 (-8) |  |
+|  | Gros Murger | s | 1340 | 1355 (+15) | 1696 | 1695 (-1) |  |
+|  | Roc Merlet | c | 2400 | 2403 (+3) | 2541 | 2540 (-1) |  |
+|  | Chapelets | c | 1797 | 1798 (+1) | 2245 | 2241 (-4) |  |
+|  | Ariondaz | g | 1595 | 1586 (-9) | 2052 | 2042 (-10) |  |
+|  | Croisette | g | 1710 | 1723 (+13) | 1801 | 1805 (+4) |  |
+|  | Olympic | c | 1793 | 1790 (-3) | 2292 | 2284 (-8) |  |
+|  | Legends | c | 1437 | 1437 (+0) | 2019 | 2010 (-9) |  |
+|  | Arpasson | s | 1808 | 1806 (-2) | 2011 | 2008 (-3) |  |
+|  | Dent de Burgin | c | 1877 | 1871 (-6) | 2316 | 2311 (-5) |  |
+|  | Adret | c | 1585 | 1585 (-0) | 2185 | 2185 (+0) | no official altitude: terrain used |
+|  | Saulire 1 | g | 1445 | 1436 (-9) | 2077 | 2066 (-11) |  |
+|  | Grangettes | g | 1487 | 1485 (-2) | 1760 | 1754 (-6) |  |
+|  | Petite Bosse | s | 1900 | 1888 (-12) | 1976 | 1963 (-13) |  |
+|  | Plantrey | c | 1690 | 1688 (-2) | 2188 | 2183 (-5) |  |
+|  | Tovets | c | 1458 | 1477 (+19) | 1712 | 1726 (+14) | base off > 15 m |
+|  | Stade (Les Menuires) | s | 1851 | 1856 (+5) | 2231 | 2227 (-4) |  |
+|  | Plan de l'Eau | c | 1825 | 1818 (-7) | 2515 | 2512 (-3) |  |
+|  | Morel | c | 1538 | 1537 (-1) | 1740 | 1743 (+3) |  |
+|  | Stade Tania | s | 1684 | 1684 (+0) | 1868 | 1864 (-4) |  |
+|  | Roc de Tougne | c | 2145 | 2143 (-2) | 2546 | 2541 (-5) |  |
+|  | Tougnète 2 | c | 1919 | 1919 (-0) | 2400 | 2400 (+0) | no official altitude: terrain used |
+|  | Olympe 2 | g | 1112 | 1114 (+2) | 1319 | 1319 (-0) | no official altitude: terrain used |
+|  | Sunny Express | c | 1879 | 1876 (-3) | 2520 | 2510 (-10) |  |
+|  | Reberty | c | 1731 | 1729 (-2) | 1882 | 1874 (-8) |  |
+|  | Granges (Moriond) | s | 1720 | 1726 (+6) | 1925 | 1928 (+3) |  |
+|  | Teppes | s | 2251 | 2251 (+0) | 2539 | 2539 (-0) | no official altitude: terrain used |
+|  | Mûres Rouges | c | 1888 | 1907 (+19) | 2110 | 2122 (+12) | base off > 15 m |
+|  | Preyerand | g | 1755 | 1755 (-0) | 1820 | 1820 (+0) | no official altitude: terrain used |
+|  | Aigle | s | 1681 | 1686 (+5) | 1801 | 1808 (+7) |  |
+|  | Village | s | 1389 | 1389 (-0) | 1444 | 1440 (-4) |  |
+|  | Saulire | g | 2077 | 2072 (-5) | 2698 | 2691 (-7) |  |
+|  | Verdons | g | 1784 | 1758 (-26) | 2100 | 2075 (-25) | base off > 15 m, top off > 15 m |
+|  | Chalets | g | 1677 | 1674 (-3) | 1785 | 1781 (-4) |  |
+|  | Loze B | s | 1771 | 1771 (-0) | 2185 | 2185 (-0) | no official altitude: terrain used |
+|  | Epicéa | s | 1698 | 1691 (-7) | 1864 | 1877 (+13) |  |
+|  | Côtes | s | 1675 | 1658 (-17) | 1731 | 1714 (-17) | base off > 15 m, top off > 15 m |
+|  | Etoiles | s | 1828 | 1835 (+7) | 1869 | 1869 (+0) |  |
+|  | Fontany | s | 1719 | 1720 (+1) | 1726 | 1724 (-2) |  |
+|  | Jardin d'Enfants | s | 1824 | 1824 (-0) | 1851 | 1851 (-0) | no official altitude: terrain used |
+|  | Stade (Méribel) | s | 1437 | 1438 (+1) | 1642 | 1646 (+4) |  |
+|  | Pyramides 1 | s | 2150 | 2155 (+5) | 2403 | 2400 (-3) |  |
+|  | Pyramides 2 | s | 2151 | 2156 (+5) | 2403 | 2400 (-3) |  |
+|  | Altiport (Courchevel) | s | 1870 | 1871 (+1) | 1982 | 1983 (+1) |  |
+|  | Ferme | s | 1861 | 1871 (+10) | 1917 | 1927 (+10) |  |
+|  | Mickey | s | 1600 | 1595 (-5) | 1633 | 1618 (-15) | top off > 15 m |
+|  | Belvédère | s | 1593 | 1595 (+2) | 1771 | 1771 (-0) |  |
+|  | Cospillot | s | 1759 | 1752 (-7) | 1866 | 1867 (+1) |  |
+|  | Roys | s | 1505 | 1479 (-26) | 1557 | 1528 (-29) | base off > 15 m, top off > 15 m |
+|  | Bellecôte | s | 1790 | 1777 (-13) | 1961 | 1935 (-26) | top off > 15 m |
+|  | Côte Brune | g | 2307 | 2300 (-7) | 2840 | 2833 (-7) |  |
+|  | Thorens | g | 2789 | 2789 (+0) | 3001 | 2990 (-11) |  |
+|  | Saulire 2 | g | 2071 | 2066 (-5) | 2701 | 2694 (-7) |  |
+|  | Loze A | s | 1771 | 1771 (-0) | 2184 | 2184 (+0) | no official altitude: terrain used |
+|  | Bouc Blanc | c | 1678 | 1676 (-2) | 2231 | 2220 (-11) |  |
+|  | Petit Moriond | g | 1599 | 1589 (-10) | 1646 | 1639 (-7) |  |
+|  | Plattières | g | 1694 | 1692 (-2) | 2427 | 2419 (-8) |  |
+|  | Combes | c | 1687 | 1687 (+0) | 2169 | 2158 (-11) |  |
+|  | Forêt | c | 1259 | 1265 (+6) | 1902 | 1900 (-2) |  |
+|  | Bettex | c | 1568 | 1566 (-2) | 1942 | 1935 (-7) |  |
+|  | Arolles | s | 1763 | 1769 (+6) | 1791 | 1789 (-2) |  |
+|  | Lac Blanc | c | 2287 | 2285 (-2) | 2767 | 2757 (-10) |  |
+|  | Cherferie | c | 1953 | 1953 (+0) | 2267 | 2258 (-9) |  |
+|  | Péclet | g | 2241 | 2242 (+1) | 2945 | 2927 (-18) | top off > 15 m |
+|  | Grandes Combes | c | 1502 | 1507 (+5) | 1682 | 1676 (-6) |  |
+|  | Praz | g | 1261 | 1261 (+0) | 1739 | 1733 (-6) |  |
+|  | Orelle Caron | g | 2357 | 2350 (-7) | 3177 | 3165 (-12) |  |
+|  | Pointe de la Masse | g | 1732 | 1732 (-0) | 2783 | 2774 (-9) |  |
+|  | Télécabine d'Orelle | g | 890 | 885 (-5) | 2352 | 2347 (-5) |  |
+|  | Rhodos 2 | g | 1700 | 1700 (-0) | 1912 | 1905 (-7) | ride time estimated, no official altitude: terrain used |
+|  | Bruyères 1 | g | 1830 | 1827 (-3) | 2228 | 2224 (-4) |  |
+|  | Olympe 1 | g | 612 | 621 (+9) | 1112 | 1114 (+2) |  |
+|  | Olympe 3 | g | 1319 | 1319 (-0) | 1442 | 1441 (-1) | no official altitude: terrain used |
+|  | Face Nord | g | 2681 | 2678 (-3) | 3000 | 2988 (-12) |  |
+|  | Deux Lacs | g | 2193 | 2191 (-2) | 2512 | 2510 (-2) |  |
+
+Missing from OSM (not drawn): Balou, Golf 1850 n°1, Golf 1850 n°2, Grizzly, Mine, Mon Tania, Némo, Olaf, Ours Brun, Sheriff, Tapis du Praz, Télécorde du Lac Bleu, Châtelet, Combes 2, Doron (Mottaret), Loupiot, Ourson, Table Verte, Biolley 1, Biolley 2, Bruyères, Pelvoux, Plans, Preyerand (tapis), Reberty (tapis), Campagnols, Castor Pollux, Musaraigne, Tapis des Marmottons
+
+### Runs
+
+- 1148 OSM run ways in the box; 1089 kept as run pieces (59 removed as phantoms or duplicates).
+- 316 of 364 current official runs matched to OSM; 48 missing from OSM: Jardin d'enfants Tania (La Tania), Kodiak Area (Courchevel), Moriond (Courchevel), Slalom Park (Courchevel), Stade Croisette (Courchevel), Stade Emile Allais (Courchevel), Stade Moriond (Courchevel), Stade Tania (La Tania), Stade Village (Courchevel), Traversée (Courchevel), Village des Enfants (Courchevel), Vizelle-Combe (Courchevel), Zen Ferme (Courchevel), Zen Mickey (Courchevel), Zen Practice (Courchevel), Zen Pralong (Courchevel), Zen Praz (Courchevel), Zen Tania G2 (La Tania), Bourbon (Méribel), Chamois - 1 (Méribel), Chardonneret Bleue (Méribel), Funny Run - Bump'N'Jump (Méribel), Lac de la Chambre Bleue (Méribel), Mauduit - 1 (Méribel), Mauduit - 2 (Méribel), Ourson (Méribel), Sapins (Méribel), Slalom World Champion (Méribel), Stade Corbey (Méribel), Tara (Méribel), Yéti Park (Méribel), Alpage Bas (Les Menuires), Bd du Mollard (Saint-Martin-de-Belleville), Bettex Bas (Les Menuires), Gros Tougne Bas (Les Menuires), Léo Lacroix Bas (Les Menuires), Pâturages Bas (Les Menuires), Pelvoux (Les Menuires), Preyerand Bas (Les Menuires), Stade des Combes (Les Menuires), Stade de slalom (Les Menuires), Violette Bas (Les Menuires), Accès Chasse (Les Menuires), Accès balcons (Val Thorens), Combe de Péclet (Val Thorens), Espace Débutant (Val Thorens), Fond Bas (Val Thorens), Stade Chloé Trespeuch (Val Thorens).
+- Named OSM runs not on the official list (kept with OSM colour): BK Park, Boardercross, Boulevard Boismint, Boulevard des Coqs, Boulevard du Hameau, Boulevard du Lac, Carabosse, Chemin Facile, Chemin Vizelle-Combe Saulire, Chemin Vizelle-Combe de la Saulire, Combes, Courchevel Aventure, Creux Noirs, Family Park, Forêt-Dou, Friendly Natural Park, Fun Park, Fun Slope, Grangettes, Jardin d'Enfants 1850, Jockeys, Linotte, Lou, Loze Ouest, Marmottons, Moon Wild, Néves, Open Park, Piou Piou, Pixel Area, Plan du Bouquet, Plan-Bouchet, Roys, Sainte-Agathe, Skicross Jean-Fred Chapuis, Snake Park, Stade Courchevel 1850, Stade Epicea, Triton, Trolles, Troïka, Turcs, VT Park.
+- Piste length on the map by kind: B 244.4 km, G 70.5 km, K 46.3 km, P 11.3 km, R 161.6 km, U 0.4 km.
+
+### Validation runs (official length and drop vs the model; target ±5%)
+
+Model length = the app's run length (pieces joined, duplicates not summed, slope distance); plan length = the OSM pieces' map length summed; model drop and top–bottom = the ends of the OSM run on the terrain grid. Where the model's top or bottom differs from the official one, the OSM line does not cover the whole run (compare the lift-station check above, which tests the terrain itself).
+
+| Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eclipse | Courchevel | 3300 | 2915 | -11.7% | 2914 | 970 | 868 | -10.5% | — | 2228–1360 | outside 5% |
+| Combe du Vallon | Méribel | 3382 | 3213 | -5.0% | 3053 | 1000 | 957 | -4.3% | 2952–None | 2896–1939 | within 5% |
+| Couloir Tournier Vertical Xperience | Méribel | 530 | 715 | +35.0% | 630 | 208 | 315 | +51.5% | — | 2685–2370 | outside 5% |
+| Combe de Rosaël | Orelle | 2000 | 1439 | -28.1% | 1352 | 500 | 459 | -8.1% | 3200–None | 3103–2643 | outside 5% |
+| Rocher Noir | Les Menuires | 1400 | 1463 | +4.5% | 1366 | 500 | 502 | +0.5% | — | 2163–1660 | within 5% |
+| Masse | Les Menuires | 800 | 736 | -8.0% | 689 | 300 | 245 | -18.2% | — | 2777–2531 | outside 5% |
+
+### Huts
+
+| Hut | Published m | Terrain m |
+|---|---|---|
+| Le Bel Air | 2036 | 2039 |
+| Ferme-Auberge de l'Ariondaz | 2015 | 2025 |
+| La Casserole | 1883 | 1883 |
+| La Cabane de Sul'Lys | 1826 | 1825 |
+| La Cave des Creux | 2112 | 2111 |
+| Le Cap Horn | 2029 | 2037 |
+| Mille Sabords | 2035 | 2040 |
+| La Pause Zen | 1864 | 1866 |
+| Le Panoramic | 2662 | 2677 |
+| Il Rifugio | 2067 | 2077 |
+| La Cabane des Skieurs | 2067 | 2076 |
+| Les Verdons | 2068 | 2079 |
+| Baïes Courchevel | 1872 | 1870 |
+| Le Chalet de Pierres | 1859 | 1854 |
+| INEOS Club House restaurant | 1790 | 1795 |
+| La Soucoupe | 2174 | 2182 |
+| Bagatelle Courchevel | 2250 | 2233 |
+| Le 1928 | 2304 | 2302 |
+| Le Bouc Blanc | 1868 | 1874 |
+| Chalet du lac de la Rosière | 1541 | 1541 |
+| La Folie Douce Méribel-Courchevel | 2100 | 2045 |
+| Le Rond Point | 1638 | 1638 |
+| Le Monchu Méribel | 1750 | 1776 |
+| L'Adray Télébar | 1596 | 1601 |
+| Cookie's Club | 1596 | 1601 |
+| Crêperie 2 du Doron | 1525 | 1526 |
+| Le Blanchot | 1686 | 1686 |
+| Le Clos Bernard | 1714 | 1711 |
+| Les Pierres Plates | 2672 | 2677 |
+| Tipi Méribel | 1964 | 1973 |
+| La Buvette de Tuéda | 1715 | 1711 |
+| Le Plan des Mains | 2117 | 2121 |
+| La Sittelle | 2028 | 2026 |
+| Chalet Tonia | 2146 | 2149 |
+| L'Arpasson | 1914 | 1918 |
+| Maya Altitude | 2300 | 2334 |
+| La Table de la Traye | 1643 | 1644 |
+| La Folie Douce Val Thorens | 2555 | 2563 |
+| Les Chalets du Thorens | 2361 | 2366 |
+| 360 Bar | 2357 | 2363 |
+| Chalet de la Marine | 2500 | 2483 |
+| Chalet des 2 Lacs | 2445 | 2443 |
+| Chalet de la Moutière | 2482 | 2485 |
+| Chalet Le Caribou | 2677 | 2685 |
+| Les Aiguilles de Péclet | 2938 | 2938 |
+| Caron 3200 | 3186 | 3164 |
+| Chalet de Caron | 2090 | 2097 |
+| Chalet des 2 Ours | 2195 | 2200 |
+| Chalet Chinal Donat | 2364 | 2360 |
+| Chez Pépé Nicolas | 1907 | 1907 |
+| Le Mont de la Chambre | 2822 | 2830 |
+| L'Alpage | 2447 | 2459 |
+| L'Antigel | 2221 | 2224 |
+| Chalet du Sunny | 2395 | 2395 |
+| Le France (Chez Alfred) | 2034 | 2042 |
+| Roc Seven | 2300 | 2315 |
+| Le 2800 | 2800 | 2781 |
+| Le Chalet de la Masse | 1808 | 1818 |
+| Le Setor | 1775 | 1773 |
+| Refuge du Lac du Lou | 2035 | 2050 |
+| Le Grand Lac | 2250 | 2246 |
+| Le Corbeleys | 1795 | 1800 |
+| L'Eskis | 1799 | 1797 |
+| Refuge du Trait d'Union | 1725 | 1723 |
+| La Loy | 1618 | 1623 |
+| Le Bouche à Oreille | 2704 | 2693 |
+
+### Villages (OSM buildings per box)
+
+| Village box | Buildings | Streets | Areas | Box (s, w, n, e) |
+|---|---|---|---|---|
+| Courchevel 1850 | 745 | 126 | 8 | 45.402, 6.625, 45.421, 6.641 |
+| Courchevel Moriond (1650) | 308 | 130 | 11 | 45.4135, 6.646, 45.42, 6.657 |
+| Courchevel Village (1550) | 206 | 29 | 1 | 45.42, 6.637, 45.426, 6.6475 |
+| Courchevel Le Praz (1300) | 340 | 79 | 9 | 45.4295, 6.6165, 45.4345, 6.625 |
+| La Tania | 237 | 71 | 4 | 45.43, 6.5925, 45.4335, 6.599 |
+| Méribel | 698 | 320 | 53 | 45.389, 6.561, 45.4065, 6.581 |
+| Méribel-Mottaret | 63 | 77 | 24 | 45.3695, 6.5765, 45.377, 6.585 |
+| Méribel Village | 127 | 59 | 2 | 45.4135, 6.561, 45.4185, 6.569 |
+| Brides-les-Bains | 184 | 114 | 13 | 45.4495, 6.562, 45.4545, 6.571 |
+| Saint-Martin-de-Belleville | 590 | 162 | 31 | 45.374, 6.5, 45.382, 6.509 |
+| Les Menuires | 621 | 344 | 101 | 45.311, 6.532, 45.3285, 6.556 |
+| Val Thorens | 325 | 211 | 14 | 45.2925, 6.56, 45.302, 6.588 |
+| Orelle (Francoz) | 180 | 68 | 9 | 45.2065, 6.5435, 45.209, 6.549 |
+
+### Transport links
+
+105 bus and 42 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+
+### Data sizes
+
+| File | Bytes |
+|---|---|
+| data.json | 434,957 |
+| hm.txt | 540,000 |
+| osm_towns.json | 962,625 |
+| spots.json | 29,894 |
+| roads.json | 99,675 |
+| patches.json | 5,113 |
+| runs_official.json | 1,513 |
+| lifts_official.json | 46,857 |
+| forest.txt | 270,000 |
+
+### Mismatch log
+
+- **hut / altitude** (2)
+  - La Folie Douce Méribel-Courchevel: published 2100 m, terrain 2045 m at its position
+  - Maya Altitude: published 2300 m, terrain 2334 m at its position
+- **hut / not-placed** (1)
+  - Les Roches Blanches: no fixed position (map: false or no lat/lon), left off the map
+- **lift / altitude-from-terrain** (13)
+  - Doron (Les Menuires): no official base/top altitude, terrain heights used
+  - Rhodos 1: no official base/top altitude, terrain heights used
+  - Loze: no official base/top altitude, terrain heights used
+  - Adret: no official base/top altitude, terrain heights used
+  - Tougnète 2: no official base/top altitude, terrain heights used
+  - Olympe 2: no official base/top altitude, terrain heights used
+  - Teppes: no official base/top altitude, terrain heights used
+  - Preyerand: no official base/top altitude, terrain heights used
+  - Loze B: no official base/top altitude, terrain heights used
+  - Jardin d'Enfants: no official base/top altitude, terrain heights used
+  - Loze A: no official base/top altitude, terrain heights used
+  - Rhodos 2: no official base/top altitude, terrain heights used
+  - Olympe 3: no official base/top altitude, terrain heights used
+- **lift / duplicate** (1)
+  - OSM 321230486 is a second way for official lift Plateau: left out
+- **lift / missing-from-osm** (29)
+  - official lift Balou has no OSM line: not drawn
+  - official lift Golf 1850 n°1 has no OSM line: not drawn
+  - official lift Golf 1850 n°2 has no OSM line: not drawn
+  - official lift Grizzly has no OSM line: not drawn
+  - official lift Mine has no OSM line: not drawn
+  - official lift Mon Tania has no OSM line: not drawn
+  - official lift Némo has no OSM line: not drawn
+  - official lift Olaf has no OSM line: not drawn
+  - official lift Ours Brun has no OSM line: not drawn
+  - official lift Sheriff has no OSM line: not drawn
+  - official lift Tapis du Praz has no OSM line: not drawn
+  - official lift Télécorde du Lac Bleu has no OSM line: not drawn
+  - official lift Châtelet has no OSM line: not drawn
+  - official lift Combes 2 has no OSM line: not drawn
+  - official lift Doron (Mottaret) has no OSM line: not drawn
+  - official lift Loupiot has no OSM line: not drawn
+  - official lift Ourson has no OSM line: not drawn
+  - official lift Table Verte has no OSM line: not drawn
+  - official lift Biolley 1 has no OSM line: not drawn
+  - official lift Biolley 2 has no OSM line: not drawn
+  - official lift Bruyères has no OSM line: not drawn
+  - official lift Pelvoux has no OSM line: not drawn
+  - official lift Plans has no OSM line: not drawn
+  - official lift Preyerand (tapis) has no OSM line: not drawn
+  - official lift Reberty (tapis) has no OSM line: not drawn
+  - official lift Campagnols has no OSM line: not drawn
+  - official lift Castor Pollux has no OSM line: not drawn
+  - official lift Musaraigne has no OSM line: not drawn
+  - official lift Tapis des Marmottons has no OSM line: not drawn
+- **lift / osm-not-official** (6)
+  - OSM 102212536 rope_tow '' not in the official list: left out
+  - OSM 216220204 cable_car 'Super-Bissorte' not in the official list: left out
+  - OSM 267582585 platter 'Piou Piou' not in the official list: left out
+  - OSM 329041282 rope_tow 'Télécorde' not in the official list: left out
+  - OSM 473347179 platter '' not in the official list: left out
+  - OSM 1030749604 rope_tow '' not in the official list: left out
+- **lift / skipped** (31)
+  - OSM 28242947 magic_carpet Castor Pollux (magic carpet: not drawn)
+  - OSM 98031316 magic_carpet  (magic carpet: not drawn)
+  - OSM 98939351 magic_carpet Plans (magic carpet: not drawn)
+  - OSM 99075748 magic_carpet Musaraigne (magic carpet: not drawn)
+  - OSM 99075769 magic_carpet Campagnols (magic carpet: not drawn)
+  - OSM 100063942 magic_carpet  (magic carpet: not drawn)
+  - OSM 102024136 magic_carpet Doron (magic carpet: not drawn)
+  - OSM 103060905 magic_carpet  (magic carpet: not drawn)
+  - OSM 103077907 magic_carpet  (magic carpet: not drawn)
+  - OSM 107706611 magic_carpet Preyerand (magic carpet: not drawn)
+  - OSM 614815758 magic_carpet Table verte (magic carpet: not drawn)
+  - OSM 655035712 magic_carpet  (magic carpet: not drawn)
+  - OSM 655035713 magic_carpet  (magic carpet: not drawn)
+  - OSM 655035714 magic_carpet  (magic carpet: not drawn)
+  - OSM 655035758 magic_carpet  (magic carpet: not drawn)
+  - OSM 763936849 magic_carpet Bruyères (magic carpet: not drawn)
+  - OSM 763936932 magic_carpet Reberty (magic carpet: not drawn)
+  - OSM 763937301 magic_carpet Pelvoux (magic carpet: not drawn)
+  - OSM 987049257 magic_carpet Biolley 2 (magic carpet: not drawn)
+  - OSM 987049258 magic_carpet Biolley 1 (magic carpet: not drawn)
+  - OSM 1028640559 magic_carpet  (magic carpet: not drawn)
+  - OSM 1049443522 magic_carpet  (magic carpet: not drawn)
+  - OSM 1049443523 magic_carpet Ours Brun (magic carpet: not drawn)
+  - OSM 1062266198 magic_carpet  (magic carpet: not drawn)
+  - OSM 1155842773 magic_carpet  (magic carpet: not drawn)
+  - OSM 1155842774 magic_carpet  (magic carpet: not drawn)
+  - OSM 1168275374 magic_carpet TPS VCS (magic carpet: not drawn)
+  - OSM 1315599743 magic_carpet  (magic carpet: not drawn)
+  - OSM 1349553275 magic_carpet Marmottons (magic carpet: not drawn)
+  - OSM 1437086012 magic_carpet  (magic carpet: not drawn)
+  - OSM 1512540587 magic_carpet  (magic carpet: not drawn)
+- **run / area** (3)
+  - OSM 102039008 'Creux' sits by a Méribel lift; official sub-area Courchevel used
+  - OSM 1223280306 'Combe de la Saulire' sits by a Méribel lift; official sub-area Courchevel used
+  - OSM 1352524881 'Creux' sits by a Méribel lift; official sub-area Courchevel used
+- **run / colour** (35)
+  - Lac de la Chambre Rouge: OSM B, official R (OSM 23454947)
+  - Allée: OSM B, official R (OSM 31091705)
+  - Tovets: OSM B, official R (OSM 47828906)
+  - Les Pylônes: OSM U, official K (OSM 47906482)
+  - Les Pylônes: OSM U, official K (OSM 47906483)
+  - Tetras: OSM U, official K (OSM 103032418)
+  - Bouc Blanc: OSM U, official R (OSM 103068264)
+  - Arolle: OSM U, official K (OSM 103079567)
+  - Léo Lacroix Haut: OSM U, official K (OSM 104713812)
+  - Léo Lacroix Haut: OSM U, official K (OSM 104714408)
+  - Plan du Lac: OSM R, official B (OSM 107088236)
+  - Chardonneret Rouge: OSM B, official R (OSM 107168655)
+  - Pralong: OSM G, official B (OSM 107477698)
+  - Cascades: OSM U, official K (OSM 108031868)
+  - Grand Couloir: OSM U, official K (OSM 207779994)
+  - Couloir Tournier Vertical Xperience: OSM U, official K (OSM 262869485)
+  - Accès UCPA: OSM G, official B (OSM 329967630)
+  - Liberty Ride Riondaz: OSM U, official K (OSM 563720081)
+  - Armoise: OSM U, official K (OSM 654449476)
+  - Alpage Haut: OSM B, official R (OSM 734896960)
+  - Liberty Ride Masse: OSM U, official K (OSM 762971678)
+  - Ours: OSM R, official B (OSM 1032625967)
+  - Ibex: OSM U, official K (OSM 1136926871)
+  - Pralong: OSM G, official B (OSM 1170369931)
+  - Tovets: OSM B, official R (OSM 1222741169)
+  - Chardonneret Rouge: OSM B, official R (OSM 1435609115)
+  - Chardonneret Rouge: OSM B, official R (OSM 1435609116)
+  - Chardonneret Rouge: OSM B, official R (OSM 1435609117)
+  - Chardonneret Rouge: OSM B, official R (OSM 1435609118)
+  - Chardonneret Rouge: OSM B, official R (OSM 1435609119)
+  - Pralinette: OSM B, official G (OSM 1441836168)
+  - Speedy Run - Bump'N'Jump: OSM B, official R (OSM 1470060201)
+  - Bumpy Run - Bump'N'Jump: OSM B, official G (OSM 1470060202)
+  - Arolle: OSM U, official K (OSM 1550497832)
+  - Marielle Goitschel: OSM U, official K (OSM 1550500667)
+- **run / missing-from-osm** (48)
+  - La Tania  Jardin d'enfants Tania (green): on the official list, not in OSM
+  - Courchevel  Kodiak Area (green): on the official list, not in OSM
+  - Courchevel  Moriond (green): on the official list, not in OSM
+  - Courchevel  Slalom Park (red): on the official list, not in OSM
+  - Courchevel  Stade Croisette (red): on the official list, not in OSM
+  - Courchevel  Stade Emile Allais (red): on the official list, not in OSM
+  - Courchevel  Stade Moriond (red): on the official list, not in OSM
+  - La Tania  Stade Tania (red): on the official list, not in OSM
+  - Courchevel  Stade Village (red): on the official list, not in OSM
+  - Courchevel  Traversée (green): on the official list, not in OSM
+  - Courchevel  Village des Enfants (green): on the official list, not in OSM
+  - Courchevel  Vizelle-Combe (red): on the official list, not in OSM
+  - Courchevel  Zen Ferme (green): on the official list, not in OSM
+  - Courchevel  Zen Mickey (green): on the official list, not in OSM
+  - Courchevel  Zen Practice (green): on the official list, not in OSM
+  - Courchevel  Zen Pralong (green): on the official list, not in OSM
+  - Courchevel  Zen Praz (green): on the official list, not in OSM
+  - La Tania  Zen Tania G2 (green): on the official list, not in OSM
+  - Méribel  Bourbon (blue): on the official list, not in OSM
+  - Méribel  Chamois - 1 (red): on the official list, not in OSM
+  - Méribel  Chardonneret Bleue (blue): on the official list, not in OSM
+  - Méribel  Funny Run - Bump'N'Jump (green): on the official list, not in OSM
+  - Méribel  Lac de la Chambre Bleue (blue): on the official list, not in OSM
+  - Méribel  Mauduit - 1 (red): on the official list, not in OSM
+  - Méribel  Mauduit - 2 (red): on the official list, not in OSM
+  - Méribel  Ourson (green): on the official list, not in OSM
+  - Méribel  Sapins (green): on the official list, not in OSM
+  - Méribel  Slalom World Champion (green): on the official list, not in OSM
+  - Méribel  Stade Corbey (black): on the official list, not in OSM
+  - Méribel  Tara (blue): on the official list, not in OSM
+  - Méribel  Yéti Park (green): on the official list, not in OSM
+  - Les Menuires  Alpage Bas (red): on the official list, not in OSM
+  - Saint-Martin-de-Belleville  Bd du Mollard (blue): on the official list, not in OSM
+  - Les Menuires  Bettex Bas (blue): on the official list, not in OSM
+  - Les Menuires  Gros Tougne Bas (blue): on the official list, not in OSM
+  - Les Menuires  Léo Lacroix Bas (black): on the official list, not in OSM
+  - Les Menuires  Pâturages Bas (blue): on the official list, not in OSM
+  - Les Menuires  Pelvoux (green): on the official list, not in OSM
+  - Les Menuires  Preyerand Bas (blue): on the official list, not in OSM
+  - Les Menuires  Stade des Combes (red): on the official list, not in OSM
+  - Les Menuires  Stade de slalom (red): on the official list, not in OSM
+  - Les Menuires  Violette Bas (green): on the official list, not in OSM
+  - Les Menuires  Accès Chasse (red): on the official list, not in OSM
+  - Val Thorens  Accès balcons (red): on the official list, not in OSM
+  - Val Thorens  Combe de Péclet (red): on the official list, not in OSM
+  - Val Thorens  Espace Débutant (green): on the official list, not in OSM
+  - Val Thorens  Fond Bas (blue): on the official list, not in OSM
+  - Val Thorens  Stade Chloé Trespeuch (red): on the official list, not in OSM
+- **run / osm-not-official** (67)
+  - OSM 29454310 'Trolles' (R, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 30647502 'Turcs' (K, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 37570106 'Linotte' (B, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 45184565 'Boardercross' (P, Méribel) is not on the official list: kept with OSM colour
+  - OSM 47370329 'Le Lac de Lou par la Masse' (U, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 47371318 'Pixel Area' (P, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 48415178 'BK Park' (B, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 53784875 'Roches Grises' (U, Méribel) is not on the official list: kept with OSM colour
+  - OSM 53785119 'Boulevard du Lac' (B, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 93072085 'Creux Noirs' (R, Méribel) is not on the official list: kept with OSM colour
+  - OSM 93614081 'Sainte-Agathe' (B, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 93760509 'BK Park' (P, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 93760512 'BK Park' (B, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 98820124 'VT Park' (P, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 100063933 'BK Park' (P, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 102039017 'Family Park' (P, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 103007733 'Stade Epicea' (R, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 103030214 'Chemin Vizelle-Combe de la Saulire' (R, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 103063658 'Troïka' (B, La Tania) is not on the official list: kept with OSM colour
+  - OSM 104703252 'Boulevard Boismint' (R, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 104703259 'Boulevard Boismint' (R, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 104717496 'Plan du Bouquet' (B, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 105208870 'Boulevard du Hameau' (G, Méribel) is not on the official list: kept with OSM colour
+  - OSM 107097505 'Marmottons' (R, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 108020398 'Combes' (R, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 108944478 'Chemin Vizelle-Combe Saulire' (R, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 141822071 'Grangettes' (B, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 141822395 'Roys' (B, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 220924377 'Loze Ouest' (G, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 254376558 'Couloir « Émile Allais »' (U, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 254376571 'Couloir « Sous le téléphérique »' (U, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 267582600 'Piou Piou' (G, Méribel) is not on the official list: kept with OSM colour
+  - OSM 267582602 'Snake Park' (P, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 269999509 'Courchevel Aventure' (P, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 269999512 'Fun Park' (P, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 269999536 'Snake Park' (P, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 269999540 'Stade Courchevel 1850' (K, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 329041287 'Jardin d'Enfants 1850' (G, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 329041289 'Jardin d'Enfants 1850' (G, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 330430165 'Bouchet - Lory' (U, Orelle) is not on the official list: kept with OSM colour
+  - OSM 339992974 'Triton' (K, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 339992982 'Itinéraire du Mont Vallon' (U, Méribel) is not on the official list: kept with OSM colour
+  - OSM 397808191 'Boulevard des Coqs' (R, Méribel) is not on the official list: kept with OSM colour
+  - OSM 474023491 'Le Lac de Lou par la Masse' (U, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 685013349 'Couloir des Belges' (U, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 729236076 'Boulevard Boismint' (R, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 762971674 'Friendly Natural Park' (B, Les Menuires) is not on the official list: kept with OSM colour
+  - OSM 976774023 'Chemin Facile' (R, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 1137348805 'Skicross Jean-Fred Chapuis' (R, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 1158270521 'Jockeys' (K, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 1210651921 'Néves' (R, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 1222284607 'Plan-Bouchet' (G, Orelle) is not on the official list: kept with OSM colour
+  - OSM 1240400962 'Moon Wild' (G, Méribel) is not on the official list: kept with OSM colour
+  - OSM 1344844477 'Boulevard du Hameau' (G, Méribel) is not on the official list: kept with OSM colour
+  - OSM 1364010194 'Plan-Bouchet' (G, Orelle) is not on the official list: kept with OSM colour
+  - OSM 1364010195 'Plan-Bouchet' (G, Orelle) is not on the official list: kept with OSM colour
+  - OSM 1373159991 'Caron-Lac du Lou' (U, Orelle) is not on the official list: kept with OSM colour
+  - OSM 1434857722 'Open Park' (P, Méribel) is not on the official list: kept with OSM colour
+  - OSM 1435092771 'Boardercross' (B, Méribel) is not on the official list: kept with OSM colour
+  - OSM 1437091613 'Carabosse' (P, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 1442558422 'Lou' (B, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 1451292719 'Boardercross' (B, Orelle) is not on the official list: kept with OSM colour
+  - OSM 1462897037 'Forêt-Dou' (R, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 1463415343 'Boulevard Boismint' (R, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 1463898592 'Fun Slope' (B, Val Thorens) is not on the official list: kept with OSM colour
+  - OSM 1494322138 'Chemin Facile' (R, Courchevel) is not on the official list: kept with OSM colour
+  - OSM 1550497830 'Chandon' (R, Brides-les-Bains) is not on the official list: kept with OSM colour
+- **run / removed** (59)
+  - OSM 47370329 'Le Lac de Lou par la Masse' 928 m: off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 53784875 'Roches Grises' 813 m: off-piste line in OSM (intermediate, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 254376558 'Couloir « Émile Allais »' 314 m: off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 254376571 'Couloir « Sous le téléphérique »' 273 m: off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 267582591 '' 607 m: off-piste line in OSM (freeride, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 328867566 '' 350 m: off-piste line in OSM (freeride, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 330430165 'Bouchet - Lory' 1613 m: off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 339992982 'Itinéraire du Mont Vallon' 1517 m: off-piste line in OSM (freeride), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 474023491 'Le Lac de Lou par la Masse' 3460 m: off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 565825437 '' 1034 m: off-piste line in OSM (freeride, backcountry, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 565826878 '' 951 m: off-piste line in OSM (freeride, backcountry, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 685013349 'Couloir des Belges' 255 m: off-piste line in OSM (freeride), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1059067756 '' 378 m: off-piste line in OSM (freeride, backcountry, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1373159991 'Caron-Lac du Lou' 4945 m: off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed
+  - OSM 1550497830 'Chandon' 230 m: short OSM piste above Les Allues (no lift, not on the Méribel run list); it would show as a run of Brides-les-Bains, which has no pistes
+  - OSM 269999539 '' 9 m: duplicate of OSM 103164607 'Loze Est'
+  - OSM 330285948 '' 7 m: duplicate of OSM 107201705 'Tétras'
+  - OSM 93072074 '' 11 m: duplicate of OSM 24815742 'Tête Ronde'
+  - OSM 107875507 '' 18 m: duplicate of OSM 107875491 'Dou du Midi'
+  - OSM 108944484 '' 14 m: duplicate of OSM 269999544 'Jardin Alpin'
+  - OSM 107110297 '' 15 m: duplicate of OSM 107110269 'Pyramides'
+  - OSM 93614087 '' 12 m: duplicate of OSM 107110269 'Pyramides'
+  - OSM 107110265 '' 11 m: duplicate of OSM 107110269 'Pyramides'
+  - OSM 1353238552 '' 8 m: duplicate of OSM 107110269 'Pyramides'
+  - OSM 107619734 '' 11 m: duplicate of OSM 29458904 'Petite Bosse'
+  - OSM 1435647508 '' 9 m: duplicate of OSM 30270657 'Niverolle'
+  - OSM 102212539 '' 12 m: duplicate of OSM 103076321 'Forêt'
+  - OSM 1441618188 '' 15 m: duplicate of OSM 269999510 'Belvédère'
+  - OSM 1441618189 '' 9 m: duplicate of OSM 269999510 'Belvédère'
+  - OSM 1472007462 '' 12 m: duplicate of OSM 142814386 'Asters'
+  - OSM 384843564 '' 17 m: duplicate of OSM 27587011 'Plateau'
+  - OSM 267289228 '' 12 m: duplicate of OSM 46721338 'Boyes'
+  - OSM 329967629 'Access UCPA' 5 m: duplicate of OSM 329967630 'Accès UCPA'
+  - OSM 92079038 '' 37 m: duplicate of OSM 99075771 'Lagopède'
+  - OSM 92079024 '' 15 m: duplicate of OSM 99075771 'Lagopède'
+  - OSM 107706610 'Bettex' 9 m: duplicate of OSM 107706609 'Bettex Haut'
+  - OSM 1463971312 '2 Combes' 7 m: duplicate of OSM 107194914 ''
+  - OSM 1052527018 'Boulevard Rosaël' 9 m: duplicate of OSM 1013509788 'Bd Rosaël'
+  - OSM 762552672 '' 10 m: duplicate of OSM 1441836167 ''
+  - OSM 1047435458 'Bouc Blanc' 6 m: duplicate of OSM 103060523 ''
+  - OSM 267289227 '' 48 m: duplicate of OSM 200982659 ''
+  - OSM 1352935099 '' 12 m: duplicate of OSM 107175851 'Campagnols'
+  - OSM 45423649 '' 20 m: duplicate of OSM 103063657 ''
+  - OSM 1222284608 'Mauriennaise' 9 m: duplicate of OSM 402255603 'Mauriennaise'
+  - OSM 1462063608 'Bettex' 12 m: duplicate of OSM 1462063611 'Bettex Haut'
+  - OSM 1352502541 '' 13 m: duplicate of OSM 398814578 ''
+  - OSM 1470056672 '' 35 m: duplicate of OSM 1470056675 ''
+  - OSM 762972024 'Cèpes' 12 m: duplicate of OSM 1412691442 'Cèpes'
+  - OSM 1435609115 'Chardonneret' 24 m: duplicate of OSM 1435609121 ''
+  - OSM 141812196 '' 17 m: duplicate of OSM 141812199 ''
+  - OSM 47828891 '' 48 m: duplicate of OSM 24877767 ''
+  - OSM 661532383 'Plein Sud' 11 m: duplicate of OSM 661532377 'Plein Sud'
+  - OSM 1118481226 '' 14 m: duplicate of OSM 321429139 ''
+  - OSM 384843563 '' 15 m: duplicate of OSM 384843565 ''
+  - OSM 98820658 '' 31 m: duplicate of OSM 1027697136 ''
+  - OSM 107475283 '' 18 m: duplicate of OSM 107475269 ''
+  - OSM 1470056678 '' 8 m: duplicate of OSM 92273902 ''
+  - OSM 1027697137 'Boulevard du Doron' 13 m: duplicate of OSM 1498208682 ''
+  - OSM 1352937664 'La Val Tho' 4 m: duplicate of OSM 1073918511 'Val Tho'
+- **run / renamed** (7)
+  - OSM 23455206 'Altiport' shown as '' (patches.json renameRuns)
+  - OSM 329041287 'Jardin d'Enfants' shown as 'Jardin d'Enfants 1850' (patches.json renameRuns)
+  - OSM 329041289 'Jardin d'Enfants' shown as 'Jardin d'Enfants 1850' (patches.json renameRuns)
+  - OSM 762552672 'Bleue' shown as '' (patches.json renameRuns)
+  - OSM 1352648234 'Variante' shown as '' (patches.json renameRuns)
+  - OSM 1441836166 'Bleue' shown as '' (patches.json renameRuns)
+  - OSM 1441836167 'Bleue' shown as '' (patches.json renameRuns)
+<!-- build_region:end -->

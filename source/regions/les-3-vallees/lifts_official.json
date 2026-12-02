@@ -1,0 +1,2189 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Cascades",
+   "no": null,
+   "bottom": 2248,
+   "top": 2567,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Portette",
+   "no": null,
+   "bottom": 2360,
+   "top": 2800,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Caron",
+   "no": null,
+   "bottom": 2105,
+   "top": 2325,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Cime Caron",
+   "no": null,
+   "bottom": 2320,
+   "top": 3186,
+   "minutes": 4.0,
+   "type": "g",
+   "open": "09:30",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "inter-valley link: official link dates 5 Dec 2026 - 18 Apr 2027; resort itself opens earlier",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Boismint",
+   "no": null,
+   "bottom": 2081,
+   "top": 2672,
+   "minutes": 5.6,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Tortollet",
+   "no": null,
+   "bottom": 1661,
+   "top": 1869,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Roc 1",
+   "no": null,
+   "bottom": 1820,
+   "top": 2315,
+   "minutes": 7.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Cairn",
+   "no": null,
+   "bottom": 2105,
+   "top": 2294,
+   "minutes": 3.3,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Masse",
+   "no": null,
+   "bottom": 2280,
+   "top": 2534,
+   "minutes": 3.6,
+   "type": "s",
+   "open": "09:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Moutière",
+   "no": null,
+   "bottom": 2077,
+   "top": 2511,
+   "minutes": 6.2,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Grand Fond",
+   "no": null,
+   "bottom": 2461,
+   "top": 3003,
+   "minutes": 4.7,
+   "type": "g",
+   "open": "09:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "inter-valley link: official link dates 5 Dec 2026 - 18 Apr 2027; resort itself opens earlier",
+    "open_2026_12_02": true
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "to": "2027-02-05",
+     "open": "09:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-05-02",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Rosaël",
+   "no": null,
+   "bottom": 2356,
+   "top": 2987,
+   "minutes": 7.2,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Peyron",
+   "no": null,
+   "bottom": 2355,
+   "top": 2791,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Bouchet",
+   "no": null,
+   "bottom": 2754,
+   "top": 3242,
+   "minutes": 9.2,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Plateau",
+   "no": null,
+   "bottom": 2480,
+   "top": 2646,
+   "minutes": 3.4,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Moraine",
+   "no": null,
+   "bottom": 2354,
+   "top": 2820,
+   "minutes": 6.8,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Plein Sud",
+   "no": null,
+   "bottom": 2208,
+   "top": 2585,
+   "minutes": 5.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "3 Vallées (funitel)",
+   "no": null,
+   "bottom": 2537,
+   "top": 2803,
+   "minutes": 1.9,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "inter-valley link: official link dates 5 Dec 2026 - 18 Apr 2027; resort itself opens earlier; 3 Vallées funitel/chair serve the link, so dates clamped to the link period (VT may run them longer)"
+   }
+  },
+  {
+   "n": "3 Vallées (chairlift)",
+   "no": null,
+   "bottom": 2544,
+   "top": 2831,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "inter-valley link: official link dates 5 Dec 2026 - 18 Apr 2027; resort itself opens earlier; 3 Vallées funitel/chair serve the link, so dates clamped to the link period (VT may run them longer)"
+   }
+  },
+  {
+   "n": "Mont de la Chambre",
+   "no": null,
+   "bottom": 2058,
+   "top": 2834,
+   "minutes": 7.9,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Becca",
+   "no": null,
+   "bottom": 2243,
+   "top": 2670,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Roc 2",
+   "no": null,
+   "bottom": 2293,
+   "top": 2699,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Plan des Mains",
+   "no": null,
+   "bottom": 2115,
+   "top": 2407,
+   "minutes": 3.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Bruyères 2",
+   "no": null,
+   "bottom": 2225,
+   "top": 2840,
+   "minutes": 7.3,
+   "type": "g",
+   "open": "09:10",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Mont Vallon",
+   "no": null,
+   "bottom": 2120,
+   "top": 2914,
+   "minutes": 7.8,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Bouquetin",
+   "no": null,
+   "bottom": 2402,
+   "top": 2704,
+   "minutes": 3.5,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Granges (Les Menuires)",
+   "no": null,
+   "bottom": 2252,
+   "top": 2702,
+   "minutes": 7.8,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Doron (Les Menuires)",
+   "no": null,
+   "bottom": 1723,
+   "top": 2055,
+   "minutes": 4.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Menuires",
+   "no": null,
+   "bottom": 1815,
+   "top": 2084,
+   "minutes": 3.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Pas du Lac 1",
+   "no": null,
+   "bottom": 1689,
+   "top": 2213,
+   "minutes": 3.8,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Pas du Lac 2",
+   "no": null,
+   "bottom": 2214,
+   "top": 2680,
+   "minutes": 4.2,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Aiguille du Fruit",
+   "no": null,
+   "bottom": 1832,
+   "top": 2243,
+   "minutes": 3.9,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Marmottes",
+   "no": null,
+   "bottom": 2109,
+   "top": 2659,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "resort opens 2026-12-04; as an inter-valley link it is only needed from 5 Dec 2026 (official link dates 5 Dec 2026 - 18 Apr 2027)"
+   }
+  },
+  {
+   "n": "Suisses",
+   "no": null,
+   "bottom": 2090,
+   "top": 2655,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "resort opens 2026-12-04; as an inter-valley link it is only needed from 5 Dec 2026 (official link dates 5 Dec 2026 - 18 Apr 2027)"
+   }
+  },
+  {
+   "n": "Vizelle",
+   "no": null,
+   "bottom": 2078,
+   "top": 2659,
+   "minutes": 6.5,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "resort opens 2026-12-04; as an inter-valley link it is only needed from 5 Dec 2026 (official link dates 5 Dec 2026 - 18 Apr 2027)"
+   }
+  },
+  {
+   "n": "Chanrossa",
+   "no": null,
+   "bottom": 2100,
+   "top": 2530,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Saint-Martin Express",
+   "no": null,
+   "bottom": 1796,
+   "top": 2404,
+   "minutes": 8.7,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Pionniers",
+   "no": null,
+   "bottom": 2281,
+   "top": 2557,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Tania",
+   "no": null,
+   "bottom": 1350,
+   "top": 1887,
+   "minutes": 7.7,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Dou des Lanches",
+   "no": null,
+   "bottom": 1865,
+   "top": 2304,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Sources",
+   "no": null,
+   "bottom": 1886,
+   "top": 2093,
+   "minutes": 6.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Rocher de l'Ombre",
+   "no": null,
+   "bottom": 1885,
+   "top": 2084,
+   "minutes": 6.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Chenus",
+   "no": null,
+   "bottom": 1760,
+   "top": 2240,
+   "minutes": 5.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Tougnète 1",
+   "no": null,
+   "bottom": 1446,
+   "top": 1920,
+   "minutes": 6.8,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Rhodos 1",
+   "no": null,
+   "bottom": 1448,
+   "top": 1700,
+   "minutes": 2.7,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:50",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Saint-Martin 1",
+   "no": null,
+   "bottom": 1427,
+   "top": 1801,
+   "minutes": 7.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Caves",
+   "no": null,
+   "bottom": 1959,
+   "top": 2016,
+   "minutes": 3.3,
+   "type": "s",
+   "open": "09:05",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Loze",
+   "no": null,
+   "bottom": 1817,
+   "top": 2297,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Roc Mugnier",
+   "no": null,
+   "bottom": 1829,
+   "top": 2189,
+   "minutes": 3.9,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Signal",
+   "no": null,
+   "bottom": 1880,
+   "top": 2247,
+   "minutes": 5.8,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Biollay",
+   "no": null,
+   "bottom": 1865,
+   "top": 2229,
+   "minutes": 5.1,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Pralong",
+   "no": null,
+   "bottom": 1867,
+   "top": 2226,
+   "minutes": 5.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Golf",
+   "no": null,
+   "bottom": 1422,
+   "top": 1724,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Altiport (Méribel)",
+   "no": null,
+   "bottom": 1720,
+   "top": 1994,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Inuits",
+   "no": null,
+   "bottom": 1746,
+   "top": 1920,
+   "minutes": 8.1,
+   "type": "s",
+   "open": "09:05",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Jardin Alpin",
+   "no": null,
+   "bottom": 1764,
+   "top": 1998,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "08:35",
+   "lastRide": "19:10",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "rideDown": true
+  },
+  {
+   "n": "Gros Murger",
+   "no": null,
+   "bottom": 1340,
+   "top": 1696,
+   "minutes": 5.3,
+   "type": "s",
+   "open": "09:10",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Roc Merlet",
+   "no": null,
+   "bottom": 2400,
+   "top": 2541,
+   "minutes": 3.8,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Chapelets",
+   "no": null,
+   "bottom": 1797,
+   "top": 2245,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Ariondaz",
+   "no": null,
+   "bottom": 1595,
+   "top": 2052,
+   "minutes": 6.5,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Croisette",
+   "no": null,
+   "bottom": 1710,
+   "top": 1801,
+   "minutes": 2.8,
+   "type": "g",
+   "open": "08:55",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Olympic",
+   "no": null,
+   "bottom": 1793,
+   "top": 2292,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Legends",
+   "no": null,
+   "bottom": 1437,
+   "top": 2019,
+   "minutes": 4.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Arpasson",
+   "no": null,
+   "bottom": 1808,
+   "top": 2011,
+   "minutes": 4.0,
+   "type": "s",
+   "open": "09:05",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Dent de Burgin",
+   "no": null,
+   "bottom": 1877,
+   "top": 2316,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Adret",
+   "no": null,
+   "bottom": 1585,
+   "top": 2185,
+   "minutes": 6.8,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Saulire 1",
+   "no": null,
+   "bottom": 1445,
+   "top": 2077,
+   "minutes": 6.7,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Grangettes",
+   "no": null,
+   "bottom": 1487,
+   "top": 1760,
+   "minutes": 3.5,
+   "type": "g",
+   "open": "07:30",
+   "lastRide": "23:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://a.storyblok.com/f/206670/x/38c3fc5566/poteaua3-courchevel-avant-debut-saison2027-4.pdf",
+    "note": "Courchevel poster: gondolas Praz and Grangettes run 07:30-23:30 from 4 Dec 2026"
+   },
+   "rideDown": true
+  },
+  {
+   "n": "Petite Bosse",
+   "no": null,
+   "bottom": 1900,
+   "top": 1976,
+   "minutes": 2.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Plantrey",
+   "no": null,
+   "bottom": 1690,
+   "top": 2188,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Tovets",
+   "no": null,
+   "bottom": 1458,
+   "top": 1712,
+   "minutes": 3.4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Stade (Les Menuires)",
+   "no": null,
+   "bottom": 1851,
+   "top": 2231,
+   "minutes": 5.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Plan de l'Eau",
+   "no": null,
+   "bottom": 1825,
+   "top": 2515,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Morel",
+   "no": null,
+   "bottom": 1538,
+   "top": 1740,
+   "minutes": 6.2,
+   "type": "c",
+   "open": "08:55",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Stade Tania",
+   "no": null,
+   "bottom": 1684,
+   "top": 1868,
+   "minutes": 2.9,
+   "type": "s",
+   "open": "09:05",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Roc de Tougne",
+   "no": null,
+   "bottom": 2145,
+   "top": 2546,
+   "minutes": 3.5,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Tougnète 2",
+   "no": null,
+   "bottom": 1919,
+   "top": 2400,
+   "minutes": 6.2,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Olympe 2",
+   "no": null,
+   "bottom": 1112,
+   "top": 1319,
+   "minutes": 9.2,
+   "type": "g",
+   "open": "07:55",
+   "lastRide": "17:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-09",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "rideDown": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Sunny Express",
+   "no": null,
+   "bottom": 1879,
+   "top": 2520,
+   "minutes": 6.4,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Reberty",
+   "no": null,
+   "bottom": 1731,
+   "top": 1882,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Granges (Moriond)",
+   "no": null,
+   "bottom": 1720,
+   "top": 1925,
+   "minutes": 4.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Teppes",
+   "no": null,
+   "bottom": 2251,
+   "top": 2539,
+   "minutes": 5.0,
+   "type": "s",
+   "open": "09:30",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Mûres Rouges",
+   "no": null,
+   "bottom": 1888,
+   "top": 2110,
+   "minutes": 3.6,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Preyerand",
+   "no": null,
+   "bottom": 1755,
+   "top": 1820,
+   "minutes": 1.3,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "18:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-18",
+     "open": "08:00",
+     "close": "18:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-09",
+     "open": "08:00",
+     "close": "23:00"
+    },
+    {
+     "from": "2027-04-10",
+     "to": "2027-04-18",
+     "open": "08:00",
+     "close": "18:00"
+    }
+   ],
+   "rideDown": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Aigle",
+   "no": null,
+   "bottom": 1681,
+   "top": 1801,
+   "minutes": 2.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Village",
+   "no": null,
+   "bottom": 1389,
+   "top": 1444,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:55",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Saulire",
+   "no": null,
+   "bottom": 2077,
+   "top": 2698,
+   "minutes": 3.2,
+   "type": "g",
+   "open": "09:10",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "resort opens 2026-12-04; as an inter-valley link it is only needed from 5 Dec 2026 (official link dates 5 Dec 2026 - 18 Apr 2027)"
+   }
+  },
+  {
+   "n": "Verdons",
+   "no": null,
+   "bottom": 1784,
+   "top": 2100,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Chalets",
+   "no": null,
+   "bottom": 1677,
+   "top": 1785,
+   "minutes": 1.8,
+   "type": "g",
+   "open": null,
+   "lastRide": "23:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "rideDown": true
+  },
+  {
+   "n": "Loze B",
+   "no": null,
+   "bottom": 1771,
+   "top": 2185,
+   "minutes": 5.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Epicéa",
+   "no": null,
+   "bottom": 1698,
+   "top": 1864,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Côtes",
+   "no": null,
+   "bottom": 1675,
+   "top": 1731,
+   "minutes": 1.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:50",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Etoiles",
+   "no": null,
+   "bottom": 1828,
+   "top": 1869,
+   "minutes": 3.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Fontany",
+   "no": null,
+   "bottom": 1719,
+   "top": 1726,
+   "minutes": 1.7,
+   "type": "s",
+   "open": "09:05",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Jardin d'Enfants",
+   "no": null,
+   "bottom": 1824,
+   "top": 1851,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:50",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Stade (Méribel)",
+   "no": null,
+   "bottom": 1437,
+   "top": 1642,
+   "minutes": 3.4,
+   "type": "s",
+   "open": "09:05",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Pyramides 1",
+   "no": null,
+   "bottom": 2150,
+   "top": 2403,
+   "minutes": 7.2,
+   "type": "s",
+   "open": "09:10",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Pyramides 2",
+   "no": null,
+   "bottom": 2151,
+   "top": 2403,
+   "minutes": 7.2,
+   "type": "s",
+   "open": "09:10",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Altiport (Courchevel)",
+   "no": null,
+   "bottom": 1870,
+   "top": 1982,
+   "minutes": 4.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Ferme",
+   "no": null,
+   "bottom": 1861,
+   "top": 1917,
+   "minutes": 3.1,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Mickey",
+   "no": null,
+   "bottom": 1600,
+   "top": 1633,
+   "minutes": 1.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:50",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Belvédère",
+   "no": null,
+   "bottom": 1593,
+   "top": 1771,
+   "minutes": 5.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Cospillot",
+   "no": null,
+   "bottom": 1759,
+   "top": 1866,
+   "minutes": 4.4,
+   "type": "s",
+   "open": "09:05",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Roys",
+   "no": null,
+   "bottom": 1505,
+   "top": 1557,
+   "minutes": 1.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Bellecôte",
+   "no": null,
+   "bottom": 1790,
+   "top": 1961,
+   "minutes": 7.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Côte Brune",
+   "no": null,
+   "bottom": 2307,
+   "top": 2840,
+   "minutes": 4.6,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Thorens",
+   "no": null,
+   "bottom": 2789,
+   "top": 3001,
+   "minutes": 1.8,
+   "type": "g",
+   "open": "09:30",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "inter-valley link: official link dates 5 Dec 2026 - 18 Apr 2027; resort itself opens earlier",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Saulire 2",
+   "no": null,
+   "bottom": 2071,
+   "top": 2701,
+   "minutes": 6.8,
+   "type": "g",
+   "open": "09:05",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Loze A",
+   "no": null,
+   "bottom": 1771,
+   "top": 2184,
+   "minutes": 5.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Bouc Blanc",
+   "no": null,
+   "bottom": 1678,
+   "top": 2231,
+   "minutes": 5.6,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Petit Moriond",
+   "no": null,
+   "bottom": 1599,
+   "top": 1646,
+   "minutes": 1.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "rideDown": true
+  },
+  {
+   "n": "Plattières",
+   "no": null,
+   "bottom": 1694,
+   "top": 2427,
+   "minutes": 10.5,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Combes",
+   "no": null,
+   "bottom": 1687,
+   "top": 2169,
+   "minutes": 10.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Forêt",
+   "no": null,
+   "bottom": 1259,
+   "top": 1902,
+   "minutes": 5.8,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "Courchevel opens 4 Dec (Village, Moriond, La Tania from 5 Dec); Le Praz not named, so taken as 4 Dec"
+   }
+  },
+  {
+   "n": "Bettex",
+   "no": null,
+   "bottom": 1568,
+   "top": 1942,
+   "minutes": 7.3,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Arolles",
+   "no": null,
+   "bottom": 1763,
+   "top": 1791,
+   "minutes": 2.3,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Lac Blanc",
+   "no": null,
+   "bottom": 2287,
+   "top": 2767,
+   "minutes": 6.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Cherferie",
+   "no": null,
+   "bottom": 1953,
+   "top": 2267,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Péclet",
+   "no": null,
+   "bottom": 2241,
+   "top": 2945,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Grandes Combes",
+   "no": null,
+   "bottom": 1502,
+   "top": 1682,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Praz",
+   "no": null,
+   "bottom": 1261,
+   "top": 1739,
+   "minutes": 7.0,
+   "type": "g",
+   "open": "07:30",
+   "lastRide": "23:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "note": "Courchevel opens 4 Dec (Village, Moriond, La Tania from 5 Dec); Le Praz not named, so taken as 4 Dec"
+   },
+   "rideDown": true
+  },
+  {
+   "n": "Orelle Caron",
+   "no": null,
+   "bottom": 2357,
+   "top": 3177,
+   "minutes": 6.5,
+   "type": "g",
+   "open": "09:30",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Pointe de la Masse",
+   "no": null,
+   "bottom": 1732,
+   "top": 2783,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:05",
+   "lastRide": "16:05",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Télécabine d'Orelle",
+   "no": null,
+   "bottom": 890,
+   "top": 2352,
+   "minutes": 13.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   },
+   "rideDown": true
+  },
+  {
+   "n": "Rhodos 2",
+   "no": null,
+   "bottom": 1700,
+   "top": 1912,
+   "minutes": 3.3,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Bruyères 1",
+   "no": null,
+   "bottom": 1830,
+   "top": 2228,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "09:05",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   }
+  },
+  {
+   "n": "Olympe 1",
+   "no": null,
+   "bottom": 612,
+   "top": 1112,
+   "minutes": 11.0,
+   "type": "g",
+   "open": "07:45",
+   "lastRide": "17:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-09",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "open": "08:30",
+     "close": "17:30"
+    },
+    {
+     "from": "2026-12-12",
+     "to": "2027-04-09",
+     "open": "07:45",
+     "close": "17:30"
+    }
+   ],
+   "rideDown": true
+  },
+  {
+   "n": "Olympe 3",
+   "no": null,
+   "bottom": 1319,
+   "top": 1442,
+   "minutes": 6.8,
+   "type": "g",
+   "open": "07:55",
+   "lastRide": "17:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-09",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening"
+   },
+   "rideDown": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Face Nord",
+   "no": null,
+   "bottom": 2681,
+   "top": 3000,
+   "minutes": 2.8,
+   "type": "g",
+   "open": "09:30",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  },
+  {
+   "n": "Deux Lacs",
+   "no": null,
+   "bottom": 2193,
+   "top": 2512,
+   "minutes": 4.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening",
+    "open_2026_12_02": true
+   }
+  }
+ ]
+}
