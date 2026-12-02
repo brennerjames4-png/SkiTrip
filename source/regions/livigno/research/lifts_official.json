@@ -1,0 +1,1417 @@
+{
+ "area": "livigno",
+ "checked": "2026-12-01",
+ "timezone": "Europe/Rome",
+ "method": "Official list, numbers, altitudes (rounded from skipasslivigno base = top - vertical), length, seats, daily hours and season dates: Livigno Skipassion consortium page (skipasslivigno.com). Cross-checked with mottolino.com (lifts 1-8 hours/top altitudes match except small top-altitude differences), carosello3000.com (lifts 11-16 base/top) and livigno.eu lifts page. Ride minutes: aggregator skiresort.com 'transit time' (approx., lower priority) except Carosello total from carosello3000.com. OSM ways via Overpass (bbox 46.45-46.65 N, 10.05-10.25 E) for ids/positions; OSM names carry the official numbers. Magic carpets / people movers (OSM has 5+, skiresort counts 12 people movers + 2 carpets) are not on the official numbered list and are left out.",
+ "count": {
+  "official_numbered_lifts": 32,
+  "gondolas": 6,
+  "chairs": 15,
+  "drags": 11
+ },
+ "lifts": [
+  {
+   "num": "1",
+   "name": "Teola Pianoni Bassi",
+   "sub_area": "Mottolino",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 1918,
+   "top_m": 2363,
+   "length_m": 1177,
+   "seats": 4,
+   "ride_min": 4.7,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89471/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37802253,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89471/",
+    "https://www.openstreetmap.org/way/37802253"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "Planon",
+   "sub_area": "Mottolino",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 2350,
+   "top_m": 2572,
+   "length_m": 918,
+   "seats": null,
+   "ride_min": 6.7,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113545/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 761337677,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113545/",
+    "https://www.openstreetmap.org/way/761337677"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "Mottolino (HQ Gondola)",
+   "sub_area": "Mottolino",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": 1836,
+   "top_m": 2402,
+   "length_m": 1873,
+   "seats": 10,
+   "ride_min": 5.3,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113373/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:40",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 60168114,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.livigno.eu/en/lifts",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113373/",
+    "https://www.openstreetmap.org/way/60168114"
+   ],
+   "conflicts": [
+    "top altitude: skipasslivigno 2401.9 m; mottolino.com and skiresort 2396 m"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "Valfin Monte della Neve",
+   "sub_area": "Mottolino",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2228,
+   "top_m": 2708,
+   "length_m": 1430,
+   "seats": 6,
+   "ride_min": 5.5,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89468/",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37802255,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89468/",
+    "https://www.openstreetmap.org/way/37802255"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "Monte Sponda",
+   "sub_area": "Mottolino",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2114,
+   "top_m": 2574,
+   "length_m": 1580,
+   "seats": 8,
+   "ride_min": 6.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113374/",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37802256,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113374/",
+    "https://www.openstreetmap.org/way/37802256"
+   ],
+   "conflicts": [
+    "top altitude: skipasslivigno 2574.3 m; mottolino.com 2569 m"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "Easy Lift",
+   "sub_area": "Mottolino",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 2398,
+   "top_m": 2447,
+   "length_m": 350,
+   "seats": null,
+   "ride_min": 2.2,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l106360/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 659562739,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l106360/",
+    "https://www.openstreetmap.org/way/659562739"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "Yepi Lift",
+   "sub_area": "Mottolino",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2217,
+   "top_m": 2401,
+   "length_m": 1076,
+   "seats": 6,
+   "ride_min": 5.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l102858/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 659562736,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l102858/",
+    "https://www.openstreetmap.org/way/659562736"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "Trepalle",
+   "sub_area": "Mottolino - Trepalle",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2123,
+   "top_m": 2453,
+   "length_m": 1009,
+   "seats": 4,
+   "ride_min": 3.8,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89456/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37802254,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89456/",
+    "https://www.openstreetmap.org/way/37802254"
+   ],
+   "role": "only lift back from the Trepalle side to Mottolino ridge (inferred from station positions)",
+   "conflicts": [
+    "top altitude: skipasslivigno 2452.9 m; mottolino.com 2457 m"
+   ]
+  },
+  {
+   "num": "9",
+   "name": "Palipert",
+   "sub_area": "Carosello 3000",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1871,
+   "top_m": 1968,
+   "length_m": 311,
+   "seats": null,
+   "ride_min": 3.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89450/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-10",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 322940749,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89450/",
+    "https://www.openstreetmap.org/way/322940749"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "Amerikan",
+   "sub_area": "Carosello 3000",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1872,
+   "top_m": 1976,
+   "length_m": 377,
+   "seats": null,
+   "ride_min": 2.5,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l124225/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-10",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 322940834,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l124225/",
+    "https://www.openstreetmap.org/way/322940834"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "Carosello 3000 I",
+   "sub_area": "Carosello 3000",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": 1880,
+   "top_m": 2234,
+   "length_m": 949,
+   "seats": 10,
+   "ride_min": 3.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l105264/",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 531902028,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.carosello3000.com/en/winter/my3000-live/open-ski-lifts-livigno",
+    "https://www.livigno.eu/en/lifts",
+    "https://carosello3000.com/en/winter/stories/numeri-nuova-cabinovia",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l105264/",
+    "https://www.openstreetmap.org/way/531902028"
+   ],
+   "ride_note": "official carosello3000.com: whole I+II ride about 10 min incl. mid-station; per-section times from skiresort",
+   "conflicts": [
+    "opening time: skipasslivigno 09:00; carosello3000.com live panel shows 'Hours 8:00 - 17:00' (unclear which lifts)"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "opens"
+   ]
+  },
+  {
+   "num": "12",
+   "name": "Carosello 3000 II",
+   "sub_area": "Carosello 3000",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": 2234,
+   "top_m": 2750,
+   "length_m": 1737,
+   "seats": 10,
+   "ride_min": 5.5,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l105265/",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 531902030,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.carosello3000.com/en/winter/my3000-live/open-ski-lifts-livigno",
+    "https://www.livigno.eu/en/lifts",
+    "https://carosello3000.com/en/winter/stories/numeri-nuova-cabinovia",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l105265/",
+    "https://www.openstreetmap.org/way/531902030"
+   ],
+   "ride_note": "official carosello3000.com: whole I+II ride about 10 min incl. mid-station",
+   "conflicts": [
+    "opening time: skipasslivigno 09:00; carosello3000.com live panel 8:00"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "opens"
+   ]
+  },
+  {
+   "num": "13",
+   "name": "Baby Lac Salin",
+   "sub_area": "Carosello 3000",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2704,
+   "top_m": 2754,
+   "length_m": 246,
+   "seats": 4,
+   "ride_min": 1.7,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113542/",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 49764844,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.carosello3000.com/en/winter/my3000-live/open-ski-lifts-livigno",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113542/",
+    "https://www.openstreetmap.org/way/49764844"
+   ],
+   "history": "new 2025/26 (press Nov 2025: new 4-seat chair, 240 m, 48 m vertical, beside Ristoro Carosello 3000); some Nov 2026 press calls it 'potenziata'"
+  },
+  {
+   "num": "14",
+   "name": "Federia",
+   "sub_area": "Carosello 3000",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2461,
+   "top_m": 2755,
+   "length_m": 1082,
+   "seats": 6,
+   "ride_min": 4.2,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89476/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37991374,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.carosello3000.com/en/winter/my3000-live/open-ski-lifts-livigno",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89476/",
+    "https://www.openstreetmap.org/way/37991374"
+   ],
+   "history": "capacity upgrade reported for 2025/26 and repeated in 2026/27 season press - year of upgrade unclear",
+   "conflicts": [
+    "capacity: skipasslivigno 1800 p/h; press (Nov 2025 and again Nov 2026) says upgraded 1800 -> 2800 p/h; skiresort 2800"
+   ]
+  },
+  {
+   "num": "15",
+   "name": "Blesaccia I",
+   "sub_area": "Carosello 3000",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2196,
+   "top_m": 2610,
+   "length_m": 1266,
+   "seats": 3,
+   "ride_min": 11.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l96781/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "time": "16:20",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": "closed early in spring 2026 (from 20 Apr 2026); 2027 spring plan not published",
+   "new_2026_27": false,
+   "osm_id": 37991376,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.carosello3000.com/en/winter/my3000-live/open-ski-lifts-livigno",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l96781/",
+    "https://www.openstreetmap.org/way/37991376"
+   ]
+  },
+  {
+   "num": "16",
+   "name": "Altavista",
+   "sub_area": "Carosello 3000",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2325,
+   "top_m": 2797,
+   "length_m": 1275,
+   "seats": 6,
+   "ride_min": 4.8,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l114454/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "time": "16:40",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37991377,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.carosello3000.com/en/winter/my3000-live/open-ski-lifts-livigno",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l114454/",
+    "https://www.openstreetmap.org/way/37991377"
+   ],
+   "history": "new 2025/26, replaced Blesaccia II (6-seat detachable, heated, bubbles)"
+  },
+  {
+   "num": "17a",
+   "name": "San Rocco (chair)",
+   "sub_area": "Carosello 3000",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 1884,
+   "top_m": 1933,
+   "length_m": 368,
+   "seats": 2,
+   "ride_min": 3.3,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89464/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": "Mondays 09:00-18:30 (instead of 08:30-17:00)",
+   "new_2026_27": false,
+   "osm_id": 204017643,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89464/",
+    "https://www.openstreetmap.org/way/204017643"
+   ]
+  },
+  {
+   "num": "17b",
+   "name": "San Rocco (drag)",
+   "sub_area": "Carosello 3000",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1884,
+   "top_m": 1942,
+   "length_m": 434,
+   "seats": null,
+   "ride_min": 4.5,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89469/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": "Mondays 09:00-18:30 (instead of 08:30-17:00)",
+   "new_2026_27": false,
+   "osm_id": 204017644,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89469/",
+    "https://www.openstreetmap.org/way/204017644"
+   ]
+  },
+  {
+   "num": "18",
+   "name": "Doss",
+   "sub_area": "Carosello 3000",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1882,
+   "top_m": 1996,
+   "length_m": 468,
+   "seats": null,
+   "ride_min": 3.2,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89457/",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 49766786,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89457/",
+    "https://www.openstreetmap.org/way/49766786"
+   ]
+  },
+  {
+   "num": "19",
+   "name": "Fontane Vetta",
+   "sub_area": "Carosello side - upper Fontane/Vetta",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2355,
+   "top_m": 2699,
+   "length_m": 1256,
+   "seats": 4,
+   "ride_min": 4.8,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89475/",
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37991704,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89475/",
+    "https://www.openstreetmap.org/way/37991704"
+   ]
+  },
+  {
+   "num": "20",
+   "name": "Ski School Area",
+   "sub_area": "Village nursery (Tagliede base)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1826,
+   "top_m": 1878,
+   "length_m": 226,
+   "seats": null,
+   "ride_min": 2.2,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89463/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": "Saturdays 08:30-22:00 (evening/night)",
+   "new_2026_27": false,
+   "osm_id": 322942777,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89463/",
+    "https://www.openstreetmap.org/way/322942777"
+   ]
+  },
+  {
+   "num": "21",
+   "name": "Del Sole",
+   "sub_area": "Village nursery (Tagliede base)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1823,
+   "top_m": 1877,
+   "length_m": 246,
+   "seats": null,
+   "ride_min": 2.3,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89460/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-29",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-29",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 322942778,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89460/",
+    "https://www.openstreetmap.org/way/322942778"
+   ]
+  },
+  {
+   "num": "22",
+   "name": "Pian della Volpe",
+   "sub_area": "Village nursery (Tagliede base)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1823,
+   "top_m": 1979,
+   "length_m": 491,
+   "seats": null,
+   "ride_min": 3.2,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89473/",
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 322942779,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89473/",
+    "https://www.openstreetmap.org/way/322942779"
+   ],
+   "conflicts": [
+    "base altitude: skiresort shows 1464 m (typo); skipasslivigno 1822.65 m used"
+   ]
+  },
+  {
+   "num": "23",
+   "name": "Campo Scuola",
+   "sub_area": "Village nursery (Tagliede base)",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 1817,
+   "top_m": 1921,
+   "length_m": 386,
+   "seats": 4,
+   "ride_min": 3.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89462/",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 204017645,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89462/",
+    "https://www.openstreetmap.org/way/204017645"
+   ]
+  },
+  {
+   "num": "24",
+   "name": "Mini Lift Scuola",
+   "sub_area": "Village nursery (Tagliede base)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1818,
+   "top_m": 1882,
+   "length_m": 268,
+   "seats": null,
+   "ride_min": 2.5,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89466/",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 204017647,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89466/",
+    "https://www.openstreetmap.org/way/204017647"
+   ]
+  },
+  {
+   "num": "25",
+   "name": "Livigno Centro - Tagliede",
+   "sub_area": "Sitas (Tagliede)",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": 1817,
+   "top_m": 2016,
+   "length_m": 644,
+   "seats": 8,
+   "ride_min": 2.5,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89474/",
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37991706,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.livigno.eu/en/lifts",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89474/",
+    "https://www.openstreetmap.org/way/37991706"
+   ]
+  },
+  {
+   "num": "26",
+   "name": "Olympic Park",
+   "sub_area": "Olympic Livigno Snowpark (Mottolino side per skiresort)",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 1815,
+   "top_m": 2015,
+   "length_m": 648,
+   "seats": 4,
+   "ride_min": null,
+   "ride_min_source": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-05-02",
+     "time": "16:40",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": "opens 20/12/2026 at the earliest; serves the Olympic Livigno Snowpark (run by Livigno Next), which opens 'when snow allows'",
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l114455/"
+   ],
+   "history": "built 2025 (skiresort: 'Snowpark Mottolino', 4-seat fixed-grip, MND); not in OSM yet",
+   "confirm": true,
+   "confirm_fields": [
+    "ride_min",
+    "sub_area",
+    "osm_id"
+   ]
+  },
+  {
+   "num": "27",
+   "name": "Tagliede - Costaccia",
+   "sub_area": "Sitas (Tagliede)",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": 2012,
+   "top_m": 2358,
+   "length_m": 894,
+   "seats": 8,
+   "ride_min": 3.5,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89477/",
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 49766985,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.livigno.eu/en/lifts",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89477/",
+    "https://www.openstreetmap.org/way/49766985"
+   ]
+  },
+  {
+   "num": "28",
+   "name": "Valandrea - Vetta",
+   "sub_area": "Sitas (Vetta)",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 2358,
+   "top_m": 2614,
+   "length_m": 1473,
+   "seats": 4,
+   "ride_min": null,
+   "ride_min_source": null,
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-05-02",
+     "time": "16:30",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 37991703,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.livigno.eu/en/lifts",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89470/",
+    "https://www.openstreetmap.org/way/37991703"
+   ],
+   "history": "replacement planned for 2027 (skiresort: combined 6-seat chair + 10-seat gondola, 2800 p/h) - not for 2026/27",
+   "conflicts": [
+    "altitudes/length: skipasslivigno 2357.7-2614.4 m, 1473 m, 4 seats; livigno.eu lifts page and skiresort show 2229-2708 m / 479 m / 1508 m (same as Valfin no.4 - likely copied); livigno.eu says 6 seats",
+    "ride time: skiresort 5:30 matches Valfin and is not trusted"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min"
+   ]
+  },
+  {
+   "num": "29a",
+   "name": "Botarel",
+   "sub_area": "Sitas (Valandrea)",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 1819,
+   "top_m": 2042,
+   "length_m": 785,
+   "seats": 6,
+   "ride_min": 3.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l99603/",
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-12-01",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 204017649,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l99603/",
+    "https://www.openstreetmap.org/way/204017649"
+   ]
+  },
+  {
+   "num": "29b",
+   "name": "Valandrea (drag)",
+   "sub_area": "Sitas (Valandrea)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 1819,
+   "top_m": 1894,
+   "length_m": 305,
+   "seats": null,
+   "ride_min": 2.0,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89472/",
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 204017648,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89472/",
+    "https://www.openstreetmap.org/way/204017648"
+   ]
+  },
+  {
+   "num": "30",
+   "name": "Cassana",
+   "sub_area": "Sitas (Cassana)",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": 1817,
+   "top_m": 2047,
+   "length_m": 847,
+   "seats": 8,
+   "ride_min": 3.2,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89465/",
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-11-29",
+     "to": "2027-05-02",
+     "time": "17:00",
+     "note": "daily hours as published for winter 2026/27; spring change possible (see flags)"
+    }
+   ],
+   "season": {
+    "from": "2026-11-29",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": 204017650,
+   "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+   "sources": [
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l89465/",
+    "https://www.openstreetmap.org/way/204017650"
+   ]
+  }
+ ],
+ "flags": {
+  "new_or_removed_2026_27": [
+   {
+    "finding": "No lift is new or removed for 2026/27. Season-opening press (5-10 Nov 2026) lists Baby (4-seat) and the Federia capacity upgrade under 'interventi', but Nov/Dec 2025 press shows both were done for 2025/26.",
+    "sources": [
+     "https://blog.livigno.eu/livigno-accende-linverno-2026/27-nuove-infrastrutture-iniziative-e-uneredit%C3%A0-olimpica-che-guarda-al-futuro",
+     "https://radiotsn.tv/ultime-news/2026/11/05/livigno-inverno-2026-27-apertura-delle-piste-il-28-novembre-nuovi-impianti-ed-eventi/",
+     "https://www.ilovelivigno.com/attualita/stagione-invernale-livigno-2026-2027-novita-eredita-olimpica/",
+     "https://altarezianews.it/2025/11/carosello-3000-verso-milano-cortina-rivoluzione-infrastrutturale-la-stagione-invernale-2026",
+     "https://www.4actionsport.it/carosello-3000-livigno/"
+    ],
+    "confirm": true
+   },
+   {
+    "lift": "16 Altavista",
+    "change": "new 2025/26, replaced Blesaccia II (removed)",
+    "sources": [
+     "https://altarezianews.it/2025/11/carosello-3000-verso-milano-cortina-rivoluzione-infrastrutturale-la-stagione-invernale-2026"
+    ]
+   },
+   {
+    "lift": "13 Baby Lac Salin",
+    "change": "new 2025/26 4-seat chair",
+    "sources": [
+     "https://altarezianews.it/2025/11/carosello-3000-verso-milano-cortina-rivoluzione-infrastrutturale-la-stagione-invernale-2026"
+    ]
+   },
+   {
+    "lift": "14 Federia",
+    "change": "capacity 1800 -> 2800 p/h (press 2025 and 2026); official consortium page still says 1800",
+    "confirm": true,
+    "sources": [
+     "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+     "https://altarezianews.it/2025/11/carosello-3000-verso-milano-cortina-rivoluzione-infrastrutturale-la-stagione-invernale-2026"
+    ]
+   },
+   {
+    "lift": "26 Olympic Park",
+    "change": "built 2025 (Olympic snowpark chair); first public winter with the renamed Olympic Livigno Snowpark, from 20/12/2026 if snow allows",
+    "sources": [
+     "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+     "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l114455/",
+     "https://blog.livigno.eu/livigno-accende-linverno-2026/27-nuove-infrastrutture-iniziative-e-uneredit%C3%A0-olimpica-che-guarda-al-futuro"
+    ]
+   },
+   {
+    "lift": "3 Mottolino gondola, 5 Monte Sponda (8-seat), 6 Easy Lift",
+    "change": "new 2024/25, not 2026/27",
+    "sources": [
+     "https://www.ilgiorno.it/sondrio/cronaca/livigno-impianti-mottolino-trvje1zg",
+     "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113373/",
+     "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l113374/",
+     "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l106360/"
+    ]
+   },
+   {
+    "lift": "Interversante gondolas San Rocco-Freita and Freita-Pianoni Bassi (Camanel); Valandrea-Vetta replacement",
+    "change": "planned, NOT operating 2026/27 (skiresort lists them for 2027; MIT Sept 2025: works finish after the Olympics)",
+    "sources": [
+     "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l111805/",
+     "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l114453/",
+     "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/l114456/",
+     "https://mit.gov.it/node/21122"
+    ]
+   }
+  ],
+  "some_days_only": [
+   {
+    "lift": "17a/17b San Rocco",
+    "note": "Mondays 09:00-18:30",
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+   },
+   {
+    "lift": "20 Ski School Area",
+    "note": "Saturdays to 22:00",
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+   },
+   {
+    "lift": "late season starts",
+    "note": "2,7,15,16,17a,17b from 05/12; 18 from 04/12; 9,10 from 10/12; 19,24,25,27,28 from 02/12; 29a 01/12; 21,30 29/11; 26 from 20/12 (snow-dependent). All to 02/05/2027 (expected).",
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+   },
+   {
+    "lift": "spring schedule",
+    "note": "In spring 2026 (from 20 Apr) Carosello 3000 I+II switched to 07:45 open / 16:00 last ascent and connected lifts moved earlier; Blesaccia I closed. No 2027 spring dates published yet.",
+    "source": "https://www.skipasslivigno.com/en/uncategorized-en/livigno-ski-area-update-lifts-slopes-and-new-spring-hours/",
+    "confirm": true
+   }
+  ],
+  "valley_links": [
+   {
+    "link": "Skilink south line (bus, E5 covers it): Teola Pianoni Bassi (1) <-> Carosello 3000 I (11)",
+    "last_lift": {
+     "1 Teola Pianoni Bassi": "16:30",
+     "11 Carosello 3000 I": "17:00"
+    },
+    "source": "https://www.carosello3000.com/en/winter/mountain-info/ski-link-livigno"
+   },
+   {
+    "link": "Skilink north line (bus): Mottolino gondola (3) <-> Valandrea/Botarel (29a, 29b)",
+    "last_lift": {
+     "3 Mottolino": "16:40",
+     "29a Botarel": "17:00",
+     "29b Valandrea": "17:00"
+    },
+    "source": "https://www.carosello3000.com/en/winter/mountain-info/ski-link-livigno"
+   },
+   {
+    "link": "Carosello 3000 <-> Sitas (on skis, across the upper Vetta/Costaccia area)",
+    "last_lift": {
+     "19 Fontane Vetta": "16:30",
+     "27 Tagliede-Costaccia": "16:30",
+     "28 Valandrea-Vetta": "16:30",
+     "12 Carosello 3000 II": "17:00"
+    },
+    "note": "which lifts make the connection inferred from station positions; E3/E4 routing to confirm",
+    "confirm": true,
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+   },
+   {
+    "link": "Trepalle side -> Mottolino",
+    "last_lift": {
+     "8 Trepalle": "16:30"
+    },
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+   },
+   {
+    "link": "Federia bowl -> Lago Salin / Carosello top",
+    "last_lift": {
+     "14 Federia": "16:30"
+    },
+    "note": "inferred from station positions",
+    "confirm": true,
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+   },
+   {
+    "link": "Blesaccia valley -> Carosello top",
+    "last_lift": {
+     "15 Blesaccia I": "16:20",
+     "16 Altavista": "16:40"
+    },
+    "note": "inferred from station positions",
+    "confirm": true,
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+   }
+  ]
+ },
+ "gaps": [
+  "No official ride times except the Carosello I+II total (~10 min); ride_min is from skiresort.com (aggregator)",
+  "26 Olympic Park: no ride time, no OSM way, exact position/side to confirm",
+  "28 Valandrea-Vetta: sources disagree on altitudes and ride time",
+  "Spring 2027 hour changes not yet published",
+  "Carosello 11/12 opening 09:00 (consortium) vs 08:00 (carosello3000.com panel)",
+  "livigno.eu Infolive page currently shows the summer view (6 gondolas/chairs) only"
+ ],
+ "sources": [
+  "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+  "https://www.mottolino.com/en/winter/mottolino-skiing/lifts/",
+  "https://www.carosello3000.com/en/winter/my3000-live/open-ski-lifts-livigno",
+  "https://www.livigno.eu/en/lifts",
+  "https://carosello3000.com/en/winter/stories/numeri-nuova-cabinovia",
+  "https://www.carosello3000.com/en/winter/mountain-info/ski-link-livigno",
+  "https://www.skipasslivigno.com/en/uncategorized-en/livigno-ski-area-update-lifts-slopes-and-new-spring-hours/",
+  "https://blog.livigno.eu/livigno-accende-linverno-2026/27-nuove-infrastrutture-iniziative-e-uneredit%C3%A0-olimpica-che-guarda-al-futuro",
+  "https://altarezianews.it/2025/11/carosello-3000-verso-milano-cortina-rivoluzione-infrastrutturale-la-stagione-invernale-2026",
+  "https://www.4actionsport.it/carosello-3000-livigno/",
+  "https://radiotsn.tv/ultime-news/2026/11/05/livigno-inverno-2026-27-apertura-delle-piste-il-28-novembre-nuovi-impianti-ed-eventi/",
+  "https://www.ilovelivigno.com/attualita/stagione-invernale-livigno-2026-2027-novita-eredita-olimpica/",
+  "https://www.ilgiorno.it/sondrio/cronaca/livigno-impianti-mottolino-trvje1zg",
+  "https://mit.gov.it/node/21122",
+  "https://www.skiresort.com/en/ski-resort/livigno/ski-lifts/",
+  "https://overpass-api.de (mirror maps.mail.ru) aerialway query, OSM data (ODbL)"
+ ],
+ "aggregators_used": [
+  "skiresort.com (ride times, years, planned lifts)",
+  "OpenStreetMap (ids, positions)"
+ ]
+}

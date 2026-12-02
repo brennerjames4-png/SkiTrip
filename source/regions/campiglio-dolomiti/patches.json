@@ -1,0 +1,14 @@
+{
+ "_doc": "Corrections applied on top of data.json when the map loads (and by db/gen_seed.mjs, so the database holds the same facts). huts: match = regex on the hut name; set = fields to change (lat/lon move it); labelExtra = text added to its map label. streetRenames: shorter street labels (regex: true for a regular expression).",
+ "huts": [
+  {"match": "^Super G", "set": {"lat": 46.237863, "lon": 10.815019, "e": 1630, "n": "Arena Super G",
+    "hrs": "Mid-season (11 Jan–28 Mar): Sun–Fri 11:00–16:30, Sat 11:00–19:30 (festival-style après). 28 Dec–3 Jan: daily 11:00–19:30.",
+    "note": "Above the village by slope 56. Same complex as Meraviglioso (live-music restaurant) and the Zangola night venue. Ski down slope 56 to town afterwards."},
+   "labelExtra": " · + Meraviglioso & Zangola"},
+  {"match": "^Chalet Spinale$", "set": {"n": "Chalet Fiat Spinale", "gq": "Chalet Fiat Madonna di Campiglio"}}
+ ],
+ "streetRenames": [
+  {"from": "Strada Statale 239 di Campiglio", "to": "SS239"},
+  {"from": "^Via Campiglio - ", "to": "", "regex": true}
+ ]
+}

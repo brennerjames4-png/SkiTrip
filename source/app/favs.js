@@ -8,14 +8,14 @@
 // Après check: while location is on, if you stay put at an après bar or your base camp for APRES_MIN minutes and then
 // move off, a screen asks: easiest route home, or stick to your level? Time with the phone locked counts as time
 // there (GPS pauses while the page is hidden), unless the gap is longer than 6 hours. It can be switched off in My places.
-const FAV_KEY='urc_favs',DWELL_KEY='urc_dwell',APRES_MIN=30,LEAVE_M=150;
+const FAV_KEY=RKEY('urc_favs'),DWELL_KEY=RKEY('urc_dwell'),APRES_MIN=30,LEAVE_M=150;   // saved per ski area (local x/z)
 const FAVK={stay:{t:'Home',lb:'⌂ Home',ic:'home',what:'where you\'re staying',ph:'e.g. Hotel Bellavista'},
  locker:{t:'Locker',lb:'▣ Locker',ic:'lock',what:'your ski locker',ph:'e.g. Spinale ski room, locker 42'},
  base:{t:'Base camp',lb:'★ Base camp',ic:'star',what:'your après spot',ph:'e.g. Bar Suisse'}};
 const STAY_T=['Hotel','Airbnb','Apartment','Chalet'];
 const favs=(()=>{let f=null;try{f=JSON.parse(localStorage.getItem(FAV_KEY)||'null')}catch(e){}
  if(!f){f={stay:null,locker:null,base:null,lockerAtStay:false,apres:true};
-  try{const b=JSON.parse(localStorage.getItem('urc_basecamp')||'null');if(b&&isFinite(b.x))f.base={n:b.n,x:b.x,z:b.z}}catch(e){}}  // old basecamp → base camp
+  try{const b=JSON.parse(localStorage.getItem(RKEY('urc_basecamp'))||'null');if(b&&isFinite(b.x))f.base={n:b.n,x:b.x,z:b.z}}catch(e){}}  // old basecamp → base camp
  return f})();
 const favSave=()=>{try{localStorage.setItem(FAV_KEY,JSON.stringify(favs))}catch(e){}};
 const favL={};
@@ -93,7 +93,7 @@ function openFavs(){closeSugg();card.classList.add('hide');curList='favs';listp.
 // or pressing and holding on the map.
 let favDraft=null,favPick=null;
 // Lat/lon box of the mapped area (inverse of LL) for the address lookup.
-const favBox=()=>{const lo=x=>(x/77030+10.8262).toFixed(4),la=y=>(46.2297+y/111190).toFixed(4);return`${lo(G.x0)},${la(G.y1)},${lo(G.x1)},${la(G.y0)}`};
+const favBox=()=>{const lo=x=>(x/KX+ORG.lon).toFixed(4),la=y=>(ORG.lat+y/KY).toFixed(4);return`${lo(G.x0)},${la(G.y1)},${lo(G.x1)},${la(G.y0)}`};
 function openFavEdit(k,keep){const f=favs[k],K=FAVK[k];
  if(!keep)favDraft=Object.assign({k,n:'',addr:'',type:k==='stay'?'Hotel':'',x:null,z:null},f||{},{k});
  const d=favDraft,placed=d.x!=null;closeSugg();card.classList.add('hide');curList='favs';
