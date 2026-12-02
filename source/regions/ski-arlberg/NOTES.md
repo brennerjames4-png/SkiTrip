@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 05:55 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 05:58 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 75 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -187,8 +187,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | Village box | Buildings | Streets | Areas | Box (s, w, n, e) |
 |---|---|---|---|---|
-| St. Anton – Moos and Mooserkreuz | 0 | 0 | 0 | 47.119, 10.243, 47.13, 10.258 |
-| St. Anton – centre | 382 | 266 | 36 | 47.122, 10.258, 47.133, 10.272 |
+| St. Anton – Moos and Mooserkreuz | 308 | 131 | 14 | 47.119, 10.243, 47.13, 10.258 |
+| St. Anton – centre | 378 | 262 | 35 | 47.122, 10.258, 47.133, 10.272 |
 | St. Anton – Nasserein | 348 | 156 | 12 | 47.13, 10.268, 47.142, 10.282 |
 | St. Jakob | 496 | 174 | 2 | 47.136, 10.28, 47.149, 10.312 |
 | St. Christoph | 54 | 29 | 9 | 47.123, 10.205, 47.134, 10.223 |
@@ -200,7 +200,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Oberlech | 145 | 54 | 9 | 47.212, 10.122, 47.226, 10.142 |
 | Zug | 94 | 48 | 17 | 47.194, 10.095, 47.206, 10.12 |
 | Warth | 200 | 128 | 18 | 47.25, 10.165, 47.266, 10.195 |
-| Hochkrumbach | 0 | 0 | 0 | 47.262, 10.12, 47.275, 10.156 |
+| Hochkrumbach | 68 | 52 | 13 | 47.262, 10.12, 47.275, 10.156 |
 | Schröcken | 191 | 118 | 11 | 47.25, 10.075, 47.268, 10.11 |
 
 ### Transport links
@@ -213,7 +213,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|
 | data.json | 264,805 |
 | hm.txt | 495,096 |
-| osm_towns.json | 472,387 |
+| osm_towns.json | 527,177 |
 | spots.json | 22,066 |
 | roads.json | 29,433 |
 | patches.json | 16,899 |
@@ -490,9 +490,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 46732256 '' 40 m: duplicate of OSM 148855665 ''
   - OSM 549652226 '' 34 m: duplicate of OSM 1471910849 'Familienabfahrt'
   - OSM 156122803 'Vallugagrat' 18 m: duplicate of OSM 216147027 'Vallugagrat'
-- **town / gap** (2)
-  - St. Anton – Moos and Mooserkreuz: only 0 OSM buildings in its box
-  - Hochkrumbach: only 0 OSM buildings in its box
 - **transport / lift** (27)
   - lift_access Galzigbahn: no such lift on the map
   - lift_access Nassereinbahn: no such lift on the map

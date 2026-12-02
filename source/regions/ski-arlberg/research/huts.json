@@ -770,7 +770,7 @@
    "sub_area": "Zürs",
    "lat": 47.15833,
    "lon": 10.16452,
-   "ele_m": 1717,
+   "ele_m": null,
    "hours": "Evenings from 20:00 (fondue party nights); book through Hotel Edelweiss.",
    "phone": "",
    "website": "https://www.edelweiss-arlberg.at/de/restaurants-bars/flexenhaeusl/",
@@ -784,12 +784,13 @@
     "https://www.lechzuers.com/en/guide/ski-huts-directly-on-the-slopes",
     "https://www.openstreetmap.org/way/122886702"
    ],
-   "ele_source": "Hotel Edelweiss page",
+   "ele_source": "Builder 2 Dec 2026: the published 1717 m (Hotel Edelweiss page) is Zürs village height; the OSM building (way 122886702) by the Flexen gallery is 57 m higher on the GLO-30 terrain, so ele_m is left empty and the build takes the terrain height there. Published figure kept in ele_published_m. Confirm.",
    "confirm": true,
    "confirm_fields": [
     "phone",
     "hours"
-   ]
+   ],
+   "ele_published_m": 1717
   },
   {
    "name": "Rüfikopf Panoramarestaurant",
