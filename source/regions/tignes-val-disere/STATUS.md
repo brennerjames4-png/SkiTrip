@@ -1,7 +1,7 @@
 # Tignes–Val d'Isère: Area Head status
 
 Slug: `tignes-val-disere` · Scope: Tignes (Val Claret, Le Lac, Le Lavachet, Tignes 1800, Les Brévières, Grande Motte glacier) + Val d'Isère (La Daille, Centre, Le Fornet, Pissaillas glacier) · France, Europe/Paris.
-Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Phase: **research complete, ready for Builder** (1 Dec 2026). All six research files passed Area Head review; known gaps and open questions below.
+Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Phase: **built, published hidden, ready for the Verifier** (Area Builder, 2 Dec 2026; research complete 1 Dec). All six research files passed Area Head review; known gaps and open questions below.
 
 ## Step log
 
@@ -93,3 +93,46 @@ Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Pha
 2. **Per-run status:** yes. Lumiplan gives each run its own status, so cards say "run open" / "run closed" (same as Arlberg).
 3. **Daytime check:** the Verifier reads the live feed during lift hours (2 Dec or later) to confirm the link and the Tignes runs show as running.
 4. **Run count (map 160 vs our 158 distinct):** our list stands. Note the colour-split differences in NOTES.md.
+
+## Area Builder (card F), 2 Dec 2026
+
+Branch `area/tignes-val-disere`, worktree `.worktrees/area-tignes-val-disere` (includes live main 0a8be2c). Details, evidence and
+gaps in `NOTES.md`.
+
+- **Built** `region.json` (hidden; 2 season areas, Tignes 21 Nov and Val d'Isère 28 Nov, both to 2 May; 8 Lumiplan sectors as
+  sub-areas; weather at the Tovière top 2687 m; `live` = Lumiplan, per-run status), `build.json` (35 m grid, 174,600 nodes, 8
+  village boxes, 8 town labels), `patches.json` (21 off-piste / summer ways removed, Diebold split haut / bas) and `build.py`, an
+  area-local wrapper that adds the two funiculars (see Requests). Research edits marked `Builder 2 Dec 2026` (`builder_edits` in
+  each file): sector names, 72 winter lifts, Lanches (La Daille), Grande Motte top 3456 m, link lifts from 28 Nov, `lift_access`
+  in the pipeline's shape with estimated per-stop bus times, Face validation entry, four copied section lengths nulled.
+- **Result:** 64 of 72 lifts drawn (the 8 not drawn are magic carpets), 0 reversed, 125 of 128 stations within ±15 m; 150 of 175
+  official runs and parks drawn (14 runs and 11 parks not in OSM); 24 huts, 60 town spots, 135 bus + 47 walk links; live ids
+  match the saved feed for 64/64 lifts and 150/150 runs. Validation: Face within 5 % (race course), Sache within on plan length
+  (+1.3 %; slope length +6.1 %), Double M length −2.6 %, drop −5.3 % (OSM starts 40 m below the official top).
+- **Checks:** `checks/skiday_lap.mjs` PASS; `db/seed_tignes_val_disere.sql` (places only, 92) applied twice on a throwaway local
+  Postgres after 001–009, clean both times, not applied to Neon; `checks/shots.py` desktop + iPhone (all views, route with a
+  stop and easiest, ride, two hut cards, a lift card, all 8 villages), no page errors.
+- **Published** with `publish.py` (hidden: `regions/catalogue.json` has `hidden: true`; 009 regenerated, 006 unchanged):
+  1,486,427 bytes in 10 files, largest 476 KB (limits 25 MB / 12 MB). Map ready in about 2.1 s at phone size with 4× CPU throttle
+  (Campiglio 2.6 s, Ski Arlberg 2.8 s).
+- **Not ticked:** live status seen live (the Verifier's daytime read, Lead decision 3).
+
+### Requests for the Lead
+
+1. **Funiculars in the pipeline** — `source/pipeline/build_region.py` (Overpass ski query) and `source/pipeline/regionkit/pistes.py`
+   (`build_lifts`, `LIFT_T`): also fetch `way["railway"="funicular"]` in the box, join the pieces of one funicular (Perce-Neige is
+   3 OSM ways, Funival a tunnel + a bridge way) and treat it as lift type `g`. Why: Perce-Neige is the only way up to the Grande
+   Motte glacier and Funival a main lift out of La Daille; without them the pipeline drops both. Workaround in place:
+   `source/regions/tignes-val-disere/build.py` does exactly this (only for funiculars the official list names by OSM id); delete it
+   once the pipeline does.
+2. **Funiculars drawn as cable lifts** — `template.html` / lift drawing: both run in tunnels but get pylons and cabins and the
+   card says "Gondola". A `tunnel` flag (or type `f`) drawn as a dashed ground line with "Funicular" on the card would fix it.
+   Data: OSM tags `tunnel=yes` on Perce-Neige and on Funival's main piece (its short top piece is a bridge).
+3. **Runs are not season-gated in routing** — `template.html` route builder: lifts are checked against their season, runs only
+   against live status, so before 28 Nov a route can go up Tufs (open with Tignes) and down Val d'Isère runs. Suggest closing runs
+   whose sub-area's season area is closed on the chosen day.
+4. **Validation uses slope length** — `build_region.py` validation table: official lengths here (Lumiplan) look like map lengths
+   (Sache: plan +1.3 %, slope +6.1 %). Suggest judging on the plan length too, or flagging which one the source uses.
+5. **Bus times** — not a code change: `research/transport.json` per-stop `first` times are estimates. The CCHT GTFS
+   `stop_times.txt` (Licence Ouverte, transport.data.gouv.fr) would give real ones; I did not download it (no ad-hoc downloads).
+

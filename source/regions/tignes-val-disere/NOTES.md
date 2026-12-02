@@ -1,5 +1,228 @@
 # Tignes–Val d'Isère: region notes
 
+Tignes (Val Claret, Le Lac, Le Lavachet, Tignes 1800 with Les Boisses, Les Brévières, the Grande Motte glacier) and Val d'Isère
+(La Daille, the centre, Le Fornet, the Pissaillas glacier), one lift-linked area over Tovière and the Col de Fresse. Built by the
+Phase 1 pipeline from `research/`, `region.json`, `build.json` and `patches.json`, run through the area's `build.py` wrapper
+(below). The Area Builder's notes (files, decisions, checklist, gaps, performance) are above the generated block; the block
+between the build_region markers is rewritten on every build. Builder pass: 2 Dec 2026, branch `area/tignes-val-disere`
+(live main 0a8be2c, maps kept on the server). **Hidden** (`"hidden": true`) until the Lead releases it.
+
+## Files
+
+| File | What it is | Made by |
+|---|---|---|
+| `region.json` | Config the app reads: names, origin, bbox, hBase 1000, French difficulty, 2 season areas (Tignes 21 Nov–2 May, Val d'Isère 28 Nov–2 May), 8 sub-areas (the Lumiplan sectors), weather point (Tovière gondola top, 2687 m), camera, `live` (Lumiplan adapter), 2 booking towns with the run mix. `"hidden": true` | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
+| `build.json` | Pipeline settings: 35 m grid, no run or lift numbers, 8 village boxes, 8 town labels at the main lift bases, `liftCloseDefault` 16:30, `walkLinkM` 1000 | hand |
+| `patches.json` | `removeRuns` (21 OSM ways: off-piste lines, the summer Termignon / Leisse runs, a summer car-park link), `nameRuns` (Diebold haut / bas split) | hand |
+| `build.py` | **Area-local wrapper around `build_region.py`** (unchanged): adds the two funiculars (OSM `railway=funicular`) to the pipeline's ski query, joined into one way each and tagged as a lift. Only funiculars whose OSM id the official lift list names are added. Delete when the pipeline fetches funiculars itself (Request for the Lead) | hand |
+| `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json` | App files | build_region.py (via build.py) |
+| `huts.json` | Huts with lat/lon for the DB seed | build_region.py |
+| `db/seed_tignes_val_disere.sql` | **Places-only** DB seed (92 places: 24 huts, 60 town spots, 8 towns), re-runnable. **Not applied.** The regions row and its season areas come from `009_region_catalogue_seed.sql` (publish.py → gen_regions.mjs) | `python3 source/regions/tignes-val-disere/db/make_seed.py` (runs `node db/gen_seed.mjs`, keeps the places insert, adds `on conflict … do update`, gives each town spot its resort's area) |
+| `checks/skiday_lap.mjs` | Ski days check on the area's own lift and piste lines | hand |
+| `checks/shots.py` | Screenshot set (desktop 1280 × 800 and iPhone 390 × 844) through `source/pipeline/shot.py` | hand |
+
+Command lines (from the worktree root; the venv is the phase1 one, which has rasterio, scipy and playwright):
+`<venv python> source/regions/tignes-val-disere/build.py` · `python3 source/pipeline/publish.py` ·
+`node source/regions/tignes-val-disere/checks/skiday_lap.mjs` · `python3 source/regions/tignes-val-disere/db/make_seed.py` ·
+`<venv python> source/regions/tignes-val-disere/checks/shots.py [desktop|mobile] [main|route|cards|towns]`.
+
+## Sources
+
+- **Terrain:** Copernicus GLO-30 (attribution in `region.json` `dataNotes` and the build block). **Forests:** ESA WorldCover 2021.
+- **Pistes, lifts, peaks, roads, buildings, streets:** © OpenStreetMap contributors, ODbL 1.0 (Overpass, 2 Dec 2026).
+- **Runs and lifts:** the Lumiplan static data (`research/live_sample_lumiplay_static.json`), fed by ALTTA (Tignes) and STVI
+  (Val d'Isère) and used by both official piste maps: run names, colours, lengths (155 of 161 runs) and Tignes top/bottom
+  altitudes; lift altitudes, ride minutes and hours. Neither resort numbers its runs. The DEM check by the Area Head moved 7 lift
+  stations to DEM-consistent values (Lumiplan kept as `lumiplan_alt`); the Grande Motte cable car top is 3456 m (Lead decision).
+- **Huts:** tourism-office and venue sites (`research/huts.json`). **Town spots:** tourism-office listings and venue sites.
+- **Buses:** ALTTA and Valbus timetables and the Communauté de Communes Haute-Tarentaise GTFS (Licence Ouverte), 12 lines.
+- **Seasons:** tignes.net, valdisere.com, seetignes.com (`research/area_info.json`).
+- **Live:** Lumiplan Lumiplay `dynamicPoiData` (no robots.txt; Lead decision 1). No Google imagery and no copied map art; the
+  official piste maps in `source/reference/tignes-val-disere/` (git-ignored) were used for facts only.
+
+## Decisions
+
+- **Terrain grid 35 m (485 × 360 = 174,600 nodes, no smoothing).** The box (s 45.403 w 6.855 n 45.516 e 7.072, about 17 × 12.6 km)
+  takes in Les Brévières in the north and the Pissaillas glacier in the south-east; Bonneval-sur-Arc stays outside. 35 m keeps the
+  node count below Ski Arlberg's and the published area at 1.49 MB. 125 of 128 lift stations read within 15 m.
+- **Sub-areas = the 8 Lumiplan sectors** (Grande Motte, Tovière, Palet, Aiguille Percée; Bellevarde, Solaise, Le Fornet,
+  Pissaillas), short enough for the run filter chips. The researchers' longer place names are kept in research as
+  `sub_area_research` / `sub_area_detail`. Two season areas (one per resort).
+- **Seasons** (Lead decision): Tignes 21 Nov 2026–2 May 2027; Val d'Isère and the link 28 Nov 2026–2 May 2027. The link chairs and
+  gondola Tovière, Tommeuses and Fresse carry `season.from` 28 Nov; Bollin and Tufs keep the Tignes dates (they also serve Val
+  Claret's own runs).
+- **Lifts:** the 72 Lumiplan winter lifts (Panoramique and Termignon, summer only, moved to `summer_only_left_out`). 8 magic
+  carpets are not drawn (pipeline rule), so 64 lifts are on the map. Val d'Isère's TK Lanches is "Lanches (La Daille)" (the app
+  keys lift cards by name; Tignes has the TSD Lanches); `name_official` keeps "Lanches".
+- **Funiculars:** Perce-Neige (Val Claret → Grande Motte glacier, the only way up to the glacier) and Funival (La Daille →
+  Bellevarde) are OSM `railway=funicular`, which the pipeline doesn't fetch. `build.py` adds them (Perce-Neige: 3 OSM pieces
+  joined; Funival: tunnel + bridge joined) tagged as gondola-type lifts. A third `railway=funicular` way called "Brévières"
+  (224880916, not the Brévières gondola) is left out: by name it would have replaced the gondola.
+- **Run key = resort + name** (Lead decision): Génépy, Face and Signal exist in both resorts and sit in different sectors, so the
+  sub-area keeps them apart. **Live status matches by `lumiplan_id`:** 64 of 64 drawn lifts and 150 of 150 drawn official runs
+  match an id in the saved dynamic feed (`research/live_sample_lumiplay_dynamic.json`, parsed by `LiveParsers.lumiplay`).
+  Per-run live status: cards say "run open / closed" (Lead decision 2).
+- **Split runs:** Diebold haut / bas share all their OSM ways (all named "Diebold"); `nameRuns` gives the top section (Bellevarde
+  2688 m → 2262 m) and the bottom section (La Daille gondola top → La Daille) their own names. OK haut / bas and Orange haut /
+  bas each have one OSM line: OK is split by OSM's own pieces ("Coupe du Monde" top piece, "OK" lower pieces); Orange is drawn as
+  "Orange haut" only (one 1.6 km line; Orange bas not drawn). The Diebold and OK sections carried the same Lumiplan length for
+  both halves (copied, `length_confirm`), so `length_m` is null for those four and the cards show the map's length.
+- **Off-piste and summer lines removed** (`removeRuns`, 21 ways): Vallons de la Sache, Vallée Perdue, Les Grands Vallons, Col
+  Pers, Pylônes, the Grande Balme couloirs and old drag line, the Table d'orientation couloir, three unnamed glacier lines, a
+  6.4 km unnamed loop and a 4.2 km unnamed descent to Le Manchet (OSM freeride / backcountry, not on the official list, not
+  secured: the router would send people down them), plus the summer runs Termignon and Leisse and the "Parking Ski d'été"
+  link. Official runs that OSM tags as freeride (Cugnaï, Marmottons, Tunnel, Pâquerettes, Épilobe, Golf…) are kept with the
+  official colour.
+- **Unofficial OSM runs kept** (21 names, OSM colour): race and training stadiums, park features, short links (Accès Merles,
+  Liaison Myrtilles Pitots, Chemin des Côves, Chemin vers le Lavachet), Saxifrage, Cognon, Trolles, Triffollet, Mont Blanc.
+  They are mapped as pistes and some are the only link the router has (Triffollet down to La Daille).
+- **Validation run "La Face de Bellevarde"** is "Face" on the official list (sub-area Bellevarde). It is checked against the
+  race course (2988 m, 959 m, 2807 → 1848 m), because the OSM line is the race line; Lumiplan's 2561 m is kept as
+  `length_lumiplan_m`.
+- **Buses:** `lift_access` rewritten in the shape the pipeline reads (lift, `lumiplan_id`, stops joined by ";", lines by ",");
+  TC Brévières top and TSD Manchet are not routed (why in `lift_access_not_routed`). Per-stop `first` times are **estimates**
+  (`first_estimated: true`): the line's first departure plus its share of the published end-to-end time (Tignes 2100: 15 min
+  Lavachet → Val Claret, 10 min back; Tignes – Val d'Isère shuttle 10 min), else 18 km/h on the straight-line distance. Only
+  ride times between stops depend on them.
+- **Weather point:** Tovière gondola top, 2687 m (Lead decision). **Sun Bar** left out; **L'Étincelle** is a town spot (Lead).
+- **Town labels** sit at each village's main lift base (Val Claret funicular / Tufs, Le Lac Tovière, Le Lavachet drag, Tignes 1800
+  Les Boisses gondola, Les Brévières gondola, La Daille gondola / Funival, Val d'Isère Solaise / Olympique, Le Fornet cable car).
+- **Default walk run:** Double M; default route Tignes Le Lac → La Folie Douce.
+- **Camera:** whole area: r 18,500 m desktop, 39,000 m phone, centre 1.5 km south of the origin, looking north.
+- **Booking towns:** Tignes (stays Tignes, Le Lac, Val Claret) and Val d'Isère, each with a description and `levels` from the map
+  (share of named run length, as `trip.js tripMix` works it out): Tignes G 6 / B 42 / R 25 / K 22 / O 5 % (99.8 km, 30 lifts),
+  Val d'Isère 16 / 36 / 33 / 13 / 3 % (114.6 km, 34 lifts). Official counts in each `levels.how`.
+- **Research edits by the Builder** (marked `Builder 2 Dec 2026`, listed in each file's `builder_edits`): sector names, the 72
+  winter lifts, Lanches (La Daille), Grande Motte top 3456, link-lift dates, hut sectors, `lift_access` shape and estimated
+  per-stop times, the Face validation entry, the four copied section lengths nulled.
+
+## Section 2 checklist (evidence)
+
+Screenshots: `source/shots/tignes-val-disere/` (git-ignored), `desktop-*.png` 1280 × 800 and `mobile-*.png` 390 × 844, made by
+`checks/shots.py` through `source/pipeline/shot.py` on the assembled page (`?region=tignes-val-disere&dev=1`, clock faked to
+Fri 15 Jan 2027 11:30 Paris, Math.random seeded). Console: no page errors and no warnings; the only failed request is the
+harness's own blocked weather call.
+
+### Map and terrain
+- [x] **3D terrain, Overview / Walk / Follow:** `*-overview` (whole area), `*-walk`, `*-follow`, `*-over2`.
+- [x] **Runs from OSM, checked against the official list:** 150 of 175 official runs and parks drawn with the official name and
+  colour (no numbers). The 25 not in OSM are 11 parks / stadiums and 14 runs (list in the build block). 31 OSM colours overridden
+  by the official ones; 19 off-piste / summer ways removed by `removeRuns` (2 more listed there are closed loops the pipeline
+  never drew), 18 duplicates. Map length by kind: blue 90.1, red 69.2, black 37.1,
+  green 25.5 km, parks 12.0 km, ski paths 0.6 km (234 km; the resorts say 300 km).
+- [x] **Lifts:** 64 of 72 drawn: 38 chairs, 15 drags, 11 gondolas / cable cars / funiculars; the 8 not drawn are magic carpets.
+  Base/top altitude, ride minutes and hours from Lumiplan on all 64; per-lift season on the 3 link lifts. **Direction:** every
+  lift oriented by its official altitudes; 0 drawn the wrong way in OSM. 125 of 128 stations within ±15 m (outliers below).
+- [x] **Run cards:** colour, length (official where published), drop, gradients, sun window (shared card code).
+- [x] **Arrows, route focus, poles, trees, cabins:** `*-route` / `*-route-easy` (route focus), `*-hut` (arrows, trees from
+  `forest.txt`: 74 % at 1600 m, 11 % at 2100 m, none above 2300 m), `*-ride` (Tovière gondola cabins and pylons).
+- [x] **Real local sun:** Europe/Paris; the chip shows "Sun in the south" at 11:30.
+
+### Towns
+- [x] **OSM buildings and streets, every village:** 8 boxes, 2,061 buildings (table in the build block). Shots: `*-val-claret`,
+  `*-le-lac`, `*-lavachet`, `*-tignes-1800`, `*-brevieres`, `*-la-daille`, `*-vdi-centre`, `*-le-fornet` (buildings, street
+  names such as Avenue de la Grande Motte, Place de la Vanoise, Route des Ruines, and the town spots).
+- [x] **Procedural chalets only where OSM has none:** shared code (only around a town label, outside its OSM box).
+- [x] **Roads, buses, walk edges:** 135 bus + 47 walk links between lift bottom stations (`roads.json`) from the 12 lines.
+  Routing checks on Fri 15 Jan: Les Brévières 09:00 → Val Claret by the Brévières and Les Boisses gondolas, Aiguille Rouge and
+  Paquis (49 min); Val Claret → Le Panoramic by the Perce-Neige funicular (10 min); Val d'Isère 14:00 → Tignes Le Lac by the
+  Olympique and Tommeuses (27 min); Le Fornet 15:00 → Tignes 1800 by bus (Valbus + the Tignes – Val d'Isère shuttle, 51 min).
+
+### Places
+- [x] **Huts and après:** 24 huts (5 après), hours on 24, phone on 22, elevation on all. `*-hut` (La Folie Douce: après tag,
+  hours, description, phone, Directions / Add as stop / Add to plan), `*-hut2` (Le Panoramic, Grande Motte).
+- [x] **Town spots:** 60 in their own layer (bars 23, restaurants 19, après 12, night 6; Val d'Isère centre 20, Val Claret 17,
+  Le Lac 9, Le Lavachet 7, La Daille 4, Les Brévières 2, Le Fornet 1; Tignes 1800 has none confirmed for 2026/27).
+- [x] **Google Maps / Go here / Add as stop / Start here / Save place:** shared card code (hut card shots).
+
+### Routing and live data
+- [x] **Quickest / no blacks / easiest:** Tignes Le Lac → stop La Folie Douce (45 min) → Le Fornet, 15 Jan 09:00: quickest
+  Tovière, Crêtes (black) → Rocs → Violettes → Creux → Verte → Triffollet, La Daille gondola, bus (1 h 38); no blacks starts on Rocs
+  (red) instead; easiest takes Creux → Verte → Diebold bas, blue only (1 h 40, `*-route-easy`).
+- [x] **Multi-stop with stay times:** the same route (`*-route`).
+- [x] **Season dates per sub-area and per lift:** Sat 28 Nov, Tignes Le Lac → Val d'Isère goes over the link (Tovière,
+  Marmottes); on Wed 25 Nov the link lifts are out and the route uses Tufs (open with Tignes). See Known gaps: runs are not
+  season-gated by the app.
+- [x] **Lift times:** every lift step shows its last ride (Tovière 16:30, Perce-Neige 16:00, Brévières 16:40, Marmottes 16:45).
+- [~] **Live status:** `live.adapter` "lumiplan" (shared adapter in status.js, Lumiplay `dynamicPoiData`); all 64 lift ids and
+  150 run ids match the saved feed. Not seen live here (the harness blocks other hosts); the daytime read is the Verifier's
+  (Lead decision 3).
+- [x] **Weather chip:** Tovière gondola top, 45.4558 N 6.9196 E, 2687 m (chip in every shot; "--°" because the harness blocks
+  Open-Meteo).
+
+### Everything else
+- [x] **Ski days:** `node source/regions/tignes-val-disere/checks/skiday_lap.mjs` → PASS: Palafour, Anémone, Tovière gondola,
+  40 min at La Tovière, Piste Henri (all its pieces) to Val Claret, Tignes 2100 bus back to Le Lac = 2 lifts, 2 runs
+  ("Anémone", "Piste Henri"), the La Tovière stop; the bus ride is neither a lift nor a run.
+- [x] **GPS area box:** the area's own grid (bbox above). No `gpsExclude`: nothing out of scope is drawn inside the box (the
+  Termignon and Champagny / Rosolin drags are left out as not official; Bonneval is outside).
+- [x] **My places, après check, route home:** shared code; the Après chip lists 5 après huts and 12 après spots.
+- [x] **Plans, reservations, pins in the DB:** `db/seed_tignes_val_disere.sql` applied twice on a throwaway local Postgres
+  (TCP on 127.0.0.1, deleted after) after migrations 001–009: 92 places both times, all 84 huts and spots with an area
+  (Tignes 40, Val d'Isère 44), the 8 towns with none; `regions` shows tignes-val-disere hidden. Not run on Neon.
+- [x] **Trip finder:** `bookingTowns` Tignes and Val d'Isère (above).
+- [x] **Offline / remote areas:** `publish.py` run: validate passed, `regions/tignes-val-disere/` published (10 files), the
+  catalogue lists it with `hidden: true`, `009_region_catalogue_seed.sql` regenerated (006 unchanged: it holds visible areas
+  only). The website path was tested (shot.py); the phone path (`tests/areas/app.check.mjs`) was not run (optional).
+
+## Validation runs
+
+Official length and drop from research `validation_runs`; model figures from the build block. The pipeline's model length is the
+slope distance; the plan length is the OSM pieces' map length.
+
+| Run | Official | Model (slope) | Plan | Result | Why |
+|---|---|---|---|---|---|
+| Face (Bellevarde) | 2988 m, 959 m (race course) | 3038 m (+1.7 %), 960 m (+0.1 %) | 3431 m (pieces incl. variants) | **Within 5 %** | Against Lumiplan's 2561 m the line is 18.6 % longer: Lumiplan's figure is not the race line. |
+| Sache (Aiguille Percée) | 2777 m, 804 m | 2947 m (+6.1 %), 781 m (−2.9 %) | 2813 m (+1.3 %) | **Within 5 % on plan length** | Lumiplan's lengths look like map (plan) lengths: the plan length is 1.3 % off, the slope length 6 %. Bottom 1836 m vs 1812 m: OSM stops 24 m above the official bottom. |
+| Double M (Grande Motte) | 2950 m, 753 m | 2875 m (−2.6 %), 713 m (−5.3 %) | 3189 m | **Length within, drop just outside** | The official top (2859 m) is the Lanches chair top; OSM's Double M starts at the Rabotch / Epena junction 200 m away at 2819 m on the grid, so 40 m of drop is on other pieces. |
+
+## Lift stations off by more than 15 m
+
+- **Aiguille Rouge top −21, Vallon de l'Iseran base −19:** OSM end points sit a little down-slope of the stations.
+- **Montets top +18:** a drag on the Pissaillas glacier; the 35 m grid at the top end is on the ridge.
+- **Brévières top** now −4 (it was −171 before the stray "Brévières" funicular way was excluded).
+
+## Performance
+
+Published area (`regions/tignes-val-disere/` after `publish.py`): **1,486,427 bytes** in 10 files (limits: 25 MB per area,
+12 MB per file; largest file 476 KB):
+
+| File | Bytes |
+|---|---|
+| osm_towns.json | 476,331 |
+| hm.txt | 465,600 |
+| forest.txt | 232,800 |
+| data.json | 186,893 |
+| roads.json | 39,737 |
+| lifts_official.json | 37,591 |
+| spots.json | 21,941 |
+| runs_official.json | 14,617 |
+| region.json | 6,926 |
+| patches.json | 3,991 |
+
+First load to "map ready" (the loading cover hidden), iPhone viewport 390 × 844 at 3×, 4× CPU throttle, Metal, local server
+(no network latency), two runs each, same measure as `perf_bench.mjs` (run with Python Playwright, as playwright-core isn't
+installed for node here): **Tignes–Val d'Isère 2246 / 2055 ms**, Campiglio 2590 / 2593 ms, Ski Arlberg 2869 / 2755 ms. Gesture
+and Follow frame rates were not measured (`perf_bench.mjs` needs playwright-core).
+
+## Known gaps
+
+- **Run count:** the official map headline says 160 runs (23 green / 67 blue / 41 red / 29 black). Our Lumiplan list has 161 run
+  entries, or **158 distinct runs** because Diebold, OK and Orange are split haut / bas, at 21 / 65 / 45 / 29. Black matches;
+  green, blue and red differ by 2 / 2 / 4 (colour splits on the map). Our list stands (Lead decision 4).
+- **25 official runs / parks not in OSM** (build block), among them Orange bas, Stade Olympique, Les Gamelles, Arcelle, Col,
+  Airelles, Bergerie, Buis, Balmes, Chartreux, Dépôt, 3500, and 11 parks / stadiums. Semanmille has no official colour (shown
+  with OSM's).
+- **Funiculars drawn above ground:** Perce-Neige and Funival run in tunnels but are drawn as gondola-type cable lines with
+  cabins (shared lift drawing; card says "Gondola").
+- **Bus ride times between stops are estimates** (only first departure times are published per line in research); GTFS
+  stop_times would replace them.
+- **Runs are not season-gated by the app** (only lifts are): between 21 and 27 Nov the router could send someone from Tufs down
+  Val d'Isère runs before that side opens. Shared routing code (Request for the Lead); this season that week is past.
+- **Live status not seen live:** waits for the Verifier's daytime read. Lumiplan terms: owner flag in STATUS.md.
+- **Tignes 1800** has no confirmed town spot; Le Fornet 1, Les Brévières 2.
+- **Gesture / Follow fps not measured** (above).
+
 <!-- build_region:start -->
 ## Build report (build_region.py)
 

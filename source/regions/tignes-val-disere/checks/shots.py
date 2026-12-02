@@ -20,11 +20,11 @@ SC = {
           ('follow', ["js:" + C + "c.setMode('follow')"]),
           ('over2', ["js:" + C + "c.setMode('over')"]), ],
  'route': [('route', ["js:" + C + T9 + "c.setA(f('Tignes Le Lac'));c.addStop(h(/^La Folie Douce/),45);c.setB(f('Le Fornet'))"]),
-           ('route-easy', ["js:" + C + "document.getElementById('rMode').value='easy';c.findRoute()"]), ],
+           ('route-easy', ["js:" + C + "document.querySelector('#rMode [data-m=easy]').click();c.findRoute()"]), ],
  'cards': [('hut', ["js:" + C + "const p=P[h(/^La Folie Douce/)];c.showCard('hut',p.hut);" + look('p', 2200)]),
            ('hut2', ["js:" + C + "const p=P[h(/^Le Panoramic/)];c.showCard('hut',p.hut);" + look('p', 2600)]),
            ('lift', ["js:" + C + "const p=P.find(p=>p.n==='Top of Funiculaire Perce-Neige');c.showCard('lift',p.lift);" + look('p', 3000)]),
-           ('ride', ["js:" + C + "const i=window.__RG.data.lifts.findIndex(l=>l.n==='Tovière');c.startRide('l'+i,'follow')", 'wait:6000']), ],
+           ('ride', ["js:" + C + "const i=window.__RG.data.lifts.findIndex(l=>l.n==='Tovière');c.startRide('l'+i,'follow')", 'wait:30000']), ],
  'towns': [(k, ["js:" + C + look(f"P[f({n!r})]", 1100)]) for k, n in TOWNS],
 }
 env = dict(os.environ, FAKE='1800009000000', SEED='1', QUERY='?region=tignes-val-disere&dev=1', THREE_JS=THREE,
