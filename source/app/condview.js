@@ -55,7 +55,7 @@ const CondView=(()=>{
   const n=x=>x==null?'–':o.fS?o.fS(x):Math.round(x)+' cm',dir=d=>d==null?'':['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];
   const vis=v(h.vis),cc=v(h.cc),fl=v(h.fl),tw=v(top.w),tg=v(top.g);
   const fresh=k>=0&&k<h.n;
-  return`<div class="cvwx"><div class="cvoffh"><b>Weather</b><small>forecast model, not measured</small></div>
+  return`<div class="cvwx"><div class="cvoffh"><b>Weather</b><small>forecast model, not measured${o.factsOnly?'; weather facts only, not an off-piste suggestion':''}</small></div>
    ${fresh?`<div class="cvgrid"><div><small>Base (${E(o.fZ(base.z))})</small><b>${E(o.fT(v(base.t)))}</b></div><div><small>Top (${E(o.fZ(top.z))})</small><b>${E(o.fT(v(top.t)))}</b></div>
    <div><small>Wind at the top</small><b>${tw==null?'–':E(o.fW(tw))}${tw!=null&&tw>=5?' '+dir(v(top.d)):''}</b>${tg!=null&&tg>(tw||0)+10?`<small>gusts ${E(o.fW(tg))}</small>`:''}</div>
    <div><small>Freezing level</small><b>${fl==null?'–':E(o.fZ(fl))}</b></div><div><small>Cloud</small><b>${cc==null?'–':Math.round(cc)+'%'}</b></div><div><small>Visibility</small><b>${vis==null?'–':o.fV?o.fV(vis):vis>=10000?'over 10 km':vis>=1000?(vis/1000).toFixed(1)+' km':Math.round(vis)+' m'}</b></div></div>`
@@ -72,8 +72,12 @@ const CondView=(()=>{
    <p class="cvnote">${E(SR.CAVEAT)}</p></div>`}
  function view(st,brief,o){const fT=o.fT||(v=>v==null?'–':Math.round(v)+'°'),fZ=o.fZ||(v=>Math.round(v).toLocaleString('en-GB')+' m'),fW=o.fW||(v=>Math.round(v)+' km/h');o=Object.assign({},o,{fT,fZ,fW});
   const bs=st.bulletins,iss=issuerList(bs),by=byBull(bs),out=[];
-  out.push(`<div class="lh cvh"><h3 style="margin:0">Off-piste conditions</h3><small>${E(o.name||'')} · ${E(dayName(st.skiDay))}${brief&&brief.at?` · brief from ${E(when(brief.at,o.tz))}${o.offline?' (kept on this phone)':''}`:''}</small></div>`);
+  out.push(`<div class="lh cvh"><h3 style="margin:0">Off-piste conditions</h3><small>${E(o.name||'')} · ${E(dayName(st.current&&st.bulletinDay?st.bulletinDay:st.skiDay))}${brief&&brief.at?` · brief from ${E(when(brief.at,o.tz))}${o.offline?' (kept on this phone)':''}`:''}</small></div>`);
   if(o.devNote)out.push(`<p class="cvdev">${E(o.devNote)}</p>`);
+  // S3: the bulletin shown is for another day than the ski day ahead (e.g. after 17:00, tomorrow's isn't out yet)
+  if(st.current&&st.bulletinDay&&st.bulletinDay!==st.skiDay)out.push(`<p class="cvnote">This is the bulletin for ${E(dayName(st.bulletinDay))}. SkiTrip doesn't have the one for ${E(dayName(st.skiDay))} yet, so there is no snow table for that day.</p>`);
+  // S1: the rider gate (level Advanced Plus + rules accepted); only reachable in ?dev=1
+  if(st.rider===false)out.push(`<p class="cvnote">Off-piste extras (snow table, slope overlay, marked ski routes) show only for Advanced Plus riders who accepted the rules.</p>`);
   if(!st.current){
    out.push(`<div class="cvnone"><b>${E(A.NONE)}</b><p>${st.partial?`There is no current bulletin for part of this area (${E(st.missing.join(', '))}), so SkiTrip shows no off-piste information.`
     :st.reason==='stale'?'The last bulletin SkiTrip has is no longer valid or was published more than 24 hours ago, so SkiTrip shows no off-piste information.'
@@ -82,15 +86,19 @@ const CondView=(()=>{
     <p>${[...new Set((brief&&brief.avalanche?A.srcList(brief.avalanche.source):[]).map(s=>A.SOURCES[s]).filter(Boolean))].map(S=>`<a href="${E(S.link(st.skiDay))}" target="_blank" rel="noopener">${E(S.name)}</a>`).join(' · ')}</p></div>`);
    if(st.partial)bs.forEach(b=>out.push(bulletinBox(b,st,o,true)));
    out.push(weatherBox(brief,o))}
-  else{const lv=st.danger;
-   if(lv>=4){out.push(`<div class="cvwarn cv4"><b>Avalanche danger ${E(lvTxt(lv))} according to ${by}.</b><p>Conditions look unfavourable according to ${by}. SkiTrip makes no off-piste suggestions today.</p></div>`)}
+  else{const lv=st.danger,known=lv===1||lv===2||lv===3||lv===4||lv===5,nr=!known||st.rated===false||(st.unrated&&st.unrated.length>0);
+   const nrNames=()=>{const L=(st.unrated||[]).map(id=>{for(const b of bs){const r=b.regions.find(x=>x.id===id);if(r)return r.name||id}return id});return L.length?` (${E(L.join(', '))})`:''};
+   if(known&&lv>=4){out.push(`<div class="cvwarn cv4"><b>Avalanche danger ${E(lvTxt(lv))} according to ${by}.</b><p>Conditions look unfavourable according to ${by}. SkiTrip makes no off-piste suggestions today.</p></div>`);
+    if(nr)out.push(`<p class="cvnote">The bulletin gives no danger rating for part of this area${nrNames()}.</p>`)}
+   // M1: no usable danger rating (missing, empty, no_rating, unknown value) is never favourable: no verdict, no off-piste content
+   else if(nr){out.push(`<div class="cvnone"><b>Danger not rated</b><p>The bulletin gives no danger rating for ${st.unrated&&st.unrated.length&&st.unrated.length<(st.covered||0)?'part of this area'+nrNames():'this area'}, so SkiTrip shows no off-piste information. Check the avalanche service yourself before going off-piste.</p></div>`)}
    else if(lv===3){out.push(`<div class="cvwarn"><b>Avalanche danger 3 (considerable) according to ${by}.</b><p>Conditions look unfavourable according to ${by}. If you go off-piste today, go with a qualified mountain guide.</p></div>`);
     out.push(flaggedBox(st,o))}
-   else out.push(`<div class="cvok">${chip(lv)}<p>Conditions look ${lv===1?'favourable':'mostly favourable'} according to ${by}: avalanche danger ${E(lvTxt(lv))}.${lv===2?' Note the avalanche problems below.':''}</p></div>`);
-   if(st.split.length)out.push(`<p class="cvsplit">Danger differs across the area: ${st.split.map(s=>`${E(s.name)} ${E(s.lv)}`).join(', ')}. The highest counts.</p>`);
+   else if(lv===1||lv===2)out.push(`<div class="cvok">${chip(lv)}<p>Conditions look ${lv===1?'favourable':'mostly favourable'} according to ${by}: avalanche danger ${E(lvTxt(lv))}.${lv===2?' Note the avalanche problems below.':''}</p></div>`);
+   if(st.split.length)out.push(`<p class="cvsplit">Danger differs across the area: ${st.split.map(s=>`${E(s.name)} ${s.lv==null?'not rated':E(s.lv)}`).join(', ')}. The highest counts.</p>`);
    bs.forEach(b=>out.push(bulletinBox(b,st,o,true)));
-   out.push(weatherBox(brief,o));
-   if(st.allowOffPiste){out.push(tableBox(st,o));
+   out.push(weatherBox(brief,Object.assign({},o,{factsOnly:!st.allowOffPiste||nr||!(lv<=3)})));   // M4: facts at 4–5, never advice
+   if(st.allowOffPiste&&!nr&&lv<=3){out.push(tableBox(st,o));   // belt and braces: the view checks the level itself too
     if(o.overlay)out.push(`<div class="cvov"><div><b>Slope angle and aspect on the map</b><small>Highlights the aspects and elevations the bulletin names. Off by default.</small></div><button id="cvOv" class="${o.overlayOn?'pri':''}">${o.overlayOn?'On':'Off'}</button></div>`);
     if(o.routes&&o.routes.length)out.push(`<div class="cvroutes"><p class="cvsub">Marked ski routes (published by the resort)</p><ul>${o.routes.map(n=>`<li>${E(n)} <small>marked ski route</small></li>`).join('')}</ul><p class="cvnote">Marked and checked by the resort but not groomed; check they are open.</p></div>`)}}
   // always: the source lines, the gear line, the guide line

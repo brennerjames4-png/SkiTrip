@@ -1697,8 +1697,13 @@ void main(){vec2 t=(vXZ-uO)*uS;if(t.x<0.||t.y<0.||t.x>1.||t.y>1.)discard;vec4 c=
  if(/[?&]dev=1\b/.test(location.search)&&grid()){try{const w=document.createElement('div');w.id='slopeDev';
    w.style.cssText='position:fixed;left:8px;bottom:calc(var(--safeB,0px) + 44px);z-index:59;display:flex;gap:6px';
    const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='font:700 12px system-ui;padding:6px 10px;border-radius:14px;border:0;background:#14202b;color:#fff';b.onclick=()=>f(b);w.appendChild(b);return b};
-   btn('Slope overlay',b=>{set(!on);b.style.background=on?'#c2410c':'#14202b'});
-   btn('Flag N/NE/E >2400 m',b=>{const f=!nFlag;flag(f?[{aspects:['N','NE','E'],lower:2400,upper:null}]:[]);b.style.background=nFlag?'#1a237e':'#14202b'});
+   // S4 (Verifier): ?dev=1 also works on the public site, so the overlay button goes through the same gate as the brief's toggle
+   // (Advanced Plus + rules accepted + a current, rated bulletin at 1–3; Conditions turns it off again when that stops)
+   btn('Slope overlay',b=>{const C=window.Conditions;if(!C||typeof C.toggleOverlay!=='function')return;C.toggleOverlay();
+    if(!C.overlayOn()&&typeof showToast==='function')showToast('Slope overlay: only with Advanced Plus, the rules accepted and a current bulletin at danger 1–3');
+    b.style.background=C.overlayOn()?'#c2410c':'#14202b'});
+   // sample flags (not from a bulletin): only on a local dev host, never on the website or in the app
+   if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))btn('Flag N/NE/E >2400 m',b=>{const f=!nFlag;flag(f?[{aspects:['N','NE','E'],lower:2400,upper:null}]:[]);b.style.background=nFlag?'#1a237e':'#14202b'});
    document.body.appendChild(w)}catch(e){}}
  return{available:()=>!!grid(),set,flag,isOn:()=>on,info,cellAt}})();
 
@@ -4002,6 +4007,9 @@ if(typeof module!=='undefined')module.exports=SnowRules;
 //      danger 4–5: bulletin facts only, no snow table, no overlay; danger 3: warning first, guide recommended; never "safe".
 const Avalanche=(()=>{
  const LEVEL={low:1,moderate:2,considerable:3,high:4,very_high:5};
+ // EAWS mainValue -> 1..5, case and spacing ignored ("HIGH", "Very high", "very-high"). no_snow counts as low. Anything else
+ // (missing, "no_rating", unknown words) is null = NOT RATED, and an unrated bulletin never allows off-piste content (fail closed)
+ const levelOf=v=>{if(typeof v!=='string')return null;const k=v.trim().toLowerCase().replace(/[\s-]+/g,'_');return k==='no_snow'?1:LEVEL[k]??null};
  const LEVEL_NAME=['','Low','Moderate','Considerable','High','Very high'];
  const PROBLEM={new_snow:'New snow',wind_slab:'Wind slab',persistent_weak_layers:'Persistent weak layers',wet_snow:'Wet snow',gliding_snow:'Gliding snow',cornices:'Cornices',no_distinct_avalanche_problem:'No distinct avalanche problem',favourable_situation:'Favourable situation'};
  const TEND={increasing:'Increasing',steady:'Steady',decreasing:'Decreasing'};
@@ -4060,7 +4068,7 @@ const Avalanche=(()=>{
   for(const b of list){if(!b||!Array.isArray(b.regions))continue;const regs=b.regions.filter(r=>r&&want.has(r.regionID)).map(r=>({id:r.regionID,name:r.name&&r.name!==r.regionID?r.name:RNAME[r.regionID]||r.regionID}));
    if(!regs.length)continue;const vt=b.validTime||{};
    const d={id:String(b.bulletinID||''),src:source,iss:S.issuer(regs[0].id),pub:ms(b.publicationTime),from:ms(vt.startTime),to:ms(vt.endTime),unsch:!!b.unscheduled,regions:regs,
-    danger:(b.dangerRatings||[]).map(r=>({lv:LEVEL[r.mainValue]??null,v:r.mainValue||null,...elev(r.elevation),per:r.validTimePeriod||'all_day',...(Array.isArray(r.aspects)&&r.aspects.length?{asp:r.aspects.filter(a=>ASPECTS.includes(a))}:{})})),
+    danger:(b.dangerRatings||[]).map(r=>({lv:levelOf(r.mainValue),v:r.mainValue||null,...elev(r.elevation),per:r.validTimePeriod||'all_day',...(Array.isArray(r.aspects)&&r.aspects.length?{asp:r.aspects.filter(a=>ASPECTS.includes(a))}:{})})),
     probs:(b.avalancheProblems||[]).map(p=>({type:p.problemType||null,asp:Array.isArray(p.aspects)?p.aspects.filter(a=>ASPECTS.includes(a)):[],...elev(p.elevation),per:p.validTimePeriod||'all_day',
      ...(p.frequency?{freq:p.frequency}:{}),...(p.avalancheSize!=null?{size:p.avalancheSize}:{}),...(p.snowpackStability?{stab:p.snowpackStability}:{})})),
     tend:(Array.isArray(b.tendency)?b.tendency:b.tendency?[b.tendency]:[]).filter(t=>t&&t.tendencyType).map(t=>({type:t.tendencyType,from:ms(t.validTime&&t.validTime.startTime),to:ms(t.validTime&&t.validTime.endTime)})),
@@ -4080,13 +4088,16 @@ const Avalanche=(()=>{
  const isCurrent=(b,now)=>b.from!=null&&b.to!=null&&b.pub!=null&&now>=b.from&&now<b.to&&now>=b.pub-5*60e3&&now-b.pub<=MAX_AGE;
  const num=x=>typeof x==='number'&&isFinite(x);
  const toM=(v,tl)=>v==='treeline'?tl:num(v)?v:null;
- const maxLv=b=>Math.max(0,...b.danger.map(r=>r.lv??0));
+ // a bulletin is rated only when it has danger ratings and every one of them is a known level (one unrated band = unrated)
+ const lvOf=r=>r&&(num(r.lv)&&r.lv>=1&&r.lv<=5?r.lv:levelOf(r.v));   // r.v again: a copy parsed by an older API with case-sensitive values
+ const rated=b=>!!(b&&Array.isArray(b.danger)&&b.danger.length&&b.danger.every(r=>lvOf(r)!=null));
+ const maxLv=b=>rated(b)?Math.max(...b.danger.map(lvOf)):null;   // null = not rated, never 0
  // the ski day the brief is for: today until 17:00 local, then tomorrow (the evening bulletin covers tomorrow)
  const skiDay=(now,tz)=>localHour(now,tz)>=17?addDay(ymd(now,tz),1):ymd(now,tz);
  // area: {slug, tz, avalanche:{source, regionIds}, treeline}
  function assess(brief,now,area){const av=(area&&area.avalanche)||(brief&&brief.avalanche)||{},ids=av.regionIds||[],tl=(area&&area.treeline)||(brief&&brief.treeline)||2000;
   const st={current:false,partial:false,reason:'none',danger:null,dangerName:'',allowOffPiste:false,warn:false,noSuggest:false,flagged:[],snowTable:null,
-   issuedAt:null,validUntil:null,bulletins:[],missing:[],split:[],issuers:[],skiDay:skiDay(now,(area&&area.tz)||(brief&&brief.tz)),at:brief&&brief.at||null,stale:[]};
+   issuedAt:null,validUntil:null,bulletins:[],missing:[],unrated:[],rated:false,bulletinDay:null,split:[],issuers:[],skiDay:skiDay(now,(area&&area.tz)||(brief&&brief.tz)),at:brief&&brief.at||null,stale:[]};
   if(!brief||!Array.isArray(brief.bulletins)||!ids.length){st.missing=ids.slice();return st}
   const per=ids.map(id=>{const c=brief.bulletins.filter(b=>b.regions.some(r=>r.id===id)&&isCurrent(b,now)).sort((a,b)=>b.pub-a.pub);return{id,b:c[0]||null}});
   st.missing=per.filter(p=>!p.b).map(p=>p.id);
@@ -4095,18 +4106,40 @@ const Avalanche=(()=>{
   if(!bs.length){st.reason=brief.bulletins.length?'stale':'none';return st}
   st.current=!st.missing.length;st.partial=!st.current;st.reason=st.current?'ok':'partial';
   st.issuedAt=Math.max(...bs.map(b=>b.pub));st.validUntil=Math.min(...bs.map(b=>b.to));st.issuers=[...new Set(bs.map(b=>b.iss))];
-  const levels=bs.map(maxLv);st.danger=Math.max(...levels)||null;st.dangerName=st.danger?LEVEL_NAME[st.danger]:'';
+  // the highest level counts; a region whose current bulletin has no usable rating makes the whole area "not rated"
+  st.unrated=per.filter(p=>p.b&&!rated(p.b)).map(p=>p.id);st.covered=per.filter(p=>p.b).length;
+  const levels=bs.map(maxLv).filter(x=>x!=null);st.danger=levels.length?Math.max(...levels):null;st.dangerName=st.danger?LEVEL_NAME[st.danger]:'';
+  st.rated=!st.unrated.length&&st.danger!=null;
+  // the day the shown bulletins are for (validity ends at 17:00/18:00, or midnight for AINEVA: the minute before the end)
+  st.bulletinDay=ymd(st.validUntil-1,(area&&area.tz)||(brief&&brief.tz));
   // per region when the levels differ across the area's regions
   st.split=per.filter(p=>p.b).map(p=>({id:p.id,name:(p.b.regions.find(r=>r.id===p.id)||{}).name||p.id,lv:maxLv(p.b),iss:p.b.iss}));
-  if(new Set(st.split.map(s=>s.lv)).size<2)st.split=[];
+  if(new Set(st.split.map(s=>s.lv)).size<2)st.split=[];   // lv null = not rated
   // aspects/elevations the bulletins flag: every problem, and danger ratings that name aspects (Météo-France's most exposed)
   const fl=[];for(const b of bs){for(const p of b.probs)if(p.asp&&p.asp.length&&p.type!=='no_distinct_avalanche_problem'&&p.type!=='favourable_situation')fl.push({aspects:p.asp.slice(),lower:toM(p.lo,tl),upper:toM(p.hi,tl),type:p.type});
    for(const r of b.danger)if(r.asp&&r.asp.length&&(r.lv||0)>=2)fl.push({aspects:r.asp.slice(),lower:toM(r.lo,tl),upper:toM(r.hi,tl),type:'danger'})}
   const seen=new Set();st.flagged=fl.filter(f=>{const k=f.aspects.join()+'|'+f.lower+'|'+f.upper;if(seen.has(k))return false;seen.add(k);return true});
-  st.warn=st.current&&st.danger===3;st.noSuggest=st.danger!=null&&st.danger>=4;
-  st.allowOffPiste=st.current&&st.danger!=null&&st.danger>=1&&st.danger<=3;
-  st.snowTable=st.allowOffPiste&&brief.tables?brief.tables[st.skiDay]||null:null;
+  st.warn=st.current&&st.rated&&st.danger===3;st.noSuggest=st.danger!=null&&st.danger>=4;
+  st.allowOffPiste=st.current&&st.rated&&st.danger>=1&&st.danger<=3;
+  // the table is for the ski day; shown only when the bulletins shown are that day's too (S3), never otherwise
+  st.snowTable=st.allowOffPiste&&brief.tables&&st.bulletinDay===st.skiDay?brief.tables[st.skiDay]||null:null;
   return st}
+ // S1: the rider on top of the bulletin rules. Off-piste content needs level advanced_plus AND the current rules screen
+ // accepted; otherwise allowOffPiste is false whatever the bulletin says (the Day Planner relies on this alone).
+ function riderGate(st,rider){const ok=!!(rider&&rider.skill==='advanced_plus'&&rider.accepted===true);
+  return Object.assign({},st,{rider:ok},ok?{}:{allowOffPiste:false,snowTable:null})}
+ // M3: keeps the slope overlay inside the rules. o: {state:()=>Conditions-style state, overlay:()=>SlopeOverlay|null}.
+ // check() (on a timer, visibilitychange, level change, every refresh) turns it off and clears the flags as soon as the state
+ // stops allowing off-piste content, and keeps the flags in step with the bulletin while it stays allowed.
+ function overlayGuard(o){let on=false,key='';
+  const flagsOf=st=>(st.flagged||[]).map(f=>({aspects:f.aspects,lower:f.lower,upper:f.upper}));
+  const ov=()=>{try{const x=o.overlay();return x&&typeof x.set==='function'&&typeof x.flag==='function'?x:null}catch(e){return null}};
+  function off(){const x=ov();on=false;key='';if(x){try{x.set(false)}catch(e){}try{x.flag([])}catch(e){}}return false}
+  function turnOn(){const st=o.state(),x=ov();if(!st||!st.allowOffPiste||!x||(x.available&&!x.available()))return off();
+   const f=flagsOf(st);try{x.set(true);x.flag(f)}catch(e){return off()}on=true;key=JSON.stringify(f);return true}
+  function check(){if(!on)return false;const st=o.state();if(!st||!st.allowOffPiste||!ov())return off();
+   const f=flagsOf(st),k=JSON.stringify(f);if(k!==key){key=k;try{ov().flag(f)}catch(e){return off()}}return true}
+  return{turnOn,off,check,toggle:()=>on?off():turnOn(),isOn:()=>on}}
  // does a flagged aspect/elevation overlap this table row (aspects + band)?
  function rowFlagged(flagged,aspects,lo,hi){return flagged.filter(f=>f.aspects.some(a=>aspects.includes(a))&&(f.lower==null||hi==null||hi>f.lower)&&(f.upper==null||lo==null||lo<f.upper))}
 
@@ -4119,14 +4152,14 @@ const Avalanche=(()=>{
   if(H&&SRx){const today=ymd(now,area.tz);try{out.wx={facts:SRx.facts(H,now),hourly:SRx.hourly(H,today,48),src:'Weather data by Open-Meteo.com'}}catch(e){out.wx=null}
    for(const d of [today,addDay(today,1)]){const noon=Date.parse(d+'T11:00:00Z');   // ~noon local: a bulletin valid for that day's skiing
     const cover=area.avalanche.regionIds.map(id=>bulletins.filter(b=>b.regions.some(r=>r.id===id)&&noon>=b.from&&noon<b.to).sort((a,b)=>b.pub-a.pub)[0]);
-    if(cover.some(b=>!b))continue;const lv=Math.max(...cover.map(maxLv));if(!(lv>=1&&lv<=3))continue;
+    if(cover.some(b=>!b||!rated(b)))continue;const lv=Math.max(...cover.map(maxLv));if(!(lv>=1&&lv<=3))continue;
     try{out.tables[d]=SRx.table(H,{date:d,lat:area.lat,lon:area.lon,slug:area.slug,treeline:area.treeline,now,context:'offpiste'})}catch(e){}}}
   return out}
 
  // Dev fixture mode only (?dev=1&cond=<fixture>): the fixture's ski day at 08:00 UTC (09:00 in the Alps) counts as "now", so a
  // past bulletin can be shown. The ski day is the day its validity ends (Euregio/Vorarlberg 17:00, AINEVA midnight, Météo-France 18:00).
  const devNow=bulletins=>{const t=Math.max(...bulletins.map(b=>b.to).filter(x=>x!=null));return isFinite(t)?Date.parse(new Date(t).toISOString().slice(0,10)+'T08:00:00Z'):null};
- return{devNow,LEVEL,LEVEL_NAME,PROBLEM,TEND,ASPECTS,SOURCES,UA,GEAR,GUIDE,NONE,MAX_AGE,parse,merge,assess,isCurrent,brief,sourceFor,srcList,rowFlagged,skiDay,ymd,localHour,addDay,bound}})();
+ return{devNow,levelOf,rated,maxLv,riderGate,overlayGuard,LEVEL,LEVEL_NAME,PROBLEM,TEND,ASPECTS,SOURCES,UA,GEAR,GUIDE,NONE,MAX_AGE,parse,merge,assess,isCurrent,brief,sourceFor,srcList,rowFlagged,skiDay,ymd,localHour,addDay,bound}})();
 if(typeof module!=='undefined')module.exports=Avalanche;
 
 // ---------- the off-piste conditions brief as HTML (pure: state in, markup out, no DOM) ----------
@@ -4186,7 +4219,7 @@ const CondView=(()=>{
   const n=x=>x==null?'–':o.fS?o.fS(x):Math.round(x)+' cm',dir=d=>d==null?'':['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];
   const vis=v(h.vis),cc=v(h.cc),fl=v(h.fl),tw=v(top.w),tg=v(top.g);
   const fresh=k>=0&&k<h.n;
-  return`<div class="cvwx"><div class="cvoffh"><b>Weather</b><small>forecast model, not measured</small></div>
+  return`<div class="cvwx"><div class="cvoffh"><b>Weather</b><small>forecast model, not measured${o.factsOnly?'; weather facts only, not an off-piste suggestion':''}</small></div>
    ${fresh?`<div class="cvgrid"><div><small>Base (${E(o.fZ(base.z))})</small><b>${E(o.fT(v(base.t)))}</b></div><div><small>Top (${E(o.fZ(top.z))})</small><b>${E(o.fT(v(top.t)))}</b></div>
    <div><small>Wind at the top</small><b>${tw==null?'–':E(o.fW(tw))}${tw!=null&&tw>=5?' '+dir(v(top.d)):''}</b>${tg!=null&&tg>(tw||0)+10?`<small>gusts ${E(o.fW(tg))}</small>`:''}</div>
    <div><small>Freezing level</small><b>${fl==null?'–':E(o.fZ(fl))}</b></div><div><small>Cloud</small><b>${cc==null?'–':Math.round(cc)+'%'}</b></div><div><small>Visibility</small><b>${vis==null?'–':o.fV?o.fV(vis):vis>=10000?'over 10 km':vis>=1000?(vis/1000).toFixed(1)+' km':Math.round(vis)+' m'}</b></div></div>`
@@ -4203,8 +4236,12 @@ const CondView=(()=>{
    <p class="cvnote">${E(SR.CAVEAT)}</p></div>`}
  function view(st,brief,o){const fT=o.fT||(v=>v==null?'–':Math.round(v)+'°'),fZ=o.fZ||(v=>Math.round(v).toLocaleString('en-GB')+' m'),fW=o.fW||(v=>Math.round(v)+' km/h');o=Object.assign({},o,{fT,fZ,fW});
   const bs=st.bulletins,iss=issuerList(bs),by=byBull(bs),out=[];
-  out.push(`<div class="lh cvh"><h3 style="margin:0">Off-piste conditions</h3><small>${E(o.name||'')} · ${E(dayName(st.skiDay))}${brief&&brief.at?` · brief from ${E(when(brief.at,o.tz))}${o.offline?' (kept on this phone)':''}`:''}</small></div>`);
+  out.push(`<div class="lh cvh"><h3 style="margin:0">Off-piste conditions</h3><small>${E(o.name||'')} · ${E(dayName(st.current&&st.bulletinDay?st.bulletinDay:st.skiDay))}${brief&&brief.at?` · brief from ${E(when(brief.at,o.tz))}${o.offline?' (kept on this phone)':''}`:''}</small></div>`);
   if(o.devNote)out.push(`<p class="cvdev">${E(o.devNote)}</p>`);
+  // S3: the bulletin shown is for another day than the ski day ahead (e.g. after 17:00, tomorrow's isn't out yet)
+  if(st.current&&st.bulletinDay&&st.bulletinDay!==st.skiDay)out.push(`<p class="cvnote">This is the bulletin for ${E(dayName(st.bulletinDay))}. SkiTrip doesn't have the one for ${E(dayName(st.skiDay))} yet, so there is no snow table for that day.</p>`);
+  // S1: the rider gate (level Advanced Plus + rules accepted); only reachable in ?dev=1
+  if(st.rider===false)out.push(`<p class="cvnote">Off-piste extras (snow table, slope overlay, marked ski routes) show only for Advanced Plus riders who accepted the rules.</p>`);
   if(!st.current){
    out.push(`<div class="cvnone"><b>${E(A.NONE)}</b><p>${st.partial?`There is no current bulletin for part of this area (${E(st.missing.join(', '))}), so SkiTrip shows no off-piste information.`
     :st.reason==='stale'?'The last bulletin SkiTrip has is no longer valid or was published more than 24 hours ago, so SkiTrip shows no off-piste information.'
@@ -4213,15 +4250,19 @@ const CondView=(()=>{
     <p>${[...new Set((brief&&brief.avalanche?A.srcList(brief.avalanche.source):[]).map(s=>A.SOURCES[s]).filter(Boolean))].map(S=>`<a href="${E(S.link(st.skiDay))}" target="_blank" rel="noopener">${E(S.name)}</a>`).join(' · ')}</p></div>`);
    if(st.partial)bs.forEach(b=>out.push(bulletinBox(b,st,o,true)));
    out.push(weatherBox(brief,o))}
-  else{const lv=st.danger;
-   if(lv>=4){out.push(`<div class="cvwarn cv4"><b>Avalanche danger ${E(lvTxt(lv))} according to ${by}.</b><p>Conditions look unfavourable according to ${by}. SkiTrip makes no off-piste suggestions today.</p></div>`)}
+  else{const lv=st.danger,known=lv===1||lv===2||lv===3||lv===4||lv===5,nr=!known||st.rated===false||(st.unrated&&st.unrated.length>0);
+   const nrNames=()=>{const L=(st.unrated||[]).map(id=>{for(const b of bs){const r=b.regions.find(x=>x.id===id);if(r)return r.name||id}return id});return L.length?` (${E(L.join(', '))})`:''};
+   if(known&&lv>=4){out.push(`<div class="cvwarn cv4"><b>Avalanche danger ${E(lvTxt(lv))} according to ${by}.</b><p>Conditions look unfavourable according to ${by}. SkiTrip makes no off-piste suggestions today.</p></div>`);
+    if(nr)out.push(`<p class="cvnote">The bulletin gives no danger rating for part of this area${nrNames()}.</p>`)}
+   // M1: no usable danger rating (missing, empty, no_rating, unknown value) is never favourable: no verdict, no off-piste content
+   else if(nr){out.push(`<div class="cvnone"><b>Danger not rated</b><p>The bulletin gives no danger rating for ${st.unrated&&st.unrated.length&&st.unrated.length<(st.covered||0)?'part of this area'+nrNames():'this area'}, so SkiTrip shows no off-piste information. Check the avalanche service yourself before going off-piste.</p></div>`)}
    else if(lv===3){out.push(`<div class="cvwarn"><b>Avalanche danger 3 (considerable) according to ${by}.</b><p>Conditions look unfavourable according to ${by}. If you go off-piste today, go with a qualified mountain guide.</p></div>`);
     out.push(flaggedBox(st,o))}
-   else out.push(`<div class="cvok">${chip(lv)}<p>Conditions look ${lv===1?'favourable':'mostly favourable'} according to ${by}: avalanche danger ${E(lvTxt(lv))}.${lv===2?' Note the avalanche problems below.':''}</p></div>`);
-   if(st.split.length)out.push(`<p class="cvsplit">Danger differs across the area: ${st.split.map(s=>`${E(s.name)} ${E(s.lv)}`).join(', ')}. The highest counts.</p>`);
+   else if(lv===1||lv===2)out.push(`<div class="cvok">${chip(lv)}<p>Conditions look ${lv===1?'favourable':'mostly favourable'} according to ${by}: avalanche danger ${E(lvTxt(lv))}.${lv===2?' Note the avalanche problems below.':''}</p></div>`);
+   if(st.split.length)out.push(`<p class="cvsplit">Danger differs across the area: ${st.split.map(s=>`${E(s.name)} ${s.lv==null?'not rated':E(s.lv)}`).join(', ')}. The highest counts.</p>`);
    bs.forEach(b=>out.push(bulletinBox(b,st,o,true)));
-   out.push(weatherBox(brief,o));
-   if(st.allowOffPiste){out.push(tableBox(st,o));
+   out.push(weatherBox(brief,Object.assign({},o,{factsOnly:!st.allowOffPiste||nr||!(lv<=3)})));   // M4: facts at 4–5, never advice
+   if(st.allowOffPiste&&!nr&&lv<=3){out.push(tableBox(st,o));   // belt and braces: the view checks the level itself too
     if(o.overlay)out.push(`<div class="cvov"><div><b>Slope angle and aspect on the map</b><small>Highlights the aspects and elevations the bulletin names. Off by default.</small></div><button id="cvOv" class="${o.overlayOn?'pri':''}">${o.overlayOn?'On':'Off'}</button></div>`);
     if(o.routes&&o.routes.length)out.push(`<div class="cvroutes"><p class="cvsub">Marked ski routes (published by the resort)</p><ul>${o.routes.map(n=>`<li>${E(n)} <small>marked ski route</small></li>`).join('')}</ul><p class="cvnote">Marked and checked by the resort but not groomed; check they are open.</p></div>`)}}
   // always: the source lines, the gear line, the guide line
@@ -4245,13 +4286,16 @@ if(typeof module!=='undefined')module.exports=CondView;
 // - Dev / screenshots: ?dev=1&cond=<fixture> (tests/conditions/fixtures/<fixture>.json + wx/<fixture>.json) builds the brief
 //   on the phone; the fixture's ski day (09:00) counts as "now" ONLY in that mode; &condnow=<ISO time> moves "now".
 // - Conditions.state() is what the Day Planner (Session 4) uses: {current, danger, allowOffPiste, warn, noSuggest, flagged,
+//   (allowOffPiste is false unless the rider is Advanced Plus AND accepted the current rules screen: Avalanche.riderGate)
 //   snowTable, issuedAt, validUntil, skiDay, ...}. With no brief, allowOffPiste is false.
 // - Slope overlay (BB2's SlopeOverlay, if present): a toggle in the brief, off by default, only while off-piste content is
+//   allowed for this area. Avalanche.overlayGuard turns it off and clears the flags as soon as that stops: checked every 60 s
+//   (panel open or not), on visibilitychange, on a level change and after every refresh. Another area = a page reload = off.
 //   allowed; it gets the bulletin's flagged aspects/elevations. Switched off whenever the state stops allowing it.
 {const CK=RKEY('urc_cond'),DEVQ=new URLSearchParams(location.search),DEVC=/[?&]dev=1\b/.test(location.search),FIX=DEVC?DEVQ.get('cond'):null;
  const SERVER=NAT||/github\.io$/.test(location.hostname)||location.port==='8765';
  const AREA=()=>({slug:REG.slug,tz:REG.tz,lat:(REG.origin||{}).lat,lon:(REG.origin||{}).lon,avalanche:REG.avalanche||null,treeline:SnowRules.TREELINE[REG.slug]||2000});
- const C={brief:null,area:null,fixNow:null,devNote:'',t:0,busy:false,err:'',ov:false,offline:false};
+ const C={brief:null,area:null,fixNow:null,devNote:'',t:0,busy:false,err:'',offline:false};
  try{const b=JSON.parse(localStorage.getItem(CK)||'null');if(b&&b.v===1&&Array.isArray(b.bulletins))C.brief=b}catch(e){}
  const now=()=>C.fixNow??Date.now();
  const css=document.createElement('style');css.textContent=`
@@ -4286,12 +4330,13 @@ if(typeof module!=='undefined')module.exports=CondView;
  const vis=v=>units.d==='i'?(v>=16000?'over 10 mi':v>=1609?(v/1609).toFixed(1)+' mi':Math.round(v*3.281).toLocaleString('en-US')+' ft'):v>=10000?'over 10 km':v>=1000?(v/1000).toFixed(1)+' km':Math.round(v)+' m';
  const kmh=v=>units.d==='i'?Math.round(v/1.609)+' mph':Math.round(v)+' km/h';
  const routes=()=>{const seen=new Set();return(D.runs||[]).filter(r=>r.k==='U'&&r.n&&!seen.has(r.n)&&seen.add(r.n)).map(r=>r.n).sort((a,b)=>a.localeCompare(b))};
- const overlayOK=()=>typeof SlopeOverlay!=='undefined'&&SlopeOverlay&&typeof SlopeOverlay.available==='function'&&SlopeOverlay.available();
+ const overlayOK=()=>typeof SlopeOverlay!=='undefined'&&SlopeOverlay&&typeof SlopeOverlay.available==='function'&&SlopeOverlay.available()&&!(C.area&&C.area.slug!==REG.slug);
  // ---- the state the rest of the app (Day Planner) reads ----
- function state(t){const area=C.area||AREA();if(!area.avalanche)return Avalanche.assess(null,t??now(),area);
-  const st=Avalanche.assess(C.brief,t??now(),area);
-  if(!st.allowOffPiste&&C.ov){C.ov=false;try{SlopeOverlay.set(false);SlopeOverlay.flag([])}catch(e){}}   // the overlay never outlives the rules
-  return st}
+ const rider=()=>({skill:typeof mySkill==='function'?mySkill():'',accepted:typeof apAccepted==='function'&&apAccepted()===true});
+ function state(t){const area=C.area||AREA();
+  return Avalanche.riderGate(Avalanche.assess(area.avalanche?C.brief:null,t??now(),area),rider())}   // S1: level + rules on top of the bulletin
+ // M3: the overlay never outlives the rules (this area only; a fixture for another area never drives it)
+ const guard=Avalanche.overlayGuard({state:()=>{const s=state();return overlayOK()?s:Object.assign({},s,{allowOffPiste:false})},overlay:()=>typeof SlopeOverlay!=='undefined'?SlopeOverlay:null});
  // ---- fetching (trip API) and the dev fixture ----
  async function load(force){if(FIX)return loadFix();if(!SERVER||!REG.avalanche||C.busy)return;if(!force&&C.brief&&Date.now()-C.t<30*60e3)return;
   C.busy=true;C.t=Date.now();
@@ -4300,7 +4345,7 @@ if(typeof module!=='undefined')module.exports=CondView;
    if(!C.brief||b.at>=C.brief.at){C.brief=b;try{localStorage.setItem(CK,JSON.stringify(b))}catch(e){}}C.err='';C.offline=false}
   catch(e){C.err='Couldn’t refresh: '+(navigator.onLine===false?'no connection':e.message);C.offline=!!C.brief;C.t=Date.now()-25*60e3}   // retry in ~5 min
   finally{C.busy=false}
-  if(open())render()}
+  guard.check();if(open())render()}
  async function loadFix(){if(C.fixLoaded)return;C.fixLoaded=true;const slug=FIX.replace(/-(calm|high)$/,'');
   try{const g=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
    const [json,H,reg]=await Promise.all([g(`tests/conditions/fixtures/${FIX}.json`),g(`tests/conditions/fixtures/wx/${FIX}.json`).catch(()=>null),slug===REG.slug?Promise.resolve(REG):g(`regions/${slug}/region.json`)]);
@@ -4310,18 +4355,17 @@ if(typeof module!=='undefined')module.exports=CondView;
    C.area=area;C.fixNow=t;C.brief=Avalanche.brief(area,bs,H,[{key:'fixture',ok:true}],Avalanche.devNow(bs),SnowRules);
    C.devNote=`Dev fixture "${FIX}"${slug!==REG.slug?` (${reg.shortName||slug})`:''}: ${new Date(t).toISOString().slice(0,16).replace('T',' ')} UTC counts as now, in dev mode only.`}
   catch(e){C.err='Fixture: '+e.message}
-  if(open())render()}
+  guard.check();if(open())render()}
  // ---- the panel (in the list sheet, like Ski days) ----
  const open=()=>curList==='cond'&&!listp.classList.contains('hide')&&apAccepted();   // not while the rules screen is up
  function render(){if(!REG.avalanche&&!FIX){listp.innerHTML='<div class="lh"><h3 style="margin:0">Off-piste conditions</h3></div><p class="note">There is no avalanche bulletin source for this area yet, so SkiTrip shows no off-piste information here.</p>';return}
   const st=state(),reg=C.area&&C.area.slug!==REG.slug?C.area:null;
   let h=CondView.view(st,C.brief,{name:reg?reg.name||reg.slug:REG.shortName||REG.name,tz:(C.area||AREA()).tz,now:now(),fT:v=>v==null?'–':uTemp(v),fZ:v=>v==null?'–':uAlt(v),fW:kmh,fV:vis,fS:v=>units.d==='i'?Math.round(v/2.54)+' in':Math.round(v)+' cm',
-   routes:reg?[]:routes(),overlay:overlayOK(),overlayOn:C.ov,offline:C.offline||(!FIX&&C.brief&&Date.now()-C.brief.at>60*60e3),devNote:C.devNote});
+   routes:reg?[]:routes(),overlay:overlayOK(),overlayOn:guard.isOn(),offline:C.offline||(!FIX&&C.brief&&Date.now()-C.brief.at>60*60e3),devNote:C.devNote});
   h+=`<div class="cvbar">${FIX?'':`<button id="cvRef">${C.busy?'Refreshing…':'Refresh'}</button>`}</div>${C.err?`<p class="note" style="color:#b42318">${esc(C.err)}</p>`:''}${!SERVER&&!FIX?'<p class="note">Live bulletins come through the trip API, which this page doesn’t call (local preview). Use ?dev=1&cond=&lt;fixture&gt;.</p>':''}`;
   listp.innerHTML=h;
   const rb=listp.querySelector('#cvRef');if(rb)rb.onclick=()=>{load(true);render()};
-  const ob=listp.querySelector('#cvOv');if(ob)ob.onclick=()=>{const s=state();if(!s.allowOffPiste||!overlayOK())return;C.ov=!C.ov;
-   try{SlopeOverlay.set(C.ov);SlopeOverlay.flag(C.ov?s.flagged.map(f=>({aspects:f.aspects,lower:f.lower,upper:f.upper})):[])}catch(e){C.ov=false}render()}}
+  const ob=listp.querySelector('#cvOv');if(ob)ob.onclick=()=>{guard.toggle();render()}}
  function openCond(){closeSugg();card.classList.add('hide');curList='cond';listp.classList.remove('hide');setChip('cond');
   if(!apAccepted()){apAcceptScreen(listp,()=>{render();load()},()=>{listp.classList.add('hide');setChip(null)});return}
   render();load()}
@@ -4330,17 +4374,18 @@ if(typeof module!=='undefined')module.exports=CondView;
  R.setProperty('--i-cond',svgURL('M12 3 2 20h20L12 3zm0 4.5 6.6 11.5H5.4L12 7.5zM11 11v4h2v-4h-2zm0 5v2h2v-2h-2z'));
  const chipB=el('button',{'data-c':'cond'},`${ic('cond')}Off-piste`);
  const syncChip=()=>{const on=DEVC||mySkill()==='advanced_plus';if(on&&!chipB.isConnected){const ref=chips.querySelector('[data-c="days"]');chips.insertBefore(chipB,ref||null)}else if(!on&&chipB.isConnected)chipB.remove()};
- syncChip();addEventListener('skill',()=>{syncChip();if(mySkill()==='advanced_plus')load()});
+ syncChip();addEventListener('skill',()=>{syncChip();guard.check();if(mySkill()==='advanced_plus')load();if(open())render()});   // away from Advanced Plus: overlay off
  addEventListener('units',()=>{if(open())render()});
  // the kept brief ages: redraw while open (a bulletin can run out), refresh every 30 min while open, once at start for AP riders
- setInterval(()=>{if(open()){if(!document.hidden)load();render()}},60e3);
+ setInterval(()=>{guard.check();if(open()){if(!document.hidden)load();render()}},60e3);   // the guard runs with the panel closed too
+ document.addEventListener('visibilitychange',()=>{guard.check();if(!document.hidden&&open())render()});
  if(FIX&&DEVQ.get('condopen')==='1')setTimeout(openCond,300);
  if(mySkill()==='advanced_plus'||FIX)setTimeout(()=>load(),4000);
  // ---- credits (Map panel line and the About text): every bulletin source this area uses ----
  addEventListener('load',()=>{const L=REG.avalanche?Avalanche.srcList(REG.avalanche.source).map(s=>Avalanche.SOURCES[s]).filter(Boolean):[];if(!L.length)return;
   const s=$('hSmall');if(s&&!/Avalanche bulletin/.test(s.textContent))s.textContent+=' '+L.map(x=>x.credit).join(' ');
   const a=document.querySelector('#lyr .attr');if(a&&!/avalanche/i.test(a.innerHTML))a.insertAdjacentHTML('beforeend',' · Avalanche bulletins: '+L.map(x=>`<a href="${esc(x.lic.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', '))});
- window.Conditions={state,open:openCond,refresh:()=>load(true),brief:()=>C.brief}}
+ window.Conditions={state,open:openCond,refresh:()=>load(true),brief:()=>C.brief,check:()=>guard.check(),overlayOn:()=>guard.isOn(),toggleOverlay:()=>{const r=guard.toggle();if(open())render();return r}}}
 
 }
 

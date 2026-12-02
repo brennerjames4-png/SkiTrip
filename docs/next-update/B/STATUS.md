@@ -99,17 +99,52 @@ Real fetch through the API code path, 2 Dec 2026 ~21:27 UTC (all HTTP 200):
 5. **AINEVA evening gap**: keep the strict 24 h rule, or count from the start of validity?
 6. **The gear line says "In Italy this is required by law"** (PLAN §7, verbatim) in Austrian and French areas too. Keep it, or make it per country?
 
+## Verifier fixes (3 Dec 2026, after VERIFY.md FAIL)
+
+Everything now fails closed. Tests: `tests/conditions/gates.test.mjs` (7 tests, edited fixtures, injectable clock).
+- **M1** No usable danger rating (missing, `[]`, `no_rating`, unknown word, or one band unrated) never reads as favourable.
+  The brief says "Danger not rated: the bulletin gives no danger rating for this area, so SkiTrip shows no off-piste
+  information", with no verdict and no off-piste content (`condview.js` ~89–101; the view also checks the level itself before
+  the table, toggle and routes).
+- **M2** A bulletin counts as rated only if it has ratings and every one is a known level (`avalanche.js` `rated`/`maxLv`, ~101).
+  `maxLv` gives null, never 0. If any region of the area has an unrated current bulletin, the area is not rated
+  (`st.unrated`, `st.rated`). Then `allowOffPiste` is false, and there is no table (also none built on the server), no
+  overlay and no routes. Next to a level-4 region, the level-4 message stays, with a note.
+- **S2** EAWS words are parsed ignoring case and spacing (`levelOf`). `no_snow` counts as low. The phone re-reads `v` when an
+  older API copy has `lv` null.
+- **M3** `Avalanche.overlayGuard` (pure, tested with a fake overlay and clock) is the only thing that switches the overlay.
+  `cond.js` runs `guard.check()`:
+  - every 60 s, with the panel open or closed;
+  - on `visibilitychange`;
+  - on every level change;
+  - after every refresh (API and fixture).
+  It turns the overlay off and clears the flags when: the bulletin stops being current (validity, 24 h), danger rises to 4–5,
+  the area is not rated, the rider leaves Advanced Plus, or the brief is for another area. Switching area reloads the page,
+  which starts with the overlay off. While the overlay stays allowed, its flags follow a newer bulletin.
+- **M4** Lead decision: the weather box stays at 4–5. Its subtitle then reads "weather facts only, not an off-piste
+  suggestion", and it holds no advice.
+- **S1** `Conditions.state()` = `Avalanche.riderGate(assess(...), {skill: mySkill(), accepted: apAccepted()})`: `allowOffPiste`
+  and the snow table only for `advanced_plus` with the rules accepted (`true`). In `?dev=1` for other riders, the brief says
+  the extras are for Advanced Plus riders who accepted the rules.
+- **S3** The header names the shown bulletin's day (`st.bulletinDay`). If that isn't the ski day, the brief says so and shows
+  no snow table.
+- **S4** The `?dev=1` "Slope overlay" button goes through `Conditions.toggleOverlay()` (the same gate, kept in check by the
+  guard). The sample-flags button exists only on localhost / 127.0.0.1.
+- **S5** The SEATED comment is back on its own line (`db/api/index.mjs:28`).
+
 ## Tests
 
 | Test | Result |
 |---|---|
-| tests/snowrules (16) + tests/conditions (17) | 33/33 pass |
+| tests/snowrules (16) + tests/conditions (17 + 7 gates) + tests/slope | after the Verifier fixes: 53/53 pass |
+| live, runfacts, weather, conditions, snowrules, slope, strava daylog + skiday (3 Dec) | 104/104 pass |
 | runfacts, weather, live, strava unit (with the above) | 88/89. The one failure is strava/server.test.mjs, which can't find `pg` and was not run (above). |
 | weather chip.check (port 8798 copy) | passed |
 | groups (`run-groups-test.sh`) | 10/10 pass (incl. the new 015 test) |
 | areas: validate_check, run-db-test (5), app.check (ports 8811-8813 copy) | all pass (app.check needed `mobile/node_modules`: a temporary symlink to the main repo's, removed after) |
 | `db/sync_wx.mjs --check`, `db/sync_conditions.mjs --check` | up to date |
-| perf_verify | 3 failures, the same 3 as before (pin label, route focus fades, route clear) |
+| perf_verify (`PAGE=` this worktree, 3 Dec) | 23 PASS, 3 FAIL: the same 3 as before (pin label, route focus fades, route clear) |
+| chip.check, app.check (3 Dec, original ports now free) | both pass |
 
 ## Screenshots (iPhone 375×812, `docs/next-update/screens/`)
 

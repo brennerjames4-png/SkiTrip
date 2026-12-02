@@ -10,13 +10,16 @@
 // - Dev / screenshots: ?dev=1&cond=<fixture> (tests/conditions/fixtures/<fixture>.json + wx/<fixture>.json) builds the brief
 //   on the phone; the fixture's ski day (09:00) counts as "now" ONLY in that mode; &condnow=<ISO time> moves "now".
 // - Conditions.state() is what the Day Planner (Session 4) uses: {current, danger, allowOffPiste, warn, noSuggest, flagged,
+//   (allowOffPiste is false unless the rider is Advanced Plus AND accepted the current rules screen: Avalanche.riderGate)
 //   snowTable, issuedAt, validUntil, skiDay, ...}. With no brief, allowOffPiste is false.
 // - Slope overlay (BB2's SlopeOverlay, if present): a toggle in the brief, off by default, only while off-piste content is
+//   allowed for this area. Avalanche.overlayGuard turns it off and clears the flags as soon as that stops: checked every 60 s
+//   (panel open or not), on visibilitychange, on a level change and after every refresh. Another area = a page reload = off.
 //   allowed; it gets the bulletin's flagged aspects/elevations. Switched off whenever the state stops allowing it.
 {const CK=RKEY('urc_cond'),DEVQ=new URLSearchParams(location.search),DEVC=/[?&]dev=1\b/.test(location.search),FIX=DEVC?DEVQ.get('cond'):null;
  const SERVER=NAT||/github\.io$/.test(location.hostname)||location.port==='8765';
  const AREA=()=>({slug:REG.slug,tz:REG.tz,lat:(REG.origin||{}).lat,lon:(REG.origin||{}).lon,avalanche:REG.avalanche||null,treeline:SnowRules.TREELINE[REG.slug]||2000});
- const C={brief:null,area:null,fixNow:null,devNote:'',t:0,busy:false,err:'',ov:false,offline:false};
+ const C={brief:null,area:null,fixNow:null,devNote:'',t:0,busy:false,err:'',offline:false};
  try{const b=JSON.parse(localStorage.getItem(CK)||'null');if(b&&b.v===1&&Array.isArray(b.bulletins))C.brief=b}catch(e){}
  const now=()=>C.fixNow??Date.now();
  const css=document.createElement('style');css.textContent=`
@@ -51,12 +54,13 @@
  const vis=v=>units.d==='i'?(v>=16000?'over 10 mi':v>=1609?(v/1609).toFixed(1)+' mi':Math.round(v*3.281).toLocaleString('en-US')+' ft'):v>=10000?'over 10 km':v>=1000?(v/1000).toFixed(1)+' km':Math.round(v)+' m';
  const kmh=v=>units.d==='i'?Math.round(v/1.609)+' mph':Math.round(v)+' km/h';
  const routes=()=>{const seen=new Set();return(D.runs||[]).filter(r=>r.k==='U'&&r.n&&!seen.has(r.n)&&seen.add(r.n)).map(r=>r.n).sort((a,b)=>a.localeCompare(b))};
- const overlayOK=()=>typeof SlopeOverlay!=='undefined'&&SlopeOverlay&&typeof SlopeOverlay.available==='function'&&SlopeOverlay.available();
+ const overlayOK=()=>typeof SlopeOverlay!=='undefined'&&SlopeOverlay&&typeof SlopeOverlay.available==='function'&&SlopeOverlay.available()&&!(C.area&&C.area.slug!==REG.slug);
  // ---- the state the rest of the app (Day Planner) reads ----
- function state(t){const area=C.area||AREA();if(!area.avalanche)return Avalanche.assess(null,t??now(),area);
-  const st=Avalanche.assess(C.brief,t??now(),area);
-  if(!st.allowOffPiste&&C.ov){C.ov=false;try{SlopeOverlay.set(false);SlopeOverlay.flag([])}catch(e){}}   // the overlay never outlives the rules
-  return st}
+ const rider=()=>({skill:typeof mySkill==='function'?mySkill():'',accepted:typeof apAccepted==='function'&&apAccepted()===true});
+ function state(t){const area=C.area||AREA();
+  return Avalanche.riderGate(Avalanche.assess(area.avalanche?C.brief:null,t??now(),area),rider())}   // S1: level + rules on top of the bulletin
+ // M3: the overlay never outlives the rules (this area only; a fixture for another area never drives it)
+ const guard=Avalanche.overlayGuard({state:()=>{const s=state();return overlayOK()?s:Object.assign({},s,{allowOffPiste:false})},overlay:()=>typeof SlopeOverlay!=='undefined'?SlopeOverlay:null});
  // ---- fetching (trip API) and the dev fixture ----
  async function load(force){if(FIX)return loadFix();if(!SERVER||!REG.avalanche||C.busy)return;if(!force&&C.brief&&Date.now()-C.t<30*60e3)return;
   C.busy=true;C.t=Date.now();
@@ -65,7 +69,7 @@
    if(!C.brief||b.at>=C.brief.at){C.brief=b;try{localStorage.setItem(CK,JSON.stringify(b))}catch(e){}}C.err='';C.offline=false}
   catch(e){C.err='Couldn’t refresh: '+(navigator.onLine===false?'no connection':e.message);C.offline=!!C.brief;C.t=Date.now()-25*60e3}   // retry in ~5 min
   finally{C.busy=false}
-  if(open())render()}
+  guard.check();if(open())render()}
  async function loadFix(){if(C.fixLoaded)return;C.fixLoaded=true;const slug=FIX.replace(/-(calm|high)$/,'');
   try{const g=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
    const [json,H,reg]=await Promise.all([g(`tests/conditions/fixtures/${FIX}.json`),g(`tests/conditions/fixtures/wx/${FIX}.json`).catch(()=>null),slug===REG.slug?Promise.resolve(REG):g(`regions/${slug}/region.json`)]);
@@ -75,18 +79,17 @@
    C.area=area;C.fixNow=t;C.brief=Avalanche.brief(area,bs,H,[{key:'fixture',ok:true}],Avalanche.devNow(bs),SnowRules);
    C.devNote=`Dev fixture "${FIX}"${slug!==REG.slug?` (${reg.shortName||slug})`:''}: ${new Date(t).toISOString().slice(0,16).replace('T',' ')} UTC counts as now, in dev mode only.`}
   catch(e){C.err='Fixture: '+e.message}
-  if(open())render()}
+  guard.check();if(open())render()}
  // ---- the panel (in the list sheet, like Ski days) ----
  const open=()=>curList==='cond'&&!listp.classList.contains('hide')&&apAccepted();   // not while the rules screen is up
  function render(){if(!REG.avalanche&&!FIX){listp.innerHTML='<div class="lh"><h3 style="margin:0">Off-piste conditions</h3></div><p class="note">There is no avalanche bulletin source for this area yet, so SkiTrip shows no off-piste information here.</p>';return}
   const st=state(),reg=C.area&&C.area.slug!==REG.slug?C.area:null;
   let h=CondView.view(st,C.brief,{name:reg?reg.name||reg.slug:REG.shortName||REG.name,tz:(C.area||AREA()).tz,now:now(),fT:v=>v==null?'–':uTemp(v),fZ:v=>v==null?'–':uAlt(v),fW:kmh,fV:vis,fS:v=>units.d==='i'?Math.round(v/2.54)+' in':Math.round(v)+' cm',
-   routes:reg?[]:routes(),overlay:overlayOK(),overlayOn:C.ov,offline:C.offline||(!FIX&&C.brief&&Date.now()-C.brief.at>60*60e3),devNote:C.devNote});
+   routes:reg?[]:routes(),overlay:overlayOK(),overlayOn:guard.isOn(),offline:C.offline||(!FIX&&C.brief&&Date.now()-C.brief.at>60*60e3),devNote:C.devNote});
   h+=`<div class="cvbar">${FIX?'':`<button id="cvRef">${C.busy?'Refreshing…':'Refresh'}</button>`}</div>${C.err?`<p class="note" style="color:#b42318">${esc(C.err)}</p>`:''}${!SERVER&&!FIX?'<p class="note">Live bulletins come through the trip API, which this page doesn’t call (local preview). Use ?dev=1&cond=&lt;fixture&gt;.</p>':''}`;
   listp.innerHTML=h;
   const rb=listp.querySelector('#cvRef');if(rb)rb.onclick=()=>{load(true);render()};
-  const ob=listp.querySelector('#cvOv');if(ob)ob.onclick=()=>{const s=state();if(!s.allowOffPiste||!overlayOK())return;C.ov=!C.ov;
-   try{SlopeOverlay.set(C.ov);SlopeOverlay.flag(C.ov?s.flagged.map(f=>({aspects:f.aspects,lower:f.lower,upper:f.upper})):[])}catch(e){C.ov=false}render()}}
+  const ob=listp.querySelector('#cvOv');if(ob)ob.onclick=()=>{guard.toggle();render()}}
  function openCond(){closeSugg();card.classList.add('hide');curList='cond';listp.classList.remove('hide');setChip('cond');
   if(!apAccepted()){apAcceptScreen(listp,()=>{render();load()},()=>{listp.classList.add('hide');setChip(null)});return}
   render();load()}
@@ -95,14 +98,15 @@
  R.setProperty('--i-cond',svgURL('M12 3 2 20h20L12 3zm0 4.5 6.6 11.5H5.4L12 7.5zM11 11v4h2v-4h-2zm0 5v2h2v-2h-2z'));
  const chipB=el('button',{'data-c':'cond'},`${ic('cond')}Off-piste`);
  const syncChip=()=>{const on=DEVC||mySkill()==='advanced_plus';if(on&&!chipB.isConnected){const ref=chips.querySelector('[data-c="days"]');chips.insertBefore(chipB,ref||null)}else if(!on&&chipB.isConnected)chipB.remove()};
- syncChip();addEventListener('skill',()=>{syncChip();if(mySkill()==='advanced_plus')load()});
+ syncChip();addEventListener('skill',()=>{syncChip();guard.check();if(mySkill()==='advanced_plus')load();if(open())render()});   // away from Advanced Plus: overlay off
  addEventListener('units',()=>{if(open())render()});
  // the kept brief ages: redraw while open (a bulletin can run out), refresh every 30 min while open, once at start for AP riders
- setInterval(()=>{if(open()){if(!document.hidden)load();render()}},60e3);
+ setInterval(()=>{guard.check();if(open()){if(!document.hidden)load();render()}},60e3);   // the guard runs with the panel closed too
+ document.addEventListener('visibilitychange',()=>{guard.check();if(!document.hidden&&open())render()});
  if(FIX&&DEVQ.get('condopen')==='1')setTimeout(openCond,300);
  if(mySkill()==='advanced_plus'||FIX)setTimeout(()=>load(),4000);
  // ---- credits (Map panel line and the About text): every bulletin source this area uses ----
  addEventListener('load',()=>{const L=REG.avalanche?Avalanche.srcList(REG.avalanche.source).map(s=>Avalanche.SOURCES[s]).filter(Boolean):[];if(!L.length)return;
   const s=$('hSmall');if(s&&!/Avalanche bulletin/.test(s.textContent))s.textContent+=' '+L.map(x=>x.credit).join(' ');
   const a=document.querySelector('#lyr .attr');if(a&&!/avalanche/i.test(a.innerHTML))a.insertAdjacentHTML('beforeend',' · Avalanche bulletins: '+L.map(x=>`<a href="${esc(x.lic.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', '))});
- window.Conditions={state,open:openCond,refresh:()=>load(true),brief:()=>C.brief}}
+ window.Conditions={state,open:openCond,refresh:()=>load(true),brief:()=>C.brief,check:()=>guard.check(),overlayOn:()=>guard.isOn(),toggleOverlay:()=>{const r=guard.toggle();if(open())render();return r}}}

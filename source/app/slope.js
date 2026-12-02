@@ -80,7 +80,12 @@ void main(){vec2 t=(vXZ-uO)*uS;if(t.x<0.||t.y<0.||t.x>1.||t.y>1.)discard;vec4 c=
  if(/[?&]dev=1\b/.test(location.search)&&grid()){try{const w=document.createElement('div');w.id='slopeDev';
    w.style.cssText='position:fixed;left:8px;bottom:calc(var(--safeB,0px) + 44px);z-index:59;display:flex;gap:6px';
    const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='font:700 12px system-ui;padding:6px 10px;border-radius:14px;border:0;background:#14202b;color:#fff';b.onclick=()=>f(b);w.appendChild(b);return b};
-   btn('Slope overlay',b=>{set(!on);b.style.background=on?'#c2410c':'#14202b'});
-   btn('Flag N/NE/E >2400 m',b=>{const f=!nFlag;flag(f?[{aspects:['N','NE','E'],lower:2400,upper:null}]:[]);b.style.background=nFlag?'#1a237e':'#14202b'});
+   // S4 (Verifier): ?dev=1 also works on the public site, so the overlay button goes through the same gate as the brief's toggle
+   // (Advanced Plus + rules accepted + a current, rated bulletin at 1–3; Conditions turns it off again when that stops)
+   btn('Slope overlay',b=>{const C=window.Conditions;if(!C||typeof C.toggleOverlay!=='function')return;C.toggleOverlay();
+    if(!C.overlayOn()&&typeof showToast==='function')showToast('Slope overlay: only with Advanced Plus, the rules accepted and a current bulletin at danger 1–3');
+    b.style.background=C.overlayOn()?'#c2410c':'#14202b'});
+   // sample flags (not from a bulletin): only on a local dev host, never on the website or in the app
+   if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))btn('Flag N/NE/E >2400 m',b=>{const f=!nFlag;flag(f?[{aspects:['N','NE','E'],lower:2400,upper:null}]:[]);b.style.background=nFlag?'#1a237e':'#14202b'});
    document.body.appendChild(w)}catch(e){}}
  return{available:()=>!!grid(),set,flag,isOn:()=>on,info,cellAt}})();
