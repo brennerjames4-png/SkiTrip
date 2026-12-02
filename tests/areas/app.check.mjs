@@ -182,8 +182,9 @@ try {
     await page.waitForFunction(() => window.SKI_REGIONS.some(r => r.slug === 'new-test-area'), null, { timeout: 15000 });
     assert.ok(apiCalls.includes('regions'));
     await openPicker();
-    assert.match(await cardText('campiglio-dolomiti'), /Downloaded · 58\d KB Remove/);
-    assert.match(await cardText('livigno'), /Not downloaded · 7\d\d KB Download/);
+    // the kept copy includes run_facts.json (about 60 KB): downloads ask for it even though the catalogue lists it under "extra" only
+    assert.match(await cardText('campiglio-dolomiti'), /Downloaded · 6[45]\d KB Remove/);
+    assert.match(await cardText('livigno'), /Not downloaded · 8[01]\d KB Download/);   // with run_facts.json (49 KB)
     assert.match(await cardText('ski-arlberg'), /Not downloaded · 1\.\d MB Download/);
     assert.match(await cardText('new-test-area'), /Brand New Test Area.*Not downloaded · \d+ KB Download/);
     assert.ok(!(await page.$('[data-area="_stub"]')), 'hidden areas stay hidden');

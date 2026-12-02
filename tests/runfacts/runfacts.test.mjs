@@ -1,0 +1,133 @@
+// Run facts (source/regions/<slug>/run_facts.json, made by source/pipeline/run_facts.py).
+// Checks: every named run of every live area has every field with sane values; the level-fit rules hold; the file loads
+// through the app's own loader (app/areas.js build()) and is used by the run card's guard (template.html RF) only when it
+// matches data.json; the published catalogue never lists it in "files" (installed app builds drop an entry naming a file
+// they don't know) but under "extra".
+// Run: node --test tests/runfacts/   (the catalogue test needs python3 source/pipeline/publish.py first; skipped otherwise)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const SRC = path.join(ROOT, 'source');
+const LIVE = ['livigno', 'ski-arlberg', 'campiglio-dolomiti', 'les-3-vallees', 'tignes-val-disere'];
+const LEVELS = ['beginner', 'intermediate', 'advanced', 'advanced_plus'];
+const FLOOR = { G: 'beginner', B: 'beginner', S: 'beginner', R: 'intermediate', P: 'intermediate', K: 'advanced', U: 'advanced_plus' };
+const SOURCES = new Set(['glo30', 'ign-rgealti', 'lombardia-dtm5', 'pat-lidar2009']);
+const read = (slug, f) => JSON.parse(fs.readFileSync(path.join(SRC, 'regions', slug, f), 'utf8'));
+// the band numbers, read from the script so the test follows any tuning
+const PY = fs.readFileSync(path.join(SRC, 'pipeline/run_facts.py'), 'utf8');
+const num = k => +PY.match(new RegExp(`^${k} = ([\\d.]+)`, 'm'))[1];
+const B_MAX = num('BEGINNER_MAX'), B_P50 = num('BEGINNER_PITCH50'), I_MAX = num('INTERMEDIATE_MAX'), MARGIN = num('GLO30_MARGIN');
+
+for (const slug of LIVE) {
+  test(`${slug}: run facts for every run, sane values`, () => {
+    const data = read(slug, 'data.json'), rf = read(slug, 'run_facts.json'), reg = read(slug, 'region.json');
+    assert.equal(rf.format, 1); assert.equal(rf.slug, slug);
+    assert.equal(rf.facts.length, data.runs.length, 'one entry per data.json run');
+    for (const [id, s] of Object.entries(rf.src)) {
+      assert.ok(SOURCES.has(id), `known source ${id}`);
+      assert.ok(s.name && s.licence && s.attribution && typeof s.approx === 'boolean', `source ${id} has name, licence, attribution`);
+    }
+    // altitude range of the area's terrain, with room either side
+    const hb = reg.hBase;
+    data.runs.forEach((r, i) => {
+      const f = rf.facts[i], w = `${slug} run ${i} ${r.n || '(unnamed)'}`;
+      assert.equal(f.n, r.n || '', `${w}: name matches data.json`);
+      if (!r.n) return;
+      for (const k of ['avg', 'max', 'pitch50']) assert.ok(Number.isFinite(f[k]) && f[k] >= 0 && f[k] <= 150, `${w}: ${k} ${f[k]}`);
+      assert.ok(f.max >= f.pitch50 - 0.05, `${w}: max (20 m) ${f.max} >= pitch50 ${f.pitch50}`);
+      assert.ok(f.pitch50 >= f.avg - 0.5 || f.len < 50, `${w}: pitch50 ${f.pitch50} >= avg ${f.avg}`);
+      assert.ok(Array.isArray(f.asp) && ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].includes(f.asp[0]) && f.asp[1] >= 0 && f.asp[1] < 360, `${w}: aspect`);
+      const sector = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.floor(((f.asp[1] + 22.5) % 360) / 45)];
+      assert.equal(sector, f.asp[0], `${w}: aspect label fits its degrees`);
+      assert.ok(Number.isInteger(f.zTop) && Number.isInteger(f.zBot) && f.zTop >= f.zBot, `${w}: zTop ${f.zTop} >= zBot ${f.zBot}`);
+      assert.ok(f.zBot > hb - 50 && f.zTop < 4000, `${w}: altitudes ${f.zBot}-${f.zTop} in range`);
+      assert.ok(Number.isInteger(f.len) && f.len > 0 && Math.abs(f.len - r.L) <= Math.max(25, 0.1 * r.L), `${w}: len ${f.len} vs data.json L ${r.L}`);
+      assert.ok(f.avg <= (f.zTop - f.zBot + 1) / Math.max(1, f.len) * 100 + 0.6, `${w}: avg fits drop / len (altitudes are rounded)`);
+      for (const d of ['01-15', '03-15']) {
+        const h = f.sun && f.sun[d];
+        assert.ok(Array.isArray(h) && h.length === 10 && h.every(v => Number.isInteger(v) && v >= 0 && v <= 100), `${w}: sun ${d}`);
+      }
+      assert.ok(Array.isArray(f.fit) && LEVELS.includes(f.fit[0]) && typeof f.fit[1] === 'string' && f.fit[1].length > 5, `${w}: fit`);
+      assert.ok(SOURCES.has(f.src) && f.src in rf.src, `${w}: src ${f.src}`);
+    });
+  });
+
+  test(`${slug}: level fit rules`, () => {
+    const data = read(slug, 'data.json'), rf = read(slug, 'run_facts.json');
+    data.runs.forEach((r, i) => {
+      const f = rf.facts[i], w = `${slug} run ${i} ${r.n || ''}`, lv = LEVELS.indexOf(f.fit[0]);
+      assert.ok(lv >= LEVELS.indexOf(FLOOR[r.k] || 'beginner'), `${w}: ${r.k} run is never easier than its colour (${f.fit[0]})`);
+      if (r.k === 'R' || r.k === 'K') assert.notEqual(f.fit[0], 'beginner', `${w}: a red or black is never beginner`);
+      if (r.k === 'U') assert.equal(f.fit[0], 'advanced_plus', `${w}: marked ski routes are advanced_plus`);
+      else assert.notEqual(f.fit[0], 'advanced_plus', `${w}: only marked ski routes are advanced_plus`);
+      if (f.fit[0] === 'beginner') {
+        const m = f.src === 'glo30' ? MARGIN : 0;
+        assert.ok(f.max <= B_MAX - m && f.pitch50 <= B_P50 - m, `${w}: beginner run has max ${f.max} <= ${B_MAX - m} and pitch50 ${f.pitch50} <= ${B_P50 - m}`);
+      }
+      if (f.fit[0] === 'intermediate' && r.k !== 'R' && r.k !== 'P') assert.ok(f.max <= I_MAX, `${w}: intermediate by terrain has max <= ${I_MAX}`);
+      if (f.max > I_MAX) assert.ok(lv >= 2, `${w}: max ${f.max} over ${I_MAX} is at least advanced`);
+    });
+  });
+}
+
+// ---------- the app's loader and the run card's guard ----------
+const AREAS_JS = fs.readFileSync(path.join(SRC, 'app/areas.js'), 'utf8');
+const TEMPLATE = fs.readFileSync(path.join(SRC, 'app/template.html'), 'utf8');
+function fn(src, name) {    // the source of one top-level `function name(...){...}` (brace matched)
+  const i = src.indexOf(`function ${name}(`); assert.ok(i >= 0, `${name} found`);
+  let d = 0, j = src.indexOf('{', i);
+  for (; j < src.length; j++) { if (src[j] === '{') d++; else if (src[j] === '}' && --d === 0) break; }
+  return src.slice(i, j + 1);
+}
+
+test('app/areas.js build() loads run_facts.json, and an area without it (or with a broken copy) still opens', async () => {
+  const ctx = vm.createContext({ Promise, JSON });
+  vm.runInContext(fn(AREAS_JS, 'build'), ctx);
+  const files = { 'data.json': '{"runs":[],"lifts":[]}', 'hm.txt': 'AAAA', 'run_facts.json': '{"format":1,"facts":[]}' };
+  const get = f => f in files ? Promise.resolve(files[f]) : Promise.reject(new Error('404 ' + f));
+  const a = await ctx.build({ files: ['data.json', 'hm.txt', 'run_facts.json'] }, get);
+  assert.deepEqual(JSON.parse(JSON.stringify(a.runFacts)), { format: 1, facts: [] });
+  const b = await ctx.build({ files: ['data.json', 'hm.txt'] }, get);
+  assert.equal(b.runFacts, null);
+  files['run_facts.json'] = '{broken';
+  const c = await ctx.build({ files: ['data.json', 'hm.txt', 'run_facts.json'] }, get);
+  assert.equal(c.runFacts, null, 'a broken copy is ignored');
+});
+
+test('template.html: run facts are used only when they match data.json', () => {
+  const m = TEMPLATE.match(/const RF=\(\(\)=>\{[\s\S]*?return f\}\)\(\);/); assert.ok(m, 'RF guard found');
+  const guard = (runs, facts) => vm.runInNewContext(m[0] + ';RF', { RG: { runFacts: facts }, D: { runs } });
+  const runs = [{ n: 'A' }, { n: null }];
+  const ok = { facts: [{ n: 'A' }, { n: '' }] };
+  assert.equal(guard(runs, ok), ok);
+  assert.equal(guard(runs, null), null);
+  assert.equal(guard(runs, { facts: [{ n: 'A' }] }), null, 'count differs');
+  assert.equal(guard(runs, { facts: [{ n: 'B' }, { n: '' }] }), null, 'name differs');
+  // every live area's real file passes its own data.json
+  for (const slug of LIVE) assert.ok(guard(read(slug, 'data.json').runs, read(slug, 'run_facts.json')), `${slug} file accepted`);
+  assert.match(TEMPLATE, /Gradient about \$\{S\.avg\}% average, \$\{S\.max\}% at its steepest\$\{S\.src\?/);
+});
+
+test('catalogue: run_facts.json is under "extra", never in "files" (installed app builds would drop the area)', { skip: !fs.existsSync(path.join(ROOT, 'regions/catalogue.json')) && 'run publish.py first' }, () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'regions/catalogue.json'), 'utf8'));
+  // the FILES list of the build that is installed today (app/areas.js before run facts)
+  const OLD = ['region.json', 'data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json', 'patches.json', 'runs_official.json', 'lifts_official.json', 'forest.txt'];
+  for (const e of cat.regions) {
+    assert.ok(e.files.every(f => OLD.includes(f.name)), `${e.slug}: every catalogue file is one an installed app knows`);
+    if (LIVE.includes(e.slug)) {
+      assert.ok((e.extra || []).some(f => f.name === 'run_facts.json' && f.bytes > 0), `${e.slug}: run_facts.json listed under extra`);
+      assert.ok(fs.existsSync(path.join(ROOT, 'regions', e.slug, 'run_facts.json')), `${e.slug}: published`);
+    }
+  }
+  // the new clean() keeps it
+  const ctx = vm.createContext({});
+  vm.runInContext(AREAS_JS.match(/const FILES=\[[^\]]*\];/)[0] + AREAS_JS.match(/const EXTRA=\[[^\]]*\];/)[0] +
+    AREAS_JS.match(/const SLUG=[^\n]*/)[0] + fn(AREAS_JS, 'clean') + ';this.clean=clean', ctx);
+  const liv = cat.regions.find(e => e.slug === 'livigno');
+  assert.ok(ctx.clean(liv).files.includes('run_facts.json'));
+});
