@@ -955,13 +955,23 @@ const SEAS=Object.fromEntries(REG.areas.map(a=>[a.name,[dayISO(a.open),dayISO(a.
 const liftArea=L=>areaOf(L.a);
 const hm=s=>{const [h,m]=s.split(':');return +h+m/60};
 // lifts_official.json extras per lift: open (else region liftOpenDefault), rideDown, alsoOpenUntil (extra early days),
-// season {from, to} (lifts that open in stages: the lift runs only inside its own dates and its area's season)
+// season {from, to} (lifts that open in stages: the lift runs only inside its own dates and its area's season),
+// hours [{from, to, open, close}] (hours that change through the season; the research's closes [{from, to, opens, time}] is read
+// the same way), note (shown on the card)
+const hrsOf=l=>{const h=l.hours||(Array.isArray(l.closes)?l.closes:null);return h?h.map(r=>({a:r.from?dayISO(r.from):-1e9,b:r.to?dayISO(r.to):1e9,o:r.open||r.opens||null,c:r.close||r.time||null})).filter(r=>r.o||r.c):null};
 const LOFF=new Map((RG.liftsOff.lifts||[]).map(l=>[l.n,Object.assign({},l,{alsoD:l.alsoOpenUntil?dayISO(l.alsoOpenUntil):null,
- sD:l.season&&(l.season.from||l.season.to)?[l.season.from?dayISO(l.season.from):-1e9,l.season.to?dayISO(l.season.to):1e9]:null})]));
+ sD:l.season&&(l.season.from||l.season.to)?[l.season.from?dayISO(l.season.from):-1e9,l.season.to?dayISO(l.season.to):1e9]:null,hrs:hrsOf(l)})]));
 const OPEN_HM=REG.liftOpenDefault||'08:30',liftOpenHM=L=>(LOFF.get(L.n)||{}).open||OPEN_HM;
+// a lift's first and last ride on a day (the area's local day): the date range covering the day wins; when several do, the
+// shortest (New Year's Eve inside the season), then the first listed. Without ranges: open (or the default) and data.json cl.
+// A last ride at or before the first one is after midnight (Lech–Oberlech until 01:00): closeS adds the day.
+function liftHM(L,day){const x=LOFF.get(L.n),h=x&&x.hrs;let o=liftOpenHM(L),c=L.cl;
+ if(h){const pick=f=>{let best=null;for(const r of h)if(r[f]&&day>=r.a&&day<=r.b&&(!best||r.b-r.a<best.b-best.a))best=r;return best};const ro=pick('o'),rc=pick('c');if(ro)o=ro.o;if(rc)c=rc.c}
+ return{o,c,os:hm(o)*3600,cs:(hm(c)<=hm(o)?hm(c)+24:hm(c))*3600}}
 function liftOpen(L,day){const x=LOFF.get(L.n);if(x&&x.alsoD!=null&&day<=x.alsoD)return true;if(x&&x.sD&&(day<x.sD[0]||day>x.sD[1]))return false;const s=SEAS[liftArea(L)];return day>=s[0]&&day<=s[1]}
 // the season text on a lift card: the lift's own dates when it has them, else its area's
-const liftSeasonTxt=L=>{const x=LOFF.get(L.n);return x&&x.season&&(x.season.from||x.season.to)?`season ${x.season.from?dShort(x.season.from):''}–${x.season.to?dShort(x.season.to):''}`:liftArea(L)+' season'};
+// (only the end known: "season until 18 Apr"; only the start: "season from 5 Dec")
+const liftSeasonTxt=L=>{const x=LOFF.get(L.n),f=x&&x.season&&x.season.from,t=x&&x.season&&x.season.to;return f&&t?`season ${dShort(f)}–${dShort(t)}`:t?`season until ${dShort(t)}`:f?`season from ${dShort(f)}`:liftArea(L)+' season'};
 
 // ---------- routing graph ----------
 const V=[],adj=[];const addV=(x,y,z,info)=>{V.push({x,y,z,info});adj.push([]);return V.length-1};
@@ -1015,14 +1025,13 @@ let rMode='fast';document.querySelectorAll('#rMode button').forEach(b=>b.onclick
 {const N=italyNow();let o='';for(let d=0;d<=SEASON_N;d++)o+=`<option value="${d}">${d===N.day?'Today, ':''}${fmtD(d)}</option>`;$('rDay').innerHTML=o;$('rDay').value=String(Math.max(0,Math.min(SEASON_N,N.day)));
  let t='<option value="now">Leave now</option>';for(let h=8;h<=17;h+=.25)t+=`<option value="${h}">Leave ${fmtT(h)}</option>`;$('rTime').innerHTML=t}
 
-const LIFT_OPEN_S=liftObjs.map(o=>hm(liftOpenHM(o.L))*3600);
 function route(src,dst,t0,day,modeR,ignoreClose){const n=V.length,cost=new Float64Array(n).fill(Infinity),tim=new Float64Array(n),prev=new Int32Array(n).fill(-1),pe=new Array(n),heap=[];
  const push=(c,i)=>{heap.push([c,i]);let k=heap.length-1;while(k>0){const p=(k-1)>>1;if(heap[p][0]<=heap[k][0])break;[heap[p],heap[k]]=[heap[k],heap[p]];k=p}};
  const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let k=0;for(;;){const l=2*k+1,r=l+1;let m=k;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===k)break;[heap[m],heap[k]]=[heap[k],heap[m]];k=m}}return top};
  cost[src]=0;tim[src]=t0;push(0,src);
  while(heap.length){const [c,i]=pop();if(c>cost[i])continue;if(i===dst)break;
   for(const e of adj[i]){let t=e.t;const now=tim[i];
-   if(e.kind==='lift'){const L=liftObjs[e.ref].L,lv=liveLift(e.ref,day);if((lv?!lv.open:!liftOpen(L,day))&&!ignoreClose)continue;const open=lv&&lv.from?lv.from:LIFT_OPEN_S[e.ref],close=lv&&lv.to?lv.to:hm(L.cl)*3600,wait=now<open?open-now:0;if(now+wait>close&&!ignoreClose)continue;t+=wait}
+   if(e.kind==='lift'){const L=liftObjs[e.ref].L,lv=liveLift(e.ref,day);if((lv?!lv.open:!liftOpen(L,day))&&!ignoreClose)continue;const H=liftHM(L,day),open=lv&&lv.from?lv.from:H.os,close=lv&&lv.to?lv.to:H.cs,wait=now<open?open-now:0;if(now+wait>close&&!ignoreClose)continue;t+=wait}
    else if(e.kind==='run'&&!ignoreClose){const lv=liveRun(e.ref,day);if(lv&&!lv.open)continue}   // closed today (live): find another way
    let w=t;if(e.kind==='run'){const k=e.k,hard=k==='K'||k==='U';if(modeR==='noblack'&&hard)w*=40;if(modeR==='easy')w*=hard?60:k==='R'?3:k==='G'?.85:1}
    const nc=c+w;if(nc<cost[e.to]){cost[e.to]=nc;tim[e.to]=now+t;prev[e.to]=i;pe[e.to]=e;push(nc,e.to)}}}
@@ -1052,8 +1061,8 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
    if(!R){$('rOut').innerHTML=`<p class="warn">No way found to ${cleanN(P.n)} on the lift and run network.</p>`;drawRoute(null);return}
    navLegs.push({path:R.path,src:cur,dst:P.v,name:cleanN(P.n)});
    legSteps(R).forEach(s=>{const at=clock;let html='';
-    if(s.kind==='lift'){const L=liftObjs[s.ref].L,lv=liveLift(s.ref,day);nl++;const op=LIFT_OPEN_S[s.ref],wait=at<op?op-at:0;s.t+=wait;if(lv?!lv.open:!liftOpen(L,day))(lv?shutLive:shut).add(L.n);else if(at+wait>hm(L.cl)*3600)late.push(`${L.n} (last ride ${L.cl})`);
-     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${s.dn?'down ':''}to ${uAltH(s.dn?L.zb:L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
+    if(s.kind==='lift'){const L=liftObjs[s.ref].L,lv=liveLift(s.ref,day);nl++;const H=liftHM(L,day),op=H.os,wait=at<op?op-at:0;s.t+=wait;if(lv?!lv.open:!liftOpen(L,day))(lv?shutLive:shut).add(L.n);else if(at+wait>H.cs)late.push(`${L.n} (last ride ${H.c})`);
+     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${s.dn?'down ':''}to ${uAltH(s.dn?L.zb:L.zt)} · last ride ${H.c}</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='ski'){if(s.d<80&&!s.names.length){clock+=s.t;return}if(s.ks.has('K'))hasK=true;if(s.ks.has('R'))hasR=true;if(s.ks.has('U'))hasU=true;if(s.ks.has('G'))hasG=true;if([...s.ks].some(k=>k!=='G'))notG=true;
      const w=s.ks.has('K')?'K':s.ks.has('U')?'U':s.ks.has('R')?'R':s.ks.has('P')?'P':s.ks.has('G')&&!s.ks.has('B')&&!s.ks.has('S')?'G':'B';
      html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${uLen(s.d,true)} · ${{K:'includes black',U:'includes ski route',R:'red',G:'green'}[w]||'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
@@ -1115,7 +1124,7 @@ function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.rem
  if(k==='run'){const o=runs[i],r=o.r,pi=PL.findIndex(p=>p.run===i),pv=pi>=0?pi:(()=>{PL.push({n:'Top of '+runName(o)+' ('+r.a+')',g:'Top of a run',v:runV[i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:i});renderSelects();return PL.length-1})();
   h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}${(()=>{const lv=liveRun(i,italyNow().day);return lv?` · <b class="${lv.open?'lvo':'lvc'}">${lv.via==='lift'?(lv.open?'Lift open':'Lifts closed'):lv.via==='run'?(lv.open?'Run open':'Run closed'):lv.open?'Open now':'Closed today'}</b>`:''})()}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
   acts=`<button class="pri" data-a="ski">Ski it</button><button data-a="A" data-p="${pv}">Start at top</button><button data-a="B" data-p="${pv}">Go to its top</button><button data-a="S" data-p="${pv}">Add stop</button><button data-a="look">Look here</button>`}
- else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p>${(()=>{const lv=liveLift(i,italyNow().day);return lv?`<p><b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>${lv.hrs?` · ${lv.hrs}`:''} · live from the lift company</p>`:`<p>Runs ${liftOpenHM(L)}–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftSeasonTxt(L)})</p>`})()}`;
+ else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p>${(()=>{const lv=liveLift(i,italyNow().day);return lv?`<p><b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>${lv.hrs?` · ${lv.hrs}`:''} · live from the lift company</p>`:(H=>`<p>Runs ${H.o}–${H.c} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftSeasonTxt(L)})</p>`)(liftHM(L,italyNow().day))})()}${(n=>n?`<p class="note">${String(n).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</p>`:'')((LOFF.get(L.n)||{}).note)}`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${uAltH(u.e)}</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
   acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||TOWN0)}`}
@@ -1705,10 +1714,11 @@ if(authed()&&lsGet(GK))setTimeout(()=>planLoad(),1500);
 // Each point is labelled from a ±20 s window: 'lift' (moving steadily along a lift line, climbing), 'run' (near a piste,
 // moving, not climbing), 'out' (outside the mapped area), 'town', 'idle' or 'other'. Short blips are absorbed into their
 // neighbours, lifts must last a minute and climb 30 m, and a "run" is everything you ski between two lift rides that
-// drops at least 50 m. Elevation for detection comes from the map's terrain model (steady), GPS altitude is the fallback.
+// drops at least 50 m and stays on the pistes (a bus, a car, a walk through town or a long stretch away from any piste ends
+// it). Elevation for detection comes from the map's terrain model (steady), GPS altitude is the fallback.
 const SkiDay=(()=>{
 const C={offPiste:false,offDrop:.4,stopMin:240,venueNear:110,maxAcc:60,win:20,liftNear:40,runNear:80,slack:25,liftProg:.6,liftClimb:.2,runSpeed:1.8,runClimbMax:.15,idleSpeed:.6,
- minSeg:25,liftMinDur:60,liftMinClimb:30,runMinDrop:50,startDrop:40,gap:300,cell:150,
+ minSeg:25,offRunM:300,hopS:120,liftMinDur:60,liftMinClimb:30,runMinDrop:50,startDrop:40,gap:300,cell:150,
  thinM:5,thinS:20,preS:480,moveM:30,stopS:90*60,leftS:20*60,cutH:18,armH:7.5};
 let G=null;
 const hyp=Math.hypot;
@@ -1791,7 +1801,15 @@ function summarize(raw){const P=prep(raw),S=segments(P);let runs=0,vert=0,dist=0
  const close=()=>{if(cur&&cur.drop>=C.runMinDrop){runs++;const nm=Object.entries(cur.names).filter(e=>e[1]>=Math.max(60,cur.dist*.2)).sort((a,b)=>cur.first[a[0]]-cur.first[b[0]]).map(e=>e[0]);
    list.push({t0:cur.t0,t1:cur.t1,name:nm.slice(0,3).join(' → ')||(cur.off>cur.dist*.5?'Off-piste':'Connecting runs'),k:cur.k,drop:Math.round(cur.drop),dist:Math.round(cur.dist),top:+cur.top.toFixed(1),off:cur.off>=cur.dist*.3})}
   cur=null};
- for(const s of S){if(s.k==='lift'){close();if(s.drop<0)lifts++;moving+=s.t1-s.t0}
+ // off the piste network: town (a bus or a walk through the village), outside the area, a long stretch on the move away
+ // from any piste (a bus or car on the road), and a short "run" between two of those with no lift ride since the last run
+ // (the bus passing a piste on its way down the valley)
+ const offNet=s=>s&&(s.k==='town'||s.k==='out'||(s.k==='other'&&path(P,s.i0,s.i1)>=C.offRunM));
+ let lifted=true;const off=S.map((s,i)=>{if(s.k==='lift'){lifted=true;return false}
+  const o=offNet(s)||(s.k==='run'&&!lifted&&s.t1-s.t0<C.hopS&&offNet(S[i-1])&&(!S[i+1]||offNet(S[i+1])));if(s.k==='run'&&!o)lifted=false;return!!o});
+ for(const [i,s] of S.entries()){if(s.k==='lift'){close();if(s.drop<0)lifts++;moving+=s.t1-s.t0}
+  // leaving the piste network ends the run (standing still on the piste doesn't)
+  else if(off[i])close();
   else if(s.k==='run'){const d=Math.max(0,s.drop),len=path(P,s.i0,s.i1);vert+=d;dist+=len;moving+=s.t1-s.t0;
    if(!cur)cur={t0:s.t0,t1:s.t1,drop:0,dist:0,top:0,names:{},first:{},off:0,kw:{},k:null};cur.t1=s.t1;cur.drop+=d;cur.dist+=len;
    const m=P[(s.i0+s.i1)>>1],nb=near(m.x,m.z),r=nb.run&&G.runs[nb.run.id],res=r&&G.resort[r.a];if(res)area[res]=(area[res]||0)+d+1;
@@ -2202,6 +2220,8 @@ const LIVE_KEY=RKEY('urc_live'),LIVE_EVERY=10*60e3;
 // The trip API only answers origins it accepts (the live site and the local preview on :8765), so other local test servers
 // don't log refused requests.
 const LIVE_SERVER=/github\.io$/.test(location.hostname)||location.port==='8765';
+// a closing time at or before the opening one is after midnight ("07:00 - 01:00": the Lech–Oberlech village cable car)
+const liveTo=hr=>{const f=+hr[1]*60+ +hr[2],t=+hr[3]*60+ +hr[4];return(t<=f?t+1440:t)*60};
 const liveNrm=s=>(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const LIVE_CFG=REG.live||null;
 
@@ -2228,7 +2248,7 @@ const skiit={
    liftObjs.forEach((o,i)=>{const L=o.L,nm=liveNrm(L.n);let sc=h.length>=2?Math.abs(L.zb-h[0])+Math.abs(L.zt-h[1]):200;if(xn&&(nm===xn||nm.includes(xn)||xn.includes(nm)))sc-=40;if(sc<bs){bs=sc;best=i}});
    if(best<0||bs>30){c.unmatched.push(x.name);return}
    c.lifts[1]++;if(x.open)c.lifts[0]++;
-   const hr=x.hrs.match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/),v={open:x.open,hrs:x.hrs,from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?(+hr[3]*60+ +hr[4])*60:null};
+   const hr=x.hrs.match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/),v={open:x.open,hrs:x.hrs,from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null};
    const prev=lifts.get(best);if(!prev||x.open)lifts.set(best,v)});   // listed twice (the Pinzolo link): open wins
   const S=items.filter(x=>x.kind==='slopes'),byKey=new Map(),byNo=new Map(),nNo=new Map();
   S.forEach(x=>{if(!x.no)return;const k=am[x.area]+'|'+x.no;if(!byKey.has(k))byKey.set(k,x);if(!byNo.has(x.no))byNo.set(x.no,x);nNo.set(x.no,(nNo.get(x.no)||0)+1)});
@@ -2241,7 +2261,7 @@ const skiit={
 // ---------- helpers for the adapters below (their parsers are in live_parsers.js, shared with the trip API) ----------
 // Every source is read at most once per LIVE_EVERY per area: the trip API caches per area, and the app keeps its last
 // reading (with its time) on the phone and doesn't fetch again before that (liveRefresh).
-const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?(+hr[3]*60+ +hr[4])*60:null}};
+const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null}};
 // lift names without the type words, so "Teola Pianoni bassi chair lift" or "TSD DES LANCHES" compare with the map's names
 const liftNrm=s=>liveNrm(String(s||'').replace(/\b(chair ?lift|drag ?lift|gondola|cable ?car|ski ?lift|t-bar|funicular|tsd|ts|tc|tk|tph|tp|t[ée]l[ée]si[èe]ge( d[ée]brayable)?|t[ée]l[ée]ski|t[ée]l[ée]cabine|t[ée]l[ée]ph[ée]rique)\b/gi,''));
 // the source's id for a lift or run: data.json "id", else lifts_official.json liveId / intermaps_id / lumiplan_id
@@ -2493,7 +2513,7 @@ function index(){if(IDX)return IDX;IDX=[];
  const seen=new Map();runs.forEach(o=>{if(!o.r.n||isShared(o.r))return;const k=runKey(o.r),c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
  [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,ri:o.i,
   go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
- liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${L.cl}`,ic:'lift',kind:'lift',area:L.a,L,li:i,
+ liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${liftHM(L,italyNow().day).c}`,ic:'lift',kind:'lift',area:L.a,L,li:i,
   go:()=>{fly(m.x,m.z,2600);showCard('lift',i)}})});
  D.towns.forEach(t=>IDX.push({t:t.n,s:`Town · ${fmtM(t.e)}`,ic:'town',kind:'town',go:()=>{hidePage(active);fly(t.x,t.z,3200)}}));
  D.peaks.forEach(p=>IDX.push({t:p.n,s:`Peak · ${fmtM(p.e)}`,ic:'run',kind:'peak',go:()=>{hidePage(active);fly(p.x,p.z,4200)}}));

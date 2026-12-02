@@ -86,7 +86,7 @@ def write_notes(path, title, sections):
 
 def table(head, rows):
     out = ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
-    out += ['| ' + ' | '.join(str(c) for c in r) + ' |' for r in rows]
+    out += ['| ' + ' | '.join('' if c is None else str(c) for c in r) + ' |' for r in rows]   # a missing value (no lift number) stays empty
     return '\n'.join(out)
 
 

@@ -30,6 +30,25 @@ def jdump(p, obj, pretty=False):
     p.write_text(json.dumps(obj, ensure_ascii=False, indent=1 if pretty else None, separators=None if pretty else (',', ':')) + ('\n' if pretty else ''))
 
 
+def lift_hours(o):
+    """research closes [{from, to, opens, time}] and opens (text, or [{from, to, time}]) -> [{from, to, open, close}]: every
+    date range with a time, in the research's order (the app picks the shortest range covering the day, then the first)"""
+    out = []
+    for r in (o.get('closes') if isinstance(o.get('closes'), list) else []):
+        h = {k: v for k, v in (('from', (r or {}).get('from')), ('to', (r or {}).get('to')), ('open', (r or {}).get('opens')), ('close', (r or {}).get('time'))) if v}
+        if h.get('open') or h.get('close'): out.append(h)
+    for r in (o.get('opens') if isinstance(o.get('opens'), list) else []):
+        if r and r.get('time'): out.append({k: v for k, v in (('from', r.get('from')), ('to', r.get('to')), ('open', r['time'])) if v})
+    return out
+
+
+def first_open(o):
+    """the lift's first ride as one HH:MM (the research gives text, or date ranges)"""
+    op = o.get('opens')
+    if isinstance(op, str) or op is None: return op
+    return next((r['time'] for r in op if r and r.get('time')), None)
+
+
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else None
 
@@ -123,10 +142,12 @@ def main():
                                      'runs': [dict(area=area_of(o['sub_area']), no=int(o['no']) if str(o.get('no') or '').isdigit() else None, name=o['name'], len=o['length_m'])
                                               for o in runs_doc['runs'] if o.get('length_m') and o.get('status') in (None, 'current')]}, True)
     jdump(D / 'lifts_official.json', {'_doc': 'Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: '
-                                      'from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season. The app reads open per lift. '
+                                      'from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range '
+                                      '(hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). '
                                       'Built by build_region.py.',
-                                      'lifts': [dict(n=L['n'], no=L['no'], bottom=L['zb'], top=L['zt'], minutes=L['m'], type=L['t'], open=o.get('opens'), lastRide=L['cl'],
-                                                     season=o.get('season'), closes=o.get('closes'), **({'minutesEstimated': True} if r['est'] else {}),
+                                      'lifts': [dict(n=L['n'], no=L['no'], bottom=L['zb'], top=L['zt'], minutes=L['m'], type=L['t'], open=first_open(o), lastRide=L['cl'],
+                                                     season=o.get('season'), **({'hours': lift_hours(o)} if len(lift_hours(o)) > 1 else {}),
+                                                     **({'minutesEstimated': True} if r['est'] else {}),
                                                      **{k: o[k] for k in ('rideDown', 'note', 'alsoOpenUntil') if o.get(k) not in (None, '', False)},
                                                      **({'altitudesFromTerrain': True} if r['dem_alt'] else {}))
                                                 for L, r in zip(lifts, lrep) for o in [next(x for x in lifts_off['lifts'] if x['name'] == L['n'])]]}, True)
