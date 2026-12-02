@@ -76,7 +76,7 @@ python3 source/pipeline/build_region.py <slug> [--refresh-osm]
 ```
 
 It reads `region.json`, `build.json` (pipeline settings: grid `step`, `liftAreas` by official number, `numberedAreas`,
-`numbersUnique`, `villages` boxes, `towns`, `walkLinkM`), `patches.json` and `research/*.json` (runs, lifts, huts,
+`numbersUnique`, `runSubAreaLevel`, `villages` boxes, `towns`, `walkLinkM`), `patches.json` and `research/*.json` (runs, lifts, huts,
 spots, transport). It writes `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `huts.json`, `spots.json`,
 `roads.json`, `runs_official.json`, `lifts_official.json`, and the validation report into `NOTES.md` (between the
 `build_region` markers; hand-written notes outside them stay). Downloads are cached in `source/.cache/` (git-ignored).
@@ -93,7 +93,12 @@ spots, transport). It writes `data.json`, `hm.txt`, `forest.txt`, `osm_towns.jso
   `nameRuns` (`{osm: [way ids], run, sub_area, why}`: OSM ways that belong to an official run), `extendLift`
   (`{lift: name or number, end: top|bottom, m?}`: carry the drawn line on, by `m` metres or to the official altitude).
 - **Buses:** lines from `research/transport.json` become walk/bus links between lift bottom stations in `roads.json`;
-  suspended lines go to `suspendedLinks` (not routed).
+  suspended lines go to `suspendedLinks` (not routed). `lift_access` names a lift by number, live id or name (a unique
+  short form is enough), its stop by the line stop's `name` or `osm_name`, and its lines by `ref` or line id.
+- **Lifts:** `lifts_official.json` carries `rideDown`, `note` and `alsoOpenUntil` from the research when set. A lift with
+  no official base/top altitude is oriented uphill and uses the terrain heights (flagged in the report).
+- **Run sub-areas:** an unmatched run takes the sub-area of the nearest lift. `build.json` `runSubAreaLevel: "area"`
+  puts it under that sub-area's `region.json` area instead (Arlberg: the sector, not the village); `runSubAreaOf` maps names one by one.
 
 Campiglio has no `build.json` and keeps its reconstructed terrain: `build_region.py campiglio-dolomiti` re-runs the old
 steps (`export.py`, `fix_runs.py`, `profile_fix.py --write`, from `raw/H2.npy` and `meta.json`) and checks that
