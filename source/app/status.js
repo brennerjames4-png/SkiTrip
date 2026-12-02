@@ -52,7 +52,65 @@ const skiit={
    if(x){rs.set(o.i,{open:x.open});used.add(x)}});
   S.forEach(x=>{if(!used.has(x))return;c.slopes[1]++;if(x.open)c.slopes[0]++});
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={skiit};
+// ---------- helpers for the adapters below (their parsers are in live_parsers.js, shared with the trip API) ----------
+// Every source is read at most once per LIVE_EVERY per area: the trip API caches per area, and the app keeps its last
+// reading (with its time) on the phone and doesn't fetch again before that (liveRefresh).
+const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?(+hr[3]*60+ +hr[4])*60:null}};
+// lift names without the type words, so "Teola Pianoni bassi chair lift" or "TSD DES LANCHES" compare with the map's names
+const liftNrm=s=>liveNrm(String(s||'').replace(/\b(chair ?lift|drag ?lift|gondola|cable ?car|ski ?lift|t-bar|funicular|tsd|ts|tc|tk|tph|tp|t[ée]l[ée]si[èe]ge( d[ée]brayable)?|t[ée]l[ée]ski|t[ée]l[ée]cabine|t[ée]l[ée]ph[ée]rique)\b/gi,''));
+// the source's id for a lift or run: data.json "id", else lifts_official.json liveId / intermaps_id / lumiplan_id
+const liftLiveId=L=>{const x=LOFF.get(L.n)||{},v=L.id!=null?L.id:x.liveId!=null?x.liveId:x.intermaps_id!=null?x.intermaps_id:x.lumiplan_id;return v==null?null:String(v)};
+const runLiveId=r=>r.id==null?null:String(r.id);
+// native HTTP in the app (straight from the source), else the trip API (website, and the app's backup)
+async function liveVia(native,min){const H=NAT&&window.Capacitor.Plugins.CapacitorHttp;
+ if(H){try{const items=await native(H);if(items.length>=min)return items}catch(e){}return liveRows(await postNative({action:'lift_status',region:REG.slug}))}
+ if(!LIVE_SERVER)throw new Error('no live source on the website yet');return liveRows(await api('lift_status',{region:REG.slug}))}
+const liveText=p=>typeof p.data==='string'?p.data:p.data&&typeof p.data==='object'?JSON.stringify(p.data):'';
+// rows -> lift statuses: by the source's id, else its lift number, else the name without type words
+function liveMatchLifts(items,c){const lifts=new Map(),byId=new Map(),byNo=new Map(),byNm=new Map();
+ liftObjs.forEach((o,i)=>{const id=liftLiveId(o.L);if(id)byId.set(id,i);if(o.L.no!=null&&o.L.no!=='')byNo.set(String(o.L.no).toLowerCase(),i);byNm.set(liftNrm(o.L.n),i)});
+ items.filter(x=>x.kind!=='slopes'&&x.open!=null).forEach(x=>{let i=x.id!=null&&byId.has(String(x.id))?byId.get(String(x.id)):x.no&&byNo.has(String(x.no).toLowerCase())?byNo.get(String(x.no).toLowerCase()):x.name?byNm.get(liftNrm(x.name)):undefined;
+  if(i==null){if(x.kind==='lifts')c.unmatched.push(x.name||x.id);return}if(lifts.has(i))return;lifts.set(i,liveV(x));c.lifts[1]++;if(x.open)c.lifts[0]++});
+ return lifts}
+// rows -> run statuses (sources with per-run status): by id, else number + name in the same area, else name
+function liveMatchRuns(items,c){const rs=new Map(),S=items.filter(x=>x.kind!=='lifts'&&x.open!=null),byId=new Map(),seen=new Set();S.forEach(x=>{if(x.id!=null)byId.set(String(x.id),x)});
+ runs.forEach(o=>{const r=o.r,id=runLiveId(r);let x=id&&byId.get(id);
+  if(!x&&r.n){const rn=liveNrm(r.n);x=S.find(s=>s.name&&liveNrm(s.name)===rn&&(!s.no||!r.no||String(s.no)===String(r.no)))}
+  if(x){rs.set(o.i,{open:x.open,via:'run'});const k=r.n?runKey(r):'#'+o.i;if(!seen.has(k)){seen.add(k);c.slopes[1]++;if(x.open)c.slopes[0]++}}});
+ return rs}
+// Runs from lifts (no per-run source): a run is open today when a lift it is reached from (ride up, then ski and walk
+// without another lift) is open. Runs no lift reaches keep the season calendar. Cards say "Lift open" / "Lifts closed".
+function liveRunsFromLifts(lifts,c){const st=new Map();
+ lifts.forEach((v,li)=>{const seen=new Uint8Array(V.length),stk=[liftV[li][1]];seen[stk[0]]=1;
+  while(stk.length){const u=stk.pop();for(const e of adj[u]){if(e.kind==='lift'||e.kind==='bus'||seen[e.to])continue;seen[e.to]=1;stk.push(e.to);
+   if(e.kind==='run'){const p=st.get(e.ref);st.set(e.ref,{open:!!((p&&p.open)||v.open),via:'lift'})}}}});
+ const seen=new Map();st.forEach((v,i)=>{const r=runs[i].r;if(!r.n)return;const k=runKey(r);seen.set(k,(seen.get(k)||false)||v.open)});
+ seen.forEach(o=>{c.slopes[1]++;if(o)c.slopes[0]++});return st}
+const liveCounts=()=>({lifts:[0,0],slopes:[0,0],unmatched:[]});
+
+// ---------- skipasslivigno.com (Livigno: the joint ski-pass office, all 32 lifts; no per-run status) ----------
+// Lifts by lift number. The flag means "runs today"; "Open now" adds the hours from the lift's info card.
+const skipasslivigno={urls:['https://www.skipasslivigno.com/en/lifts-and-slopes/'],minItems:25,parse:h=>LiveParsers.skipasslivigno(h),
+ fetch(cfg){const u=cfg.urls||skipasslivigno.urls,min=cfg.minItems||skipasslivigno.minItems;
+  return liveVia(async H=>LiveParsers.skipasslivigno(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
+ match(items){const c=liveCounts(),lifts=liveMatchLifts(items,c);return{lifts,runs:liveRunsFromLifts(lifts,c),counts:c}}};
+
+// ---------- skiarlberg.at (Ski Arlberg: the official live tables, 85 lifts and 205 runs and ski routes) ----------
+// Matched by the ids in the tables' map links (L_… lifts, R_… runs), the same ids as lifts_official / runs_official.
+// Not the Intermaps feed (its robots.txt disallows it).
+const skiarlberg={parse:h=>LiveParsers.skiarlberg(h),urls:['https://www.skiarlberg.at/en/live-info/table/lifts?regionId=3&loadMore=1&orderState=ASC','https://www.skiarlberg.at/en/live-info/table/slopes?regionId=3&loadMore=1&orderState=ASC&orderDifficulty=ASC'],minItems:200,
+ fetch(cfg){const u=cfg.urls||skiarlberg.urls,min=cfg.minItems||skiarlberg.minItems;
+  return liveVia(async H=>{const p=await Promise.all(u.map(url=>H.post({url,headers:{'X-Requested-With':'XMLHttpRequest','Accept-Language':'en'},data:''})));
+   return[...LiveParsers.skiarlberg(liveText(p[0]),'lifts'),...LiveParsers.skiarlberg(liveText(p[1]),'slopes')]},min)},
+ match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
+
+// ---------- Lumiplan (Tignes–Val d'Isère: the lift companies' Lumiplay feed; tignes.net as the fallback) ----------
+// Matched by Lumiplan id (data.json id / lifts_official lumiplan_id); tignes.net rows (no ids) by name.
+const lumiplan={parse:j=>LiveParsers.lumiplay(j),urls:['https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/dynamicPoiData?lang=en'],minItems:100,
+ fetch(cfg){const u=cfg.urls||lumiplan.urls,min=cfg.minItems||lumiplan.minItems;
+  return liveVia(async H=>LiveParsers.lumiplay(liveText(await H.get({url:u[0],headers:{'Accept':'application/json'}}))),min)},
+ match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
+const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
@@ -65,7 +123,10 @@ function liveApply(items,at){const m=liveMatch(items);Object.assign(LIVE,{ok:tru
 
 const liveFetch=()=>LIVE_AD?LIVE_AD.fetch(LIVE_CFG):Promise.reject(new Error('no live source for this area'));
 let liveBusy=false,liveErr=LIVE_AD?'':'No live open / closed status for this area yet; showing the season calendar.';
-async function liveRefresh(force){if(!LIVE_AD||liveBusy||(document.hidden&&!force))return;if(!force&&LIVE.ok&&Date.now()-LIVE.at<LIVE_EVERY-5e3)return;liveBusy=true;
+async function liveRefresh(force){if(!LIVE_AD||liveBusy||(document.hidden&&!force))return;if(!force&&LIVE.ok&&Date.now()-LIVE.at<LIVE_EVERY-5e3)return;
+ // never more than one read per LIVE_EVERY per area, even across reloads: a fresh reading on the phone is used as it is
+ if(LIVE_AD!==skiit){let c=null;try{c=JSON.parse(lsGet(LIVE_KEY)||'null')}catch(e){}if(c&&c.items&&c.day===italyNow().day&&Date.now()-c.at<LIVE_EVERY-5e3){if(!LIVE.ok)liveApply(c.items,c.at);return}}
+ liveBusy=true;
  try{const items=await liveFetch();if(items.length<(LIVE_CFG.minItems||1))throw new Error('the status page looked different');
   const at=Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items}))}
  catch(e){liveErr='Couldn\'t get live status right now; showing the season calendar.';window.dispatchEvent(new Event('live'))}

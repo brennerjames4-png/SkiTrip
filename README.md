@@ -38,7 +38,22 @@ This builds the page and copies `index.html`, `source/app/static/*` (icons, app 
 - The page opens `?region=<slug>`, else the last area opened, else the default (Campiglio). **Map › All ski areas** is the area picker; switching reloads the page with `?region=<slug>`. Areas marked `hidden` (the `_stub` test area) are listed only with `?dev=1`.
 - Only the open area's files are downloaded. The offline worker keeps every area you've opened; the iOS app bundles them all.
 - Per-area things saved on the phone use `urc_<name>:<slug>` keys (`urc_me`, `urc_favs`, `urc_dwell`, `urc_live`, `urc_wx`, `urc_ski_state`); preferences, account and trip keys stay global. The old Campiglio keys were moved into the Campiglio slot once.
-- Live status uses an adapter per area (`status.js`, `region.json` `live`); ski.it is Campiglio's. The trip API's `lift_status` takes `{region}` (Campiglio when it's missing).
+- Live status uses an adapter per area (`status.js`, `region.json` `live`); ski.it is Campiglio's. The trip API's `lift_status` takes `{region}` (Campiglio when it's missing). Parsers for the newer sources are in `source/app/live_parsers.js`; the trip API carries a copy (`node db/sync_live_parsers.mjs` after editing). Tests: `node --test tests/live/live.test.mjs`. Each source is read at most once per 10 minutes per area (trip API cache; the app keeps its last reading).
+
+### Region file fields the app reads (beyond Phase 0)
+
+| Where | Field | What it does |
+|---|---|---|
+| `forest.txt` | base64 Uint8 per terrain-grid node (0–255 tree cover, rows north to south like `hm.txt`) | Trees and the forest painting follow it. Without the file, Campiglio's altitude rule (tree line about 1960 m). |
+| `lifts_official.json` `lifts[]` | `season: {from, to}` | The lift runs only between those dates (and inside its area's season). The lift card shows its own dates. |
+| | `open` (HH:MM) | That lift's opening time (else `region.json` `liftOpenDefault`). |
+| | `liveId` (or `intermaps_id`, `lumiplan_id`) | The live source's id for the lift, when `data.json` has no `id`. |
+| `data.json` lifts | `no` | Lift number (Livigno: the live source matches by it). |
+| `data.json` lifts and runs | `id` | The live source's id (Ski Arlberg `L_41361` / `R_41167`, Lumiplan `5333`), as text. Runs need it for per-run status; otherwise they fall back to number + name. |
+| `region.json` `live` | `adapter` | `skiit` (Campiglio), `skipasslivigno` (Livigno), `skiarlberg` (Ski Arlberg), `lumiplan` (Tignes–Val d'Isère). Optional `urls`, `minItems` override the adapter's defaults. |
+| | `credit` | Credited in the help text ("Live lift and slope status: …") unless `dataNotes` already names it. |
+
+Run cards say *Open now / Closed today* (Campiglio), *Run open / Run closed* (sources with per-run status), or *Lift open / Lifts closed* (Livigno: a run counts as open when a lift it is reached from is open).
 
 ## Preview locally
 
