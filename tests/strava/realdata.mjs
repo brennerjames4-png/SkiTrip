@@ -1,10 +1,12 @@
-// Laps on the real map data (source/data/data.json): a real lift up, a real piste down that starts near its top.
+// Laps on the real map data (Campiglio's region folder): a real lift up, a real piste down that starts near its top.
 import fs from 'node:fs';
-const D = JSON.parse(fs.readFileSync(new URL('../../source/data/data.json', import.meta.url)));
+const RD = new URL('../../source/regions/campiglio-dolomiti/', import.meta.url);
+const D = JSON.parse(fs.readFileSync(new URL('data.json', RD))), REG = JSON.parse(fs.readFileSync(new URL('region.json', RD))), O = REG.origin;
 export const G = D.grid;
-export const ll = (x, z) => [46.2297 - z / 111190, 10.8262 + x / 77030];
-export const xy = (la, lo) => [(lo - 10.8262) * 77030, -(la - 46.2297) * 111190];
-export const GEO = { xy, inside: (x, z) => x > G.x0 + 30 && x < G.x1 - 30 && -z > G.y0 + 30 && -z < G.y1 - 30, runs: D.runs, lifts: D.lifts, towns: D.towns, elev: () => null };
+export const ll = (x, z) => [O.lat - z / REG.ky, O.lon + x / REG.kx];
+export const xy = (la, lo) => [(lo - O.lon) * REG.kx, -(la - O.lat) * REG.ky];
+const resort = Object.fromEntries(REG.subAreas.filter(s => s.resort).map(s => [s.name, s.resort]));
+export const GEO = { xy, inside: (x, z) => x > G.x0 + 30 && x < G.x1 - 30 && -z > G.y0 + 30 && -z < G.y1 - 30, runs: D.runs, lifts: D.lifts, towns: D.towns, elev: () => null, resort, name: REG.resortName };
 
 const len = p => { let s = 0; for (let k = 2; k < p.length; k += 2) s += Math.hypot(p[k] - p[k - 2], p[k + 1] - p[k - 1]); return s; };
 // A chairlift/gondola climbing 300 m+ and the longest piste that starts within 150 m of its top station.

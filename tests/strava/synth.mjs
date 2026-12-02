@@ -2,10 +2,13 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 export const SkiDay = require('../../source/app/skiday.js');
+// The synthetic area sits on Campiglio's origin and uses its sub-area names and resort titles (region.json).
+const REG = require('../../source/regions/campiglio-dolomiti/region.json'), O = REG.origin;
+export const RESORT = Object.fromEntries(REG.subAreas.filter(s => s.resort).map(s => [s.name, s.resort]));
 
 // Same projection as the map (template.html LL()), and its inverse for generating points.
-export const xy = (la, lo) => [(lo - 10.8262) * 77030, -(la - 46.2297) * 111190];
-export const ll = (x, z) => [46.2297 - z / 111190, 10.8262 + x / 77030];
+export const xy = (la, lo) => [(lo - O.lon) * REG.kx, -(la - O.lat) * REG.ky];
+export const ll = (x, z) => [O.lat - z / REG.ky, O.lon + x / REG.kx];
 // Hillside rising to the north (negative z): 1000 m at z=0, +0.35 m per metre north.
 export const elev = (x, z) => 1000 + Math.max(0, -z) * 0.35;
 const zig = []; for (let k = 0; k <= 20; k++) zig.push(k % 2 ? 260 : 140, -2000 + k * 100);
@@ -13,7 +16,7 @@ export const GEO = {
   xy, elev, inside: (x, z) => Math.abs(x) < 5000 && z > -6000 && z < 3000,
   lifts: [{ n: 'Test Express', a: 'Spinale', p: [0, 0, 0, -1000, 0, -2000] }],
   runs: [{ n: 'Test Run', a: 'Spinale', p: zig }, { n: 'Pinzolo Run', a: 'Pinzolo', p: [-3000, -2000, -3000, 0] }],
-  towns: [{ n: 'Testville', k: 'town', x: 0, z: 400 }],
+  towns: [{ n: 'Testville', k: 'town', x: 0, z: 400 }], resort: RESORT, name: REG.resortName,
 };
 SkiDay.init(GEO);
 

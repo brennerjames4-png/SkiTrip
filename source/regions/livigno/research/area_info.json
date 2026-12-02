@@ -1,0 +1,200 @@
+{
+  "area": "livigno",
+  "checked": "2026-12-01",
+  "tz": "Europe/Rome",
+  "season": {
+    "opens": "2026-11-28",
+    "closes": "2027-05-02",
+    "staged": true,
+    "note": "Whole ski area season per the tourist board and the joint ski-pass office. Opening is in stages: 21 of 32 lifts were listed open on 1 Dec 2026; the last lift due to open is the Olympic Park chair on 20 Dec 2026. Every lift has the same closing date, 2 May 2027.",
+    "source": "https://www.livigno.eu/en/slopes",
+    "sources": [
+      "https://www.livigno.eu/en/slopes",
+      "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+      "https://www.livigno.eu/en/lifts"
+    ]
+  },
+  "seasons": [
+    {
+      "sub_area": "Mottolino side",
+      "opens": "2026-11-28",
+      "closes": "2027-05-02",
+      "source": "https://www.mottolino.com/en/winter/winter-season-opening-livigno-2026-experience-winter-at-mottolino/",
+      "sources": [
+        "https://www.mottolino.com/en/winter/winter-season-opening-livigno-2026-experience-winter-at-mottolino/",
+        "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+        "https://www.livigno.eu/en/lifts"
+      ],
+      "note": "Mottolino's own page: season 28 Nov to 2 May, ski area reopens Saturday 28 Nov. Day one (28 Nov, ski-pass office list): Mottolino gondola (3), Teola Pianoni Bassi chair (1), Valfin Monte Neve chair (4), Monte Sponda chair (5), Easy Lift drag (6). Later: Planon drag (2) and Yepi Lift chair (7) on 5 Dec 2026."
+    },
+    {
+      "sub_area": "Trepalle sector (Mottolino side)",
+      "opens": "2026-11-28",
+      "closes": "2027-05-02",
+      "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+      "sources": ["https://www.skipasslivigno.com/en/lifts-and-slopes/"],
+      "note": "Trepalle chair lift (8) expected 28/11/26 to 02/05/27 and listed open on 1 Dec 2026, so Trepalle opens on day one. The Yepi Lift - Passo Eira chair (7), at the Trepalle end, is due 5 Dec 2026."
+    },
+    {
+      "sub_area": "Carosello 3000 side",
+      "opens": "2026-11-28",
+      "closes": "2027-05-02",
+      "source": "https://www.livigno.eu/en/lifts",
+      "sources": [
+        "https://www.livigno.eu/en/lifts",
+        "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+      ],
+      "note": "Carosello 3000 I and II gondolas (11, 12): winter 28.11.2026 to 02.05.2027 on the tourist board Infolive page and the ski-pass office list. Day one also: Baby Lac Salin chair (13), Federia chair (14). Later: Blesaccia I chair (15) and Altavista chair (16, highest point) on 5 Dec 2026. carosello3000.com itself did not show winter dates (page loads them by script; only 'Coming Soon 2027' text came through), so the operator's own date is not seen.",
+      "confirm": true
+    },
+    {
+      "sub_area": "Sitas - Tagliede side",
+      "opens": "2026-12-02",
+      "closes": "2027-05-02",
+      "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+      "sources": [
+        "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+        "https://www.livigno.eu/en/lifts",
+        "https://www.livigno.eu/en/lifts-shuttle"
+      ],
+      "note": "Livigno Centro - Tagliede gondola (25, the Sitas gondola), Tagliede - Costaccia gondola (27), Valandrea - Vetta chair (28) and Fontane Vetta chair (19): expected winter dates 02/12/26 to 02/05/27 on both official lists. But on 1 Dec 2026 both live pages already show 25, 27 and 28 as 'Open', so the side may have opened early (last season it ran a preview from opening day). Olympic Park chair (26) due 20 Dec 2026 (which side it belongs to is not stated; its top is at Tagliede's height). Mark the true first day as unconfirmed.",
+      "confirm": true
+    },
+    {
+      "sub_area": "Valley-floor and town lifts",
+      "opens": "2026-11-28",
+      "closes": "2027-05-02",
+      "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+      "sources": ["https://www.skipasslivigno.com/en/lifts-and-slopes/"],
+      "note": "Beginner and link lifts in the valley. 28 Nov: Ski School Area drag (20), Pian della Volpe drag (22), Campo Scuola chair (23), Valandrea drag (29b). 29 Nov: Cassana gondola (30). 1 Dec: Botarel chair (29a). 2 Dec: Mini Lift Scuola (24). 4 Dec: Doss 18 drag (18). 5 Dec: San Rocco chair and drag (17a, 17b). 10 Dec: Palipert (9) and Amerikan (10) drags."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Opening day: 28 or 29 Nov 2026 (table 5.1)",
+      "values": [
+        {"value": "2026-11-28", "source": "https://www.mottolino.com/en/winter/winter-season-opening-livigno-2026-experience-winter-at-mottolino/"},
+        {"value": "2026-11-28", "source": "https://www.livigno.eu/en/slopes"},
+        {"value": "2026-11-28", "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"},
+        {"value": "2026-11-29", "source": "search-engine summary attributed to the Mottolino page (not on the page itself)"}
+      ],
+      "settled": "2026-11-28",
+      "why": "Mottolino's own page, read in full on 1 Dec 2026, says 28 Nov in every place (banner '28 Nov - 2 May', 'reopens this Saturday 28 November', 'unlocks 28.11.2026') and has no 29 Nov. 29 Nov was last season's opening (2025/26 ran 29 Nov 2025 to 3 May 2026). The only 29 Nov date for 2026/27 is the Cassana gondola (30), one valley lift."
+    },
+    {
+      "what": "Closing day: 2 or 3 May 2027 ('early May' in table 5.1)",
+      "values": [
+        {"value": "2027-05-02", "source": "https://www.livigno.eu/en/slopes"},
+        {"value": "2027-05-02", "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"},
+        {"value": "2027-05-02", "source": "https://www.mottolino.com/en/winter/winter-season-opening-livigno-2026-experience-winter-at-mottolino/"},
+        {"value": "2027-05-03", "source": "older cached search snippets of the ski-pass page and the 2026 blog post https://blog.livigno.eu/en/livigno-confirms-opening-until-may-3"}
+      ],
+      "settled": "2027-05-02",
+      "why": "All three official pages, read live on 1 Dec 2026, give 2 May 2027 for every lift. 3 May was the 2025/26 closing day."
+    },
+    {
+      "what": "Sitas - Tagliede first day",
+      "values": [
+        {"value": "2026-12-02", "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"},
+        {"value": "already open on 2026-12-01", "source": "https://www.livigno.eu/en/lifts"}
+      ],
+      "settled": "flagged for owner: use 2026-12-02 as the planned date",
+      "why": "The planned date is 2 Dec, but both live lists show the Sitas lifts open on 1 Dec. Not worth more digging: by 2 Dec the difference no longer matters for trip planning."
+    },
+    {
+      "what": "Number of runs",
+      "values": [
+        {"value": "78 runs (29 blue, 37 red, 12 black)", "source": "https://www.livigno.eu/en/slopes"},
+        {"value": "74 slopes", "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/"}
+      ],
+      "settled": "not settled: record both; the levels table will come from the map data",
+      "why": "Both are official. Both agree on 115 km and 32 lifts."
+    }
+  ],
+  "lifts_default": {
+    "opens": "08:30",
+    "closes": "16:30",
+    "spring_closes": null,
+    "note": "Most lifts run 08:30-16:30 every day. Exceptions on the official list: Sitas lifts (25, 27, 28, 19) 08:00-16:30; Mottolino gondola 08:30-16:40; Carosello 3000 gondolas 09:00-17:00; valley lifts often to 17:00. Spring hours for 2027 not published yet. Last spring (from 20 Apr 2026) Carosello 3000 moved to 07:45 with last ascent 16:00; expect something similar but not confirmed.",
+    "source": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "sources": [
+      "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+      "https://www.mottolino.com/en/winter/winter-season-opening-livigno-2026-experience-winter-at-mottolino/",
+      "https://www.skipasslivigno.com/en/uncategorized-en/livigno-ski-area-update-lifts-slopes-and-new-spring-hours/"
+    ],
+    "spring_confirm": true
+  },
+  "weather_point": {
+    "name": "Mottolino (top station of the Mottolino gondola)",
+    "lat": 46.5280739,
+    "lon": 10.1627255,
+    "ele_m": 2402,
+    "source": "https://www.openstreetmap.org/node/443397630",
+    "sources": [
+      "https://www.openstreetmap.org/node/443397630",
+      "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+    ],
+    "note": "OSM station node, ele 2402; the ski-pass office gives the gondola's arrival altitude as 2401.90 m. It is the hub of the Mottolino side and close to the middle of the area's height range (town 1816 m, top 2797 m). Alternative on the west side: Carosello 3000 mid-station (Baite Pel, top of Carosello 3000 I), OSM node 5289232924, 46.5194654, 10.1100927, arrival 2234 m per the ski-pass office."
+  },
+  "description": "Livigno lies in a high, open valley at 1,816 m near the Swiss border, with lifts on both sides climbing to almost 2,800 m, so the snow is reliable from late November into early May. The east side (Mottolino, out to Trepalle) and the west side (Carosello 3000 and Sitas-Tagliede) are joined by a free ski shuttle, and the town is a duty-free zone, which keeps shopping and fuel cheap. It is a freestyle favourite: the snowboard and freestyle events of the Milano Cortina 2026 Olympics were held here.",
+  "description_sources": [
+    "https://www.livigno.eu/en/skiing-livigno",
+    "https://www.skipasslivigno.com/en/skilink",
+    "https://www.livigno.eu/en/duty-free-allowance-list",
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+  ],
+  "towns": [
+    {
+      "name": "Livigno",
+      "booking_query": "Livigno, Lombardy, Italy",
+      "airbnb_query": "Livigno--Italy",
+      "note": "Main town; all three lift companies have base stations here."
+    },
+    {
+      "name": "Trepalle",
+      "booking_query": "Trepalle, Livigno, Italy",
+      "airbnb_query": "Trepalle--Livigno--Italy",
+      "note": "Hamlet of Livigno on the Mottolino side (Trepalle chair lift). Search links not yet tested; Booking.com may fold it into Livigno.",
+      "source": "https://www.livigno.eu/en/skiing-livigno",
+      "confirm": true
+    }
+  ],
+  "official_stats": {
+    "km": 115,
+    "runs": 78,
+    "lifts": 32,
+    "blue": 29,
+    "red": 37,
+    "black": 12,
+    "lift_types": {"gondolas": 6, "chairlifts": 14, "drag_lifts": 12},
+    "top_m": 2797,
+    "town_m": 1816,
+    "source": "https://www.livigno.eu/en/slopes",
+    "sources": [
+      "https://www.livigno.eu/en/slopes",
+      "https://www.livigno.eu/en/skiing-livigno",
+      "https://www.skipasslivigno.com/en/lifts-and-slopes/"
+    ],
+    "note": "Run counts by colour are counts of runs, not km. The ski-pass office says 74 slopes (see conflicts). Top: Altavista chair arrival 2796.88 m (ski-pass office); the tourist board says 2,794 m. Use for cross-check only."
+  },
+  "flags_for_area_head": [
+    "Skilink page (https://www.skipasslivigno.com/en/skilink) showed 'SERVICE SUSPENDED, please use the local public transport' on 1 Dec 2026. May be early season only. Outside this card; pass to whoever owns the shuttle/links.",
+    "Carosello 3000's own website gave no readable winter dates; Carosello dates rest on the tourist board and ski-pass office pages."
+  ],
+  "sources": [
+    "https://www.mottolino.com/en/winter/winter-season-opening-livigno-2026-experience-winter-at-mottolino/",
+    "https://www.mottolino.com/en/winter/",
+    "https://www.livigno.eu/en/slopes",
+    "https://www.livigno.eu/en/lifts",
+    "https://www.livigno.eu/en/lifts-shuttle",
+    "https://www.livigno.eu/en/skiing-livigno",
+    "https://www.livigno.eu/en/duty-free-allowance-list",
+    "https://www.skipasslivigno.com/en/lifts-and-slopes/",
+    "https://www.skipasslivigno.com/en/skilink",
+    "https://www.skipasslivigno.com/en/uncategorized-en/livigno-ski-area-update-lifts-slopes-and-new-spring-hours/",
+    "https://www.carosello3000.com/en/",
+    "https://www.openstreetmap.org/node/443397630",
+    "https://www.openstreetmap.org/node/5289232924",
+    "https://blog.livigno.eu/en/livigno-confirms-opening-until-may-3"
+  ]
+}
