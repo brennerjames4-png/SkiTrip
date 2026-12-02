@@ -59,7 +59,7 @@ generated block; the block between the build_region markers is rewritten on ever
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 04:31 UTC by `python3 source/pipeline/build_region.py livigno` in 66 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 04:37 UTC by `python3 source/pipeline/build_region.py livigno` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -173,7 +173,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | hm.txt | 275,256 |
 | osm_towns.json | 257,374 |
 | spots.json | 7,113 |
-| roads.json | 19,858 |
+| roads.json | 19,853 |
 | patches.json | 1,496 |
 | runs_official.json | 3,818 |
 | lifts_official.json | 14,471 |
