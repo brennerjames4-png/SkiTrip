@@ -11,7 +11,7 @@ build. Last Builder pass: 2 Dec 2026, branch `area/les-3-vallees` (shared pipeli
 
 | File | What it is | Made by |
 |---|---|---|
-| `region.json` | Config the app reads: names, origin, bbox, hBase 500, French difficulty, 8 season areas (one per resort, each with its own dates), 8 sub-areas (1:1, Brides `liftsOnly`), weather point (Saulire Express mid-station), camera, 4 booking towns with the trip-finder level split. **No `live` key** (Lead decision 1). `"hidden": true` | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
+| `region.json` | Config the app reads: names, origin, bbox, hBase 500, French difficulty, 8 season areas (one per resort, each with its own dates), 8 sub-areas (1:1, Brides `liftsOnly`), weather point (Saulire Express mid-station), camera, 4 booking towns with the trip-finder level split. `live`: adapter `les3vallees`, read once a day (Owner decision, 2 Dec 2026; see Live status below) | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
 | `build.json` | Pipeline settings: 46 m grid, no lift or run numbers, 13 village boxes, 17 town labels at the main lift bases, `liftCloseDefault` 16:30 | hand |
 | `patches.json` | `removeRuns` (15: 14 off-piste OSM lines and a stray "Chandon"), `renameRuns` (7: wrong cross-resort name matches) | hand |
 | `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json` | App files | build_region.py |
@@ -48,8 +48,7 @@ build. Last Builder pass: 2 Dec 2026, branch `area/les-3-vallees` (shared pipeli
   lifts to 11 Apr by per-lift dates), La Tania 5 Dec–11 Apr (Lead decision 3), Méribel 5 Dec–18 Apr, Brides 5 Dec–9 Apr,
   Saint-Martin 12 Dec–18 Apr, Les Menuires 5 Dec–18 Apr, Val Thorens and Orelle 21 Nov–2 May. Per-lift `season` from the live
   list on top of that.
-- **No live status** (Lead decision 1). No adapter and no `live` key. Cards show season dates and each lift's published hours.
-  `seasonNote` and `dataNotes` say so.
+- **Live status, read once a day** (Owner decision, 2 Dec 2026, replaces Lead decision 1). See *Live status* below.
 - **Lift count:** 158 on the official live list (canonical, Lead decision 4) + Olympe 3 (the third OSM section inside the live
   list's "Olympe 2") = 159 in `lifts_official.json`. The press figure of 169 probably counts beginner carpets and planned
   lifts; Brides' site says 161. 26 of the 159 are magic carpets, which the pipeline never draws.
@@ -85,6 +84,62 @@ build. Last Builder pass: 2 Dec 2026, branch `area/les-3-vallees` (shared pipeli
   Olympe 3, `rideDown`, Rhodos 1/2 mid-station on terrain, Combes, the 9 terrain altitudes, `lift_access` lines joined into a
   string and `every_min` filled from the GTFS sample day, Combes / Altiport names in `transport.json`, the 4 hut altitudes, and
   the two "Le Zinc (Fahrenheit Seven …)" town spots given their town in the name (the app and the DB key places by name).
+
+## Live status (once a day)
+
+**Owner decision, 2 Dec 2026** (replaces Lead decision 1): the les3vallees.com legal notice allows only personal, non-commercial
+use of its data without written permission and forbids reusing a substantial part of its databases
+([legal notice](https://www.les3vallees.com/en/guide/legal-information-conditions-of-use), section 3; research
+`live_and_transport.md` §4). The owner decided to go ahead anyway with a strict limit: **les3vallees.com is read at most once a
+day**. robots.txt allows the live pages ([robots.txt](https://www.les3vallees.com/robots.txt), checked 1–2 Dec 2026).
+
+- **The rule:** at most one request that returns data per Paris calendar day, made after 09:45 Paris time; at most one retry,
+  60 minutes after a failed try; never more than 2 requests a day. Only the trip API contacts the site (`lift_status`,
+  `db/api/index.mjs` `liveDaily`); the phone and the website ask the trip API, never les3vallees.com, not even as a fallback. The
+  tries and the day's reading are kept in the `live_reads` table (migration 014), so the rule holds across restarts and several
+  function instances; a try is claimed in one SQL statement before the site is contacted, and nothing is read if the database
+  is out of reach. The reading is served until the end of that Paris day; the next day's first try drops older days' items.
+  Status and hours only, no text or images copied. Credit: "Live lift and slope status: Les 3 Vallées (les3vallees.com)".
+- **Source:** `GET https://www.les3vallees.com/en/live/lifts-and-trails-opening` (one page, all 8 resorts). Parser
+  `LiveParsers.les3vallees` (`source/app/live_parsers.js`); lifts and alpine runs only. A reading needs 140 lifts and 340 runs.
+- **States:** Opened and Forecast (scheduled today) = open today; Closed = closed; Closed (off season) = no live information
+  (season calendar). Closed while the season calendar says closed too (Les Menuires before its opening day) also keeps the
+  season calendar.
+- **Before 09:45** the app says "Live status is checked once a day, after 09:45" and shows the season calendar and lift hours.
+  After the reading, cards and lists say *Open today* / *Closed today* (lifts) and *Run open* / *Run closed* (runs), and the
+  Runs / Lifts lists say "Live status checked today at 09:46 · read once a day".
+- **Matching** (`LiveParsers.match3v`, `region.json` `live.valleys` / `live.alias`): valley + kind + name (accents, case, trailing
+  dots and the map's "(…)" qualifier removed), repeats split by lift type (icon) or run colour. Aliases: Olympe 3 → live
+  "Olympe 2" (one live row for OSM sections 2 and 3), Combes → "Combes 1", Dent de Burgin → "Dent Burgin", Jardin d'Enfants →
+  "JARDIN ENFANTS". On the saved sample (1 Dec 2026, `tests/live/fixtures/les3vallees_live.html`):
+  - against the official tables (research): 158 of 158 live lifts and 364 of 383 live runs match (all 159 + 364 official rows);
+  - against the drawn map: all 130 drawn lifts, and every drawn segment of all 319 official run names drawn, get a status. The 41
+    drawn run names with no live row are OSM-only lines (parks, boulevards, connectors), not on the official list.
+- **Live rows with nothing drawn to match** (they never affect the map). \* = magic carpet (the pipeline draws no carpets);
+  † = not on the official run list (snowparks, kids' areas):
+  - Lifts (29): Courchevel Valley: \*Balou, \*Golf 1850 n°1, \*Golf 1850 n°2, \*Grizzly, \*Mine, \*Mon Tania, \*Némo, \*Olaf,
+    \*Ours Brun, \*Sheriff, \*Tapis du Praz, Télécorde du Lac Bleu (not in OSM). Meribel Valley: Chatelet. (not in OSM), Combes 2
+    (drawn as one line "Combes"), \*Doron.., \*Loupiot, \*Ourson., \*Table Verte. Les Menuires - Saint-Martin: \*BIOLLEY 1,
+    \*BIOLLEY 2, \*BRUYERES, \*PELVOUX, \*PLANS, \*PREYERAND, \*REBERTY. Val Thorens - Orelle: \*Campagnols., \*Castor Pollux,
+    \*Musaraigne., \*Tapis des Marmottons.
+  - Runs (64; official rows not in OSM, see the build block, unless marked †): Courchevel Valley: Jardin d'enfants Tania, Kodiak
+    Area, Moriond, Slalom Park, Stade Croisette, Stade Emile Allais, Stade Moriond, Stade Tania, Stade Village, Traversée, Village
+    des Enfants, Vizelle-Combe, Zen Ferme, Zen Mickey, Zen Practice, Zen Pralong, Zen Praz, Zen Tania G2. Meribel Valley: Bourbon,
+    Chamois - 1, Chardonneret Bleue, Funny Run - Bump'N'Jump, Lac de la Chambre Bleue, Mauduit - 1, Mauduit - 2, Ourson, Sapins,
+    Slalom World Champion, †Snowpark - Boardercross, †Snowpark - Half Pipe, †Snowpark - Parcours bleu, †Snowpark - Parcours noir,
+    †Snowpark - Parcours rouge, †Snowpark - Turn & Run, Stade Corbey, Tara, Yéti Park. Les Menuires - Saint-Martin: Alpage Bas,
+    Bd du Mollard, Bettex Bas, Gros Tougne Bas, †Jardin Bruyères, †Jardin Menuires, †Jardin Plans, †Jardin Preyerand, †Jardin
+    Reberty, †Jardin St Martin, Léo Lacroix Bas, Paturages Bas, Pelvoux, †Pixel Area Boarder, †Pixel Area Snowpark, Preyerand
+    Bas, Stade des Combes, Stade de slalom, Violette Bas, accès Chasse. Val Thorens - Orelle: Accès balcons, Combe de Peclet,
+    Espace Débutant, †Expérience spatiale, Fond Bas, †Piste de l'espace, Stade Chloé Trespeuch.
+- **Lift type icons:** the icon-to-type table (10 icons) is a hash of each icon's SVG paths. If the site redraws its icons, the
+  types come back empty and repeated names in one valley keep the season calendar unless their states agree; everything else
+  still matches by name.
+- **Tests:** `node --test tests/live/live.test.mjs` (parser, matching, and no read without the database);
+  `sh tests/live/run-daily-test.sh` (the once-a-day rule on a throwaway Postgres: fake clock, 10 instances at once, restarts,
+  midnight Paris, failed reads, winter and summer time).
+- **Not yet done:** migration 014 on Neon and the trip API redeploy (owner's go-ahead); a check from the live site after 09:45
+  Paris (one reading, the counts, a single try in `live_reads`).
 
 ## Section 2 checklist (evidence)
 
@@ -148,8 +203,8 @@ request and a missing `icons/icon-192.png` in the scratch site).
   and time … Not running on Thu 26 Nov: Rhodos 1, Rhodos 2, Loze" and shows the season note; Val Thorens → Orelle works on
   23 Nov (both open from 21 Nov).
 - [x] **Lift times:** every lift step shows its last ride for the day (Cime Caron 15:45, Olympe 17:30, Côtes 16:50).
-- [ ] **Live status:** not built, by Lead decision 1 (the les3vallees.com terms forbid reuse without written permission). Ships
-  with season dates and lift hours only.
+- [x] **Live status:** built 2 Dec 2026 on branch `live/les-3-vallees`, read once a day (Owner decision, 2 Dec 2026). Checked on
+  the saved sample at 375 × 812 (see *Live status* below); not yet checked against the live site (needs the trip API deployed).
 - [x] **Weather chip:** `region.json` weather = Saulire Express mid-station, 45.3893 N 6.5881 E, 2057 m (chip in every shot; the
   harness blocks Open-Meteo, so it shows "--°").
 
@@ -221,8 +276,9 @@ nodes near the map are unchanged.
 
 ## Known gaps
 
-- **No live status** (Lead decision 1): waiting on the owner and the Les 3 Vallées association. The parser can be written against
-  the saved sample, but it stays off.
+- **Live status is once a day:** a lift that opens or closes after the 09:45 reading isn't shown until the next day. "Opened" vs
+  "Forecast" during lift hours is still unconfirmed (both count as open today). 29 live lifts and 64 live runs have nothing drawn
+  to match (list under *Live status*).
 - **Not in OSM, so not drawn:** Châtelet chair (Méribel), Télécorde du Lac Bleu (Courchevel), the second section of Combes, and
   48 official run rows (stadiums, beginner zones, "Bas" sections; list in the build block). Inuits drag drawn only in part.
 - **Magic carpets:** 26 on the official list, none drawn (pipeline rule for every area).

@@ -87,7 +87,7 @@ Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Pha
 
 ## Lead decisions (2 Dec 2026)
 
-1. **Live status: waiting on the owner.** The les3vallees.com legal notice forbids reusing its data without written permission. Until the owner gets permission from the Les 3 Vallées association, the area ships **without live status**: no adapter, and cards show season dates and lift hours only. The parser can be written against the saved sample, but it stays switched off.
+1. **Live status: replaced by the Owner decision, 2 Dec 2026** (read once a day; see NOTES.md *Live status*). Originally: **Live status: waiting on the owner.** The les3vallees.com legal notice forbids reusing its data without written permission. Until the owner gets permission from the Les 3 Vallées association, the area ships **without live status**: no adapter, and cards show season dates and lift hours only. The parser can be written against the saved sample, but it stays switched off.
 2. **api.lesmenuires.com:** robots.txt disallows it. The two one-off reads stay as background notes only. Never poll it.
 3. **La Tania season row (5 Dec 2026 – 11 Apr 2027):** added to the area's seasons. The phase plan's table 5.1 will be updated when the area is merged.
 4. **Lift count (158 live list vs 169 press):** the live list is canonical. The press figure probably counts carpets/beginner lifts and planned lifts; note it in NOTES.md.
