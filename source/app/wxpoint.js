@@ -72,21 +72,22 @@ const WxPoint=(()=>{
  function nodes(es,vs,band){const ps=[];for(let i=0;i<es.length;i++)if(num(vs[i])&&num(es[i]))ps.push([es[i],vs[i]]);ps.sort((a,b)=>a[0]-b[0]);
   const out=[];let g=null;for(const [e,v] of ps){if(g&&e-g.e0<=band){g.se+=e;g.sv+=v;g.k++}else{g={e0:e,se:e,sv:v,k:1};out.push(g)}}
   return out.map(g=>({e:g.se/g.k,v:g.sv/g.k}))}
- function profileFn(N,cap,lapse1){
-  if(!N.length)return null;if(N.length===1)return e=>N[0].v+(lapse1||0)*(e-N[0].e);
+ // fewer than two nodes: no profile (never one point plus a lapse rate)
+ function profileFn(N,cap){
+  if(N.length<2)return null;
   const cl=s=>cap==null?s:Math.max(-cap,Math.min(cap,s));
   return e=>{if(e<=N[0].e){const s=cl((N[1].v-N[0].v)/(N[1].e-N[0].e));return N[0].v+s*(e-N[0].e)}
    const L=N.length-1;if(e>=N[L].e){const s=cl((N[L].v-N[L-1].v)/(N[L].e-N[L-1].e));return N[L].v+s*(e-N[L].e)}
    let i=0;while(N[i+1].e<e)i++;const f=(e-N[i].e)/(N[i+1].e-N[i].e);return N[i].v+(N[i+1].v-N[i].v)*f}}
  // value at q from per-point values vs: profile + IDW of the residuals over the nearest 3 points
- function field(pts,vs,q,o){const band=o.band??BAND,vz=o.vz??VZ,es=pts.map(p=>p.e),N=nodes(es,vs,band),prof=profileFn(N,o.cap,o.lapse1);if(!prof)return null;
+ function field(pts,vs,q,o){const band=o.band??BAND,vz=o.vz??VZ,es=pts.map(p=>p.e),N=nodes(es,vs,band),prof=profileFn(N,o.cap);if(!prof)return null;
   const ok=[];for(let i=0;i<pts.length;i++)if(num(vs[i]))ok.push({i,d:Math.hypot(dist(pts[i],q),vz*(es[i]-q.alt)),r:vs[i]-prof(es[i])});
   ok.sort((a,b)=>a.d-b.d);let sw=0,sr=0;
   for(const x of ok.slice(0,3)){if(x.d<1)return prof(q.alt)+x.r;const w=1/(x.d*x.d);sw+=w;sr+=w*x.r}
   return prof(q.alt)+(sw?sr/sw:0)}
  const nearest=(pts,q,vz)=>{let b=-1,bd=1e18;pts.forEach((p,i)=>{const d=Math.hypot(dist(p,q),vz*(p.e-q.alt));if(d<bd){bd=d;b=i}});return b};
  const col=(A,k)=>A?A.map(a=>a?a[k]:null):[];
- const TOPT={cap:CAP,lapse1:-0.0065};   // temperature: capped extrapolation; one node only (old single point): standard lapse
+ const TOPT={cap:CAP};   // temperature: extrapolation capped at 10 °C/km
 
  // hour position of t in the hourly block: {k0, f} (clamped)
  const hpos=(P,t)=>{const x=Math.max(0,Math.min(P.h.n-1,(t-P.h.t0)/H)),k0=Math.min(P.h.n-2,Math.floor(x));return k0<0?{k0:0,f:0}:{k0,f:x-k0}};
@@ -117,9 +118,14 @@ const WxPoint=(()=>{
   for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const d=N[j].v-N[i].v;if(N[j].e-N[i].e>=(o.minDz??200)&&(!best||d>best.dT))best={lo:N[i].e,hi:N[j].e,tLo:N[i].v,tHi:N[j].v,dT:d}}
   return best&&best.dT>=(o.minDT??1)?best:null}
 
+ // Does the profile get warmer going up anywhere between heights lo and hi (by at least minDT, 1 °C as for inversion()) at time t? For the
+ // "warmer up high" notes: a lift or run gets it only when its own height range is inverted, the chip only when it is
+ // warmer somewhere above you within the area's heights.
+ function warmerUp(P,t,lo,hi,minDT=1){if(!P||!P.h||!(hi>lo))return false;const as=[];for(let a=lo;a<hi;a+=25)as.push(a);as.push(hi);
+  const c=column(P,t??Date.now(),as);let mn=Infinity;for(const v of c){if(v==null)continue;if(v-mn>=minDT)return true;mn=Math.min(mn,v)}return false}
  // The vertical profile alone (no horizontal correction) at time t, for altitudes alts: the dev view's chart.
  function column(P,t,alts){const {k0,f}=hpos(P,t),es=P.pts.map(p=>p.e),band=(P.opt&&P.opt.band)??BAND;
-  const p0=profileFn(nodes(es,col(P.h.t,k0),band),CAP,-0.0065),p1=P.h.n>1?profileFn(nodes(es,col(P.h.t,k0+1),band),CAP,-0.0065):p0;
+  const p0=profileFn(nodes(es,col(P.h.t,k0),band),CAP),p1=P.h.n>1?profileFn(nodes(es,col(P.h.t,k0+1),band),CAP):p0;
   return alts.map(a=>p0&&p1?lerp(p0(a),p1(a),f):null)}
  // each sample point's own temperature at time t (hourly, interpolated)
  const pointTemps=(P,t)=>{const {k0,f}=hpos(P,t);return P.pts.map((p,i)=>{const a=P.h.t[i];return a?lerp(a[k0],a[Math.min(P.h.n-1,k0+1)],f):null})};
@@ -130,7 +136,7 @@ const WxPoint=(()=>{
  // Offline: which profile to use, the one just fetched or the one kept on the phone (the newer one that still covers now),
  // and how old it is in words once it is over an hour old ('' when fresh).
  const choose=(a,b,now)=>[a,b].filter(P=>covers(P,now)).sort((x,y)=>y.at-x.at)[0]||null;
- function ageText(P,now){const a=age(P,now);if(a<H)return'';if(a<36*H)return`${Math.round(a/H)} h old`;return`${Math.round(a/(24*H))} days old`}
+ function ageText(P,now){const a=age(P,now);if(a<H)return'';if(a<48*H)return`${Math.round(a/H)} h old`;return`${Math.floor(a/(24*H))} days old`}
 
- return{VARS,CHAIN,CREDIT,url,build,at,field,nodes,profileFn,inversion,column,pointTemps,covers,age,choose,ageText,windChill,dist,chain}})();
+ return{VARS,CHAIN,CREDIT,url,build,at,field,nodes,profileFn,inversion,warmerUp,column,pointTemps,covers,age,choose,ageText,windChill,dist,chain}})();
 if(typeof module!=='undefined')module.exports=WxPoint;

@@ -19,7 +19,7 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
 @media (max-width:767px){body:not([data-mode="over"]) #chips{top:calc(var(--safeT) + 128px)}body:not([data-mode="over"]) #ride{top:calc(var(--safeT) + 184px)!important}}
 #wxdev{position:fixed;left:8px;bottom:8px;z-index:60;width:min(360px,calc(100vw - 16px));max-height:70vh;overflow:auto;background:var(--surf,#fff);color:var(--ink,#14202b);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.25);font:12px/1.35 system-ui,sans-serif;padding:10px}
 #wxdev h4{margin:0 0 4px;font-size:13px}#wxdev canvas{width:100%;height:220px;display:block}#wxdev table{width:100%;border-collapse:collapse;margin-top:6px}#wxdev td{padding:1px 3px;border-top:1px solid rgba(0,0,0,.08)}
-#wxdev input{width:100%}#wxdev .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:18px;cursor:pointer;color:inherit}#wxdevB{position:fixed;left:8px;bottom:8px;z-index:59;font:700 12px system-ui;padding:6px 10px;border-radius:14px;border:0;background:#14202b;color:#fff}`;
+#wxdev input{width:100%}#wxdev .wxlg{font-size:11px;line-height:1.5;margin-top:4px}#wxdev .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:18px;cursor:pointer;color:inherit}#wxdevB{position:fixed;left:8px;bottom:8px;z-index:59;font:700 12px system-ui;padding:6px 10px;border-radius:14px;border:0;background:#14202b;color:#fff}`;
  document.head.appendChild(css);
  const I={sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z',
   moon:'M14.5 2A9.5 9.5 0 1 0 22 15.3 8 8 0 0 1 14.5 2z',cloud:'M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.7 9a5 5 0 0 1-.2 10z',
@@ -33,7 +33,7 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
  const W={P:null,t:0,here:null,shown:null,target:null,lastAlt:null,lastAt:0,anim:0,inv:null};
  const lsRead=()=>{try{return JSON.parse(localStorage.getItem(WK)||'null')}catch(e){return null}};
  const lsWrite=P=>{try{localStorage.setItem(WK,JSON.stringify(P))}catch(e){}};
- W.P=WxPoint.choose(lsRead(),null,Date.now());
+ W.P=(s=>s&&s.h&&s.pts?s:null)(lsRead());   // kept even once it has run out, so the chip can say so
  const gpsNow=()=>{try{return gps.inside&&gps.fix?gps.fix:null}catch(e){return null}};   // gps is declared further down ui.js
  // where "here" is, in map metres and real altitude, plus the lift's top station while riding a lift
  function here(){let x,z,alt,src,lift=null;
@@ -48,16 +48,16 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
  function paint(){const r=W.shown,h=W.here,now=Date.now();
   ck.querySelector('.wxt').textContent=r?uTemp(r.t):'--°';ck.querySelector('.wxi').innerHTML=ic('wx'+kind(r&&r.c));
   const b=ck.querySelector('.wxd b'),s=ck.querySelector('.wxd small');
-  if(!r||!h){b.textContent=W.P?'':'Weather';s.textContent=W.P?'Forecast ended: no signal':'unavailable right now';s.classList.remove('inv');return}
+  if(!r||!h){const end=W.P&&!WxPoint.covers(W.P,now);b.textContent=end?'Forecast ended':'Weather';s.textContent=end?'updates with signal':'unavailable right now';s.classList.remove('inv');return}
   const age=WxPoint.ageText(W.P,now);b.textContent=`at ${uAlt(h.alt)}${age?' · '+age:W.clock?' · '+W.clock:''}`;
-  const inv=W.inv&&h.alt<W.inv.hi-50;
+  const inv=W.warm;
   s.textContent=`feels ${uTemp(r.f)}`+(inv?' · warmer up high':r.w>=5?` · ${kmh(r.w)}`:'');s.classList.toggle('inv',!!inv)}
  // glide the shown numbers to the new reading
  function glide(){cancelAnimationFrame(W.anim);const a=W.shown,b=W.target;if(!a||!b||Math.abs(a.t-b.t)<.05&&Math.abs(a.f-b.f)<.05){W.shown=b;paint();return}
   const t0=performance.now(),from={t:a.t,f:a.f,w:a.w};
   const step=n=>{const k=Math.min(1,(n-t0)/1200),e=k*(2-k);W.shown=Object.assign({},b,{t:from.t+(b.t-from.t)*e,f:from.f+(b.f-from.f)*e,w:from.w+(b.w-from.w)*e});paint();if(k<1)W.anim=requestAnimationFrame(step)};W.anim=requestAnimationFrame(step)}
  function update(force){const h=here(),now=Date.now();W.here=h;W.lastAlt=h.alt;W.lastAt=now;W.lastXZ=[h.x,h.z];
-  W.inv=W.P?WxPoint.inversion(W.P,now):null;W.target=read(h,now);if(!W.shown||force)W.shown=W.target;glide()}
+  const ok=W.P&&WxPoint.covers(W.P,now);W.inv=ok?WxPoint.inversion(W.P,now):null;W.warm=ok&&WxPoint.warmerUp(W.P,now,h.alt,Math.max(...W.P.pts.map(p=>p.e)));W.target=read(h,now);if(!W.shown||force)W.shown=W.target;glide()}
  window.__wx={state:W,update,here,lift:re=>liftObjs.findIndex(o=>re.test(o.L.n))};   // for checks (tests/weather/chip.check.mjs)
  // on a ride / walking: every 50 m of height or 20 s, whichever first
  mapHook(()=>{if(mode==='over'||!W.P)return false;const y=st.pos.y,now=Date.now();if(W.lastAlt==null||Math.abs(y-W.lastAlt)>=50||now-W.lastAt>=20e3)update();return false});
@@ -70,7 +70,7 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
   if(!SERVER){update(true);return}
   try{const r=await fetch(`${TRIP_API}?action=weather&region=${encodeURIComponent(REG.slug)}`);const P=await r.json();
    if(!r.ok||!P||!P.h)throw new Error((P&&P.error)||'no profile');
-   const best=WxPoint.choose(P,W.P,Date.now());if(best===P){W.P=P;lsWrite(P)}}
+   if(!W.P||P.at>=W.P.at||!WxPoint.covers(W.P,Date.now())){W.P=P;lsWrite(P)}}
   catch(e){W.t=Date.now()-12*60e3}   // no signal: keep the saved profile, try again in about 3 minutes
   update(!W.shown);if(devOn)devDraw()}
  update(true);load();setInterval(load,60e3);document.addEventListener('visibilitychange',load);addEventListener('units',()=>{paint();if(devOn)devDraw()});
@@ -83,11 +83,15 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
   const sun=S.alt>0?`Sun in the ${dirs[Math.round(S.az/(Math.PI/180)/45)%8]}`:'Sun has set';
   if(!r){showToast(W.P?'The saved forecast has run out. It updates when you have signal.':'Weather unavailable right now.');return}
   const age=WxPoint.ageText(W.P,Date.now());
-  showToast(`${where(h)}: ${uTemp(r.t)}, feels ${uTemp(r.f)}, ${say[kind(r.c)]}, wind ${kmh(r.w)}${r.g>r.w+10?` (gusts ${kmh(r.g)})`:''}.${r.z!=null?` Freezing level ${uAlt(r.z)}.`:''}${W.inv?' '+invText(W.inv):''} ${fmtT(N.h)} · ${sun}. Forecast from ${new Date(W.P.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${age?` (${age})`:''}.`,7000)};
+  showToast(`${where(h)}: ${uTemp(r.t)}, feels ${uTemp(r.f)}, ${say[kind(r.c)]}, wind ${kmh(r.w)}${r.g>r.w+10?` (gusts ${kmh(r.g)})`:''}.${r.z!=null?` Freezing level ${uAlt(r.z)}.`:''}${W.inv?' '+invText(W.inv):''} ${fmtT(N.h)} · ${sun}. Forecast from ${new Date(W.P.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:REG.tz})}${age?` (${age})`:''}.`,7000)};
  // ---- cards: base / top temperatures, and a toast for where the card points ----
  const ptAt=(x,z,alt,lift)=>{const [la,lo]=unLL(x,z);return read({lat:la,lon:lo,alt,lift})};
  const feelsTxt=(r,wind)=>r.f<r.t-1.5?`, feels ${uTemp(r.f)}${wind?' in the wind':''}`:'';
  let lastToast='';
+ // the note only when the profile gets warmer between this lift's or run's own base and top heights
+ const wxWarm=(k,i)=>{const now=Date.now();if(!WxPoint.covers(W.P,now))return'';let lo,hi;
+  if(k==='lift'){const L=liftObjs[i].L;lo=Math.min(L.zb,L.zt);hi=Math.max(L.zb,L.zt)}else{const sp=runs[i].sp;lo=Math.min(sp[0].y,sp[sp.length-1].y);hi=Math.max(sp[0].y,sp[sp.length-1].y)}
+  return WxPoint.warmerUp(W.P,now,lo,hi)?' · <b>warmer up high today</b>':''};
  window.wxCard=(k,i)=>{if(!W.P)return'';try{let line='',toast='';i=+i;
    if(k==='lift'){const o=liftObjs[i],a=o.path[0],b=o.path[o.path.length-1],L=o.L,[tl,to]=unLL(b.x,b.z),top={lat:tl,lon:to,alt:L.zt};
     const rb=ptAt(a.x,a.z,L.zb),rt=ptAt(b.x,b.z,L.zt),rr=ptAt(b.x,b.z,L.zt,top);if(!rb||!rt)return'';
@@ -96,7 +100,7 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
     line=`Base ${uTemp(rb.t)}, top ${uTemp(rt.t)}${feelsTxt(rt,rt.w>=10)}`;toast=`At the top: ${uTemp(rt.t)}, wind ${kmh(rt.w)}`}
    else if(k==='hut'){const u=huts[i],r=ptAt(u.x,u.z,u.e||hAt(u.x,u.z));if(!r)return'';line=`Now ${uTemp(r.t)}${feelsTxt(r,r.w>=10)}`;toast=`At ${u.n}: ${uTemp(r.t)}, wind ${kmh(r.w)}`}
    else{const p=k==='spot'?SPOTS[i]:PL[i];if(!p)return'';const r=ptAt(p.x,p.z,hAt(p.x,p.z));if(!r)return'';line=`Now ${uTemp(r.t)}${feelsTxt(r,r.w>=10)}`;toast=`${k==='spot'?'In town':'There'}: ${uTemp(r.t)}, wind ${kmh(r.w)}`}
-   const inv=W.inv&&(k==='lift'||k==='run')?' · <b>warmer up high today</b>':'';
+   const inv=k==='lift'||k==='run'?wxWarm(k,i):'';
    const key=k+i;if(toast&&key!==lastToast){lastToast=key;setTimeout(()=>window.showToast(toast+'.'),0);setTimeout(()=>{if(lastToast===key)lastToast=''},60e3)}
    return`<p class="wxc">${line}${inv}</p>`}catch(e){return''}};
  // data source credits (Map panel and the About line)
@@ -117,13 +121,13 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
   g.fillStyle='#d8322d';pts.forEach((t,i)=>{if(t==null)return;g.beginPath();g.arc(X(t),Y(es[i]),3,0,7);g.fill()});
   const h=W.here||here(),a=devAlt??Math.round(h.alt),r=read(Object.assign({},h,{alt:a}));
   if(r){g.strokeStyle='#14202b';g.setLineDash([3,3]);g.beginPath();g.moveTo(34,Y(a));g.lineTo(Wd-10,Y(a));g.stroke();g.setLineDash([])}
-  dv.querySelector('.lg').innerHTML=hrs.map((x,j)=>`<span style="color:${cols[j]}">━ ${x?'+'+x+' h':'now'}</span>`).join(' ')+' <span style="color:#d8322d">● sample points (now)</span>';
+  dv.querySelector('.wxlg').innerHTML=hrs.map((x,j)=>`<span style="color:${cols[j]}">━ ${x?'+'+x+' h':'now'}</span>`).join(' ')+' <span style="color:#d8322d">● sample points (now)</span>';
   dv.querySelector('.rd').textContent=r?`At ${a} m here: ${r.t.toFixed(1)}°, feels ${r.f.toFixed(1)}°, wind ${Math.round(r.w)} km/h${r.m15?' (15-min data)':''}. In 12 h: ${(read(Object.assign({},h,{alt:a}),now+12*36e5)||{t:NaN}).t.toFixed(1)}°.`:'No reading';
   const inv=W.inv;dv.querySelector('.iv').textContent=inv?`Inversion now: ${inv.tLo.toFixed(1)}° at ${Math.round(inv.lo)} m → ${inv.tHi.toFixed(1)}° at ${Math.round(inv.hi)} m.`:'No inversion now.';
-  dv.querySelector('.meta').textContent=`Model ${P.model} (then ${P.models.slice(1).join(', ')||'–'}) · fetched ${new Date(P.at).toLocaleString('en-GB')} · ${P.h.n} h from ${new Date(P.h.t0).toLocaleString('en-GB')} · band ${P.opt.band} m, vz ${P.opt.vz} · source: ${h.src}`;
+  dv.querySelector('.meta').textContent=`Model ${P.model} (then ${P.models.slice(1).join(', ')||'–'}) · fetched ${new Date(P.at).toLocaleString('en-GB',{timeZone:REG.tz})} · ${P.h.n} h from ${new Date(P.h.t0).toLocaleString('en-GB',{timeZone:REG.tz})} · band ${P.opt.band} m, vz ${P.opt.vz} · source: ${h.src}`;
   dv.querySelector('tbody').innerHTML=P.pts.map((p,i)=>`<tr><td>${p.n.replace(/\s*\(.*\)$/,'')}</td><td>${p.e} m</td><td>${pts[i]==null?'–':pts[i].toFixed(1)+'°'}</td><td title="grid cell used">${p.cl?p.cl.map(v=>(+v).toFixed(3)).join(', '):''}</td></tr>`).join('')}
  if(DEV){const b=el('button',{id:'wxdevB'},'Weather profile');document.body.appendChild(b);
-  b.onclick=()=>{devOn=true;b.style.display='none';if(!dv){dv=el('div',{id:'wxdev'},`<button class="x" aria-label="Close">×</button><h4>Weather profile: temperature by height</h4><div class="meta"></div><canvas></canvas><div class="lg"></div>
+  b.onclick=()=>{devOn=true;b.style.display='none';if(!dv){dv=el('div',{id:'wxdev'},`<button class="x" aria-label="Close">×</button><h4>Weather profile: temperature by height</h4><div class="meta"></div><canvas></canvas><div class="wxlg"></div>
 <label>Height: <b class="hv"></b><input type="range" min="500" max="3500" step="10"></label><div class="rd"></div><div class="iv"></div><table><tbody></tbody></table>`);document.body.appendChild(dv);
    const s=dv.querySelector('input'),es=W.P?W.P.pts.map(p=>p.e):[1000,3000];s.min=Math.floor((Math.min(...es)-300)/10)*10;s.max=Math.ceil((Math.max(...es)+300)/10)*10;s.value=Math.round((W.here||here()).alt);
    dv.querySelector('.hv').textContent=s.value+' m';s.oninput=()=>{devAlt=+s.value;dv.querySelector('.hv').textContent=s.value+' m';devDraw()};

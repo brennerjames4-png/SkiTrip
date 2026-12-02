@@ -94,6 +94,17 @@ try {
     const card = await page.evaluate(() => ({ wx: (document.querySelector('#card .wxc') || {}).textContent, toast: document.getElementById('toast').textContent }));
     log(kind, 'card', card);
     assert.match(card.wx, /^Base -?\d+°, top -?\d+°/); assert.match(card.toast, /^At the top: -?\d+°, wind \d+ km\/h/);
+    // "warmer up high today" only on a card whose own heights are inverted (Verifier S2)
+    if (kind === 'normal') assert.doesNotMatch(card.wx, /warmer up high/);
+    else {
+      assert.match(card.wx, /warmer up high today/, 'Daolasa 1 climbs through the inversion');
+      const pr = await page.evaluate(() => __wx.lift(/^Pradalago/));
+      assert.ok(pr >= 0, 'Pradalago');
+      await page.evaluate(i => skimap.showCard('lift', i), pr); await page.waitForTimeout(400);
+      const wx = await page.evaluate(() => (document.querySelector('#card .wxc') || {}).textContent);
+      log(kind, 'Pradalago card', wx); assert.doesNotMatch(wx, /warmer up high/, 'Pradalago sits above the inversion');
+      await page.evaluate(i => skimap.showCard('lift', i), li); await page.waitForTimeout(400);
+    }
     await shot(page, `${kind}-lift-card.png`);
     await ctx.close();
   }
@@ -105,12 +116,21 @@ try {
     assert.match(c.t, /^-?\d+°$/); assert.match(c.b, /3 h old/);
     await shot(page, 'offline-3h-old.png'); await ctx.close();
   }
+  // offline with a kept profile that has run out: says so, no number
+  {
+    const P = profile('campiglio-dolomiti', 'normal', 10); P.h.t0 -= 60 * 3600e3; if (P.m) P.m.t0 -= 60 * 3600e3; P.at -= 60 * 3600e3;
+    const { ctx, page } = await open(P, '', { offline: true, keep: P });
+    const c = await chip(page); log('offline, run out', c);
+    assert.doesNotMatch(c.t, /\d/); assert.match(c.t + ' ' + c.b + ' ' + c.s, /Forecast ended/);
+    await ctx.close();
+  }
   // dev view
   {
     const P = profile('campiglio-dolomiti', 'inversion', 8.5), { ctx, page } = await open(P, '&dev=1&wxdev=1');
     await page.waitForSelector('#wxdev canvas'); await page.waitForTimeout(800);
     const t = await page.evaluate(() => document.getElementById('wxdev').innerText);
     assert.match(t, /Inversion now/); assert.match(t, /Doss del Sabion/);
+    assert.ok(await page.evaluate(() => { const l = document.querySelector('#wxdev .wxlg'); return l && l.offsetHeight > 0 && /now/.test(l.textContent); }), 'hour-line legend shows on a phone');
     await shot(page, 'dev-view-inversion.png'); await ctx.close();
   }
   // the other live areas: a reading on the chip, base/top on a lift card, a ride changes the height
@@ -124,6 +144,8 @@ try {
     await page.evaluate(i => { skimap.setMode('over'); skimap.showCard('lift', i); }, li); await page.waitForTimeout(500);
     const wx = await page.evaluate(() => (document.querySelector('#card .wxc') || {}).textContent);
     assert.match(wx || '', /^Base -?\d+°, top -?\d+°/, slug); log(slug, c.t, c.b, '|', a.b, '->', b.b, '|', wx);
+    const credit = await page.evaluate(() => [document.querySelector('#lyr .attr')?.innerHTML || '', document.getElementById('hSmall')?.textContent || '']);
+    assert.ok(credit.every(x => /Weather data by Open-Meteo\.com/.test(x)), slug + ': attribution');
     await ctx.close();
   }
   assert.equal(openMeteo, 0, 'the page never calls Open-Meteo');

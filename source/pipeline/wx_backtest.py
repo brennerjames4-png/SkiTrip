@@ -29,10 +29,15 @@ which is gitignored):
      Ouverte 2.0, UTC.
 Not used (W4): Vorarlberg SMET (no licence), FEM (no reuse), Infoclimat (account), MeteoHub archive (login).
 
-Run:  source/.venv/bin/python source/pipeline/wx_backtest.py [--areas a,b] [--write]
-  --write: also writes docs/next-update/E/BACKTEST.md tables (between markers) and prints the chosen model per area.
+What it measures: the historical-forecast archive is stitched from the first hours of each model run, so these scores are
+the accuracy for "now" (analysis-time forecasts), not for 12-48 h ahead. The phone also uses hours later in the run, which
+will be somewhat worse; Open-Meteo's previous-runs API could measure that later. The one-hour spike filter the server
+applies (wxpoint.js despike, in build()) is not applied here: the archive goes straight to the profile maths.
+
+Run:  source/.venv/bin/python source/pipeline/wx_backtest.py [--areas a,b] [--json out.json]
+  Prints the tables; BACKTEST.md is written by hand from them.
 """
-import argparse, csv, datetime as dt, gzip, io, json, math, pathlib, subprocess, sys, time, urllib.parse, urllib.request
+import argparse, csv, datetime as dt, gzip, hashlib, io, json, math, pathlib, subprocess, sys, time, urllib.parse, urllib.request
 
 SRC = pathlib.Path(__file__).resolve().parent.parent
 ROOT = SRC.parent
@@ -164,7 +169,8 @@ def model_temps(slug, cfg, pts, t0, n):
          'elevation': ','.join(str(p['elev']) for p in pts), 'hourly': 'temperature_2m', 'models': ','.join(cfg['models']),
          'start_date': cfg['start'], 'end_date': cfg['end'], 'timezone': 'GMT', 'timeformat': 'unixtime'}
     tag = '_'.join(f"{p['lat']},{p['lon']},{p['elev']}" for p in pts)
-    key = f'om_{slug}_{cfg["start"]}_{cfg["end"]}_{abs(hash(tag + ",".join(cfg["models"]))) % 10**10}.json'
+    # a stable key (area, dates, points, models), so a later run reads the cache instead of downloading again
+    key = f'om_{slug}_{cfg["start"]}_{cfg["end"]}_{hashlib.sha1((tag + "," + ",".join(cfg["models"])).encode()).hexdigest()[:12]}.json'
     data = json.loads(get(OM + '?' + urllib.parse.urlencode(q, safe=','), CACHE / key))
     if isinstance(data, dict): data = [data]
     T = {}

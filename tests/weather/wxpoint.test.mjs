@@ -1,5 +1,5 @@
 // wxpoint.js: the weather profile maths, on synthetic profiles and on W4's saved Open-Meteo days (tests/weather/fixtures).
-// Run: node --test tests/weather/
+// Run: node --test tests/weather/*.test.mjs   (Node 24: a bare folder no longer works)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -164,12 +164,40 @@ test('offline: the newest profile that still covers now; its age shown once over
   assert.equal(W.choose(null, old, T0 + 5 * H), null, 'past its last hour: nothing (no made-up numbers)');
   assert.equal(W.ageText(fresh, T0 + H), '');
   assert.equal(W.ageText(fresh, T0 + 3 * H), '3 h old');
-  assert.equal(W.ageText(old, T0 + 30 * H), '2 days old');
+  assert.equal(W.ageText(old, T0 + 20 * H), '40 h old', 'under two days: hours, not "2 days"');
+  assert.equal(W.ageText(old, T0 + 30 * H), '2 days old', '50 h: whole days, rounded down');
+  assert.equal(W.ageText(old, T0 + 51 * H), '2 days old', '71 h is not "3 days"');
   // a kept 48-hour profile still answers tomorrow morning
   const L = { ...synth([[46, 10, 1000], [46, 10.01, 2000]], [Array.from({ length: 54 }, (_, i) => i / 10), Array.from({ length: 54 }, () => -5)]), at: T0 };
   const r = W.at(L, { lat: 46, lon: 10, alt: 1000, t: T0 + 30 * H });
   near(r.t, 3); assert.ok(W.covers(L, T0 + 30 * H));
-  // one point only (an area without sample points yet): standard lapse from it
+  // one height only: no profile, so no number (never one point plus a lapse rate)
   const S = synth([[46, 10, 1500]], [[0]]);
-  near(W.at(S, { lat: 46, lon: 10, alt: 2500, t: T0 }).t, -6.5, 0.05);
+  assert.equal(W.at(S, { lat: 46, lon: 10, alt: 2500, t: T0 }), null);
+  assert.equal(W.profileFn([{ e: 1500, v: 0 }], 0.01), null);
+});
+
+test('"warmer up high": only where the profile really gets warmer between the two heights (Verifier S2)', () => {
+  // Campiglio inversion day at 08:00: 3.3° at 800 m rising to 5° near 1,400 m, then normal (about 2° from 1,600 to 2,100 m)
+  const P = day('campiglio-dolomiti', 'inversion'), t = P.h.t0 + 8 * H;
+  assert.ok(W.inversion(P, t), 'the area has an inversion');
+  assert.equal(W.warmerUp(P, t, 1548, 2110), false, 'Pradalago (1,548-2,110 m) sits above it: no note');
+  assert.equal(W.warmerUp(P, t, 814, 1376), true, 'Daolasa 1 (814-1,376 m) climbs through it');
+  assert.equal(W.warmerUp(P, t, 1376, 814), false, 'heights the wrong way round: no note');
+  assert.equal(W.warmerUp(P, t, 2200, 2500), false, 'above everything');
+  // the chip: warmer somewhere above you within the area's heights
+  const top = Math.max(...P.pts.map(p => p.e));
+  assert.equal(W.warmerUp(P, t, 850, top), true, 'in the valley: warmer above');
+  assert.equal(W.warmerUp(P, t, 1600, top), false, 'above the inversion: not');
+  // normal days nowhere
+  for (const slug of AREAS) {
+    const N = day(slug, 'normal'), es = N.pts.map(p => p.e);
+    assert.equal(W.warmerUp(N, N.h.t0 + 14 * H, Math.min(...es), Math.max(...es)), false, slug);
+  }
+  // synthetic: a 0.6° wobble is not enough, 1° is
+  const S = synth([[46, 10, 1000], [46, 10, 1500], [46, 10, 2000]], [[0], [0.6], [-3]]);
+  assert.equal(W.warmerUp(S, T0, 1000, 2000), false);
+  const S2 = synth([[46, 10, 1000], [46, 10, 1500], [46, 10, 2000]], [[0], [1.2], [-3]]);
+  assert.equal(W.warmerUp(S2, T0, 1000, 2000), true);
+  assert.equal(W.warmerUp(null, T0, 1000, 2000), false);
 });
