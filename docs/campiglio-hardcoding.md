@@ -382,6 +382,8 @@ Suggested additions to `region.json` are marked *(new)*.
 
 ## mobile/
 
+*Remote areas (2 Dec 2026):* the app now bundles no area files; it downloads each area on first open and keeps it on the phone. The build-www row below is superseded. See [REMOTE_AREAS.md](REMOTE_AREAS.md).
+
 | File:line | What it is | Read from instead | Sev |
 |---|---|---|---|
 | `scripts/build-www.mjs:8–24` | copies `index.html` (data inlined), manifest, privacy page and icons; no region files | also copy `regions/<slug>/` for the bundled areas (plan 3.3 item 6) | P0 |

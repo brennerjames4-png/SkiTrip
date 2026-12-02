@@ -1,0 +1,1539 @@
+{
+ "area": "ski-arlberg",
+ "checked": "2026-12-01",
+ "method": "Official hut lists on skiarlberg.at (St Anton, Lech-Zürs and Warth-Schröcken 'Genuss & Kulinarik' pages: 47 entries with map pins, phones and winter hour tables), checked one by one against the huts' own sites, tirol.at, lechzuers.com and OSM (Overpass amenity=restaurant/bar/cafe/pub, alpine_hut in bbox 47.10–47.30 N, 10.05–10.35 E). Completeness checked against the restaurant/hut/bar icons on the official 2026/27 piste map in the Ski Guide (detected by icon colour, each checked by eye). Altitudes: published figure where one exists, otherwise EU-DEM 25 m at the pin (flagged).",
+ "piste_map_hut_icons": {
+  "total": 29,
+  "in_scope": 25,
+  "klosterle_sonnenkopf_out_of_scope": 4,
+  "covered": 25,
+  "map_file": "source/reference/ski-arlberg/skiguide_2026-2027_screen_en.pdf, page 2 (Ski Arlberg piste map 2026/27, legend 'Restaurant/Hut/Bar')",
+  "map_source": "https://www.skiarlberg.at/en/press/materials",
+  "icons": [
+   "Zuger Alpele",
+   "Balmalp",
+   "Kriegeralpe",
+   "Der Wolf",
+   "Schlegelkopf",
+   "Rud Alpe",
+   "Seekopf",
+   "Oberlech (unlabelled) = Burg Treff",
+   "Rüfikopf",
+   "Körbersee",
+   "Auenfelder Hütte",
+   "Hochalp",
+   "Salober (SB Restaurant / Ski Lounge)",
+   "Punschhütte",
+   "Steffisalp",
+   "Trittalm (Tritt-Alpe)",
+   "Trittkopf BBQ",
+   "Valluga View",
+   "Albonagrat",
+   "Albona (Mittelstation)",
+   "Ulmer Hütte",
+   "Galzig (Galzig Restaurant, Verwallstube, Bella Vita, Patteriol Bar)",
+   "Gampen (Gampen Bar, Gampen Restaurant, Himmeleck)",
+   "Kapall",
+   "Rendl (Rendl Restaurant, Rendlbeach)"
+  ],
+  "note": "Several icons stand for a group of venues in one lift station. The map shows no icons on the St Anton home run (MooserWirt, Krazy Kanguruh, Sennhütte etc.) or at St Christoph; those come from the official skiarlberg.at lists and are marked on_official_map: false. The ticket-machine panorama (panokarte_ticketautomaten_26_27_screen.pdf) carries the same named restaurants.",
+  "oberlech_icon_reasoning": "The unlabelled icon is drawn beside the Oberlech cable-car top station and the kids' area. Burg Treff (Burg Hotel self-service) is described by the hotel as right next to that station, so it is the better match. Alter Goldener Berg is ~200 m further north and is now on_official_map: false. The map does not name the venue, so this stays a judgement."
+ },
+ "huts": [
+  {
+   "name": "MooserWirt",
+   "name_ascii": "MooserWirt",
+   "sub_area": "St Anton",
+   "lat": 47.12798,
+   "lon": 10.25691,
+   "ele_m": 1414,
+   "hours": "Winter daily from 11:00. Lunch (full menu) 11:00–15:00, then après-ski with DJs and a smaller menu 15:00–20:00.",
+   "phone": "+43 5446 3588",
+   "website": "https://www.mooserwirt.at/",
+   "apres": true,
+   "note": "St Anton's best-known après hut, right on the home run into the village; daily changing party programme from mid-afternoon. A few minutes' walk up from the Dengert/Moos car park. Table booking possible.",
+   "near": "on valley run 50 (Galzig/Gampen home run) above Moos, just above the Krazy Kanguruh",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/mooserwirt_r_1585",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/mooserwirt_r_1585",
+    "https://www.mooserwirt.at/de/kontakt/",
+    "https://www.openstreetmap.org/way/195058332",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin; not published by the venue",
+   "coord_source": "official skiarlberg.at map pin",
+   "conflicts": [
+    "OSM tags hours Mo-Su 11:00-20:00 (matches); OSM building centre is ~25 m SE of the official pin."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Krazy Kanguruh",
+   "name_ascii": "Krazy Kanguruh",
+   "sub_area": "St Anton",
+   "lat": 47.12948,
+   "lon": 10.25627,
+   "ele_m": 1457,
+   "hours": "Winter daily; kitchen 11:00–18:00, bar until 20:00. DJ from midday.",
+   "phone": "+43 5446 2633",
+   "website": "https://www.krazykanguruh.com/",
+   "apres": true,
+   "note": "St Anton's oldest après bar (since 1965), now run by Olympic champion Mario Matt. Sun terrace over the village, DJ from lunchtime, burgers. In the rear building right on the piste.",
+   "near": "on runs 29/50 (Gampen/Galzig home run) above Moos, a little above MooserWirt",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/krazy-kanguruh_r_1584",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/krazy-kanguruh_r_1584",
+    "https://www.krazykanguruh.com/",
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/krazy-kanguruh",
+    "https://www.openstreetmap.org/node/1077207078",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM node",
+   "coord_source": "OSM node 1077207078 (tirol.at pin 47.1295, 10.25632 agrees)",
+   "conflicts": [
+    "skiarlberg.at map pin (47.13626, 10.26285) is ~1 km away near Thony's; it is wrong. OSM and tirol.at agree on the Mooserweg position."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Taps",
+   "name_ascii": "Taps",
+   "sub_area": "St Anton",
+   "lat": 47.12944,
+   "lon": 10.25611,
+   "ele_m": 1458,
+   "hours": "Daily 10:00–20:00; après with DJ from 15:00; nachos until 18:00.",
+   "phone": "+43 650 731 5542",
+   "website": "https://www.taps-stanton.com/",
+   "apres": true,
+   "note": "Après bar next door to the Krazy Kanguruh on the home run, DJ from mid-afternoon.",
+   "near": "on runs 29/50 home run, beside Krazy Kanguruh (Mooserweg 17)",
+   "on_official_map": false,
+   "source": "https://www.taps-stanton.com/",
+   "sources": [
+    "https://www.taps-stanton.com/",
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/taps",
+    "https://www.openstreetmap.org/node/7172693012",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM node",
+   "conflicts": [
+    "OSM opening_hours says 11:00-20:00; the venue's own site says 10:00-20:00 (used)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Griabli",
+   "name_ascii": "Griabli",
+   "sub_area": "St Anton",
+   "lat": 47.12824,
+   "lon": 10.25657,
+   "ele_m": 1424,
+   "hours": "Opens with the lifts, call ahead (no current hours found on a source we could open).",
+   "phone": "+43 5446 3673",
+   "website": "",
+   "apres": true,
+   "note": "Cosy hut opposite MooserWirt with a sun terrace; regular live-music evenings (blues and rock'n'roll) and theme nights.",
+   "near": "on valley run 50, opposite MooserWirt",
+   "on_official_map": false,
+   "source": "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/griabli",
+   "sources": [
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/griabli",
+    "https://www.tirol.at/aktivitaeten/kulinarik/skihuetten/st-anton-am-arlberg",
+    "https://www.openstreetmap.org/way/195058331",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the tirol.at pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "website"
+   ]
+  },
+  {
+   "name": "Sennhütte",
+   "name_ascii": "Sennhuette",
+   "sub_area": "St Anton",
+   "lat": 47.12838,
+   "lon": 10.25079,
+   "ele_m": 1495,
+   "hours": "Winter 3 Dec 2026 – 18 Apr 2027: daily 10:00–18:00, kitchen 11:00–17:00. Live bands from 15:00 on many days.",
+   "phone": "+43 5446 2048",
+   "website": "https://www.sennsationell.at/",
+   "apres": true,
+   "note": "First hut on the right coming down the Galzig home run; big sun terrace, live music in the afternoon, known for its Kaiserschmarrn. Booking by phone or the website form.",
+   "near": "just off valley run 50 from Galzig towards St Anton",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/sennhuette_r_1586",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/sennhuette_r_1586",
+    "https://www.sennsationell.at/",
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/sennhuette",
+    "https://www.openstreetmap.org/node/597388085",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "conflicts": [
+    "skiarlberg.at lists the phone as '+43 5446' only (truncated); full number from the hut's site and tirol.at."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "ARL ONE",
+   "name_ascii": "ARL ONE",
+   "sub_area": "St Anton",
+   "lat": 47.12958,
+   "lon": 10.25245,
+   "ele_m": 1502,
+   "hours": "Daily 10:00–20:00 in winter.",
+   "phone": "+43 5446 30297",
+   "website": "https://www.arl-one.com/",
+   "apres": true,
+   "note": "Newer, more upmarket après venue (club feel, live acts, cocktails) on the home run, about 200 m from the Dengert/Moos car park. Occupies the former Heustadl.",
+   "near": "on valley run 50, above the Dengert/Moos car park",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/arl-one_r_1582",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/arl-one_r_1582",
+    "https://www.arl-one.com/kontakt/",
+    "https://www.openstreetmap.org/node/597388086",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "conflicts": [
+    "Phone: skiarlberg.at +43 5446 30297; arl-one.com contact page +43 664 516 6077."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "phone"
+   ],
+   "old_names": [
+    "Heustadl"
+   ]
+  },
+  {
+   "name": "Thony's",
+   "name_ascii": "Thony's",
+   "sub_area": "St Anton",
+   "lat": 47.13618,
+   "lon": 10.2632,
+   "ele_m": 1483,
+   "hours": "Per OSM: daily 10:00–18:00, plus evenings 19:00–23:00 on Tuesdays and Thursdays (toboggan nights). Not confirmed on the hotel's own site.",
+   "phone": "+43 5446 42600 888",
+   "website": "https://www.anthonys.at/restaurants-bars/thonys.html",
+   "apres": true,
+   "note": "Hut of the Anthony's hotel on the way down to Nasserein, reachable on run 33 or the toboggan run. Formerly known as the Rodelalm.",
+   "near": "on run 33 / the Gampen–Nasserein toboggan run, above Nasserein",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/thony-s_r_2169",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/thony-s_r_2169",
+    "https://www.openstreetmap.org/node/1041582770",
+    "https://www.anthonys.at/restaurants-bars/thonys.html"
+   ],
+   "ele_source": "OSM ele tag (DEM gives ~1510 m)",
+   "coord_source": "OSM node 1041582770 (official pin 47.13635, 10.26380 agrees within 50 m)",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ],
+   "old_names": [
+    "Rodelalm"
+   ]
+  },
+  {
+   "name": "Gampen Restaurant",
+   "name_ascii": "Gampen Restaurant",
+   "sub_area": "St Anton",
+   "lat": 47.13741,
+   "lon": 10.2505,
+   "ele_m": 1850,
+   "hours": "Opens with the lifts, call ahead (no hours published). Toboggan evening with Tyrolean food every Thursday, booking needed.",
+   "phone": "+43 5446 2352532",
+   "website": "",
+   "apres": false,
+   "note": "Lift-company self-service with bar at the Gampen mid-station; hosts the Thursday toboggan evening, after which guests sledge down to the valley.",
+   "near": "Gampen station (top of Nasserein gondola section / Gampen chair), by Kapall chair base",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/gampen-restaurant_r_295",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/gampen-restaurant_r_295",
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://www.openstreetmap.org/node/1684100755"
+   ],
+   "ele_source": "piste map label 'Gampen 1850' (DEM 1848)",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Himmeleck",
+   "name_ascii": "Himmeleck",
+   "sub_area": "St Anton",
+   "lat": 47.13725,
+   "lon": 10.25029,
+   "ele_m": 1846,
+   "hours": "Opens with the lifts, call ahead (no hours published).",
+   "phone": "+43 5446 2352538",
+   "website": "",
+   "apres": false,
+   "note": "Sit-down à-la-carte restaurant in the Gampen building, next to the self-service.",
+   "near": "Gampen station",
+   "on_official_map": "shares the Gampen hut icon",
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/himmeleck_r_1955",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/himmeleck_r_1955",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://www.openstreetmap.org/node/5318918343"
+   ],
+   "ele_source": "OSM ele tag",
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Gampen Bar",
+   "name_ascii": "Gampen Bar",
+   "sub_area": "St Anton",
+   "lat": 47.13724,
+   "lon": 10.25034,
+   "ele_m": 1846,
+   "hours": "Opens with the lifts, call ahead (no hours published).",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Bar at the Gampen station; listed by the lift company without contact details.",
+   "near": "Gampen station",
+   "on_official_map": "shares the Gampen hut icon",
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/gampen-bar_r_287",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/gampen-bar_r_287",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://www.openstreetmap.org/node/5318918344"
+   ],
+   "ele_source": "same building as Himmeleck (OSM)",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Kapall Restaurant",
+   "name_ascii": "Kapall Restaurant",
+   "sub_area": "St Anton",
+   "lat": 47.14803,
+   "lon": 10.24978,
+   "ele_m": 2330,
+   "hours": "Winter daily 09:00–15:30.",
+   "phone": "+43 5446 2352532",
+   "website": "",
+   "apres": false,
+   "note": "Self-service on a sunny plateau just below the Kapall top station, right on the piste.",
+   "near": "below the Kapall chair top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/kapall-restaurant_r_296",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/kapall-restaurant_r_296",
+    "https://www.openstreetmap.org/way/181123121",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at text and piste map 'Kapall 2330'",
+   "coord_source": "OSM way 181123121",
+   "conflicts": [
+    "skiarlberg.at map pin for Kapall points at Gampen (47.13735, 10.25027); OSM position used. Phone is the same line as Gampen Restaurant."
+   ]
+  },
+  {
+   "name": "Galzig Restaurant",
+   "name_ascii": "Galzig Restaurant",
+   "sub_area": "St Anton",
+   "lat": 47.13057,
+   "lon": 10.23073,
+   "ele_m": 2085,
+   "hours": "Winter daily 08:45–16:15.",
+   "phone": "+43 5446 2352501",
+   "website": "",
+   "apres": false,
+   "note": "Lift-company self-service with bar in the Galzig top station building; reachable by cable car for non-skiers.",
+   "near": "Galzigbahn top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/galzig-restaurant_r_292",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/galzig-restaurant_r_292",
+    "https://www.openstreetmap.org/node/5318918355",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (Galzig top station 2,085 m)",
+   "coord_source": "Galzig station group (OSM nodes 5318918355/1918372749)",
+   "conflicts": [
+    "skiarlberg.at map pin for Galzig Restaurant points at Kapall (47.14804, 10.24973); station position used."
+   ]
+  },
+  {
+   "name": "Verwallstube",
+   "name_ascii": "Verwallstube",
+   "sub_area": "St Anton",
+   "lat": 47.13035,
+   "lon": 10.23057,
+   "ele_m": 2085,
+   "hours": "Winter daily 11:30–16:15. Candlelight dinner every Thursday evening (cable car up), booking essential.",
+   "phone": "+43 5446 2352510",
+   "website": "https://www.verwallstube.at/de/winter/tischreservierung/",
+   "apres": false,
+   "note": "Gourmet restaurant (three Gault&Millau toques) at the Galzig top station; book ahead, especially for the Thursday dinner.",
+   "near": "Galzigbahn top station",
+   "on_official_map": "shares the Galzig hut icon",
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/verwallstube_r_294",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/verwallstube_r_294",
+    "https://www.openstreetmap.org/node/1918372749",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at"
+  },
+  {
+   "name": "Bella Vita",
+   "name_ascii": "Bella Vita",
+   "sub_area": "St Anton",
+   "lat": 47.13042,
+   "lon": 10.2307,
+   "ele_m": 2085,
+   "hours": "Winter daily 08:45–16:15.",
+   "phone": "+43 5446 2352508",
+   "website": "",
+   "apres": false,
+   "note": "Italian restaurant with its own pizza oven at the Galzig top station.",
+   "near": "Galzigbahn top station",
+   "on_official_map": "shares the Galzig hut icon",
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/bella-vita_r_291",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/bella-vita_r_291",
+    "https://www.openstreetmap.org/node/5318918356",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (Galzig top station)"
+  },
+  {
+   "name": "Patteriol Bar",
+   "name_ascii": "Patteriol Bar",
+   "sub_area": "St Anton",
+   "lat": 47.13065,
+   "lon": 10.23052,
+   "ele_m": 2085,
+   "hours": "Winter daily 08:45–16:15.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Bar in the Galzig top station, alongside the Galzig Restaurant.",
+   "near": "Galzigbahn top station",
+   "on_official_map": "shares the Galzig hut icon",
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/patteriol-bar-galzig_r_1956",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/patteriol-bar-galzig_r_1956",
+    "https://www.openstreetmap.org/node/5318918357",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (Galzig top station)",
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ]
+  },
+  {
+   "name": "Valluga View",
+   "name_ascii": "Valluga View",
+   "sub_area": "St Anton",
+   "lat": 47.15493,
+   "lon": 10.21345,
+   "ele_m": 2650,
+   "hours": "Winter daily 09:00–15:30.",
+   "phone": "+43 5446 2352520",
+   "website": "",
+   "apres": false,
+   "note": "Restaurant at the Valluga I top station with big views; foot passengers can ride up via Galzig and Valluga.",
+   "near": "Vallugabahn I top station (Vallugagrat)",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/valluga-view_r_293",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/valluga-view_r_293",
+    "https://www.openstreetmap.org/node/5318918359",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at"
+  },
+  {
+   "name": "Rendl Restaurant",
+   "name_ascii": "Rendl Restaurant",
+   "sub_area": "St Anton",
+   "lat": 47.10482,
+   "lon": 10.26854,
+   "ele_m": 2031,
+   "hours": "Winter daily 08:45–15:45.",
+   "phone": "+43 5446 2352550",
+   "website": "",
+   "apres": false,
+   "note": "Self-service at the Rendl gondola top station; walkers can ride straight up from St Anton.",
+   "near": "Rendlbahn top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/rendl-restaurant_r_297",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/rendl-restaurant_r_297",
+    "https://www.openstreetmap.org/node/1684100760",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at"
+  },
+  {
+   "name": "Rendl Beach Bar",
+   "name_ascii": "Rendl Beach Bar",
+   "sub_area": "St Anton",
+   "lat": 47.10458,
+   "lon": 10.26769,
+   "ele_m": 2031,
+   "hours": "Winter daily 08:45–15:45.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Outdoor bar beside the Rendl Restaurant with deckchairs.",
+   "near": "Rendlbahn top station",
+   "on_official_map": "shares the Rendl hut icon (labelled Rendlbeach)",
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/rendl-beach-bar_r_1957",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/rendl-beach-bar_r_1957",
+    "https://www.openstreetmap.org/node/5309567005",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (same station as Rendl Restaurant)",
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ]
+  },
+  {
+   "name": "Hospiz Alm",
+   "name_ascii": "Hospiz Alm",
+   "sub_area": "St Christoph",
+   "lat": 47.12769,
+   "lon": 10.21587,
+   "ele_m": 1800,
+   "hours": "Daily 11:00–23:00 (kitchen not continuous).",
+   "phone": "+43 5446 3625",
+   "website": "https://www.arlberghospiz-alm.at/",
+   "apres": true,
+   "note": "Hut by day with a sunny terrace on the piste, gourmet restaurant by night (Arlberg Hospiz, large wine cellar). Also an easy walk from St Christoph. Book for the evening.",
+   "near": "on run 64 (Galzig to St Christoph), just above St Christoph",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/hospiz-alm_r_1583",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/hospiz-alm_r_1583",
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/hospiz-alm",
+    "https://www.openstreetmap.org/node/1707101962"
+   ],
+   "ele_source": "skiarlberg.at"
+  },
+  {
+   "name": "Arlberg Thaja",
+   "name_ascii": "Arlberg Thaja",
+   "sub_area": "St Christoph",
+   "lat": 47.12812,
+   "lon": 10.21659,
+   "ele_m": 1798,
+   "hours": "Opens with the lifts, call ahead (no hours published).",
+   "phone": "+43 650 3008939",
+   "website": "https://www.arlberg-thaja.at/de/",
+   "apres": true,
+   "note": "Tyrolean-style hut with a pine-panelled room and sunny terrace; hearty regional food, popular for an early après.",
+   "near": "on run 64 just above St Christoph, next to Hospiz Alm",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/arlberg-thaja_r_64313",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/arlberg-thaja_r_64313",
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/arlberg-thaja",
+    "https://www.openstreetmap.org/node/2039527006",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Ulmer Hütte",
+   "name_ascii": "Ulmer Huette",
+   "sub_area": "St Christoph",
+   "lat": 47.14706,
+   "lon": 10.20919,
+   "ele_m": 2288,
+   "hours": "Winter 2 Dec 2026 – 18 Apr 2027, follows the lift hours (tirol.at shows 08:00–16:30).",
+   "phone": "+43 5446 30200",
+   "website": "https://www.ulmerhuette.at/",
+   "apres": false,
+   "note": "Historic mountain house (since 1903) on the sunny plateau between Valluga, St Christoph and Rauz; self-service ice bar beside the piste, three dining rooms, overnight beds.",
+   "near": "by runs 76/78/80 below Schindlergrat/Valfagehr, between Valluga and Arlenmähder",
+   "on_official_map": true,
+   "source": "https://www.ulmerhuette.at/",
+   "sources": [
+    "https://www.ulmerhuette.at/",
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/ulmer-huette",
+    "https://www.openstreetmap.org/way/210661236",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "hut's own site and tirol.at (OSM 2285)"
+  },
+  {
+   "name": "Albona Mittelstation",
+   "name_ascii": "Albona Mittelstation",
+   "sub_area": "Stuben",
+   "lat": 47.1315,
+   "lon": 10.16881,
+   "ele_m": 1816,
+   "hours": "Opens with the lifts, call ahead (no hours published).",
+   "phone": "+43 660 2135868",
+   "website": "https://www.albonarestaurant.at/",
+   "apres": false,
+   "note": "Small, quiet restaurant by the Albona I mid-station on a sunny plateau; home cooking and cakes, deckchairs on the terrace.",
+   "near": "Albonabahn I mid-station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/albona-mittelstation_r_289",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/albona-mittelstation_r_289",
+    "https://www.openstreetmap.org/way/210449311",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Albonagratstube",
+   "name_ascii": "Albonagratstube",
+   "sub_area": "Stuben",
+   "lat": 47.12041,
+   "lon": 10.16667,
+   "ele_m": 2341,
+   "hours": "Opens with the lifts, call ahead (no hours published).",
+   "phone": "+43 5582 550972",
+   "website": "",
+   "apres": false,
+   "note": "Hut a few minutes from the Albonagrat top station with wide views over Stuben's freeride terrain.",
+   "near": "near the Albonagrat chair top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/albonagratstube_r_288",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/albonagratstube_r_288",
+    "https://www.openstreetmap.org/way/210456366",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Das Bistro (Alpe Rauz)",
+   "name_ascii": "Das Bistro (Alpe Rauz)",
+   "sub_area": "Stuben",
+   "lat": 47.13868,
+   "lon": 10.18016,
+   "ele_m": 1652,
+   "hours": "Opens with the lifts, call ahead (no hours published).",
+   "phone": "+43 676 846542876",
+   "website": "",
+   "apres": false,
+   "note": "Modern bistro at the Flexenbahn valley station at Alpe Rauz, the link between St Anton/Stuben and Zürs.",
+   "near": "Flexenbahn valley station, Alpe Rauz",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/das-bistro_r_1628",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/das-bistro_r_1628",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Seekopf",
+   "name_ascii": "Bergrestaurant Seekopf",
+   "sub_area": "Zürs",
+   "lat": 47.17464,
+   "lon": 10.14221,
+   "ele_m": 2191,
+   "hours": "Winter daily 09:00–16:00. No reservations in winter.",
+   "phone": "+43 5583 2283-235",
+   "website": "https://www.ski-zuers.at/de/seekopfrestaurant/",
+   "apres": false,
+   "note": "Lift-company restaurant at the Seekopf and Zürsersee top stations; large sun terrace, hut classics.",
+   "near": "Seekopfbahn and Zürserseebahn top stations",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/bergrestaurant-seekopf_r_122",
+   "sources": [
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/bergrestaurant-seekopf_r_122",
+    "https://www.ski-zuers.at/de/seekopfrestaurant/",
+    "https://www.openstreetmap.org/way/156169640",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Tritt-Alpe",
+   "name_ascii": "Tritt-Alpe",
+   "sub_area": "Zürs",
+   "lat": 47.17537,
+   "lon": 10.17358,
+   "ele_m": 1942,
+   "hours": "From 2 Dec 2026: Sun–Fri 09:00–18:00, Sat 10:00–18:00. Daily après with DJ from 14:00.",
+   "phone": "+43 5583 39970",
+   "website": "https://tritt-alpe.at/",
+   "apres": true,
+   "note": "Zürs' après spot on the White Ring: big sun terrace, DJ from early afternoon. Two dining rooms for evening group bookings.",
+   "near": "below the Hexenboden top station, on the White Ring route (map label 'Trittalm')",
+   "on_official_map": true,
+   "source": "https://tritt-alpe.at/",
+   "sources": [
+    "https://tritt-alpe.at/",
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/tritt-alpe_r_1493",
+    "https://www.lechzuers.com/en/guide/ski-huts-directly-on-the-slopes",
+    "https://www.openstreetmap.org/way/123007105",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Trittkopf BBQ-Station",
+   "name_ascii": "Trittkopf BBQ-Station",
+   "sub_area": "Zürs",
+   "lat": 47.16179,
+   "lon": 10.18504,
+   "ele_m": 2420,
+   "hours": "Whole winter season while Trittkopfbahn II runs: 10:00–16:00, hot food 11:00–15:00. No reservations.",
+   "phone": "+43 5583 2283-332",
+   "website": "https://www.ski-zuers.at/de/trittkopf-bbq-station/",
+   "apres": false,
+   "note": "American-style barbecue (burgers, ribs, pulled pork) in the glass-fronted former lift station at the top of Trittkopf.",
+   "near": "Trittkopfbahn II top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/trittkopf-bbq-station_r_123",
+   "sources": [
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/trittkopf-bbq-station_r_123",
+    "https://www.openstreetmap.org/way/302783799",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (OSM 2423)"
+  },
+  {
+   "name": "Flexenhäusl",
+   "name_ascii": "Flexenhaeusl",
+   "sub_area": "Zürs",
+   "lat": 47.15833,
+   "lon": 10.16452,
+   "ele_m": null,
+   "hours": "Evenings from 20:00 (fondue party nights); book through Hotel Edelweiss.",
+   "phone": "",
+   "website": "https://www.edelweiss-arlberg.at/de/restaurants-bars/flexenhaeusl/",
+   "apres": true,
+   "note": "Rustic chalet by the Flexen gallery between Zürs and Rauz, run by Hotel Edelweiss; known for fondue evenings that turn into parties. Not a daytime lunch stop.",
+   "near": "by the Flexen pass road/gallery south of Zürs, near the Flexen run towards Rauz",
+   "on_official_map": false,
+   "source": "https://www.edelweiss-arlberg.at/de/restaurants-bars/flexenhaeusl/",
+   "sources": [
+    "https://www.edelweiss-arlberg.at/de/restaurants-bars/flexenhaeusl/",
+    "https://www.lechzuers.com/en/guide/ski-huts-directly-on-the-slopes",
+    "https://www.openstreetmap.org/way/122886702"
+   ],
+   "ele_source": "Builder 2 Dec 2026: the published 1717 m (Hotel Edelweiss page) is Zürs village height; the OSM building (way 122886702) by the Flexen gallery is 57 m higher on the GLO-30 terrain, so ele_m is left empty and the build takes the terrain height there. Published figure kept in ele_published_m. Confirm.",
+   "confirm": true,
+   "confirm_fields": [
+    "phone",
+    "hours"
+   ],
+   "ele_published_m": 1717
+  },
+  {
+   "name": "Rüfikopf Panoramarestaurant",
+   "name_ascii": "Ruefikopf Panoramarestaurant",
+   "sub_area": "Lech",
+   "lat": 47.20225,
+   "lon": 10.16689,
+   "ele_m": 2350,
+   "hours": "Winter daily 09:00–15:45.",
+   "phone": "+43 5583 2336-278",
+   "website": "https://ruefikopf.at/",
+   "apres": false,
+   "note": "Glass-fronted panorama restaurant at the Rüfikopf cable-car top station, with a 360° viewing platform and the Kästle ski museum. Table booking online.",
+   "near": "Rüfikopfbahn top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/ruefikopf-panoramarestaurant_r_121",
+   "sources": [
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/ruefikopf-panoramarestaurant_r_121",
+    "https://www.openstreetmap.org/node/1780454788",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at"
+  },
+  {
+   "name": "Schlegelkopf Restaurant-Bar",
+   "name_ascii": "Schlegelkopf Restaurant-Bar",
+   "sub_area": "Lech",
+   "lat": 47.21685,
+   "lon": 10.1273,
+   "ele_m": 1800,
+   "hours": "Winter (from 2 Dec 2026) daily 10:00–16:30.",
+   "phone": "+43 5583 30884",
+   "website": "https://schlegelkopf.at/",
+   "apres": false,
+   "note": "Restaurant-bar beside the Schlegelkopf top station with an international menu themed on Lech's partner towns (steaks, seafood, sushi). Own entrance in the lift station for walkers.",
+   "near": "Schlegelkopfbahn top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/schlegelkopf-restaurant-bar_r_120",
+   "sources": [
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/schlegelkopf-restaurant-bar_r_120",
+    "https://schlegelkopf.at/",
+    "https://www.openstreetmap.org/way/549769250",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at and schlegelkopf.at"
+  },
+  {
+   "name": "Rud-Alpe",
+   "name_ascii": "Rud-Alpe",
+   "sub_area": "Lech",
+   "lat": 47.21104,
+   "lon": 10.13492,
+   "ele_m": 1560,
+   "hours": "Winter daily 10:00–18:00. Hut evenings on some nights, booking needed.",
+   "phone": "+43 5583 41825",
+   "website": "https://rud-alpe.at/",
+   "apres": false,
+   "note": "Hut over 250 years old on the Schlegelkopf runs between Oberlech and Lech; classic hut food, evening events. Walkers reach it on a lit winter path from Lech or from the Oberlech top station.",
+   "near": "on runs 200/201 (Schlegelkopf descent) between Oberlech and Lech",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/rud-alpe_r_117",
+   "sources": [
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/rud-alpe_r_117",
+    "https://www.openstreetmap.org/node/1780450500",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at",
+   "conflicts": [
+    "OSM opening_hours says Mo-Su 11:00-21:00; skiarlberg.at 10:00-18:00 used."
+   ]
+  },
+  {
+   "name": "Kriegeralpe",
+   "name_ascii": "Kriegeralpe",
+   "sub_area": "Oberlech",
+   "lat": 47.21879,
+   "lon": 10.1153,
+   "ele_m": 2000,
+   "hours": "Winter 2 Dec 2026 – 18 Apr 2027: daily 10:00–17:00, kitchen 10:30–16:00.",
+   "phone": "+43 664 442 2697",
+   "website": "https://www.kriegeralpe.com/",
+   "apres": false,
+   "note": "Rustic hut of the Burg Hotel Oberlech on the way down from Kriegerhorn; book ahead in high season.",
+   "near": "on the Kriegerhorn descent towards Oberlech (runs 200/204), near the Kriegerhorn chair",
+   "on_official_map": true,
+   "source": "https://www.kriegeralpe.com/de/kontakt/",
+   "sources": [
+    "https://www.kriegeralpe.com/de/kontakt/",
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/kriegeralpe_r_119",
+    "https://www.openstreetmap.org/way/127993012",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (OSM 1997)",
+   "conflicts": [
+    "Phone: hut's own site +43 664 442 2697 (used, matches OSM); skiarlberg.at lists +43 5583 2291.",
+    "Hours: skiarlberg.at table 10:00-17:00 (matches own site); OSM says 10:00-18:00."
+   ]
+  },
+  {
+   "name": "Skihütte Der Wolf",
+   "name_ascii": "Skihuette Der Wolf",
+   "sub_area": "Oberlech",
+   "lat": 47.21966,
+   "lon": 10.12268,
+   "ele_m": 1916,
+   "hours": "Early Dec 2026 – end Apr 2027: daily 09:00–17:00. No table reservations.",
+   "phone": "",
+   "website": "https://www.derwolf.ski/shelter",
+   "apres": false,
+   "note": "Modern timber hut with fireplace and changing art exhibitions, between the Petersboden and Weibermahd top stations.",
+   "near": "Petersbodenbahn and Weibermahdbahn top stations",
+   "on_official_map": true,
+   "source": "https://www.derwolf.ski/location",
+   "sources": [
+    "https://www.derwolf.ski/location",
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/skihuette-der-wolf_r_1494",
+    "https://www.openstreetmap.org/node/4692350051",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "phone",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Burg Treff",
+   "name_ascii": "Burg Treff",
+   "sub_area": "Oberlech",
+   "lat": 47.21706,
+   "lon": 10.13608,
+   "ele_m": 1659,
+   "ele_source": "official top-station altitude of the Bergbahn Lech-Oberlech (E2); the venue publishes none",
+   "hours": "Winter only, daily 10:00–17:00. Closed in summer.",
+   "phone": "+43 5583 2291",
+   "website": "https://www.burghotel-lech.com/en/enjoyment/burg-treff/",
+   "apres": false,
+   "note": "The Burg Hotel's quick self-service with an espresso bar, right next to the Oberlech cable-car top station; handy for a fast lunch on the slopes. Phone is the Burg Hotel's main line.",
+   "near": "next to the Bergbahn Lech-Oberlech top station (1,659 m), by the Oberlech practice lift",
+   "on_official_map": "matched to the unlabelled Oberlech hut icon (the icon sits beside the Oberlech cable-car top and the kids' area; Burg Treff is the venue the hotel places right next to that station)",
+   "source": "https://www.burghotel-lech.com/en/enjoyment/burg-treff/",
+   "sources": [
+    "https://www.burghotel-lech.com/en/enjoyment/burg-treff/",
+    "https://www.openstreetmap.org/node/284976264",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "coord_source": "OSM node 284976264 (Bergbahn Lech-Oberlech mountain station); the hotel gives no separate pin",
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Alter Goldener Berg",
+   "name_ascii": "Alter Goldener Berg",
+   "sub_area": "Oberlech",
+   "lat": 47.21892,
+   "lon": 10.13691,
+   "ele_m": 1679,
+   "hours": "11:30–15:00 and 18:00–21:30 (on 10 Dec 2026 evening only).",
+   "phone": "+43 5583 22050",
+   "website": "https://goldenerberg.at/kulinarik/alter-goldener-berg",
+   "apres": false,
+   "note": "Historic restaurant of the Hotel Goldener Berg in car-free Oberlech, on the slopes; Austrian dishes and classic fondue. Booking line is the hotel's. Not the unlabelled Oberlech map icon: that icon sits right at the Oberlech cable-car top, which matches Burg Treff.",
+   "near": "Oberlech, by the Schlosskopf/Bergbahn Oberlech top area",
+   "on_official_map": false,
+   "source": "https://goldenerberg.at/kulinarik/alter-goldener-berg",
+   "sources": [
+    "https://goldenerberg.at/kulinarik/alter-goldener-berg",
+    "https://www.lechzuers.com/en/guide/ski-huts-directly-on-the-slopes",
+    "https://nominatim.openstreetmap.org/search?q=Goldener+Berg+Oberlech&format=json",
+    "https://www.openstreetmap.org/way/128238254",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM way",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Balmalp",
+   "name_ascii": "Balmalp",
+   "sub_area": "Zug",
+   "lat": 47.21067,
+   "lon": 10.10791,
+   "ele_m": 2100,
+   "hours": "Winter (from 2 Dec 2026) daily 09:00–16:30.",
+   "phone": "+43 5583 3312",
+   "website": "https://balmalp.at/",
+   "apres": true,
+   "note": "Lively hut at the Zugerberg top station: outdoor bar, DJ music, giant pizzas, sunset views. Reached on skis from the Kriegerhorn top or by the Zugerberg lift. Online table booking.",
+   "near": "Zugerbergbahn top station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/balmalp_r_118",
+   "sources": [
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/balmalp_r_118",
+    "https://balmalp.at/",
+    "https://www.openstreetmap.org/way/127947241",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at and balmalp.at (DEM 2078)",
+   "conflicts": [
+    "OSM opening_hours says 09:00-17:00; official 09:00-16:30 used."
+   ]
+  },
+  {
+   "name": "Gasthaus Älpele",
+   "name_ascii": "Gasthaus Aelpele",
+   "sub_area": "Zug",
+   "lat": 47.19958,
+   "lon": 10.06695,
+   "ele_m": 1572,
+   "hours": "No hours on a source we could open; call ahead. Evenings on request (horse-sleigh transport possible).",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Traditional inn up the Zug valley, about 1¼ hours' winter walk from Zug; skiers arrive via the Zuger Tobel ski route from Zuger Horn. Map label 'Zuger Alpele'.",
+   "near": "end of ski route 177 (Zuger Tobel), west of Zug",
+   "on_official_map": true,
+   "source": "https://www.lechzuers.com/en/zug-aelpele",
+   "sources": [
+    "https://www.lechzuers.com/en/zug-aelpele",
+    "https://www.openstreetmap.org/way/130305217",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM way",
+   "conflicts": [
+    "Phone not confirmed: travel aggregators give +43 676 4311283 and +43 5583 3388; neither checked against an official page."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "ele_m",
+    "near"
+   ]
+  },
+  {
+   "name": "Steffis Restaurant (Steffisalp)",
+   "name_ascii": "Steffis Restaurant (Steffisalp)",
+   "sub_area": "Warth",
+   "lat": 47.26048,
+   "lon": 10.17523,
+   "ele_m": 1513,
+   "hours": "Winter daily 11:30–20:00.",
+   "phone": "+43 5583 3699",
+   "website": "https://www.steffisalp.at/",
+   "apres": false,
+   "note": "Hotel Steffisalp's restaurant right on the piste at the Steffisalp Express valley station, west end of Warth; lunch and dinner.",
+   "near": "Steffisalp Express valley station",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/steffis-restaurant_r_393",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/steffis-restaurant_r_393",
+    "https://www.openstreetmap.org/node/4356555429",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Burgermeisterei",
+   "name_ascii": "Burgermeisterei",
+   "sub_area": "Warth",
+   "lat": 47.26054,
+   "lon": 10.17568,
+   "ele_m": 1508,
+   "hours": "Winter daily 10:00–20:00.",
+   "phone": "+43 5583 3699",
+   "website": "https://www.steffisalp.at/kulinarik/buergermeisterei/",
+   "apres": false,
+   "note": "Burger place at the Steffisalp complex, directly on the piste at the Steffisalp Express base.",
+   "near": "Steffisalp Express valley station",
+   "on_official_map": "shares the Steffisalp hut icon",
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/burgermeisterei_r_403",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/burgermeisterei_r_403",
+    "https://www.openstreetmap.org/node/2111317153",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Punschhütte",
+   "name_ascii": "Punschhuette",
+   "sub_area": "Warth",
+   "lat": 47.2585,
+   "lon": 10.1577,
+   "ele_m": 1850,
+   "hours": "Winter daily 09:00–17:00.",
+   "phone": "+43 5583 3557",
+   "website": "https://www.walserstube.at/de/punschhuette.html",
+   "apres": false,
+   "note": "Hut on the Wartherhorn slopes, skied to directly in winter.",
+   "near": "on the Wartherhorn runs (Wartherhorn-Express area)",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/punschhuette_r_394",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/punschhuette_r_394",
+    "https://www.openstreetmap.org/way/334851239",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (DEM 1823)",
+   "confirm": true,
+   "confirm_fields": [
+    "near"
+   ]
+  },
+  {
+   "name": "Hochalphütte",
+   "name_ascii": "Hochalphuette",
+   "sub_area": "Warth",
+   "lat": 47.25782,
+   "lon": 10.14093,
+   "ele_m": 1951,
+   "hours": "Winter daily 09:00–17:00 while the lifts run.",
+   "phone": "+43 5583 4250",
+   "website": "https://www.jaegeralpe.at/",
+   "apres": false,
+   "note": "Hut of the Hotel Jägeralpe near the bottom of the Hochalp chair, with a big panoramic terrace over the Hochtannberg. No table reservations in winter.",
+   "near": "about 215 m from the Hochalpbahn valley station (official 1,914 m; OSM station node 1,940 m), on the Hochalpe slopes (run 294); about 550 m from the top station (2,044 m)",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/hochalphuette_r_396",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/hochalphuette_r_396",
+    "https://www.jaegeralpe.at/de/ski-und-wanderhuette-hochalp.html",
+    "https://www.openstreetmap.org/way/175124301",
+    "https://www.openstreetmap.org/way/29105306",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM building (way 175124301); the hut publishes no altitude of its own",
+   "coord_source": "OSM way 175124301",
+   "conflicts": [
+    "skiarlberg.at map pin is wrong (47.5479, 10.5683, in Germany); OSM used.",
+    "skiarlberg.at says 1,850 m and 'directly at the Hochalpbahn top station'. OSM puts the hut ~215 m from the valley station and ~550 m from the top station; DEM there is ~1,951 m, which fits the valley-station end (1,914 m official). 1,850 m fits neither station, so it is not used."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Sennkuchi",
+   "name_ascii": "Sennkuchi",
+   "sub_area": "Warth",
+   "lat": 47.26711,
+   "lon": 10.14849,
+   "ele_m": 1588,
+   "hours": "Winter daily 09:00–18:00.",
+   "phone": "+43 5583 4250",
+   "website": "https://www.jaegeralpe.at/",
+   "apres": true,
+   "note": "Cheese-focused après spot (toasties, Käsknöpfle) of the Hotel Jägeralpe at Hochkrumbach, with a big outdoor bar and deckchairs from the afternoon.",
+   "near": "Hochkrumbach, by the Jägeralp-Express valley station",
+   "on_official_map": false,
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/apres-ski-bar-sennkuchi_r_271821",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/apres-ski-bar-sennkuchi_r_271821",
+    "https://www.openstreetmap.org/node/4836476120",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the OSM node",
+   "coord_source": "OSM node 4836476120 ('Sennkuchl')",
+   "conflicts": [
+    "skiarlberg.at map pin is wrong (47.5479, 10.5683); OSM used."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "near"
+   ]
+  },
+  {
+   "name": "SB-Restaurant Salober",
+   "name_ascii": "SB-Restaurant Salober",
+   "sub_area": "Schröcken",
+   "lat": 47.26566,
+   "lon": 10.12853,
+   "ele_m": 1661,
+   "hours": "Winter daily 09:00–17:00.",
+   "phone": "+43 5583 4259-400",
+   "website": "",
+   "apres": false,
+   "note": "Quick self-service of Skilifte Schröcken at the Salober-Jet valley station, terrace with umbrella bar.",
+   "near": "Salober-Jet valley station (Hochkrumbach)",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/sb-restaurant-salober_r_398",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/sb-restaurant-salober_r_398",
+    "https://www.openstreetmap.org/node/1581084133",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "S1 Ski Lounge",
+   "name_ascii": "S1 Ski Lounge",
+   "sub_area": "Schröcken",
+   "lat": 47.26517,
+   "lon": 10.12849,
+   "ele_m": 1661,
+   "hours": "Winter daily 10:00–18:00.",
+   "phone": "+43 5583 4259-400",
+   "website": "",
+   "apres": false,
+   "note": "Sit-down restaurant with regional food at the Salober-Jet base, large sun terrace.",
+   "near": "Salober-Jet valley station",
+   "on_official_map": "shares the Salober hut icon (labelled SB Restaurant Salober / Ski Lounge)",
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/s1-ski-lounge_r_402",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/s1-ski-lounge_r_402",
+    "https://www.openstreetmap.org/node/504709341",
+    "https://www.skiarlberg.at/en/press/materials",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "S1 Schirmbar",
+   "name_ascii": "S1 Schirmbar",
+   "sub_area": "Schröcken",
+   "lat": 47.26517,
+   "lon": 10.12849,
+   "ele_m": 1661,
+   "hours": "Winter daily 10:00–18:00; DJs at weekends.",
+   "phone": "+43 5583 4259-400",
+   "website": "",
+   "apres": true,
+   "note": "Umbrella bar on the S1 Ski Lounge terrace, livelier in the afternoon; skied to on runs 251–254.",
+   "near": "Salober-Jet valley station",
+   "on_official_map": "shares the Salober hut icon",
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/s1-schirmbar_r_271822",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/s1-schirmbar_r_271822",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Salober Schirmbar",
+   "name_ascii": "Salober Schirmbar",
+   "sub_area": "Schröcken",
+   "lat": 47.26566,
+   "lon": 10.12853,
+   "ele_m": 1661,
+   "hours": "Daily 10:00–17:30 (subject to change).",
+   "phone": "+43 5583 4259-400",
+   "website": "",
+   "apres": false,
+   "note": "Small drinks bar on the Salober terrace by the piste; deckchairs.",
+   "near": "Salober-Jet valley station",
+   "on_official_map": "shares the Salober hut icon",
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/salober-schirmbar_r_271825",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/salober-schirmbar_r_271825",
+    "https://api.opentopodata.org/v1/eudem25m"
+   ],
+   "ele_source": "DEM (EU-DEM 25 m) at the official pin",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Berghotel Körbersee",
+   "name_ascii": "Berghotel Koerbersee",
+   "sub_area": "Schröcken",
+   "lat": 47.25468,
+   "lon": 10.10817,
+   "ele_m": 1675,
+   "hours": "Winter daily 11:30–19:30.",
+   "phone": "+43 5519 265",
+   "website": "",
+   "apres": false,
+   "note": "Hotel restaurant in the Körbersee nature reserve, quiet spot reached on the Schröcken pistes.",
+   "near": "Körbersee, on the runs between Salober and Schröcken (near Sonnen-Cruiser)",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/berghotel-koerbersee_r_400",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/berghotel-koerbersee_r_400",
+    "https://www.openstreetmap.org/node/4610073345",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "skiarlberg.at (DEM 1670)",
+   "confirm": true,
+   "confirm_fields": [
+    "near",
+    "website"
+   ]
+  },
+  {
+   "name": "Berggasthof Auenfelder Hütte",
+   "name_ascii": "Berggasthof Auenfelder Huette",
+   "sub_area": "Schröcken",
+   "lat": 47.24838,
+   "lon": 10.12468,
+   "ele_m": 1762,
+   "hours": "Winter daily 09:00–16:00.",
+   "phone": "+43 664 1141621",
+   "website": "http://www.auenfelder.at/",
+   "apres": false,
+   "note": "Mountain inn right by the Auenfeldjet (the Lech–Warth link), reached on runs 258 (red) and 259/254 (blue).",
+   "near": "Auenfeldjet, by runs 258/259 near Sonnencruiser and Sonnen-Jet",
+   "on_official_map": true,
+   "source": "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/berggasthof-auenfelder-huette_r_399",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/berggasthof-auenfelder-huette_r_399",
+    "https://www.openstreetmap.org/way/457278140",
+    "https://www.skiarlberg.at/en/press/materials"
+   ],
+   "ele_source": "OSM ele tag (DEM 1738)",
+   "conflicts": [
+    "skiarlberg.at text names runs 258/259 in one place and 258/254 in another."
+   ]
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "Basecamp",
+   "why": "At the Galzig/Gampen valley station in St Anton village (base bar).",
+   "lat": 47.12847,
+   "lon": 10.26322,
+   "hours": "",
+   "phone": "+43 5446 2220",
+   "apres": true,
+   "near": "Galzigbahn/Gampen valley station",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/basecamp_r_1961",
+    "https://www.openstreetmap.org/way/768252519"
+   ]
+  },
+  {
+   "name": "Sonnegg Restaurant & Après Ski",
+   "why": "At the Nasserein gondola valley station (village base).",
+   "lat": 47.13488,
+   "lon": 10.27298,
+   "hours": "",
+   "phone": "+43 5446 42752",
+   "apres": true,
+   "near": "Nassereinbahn valley station",
+   "sources": [
+    "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik/sonnegg-restaurant-apres-ski_r_1587",
+    "https://www.openstreetmap.org/node/1039461245"
+   ]
+  },
+  {
+   "name": "Fanghouse",
+   "why": "Nasserein base area, village.",
+   "lat": 47.13491,
+   "lon": 10.27278,
+   "hours": "Per OSM Mo-Su 12:00-00:00 (unconfirmed)",
+   "phone": "+43 676 4091010",
+   "apres": true,
+   "near": "by the Nassereinbahn",
+   "sources": [
+    "https://www.openstreetmap.org/node/1179509827"
+   ]
+  },
+  {
+   "name": "Robi's Rodelstall",
+   "why": "Nasserein village end of the toboggan run (rodelalm.com).",
+   "lat": 47.14006,
+   "lon": 10.27644,
+   "hours": "",
+   "phone": "+43 5446 42 600",
+   "apres": false,
+   "near": "bottom of Gampen–Nasserein toboggan run",
+   "sources": [
+    "https://www.openstreetmap.org/node/1036627136"
+   ]
+  },
+  {
+   "name": "Bistro Mila",
+   "why": "At the Rüfikopf valley station in Lech centre.",
+   "lat": 47.20844,
+   "lon": 10.14213,
+   "hours": "Daily 09:00–19:00, hot food 11:00–18:00",
+   "phone": "+43 5583 2332",
+   "apres": true,
+   "near": "Rüfikopfbahn valley station",
+   "sources": [
+    "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik/bistro-mila_r_1495"
+   ]
+  },
+  {
+   "name": "Schneggarei",
+   "why": "At the Schlegelkopf valley station in Lech village (end of the White Ring); après venue.",
+   "lat": 47.20943,
+   "lon": 10.14032,
+   "hours": "",
+   "phone": "",
+   "apres": true,
+   "near": "Schlegelkopfbahn valley station",
+   "sources": [
+    "https://www.lechzuers.com/en/guide/ski-huts-directly-on-the-slopes",
+    "https://www.openstreetmap.org/way/129888003"
+   ]
+  },
+  {
+   "name": "6-er Après-Ski Bar",
+   "why": "At the end of village run 256 in Schröcken, by the ski bus.",
+   "lat": 47.2572,
+   "lon": 10.09202,
+   "hours": "Daily 15:00–18:00 while run 256 is open",
+   "phone": "+43 664 1823508",
+   "apres": true,
+   "near": "end of run 256 (Schröcken village run)",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/6-er-apres-ski-bar_r_271819"
+   ]
+  },
+  {
+   "name": "Bistro Wolfegg",
+   "why": "In Warth at the end of ski route 303; opens only from 16:00 (après/dinner).",
+   "lat": 47.26155,
+   "lon": 10.17174,
+   "hours": "Wed–Mon 16:00–21:00, Tue closed",
+   "phone": "+43 5583 33906",
+   "apres": true,
+   "near": "end of ski route 303",
+   "sources": [
+    "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik/bistro-wolfegg_r_271820"
+   ]
+  }
+ ],
+ "later_add": {
+  "note": "Klösterle Sonnenkopf is out of scope for v1. Hut icons on the official map there:",
+  "huts": [
+   {
+    "name": "Bergrestaurant Muttjöchle",
+    "source": "https://www.skiarlberg.at/en/press/materials"
+   },
+   {
+    "name": "Bergrestaurant Sonnenkopf",
+    "lat": 47.11122,
+    "lon": 10.05504,
+    "phone": "+43 5582 29230",
+    "source": "https://www.openstreetmap.org/node/3982513386"
+   },
+   {
+    "name": "Bündthütte",
+    "lat": 47.11513,
+    "lon": 10.05773,
+    "source": "https://www.openstreetmap.org/node/1059571491"
+   },
+   {
+    "name": "(unlabelled Sonnenkopf icon)",
+    "source": "https://www.skiarlberg.at/en/press/materials"
+   },
+   {
+    "name": "Eisbar Glattingrat (OSM only, not on map)",
+    "lat": 47.10703,
+    "lon": 10.07636,
+    "source": "https://www.openstreetmap.org/node/5335370166"
+   }
+  ]
+ },
+ "gaps": [
+  "Heustadl: OSM records it as the old name of ARL ONE (node 597388086); no current venue of that name found, so it is folded into ARL ONE.",
+  "Rodelalm: OSM gives 'Rodel-Alm' as the local name of Thony's; listed as Thony's. Robi's Rodelstall (rodelalm.com) is in Nasserein village (handoff).",
+  "No published hours for Gampen Restaurant, Himmeleck, Gampen Bar, Griabli, Arlberg Thaja, Albona Mittelstation, Albonagratstube, Das Bistro (Rauz), Gasthaus Älpele: all 'call ahead' with confirm.",
+  "Arlberg Thaja and Hospiz Alm own sites load by JavaScript only; facts taken from skiarlberg.at and tirol.at.",
+  "Thony's hours come from OSM only (the Anthony's page shows hours only in a script block).",
+  "No phone published for Der Wolf, Gampen Bar, Patteriol Bar, Rendl Beach Bar, Flexenhäusl, Gasthaus Älpele.",
+  "Zürs and Stuben village bars and Lech village après (beyond Schneggarei/Bistro Mila) not researched: Town Spots.",
+  "Not added (no winter/ski-area evidence found): Rasthaus Valfagehr near Rauz (OSM 210650322), Bodenalpe Lech, Schröfli Alm Zürs, Alpekörb near Salober, Waldhof and Bifangalm in Moos.",
+  "Altitudes for 22 huts are EU-DEM 25 m values at the pin, not published figures (ele_source says so).",
+  "Oberlech: Burg Treff is matched to the unlabelled Oberlech icon; other Oberlech hotel terraces (Burg Eisbar etc.) stay with Town Spots (E4)."
+ ],
+ "ah_decisions": [
+  "Taps, Hospiz Alm, Sennkuchi, Steffis Restaurant and Burgermeisterei stay in huts (on the piste, or they share an official map icon). E4 drops its duplicates.",
+  "Das Bistro (Alpe Rauz) stays in huts: Alpe Rauz is the Flexenbahn base inside the linked area, although it lies in Klösterle municipality.",
+  "Burg Treff is added as the hut for the unlabelled Oberlech map icon (see piste_map_hut_icons.oberlech_icon_reasoning)."
+ ],
+ "sources": [
+  "https://www.skiarlberg.at/de/st-anton/genuss-kulinarik",
+  "https://www.skiarlberg.at/de/lech-zuers/genuss-kulinarik",
+  "https://www.skiarlberg.at/de/warth-schroecken/genuss-kulinarik",
+  "https://www.skiarlberg.at/en/press/materials",
+  "https://www.lechzuers.com/en/guide/ski-huts-directly-on-the-slopes",
+  "https://www.tirol.at/aktivitaeten/kulinarik/skihuetten/st-anton-am-arlberg",
+  "https://www.mooserwirt.at/de/kontakt/",
+  "https://www.krazykanguruh.com/",
+  "https://www.sennsationell.at/",
+  "https://www.taps-stanton.com/",
+  "https://www.arl-one.com/kontakt/",
+  "https://www.ulmerhuette.at/",
+  "https://tritt-alpe.at/",
+  "https://www.derwolf.ski/location",
+  "https://www.kriegeralpe.com/de/kontakt/",
+  "https://schlegelkopf.at/",
+  "https://balmalp.at/",
+  "https://www.ski-zuers.at/de/seekopfrestaurant/",
+  "https://goldenerberg.at/kulinarik/alter-goldener-berg",
+  "https://www.edelweiss-arlberg.at/de/restaurants-bars/flexenhaeusl/",
+  "https://overpass-api.de/ (OSM via overpass.private.coffee mirror)",
+  "https://api.opentopodata.org/v1/eudem25m"
+ ],
+ "conflicts_summary": [
+  "skiarlberg.at map pins are wrong for Krazy Kanguruh, Galzig Restaurant (points at Kapall), Kapall (points at Gampen), Hochalphütte and Sennkuchi (both in Germany); OSM/tirol.at positions used.",
+  "Kriegeralpe phone: own site +43 664 442 2697 vs skiarlberg.at +43 5583 2291.",
+  "ARL ONE phone: skiarlberg.at +43 5446 30297 vs own site +43 664 516 6077.",
+  "Hochalphütte: official text says 1,850 m at the top station; OSM puts it near the Hochalpbahn valley station (1,914 m); DEM 1,951 m used."
+ ],
+ "reference_map_local": "source/reference/ski-arlberg/skiguide_2026-2027_screen_en.pdf (page 2) and panokarte_ticketautomaten_26_27_screen.pdf (git-ignored, facts only; already saved by another researcher, not overwritten)",
+ "sub_area_names": [
+  "St Anton",
+  "St Christoph",
+  "Stuben",
+  "Zürs",
+  "Lech",
+  "Oberlech",
+  "Zug",
+  "Warth",
+  "Schröcken"
+ ]
+}

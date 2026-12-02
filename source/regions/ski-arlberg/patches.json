@@ -1,0 +1,472 @@
+{
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts (official lift names to flip after the altitude check), nameRuns ({osm: [way ids], run: official name, sub_area, why}: OSM ways that belong to an official run) and extendLift ({lift, end, m?}). removeRuns here: the 59 OSM freeride/backcountry lines that are not official ski routes (Builder decision, NOTES.md), and the Klösterle Sonnenkopf pistes the bbox clips (out of scope).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 251701334,
+   "name_osm": "Skiroute 225 - Stockmahd",
+   "why": "off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 225), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 251701335,
+   "name_osm": "Skiroute - Gipsloch",
+   "why": "off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 230), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 255960744,
+   "name_osm": "Albona Nord",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 255960778,
+   "name_osm": "Schafgliger",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 255960780,
+   "name_osm": "Albona Nord",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 581000067,
+   "name_osm": "Star Wars",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582024390,
+   "name_osm": "Nasserein Schöngraben",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582024391,
+   "name_osm": "Waldschneise",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582024392,
+   "name_osm": "Maienplatt",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582024393,
+   "name_osm": "Maienwasen",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582024394,
+   "name_osm": "Jungbrunntobel",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582024395,
+   "name_osm": "Der Lange Tobel",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582173902,
+   "name_osm": "Schindlerrinnen",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582173905,
+   "name_osm": "Schindlerrinnen",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582173908,
+   "name_osm": "Pfanne",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582173913,
+   "name_osm": "Rauzmähder",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582201485,
+   "name_osm": "Hinterrendl",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582201547,
+   "name_osm": "Vorderrendl",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582201554,
+   "name_osm": "Schimmelegg",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582201561,
+   "name_osm": "The North Face",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582201572,
+   "name_osm": "Leitenalm",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582232441,
+   "name_osm": "Knödel",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582232445,
+   "name_osm": "Knödel - Alpe Rauz",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582232447,
+   "name_osm": "Vorderes Maroital",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582232456,
+   "name_osm": "Milchböden",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582349379,
+   "name_osm": "Hinteres Rendl",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582349423,
+   "name_osm": "Geißleger",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582350943,
+   "name_osm": "Kuhtäli",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582461528,
+   "name_osm": "Rossfall",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582583980,
+   "name_osm": "Valluga - Pazieltal",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582583982,
+   "name_osm": "Valluga West",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582583983,
+   "name_osm": "Valluga West Variante",
+   "why": "off-piste line in OSM (piste:difficulty=extreme, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582583985,
+   "name_osm": "Hexenboden Ost",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582583986,
+   "name_osm": "Hexenboden Nord",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619194,
+   "name_osm": "Guggis Sattel",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619195,
+   "name_osm": "Flexenmähder",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619196,
+   "name_osm": "Guggis",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619197,
+   "name_osm": "Erzberg Standard",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619199,
+   "name_osm": "Erzberg",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619200,
+   "name_osm": "Hasenfluhscharte",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619202,
+   "name_osm": "Großes Stierloch",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619203,
+   "name_osm": "Heuwetrinne",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619204,
+   "name_osm": "Kleines Stierloch",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619205,
+   "name_osm": "Stierfall",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619206,
+   "name_osm": "Heuwet",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582619207,
+   "name_osm": "Gamshang",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582632354,
+   "name_osm": "Götzneralpe",
+   "why": "off-piste line in OSM (piste:difficulty=expert, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582632357,
+   "name_osm": "Abendweide",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582632358,
+   "name_osm": "Fürmesle",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582632361,
+   "name_osm": "Juppenspitze",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582879531,
+   "name_osm": "Auenfelder Horn",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 582924597,
+   "name_osm": "Wöster Bockbachtal",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 583815975,
+   "name_osm": "Waldschneise",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 662969895,
+   "name_osm": "Trittkopf Antenne Pazieltal",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 695506824,
+   "name_osm": "Hochkar",
+   "why": "off-piste line in OSM (piste:difficulty=extreme, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 853516761,
+   "name_osm": "Umfahrung Schüttboden",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 1035408535,
+   "name_osm": "Klemm",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 1453135100,
+   "name_osm": "Schweinströge",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 1471895853,
+   "name_osm": "Hinteres Maroital",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 49852975,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852979,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852980,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852982,
+   "name_osm": "Hintere Muriabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 3): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852987,
+   "name_osm": "Verbindung Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 3a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852988,
+   "name_osm": "Abfahrt Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852989,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852990,
+   "name_osm": "Verbindung zu Abfahrt 3",
+   "why": "Klösterle Sonnenkopf piste (ref 9a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49852993,
+   "name_osm": "Abfahrt Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 49853005,
+   "name_osm": "Skiroute Klösterle Dorfmitte",
+   "why": "Klösterle Sonnenkopf piste (ref 12): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 91269902,
+   "name_osm": "Slalomhang (WISBI Strecke)",
+   "why": "Klösterle Sonnenkopf piste (ref 6): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 148715729,
+   "name_osm": "Klostertaler Abfahrt (Bärenloch)",
+   "why": "Klösterle Sonnenkopf piste (ref 10): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 148715730,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 162890267,
+   "name_osm": "Mittlere Muriabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 2): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 580671988,
+   "name_osm": "Hintere Muriabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 3): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 580672002,
+   "name_osm": "Abfahrt Schlossboden",
+   "why": "Klösterle Sonnenkopf piste (ref 11): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 580672007,
+   "name_osm": "Skiroute Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 14): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1102901478,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978428,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978429,
+   "name_osm": "Skiroute Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 14): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978430,
+   "name_osm": "Abfahrt Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 9): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1350978431,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425241722,
+   "name_osm": "Abfahrt Vermalen Obermoos",
+   "why": "Klösterle Sonnenkopf piste (ref 4): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425241724,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425626470,
+   "name_osm": "Talabfahrt Vermalen",
+   "why": "Klösterle Sonnenkopf piste (ref 4a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425626471,
+   "name_osm": "Talabfahrt Vermalen",
+   "why": "Klösterle Sonnenkopf piste (ref 4a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1425658258,
+   "name_osm": "",
+   "why": "Klösterle Sonnenkopf piste (ref none): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1460165160,
+   "name_osm": "Muri Standardabfahrt",
+   "why": "Klösterle Sonnenkopf piste (ref 5): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1460165162,
+   "name_osm": "Verbindung Glattingrat",
+   "why": "Klösterle Sonnenkopf piste (ref 3a): Sonnenkopf is out of scope for v1 (no lift link); without this its refs would match Ski Arlberg's area-wide numbers"
+  },
+  {
+   "osm": 1466689789,
+   "name_osm": "Rossfall",
+   "why": "off-piste line in OSM (piste:difficulty=freeride, grooming=backcountry), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed (second Rossfall way, inside the box since it was extended south)"
+  }
+ ],
+ "forceFlipLifts": [],
+ "nameRuns": [
+  {
+   "osm": [
+    568535092
+   ],
+   "run": "Piste Fun Slope",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "why": "OSM's only fun slope at Galzig ('Funslope Galzig', piste:type=snow_park, 47.1335 N 10.2293 E), between the Osthangbahn and Tanzbödenbahn tops where the 2026/27 skiguide puts the Galzig fun slope (research runs_official fun_slopes: in_runs_as st-anton:piste-fun-slope)."
+  },
+  {
+   "osm": [
+    1383661654
+   ],
+   "run": "Paulis Abenteuerland",
+   "sub_area": "Warth-Schröcken",
+   "why": "OSM 'Paulis Schneewelt' (snow_park area by the Wannenkopfbahn practice lift in Warth, 47.2579 N 10.1779 E) is the only children's area in Warth-Schröcken in OSM; the live table lists the children's adventure area as 'Paulis Abenteuerland' (easy). Same mascot name, same place; confirm."
+  }
+ ],
+ "extendLift": []
+}

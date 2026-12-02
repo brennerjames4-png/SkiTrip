@@ -1,0 +1,521 @@
+{
+  "area": "ski-arlberg",
+  "checked": "2026-12-01",
+  "tz": "Europe/Vienna",
+  "season": {
+    "opens": "2026-12-02",
+    "closes": "2027-04-18",
+    "staged": true,
+    "note": "Main area (St. Anton–St. Christoph–Stuben and Lech–Oberlech–Zürs) runs 2 Dec 2026 to 18 Apr 2027; Warth–Schröcken has a shorter season, 4 Dec 2026 to 11 Apr 2027. Ski Arlberg marks both ends 'limited operation possible', meaning not every lift and run is open on those days. Day one is a reduced set of lifts (listed per sub-area below); the Flexenbahn (Zürs–Stuben link), the Valluga cable cars and the Rendl side are not on the day-one list. Klösterle Sonnenkopf (11 Dec 2026 to 11 Apr 2027) is on the same pass but out of scope for v1.",
+    "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+    "sources": [
+      "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+      "https://www.skiarlberg.at/en/winter/season-start",
+      "https://www.skiarlberg.at/en/Ski-Arlberg/Ski-tickets/Skipass-prices",
+      "https://www.lechzuers.com/en/winter",
+      "https://www.arlbergerbergbahnen.com/en/winter/",
+      "https://www.stantonamarlberg.com/en/winter"
+    ]
+  },
+  "seasons": [
+    {
+      "sub_area": "St. Anton–St. Christoph–Stuben",
+      "sub_area_ascii": "St Anton-St Christoph-Stuben",
+      "opens": "2026-12-02",
+      "closes": "2027-04-18",
+      "source": "https://www.skiarlberg.at/en/winter/season-start",
+      "sources": [
+        "https://www.skiarlberg.at/en/winter/season-start",
+        "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+        "https://www.arlbergerbergbahnen.com/en/winter/",
+        "https://www.stantonamarlberg.com/en/winter"
+      ],
+      "note": "Arlberger Bergbahnen (the St. Anton lift company) gives 02.12.2026 - 18.04.2027; St. Anton tourist board: ski area opens 2 Dec 2026. Day-one lifts (Ski Arlberg season-start page): Galzigbahn, Gampenbahn, Osthangbahn, Tanzbödenbahn, Zammermoosbahn, Mattunbahn, Kapallbahn, Nassereinbahn (as connecting lift), St. Christophbahn, Übungslift St. Christoph, Schindlergratbahn, Valfagehrbahn, Albonabahn I (Stuben). A valley run down to St. Anton is possible. Not on the day-one list: Vallugabahn I/II, Rendlbahn and the Rendl lifts, Albonabahn II, Albonagrat. Their own first days are not published (E2 / live feed)."
+    },
+    {
+      "sub_area": "Lech–Oberlech–Zürs (incl. Zug)",
+      "sub_area_ascii": "Lech-Oberlech-Zuers (incl. Zug)",
+      "opens": "2026-12-02",
+      "closes": "2027-04-18",
+      "source": "https://www.skiarlberg.at/en/winter/season-start",
+      "sources": [
+        "https://www.skiarlberg.at/en/winter/season-start",
+        "https://www.skiarlberg.at/en/lech-zuers/tickets-season-times/season-times",
+        "https://www.lechzuers.com/en/winter"
+      ],
+      "note": "Lech Zürs Tourismus: 02 Dec 2026 to 18 Apr 2027. Day-one lifts: Schlegelkopfbahn, Kriegerhornbahn, Zugerbergbahn (connecting lift from 13:00), Petersbodenbahn, Übungslift Oberlech, Kinderland Oberlech, Weibermahdbahn, Schlosskopfbahn (connecting lift from 13:00), Hexenbodenbahn, Trittalpbahn, Übungshangbahn, Babylift Zürs, Kinderland Zürs, Seekopfbahn. Not on the day-one list: Rüfikopfbahn I/II, Trittkopfbahn I/II, Flexenbahn, Auenfeldjet, Steinmähderbahn, Madloch."
+    },
+    {
+      "sub_area": "Warth–Schröcken",
+      "sub_area_ascii": "Warth-Schroecken",
+      "opens": "2026-12-04",
+      "closes": "2027-04-11",
+      "source": "https://www.skiarlberg.at/en/warth-schroecken/tickets-season-times/season-times",
+      "sources": [
+        "https://www.skiarlberg.at/en/warth-schroecken/tickets-season-times/season-times",
+        "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+        "https://www.skiarlberg.at/en/winter/season-start",
+        "https://www.skiarlberg.at/en/Ski-Arlberg/Ski-tickets/Skipass-prices"
+      ],
+      "note": "04.12.2026 - 11.04.2027 on every Ski Arlberg page (both ends 'limited operation possible'). Which Warth–Schröcken lifts open on day one was not found (the Warth–Schröcken season-start page returns 404; the Ski Arlberg season-start page lists only the St. Anton and Lech sides).",
+      "staged_confirm": true
+    },
+    {
+      "sub_area": "Flexenbahn link (Zürs ↔ Stuben/Alpe Rauz, St. Anton side)",
+      "sub_area_ascii": "Flexenbahn link (Zuers - Stuben/Alpe Rauz)",
+      "opens": null,
+      "closes": "2027-04-18",
+      "source": "https://www.skiarlberg.at/en/winter/season-start",
+      "sources": [
+        "https://www.skiarlberg.at/en/winter/season-start",
+        "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter"
+      ],
+      "note": "No separate dates are published for the Flexenbahn. It is NOT in the 2 Dec day-one lift list, and neither are Trittkopfbahn I/II or Albonabahn II, so the St. Anton and Lech sides are not linked on skis on opening day. First running day unknown: read it from the live lift feed. Closing taken as the main-area close (18 Apr 2027); not confirmed for this lift alone.",
+      "confirm": true
+    },
+    {
+      "sub_area": "Auenfeldjet link (Warth–Schröcken ↔ Lech/Zug)",
+      "sub_area_ascii": "Auenfeldjet link (Warth-Schroecken - Lech/Zug)",
+      "opens": null,
+      "closes": "2027-04-11",
+      "source": "https://www.skiarlberg.at/en/lech-zuers/tickets-season-times/season-times",
+      "sources": [
+        "https://www.skiarlberg.at/en/lech-zuers/tickets-season-times/season-times",
+        "https://www.skiarlberg.at/en/winter/season-start"
+      ],
+      "note": "Official: the Auenfeldjet cannot be used when the Warth–Schröcken area is closed, so it runs at most 4 Dec 2026 to 11 Apr 2027. It is not in the Lech day-one list. First running day not published; read it from the live lift feed. In Lech's last spring week (12–18 Apr 2027) there is no link to Warth.",
+      "confirm": true
+    }
+  ],
+  "out_of_scope_later_add": {
+    "sub_area": "Klösterle Sonnenkopf",
+    "sub_area_ascii": "Kloesterle Sonnenkopf",
+    "opens": "2026-12-11",
+    "closes": "2027-04-11",
+    "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+    "note": "On the Ski Arlberg pass but with no lift link (bus only). Out for v1; dates kept for a later add."
+  },
+  "conflicts": [
+    {
+      "what": "St. Anton opening day: 2 Dec or 9 Dec 2026 (table 5.1)",
+      "values": [
+        {
+          "value": "2026-12-02",
+          "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter"
+        },
+        {
+          "value": "2026-12-02",
+          "source": "https://www.skiarlberg.at/en/winter/season-start"
+        },
+        {
+          "value": "2026-12-02",
+          "source": "https://www.arlbergerbergbahnen.com/en/winter/"
+        },
+        {
+          "value": "2026-12-02",
+          "source": "https://www.stantonamarlberg.com/en/winter"
+        },
+        {
+          "value": "2026-12-02",
+          "source": "https://www.lechzuers.com/en/winter"
+        },
+        {
+          "value": "2026-12-02 (projected)",
+          "source": "https://www.onthesnow.co.uk/arlberg/projected-openings"
+        },
+        {
+          "value": "2026-12-09 (projected)",
+          "source": "search-engine snippet of https://www.onthesnow.co.uk/arlberg/projected-openings (not on the live page on 1 Dec 2026)"
+        }
+      ],
+      "settled": "2026-12-02",
+      "why": "Ski Arlberg, the St. Anton lift company (Arlberger Bergbahnen), the St. Anton tourist board and Lech Zürs Tourismus all give 2 Dec 2026, and Ski Arlberg names the St. Anton lifts that open that day. The only 9 Dec figure is OnTheSnow's 'projected opening date' in a cached search snippet; OnTheSnow's live page now also says 2 Dec and states that its dates are projections, not official."
+    },
+    {
+      "what": "Main-area closing day",
+      "values": [
+        {
+          "value": "2027-04-18",
+          "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter"
+        },
+        {
+          "value": "2027-04-18",
+          "source": "https://www.arlbergerbergbahnen.com/en/winter/"
+        },
+        {
+          "value": "2027-04-18",
+          "source": "https://www.lechzuers.com/en/winter"
+        }
+      ],
+      "settled": "2027-04-18",
+      "why": "All official pages agree. Marked 'limited operation possible'."
+    },
+    {
+      "what": "Warth–Schröcken season: 4 Dec – 11 Apr (official) vs aggregators",
+      "values": [
+        {
+          "value": "2026-12-04 to 2027-04-11",
+          "source": "https://www.skiarlberg.at/en/warth-schroecken/tickets-season-times/season-times"
+        },
+        {
+          "value": "2026-12-04 to 2027-04-11",
+          "source": "https://www.skiarlberg.at/en/Ski-Arlberg/Ski-tickets/Skipass-prices"
+        },
+        {
+          "value": "2026-12-05 opening (projected)",
+          "source": "https://www.onthesnow.co.uk/arlberg/projected-openings"
+        },
+        {
+          "value": "2026-12-05 to 2027-04-18 (projected)",
+          "source": "search-engine summary of https://www.skiinfo.fr/vorarlberg/warth-schroecken/forfaits-de-ski.html"
+        }
+      ],
+      "settled": "2026-12-04 to 2027-04-11",
+      "why": "Official Ski Arlberg pages agree on 4 Dec and 11 Apr; the others are labelled projections."
+    },
+    {
+      "what": "Lech/Zürs season table wording",
+      "values": [
+        {
+          "value": "Row 'Warth/Schröcken and Klösterle Sonnenkopf: 04.12.2026 - 11.04.2027' plus a separate Klösterle row 11.12.2026",
+          "source": "https://www.skiarlberg.at/en/lech-zuers/tickets-season-times/season-times"
+        },
+        {
+          "value": "Warth/Schröcken 04.12.2026; Klösterle Sonnenkopf 11.12.2026",
+          "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter"
+        }
+      ],
+      "settled": "Klösterle opens 11 Dec; the Lech page's combined row is an editing slip. Does not affect v1.",
+      "why": "Every other official page gives Klösterle 11 Dec."
+    },
+    {
+      "what": "Top altitude (Valluga)",
+      "values": [
+        {
+          "value": "2811 m",
+          "source": "https://www.skiarlberg.at/en/winter/ski-resort"
+        },
+        {
+          "value": "2806 m",
+          "source": "https://www.tirol.at/aktivitaeten/sport/wandern/bergbahnen/galzigbahn-und-valluga-i-und-ii"
+        },
+        {
+          "value": "2809 m (summit node)",
+          "source": "https://www.openstreetmap.org/node/333227206"
+        }
+      ],
+      "settled": "2811 m (Ski Arlberg)",
+      "why": "Lift operator's own figure; 2806 m is probably the Vallugabahn II top station rather than the summit. Cross-check with E2."
+    },
+    {
+      "what": "Piste km and colour split",
+      "values": [
+        {
+          "value": "301 km, 85 lifts",
+          "source": "https://www.skiarlberg.at/en/winter/ski-resort"
+        },
+        {
+          "value": "300 km (128 blue / 121 red / 51 black km), 2025/26",
+          "source": "https://www.skiarlberg.at/PDFs/Presse/2025-26/EN/Ski%20Arlberg%20at%20a%20glance%20-%20Winter%202025-26.pdf"
+        },
+        {
+          "value": "300 km and 301 km both on one page",
+          "source": "https://www.lechzuers.com/en/winter/lifts-and-ski-slopes"
+        },
+        {
+          "value": "305 km (131 / 123 / 51 km)",
+          "source": "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/skigebiet-ski-arlberg"
+        },
+        {
+          "value": "300 km (130 / 120 / 49.7 km)",
+          "source": "https://www.skiresort.info/ski-resort/st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg/"
+        }
+      ],
+      "settled": "301 km total (current official). Colour split: use the official 2025/26 128/121/51 km, marked confirm; the levels table will come from the map data.",
+      "why": "No 2026/27 colour split is published. The 2025/26 PDF was quoted by search results but returned 404 when fetched on 1 Dec 2026."
+    }
+  ],
+  "lifts_default": {
+    "opens": "08:30",
+    "closes": "16:15",
+    "spring_closes": null,
+    "note": "Top-level values = St. Anton–St. Christoph–Stuben, the largest side; per-region values in 'regions'. Times are the most common values across each region's lifts in research/lifts_official.json (E2); per-lift times live there and override these.",
+    "source": "https://www.arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+    "sources": [
+      "https://www.arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+      "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/2/41362?lang=en",
+      "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/30/41372?lang=en",
+      "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/23/41502?lang=en",
+      "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/25/41809?lang=en"
+    ],
+    "spring_confirm": true,
+    "regions": [
+      {
+        "region": "St. Anton–St. Christoph–Stuben",
+        "region_ascii": "St Anton-St Christoph-Stuben",
+        "opens": "08:30",
+        "closes": "16:15",
+        "spring_closes": null,
+        "spring_from": null,
+        "note": "One period for the whole season: Arlberger Bergbahnen publishes a single current table with no date ranges (read 1 Dec 2026). Main valley lifts (Galzig, Nasserein, Rendl, Gampen, Albona I/II) 08:30-16:15; upper lifts vary (Vallugabahn I 08:55-16:00, Vallugabahn II 09:00-16:00, Kapall 08:45-16:00, Schindlergrat 09:15-16:00, Fangbahn 08:45-16:30). In 2024/25 the same table had a 'from 1 Feb' column, but closing times then changed only for the Albona lifts, so no spring switch is published for 2026/27.",
+        "source": "https://www.arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+        "sources": [
+          "https://www.arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+          "https://old2025.skiarlberg.at/en/St-Anton-St-Christoph-Stuben/Live-info/Operating-hours"
+        ],
+        "confirm": true
+      },
+      {
+        "region": "Lech–Oberlech–Zürs (incl. Zug)",
+        "region_ascii": "Lech-Oberlech-Zuers (incl. Zug)",
+        "opens": "09:00",
+        "closes": "16:00",
+        "spring_opens": "08:30",
+        "spring_closes": "16:30",
+        "spring_from": "2027-02-06",
+        "note": "Official 2026/27 per-lift hours in two periods: 2 Dec 2026 - 5 Feb 2027 and 6 Feb - 18 Apr 2027 (Ski Arlberg map detail pages, via E2). First period: 22 of 31 lifts open 09:00, most common close 16:00 (14 lifts). From 6 Feb: most common open 08:30 (11 lifts), most common close 16:30 (10 lifts). Examples: Rüfikopfbahn 09:00-15:50 then 08:30-16:20; Kriegerhorn 09:00-16:30 then 08:45-16:45; Zugerberg 09:00-16:30 then 08:45-17:00; Flexenbahn 09:00-16:05 then 08:30-16:10; Auenfeldjet 09:15-16:00 then 09:00-16:00. Bergbahn Lech-Oberlech (village link) runs 07:00 to after midnight and is left out of these figures.",
+        "source": "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/2/41362?lang=en",
+        "sources": [
+          "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/2/41362?lang=en",
+          "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/30/41372?lang=en",
+          "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/23/41566?lang=en",
+          "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/23/41502?lang=en",
+          "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/23/41491?lang=en"
+        ]
+      },
+      {
+        "region": "Warth–Schröcken",
+        "region_ascii": "Warth-Schroecken",
+        "opens": "09:00",
+        "closes": "16:15",
+        "spring_closes": null,
+        "spring_from": null,
+        "note": "Only undated hours on the official map (Hochalp, Jägeralp, Karhorn, Steffisalp, Wannenkopf, Wartherhorn 09:00-16:15; Kitzeliftle 10:00-15:30); 8 lifts have no hours. Same as the old 2020/21 table. No 2026/27 dated hours or spring switch published.",
+        "source": "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/25/41809?lang=en",
+        "sources": [
+          "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/25/41809?lang=en",
+          "https://old2025.skiarlberg.at/en/Warth-Schroecken/Live-info/Operating-hours"
+        ],
+        "confirm": true
+      }
+    ]
+  },
+  "weather_point": {
+    "name": "Galzig (top station of the Galzigbahn, St. Anton)",
+    "lat": 47.1308393,
+    "lon": 10.2307545,
+    "ele_m": 2086,
+    "source": "https://www.openstreetmap.org/node/327308655",
+    "sources": [
+      "https://www.openstreetmap.org/node/327308655",
+      "https://www.tirol.at/aktivitaeten/sport/wandern/bergbahnen/galzigbahn-und-valluga-i-und-ii"
+    ],
+    "note": "Coordinates from the OSM Galzigbahn station node (also the start of Vallugabahn I). Altitude 2086 m from the Tirol tourist board; the OSM node's ele tag says 2185, which is the Galzig summit height (OSM peak node 256041725), not the station, so do not use the OSM ele. Hub of the St. Anton side, near the middle of the area's range (1304-2811 m). Lech-side alternatives: Rüfikopf top station, OSM node 285898456 (47.2023671, 10.1663327; altitude not in OSM, summit 2362 m); Flexen/Trittkopf mid-station between Zürs and Stuben, OSM node 466082276 (47.1540281, 10.1795026; altitude not found)."
+  },
+  "description": "Ski Arlberg links St. Anton, St. Christoph and Stuben with Lech, Oberlech and Zürs, and through the Auenfeldjet gondola with Warth–Schröcken, into Austria's largest connected ski area with about 300 km of pistes and 85 lifts. On top of the groomed runs there are more than 200 km of marked but ungroomed ski routes, and an average of about 9 m of snow a season, which makes it a classic for strong skiers and freeriders. The area spans two provinces, with St. Anton in Tyrol and the other villages in Vorarlberg, and the lifts climb from about 1,300 m to the Valluga at 2,811 m.",
+  "description_sources": [
+    "https://www.skiarlberg.at/en/winter/ski-resort",
+    "https://www.skiarlberg.at/en",
+    "https://www.lechzuers.com/en/winter/lifts-and-ski-slopes",
+    "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/skigebiet-ski-arlberg"
+  ],
+  "towns": [
+    {
+      "name": "St. Anton am Arlberg",
+      "name_ascii": "St Anton am Arlberg",
+      "country": "Austria",
+      "booking_query": "St. Anton am Arlberg, Tyrol, Austria",
+      "airbnb_query": "St.-Anton-am-Arlberg--Austria",
+      "lift_base": {
+        "name": "Galzigbahn valley station",
+        "lat": 47.1282295,
+        "lon": 10.2633084,
+        "source": "https://www.openstreetmap.org/node/193437922"
+      },
+      "ele_m": 1304,
+      "note": "Main town and largest bed base. Second base at Nasserein (Nassereinbahn, OSM node 552652176: 47.1347299, 10.2727916). 1304 m is Ski Arlberg's 'Skicenter' altitude.",
+      "source": "https://www.arlbergerbergbahnen.com/en/winter/"
+    },
+    {
+      "name": "Lech",
+      "name_ascii": "Lech",
+      "country": "Austria",
+      "booking_query": "Lech am Arlberg, Vorarlberg, Austria",
+      "airbnb_query": "Lech--Austria",
+      "lift_base": {
+        "name": "Schlegelkopfbahn I valley station",
+        "lat": 47.2101621,
+        "lon": 10.1412341,
+        "source": "https://www.openstreetmap.org/way/29494022"
+      },
+      "ele_m": 1444,
+      "note": "Rüfikopfbahn (link towards Zürs) starts in the centre too: OSM way 105896648, base 47.2079848, 10.1424258. Includes Oberlech (car-free hamlet above Lech, reached by the Bergbahn Lech-Oberlech; Booking.com usually folds it into Lech) and Zug (Zugerbergbahn base, OSM node 1384489196: 47.1990817, 10.1110242). ele_m from the OSM village node 73089814.",
+      "source": "https://www.lechzuers.com/en/winter"
+    },
+    {
+      "name": "Zürs",
+      "name_ascii": "Zuers",
+      "country": "Austria",
+      "booking_query": "Zürs, Lech am Arlberg, Austria",
+      "airbnb_query": "Zurs--Lech--Austria",
+      "lift_base": {
+        "name": "Trittkopfbahn I valley station",
+        "lat": 47.1683135,
+        "lon": 10.1648449,
+        "source": "https://www.openstreetmap.org/node/847065318"
+      },
+      "ele_m": 1717,
+      "note": "Part of the municipality of Lech. Seekopfbahn starts across the village (OSM way 149824162, base 47.1760056, 10.1615362). ele_m from OSM village node 73089813. Search links not yet tested.",
+      "source": "https://www.lechzuers.com/en/winter",
+      "confirm": true
+    },
+    {
+      "name": "Warth",
+      "name_ascii": "Warth",
+      "country": "Austria",
+      "booking_query": "Warth, Vorarlberg, Austria",
+      "airbnb_query": "Warth--Vorarlberg--Austria",
+      "lift_base": {
+        "name": "Steffisalp-Express valley station",
+        "lat": 47.260031,
+        "lon": 10.1753508,
+        "source": "https://www.openstreetmap.org/node/104819743"
+      },
+      "ele_m": 1495,
+      "note": "Say 'Vorarlberg' in searches: there is another Warth in Lower Austria. Dorfbahn Warth valley station: OSM node 552160757 (47.2578812, 10.1824552). ele_m from OSM village node 73089810. Search links not yet tested.",
+      "source": "https://www.skiarlberg.at/en/warth-schroecken/tickets-season-times/season-times",
+      "confirm": true
+    },
+    {
+      "name": "Stuben am Arlberg",
+      "name_ascii": "Stuben am Arlberg",
+      "country": "Austria",
+      "booking_query": "Stuben am Arlberg, Klösterle, Austria",
+      "airbnb_query": "Stuben--Klosterle--Austria",
+      "lift_base": {
+        "name": "Albonabahn I valley station",
+        "lat": 47.1377399,
+        "lon": 10.1599886,
+        "source": "https://www.openstreetmap.org/way/23102910"
+      },
+      "ele_m": 1409,
+      "note": "Small village on the St. Anton side of the pass road; the Flexenbahn arrives at Alpe Rauz nearby. ele_m from OSM village node 240103418. Search links not yet tested.",
+      "source": "https://www.skiarlberg.at/en/winter/season-start",
+      "confirm": true
+    },
+    {
+      "name": "St. Christoph am Arlberg",
+      "name_ascii": "St Christoph am Arlberg",
+      "country": "Austria",
+      "booking_query": "St. Christoph am Arlberg, Tyrol, Austria",
+      "airbnb_query": "St.-Christoph-am-Arlberg--Austria",
+      "lift_base": {
+        "name": "St. Christophbahn valley station",
+        "lat": 47.1277909,
+        "lon": 10.2142547,
+        "source": "https://www.openstreetmap.org/way/29712600"
+      },
+      "ele_m": 1765,
+      "note": "Hamlet at the top of the Arlberg pass, few hotels. ele_m from OSM village node 7734764876. Search links not yet tested; may return few results.",
+      "source": "https://www.skiarlberg.at/en/winter/season-start",
+      "confirm": true
+    },
+    {
+      "name": "Schröcken",
+      "name_ascii": "Schroecken",
+      "country": "Austria",
+      "booking_query": "Schröcken, Vorarlberg, Austria",
+      "airbnb_query": "Schrocken--Austria",
+      "lift_base": {
+        "name": "Körbersee lift valley station (Schröcken)",
+        "lat": 47.257358,
+        "lon": 10.092428,
+        "source": "https://www.openstreetmap.org/node/168246315"
+      },
+      "ele_m": 1269,
+      "note": "Small village on the Warth–Schröcken side. The lift-base point is an OSM station node named 'lift zur Körbersee'; which official lift it belongs to is not confirmed (E2). ele_m from OSM village node 240093198. Optional for the trip finder.",
+      "source": "https://www.skiarlberg.at/en/warth-schroecken/tickets-season-times/season-times",
+      "confirm": true
+    }
+  ],
+  "official_stats": {
+    "km": 301,
+    "runs": null,
+    "lifts": 85,
+    "blue": 128,
+    "red": 121,
+    "black": 51,
+    "colour_unit": "km",
+    "ski_routes": 200,
+    "lift_types": null,
+    "top_m": 2811,
+    "town_m": 1304,
+    "source": "https://www.skiarlberg.at/en/winter/ski-resort",
+    "sources": [
+      "https://www.skiarlberg.at/en/winter/ski-resort",
+      "https://www.skiarlberg.at/en",
+      "https://www.skiarlberg.at/en/live-info/ski-runs",
+      "https://www.skiarlberg.at/PDFs/Presse/2025-26/EN/Ski%20Arlberg%20at%20a%20glance%20-%20Winter%202025-26.pdf",
+      "https://www.lechzuers.com/en/winter/lifts-and-ski-slopes",
+      "https://www.arlbergerbergbahnen.com/en/winter/"
+    ],
+    "note": "Unlike Livigno, blue/red/black here are KILOMETRES, not run counts, and they come from the 2025/26 'at a glance' sheet (total 300 km), not 2026/27: confirm. Ski routes: 'more than 200 km' of marked, ungroomed powder/freeride routes (official), kept separate from piste km. No official run count or lift-type split found. Top: Valluga 2811 m. Lowest: 1304 m (St. Anton Skicenter). Aggregators: tirol.at 305 km (131/123/51), skiresort.info 300 km (130/120/49.7). Also on the official site: 3 toboggan runs, 5 race courses, 7 fun parks/fun slopes.",
+    "colour_split_confirm": true
+  },
+  "flags_for_area_head": [
+    "Flexenbahn and Auenfeldjet have no published first running day and are not on the 2 Dec day-one list, so on opening day the St. Anton and Lech sides are not linked on skis and Warth is not linked to Lech. Routing and the live feed should treat both links as closed until the feed says open (E5 / Builder).",
+    "Galzigbahn top station: the OSM ele tag (2185) is the summit height; the station is about 2086 m (tirol.at). Pass to E2 so lift altitudes don't take the OSM value.",
+    "Lech–Zürs 2026/27 lift hours are official (two periods, switch 6 Feb 2027; taken from E2's lifts_official.json). St. Anton hours have no published switch date and Warth–Schröcken hours are undated, so both stay confirm. The skiarlberg.at live table loads by script; E5 owns the live feed.",
+    "Warth–Schröcken day-one lift list not found (its season-start page returns 404).",
+    "The official 2025/26 'at a glance' PDF (source of the 128/121/51 km split) now returns 404; the figures rest on search-engine copies of it.",
+    "Small official-site slips, no action needed: arlbergerbergbahnen.com heads its dates 'Winter season 2052/26'; skiarlberg.at/en/season-start still carries the title 'Season start on December 3, 2025'."
+  ],
+  "sources": [
+    "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+    "https://www.skiarlberg.at/en/winter/season-start",
+    "https://www.skiarlberg.at/en/Ski-Arlberg/Ski-tickets/Skipass-prices",
+    "https://www.skiarlberg.at/en/warth-schroecken/tickets-season-times/season-times",
+    "https://www.skiarlberg.at/en/lech-zuers/tickets-season-times/season-times",
+    "https://www.skiarlberg.at/en/winter/ski-resort",
+    "https://www.skiarlberg.at/en",
+    "https://www.skiarlberg.at/en/live-info/ski-runs",
+    "https://www.skiarlberg.at/en/Lech-Oberlech-Zuers/Operating-hours",
+    "https://www.skiarlberg.at/PDFs/Presse/2025-26/EN/Ski%20Arlberg%20at%20a%20glance%20-%20Winter%202025-26.pdf",
+    "https://old2025.skiarlberg.at/en/Lech-Oberlech-Zuers/Operating-hours",
+    "https://old2025.skiarlberg.at/en/Warth-Schroecken/Live-info/Operating-hours",
+    "https://www.arlbergerbergbahnen.com/en/winter/",
+    "https://www.arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+    "https://www.stantonamarlberg.com/en/winter",
+    "https://www.lechzuers.com/en/winter",
+    "https://www.lechzuers.com/en/winter/lifts-and-ski-slopes",
+    "https://www.tirol.at/aktivitaeten/sport/wandern/bergbahnen/galzigbahn-und-valluga-i-und-ii",
+    "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/skigebiet-ski-arlberg",
+    "https://www.onthesnow.co.uk/arlberg/projected-openings",
+    "https://www.skiinfo.fr/vorarlberg/warth-schroecken/forfaits-de-ski.html",
+    "https://www.skiresort.info/ski-resort/st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg/",
+    "https://www.openstreetmap.org/node/327308655",
+    "https://www.openstreetmap.org/node/256041725",
+    "https://www.openstreetmap.org/node/333227206",
+    "https://www.openstreetmap.org/node/285898456",
+    "https://www.openstreetmap.org/node/466082276",
+    "https://www.openstreetmap.org/node/193437922",
+    "https://www.openstreetmap.org/node/552652176",
+    "https://www.openstreetmap.org/way/29494022",
+    "https://www.openstreetmap.org/way/105896648",
+    "https://www.openstreetmap.org/node/1384489196",
+    "https://www.openstreetmap.org/node/847065318",
+    "https://www.openstreetmap.org/way/149824162",
+    "https://www.openstreetmap.org/node/104819743",
+    "https://www.openstreetmap.org/node/552160757",
+    "https://www.openstreetmap.org/way/23102910",
+    "https://www.openstreetmap.org/way/29712600",
+    "https://www.openstreetmap.org/node/168246315",
+    "https://old2025.skiarlberg.at/en/St-Anton-St-Christoph-Stuben/Live-info/Operating-hours",
+    "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/2/41362?lang=en",
+    "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/30/41372?lang=en",
+    "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/23/41566?lang=en",
+    "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/23/41502?lang=en",
+    "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/23/41491?lang=en",
+    "https://skiarlberg.intermaps.com/skiarlberg/detail-info-best-of/25/41809?lang=en"
+  ]
+}

@@ -172,7 +172,7 @@
    "side": "Carosello",
    "lat": 46.52163,
    "lon": 10.11938,
-   "ele_m": 1900,
+   "ele_m": 1987,
    "hours": "Daily 09:30–17:00. Dinner on request, with a snowmobile ride up.",
    "phone": "+39 348 393 7191",
    "website": "",
@@ -188,6 +188,12 @@
    ],
    "conflicts": [
     "Hours: skipasslivigno 09:30–17:00; Carosello page 09:00–17:00."
+   ],
+   "ele_published_m": 1900,
+   "ele_source": "Builder, 2 Dec 2026: Copernicus GLO-30 at the hut's position. The position is OSM's (OSM node 444384339, re-checked on Overpass 2 Dec 2026, same place). The published 1900 m (skipasslivigno.com, a round figure) is 87 m off the terrain there, so the terrain height is used. GLO-30 is a surface model and this hut is in larch forest, so the true ground may be up to ~15 m lower.",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
    ]
   },
   {
@@ -196,7 +202,7 @@
    "side": "Carosello",
    "lat": 46.52434,
    "lon": 10.11814,
-   "ele_m": 1950,
+   "ele_m": 2007,
    "hours": "Daily 09:00–17:00 and 19:00–22:00. Dinner by booking, with a snowmobile ride up.",
    "phone": "+39 333 312 0775",
    "website": "https://www.facebook.com/La-tea-da-Cip-e-Ciop-766808880073354/",
@@ -209,6 +215,12 @@
     "https://www.skipasslivigno.com/en/food-drink/",
     "https://www.carosello3000.com/it/inverno/ristoranti-livigno/altri-rifugi",
     "https://www.openstreetmap.org/node/8349782020"
+   ],
+   "ele_published_m": 1950,
+   "ele_source": "Builder, 2 Dec 2026: Copernicus GLO-30 at the hut's position. The position is OSM's (OSM node 8349782020 and building way 674466288, re-checked on Overpass 2 Dec 2026, same place). The published 1950 m (skipasslivigno.com, a round figure) is 57 m off the terrain there, so the terrain height is used. GLO-30 is a surface model and this hut is in larch forest, so the true ground may be up to ~15 m lower.",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
    ]
   },
   {
@@ -314,7 +326,7 @@
    "side": "Carosello",
    "lat": 46.54659,
    "lon": 10.13236,
-   "ele_m": 1980,
+   "ele_m": 1944,
    "hours": "Daily 08:30–17:00. Dinners on request.",
    "phone": "+39 349 740 4573",
    "website": "",
@@ -331,7 +343,13 @@
    "conflicts": [
     "Hours: skipasslivigno 08:30–17:00; OSM 09:00–17:30. OSM also lists a second phone +39 320 692 4679."
    ],
-   "sector": "Cassana"
+   "sector": "Cassana",
+   "ele_published_m": 1980,
+   "ele_source": "Builder, 2 Dec 2026: Copernicus GLO-30 at the hut's position. The position is OSM's (OSM node 6337648219 and building way 454256140, re-checked on Overpass 2 Dec 2026, same place). The published 1980 m (skipasslivigno.com, a round figure) is 36 m off the terrain there, so the terrain height is used.",
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
   },
   {
    "name": "Ristoro Scialket",

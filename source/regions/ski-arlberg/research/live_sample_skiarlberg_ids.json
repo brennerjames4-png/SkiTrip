@@ -1,0 +1,2531 @@
+{
+ "_note": "One row per item from the skiarlberg.at live tables: POST https://www.skiarlberg.at/en/live-info/table/lifts?regionId=3&loadMore=1&orderState=ASC and /table/slopes?regionId=3&loadMore=1&orderState=ASC&orderDifficulty=ASC (X-Requested-With: XMLHttpRequest), fetched 2026-12-01 ~23:15 CET. Lift region from the per-region lift tables (regionId 164 / 4 / 327). Cross-check against E2 lifts_official.json intermaps_id and E1 runs_official.json map_id (lists runs, ski_routes, parks, fun_slopes).",
+ "counts": {
+  "lift": 85,
+  "slope": 205
+ },
+ "crosscheck": {
+  "lift_table_ids_not_in_E2": [],
+  "E2_ids_not_in_lift_table": [],
+  "slope_table_ids_not_in_E1": [],
+  "E1_map_ids_not_in_slope_table": [
+   {
+    "map_id": "41210",
+    "E1_list": "fun_slopes",
+    "name": "Fun Slope (Galzig, at the Osthangbahn / Tanzbödenbahn)"
+   },
+   {
+    "map_id": "41221",
+    "E1_list": "parks",
+    "name": "STANTON PARK"
+   },
+   {
+    "map_id": "41437",
+    "E1_list": "parks",
+    "name": "Lech Snowpark"
+   },
+   {
+    "map_id": "41579",
+    "E1_list": "parks",
+    "name": "Lech Familypark"
+   },
+   {
+    "map_id": "41580",
+    "E1_list": "fun_slopes",
+    "name": "Lech Funslope (at the Schlosskopfbahn)"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "kind": "lift",
+   "id": "L_41361",
+   "name": "Bergbahn Lech-Oberlech",
+   "state": "open",
+   "type": "Cable car",
+   "uptime": "08:00 - 18:00",
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41269",
+   "name": "Albonabahn I",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41249",
+   "name": "Albonabahn II",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41128",
+   "name": "Albonagratbahn",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41129",
+   "name": "Angerlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41110",
+   "name": "Arlenmähderbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41491",
+   "name": "Auenfeldjet",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41375",
+   "name": "Babylift Zürs",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41376",
+   "name": "Balmengratlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41868",
+   "name": "Dorfbahn Warth",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41114",
+   "name": "Fangbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41502",
+   "name": "Flexenbahn",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41108",
+   "name": "Galzigbahn",
+   "state": "closed",
+   "type": "Funitel",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41122",
+   "name": "Gampbergbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41115",
+   "name": "Gampenbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41370",
+   "name": "Hasensprungbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41371",
+   "name": "Hexenbodenbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41377",
+   "name": "Hinterwieslift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41810",
+   "name": "Hochalpbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41807",
+   "name": "Jägeralp-Express",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41197",
+   "name": "Kapallbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41815",
+   "name": "Karhornbahn",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41117",
+   "name": "Kindlisfeldlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41817",
+   "name": "Kitzeliftle (Übungslift)",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41816",
+   "name": "Körbliftle",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41372",
+   "name": "Kriegerhornbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41814",
+   "name": "Kuchlbahn",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41125",
+   "name": "Maassbahn",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41565",
+   "name": "Madlochbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41254",
+   "name": "Maienseelift I + II",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41255",
+   "name": "Maienseelift II",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41116",
+   "name": "Mattunbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41442",
+   "name": "Muggengratbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41118",
+   "name": "Muldenlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41239",
+   "name": "Nasserein-Kinderpark (Übungslift)",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41113",
+   "name": "Nassereinbahn",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41119",
+   "name": "Nassereinlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41194",
+   "name": "Osthangbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41373",
+   "name": "Petersbodenbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41130",
+   "name": "Rauzlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41121",
+   "name": "Rendlbahn",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41123",
+   "name": "Riffelbahn I",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41124",
+   "name": "Riffelbahn II",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41364",
+   "name": "Rotschrofenbahn",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41362",
+   "name": "Rüfikopfbahn I",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41363",
+   "name": "Rüfikopfbahn II",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41804",
+   "name": "Salober-Jet",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41126",
+   "name": "Salzbödenlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41378",
+   "name": "Schafalplift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41258",
+   "name": "Schindlergratbahn",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41367",
+   "name": "Schlegelkopfbahn I",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41365",
+   "name": "Schlegelkopfbahn II",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41366",
+   "name": "Schlosskopfbahn",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41120",
+   "name": "Schöngrabenlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41379",
+   "name": "Schüttbodenlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41368",
+   "name": "Seekopfbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41812",
+   "name": "Ski-Schaukel-Falken (Körbersee)",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41813",
+   "name": "Ski-Schaukel-Falken (Spielboden)",
+   "state": "closed",
+   "type": "2-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41805",
+   "name": "Sonnen-Jet",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41808",
+   "name": "Sonnencruiser",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41195",
+   "name": "St. Christophbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41809",
+   "name": "Steffisalp-Express",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41383",
+   "name": "Steinmähderbahn",
+   "state": "closed",
+   "type": "8-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41380",
+   "name": "Superbabylift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41111",
+   "name": "Tanzbödenbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41374",
+   "name": "Trittalpbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41497",
+   "name": "Trittkopfbahn I",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41498",
+   "name": "Trittkopfbahn II",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41494",
+   "name": "Übungshangbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41381",
+   "name": "Übungslift Flühen",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41252",
+   "name": "Übungslift Gampen I",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41253",
+   "name": "Übungslift Gampen II",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41382",
+   "name": "Übungslift Oberlech",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41777",
+   "name": "Übungslift St. Christoph",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41127",
+   "name": "Valfagehrbahn",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41109",
+   "name": "Vallugabahn I",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41193",
+   "name": "Vallugabahn II",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41196",
+   "name": "Vallugalift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41131",
+   "name": "Walchlift",
+   "state": "closed",
+   "type": "T-bar",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41811",
+   "name": "Wannenkopfbahn (Übungslift)",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41806",
+   "name": "Wartherhorn-Express",
+   "state": "closed",
+   "type": "6-chair lift",
+   "uptime": null,
+   "regionId": 327,
+   "region": "Warth-Schröcken"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41480",
+   "name": "Weibermahdbahn",
+   "state": "closed",
+   "type": "Combined lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41112",
+   "name": "Zammermoosbahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 164,
+   "region": "St. Anton – St. Christoph – Stuben"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41566",
+   "name": "Zugerbergbahn",
+   "state": "closed",
+   "type": "Cable car",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "lift",
+   "id": "L_41369",
+   "name": "Zürserseebahn",
+   "state": "closed",
+   "type": "4-chair lift",
+   "uptime": null,
+   "regionId": 4,
+   "region": "Lech – Oberlech – Zürs"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41167",
+   "name": "1 Rendl - Talabfahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41168",
+   "name": "2 Tobel",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41177",
+   "name": "3 Wannele",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41248",
+   "name": "4 Tobelroute",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41170",
+   "name": "5 Gampberg Direkte",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41169",
+   "name": "6 Gampberg",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41178",
+   "name": "7 Restauranthang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41251",
+   "name": "8 Gampbergloch",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41171",
+   "name": "9 Übungswiese",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41179",
+   "name": "10 Maass",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41172",
+   "name": "11 Salzböden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41173",
+   "name": "12 Stanton Speed",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41176",
+   "name": "13 Wasserloch",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41174",
+   "name": "14 Riffel 1",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41175",
+   "name": "15 Riffelkar",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41180",
+   "name": "16 Riffelscharte",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41148",
+   "name": "25 Hinterer Stock",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41147",
+   "name": "26 Stock",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41151",
+   "name": "27 Hopplweg",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41152",
+   "name": "28 Mattunbahn Zufahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41149",
+   "name": "29 Grün - St. Anton",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41150",
+   "name": "30 Platti Standard",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41153",
+   "name": "31 Stallmähder - Fang",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41164",
+   "name": "32 Eisfall",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41154",
+   "name": "33 Nasserein",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41155",
+   "name": "34 Fang",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41165",
+   "name": "40 Mattun",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41166",
+   "name": "41 Kapall",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41156",
+   "name": "42 Kandahar - Kapall",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41157",
+   "name": "43 Fasch",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41158",
+   "name": "44 Gstans",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41132",
+   "name": "50 Zammermoos - St. Anton",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41141",
+   "name": "51 Osthang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41133",
+   "name": "52 Kandahar Galzig",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41135",
+   "name": "53 Seichböden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41209",
+   "name": "54 Oberloch",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41198",
+   "name": "55 Steissbachtal",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41134",
+   "name": "56 Steissbachtal Zufahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41199",
+   "name": "57 Steissbachtal Arlenrain",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41137",
+   "name": "58 Arlensattel",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41136",
+   "name": "59 Schwarze Wand",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41205",
+   "name": "60 Skiweg Tanzböden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41201",
+   "name": "61 Tanzböden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41202",
+   "name": "62 Tanzböden Direkte",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41200",
+   "name": "63 Osthang Einfahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41203",
+   "name": "64 St. Christoph",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41204",
+   "name": "65 Maiensee",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41246",
+   "name": "66 Arlbergpassroute",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41247",
+   "name": "75 Arlbergfilmrinne",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41138",
+   "name": "76 Arlenmähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41139",
+   "name": "77 Pfannenbach",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41206",
+   "name": "78 Ulmerhütte",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41142",
+   "name": "79 Schindlerhänge",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41207",
+   "name": "80 Innere Schweinströge",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41208",
+   "name": "85 Valfagehrjoch",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41143",
+   "name": "86 Schindlerkar",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41144",
+   "name": "87 Schindlerkar Steilhang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41145",
+   "name": "88 Untere Schweinströge",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41146",
+   "name": "90 Mattunjoch",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41243",
+   "name": "91 Knoppenkar",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41140",
+   "name": "92 Vallugagrat",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41188",
+   "name": "100 Valfagehr",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41191",
+   "name": "101 Pfannenköpfe",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41183",
+   "name": "102 Rauztobel",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41181",
+   "name": "103 Mittelstation–Rauz-Stuben",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41182",
+   "name": "103 Mittelstation–Rauz-Stuben",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41184",
+   "name": "104 Mittelstation - Passage - Stuben",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41185",
+   "name": "105 Seelehang",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41187",
+   "name": "106 Albona",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41186",
+   "name": "107 Sonnleiten",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41400",
+   "name": "120 Hexenboden Standard",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41407",
+   "name": "121 Tonisböden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41408",
+   "name": "122 Pazieltal",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41387",
+   "name": "123 Familienabfahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41505",
+   "name": "124 Südhang",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41411",
+   "name": "125 Hexenboden Direkte",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41394",
+   "name": "126 Obere Familienabfahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41506",
+   "name": "127 Trittalp",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41507",
+   "name": "128 Übungshang",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41432",
+   "name": "129 Tobelmähder",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41415",
+   "name": "134 Balmen",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41477",
+   "name": "135 Hübner Hang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41476",
+   "name": "136 Skiweg Trittkopf",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41416",
+   "name": "137 Zwischenabfahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41508",
+   "name": "",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41436",
+   "name": "139 Ochsenboden",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41401",
+   "name": "144 Muggengrat - Täli",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41384",
+   "name": "145 Muggengrat - Zürsersee",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41509",
+   "name": "150 Muggengrat",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41403",
+   "name": "151 Jazzi",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41418",
+   "name": "152 Tanzböden",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41404",
+   "name": "153 Mähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41417",
+   "name": "",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41443",
+   "name": "155 Seekopf Run",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41405",
+   "name": "156 Linherabfahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41385",
+   "name": "157 Seekopf Standard",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41406",
+   "name": "158 Hohe Standard",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41386",
+   "name": "159 Madlochalm",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41492",
+   "name": "160 Wiesele",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41402",
+   "name": "165 Madloch - Zürsersee",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41420",
+   "name": "170 Madloch - Zug",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41419",
+   "name": "171 Rinderhütte",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41421",
+   "name": "172 Madloch - Zug",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41433",
+   "name": "173 Madloch - Lech",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41430",
+   "name": "177 Zugertobel",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41431",
+   "name": "178 Zuppert",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41392",
+   "name": "180 Monzabonsee",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41510",
+   "name": "181 Steinmännle",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41424",
+   "name": "182 Rossgraben",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41503",
+   "name": "183 Kurtschuss",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41504",
+   "name": "184 Schüttboden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41393",
+   "name": "185 Schüttboden-Zürs",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41388",
+   "name": "200 Kriegeralpe-Oberlech-Lech",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41389",
+   "name": "201 Schlegelkopf-Rud Alpe-Lech",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41481",
+   "name": "202 Südhang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41426",
+   "name": "203 Osthang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41427",
+   "name": "204 Nordhang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41499",
+   "name": "207 Hinterwies-Rud Alpe",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41409",
+   "name": "208 Waldabfahrt-Oberlech",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41422",
+   "name": "209 Slalomhang",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41398",
+   "name": "210 Grubenalpe-Oberlech-Lech",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41434",
+   "name": "211 Schlosskopf",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41399",
+   "name": "212 Schlosskopf-Lech",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41423",
+   "name": "215 Langerzug",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41425",
+   "name": "216 Tannegg",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41533",
+   "name": "217 Schafalp",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41523",
+   "name": "218 Flühen",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41395",
+   "name": "220 Furka-Steinmähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41428",
+   "name": "221 Liezen",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41429",
+   "name": "222 Furkawang",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41412",
+   "name": "223 Steinmähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41531",
+   "name": "224 Steinmähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41532",
+   "name": "226 Geißrück",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41534",
+   "name": "226 Geißrück",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41413",
+   "name": "227 Speed Sulzen",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41414",
+   "name": "228 Furkamähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41511",
+   "name": "229 Furkamähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41391",
+   "name": "235 Mohnenmähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41410",
+   "name": "236 Michischuss",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41397",
+   "name": "237 Seeli",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41396",
+   "name": "238 Hasensprung",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41390",
+   "name": "239 zur Hasensprungbahn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41500",
+   "name": "240 Mohnenmähder",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41456",
+   "name": "241 Bergeralpe",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41435",
+   "name": "242 Muttamahd",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41818",
+   "name": "251 Salober",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41819",
+   "name": "252 Flühli",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41820",
+   "name": "253 Ochsakopf",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41821",
+   "name": "254 Schöniplätz",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41822",
+   "name": "255 Körbersee",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41823",
+   "name": "257 Spielboden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41824",
+   "name": "258 Auenfeld (Anschluss Lech Zürs)",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41826",
+   "name": "259 Sunnamahd",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41827",
+   "name": "260 Kuchl",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41828",
+   "name": "261 Kuchl + Körb",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41825",
+   "name": "262 Gamssprung",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41833",
+   "name": "264 Schöniplatz",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41842",
+   "name": "266 Wannenkopf",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41834",
+   "name": "267 Wartherhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41838",
+   "name": "268 Graueggen",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41869",
+   "name": "269 Dorfabfahrt",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41841",
+   "name": "270 Luchere",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41836",
+   "name": "271 Wartherhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41835",
+   "name": "272 Wartherhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41862",
+   "name": "273 Wartherhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41837",
+   "name": "274 Rennstrecke Wartherhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41870",
+   "name": "274 Wartherhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41840",
+   "name": "275 Kleinhörnle",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41839",
+   "name": "276 Steffisfall",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41847",
+   "name": "280 Holzboden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41846",
+   "name": "281 Holzboden",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41848",
+   "name": "282 Jägeralpe",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41845",
+   "name": "283 Walserschuss",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41844",
+   "name": "284 Stapf",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41843",
+   "name": "285 Stapf",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "challenging"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41850",
+   "name": "286 Jägeralpe",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41849",
+   "name": "290 Abfahrt Warth",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41829",
+   "name": "291 Bremstel",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41830",
+   "name": "292 Karhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41831",
+   "name": "293 Karhorn",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41832",
+   "name": "294 Hochalpe",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41851",
+   "name": "301 Walserschuss",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41852",
+   "name": "302 Walserstutz",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41853",
+   "name": "303 Wolfegg",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41854",
+   "name": "304 Bildegg",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41855",
+   "name": "305 Adler",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_136844",
+   "name": "307 Skiroute",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_136904",
+   "name": "307 Sichelmahd",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41856",
+   "name": "308 Falken",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41857",
+   "name": "309 Älpele (Dorf Schröcken)",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41872",
+   "name": "",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41189",
+   "name": "Piste Angerlift",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41190",
+   "name": "Piste Walchlift",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41257",
+   "name": "Piste Rauzlift",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41501",
+   "name": "243 Weibermahd",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41256",
+   "name": "Piste Fun Slope",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41159",
+   "name": "Piste Kindlisfeldlift",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41160",
+   "name": "Piste Muldenlift",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41161",
+   "name": "Piste Nassereinlift",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41162",
+   "name": "Piste Nasserein-Kinderpark",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41163",
+   "name": "Piste Übungslifte Gampen I + II",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "easy"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41268",
+   "name": "108 Direktzufahrt Albona",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_41577",
+   "name": "140 Balmen unten",
+   "state": "closed",
+   "type": "slope",
+   "difficulty": "medium difficulty"
+  },
+  {
+   "kind": "slope",
+   "id": "R_108373",
+   "name": "67 Bachseite",
+   "state": "closed",
+   "type": "ski route",
+   "difficulty": "extreme ski route"
+  },
+  {
+   "kind": "slope",
+   "id": "R_60614",
+   "name": "Paulis Abenteuerland",
+   "state": "Unknown",
+   "type": "slope",
+   "difficulty": "easy"
+  }
+ ]
+}
