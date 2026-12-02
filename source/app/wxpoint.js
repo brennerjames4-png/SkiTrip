@@ -48,6 +48,9 @@ const WxPoint=(()=>{
   if(!arrs.length)return null;const n=sec.time.length,out=new Array(n);
   for(let i=0;i<n;i++){let x=null;for(const a of arrs)if(num(a[i])){x=a[i];break}out[i]=x}return out};
  const rnd=(a,r)=>a&&a.map(x=>x==null?null:Math.round(x*r)/r);
+ // a single-hour jump of more than 6 °C that the hours either side don't share (seen in archived model output, e.g.
+ // Pinzolo 24 Feb 2026 10:00: 3.2, -6.2, -0.9) is replaced by the mean of its neighbours
+ const despike=a=>a&&a.map((x,i)=>{const p=a[i-1],n=a[i+1];return num(x)&&num(p)&&num(n)&&Math.abs(p-n)<5&&Math.abs(x-(p+n)/2)>6?(p+n)/2:x});
  function build(raw,area,o={}){const arr=Array.isArray(raw)?raw:[raw],pts=area.points||[];
   if(arr.length!==pts.length)throw new Error(`weather reply has ${arr.length} points, expected ${pts.length}`);
   const models=chain(area.model),off=arr[0].utc_offset_seconds||0,hs=arr[0].hourly,ms=arr[0].minutely_15;
@@ -55,7 +58,7 @@ const WxPoint=(()=>{
   const P={v:1,region:area.slug||null,model:models[0],models,at:o.now||Date.now(),src:CREDIT,opt:{band:area.band??BAND,vz:area.vz??VZ},
    pts:pts.map((p,i)=>({n:p.name||'',r:p.role||'',lat:p.lat,lon:p.lon,e:p.elev,cl:[arr[i].latitude,arr[i].longitude]})),
    h:{t0:tms(hs.time[0],off),n:hs.time.length}};
-  for(const [k,v] of Object.entries(VARS))P.h[k]=arr.map(o2=>rnd(pick(o2.hourly,v,models),ROUND[k]));
+  for(const [k,v] of Object.entries(VARS))P.h[k]=arr.map(o2=>rnd((k==='t'||k==='f'?despike:x=>x)(pick(o2.hourly,v,models)),ROUND[k]));
   if(ms&&Array.isArray(ms.time)&&ms.time.length){P.m={t0:tms(ms.time[0],off),n:ms.time.length,t:arr.map(o2=>rnd(pick(o2.minutely_15,'temperature_2m',models),10))};
    if(P.m.t.every(a=>!a||a.every(x=>x==null)))delete P.m}
   if(P.h.t.every(a=>!a||a.every(x=>x==null)))throw new Error('weather reply has no temperatures');

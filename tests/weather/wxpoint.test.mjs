@@ -146,6 +146,9 @@ test('build: several models in one reply, empty hours and fields filled from the
   assert.deepEqual(P.h.v, [null, null], 'a field nobody has');
   assert.equal(P.h.t0, 1800000000 * 1000); assert.equal(P.at, 5); assert.equal(P.m.n, 2);
   assert.throws(() => W.build([one([1, 2, 3], [1, 2, 3], [1, 1, 1])], area), /2/);
+  // a one-hour spike the neighbours don't share is smoothed (temperature and feels-like only)
+  const sp = W.build([one([3.2, -6.2, -0.9], [0, 0, 0], [1, 1, 1]), one([1, 2, 3], [0, 0, 0], [1, 1, 1])], area);
+  assert.deepEqual(sp.h.t, [[3.2, 1.2, -0.9], [1, 2, 3]]);
   // the request asks for the chain, every point with its elevation, and no cell_selection
   const u = new URL(W.url(area));
   assert.equal(u.searchParams.get('models'), 'meteoswiss_icon_ch1,meteoswiss_icon_ch2,best_match');
