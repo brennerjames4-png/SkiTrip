@@ -12,7 +12,7 @@ from `phase1/pipeline` merged: forest.txt, per-lift seasons, `skipasslivigno` li
 |---|---|---|
 | `region.json` | Config read by the app: names, origin, bbox, hBase 1700, seasons per area, weather point, camera, live source, booking towns with the trip-finder level split. `"hidden": true` until the owner has seen the area (the Lead removes it at merge) | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
 | `build.json` | Pipeline settings: 30 m grid, lift sub-areas by official number, Mottolino as the only numbered area, 8 village boxes, town labels | hand |
-| `patches.json` | Hut fixes and street renames (app; none needed); removeRuns, forceFlipLifts (pipeline; none needed); `nameRuns` (proposed, not read by the pipeline yet: see Shared-code requests in STATUS.md) | hand |
+| `patches.json` | Hut fixes and street renames (app; none needed); removeRuns, forceFlipLifts (pipeline; none needed); `nameRuns` (Centrale's lower way, The Beach snow park), `renameRuns` (OSM spellings: Pian della Volpe 1/2, Femminile alta), `extendLift` (Doss and Planon tops) | hand |
 | `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json` | App files | build_region.py |
 | `huts.json` | Huts with lat/lon for the DB seed | build_region.py |
 | `db/seed_livigno.sql` | DB seed migration file (region, 4 season areas, 35 places). **Not applied.** The Lead moves it to `db/migrations/` at release | `node db/gen_seed.mjs livigno …`, then made re-runnable (006 style) |
@@ -48,14 +48,15 @@ errors (only the harness's blocked outside requests and SwiftShader GL performan
 
 ### Map and terrain
 - [x] **3D terrain, Overview / Walk / Follow:** `*-overview`, `*-walk`, `*-follow`.
-- [x] **Runs from OSM, checked against the official lists:** 64 of 81 current official runs matched (name, colour; Mottolino's
+- [x] **Runs from OSM, checked against the official lists:** 66 of 81 current official runs matched (name, colour; Mottolino's
   numbers on 20 numbered runs). Official lengths in `runs_official.json` for the 40 runs that publish one. 5 OSM colours
   overridden by the official ones, 3 shortened OSM names corrected, 7 duplicate ways removed (Mismatch log below). The
   17 not matched are in Known gaps, each with the reason.
 - [x] **Lifts:** 31 of 32 drawn (lift 26 is not in OSM). Type, official base/top altitude, ride minutes (skiresort.com,
   flagged as an aggregator; lift 28 estimated from length), last ride per lift (16:20–17:00, skipasslivigno.com) and
   per-lift season dates are in `lifts_official.json`. **Direction:** every lift oriented by the official base/top
-  altitudes against the DEM; 0 drawn the wrong way in OSM. 60 of 62 stations within ±15 m (two explained below).
+  altitudes against the DEM; 0 drawn the wrong way in OSM. 62 of 62 stations within ±15 m (Doss and Planon tops carried on
+  by `extendLift`, 2 Dec fixes).
 - [x] **Run cards:** number (Mottolino), colour, length (official where published, "about" otherwise; `mapfx.js`
   runLenInfo by number or by area + name), drop, average and steepest gradient, sun window. `*-route-*` lists show the run names.
 - [x] **Arrows, route focus, poles, trees, skiers, cabins:** arrows and route focus in `desk-route-easiest`, `desk-hut-card`;
@@ -83,7 +84,9 @@ errors (only the harness's blocked outside requests and SwiftShader GL performan
 ### Routing and live data
 - [x] **Quickest / no blacks / easiest:** Livigno → Camanel (Teola chair, blues only, 23 min) in all three; Camanel →
   Livigno quickest takes 26 Giorgio Rocca (black), easiest goes 19 Autostrada, Planon drag, 20 Delle Cime → 5 Degli
-  Amanti → 2 Pemonte 2 → 3 Mottolino, reds and blues (`*-route-easiest`).
+  Amanti → 2 Pemonte 2 → 3 Mottolino, reds and blues (`*-route-easiest`). Carosello 3000 I and II are `rideDown`
+  (carosello3000.com's safety tips tell tired skiers to take the gondola down), so Easiest from the Carosello 3000 top to
+  Livigno rides both down and takes the town bus (36 min, no reds) instead of the reds.
 - [x] **Multi-stop with stay times:** Livigno → stop Tea da Borch (stay 45 min) → Ristoro Carosello 3000: 1 h 30, bus,
   3 lifts (`*-route-stop`).
 - [x] **Season dates per sub-area and per lift:** Sitas–Tagliede closed on 29 Nov (day 1), so Livigno → Rifugio Costaccia
@@ -99,7 +102,9 @@ errors (only the harness's blocked outside requests and SwiftShader GL performan
 ### Everything else
 - [x] **Ski days:** `node source/regions/livigno/checks/skiday_lap.mjs` → PASS: gondola 3, run 3 Mottolino, gondola 3,
   40 min stop at M'Eating Point, run 5 Degli Amanti, town bus to San Rocco, Carosello 3000 I + II, run Centrale =
-  4 lifts, 3 runs named "Mottolino (3)", "Degli Amanti (5)", "Centrale"; the bus ride is not a run. `tests/strava`
+  4 lifts, 3 runs named "Mottolino (3)", "Degli Amanti (5)", "Centrale"; the bus ride is not a run, and since the shared
+  2 Dec fix it is no longer added onto Degli Amanti either. The Verifier's `checks/verify_trepalle_lap.mjs` passes
+  (Trepalle 2 listed with 328 m against 295 m on its own line; the rest is the synthetic walk-in). `tests/strava`
   skiday tests still 8/8.
 - [x] **GPS area box:** the app's `inside()` uses the area's own grid (bbox s 46.495 w 10.05 n 46.565 e 10.205, minus 30 m).
 - [x] **My places, après check, route home:** shared code, unchanged; the "Après" chip lists Camanel and the 5 après town spots.
@@ -109,27 +114,28 @@ errors (only the harness's blocked outside requests and SwiftShader GL performan
   `levels` B 28 / R 56 / K 13 / park 3 % of 73.6 km named runs (official: 28 / 55 / 17 %, 115 km).
 - [ ] **Offline (sw.js, iOS bundle):** shared; Livigno is in the region index once published (`publish.py`, the Lead's step).
 
-## Validation runs after the fixes
+## Validation runs after the fixes (2 Dec, Fixer)
 
-| Run | Official | Now (build) | With `nameRuns` (simulated) | Why |
+What the app shows: the run card gives the **official length** for all three (published), and the drop is the model drop
+below. "Model length" is the length the card would show without an official figure (pieces joined, slope distance).
+
+| Run | Official | Model length / drop now | Status | Why |
 |---|---|---|---|---|
-| Giorgio Rocca (26) | 1300 m, 445 m drop | 1424 m (+9.5 %), 443 m (−0.6 %) | same | OSM ends match the official top and bottom within 6 m; the OSM line is longer than the published figure (plan length 1346 m). Nothing to patch. The card shows the official 1300 m. |
-| Sponda FIS (16) | 1650 m, 445 m | 1588 m (−3.8 %), 410 m (−7.8 %) | same | OSM starts 37 m below the official top. Unnamed way 761337656 joins it from the lift 5 top; with it the drop is 436 m (−1.9 %) but the length 1885 m (+14 %), so it is not mapped (the official route is shorter than any OSM path). Card shows 1650 m. |
-| Centrale | 3380 m, 771 m | 3136 m (−7.2 %), 718 m (−6.8 %) | 3568 m (+5.6 %), 776 m (+0.7 %) | OSM's Centrale stops at 2019 m; unnamed way 761566074 continues it from 40 m away down to 1961 m. Proposed in `nameRuns`; needs the pipeline change. Card shows 3380 m. |
+| Giorgio Rocca (26) | 1300 m, 445 m | 1424 m (+9.5 %), 443 m (−0.6 %) | **Known gap (length)** | OSM's ends match the official top and bottom within 6 m; its line is longer than the published figure (plan length 1346 m, +3.5 %; the rest is slope). Nothing joined wrongly, nothing to patch. Card shows 1300 m. |
+| Sponda FIS (16) | 1650 m, 445 m | 1588 m (−3.8 %), 410 m (−7.8 %) | **Known gap (drop)** | OSM's line starts 37 m below the official top. The unnamed way 761337656 from the lift 5 top would give 436 m (−1.9 %) but 1885 m (+14 %), so it is not joined. Card shows 1650 m. |
+| Centrale | 3380 m, 771 m | 3568 m (+5.6 %), 776 m (+0.7 %) | **Fixed (drop); length just outside** | `nameRuns` now joins the unnamed lower way 761566074 (pipeline supports it since the merge): drop −6.8 % → +0.7 %. The length is slope distance of the full OSM line (plan 3424 m, +1.3 %). Card shows 3380 m. |
 
-Lift stations off by more than 15 m:
-- **18 Doss, top −35 m:** official length 468 m; the OSM line is 397 m long and ends at 1961 m. The terrain reaches
-  1990–1996 m about 455–470 m from the base along the same line, so OSM's line is cut ~60 m short at the top. The card uses
-  the official altitudes; only the drawn line is short (no lift-geometry patch exists; Shared-code request).
-- **2 Planon, top −16 m:** the OSM top node is on a narrow ridge 50 m from the lift 5 top; GLO-30 at full resolution gives
-  2560 m there (−12 m), the 30 m grid smooths it to 2556 m. Within DEM and position error; left as it is.
+Lift stations: all 62 within ±15 m.
+- **18 Doss, top:** was −35 m (OSM line 397 m against the official 468 m). `extendLift` carries the top 75 m on to where the
+  terrain reaches the official 1996 m: now 1997 m (+1).
+- **2 Planon, top:** was −16 m (OSM top node on a narrow ridge the 30 m grid smooths). `extendLift` (at most 60 m) moves it to
+  the nearest point closest to the official 2572 m: now 2566 m (−6).
 
 ## Known gaps
 
 - **Lift 26 Olympic Park:** not in OSM (built 2025; nothing tagged, not even `construction`); not drawn. The live feed's row for it is ignored.
-- **17 official runs not matched to OSM** (re-checked on the cached OSM data and a fresh Overpass query on 2 Dec: name, `piste:name`,
+- **15 official runs not matched to OSM** (17 before the 2 Dec fixes; re-checked on the cached OSM data and a fresh Overpass query on 2 Dec: name, `piste:name`,
   `name:it`, `loc_name`, `old_name`, `alt_name`, route relations, area polygons; only Mottolino's own Scoiattolo 23 came back):
-  - *Amerikan* (Village): the lift 10 group name; OSM has Amerikan Nord and Amerikan Sud, both official and drawn.
   - *Bob* (Village, lift 20): OSM has two parallel ways from the lift 20 top, both named "Ski School Area"; one of them may be Bob, which cannot be told from the sources.
   - *Verdolin* (Mottolino 11): not on the 2026/27 Mottolino map either (`confirm` in research); probably not marked this season.
   - *Delle Streghe, Fontana sud, Mirko, Valle* (Carosello) and *Puffi, Scoiattoli, Costaccia, Valentina, Fontana nord,
@@ -137,8 +143,9 @@ Lift stations off by more than 15 m:
     ways cannot be assigned without guessing. Note: OSM's "Cunabella" way 49766880 (1424 m, 359 m drop, lift 27 top to
     Tagliede) fits the official *Costaccia* (1328 m, 339 m) far better than the official Cunabella (208 m, 60 m): likely an
     OSM naming error, flagged for a check, not applied.
-  - Parks: *Olympic Livigno Snowpark* (not in OSM); *The Beach – Snowpark* is the unnamed snow-park ways 1502772983/4
-    (`nameRuns`, waiting on the pipeline); *The Beach – Kids Cross* has no separate OSM way.
+  - Parks: *Olympic Livigno Snowpark* (not in OSM); *The Beach – Kids Cross* has no separate OSM way. (*The Beach –
+    Snowpark* is now drawn from the unnamed snow-park ways 1502772983/4 by `nameRuns`, and *Amerikan* matches OSM's
+    Amerikan Nord/Sud by the pipeline's group-name rule: 66 of 81 matched.)
 - 16 named OSM runs are not on the official lists (kept with OSM colour): see the build report.
 - 43 of 83 official runs have no published length: their cards say "about" with the map length.
 - Ride minutes come from an aggregator (skiresort.com); lift 28 has none (estimated), lift 26 none. Spring 2027 lift hours
@@ -146,12 +153,15 @@ Lift stations off by more than 15 m:
 - Town-spot hours are all `confirm` (no 2026/27 hours published); Mottolino huts list only Mottolino's main phone line.
 - Red/Yellow bus timetables end 5 Dec 2026; the next ones need fetching.
 - Sitas–Tagliede area opens 2 Dec (Area Head decision), so lift 29a Botarel's own 1 Dec date has no effect.
-- `roads.json` flips the line label of one bus link (Blue 1 / Yellow 4, same time) between builds: pipeline set ordering.
+- **Validation runs (2 Dec):** Giorgio Rocca's model length +9.5 % and Sponda FIS's drop −7.8 % stay outside 5 % (OSM line
+  longer than the published figure; OSM line starts 37 m low). Centrale's length is +5.6 % (slope distance). Cards show the
+  official lengths. Details in "Validation runs after the fixes".
+- **Skilink** is suspended: a note on lifts 1, 3, 11, 29a and 29b says so (lift cards).
 
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 04:37 UTC by `python3 source/pipeline/build_region.py livigno` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 08:24 UTC by `python3 source/pipeline/build_region.py livigno` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -168,12 +178,12 @@ Generated 02 Dec 2026 04:37 UTC by `python3 source/pipeline/build_region.py livi
 
 ### Lifts: official altitudes vs terrain
 
-31 of 32 official lifts drawn from OSM. 60 of 62 stations are within ±15 m of the official altitude; 2 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 30 m grid at the OSM end point, as the app shows it.
+31 of 32 official lifts drawn from OSM. 62 of 62 stations are within ±15 m of the official altitude; 0 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 30 m grid at the OSM end point, as the app shows it.
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
 | 1 | Teola Pianoni Bassi | c | 1918 | 1911 (-7) | 2363 | 2357 (-6) |  |
-| 2 | Planon | s | 2350 | 2347 (-3) | 2572 | 2556 (-16) | top off > 15 m |
+| 2 | Planon | s | 2350 | 2347 (-3) | 2572 | 2566 (-6) |  |
 | 3 | Mottolino (HQ Gondola) | g | 1836 | 1829 (-7) | 2402 | 2395 (-7) |  |
 | 4 | Valfin Monte della Neve | c | 2228 | 2225 (-3) | 2708 | 2702 (-6) |  |
 | 5 | Monte Sponda | c | 2114 | 2112 (-2) | 2574 | 2568 (-6) |  |
@@ -188,7 +198,7 @@ Generated 02 Dec 2026 04:37 UTC by `python3 source/pipeline/build_region.py livi
 | 14 | Federia | c | 2461 | 2456 (-5) | 2755 | 2748 (-7) |  |
 | 15 | Blesaccia I | c | 2196 | 2189 (-7) | 2610 | 2606 (-4) |  |
 | 16 | Altavista | c | 2325 | 2320 (-5) | 2797 | 2788 (-9) |  |
-| 18 | Doss | s | 1882 | 1879 (-3) | 1996 | 1961 (-35) | top off > 15 m |
+| 18 | Doss | s | 1882 | 1879 (-3) | 1996 | 1997 (+1) |  |
 | 19 | Fontane Vetta | c | 2355 | 2352 (-3) | 2699 | 2693 (-6) |  |
 | 20 | Ski School Area | s | 1826 | 1822 (-4) | 1878 | 1876 (-2) |  |
 | 21 | Del Sole | s | 1823 | 1820 (-3) | 1877 | 1877 (-0) |  |
@@ -209,8 +219,8 @@ Missing from OSM (not drawn): 26 Olympic Park
 ### Runs
 
 - 179 OSM run ways in the box; 172 kept as run pieces (7 removed as phantoms or duplicates).
-- 64 of 81 current official runs matched to OSM; 17 missing from OSM: Verdolin (Mottolino), Amerikan (Village nursery), Delle Streghe (Carosello 3000), Fontana sud (Carosello 3000), Mirko (Carosello 3000), Valle (Carosello 3000), Bob (Village nursery), Puffi (Sitas–Tagliede), Scoiattoli (Sitas–Tagliede), Costaccia (Sitas–Tagliede), Valentina (Sitas–Tagliede), Fontana nord (Sitas–Tagliede), Half Pipe (Sitas–Tagliede), Botarel I (Sitas–Tagliede), Olympic Livigno Snowpark (Mottolino), The Beach – Snowpark (Carosello 3000), The Beach – Kids Cross (Carosello 3000).
-- Named OSM runs not on the official list (kept with OSM colour): Bambi, Cervo, Crocifisso, Diagonale Bellavista, Diagonale Rin, Freeride Cross, Genziana, Gipeto, Lepre, Pian Della Vlope 1, Pian Della Volpe 2, Ski Cross, Stambecco, Volpe, Yepi, femminile alta.
+- 66 of 81 current official runs matched to OSM; 15 missing from OSM: Verdolin (Mottolino), Delle Streghe (Carosello 3000), Fontana sud (Carosello 3000), Mirko (Carosello 3000), Valle (Carosello 3000), Bob (Village nursery), Puffi (Sitas–Tagliede), Scoiattoli (Sitas–Tagliede), Costaccia (Sitas–Tagliede), Valentina (Sitas–Tagliede), Fontana nord (Sitas–Tagliede), Half Pipe (Sitas–Tagliede), Botarel I (Sitas–Tagliede), Olympic Livigno Snowpark (Mottolino), The Beach – Kids Cross (Carosello 3000).
+- Named OSM runs not on the official list (kept with OSM colour): Bambi, Cervo, Crocifisso, Diagonale Bellavista, Diagonale Rin, Femminile alta, Freeride Cross, Genziana, Gipeto, Lepre, Pian della Volpe 1, Pian della Volpe 2, Ski Cross, Stambecco, Volpe, Yepi.
 - Piste length on the map by kind: B 25.2 km, K 9.9 km, P 3.0 km, R 45.3 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
@@ -221,7 +231,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Giorgio Rocca (26) | Mottolino | 1300 | 1424 | +9.5% | 1346 | 445 | 443 | -0.6% | 2360–1915 | 2354–1911 | outside 5% |
 | Sponda FIS (16) | Mottolino | 1650 | 1588 | -3.8% | 1529 | 445 | 410 | -7.8% | 2565–2120 | 2528–2118 | outside 5% |
-| Centrale | Carosello 3000 | 3380 | 3136 | -7.2% | 3036 | 771 | 718 | -6.8% | — | 2738–2019 | outside 5% |
+| Centrale | Carosello 3000 | 3380 | 3568 | +5.6% | 3424 | 771 | 776 | +0.7% | — | 2738–1961 | outside 5% |
 
 ### Huts
 
@@ -255,26 +265,29 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Transport links
 
-59 bus and 28 walk links between lift bottom stations (roads.json). 7 links of suspended shuttles kept in `suspendedLinks`, not routed.
+69 bus and 28 walk links between lift bottom stations (roads.json). 7 links of suspended shuttles kept in `suspendedLinks`, not routed.
 
 ### Data sizes
 
 | File | Bytes |
 |---|---|
-| data.json | 68,516 |
+| data.json | 68,588 |
 | hm.txt | 275,256 |
 | osm_towns.json | 257,374 |
 | spots.json | 7,113 |
-| roads.json | 19,853 |
-| patches.json | 1,496 |
+| roads.json | 21,026 |
+| patches.json | 2,689 |
 | runs_official.json | 3,818 |
-| lifts_official.json | 14,471 |
+| lifts_official.json | 9,082 |
 | forest.txt | 137,628 |
 
 ### Mismatch log
 
 - **hut / not-placed** (1)
   - Fat Cat: no fixed position (map: false or no lat/lon), left off the map
+- **lift / extended** (2)
+  - Doss: top carried 75 m on (patches.json), terrain 1997 m vs official 1996 m
+  - Planon: top carried 60 m on (patches.json), terrain 2566 m vs official 2572 m
 - **lift / missing-from-osm** (1)
   - official lift 26 Olympic Park has no OSM line: not drawn
 - **lift / skipped** (6)
@@ -290,9 +303,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Pemonte 2: OSM R, official B (OSM 49774700)
   - Paramountains: OSM B, official K (OSM 761337674)
   - Canalino: OSM R, official K (OSM 761566130)
-- **run / missing-from-osm** (17)
+- **run / group** (1)
+  - Amerikan (Village nursery): drawn as its parts Amerikan Nord, Amerikan Sud
+- **run / missing-from-osm** (15)
   - Mottolino 11 Verdolin (red): on the official list, not in OSM
-  - Village nursery  Amerikan (blue): on the official list, not in OSM
   - Carosello 3000  Delle Streghe (black): on the official list, not in OSM
   - Carosello 3000  Fontana sud (red): on the official list, not in OSM
   - Carosello 3000  Mirko (black): on the official list, not in OSM
@@ -306,20 +320,23 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Sitas–Tagliede  Half Pipe (red): on the official list, not in OSM
   - Sitas–Tagliede  Botarel I (blue): on the official list, not in OSM
   - Mottolino  Olympic Livigno Snowpark (park): on the official list, not in OSM
-  - Carosello 3000  The Beach – Snowpark (park): on the official list, not in OSM
   - Carosello 3000  The Beach – Kids Cross (park): on the official list, not in OSM
 - **run / name** (3)
   - OSM 761337665 ref 5 'Degli Amant' is official 5 'Degli Amanti': official name used
   - OSM 761337667 ref 5 'Degli Amant' is official 5 'Degli Amanti': official name used
   - OSM 761337680 ref 5 'Degli Amant' is official 5 'Degli Amanti': official name used
+- **run / named** (3)
+  - OSM 761566074 '' is 'Centrale' (patches.json nameRuns: Unnamed red way that starts 40 m from the bottom of OSM's Centrale (761566142, which stops…)
+  - OSM 1502772983 '' is 'The Beach – Snowpark' (patches.json nameRuns: The only snow-park ways on the Carosello side: unnamed piste:type=snow_park lines at the C…)
+  - OSM 1502772984 '' is 'The Beach – Snowpark' (patches.json nameRuns: The only snow-park ways on the Carosello side: unnamed piste:type=snow_park lines at the C…)
 - **run / osm-not-official** (18)
   - OSM 49766632 'Diagonale Bellavista' (B, Sitas–Tagliede) is not on the official list: kept with OSM colour
   - OSM 49766658 'Stambecco' (R, Sitas–Tagliede) is not on the official list: kept with OSM colour
   - OSM 49766719 'Lepre' (R, Carosello 3000) is not on the official list: kept with OSM colour
   - OSM 49766727 'Crocifisso' (R, Carosello 3000) is not on the official list: kept with OSM colour
   - OSM 58413908 'Diagonale Rin' (R, Sitas–Tagliede) is not on the official list: kept with OSM colour
-  - OSM 472364198 'Pian Della Volpe 2' (B, Village nursery) is not on the official list: kept with OSM colour
-  - OSM 472364201 'Pian Della Vlope 1' (B, Village nursery) is not on the official list: kept with OSM colour
+  - OSM 472364198 'Pian della Volpe 2' (B, Village nursery) is not on the official list: kept with OSM colour
+  - OSM 472364201 'Pian della Volpe 1' (B, Village nursery) is not on the official list: kept with OSM colour
   - OSM 761337655 'Freeride Cross' (R, Mottolino) is not on the official list: kept with OSM colour
   - OSM 761337668 'Yepi' (P, Mottolino) is not on the official list: kept with OSM colour
   - OSM 761566141 'Volpe' (R, Carosello 3000) is not on the official list: kept with OSM colour
@@ -328,9 +345,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 762432841 'Ski Cross' (R, Carosello 3000) is not on the official list: kept with OSM colour
   - OSM 917760040 'Gipeto' (R, Carosello 3000) is not on the official list: kept with OSM colour
   - OSM 917760041 'Genziana' (R, Carosello 3000) is not on the official list: kept with OSM colour
-  - OSM 917760042 'femminile alta' (R, Carosello 3000) is not on the official list: kept with OSM colour
+  - OSM 917760042 'Femminile alta' (R, Carosello 3000) is not on the official list: kept with OSM colour
   - OSM 1040787480 'Stambecco' (B, Carosello 3000) is not on the official list: kept with OSM colour
-  - OSM 1207280313 'Pian Della Volpe 2' (B, Village nursery) is not on the official list: kept with OSM colour
+  - OSM 1207280313 'Pian della Volpe 2' (B, Village nursery) is not on the official list: kept with OSM colour
 - **run / park** (2)
   - OSM 761530478 'Natural Pipe' drawn as part of 'Mottolino Snowpark (Flow Park, Natural Pipe)'
   - OSM 761530509 'Snowpark' drawn as part of 'Mottolino Snowpark (Flow Park, Natural Pipe)'
@@ -342,6 +359,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 761566117 '' 15 m: duplicate of OSM 204017641 'Mini Lift'
   - OSM 761566110 '' 26 m: duplicate of OSM 204017638 ''
   - OSM 761337653 '' 17 m: duplicate of OSM 761337656 ''
+- **run / renamed** (4)
+  - OSM 472364198 'Pian Della Volpe 2' shown as 'Pian della Volpe 2' (patches.json renameRuns)
+  - OSM 472364201 'Pian Della Vlope 1' shown as 'Pian della Volpe 1' (patches.json renameRuns)
+  - OSM 917760042 'femminile alta' shown as 'Femminile alta' (patches.json renameRuns)
+  - OSM 1207280313 'Pian Della Volpe 2' shown as 'Pian della Volpe 2' (patches.json renameRuns)
 - **run / variant** (4)
   - Palipert Nord: OSM has one way for Palipert, which stands for it
   - Palipert Sud: OSM has one way for Palipert, which stands for it

@@ -230,3 +230,21 @@ Both laps run `app/skiday.js` on Livigno's own `data.json`, `hm.txt` and `region
 3. **Optional for the Builder:** the Pian della Volpe rename, and `rideDown` for Carosello 3000 I/II if it is confirmed.
 
 After those, the Verifier re-checks only checks 2, 3 and 11.
+
+---
+
+## Fixes (2 Dec)
+
+Fixer pass on `area/livigno` (shared fixes on `phase1/pipeline`, merged here). Re-check only these items.
+
+| # | Failed item | What was done | Result now |
+|---|---|---|---|
+| 2 | Validation runs outside 5 % | **Centrale:** `patches.json` `nameRuns` now joins the unnamed lower way 761566074 (the pipeline reads `nameRuns` since the `phase1/pipeline` merge). **Giorgio Rocca, Sponda FIS:** no wrong join or split found; accepted as known gaps with numbers and reasons in `NOTES.md` ("Validation runs after the fixes", "Known gaps"). All drawn runs with a published length show it on the card (37 of 37 checked in the app). | Centrale 3568 m (+5.6 %, slope length; plan +1.3 %) / 776 m (+0.7 %). Giorgio Rocca 1424 m (+9.5 %) / 443 m. Sponda FIS 1588 m / 410 m (−7.8 %). |
+| 3 | Doss top −35 m, Planon top −16 m | `patches.json` `extendLift`: Doss top carried 75 m on to the official altitude; Planon top carried at most 60 m to the nearest point closest to 2572 m. | Doss 1997 m (+1), Planon 2566 m (−6): **62 of 62 stations within ±15 m**. |
+| 11 | Ski days: bus ride added to a run | Shared `app/skiday.js` (`phase1/pipeline` 860384b): a run ends when you leave the piste network (town, outside the area, 300 m+ on the move away from any piste), and a short "run" between two such stretches with no lift since the last run (the bus passing the Mottolino run) is not a run. | `checks/verify_trepalle_lap.mjs` **PASS** (Trepalle 2 listed alone, 328 m; 2 runs, 3 lifts). `checks/skiday_lap.mjs` PASS (Degli Amanti no longer takes the bus ride: 3253 m; the rest over the 2799 m line is the lap's synthetic walk-in at 2 m/s). `tests/strava` 16/16 and UI check pass; 157 Campiglio laps give identical results before and after. |
+| 6 (note) | Easiest from Carosello 3000 top uses the reds | Carosello 3000 I and II are `rideDown` (carosello3000.com safety tips: take the gondola down when tired), with a card note. | Easiest Top of Carosello 3000 II → Livigno: both gondolas down, town bus, 36 min, no reds. |
+| small | "Pian Della Vlope 1", "femminile alta" | New pipeline patch `renameRuns`: Pian della Volpe 1 / 2 (lift 22's spelling), Femminile alta. | Place list shows "Top of Pian della Volpe 1 (Village nursery)". |
+| extra | Lift `note` and suspended Skilink | Lift cards now show `note`; lifts 1, 3, 11, 29a, 29b note that the Skilink is suspended and the town buses run. | Checked on the Carosello 3000 I card. |
+
+Checked at 375 × 812 with Playwright on the published page (`?region=livigno`, clock 10 Dec 2026): no page or console
+errors. Livigno is still `hidden` in `region.json`.
