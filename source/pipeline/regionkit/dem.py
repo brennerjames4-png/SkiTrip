@@ -68,3 +68,34 @@ def encode(H, hbase):
         raise ValueError(f'terrain {lo:.0f}-{hi:.0f} m does not fit Uint16 x 0.1 m from hBase {hbase} (covers {hbase}-{hbase + 6553} m)')
     q = np.round((H - hbase) * 10).astype('<u2')
     return base64.b64encode(q.tobytes()).decode()
+
+
+def coarsen_far(H, fr, pts, boxes, hbase, buffer_m):
+    """build.json fastLoad: terrain stored coarser far from the ski area. Every 2 x 2 block of grid cells whose 9 nodes all lie
+    more than buffer_m from a run, lift, hut, town, peak or village box gets its 5 inner nodes laid on the block's two big
+    triangles (split along the same diagonal the app uses: top-right to bottom-left), so the app can draw it as 2 triangles
+    instead of 8 and paint it at half resolution, with no crack where it meets the full grid. Heights are worked on the
+    0.1 m steps hm.txt stores, so the app's flatness test (within 0.075 m) finds exactly these blocks. pts: app (x, z)
+    points; boxes: app (x0, z0, x1, z1). Returns the new heights and the number of coarse blocks."""
+    from scipy.ndimage import distance_transform_edt
+    ny, nx = H.shape
+    occ = np.zeros((ny, nx), bool)
+    def mark(x, z):
+        i = int(round((x - fr.X0) / fr.step)); j = int(round((fr.Y1 + z) / fr.step))
+        if 0 <= i < nx and 0 <= j < ny: occ[j, i] = True
+    for x, z in pts: mark(x, z)
+    for x0, z0, x1, z1 in boxes:
+        i0, i1 = sorted(int(round((x - fr.X0) / fr.step)) for x in (x0, x1)); j0, j1 = sorted(int(round((fr.Y1 + z) / fr.step)) for z in (z0, z1))
+        occ[max(0, j0):min(ny, j1 + 1), max(0, i0):min(nx, i1 + 1)] = True
+    far = distance_transform_edt(~occ, sampling=fr.step) > buffer_m if occ.any() else np.ones_like(occ)
+    Q = np.round((H - hbase) * 10) / 10 + hbase          # the heights the app will read
+    q = lambda v: np.round((v - hbase) * 10) / 10 + hbase
+    n = 0
+    for j in range(0, ny - 2, 2):
+        for i in range(0, nx - 2, 2):
+            if not far[j:j + 3, i:i + 3].all(): continue
+            A, B, C, D = Q[j, i], Q[j, i + 2], Q[j + 2, i], Q[j + 2, i + 2]
+            Q[j, i + 1] = q((A + B) / 2); Q[j + 1, i] = q((A + C) / 2); Q[j + 1, i + 2] = q((B + D) / 2)
+            Q[j + 2, i + 1] = q((C + D) / 2); Q[j + 1, i + 1] = q((B + C) / 2)
+            n += 1
+    return Q, n
