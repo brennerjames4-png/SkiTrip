@@ -94,7 +94,8 @@ spots, transport). It writes `data.json`, `hm.txt`, `forest.txt`, `osm_towns.jso
 - **Live ids:** data.json lifts and runs get `id` (text) from the official tables: `id`, `live_id`, `liveId`,
   `intermaps_id`, `map_id` (runs), `lumiplan_id`, in that order.
 - **`patches.json` for the pipeline:** `removeRuns` (`{osm}` or `{name}`, with `why`), `forceFlipLifts` (official names),
-  `nameRuns` (`{osm: [way ids], run, sub_area, why}`: OSM ways that belong to an official run), `extendLift`
+  `nameRuns` (`{osm: [way ids], run, sub_area, why}`: OSM ways that belong to an official run), `renameRuns`
+  (`{osm: way id, name, why}`: an OSM spelling fix for a run that is not on the official list), `extendLift`
   (`{lift: name or number, end: top|bottom, m?}`: carry the drawn line on, by `m` metres or to the official altitude).
 - **Buses:** lines from `research/transport.json` become walk/bus links between lift bottom stations in `roads.json`;
   suspended lines go to `suspendedLinks` (not routed). `lift_access` names a lift by number, live id or name (a unique
