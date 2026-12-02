@@ -1,0 +1,116 @@
+{
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts, nameRuns ({osm: [way ids], run: official name, sub_area, why}), renameRuns ({osm, name, why}) and extendLift ({lift, end, m?}).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 47378130,
+   "why": "'Leisse': the Grande Motte glacier's summer / off-piste descent towards the Leisse valley, not on the official winter list (Lumiplan)"
+  },
+  {
+   "osm": 236562466,
+   "why": "'Leisse': the Grande Motte glacier's summer / off-piste descent towards the Leisse valley, not on the official winter list (Lumiplan)"
+  },
+  {
+   "osm": 1390576817,
+   "why": "'Leisse': the Grande Motte glacier's summer / off-piste descent towards the Leisse valley, not on the official winter list (Lumiplan)"
+  },
+  {
+   "osm": 23140079,
+   "why": "'Termignon': the summer glacier runs on the Termignon drags, which are left out (summer only, Lead decision: 72 winter lifts)"
+  },
+  {
+   "osm": 714725090,
+   "why": "'Termignon': the summer glacier runs on the Termignon drags, which are left out (summer only, Lead decision: 72 winter lifts)"
+  },
+  {
+   "osm": 787347581,
+   "why": "'Parking Ski d'été': the summer ski area's car-park link, not a winter run"
+  },
+  {
+   "osm": 52876754,
+   "why": "'Les Grands Vallons': off-piste (OSM freeride / backcountry), not on the official list"
+  },
+  {
+   "osm": 56681460,
+   "why": "'Vallée Perdue': off-piste (OSM freeride), not on the official list"
+  },
+  {
+   "osm": 148902875,
+   "why": "'Col Pers': off-piste descent from Pissaillas (OSM freeride / backcountry), not on the official list"
+  },
+  {
+   "osm": 1013289307,
+   "why": "'Col Pers': off-piste descent from Pissaillas (OSM freeride / backcountry), not on the official list"
+  },
+  {
+   "osm": 228825819,
+   "why": "'Couloir de la Table d'orientation': off-piste couloir on Bellevarde (OSM freeride), not on the official list"
+  },
+  {
+   "osm": 238067705,
+   "why": "'Pylônes': off-piste under the Tovière gondola (OSM freeride), not on the official list"
+  },
+  {
+   "osm": 245660040,
+   "why": "'Anciens téléskis de Grande Balme': the line of removed drags (OSM freeride), not on the official list"
+  },
+  {
+   "osm": 256863936,
+   "why": "'Vallons de la Sache': off-piste (OSM freeride / backcountry); the official Sache black run is drawn separately"
+  },
+  {
+   "osm": 1382225842,
+   "why": "Grande Balme couloirs: off-piste (OSM freeride), not on the official list"
+  },
+  {
+   "osm": 1382225843,
+   "why": "Grande Balme couloirs: off-piste (OSM freeride), not on the official list"
+  },
+  {
+   "osm": 52876757,
+   "why": "unnamed off-piste lines on the Grande Motte glacier's Leisse side (OSM freeride / backcountry)"
+  },
+  {
+   "osm": 52876758,
+   "why": "unnamed off-piste lines on the Grande Motte glacier's Leisse side (OSM freeride / backcountry)"
+  },
+  {
+   "osm": 90440210,
+   "why": "unnamed off-piste lines on the Grande Motte glacier's Leisse side (OSM freeride / backcountry)"
+  },
+  {
+   "osm": 1467823770,
+   "why": "unnamed 6.4 km off-piste loop west of Tignes (OSM freeride / backcountry)"
+  },
+  {
+   "osm": 148902881,
+   "why": "unnamed 4.2 km off-piste descent to Le Manchet (OSM freeride), not on the official list"
+  }
+ ],
+ "nameRuns": [
+  {
+   "osm": [
+    1057189565,
+    30721487
+   ],
+   "run": "Diebold haut",
+   "sub_area": "Bellevarde",
+   "why": "OSM names both sections 'Diebold'; the top section is Bellevarde summit (2688 m) to the La Daille gondola top area (2262 m)"
+  },
+  {
+   "osm": [
+    56681528,
+    90421628,
+    212028506,
+    212028494
+   ],
+   "run": "Diebold bas",
+   "sub_area": "Bellevarde",
+   "why": "OSM names both sections 'Diebold'; the lower section runs from the La Daille gondola top (2290 m) to La Daille (1799 m)"
+  }
+ ],
+ "renameRuns": [],
+ "forceFlipLifts": [],
+ "extendLift": []
+}

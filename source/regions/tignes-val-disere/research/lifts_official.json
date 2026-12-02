@@ -36,7 +36,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Grande Motte",
-   "sub_area": "Val Claret → Grande Motte glacier",
+   "sub_area": "Grande Motte",
    "type": "funicular",
    "type_letter": "g",
    "base_m": 2111,
@@ -106,7 +106,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71548
+   "lumiplan_id_pedestrian": 71548,
+   "sub_area_detail": "Val Claret → Grande Motte glacier"
   },
   {
    "name": "Téléphérique de la Grande Motte",
@@ -115,11 +116,11 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Grande Motte",
-   "sub_area": "Grande Motte glacier",
+   "sub_area": "Grande Motte",
    "type": "cable car",
    "type_letter": "g",
    "base_m": 3034,
-   "top_m": 3415,
+   "top_m": 3456,
    "altitude_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr except top_m (DEM rule, see conflicts)",
    "dem_check": {
     "base_dem_m": 3007,
@@ -196,7 +197,9 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71549
+   "lumiplan_id_pedestrian": 71549,
+   "sub_area_detail": "Grande Motte glacier",
+   "top_dem_m": 3415
   },
   {
    "name": "Vanoise",
@@ -205,7 +208,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Grande Motte",
-   "sub_area": "Grande Motte glacier",
+   "sub_area": "Grande Motte",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2724,
@@ -268,7 +271,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2000,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Grande Motte glacier"
   },
   {
    "name": "Lanches",
@@ -277,7 +281,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Grande Motte",
-   "sub_area": "Val Claret → Grande Motte",
+   "sub_area": "Grande Motte",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2110,
@@ -341,7 +345,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2140,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Val Claret → Grande Motte"
   },
   {
    "name": "Tovière",
@@ -350,7 +355,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Tovière",
    "type": "gondola",
    "type_letter": "g",
    "base_m": 2088,
@@ -386,10 +391,10 @@
     }
    ],
    "season": {
-    "from": null,
+    "from": "2026-11-28",
     "to": "2027-05-02",
     "expected": true,
-    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published Builder 2 Dec 2026: link lift, opens with the Tignes – Val d'Isère link on 28 Nov (Lead decision 1 Dec: Val d'Isère and the link 28 Nov 2026 – 2 May 2027)."
    },
    "status_2026_12_01": "Coming soon",
    "days_note": null,
@@ -420,7 +425,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71554
+   "lumiplan_id_pedestrian": 71554,
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Bollin",
@@ -429,7 +435,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Val Claret",
+   "sub_area": "Tovière",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2107,
@@ -494,7 +500,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71555
+   "lumiplan_id_pedestrian": 71555,
+   "sub_area_detail": "Val Claret"
   },
   {
    "name": "Tommeuses",
@@ -503,7 +510,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Tovière (Val d'Isère side, above La Daille)",
+   "sub_area": "Tovière",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2238,
@@ -539,10 +546,10 @@
     }
    ],
    "season": {
-    "from": null,
+    "from": "2026-11-28",
     "to": "2027-05-02",
     "expected": true,
-    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published Builder 2 Dec 2026: link lift, opens with the Tignes – Val d'Isère link on 28 Nov (Lead decision 1 Dec: Val d'Isère and the link 28 Nov 2026 – 2 May 2027)."
    },
    "status_2026_12_01": "Coming soon",
    "days_note": null,
@@ -565,7 +572,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 4090,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Tovière (Val d'Isère side, above La Daille)"
   },
   {
    "name": "Rosset",
@@ -574,7 +582,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Tovière",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2087,
@@ -630,7 +638,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "aggregator (skiresort.com); Lumiplan has no length",
    "uphill_capacity_pph": 1500,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Tufs",
@@ -639,7 +648,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Val Claret",
+   "sub_area": "Tovière",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2131,
@@ -700,7 +709,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2700,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Val Claret"
   },
   {
    "name": "Lavachet",
@@ -709,7 +719,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Le Lavachet",
+   "sub_area": "Tovière",
    "type": "drag",
    "type_letter": "s",
    "base_m": 2060,
@@ -765,7 +775,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 800,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Le Lavachet"
   },
   {
    "name": "Tapis du Centre",
@@ -774,7 +785,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Tovière",
    "type": "carpet",
    "type_letter": "s",
    "base_m": 2086,
@@ -841,7 +852,8 @@
    "altitude_flag": "no official altitude; aggregator/DEM or none",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": null,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Tapis du Claret",
@@ -850,7 +862,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Val Claret",
+   "sub_area": "Tovière",
    "type": "carpet",
    "type_letter": "s",
    "base_m": 2130,
@@ -909,7 +921,8 @@
    "length_source": "aggregator (skiresort.com); Lumiplan has no length",
    "ride_min_flag": "aggregator (skiresort.com); Lumiplan has no duration",
    "uphill_capacity_pph": null,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Val Claret"
   },
   {
    "name": "Fresse",
@@ -918,7 +931,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Val Claret → Col de Fresse",
+   "sub_area": "Tovière",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2214,
@@ -954,10 +967,10 @@
     }
    ],
    "season": {
-    "from": null,
+    "from": "2026-11-28",
     "to": "2027-05-02",
     "expected": true,
-    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published Builder 2 Dec 2026: link lift, opens with the Tignes – Val d'Isère link on 28 Nov (Lead decision 1 Dec: Val d'Isère and the link 28 Nov 2026 – 2 May 2027)."
    },
    "status_2026_12_01": "not in feed",
    "days_note": null,
@@ -989,7 +1002,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1800,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (bad conditions)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (bad conditions)",
+   "sub_area_detail": "Val Claret → Col de Fresse"
   },
   {
    "name": "Paquis",
@@ -998,7 +1012,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Tovière",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Tovière",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2050,
@@ -1058,7 +1072,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1500,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (bad conditions)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (bad conditions)",
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Combe Folle",
@@ -1128,7 +1143,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 600,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Tovière"
   },
   {
    "name": "Grattalu",
@@ -1137,7 +1153,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Palet",
-   "sub_area": "Val Claret",
+   "sub_area": "Palet",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2430,
@@ -1197,7 +1213,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2880,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Val Claret"
   },
   {
    "name": "Tichot",
@@ -1206,7 +1223,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Palet",
-   "sub_area": "Val Claret",
+   "sub_area": "Palet",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2105,
@@ -1274,7 +1291,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71556
+   "lumiplan_id_pedestrian": 71556,
+   "sub_area_detail": "Val Claret"
   },
   {
    "name": "Tapis Balme 1 & 2",
@@ -1283,7 +1301,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Palet",
-   "sub_area": "Val Claret",
+   "sub_area": "Palet",
    "type": "carpet",
    "type_letter": "s",
    "base_m": null,
@@ -1344,7 +1362,8 @@
    "altitude_flag": "no official altitude; aggregator/DEM or none",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": null,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Val Claret"
   },
   {
    "name": "Col des Vés",
@@ -1353,7 +1372,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Palet",
-   "sub_area": "Val Claret (Palet)",
+   "sub_area": "Palet",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2420,
@@ -1405,7 +1424,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1350,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Val Claret (Palet)"
   },
   {
    "name": "Col du Palet",
@@ -1414,7 +1434,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Palet",
-   "sub_area": "Val Claret (Palet)",
+   "sub_area": "Palet",
    "type": "drag",
    "type_letter": "s",
    "base_m": 2430,
@@ -1474,7 +1494,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 600,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Val Claret (Palet)"
   },
   {
    "name": "Merles",
@@ -1483,7 +1504,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes Le Lac (Merles)",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2381,
@@ -1543,7 +1564,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2468,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Tignes Le Lac (Merles)"
   },
   {
    "name": "Palafour",
@@ -1552,7 +1574,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2093,
@@ -1612,7 +1634,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 3600,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Grand Huit",
@@ -1621,7 +1644,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes Le Lac (Merles)",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2380,
@@ -1681,7 +1704,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Tignes Le Lac (Merles)"
   },
   {
    "name": "Replat",
@@ -1690,7 +1714,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes Le Lac (Merles)",
+   "sub_area": "Aiguille Percée",
    "type": "drag",
    "type_letter": "s",
    "base_m": 2380,
@@ -1754,7 +1778,8 @@
    "length_source": "aggregator (skiresort.com); Lumiplan has no length",
    "ride_min_flag": "aggregator (skiresort.com); Lumiplan has no duration",
    "uphill_capacity_pph": null,
-   "lumiplan_status_2026_12_01": "FORECAST"
+   "lumiplan_status_2026_12_01": "FORECAST",
+   "sub_area_detail": "Tignes Le Lac (Merles)"
   },
   {
    "name": "Chardonnet",
@@ -1763,7 +1788,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Palet",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Palet",
    "type": "drag",
    "type_letter": "s",
    "base_m": 2105,
@@ -1823,7 +1848,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 600,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Brévières",
@@ -1832,7 +1858,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Les Brévières → Tignes 1800",
+   "sub_area": "Aiguille Percée",
    "type": "gondola",
    "type_letter": "g",
    "base_m": 1560,
@@ -1911,7 +1937,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71553
+   "lumiplan_id_pedestrian": 71553,
+   "sub_area_detail": "Les Brévières → Tignes 1800"
   },
   {
    "name": "Les Boisses",
@@ -1920,7 +1947,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes 1800 → Les Boisses",
+   "sub_area": "Aiguille Percée",
    "type": "gondola",
    "type_letter": "g",
    "base_m": 1770,
@@ -1988,7 +2015,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71552
+   "lumiplan_id_pedestrian": 71552,
+   "sub_area_detail": "Tignes 1800 → Les Boisses"
   },
   {
    "name": "Aiguille Percée",
@@ -1997,7 +2025,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes Le Lac (Aiguille Percée)",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2426,
@@ -2062,7 +2090,8 @@
     "seats: Lumiplan 4 vs skiresort 6; Lumiplan used"
    ],
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Tignes Le Lac (Aiguille Percée)"
   },
   {
    "name": "Aiguille Rouge",
@@ -2071,7 +2100,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Les Boisses / Tignes 1800",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2160,
@@ -2142,7 +2171,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71551
+   "lumiplan_id_pedestrian": 71551,
+   "sub_area_detail": "Les Boisses / Tignes 1800"
   },
   {
    "name": "Chaudannes",
@@ -2151,7 +2181,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2050,
@@ -2219,7 +2249,8 @@
     "note": "separate Lumiplan item in sector REMONTEES PIETONS (walkers / pedestrian pass); not a separate lift",
     "source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr"
    },
-   "lumiplan_id_pedestrian": 71550
+   "lumiplan_id_pedestrian": 71550,
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Marais",
@@ -2228,7 +2259,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Les Boisses / Tignes 1800",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2168,
@@ -2289,7 +2320,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2000,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Les Boisses / Tignes 1800"
   },
   {
    "name": "Almes",
@@ -2298,7 +2330,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes Le Lac",
+   "sub_area": "Aiguille Percée",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2100,
@@ -2358,7 +2390,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "aggregator (skiresort.com); Lumiplan has no length",
    "uphill_capacity_pph": 2100,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Tignes Le Lac"
   },
   {
    "name": "Parei",
@@ -2367,7 +2400,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Les Brévières",
+   "sub_area": "Aiguille Percée",
    "type": "drag",
    "type_letter": "s",
    "base_m": 1560,
@@ -2437,7 +2470,8 @@
    ],
    "length_source": "aggregator (skiresort.com); Lumiplan has no length",
    "uphill_capacity_pph": 800,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Les Brévières"
   },
   {
    "name": "Tapis 1 Tignes 1800",
@@ -2446,7 +2480,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes 1800",
+   "sub_area": "Aiguille Percée",
    "type": "carpet",
    "type_letter": "s",
    "base_m": 1768,
@@ -2511,7 +2545,8 @@
    "altitude_flag": "no official altitude; aggregator/DEM or none",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1200,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Tignes 1800"
   },
   {
    "name": "Tapis 2 Tignes 1800",
@@ -2520,7 +2555,7 @@
    "resort": "Tignes",
    "operator": "ALTTA",
    "sector": "Aiguille Percée",
-   "sub_area": "Tignes 1800",
+   "sub_area": "Aiguille Percée",
    "type": "carpet",
    "type_letter": "s",
    "base_m": 1794,
@@ -2585,7 +2620,8 @@
    "altitude_flag": "no official altitude; aggregator/DEM or none",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1200,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Tignes 1800"
   },
   {
    "name": "Funival",
@@ -2594,7 +2630,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Bellevarde",
-   "sub_area": "La Daille",
+   "sub_area": "Bellevarde",
    "type": "funicular",
    "type_letter": "g",
    "base_m": 1798,
@@ -2667,7 +2703,8 @@
    "lumiplan_lift_type": "FUNICULAR",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2200,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "La Daille"
   },
   {
    "name": "L'Olympique",
@@ -2676,7 +2713,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Bellevarde",
-   "sub_area": "Val d'Isère Centre",
+   "sub_area": "Bellevarde",
    "type": "cable car",
    "type_letter": "g",
    "base_m": 1835,
@@ -2743,7 +2780,8 @@
    "lumiplan_lift_type": "TRAM",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2600,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Val d'Isère Centre"
   },
   {
    "name": "La Daille",
@@ -2752,7 +2790,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Bellevarde",
-   "sub_area": "La Daille",
+   "sub_area": "Bellevarde",
    "type": "gondola",
    "type_letter": "g",
    "base_m": 1800,
@@ -2817,7 +2855,8 @@
    "lumiplan_lift_type": "GONDOLA",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2500,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "La Daille"
   },
   {
    "name": "Bellevarde",
@@ -2826,7 +2865,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Bellevarde",
-   "sub_area": "Val d'Isère Centre",
+   "sub_area": "Bellevarde",
    "type": "chair",
    "type_letter": "c",
    "base_m": 1830,
@@ -2895,7 +2934,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Val d'Isère Centre"
   },
   {
    "name": "Borsat",
@@ -2904,7 +2944,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Bellevarde",
-   "sub_area": "Bellevarde → Col de Fresse",
+   "sub_area": "Bellevarde",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2395,
@@ -2971,7 +3011,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Bellevarde → Col de Fresse"
   },
   {
    "name": "Fontaine Froide",
@@ -3048,7 +3089,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 3000,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Bellevarde"
   },
   {
    "name": "Loyes",
@@ -3126,7 +3168,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2016,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Bellevarde"
   },
   {
    "name": "Marmottes",
@@ -3200,7 +3243,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 3000,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Bellevarde"
   },
   {
    "name": "Grand Pré",
@@ -3274,7 +3318,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2332,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Bellevarde"
   },
   {
    "name": "Mont Blanc",
@@ -3352,16 +3397,17 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1690,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Bellevarde"
   },
   {
-   "name": "Lanches",
+   "name": "Lanches (La Daille)",
    "name_ascii": "Lanches",
    "official_label": "TK LANCHES",
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Bellevarde",
-   "sub_area": "La Daille",
+   "sub_area": "Bellevarde",
    "type": "drag",
    "type_letter": "s",
    "base_m": 1798,
@@ -3427,7 +3473,9 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 600,
-   "lumiplan_status_2026_12_01": "CLOSED (Hors Période)"
+   "lumiplan_status_2026_12_01": "CLOSED (Hors Période)",
+   "sub_area_detail": "La Daille",
+   "name_official": "Lanches"
   },
   {
    "name": "Slalom",
@@ -3505,7 +3553,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 723,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Bellevarde"
   },
   {
    "name": "Snowpark",
@@ -3583,7 +3632,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 723,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Bellevarde"
   },
   {
    "name": "Carpe Diem",
@@ -3662,7 +3712,8 @@
    "lumiplan_lift_type": "MAGIC_CARPET",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1500,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Bellevarde"
   },
   {
    "name": "Le Fornet",
@@ -3737,7 +3788,8 @@
    "lumiplan_lift_type": "TRAM",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1240,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Le Fornet"
   },
   {
    "name": "Vallon de l'Iseran",
@@ -3746,7 +3798,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Fornet/Iseran",
-   "sub_area": "Le Fornet → Col de l'Iseran",
+   "sub_area": "Le Fornet",
    "type": "gondola",
    "type_letter": "g",
    "base_m": 2340,
@@ -3812,7 +3864,8 @@
    "lumiplan_lift_type": "GONDOLA",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Le Fornet → Col de l'Iseran"
   },
   {
    "name": "Pyramides",
@@ -3821,7 +3874,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Fornet/Iseran",
-   "sub_area": "Le Fornet (Vallon)",
+   "sub_area": "Le Fornet",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2324,
@@ -3890,7 +3943,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1900,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (hors période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (hors période)",
+   "sub_area_detail": "Le Fornet (Vallon)"
   },
   {
    "name": "Signal",
@@ -3899,7 +3953,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Fornet/Iseran",
-   "sub_area": "Col de l'Iseran",
+   "sub_area": "Le Fornet",
    "type": "drag",
    "type_letter": "s",
    "base_m": 2730,
@@ -3974,7 +4028,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 500,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Col de l'Iseran"
   },
   {
    "name": "Cascade",
@@ -3983,7 +4038,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Pisaillas",
-   "sub_area": "Pissaillas glacier",
+   "sub_area": "Pissaillas",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2724,
@@ -4052,7 +4107,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Pissaillas glacier"
   },
   {
    "name": "Céma",
@@ -4061,7 +4117,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Pisaillas",
-   "sub_area": "Pissaillas glacier",
+   "sub_area": "Pissaillas",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2724,
@@ -4126,7 +4182,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2212,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Pissaillas glacier"
   },
   {
    "name": "Montets",
@@ -4135,7 +4192,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Pisaillas",
-   "sub_area": "Pissaillas glacier",
+   "sub_area": "Pissaillas",
    "type": "drag",
    "type_letter": "s",
    "base_m": 3041,
@@ -4204,7 +4261,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1200,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD",
+   "sub_area_detail": "Pissaillas glacier"
   },
   {
    "name": "Pays Désert",
@@ -4213,7 +4271,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Pisaillas",
-   "sub_area": "Pissaillas glacier",
+   "sub_area": "Pissaillas",
    "type": "drag",
    "type_letter": "s",
    "base_m": 2647,
@@ -4282,7 +4340,8 @@
    "lumiplan_lift_type": "SURFACE_LIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 700,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Pissaillas glacier"
   },
   {
    "name": "Solaise",
@@ -4291,7 +4350,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Val d'Isère Centre",
+   "sub_area": "Solaise",
    "type": "gondola",
    "type_letter": "g",
    "base_m": 1833,
@@ -4361,7 +4420,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 3600,
-   "lumiplan_status_2026_12_01": "CLOSED (Last lift down at 4.45pm)"
+   "lumiplan_status_2026_12_01": "CLOSED (Last lift down at 4.45pm)",
+   "sub_area_detail": "Val d'Isère Centre"
   },
   {
    "name": "Glacier",
@@ -4370,7 +4430,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Solaise → Iseran side",
+   "sub_area": "Solaise",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2484,
@@ -4435,7 +4495,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2990,
-   "lumiplan_status_2026_12_01": "CLOSED (arrêt technique)"
+   "lumiplan_status_2026_12_01": "CLOSED (arrêt technique)",
+   "sub_area_detail": "Solaise → Iseran side"
   },
   {
    "name": "Laisinant",
@@ -4444,7 +4505,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Le Laisinant",
+   "sub_area": "Solaise",
    "type": "chair",
    "type_letter": "c",
    "base_m": 1864,
@@ -4513,7 +4574,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2100,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Le Laisinant"
   },
   {
    "name": "Leissières",
@@ -4522,7 +4584,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Iseran side → Solaise",
+   "sub_area": "Solaise",
    "type": "chair",
    "type_letter": "c",
    "base_m": 2696,
@@ -4602,7 +4664,8 @@
    "confirm_fields": [
     "base_m",
     "top_m"
-   ]
+   ],
+   "sub_area_detail": "Iseran side → Solaise"
   },
   {
    "name": "Madeleine",
@@ -4689,7 +4752,8 @@
    "confirm_fields": [
     "base_m",
     "top_m"
-   ]
+   ],
+   "sub_area_detail": "Solaise"
   },
   {
    "name": "Manchet",
@@ -4698,7 +4762,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Le Manchet",
+   "sub_area": "Solaise",
    "type": "chair",
    "type_letter": "c",
    "base_m": 1940,
@@ -4763,7 +4827,8 @@
    "lumiplan_lift_type": "DETACHABLE_CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Le Manchet"
   },
   {
    "name": "Cugnaï",
@@ -4841,7 +4906,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1200,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Solaise"
   },
   {
    "name": "Datcha",
@@ -4915,7 +4981,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2365,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Solaise"
   },
   {
    "name": "Rogoney",
@@ -4924,7 +4991,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Val d'Isère Centre",
+   "sub_area": "Solaise",
    "type": "chair",
    "type_letter": "c",
    "base_m": 1833,
@@ -4993,7 +5060,8 @@
    "lumiplan_lift_type": "CHAIRLIFT",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Val d'Isère Centre"
   },
   {
    "name": "Village",
@@ -5002,7 +5070,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Val d'Isère Centre",
+   "sub_area": "Solaise",
    "type": "chair",
    "type_letter": "c",
    "base_m": 1833,
@@ -5070,7 +5138,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 2400,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Val d'Isère Centre"
   },
   {
    "name": "3000",
@@ -5152,7 +5221,8 @@
    "length_source": "aggregator (skiresort.com); Lumiplan has no length",
    "ride_min_flag": "aggregator (skiresort.com); Lumiplan has no duration",
    "uphill_capacity_pph": 247,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors Période)",
+   "sub_area_detail": "Solaise"
   },
   {
    "name": "Légettaz",
@@ -5161,7 +5231,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Val d'Isère Centre",
+   "sub_area": "Solaise",
    "type": "drag",
    "type_letter": "s",
    "base_m": 1888,
@@ -5234,7 +5304,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 800,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors période)"
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD (Hors période)",
+   "sub_area_detail": "Val d'Isère Centre"
   },
   {
    "name": "Savonnette",
@@ -5243,7 +5314,7 @@
    "resort": "Val d'Isère",
    "operator": "STVI",
    "sector": "Solaise",
-   "sub_area": "Val d'Isère Centre",
+   "sub_area": "Solaise",
    "type": "drag",
    "type_letter": "s",
    "base_m": 1839,
@@ -5317,7 +5388,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1000,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Val d'Isère Centre"
   },
   {
    "name": "Pim Pam",
@@ -5401,7 +5473,8 @@
    ],
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 3000,
-   "lumiplan_status_2026_12_01": "CLOSED"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Solaise"
   },
   {
    "name": "Poum",
@@ -5476,119 +5549,8 @@
    "lumiplan_lift_type": "MAGIC_CARPET",
    "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
    "uphill_capacity_pph": 1500,
-   "lumiplan_status_2026_12_01": "CLOSED"
-  },
-  {
-   "name": "Panoramique",
-   "name_ascii": "Panoramique",
-   "official_label": "Panoramique (summer page)",
-   "resort": "Tignes",
-   "operator": "ALTTA",
-   "sector": "Grande Motte",
-   "sub_area": "Grande Motte glacier",
-   "type": "chair",
-   "type_letter": "c",
-   "base_m": 3006,
-   "top_m": 3030,
-   "altitude_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
-   "length_m": 266,
-   "seats": 2,
-   "ride_min": 4.8,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l538/",
-   "opens": "07:00",
-   "closes": [
-    {
-     "from": "2026-06-20",
-     "to": "2026-07-15",
-     "time": "12:40",
-     "note": "summer skiing 2026 (past); not in the winter feed"
-    }
-   ],
-   "season": {
-    "from": null,
-    "to": null,
-    "note": "summer glacier skiing only"
-   },
-   "summer_only": true,
-   "recommend": "leave out of the winter app",
-   "osm_id": 47420189,
-   "osm_note": "OSM tags it disused=yes, but the official 2026 summer page lists it",
-   "new_2026_27": false,
-   "source": "https://en.tignes.net/skiing/summer-skiing",
-   "sources": [
-    "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
-    "https://en.tignes.net/skiing/summer-skiing",
-    "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l538/",
-    "https://www.openstreetmap.org/way/47420189"
-   ],
-   "lumiplan_id": 5343,
-   "lumiplan_lift_type": "CHAIRLIFT",
-   "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
-   "ride_min_flag": "aggregator (skiresort.com); Lumiplan has no duration",
-   "conflicts": [
-    "seats: Lumiplan 2 vs skiresort 3; Lumiplan used"
-   ],
-   "uphill_capacity_pph": 1350,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
-  },
-  {
-   "name": "Termignon",
-   "name_ascii": "Termignon",
-   "official_label": "Termignon (summer page)",
-   "resort": "Tignes",
-   "operator": "ALTTA",
-   "sector": "Grande Motte",
-   "sub_area": "Grande Motte glacier (3500)",
-   "type": "drag",
-   "type_letter": "s",
-   "base_m": 3127,
-   "top_m": 3345,
-   "altitude_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
-   "length_m": 795,
-   "seats": null,
-   "ride_min": 6.3,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l530/",
-   "opens": "07:15",
-   "closes": [
-    {
-     "from": "2026-06-20",
-     "to": "2026-07-15",
-     "time": "12:15",
-     "note": "summer skiing 2026 (past); not in the winter feed"
-    }
-   ],
-   "season": {
-    "from": null,
-    "to": null,
-    "note": "summer glacier skiing only"
-   },
-   "summer_only": true,
-   "recommend": "leave out of the winter app",
-   "osm_id": 23140078,
-   "osm_ids": [
-    23140078,
-    216555795
-   ],
-   "name_note": "two parallel T-bars (Termignon 1 and 2 / \"3500\"); official summer page says \"Termignon\"",
-   "new_2026_27": false,
-   "source": "https://en.tignes.net/skiing/summer-skiing",
-   "sources": [
-    "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
-    "https://en.tignes.net/skiing/summer-skiing",
-    "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l530/",
-    "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l542/",
-    "https://www.openstreetmap.org/way/23140078",
-    "https://www.openstreetmap.org/way/216555795"
-   ],
-   "lumiplan_id": 5346,
-   "lumiplan_lift_type": "SURFACE_LIFT",
-   "conflicts": [
-    "length: Lumiplan 795 m vs skiresort 1046 m; Lumiplan used"
-   ],
-   "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
-   "ride_min_flag": "aggregator (skiresort.com); Lumiplan has no duration",
-   "uphill_capacity_pph": 2215,
-   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+   "lumiplan_status_2026_12_01": "CLOSED",
+   "sub_area_detail": "Solaise"
   }
  ],
  "flags": {
@@ -6036,5 +5998,126 @@
   "seetignes.com / seevaldisere.com (mirrors of the official live feed; 2025/26 hours via Wayback)",
   "OpenStreetMap (ids, direction)",
   "EU-DEM via opentopodata (altitude / direction cross-check)"
+ ],
+ "summer_only_left_out": [
+  {
+   "name": "Panoramique",
+   "name_ascii": "Panoramique",
+   "official_label": "Panoramique (summer page)",
+   "resort": "Tignes",
+   "operator": "ALTTA",
+   "sector": "Grande Motte",
+   "sub_area": "Grande Motte glacier",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": 3006,
+   "top_m": 3030,
+   "altitude_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
+   "length_m": 266,
+   "seats": 2,
+   "ride_min": 4.8,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l538/",
+   "opens": "07:00",
+   "closes": [
+    {
+     "from": "2026-06-20",
+     "to": "2026-07-15",
+     "time": "12:40",
+     "note": "summer skiing 2026 (past); not in the winter feed"
+    }
+   ],
+   "season": {
+    "from": null,
+    "to": null,
+    "note": "summer glacier skiing only"
+   },
+   "summer_only": true,
+   "recommend": "leave out of the winter app",
+   "osm_id": 47420189,
+   "osm_note": "OSM tags it disused=yes, but the official 2026 summer page lists it",
+   "new_2026_27": false,
+   "source": "https://en.tignes.net/skiing/summer-skiing",
+   "sources": [
+    "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
+    "https://en.tignes.net/skiing/summer-skiing",
+    "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l538/",
+    "https://www.openstreetmap.org/way/47420189"
+   ],
+   "lumiplan_id": 5343,
+   "lumiplan_lift_type": "CHAIRLIFT",
+   "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
+   "ride_min_flag": "aggregator (skiresort.com); Lumiplan has no duration",
+   "conflicts": [
+    "seats: Lumiplan 2 vs skiresort 3; Lumiplan used"
+   ],
+   "uphill_capacity_pph": 1350,
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+  },
+  {
+   "name": "Termignon",
+   "name_ascii": "Termignon",
+   "official_label": "Termignon (summer page)",
+   "resort": "Tignes",
+   "operator": "ALTTA",
+   "sector": "Grande Motte",
+   "sub_area": "Grande Motte glacier (3500)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": 3127,
+   "top_m": 3345,
+   "altitude_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
+   "length_m": 795,
+   "seats": null,
+   "ride_min": 6.3,
+   "ride_min_source": "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l530/",
+   "opens": "07:15",
+   "closes": [
+    {
+     "from": "2026-06-20",
+     "to": "2026-07-15",
+     "time": "12:15",
+     "note": "summer skiing 2026 (past); not in the winter feed"
+    }
+   ],
+   "season": {
+    "from": null,
+    "to": null,
+    "note": "summer glacier skiing only"
+   },
+   "summer_only": true,
+   "recommend": "leave out of the winter app",
+   "osm_id": 23140078,
+   "osm_ids": [
+    23140078,
+    216555795
+   ],
+   "name_note": "two parallel T-bars (Termignon 1 and 2 / \"3500\"); official summer page says \"Termignon\"",
+   "new_2026_27": false,
+   "source": "https://en.tignes.net/skiing/summer-skiing",
+   "sources": [
+    "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
+    "https://en.tignes.net/skiing/summer-skiing",
+    "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l530/",
+    "https://www.skiresort.com/en/ski-resort/tignes-val-disere/ski-lifts/l542/",
+    "https://www.openstreetmap.org/way/23140078",
+    "https://www.openstreetmap.org/way/216555795"
+   ],
+   "lumiplan_id": 5346,
+   "lumiplan_lift_type": "SURFACE_LIFT",
+   "conflicts": [
+    "length: Lumiplan 795 m vs skiresort 1046 m; Lumiplan used"
+   ],
+   "length_source": "https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/staticPoiData?lang=fr",
+   "ride_min_flag": "aggregator (skiresort.com); Lumiplan has no duration",
+   "uphill_capacity_pph": 2215,
+   "lumiplan_status_2026_12_01": "OUT_OF_PERIOD"
+  }
+ ],
+ "builder_edits": [
+  "Builder 2 Dec 2026: the 2 summer-only lifts (Panoramique, Termignon) moved out of lifts to summer_only_left_out (Lead decision: 72 winter lifts).",
+  "Builder 2 Dec 2026: sub_area set to the Lumiplan sector (Grande Motte, Tovière, Palet, Aiguille Percée, Bellevarde, Le Fornet, Pissaillas, Solaise), the same names as the runs; the researcher's place text kept in sub_area_detail.",
+  "Builder 2 Dec 2026: Val d'Isère's TK Lanches renamed 'Lanches (La Daille)' (the app keys lift cards by name and Tignes has the TSD Lanches); name_official keeps 'Lanches'.",
+  "Builder 2 Dec 2026: Grande Motte cable car top_m 3456 (Lead decision 1 Dec: the official summit figure; the DEM's 3415 kept as top_dem_m).",
+  "Builder 2 Dec 2026: season.from 2026-11-28 on the link lifts Tovière, Tommeuses and Fresse (Lead decision: the link opens 28 Nov). Bollin and Tufs also serve Val Claret's own runs, so they keep the Tignes dates."
  ]
 }
