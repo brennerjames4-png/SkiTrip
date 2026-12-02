@@ -1,9 +1,198 @@
 # Ski Arlberg: region notes
 
+St Anton, St Christoph, Stuben (with Alpe Rauz and Rendl), Zürs, Lech, Oberlech, Zug and Warth–Schröcken, linked by the
+Flexenbahn and the Auenfeldjet. **Klösterle Sonnenkopf is out of scope** (no lift link; a later add). Built by the Phase 1
+pipeline (`python3 source/pipeline/build_region.py ski-arlberg`) from `research/`, `region.json`, `build.json` and
+`patches.json`. Area Builder notes (sources, decisions, checklist, gaps) are above the generated block; the block between the
+build_region markers is rewritten on every build. Last Builder pass: 2 Dec 2026, branch `area/ski-arlberg` (shared changes from
+`phase1/pipeline` merged up to e2d846a).
+
+## Files
+
+| File | What it is | Made by |
+|---|---|---|
+| `region.json` | Config read by the app: names, origin, bbox, hBase 900, three season areas, sub-areas (3 run sectors + the lift and hut village names), weather point (Galzig top), camera, live source (`skiarlberg`), booking towns with the trip-finder level split. `"hidden": true` until the owner has seen the area | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
+| `build.json` | Pipeline settings: 45 m grid, area-wide run numbers (`numbersUnique`), unmatched runs by sector (`runSubAreaLevel: area`), 15 village boxes, 16 town labels | hand |
+| `patches.json` | `nameRuns` (2), `removeRuns` (89: 60 unofficial OSM freeride lines and 29 Sonnenkopf pistes the bbox clips), no lift flips or hut fixes needed | hand |
+| `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json` | App files | build_region.py |
+| `huts.json` | Huts with lat/lon for the DB seed | build_region.py |
+| `db/seed_ski_arlberg.sql` | DB seed migration file (region, 3 season areas, 129 places). **Not applied.** The Lead moves it to `db/migrations/` at release | `node db/gen_seed.mjs ski-arlberg …`, then made re-runnable (006 style) |
+| `checks/skiday_lap.mjs` | Ski days detection check on a synthetic lap over Ski Arlberg's own lift and piste lines | hand |
+
+## Decisions
+
+- **Terrain:** Copernicus GLO-30 on a **45 m** grid (421 × 466 = 196k nodes; Campiglio 91k at 60 m, Livigno 103k at 30 m). 30 m
+  would be about 440k nodes for this 19 × 21 km box, too heavy for an iPhone. The 45 m grid is lightly smoothed (pipeline), so
+  sharp summit stations read 10–25 m low on it (raw GLO-30 is closer: see Lifts below). No profile fitting.
+- **Sub-areas:** runs use the three sectors (St. Anton – St. Christoph – Stuben, Lech – Oberlech – Zürs, Warth-Schröcken), also
+  the season areas; lifts keep their research village (St. Anton, Rendl, St. Christoph, Stuben / Alpe Rauz, Zürs, Lech,
+  Oberlech, Zug / Auenfeld, Warth, Schröcken) and huts their village spelling; all are `liftsOnly` sub-areas mapped to their
+  sector in `region.json` (Area Head decision). Unmatched runs go under their sector (`runSubAreaLevel`).
+- **Run numbers:** unique area-wide (1–108, 120–243, 251–310), so `numbersUnique`. 274b and 307b skipped (research
+  builder_note). 103 and 226 are two official halves each (blue/red, red/ski route): their OSM ways are split between the
+  halves by OSM difficulty (research `osm_ids`), so both colours show.
+- **Ski routes (kind U, dashed):** the 54 official ski routes, from the official list. **OSM's unofficial freeride lines are
+  removed** (60 ways, 123 km: Albona Nord, Stierloch, Valluga West, Valluga–Pazieltal, Kuhtäli, Hasenfluhscharte, Fürmesle…;
+  also the old "Skiroute 225 Stockmahd" and "230 Gipsloch", not on the 2026/27 list). They are not marked or avalanche-secured,
+  and with them the router sent people down open freeride terrain (e.g. St Anton → Lech over the Valluga summit). Builder
+  decision; the list with OSM ids is in `patches.json`.
+- **Klösterle Sonnenkopf:** the bbox's west edge (10.062, needed for Gasthaus Älpele in the Zug valley) clips the Sonnenkopf
+  pistes. They are removed (29 ways): their refs (2–14) were otherwise matched to St Anton's run numbers.
+- **Valluga II (guide only):** its summit can only be skied with a guide, so all OSM lines from the summit are removed (above):
+  the lift is a dead end in routing (reachable only as a destination, "Top of Vallugabahn II"). `lifts_official.json` carries
+  the guide-only `note`; the lift card doesn't show it yet (shared request 9).
+- **Links ridden downhill:** `rideDown` on Flexenbahn (Trittkopf → Alpe Rauz), Trittkopfbahn I (→ Zürs) and Auenfeldjet (Lech
+  side → Auenfeld). Without them there is no Zürs/Lech → St Anton and no Lech → Warth route on lifts and runs.
+- **Flexenbahn and Auenfeldjet opening day** (Area Head: treat as closed until the live feed says open): neither has a published
+  first day, so the calendar treats them as open from their area's start (Auenfeldjet 4 Dec, with Warth–Schröcken). The live
+  feed fades and avoids them while closed, and the season note tells people to check Open now. 42 lifts "open as snow allows"
+  are handled the same way.
+- **Lech town label** moved 130 m to 47.2097 N 10.1416 E (still the village centre) so it joins the network at the Schlegelkopf
+  base, where the home runs end, rather than at the Rüfikopf valley station.
+- **Live status:** adapter `skiarlberg` (Lead decision 1: the skiarlberg.at tables, not Intermaps). Lifts and runs carry the
+  table ids (`L_…`, `R_…`) in `data.json` `id`; cards say Run open / Run closed (Lead decision 3).
+- **Hut altitudes:** Flexenhäusl's published 1717 m is the village height; the OSM building is 57 m higher, so the terrain height
+  is used (published kept as `ele_published_m`, confirm). Others are within 30 m of the terrain.
+- **Research edits by the Builder** (marked `Builder 2 Dec 2026` in the files): Kitzeliftle altitudes from the DEM (confirm),
+  the 3 parks copied into `runs[]` so the pipeline draws them, the two splits above, `rideDown`, the Valluga II note, two more
+  White Ring legs in `validation_runs`, Flexenhäusl.
+
+## Section 2 checklist (evidence)
+
+Screenshots: `source/shots/ski-arlberg/` (git-ignored), `desk-*.png` at 1280 × 800 and `phone-*.png` at 390 × 844, taken with
+`source/pipeline/shot.py` on the assembled page (`?region=ski-arlberg`, clock faked to Fri 15 Jan 2027 11:30 Vienna). Console:
+no errors (only the harness's blocked outside request for the weather, and SwiftShader GL performance notes).
+
+### Map and terrain
+- [x] **3D terrain, Overview / Walk / Follow:** `*-overview`, `*-walk`, `*-follow` (Follow on 52 Kandahar Galzig).
+- [x] **Runs from OSM, checked against the official list:** 202 of 206 current official entries drawn (name, colour, official
+  number on all 189 numbered runs on the map: only 150 Muggengrat and 307 Sichelmahd have no OSM line). Official lengths in
+  `runs_official.json` for the runs that publish one. 48 OSM colours overridden by the official ones, 18 OSM names replaced by
+  the official names, 19 duplicate ways removed, 86 unofficial or out-of-scope ways removed (3 more patch entries lie outside the box) (Mismatch log). Map vs official run
+  table by colour: blue 127 vs 127 km, red 69 vs 80 km, black 20 vs 25 km, ski routes 64 vs 67 km.
+- [x] **Lifts:** 84 of 85 drawn (Superbabylift is not in OSM). Type, official base/top, ride minutes (skiresort.info, an
+  aggregator, flagged in research), last ride per lift (77 published; the other 8 Warth–Schröcken lifts use the 16:30 default,
+  confirm), opening time per lift (76), per-lift season dates. **Direction:** every lift oriented by the official altitudes
+  against the DEM; 0 drawn the wrong way in OSM. 153 of 168 stations within ±15 m on the grid (13 lifts with a station further
+  off, each explained below).
+- [x] **Run cards:** number, colour, length (official where published, `runs_official.json`), drop, average and steepest
+  gradient, sun window (shared card code; `*-route-*` lists show numbers and names).
+- [x] **Arrows, route focus, poles, trees, skiers, cabins:** arrows and route focus in `*-route-*`; trees from `forest.txt`
+  (WorldCover: 40–60 % cover at 1,300–1,800 m, none above about 2,300 m) in every view; gondola cabin and poles in
+  `*-lift-ride`; other skiers in `*-follow`.
+- [x] **Real local sun:** Europe/Vienna; the chip shows "Sun in the south" at 11:30.
+
+### Towns
+- [x] **OSM buildings and streets, every village:** 15 boxes, 3,062 buildings (table below): St Anton (Moos/Mooserkreuz, centre,
+  Nasserein), St Jakob, St Christoph, Stuben, Alpe Rauz, Zürs, Lech (centre, Stubenbach/Anger), Oberlech, Zug, Warth,
+  Hochkrumbach, Schröcken. `*-town-streets-st-anton`, `*-town-streets-lech` (buildings, street names, spots). All 65 town spots
+  and every in-scope bus stop are inside a box.
+- [x] **Procedural chalets only where OSM has none:** none placed (every village label is inside an OSM box).
+- [x] **Roads, buses, walk edges:** 88 bus + 30 walk links between lift bottom stations (`roads.json`), from St Anton lines 1–5,
+  760, 750, Lech Ortsbus 701–711 and the Warth–Schröcken Dorfbus; 36 main roads. Lech → St Anton at 15:45 (lifts closing) goes
+  by the 760 bus (1 h 13).
+
+### Places
+- [x] **Huts and après:** 48 placed (14 après), hours on 48 (9 "opens with the lifts, call ahead"), phone on 42, elevation on all.
+  `*-hut-card` (MooserWirt: après tag, hours, phone, Directions / Add as stop / Add to plan / Start here / Save place / Google Maps).
+- [x] **Town spots:** 65 in a separate layer (St Anton 21, Lech 18, Warth 7, Zürs 6, Stuben 5, Schröcken 4, Oberlech 3, Zug 1).
+- [x] **Google Maps / Go here / Add as stop / Start here / Save place:** same card code as Campiglio (hut card screenshot).
+
+### Routing and live data
+- [x] **Quickest / no blacks / easiest:** Top of Vallugabahn I → St Anton: quickest takes the 90 Mattunjoch / 40 Mattun ski
+  routes (21 min); no blacks and easiest go 85 Valfagehrjoch → 100 → 78 → 55 → 50, reds and blues (24 min; `*-route-easiest`).
+- [x] **Key links route:** Zürs → Stuben: Trittkopfbahn I, Flexenbahn down, 102 Rauztobel (21 min, `*-route-flexen`); Lech →
+  St Anton via the Flexen (1 h); Lech → Warth: Bergbahn Oberlech, Petersboden, 243 Weibermahd, Auenfeldjet down, Dorfbus
+  (46 min, `*-route-auenfeldjet`); Warth → Lech: Auenfeldjet, Weibermahdbahn, 201 (38 min); St Anton → Top of Rendlbahn (walk
+  to the Rendl valley station, 13 min); Lech → Zug over Kriegerhorn and 178/177; Lech → Oberlech by the cable car.
+- [x] **Multi-stop with stay times:** St Anton → stop MooserWirt (stay 45 min) → Lech, leave 09:00: 2 h 02 (`*-route-stop`).
+- [x] **Season dates per sub-area and per lift:** on Thu 3 Dec, Lech → Warth warns "Not running on Thu 3 Dec: Auenfeldjet"
+  (Warth–Schröcken opens 4 Dec) and the Steffisalp-Express is not running; per-lift `season` from research.
+- [x] **Lift times:** every lift step shows its last ride; after the lifts close the route falls back to the buses.
+- [x] **Live status:** the saved skiarlberg.at tables (`tests/live/fixtures/arlberg_*_table.html`, pre-season: only the Bergbahn
+  Lech–Oberlech open) applied in the app: 84 of 84 drawn lifts and 196 named runs matched by id; only "Superbabylift" unmatched
+  (not drawn). Closed lifts and runs faded (`*-live-fade`). `node --test tests/live/live.test.mjs` passes.
+- [x] **Weather chip:** `region.json` weather = Galzig top, 47.1308 N 10.2308 E, 2086 m (chip in every shot; the harness blocks
+  Open-Meteo, so it shows "--°").
+
+### Everything else
+- [x] **Ski days:** `node source/regions/ski-arlberg/checks/skiday_lap.mjs` → PASS: Rüfikopfbahn II, 181 Steinmännle,
+  Schüttbodenlift, 185 Schüttboden-Zürs, 40 min at Tritt-Alpe, Trittalpbahn, 123 Familienabfahrt, 703 bus Zürs → Lech =
+  3 lifts, 3 runs named "Steinmännle (181)", "Schüttboden-Zürs (185)", "Familienabfahrt (123)", the Tritt-Alpe stop; the bus
+  ride is not a run. `tests/strava` skiday tests still 8/8.
+- [x] **GPS area box:** the app's `inside()` uses the area's own grid (bbox s 47.088 w 10.062 n 47.276 e 10.312).
+- [x] **My places, après check, route home:** shared code, unchanged; the Après chip lists the 14 après huts and the 14 après
+  town spots.
+- [x] **Plans, reservations, pins in the DB:** `db/seed_ski_arlberg.sql` applied twice on a throwaway local Postgres after
+  migrations 001 and 003–007: 1 region, 3 areas, 129 places (all 113 huts and spots have an area; the 16 towns have none). Not run on Neon.
+- [x] **Trip finder:** `bookingTowns` St Anton (stays St Anton, St Christoph, Stuben), Lech–Zürs (Lech, Zürs), Warth–Schröcken
+  (Warth, Schröcken), each with Booking.com and Airbnb, a description and `levels` from the map's runs (share of named run length):
+  St Anton B 42 / R 29 / K 7 / ski routes 21 %, Lech–Zürs 40 / 29 / 4 / 27 %, Warth–Schröcken 52 / 13 / 14 / 20 %
+  (whole area 43 / 26 / 7 / 23 % of 291 km). The official run table's lengths give nearly the same split; the 2025/26 marketing
+  split in km (128 / 121 / 51) does not match the official run table and is not used.
+- [x] **Offline (sw.js, iOS bundle):** shared code; Ski Arlberg is in the region index (`publish.py` run, `regions/ski-arlberg/`
+  published at the repo root; hidden until the Lead removes `hidden`).
+
+## Validation runs (White Ring legs) after the fixes
+
+All five White Ring run legs have official length and drop (the only official drops in the area; research
+`validation_runs`). The model is the whole OSM run with that number; the official figure is the White Ring leg, lift to lift.
+
+| Run | Official | Model (build) | Why |
+|---|---|---|---|
+| 185 Schüttboden-Zürs | 1607 m, 248 m | 1531 m (−4.7 %), 239 m (−3.4 %) | **Within 5 %.** |
+| 181 Steinmännle | 1634 m, 366 m | 1699 m (+4.0 %), 339 m (−7.3 %) | Length within 5 %. The leg runs Rüfikopf top (official 2345 m) to the Schüttbodenlift (1977 m). OSM's 181 ends 133 m before the lift, 14 m higher, and the 45 m grid puts the Rüfikopf top 17 m low (raw GLO-30: 2331 m). Raw-DEM drop top to lift: 357 m (−2.5 %). No OSM way to patch. |
+| 170 Madloch - Zug (ski route) | 4187 m, 954 m | 3810 m (−9.0 %), 946 m (−0.8 %) | Drop within 1 %, top and bottom match the Madloch and Zugerberg stations. The marked route is drawn straighter in OSM than the official measured line. |
+| 125 Hexenboden Direkte | 1798 m, 466 m | 1635 m (−9.1 %), 434 m (−6.8 %) | The White Ring leg starts at the **Trittalp** top (2166 m) and ends in Zürs, taking the lower part of 125 and the last of 123. OSM's 125 is the whole run from the Hexenboden top (2246 m) to where 123 takes over (1805 m). The routed leg Trittalp top → Seekopf base is about 1.9 km and 463 m (−0.6 %). |
+| 200 Kriegeralpe-Petersboden-Oberlech-Lech | 4236 m, 644 m | 3556 m (−16 %), 600 m (−6.8 %) | The leg starts at the Balmengrat top (2094 m); OSM's 200 starts 50 m lower at Kriegeralpe, reached from Balmengrat on 220/239 (about 0.7 km). With that piece, about 4.25 km and 651 m (+1 %). |
+
+Lift stations off by more than 15 m on the grid (raw GLO-30 at the OSM station in brackets):
+- **Schindlergratbahn top −81 (−73):** OSM tags the top station `ele:local=2579`, and the terrain within 150 m peaks at 2577 m.
+  The official 2642 m looks like the Schindlerspitze (2645 m) height. The card shows the official figure; confirm.
+- **Vallugabahn II −24 / −24 (−15 / −14), Rüfikopfbahn I/II top −28 / −17 (−16 / −14), Muggengratbahn top −17 (−9),
+  Schafalplift top −16, Angerlift top −15:** stations on crags or ridges; the DEM and the 45 m grid read low there.
+- **Flexenbahn base −19 (−19), Zammermoosbahn base −19 (−12):** OSM's Flexenbahn bottom is tagged "estimated" in position.
+- **Schöngrabenlift +24 / +22 (+25 / +24), Maienseelift I + II and II base +18, Kindlisfeldlift top +17:** both ends of
+  Schöngraben are 24 m above the official figures, so the official altitudes, not the line, look off; confirm.
+
+## Performance
+
+`perf_bench.mjs` (iPhone viewport 390 × 844 @3, touch, 4× CPU throttle, Metal), two runs each, on this branch's published root:
+
+| | Ski Arlberg | Campiglio |
+|---|---|---|
+| Map ready (ms) | 2711, 2650 | 2421, 2429 |
+| Transferred (bytes) | 2,151,903 | 1,020,852 |
+| Gesture fps / triangles | 14.9 / 2.1 M | 16.9, 15.1 / 1.2 M |
+| Follow ride fps | 60 | 60 |
+
+Data: `hm.txt` 523 KB, `osm_towns.json` 527 KB, `data.json` 256 KB, `forest.txt` 262 KB (Livigno: 275, 257, 69, 138 KB).
+About 0.25 s (10 %) slower to the map and twice the download; frame rates are the same. Not clearly slower, so nothing changed.
+If the larger areas (Les 3 Vallées) need it: a coarser grid far from the pistes (keep 45 m within ~1 km of a lift or run,
+90 m elsewhere) would cut the terrain mesh and `hm.txt`/`forest.txt` by about half here; that is an app + pipeline change.
+
+## Known gaps
+
+- **White Ring as a suggested loop:** the app has no suggested-loop feature (shared request 8; Lead: later, with Sella Ronda).
+- **Not in OSM:** Superbabylift (Zürs practice lift); runs 150 Muggengrat and 307a Sichelmahd (ski route); Piste Rauzlift (the
+  slope beside the 100 m Rauzlift is drawn as run 100 Valfagehr); Lech Familypark. 5 official parks/fun slopes have no live-table
+  row. "Karhorn Funcross" and 5 short named OSM connectors are kept with their OSM colour.
+- **Paulis Abenteuerland** is OSM's "Paulis Schneewelt" (`nameRuns`, confirm).
+- **Lift data:** ride minutes from an aggregator; St Anton hours are one table with no spring date range; Warth–Schröcken hours
+  undated and 8 lifts with no published closing time (16:30 default); Kitzeliftle altitudes from the DEM; 19 lifts `confirm` in research.
+- **Opening days:** 42 lifts (incl. Flexenbahn) have no first day; the calendar treats them as open, live status corrects it.
+- **Valluga II** guide-only note is in the data but not on the lift card (shared request 9).
+- **Huts and spots:** 22 hut altitudes from the DEM (research), 33 huts and 43 spots `confirm` in research; Kriegeralpe and
+  ARL ONE phones disagree between sources.
+- **Buses:** Warth main-season Dorfbus timetable not published (pre-season times used); the 750 has no interval (40 min default).
+- **"Open now" vs "open today"** in the skiarlberg.at tables is still unknown (Lead decision 2: re-check on 4–5 Dec).
+- **Phone overview** fits Warth to St Christoph; St Anton and Rendl are a pan away (the area is about 19 × 21 km).
+- **Klösterle Sonnenkopf** (later add): its lifts, 5 huts, pistes and bus.
+
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 06:13 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 06:25 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 

@@ -66,3 +66,27 @@ Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Pha
 2. **"Open now" vs "open today":** an open question. Re-check on 4–5 Dec once lifts are running.
 3. **Per-run status: yes.** Where the source gives a run its own status, cards say "run open" / "run closed". Fall back to the Livigno "lift open" rule only where it doesn't.
 
+
+## Area Builder (F), 2 Dec 2026
+
+Branch `area/ski-arlberg` (worktree `.worktrees/area-ski-arlberg`). Built with `build_region.py` after merging `phase1/pipeline`
+twice (62274ef, then the Arlberg fixes 66935e9/d0cfeaf/e2d846a). Checklist with evidence, decisions and known gaps: `NOTES.md`.
+Research edits by the Builder are marked `builder` / `Builder 2 Dec 2026` in the files: Kitzeliftle altitudes from the DEM
+(confirm), the 3 parks copied into `runs[]`, 274b/307b skipped (per E1's builder_note), 103a/b and 226a/b OSM ids split by
+colour, `rideDown` on Flexenbahn, Trittkopfbahn I and Auenfeldjet, a guide-only `note` on Vallugabahn II, two more White Ring
+legs (185, 170) in `validation_runs`, Flexenhäusl altitude from the terrain (published 1717 m kept, confirm).
+
+## Shared-code requests
+
+Sent to the Lead on 2 Dec; items 1–5 landed on `phase1/pipeline` the same day (66935e9, d0cfeaf, e2d846a) and are merged here.
+
+1. ~~`places.links()` matched `lift_access` by lift number only, so Arlberg (no lift numbers; names, stop `osm_name`, line refs) got 0 bus and 0 walk links.~~ Done: 88 bus + 30 walk links.
+2. ~~`lifts_official.json` output dropped `rideDown` and `note`.~~ Done.
+3. ~~`build_runs` park branch IndexError when no official park is in the run's sub-area.~~ Done.
+4. ~~`build_lifts` TypeError on an official lift with no altitudes (Kitzeliftle).~~ Done (the research keeps the DEM values, confirm).
+5. ~~Unmatched runs took a village sub-area.~~ Done: `build.json` `runSubAreaLevel: "area"`.
+6. **Open (pipeline):** `fetch.overpass()` caches an empty reply. When overpass-api.de times out, the fallback `overpass.osm.ch` (Switzerland and its borders only) answers Arlberg queries with 0 elements, and that empty result is cached as if real: the Moos and Hochkrumbach village boxes and once the whole ski query came back empty. Fix: treat 0 elements as a failure (don't cache it, try the next endpoint), or drop osm.ch for areas outside its extract. Worked around by deleting the cached files.
+7. **Open (pipeline, cosmetic):** the lift table in the NOTES report prints `None` in the No column for areas without lift numbers.
+8. **Open (app):** suggested loops. The White Ring (`research/runs_official.json` `suggested_loops`, 12 steps, 22 km / 5,500 m) can't be offered as a route yet. Lead: noted for later (Sella Ronda needs the same). Known gap.
+9. **Open (app, small):** lift cards don't show `lifts_official.json` `note` (Valluga II guide-only). The note is in the data now.
+10. **Open (app, perf):** see `NOTES.md` Performance: Arlberg is 2.1 MB to load and its map is ready about 0.2–0.3 s after Campiglio on the 4×-throttled iPhone bench. Not a blocker; the larger areas would gain from a coarser grid far from the pistes.
