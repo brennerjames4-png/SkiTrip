@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 05:58 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 75 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 05:59 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -161,7 +161,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Bergrestaurant Seekopf | 2191 | 2200 |
 | Tritt-Alpe | 1942 | 1949 |
 | Trittkopf BBQ-Station | 2420 | 2419 |
-| Flexenhäusl | 1717 | 1774 |
+| Flexenhäusl | — | 1774 |
 | Rüfikopf Panoramarestaurant | 2350 | 2328 |
 | Schlegelkopf Restaurant-Bar | 1800 | 1801 |
 | Rud-Alpe | 1560 | 1559 |
@@ -205,26 +205,24 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Transport links
 
-0 bus and 0 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+88 bus and 30 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
 
 ### Data sizes
 
 | File | Bytes |
 |---|---|
-| data.json | 264,805 |
+| data.json | 266,176 |
 | hm.txt | 495,096 |
 | osm_towns.json | 527,177 |
 | spots.json | 22,066 |
-| roads.json | 29,433 |
+| roads.json | 44,937 |
 | patches.json | 16,899 |
 | runs_official.json | 20,637 |
-| lifts_official.json | 49,226 |
+| lifts_official.json | 49,417 |
 | forest.txt | 247,548 |
 
 ### Mismatch log
 
-- **hut / altitude** (1)
-  - Flexenhäusl: published 1717 m, terrain 1774 m at its position
 - **lift / missing-from-osm** (1)
   - official lift None Superbabylift has no OSM line: not drawn
 - **lift / osm-not-official** (10)
@@ -248,8 +246,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1476637265 magic_carpet  (magic carpet: not drawn)
 - **lift / type** (1)
   - Weibermahdbahn: OSM mixed_lift, official chair: official kept
-- **run / area** (1)
-  - OSM 582201540 'Gampberg' sits by a Rendl (St. Anton) lift; official sub-area St. Anton – St. Christoph – Stuben used
 - **run / clipped** (12)
   - OSM 29714207 'Skiroute - Riffelscharte' runs past the terrain box: clipped
   - OSM 29714310 'Riffel' runs past the terrain box: clipped
@@ -341,75 +337,75 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 568535092 'Funslope Galzig' is 'Piste Fun Slope' (patches.json nameRuns: OSM's only fun slope at Galzig ('Funslope Galzig', piste:type=snow_park, 47.1335 N 10.2293…)
   - OSM 1383661654 'Paulis Schneewelt' is 'Paulis Abenteuerland' (patches.json nameRuns: OSM 'Paulis Schneewelt' (snow_park area by the Wannenkopfbahn practice lift in Warth, 47.2…)
 - **run / osm-not-official** (69)
-  - OSM 49852987 'Verbindung Glattingrat' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 49852990 'Verbindung zu Abfahrt 3' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 251701334 'Skiroute 225 - Stockmahd' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
-  - OSM 251701335 'Skiroute - Gipsloch' (U, Oberlech) is not on the official list: kept with OSM colour
-  - OSM 255960744 'Albona Nord' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 255960778 'Schafgliger' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 255960780 'Albona Nord' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 581000067 'Star Wars' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582024390 'Nasserein Schöngraben' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582024391 'Waldschneise' (U, St. Christoph) is not on the official list: kept with OSM colour
-  - OSM 582024392 'Maienplatt' (U, St. Christoph) is not on the official list: kept with OSM colour
-  - OSM 582024393 'Maienwasen' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582024394 'Jungbrunntobel' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582024395 'Der Lange Tobel' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582173902 'Schindlerrinnen' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582173905 'Schindlerrinnen' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582173908 'Pfanne' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582173913 'Rauzmähder' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582201485 'Hinterrendl' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
-  - OSM 582201547 'Vorderrendl' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
-  - OSM 582201554 'Schimmelegg' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
-  - OSM 582201561 'The North Face' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
-  - OSM 582201572 'Leitenalm' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582232441 'Knödel' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582232445 'Knödel - Alpe Rauz' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582232447 'Vorderes Maroital' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582232456 'Milchböden' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582349379 'Hinteres Rendl' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
-  - OSM 582349423 'Geißleger' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582350943 'Kuhtäli' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582461528 'Rossfall' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
-  - OSM 582583980 'Valluga - Pazieltal' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582583982 'Valluga West' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582583983 'Valluga West Variante' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 582583985 'Hexenboden Ost' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582583986 'Hexenboden Nord' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619194 'Guggis Sattel' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619195 'Flexenmähder' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619196 'Guggis' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619197 'Erzberg Standard' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619199 'Erzberg' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 582619200 'Hasenfluhscharte' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619202 'Großes Stierloch' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619203 'Heuwetrinne' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619204 'Kleines Stierloch' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619205 'Stierfall' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619206 'Heuwet' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582619207 'Gamshang' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 582632354 'Götzneralpe' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
-  - OSM 582632357 'Abendweide' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
-  - OSM 582632358 'Fürmesle' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
-  - OSM 582632361 'Juppenspitze' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
-  - OSM 582879531 'Auenfelder Horn' (U, Schröcken) is not on the official list: kept with OSM colour
-  - OSM 582924597 'Wöster Bockbachtal' (U, Lech) is not on the official list: kept with OSM colour
-  - OSM 583815975 'Waldschneise' (U, St. Christoph) is not on the official list: kept with OSM colour
-  - OSM 662969895 'Trittkopf Antenne Pazieltal' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 695506824 'Hochkar' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
-  - OSM 853516761 'Umfahrung Schüttboden' (U, Zürs) is not on the official list: kept with OSM colour
-  - OSM 1035408535 'Klemm' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
-  - OSM 1249870422 'Speed slalom' (B, Warth) is not on the official list: kept with OSM colour
-  - OSM 1383225764 'Karhorn Funcross' (P, Warth) is not on the official list: kept with OSM colour
-  - OSM 1383514968 'Speed Check' (B, Schröcken) is not on the official list: kept with OSM colour
-  - OSM 1425626470 'Talabfahrt Vermalen' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 1425626471 'Talabfahrt Vermalen' (R, Zürs) is not on the official list: kept with OSM colour
-  - OSM 1453135100 'Schweinströge' (U, St. Anton) is not on the official list: kept with OSM colour
-  - OSM 1460165162 'Verbindung Glattingrat' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 1471895853 'Hinteres Maroital' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
-  - OSM 1551998079 'Aufschließungsweg Hexenboden - Ochsenboden' (R, Zürs) is not on the official list: kept with OSM colour
-  - OSM 1551998082 'Multifunktionsweg Ochsenboden' (R, Zürs) is not on the official list: kept with OSM colour
+  - OSM 49852987 'Verbindung Glattingrat' (R, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 49852990 'Verbindung zu Abfahrt 3' (R, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 251701334 'Skiroute 225 - Stockmahd' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 251701335 'Skiroute - Gipsloch' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 255960744 'Albona Nord' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 255960778 'Schafgliger' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 255960780 'Albona Nord' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 581000067 'Star Wars' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582024390 'Nasserein Schöngraben' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582024391 'Waldschneise' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582024392 'Maienplatt' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582024393 'Maienwasen' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582024394 'Jungbrunntobel' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582024395 'Der Lange Tobel' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582173902 'Schindlerrinnen' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582173905 'Schindlerrinnen' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582173908 'Pfanne' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582173913 'Rauzmähder' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582201485 'Hinterrendl' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582201547 'Vorderrendl' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582201554 'Schimmelegg' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582201561 'The North Face' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582201572 'Leitenalm' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582232441 'Knödel' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582232445 'Knödel - Alpe Rauz' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582232447 'Vorderes Maroital' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582232456 'Milchböden' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582349379 'Hinteres Rendl' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582349423 'Geißleger' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582350943 'Kuhtäli' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582461528 'Rossfall' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582583980 'Valluga - Pazieltal' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582583982 'Valluga West' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582583983 'Valluga West Variante' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582583985 'Hexenboden Ost' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582583986 'Hexenboden Nord' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619194 'Guggis Sattel' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619195 'Flexenmähder' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619196 'Guggis' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619197 'Erzberg Standard' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619199 'Erzberg' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 582619200 'Hasenfluhscharte' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619202 'Großes Stierloch' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619203 'Heuwetrinne' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619204 'Kleines Stierloch' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619205 'Stierfall' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619206 'Heuwet' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619207 'Gamshang' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582632354 'Götzneralpe' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582632357 'Abendweide' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582632358 'Fürmesle' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582632361 'Juppenspitze' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 582879531 'Auenfelder Horn' (U, Warth-Schröcken) is not on the official list: kept with OSM colour
+  - OSM 582924597 'Wöster Bockbachtal' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 583815975 'Waldschneise' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 662969895 'Trittkopf Antenne Pazieltal' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 695506824 'Hochkar' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 853516761 'Umfahrung Schüttboden' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 1035408535 'Klemm' (U, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 1249870422 'Speed slalom' (B, Warth-Schröcken) is not on the official list: kept with OSM colour
+  - OSM 1383225764 'Karhorn Funcross' (P, Warth-Schröcken) is not on the official list: kept with OSM colour
+  - OSM 1383514968 'Speed Check' (B, Warth-Schröcken) is not on the official list: kept with OSM colour
+  - OSM 1425626470 'Talabfahrt Vermalen' (R, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 1425626471 'Talabfahrt Vermalen' (R, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 1453135100 'Schweinströge' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 1460165162 'Verbindung Glattingrat' (R, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 1471895853 'Hinteres Maroital' (U, St. Anton – St. Christoph – Stuben) is not on the official list: kept with OSM colour
+  - OSM 1551998079 'Aufschließungsweg Hexenboden - Ochsenboden' (R, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
+  - OSM 1551998082 'Multifunktionsweg Ochsenboden' (R, Lech – Oberlech – Zürs) is not on the official list: kept with OSM colour
 - **run / removed** (79)
   - OSM 251701334 'Skiroute 225 - Stockmahd' 792 m: off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 225), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
   - OSM 251701335 'Skiroute - Gipsloch' 317 m: off-piste line in OSM (piste:difficulty=intermediate, grooming=backcountry, ref 230), not on Ski Arlberg's 2026/27 run and ski-route list: not marked or secured, so not drawn as a ski route or routed
@@ -490,32 +486,4 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 46732256 '' 40 m: duplicate of OSM 148855665 ''
   - OSM 549652226 '' 34 m: duplicate of OSM 1471910849 'Familienabfahrt'
   - OSM 156122803 'Vallugagrat' 18 m: duplicate of OSM 216147027 'Vallugagrat'
-- **transport / lift** (27)
-  - lift_access Galzigbahn: no such lift on the map
-  - lift_access Nassereinbahn: no such lift on the map
-  - lift_access Rendlbahn: no such lift on the map
-  - lift_access Gampenbahn: no such lift on the map
-  - lift_access St. Christophbahn: no such lift on the map
-  - lift_access Arlenmähderbahn: no such lift on the map
-  - lift_access Albonabahn I: no such lift on the map
-  - lift_access Flexenbahn: no such lift on the map
-  - lift_access Valfagehrbahn: no such lift on the map
-  - lift_access Trittkopfbahn I: no such lift on the map
-  - lift_access Seekopfbahn: no such lift on the map
-  - lift_access Zürsersee: no such lift on the map
-  - lift_access Hexenboden: no such lift on the map
-  - lift_access Rüfikopfbahn I: no such lift on the map
-  - lift_access Schlegelkopfbahn I: no such lift on the map
-  - lift_access Bergbahn Lech - Oberlech: no such lift on the map
-  - lift_access Schlosskopfbahn: no such lift on the map
-  - lift_access Hinterwieslift: no such lift on the map
-  - lift_access Petersbodenbahn: no such lift on the map
-  - lift_access Zugerbergbahn: no such lift on the map
-  - lift_access Steffisalp-Express: no such lift on the map
-  - lift_access Dorfbahn Warth: no such lift on the map
-  - lift_access Wannenkopfbahn: no such lift on the map
-  - lift_access Jägeralp-Express: no such lift on the map
-  - lift_access Salober-Jet: no such lift on the map
-  - lift_access Sonnen-Jet: no such lift on the map
-  - lift_access Auenfeldjet: no such lift on the map
 <!-- build_region:end -->
