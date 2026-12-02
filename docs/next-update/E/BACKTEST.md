@@ -2,9 +2,11 @@
 
 BE, 2 Dec 2026. Script: `source/pipeline/wx_backtest.py` (uses `source/pipeline/wx_eval.mjs`, which runs the app's own `source/app/wxpoint.js` in node, so the backtest and the phone do the same maths). Downloads are cached in `source/.cache/wx/` (gitignored); no station data is committed.
 
+**What this measures: accuracy for "now", not for 12–48 hours ahead.** Open-Meteo's historical-forecast archive is stitched together from the first hours of each model run, so every score below is for analysis-time forecasts (the temperature the model gives for the hour it has just started from). The app also shows hours later in the run (the chip after a few hours without signal, the lift card tomorrow morning from a kept profile), and those will be somewhat less accurate than these numbers. Measuring that would need Open-Meteo's previous-runs API (not done).
+
 ## Method
 
-- **Forecasts:** Open-Meteo historical-forecast API (archived past forecasts), one request per area for all sample points in `region.json` `weather.points`, each with its own `elevation`, default cell selection (never `nearest`), `hourly=temperature_2m`, all candidate models in one request (`models=a,b,…`), times UTC. Empty hours of a model are filled from best_match, as the live API does.
+- **Forecasts:** Open-Meteo historical-forecast API (archived past forecasts), one request per area for all sample points in `region.json` `weather.points`, each with its own `elevation`, default cell selection (never `nearest`), `hourly=temperature_2m`, all candidate models in one request (`models=a,b,…`), times UTC. Empty hours of a model are filled from best_match, as the live API does. The server's one-hour spike filter (`despike` in `wxpoint.js` `build()`) is not applied: the archive goes straight to the profile maths.
 - **Prediction:** for every hour and every station, `WxPoint.at(profile, {lat, lon, alt: station altitude, t})`: altitude nodes (points within 150 m merged), straight lines between them, extrapolation capped at 10 °C/km, inverse-distance weighting of residuals over the nearest 3 points (10 m horizontal per 1 m vertical).
 - **Scores:**
   - **MAE**: mean absolute error over all station-hours with data (target ≤ 1.5 °C). Bias = mean (model − station).
@@ -43,7 +45,7 @@ BE, 2 Dec 2026. Script: `source/pipeline/wx_backtest.py` (uses `source/pipeline/
 - **Same numbers:** `best_match` and `icon_d2` give identical numbers in every area. In this archive, Open-Meteo's best match in the Alps *is* ICON-D2.
 - **C-LAEF** (GeoSphere, 1 km) has no archive before 1 Nov 2026, so it couldn't be scored. Re-run the backtest on this winter's days once enough have passed (`--areas ski-arlberg`, with the model added to `AT_MODELS` and new dates).
 - Station times: ARPA's hourly values are UTC+1 (shifted); GeoSphere and Météo-France are UTC. ARPA's hourly figure may be an hourly mean rather than the value on the hour. That adds some error at sunrise and sunset, but not a bias.
-- Re-run: `source/.venv/bin/python source/pipeline/wx_backtest.py [--areas slug,…] [--json out.json]` (the first run downloads about 25 MB; later runs use the cache).
+- Re-run: `source/.venv/bin/python source/pipeline/wx_backtest.py [--areas slug,…] [--json out.json]` (the first run downloads about 25 MB; later runs use the cache: every file is keyed by area, dates, points and models, so a run only downloads again when one of those changes).
 
 ## Per area (full output)
 
