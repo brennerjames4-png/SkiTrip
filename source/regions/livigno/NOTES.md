@@ -59,7 +59,7 @@ generated block; the block between the build_region markers is rewritten on ever
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 04:17 UTC by `python3 source/pipeline/build_region.py livigno` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 04:31 UTC by `python3 source/pipeline/build_region.py livigno` in 66 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -141,11 +141,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Tea al Planel dal Ghet | 1951 | 1924 |
 | Ristoro Carosello 3000 | 2750 | 2743 |
 | La Stuvetta | 2750 | 2743 |
-| Tea da Borch | 1900 | 1987 |
-| Tea da Cip e Ciop | 1950 | 2007 |
+| Tea da Borch | 1987 | 1987 |
+| Tea da Cip e Ciop | 2007 | 2007 |
 | Rifugio Costaccia | 2328 | 2355 |
 | Berghütte | 2016 | 1999 |
-| La Tana del Gatto | 1980 | 1942 |
+| La Tana del Gatto | 1944 | 1942 |
 | Ristoro Scialket | 1860 | 1884 |
 
 ### Villages (OSM buildings per box)
@@ -154,9 +154,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|---|---|---|
 | Livigno – Florin and Forcola | 162 | 60 | 5 | 46.496, 10.112, 46.517, 10.13 |
 | Livigno – San Rocco and Saroch | 502 | 259 | 45 | 46.517, 10.113, 46.533, 10.142 |
-| Livigno – centre | 557 | 227 | 37 | 46.533, 10.124, 46.547, 10.152 |
+| Livigno – centre | 561 | 227 | 37 | 46.533, 10.12, 46.547, 10.152 |
 | Livigno – north (Pontiglia, Rasia, Li Pont) | 329 | 120 | 16 | 46.547, 10.114, 46.559, 10.152 |
-| Trepalle – north | 248 | 74 | 7 | 46.524, 10.162, 46.546, 10.186 |
+| Livigno – Val Federia | 35 | 1 | 0 | 46.548, 10.092, 46.5565, 10.1139 |
+| Livigno – Teola | 7 | 3 | 1 | 46.528, 10.142, 46.533, 10.153 |
+| Trepalle – north | 257 | 74 | 7 | 46.524, 10.162, 46.546, 10.19 |
 | Trepalle – south | 101 | 41 | 8 | 46.505, 10.165, 46.524, 10.193 |
 
 ### Transport links
@@ -169,20 +171,16 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|
 | data.json | 68,516 |
 | hm.txt | 275,256 |
-| osm_towns.json | 251,913 |
+| osm_towns.json | 257,374 |
 | spots.json | 7,113 |
-| roads.json | 19,853 |
-| patches.json | 366 |
+| roads.json | 19,858 |
+| patches.json | 1,496 |
 | runs_official.json | 3,818 |
 | lifts_official.json | 14,471 |
 | forest.txt | 137,628 |
 
 ### Mismatch log
 
-- **hut / altitude** (3)
-  - Tea da Borch: published 1900 m, terrain 1987 m at its position
-  - Tea da Cip e Ciop: published 1950 m, terrain 2007 m at its position
-  - La Tana del Gatto: published 1980 m, terrain 1942 m at its position
 - **hut / not-placed** (1)
   - Fat Cat: no fixed position (map: false or no lat/lon), left off the map
 - **lift / missing-from-osm** (1)
@@ -257,4 +255,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Palipert Sud: OSM has one way for Palipert, which stands for it
   - Polvere destra: OSM has one way for Polvere, which stands for it
   - Polvere sinistra: OSM has one way for Polvere, which stands for it
+- **town / gap** (1)
+  - Livigno – Teola: only 7 OSM buildings in its box
 <!-- build_region:end -->
