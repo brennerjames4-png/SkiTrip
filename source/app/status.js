@@ -130,11 +130,18 @@ const lumiDay=items=>items.some(x=>LUMI_OPEN.test(x.state||''))?items.map(x=>LUM
 const les3vallees={parse:h=>LiveParsers.les3vallees(h),
  async fetch(){const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative({action:'lift_status',region:REG.slug}):LIVE_SERVER?await api('lift_status',{region:REG.slug}):null;
   if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.readAt=r.at;return items},
- match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),seen=new Set();
+ match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map();
   const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
    ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
-  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x));c.lifts[1]++;if(x.open)c.lifts[0]++});
-  m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'});const k=runKey(o.r);if(!seen.has(k)){seen.add(k);c.slopes[1]++;if(x.open)c.slopes[0]++}});
+  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x))});
+  m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'})});
+  // The header counts every lift and run in the lists, not only those with a live status: off season most rows are
+  // "off" and keep the season calendar, so "19 of 19 lifts open" would hide the 111 closed for the season. Same rule
+  // as the Lifts / Runs lists: the live status when there is one, else the season calendar; a run once per name
+  // (its longest segment, as in the Runs list).
+  liftObjs.forEach((o,i)=>{const v=lifts.get(i);c.lifts[1]++;if(v?v.open:liftOpen(o.L,day))c.lifts[0]++});
+  const rep=new Map();runs.forEach(o=>{if(!o.r.n||(typeof isShared==='function'&&isShared(o.r)))return;const k=runKey(o.r),p=rep.get(k);if(!p||o.r.L>p.r.L)rep.set(k,o)});
+  rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)).map(x=>x.valley+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
 const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan,les3vallees};
