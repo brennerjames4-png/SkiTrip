@@ -1,0 +1,36 @@
+{
+ "_note": "Extracted 2026-12-01 ~21:30 Europe/Rome by E5 from the rendered DOM in a browser (the site answers 403 to curl / non-browser clients, so no raw file could be saved). Slopes: https://www.mottolino.com/en/winter/ski-area/lifts-and-slopes/slopes/ (redirects to /en/slopes/): server-rendered accordion; each row is a <button aria-expanded> holding <span class='icon-check|... bg-success|bg-danger' aria-label='Open|Closed'> then <span class='text-blue|text-danger|(none)'>'N • NAME'</span>; colour class: text-blue = blue, text-danger = red, no class = probably black (confirm). Detail <p><span class='font-700'>Label:</span> value</p>, numbers use '.' as thousands separator. Lifts: https://www.mottolino.com/en/winter/ski-area/lifts-and-slopes/lifts/ (redirects to /en/winter/mottolino-skiing/lifts/): blocks #facility-details-<id> with title #facility-title-<id>; text holds Open/Closed, type, seats, timetable, arrival altitude; no lift number.",
+ "slopes": [
+  {"label":"2 • Pemonte 2","status":"Closed","colourClass":"text-danger","Length (m)":"735","Slope (%)":"30","Start (m)":"2.040","Finish (m)":"1.815","Vertical drop (m)":"225"},
+  {"label":"3 • Mottolino","status":"Open","colourClass":"text-danger","Length (m)":"1.950","Slope (%)":"29","Start (m)":"2.380","Finish (m)":"1.815","Vertical drop (m)":"565"},
+  {"label":"5 • Of lovers","status":"Closed","colourClass":"text-blue","Length (m)":"2.315","Slope (%)":"18","Start (m)":"2.360","Finish (m)":"1.940","Vertical drop (m)":"420"},
+  {"label":"7 • PASSO D’EIRA 2 – YEPI","status":"Closed","colourClass":"text-blue","Length (m)":"293","Slope (%)":"12","Start (m)":"2.250","Finish (m)":"2.210","Vertical drop (m)":"40"},
+  {"label":"8 • ERMELLINI","status":"Closed","colourClass":"text-blue","Length (m)":"813","Slope (%)":"9","Start (m)":"2.250","Finish (m)":"2.175","Vertical drop (m)":"75"},
+  {"label":"10 • TREPALLE 2","status":"Open","colourClass":"text-danger","Length (m)":"758","Slope (%)":"36","Start (m)":"2.390","Finish (m)":"2.120","Vertical drop (m)":"270"},
+  {"label":"11 • VERDOLIN","status":"Closed","colourClass":"text-danger","Length (m)":"840","Slope (%)":"29","Start (m)":"2.420","Finish (m)":"2.180","Vertical drop (m)":"240"},
+  {"label":"14 • PARAMOUNTAINS","status":"Closed","colourClass":"","Length (m)":"550","Slope (%)":"39","Start (m)":"2.430","Finish (m)":"2.215","Vertical drop (m)":"550"},
+  {"label":"15 • SIDE","status":"Open","colourClass":"text-danger","Length (m)":"765","Slope (%)":"33","Start (m)":"2.440","Finish (m)":"2.190","Vertical drop (m)":"250"},
+  {"label":"16 • SPONDA FIS","status":"Open","colourClass":"","Length (m)":"1.650","Slope (%)":"27","Start (m)":"2.565","Finish (m)":"2.120","Vertical drop (m)":"445"},
+  {"label":"17 • MARMOT","status":"Closed","colourClass":"text-danger","Length (m)":"975","Slope (%)":"22","Start (m)":"2.560","Finish (m)":"2.345","Vertical drop (m)":"215"},
+  {"label":"18 • PARTRIDGE","status":"Closed","colourClass":"text-danger","Length (m)":"630","Slope (%)":"21","Start (m)":"2.490","Finish (m)":"2.360","Vertical drop (m)":"130"},
+  {"label":"19 • MOTORWAY","status":"Closed","colourClass":"text-danger","Length (m)":"2.485","Slope (%)":"23","Start (m)":"2.685","Finish (m)":"2.115","Vertical drop (m)":"570"},
+  {"label":"20 • OF THE PEAKS","status":"Open","colourClass":"text-blue","Length (m)":"2.270","Slope (%)":"15","Start (m)":"2.730","Finish (m)":"2.395","Vertical drop (m)":"335"},
+  {"label":"21 • SWALLOW","status":"Closed","colourClass":"text-danger","Length (m)":"815","Slope (%)":"15","Start (m)":"2.500","Finish (m)":"2.385","Vertical drop (m)":"115"},
+  {"label":"22 • BLACK","status":"Closed","colourClass":"","Length (m)":"1.025","Slope (%)":"35","Start (m)":"2.650","Finish (m)":"2.290","Vertical drop (m)":"360"},
+  {"label":"23 • SQUIRREL","status":"Open","colourClass":"","Length (m)":"1.570","Slope (%)":"31","Start (m)":"2.700","Finish (m)":"2.215","Vertical drop (m)":"485"},
+  {"label":"24 • PARADISIN","status":"Closed","colourClass":"","Length (m)":"1.450","Slope (%)":"32","Start (m)":"2.680","Finish (m)":"2.215","Vertical drop (m)":"465"},
+  {"label":"25 • PLANON","status":"Closed","colourClass":"text-danger","Length (m)":"850","Slope (%)":"25","Start (m)":"2.530","Finish (m)":"2.310","Vertical drop (m)":"220"},
+  {"label":"26 • GIORGIO ROCCA","status":"Closed","colourClass":"","Length (m)":"1.300","Slope (%)":"34","Start (m)":"2.360","Finish (m)":"1.915","Vertical drop (m)":"445"},
+  {"label":"27 • SKI WEGG","status":"Closed","colourClass":"text-danger","Length (m)":"600","Slope (%)":"14","Start (m)":"2.215","Finish (m)":"2.130","Vertical drop (m)":"85"}
+ ],
+ "lifts": [
+  {"name":"HQ GONDOLA","status":"Open","type":"Gondola 10 seats","hours":"08:30-16:40","arrival_m":2396},
+  {"name":"Monte Sponda","status":"Open","type":"Chairlift 8 seats","hours":"08:45-16:30","arrival_m":2569},
+  {"name":"Teola Pianoni Bassi","status":"Open","type":"Chairlift 4 seats","hours":"08:30-16:30","arrival_m":2364},
+  {"name":"Trepalle","status":"Open","type":"Chairlift 4 seats","hours":"08:30-16:30","arrival_m":2457},
+  {"name":"Valfin Monte della Neve","status":"Open","type":"Chairlift 6 seats","hours":"08:45-16:30","arrival_m":2708},
+  {"name":"Yepi","status":"Closed","type":"Chairlift 6 seats","hours":"08:30-16:30","arrival_m":2401},
+  {"name":"Planon Ski Lift","status":"Closed","type":"Skilift","hours":"08:30-16:30","arrival_m":2364},
+  {"name":"Easy Lift","status":"Open","type":"Skilift","hours":"08:30-16:30","arrival_m":2257}
+ ]
+}

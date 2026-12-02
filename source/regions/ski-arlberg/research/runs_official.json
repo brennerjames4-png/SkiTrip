@@ -1,0 +1,6428 @@
+{
+ "area": "ski-arlberg",
+ "checked": "2026-12-01",
+ "researcher": "E1 Runs",
+ "scope": "Ski Arlberg linked area: St. Anton, St. Christoph, Stuben, Zürs, Lech, Oberlech, Zug, Warth-Schröcken (via the Auenfeldjet). Klösterle Sonnenkopf is OUT for v1 (no lift link, bus only; its runs not researched; a later add). The Ski Arlberg fare network (356 km) also includes Sonnenkopf and Lechtal lifts; the linked ski area is 301 km.",
+ "numbering": {
+  "answer": "Yes, every run has an official number, and numbers do NOT repeat across sectors. Ski Arlberg uses one area-wide sequence in blocks: 1–108 St. Anton – St. Christoph – Stuben, 120–243 Lech – Oberlech – Zürs (incl. Zug), 251–310 Warth-Schröcken. The run number alone is unique area-wide; sub-area + number is also safe.",
+  "gaps": "Numbers are not continuous (e.g. 17–24, 35–39, 45–49, 68–74, 81–84, 89, 93–99, 109–119, 130–133, 141–143, 146–149, 161–164, 166–169, 174–176, 179, 186–199, 205–206, 213–214, 219, 225, 230–234, 244–250, 256, 263, 265, 277–279, 287–289, 295–300, 306 are unused).",
+  "same_number_twice": "103 (two segments, one easy, one medium), 226 (one medium piste, one ski route), 274 (Rennstrecke Wartherhorn plus a second \"Wartherhorn\" row) and 307 (Sichelmahd plus a stray \"Skiroute\" row in the all-area table only). Use the \"key\" field (number + a/b) or the map_id for these.",
+  "shared_labels": "One map label covers two numbers: 223/224 Steinmähder, 228/229 Furkamähder, 271/272 Wartherhorn, 280/281 Holzboden, 284/285 Stapf, 292/293 Karhorn. Same name, different numbers: 170/172 Madloch-Zug, 235/240 Mohnenmähder, 267/271/272/273 Wartherhorn, 283/301 Walserschuss, 124/202 Südhang, 51/203 Osthang, 61/152 Tanzböden, 123/254(map) Familienabfahrt.",
+  "unnumbered": "9 St. Anton practice slopes (\"Piste <lift name>\") and \"Paulis Abenteuerland\" (Warth) are on the live table without numbers. Keyed by sector + slug.",
+  "osm": "OSM carries the official numbers as ref/piste:ref on most ways (ref matched for most runs; several ways combine refs, e.g. \"254/257\", \"282/290\").",
+  "sources": [
+   "https://www.skiarlberg.at/en/live-info/ski-runs",
+   "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
+  ]
+ },
+ "official_lists": {
+  "live_table": {
+   "url": "https://www.skiarlberg.at/en/live-info/ski-runs",
+   "per_sector": {
+    "st-anton": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs (81 rows)",
+    "lech-zuers": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs (77 rows)",
+    "warth-schroecken": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs (46 rows)"
+   },
+   "note": "Official Ski Arlberg run table: number + name, difficulty (easy / medium difficulty / challenging / ski route / extreme ski route), type (slope / ski route), status, link to the interactive map. The all-area table has 205 rows (the 204 sector rows plus one stray \"307 Skiroute\"). Data loaded via POST https://www.skiarlberg.at/en/live-info/table/slopes?regionId=<3 all|164 St. Anton|4 Lech Zürs|327 Warth-Schröcken>&loadMore=1."
+  },
+  "interactive_map": {
+   "url": "https://skiarlberg.intermaps.com/skiarlberg",
+   "note": "Official Ski Arlberg interactive map (operated by Intermaps for Ski Arlberg, linked from every live-table row). Its data feed is disallowed by robots.txt and is not used (F8, 2 Dec 2026); only the robots-allowed detail-info-* pages are. The R_ ids in map_id are the ids in the skiarlberg.at live table's map links."
+  },
+  "map_2026_27": {
+   "url": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "file": "source/reference/ski-arlberg/skiguide_2026-2027_screen_en.pdf",
+   "note": "Ski Arlberg Ski Guide 2026/27 (official press download). Page 2 is the 2026/27 piste map with the numbered run legend (190 number/name entries, transcribed as facts for on_2026_27_map). The full-resolution 2026/27 panorama map (Pano_gesamt_2026-2027, 200 MB, asset id 2082) was not downloaded; the screen piste map with ticket machines (asset 1970) was saved instead."
+  },
+  "headline_counts": "Ski Arlberg at a glance 2026/27: 301 km of runs (128 km blue, 122 km red, 51 km black), 200 km powder snow slopes, 85 lifts; fare network 356 km incl. Sonnenkopf and Lechtal (https://www.skiarlberg.at/api/backend/download/en/asset?id=841).",
+  "ski_route_definition": "skiarlberg.at: ski runs are marked, groomed where possible, monitored and secured against Alpine hazards; ski routes are marked and only secured against avalanches, not regularly groomed or monitored. Two grades: \"Ski route\" and \"Extreme ski route\" (interactive map: Skiroute / Skiroute (hard)). Off-piste \"powder runs\" (Tiefschneeabfahrten / variants, ~200 km, e.g. Abendweide, Wöster, Zupert, Klemm) are NOT marked and not on the list; guides recommended. Source: https://www.skiarlberg.at/en/live-info/ski-runs and https://www.skiarlberg.at/en/lech-zuers/winter/powder-skiing"
+ },
+ "counts": {
+  "entries_total": 208,
+  "runs": 205,
+  "pistes": 150,
+  "ski_routes": 55,
+  "ski_routes_by_grade": {
+   "extreme ski route": 22,
+   "ski route": 33
+  },
+  "parks": 3,
+  "by_sub_area": {
+   "St. Anton – St. Christoph – Stuben": 81,
+   "Lech – Oberlech – Zürs": 77,
+   "Warth-Schröcken": 47
+  },
+  "by_colour": {
+   "red": 55,
+   "ski route": 55,
+   "black": 18,
+   "blue": 77
+  },
+  "by_sub_area_and_colour": {
+   "St. Anton – St. Christoph – Stuben": {
+    "red": 20,
+    "ski route": 20,
+    "black": 6,
+    "blue": 35
+   },
+   "Lech – Oberlech – Zürs": {
+    "red": 26,
+    "blue": 25,
+    "ski route": 25,
+    "black": 1
+   },
+   "Warth-Schröcken": {
+    "black": 11,
+    "blue": 17,
+    "red": 9,
+    "ski route": 10
+   }
+  },
+  "numbered": 195,
+  "unnumbered": 10,
+  "distinct_numbers": 191,
+  "on_2026_27_map": 192,
+  "live_list_only": 13,
+  "with_official_length": 0,
+  "with_official_drop": 5,
+  "confirm_true": 5,
+  "not_in_osm": 7,
+  "valley_runs": 18,
+  "runs_for_builder": 203,
+  "with_official_length_note": "F8: lengths from the disallowed map data feed dropped; cards show the OSM length"
+ },
+ "runs": [
+  {
+   "key": "st-anton:1",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "1",
+   "name": "Rendl - Talabfahrt",
+   "name_ascii": "Rendl - Talabfahrt",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Rendl Talabfahrt"
+   ],
+   "osm_ids": [
+    46732244,
+    46732245,
+    54255148,
+    54255150,
+    54255152,
+    67924827,
+    90169701,
+    835485252,
+    1460165155,
+    1460165156
+   ],
+   "osm_len_m": 4112,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41167",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:2",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "2",
+   "name": "Tobel",
+   "name_ascii": "Tobel",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Tobel"
+   ],
+   "osm_ids": [
+    92519630,
+    1383054670
+   ],
+   "osm_len_m": 836,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41168",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:3",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "3",
+   "name": "Wannele",
+   "name_ascii": "Wannele",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Wannele"
+   ],
+   "osm_ids": [
+    54255147
+   ],
+   "osm_len_m": 1278,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41177",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:4",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "4",
+   "name": "Tobelroute",
+   "name_ascii": "Tobelroute",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Tobelroute"
+   ],
+   "osm_ids": [
+    569406003
+   ],
+   "osm_len_m": 472,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41248",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:5",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "5",
+   "name": "Gampberg Direkte",
+   "name_ascii": "Gampberg Direkte",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Gampberg Direkte"
+   ],
+   "osm_ids": [
+    29714116
+   ],
+   "osm_len_m": 680,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41170",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:6",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "6",
+   "name": "Gampberg",
+   "name_ascii": "Gampberg",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Gampberg"
+   ],
+   "osm_ids": [
+    29714091,
+    1383054673,
+    1383054674,
+    1460165158
+   ],
+   "osm_len_m": 1896,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41169",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:7",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "7",
+   "name": "Restauranthang",
+   "name_ascii": "Restauranthang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Restauranthang"
+   ],
+   "osm_ids": [
+    29714753
+   ],
+   "osm_len_m": 398,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41178",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:8",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "8",
+   "name": "Gampbergloch",
+   "name_ascii": "Gampbergloch",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Rendl Race"
+   ],
+   "osm_ids": [
+    29714189
+   ],
+   "osm_len_m": 791,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41251",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:9",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "9",
+   "name": "Übungswiese",
+   "name_ascii": "Uebungswiese",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Übungswiese"
+   ],
+   "osm_ids": [
+    92519652
+   ],
+   "osm_len_m": 372,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41171",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:10",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "10",
+   "name": "Maass",
+   "name_ascii": "Maass",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Maass"
+   ],
+   "osm_ids": [
+    92519661
+   ],
+   "osm_len_m": 671,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41179",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:11",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "11",
+   "name": "Salzböden",
+   "name_ascii": "Salzboeden",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Salzböden"
+   ],
+   "osm_ids": [
+    48199767
+   ],
+   "osm_len_m": 776,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41172",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:12",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "12",
+   "name": "Stanton Speed",
+   "name_ascii": "Stanton Speed",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Stanton Speed"
+   ],
+   "osm_ids": [
+    259197277
+   ],
+   "osm_len_m": 280,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41173",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:13",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "13",
+   "name": "Wasserloch",
+   "name_ascii": "Wasserloch",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Wasserloch"
+   ],
+   "osm_ids": [
+    92519664
+   ],
+   "osm_len_m": 317,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41176",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:14",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "14",
+   "name": "Riffel 1",
+   "name_ascii": "Riffel 1",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Riffel"
+   ],
+   "osm_ids": [
+    29714438,
+    1460165157
+   ],
+   "osm_len_m": 1269,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41174",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:15",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "15",
+   "name": "Riffelkar",
+   "name_ascii": "Riffelkar",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [],
+   "osm_ids": [],
+   "osm_len_m": null,
+   "in_osm": false,
+   "status": "current",
+   "map_id": "R_41175",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:16",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "16",
+   "name": "Riffelscharte",
+   "name_ascii": "Riffelscharte",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Riffelscharte"
+   ],
+   "osm_ids": [
+    29714207
+   ],
+   "osm_len_m": 604,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41180",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:25",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "25",
+   "name": "Hinterer Stock",
+   "name_ascii": "Hinterer Stock",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hinterer Stock"
+   ],
+   "osm_ids": [
+    30071808,
+    92503881
+   ],
+   "osm_len_m": 574,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41148",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:26",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "26",
+   "name": "Stock",
+   "name_ascii": "Stock",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Stock"
+   ],
+   "osm_ids": [
+    29712863
+   ],
+   "osm_len_m": 839,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41147",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:27",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "27",
+   "name": "Hopplweg",
+   "name_ascii": "Hopplweg",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hoppelweg"
+   ],
+   "osm_ids": [
+    29713150,
+    29713367,
+    92503884,
+    138319919,
+    197101482,
+    462628688,
+    569147707,
+    1383013834
+   ],
+   "osm_len_m": 4077,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41151",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:28",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "28",
+   "name": "Mattunbahn Zufahrt",
+   "name_ascii": "Mattunbahn Zufahrt",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Mattunbahn zufahrt"
+   ],
+   "osm_ids": [
+    29713055,
+    462439191,
+    1381652061,
+    1382671036
+   ],
+   "osm_len_m": 855,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41152",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:29",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "29",
+   "name": "Grün - St. Anton",
+   "name_ascii": "Gruen - St. Anton",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Grün"
+   ],
+   "osm_ids": [
+    89863296
+   ],
+   "osm_len_m": 1389,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41149",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:30",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "30",
+   "name": "Platti Standard",
+   "name_ascii": "Platti Standard",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Platti Standard"
+   ],
+   "osm_ids": [
+    92503875,
+    92503895
+   ],
+   "osm_len_m": 1249,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41150",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:31",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "31",
+   "name": "Stallmähder - Fang",
+   "name_ascii": "Stallmaehder - Fang",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Plattiwald",
+    "Stallmähder - Fang",
+    "Stallmähder-Fang"
+   ],
+   "osm_ids": [
+    29709865,
+    51530392,
+    92734999,
+    138319908,
+    462628688,
+    569147708,
+    580672789,
+    583814351,
+    1051578267,
+    1382727918,
+    1382747453,
+    1383013835
+   ],
+   "osm_len_m": 5219,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41153",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:32",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "32",
+   "name": "Eisfall",
+   "name_ascii": "Eisfall",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Eisfall (nur während Rennen präpariert)"
+   ],
+   "osm_ids": [
+    46732303
+   ],
+   "osm_len_m": 300,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41164",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:33",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "33",
+   "name": "Nasserein",
+   "name_ascii": "Nasserein",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Nasserein"
+   ],
+   "osm_ids": [
+    92734997,
+    441154331
+   ],
+   "osm_len_m": 623,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41154",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:34",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "34",
+   "name": "Fang",
+   "name_ascii": "Fang",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Fang"
+   ],
+   "osm_ids": [
+    29709866,
+    100864552,
+    1460164424,
+    1460164425
+   ],
+   "osm_len_m": 1276,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41155",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:40",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "40",
+   "name": "Mattun",
+   "name_ascii": "Mattun",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Mattun"
+   ],
+   "osm_ids": [
+    156122722
+   ],
+   "osm_len_m": 2104,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41165",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Famous Mattun / Mattunjoch ski route below the Valluga."
+  },
+  {
+   "key": "st-anton:41",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "41",
+   "name": "Kapall",
+   "name_ascii": "Kapall",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Kapall"
+   ],
+   "osm_ids": [
+    100856570
+   ],
+   "osm_len_m": 1374,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41166",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:42",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "42",
+   "name": "Kandahar - Kapall",
+   "name_ascii": "Kandahar - Kapall",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Kandahar-Kapall",
+    "Skiroute - Kandahar-Kapall (nur während Rennen präpariert)"
+   ],
+   "osm_ids": [
+    29713524,
+    46732304,
+    1324045963
+   ],
+   "osm_len_m": 1298,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41156",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Famous Kandahar race piste (Kapall section). OSM also has a ski-route way labelled as groomed only during races."
+  },
+  {
+   "key": "st-anton:43",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "43",
+   "name": "Fasch",
+   "name_ascii": "Fasch",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Fasch"
+   ],
+   "osm_ids": [
+    25661758
+   ],
+   "osm_len_m": 1995,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41157",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:44",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "44",
+   "name": "Gstans",
+   "name_ascii": "Gstans",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Gstans"
+   ],
+   "osm_ids": [
+    29709588,
+    29709702,
+    29709719,
+    320232930,
+    1381668268
+   ],
+   "osm_len_m": 2266,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41158",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:50",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "50",
+   "name": "Zammermoos - St. Anton",
+   "name_ascii": "Zammermoos - St. Anton",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Zammermoos - St. Anton"
+   ],
+   "osm_ids": [
+    29712886,
+    46732293,
+    46732296,
+    89666676,
+    89863304,
+    1381912470,
+    1381929888,
+    1382699944
+   ],
+   "osm_len_m": 3184,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41132",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:51",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "51",
+   "name": "Osthang",
+   "name_ascii": "Osthang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Osthang",
+    "Skiroute 51 - Osthang"
+   ],
+   "osm_ids": [
+    89863286,
+    89863307,
+    89863319,
+    89863324,
+    92503900,
+    100867107,
+    197101480
+   ],
+   "osm_len_m": 1769,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41141",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:52",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "52",
+   "name": "Kandahar Galzig",
+   "name_ascii": "Kandahar Galzig",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Kandahar - Galzig",
+    "Kandahar-Galzig"
+   ],
+   "osm_ids": [
+    29713287,
+    29713332,
+    46732285,
+    713809264,
+    1382636415
+   ],
+   "osm_len_m": 1626,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41133",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Famous Kandahar run (Galzig section)."
+  },
+  {
+   "key": "st-anton:53",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "53",
+   "name": "Seichböden",
+   "name_ascii": "Seichboeden",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Seichböden"
+   ],
+   "osm_ids": [
+    29713307,
+    1382636414
+   ],
+   "osm_len_m": 934,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41135",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:54",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "54",
+   "name": "Oberloch",
+   "name_ascii": "Oberloch",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Oberloch"
+   ],
+   "osm_ids": [
+    320455409
+   ],
+   "osm_len_m": 629,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41209",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:55",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "55",
+   "name": "Steissbachtal",
+   "name_ascii": "Steissbachtal",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Steißbachtal"
+   ],
+   "osm_ids": [
+    101033564
+   ],
+   "osm_len_m": 2150,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41198",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:56",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "56",
+   "name": "Steissbachtal Zufahrt",
+   "name_ascii": "Steissbachtal Zufahrt",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Steißbachtal Zufahrt"
+   ],
+   "osm_ids": [
+    261058476
+   ],
+   "osm_len_m": 386,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41134",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:57",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "57",
+   "name": "Steissbachtal Arlenrain",
+   "name_ascii": "Steissbachtal Arlenrain",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Steißbachtal Arlenrain"
+   ],
+   "osm_ids": [
+    46732289,
+    261058477
+   ],
+   "osm_len_m": 916,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41199",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:58",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "58",
+   "name": "Arlensattel",
+   "name_ascii": "Arlensattel",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Arlensattel"
+   ],
+   "osm_ids": [
+    29710599,
+    713925915
+   ],
+   "osm_len_m": 483,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41137",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:59",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "59",
+   "name": "Schwarze Wand",
+   "name_ascii": "Schwarze Wand",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schwarze Wand"
+   ],
+   "osm_ids": [
+    31776647
+   ],
+   "osm_len_m": 986,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41136",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:60",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "60",
+   "name": "Skiweg Tanzböden",
+   "name_ascii": "Skiweg Tanzboeden",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiweg Tanzböden"
+   ],
+   "osm_ids": [
+    29710732
+   ],
+   "osm_len_m": 1290,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41205",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:61",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "61",
+   "name": "Tanzböden",
+   "name_ascii": "Tanzboeden",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Tanzböden"
+   ],
+   "osm_ids": [
+    466995890,
+    466995896
+   ],
+   "osm_len_m": 553,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41201",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:62",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "62",
+   "name": "Tanzböden Direkte",
+   "name_ascii": "Tanzboeden Direkte",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Tanzböden Direkte"
+   ],
+   "osm_ids": [
+    100867089
+   ],
+   "osm_len_m": 417,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41202",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:63",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "63",
+   "name": "Osthang Einfahrt",
+   "name_ascii": "Osthang Einfahrt",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Osthang Einfahrt"
+   ],
+   "osm_ids": [
+    46732288
+   ],
+   "osm_len_m": 1299,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41200",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:64",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "64",
+   "name": "St. Christoph",
+   "name_ascii": "St. Christoph",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "St. Christoph"
+   ],
+   "osm_ids": [
+    100867096,
+    110063201,
+    580582714
+   ],
+   "osm_len_m": 2933,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41203",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:65",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "65",
+   "name": "Maiensee",
+   "name_ascii": "Maiensee",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Maiensee"
+   ],
+   "osm_ids": [
+    110063207,
+    581000066,
+    1381606586
+   ],
+   "osm_len_m": 1253,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41204",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:66",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "66",
+   "name": "Arlbergpassroute",
+   "name_ascii": "Arlbergpassroute",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Arlbergpassroute"
+   ],
+   "osm_ids": [
+    252508734
+   ],
+   "osm_len_m": 1173,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41246",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:75",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "75",
+   "name": "Arlbergfilmrinne",
+   "name_ascii": "Arlbergfilmrinne",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Arlbergfilmrinne"
+   ],
+   "osm_ids": [
+    252508736
+   ],
+   "osm_len_m": 861,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41247",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:76",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "76",
+   "name": "Arlenmähder",
+   "name_ascii": "Arlenmaehder",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Arlenmähder"
+   ],
+   "osm_ids": [
+    31776221,
+    31776648,
+    1207008127
+   ],
+   "osm_len_m": 1668,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41138",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:77",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "77",
+   "name": "Pfannenbach",
+   "name_ascii": "Pfannenbach",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Pfannenbach"
+   ],
+   "osm_ids": [
+    92503889
+   ],
+   "osm_len_m": 1196,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41139",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:78",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "78",
+   "name": "Ulmerhütte",
+   "name_ascii": "Ulmerhuette",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Ulmer Hütte"
+   ],
+   "osm_ids": [
+    25661754,
+    48199772,
+    1447083918
+   ],
+   "osm_len_m": 1227,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41206",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:79",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "79",
+   "name": "Schindlerhänge",
+   "name_ascii": "Schindlerhaenge",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Schindlerhänge"
+   ],
+   "osm_ids": [
+    100855771
+   ],
+   "osm_len_m": 612,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41142",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:80",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "80",
+   "name": "Innere Schweinströge",
+   "name_ascii": "Innere Schweinstroege",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Innere Schweinströge"
+   ],
+   "osm_ids": [
+    46732287,
+    100855757,
+    110063203,
+    760021921,
+    1207008128
+   ],
+   "osm_len_m": 1330,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41207",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:85",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "85",
+   "name": "Valfagehrjoch",
+   "name_ascii": "Valfagehrjoch",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Valfagehrjoch"
+   ],
+   "osm_ids": [
+    48199775,
+    54255149
+   ],
+   "osm_len_m": 1541,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41208",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:86",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "86",
+   "name": "Schindlerkar",
+   "name_ascii": "Schindlerkar",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Schindlerkar"
+   ],
+   "osm_ids": [
+    31776783,
+    197101481
+   ],
+   "osm_len_m": 2226,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41143",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Famous Schindler Kar ski route."
+  },
+  {
+   "key": "st-anton:87",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "87",
+   "name": "Schindlerkar Steilhang",
+   "name_ascii": "Schindlerkar Steilhang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Schindlerkar Steilhang"
+   ],
+   "osm_ids": [
+    31776784
+   ],
+   "osm_len_m": 651,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41144",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Famous Schindler Kar ski route."
+  },
+  {
+   "key": "st-anton:88",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "88",
+   "name": "Untere Schweinströge",
+   "name_ascii": "Untere Schweinstroege",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Untere Schweinströge"
+   ],
+   "osm_ids": [
+    580582712
+   ],
+   "osm_len_m": 490,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41145",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:90",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "90",
+   "name": "Mattunjoch",
+   "name_ascii": "Mattunjoch",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Mattunjoch"
+   ],
+   "osm_ids": [
+    48199771
+   ],
+   "osm_len_m": 2214,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41146",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Famous Mattun / Mattunjoch ski route below the Valluga."
+  },
+  {
+   "key": "st-anton:91",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "91",
+   "name": "Knoppenkar",
+   "name_ascii": "Knoppenkar",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Knoppenkar"
+   ],
+   "osm_ids": [
+    583657859
+   ],
+   "osm_len_m": 454,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41243",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:92",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "92",
+   "name": "Vallugagrat",
+   "name_ascii": "Vallugagrat",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Vallugagrat"
+   ],
+   "osm_ids": [
+    156122803,
+    216147027,
+    433463381
+   ],
+   "osm_len_m": 923,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41140",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Vallugagrat: highest piste reached by Valluga I. The Valluga summit (Valluga II cable car) is not a run: skiers may only ride up with a professional guide and ski off-piste (skiarlberg.at St. Anton freeriding page)."
+  },
+  {
+   "key": "st-anton:100",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "100",
+   "name": "Valfagehr",
+   "name_ascii": "Valfagehr",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Valfagehr"
+   ],
+   "osm_ids": [
+    25649939,
+    25649942,
+    31777039,
+    481818313,
+    552249083,
+    552249085,
+    570559612,
+    1385037716,
+    1385037718,
+    1461952921
+   ],
+   "osm_len_m": 3691,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41188",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:101",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "101",
+   "name": "Pfannenköpfe",
+   "name_ascii": "Pfannenkoepfe",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Pfannenköpfe",
+    "Skiroute 101 - Pfannenköpfe"
+   ],
+   "osm_ids": [
+    92734979,
+    182013016
+   ],
+   "osm_len_m": 2354,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41191",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:102",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "102",
+   "name": "Rauztobel",
+   "name_ascii": "Rauztobel",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Rauztobel"
+   ],
+   "osm_ids": [
+    29711336,
+    29712499,
+    92734984,
+    481822285,
+    1235825806
+   ],
+   "osm_len_m": 2742,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41183",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:103a",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "103",
+   "name": "Mittelstation–Rauz-Stuben",
+   "name_ascii": "Mittelstation-Rauz-Stuben",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Mittelstation - Rauz - Stuben"
+   ],
+   "osm_ids": [
+    29712319,
+    29712517,
+    92734995,
+    1385099880
+   ],
+   "osm_len_m": 2574,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41181",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "length_source": null,
+   "notes": "Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\".",
+   "osm_ids_research": [
+    29712319,
+    29712517,
+    92113113,
+    92734995,
+    1385099880,
+    1385389978
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
+  },
+  {
+   "key": "st-anton:103b",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "103",
+   "name": "Mittelstation–Rauz-Stuben",
+   "name_ascii": "Mittelstation-Rauz-Stuben",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Mittelstation - Rauz - Stuben"
+   ],
+   "osm_ids": [
+    92113113,
+    1385389978
+   ],
+   "osm_len_m": 2574,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41182",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "notes": "Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\".",
+   "osm_ids_research": [
+    29712319,
+    29712517,
+    92113113,
+    92734995,
+    1385099880,
+    1385389978
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
+  },
+  {
+   "key": "st-anton:104",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "104",
+   "name": "Mittelstation - Passage - Stuben",
+   "name_ascii": "Mittelstation - Passage - Stuben",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Mittelstation - Passage - Stuben"
+   ],
+   "osm_ids": [
+    92734986,
+    92734994,
+    1394494054,
+    1394494055
+   ],
+   "osm_len_m": 2902,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41184",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:105",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "105",
+   "name": "Seelehang",
+   "name_ascii": "Seelehang",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Seelehang"
+   ],
+   "osm_ids": [
+    29711725,
+    29712112,
+    29712220
+   ],
+   "osm_len_m": 2149,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41185",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:106",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "106",
+   "name": "Albona",
+   "name_ascii": "Albona",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Albona-Direkte"
+   ],
+   "osm_ids": [
+    92735005,
+    1385392055
+   ],
+   "osm_len_m": 1705,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41187",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:107",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "107",
+   "name": "Sonnleiten",
+   "name_ascii": "Sonnleiten",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Sonnleiten"
+   ],
+   "osm_ids": [
+    29711822,
+    29711851,
+    92734988,
+    92735007,
+    481615667,
+    1385470253,
+    1385470254
+   ],
+   "osm_len_m": 2302,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41186",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:piste-angerlift",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Angerlift",
+   "name_ascii": "Piste Angerlift",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Piste Angerlift"
+   ],
+   "osm_ids": [
+    1385515395
+   ],
+   "osm_len_m": 107,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41189",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "st-anton:piste-walchlift",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Walchlift",
+   "name_ascii": "Piste Walchlift",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Piste Walchlift"
+   ],
+   "osm_ids": [
+    110299701,
+    110299704
+   ],
+   "osm_len_m": 810,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41190",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:piste-rauzlift",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Rauzlift",
+   "name_ascii": "Piste Rauzlift",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [],
+   "osm_ids": [],
+   "osm_len_m": null,
+   "in_osm": false,
+   "status": "live_list_only",
+   "map_id": "R_41257",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "st-anton:piste-fun-slope",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Fun Slope",
+   "name_ascii": "Piste Fun Slope",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [],
+   "osm_ids": [],
+   "osm_len_m": null,
+   "in_osm": false,
+   "status": "live_list_only",
+   "map_id": "R_41256",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "st-anton:piste-kindlisfeldlift",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Kindlisfeldlift",
+   "name_ascii": "Piste Kindlisfeldlift",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Piste Kindlisfeldlift"
+   ],
+   "osm_ids": [
+    441155106
+   ],
+   "osm_len_m": 235,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41159",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:piste-muldenlift",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Muldenlift",
+   "name_ascii": "Piste Muldenlift",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Piste Muldenlift"
+   ],
+   "osm_ids": [
+    29713425
+   ],
+   "osm_len_m": 329,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41160",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:piste-nassereinlift",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Nassereinlift",
+   "name_ascii": "Piste Nassereinlift",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Piste Nassereinlift"
+   ],
+   "osm_ids": [
+    583814345,
+    583814347
+   ],
+   "osm_len_m": 549,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41161",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:piste-nasserein-kinderpark",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Nasserein-Kinderpark",
+   "name_ascii": "Piste Nasserein-Kinderpark",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Piste Nasserein - Kinderpark"
+   ],
+   "osm_ids": [
+    29713436
+   ],
+   "osm_len_m": 284,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41162",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "st-anton:piste-uebungslifte-gampen-i-ii",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "Piste Übungslifte Gampen I + II",
+   "name_ascii": "Piste Uebungslifte Gampen I + II",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Piste Übungslift Gampen I + II"
+   ],
+   "osm_ids": [
+    441160631,
+    1077442090
+   ],
+   "osm_len_m": 444,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41163",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "st-anton:108",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "108",
+   "name": "Direktzufahrt Albona",
+   "name_ascii": "Direktzufahrt Albona",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Direktzufahrt Albona"
+   ],
+   "osm_ids": [
+    1124199663
+   ],
+   "osm_len_m": 540,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41268",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
+  },
+  {
+   "key": "st-anton:67",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": "67",
+   "name": "Bachseite",
+   "name_ascii": "Bachseite",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Bachseite"
+   ],
+   "osm_ids": [
+    582024396
+   ],
+   "osm_len_m": 656,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_108373",
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "lech-zuers:120",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "120",
+   "name": "Hexenboden Standard",
+   "name_ascii": "Hexenboden Standard",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hexenboden Standard"
+   ],
+   "osm_ids": [
+    466961569
+   ],
+   "osm_len_m": 423,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41400",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:121",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "121",
+   "name": "Tonisböden",
+   "name_ascii": "Tonisboeden",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Tonisböden"
+   ],
+   "osm_ids": [
+    132547651
+   ],
+   "osm_len_m": 742,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41407",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:122",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "122",
+   "name": "Pazieltal",
+   "name_ascii": "Pazieltal",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Pazieltal"
+   ],
+   "osm_ids": [
+    251692369
+   ],
+   "osm_len_m": 1259,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41408",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:123",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "123",
+   "name": "Familienabfahrt",
+   "name_ascii": "Familienabfahrt",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Familienabfahrt"
+   ],
+   "osm_ids": [
+    29980398,
+    46732248,
+    120712104,
+    120712105,
+    133849428,
+    251692370,
+    1249858293,
+    1383788368,
+    1384648719,
+    1471910849,
+    1471910850
+   ],
+   "osm_len_m": 5100,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41387",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:124",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "124",
+   "name": "Südhang",
+   "name_ascii": "Suedhang",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Südhang"
+   ],
+   "osm_ids": [
+    466970568
+   ],
+   "osm_len_m": 298,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41505",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:125",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "125",
+   "name": "Hexenboden Direkte",
+   "name_ascii": "Hexenboden Direkte",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hexenboden Direkte"
+   ],
+   "osm_ids": [
+    29980395,
+    1384647069,
+    1384793079,
+    1384793080,
+    1384793082
+   ],
+   "osm_len_m": 1811,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41411",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "white_ring_leg": {
+    "length_m": 1798,
+    "drop_m": 466,
+    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
+   },
+   "notes": "Official White Ring facts table gives this leg as 1798 m long with 466 m drop (the leg may not cover the whole run, so the card does not use it)."
+  },
+  {
+   "key": "lech-zuers:126",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "126",
+   "name": "Obere Familienabfahrt",
+   "name_ascii": "Obere Familienabfahrt",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Obere Familienabfahrt"
+   ],
+   "osm_ids": [
+    46732257,
+    1384771273
+   ],
+   "osm_len_m": 1528,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41394",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:127",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "127",
+   "name": "Trittalp",
+   "name_ascii": "Trittalp",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Trittalp"
+   ],
+   "osm_ids": [
+    148855666
+   ],
+   "osm_len_m": 402,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41506",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:128",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "128",
+   "name": "Übungshang",
+   "name_ascii": "Uebungshang",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Übungshang"
+   ],
+   "osm_ids": [
+    482221371,
+    1384467136,
+    1384547342,
+    1384547343
+   ],
+   "osm_len_m": 1075,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41507",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:129",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "129",
+   "name": "Tobelmähder",
+   "name_ascii": "Tobelmaehder",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Tobelmähder"
+   ],
+   "osm_ids": [
+    580582715
+   ],
+   "osm_len_m": 815,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41432",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:134",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "134",
+   "name": "Balmen",
+   "name_ascii": "Balmen",
+   "map_name": "Balmen oben",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Balmen"
+   ],
+   "osm_ids": [
+    29980392
+   ],
+   "osm_len_m": 1397,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41415",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Balmen oben\" (live table: \"Balmen\")."
+  },
+  {
+   "key": "lech-zuers:135",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "135",
+   "name": "Hübner Hang",
+   "name_ascii": "Huebner Hang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Hübner Hang"
+   ],
+   "osm_ids": [
+    1384435867,
+    1551998081
+   ],
+   "osm_len_m": 769,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41477",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:136",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "136",
+   "name": "Skiweg Trittkopf",
+   "name_ascii": "Skiweg Trittkopf",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Skiweg Trittkopf"
+   ],
+   "osm_ids": [
+    149174683
+   ],
+   "osm_len_m": 686,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41476",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:137",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "137",
+   "name": "Zwischenabfahrt",
+   "name_ascii": "Zwischenabfahrt",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Zwischenabfahrt"
+   ],
+   "osm_ids": [
+    1384435868
+   ],
+   "osm_len_m": 728,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41416",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:138",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "138",
+   "name": "Skiweg Ochsenboden",
+   "name_ascii": "Skiweg Ochsenboden",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Skiweg Ochsenboden"
+   ],
+   "osm_ids": [
+    462621916
+   ],
+   "osm_len_m": 775,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41508",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "notes": "Name blank on the skiarlberg.at live table; number and name from the official Ski Guide 2026/27 map legend (F8, 2 Dec 2026).",
+   "name_source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132 (Ski Guide 2026/27 legend; the live-table row has a blank name)"
+  },
+  {
+   "key": "lech-zuers:139",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "139",
+   "name": "Ochsenboden",
+   "name_ascii": "Ochsenboden",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Ochsenboden"
+   ],
+   "osm_ids": [
+    549661077,
+    567126722
+   ],
+   "osm_len_m": 2111,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41436",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:144",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "144",
+   "name": "Muggengrat - Täli",
+   "name_ascii": "Muggengrat - Taeli",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Muggengrat - Täli"
+   ],
+   "osm_ids": [
+    29494024,
+    582619198
+   ],
+   "osm_len_m": 4181,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41401",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:145",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "145",
+   "name": "Muggengrat - Zürsersee",
+   "name_ascii": "Muggengrat - Zuersersee",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Muggengrat - Zürsersee"
+   ],
+   "osm_ids": [
+    56222602,
+    258497420,
+    1383788362
+   ],
+   "osm_len_m": 2313,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41384",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:150",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "150",
+   "name": "Muggengrat",
+   "name_ascii": "Muggengrat",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [],
+   "osm_ids": [],
+   "osm_len_m": null,
+   "in_osm": false,
+   "status": "current",
+   "map_id": "R_41509",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:151",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "151",
+   "name": "Jazzi",
+   "name_ascii": "Jazzi",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Jazzi"
+   ],
+   "osm_ids": [
+    29980391,
+    1383944509
+   ],
+   "osm_len_m": 1750,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41403",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:152",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "152",
+   "name": "Tanzböden",
+   "name_ascii": "Tanzboeden",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Tanzböden"
+   ],
+   "osm_ids": [
+    148855677
+   ],
+   "osm_len_m": 606,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41418",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:153",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "153",
+   "name": "Mähder",
+   "name_ascii": "Maehder",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Mähder"
+   ],
+   "osm_ids": [
+    567909879
+   ],
+   "osm_len_m": 957,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41404",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:154",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "154",
+   "name": "Sonnenberg",
+   "name_ascii": "Sonnenberg",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Sonnenberg"
+   ],
+   "osm_ids": [
+    251699532
+   ],
+   "osm_len_m": 854,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41417",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "notes": "Name blank on the skiarlberg.at live table; number and name from the official Ski Guide 2026/27 map legend (F8, 2 Dec 2026).",
+   "name_source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132 (Ski Guide 2026/27 legend; the live-table row has a blank name)"
+  },
+  {
+   "key": "lech-zuers:155",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "155",
+   "name": "Seekopf Run",
+   "name_ascii": "Seekopf Run",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Seekopf Run"
+   ],
+   "osm_ids": [
+    148855679,
+    1551999949
+   ],
+   "osm_len_m": 1015,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41443",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:156",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "156",
+   "name": "Linherabfahrt",
+   "name_ascii": "Linherabfahrt",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Linheraabfahrt"
+   ],
+   "osm_ids": [
+    148855661
+   ],
+   "osm_len_m": 1248,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41405",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:157",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "157",
+   "name": "Seekopf Standard",
+   "name_ascii": "Seekopf Standard",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Seekopf Standard"
+   ],
+   "osm_ids": [
+    148994418,
+    1383944506,
+    1383944510
+   ],
+   "osm_len_m": 2276,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41385",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:158",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "158",
+   "name": "Hohe Standard",
+   "name_ascii": "Hohe Standard",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hohe Standard"
+   ],
+   "osm_ids": [
+    251699527,
+    251699529
+   ],
+   "osm_len_m": 1215,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41406",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:159",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "159",
+   "name": "Madlochalm",
+   "name_ascii": "Madlochalm",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Madlochalm"
+   ],
+   "osm_ids": [
+    29980389,
+    203985211,
+    203985214,
+    1051549042,
+    1383944507,
+    1384195716
+   ],
+   "osm_len_m": 3551,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41386",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:160",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "160",
+   "name": "Wiesele",
+   "name_ascii": "Wiesele",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Wiesele"
+   ],
+   "osm_ids": [
+    580231918
+   ],
+   "osm_len_m": 2202,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41492",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:165",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "165",
+   "name": "Madloch - Zürsersee",
+   "name_ascii": "Madloch - Zuersersee",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Madloch - Zürsersee"
+   ],
+   "osm_ids": [
+    251699528,
+    1384195717
+   ],
+   "osm_len_m": 2517,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41402",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:170",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "170",
+   "name": "Madloch - Zug",
+   "name_ascii": "Madloch - Zug",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Madloch - Zug",
+    "Skiroute 170 - Madloch - Zug"
+   ],
+   "osm_ids": [
+    167168339,
+    203370169,
+    203763851,
+    1384291371
+   ],
+   "osm_len_m": 3958,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41420",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "white_ring_leg": {
+    "length_m": 4187,
+    "drop_m": 954,
+    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
+   },
+   "notes": "Official White Ring facts table gives this leg as 4187 m long with 954 m drop (the leg may not cover the whole run, so the card does not use it). Madloch-Zug is a ski route and is part of Der Weisse Ring."
+  },
+  {
+   "key": "lech-zuers:171",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "171",
+   "name": "Rinderhütte",
+   "name_ascii": "Rinderhuette",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Rinderhütte"
+   ],
+   "osm_ids": [
+    580671971
+   ],
+   "osm_len_m": 569,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41419",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:172",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "172",
+   "name": "Madloch - Zug",
+   "name_ascii": "Madloch - Zug",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Madloch - Zug",
+    "Skiroute - Madloch-Zug"
+   ],
+   "osm_ids": [
+    167168337,
+    208439205
+   ],
+   "osm_len_m": 1535,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41421",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:173",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "173",
+   "name": "Madloch - Lech",
+   "name_ascii": "Madloch - Lech",
+   "map_name": "Rinderhütte-Lech",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Rinderhütte -Lech - Lech"
+   ],
+   "osm_ids": [
+    251699531
+   ],
+   "osm_len_m": 2383,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41433",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Rinderhütte-Lech\" (live table: \"Madloch - Lech\"). Different name, not just spelling: confirm which name the 2026/27 signage uses.",
+   "confirm": true
+  },
+  {
+   "key": "lech-zuers:177",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "177",
+   "name": "Zugertobel",
+   "name_ascii": "Zugertobel",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Zugertobel"
+   ],
+   "osm_ids": [
+    197645453,
+    203370167,
+    1384291369
+   ],
+   "osm_len_m": 3155,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41430",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:178",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "178",
+   "name": "Zuppert",
+   "name_ascii": "Zuppert",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Zuppert"
+   ],
+   "osm_ids": [
+    203370168
+   ],
+   "osm_len_m": 1801,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41431",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:180",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "180",
+   "name": "Monzabonsee",
+   "name_ascii": "Monzabonsee",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Monzabonsee"
+   ],
+   "osm_ids": [
+    149174685,
+    1382782705
+   ],
+   "osm_len_m": 2798,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41392",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:181",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "181",
+   "name": "Steinmännle",
+   "name_ascii": "Steinmaennle",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Steinmännle"
+   ],
+   "osm_ids": [
+    105896651
+   ],
+   "osm_len_m": 1660,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41510",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "white_ring_leg": {
+    "length_m": 1634,
+    "drop_m": 366,
+    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
+   },
+   "notes": "Official White Ring facts table gives this leg as 1634 m long with 366 m drop (the leg may not cover the whole run, so the card does not use it)."
+  },
+  {
+   "key": "lech-zuers:182",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "182",
+   "name": "Rossgraben",
+   "name_ascii": "Rossgraben",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Rossgraben (grooming occasionally)"
+   ],
+   "osm_ids": [
+    251692373
+   ],
+   "osm_len_m": 1239,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41424",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:183",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "183",
+   "name": "Kurtschuss",
+   "name_ascii": "Kurtschuss",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Kurtschuss"
+   ],
+   "osm_ids": [
+    853516759
+   ],
+   "osm_len_m": 338,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41503",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:184",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "184",
+   "name": "Schüttboden",
+   "name_ascii": "Schuettboden",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schüttboden"
+   ],
+   "osm_ids": [
+    203268981
+   ],
+   "osm_len_m": 582,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41504",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:185",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "185",
+   "name": "Schüttboden-Zürs",
+   "name_ascii": "Schuettboden-Zuers",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schüttboden - Zürs"
+   ],
+   "osm_ids": [
+    132550113
+   ],
+   "osm_len_m": 1511,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41393",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "white_ring_leg": {
+    "length_m": 1607,
+    "drop_m": 248,
+    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
+   },
+   "notes": "Official White Ring facts table gives this leg as 1607 m long with 248 m drop (the leg may not cover the whole run, so the card does not use it)."
+  },
+  {
+   "key": "lech-zuers:200",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "200",
+   "name": "Kriegeralpe-Oberlech-Lech",
+   "name_ascii": "Kriegeralpe-Oberlech-Lech",
+   "map_name": "Kriegeralpe-Petersboden-Oberlech-Lech",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Kriegeralpe - Oberlech - Lech",
+    "Kriegeralpe-Oberlech-Lech"
+   ],
+   "osm_ids": [
+    25661399,
+    29980090,
+    29980095,
+    46732273,
+    128571937,
+    166719639,
+    208439208,
+    1383017482,
+    1383848535,
+    1383848536,
+    1460163810
+   ],
+   "osm_len_m": 4747,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41388",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "white_ring_leg": {
+    "length_m": 4236,
+    "drop_m": 644,
+    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
+   },
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Kriegeralpe-Petersboden-Oberlech-Lech\" (live table: \"Kriegeralpe-Oberlech-Lech\"). Official White Ring facts table gives this leg as 4236 m long with 644 m drop (the leg may not cover the whole run, so the card does not use it)."
+  },
+  {
+   "key": "lech-zuers:201",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "201",
+   "name": "Schlegelkopf-Rud Alpe-Lech",
+   "name_ascii": "Schlegelkopf-Rud Alpe-Lech",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schlegelkopf - Rudalpe - Lech"
+   ],
+   "osm_ids": [
+    46732265,
+    46732266,
+    130309382,
+    148855671,
+    148855682,
+    166719638,
+    203268991,
+    1164563735,
+    1382287776,
+    1382511391
+   ],
+   "osm_len_m": 4390,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41389",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:202",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "202",
+   "name": "Südhang",
+   "name_ascii": "Suedhang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Südhang"
+   ],
+   "osm_ids": [
+    197646048
+   ],
+   "osm_len_m": 1607,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41481",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:203",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "203",
+   "name": "Osthang",
+   "name_ascii": "Osthang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Osthang"
+   ],
+   "osm_ids": [
+    197646345
+   ],
+   "osm_len_m": 877,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41426",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:204",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "204",
+   "name": "Nordhang",
+   "name_ascii": "Nordhang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Nordhang"
+   ],
+   "osm_ids": [
+    46732268
+   ],
+   "osm_len_m": 465,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41427",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:207",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "207",
+   "name": "Hinterwies-Rud Alpe",
+   "name_ascii": "Hinterwies-Rud Alpe",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hinterwies - Rudalpe"
+   ],
+   "osm_ids": [
+    663317716,
+    1382287759,
+    1382287760,
+    1382556838
+   ],
+   "osm_len_m": 1166,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41499",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:208",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "208",
+   "name": "Waldabfahrt-Oberlech",
+   "name_ascii": "Waldabfahrt-Oberlech",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Waldabfahrt-Oberlech"
+   ],
+   "osm_ids": [
+    197647385,
+    1382287752
+   ],
+   "osm_len_m": 878,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41409",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:209",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "209",
+   "name": "Slalomhang",
+   "name_ascii": "Slalomhang",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Slalomhang"
+   ],
+   "osm_ids": [
+    321792906,
+    1382766014
+   ],
+   "osm_len_m": 904,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41422",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:210",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "210",
+   "name": "Grubenalpe-Oberlech-Lech",
+   "name_ascii": "Grubenalpe-Oberlech-Lech",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Grubenalpe - Oberlech - Lech",
+    "Grubenalpe-Oberlech-Lech"
+   ],
+   "osm_ids": [
+    128238246,
+    130882824,
+    203268982,
+    203268983,
+    203268987,
+    697612802,
+    962687318,
+    962687319,
+    972063873,
+    1061453123,
+    1382629531,
+    1382629533
+   ],
+   "osm_len_m": 4831,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41398",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:211",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "211",
+   "name": "Schlosskopf",
+   "name_ascii": "Schlosskopf",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Schlosskopf"
+   ],
+   "osm_ids": [
+    1230958849
+   ],
+   "osm_len_m": 283,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41434",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:212",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "212",
+   "name": "Schlosskopf-Lech",
+   "name_ascii": "Schlosskopf-Lech",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schlosskopf-Lech"
+   ],
+   "osm_ids": [
+    560008452,
+    1382669652
+   ],
+   "osm_len_m": 921,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41399",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:215",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "215",
+   "name": "Langerzug",
+   "name_ascii": "Langerzug",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Langer Zug"
+   ],
+   "osm_ids": [
+    29979785,
+    56222601
+   ],
+   "osm_len_m": 4631,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41423",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "notes": "Langer Zug: promoted by Ski Arlberg as one of the steepest ski runs in the world."
+  },
+  {
+   "key": "lech-zuers:216",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "216",
+   "name": "Tannegg",
+   "name_ascii": "Tannegg",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Tannegg"
+   ],
+   "osm_ids": [
+    149488240
+   ],
+   "osm_len_m": 1410,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41425",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:217",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "217",
+   "name": "Schafalp",
+   "name_ascii": "Schafalp",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Abfahrt Schafalp"
+   ],
+   "osm_ids": [
+    853516758
+   ],
+   "osm_len_m": 736,
+   "in_osm": true,
+   "status": "live_list_only",
+   "map_id": "R_41533",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "lech-zuers:218",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "218",
+   "name": "Flühen",
+   "name_ascii": "Fluehen",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Flühen"
+   ],
+   "osm_ids": [
+    567909870,
+    567909872,
+    1383854900,
+    1383854901
+   ],
+   "osm_len_m": 904,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41523",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:220",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "220",
+   "name": "Furka-Steinmähder",
+   "name_ascii": "Furka-Steinmaehder",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Furka - Steinmähder",
+    "Furka-Steinmähder"
+   ],
+   "osm_ids": [
+    27332180,
+    29980094,
+    149174679,
+    208439203
+   ],
+   "osm_len_m": 2291,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41395",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:221",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "221",
+   "name": "Liezen",
+   "name_ascii": "Liezen",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Liezen"
+   ],
+   "osm_ids": [
+    56222603
+   ],
+   "osm_len_m": 828,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41428",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:222",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "222",
+   "name": "Furkawang",
+   "name_ascii": "Furkawang",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Furkawang"
+   ],
+   "osm_ids": [
+    197645699
+   ],
+   "osm_len_m": 669,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41429",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:223",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "223",
+   "name": "Steinmähder",
+   "name_ascii": "Steinmaehder",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Steinmähder"
+   ],
+   "osm_ids": [
+    29980096
+   ],
+   "osm_len_m": 1558,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41412",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:224",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "224",
+   "name": "Steinmähder",
+   "name_ascii": "Steinmaehder",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Steinmähder"
+   ],
+   "osm_ids": [
+    30071965
+   ],
+   "osm_len_m": 661,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41531",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:226a",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "226",
+   "name": "Geißrück",
+   "name_ascii": "Geissrueck",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Geißrück",
+    "Skiroute - Geißrück (grooming occasionally)"
+   ],
+   "osm_ids": [
+    253933667
+   ],
+   "osm_len_m": 1273,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41532",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\").",
+   "osm_ids_research": [
+    253933667,
+    253933668
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
+  },
+  {
+   "key": "lech-zuers:226b",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "226",
+   "name": "Geißrück",
+   "name_ascii": "Geissrueck",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Geißrück",
+    "Skiroute - Geißrück (grooming occasionally)"
+   ],
+   "osm_ids": [
+    253933668
+   ],
+   "osm_len_m": 1273,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41534",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\").",
+   "osm_ids_research": [
+    253933667,
+    253933668
+   ],
+   "builder": "Builder 2 Dec 2026: osm_ids split by the OSM piste:difficulty of each way (easy/classic = the blue or red half; intermediate or backcountry = the other), so the two halves of the doubled number keep their own colours"
+  },
+  {
+   "key": "lech-zuers:227",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "227",
+   "name": "Speed Sulzen",
+   "name_ascii": "Speed Sulzen",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Speed Sulzen"
+   ],
+   "osm_ids": [
+    29980097
+   ],
+   "osm_len_m": 1051,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41413",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:228",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "228",
+   "name": "Furkamähder",
+   "name_ascii": "Furkamaehder",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Furkamähder"
+   ],
+   "osm_ids": [
+    29980098
+   ],
+   "osm_len_m": 743,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41414",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:229",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "229",
+   "name": "Furkamähder",
+   "name_ascii": "Furkamaehder",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Furkamähder"
+   ],
+   "osm_ids": [
+    1382551951
+   ],
+   "osm_len_m": 286,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41511",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:235",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "235",
+   "name": "Mohnenmähder",
+   "name_ascii": "Mohnenmaehder",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Mohnenmähder"
+   ],
+   "osm_ids": [
+    25661397,
+    1460163807
+   ],
+   "osm_len_m": 2340,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41391",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:236",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "236",
+   "name": "Michischuss",
+   "name_ascii": "Michischuss",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Michischuss"
+   ],
+   "osm_ids": [
+    203618004,
+    251702652,
+    1383849065,
+    1460163809
+   ],
+   "osm_len_m": 1469,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41410",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:237",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "237",
+   "name": "Seeli",
+   "name_ascii": "Seeli",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Seeli"
+   ],
+   "osm_ids": [
+    203618003,
+    1460163808
+   ],
+   "osm_len_m": 783,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41397",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:238",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "238",
+   "name": "Hasensprung",
+   "name_ascii": "Hasensprung",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hasenspung"
+   ],
+   "osm_ids": [
+    251702651
+   ],
+   "osm_len_m": 1088,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41396",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:239",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "239",
+   "name": "zur Hasensprungbahn",
+   "name_ascii": "zur Hasensprungbahn",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Zur Hasensprungbahn"
+   ],
+   "osm_ids": [
+    46732282,
+    127683355,
+    1383017480,
+    1383848539
+   ],
+   "osm_len_m": 476,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41390",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:240",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "240",
+   "name": "Mohnenmähder",
+   "name_ascii": "Mohnenmaehder",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Mohnenmähder"
+   ],
+   "osm_ids": [
+    29980093
+   ],
+   "osm_len_m": 1218,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41500",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:241",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "241",
+   "name": "Bergeralpe",
+   "name_ascii": "Bergeralpe",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Bergeralpe (grooming occasionally)"
+   ],
+   "osm_ids": [
+    148855685
+   ],
+   "osm_len_m": 1033,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41456",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:242",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "242",
+   "name": "Muttamahd",
+   "name_ascii": "Muttamahd",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Muttamahd (grooming occasionally)"
+   ],
+   "osm_ids": [
+    56222604
+   ],
+   "osm_len_m": 602,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41435",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:243",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "243",
+   "name": "Weibermahd",
+   "name_ascii": "Weibermahd",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Weibermahd"
+   ],
+   "osm_ids": [
+    148855673,
+    381293512,
+    568520258,
+    568520259,
+    568520260,
+    1249875234
+   ],
+   "osm_len_m": 1300,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41501",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
+  },
+  {
+   "key": "lech-zuers:140",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": "140",
+   "name": "Balmen unten",
+   "name_ascii": "Balmen unten",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Balmen unten"
+   ],
+   "osm_ids": [
+    122998709
+   ],
+   "osm_len_m": 1978,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41577",
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "warth-schroecken:251",
+   "sub_area": "Warth-Schröcken",
+   "no": "251",
+   "name": "Salober",
+   "name_ascii": "Salober",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Salober"
+   ],
+   "osm_ids": [
+    135166951,
+    1383316546,
+    1383316548,
+    1383316552
+   ],
+   "osm_len_m": 1538,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41818",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:252",
+   "sub_area": "Warth-Schröcken",
+   "no": "252",
+   "name": "Flühli",
+   "name_ascii": "Fluehli",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Flühli"
+   ],
+   "osm_ids": [
+    32568881
+   ],
+   "osm_len_m": 853,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41819",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:253",
+   "sub_area": "Warth-Schröcken",
+   "no": "253",
+   "name": "Ochsakopf",
+   "name_ascii": "Ochsakopf",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Ochsakopf"
+   ],
+   "osm_ids": [
+    399075684,
+    1267747142
+   ],
+   "osm_len_m": 1253,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41820",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:254",
+   "sub_area": "Warth-Schröcken",
+   "no": "254",
+   "name": "Schöniplätz",
+   "name_ascii": "Schoeniplaetz",
+   "map_name": "Familienabfahrt",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schöniplätz",
+    "Schöniplätz/Spielboden"
+   ],
+   "osm_ids": [
+    32570987,
+    442270909,
+    442270937,
+    442270940,
+    474015518,
+    1268459886,
+    1383301336,
+    1383301337,
+    1383514971
+   ],
+   "osm_len_m": 3574,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41821",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Familienabfahrt\" (live table: \"Schöniplätz\"). Different name, not just spelling: confirm which name the 2026/27 signage uses.",
+   "confirm": true
+  },
+  {
+   "key": "warth-schroecken:255",
+   "sub_area": "Warth-Schröcken",
+   "no": "255",
+   "name": "Körbersee",
+   "name_ascii": "Koerbersee",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Körbersee"
+   ],
+   "osm_ids": [
+    135165998,
+    1249858290,
+    1383569131
+   ],
+   "osm_len_m": 1359,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41822",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:257",
+   "sub_area": "Warth-Schröcken",
+   "no": "257",
+   "name": "Spielboden",
+   "name_ascii": "Spielboden",
+   "map_name": "Spielboda",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schöniplätz/Spielboden",
+    "Spielboden"
+   ],
+   "osm_ids": [
+    135166000,
+    474015518,
+    474015523,
+    1383569132
+   ],
+   "osm_len_m": 989,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41823",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Spielboda\" (live table: \"Spielboden\")."
+  },
+  {
+   "key": "warth-schroecken:258",
+   "sub_area": "Warth-Schröcken",
+   "no": "258",
+   "name": "Auenfeld (Anschluss Lech Zürs)",
+   "name_ascii": "Auenfeld (Anschluss Lech Zuers)",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Auenfeld"
+   ],
+   "osm_ids": [
+    252261251,
+    253937502,
+    1383262447
+   ],
+   "osm_len_m": 2360,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41824",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:259",
+   "sub_area": "Warth-Schröcken",
+   "no": "259",
+   "name": "Sunnamahd",
+   "name_ascii": "Sunnamahd",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Sunnamahd"
+   ],
+   "osm_ids": [
+    32570588,
+    169234246,
+    568804104,
+    1249858291
+   ],
+   "osm_len_m": 3079,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41826",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:260",
+   "sub_area": "Warth-Schröcken",
+   "no": "260",
+   "name": "Kuchl",
+   "name_ascii": "Kuchl",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Kuchl"
+   ],
+   "osm_ids": [
+    135166956
+   ],
+   "osm_len_m": 282,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41827",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:261",
+   "sub_area": "Warth-Schröcken",
+   "no": "261",
+   "name": "Kuchl + Körb",
+   "name_ascii": "Kuchl + Koerb",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Kuchl",
+    "Kuchl + Körb",
+    "Kuchl + Körb/Jägeralpe"
+   ],
+   "osm_ids": [
+    32570619,
+    135166953,
+    135166954,
+    135167328,
+    167957290,
+    1383514969,
+    1383514970
+   ],
+   "osm_len_m": 1662,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41828",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:262",
+   "sub_area": "Warth-Schröcken",
+   "no": "262",
+   "name": "Gamssprung",
+   "name_ascii": "Gamssprung",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Gamssprung"
+   ],
+   "osm_ids": [
+    32567969
+   ],
+   "osm_len_m": 891,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41825",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:264",
+   "sub_area": "Warth-Schröcken",
+   "no": "264",
+   "name": "Schöniplatz",
+   "name_ascii": "Schoeniplatz",
+   "map_name": "Schöniplätz",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Schöniplatz"
+   ],
+   "osm_ids": [
+    135165999
+   ],
+   "osm_len_m": 324,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41833",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Schöniplätz\" (live table: \"Schöniplatz\")."
+  },
+  {
+   "key": "warth-schroecken:266",
+   "sub_area": "Warth-Schröcken",
+   "no": "266",
+   "name": "Wannenkopf",
+   "name_ascii": "Wannenkopf",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Wannenkopf"
+   ],
+   "osm_ids": [
+    135170428,
+    334848522,
+    1383004427
+   ],
+   "osm_len_m": 1066,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41842",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:267",
+   "sub_area": "Warth-Schröcken",
+   "no": "267",
+   "name": "Wartherhorn",
+   "name_ascii": "Wartherhorn",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Wartherhorn"
+   ],
+   "osm_ids": [
+    135170246,
+    1383004426
+   ],
+   "osm_len_m": 1051,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41834",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:268",
+   "sub_area": "Warth-Schröcken",
+   "no": "268",
+   "name": "Graueggen",
+   "name_ascii": "Graueggen",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Graueggen"
+   ],
+   "osm_ids": [
+    32570791
+   ],
+   "osm_len_m": 566,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41838",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:269",
+   "sub_area": "Warth-Schröcken",
+   "no": "269",
+   "name": "Dorfabfahrt",
+   "name_ascii": "Dorfabfahrt",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Dorfabfahrt"
+   ],
+   "osm_ids": [
+    334851237,
+    1383334123
+   ],
+   "osm_len_m": 696,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41869",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:270",
+   "sub_area": "Warth-Schröcken",
+   "no": "270",
+   "name": "Luchere",
+   "name_ascii": "Luchere",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Luchere"
+   ],
+   "osm_ids": [
+    32570985,
+    1459926090
+   ],
+   "osm_len_m": 1202,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41841",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:271",
+   "sub_area": "Warth-Schröcken",
+   "no": "271",
+   "name": "Wartherhorn",
+   "name_ascii": "Wartherhorn",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Wartherhorn"
+   ],
+   "osm_ids": [
+    135170248
+   ],
+   "osm_len_m": 363,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41836",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:272",
+   "sub_area": "Warth-Schröcken",
+   "no": "272",
+   "name": "Wartherhorn",
+   "name_ascii": "Wartherhorn",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Wartherhorn"
+   ],
+   "osm_ids": [
+    26072432,
+    253954848,
+    1460163268
+   ],
+   "osm_len_m": 1232,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41835",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:273",
+   "sub_area": "Warth-Schröcken",
+   "no": "273",
+   "name": "Wartherhorn",
+   "name_ascii": "Wartherhorn",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Wartherhorn"
+   ],
+   "osm_ids": [
+    255259657
+   ],
+   "osm_len_m": 412,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41862",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:274a",
+   "sub_area": "Warth-Schröcken",
+   "no": "274",
+   "name": "Rennstrecke Wartherhorn",
+   "name_ascii": "Rennstrecke Wartherhorn",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Rennstrecke Wartherhorn"
+   ],
+   "osm_ids": [
+    32567824
+   ],
+   "osm_len_m": 579,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41837",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:274b",
+   "sub_area": "Warth-Schröcken",
+   "no": "274",
+   "name": "Wartherhorn",
+   "name_ascii": "Wartherhorn",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [
+    "Rennstrecke Wartherhorn"
+   ],
+   "osm_ids": [
+    32567824
+   ],
+   "osm_len_m": 579,
+   "in_osm": true,
+   "status": "same_as:274",
+   "map_id": "R_41870",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "length_source": null,
+   "notes": "Two rows numbered 274 on the live table: \"Rennstrecke Wartherhorn\" (race course, on the map legend) and this \"Wartherhorn\" row (not separately on the map legend). Same OSM way as the race course; no length on the interactive map. Possibly a duplicate record of 274 Rennstrecke Wartherhorn.",
+   "confirm": true,
+   "builder": "Builder 2 Dec 2026: skipped as a probable duplicate of 274 (research builder_note); its name now only aliases 274"
+  },
+  {
+   "key": "warth-schroecken:275",
+   "sub_area": "Warth-Schröcken",
+   "no": "275",
+   "name": "Kleinhörnle",
+   "name_ascii": "Kleinhoernle",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Kleinhörnle"
+   ],
+   "osm_ids": [
+    135170247
+   ],
+   "osm_len_m": 971,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41840",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:276",
+   "sub_area": "Warth-Schröcken",
+   "no": "276",
+   "name": "Steffisfall",
+   "name_ascii": "Steffisfall",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Steffisfall"
+   ],
+   "osm_ids": [
+    399732025
+   ],
+   "osm_len_m": 295,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41839",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:280",
+   "sub_area": "Warth-Schröcken",
+   "no": "280",
+   "name": "Holzboden",
+   "name_ascii": "Holzboden",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Holzboden"
+   ],
+   "osm_ids": [
+    135168778
+   ],
+   "osm_len_m": 231,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41847",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:281",
+   "sub_area": "Warth-Schröcken",
+   "no": "281",
+   "name": "Holzboden",
+   "name_ascii": "Holzboden",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Holzboden"
+   ],
+   "osm_ids": [
+    135168777,
+    255259654
+   ],
+   "osm_len_m": 599,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41846",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:282",
+   "sub_area": "Warth-Schröcken",
+   "no": "282",
+   "name": "Jägeralpe",
+   "name_ascii": "Jaegeralpe",
+   "map_name": "Abfahrt Jägeralp",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Jägeralpe",
+    "Jägeralpe/Abfahrt Warth"
+   ],
+   "osm_ids": [
+    399076776,
+    399725308,
+    1383876640,
+    1424810934,
+    1459926092
+   ],
+   "osm_len_m": 2860,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41848",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Abfahrt Jägeralp\" (live table: \"Jägeralpe\")."
+  },
+  {
+   "key": "warth-schroecken:283",
+   "sub_area": "Warth-Schröcken",
+   "no": "283",
+   "name": "Walserschuss",
+   "name_ascii": "Walserschuss",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Walserschuss"
+   ],
+   "osm_ids": [
+    135169272,
+    478609178
+   ],
+   "osm_len_m": 946,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41845",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:284",
+   "sub_area": "Warth-Schröcken",
+   "no": "284",
+   "name": "Stapf",
+   "name_ascii": "Stapf",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Stapf"
+   ],
+   "osm_ids": [
+    135168772,
+    135169273,
+    255259652,
+    255259655
+   ],
+   "osm_len_m": 1395,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41844",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:285",
+   "sub_area": "Warth-Schröcken",
+   "no": "285",
+   "name": "Stapf",
+   "name_ascii": "Stapf",
+   "colour": "black",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Stapf"
+   ],
+   "osm_ids": [
+    135169274
+   ],
+   "osm_len_m": 175,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41843",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:286",
+   "sub_area": "Warth-Schröcken",
+   "no": "286",
+   "name": "Jägeralpe",
+   "name_ascii": "Jaegeralpe",
+   "map_name": "Jägeralp",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Jägeralpe",
+    "Kuchl + Körb/Jägeralpe"
+   ],
+   "osm_ids": [
+    32570619,
+    135166958
+   ],
+   "osm_len_m": 1498,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41850",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Jägeralp\" (live table: \"Jägeralpe\")."
+  },
+  {
+   "key": "warth-schroecken:290",
+   "sub_area": "Warth-Schröcken",
+   "no": "290",
+   "name": "Abfahrt Warth",
+   "name_ascii": "Abfahrt Warth",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Abfahrt Warth",
+    "Jägeralpe/Abfahrt Warth"
+   ],
+   "osm_ids": [
+    135168775,
+    399077933,
+    1383876640,
+    1384152336,
+    1424810934,
+    1460163211,
+    1558609497
+   ],
+   "osm_len_m": 3962,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41849",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:291",
+   "sub_area": "Warth-Schröcken",
+   "no": "291",
+   "name": "Bremstel",
+   "name_ascii": "Bremstel",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Bremstel"
+   ],
+   "osm_ids": [
+    32566667,
+    162826285
+   ],
+   "osm_len_m": 1189,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41829",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:292",
+   "sub_area": "Warth-Schröcken",
+   "no": "292",
+   "name": "Karhorn",
+   "name_ascii": "Karhorn",
+   "colour": "red",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Karhorn"
+   ],
+   "osm_ids": [
+    135168133,
+    1558609499
+   ],
+   "osm_len_m": 874,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41830",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:293",
+   "sub_area": "Warth-Schröcken",
+   "no": "293",
+   "name": "Karhorn",
+   "name_ascii": "Karhorn",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Karhorn"
+   ],
+   "osm_ids": [
+    32567826,
+    1383245400,
+    1383245404
+   ],
+   "osm_len_m": 1069,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41831",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:294",
+   "sub_area": "Warth-Schröcken",
+   "no": "294",
+   "name": "Hochalpe",
+   "name_ascii": "Hochalpe",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Hochalpe"
+   ],
+   "osm_ids": [
+    32568004,
+    135168132,
+    255259656,
+    1383245402,
+    1383245407,
+    1383245409
+   ],
+   "osm_len_m": 2205,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41832",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:301",
+   "sub_area": "Warth-Schröcken",
+   "no": "301",
+   "name": "Walserschuss",
+   "name_ascii": "Walserschuss",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Walserschuss"
+   ],
+   "osm_ids": [
+    550111964
+   ],
+   "osm_len_m": 221,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41851",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:302",
+   "sub_area": "Warth-Schröcken",
+   "no": "302",
+   "name": "Walserstutz",
+   "name_ascii": "Walserstutz",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "extreme ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Walserstutz"
+   ],
+   "osm_ids": [
+    853522664
+   ],
+   "osm_len_m": 338,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41852",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:303",
+   "sub_area": "Warth-Schröcken",
+   "no": "303",
+   "name": "Wolfegg",
+   "name_ascii": "Wolfegg",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Wolfegg"
+   ],
+   "osm_ids": [
+    580671980
+   ],
+   "osm_len_m": 688,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41853",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:304",
+   "sub_area": "Warth-Schröcken",
+   "no": "304",
+   "name": "Bildegg",
+   "name_ascii": "Bildegg",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Bildegg"
+   ],
+   "osm_ids": [
+    1383333136
+   ],
+   "osm_len_m": 516,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41854",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:305",
+   "sub_area": "Warth-Schröcken",
+   "no": "305",
+   "name": "Adler",
+   "name_ascii": "Adler",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Adler"
+   ],
+   "osm_ids": [
+    1357051325
+   ],
+   "osm_len_m": 1743,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41855",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:307a",
+   "sub_area": "Warth-Schröcken",
+   "no": "307",
+   "name": "Sichelmahd",
+   "name_ascii": "Sichelmahd",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [],
+   "osm_ids": [],
+   "osm_len_m": null,
+   "in_osm": false,
+   "status": "current",
+   "map_id": "R_136904",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "length_source": null
+  },
+  {
+   "key": "warth-schroecken:308",
+   "sub_area": "Warth-Schröcken",
+   "no": "308",
+   "name": "Falken",
+   "name_ascii": "Falken",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Falken"
+   ],
+   "osm_ids": [
+    253937508
+   ],
+   "osm_len_m": 503,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41856",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:309",
+   "sub_area": "Warth-Schröcken",
+   "no": "309",
+   "name": "Älpele (Dorf Schröcken)",
+   "name_ascii": "Aelpele (Dorf Schroecken)",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Älpele (Dorfabfahrt Schröcken)"
+   ],
+   "osm_ids": [
+    697827548
+   ],
+   "osm_len_m": 2673,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41857",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "key": "warth-schroecken:310",
+   "sub_area": "Warth-Schröcken",
+   "no": "310",
+   "name": "Nesslegg - Schröcken",
+   "name_ascii": "Nesslegg - Schroecken",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "on_2026_27_map": true,
+   "osm_names": [
+    "Skiroute - Nesslegg - Schröcken"
+   ],
+   "osm_ids": [
+    527160812,
+    663301169,
+    663301170,
+    1249870423,
+    1249870424,
+    1383600032
+   ],
+   "osm_len_m": 4303,
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41872",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "notes": "Name blank on the skiarlberg.at live table; number and name from the official Ski Guide 2026/27 map legend (F8, 2 Dec 2026).",
+   "name_source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132 (Ski Guide 2026/27 legend; the live-table row has a blank name)"
+  },
+  {
+   "key": "warth-schroecken:paulis-abenteuerland",
+   "sub_area": "Warth-Schröcken",
+   "no": null,
+   "name": "Paulis Abenteuerland",
+   "name_ascii": "Paulis Abenteuerland",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [],
+   "osm_ids": [],
+   "osm_len_m": null,
+   "in_osm": false,
+   "status": "live_list_only",
+   "map_id": "R_60614",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "length_source": null,
+   "notes": "Children's adventure area listed as an easy slope on the live table (no number)."
+  },
+  {
+   "key": "warth-schroecken:307b",
+   "sub_area": "Warth-Schröcken",
+   "no": "307",
+   "name": "Skiroute",
+   "name_ascii": "Skiroute",
+   "map_name": "Sichelmahd",
+   "colour": "ski route",
+   "kind": "U",
+   "route_grade": "ski route",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": false,
+   "on_2026_27_map": false,
+   "osm_names": [],
+   "osm_ids": [],
+   "osm_len_m": null,
+   "in_osm": false,
+   "status": "likely_obsolete",
+   "map_id": "R_136844",
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
+   "length_source": null,
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Sichelmahd\" (live table: \"Skiroute\"). Only in the all-area live table (not the Warth-Schröcken table) and not on the map legend; 307 on the map is Sichelmahd. Probably a duplicate/placeholder record.",
+   "confirm": true,
+   "builder": "Builder 2 Dec 2026: skipped, stray \"Skiroute\" row (research builder_note)"
+  },
+  {
+   "key": "st-anton:stanton-park",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "STANTON PARK",
+   "name_ascii": "STANTON PARK",
+   "colour": "park",
+   "kind": "park",
+   "length_m": null,
+   "osm_names": [
+    "SANTON Park"
+   ],
+   "osm_ids": [
+    92519649
+   ],
+   "in_osm": true,
+   "status": "current",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Rendl mountain station)"
+  },
+  {
+   "key": "lech-zuers:lech-snowpark",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": null,
+   "name": "Lech Snowpark",
+   "name_ascii": "Lech Snowpark",
+   "colour": "park",
+   "kind": "park",
+   "length_m": null,
+   "osm_names": [
+    "Snowpark Lech"
+   ],
+   "osm_ids": [
+    568232799
+   ],
+   "in_osm": true,
+   "status": "current",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Schlegelkopfbahn)"
+  },
+  {
+   "key": "lech-zuers:lech-familypark",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": null,
+   "name": "Lech Familypark",
+   "name_ascii": "Lech Familypark",
+   "colour": "park",
+   "kind": "park",
+   "length_m": null,
+   "osm_names": [],
+   "osm_ids": [],
+   "in_osm": false,
+   "status": "current",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Schlosskopfbahn)"
+  }
+ ],
+ "ski_routes": {
+  "count": 55,
+  "by_grade": {
+   "extreme ski route": 22,
+   "ski route": 33
+  },
+  "by_sub_area": {
+   "St. Anton – St. Christoph – Stuben": 20,
+   "Lech – Oberlech – Zürs": 25,
+   "Warth-Schröcken": 10
+  },
+  "keys": [
+   "st-anton:3",
+   "st-anton:4",
+   "st-anton:7",
+   "st-anton:10",
+   "st-anton:16",
+   "st-anton:32",
+   "st-anton:40",
+   "st-anton:41",
+   "st-anton:51",
+   "st-anton:54",
+   "st-anton:66",
+   "st-anton:75",
+   "st-anton:79",
+   "st-anton:86",
+   "st-anton:87",
+   "st-anton:88",
+   "st-anton:90",
+   "st-anton:91",
+   "st-anton:101",
+   "st-anton:67",
+   "lech-zuers:129",
+   "lech-zuers:135",
+   "lech-zuers:136",
+   "lech-zuers:139",
+   "lech-zuers:152",
+   "lech-zuers:154",
+   "lech-zuers:155",
+   "lech-zuers:160",
+   "lech-zuers:170",
+   "lech-zuers:171",
+   "lech-zuers:172",
+   "lech-zuers:173",
+   "lech-zuers:177",
+   "lech-zuers:178",
+   "lech-zuers:182",
+   "lech-zuers:202",
+   "lech-zuers:203",
+   "lech-zuers:204",
+   "lech-zuers:211",
+   "lech-zuers:216",
+   "lech-zuers:221",
+   "lech-zuers:222",
+   "lech-zuers:226b",
+   "lech-zuers:241",
+   "lech-zuers:242",
+   "warth-schroecken:301",
+   "warth-schroecken:302",
+   "warth-schroecken:303",
+   "warth-schroecken:304",
+   "warth-schroecken:305",
+   "warth-schroecken:307a",
+   "warth-schroecken:308",
+   "warth-schroecken:309",
+   "warth-schroecken:310",
+   "warth-schroecken:307b"
+  ],
+  "note": "Ski routes (kind \"U\") are marked and avalanche-secured but not groomed or patrolled like pistes. route_grade \"extreme ski route\" = the map's Skiroute (hard). They are also in runs[] with colour \"ski route\"."
+ },
+ "parks": [
+  {
+   "key": "st-anton:stanton-park",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "name": "STANTON PARK",
+   "name_ascii": "STANTON PARK",
+   "colour": "park",
+   "kind": "park",
+   "location": "at the Rendl mountain station",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
+  },
+  {
+   "key": "lech-zuers:lech-snowpark",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "name": "Lech Snowpark",
+   "name_ascii": "Lech Snowpark",
+   "colour": "park",
+   "kind": "park",
+   "location": "at the Schlegelkopfbahn",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
+  },
+  {
+   "key": "lech-zuers:lech-familypark",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "name": "Lech Familypark",
+   "name_ascii": "Lech Familypark",
+   "colour": "park",
+   "kind": "park",
+   "location": "at the Schlosskopfbahn",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
+  }
+ ],
+ "fun_slopes": [
+  {
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "name": "Fun Slope (Galzig, at the Osthangbahn / Tanzbödenbahn)",
+   "in_runs_as": "st-anton:piste-fun-slope",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
+  },
+  {
+   "sub_area": "Lech – Oberlech – Zürs",
+   "name": "Lech Funslope (at the Schlosskopfbahn)",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
+  },
+  {
+   "sub_area": "Warth-Schröcken",
+   "name": "Fun slope at the Wannenkopfbahn",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "confirm": true,
+   "note": "Warth-Schröcken highlights page names a \"Steffisalp fun slope\" instead; same or different slope not settled.",
+   "alt_source": "https://www.skiarlberg.at/en/warth-schroecken/winter/highlights-in-the-ski-resort"
+  },
+  {
+   "sub_area": "Warth-Schröcken",
+   "name": "Funcross Karhorn (at the Karhornbahn)",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "alt_source": "https://www.skiarlberg.at/en/warth-schroecken/winter/highlights-in-the-ski-resort"
+  }
+ ],
+ "suggested_loops": [
+  {
+   "id": "der-weisse-ring",
+   "name": "Der Weisse Ring (The White Ring)",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "start_village": "Lech (Rüfikopfbahn valley station); other marked start points: Seekopfbahn / Zürserseebahn (Zürs), Zugerbergbahn (Zug)",
+   "summary": "Signposted ski circuit from Lech via Zürs, Zug and Oberlech back to Lech; easy and intermediate runs plus one ski route (170 Madloch-Zug); half-day.",
+   "official_length_m": 21688,
+   "official_drop_m": 5439,
+   "headline": "about 22 km and about 5,500 vertical metres; 6 cable cars and lifts",
+   "steps": [
+    {
+     "step": "1",
+     "type": "lift",
+     "name": "Rüfikopf I + II",
+     "length_m": 2131,
+     "drop_m": 890
+    },
+    {
+     "step": "2",
+     "type": "run",
+     "no": "181",
+     "name": "Steinmännle",
+     "length_m": 1634,
+     "drop_m": 366,
+     "run_key": "lech-zuers:181"
+    },
+    {
+     "step": "3",
+     "type": "lift",
+     "name": "Schüttbodenlift",
+     "length_m": 590,
+     "drop_m": 155
+    },
+    {
+     "step": "4",
+     "type": "run",
+     "no": "185",
+     "name": "Schüttboden-Zürs",
+     "length_m": 1607,
+     "drop_m": 248,
+     "run_key": "lech-zuers:185"
+    },
+    {
+     "step": "5",
+     "type": "lift",
+     "name": "Trittalp",
+     "length_m": 920,
+     "drop_m": 288
+    },
+    {
+     "step": "6",
+     "type": "run",
+     "no": "125",
+     "name": "Hexenboden Direkte",
+     "length_m": 1798,
+     "drop_m": 466,
+     "run_key": "lech-zuers:125"
+    },
+    {
+     "step": "7a",
+     "type": "lift",
+     "name": "Seekopf",
+     "length_m": 1548,
+     "drop_m": 514,
+     "alternative_to": "7b"
+    },
+    {
+     "step": "7b",
+     "type": "lift",
+     "name": "Zürsersee",
+     "length_m": 1587,
+     "drop_m": 491,
+     "alternative_to": "7a"
+    },
+    {
+     "step": "8",
+     "type": "lift",
+     "name": "Madloch",
+     "length_m": 1520,
+     "drop_m": 285
+    },
+    {
+     "step": "9",
+     "type": "run",
+     "no": "170",
+     "name": "Madloch-Zug",
+     "length_m": 4187,
+     "drop_m": 954,
+     "run_key": "lech-zuers:170",
+     "note": "Ski route (not a piste)."
+    },
+    {
+     "step": "10",
+     "type": "lift",
+     "name": "Zugerberg",
+     "length_m": 1443,
+     "drop_m": 615
+    },
+    {
+     "step": "11",
+     "type": "lift",
+     "name": "Balmengrat",
+     "length_m": 222,
+     "drop_m": 5
+    },
+    {
+     "step": "12",
+     "type": "run",
+     "no": "200",
+     "name": "Kriegeralpe-Petersboden-Oberlech-Lech",
+     "length_m": 4236,
+     "drop_m": 644,
+     "run_key": "lech-zuers:200"
+    }
+   ],
+   "steps_note": "Steps, lengths and altitude differences are the official facts table (for lifts drop_m means height gained). The table has no run between the top of Seekopf/Zürsersee and the Madloch lift; The table's own rows do not add up exactly to its totals (rows give 21,836 m / 5,430 m with 7a), so the totals are confirm.",
+   "confirm": true,
+   "sources": [
+    "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+    "https://www.skiarlberg.at/api/backend/download/en/asset?id=2133"
+   ]
+  },
+  {
+   "id": "run-of-fame",
+   "name": "RUN of FAME",
+   "sub_area": "all three sectors",
+   "start_village": "St. Anton (Rendl)",
+   "summary": "Longest continuous ski circuit in the Alps: St. Anton/Rendl via Zürs and Lech to Warth and back, over the Arlberg, Flexen and Hochtannberg passes.",
+   "official_length_m": 85000,
+   "official_drop_m": 18000,
+   "steps": null,
+   "steps_note": "Step-by-step sequence not transcribed (out of scope for this card).",
+   "sources": [
+    "https://www.skiarlberg.at/api/backend/download/en/asset?id=2372",
+    "https://www.skiarlberg.at/api/backend/download/en/asset?id=841"
+   ]
+  }
+ ],
+ "validation_runs": [
+  {
+   "name": "Kriegeralpe-Petersboden-Oberlech-Lech",
+   "no": "200",
+   "key": "lech-zuers:200",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "length_m": 4236,
+   "drop_m": 644,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "osm_note": "White Ring leg figures. OSM ways with ref 200 / matching name sum ~4747 m (includes branches)."
+  },
+  {
+   "name": "Hexenboden Direkte",
+   "no": "125",
+   "key": "lech-zuers:125",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "length_m": 1798,
+   "drop_m": 466,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "osm_note": "OSM ~1811 m."
+  },
+  {
+   "name": "Steinmännle",
+   "no": "181",
+   "key": "lech-zuers:181",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "length_m": 1634,
+   "drop_m": 366,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "osm_note": "OSM ~1660 m."
+  },
+  {
+   "name": "Schüttboden-Zürs",
+   "no": "185",
+   "key": "lech-zuers:185",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "length_m": 1607,
+   "drop_m": 248,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "osm_note": "Builder 2 Dec 2026: added from the White Ring facts table (suggested_loops step) so all five White Ring run legs are checked"
+  },
+  {
+   "name": "Madloch - Zug",
+   "no": "170",
+   "key": "lech-zuers:170",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "length_m": 4187,
+   "drop_m": 954,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "osm_note": "Builder 2 Dec 2026: added from the White Ring facts table (suggested_loops step) so all five White Ring run legs are checked"
+  }
+ ],
+ "validation_note": "No official per-run drop is published for St. Anton or Warth runs (e.g. the Kandahar runs 42/52 have only the interactive-map length). St. Anton route-level check available: \"Der Weisse Rausch\" race course, Vallugagrat (start 2,640 m) to St. Anton, about 7.5 km and over 1,320 m drop, via Valfagehrjoch, Ulmer Hütte and Moos; it includes an ~150 m on-foot climb, so it is not a clean run (https://www.skiarlberg.at/en/st-anton/winter/highlights-in-the-ski-resort/the-white-thrill). Also official from the White Ring table: 185 Schüttboden-Zürs 1607 m / 248 m and 170 Madloch-Zug (ski route) 4187 m / 954 m.",
+ "flags": {
+  "official_not_in_osm": [
+   "15 Riffelkar (st-anton)",
+   "Piste Rauzlift (st-anton)",
+   "Piste Fun Slope (st-anton)",
+   "150 Muggengrat (lech-zuers)",
+   "307 Sichelmahd (warth-schroecken)",
+   "Paulis Abenteuerland (warth-schroecken)",
+   "307 Skiroute (warth-schroecken)"
+  ],
+  "osm_not_official": [
+   "ref 7a (no name) (way 46732290)",
+   "ref 225 Skiroute 225 - Stockmahd (way 251701334)",
+   "ref 230 Skiroute - Gipsloch (way 251701335)",
+   "Speed slalom (way 1249870422)",
+   "Speed Check (way 1383514968)",
+   "Aufschließungsweg Hexenboden - Ochsenboden (way 1551998079)",
+   "Multifunktionsweg Ochsenboden (way 1551998082)",
+   "plus 57 unnamed, unreferenced downhill line ways in scope (connectors/variants)"
+  ],
+  "osm_off_piste_variants": {
+   "count": 54,
+   "note": "OSM ways tagged piste:difficulty=freeride/extreme/expert without a ref: off-piste powder variants (the \"200 km of powder runs\"), not on the official run list. Not runs for v1.",
+   "names": [
+    "Abendweide",
+    "Albona Nord",
+    "Auenfelder Horn",
+    "Der Lange Tobel",
+    "Erzberg",
+    "Erzberg Standard",
+    "Flexenmähder",
+    "Fürmesle",
+    "Gampberg",
+    "Gamshang",
+    "Geißleger",
+    "Großes Stierloch",
+    "Guggis",
+    "Guggis Sattel",
+    "Götzneralpe",
+    "Hasenfluhscharte",
+    "Heuwet",
+    "Heuwetrinne",
+    "Hexenboden Nord",
+    "Hexenboden Ost",
+    "Hinteres Maroital",
+    "Hinteres Rendl",
+    "Hinterrendl",
+    "Hochkar",
+    "Jungbrunntobel",
+    "Juppenspitze",
+    "Kleines Stierloch",
+    "Klemm",
+    "Knödel",
+    "Knödel - Alpe Rauz",
+    "Leitenalm",
+    "Maienplatt",
+    "Maienwasen",
+    "Milchböden",
+    "Nasserein Schöngraben",
+    "Pfanne",
+    "Rauzmähder",
+    "Rossfall",
+    "Schafgliger",
+    "Schimmelegg",
+    "Schindlerrinnen",
+    "Schweinströge",
+    "Star Wars",
+    "Stierfall",
+    "The North Face",
+    "Trittkopf Antenne Pazieltal",
+    "Umfahrung Schüttboden",
+    "Valluga - Pazieltal",
+    "Valluga West",
+    "Valluga West Variante",
+    "Vorderes Maroital",
+    "Vorderrendl",
+    "Waldschneise",
+    "Wöster Bockbachtal"
+   ]
+  },
+  "out_of_scope_osm": {
+   "klosterle_sonnenkopf_ways_excluded": 60,
+   "note": "60 OSM downhill ways in the bbox west of lon 10.12 / south of lat 47.17 (Klösterle Sonnenkopf) excluded. Gföllberg ways (Lechtal, ~47.26 N 10.335 E) are outside Ski Arlberg and ignored.",
+   "gfoellberg_way_ids": [
+    200657225,
+    200657226
+   ]
+  },
+  "live_list_not_on_map": [
+   "Piste Angerlift",
+   "Piste Walchlift",
+   "Piste Rauzlift",
+   "Piste Fun Slope",
+   "Piste Kindlisfeldlift",
+   "Piste Muldenlift",
+   "Piste Nassereinlift",
+   "Piste Nasserein-Kinderpark",
+   "Piste Übungslifte Gampen I + II",
+   "217 Schafalp",
+   "274 Wartherhorn",
+   "Paulis Abenteuerland",
+   "307 Skiroute"
+  ],
+  "conflicts": [
+   "Name differences live table vs 2026/27 map legend: 173 \"Madloch - Lech\" vs \"Rinderhütte-Lech\"; 254 \"Schöniplätz\" vs \"Familienabfahrt\" (both confirm). Spelling-only: 134 Balmen/Balmen oben, 200 adds \"Petersboden\" on the map, 257 Spielboden/Spielboda, 264 Schöniplatz/Schöniplätz, 282 Jägeralpe/Abfahrt Jägeralp, 286 Jägeralpe/Jägeralp.",
+   "Lengths: interactive-map lengths differ from the White Ring facts table for the same runs (185: 1450 vs 1607 m; 200: 5160 vs 4236 m; 125: 1761 vs 1798 m; 181: 1660 vs 1634 m; 170: 4139 vs 4187 m). The White Ring figures are per leg of the circuit; the map figure is per run. Both kept.",
+   "Colours: from the skiarlberg.at live table. Run 103 and run 226 each have two segments with different colours/kinds under one number.",
+   "OSM refs 225 (Skiroute Stockmahd) and 230 (Skiroute Gipsloch) near Lech/Zug are not on the 2026/27 list: probably retired routes."
+  ]
+ },
+ "sources": [
+  {
+   "id": "live_table",
+   "url": "https://www.skiarlberg.at/en/live-info/ski-runs",
+   "what": "Official all-area run table (number, name, difficulty, type, status); sector pages /en/st-anton/…, /en/lech-zuers/…, /en/warth-schroecken/live-info/ski-runs"
+  },
+  {
+   "id": "ski_guide_2026_27",
+   "url": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "what": "Ski Guide 2026/27 with the numbered piste map legend; fun parks list; ski run vs ski route definitions. Saved to source/reference/ski-arlberg/"
+  },
+  {
+   "id": "piste_map_screen",
+   "url": "https://www.skiarlberg.at/api/backend/download/en/asset?id=1970",
+   "what": "2026/27 panorama piste map (screen version with ticket machines), saved for fact-checking only"
+  },
+  {
+   "id": "at_a_glance",
+   "url": "https://www.skiarlberg.at/api/backend/download/en/asset?id=841",
+   "what": "Ski Arlberg at a glance 2026/27: km by colour, lifts"
+  },
+  {
+   "id": "white_ring_page",
+   "url": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
+   "what": "Der Weisse Ring facts table (length and altitude difference per lift and run), start points"
+  },
+  {
+   "id": "white_ring_folder",
+   "url": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2133",
+   "what": "Der Weisse Ring folder 2026/27 (map legend steps 1–12)"
+  },
+  {
+   "id": "run_of_fame",
+   "url": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2372",
+   "what": "RUN of FAME folder: 85 km, 18,000 m"
+  },
+  {
+   "id": "white_thrill",
+   "url": "https://www.skiarlberg.at/en/st-anton/winter/highlights-in-the-ski-resort/the-white-thrill",
+   "what": "Der Weisse Rausch course: 7.5 km, 1,320 m, start 2,640 m"
+  },
+  {
+   "id": "st_anton_freeriding",
+   "url": "https://www.skiarlberg.at/en/st-anton/winter/freeriding",
+   "what": "Valluga II summit only with a professional guide"
+  },
+  {
+   "id": "lech_tips",
+   "url": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/tips-for-ski-routes-slopes",
+   "what": "Signature runs: 215 Langer Zug, 144 Zürser Täli, 123, 203 Osthang moguls, 207/243 race/speed"
+  },
+  {
+   "id": "osm",
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "what": "Overpass: way[piste:type=downhill](47.10,10.05,47.30,10.35), OSM base 2026-12-01T20:49:09Z (674 ways; overpass-api.de refused with 406)"
+  }
+ ],
+ "colour_conflicts_settled": {
+  "rule": "Colour from the skiarlberg.at live-table difficulty: easy = blue, medium difficulty = red, challenging = black, ski route / extreme ski route = \"ski route\" (kind U).",
+  "settled": [],
+  "still_open": [],
+  "source": "https://www.skiarlberg.at/en/live-info/ski-runs"
+ },
+ "builder_note": "Builder: add every run in runs[] except keys warth-schroecken:307b (stray \"Skiroute\" row) and warth-schroecken:274b (probable duplicate of 274 Rennstrecke Wartherhorn) until confirmed. Pistes are kind P; ski routes kind U (show as \"ski route\", not patrolled). Use \"key\" (sector:number, a/b for split numbers) as the run id; the live table name is \"name\" (matches the live feed), map_name is the 2026/27 map spelling where different. Parks are separate (parks[]). drop/top/bottom are null except the White Ring legs (white_ring_leg). Klösterle Sonnenkopf is excluded.",
+ "length_note": "F8 (2 Dec 2026, owner decision): run length_m is null for every run. The only per-run lengths were in the Ski Arlberg interactive-map data feed (skiarlberg.intermaps.com/skiarlberg/data), which robots.txt disallows, and no allowed source (skiarlberg.at, the lift companies, the Ski Guide PDF, the detail-info pages, Wikipedia / Austria-Forum) publishes them per run. The run card shows the measured OSM length (≈) instead. The five White Ring legs keep their official length and drop from skiarlberg.at (validation_runs, suggested_loops); they are legs, not whole runs, so they are not used as card lengths. 192 lengths dropped."
+}

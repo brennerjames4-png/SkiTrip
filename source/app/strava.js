@@ -1,6 +1,6 @@
 // ---------- Strava: auto-record ski days and send them to Strava ----------
 // Inlined into template.html by pipeline/assemble.py (placeholder /*__STRAVA__*/, after skiday.js and plan.js), so it
-// shares the map's scope (LL, inside, hAt, G, D, tzOff, SEASON0) and plan.js's (api, postNative, authed, lsGet/lsSet, NAT, esc).
+// shares the map's scope (LL, inside, hAt, G, D, REG, tzOff, SEASON0, SEASON_N) and plan.js's (api, postNative, authed, lsGet/lsSet, NAT, esc).
 //
 //  Connect:  Account › Connect with Strava -> trip API strava_start (signed state) -> Strava authorize page
 //            -> strava-callback.html (website: back to the map; app: the SkiTrip URL scheme) -> strava_connect.
@@ -42,18 +42,18 @@ function geoApply(){const S=[...geoHub.subs.values()];
 // ---------- state ----------
 const SV_SCHEME='io.github.brennerjames4png.skitrip';   // the app's URL scheme (Info.plist CFBundleURLTypes)
 const STRAVA_ASSETS=false;   // set true once Strava's official button + logo files are in static/icons/strava/ (connect.svg, powered.svg)
-const SVK='urc_strava',SAK='urc_ski_auto',SSK='urc_ski_state',SDK='urc_ski_days',SK_CHUNK=250;
+const SVK='urc_strava',SAK='urc_ski_auto',SSK=RKEY('urc_ski_state'),SDK='urc_ski_days',SK_CHUNK=250;   // recorder state per area (its anchor is local x/z); days global, each with its area
 const sv={status:null,busy:false,err:''};
 try{sv.status=JSON.parse(lsGet(SVK)||'null')}catch(e){}
 const ski={ph:{k:'ski',a:null,at:Date.now(),lift:null},auto:lsGet(SAK)==='1',watch:'off',err:'',far:false,days:[],R:null,saved:0,lastOut:0,wakeUntil:0,wakeAt:null};
 try{ski.days=JSON.parse(lsGet(SDK)||'[]')}catch(e){ski.days=[]}
 const skiClock=ms=>{const d=new Date(ms+tzOff(ms)*36e5);return{day:d.toISOString().slice(0,10),h:d.getUTCHours()+d.getUTCMinutes()/60}};
-const skInSeason=day=>{const i=Math.round((Date.parse(day+'T00:00:00Z')-SEASON0)/864e5);return i>=-3&&i<=145};
+const skInSeason=day=>{const i=Math.round((Date.parse(day+'T00:00:00Z')-SEASON0)/864e5);return i>=-3&&i<=SEASON_N+4};
 const svOn=()=>!!(sv.status&&sv.status.configured&&sv.status.connected&&sv.status.can_upload);
 const svBrowser=()=>NAT&&window.Capacitor.Plugins.Browser;
 const svOpenExt=url=>{if(svBrowser())svBrowser().open({url}).catch(()=>{location.href=url});else window.open(url,'_blank','noopener')};
 
-SkiDay.init({xy:LL,inside,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:skiClock,
+SkiDay.init({xy:LL,inside:inArea,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:skiClock,name:REG.resortName||REG.name,resort:Object.fromEntries((REG.subAreas||[]).filter(s=>s.resort).map(s=>[s.name,s.resort])),
  venues:[...D.huts.map(h=>({n:h.n,x:h.x,z:h.z,ap:!!h.ap})),...SPOTS.filter(p=>/apres|bar|night|eat/.test(p.c||'')).map(p=>({n:p.n,x:p.x,z:p.z,ap:/apres|bar|night/.test(p.c)}))],
  elev:(x,z)=>x>G.x0&&x<G.x1&&-z>G.y0&&-z<G.y1?hAt(x,z):null});
 SkiDay.setLevel(typeof mySkill==='function'?mySkill():'');
@@ -78,7 +78,7 @@ function skRestore(){let s=null;try{s=JSON.parse(lsGet(SSK)||'null')}catch(e){}
 // ---------- recording ----------
 function skNewId(day){const used=new Set(ski.days.map(d=>d.id));if(!used.has(day))return day;for(let i=2;i<99;i++)if(!used.has(day+'-'+i))return day+'-'+i;return day+'-99'}
 function skOnStart(){const R=ski.R,tid=skNewId(R.s.track.day);R.s.track.id=tid;
- ski.days.push({id:tid,day:R.s.track.day,state:'recording',t0:R.s.track.t0});skSaveDays();skSavePts(true);skSaveState();skiGeoUpdate();
+ ski.days.push({id:tid,day:R.s.track.day,state:'recording',t0:R.s.track.t0,region:REG.slug,tz:REG.tz});skSaveDays();skSavePts(true);skSaveState();skiGeoUpdate();
  phSet('ski');showToast('Ski day started: SkiTrip is recording it. See it in Ski days.')}
 function skiFinish(reason){const R=ski.R;if(!R||R.s.mode!=='recording')return null;const tid=R.s.track.id,d=skDayOf(tid)||{id:tid,day:R.s.track.day};
  skSavePts(true);const sum=SkiDay.summarize(R.s.pts);
@@ -203,7 +203,7 @@ const svCss=document.createElement('style');svCss.textContent=`
 #planp .svchip{font-size:13px;font-weight:700;padding:8px 10px;border-radius:12px;background:rgba(252,82,0,.1);display:flex;gap:8px;align-items:center;justify-content:space-between}
 #planp .svchip button{min-height:36px;font-size:12.5px;padding:0 10px;box-shadow:none;background:#FC5200;color:#fff}
 `;document.head.appendChild(svCss);
-const svHm=t=>t?new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}):'';
+const svHm=t=>t?new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:REG.tz}):'';
 const svLinkHtml=url=>url?` <a class="svv" href="${esc(url)}" target="_blank" rel="noopener" data-ext="${esc(url)}">View on Strava</a>`:'';
 function skLive(){const R=ski.R;return R&&R.s.mode==='recording'&&R.s.pts.length?SkiDay.summarize(R.s.pts):null}
 // One line for the group plan while a day is being recorded.

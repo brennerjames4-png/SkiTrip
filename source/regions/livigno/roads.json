@@ -1,0 +1,1481 @@
+{
+ "_doc": "roads: main roads outside the village boxes from OSM (trunk to tertiary), [lat, lon] points. links: walk and bus links between the bottom stations of two named lifts, both ways (t = seconds: bus ride from the timetable plus half the interval; walks are timed by distance). suspendedLinks: shuttles the operator has suspended (not routed; move them to links when they run again). Built by build_region.py from OSM and research/transport.json.",
+ "roads": [
+  {
+   "n": "SS301",
+   "p": [
+    [
+     46.52876,
+     10.13682
+    ],
+    [
+     46.52828,
+     10.13629
+    ],
+    [
+     46.52833,
+     10.13609
+    ],
+    [
+     46.5294,
+     10.13663
+    ],
+    [
+     46.53069,
+     10.13779
+    ],
+    [
+     46.53133,
+     10.1382
+    ],
+    [
+     46.53257,
+     10.13972
+    ],
+    [
+     46.53334,
+     10.13984
+    ],
+    [
+     46.53381,
+     10.14013
+    ],
+    [
+     46.53432,
+     10.14067
+    ],
+    [
+     46.53522,
+     10.14065
+    ],
+    [
+     46.53578,
+     10.14083
+    ],
+    [
+     46.53611,
+     10.14102
+    ],
+    [
+     46.53688,
+     10.1418
+    ],
+    [
+     46.53708,
+     10.14157
+    ],
+    [
+     46.53712,
+     10.14135
+    ]
+   ]
+  },
+  {
+   "n": "SS301",
+   "p": [
+    [
+     46.49965,
+     10.20471
+    ],
+    [
+     46.50058,
+     10.20343
+    ],
+    [
+     46.50226,
+     10.20224
+    ],
+    [
+     46.50424,
+     10.20131
+    ],
+    [
+     46.50804,
+     10.19894
+    ],
+    [
+     46.50914,
+     10.19779
+    ],
+    [
+     46.51012,
+     10.19713
+    ],
+    [
+     46.51101,
+     10.19591
+    ],
+    [
+     46.51228,
+     10.19493
+    ],
+    [
+     46.51285,
+     10.19397
+    ]
+   ]
+  },
+  {
+   "n": "SS301",
+   "p": [
+    [
+     46.51357,
+     10.19273
+    ],
+    [
+     46.51489,
+     10.19155
+    ],
+    [
+     46.51554,
+     10.19052
+    ],
+    [
+     46.51632,
+     10.18988
+    ],
+    [
+     46.51642,
+     10.18951
+    ],
+    [
+     46.51634,
+     10.18811
+    ],
+    [
+     46.51644,
+     10.18756
+    ],
+    [
+     46.51784,
+     10.1855
+    ],
+    [
+     46.51822,
+     10.18467
+    ],
+    [
+     46.51815,
+     10.18424
+    ],
+    [
+     46.51756,
+     10.18363
+    ],
+    [
+     46.51755,
+     10.18266
+    ],
+    [
+     46.51742,
+     10.18221
+    ],
+    [
+     46.51616,
+     10.1807
+    ],
+    [
+     46.51615,
+     10.18006
+    ],
+    [
+     46.51636,
+     10.17959
+    ]
+   ]
+  },
+  {
+   "n": "SS301 · Via del Foscagno",
+   "p": [
+    [
+     46.52654,
+     10.14149
+    ],
+    [
+     46.52629,
+     10.14088
+    ],
+    [
+     46.52575,
+     10.14015
+    ],
+    [
+     46.52416,
+     10.1391
+    ],
+    [
+     46.52413,
+     10.13888
+    ],
+    [
+     46.52425,
+     10.13883
+    ],
+    [
+     46.52474,
+     10.13922
+    ],
+    [
+     46.52537,
+     10.13902
+    ],
+    [
+     46.52591,
+     10.13917
+    ],
+    [
+     46.52687,
+     10.13981
+    ],
+    [
+     46.52744,
+     10.14043
+    ]
+   ]
+  },
+  {
+   "n": "SS301 · Via del Foscagno",
+   "p": [
+    [
+     46.52773,
+     10.14078
+    ],
+    [
+     46.52844,
+     10.14122
+    ],
+    [
+     46.52917,
+     10.14199
+    ],
+    [
+     46.5298,
+     10.14246
+    ],
+    [
+     46.53078,
+     10.14378
+    ],
+    [
+     46.5314,
+     10.14415
+    ],
+    [
+     46.53228,
+     10.14562
+    ],
+    [
+     46.53243,
+     10.14556
+    ],
+    [
+     46.53188,
+     10.14387
+    ],
+    [
+     46.53111,
+     10.14271
+    ],
+    [
+     46.53083,
+     10.14152
+    ],
+    [
+     46.53021,
+     10.14052
+    ],
+    [
+     46.52975,
+     10.1393
+    ],
+    [
+     46.52929,
+     10.13854
+    ],
+    [
+     46.52876,
+     10.13682
+    ]
+   ]
+  },
+  {
+   "n": "SS301 · Via del Foscagno",
+   "p": [
+    [
+     46.53048,
+     10.15116
+    ],
+    [
+     46.52986,
+     10.14928
+    ],
+    [
+     46.52923,
+     10.14783
+    ],
+    [
+     46.52901,
+     10.14665
+    ],
+    [
+     46.52868,
+     10.14578
+    ],
+    [
+     46.52847,
+     10.14481
+    ],
+    [
+     46.52816,
+     10.14414
+    ],
+    [
+     46.52675,
+     10.14193
+    ]
+   ]
+  },
+  {
+   "n": "SS301 · Via del Foscagno",
+   "p": [
+    [
+     46.5384,
+     10.16427
+    ],
+    [
+     46.53833,
+     10.1633
+    ],
+    [
+     46.53787,
+     10.16166
+    ],
+    [
+     46.53805,
+     10.15994
+    ],
+    [
+     46.53769,
+     10.15904
+    ],
+    [
+     46.5375,
+     10.15786
+    ],
+    [
+     46.53643,
+     10.15539
+    ],
+    [
+     46.53592,
+     10.15504
+    ],
+    [
+     46.53519,
+     10.15509
+    ],
+    [
+     46.53484,
+     10.15499
+    ],
+    [
+     46.53366,
+     10.15403
+    ],
+    [
+     46.53285,
+     10.15429
+    ],
+    [
+     46.53159,
+     10.15371
+    ],
+    [
+     46.5311,
+     10.15365
+    ],
+    [
+     46.53044,
+     10.15308
+    ],
+    [
+     46.53071,
+     10.15219
+    ],
+    [
+     46.53056,
+     10.15133
+    ]
+   ]
+  },
+  {
+   "n": "SS301 · Via del Foscagno",
+   "p": [
+    [
+     46.51889,
+     10.17878
+    ],
+    [
+     46.51974,
+     10.17903
+    ],
+    [
+     46.52085,
+     10.17857
+    ],
+    [
+     46.52139,
+     10.1785
+    ],
+    [
+     46.52203,
+     10.17797
+    ],
+    [
+     46.52261,
+     10.17781
+    ],
+    [
+     46.52312,
+     10.17739
+    ],
+    [
+     46.5237,
+     10.17715
+    ],
+    [
+     46.52554,
+     10.17598
+    ],
+    [
+     46.5264,
+     10.17564
+    ],
+    [
+     46.52713,
+     10.17467
+    ],
+    [
+     46.5279,
+     10.17453
+    ],
+    [
+     46.52887,
+     10.17341
+    ],
+    [
+     46.5297,
+     10.1728
+    ],
+    [
+     46.53055,
+     10.17249
+    ],
+    [
+     46.53088,
+     10.17225
+    ],
+    [
+     46.53172,
+     10.17095
+    ],
+    [
+     46.53225,
+     10.17095
+    ],
+    [
+     46.53303,
+     10.17145
+    ],
+    [
+     46.53504,
+     10.17099
+    ],
+    [
+     46.53688,
+     10.16923
+    ],
+    [
+     46.53823,
+     10.1675
+    ]
+   ]
+  },
+  {
+   "n": "Via Borch",
+   "p": [
+    [
+     46.52497,
+     10.12838
+    ],
+    [
+     46.52417,
+     10.12827
+    ],
+    [
+     46.52307,
+     10.12722
+    ],
+    [
+     46.52166,
+     10.12715
+    ],
+    [
+     46.52129,
+     10.12702
+    ],
+    [
+     46.52078,
+     10.1265
+    ],
+    [
+     46.51988,
+     10.12516
+    ],
+    [
+     46.51864,
+     10.12507
+    ],
+    [
+     46.51847,
+     10.12515
+    ]
+   ]
+  },
+  {
+   "n": "Via Compart",
+   "p": [
+    [
+     46.50287,
+     10.11794
+    ],
+    [
+     46.49575,
+     10.11585
+    ]
+   ]
+  },
+  {
+   "n": "Via Florìn",
+   "p": [
+    [
+     46.51705,
+     10.12263
+    ],
+    [
+     46.51504,
+     10.12146
+    ],
+    [
+     46.51414,
+     10.12123
+    ],
+    [
+     46.5133,
+     10.12065
+    ],
+    [
+     46.51216,
+     10.12083
+    ],
+    [
+     46.51115,
+     10.12113
+    ],
+    [
+     46.51048,
+     10.12113
+    ]
+   ]
+  },
+  {
+   "n": "Via Freita",
+   "p": [
+    [
+     46.52826,
+     10.13616
+    ],
+    [
+     46.52799,
+     10.13597
+    ],
+    [
+     46.52617,
+     10.13371
+    ],
+    [
+     46.52468,
+     10.13269
+    ]
+   ]
+  },
+  {
+   "n": "Via Fréita",
+   "p": [
+    [
+     46.52468,
+     10.13269
+    ],
+    [
+     46.52341,
+     10.13169
+    ],
+    [
+     46.52282,
+     10.13085
+    ],
+    [
+     46.52154,
+     10.12983
+    ],
+    [
+     46.52079,
+     10.12934
+    ],
+    [
+     46.51886,
+     10.12864
+    ],
+    [
+     46.51859,
+     10.12841
+    ],
+    [
+     46.51832,
+     10.12795
+    ],
+    [
+     46.5182,
+     10.12734
+    ],
+    [
+     46.51838,
+     10.12548
+    ]
+   ]
+  },
+  {
+   "n": "Via Isola",
+   "p": [
+    [
+     46.5381,
+     10.13752
+    ],
+    [
+     46.53761,
+     10.13712
+    ],
+    [
+     46.53518,
+     10.13576
+    ],
+    [
+     46.53403,
+     10.1345
+    ]
+   ]
+  },
+  {
+   "n": "Via Lipont",
+   "p": [
+    [
+     46.55404,
+     10.1456
+    ],
+    [
+     46.55392,
+     10.14573
+    ],
+    [
+     46.55356,
+     10.14565
+    ],
+    [
+     46.55087,
+     10.14434
+    ],
+    [
+     46.5481,
+     10.14252
+    ],
+    [
+     46.54744,
+     10.14242
+    ],
+    [
+     46.546,
+     10.14272
+    ]
+   ]
+  },
+  {
+   "n": "Via Lipont",
+   "p": [
+    [
+     46.55749,
+     10.14292
+    ],
+    [
+     46.5551,
+     10.1454
+    ],
+    [
+     46.55459,
+     10.14566
+    ],
+    [
+     46.55438,
+     10.14556
+    ]
+   ]
+  },
+  {
+   "n": "Via Palipert",
+   "p": [
+    [
+     46.51048,
+     10.12113
+    ],
+    [
+     46.50944,
+     10.12077
+    ],
+    [
+     46.50718,
+     10.1195
+    ],
+    [
+     46.50287,
+     10.11794
+    ]
+   ]
+  },
+  {
+   "n": "Via Pedrana",
+   "p": [
+    [
+     46.53134,
+     10.13038
+    ],
+    [
+     46.53096,
+     10.13001
+    ],
+    [
+     46.5278,
+     10.12803
+    ],
+    [
+     46.52632,
+     10.12798
+    ],
+    [
+     46.52497,
+     10.12838
+    ]
+   ]
+  },
+  {
+   "n": "Via Pontiglia",
+   "p": [
+    [
+     46.53821,
+     10.13757
+    ],
+    [
+     46.54106,
+     10.1395
+    ]
+   ]
+  },
+  {
+   "n": "Via Vinecc",
+   "p": [
+    [
+     46.53403,
+     10.1345
+    ],
+    [
+     46.53134,
+     10.13038
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Mottolino (HQ Gondola)",
+   "kind": "bus",
+   "t": 1380,
+   "line": "Linea Rossa 3 (Red)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Mottolino (HQ Gondola)",
+   "kind": "walk"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Monte Sponda",
+   "kind": "walk"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Carosello 3000 I",
+   "kind": "bus",
+   "t": 1680,
+   "line": "Linea Gialla 4 (Yellow)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "San Rocco (chair)",
+   "kind": "bus",
+   "t": 1560,
+   "line": "Linea Gialla 4 (Yellow)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "San Rocco (chair)",
+   "kind": "walk"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Doss",
+   "kind": "bus",
+   "t": 2340,
+   "line": "Linea Rossa 3 (Red)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Doss",
+   "kind": "walk"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Ski School Area",
+   "kind": "bus",
+   "t": 2580,
+   "line": "Linea Rossa 3 (Red)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Ski School Area",
+   "kind": "walk"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1620,
+   "line": "Linea Gialla 4 (Yellow)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1740,
+   "line": "Linea Gialla 4 (Yellow)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1740,
+   "line": "Linea Gialla 4 (Yellow)"
+  },
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1860,
+   "line": "Linea Gialla 4 (Yellow)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Monte Sponda",
+   "kind": "bus",
+   "t": 1440,
+   "line": "Linea 5 Trepalle (Brown/Marrone) towards Trepalle"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Monte Sponda",
+   "kind": "walk"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Yepi Lift",
+   "kind": "bus",
+   "t": 1560,
+   "line": "Linea 5 Trepalle (Brown/Marrone) towards Trepalle"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Trepalle",
+   "kind": "bus",
+   "t": 1680,
+   "line": "Linea 5 Trepalle (Brown/Marrone) towards Trepalle"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Palipert",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Amerikan",
+   "kind": "bus",
+   "t": 1260,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Carosello 3000 I",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "San Rocco (chair)",
+   "kind": "bus",
+   "t": 2160,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Doss",
+   "kind": "bus",
+   "t": 2220,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Ski School Area",
+   "kind": "bus",
+   "t": 2400,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Ski School Area",
+   "kind": "walk"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1080,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Campo Scuola",
+   "kind": "walk"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1200,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "walk"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1200,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Botarel",
+   "kind": "walk"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Monte Sponda",
+   "b": "Yepi Lift",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea 5 Trepalle (Brown/Marrone) towards Trepalle"
+  },
+  {
+   "a": "Monte Sponda",
+   "b": "Trepalle",
+   "kind": "bus",
+   "t": 1440,
+   "line": "Linea 5 Trepalle (Brown/Marrone) towards Trepalle"
+  },
+  {
+   "a": "Yepi Lift",
+   "b": "Trepalle",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea 5 Trepalle (Brown/Marrone) towards Trepalle"
+  },
+  {
+   "a": "Yepi Lift",
+   "b": "Trepalle",
+   "kind": "walk"
+  },
+  {
+   "a": "Palipert",
+   "b": "Amerikan",
+   "kind": "bus",
+   "t": 960,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Amerikan",
+   "kind": "walk"
+  },
+  {
+   "a": "Palipert",
+   "b": "Carosello 3000 I",
+   "kind": "bus",
+   "t": 1020,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Carosello 3000 I",
+   "kind": "walk"
+  },
+  {
+   "a": "Palipert",
+   "b": "San Rocco (chair)",
+   "kind": "bus",
+   "t": 1140,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Doss",
+   "kind": "bus",
+   "t": 1200,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Ski School Area",
+   "kind": "bus",
+   "t": 1380,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1500,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1620,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1620,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Palipert",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1740,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Carosello 3000 I",
+   "kind": "bus",
+   "t": 960,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Carosello 3000 I",
+   "kind": "walk"
+  },
+  {
+   "a": "Amerikan",
+   "b": "San Rocco (chair)",
+   "kind": "bus",
+   "t": 1080,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "San Rocco (chair)",
+   "kind": "walk"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Doss",
+   "kind": "bus",
+   "t": 1140,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Ski School Area",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1440,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1560,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1560,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Amerikan",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1680,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "San Rocco (chair)",
+   "kind": "bus",
+   "t": 960,
+   "line": "Linea Verde 2 (Green)"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "San Rocco (chair)",
+   "kind": "walk"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "Doss",
+   "kind": "bus",
+   "t": 1080,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "Doss",
+   "kind": "walk"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "Ski School Area",
+   "kind": "bus",
+   "t": 1260,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1440,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1500,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1500,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Carosello 3000 I",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1620,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "San Rocco (chair)",
+   "b": "Doss",
+   "kind": "bus",
+   "t": 960,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "San Rocco (chair)",
+   "b": "Doss",
+   "kind": "walk"
+  },
+  {
+   "a": "San Rocco (chair)",
+   "b": "Ski School Area",
+   "kind": "bus",
+   "t": 1140,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "San Rocco (chair)",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "San Rocco (chair)",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1380,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "San Rocco (chair)",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1380,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "San Rocco (chair)",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1500,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Doss",
+   "b": "Ski School Area",
+   "kind": "bus",
+   "t": 1080,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Doss",
+   "b": "Ski School Area",
+   "kind": "walk"
+  },
+  {
+   "a": "Doss",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1260,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Doss",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Doss",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1320,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Doss",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1440,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Ski School Area",
+   "b": "Campo Scuola",
+   "kind": "bus",
+   "t": 1020,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Ski School Area",
+   "b": "Campo Scuola",
+   "kind": "walk"
+  },
+  {
+   "a": "Ski School Area",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 1080,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Ski School Area",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "walk"
+  },
+  {
+   "a": "Ski School Area",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 1080,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Ski School Area",
+   "b": "Botarel",
+   "kind": "walk"
+  },
+  {
+   "a": "Ski School Area",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1200,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Campo Scuola",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "t": 960,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Campo Scuola",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "walk"
+  },
+  {
+   "a": "Campo Scuola",
+   "b": "Botarel",
+   "kind": "bus",
+   "t": 960,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Campo Scuola",
+   "b": "Botarel",
+   "kind": "walk"
+  },
+  {
+   "a": "Campo Scuola",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1080,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Campo Scuola",
+   "b": "Cassana",
+   "kind": "walk"
+  },
+  {
+   "a": "Livigno Centro - Tagliede",
+   "b": "Botarel",
+   "kind": "walk"
+  },
+  {
+   "a": "Livigno Centro - Tagliede",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1020,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Livigno Centro - Tagliede",
+   "b": "Cassana",
+   "kind": "walk"
+  },
+  {
+   "a": "Botarel",
+   "b": "Cassana",
+   "kind": "bus",
+   "t": 1020,
+   "line": "Linea Blu 1 (Blue)"
+  },
+  {
+   "a": "Botarel",
+   "b": "Cassana",
+   "kind": "walk"
+  }
+ ],
+ "suspendedLinks": [
+  {
+   "a": "Teola Pianoni Bassi",
+   "b": "Carosello 3000 I",
+   "kind": "bus",
+   "line": "Skilink south line (Carosello 3000 - Teola)",
+   "status": "suspended"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Livigno Centro - Tagliede",
+   "kind": "bus",
+   "line": "Skilink north line (Mottolino - Cassana - Valandrea/Botarel)",
+   "status": "suspended"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Botarel",
+   "kind": "bus",
+   "line": "Skilink north line (Mottolino - Cassana - Valandrea/Botarel)",
+   "status": "suspended"
+  },
+  {
+   "a": "Mottolino (HQ Gondola)",
+   "b": "Cassana",
+   "kind": "bus",
+   "line": "Skilink north line (Mottolino - Cassana - Valandrea/Botarel)",
+   "status": "suspended"
+  },
+  {
+   "a": "Livigno Centro - Tagliede",
+   "b": "Botarel",
+   "kind": "bus",
+   "line": "Skilink north line (Mottolino - Cassana - Valandrea/Botarel)",
+   "status": "suspended"
+  },
+  {
+   "a": "Livigno Centro - Tagliede",
+   "b": "Cassana",
+   "kind": "bus",
+   "line": "Skilink north line (Mottolino - Cassana - Valandrea/Botarel)",
+   "status": "suspended"
+  },
+  {
+   "a": "Botarel",
+   "b": "Cassana",
+   "kind": "bus",
+   "line": "Skilink north line (Mottolino - Cassana - Valandrea/Botarel)",
+   "status": "suspended"
+  }
+ ]
+}

@@ -7,3 +7,10 @@ __pycache__/
 source/reference/official-piste-map.png
 .env
 *.env
+# per-area official piste maps: fact-checking only, never published
+source/reference/*/
+# pipeline downloads (DEM tiles, land cover, OSM extracts): re-fetched on demand
+source/.cache/
+
+# Xcode build output (mobile)
+mobile/build/

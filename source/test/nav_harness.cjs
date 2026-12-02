@@ -94,7 +94,7 @@ function check(res) {
   const gpg = G.pg, gctx = G.ctx;
   const ll = await gpg.evaluate(r => { const C = window.campiglio, PL = C.PL, i = n => PL.findIndex(p => p.n === n);
     document.getElementById('rFrom').value = String(i(r[0])); document.getElementById('rTo').value = String(i(r[1])); C.findRoute();
-    const N = window.__nav, m = N.nav.man[0], pts = []; for (let d = 60; d >= -20; d -= 8) { const p = N.pointAt(Math.max(1, m.at - d)); pts.push({ latitude: 46.2297 - p.z / 111190, longitude: p.x / 77030 + 10.8262 }) }
+    const N = window.__nav, m = N.nav.man[0], pts = [], un = C.unLL || ((x, z) => [46.2297 - z / 111190, x / 77030 + 10.8262]); for (let d = 60; d >= -20; d -= 8) { const p = N.pointAt(Math.max(1, m.at - d)), [la, lo] = un(p.x, p.z); pts.push({ latitude: la, longitude: lo }) }
     N.nav.log.length = 0; N.navStart(); return pts }, ROUTE);
   for (const q of ll) { await gctx.setGeolocation({ ...q, accuracy: 6 }); await gpg.waitForTimeout(1000) }
   const geo = await gpg.evaluate(() => ({ cues: window.__nav.log().map(c => `${c.kind} ${c.dist}m "${c.text}"`), watching: window.__nav.nav.watchId != null, prog: Math.round(window.__nav.nav.prog) }));

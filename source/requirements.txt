@@ -1,4 +1,6 @@
 numpy
 scipy
-# optional, for pipeline/shot.py only:
-# playwright
+# build_region.py (DEM and land cover: Copernicus GLO-30 and ESA WorldCover COGs)
+rasterio==1.4.3
+# optional, for pipeline/shot.py only (matches Playwright's chromium-1217):
+# playwright==1.59.0

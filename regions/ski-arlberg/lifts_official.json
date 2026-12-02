@@ -1,0 +1,1760 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Übungshangbahn",
+   "no": null,
+   "bottom": 1713,
+   "top": 1825,
+   "minutes": 1.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Albonabahn I",
+   "no": null,
+   "bottom": 1405,
+   "top": 1845,
+   "minutes": 4.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-01-31",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-01",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Valfagehrbahn",
+   "no": null,
+   "bottom": 1664,
+   "top": 2281,
+   "minutes": 8.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Arlenmähderbahn",
+   "no": null,
+   "bottom": 1834,
+   "top": 2331,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Schindlergratbahn",
+   "no": null,
+   "bottom": 2035,
+   "top": 2579,
+   "minutes": 7.7,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "note": "Ends at 2579 m. The mid station on the Schindlergrat (2643 m) is an exit for experts only."
+  },
+  {
+   "n": "Mattunbahn",
+   "no": null,
+   "bottom": 1675,
+   "top": 1885,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Kapallbahn",
+   "no": null,
+   "bottom": 1846,
+   "top": 2328,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Steffisalp-Express",
+   "no": null,
+   "bottom": 1518,
+   "top": 1887,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Wannenkopfbahn (Übungslift)",
+   "no": null,
+   "bottom": 1517,
+   "top": 1599,
+   "minutes": 3.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Wartherhorn-Express",
+   "no": null,
+   "bottom": 1762,
+   "top": 2046,
+   "minutes": 3.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Jägeralp-Express",
+   "no": null,
+   "bottom": 1580,
+   "top": 2038,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Hochalpbahn",
+   "no": null,
+   "bottom": 1914,
+   "top": 2044,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Salober-Jet",
+   "no": null,
+   "bottom": 1659,
+   "top": 2044,
+   "minutes": 4.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Sonnen-Jet",
+   "no": null,
+   "bottom": 1651,
+   "top": 2041,
+   "minutes": 5.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Ski-Schaukel-Falken (Spielboden)",
+   "no": null,
+   "bottom": 1696,
+   "top": 1811,
+   "minutes": 4.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Ski-Schaukel-Falken (Körbersee)",
+   "no": null,
+   "bottom": 1678,
+   "top": 1811,
+   "minutes": 5.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Hexenbodenbahn",
+   "no": null,
+   "bottom": 1712,
+   "top": 2243,
+   "minutes": 5.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Trittalpbahn",
+   "no": null,
+   "bottom": 1879,
+   "top": 2166,
+   "minutes": 3.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Muggengratbahn",
+   "no": null,
+   "bottom": 2150,
+   "top": 2440,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Schafalplift",
+   "no": null,
+   "bottom": 1989,
+   "top": 2065,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:05",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:15",
+     "close": "16:05"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:35"
+    }
+   ]
+  },
+  {
+   "n": "Schlosskopfbahn",
+   "no": null,
+   "bottom": 1435,
+   "top": 1773,
+   "minutes": 10.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Schlegelkopfbahn I",
+   "no": null,
+   "bottom": 1441,
+   "top": 1808,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Nassereinbahn",
+   "no": null,
+   "bottom": 1291,
+   "top": 1863,
+   "minutes": 7.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Muldenlift",
+   "no": null,
+   "bottom": 1305,
+   "top": 1355,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:35",
+   "lastRide": "16:35",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Kindlisfeldlift",
+   "no": null,
+   "bottom": 1300,
+   "top": 1348,
+   "minutes": 2.2,
+   "type": "s",
+   "open": "08:35",
+   "lastRide": "16:40",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Galzigbahn",
+   "no": null,
+   "bottom": 1320,
+   "top": 2086,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Osthangbahn",
+   "no": null,
+   "bottom": 1854,
+   "top": 2180,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Zammermoosbahn",
+   "no": null,
+   "bottom": 1695,
+   "top": 2183,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Tanzbödenbahn",
+   "no": null,
+   "bottom": 1973,
+   "top": 2177,
+   "minutes": 2.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Vallugabahn I",
+   "no": null,
+   "bottom": 2091,
+   "top": 2645,
+   "minutes": 5.5,
+   "type": "g",
+   "open": "08:55",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Vallugabahn II",
+   "no": null,
+   "bottom": 2643,
+   "top": 2811,
+   "minutes": 3.5,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "rideDown": true,
+   "note": "Skis and boards up to the Valluga summit only with a professional mountain guide. Without a guide you ride back down."
+  },
+  {
+   "n": "Albonagratbahn",
+   "no": null,
+   "bottom": 2085,
+   "top": 2394,
+   "minutes": 7.0,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-01-31",
+     "open": "08:50",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-01",
+     "to": "2027-04-18",
+     "open": "08:50",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "St. Christophbahn",
+   "no": null,
+   "bottom": 1781,
+   "top": 2182,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Rendlbahn",
+   "no": null,
+   "bottom": 1310,
+   "top": 2031,
+   "minutes": 6.8,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the 2 Dec list; official FAQ: Rendl usually opens a week or the weekend before Christmas"
+   }
+  },
+  {
+   "n": "Gampbergbahn",
+   "no": null,
+   "bottom": 2009,
+   "top": 2400,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Riffelbahn I",
+   "no": null,
+   "bottom": 1888,
+   "top": 2432,
+   "minutes": 9.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Riffelbahn II",
+   "no": null,
+   "bottom": 2293,
+   "top": 2645,
+   "minutes": 6.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Gampenbahn",
+   "no": null,
+   "bottom": 1310,
+   "top": 1850,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Karhornbahn",
+   "no": null,
+   "bottom": 1929,
+   "top": 2055,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Sonnencruiser",
+   "no": null,
+   "bottom": 1718,
+   "top": 1992,
+   "minutes": 10.0,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Kuchlbahn",
+   "no": null,
+   "bottom": 1649,
+   "top": 1720,
+   "minutes": 2.8,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Übungslift Oberlech",
+   "no": null,
+   "bottom": 1630,
+   "top": 1714,
+   "minutes": 2.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Kriegerhornbahn",
+   "no": null,
+   "bottom": 1800,
+   "top": 2171,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Weibermahdbahn",
+   "no": null,
+   "bottom": 1786,
+   "top": 1923,
+   "minutes": 2.8,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Maassbahn",
+   "no": null,
+   "bottom": 1710,
+   "top": 2054,
+   "minutes": 9.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Übungslift Gampen I",
+   "no": null,
+   "bottom": 1840,
+   "top": 1911,
+   "minutes": 2.8,
+   "type": "s",
+   "open": "08:50",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Schüttbodenlift",
+   "no": null,
+   "bottom": 1971,
+   "top": 2126,
+   "minutes": 3.7,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:05",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:15",
+     "close": "16:05"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:35"
+    }
+   ]
+  },
+  {
+   "n": "Maienseelift I + II",
+   "no": null,
+   "bottom": 1750,
+   "top": 1857,
+   "minutes": 3.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Maienseelift II",
+   "no": null,
+   "bottom": 1750,
+   "top": 1857,
+   "minutes": 3.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Salzbödenlift",
+   "no": null,
+   "bottom": 1950,
+   "top": 2044,
+   "minutes": 3.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Übungslift Gampen II",
+   "no": null,
+   "bottom": 1840,
+   "top": 1878,
+   "minutes": 3.5,
+   "type": "s",
+   "open": "08:50",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Nassereinlift",
+   "no": null,
+   "bottom": 1290,
+   "top": 1350,
+   "minutes": 2.7,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Fangbahn",
+   "no": null,
+   "bottom": 1317,
+   "top": 1581,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Walchlift",
+   "no": null,
+   "bottom": 1408,
+   "top": 1532,
+   "minutes": 4.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Rüfikopfbahn I",
+   "no": null,
+   "bottom": 1460,
+   "top": 2350,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:50",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "15:50"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:20"
+    }
+   ]
+  },
+  {
+   "n": "Rüfikopfbahn II",
+   "no": null,
+   "bottom": 1456,
+   "top": 2344,
+   "minutes": 4.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:50",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "15:50"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:20"
+    }
+   ]
+  },
+  {
+   "n": "Schlegelkopfbahn II",
+   "no": null,
+   "bottom": 1441,
+   "top": 1829,
+   "minutes": 9.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Übungslift St. Christoph",
+   "no": null,
+   "bottom": 1766,
+   "top": 1782,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:30",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Nasserein-Kinderpark (Übungslift)",
+   "no": null,
+   "bottom": 1297,
+   "top": 1305,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Angerlift",
+   "no": null,
+   "bottom": 1408,
+   "top": 1453,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Bergbahn Lech-Oberlech",
+   "no": null,
+   "bottom": 1434,
+   "top": 1649,
+   "minutes": 2.2,
+   "type": "g",
+   "open": "07:00",
+   "lastRide": "18:00",
+   "season": {
+    "from": "2026-11-25",
+    "to": "2027-04-18",
+    "expected": false
+   },
+   "hours": [
+    {
+     "from": "2026-11-25",
+     "to": "2026-12-01",
+     "open": "08:00",
+     "close": "18:00"
+    },
+    {
+     "from": "2026-12-02",
+     "to": "2026-12-18",
+     "open": "07:00",
+     "close": "00:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-18",
+     "open": "07:00",
+     "close": "01:00"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "open": "07:00",
+     "close": "02:00"
+    }
+   ]
+  },
+  {
+   "n": "Petersbodenbahn",
+   "no": null,
+   "bottom": 1645,
+   "top": 1929,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Rotschrofenbahn",
+   "no": null,
+   "bottom": 1866,
+   "top": 2132,
+   "minutes": 9.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:10"
+    }
+   ]
+  },
+  {
+   "n": "Körbliftle",
+   "no": null,
+   "bottom": 1658,
+   "top": 1680,
+   "minutes": 1.8,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Balmengratlift",
+   "no": null,
+   "bottom": 2077,
+   "top": 2082,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Seekopfbahn",
+   "no": null,
+   "bottom": 1698,
+   "top": 2212,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Zürserseebahn",
+   "no": null,
+   "bottom": 1720,
+   "top": 2211,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Schöngrabenlift",
+   "no": null,
+   "bottom": 2067,
+   "top": 2302,
+   "minutes": 7.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Vallugalift",
+   "no": null,
+   "bottom": 2464,
+   "top": 2578,
+   "minutes": 2.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Rauzlift",
+   "no": null,
+   "bottom": 1636,
+   "top": 1662,
+   "minutes": 1.0,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   }
+  },
+  {
+   "n": "Hasensprungbahn",
+   "no": null,
+   "bottom": 1869,
+   "top": 2050,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Steinmähderbahn",
+   "no": null,
+   "bottom": 1822,
+   "top": 2309,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "15:45",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:15",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Zugerbergbahn",
+   "no": null,
+   "bottom": 1490,
+   "top": 2105,
+   "minutes": 4.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Auenfeldjet",
+   "no": null,
+   "bottom": 1719,
+   "top": 1786,
+   "minutes": 7.7,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "runs only while Warth-Schröcken is open (official FAQ), although its hours table says 2 Dec - 18 Apr"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-02-05",
+     "open": "09:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:00"
+    }
+   ],
+   "rideDown": true
+  },
+  {
+   "n": "Kitzeliftle (Übungslift)",
+   "no": null,
+   "bottom": 1483,
+   "top": 1493,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "10:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Hinterwieslift",
+   "no": null,
+   "bottom": 1475,
+   "top": 1662,
+   "minutes": 3.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Übungslift Flühen",
+   "no": null,
+   "bottom": 1446,
+   "top": 1528,
+   "minutes": 3.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Babylift Zürs",
+   "no": null,
+   "bottom": 1724,
+   "top": 1799,
+   "minutes": 2.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18",
+    "expected": true
+   }
+  },
+  {
+   "n": "Flexenbahn",
+   "no": null,
+   "bottom": 1665,
+   "top": 2227,
+   "minutes": 5.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:05",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:05"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:10"
+    }
+   ],
+   "rideDown": true
+  },
+  {
+   "n": "Trittkopfbahn II",
+   "no": null,
+   "bottom": 2227,
+   "top": 2420,
+   "minutes": 3.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:10"
+    }
+   ]
+  },
+  {
+   "n": "Trittkopfbahn I",
+   "no": null,
+   "bottom": 1724,
+   "top": 2227,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:10"
+    }
+   ],
+   "rideDown": true
+  },
+  {
+   "n": "Albonabahn II",
+   "no": null,
+   "bottom": 1642,
+   "top": 2320,
+   "minutes": 6.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-01-31",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-01",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Dorfbahn Warth",
+   "no": null,
+   "bottom": 1499,
+   "top": 1575,
+   "minutes": 2.6,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "expected": true
+   }
+  },
+  {
+   "n": "Madlochbahn",
+   "no": null,
+   "bottom": 2161,
+   "top": 2446,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ]
+  }
+ ]
+}

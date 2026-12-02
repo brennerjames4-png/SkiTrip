@@ -16,6 +16,16 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+// ---------- ski areas: the page is the app shell; an area's files are fetched when it is opened ----------
+// SKI_REGIONS is every area in this build (each region.json plus v = content version, files = what it ships, sizes = bytes
+// per file), inlined by pipeline/assemble.py. In the iOS app it is only the fallback list: the app ships no area files.
+// areas.js (below) picks the area (?region=<slug>, else the last one opened, urc_region, else the first listed) and loads
+// its files into window.__RG_P: on the website from regions/<slug>/ next to index.html; in the app from the copy kept on
+// the phone, downloading it the first time. The map script starts once they're in.
+window.SKI_REGIONS=/*__REGIONS__*/[];
+/*__AREAS__*/
+</script>
 <style>
 /* VOICE: a ski-school trail board you can fly into — clear, outdoorsy, confident
    IDEA: the view from a plane over the Brenta, with the piste map laid on top and a route-finder
@@ -127,19 +137,26 @@ select{max-width:min(44vw,210px)}
 <div id="card" class="pill hide"></div>
 <div id="help" class="pill hide">
   <h1>The whole ski area in 3D</h1>
-  <p>Madonna di Campiglio, Pinzolo and Folgarida–Marilleva: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in Campiglio right now, so you can see which slopes are in the sun and which are in the cold shade.</p>
+  <p id="hAbout"></p>
   <p><b>Overview:</b> drag to move the map, scroll or pinch to zoom, double-tap to zoom in. Rotate and tilt with right-drag or Ctrl-drag, Shift+arrow keys, or the buttons by the compass (3D/2D tilts). On a phone, twist two fingers to rotate and slide two fingers up or down to tilt. Tap a run, lift or hut, or press and hold the snow (or right-click) to drop a pin. Search or the chips at the top find huts, runs, lifts and towns.</p>
   <p><b>Route A→B:</b> from any card or pin, choose <i>Start here</i>, <i>Add stop</i> or <i>Directions</i>. You can add lunch or bar stops on the way and set how long you'll stay. Routes check lift closing times for the day and time you leave.</p>
   <p><b>Walk / Follow:</b> stand on the slope in first person, or follow a skier from behind. The runs are marked with piste poles, as they are on the mountain. You can ride any run, lift or full route.</p>
-  <small>Map data © OpenStreetMap contributors (ODbL). Lifts and runs are OpenStreetMap geometry. Run numbers and colours follow the official ski area piste map, and the terrain is adjusted so each run's steepness fits its colour (gradients in run cards are approximate). Lift altitudes, times and hours come from the SkiArea (ski.it). Terrain is rebuilt from lift-station, hut, trail and summit altitudes. The ground is painted from that model (forest line, rock, roads, villages), not from satellite photos, so it's close but not survey-exact. Most huts don't publish exact times and open with the lifts, so call ahead. Seasons: Campiglio 27 Nov–11 Apr, Pinzolo 3 Dec–31 Mar, Folgarida–Marilleva 3 Dec–4 Apr.</small>
+  <small id="hSmall"></small>
   <p class="gq"><b>Riding</b> (remembered on this device and in your profile)</p><div class="gearpick"><button id="gSki">Skis</button><button id="gBoard">Snowboard</button></div><button id="hClose">Done</button>
 </div>
 <div id="joy"><div id="knob"></div></div>
 <button id="fast">Fast</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+<script type="text/x-skitrip" id="appsrc">
 {
-const D=__DATA__;
+// The open ski area: region.json (REG) and its files (RG), fetched by the loader in <head>.
+const RG=window.__RG,REG=RG.region,D=RG.data;
+// Per-area localStorage keys (urc_<name>:<slug>); preferences, account and trip keys stay global.
+const RKEY=k=>k+':'+REG.slug;
+// Before areas existed every key was Campiglio's: move them into the Campiglio slot once, so no one loses anything.
+try{if(!localStorage.getItem('urc_scoped')){['urc_me','urc_favs','urc_dwell','urc_basecamp','urc_live','urc_wx','urc_ski_state'].forEach(k=>{const v=localStorage.getItem(k);
+  if(v!=null){if(localStorage.getItem(k+':campiglio-dolomiti')==null)localStorage.setItem(k+':campiglio-dolomiti',v);localStorage.removeItem(k)}});localStorage.setItem('urc_scoped','1')}
+ localStorage.setItem('urc_region',REG.slug)}catch(e){}
 // ---------- units (Map › Settings): metric or imperial distances, °C or °F. Saved on this phone. ----------
 // Heights and drops: m / ft. Distances: m and km / ft and mi. Speeds: km/h / mph. Every height shown in a map label or a
 // card is wrapped by uAltH() (data-alt), so switching units updates the open screen without a reload.
@@ -168,7 +185,8 @@ const coarse=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 const $=id=>document.getElementById(id),card=$('card');
 // ---------- height field (upsampled, triangle-exact) ----------
 const G=D.grid;
-const H0=(()=>{const b=atob('__HM__');const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const v=new Uint16Array(u.buffer);const f=new Float32Array(v.length);for(let i=0;i<v.length;i++)f[i]=v[i]/10+700;return f})();
+const HB=REG.hBase;   // heightmap: Uint16 of (height - hBase) x 10, so 0.1 m steps from hBase up to hBase + 6553 m
+const H0=(()=>{const b=atob(RG.hm);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const v=new Uint16Array(u.buffer);const f=new Float32Array(v.length);for(let i=0;i<v.length;i++)f[i]=v[i]/10+HB;return f})();
 const UP=coarse?1:2,NX=(G.nx-1)*UP+1,NY=(G.ny-1)*UP+1;
 const HM=(()=>{if(UP===1)return H0;const o=new Float32Array(NX*NY),n0=G.nx,m0=G.ny;const at=(i,j)=>H0[Math.max(0,Math.min(m0-1,j))*n0+Math.max(0,Math.min(n0-1,i))];
  const cr=(p0,p1,p2,p3,t)=>p1+.5*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0)));
@@ -177,9 +195,32 @@ const DX=(G.x1-G.x0)/(NX-1),DZ=(G.y1-G.y0)/(NY-1);
 function hAt(x,z){let gx=(x-G.x0)/DX,gy=(G.y1+z)/DZ;gx=Math.max(0,Math.min(NX-1.0001,gx));gy=Math.max(0,Math.min(NY-1.0001,gy));const i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*NX+i,a=HM[k],b=HM[k+1],c=HM[k+NX],d=HM[k+NX+1];
  return fx+fy<=1?a+(b-a)*fx+(c-a)*fy:d+(c-d)*(1-fx)+(b-d)*(1-fy)}
 const inside=(x,z)=>x>G.x0+30&&x<G.x1-30&&-z>G.y0+30&&-z<G.y1-30;
-const LL=(la,lo)=>[(lo-10.8262)*77030,-(la-46.2297)*111190];
-const COL={B:'#2f6fd6',S:'#5b8fe0',R:'#d8322d',K:'#16181b',P:'#f08a1c'};
-const DN={B:'Blue · easy',S:'Ski path (skiweg) · easy',R:'Red · intermediate',K:'Black · difficult',P:'Snowpark'};
+// Local metres around the area's origin (x east, z south): KX = 111320·cos(lat0) unless region.json fixes it. Campiglio keeps
+// its original 77030 / 111190, so nothing on its map moves.
+const ORG=REG.origin,KX=REG.kx||111320*Math.cos(ORG.lat*Math.PI/180),KY=REG.ky||111190;
+const LL=(la,lo)=>[(lo-ORG.lon)*KX,-(la-ORG.lat)*KY],unLL=(x,z)=>[ORG.lat-z/KY,ORG.lon+x/KX];
+// GPS "inside the ski area": the terrain box, minus region.json gpsExclude boxes [s, w, n, e] (terrain the map draws but the
+// area leaves out, e.g. Klösterle Sonnenkopf in the Ski Arlberg box). Drives the blue dot, Ski days and location sharing.
+const GPS_OUT=(REG.gpsExclude||[]).map(b=>{const [x0,z1]=LL(b[0],b[1]),[x1,z0]=LL(b[2],b[3]);return[x0,x1,z0,z1]});
+const inArea=(x,z)=>inside(x,z)&&!GPS_OUT.some(b=>x>=b[0]&&x<=b[1]&&z>=b[2]&&z<=b[3]);
+// Difficulty kinds: G green (France: the easiest), B blue, S ski path, R red, K black, U ski route (marked, not groomed:
+// drawn dashed, and treated like black in "No blacks" and "Easiest"), P snowpark.
+const COL={G:'#1f9d55',B:'#2f6fd6',S:'#5b8fe0',R:'#d8322d',K:'#16181b',U:'#e8590c',P:'#f08a1c'};
+const DN={G:'Green · beginner',B:'Blue · easy',S:'Ski path (skiweg) · easy',R:'Red · intermediate',K:'Black · difficult',U:'Ski route · marked, not groomed',P:'Snowpark'};
+const KWORD={G:'green',B:'blue',S:'path',R:'red',K:'black',U:'ski route',P:'park'};
+// Sub-areas (the a field of runs and lifts) -> season area, town and resort name, from region.json.
+const SUB=new Map((REG.subAreas||[]).map(s=>[s.name,s])),areaOf=a=>(SUB.get(a)||{}).area||REG.areas[0].name;
+// sub-areas that have runs, in region.json order (then any the data has that region.json doesn't list): filters and menus
+const RUN_AREAS=(()=>{const L=(REG.subAreas||[]).filter(s=>!s.liftsOnly).map(s=>s.name);D.runs.forEach(r=>{if(r.a&&!L.includes(r.a))L.push(r.a)});return L})();
+const STREET_REN=RG.patches.streetRenames||[];
+const dShort=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const SEASON_NOTE=REG.seasonNote||REG.areas.map(a=>`${a.label||a.name} opens on ${dShort(a.open)}`).join('; ')+'.';
+// help text and legend for this area
+$('hAbout').textContent=`${REG.placesText||REG.name}: every lift and run, the towns, and the mountain huts and après bars with their hours. The sun and shadows match the real time in ${REG.shortName} right now, so you can see which slopes are in the sun and which are in the cold shade.`;
+const LIVE_CREDIT=REG.live&&REG.live.credit&&!(REG.dataNotes||'').includes(REG.live.credit)?`Live lift and slope status: ${REG.live.credit}. `:'';   // credited once
+$('hSmall').textContent=`Map data © OpenStreetMap contributors (ODbL). ${REG.dataNotes?REG.dataNotes+' ':''}${LIVE_CREDIT}Seasons: ${REG.areas.map(a=>`${a.label||a.name} ${dShort(a.open)}–${dShort(a.close)}`).join(', ')}.`;
+{const ks=new Set(D.runs.map(r=>r.k)),lg=$('legend'),sp=(c,t,x)=>{const e=document.createElement('span');e.innerHTML=`<i style="background:${c}${x||''}"></i>${t}`;return e};
+ if(ks.has('G'))lg.insertBefore(sp(COL.G,'Green'),lg.children[0]);if(ks.has('U'))lg.insertBefore(sp(COL.U,'Ski route',';height:4px;vertical-align:3px'),[...lg.children].find(e=>/Black/.test(e.textContent)).nextSibling)}
 let rs=11;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
 const hash2=(i,j)=>{let h=(i*374761393+j*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
 // smooth value noise tile
@@ -187,7 +228,14 @@ const NT=256,NOI=(()=>{const g=new Float32Array(NT*NT);[[16,.55],[32,.28],[64,.1
  const q=(a,b)=>r[((b%c+c)%c)*c+((a%c+c)%c)];g[y*NT+x]+=a*(q(i,j)*(1-u)*(1-v)+q(i+1,j)*u*(1-v)+q(i,j+1)*(1-u)*v+q(i+1,j+1)*u*v)}});return g})();
 const noise=(u,v)=>{u*=NT;v*=NT;const i=Math.floor(u),j=Math.floor(v),fx=u-i,fy=v-j,I=((i%NT)+NT)%NT,J=((j%NT)+NT)%NT,I1=(I+1)%NT,J1=(J+1)%NT;return NOI[J*NT+I]*(1-fx)*(1-fy)+NOI[J*NT+I1]*fx*(1-fy)+NOI[J1*NT+I]*(1-fx)*fy+NOI[J1*NT+I1]*fx*fy};
 const treeLine=(x,z)=>1960+110*(noise(x/5200,z/5200)-.5)*2;
-function forestD(x,z,h,ny){const tl=treeLine(x,z);if(h>tl)return 0;let d=Math.min(1,(tl-h)/150);if(ny<.78)d*=Math.max(0,(ny-.6)/.18);const p=noise(x/1400+3,z/1400+7),q=noise(x/430,z/430);
+// Forest: tree cover from the area's forest.txt when it has one (ESA WorldCover, base64 Uint8 0-255 per terrain-grid node,
+// rows north to south like hm.txt), with a little noise for texture and none on cliffs. Without it (Campiglio), the
+// altitude rule: a tree line about 1960 m, thinner on steep slopes and on the flat valley floor.
+const FOREST=RG.forest?(()=>{const b=atob(RG.forest),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.length===G.nx*G.ny?u:null})():null;
+function forestAt(x,z){const n=G.nx,gx=Math.max(0,Math.min(n-1.0001,(x-G.x0)/(G.x1-G.x0)*(n-1))),gy=Math.max(0,Math.min(G.ny-1.0001,(G.y1+z)/(G.y1-G.y0)*(G.ny-1))),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j,k=j*n+i,F=FOREST;
+ return(F[k]*(1-fx)*(1-fy)+F[k+1]*fx*(1-fy)+F[k+n]*(1-fx)*fy+F[k+n+1]*fx*fy)/255}
+function forestD(x,z,h,ny){if(FOREST){const f=forestAt(x,z);if(f<.05)return 0;return Math.min(1,f*1.15)*(.7+.3*noise(x/430,z/430))*(ny<.6?Math.max(0,ny/.6):1)}
+ const tl=treeLine(x,z);if(h>tl)return 0;let d=Math.min(1,(tl-h)/150);if(ny<.78)d*=Math.max(0,(ny-.6)/.18);const p=noise(x/1400+3,z/1400+7),q=noise(x/430,z/430);
  d*=Math.min(1,Math.max(0,(p-.28)*3))*(.55+.45*q);if(h<1050&&ny>.97)d*=.15;return d}
 
 // ---------- renderer ----------
@@ -233,7 +281,7 @@ function markDisc(x,z,r){const ci=(x-G.x0)/MR,cj=(-z-G.y0)/MR,rr=r/MR;for(let j=
 const masked=(x,z)=>{const i=((x-G.x0)/MR)|0,j=((-z-G.y0)/MR)|0;return i<0||j<0||i>=MW||j>=MH||mask[j*MW+i]};
 
 // ---------- runs ----------
-const W_RUN={B:36,S:20,R:36,K:30,P:40};
+const W_RUN={G:36,B:36,S:20,R:36,K:30,U:24,P:40};
 const runs=D.runs.map((r,i)=>{const sp=[];for(let k=0;k<r.p.length;k+=2){const x=r.p[k],z=r.p[k+1];sp.push(new THREE.Vector3(x,hAt(x,z),z))}return{r,i,sp,vert:Math.round(sp[0].y-sp[sp.length-1].y),sun:0}});
 const pickables=[];
 const lineW={value:14};
@@ -241,10 +289,10 @@ const lineW={value:14};
 // factor in vertex attributes, so route focus can fade or bolden single runs or lifts (set) without separate meshes.
 // Layer 0 pieces draw before layer 1 (outlines under cores).
 function ribbonBatch(order,polyF){const P=[],SD=[],C=[],F=[],L=[[],[]],c=new THREE.Color(),sd=new THREE.Vector3();let fA=null;
- return{add(pts,col,scale,alpha=1,layer=0){const base=P.length/3,n=pts.length;c.set(col);
+ return{add(pts,col,scale,alpha=1,layer=0,dash=0){const base=P.length/3,n=pts.length;c.set(col);let run=0;
    for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];sd.set(-(b.z-a.z),0,b.x-a.x).normalize();
     for(let s=0;s<2;s++){P.push(pts[i].x,pts[i].y,pts[i].z);SD.push(sd.x,sd.z,(s?.5:-.5)*scale);C.push(c.r,c.g,c.b);F.push(alpha,1)}
-    if(i<n-1){const a0=base+i*2;L[layer].push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}}
+    if(i<n-1){const on=!dash||Math.floor(run/dash)%2===0;if(dash)run+=Math.hypot(pts[i+1].x-pts[i].x,pts[i+1].z-pts[i].z);if(on){const a0=base+i*2;L[layer].push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}}}
    return{s:base,n:n*2}},
   build(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('sd',new THREE.Float32BufferAttribute(SD,3));g.setAttribute('aC',new THREE.Float32BufferAttribute(C,3));
    fA=new THREE.Float32BufferAttribute(F,2);fA.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aF',fA);g.setIndex(L[0].concat(L[1]));
@@ -256,18 +304,18 @@ function ribbonBatch(order,polyF){const P=[],SD=[],C=[],F=[],L=[[],[]],c=new THR
 const runBatch=ribbonBatch(2,-4);
 runs.forEach(o=>{const d=o.r.k,sp=o.sp,n=sp.length,side=new THREE.Vector3();
  for(let i=0;i<n;i++){const a=sp[Math.max(0,i-1)],b=sp[Math.min(n-1,i+1)];side.set(-(b.z-a.z),0,b.x-a.x).normalize();o.sp[i].side=side.clone();markDisc(sp[i].x,sp[i].z,W_RUN[d]/2+10)}
- o.piece=runBatch.add(sp,COL[d],d==='S'?.7:1,.92);const I=[];for(let i=0;i<n-1;i++){const a0=i*2;I.push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}
+ o.piece=runBatch.add(sp,COL[d],d==='S'?.7:1,.92,0,d==='U'?45:0);const I=[];for(let i=0;i<n-1;i++){const a0=i*2;I.push(a0,a0+1,a0+2,a0+1,a0+3,a0+2)}
  const W2=50,P2=new Float32Array(n*6);for(let i=0;i<n;i++)for(let s=0;s<2;s++){const q=(i*2+s)*3,sd=o.sp[i].side,sx=sp[i].x+sd.x*W2/2*(s?1:-1),sz=sp[i].z+sd.z*W2/2*(s?1:-1);P2[q]=sx;P2[q+1]=hAt(sx,sz)+3;P2[q+2]=sz}
  const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.BufferAttribute(P2,3));g2.setIndex(I);const pk=new THREE.Mesh(g2,new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide}));pk.userData={kind:'run',i:o.i};scene.add(pk);pickables.push(pk)});
 const runMesh=runBatch.build();
-const TOWN_OF={'Grostè':'Madonna di Campiglio','Spinale':'Madonna di Campiglio','Pradalago':'Madonna di Campiglio','5 Laghi':'Madonna di Campiglio','Pinzolo':'Pinzolo','Folgarida':'Folgarida','Marilleva':'Marilleva'};
-const gmURL=(name,town)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name.replace(/\s*\(.*?\)\s*/g,' ').trim()+', '+town+', Trentino');
+const TOWN_OF=Object.fromEntries((REG.subAreas||[]).filter(s=>s.town).map(s=>[s.name,s.town])),TOWN0=REG.areas[0].town||REG.shortName;
+const gmURL=(name,town)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name.replace(/\s*\(.*?\)\s*/g,' ').trim()+', '+town+(REG.gmSuffix?', '+REG.gmSuffix:''));
 const gmBtn=(name,town)=>`<a class="gm" href="${gmURL(name,town)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`;
 const runName=o=>o.r.n?(o.r.no?o.r.no+' · ':'')+o.r.n:'Connecting run';
 // piste poles
 {const cnt=[];runs.forEach(o=>{const w=W_RUN[o.r.k]/2+2;for(let i=0;i<o.sp.length;i+=2)[1,-1].forEach(s=>cnt.push([o.sp[i].x+o.sp[i].side.x*w*s,o.sp[i].z+o.sp[i].side.z*w*s,o.r.k]))});
  const pg=new THREE.CylinderGeometry(.05,.05,1.9,5);pg.translate(0,.95,0);const im=new THREE.InstancedMesh(pg,new THREE.MeshLambertMaterial({color:0xffffff}),cnt.length),c=new THREE.Color(),m4=new THREE.Matrix4();
- cnt.forEach((q,i)=>{m4.makeTranslation(q[0],hAt(q[0],q[1]),q[1]);im.setMatrixAt(i,m4);c.set(q[2]==='K'?'#111':q[2]==='R'?COL.R:q[2]==='P'?COL.P:COL.B);im.setColorAt(i,c)});im.castShadow=true;scene.add(im)}
+ cnt.forEach((q,i)=>{m4.makeTranslation(q[0],hAt(q[0],q[1]),q[1]);im.setMatrixAt(i,m4);c.set(q[2]==='K'?'#111':q[2]==='R'?COL.R:q[2]==='P'?COL.P:q[2]==='G'?COL.G:q[2]==='U'?COL.U:COL.B);im.setColorAt(i,c)});im.castShadow=true;scene.add(im)}
 
 // ---------- lifts ----------
 // Towers, stations, roofs, cables and cabins of all lifts are pooled into a few instanced meshes (one draw call each).
@@ -308,17 +356,11 @@ function animLifts(ts){liftObjs.forEach(o=>{if(!o.inst)return;const im=o.inst===
  if(LP.cabM)LP.cabM.instanceMatrix.needsUpdate=true;if(LP.chairM)LP.chairM.instanceMatrix.needsUpdate=true}
 
 // ---------- huts ----------
-{const g=D.huts.find(h=>/^Super G/.test(h.n));if(g){const p=LL(46.237863,10.815019);g.x=p[0];g.z=p[1];g.e=1630;g.n='Arena Super G';g.hrs='Mid-season (11 Jan–28 Mar): Sun–Fri 11:00–16:30, Sat 11:00–19:30 (festival-style après). 28 Dec–3 Jan: daily 11:00–19:30.';g.note='Above the village by slope 56. Same complex as Meraviglioso (live-music restaurant) and the Zangola night venue. Ski down slope 56 to town afterwards.'}}
-{const c=D.huts.find(h=>h.n==='Chalet Spinale');if(c){c.n='Chalet Fiat Spinale';c.gq='Chalet Fiat Madonna di Campiglio'}}
-const SPOTS=[
- {n:'Bar Suisse',t:'Madonna di Campiglio',lat:46.230843,lon:10.826829,c:'bar',hrs:'Daytime café to evening cocktails (no fixed weekly hours published).',note:'Historic café in the old imperial hunting lodge on Piazza Righi. Pastries, light meals and cocktails. The classic meeting point.'},
- {n:'La Cantina del Suisse',t:'Madonna di Campiglio',lat:46.23062,lon:10.82712,c:'eat',hrs:'Lunch and dinner (book in high season).',note:'Typical Trentino cooking with a big wine and cocktail list, right in the centre by Piazza Righi. Lively and very popular.'},
- {n:"Cafè d'Or",t:'Madonna di Campiglio',lat:46.23187,lon:10.827269,c:'bar',hrs:'About 16:00–02:00 (listing; confirm).',note:'Small, buzzy bar near the tourist office, popular with ski instructors. Known for sparkling cocktails and late nights.'},
- {n:'Ober1 Après-Ski',t:'Madonna di Campiglio',lat:46.228867,lon:10.828952,c:'apres',hrs:'Daily 08:00–02:00 in season (listing; confirm).',note:'At the Spinale gondola base, at the bottom of Spinale Diretta / Direttissima. Terrace on the slope, DJ sets and events.'},
- {n:'Meraviglioso',t:'Madonna di Campiglio',lat:46.23800,lon:10.81530,c:'eat',hrs:'Daily 12:00–15:00 and 19:00–22:00 (28 Nov–29 Mar).',note:'Italian “singing restaurant” in the Super G complex: pizza, handmade pasta, live music and a party atmosphere.'},
- {n:'Zangola',t:'Madonna di Campiglio',lat:46.23772,lon:10.81475,c:'night',hrs:'Night venue; hours vary by date, so check before going.',note:'Renovated club and event space with DJs and live acts. Billed as “the new night of Madonna di Campiglio”.'},
- {n:'Bar Nazionale',t:'Pinzolo',lat:46.158187,lon:10.763252,c:'bar',hrs:'Until about 02:00 most nights in season (listing; confirm).',note:'The historic bar in the centre of Pinzolo, run by and popular with young locals.'},
- {n:'Pizzeria Dai Angioi',t:'Marilleva',lat:46.31512,lon:10.814318,c:'eat',hrs:'14 Dec–9 Apr: daily 11:00–14:00 and 16:00–24:00.',note:'Pizzeria and local cooking on the main street in Marilleva. Also does happy hour.'}];
+// corrections from patches.json (renames, moves, hours): the first hut whose name matches
+(RG.patches.huts||[]).forEach(p=>{const re=new RegExp(p.match),h=D.huts.find(h=>re.test(h.n));if(!h)return;const s=Object.assign({},p.set);
+ if(s.lat!=null){const q=LL(s.lat,s.lon);h.x=q[0];h.z=q[1];delete s.lat;delete s.lon}Object.assign(h,s);if(p.labelExtra)h.lx=p.labelExtra});
+// town spots (bars, après, night spots in the villages): spots.json
+const SPOTS=RG.spots;
 SPOTS.forEach(p=>{const q=LL(p.lat,p.lon);p.x=q[0];p.z=q[1]});
 const huts=D.huts.map((h,i)=>Object.assign({},h,{i,v:new THREE.Vector3(h.x,hAt(h.x,h.z),h.z)}));
 const winMats=[];
@@ -329,20 +371,11 @@ function chaletMesh(n,wallCol,fn){const wallG=new THREE.BoxGeometry(1,1,1);wallG
 chaletMesh(huts.length,0x7d5a3c,i=>{const h=huts[i];markDisc(h.x,h.z,25);return[h.x,h.v.y,h.z,20,9,14,i]});
 
 // ---------- towns ----------
-const ROADDEF=[
- ['SS239 · Pinzolo – Campiglio',[[46.1500,10.7680],[46.1596,10.7645],[46.1650,10.7672],[46.1710,10.7716],[46.1760,10.7780],[46.1805,10.7840],[46.1850,10.7895],[46.1890,10.7950],[46.1930,10.8010],[46.1960,10.8060],[46.2000,10.8095],[46.2030,10.8070],[46.2060,10.8125],[46.2100,10.8110],[46.2140,10.8170],[46.2185,10.8195],[46.2220,10.8220],[46.2265,10.8245],[46.2307,10.8263]]],
- ['SS239 · Campiglio – Passo Campo Carlo Magno – Dimaro',[[46.2307,10.8263],[46.2345,10.8295],[46.2380,10.8340],[46.2415,10.8385],[46.2450,10.8429],[46.2505,10.8470],[46.2565,10.8530],[46.2620,10.8585],[46.2680,10.8640],[46.2740,10.8685],[46.2800,10.8720],[46.2860,10.8745],[46.2915,10.8755],[46.2980,10.8775],[46.3050,10.8790],[46.3120,10.8770],[46.3190,10.8745],[46.3254,10.8722]]],
- ['Road to Folgarida',[[46.2915,10.8755],[46.2950,10.8710],[46.2985,10.8680],[46.3010,10.8650],[46.3033,10.8589]]],
- ['SS42 · Val di Sole',[[46.3190,10.7300],[46.3180,10.7600],[46.3170,10.7800],[46.3163,10.7990],[46.3175,10.8150],[46.3185,10.8280],[46.3192,10.8362],[46.3215,10.8460],[46.3230,10.8550],[46.3245,10.8650],[46.3254,10.8722],[46.3275,10.8850],[46.3290,10.9000],[46.3320,10.9350]]],
- ['Road to Marilleva 1400',[[46.3163,10.7990],[46.3141,10.8125],[46.3110,10.8060],[46.3090,10.8150],[46.3060,10.8070],[46.3040,10.8160],[46.3020,10.8118]]],
- ['Pinzolo – Carisolo',[[46.1596,10.7645],[46.1640,10.7620],[46.1690,10.7590],[46.1730,10.7470]]],
- ['Road to Vallesinella',[[46.2284,10.8294],[46.2250,10.8340],[46.2210,10.8385],[46.2160,10.8440],[46.2110,10.8490],[46.2061,10.8522]]],
- ['Road to Patascoss',[[46.2307,10.8263],[46.2312,10.8225],[46.2302,10.8177]]],
- ['Via Pradalago',[[46.2307,10.8263],[46.2320,10.8262],[46.2340,10.8256]]],
- ['Road to Pinzolo lifts (Tulot)',[[46.1596,10.7645],[46.1635,10.7657],[46.1700,10.7690],[46.1763,10.7708]]]];
+// connecting roads outside the town boxes, [name, [[lat, lon]…], entry]: roads.json
+const ROADDEF=(RG.roads.roads||[]).map(r=>[r.n,r.p,r]);
 const ROADS=ROADDEF.map(r=>r[1].map(p=>LL(...p)));
 // ---------- real towns from OpenStreetMap: buildings, streets, squares ----------
-const OSM=__OSM__;
+const OSM=RG.osm;
 const inTown=(x,z,m=0)=>OSM.boxes.some(b=>x>b[0]-m&&x<b[2]+m&&z>b[1]-m&&z<b[3]+m);
 function outsideRuns(r){const out=[];let cur=[];const dens=[];for(let i=0;i<r.length-1;i++){const [a,b]=[r[i],r[i+1]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/20));for(let k=0;k<n;k++)dens.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}dens.push(r[r.length-1]);
  dens.forEach(p=>{if(inTown(p[0],p[1],-25)){if(cur.length>1)out.push(cur);cur=[]}else cur.push(p)});if(cur.length>1)out.push(cur);return out}
@@ -490,10 +523,11 @@ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i;pos[k*3]=G.x0+i*DX;pos
 const idx=new Uint32Array((NX-1)*(NY-1)*6);{let p=0;for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){const a=j*NX+i,b=a+1,c=a+NX,d=c+1;idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d}}
 tg.setAttribute('position',new THREE.BufferAttribute(pos,3));tg.setAttribute('uv',new THREE.BufferAttribute(uv,2));tg.setIndex(new THREE.BufferAttribute(idx,1));tg.computeVertexNormals();
 const terrain=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({map:tex}));terrain.receiveShadow=terrain.castShadow=true;scene.add(terrain);
+const SKIRT=Object.assign({base:1500,amp:1300,bumps:[]},REG.skirt||{});
 {const N=150,S=120000,g=new THREE.PlaneGeometry(S,S,N,N);g.rotateX(-Math.PI/2);const a=g.attributes.position,cc=[],cx0=(G.x0+G.x1)/2,cz0=-(G.y0+G.y1)/2;
  const vn=(x,z)=>{const f=(x,z)=>Math.sin(x*1.7+Math.sin(z*1.3))*Math.cos(z*1.9+Math.sin(x*.7));return f(x,z)*.55+f(x*2.3+5,z*2.1-3)*.3+f(x*4.7,z*5.1)*.15};
  for(let i=0;i<a.count;i++){const x=a.getX(i)+cx0,z=a.getZ(i)+cz0,cx=Math.max(G.x0,Math.min(G.x1,x)),cz=Math.max(-G.y1,Math.min(-G.y0,z)),out=Math.hypot(x-cx,z-cz);let y;
-  if(out<1){const dIn=Math.min(x-G.x0,G.x1-x,-z-G.y0,G.y1+z);y=hAt(x,z)-(dIn<800?8:400)}else{let w=Math.min(1,out/8000);w=w*w*(3-2*w);const pres=Math.exp(-((x+12500)**2+(z-1000)**2)/5e7)*1100;y=hAt(cx,cz)*(1-w)+(1500+1300*Math.abs(vn(x/9000,z/9000))+pres)*w}
+  if(out<1){const dIn=Math.min(x-G.x0,G.x1-x,-z-G.y0,G.y1+z);y=hAt(x,z)-(dIn<800?8:400)}else{let w=Math.min(1,out/8000);w=w*w*(3-2*w);let pres=0;for(const q of SKIRT.bumps)pres+=Math.exp(-((x-q.x)**2+(z-q.z)**2)/q.s)*q.h;y=hAt(cx,cz)*(1-w)+(SKIRT.base+SKIRT.amp*Math.abs(vn(x/9000,z/9000))+pres)*w}
   a.setXYZ(i,x,y,z);const sn=y>2000?1:y>1500?.7:.45,f=y<1900?.35*(1-noise(x/1500,z/1500)):0;cc.push((.5+.42*sn)*(1-f)+.2*f,(.55+.39*sn)*(1-f)+.28*f,(.6+.37*sn)*(1-f)+.26*f)}
  g.setAttribute('color',new THREE.Float32BufferAttribute(cc,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;scene.add(m)}
 
@@ -524,7 +558,7 @@ const crowd=(()=>{const n=coarse?90:220,g=new THREE.BoxGeometry(.5,1.6,.35);g.tr
  const pool=runs.filter(o=>o.r.k!=='S'&&o.sp.length>8),list=[];const cols=['#d8322d','#1f5fbf','#f2b632','#2a9d6b','#111','#e05aa0','#ff7a1a'];
  for(let i=0;i<n;i++){const o=pool[(rnd()*pool.length)|0];list.push({o,s:rnd()*o.sp.length,v:.25+rnd()*.35,ph:rnd()*6,w:rnd()*8-4});c.set(cols[i%cols.length]);im.setColorAt(i,c)}
  im.castShadow=true;scene.add(im);return{im,list,pool}})();
-function animCrowd(dt,ts){const {im,list,pool}=crowd;list.forEach((k,i)=>{k.s+=k.v*dt*(k.o.r.k==='K'?.8:1)*1.4;if(!(k.s<k.o.sp.length-1)){k.o=pool[(rnd()*pool.length)|0];k.s=0}const a=k.o.sp[k.s|0],b=k.o.sp[Math.min(k.o.sp.length-1,(k.s|0)+1)],f=k.s%1,off=Math.sin(ts*.9+k.ph)*(W_RUN[k.o.r.k]*.3)+k.w;
+function animCrowd(dt,ts){const {im,list,pool}=crowd;list.forEach((k,i)=>{k.s+=k.v*dt*(k.o.r.k==='K'||k.o.r.k==='U'?.8:1)*1.4;if(!(k.s<k.o.sp.length-1)){k.o=pool[(rnd()*pool.length)|0];k.s=0}const a=k.o.sp[k.s|0],b=k.o.sp[Math.min(k.o.sp.length-1,(k.s|0)+1)],f=k.s%1,off=Math.sin(ts*.9+k.ph)*(W_RUN[k.o.r.k]*.3)+k.w;
  const x=a.x+(b.x-a.x)*f+a.side.x*off,z=a.z+(b.z-a.z)*f+a.side.z*off;_e.set(0,Math.atan2(-(b.x-a.x),-(b.z-a.z))+Math.cos(ts*.9+k.ph)*.5,Math.sin(ts*.9+k.ph)*.25);_q.setFromEuler(_e);_m.compose(_v.set(x,hAt(x,z),z),_q,_s);im.setMatrixAt(i,_m)});im.instanceMatrix.needsUpdate=true}
 
 // ---------- skier ----------
@@ -547,13 +581,20 @@ function poseGear(onFoot){const k=gear.kind;gear.skis.visible=k==='ski'&&!onFoot
  gear.body.rotation.y=k==='board'&&!onFoot?1.25:0;skier.userData.armR.rotation.z=onFoot&&k==='ski'?-2.6:0;}
 
 // ---------- real-time sun ----------
-const LAT=46.2297,LON=10.8262,rad=Math.PI/180,SEASON0=Date.UTC(2026,10,21);
-const tzOff=ms=>ms>=Date.UTC(2027,2,28,1)?2:1;
+// The season: day 0 is region.season.start (else the first area opening); SEASON_N is the last day (region.season.end, else
+// the last area closing). The ski-area day, local time and DST all come from Intl with the area's time zone.
+const LAT=ORG.lat,LON=ORG.lon,rad=Math.PI/180,SEAS_ISO=a=>(REG.season&&REG.season[a])||REG.areas.map(x=>a==='start'?x.open:x.close).sort()[a==='start'?0:REG.areas.length-1];
+const SEASON0=Date.parse(SEAS_ISO('start')+'T00:00:00Z'),dayISO=iso=>Math.round((Date.parse(iso+'T00:00:00Z')-SEASON0)/864e5),SEASON_N=dayISO(SEAS_ISO('end'));
+// tzOff(ms): hours the area's clock is ahead of UTC at that moment (cached per 15 minutes)
+const _tzF=new Intl.DateTimeFormat('en-US',{timeZone:REG.tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}),_tzC=new Map();
+function tzOff(ms){const k=Math.floor(ms/9e5);let o=_tzC.get(k);if(o==null){const t=k*9e5,p={};_tzF.formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);
+ o=(Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute)-t)/36e5;_tzC.set(k,o)}return o}
 function sunPos(ms){const d=ms/864e5-10957.5,g=(357.529+.98560028*d)*rad,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,e=(23.439-3.6e-7*d)*rad;
  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),gm=((18.697374558+24.06570982441908*d)%24+24)%24,ha=(gm*15+LON)*rad-ra,la=LAT*rad;
  const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha)),az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(ha));return{alt,az:(az+2*Math.PI)%(2*Math.PI)}}
 const dirOf=s=>new THREE.Vector3(Math.sin(s.az)*Math.cos(s.alt),Math.sin(s.alt),-Math.cos(s.az)*Math.cos(s.alt));
-const st={orb:{th:-.5,ph:.92,r:17000,tx:300,tz:-1500},pos:new THREE.Vector3(),yaw:0,pitch:-.05,fast:false,ride:null,sunV:new THREE.Vector3(0,1,0)};
+const CAM=Object.assign({tx:(G.x0+G.x1)/2,tz:-(G.y0+G.y1)/2,r:Math.max(G.x1-G.x0,G.y1-G.y0)*.85,th:-.5,ph:.92},REG.camera||{});
+const st={orb:{th:CAM.th,ph:CAM.ph,r:CAM.r,tx:CAM.tx,tz:CAM.tz},pos:new THREE.Vector3(),yaw:0,pitch:-.05,fast:false,ride:null,sunV:new THREE.Vector3(0,1,0)};
 function lit(x,z,y,d){if(d.y<=.005)return false;const hz=Math.hypot(d.x,d.z),tn=d.y/hz,ux=d.x/hz,uz=d.z/hz;let s=25;while(s<20000){const px=x+ux*s,pz=z+uz*s;if(!inside(px,pz))return true;const ry=y+tn*s;if(ry>3300)return true;if(hAt(px,pz)>ry)return false;s+=s<400?20:s<2000?45:90}return true}
 function runSun(o,d){let k=0,n=0;for(let i=0;i<o.sp.length;i+=5){n++;if(lit(o.sp[i].x,o.sp[i].z,o.sp[i].y+3,d))k++}return n?k/n:0}
 const fmtT=t=>{t=((t%24)+24)%24;const h=Math.floor(t+1e-6),m=Math.round((t-h)*60);return String(h+(m===60?1:0)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
@@ -565,21 +606,37 @@ function updateSun(){const N=italyNow(),S=sunPos(N.ms),d=dirOf(S);st.sunV.copy(d
  const night=Math.max(0,Math.min(1,(4-altd)/8));winMats.forEach(m=>m.emissive.setRGB(.55*night,.36*night,.12*night));
  const dirs=['north','north-east','east','south-east','south','south-west','west','north-west'];
  if(window.wxClock)wxClock(`${fmtT(N.h)} · ${N.label}`,altd>0?`Sun in the ${dirs[Math.round(S.az/rad/45)%8]}`:'Sun has set');
- else $('clock').innerHTML=`${fmtT(N.h)} in Campiglio<span>${N.label} · ${altd>0?`sun in the ${dirs[Math.round(S.az/rad/45)%8]}`:'sun has set'}</span>`;
+ else $('clock').innerHTML=`${fmtT(N.h)} in ${REG.shortName}<span>${N.label} · ${altd>0?`sun in the ${dirs[Math.round(S.az/rad/45)%8]}`:'sun has set'}</span>`;
  runs.forEach(o=>o.sun=runSun(o,d));if(card.dataset.k==='run')showCard('run',card.dataset.i)}
 function placeSun(){const d=st.sunV;let c,R;if(mode==='over'){c=new THREE.Vector3((G.x0+G.x1)/2,1800,-(G.y0+G.y1)/2);R=13500}else{c=st.pos.clone();R=900}
  sun.position.copy(c).addScaledVector(d,30000);sun.target.position.copy(c);const sc=sun.shadow.camera;sc.left=sc.bottom=-R;sc.right=sc.top=R;sc.near=14000;sc.far=48000;sc.updateProjectionMatrix()}
 
 // ---------- seasons & lifts ----------
-const dayOf=(m,d)=>Math.round((Date.UTC(m<6?2027:2026,m,d)-SEASON0)/864e5);
-const SEAS={Campiglio:[dayOf(10,27),dayOf(3,11)],Pinzolo:[dayOf(11,3),dayOf(2,31)],Folgarida:[dayOf(11,3),dayOf(3,4)]};
-const liftArea=L=>L.a==='Pinzolo'||L.a==='Link'?'Pinzolo':L.a==='Folgarida'||L.a==='Marilleva'?'Folgarida':'Campiglio';
+const SEAS=Object.fromEntries(REG.areas.map(a=>[a.name,[dayISO(a.open),dayISO(a.close)]]));
+const liftArea=L=>areaOf(L.a);
 const hm=s=>{const [h,m]=s.split(':');return +h+m/60};
-function liftOpen(L,day){const a=liftArea(L),s=SEAS[a];if(day<=1&&a==='Campiglio')return /Grostè/.test(L.n);return day>=s[0]&&day<=s[1]}
+// lifts_official.json extras per lift: open (else region liftOpenDefault), rideDown, alsoOpenUntil (extra early days),
+// season {from, to} (lifts that open in stages: the lift runs only inside its own dates and its area's season),
+// hours [{from, to, open, close}] (hours that change through the season; the research's closes [{from, to, opens, time}] is read
+// the same way), note (shown on the card)
+const hrsOf=l=>{const h=l.hours||(Array.isArray(l.closes)?l.closes:null);return h?h.map(r=>({a:r.from?dayISO(r.from):-1e9,b:r.to?dayISO(r.to):1e9,o:r.open||r.opens||null,c:r.close||r.time||null})).filter(r=>r.o||r.c):null};
+const LOFF=new Map((RG.liftsOff.lifts||[]).map(l=>[l.n,Object.assign({},l,{alsoD:l.alsoOpenUntil?dayISO(l.alsoOpenUntil):null,
+ sD:l.season&&(l.season.from||l.season.to)?[l.season.from?dayISO(l.season.from):-1e9,l.season.to?dayISO(l.season.to):1e9]:null,hrs:hrsOf(l)})]));
+const OPEN_HM=REG.liftOpenDefault||'08:30',liftOpenHM=L=>(LOFF.get(L.n)||{}).open||OPEN_HM;
+// a lift's first and last ride on a day (the area's local day): the date range covering the day wins; when several do, the
+// shortest (New Year's Eve inside the season), then the first listed. Without ranges: open (or the default) and data.json cl.
+// A last ride at or before the first one is after midnight (Lech–Oberlech until 01:00): closeS adds the day.
+function liftHM(L,day){const x=LOFF.get(L.n),h=x&&x.hrs;let o=liftOpenHM(L),c=L.cl;
+ if(h){const pick=f=>{let best=null;for(const r of h)if(r[f]&&day>=r.a&&day<=r.b&&(!best||r.b-r.a<best.b-best.a))best=r;return best};const ro=pick('o'),rc=pick('c');if(ro)o=ro.o;if(rc)c=rc.c}
+ return{o,c,os:hm(o)*3600,cs:(hm(c)<=hm(o)?hm(c)+24:hm(c))*3600}}
+function liftOpen(L,day){const x=LOFF.get(L.n);if(x&&x.alsoD!=null&&day<=x.alsoD)return true;if(x&&x.sD&&(day<x.sD[0]||day>x.sD[1]))return false;const s=SEAS[liftArea(L)];return day>=s[0]&&day<=s[1]}
+// the season text on a lift card: the lift's own dates when it has them, else its area's
+// (only the end known: "season until 18 Apr"; only the start: "season from 5 Dec")
+const liftSeasonTxt=L=>{const x=LOFF.get(L.n),f=x&&x.season&&x.season.from,t=x&&x.season&&x.season.to;return f&&t?`season ${dShort(f)}–${dShort(t)}`:t?`season until ${dShort(t)}`:f?`season from ${dShort(f)}`:liftArea(L)+' season'};
 
 // ---------- routing graph ----------
 const V=[],adj=[];const addV=(x,y,z,info)=>{V.push({x,y,z,info});adj.push([]);return V.length-1};
-const SPD={B:7,S:5,R:7.5,K:6.5,P:6};
+const SPD={G:7,B:7,S:5,R:7.5,K:6.5,U:6,P:6};
 const runV=runs.map(o=>o.sp.map((q,k)=>addV(q.x,q.y,q.z,{run:o.i,k})));
 const E=(a,b,o)=>adj[a].push(Object.assign({to:b},o));
 runs.forEach(o=>{const ids=runV[o.i];for(let k=0;k<ids.length-1;k++){const a=V[ids[k]],b=V[ids[k+1]],d=Math.hypot(b.x-a.x,b.z-a.z),dz=b.y-a.y;let t=d/SPD[o.r.k];if(dz>2)t*=1+dz/4;E(ids[k],ids[k+1],{kind:'run',ref:o.i,t,d,k:o.r.k})}});
@@ -592,14 +649,14 @@ liftV.forEach(([b1,t1])=>liftV.forEach(([b2,t2])=>{const d=Math.hypot(V[t1].x-V[
  // lift tops side by side (e.g. Spinale Express and Nube d'Oro at the top of Spinale): walk across, don't ski down and ride back up
  const d3=Math.hypot(V[t1].x-V[t2].x,V[t1].z-V[t2].z);if(t1!==t2&&d3<150&&Math.abs(V[t1].y-V[t2].y)<40)E(t1,t2,{kind:'walk',t:10+d3/1.2,d:d3})}));
 const LI=n=>liftObjs.findIndex(o=>o.L.n===n);
-[['Spinale Express','5 Laghi','walk',0],['Spinale Express','Pradalago','walk',0],['5 Laghi','Pradalago','walk',0],['5 Laghi','Miramonti','walk',0],['Spinale Express','Grostè 1 express','bus',720],['Pradalago','Grostè 1 express','bus',720],
- ['Grostè 1 express','Fortini Express','walk',0],['Grostè 1 express',"Nube d'Argento",'walk',0],['Folgarida','Belvedere','bus',600],['Pinzolo - Prà Rodont','Tulot - Malga Cioca','bus',600],['Marilleva 900','Daolasa 1','bus',900]].forEach(([a,b,k,t])=>{
+// walk and ski-bus links between the bottom stations of named lifts (roads.json links)
+(RG.roads.links||[]).forEach(({a,b,kind:k,t})=>{
  const i=LI(a),j=LI(b);if(i<0||j<0)return;const A=liftV[i][0],B=liftV[j][0],d=Math.hypot(V[A].x-V[B].x,V[A].z-V[B].z),tt=k==='walk'?d/1.1+30:t;E(A,B,{kind:k,t:tt,d});E(B,A,{kind:k,t:tt,d})});
 // Lifts that are also ridden downhill run top → bottom too, with walks to and from every lift station nearby and onto the pistes at both ends:
-// the Pinzolo–Campiglio Express (Colarin → Mavignola is downhill) and valley gondolas whose bottom station no piste reaches
-// (Marilleva 900, Daolasa 1, Pinzolo – Prà Rodont), which people ride down at the end of the day.
+// lifts marked rideDown in lifts_official.json (in Campiglio the Pinzolo–Campiglio Express: Colarin → Mavignola is downhill) and
+// valley gondolas whose bottom station no piste reaches (Marilleva 900, Daolasa 1, Pinzolo – Prà Rodont), ridden down at the end of the day.
 {const inSki=new Uint8Array(V.length);adj.forEach(es=>es.forEach(e=>{if(e.kind!=='bus'&&e.kind!=='lift')inSki[e.to]=1}));
- const lk=[];liftV.forEach(([b,t],li)=>{const o=liftObjs[li];if(o.L.a!=='Link'&&!(o.L.t==='g'&&!inSki[b]))return;lk.push(b,t);E(t,b,{kind:'lift',ref:li,t:o.L.m*60+120,dn:1});
+ const lk=[];liftV.forEach(([b,t],li)=>{const o=liftObjs[li];if(!(LOFF.get(o.L.n)||{}).rideDown&&!(o.L.t==='g'&&!inSki[b]))return;lk.push(b,t);E(t,b,{kind:'lift',ref:li,t:o.L.m*60+120,dn:1});
  near(V[t].x,V[t].z,130).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y>=V[t].y-20)E(j,t,{kind:'walk',t:8+d/1.3,d})});
  // top stations can sit a little below the pistes beside them (Express at Ritorto: 22–40 m), so allow a short walk or skate up onto them
  near(V[t].x,V[t].z,150).forEach(([j,d])=>{if(V[j].info.run!=null&&V[j].y<=V[t].y+45)E(t,j,{kind:'walk',t:10+d/1.2+2*Math.max(0,V[j].y-V[t].y),d})});
@@ -626,7 +683,7 @@ function renderStops(){$('rStops').innerHTML=stops.map((s,i)=>`<div class="stop"
  $('rStops').querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{stops.splice(+b.dataset.sx,1);renderStops()})}
 $('rAdd').onclick=()=>{stops.push({p:PL.findIndex(p=>p.hut!=null),stay:60});renderStops()};
 let rMode='fast';document.querySelectorAll('#rMode button').forEach(b=>b.onclick=()=>{rMode=b.dataset.m;document.querySelectorAll('#rMode button').forEach(x=>x.classList.toggle('on',x===b))});
-{const N=italyNow();let o='';for(let d=0;d<=141;d++)o+=`<option value="${d}">${d===N.day?'Today, ':''}${fmtD(d)}</option>`;$('rDay').innerHTML=o;$('rDay').value=String(Math.max(0,Math.min(141,N.day)));
+{const N=italyNow();let o='';for(let d=0;d<=SEASON_N;d++)o+=`<option value="${d}">${d===N.day?'Today, ':''}${fmtD(d)}</option>`;$('rDay').innerHTML=o;$('rDay').value=String(Math.max(0,Math.min(SEASON_N,N.day)));
  let t='<option value="now">Leave now</option>';for(let h=8;h<=17;h+=.25)t+=`<option value="${h}">Leave ${fmtT(h)}</option>`;$('rTime').innerHTML=t}
 
 function route(src,dst,t0,day,modeR,ignoreClose){const n=V.length,cost=new Float64Array(n).fill(Infinity),tim=new Float64Array(n),prev=new Int32Array(n).fill(-1),pe=new Array(n),heap=[];
@@ -635,9 +692,9 @@ function route(src,dst,t0,day,modeR,ignoreClose){const n=V.length,cost=new Float
  cost[src]=0;tim[src]=t0;push(0,src);
  while(heap.length){const [c,i]=pop();if(c>cost[i])continue;if(i===dst)break;
   for(const e of adj[i]){let t=e.t;const now=tim[i];
-   if(e.kind==='lift'){const L=liftObjs[e.ref].L,lv=liveLift(e.ref,day);if((lv?!lv.open:!liftOpen(L,day))&&!ignoreClose)continue;const open=lv&&lv.from?lv.from:8.5*3600,close=lv&&lv.to?lv.to:hm(L.cl)*3600,wait=now<open?open-now:0;if(now+wait>close&&!ignoreClose)continue;t+=wait}
+   if(e.kind==='lift'){const L=liftObjs[e.ref].L,lv=liveLift(e.ref,day);if((lv?!lv.open:!liftOpen(L,day))&&!ignoreClose)continue;const H=liftHM(L,day),open=lv&&lv.from?lv.from:H.os,close=lv&&lv.to?lv.to:H.cs,wait=now<open?open-now:0;if(now+wait>close&&!ignoreClose)continue;t+=wait}
    else if(e.kind==='run'&&!ignoreClose){const lv=liveRun(e.ref,day);if(lv&&!lv.open)continue}   // closed today (live): find another way
-   let w=t;if(e.kind==='run'){const k=e.k;if(modeR==='noblack'&&k==='K')w*=40;if(modeR==='easy')w*=k==='K'?60:k==='R'?3:1}
+   let w=t;if(e.kind==='run'){const k=e.k,hard=k==='K'||k==='U';if(modeR==='noblack'&&hard)w*=40;if(modeR==='easy')w*=hard?60:k==='R'?3:k==='G'?.85:1}
    const nc=c+w;if(nc<cost[e.to]){cost[e.to]=nc;tim[e.to]=now+t;prev[e.to]=i;pe[e.to]=e;push(nc,e.to)}}}
  if(cost[dst]===Infinity)return null;const path=[];for(let i=dst;i!==src;i=prev[i])path.push({v:i,e:pe[i],from:prev[i]});path.reverse();return{path,arr:tim[dst]}}
 
@@ -660,15 +717,16 @@ function legSteps(R){const steps=[];R.path.forEach(s=>{const e=s.e,last=steps[st
 function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=italyNow();let t0=$('rTime').value==='now'?N.h*3600:+$('rTime').value*3600;
  let src,startName;if(fv==='me'){if(!hasMe&&mode==='over'){$('rOut').innerHTML='<p class="warn">Go into Walk or Follow, or tap “I\'m here” on a place, so the map knows where you are.</p>';return}src=nearestV(st.pos.x,st.pos.z)[0];startName='your position'}else{src=PL[+fv].v;startName=PL[+fv].n}
  const legs=[...stops.map(s=>({p:s.p,stay:s.stay})),{p:+$('rTo').value,stay:0}];
- let clock=t0,cur=src,closedAny=false;const fR=new Set(),fL=new Set(),shutLive=new Set(),shutRuns=new Set();const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[],navLegs=[];let nl=0,hasK=false,hasR=false;
+ let clock=t0,cur=src,closedAny=false;const fR=new Set(),fL=new Set(),shutLive=new Set(),shutRuns=new Set();const li=[],pts=[{x:V[src].x,y:V[src].y,z:V[src].z}],shut=new Set(),late=[],navLegs=[];let nl=0,hasK=false,hasR=false,hasU=false,hasG=false,notG=false;
  for(const leg of legs){const P=PL[leg.p];if(P.v!==cur){let R=route(cur,P.v,clock,day,rMode,false);if(!R){R=route(cur,P.v,clock,day,rMode,true);closedAny=true}
    if(!R){$('rOut').innerHTML=`<p class="warn">No way found to ${cleanN(P.n)} on the lift and run network.</p>`;drawRoute(null);return}
    navLegs.push({path:R.path,src:cur,dst:P.v,name:cleanN(P.n)});
    legSteps(R).forEach(s=>{const at=clock;let html='';
-    if(s.kind==='lift'){const L=liftObjs[s.ref].L,lv=liveLift(s.ref,day);nl++;const wait=at<8.5*3600?8.5*3600-at:0;s.t+=wait;if(lv?!lv.open:!liftOpen(L,day))(lv?shutLive:shut).add(L.n);else if(at+wait>hm(L.cl)*3600)late.push(`${L.n} (last ride ${L.cl})`);
-     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${s.dn?'down ':''}to ${uAltH(s.dn?L.zb:L.zt)} · last ride ${L.cl}</span></div><span>${fmtT(at/3600)}</span></li>`}
-    else if(s.kind==='ski'){if(s.d<80&&!s.names.length){clock+=s.t;return}if(s.ks.has('K'))hasK=true;if(s.ks.has('R'))hasR=true;const w=s.ks.has('K')?'K':s.ks.has('R')?'R':s.ks.has('P')?'P':'B';
-     html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${uLen(s.d,true)} · ${w==='K'?'includes black':w==='R'?'red':'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
+    if(s.kind==='lift'){const L=liftObjs[s.ref].L,lv=liveLift(s.ref,day);nl++;const H=liftHM(L,day),op=H.os,wait=at<op?op-at:0;s.t+=wait;if(lv?!lv.open:!liftOpen(L,day))(lv?shutLive:shut).add(L.n);else if(at+wait>H.cs)late.push(`${L.n} (last ride ${H.c})`);
+     html=`<li><i class="lift"></i><div><b>Ride ${L.n}</b><br><span>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${s.dn?'down ':''}to ${uAltH(s.dn?L.zb:L.zt)} · last ride ${H.c}</span></div><span>${fmtT(at/3600)}</span></li>`}
+    else if(s.kind==='ski'){if(s.d<80&&!s.names.length){clock+=s.t;return}if(s.ks.has('K'))hasK=true;if(s.ks.has('R'))hasR=true;if(s.ks.has('U'))hasU=true;if(s.ks.has('G'))hasG=true;if([...s.ks].some(k=>k!=='G'))notG=true;
+     const w=s.ks.has('K')?'K':s.ks.has('U')?'U':s.ks.has('R')?'R':s.ks.has('P')?'P':s.ks.has('G')&&!s.ks.has('B')&&!s.ks.has('S')?'G':'B';
+     html=`<li><i style="background:${COL[w]}"></i><div><b>Ski ${s.names.length?s.names.join(' → '):'connecting run'}</b><br><span>${uLen(s.d,true)} · ${{K:'includes black',U:'includes ski route',R:'red',G:'green'}[w]||'blue'} · ${Math.max(1,Math.round(s.t/60))} min</span></div><span>${fmtT(at/3600)}</span></li>`}
     else if(s.kind==='bus')html=`<li><i class="walk"></i><div><b>Ski bus / transfer</b><br><span>about ${fmtDur(s.t)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     else if(s.kind==='walk'&&s.t>60)html=`<li><i class="walk"></i><div><b>Walk or skate</b><br><span>${uLen(s.d,true)}</span></div><span>${fmtT(at/3600)}</span></li>`;
     clock+=s.t;if(html)li.push(html)});
@@ -678,9 +736,9 @@ function findRoute(){const fv=$('rFrom').value;const day=+$('rDay').value,N=ital
  const last=PL[legs[legs.length-1].p];li.push(`<li><i style="background:var(--gold)"></i><div><b>Arrive: ${cleanN(last.n)}</b></div><span>${fmtT(clock/3600)}</span></li>`);
  const warns=[];if(closedAny)warns.push(LIVE.ok&&day===LIVE.day?'There is no way there on open lifts and slopes right now. This route uses some that are closed today:':'There is no open way at this date and time. This is the route on a normal ski day.');
  if(shutLive.size||shutRuns.size)warns.push(`Closed right now (live from the lift company): ${[...shutLive,...shutRuns].join(', ')}.`);
- if(shut.size)warns.push(`Not running on ${fmtD(day)}: ${[...shut].join(', ')}. Pinzolo and Folgarida–Marilleva open on 3 Dec; Campiglio's full area opens on 27 Nov.`);
+ if(shut.size)warns.push(`Not running on ${fmtD(day)}: ${[...shut].join(', ')}. ${SEASON_NOTE}`);
  if(late.length)warns.push(`You'd reach these lifts after they close: ${late.join(', ')}. Leave earlier, cut a stop, or plan a ski bus or taxi.`);
- $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasR?' · includes red runs':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rSave">Save to plan</button><button id="rClear">Clear</button></div>`;
+ $('rOut').innerHTML=`<p id="rsum">${fmtDur(clock-t0)} · arrive ${fmtT(clock/3600)}</p><p class="note">${nl} lift${nl===1?'':'s'}${hasK?' · includes black runs':hasU?' · includes ski routes':hasR?' · includes red runs':hasG&&!notG?' · green runs only':' · blue runs only'}${stops.length?` · ${stops.length} stop${stops.length>1?'s':''}`:''} · from ${cleanN(startName)}</p>${warns.map(w=>`<p class="warn">${w}</p>`).join('')}<ol id="steps">${li.join('')}</ol><div class="row" style="margin-top:8px"><button id="rRide">Ride this route</button><button id="rSave">Save to plan</button><button id="rClear">Clear</button></div>`;
  lastRoute={pts,name:`${cleanN(startName)} → ${cleanN(last.n)}`};drawRoute(pts);routeFocus(fR,fL);if(typeof navSetRoute==='function')navSetRoute(navLegs,{day,mode:rMode,dest:cleanN(last.n)});
  $('rRide').onclick=()=>startPathRide(lastRoute.pts,lastRoute.name,mode==='walk'?'walk':'follow');$('rClear').onclick=()=>{drawRoute(null);$('rOut').innerHTML='';lastRoute=null};$('rSave').onclick=planSaveRoute;
  if(mode==='over'){let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});st.orb.tx=mx/pts.length;st.orb.tz=mz/pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-st.orb.tx,q.z-st.orb.tz)));st.orb.r=Math.max(2500,Math.min(20000,r*2.6));if(window.uiFitRoute)uiFitRoute()}}
@@ -702,7 +760,7 @@ function addStop(pi,stay){openRoute();stops.push({p:pi,stay});renderStops();card
 // OSM pieces of the run. Pieces are grouped by official number + name (OSM splits some runs across areas or spells them
 // differently); duplicate / parallel pieces are joined at junctions instead of summed; short gaps where a stretch is
 // tagged with another run's name are bridged; never less than the run's longest single piece.
-const runKey=r=>(r.no?r.no+'#':r.a+'#')+String(r.n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const runKey=r=>(r.no?areaOf(r.a)+'|'+r.no+'#':r.a+'#')+String(r.n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const isShared=r=>!r.no&&/,|\s\/\s/.test(r.n||'');   // stretches OSM tags with two runs' names
 const _runLen=new Map(),len3=sp=>sp.reduce((a,p,i)=>i?a+p.distanceTo(sp[i-1]):0,0);
 function runLen(o){if(!o.r.n)return len3(o.sp);const key=runKey(o.r);if(_runLen.has(key))return _runLen.get(key);
@@ -725,12 +783,12 @@ function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey
 function sunWindow(o){const N=italyNow(),base=SEASON0+Math.max(0,N.day)*864e5,ts=[];for(let t=8;t<=17;t+=.5)ts.push(runSun(o,dirOf(sunPos(base+(t-tzOff(base))*36e5))));const a=ts.findIndex(f=>f>.5);if(a<0)return'mostly shaded today';const b=ts.length-1-[...ts].reverse().findIndex(f=>f>.5);return`sunny today about ${fmtT(8+a/2)}–${fmtT(8.5+b/2)}`}
 function showCard(k,i){i=+i;card.dataset.k=k;card.dataset.i=i;card.classList.remove('hide');let h='',acts='';
  if(k==='run'){const o=runs[i],r=o.r,pi=PL.findIndex(p=>p.run===i),pv=pi>=0?pi:(()=>{PL.push({n:'Top of '+runName(o)+' ('+r.a+')',g:'Top of a run',v:runV[i][0],x:o.sp[0].x,z:o.sp[0].z,walk:0,run:i});renderSelects();return PL.length-1})();
-  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}${(()=>{const lv=liveRun(i,italyNow().day);return lv?` · <b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>`:''})()}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
+  h=`<h2><span class="dot" style="background:${COL[r.k]}"></span>${runName(o)}</h2><p>${DN[r.k]} · ${r.a}${(()=>{const lv=liveRun(i,italyNow().day);return lv?` · <b class="${lv.open?'lvo':'lvc'}">${lv.via==='lift'?(lv.open?'Lift open':'Lifts closed'):lv.via==='run'?(lv.open?'Run open':'Run closed'):lv.open?'Open now':'Closed today'}</b>`:''})()}</p>${(()=>{const S=runStats(o);return`<p>${(()=>{const L=runLenInfo(o);return(L.official?'':'about ')+fmtLen(L.m)+' long'+(L.official?' (official)':'')})()} · about ${uAltH(S.vert)} drop</p><p>Gradient about ${S.avg}% average, ${S.max}% at its steepest</p>`})()}<p><b>${st.sunV.y<=0?'After sunset':o.sun>.66?'In sun right now':o.sun>.33?'Part sun right now':'In cold shade right now'}</b> · ${sunWindow(o)}</p>`;
   acts=`<button class="pri" data-a="ski">Ski it</button><button data-a="A" data-p="${pv}">Start at top</button><button data-a="B" data-p="${pv}">Go to its top</button><button data-a="S" data-p="${pv}">Add stop</button><button data-a="look">Look here</button>`}
- else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p>${(()=>{const lv=liveLift(i,italyNow().day);return lv?`<p><b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>${lv.hrs?` · ${lv.hrs}`:''} · live from the lift company</p>`:`<p>Runs 08:30–${L.cl} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftArea(L)} season)</p>`})()}`;
+ else if(k==='lift'){const L=liftObjs[i].L,pb=PL.findIndex(p=>p.liftB===i),pt=PL.findIndex(p=>p.lift===i);h=`<h2>${L.n}</h2><p>${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${uAltH(L.zb)} → ${uAltH(L.zt)} · ${Math.round(L.m)} min ride</p>${(()=>{const lv=liveLift(i,italyNow().day);return lv?`<p><b class="${lv.open?'lvo':'lvc'}">${lv.open?'Open now':'Closed today'}</b>${lv.hrs?` · ${lv.hrs}`:''} · live from the lift company</p>`:(H=>`<p>Runs ${H.o}–${H.c} · ${liftOpen(L,italyNow().day)?'open today':'<b>closed today</b>'} (${liftSeasonTxt(L)})</p>`)(liftHM(L,italyNow().day))})()}${(n=>n?`<p class="note">${String(n).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</p>`:'')((LOFF.get(L.n)||{}).note)}`;
   acts=`<button class="pri" data-a="ski">Ride it</button><button data-a="A" data-p="${pb}">Start at bottom</button><button data-a="A" data-p="${pt}">Start at top</button><button data-a="B" data-p="${pt}">Go to top</button><button data-a="look">Look here</button>`}
  else if(k==='hut'){const u=huts[i],pi=PL.findIndex(p=>p.hut===i);h=`<h2>${u.n}</h2><p>${u.ap?'<span class="tag">Après</span>':''}${u.a} · ${uAltH(u.e)}</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>${u.ph?`<p>Phone: ${u.ph}</p>`:''}`;
-  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||'Madonna di Campiglio')}`}
+  acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="60">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.gq||u.n,TOWN_OF[u.a]||TOWN0)}`}
  else if(k==='spot'){const u=SPOTS[i],pi=PL.findIndex(p=>p.spot===i);const cat={bar:'Bar',eat:'Restaurant',apres:'Après-ski',night:'Night venue'}[u.c];h=`<h2>${u.n}</h2><p><span class="tag">${cat}</span>${u.t} · in town</p><p><b>Hours:</b> ${u.hrs}</p><p>${u.note}</p>`;
   acts=`<button class="pri" data-a="B" data-p="${pi}">Directions</button><button data-a="S" data-p="${pi}" data-stay="90">Add as stop</button><button data-a="plan">Add to plan</button><button data-a="A" data-p="${pi}">Start here</button><button data-a="favsave" data-p="${pi}">★ Save place</button><button data-a="look">Look here</button><button data-a="here" data-p="${pi}">I'm here</button>${gmBtn(u.n,u.t)}`}
  else if(PL[i]&&PL[i].fav){const F=favCard(i);h=F.h;acts=F.acts}
@@ -753,16 +811,16 @@ let mode='over';
 function setMode(m,keepRide){const was=mode;mode=m;if(m==='over'&&was&&was!=='over'&&st.pos.lengthSq()){saveMe();st.orb.tx=st.pos.x;st.orb.tz=st.pos.z;st.orb.r=Math.min(st.orb.r,3500)}if(!keepRide)endRide();['bOver','bWalk','bFollow'].forEach(id=>$(id).classList.toggle('on',id==='b'+{over:'Over',walk:'Walk',follow:'Follow'}[m]));
  runMesh.visible=m==='over';overlays.forEach(o=>o.visible=m==='over');RS.shadow=true;invalidate();
  $('joy').style.display=$('fast').style.display=m==='over'?'none':'block';skier.visible=m==='follow';cam.fov=m==='walk'?70:m==='follow'?60:50;cam.updateProjectionMatrix();
- if(m!=='over'&&!st.pos.lengthSq()){const r=runs.find(o=>o.r.n==='Spinale diretta')||runs[0],q=r.sp[Math.min(8,r.sp.length-1)],q2=r.sp[Math.min(12,r.sp.length-1)];st.pos.set(q.x,0,q.z);st.yaw=Math.atan2(-(q2.x-q.x),-(q2.z-q.z));keepRide=keepRide||'y'}
+ if(m!=='over'&&!st.pos.lengthSq()){const r=runs.find(o=>REG.defaults&&o.r.n===REG.defaults.walkRun)||runs[0],q=r.sp[Math.min(8,r.sp.length-1)],q2=r.sp[Math.min(12,r.sp.length-1)];st.pos.set(q.x,0,q.z);st.yaw=Math.atan2(-(q2.x-q.x),-(q2.z-q.z));keepRide=keepRide||'y'}
  if(m!=='over'&&!keepRide&&false)st.yaw=Math.atan2(-(0-st.pos.x),-(0-st.pos.z));
  if(m!=='over'){nearAt=null;updateNearTrees(st.pos)}nearTrees.visible=m!=='over';
- updateMe();$('where').innerHTML=m==='over'?'<b><span class="lg">Campiglio · Pinzolo · Folgarida–Marilleva</span><span class="sm">Campiglio ski area</span></b><span>Drag to rotate · tap runs, lifts, huts or the snow</span>':'<b>'+(m==='walk'?'Walk':'Follow')+'</b><span>Joystick or WASD to move · drag to look</span>';placeSun()}
+ updateMe();$('where').innerHTML=m==='over'?`<b><span class="lg">${REG.headline||REG.name}</span><span class="sm">${REG.headlineShort||REG.shortName}</span></b><span>Drag to rotate · tap runs, lifts, huts or the snow</span>`:'<b>'+(m==='walk'?'Walk':'Follow')+'</b><span>Joystick or WASD to move · drag to look</span>';placeSun()}
 $('bOver').onclick=()=>setMode('over');$('bWalk').onclick=()=>setMode('walk');$('bFollow').onclick=()=>setMode('follow');
 $('fast').onclick=()=>{st.fast=!st.fast;$('fast').classList.toggle('on',st.fast)};
 $('go').onchange=()=>{const p=PL[+$('go').value];$('go').value='';$('go').blur();if(!p)return;if(mode==='over'){st.orb.tx=p.x;st.orb.tz=p.z;st.orb.r=Math.min(st.orb.r,3000)}else{endRide();st.pos.set(p.x+15,0,p.z+15)}};
-{const AREAS=['Spinale','Grostè','Pradalago','5 Laghi','Pinzolo','Folgarida','Marilleva'],seen=new Map();runs.forEach(o=>{if(!o.r.n)return;const key=o.r.n+'|'+o.r.a,c=seen.get(key);if(!c||o.r.L>c.r.L)seen.set(key,o)});
+{const AREAS=RUN_AREAS,seen=new Map();runs.forEach(o=>{if(!o.r.n)return;const key=o.r.n+'|'+o.r.a,c=seen.get(key);if(!c||o.r.L>c.r.L)seen.set(key,o)});
  const by={};[...seen.values()].forEach(o=>(by[o.r.a]=by[o.r.a]||[]).push(o));
- $('rideS').innerHTML='<option value="">Ski a run…</option>'+AREAS.map(a=>by[a]?`<optgroup label="${a} runs">${by[a].sort((x,y)=>(x.r.no||999)-(y.r.no||999)).map(o=>`<option value="r${o.i}">${runName(o)} (${({B:'blue',S:'path',R:'red',K:'black',P:'park'})[o.r.k]})</option>`).join('')}</optgroup>`:'').join('')+
+ $('rideS').innerHTML='<option value="">Ski a run…</option>'+AREAS.map(a=>by[a]?`<optgroup label="${a} runs">${by[a].sort((x,y)=>(x.r.no||999)-(y.r.no||999)).map(o=>`<option value="r${o.i}">${runName(o)} (${KWORD[o.r.k]})</option>`).join('')}</optgroup>`:'').join('')+
  '<optgroup label="Lifts">'+liftObjs.map((o,i)=>`<option value="l${i}">${o.L.n}</option>`).join('')+'</optgroup>'}
 $('rideS').onchange=()=>{const v=$('rideS').value;$('rideS').value='';$('rideS').blur();if(v)startRide(v,mode==='walk'?'walk':'follow')};
 $('bRoute').onclick=()=>{const on=$('routep').classList.toggle('hide');$('bRoute').classList.toggle('on',!on);if(!on)closePlan()};
@@ -777,11 +835,11 @@ const lbWrap=$('labels'),labels=[];let order=[];
 function mkL(cls,html,v,pri,kind,onclick){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=html;lbWrap.appendChild(el);if(onclick)el.onclick=onclick;const L={el,v,pri,kind,w:el.offsetWidth,h:el.offsetHeight};labels.push(L);order=[...labels].sort((a,b)=>b.pri-a.pri);invalidate();return L}
 D.towns.forEach(t=>mkL(t.k==='town'?'town':'',`${t.n}<small>${uAltH(t.e)}</small>`,new THREE.Vector3(t.x,hAt(t.x,t.z)+45,t.z),t.k==='town'?100:60,'town'));
 D.peaks.forEach(p=>mkL('pk',`${p.n}<small>${uAltH(p.e)}</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+40,p.z),30,'peak'));
-huts.forEach(h=>mkL('hut'+(h.ap?' ap':''),`${h.n}<small>${uAltH(h.e)}${h.ap?' · après':''}${/Super G/.test(h.n)?' · + Meraviglioso & Zangola':''}</small>`,h.v.clone().setY(h.v.y+30),h.ap?80:50,'hut',()=>showCard('hut',h.i)));
-SPOTS.forEach((p,i)=>/^(Meraviglioso|Zangola)$/.test(p.n)||mkL('spot',`${p.n}<small>${{bar:'bar',eat:'food',apres:'après',night:'night'}[p.c]}</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+18,p.z),70,'spot',()=>showCard('spot',i)));
+huts.forEach(h=>mkL('hut'+(h.ap?' ap':''),`${h.n}<small>${uAltH(h.e)}${h.ap?' · après':''}${h.lx||''}</small>`,h.v.clone().setY(h.v.y+30),h.ap?80:50,'hut',()=>showCard('hut',h.i)));
+SPOTS.forEach((p,i)=>p.hideLabel||mkL('spot',`${p.n}<small>${{bar:'bar',eat:'food',apres:'après',night:'night'}[p.c]}</small>`,new THREE.Vector3(p.x,hAt(p.x,p.z)+18,p.z),70,'spot',()=>showCard('spot',i)));
 {const best=new Map();townStreets.forEach(s=>{if(!s.n||s.c>5)return;let L=0;for(let i=1;i<s.P.length;i++)L+=Math.hypot(s.P[i][0]-s.P[i-1][0],s.P[i][1]-s.P[i-1][1]);const b=best.get(s.n);if(!b||L>b.L)best.set(s.n,{s,L})});
- best.forEach(({s,L},n)=>{if(L<60)return;const m=s.P[Math.floor(s.P.length/2)];mkL('street',n.replace('Strada Statale 239 di Campiglio','SS239').replace(/^Via Campiglio - /,''),new THREE.Vector3(m[0],hAt(m[0],m[1])+6,m[1]),s.c<=2?35:22,'street')})}
-var hasMe=false,meL=null,meDots=null;const ME_KEY='urc_me';
+ best.forEach(({s,L},n)=>{if(L<60)return;const m=s.P[Math.floor(s.P.length/2)];mkL('street',STREET_REN.reduce((t,r)=>t.replace(r.regex?new RegExp(r.from):r.from,r.to),n),new THREE.Vector3(m[0],hAt(m[0],m[1])+6,m[1]),s.c<=2?35:22,'street')})}
+var hasMe=false,meL=null,meDots=null;const ME_KEY=RKEY('urc_me');
 function saveMe(){hasMe=true;try{localStorage.setItem(ME_KEY,JSON.stringify({x:Math.round(st.pos.x),z:Math.round(st.pos.z)}))}catch(e){}updateMe()}
 function updateMe(){if(!meDots){const g=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,0,0],3));
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(26,115,232,.25)';x.beginPath();x.arc(32,32,31,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(32,32,17,0,7);x.fill();x.fillStyle='#1a73e8';x.beginPath();x.arc(32,32,12,0,7);x.fill();
@@ -789,7 +847,7 @@ function updateMe(){if(!meDots){const g=new THREE.BufferGeometry().setAttribute(
   meL=mkL('me','You are here',new THREE.Vector3(),140,'me',()=>{st.orb.tx=st.pos.x;st.orb.tz=st.pos.z;st.orb.r=Math.min(st.orb.r,1800)})}
  const y=hAt(st.pos.x,st.pos.z);meDots.position.set(st.pos.x,y+6,st.pos.z);meL.v.set(st.pos.x,y+40,st.pos.z);meDots.visible=hasMe&&mode==='over';invalidate()}
 try{const m=JSON.parse(localStorage.getItem(ME_KEY)||'null');if(m&&inside(m.x,m.z)){st.pos.set(m.x,0,m.z);hasMe=true}}catch(e){}
-ROADDEF.forEach((r,ri)=>{const R=ROADS[ri];if(R.length<3||/^Via /.test(r[0]))return;const m=R[Math.floor(R.length/2)];mkL('road',r[0],new THREE.Vector3(m[0],hAt(m[0],m[1])+10,m[1]),25,'road')});
+ROADDEF.forEach((r,ri)=>{const R=ROADS[ri];if(R.length<3||r[2].noLabel)return;const m=R[Math.floor(R.length/2)];mkL('road',r[0],new THREE.Vector3(m[0],hAt(m[0],m[1])+10,m[1]),25,'road')});
 liftObjs.forEach(o=>mkL('lift',o.L.n,o.top.clone().setY(o.top.y+25),20,'lift'));
 {const done=[];runs.forEach(o=>{if(!o.r.n||o.r.L<300)return;const p=o.sp[Math.min(3,o.sp.length-1)];if(done.some(q=>q.n===o.r.n&&Math.hypot(q.x-p.x,q.z-p.z)<500))return;done.push({n:o.r.n,x:p.x,z:p.z});
  const L=mkL('run',runName(o),p.clone().setY(p.y+6),40,'run');L.el.style.background=COL[o.r.k]})}
@@ -919,11 +977,25 @@ function frame(now){RS.raf=0;const dt=Math.max(0,Math.min(.05,(now-last)/1000));
 /*__STATUS__*/
 /*__UI__*/
 /*__NAV__*/
-window.__crowd=crowd;window.__scene=scene;window.campiglio={townStreets,removePin,clearPins,runStats,runs,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem,st,invalidate};Object.assign(window.campiglio,{setBase:window.setBase,clearBase:window.clearBase});
-renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n==='Madonna di Campiglio'));{const h=favPL('stay')>=0?favPL('stay'):favPL('base');if(h>=0)$('rFrom').value=String(h)}$('rTo').value=String(PL.findIndex(p=>/Chalet (Fiat )?Spinale/.test(p.n)));
-if(coarse)st.orb.r=21000;updateSun();setMode('over');
+// test and debug API (window.campiglio is the older name the harnesses use)
+window.__crowd=crowd;window.__scene=scene;window.skimap={region:REG,LL,unLL,townStreets,removePin,clearPins,runStats,runs,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem,st,invalidate};Object.assign(window.skimap,{setBase:window.setBase,clearBase:window.clearBase});window.campiglio=window.skimap;
+{const DF=REG.defaults||{};renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n===DF.from));{const h=favPL('stay')>=0?favPL('stay'):favPL('base');if(h>=0)$('rFrom').value=String(h)}$('rTo').value=DF.to?String(PL.findIndex(p=>new RegExp(DF.to).test(p.n))):''}
+if(coarse&&CAM.rPhone)st.orb.r=CAM.rPhone;updateSun();setMode('over');
 $('load').classList.add('hide');RS.ready=true;invalidate(500);
 }
+</script>
+<script>
+// Start the map once the area's files are in. If they can't be loaded, say so plainly (in the app: offline and never
+// downloaded is "connect to the internet once", with a retry and any area that is kept on the phone).
+window.__RG_P.then(rg=>{window.__RG=rg;const s=document.createElement('script');s.textContent=document.getElementById('appsrc').textContent;document.body.appendChild(s)},e=>{
+ const R=window.SKI_REGIONS,r=window.SKI_REGION,A=window.SkiAreas,l=document.getElementById('load'),h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');console.error('SkiTrip: could not load the ski area',e);
+ const go=(d,label)=>'<br><br><a href="?region='+encodeURIComponent(d.slug)+'" onclick="try{localStorage.setItem(\'urc_region\','+h(JSON.stringify(d.slug))+')}catch(e){}">'+label+h(d.name)+'</a>';
+ if(A&&A.NATIVE){const k=A.kept(),d=R.find(x=>x!==r&&!x.hidden&&k.includes(x.slug));
+  l.innerHTML='<div style="text-align:center;padding:24px;max-width:340px"><b>'+h(r?r.name:'Ski area')+'</b><br>'+(e&&e.tooNew?'This ski area needs a newer version of SkiTrip. Update the app from the App Store.':e&&e.offline?'Connect to the internet once to download this ski area. After that it works with no signal.':'Couldn’t download this ski area. Check your connection and try again.')+
+   '<br><br><button id="loadRetry" style="min-height:44px;padding:0 22px;border-radius:22px;border:0;background:#0f4c81;color:#fff;font:700 15px Archivo,system-ui,sans-serif">Try again</button>'+(d?go(d,'Open '):'')+'</div>';
+  document.getElementById('loadRetry').onclick=()=>location.reload();return}
+ const d=R.find(x=>!x.hidden)||R[0];
+ l.innerHTML='<div style="text-align:center;padding:24px;max-width:340px">Couldn’t load the '+(r?h(r.name):'ski area')+' map. Check your connection and try again.'+(d&&r&&d.slug!==r.slug?go(d,'Open '):'')+'</div>'});
 </script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:'&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>

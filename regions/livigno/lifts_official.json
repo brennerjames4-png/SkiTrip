@@ -1,0 +1,479 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Teola Pianoni Bassi",
+   "no": "1",
+   "bottom": 1918,
+   "top": 2363,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "note": "The Skilink shuttle between the two sides is suspended this season (1 Dec 2026): the free town buses run instead."
+  },
+  {
+   "n": "Trepalle",
+   "no": "8",
+   "bottom": 2123,
+   "top": 2453,
+   "minutes": 3.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Valfin Monte della Neve",
+   "no": "4",
+   "bottom": 2228,
+   "top": 2708,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Monte Sponda",
+   "no": "5",
+   "bottom": 2114,
+   "top": 2574,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Federia",
+   "no": "14",
+   "bottom": 2461,
+   "top": 2755,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Blesaccia I",
+   "no": "15",
+   "bottom": 2196,
+   "top": 2610,
+   "minutes": 11.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Altavista",
+   "no": "16",
+   "bottom": 2325,
+   "top": 2797,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Valandrea - Vetta",
+   "no": "28",
+   "bottom": 2358,
+   "top": 2614,
+   "minutes": 6.7,
+   "type": "c",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "minutesEstimated": true
+  },
+  {
+   "n": "Fontane Vetta",
+   "no": "19",
+   "bottom": 2355,
+   "top": 2699,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Livigno Centro - Tagliede",
+   "no": "25",
+   "bottom": 1817,
+   "top": 2016,
+   "minutes": 2.5,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Baby Lac Salin",
+   "no": "13",
+   "bottom": 2704,
+   "top": 2754,
+   "minutes": 1.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Doss",
+   "no": "18",
+   "bottom": 1882,
+   "top": 1996,
+   "minutes": 3.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Tagliede - Costaccia",
+   "no": "27",
+   "bottom": 2012,
+   "top": 2358,
+   "minutes": 3.5,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Mottolino (HQ Gondola)",
+   "no": "3",
+   "bottom": 1836,
+   "top": 2402,
+   "minutes": 5.3,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "note": "The Skilink shuttle between the two sides is suspended this season (1 Dec 2026): the free town buses run instead."
+  },
+  {
+   "n": "San Rocco (chair)",
+   "no": "17a",
+   "bottom": 1884,
+   "top": 1933,
+   "minutes": 3.3,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "San Rocco (drag)",
+   "no": "17b",
+   "bottom": 1884,
+   "top": 1942,
+   "minutes": 4.5,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Campo Scuola",
+   "no": "23",
+   "bottom": 1817,
+   "top": 1921,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Mini Lift Scuola",
+   "no": "24",
+   "bottom": 1818,
+   "top": 1882,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Valandrea (drag)",
+   "no": "29b",
+   "bottom": 1819,
+   "top": 1894,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "08:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "note": "The Skilink shuttle between the two sides is suspended this season (1 Dec 2026): the free town buses run instead."
+  },
+  {
+   "n": "Botarel",
+   "no": "29a",
+   "bottom": 1819,
+   "top": 2042,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "note": "The Skilink shuttle between the two sides is suspended this season (1 Dec 2026): the free town buses run instead."
+  },
+  {
+   "n": "Cassana",
+   "no": "30",
+   "bottom": 1817,
+   "top": 2047,
+   "minutes": 3.2,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-29",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Palipert",
+   "no": "9",
+   "bottom": 1871,
+   "top": 1968,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Amerikan",
+   "no": "10",
+   "bottom": 1872,
+   "top": 1976,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Ski School Area",
+   "no": "20",
+   "bottom": 1826,
+   "top": 1878,
+   "minutes": 2.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Del Sole",
+   "no": "21",
+   "bottom": 1823,
+   "top": 1877,
+   "minutes": 2.3,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-29",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Pian della Volpe",
+   "no": "22",
+   "bottom": 1823,
+   "top": 1979,
+   "minutes": 3.2,
+   "type": "s",
+   "open": "08:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Carosello 3000 I",
+   "no": "11",
+   "bottom": 1880,
+   "top": 2234,
+   "minutes": 3.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "rideDown": true,
+   "note": "Skiers may ride the gondola back down. The Skilink shuttle to the Mottolino side is suspended this season (1 Dec 2026): the free town buses run instead."
+  },
+  {
+   "n": "Carosello 3000 II",
+   "no": "12",
+   "bottom": 2234,
+   "top": 2750,
+   "minutes": 5.5,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   },
+   "rideDown": true,
+   "note": "Skiers may ride the gondola back down."
+  },
+  {
+   "n": "Yepi Lift",
+   "no": "7",
+   "bottom": 2217,
+   "top": 2401,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Easy Lift",
+   "no": "6",
+   "bottom": 2398,
+   "top": 2447,
+   "minutes": 2.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  },
+  {
+   "n": "Planon",
+   "no": "2",
+   "bottom": 2350,
+   "top": 2572,
+   "minutes": 6.7,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "expected": true
+   }
+  }
+ ]
+}
