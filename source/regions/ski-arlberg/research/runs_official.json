@@ -5315,12 +5315,13 @@
    ],
    "osm_len_m": 579,
    "in_osm": true,
-   "status": "live_list_only",
+   "status": "same_as:274",
    "map_id": "R_41870",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
    "length_source": null,
    "notes": "Two rows numbered 274 on the live table: \"Rennstrecke Wartherhorn\" (race course, on the map legend) and this \"Wartherhorn\" row (not separately on the map legend). No length in the official interactive map data. Same OSM way as the race course; no length on the interactive map. Possibly a duplicate record of 274 Rennstrecke Wartherhorn.",
-   "confirm": true
+   "confirm": true,
+   "builder": "Builder 2 Dec 2026: skipped as a probable duplicate of 274 (research builder_note); its name now only aliases 274"
   },
   {
    "key": "warth-schroecken:275",
@@ -6031,12 +6032,72 @@
    "osm_ids": [],
    "osm_len_m": null,
    "in_osm": false,
-   "status": "live_list_only",
+   "status": "likely_obsolete",
    "map_id": "R_136844",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
    "length_source": null,
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Sichelmahd\" (live table: \"Skiroute\"). Only in the all-area live table (not the Warth-Schröcken table) and not on the map legend; 307 on the map is Sichelmahd. Probably a duplicate/placeholder record. No length in the official interactive map data.",
-   "confirm": true
+   "confirm": true,
+   "builder": "Builder 2 Dec 2026: skipped, stray \"Skiroute\" row (research builder_note)"
+  },
+  {
+   "key": "st-anton:stanton-park",
+   "sub_area": "St. Anton – St. Christoph – Stuben",
+   "no": null,
+   "name": "STANTON PARK",
+   "name_ascii": "STANTON PARK",
+   "colour": "park",
+   "kind": "park",
+   "length_m": null,
+   "osm_names": [
+    "SANTON Park"
+   ],
+   "osm_ids": [
+    92519649
+   ],
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41221",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Rendl mountain station)"
+  },
+  {
+   "key": "lech-zuers:lech-snowpark",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": null,
+   "name": "Lech Snowpark",
+   "name_ascii": "Lech Snowpark",
+   "colour": "park",
+   "kind": "park",
+   "length_m": null,
+   "osm_names": [
+    "Snowpark Lech"
+   ],
+   "osm_ids": [
+    568232799
+   ],
+   "in_osm": true,
+   "status": "current",
+   "map_id": "R_41437",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Schlegelkopfbahn)"
+  },
+  {
+   "key": "lech-zuers:lech-familypark",
+   "sub_area": "Lech – Oberlech – Zürs",
+   "no": null,
+   "name": "Lech Familypark",
+   "name_ascii": "Lech Familypark",
+   "colour": "park",
+   "kind": "park",
+   "length_m": null,
+   "osm_names": [],
+   "osm_ids": [],
+   "in_osm": false,
+   "status": "current",
+   "map_id": "R_41579",
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
+   "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Schlosskopfbahn)"
   }
  ],
  "ski_routes": {

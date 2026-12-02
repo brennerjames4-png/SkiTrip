@@ -1,0 +1,471 @@
+# Ski Arlberg: region notes
+
+<!-- build_region:start -->
+## Build report (build_region.py)
+
+Generated 02 Dec 2026 05:45 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 602 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+
+### Sources and attribution
+
+- **Terrain:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Tiles: Copernicus_DSM_COG_10_N47_00_E010_00_DEM (AWS open data, `copernicus-dem-30m`). Sampled to the 45 m grid (no profile fitting; gradients are the DEM's). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.
+- **Forests:** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.
+- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass-api.de/api/interpreter), fetched 2026-12-02 05:34 UTC, OSM data as of 2026-12-02T05:33:36Z.
+- **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).
+
+### Terrain
+
+- Grid 421 × 441 = 185,661 nodes at 45 m over bbox s 47.098 w 10.062 n 47.276 e 10.312.
+- Height range 1018–2794 m. `hm.txt` is Uint16 of (h − 900) × 10, so it covers 900–7453 m: no clipping.
+- Tree cover by height band (WorldCover): 1000: 34%; 1100: 60%; 1200: 71%; 1300: 73%; 1400: 65%; 1500: 60%; 1600: 52%; 1700: 40%; 1800: 29%; 1900: 17%; 2000: 6%; 2100: 1%; 2200: 0%; 2300: 0%; 2400: 0%; 2500: 0%; 2600: 0%; 2700: 0%.
+
+### Lifts: official altitudes vs terrain
+
+84 of 85 official lifts drawn from OSM. 154 of 168 stations are within ±15 m of the official altitude; 11 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 45 m grid at the OSM end point, as the app shows it.
+
+| No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
+|---|---|---|---|---|---|---|---|
+| None | Übungshangbahn | c | 1718 | 1716 (-2) | 1829 | 1823 (-6) |  |
+| None | Albonabahn I | g | 1408 | 1411 (+3) | 1845 | 1837 (-8) |  |
+| None | Valfagehrbahn | c | 1663 | 1661 (-2) | 2280 | 2271 (-9) |  |
+| None | Arlenmähderbahn | c | 1834 | 1825 (-9) | 2331 | 2321 (-10) |  |
+| None | Schindlergratbahn | g | 2039 | 2025 (-14) | 2642 | 2560 (-82) | top off > 15 m |
+| None | Mattunbahn | c | 1675 | 1668 (-7) | 1885 | 1875 (-10) |  |
+| None | Kapallbahn | c | 1846 | 1839 (-7) | 2328 | 2321 (-7) |  |
+| None | Steffisalp-Express | c | 1518 | 1516 (-2) | 1887 | 1883 (-4) |  |
+| None | Wannenkopfbahn (Übungslift) | c | 1518 | 1514 (-4) | 1599 | 1595 (-4) |  |
+| None | Wartherhorn-Express | c | 1762 | 1756 (-6) | 2046 | 2037 (-9) |  |
+| None | Jägeralp-Express | c | 1589 | 1585 (-4) | 2038 | 2027 (-11) |  |
+| None | Hochalpbahn | c | 1914 | 1909 (-5) | 2044 | 2034 (-10) |  |
+| None | Salober-Jet | c | 1659 | 1656 (-3) | 2044 | 2033 (-11) |  |
+| None | Sonnen-Jet | c | 1652 | 1648 (-4) | 2042 | 2033 (-9) |  |
+| None | Ski-Schaukel-Falken (Spielboden) | c | 1696 | 1694 (-2) | 1811 | 1802 (-9) |  |
+| None | Ski-Schaukel-Falken (Körbersee) | c | 1678 | 1675 (-3) | 1811 | 1802 (-9) |  |
+| None | Hexenbodenbahn | c | 1715 | 1713 (-2) | 2246 | 2236 (-10) |  |
+| None | Trittalpbahn | c | 1878 | 1876 (-2) | 2166 | 2156 (-10) |  |
+| None | Muggengratbahn | c | 2150 | 2148 (-2) | 2440 | 2422 (-18) | top off > 15 m |
+| None | Schafalplift | s | 1989 | 1985 (-4) | 2065 | 2051 (-14) |  |
+| None | Schlosskopfbahn | c | 1435 | 1432 (-3) | 1773 | 1766 (-7) |  |
+| None | Schlegelkopfbahn I | c | 1441 | 1439 (-2) | 1808 | 1803 (-5) |  |
+| None | Nassereinbahn | g | 1291 | 1285 (-6) | 1863 | 1852 (-11) |  |
+| None | Muldenlift | s | 1305 | 1308 (+3) | 1355 | 1354 (-1) |  |
+| None | Kindlisfeldlift | s | 1300 | 1314 (+14) | 1348 | 1366 (+18) | top off > 15 m |
+| None | Galzigbahn | g | 1320 | 1310 (-10) | 2086 | 2081 (-5) |  |
+| None | Osthangbahn | c | 1854 | 1844 (-10) | 2180 | 2168 (-12) |  |
+| None | Zammermoosbahn | c | 1695 | 1677 (-18) | 2183 | 2175 (-8) | base off > 15 m |
+| None | Tanzbödenbahn | c | 1976 | 1964 (-12) | 2180 | 2170 (-10) |  |
+| None | Vallugabahn I | g | 2091 | 2085 (-6) | 2645 | 2631 (-14) |  |
+| None | Vallugabahn II | g | 2642 | 2620 (-22) | 2810 | 2786 (-24) | base off > 15 m, top off > 15 m |
+| None | Albonagratbahn | c | 2085 | 2080 (-5) | 2394 | 2380 (-14) |  |
+| None | St. Christophbahn | c | 1781 | 1775 (-6) | 2182 | 2171 (-11) |  |
+| None | Rendlbahn | g | 1309 | 1303 (-6) | 2030 | 2022 (-8) |  |
+| None | Gampbergbahn | c | 2009 | 1997 (-12) | 2400 | 2394 (-6) |  |
+| None | Riffelbahn I | c | 1888 | 1879 (-9) | 2432 | 2421 (-11) |  |
+| None | Riffelbahn II | c | 2293 | 2287 (-6) | 2645 | 2633 (-12) |  |
+| None | Gampenbahn | c | 1310 | 1308 (-2) | 1850 | 1841 (-9) |  |
+| None | Karhornbahn | c | 1930 | 1924 (-6) | 2056 | 2046 (-10) |  |
+| None | Sonnencruiser | c | 1718 | 1714 (-4) | 1992 | 1982 (-10) |  |
+| None | Kuchlbahn | c | 1649 | 1649 (-0) | 1720 | 1713 (-7) |  |
+| None | Übungslift Oberlech | s | 1634 | 1630 (-4) | 1721 | 1714 (-7) |  |
+| None | Kriegerhornbahn | c | 1801 | 1799 (-2) | 2172 | 2157 (-15) |  |
+| None | Weibermahdbahn | c | 1786 | 1778 (-8) | 1923 | 1911 (-12) |  |
+| None | Maassbahn | c | 1710 | 1698 (-12) | 2054 | 2044 (-10) |  |
+| None | Übungslift Gampen I | s | 1840 | 1828 (-12) | 1911 | 1901 (-10) |  |
+| None | Schüttbodenlift | s | 1977 | 1976 (-1) | 2132 | 2123 (-9) |  |
+| None | Maienseelift I + II | s | 1750 | 1768 (+18) | 1857 | 1866 (+9) | base off > 15 m |
+| None | Maienseelift II | s | 1750 | 1769 (+19) | 1857 | 1866 (+9) | base off > 15 m |
+| None | Salzbödenlift | s | 1950 | 1942 (-8) | 2044 | 2042 (-2) |  |
+| None | Übungslift Gampen II | s | 1840 | 1828 (-12) | 1878 | 1865 (-13) |  |
+| None | Nassereinlift | s | 1290 | 1294 (+4) | 1350 | 1341 (-9) |  |
+| None | Fangbahn | c | 1317 | 1315 (-2) | 1581 | 1580 (-1) |  |
+| None | Walchlift | s | 1408 | 1414 (+6) | 1532 | 1540 (+8) |  |
+| None | Rüfikopfbahn I | g | 1460 | 1448 (-12) | 2350 | 2324 (-26) | top off > 15 m |
+| None | Rüfikopfbahn II | g | 1457 | 1450 (-7) | 2345 | 2328 (-17) | top off > 15 m |
+| None | Schlegelkopfbahn II | c | 1441 | 1439 (-2) | 1829 | 1821 (-8) |  |
+| None | Übungslift St. Christoph | s | 1766 | 1768 (+2) | 1782 | 1778 (-4) |  |
+| None | Nasserein-Kinderpark (Übungslift) | s | 1315 | 1301 (-14) | 1323 | 1311 (-12) |  |
+| None | Angerlift | s | 1408 | 1407 (-1) | 1453 | 1438 (-15) |  |
+| None | Bergbahn Lech-Oberlech | g | 1442 | 1436 (-6) | 1659 | 1648 (-11) |  |
+| None | Petersbodenbahn | c | 1645 | 1646 (+1) | 1930 | 1923 (-7) |  |
+| None | Rotschrofenbahn | c | 1866 | 1857 (-9) | 2132 | 2123 (-9) |  |
+| None | Körbliftle | s | 1658 | 1659 (+1) | 1680 | 1686 (+6) |  |
+| None | Balmengratlift | s | 2099 | 2087 (-12) | 2094 | 2087 (-7) |  |
+| None | Seekopfbahn | c | 1698 | 1696 (-2) | 2212 | 2200 (-12) |  |
+| None | Zürserseebahn | c | 1720 | 1719 (-1) | 2211 | 2202 (-9) |  |
+| None | Schöngrabenlift | s | 2067 | 2091 (+24) | 2302 | 2323 (+21) | base off > 15 m, top off > 15 m |
+| None | Vallugalift | s | 2464 | 2456 (-8) | 2578 | 2571 (-7) |  |
+| None | Rauzlift | s | 1630 | 1638 (+8) | 1672 | 1661 (-11) |  |
+| None | Hasensprungbahn | c | 1869 | 1863 (-6) | 2050 | 2038 (-12) |  |
+| None | Steinmähderbahn | c | 1822 | 1816 (-6) | 2309 | 2305 (-4) |  |
+| None | Zugerbergbahn | g | 1486 | 1489 (+3) | 2091 | 2084 (-7) |  |
+| None | Auenfeldjet | g | 1719 | 1714 (-5) | 1786 | 1778 (-8) |  |
+| None | Kitzeliftle (Übungslift) | s | 1483 | 1483 (-0) | 1493 | 1495 (+2) |  |
+| None | Hinterwieslift | s | 1475 | 1479 (+4) | 1662 | 1663 (+1) |  |
+| None | Übungslift Flühen | s | 1456 | 1450 (-6) | 1537 | 1533 (-4) |  |
+| None | Babylift Zürs | s | 1724 | 1719 (-5) | 1781 | 1791 (+10) |  |
+| None | Flexenbahn | g | 1665 | 1646 (-19) | 2227 | 2212 (-15) | base off > 15 m, top off > 15 m |
+| None | Trittkopfbahn II | g | 2227 | 2213 (-14) | 2420 | 2416 (-4) |  |
+| None | Trittkopfbahn I | g | 1724 | 1717 (-7) | 2227 | 2213 (-14) |  |
+| None | Albonabahn II | g | 1641 | 1636 (-5) | 2321 | 2311 (-10) |  |
+| None | Dorfbahn Warth | g | 1499 | 1499 (-0) | 1575 | 1568 (-7) |  |
+| None | Madlochbahn | c | 2161 | 2158 (-3) | 2446 | 2435 (-11) |  |
+
+Missing from OSM (not drawn): None Superbabylift
+
+### Runs
+
+- 630 OSM run ways in the box; 610 kept as run pieces (20 removed as phantoms or duplicates).
+- 197 of 206 current official runs matched to OSM; 9 missing from OSM: Riffelkar (St. Anton – St. Christoph – Stuben), Mittelstation–Rauz-Stuben (St. Anton – St. Christoph – Stuben), Piste Rauzlift (St. Anton – St. Christoph – Stuben), Piste Fun Slope (St. Anton – St. Christoph – Stuben), Muggengrat (Lech – Oberlech – Zürs), Geißrück (Lech – Oberlech – Zürs), Sichelmahd (Warth-Schröcken), Paulis Abenteuerland (Warth-Schröcken), Lech Familypark (Lech – Oberlech – Zürs).
+- Named OSM runs not on the official list (kept with OSM colour): Abendweide, Albona Nord, Auenfelder Horn, Aufschließungsweg Hexenboden - Ochsenboden, Der Lange Tobel, Erzberg, Erzberg Standard, Flexenmähder, Funslope Galzig, Fürmesle, Gamshang, Geißleger, Großes Stierloch, Guggis, Guggis Sattel, Götzneralpe, Hasenfluhscharte, Heuwet, Heuwetrinne, Hexenboden Nord, Hexenboden Ost, Hinteres Maroital, Hinteres Rendl, Hinterrendl, Hochkar, Jungbrunntobel, Juppenspitze, Karhorn Funcross, Kleines Stierloch, Klemm, Knödel, Knödel - Alpe Rauz, Kuhtäli, Leitenalm, Maienplatt, Maienwasen, Milchböden, Multifunktionsweg Ochsenboden, Nasserein Schöngraben, Paulis Schneewelt, Pfanne, Rauzmähder, Rossfall, Schafgliger, Schimmelegg, Schindlerrinnen, Schweinströge, Skiroute - Gipsloch, Skiroute 225 - Stockmahd, Speed Check, Speed slalom, Star Wars, Stierfall, Talabfahrt Vermalen, The North Face, Trittkopf Antenne Pazieltal, Umfahrung Schüttboden, Valluga - Pazieltal, Valluga West, Valluga West Variante, Verbindung Glattingrat, Verbindung zu Abfahrt 3, Vorderes Maroital, Vorderrendl, Waldschneise, Wöster Bockbachtal.
+- Piste length on the map by kind: B 128.3 km, K 20.6 km, P 1.6 km, R 77.8 km, U 188.3 km.
+
+### Validation runs (official length and drop vs the model; target ±5%)
+
+Model length = the app's run length (pieces joined, duplicates not summed, slope distance); plan length = the OSM pieces' map length summed; model drop and top–bottom = the ends of the OSM run on the terrain grid. Where the model's top or bottom differs from the official one, the OSM line does not cover the whole run (compare the lift-station check above, which tests the terrain itself).
+
+| Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Kriegeralpe-Petersboden-Oberlech-Lech (200) | Lech – Oberlech – Zürs | 4236 | 3557 | -16.0% | 4677 | 644 | 600 | -6.9% | — | 2038–1438 | outside 5% |
+| Hexenboden Direkte (125) | Lech – Oberlech – Zürs | 1798 | 1635 | -9.1% | 1799 | 466 | 435 | -6.7% | — | 2240–1805 | outside 5% |
+| Steinmännle (181) | Lech – Oberlech – Zürs | 1634 | 1699 | +4.0% | 1654 | 366 | 340 | -7.2% | — | 2328–1989 | outside 5% |
+
+### Huts
+
+| Hut | Published m | Terrain m |
+|---|---|---|
+| MooserWirt | 1414 | 1409 |
+| Krazy Kanguruh | 1457 | 1451 |
+| Taps | 1458 | 1452 |
+| Griabli | 1424 | 1415 |
+| Sennhütte | 1495 | 1484 |
+| ARL ONE | 1502 | 1485 |
+| Thony's | 1483 | 1488 |
+| Gampen Restaurant | 1850 | 1844 |
+| Himmeleck | 1846 | 1843 |
+| Gampen Bar | 1846 | 1842 |
+| Kapall Restaurant | 2330 | 2311 |
+| Galzig Restaurant | 2085 | 2081 |
+| Verwallstube | 2085 | 2080 |
+| Bella Vita | 2085 | 2080 |
+| Patteriol Bar | 2085 | 2083 |
+| Valluga View | 2650 | 2625 |
+| Rendl Restaurant | 2031 | 2030 |
+| Rendl Beach Bar | 2031 | 2016 |
+| Hospiz Alm | 1800 | 1785 |
+| Arlberg Thaja | 1798 | 1798 |
+| Ulmer Hütte | 2288 | 2275 |
+| Albona Mittelstation | 1816 | 1829 |
+| Albonagratstube | 2341 | 2352 |
+| Das Bistro (Alpe Rauz) | 1652 | 1649 |
+| Bergrestaurant Seekopf | 2191 | 2200 |
+| Tritt-Alpe | 1942 | 1949 |
+| Trittkopf BBQ-Station | 2420 | 2419 |
+| Flexenhäusl | 1717 | 1774 |
+| Rüfikopf Panoramarestaurant | 2350 | 2328 |
+| Schlegelkopf Restaurant-Bar | 1800 | 1801 |
+| Rud-Alpe | 1560 | 1559 |
+| Kriegeralpe | 2000 | 1989 |
+| Skihütte Der Wolf | 1916 | 1916 |
+| Burg Treff | 1659 | 1648 |
+| Alter Goldener Berg | 1679 | 1673 |
+| Balmalp | 2100 | 2085 |
+| Gasthaus Älpele | 1572 | 1562 |
+| Steffis Restaurant (Steffisalp) | 1513 | 1514 |
+| Burgermeisterei | 1508 | 1511 |
+| Punschhütte | 1850 | 1822 |
+| Hochalphütte | 1951 | 1949 |
+| Sennkuchi | 1588 | 1587 |
+| SB-Restaurant Salober | 1661 | 1662 |
+| S1 Ski Lounge | 1661 | 1664 |
+| S1 Schirmbar | 1661 | 1664 |
+| Salober Schirmbar | 1661 | 1662 |
+| Berghotel Körbersee | 1675 | 1668 |
+| Berggasthof Auenfelder Hütte | 1762 | 1736 |
+
+### Villages (OSM buildings per box)
+
+| Village box | Buildings | Streets | Areas | Box (s, w, n, e) |
+|---|---|---|---|---|
+| St. Anton – Moos and Mooserkreuz | 0 | 0 | 0 | 47.119, 10.243, 47.13, 10.258 |
+| St. Anton – centre | 382 | 266 | 36 | 47.122, 10.258, 47.133, 10.272 |
+| St. Anton – Nasserein | 348 | 156 | 12 | 47.13, 10.268, 47.142, 10.282 |
+| St. Jakob | 496 | 174 | 2 | 47.136, 10.28, 47.149, 10.312 |
+| St. Christoph | 54 | 29 | 9 | 47.123, 10.205, 47.134, 10.223 |
+| Stuben | 93 | 70 | 13 | 47.133, 10.15, 47.143, 10.168 |
+| Alpe Rauz | 23 | 34 | 4 | 47.132, 10.168, 47.142, 10.192 |
+| Zürs | 79 | 59 | 13 | 47.16, 10.152, 47.18, 10.172 |
+| Lech – centre | 322 | 309 | 42 | 47.195, 10.128, 47.212, 10.152 |
+| Lech – Stubenbach and Anger | 263 | 156 | 28 | 47.212, 10.142, 47.227, 10.165 |
+| Oberlech | 145 | 54 | 9 | 47.212, 10.122, 47.226, 10.142 |
+| Zug | 94 | 48 | 17 | 47.194, 10.095, 47.206, 10.12 |
+| Warth | 200 | 128 | 18 | 47.25, 10.165, 47.266, 10.195 |
+| Hochkrumbach | 0 | 0 | 0 | 47.262, 10.12, 47.275, 10.156 |
+| Schröcken | 191 | 118 | 11 | 47.25, 10.075, 47.268, 10.11 |
+
+### Transport links
+
+0 bus and 0 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+
+### Data sizes
+
+| File | Bytes |
+|---|---|
+| data.json | 333,375 |
+| hm.txt | 495,096 |
+| osm_towns.json | 472,387 |
+| spots.json | 22,066 |
+| roads.json | 29,433 |
+| patches.json | 118 |
+| runs_official.json | 20,637 |
+| lifts_official.json | 49,226 |
+| forest.txt | 247,548 |
+
+### Mismatch log
+
+- **hut / altitude** (1)
+  - Flexenhäusl: published 1717 m, terrain 1774 m at its position
+- **lift / missing-from-osm** (1)
+  - official lift None Superbabylift has no OSM line: not drawn
+- **lift / osm-not-official** (10)
+  - OSM 49852972 chair_lift 'Obermoosbahn' not in the official list: left out
+  - OSM 49852981 chair_lift 'Obermuribahn' not in the official list: left out
+  - OSM 49852992 chair_lift 'Glattingratbahn' not in the official list: left out
+  - OSM 329457391 avalanche 'Lawinensprengseilbahn Valfagehr' not in the official list: left out
+  - OSM 368336422 chair_lift 'None' not in the official list: left out
+  - OSM 549661080 rope_tow 'Märchenlandlift' not in the official list: left out
+  - OSM 549661081 rope_tow 'Fuchslochlift' not in the official list: left out
+  - OSM 660999299 proposed '(Projekt) 8-MGD Dorfbahn Schröcken' not in the official list: left out
+  - OSM 687210377 avalanche 'Lawinensprengungsbahn' not in the official list: left out
+  - OSM 821504777 explosive 'Rendl' not in the official list: left out
+- **lift / skipped** (7)
+  - OSM 110063211 magic_carpet  (magic carpet: not drawn)
+  - OSM 122886697 magic_carpet  (magic carpet: not drawn)
+  - OSM 122886698 magic_carpet  (magic carpet: not drawn)
+  - OSM 148855663 magic_carpet  (magic carpet: not drawn)
+  - OSM 334848515 magic_carpet  (magic carpet: not drawn)
+  - OSM 1383788366 magic_carpet  (magic carpet: not drawn)
+  - OSM 1476637265 magic_carpet  (magic carpet: not drawn)
+- **lift / type** (1)
+  - Weibermahdbahn: OSM mixed_lift, official chair: official kept
+- **run / area** (1)
+  - OSM 582201540 'Gampberg' sits by a Rendl (St. Anton) lift; official sub-area St. Anton – St. Christoph – Stuben used
+- **run / clipped** (12)
+  - OSM 29714207 'Skiroute - Riffelscharte' runs past the terrain box: clipped
+  - OSM 29714310 'Riffel' runs past the terrain box: clipped
+  - OSM 29714438 'Riffel' runs past the terrain box: clipped
+  - OSM 48199767 'Salzböden' runs past the terrain box: clipped
+  - OSM 49852979 'Muri Standardabfahrt' runs past the terrain box: clipped
+  - OSM 49852980 'Muri Standardabfahrt' runs past the terrain box: clipped
+  - OSM 49852988 'Abfahrt Glattingrat' runs past the terrain box: clipped
+  - OSM 92519645 'Salzböden' runs past the terrain box: clipped
+  - OSM 148715729 'Klostertaler Abfahrt (Bärenloch)' runs past the terrain box: clipped
+  - OSM 582461528 'Rossfall' runs past the terrain box: clipped
+  - OSM 1425626470 'Talabfahrt Vermalen' runs past the terrain box: clipped
+  - OSM 1425626471 'Talabfahrt Vermalen' runs past the terrain box: clipped
+- **run / colour** (53)
+  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 29712319)
+  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 29712517)
+  - Schindlerkar: OSM R, official U (OSM 31776783)
+  - Rennstrecke Wartherhorn: OSM B, official R (OSM 32567824)
+  - Tobelroute: OSM R, official U (OSM 49852975)
+  - Gampberg Direkte: OSM B, official K (OSM 49852979)
+  - Gampberg Direkte: OSM B, official K (OSM 49852980)
+  - Wannele: OSM R, official U (OSM 49852982)
+  - Übungswiese: OSM R, official B (OSM 49852988)
+  - Übungswiese: OSM R, official B (OSM 49852993)
+  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 92734995)
+  - Maass: OSM K, official U (OSM 148715729)
+  - Tobelroute: OSM R, official U (OSM 148715730)
+  - Skiweg Trittkopf: OSM R, official U (OSM 149174683)
+  - Madloch - Zug: OSM R, official U (OSM 167168337)
+  - Madloch - Zug: OSM R, official U (OSM 167168339)
+  - Schindlerkar: OSM R, official U (OSM 197101481)
+  - Zugertobel: OSM R, official U (OSM 197645453)
+  - Waldabfahrt-Oberlech: OSM R, official B (OSM 197647385)
+  - Zugertobel: OSM R, official U (OSM 203370167)
+  - Madloch - Zug: OSM R, official U (OSM 203370169)
+  - Madloch - Zug: OSM R, official U (OSM 203763851)
+  - Madloch - Zug: OSM R, official U (OSM 208439205)
+  - Madloch - Lech: OSM R, official U (OSM 251699531)
+  - Sonnenberg: OSM K, official U (OSM 251699532)
+  - Geißrück: OSM R, official U (OSM 253933667)
+  - Nasserein: OSM K, official R (OSM 441154331)
+  - Nesslegg - Schröcken: OSM R, official U (OSM 527160812)
+  - Ochsenboden: OSM K, official U (OSM 549661077)
+  - Wannele: OSM R, official U (OSM 580671988)
+  - Salzböden: OSM R, official B (OSM 580672002)
+  - Riffel 1: OSM U, official B (OSM 580672007)
+  - Gampberg: OSM U, official R (OSM 582201540)
+  - Nesslegg - Schröcken: OSM R, official U (OSM 663301169)
+  - Nesslegg - Schröcken: OSM R, official U (OSM 663301170)
+  - Älpele (Dorf Schröcken): OSM R, official U (OSM 697827548)
+  - Schlosskopf: OSM R, official U (OSM 1230958849)
+  - Nesslegg - Schröcken: OSM R, official U (OSM 1249870423)
+  - Nesslegg - Schröcken: OSM R, official U (OSM 1249870424)
+  - Kandahar - Kapall: OSM U, official K (OSM 1324045963)
+  - Riffel 1: OSM R, official B (OSM 1350978429)
+  - Übungswiese: OSM R, official B (OSM 1350978430)
+  - Tobelroute: OSM R, official U (OSM 1350978431)
+  - Adler: OSM R, official U (OSM 1357051325)
+  - Waldabfahrt-Oberlech: OSM R, official B (OSM 1382287752)
+  - Bildegg: OSM R, official U (OSM 1383333136)
+  - Nesslegg - Schröcken: OSM R, official U (OSM 1383600032)
+  - Zugertobel: OSM R, official U (OSM 1384291369)
+  - Madloch - Zug: OSM R, official U (OSM 1384291371)
+  - Mittelstation–Rauz-Stuben: OSM B, official R (OSM 1385099880)
+  - Tobelroute: OSM R, official U (OSM 1425241722)
+  - Gampberg Direkte: OSM B, official K (OSM 1425241724)
+  - Seekopf Run: OSM K, official U (OSM 1551999949)
+- **run / missing-from-osm** (9)
+  - St. Anton – St. Christoph – Stuben 15 Riffelkar (blue): on the official list, not in OSM
+  - St. Anton – St. Christoph – Stuben 103 Mittelstation–Rauz-Stuben (blue): on the official list, not in OSM
+  - St. Anton – St. Christoph – Stuben  Piste Rauzlift (blue): on the official list, not in OSM
+  - St. Anton – St. Christoph – Stuben  Piste Fun Slope (blue): on the official list, not in OSM
+  - Lech – Oberlech – Zürs 150 Muggengrat (blue): on the official list, not in OSM
+  - Lech – Oberlech – Zürs 226 Geißrück (red): on the official list, not in OSM
+  - Warth-Schröcken 307 Sichelmahd (ski route): on the official list, not in OSM
+  - Warth-Schröcken  Paulis Abenteuerland (blue): on the official list, not in OSM
+  - Lech – Oberlech – Zürs  Lech Familypark (park): on the official list, not in OSM
+- **run / name** (18)
+  - OSM 49852975 ref 4 'Abfahrt Vermalen Obermoos' is official 4 'Tobelroute': official name used
+  - OSM 49852979 ref 5 'Muri Standardabfahrt' is official 5 'Gampberg Direkte': official name used
+  - OSM 49852980 ref 5 'Muri Standardabfahrt' is official 5 'Gampberg Direkte': official name used
+  - OSM 49852982 ref 3 'Hintere Muriabfahrt' is official 3 'Wannele': official name used
+  - OSM 49852988 ref 9 'Abfahrt Glattingrat' is official 9 'Übungswiese': official name used
+  - OSM 49852993 ref 9 'Abfahrt Glattingrat' is official 9 'Übungswiese': official name used
+  - OSM 49853005 ref 12 'Skiroute Klösterle Dorfmitte' is official 12 'Stanton Speed': official name used
+  - OSM 148715729 ref 10 'Klostertaler Abfahrt (Bärenloch)' is official 10 'Maass': official name used
+  - OSM 148715730 ref 4 'Abfahrt Vermalen Obermoos' is official 4 'Tobelroute': official name used
+  - OSM 162890267 ref 2 'Mittlere Muriabfahrt' is official 2 'Tobel': official name used
+  - OSM 580671988 ref 3 'Hintere Muriabfahrt' is official 3 'Wannele': official name used
+  - OSM 580672002 ref 11 'Abfahrt Schlossboden' is official 11 'Salzböden': official name used
+  - OSM 580672007 ref 14 'Skiroute Glattingrat' is official 14 'Riffel 1': official name used
+  - OSM 1350978429 ref 14 'Skiroute Glattingrat' is official 14 'Riffel 1': official name used
+  - OSM 1350978430 ref 9 'Abfahrt Glattingrat' is official 9 'Übungswiese': official name used
+  - OSM 1350978431 ref 4 'Abfahrt Vermalen Obermoos' is official 4 'Tobelroute': official name used
+  - OSM 1425241722 ref 4 'Abfahrt Vermalen Obermoos' is official 4 'Tobelroute': official name used
+  - OSM 1425241724 ref 5 'Muri Standardabfahrt' is official 5 'Gampberg Direkte': official name used
+- **run / osm-not-official** (71)
+  - OSM 49852987 'Verbindung Glattingrat' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 49852990 'Verbindung zu Abfahrt 3' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 251701334 'Skiroute 225 - Stockmahd' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
+  - OSM 251701335 'Skiroute - Gipsloch' (U, Oberlech) is not on the official list: kept with OSM colour
+  - OSM 255960744 'Albona Nord' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 255960778 'Schafgliger' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 255960780 'Albona Nord' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 568535092 'Funslope Galzig' (P, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 581000067 'Star Wars' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582024390 'Nasserein Schöngraben' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582024391 'Waldschneise' (U, St. Christoph) is not on the official list: kept with OSM colour
+  - OSM 582024392 'Maienplatt' (U, St. Christoph) is not on the official list: kept with OSM colour
+  - OSM 582024393 'Maienwasen' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582024394 'Jungbrunntobel' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582024395 'Der Lange Tobel' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582173902 'Schindlerrinnen' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582173905 'Schindlerrinnen' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582173908 'Pfanne' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582173913 'Rauzmähder' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582201485 'Hinterrendl' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
+  - OSM 582201547 'Vorderrendl' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
+  - OSM 582201554 'Schimmelegg' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
+  - OSM 582201561 'The North Face' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
+  - OSM 582201572 'Leitenalm' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582232441 'Knödel' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582232445 'Knödel - Alpe Rauz' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582232447 'Vorderes Maroital' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582232456 'Milchböden' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582349379 'Hinteres Rendl' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
+  - OSM 582349423 'Geißleger' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582350943 'Kuhtäli' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582461528 'Rossfall' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
+  - OSM 582583980 'Valluga - Pazieltal' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582583982 'Valluga West' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582583983 'Valluga West Variante' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 582583985 'Hexenboden Ost' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582583986 'Hexenboden Nord' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619194 'Guggis Sattel' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619195 'Flexenmähder' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619196 'Guggis' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619197 'Erzberg Standard' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619199 'Erzberg' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 582619200 'Hasenfluhscharte' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619202 'Großes Stierloch' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619203 'Heuwetrinne' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619204 'Kleines Stierloch' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619205 'Stierfall' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619206 'Heuwet' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582619207 'Gamshang' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 582632354 'Götzneralpe' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
+  - OSM 582632357 'Abendweide' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
+  - OSM 582632358 'Fürmesle' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
+  - OSM 582632361 'Juppenspitze' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
+  - OSM 582879531 'Auenfelder Horn' (U, Schröcken) is not on the official list: kept with OSM colour
+  - OSM 582924597 'Wöster Bockbachtal' (U, Lech) is not on the official list: kept with OSM colour
+  - OSM 583815975 'Waldschneise' (U, St. Christoph) is not on the official list: kept with OSM colour
+  - OSM 662969895 'Trittkopf Antenne Pazieltal' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 695506824 'Hochkar' (U, Rendl (St. Anton)) is not on the official list: kept with OSM colour
+  - OSM 853516761 'Umfahrung Schüttboden' (U, Zürs) is not on the official list: kept with OSM colour
+  - OSM 1035408535 'Klemm' (U, Zug / Auenfeld) is not on the official list: kept with OSM colour
+  - OSM 1249870422 'Speed slalom' (B, Warth) is not on the official list: kept with OSM colour
+  - OSM 1383225764 'Karhorn Funcross' (P, Warth) is not on the official list: kept with OSM colour
+  - OSM 1383514968 'Speed Check' (B, Schröcken) is not on the official list: kept with OSM colour
+  - OSM 1383661654 'Paulis Schneewelt' (P, Warth) is not on the official list: kept with OSM colour
+  - OSM 1425626470 'Talabfahrt Vermalen' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 1425626471 'Talabfahrt Vermalen' (R, Zürs) is not on the official list: kept with OSM colour
+  - OSM 1453135100 'Schweinströge' (U, St. Anton) is not on the official list: kept with OSM colour
+  - OSM 1460165162 'Verbindung Glattingrat' (R, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 1471895853 'Hinteres Maroital' (U, Stuben / Alpe Rauz) is not on the official list: kept with OSM colour
+  - OSM 1551998079 'Aufschließungsweg Hexenboden - Ochsenboden' (R, Zürs) is not on the official list: kept with OSM colour
+  - OSM 1551998082 'Multifunktionsweg Ochsenboden' (R, Zürs) is not on the official list: kept with OSM colour
+- **run / removed** (20)
+  - OSM 1382629533 'Grubenalpe-Oberlech-Lech' 29 m: duplicate of OSM 130882824 'Grubenalpe-Oberlech-Lech'
+  - OSM 203268982 'Grubenalpe-Oberlech-Lech' 12 m: duplicate of OSM 130882824 'Grubenalpe-Oberlech-Lech'
+  - OSM 1249887802 '' 7 m: duplicate of OSM 56222602 'Muggengrat - Zürsersee'
+  - OSM 89863304 'Zammermoos - St. Anton' 180 m: duplicate of OSM 29712886 'Zammermoos - St. Anton'
+  - OSM 138319919 'Hoppelweg' 350 m: duplicate of OSM 29713150 'Hopplweg'
+  - OSM 462628688 '' 131 m: duplicate of OSM 1051578267 'Stallmähder - Fang'
+  - OSM 169234246 'Sunnamahd' 20 m: duplicate of OSM 568804104 'Sunnamahd'
+  - OSM 1102901478 '' 10 m: duplicate of OSM 49852980 'Gampberg Direkte'
+  - OSM 110063196 '' 26 m: duplicate of OSM 110063207 'Maiensee'
+  - OSM 710735699 '' 9 m: duplicate of OSM 92519645 'Salzböden'
+  - OSM 89863324 '' 11 m: duplicate of OSM 89863319 'Osthang'
+  - OSM 1383854900 'Flühen' 9 m: duplicate of OSM 567909870 'Flühen'
+  - OSM 1383848535 'Kriegeralpe-Oberlech-Lech' 14 m: duplicate of OSM 1383848536 'Kriegeralpe-Oberlech-Lech'
+  - OSM 208439203 'Furka-Steinmähder' 6 m: duplicate of OSM 149174679 'Furka-Steinmähder'
+  - OSM 54255152 'Rendl Talabfahrt' 5 m: duplicate of OSM 54255150 'Rendl - Talabfahrt'
+  - OSM 148855667 '' 87 m: duplicate of OSM 46732255 ''
+  - OSM 1249887799 '' 45 m: duplicate of OSM 120712105 'Familienabfahrt'
+  - OSM 46732256 '' 40 m: duplicate of OSM 148855665 ''
+  - OSM 549652226 '' 34 m: duplicate of OSM 1471910849 'Familienabfahrt'
+  - OSM 156122803 'Vallugagrat' 18 m: duplicate of OSM 216147027 'Vallugagrat'
+- **town / gap** (2)
+  - St. Anton – Moos and Mooserkreuz: only 0 OSM buildings in its box
+  - Hochkrumbach: only 0 OSM buildings in its box
+- **transport / lift** (27)
+  - lift_access Galzigbahn: no such lift on the map
+  - lift_access Nassereinbahn: no such lift on the map
+  - lift_access Rendlbahn: no such lift on the map
+  - lift_access Gampenbahn: no such lift on the map
+  - lift_access St. Christophbahn: no such lift on the map
+  - lift_access Arlenmähderbahn: no such lift on the map
+  - lift_access Albonabahn I: no such lift on the map
+  - lift_access Flexenbahn: no such lift on the map
+  - lift_access Valfagehrbahn: no such lift on the map
+  - lift_access Trittkopfbahn I: no such lift on the map
+  - lift_access Seekopfbahn: no such lift on the map
+  - lift_access Zürsersee: no such lift on the map
+  - lift_access Hexenboden: no such lift on the map
+  - lift_access Rüfikopfbahn I: no such lift on the map
+  - lift_access Schlegelkopfbahn I: no such lift on the map
+  - lift_access Bergbahn Lech - Oberlech: no such lift on the map
+  - lift_access Schlosskopfbahn: no such lift on the map
+  - lift_access Hinterwieslift: no such lift on the map
+  - lift_access Petersbodenbahn: no such lift on the map
+  - lift_access Zugerbergbahn: no such lift on the map
+  - lift_access Steffisalp-Express: no such lift on the map
+  - lift_access Dorfbahn Warth: no such lift on the map
+  - lift_access Wannenkopfbahn: no such lift on the map
+  - lift_access Jägeralp-Express: no such lift on the map
+  - lift_access Salober-Jet: no such lift on the map
+  - lift_access Sonnen-Jet: no such lift on the map
+  - lift_access Auenfeldjet: no such lift on the map
+<!-- build_region:end -->
