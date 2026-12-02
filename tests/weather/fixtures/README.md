@@ -83,3 +83,5 @@ https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=45.50624,45.
 ```
 https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=45.50624,45.46823,45.45196,45.4239,45.48451,45.44672,45.44298,45.43214,45.45036,45.42204&longitude=6.92115,6.90723,6.8989,6.89186,6.88872,6.97622,6.95149,6.99383,7.01157,7.06031&elevation=1560,2088,2111,3032,2728,1835,2689,2551,1944,3121&start_date=2025-12-31&end_date=2025-12-31&hourly=temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,cloud_cover,snowfall,freezing_level_height,visibility&minutely_15=temperature_2m&timezone=Europe/Paris
 ```
+
+**Note (BE, 2 Dec 2026):** the backtest replaced Les 3 Vallées' last sample point, Orelle (890 m), with Brides-les-Bains (612 m, Olympe 1 base) in `region.json` (see `docs/next-update/E/BACKTEST.md`). The two `les-3-vallees-*.json` fixtures were saved with Orelle as their 10th point. They are kept as they are: the tests only need 10 points in the right order, and the other nine match.

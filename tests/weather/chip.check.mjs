@@ -38,9 +38,9 @@ function profile(slug, kind, hh) {
 }
 const browser = await chromium.launch();
 let openMeteo = 0, errors = [];
-async function open(P, q = '', { offline = false, keep = null } = {}) {
+async function open(P, q = '', { offline = false, keep = null, slug = 'campiglio-dolomiti' } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
-  await ctx.addInitScript(([k, v]) => { try { localStorage.setItem('urc_units', JSON.stringify({ t: 'c', d: 'm' })); if (v) localStorage.setItem(k, v); } catch (e) {} }, ['urc_wxp:campiglio-dolomiti', keep ? JSON.stringify(keep) : null]);
+  await ctx.addInitScript(([k, v]) => { try { localStorage.setItem('urc_units', JSON.stringify({ t: 'c', d: 'm' })); if (v) localStorage.setItem(k, v); } catch (e) {} }, ['urc_wxp:' + slug, keep ? JSON.stringify(keep) : null]);
   await ctx.route(/open-meteo\.com/, r => { openMeteo++; r.abort(); });
   await ctx.route(API + '**', r => {
     const u = new URL(r.request().url());
@@ -49,7 +49,7 @@ async function open(P, q = '', { offline = false, keep = null } = {}) {
   });
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(String(e)));
-  await page.goto(BASE + '?region=campiglio-dolomiti' + q);
+  await page.goto(BASE + '?region=' + slug + q);
   await page.waitForFunction(() => window.__wx && window.skimap && document.querySelector('#wx .wxt'), null, { timeout: 60000 });
   await page.waitForTimeout(1500);
   return { ctx, page };
@@ -112,6 +112,19 @@ try {
     const t = await page.evaluate(() => document.getElementById('wxdev').innerText);
     assert.match(t, /Inversion now/); assert.match(t, /Doss del Sabion/);
     await shot(page, 'dev-view-inversion.png'); await ctx.close();
+  }
+  // the other live areas: a reading on the chip, base/top on a lift card, a ride changes the height
+  for (const slug of ['livigno', 'ski-arlberg', 'les-3-vallees', 'tignes-val-disere']) {
+    const P = profile(slug, 'normal', 10), { ctx, page } = await open(P, '', { slug });
+    const c = await chip(page); assert.match(c.t, /^-?\d+°$/, slug); assert.match(c.b, /^at [\d,]+ m/, slug);
+    const li = await page.evaluate(() => __wx.lift(/./));
+    await page.evaluate(i => skimap.startRide('l' + i, 'follow'), li);
+    const a = await rideTo(page, 0.05), b = await rideTo(page, 0.95);
+    assert.notEqual(a.b, b.b, slug + ': height changes on the lift');
+    await page.evaluate(i => { skimap.setMode('over'); skimap.showCard('lift', i); }, li); await page.waitForTimeout(500);
+    const wx = await page.evaluate(() => (document.querySelector('#card .wxc') || {}).textContent);
+    assert.match(wx || '', /^Base -?\d+°, top -?\d+°/, slug); log(slug, c.t, c.b, '|', a.b, '->', b.b, '|', wx);
+    await ctx.close();
   }
   assert.equal(openMeteo, 0, 'the page never calls Open-Meteo');
   assert.deepEqual(errors, []);
