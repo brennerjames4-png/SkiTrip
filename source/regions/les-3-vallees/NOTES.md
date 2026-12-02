@@ -244,7 +244,7 @@ not made.
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 09:34 UTC by `python3 source/pipeline/build_region.py les-3-vallees` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 10:35 UTC by `python3 source/pipeline/build_region.py les-3-vallees` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -258,6 +258,7 @@ Generated 02 Dec 2026 09:34 UTC by `python3 source/pipeline/build_region.py les-
 - Grid 324 × 625 = 202,500 nodes at 46 m over bbox s 45.2 w 6.49 n 45.458 e 6.68.
 - Height range 550–3526 m. `hm.txt` is Uint16 of (h − 500) × 10, so it covers 500–7053 m: no clipping.
 - Tree cover by height band (WorldCover): 500: 74%; 600: 84%; 700: 86%; 800: 82%; 900: 85%; 1000: 83%; 1100: 82%; 1200: 80%; 1300: 81%; 1400: 75%; 1500: 71%; 1600: 68%; 1700: 58%; 1800: 48%; 1900: 34%; 2000: 19%; 2100: 8%; 2200: 3%; 2300: 1%; 2400: 0%; 2500: 0%; 2600: 0%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%.
+- Fast load (`build.json` fastLoad): 20,328 of 50,232 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 92 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 46 m heights.
 
 ### Lifts: official altitudes vs terrain
 
@@ -515,14 +516,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 434,957 |
+| data.json | 434,992 |
 | hm.txt | 540,000 |
 | osm_towns.json | 962,625 |
 | spots.json | 29,917 |
 | roads.json | 99,675 |
 | patches.json | 5,113 |
-| runs_official.json | 1,513 |
-| lifts_official.json | 46,857 |
+| runs_official.json | 1,311 |
+| lifts_official.json | 47,285 |
 | forest.txt | 270,000 |
 
 ### Mismatch log

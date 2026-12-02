@@ -40,6 +40,8 @@
   {"n": "Col de la Loze", "lat": 45.404, "lon": 6.606, "k": "pass"}
  ],
  "walkLinkM": 1000,
+ "fastLoad": {"bufferM": 1000},
+ "fastLoadNote": "Opt-in fast first load (VERIFY perf; Fixer 2 Dec 2026): 2 x 2 grid blocks more than 1 km from every run, lift, hut, town, peak and village box are stored on the 92 m grid, so the app draws and paints them coarser. About 44 % of this long box is that far from the map.",
  "phantomUnnamedM": 5000,
  "maxPeaks": 22,
  "peakSpacingM": 2000,
