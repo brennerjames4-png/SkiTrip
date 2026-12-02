@@ -1,7 +1,26 @@
 {
- "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why) and forceFlipLifts (official lift names to flip after the altitude check).",
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why) and forceFlipLifts (official lift names to flip after the altitude check). nameRuns ({osm: [way ids], run: official name, sub_area, why}) gives unnamed OSM ways the official run they belong to; NOT read by build_region.py yet (shared-code request in STATUS.md), so these entries change nothing until the pipeline supports them.",
  "huts": [],
  "streetRenames": [],
  "removeRuns": [],
- "forceFlipLifts": []
+ "forceFlipLifts": [],
+ "nameRuns": [
+  {
+   "osm": [
+    761566074
+   ],
+   "run": "Centrale",
+   "sub_area": "Carosello 3000",
+   "why": "Unnamed red way that starts 40 m from the bottom of OSM's Centrale (761566142, which stops at 2019 m) and carries on down to 1961 m. With it the run's modelled drop is 776 m (+0.7 %) against the official 771 m (carosello3000.com) and its modelled length 3568 m (+5.6 %) against 3380 m; without it 718 m (−6.8 %) and 3136 m (−7.2 %)."
+  },
+  {
+   "osm": [
+    1502772983,
+    1502772984
+   ],
+   "run": "The Beach – Snowpark",
+   "sub_area": "Carosello 3000",
+   "why": "The only snow-park ways on the Carosello side: unnamed piste:type=snow_park lines at the Carosello 3000 top (2740 to 2703 m), beside lift 13 Baby Lac Salin and below the lift 12 top. The 2026/27 Skipass Livigno map legend puts The Beach (snowpark and kids cross) at lift 12."
+  }
+ ]
 }
