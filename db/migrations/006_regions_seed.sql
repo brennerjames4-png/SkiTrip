@@ -16,6 +16,24 @@ where r.slug = 'campiglio-dolomiti'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('les-3-vallees', 'Les 3 Vallées', 'FR', 'Europe/Paris', 45.329, 6.585, 45.2, 6.49, 45.458, 6.68, '55676643527a')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Courchevel', '2026-12-04', '2027-04-18', 'Courchevel 1850 and Le Praz from 4 Dec; Courchevel Village and Moriond from 5 Dec; Moriond''s lifts close 11 Apr (per-lift dates).'),
+  ('La Tania', '2026-12-05', '2027-04-11', 'A week shorter than the rest of Courchevel at the end of the season.'),
+  ('Méribel', '2026-12-05', '2027-04-18', 'Includes Méribel-Mottaret and Méribel Village.'),
+  ('Brides-les-Bains', '2026-12-05', '2027-04-09', 'No pistes: the Olympe gondola links the spa town to Méribel (08:30 first ride on 5–11 Dec, then 07:45; last 17:30).'),
+  ('Saint-Martin-de-Belleville', '2026-12-12', '2027-04-18', 'Opens a week after Les Menuires.'),
+  ('Les Menuires', '2026-12-05', '2027-04-18', 'Includes Reberty, Bruyères, Preyerand and La Masse.'),
+  ('Val Thorens', '2026-11-21', '2027-05-02', 'Opens first and closes last; on its own (with Orelle) until the links open on 5 Dec, and again after 18 Apr.'),
+  ('Orelle', '2026-11-21', '2027-05-02', 'Reached from the Maurienne by the Orelle gondola, or from Val Thorens by Cime Caron / Orelle-Caron.')) a(name, o, c, notes)
+where r.slug = 'les-3-vallees'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
 values ('livigno', 'Livigno', 'IT', 'Europe/Rome', 46.53817, 10.13599, 46.495, 10.05, 46.565, 10.205, '139f2c6ff4c6')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,

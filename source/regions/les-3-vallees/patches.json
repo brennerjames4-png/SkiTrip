@@ -1,0 +1,122 @@
+{
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts (official lift names to flip after the altitude check), nameRuns ({osm: [way ids], run: official name, sub_area, why}), renameRuns ({osm, name, why}) and extendLift ({lift, end, m?}). removeRuns here: 14 OSM freeride/backcountry lines that are not official runs (Builder decision, NOTES.md) and the stray 'Chandon'. renameRuns: OSM names that matched an official run of another resort.",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 47370329,
+   "name_osm": "Le Lac de Lou par la Masse",
+   "why": "off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 474023491,
+   "name_osm": "Le Lac de Lou par la Masse",
+   "why": "off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 53784875,
+   "name_osm": "Roches Grises",
+   "why": "off-piste line in OSM (intermediate, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 254376558,
+   "name_osm": "Couloir « Émile Allais »",
+   "why": "off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 254376571,
+   "name_osm": "Couloir « Sous le téléphérique »",
+   "why": "off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 685013349,
+   "name_osm": "Couloir des Belges",
+   "why": "off-piste line in OSM (freeride), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 267582591,
+   "name_osm": "",
+   "why": "off-piste line in OSM (freeride, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 328867566,
+   "name_osm": "",
+   "why": "off-piste line in OSM (freeride, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 330430165,
+   "name_osm": "Bouchet - Lory",
+   "why": "off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 339992982,
+   "name_osm": "Itinéraire du Mont Vallon",
+   "why": "off-piste line in OSM (freeride), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 565825437,
+   "name_osm": "",
+   "why": "off-piste line in OSM (freeride, backcountry, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 565826878,
+   "name_osm": "",
+   "why": "off-piste line in OSM (freeride, backcountry, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 1059067756,
+   "name_osm": "",
+   "why": "off-piste line in OSM (freeride, backcountry, unnamed), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 1373159991,
+   "name_osm": "Caron-Lac du Lou",
+   "why": "off-piste line in OSM (freeride, backcountry), not on the lift companies' 2026/27 run lists: not marked or secured, so not drawn as a ski route or routed"
+  },
+  {
+   "osm": 1550497830,
+   "name_osm": "Chandon",
+   "why": "short OSM piste above Les Allues (no lift, not on the Méribel run list); it would show as a run of Brides-les-Bains, which has no pistes"
+  }
+ ],
+ "nameRuns": [],
+ "renameRuns": [
+  {
+   "osm": 23455206,
+   "name": "",
+   "why": "OSM 'Altiport' is a short blue connector in Val Thorens; by name it was matched to Courchevel's Altiport run 25 km away. Shown unnamed"
+  },
+  {
+   "osm": 1352648234,
+   "name": "",
+   "why": "OSM 'Variante' (a track on the Méribel side of the Saint-Martin ridge) was matched to Val Thorens's red 'Variante'. Shown unnamed"
+  },
+  {
+   "osm": 329041287,
+   "name": "Jardin d'Enfants 1850",
+   "why": "OSM 'Jardin d'Enfants' in Courchevel 1850 was matched by name prefix to La Tania's 'Jardin d'enfants Tania'"
+  },
+  {
+   "osm": 329041289,
+   "name": "Jardin d'Enfants 1850",
+   "why": "as above"
+  },
+  {
+   "osm": 762552672,
+   "name": "",
+   "why": "OSM 'Bleue' in Courchevel Moriond was matched by name prefix to Val Thorens's 'Bleuets'. Shown unnamed"
+  },
+  {
+   "osm": 1441836166,
+   "name": "",
+   "why": "as above"
+  },
+  {
+   "osm": 1441836167,
+   "name": "",
+   "why": "as above"
+  }
+ ],
+ "forceFlipLifts": [],
+ "extendLift": []
+}

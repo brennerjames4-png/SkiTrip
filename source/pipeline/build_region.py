@@ -121,8 +121,24 @@ def main():
     links, sus = places.links(transport, lifts, cfg, log)
     osm_towns, tstats, tmetas = townsmod.build(slug, fr, cfg.get('villages', []), log)
 
+    # build.json fastLoad: far from the pistes, lifts and villages the terrain is stored on a grid twice as coarse (the app
+    # draws and paints those blocks coarser, so a big area opens faster); the nodes near anything on the map are unchanged
+    fast = cfg.get('fastLoad'); grid = fr.grid_json(); ncoarse = 0
+    if fast:
+        pts = [(r['p'][k], r['p'][k + 1]) for r in runs + lifts for k in range(0, len(r['p']), 2)]
+        pts += [(o['x'], o['z']) for o in huts + towns + peaks]
+        for r in runs + lifts:                                   # fill long segments so no gap is left between points
+            P = r['p']
+            for k in range(0, len(P) - 2, 2):
+                d = math.hypot(P[k + 2] - P[k], P[k + 3] - P[k + 1]); m = int(d // (fr.step / 2))
+                pts += [(P[k] + (P[k + 2] - P[k]) * t / (m + 1), P[k + 1] + (P[k + 3] - P[k + 1]) * t / (m + 1)) for t in range(1, m + 1)]
+        boxes = [(*fr.app(v['box'][0], v['box'][1]), *fr.app(v['box'][2], v['box'][3])) for v in cfg.get('villages', [])]
+        Hc, ncoarse = demmod.coarsen_far(H, fr, pts, boxes, reg['hBase'], fast.get('bufferM', 1000))
+        hm = demmod.encode(Hc, reg['hBase']); grid['lod'] = 2
+        print(f'  fastLoad: {ncoarse} of {((fr.nx - 1) // 2) * ((fr.ny - 1) // 2)} 2x2 blocks stored coarse (more than {fast.get("bufferM", 1000)} m from the map)')
+
     # write the app files
-    jdump(D / 'data.json', dict(grid=fr.grid_json(), runs=[{k: v for k, v in r.items() if k != 'osm'} for r in runs], lifts=lifts,
+    jdump(D / 'data.json', dict(grid=grid, runs=[{k: v for k, v in r.items() if k != 'osm'} for r in runs], lifts=lifts,
                                 huts=huts, towns=towns, peaks=peaks))
     (D / 'hm.txt').write_text(hm)
     (D / 'forest.txt').write_text(forest)
@@ -199,7 +215,11 @@ def main():
     sec.append('### Terrain\n\n'
                f"- Grid {fr.nx} × {fr.ny} = {fr.nx * fr.ny:,} nodes at {fr.step:.0f} m over bbox s {bb['s']} w {bb['w']} n {bb['n']} e {bb['e']}.\n"
                f"- Height range {H.min():.0f}–{H.max():.0f} m. `hm.txt` is Uint16 of (h − {reg['hBase']}) × 10, so it covers {reg['hBase']}–{reg['hBase'] + 6553} m: no clipping.\n"
-               f"- Tree cover by height band (WorldCover): {'; '.join(fr_by_band)}.")
+               f"- Tree cover by height band (WorldCover): {'; '.join(fr_by_band)}."
+               + (f"\n- Fast load (`build.json` fastLoad): {ncoarse:,} of {((fr.nx - 1) // 2) * ((fr.ny - 1) // 2):,} 2 × 2 blocks lie more than "
+                  f"{fast.get('bufferM', 1000)} m from every run, lift, hut, town, peak and village box and are stored on the {2 * fr.step:.0f} m grid "
+                  f"(their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half "
+                  f"resolution. Nodes near the map keep their {fr.step:.0f} m heights." if fast else ''))
     sec.append(f'### Lifts: official altitudes vs terrain\n\n{len(lrep)} of {len(lifts_off["lifts"])} official lifts drawn from OSM. '
                f'{within} of {2 * len(chk)} stations are within ±15 m of the official altitude; {bad} lifts have a station further off. '
                f'{sum(r["rev"] for r in lrep)} drawn the wrong way in OSM (flipped). Terrain = the {fr.step:.0f} m grid at the OSM end point, as the app shows it.\n\n'

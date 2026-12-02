@@ -1,0 +1,2480 @@
+{
+ "date": "2026-12-01 22:20:01",
+ "area": {
+  "counters": {
+   "total": {
+    "lifts_summer": 4,
+    "lifts_winter": 30,
+    "slopes": 81,
+    "slopes_green": 12,
+    "slopes_blue": 39,
+    "slopes_red": 22,
+    "slopes_black": 8,
+    "cross_country_skiing": 5,
+    "ski_touring": 3,
+    "snowshoe": 4,
+    "pedestrian": 21
+   },
+   "open": {
+    "lifts_summer": 0,
+    "lifts_winter": 0,
+    "slopes": 0,
+    "slopes_green": 0,
+    "slopes_blue": 0,
+    "slopes_red": 0,
+    "slopes_black": 0,
+    "cross_country_skiing": 0,
+    "ski_touring": 0,
+    "snowshoe": 0,
+    "pedestrian": 0
+   },
+   "scheduled": {
+    "lifts_summer": 0,
+    "lifts_winter": 0,
+    "slopes": 0,
+    "slopes_green": 0,
+    "slopes_blue": 0,
+    "slopes_red": 0,
+    "slopes_black": 0,
+    "cross_country_skiing": 0,
+    "ski_touring": 0,
+    "snowshoe": 0,
+    "pedestrian": 0
+   },
+   "delayed": {
+    "lifts_summer": 0,
+    "lifts_winter": 0,
+    "slopes": 0,
+    "slopes_green": 0,
+    "slopes_blue": 0,
+    "slopes_red": 0,
+    "slopes_black": 0,
+    "cross_country_skiing": 0,
+    "ski_touring": 0,
+    "snowshoe": 0,
+    "pedestrian": 0
+   },
+   "closed": {
+    "lifts_summer": 4,
+    "lifts_winter": 30,
+    "slopes": 81,
+    "slopes_green": 12,
+    "slopes_blue": 39,
+    "slopes_red": 22,
+    "slopes_black": 8,
+    "cross_country_skiing": 5,
+    "ski_touring": 3,
+    "snowshoe": 4,
+    "pedestrian": 21
+   }
+  },
+  "lifts": {
+   "sectors": [
+    {
+     "name": "Masse",
+     "list": [
+      {
+       "id": 7201,
+       "name": "Croisette",
+       "type": "cabriolet_gondola",
+       "season": "winter",
+       "pet": "winter",
+       "pedestrian": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "08:55",
+         "end": "16:45"
+        }
+       ]
+      },
+      {
+       "id": 7206,
+       "name": "Masse",
+       "type": "surface_lift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:30",
+         "end": "16:20"
+        }
+       ]
+      },
+      {
+       "id": 9059,
+       "name": "Pointe de la Masse",
+       "type": "gondola",
+       "season": "all",
+       "pet": "all",
+       "pedestrian": "all",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:05"
+        }
+       ]
+      },
+      {
+       "id": 7202,
+       "name": "Reberty",
+       "type": "detachable_chairlift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ]
+      },
+      {
+       "id": 7205,
+       "name": "Tortollet",
+       "type": "chairlift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:45"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mont de la Chambre",
+     "list": [
+      {
+       "id": 7237,
+       "name": "Bruyères",
+       "type": "magic_carpet",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:35"
+        }
+       ]
+      },
+      {
+       "id": 7232,
+       "name": "Bruyères 1",
+       "type": "gondola",
+       "season": "winter",
+       "pet": "winter",
+       "pedestrian": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:20"
+        }
+       ]
+      },
+      {
+       "id": 7233,
+       "name": "Bruyères 2",
+       "type": "gondola",
+       "season": "winter",
+       "pet": "winter",
+       "pedestrian": "winter",
+       "is_link": true,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:25"
+        }
+       ]
+      },
+      {
+       "id": 7235,
+       "name": "Doron",
+       "type": "detachable_chairlift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ]
+      },
+      {
+       "id": 7234,
+       "name": "Mont de la Chambre",
+       "type": "detachable_bubble_chairlift",
+       "season": "winter",
+       "is_link": true,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:25"
+        }
+       ]
+      },
+      {
+       "id": 7238,
+       "name": "Plans",
+       "type": "magic_carpet",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ]
+      },
+      {
+       "id": 7239,
+       "name": "Reberty",
+       "type": "magic_carpet",
+       "season": "winter",
+       "bike": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ]
+      },
+      {
+       "id": 7236,
+       "name": "Sunny Express",
+       "type": "detachable_chairlift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:25"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Saint-Martin-de-Belleville",
+     "list": [
+      {
+       "id": 9421,
+       "name": "Biolley 1",
+       "type": "magic_carpet",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ]
+      },
+      {
+       "id": 7268,
+       "name": "Biolley 2",
+       "type": "magic_carpet",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ]
+      },
+      {
+       "id": 7263,
+       "name": "Granges",
+       "type": "detachable_bubble_chairlift",
+       "season": "winter",
+       "is_link": true,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:25"
+        }
+       ]
+      },
+      {
+       "id": 11907,
+       "name": "St Martin 1",
+       "type": "gondola",
+       "season": "all",
+       "pet": "all",
+       "pedestrian": "all",
+       "bike": "summer",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:30"
+        }
+       ]
+      },
+      {
+       "id": 7264,
+       "name": "St Martin Express",
+       "type": "detachable_bubble_chairlift",
+       "season": "all",
+       "pet": "summer",
+       "pedestrian": "all",
+       "bike": "summer",
+       "is_link": true,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:30"
+        }
+       ]
+      },
+      {
+       "id": 7265,
+       "name": "Teppes",
+       "type": "surface_lift",
+       "season": "winter",
+       "is_link": true,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:30",
+         "end": "16:25"
+        }
+       ]
+      },
+      {
+       "id": 7266,
+       "name": "Village",
+       "type": "surface_lift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "08:55",
+         "end": "16:45"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Trois Marches",
+     "list": [
+      {
+       "id": 7304,
+       "name": "Becca",
+       "type": "detachable_chairlift",
+       "season": "winter",
+       "is_link": true,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:25"
+        }
+       ]
+      },
+      {
+       "id": 7305,
+       "name": "Bettex",
+       "type": "detachable_chairlift",
+       "season": "winter",
+       "pedestrian": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "08:45",
+         "end": "16:30"
+        }
+       ]
+      },
+      {
+       "id": 7307,
+       "name": "Jardin Enfants",
+       "type": "surface_lift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ]
+      },
+      {
+       "id": 7306,
+       "name": "Menuires",
+       "type": "detachable_chairlift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ]
+      },
+      {
+       "id": 7309,
+       "name": "Pelvoux",
+       "type": "magic_carpet",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:45"
+        }
+       ]
+      },
+      {
+       "id": 7301,
+       "name": "Preyerand",
+       "type": "tram",
+       "season": "winter",
+       "pet": "winter",
+       "pedestrian": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "08:00",
+         "end": "18:00"
+        }
+       ]
+      },
+      {
+       "id": 7310,
+       "name": "Preyerand",
+       "type": "magic_carpet",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:45"
+        }
+       ]
+      },
+      {
+       "id": 7302,
+       "name": "Roc 1",
+       "type": "gondola",
+       "season": "all",
+       "pet": "all",
+       "pedestrian": "all",
+       "bike": "summer",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:30"
+        }
+       ]
+      },
+      {
+       "id": 7303,
+       "name": "Roc 2",
+       "type": "detachable_bubble_chairlift",
+       "season": "winter",
+       "pedestrian": "winter",
+       "is_link": true,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:25"
+        }
+       ]
+      },
+      {
+       "id": 7308,
+       "name": "Stade",
+       "type": "surface_lift",
+       "season": "winter",
+       "is_link": false,
+       "is_counted": true,
+       "is_free_access": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "downhill_skiing": {
+   "sectors": [
+    {
+     "name": "Masse",
+     "list": [
+      {
+       "id": 7181,
+       "name": "Bd Doron",
+       "level": "green",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7182,
+       "name": "Bd Tête",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7183,
+       "name": "Bouquetin",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:15"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7184,
+       "name": "Chemin Vallons",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 12083,
+       "name": "Crêtes",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:15"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7193,
+       "name": "Dame Blanche",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7186,
+       "name": "Enverses",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7189,
+       "name": "Fred Covili",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:15"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7198,
+       "name": "Friendly Natural Park",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:30",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7194,
+       "name": "Lac Noir",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:15"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7195,
+       "name": "Liberty Ride Masse",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:15"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7190,
+       "name": "Longet",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:15"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7196,
+       "name": "Masse",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:05",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7191,
+       "name": "Mur Rouge",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7197,
+       "name": "Rocher Noir",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7192,
+       "name": "Rochers",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7187,
+       "name": "Vallons",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      }
+     ]
+    },
+    {
+     "name": "Mont de la Chambre",
+     "list": [
+      {
+       "id": 7221,
+       "name": "4 Vents",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7222,
+       "name": "Accès Chasse",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7223,
+       "name": "Aiglon",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7224,
+       "name": "Alpage Bas",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7225,
+       "name": "Alpage Haut",
+       "level": "red",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7208,
+       "name": "Bd Echauds",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7209,
+       "name": "Bd France",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7226,
+       "name": "Bd Lance",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7211,
+       "name": "Boyes",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7212,
+       "name": "Bruyères",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7213,
+       "name": "Cumin Bas",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7227,
+       "name": "David Douillet Bas",
+       "level": "red",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7228,
+       "name": "David Douillet Haut",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7207,
+       "name": "Fontanettes",
+       "level": "green",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7214,
+       "name": "Gaston",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7229,
+       "name": "Les Pylônes",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 9060,
+       "name": "Léo Lacroix Bas",
+       "level": "black",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7230,
+       "name": "Léo Lacroix Haut",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7215,
+       "name": "Mont de la Chambre",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7219,
+       "name": "Plans",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7216,
+       "name": "Pâturages Bas",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:30"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7217,
+       "name": "Pâturages Haut",
+       "level": "blue",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      }
+     ]
+    },
+    {
+     "name": "Saint-Martin-de-Belleville",
+     "list": [
+      {
+       "id": 14646,
+       "name": "Bd du Mollard",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7248,
+       "name": "Bd Loy",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7249,
+       "name": "Biolley",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7256,
+       "name": "Cherferie",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7257,
+       "name": "Evons",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 71604,
+       "name": "Fémaz",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7250,
+       "name": "Grand Lac",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7251,
+       "name": "Gros Tougne Haut",
+       "level": "blue",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7252,
+       "name": "Jérusalem",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 71374,
+       "name": "Les Marières",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7261,
+       "name": "Liberty Ride Riondaz",
+       "level": "black",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7253,
+       "name": "Pelozet",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7258,
+       "name": "Planes",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7259,
+       "name": "Pramint",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7254,
+       "name": "St Martin",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:55"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7260,
+       "name": "Teppes",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:30",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7255,
+       "name": "Verdet",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      }
+     ]
+    },
+    {
+     "name": "Trois Marches",
+     "list": [
+      {
+       "id": 7278,
+       "name": "3 Marches",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7293,
+       "name": "Allamands",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7279,
+       "name": "Allée",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7280,
+       "name": "Bd Becca",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7281,
+       "name": "Bd Girauds",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7282,
+       "name": "Bd Guri",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7274,
+       "name": "Bd Masse",
+       "level": "green",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7283,
+       "name": "Bd Sunny",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7294,
+       "name": "Becca",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7284,
+       "name": "Bettex Bas",
+       "level": "blue",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7285,
+       "name": "Bettex Haut",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:45"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7286,
+       "name": "Côte Brulée",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7295,
+       "name": "Grandes Combes",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7287,
+       "name": "Gros Tougne Bas",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7288,
+       "name": "Lac Combes",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:15",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7289,
+       "name": "Menuires",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7275,
+       "name": "Montagnette",
+       "level": "green",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7276,
+       "name": "Pelvoux",
+       "level": "green",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7290,
+       "name": "Petits Creux",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7298,
+       "name": "Pixel Area Boarder",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:30",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7299,
+       "name": "Pixel Area Snowpark",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": true,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:30",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7291,
+       "name": "Preyerand Bas",
+       "level": "blue",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7292,
+       "name": "Preyerand Haut",
+       "level": "blue",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7296,
+       "name": "Stade de Slalom",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:50"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7297,
+       "name": "Stade des Combes",
+       "level": "red",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:10",
+         "end": "16:35"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 9061,
+       "name": "Violette Bas",
+       "level": "green",
+       "is_counted": false,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      },
+      {
+       "id": 7277,
+       "name": "Violette Haut",
+       "level": "green",
+       "is_counted": true,
+       "is_fun_area": false,
+       "status": "closed",
+       "opening_hours": [
+        {
+         "start": "09:00",
+         "end": "16:40"
+        }
+       ],
+       "is_groomed": false
+      }
+     ]
+    }
+   ]
+  },
+  "cross_country_skiing": {
+   "list": [
+    {
+     "id": 7247,
+     "name": "Au fil du Doron",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:20"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 59995,
+     "name": "Crêt",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:20"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 14587,
+     "name": "Les Roseaux",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:20"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 7244,
+     "name": "Preyerand",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:20"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 7245,
+     "name": "Vincent Jay",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:20"
+      }
+     ],
+     "is_groomed": false
+    }
+   ]
+  },
+  "garden_skiing": {
+   "list": [
+    {
+     "id": 7175,
+     "name": "Jardin Bruyères",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:50"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 7176,
+     "name": "Jardin Menuires",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:50"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 7177,
+     "name": "Jardin Plans",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:50"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 7178,
+     "name": "Jardin Preyerand",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:55"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 7179,
+     "name": "Jardin Reberty",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:50"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 7180,
+     "name": "Jardin St Martin",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "17:00"
+      }
+     ],
+     "is_groomed": false
+    }
+   ]
+  },
+  "pedestrian": {
+   "list": [
+    {
+     "id": 60028,
+     "name": "Boucle de St Marcel",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "08:00",
+       "end": "23:00"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60029,
+     "name": "Boucle du Châtelard",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "08:00",
+       "end": "23:00"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60023,
+     "name": "Découverte des villages",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "08:00",
+       "end": "23:00"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60106,
+     "name": "La Tourbière",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60105,
+     "name": "Les Saules",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60043,
+     "name": "Sentier Au fil du Doron",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "17:10"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 20956,
+     "name": "Sentier Bernadette",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21226,
+     "name": "Sentier de la Loy",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21232,
+     "name": "Sentier de Têton",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60024,
+     "name": "Sentier de Villarabout",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "08:00",
+       "end": "23:00"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60025,
+     "name": "Sentier de Villarenger",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "08:00",
+       "end": "23:00"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 20953,
+     "name": "Sentier des Choumes",
+     "level": "blue",
+     "tag": "descent",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21576,
+     "name": "Sentier des Choumes",
+     "level": "red",
+     "tag": "ascent",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 20837,
+     "name": "Sentier des Girauds",
+     "level": "blue",
+     "tag": "descent",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21572,
+     "name": "Sentier des Girauds",
+     "level": "red",
+     "tag": "ascent",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21228,
+     "name": "Sentier des Teppes",
+     "level": "blue",
+     "tag": "descent",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:35"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60026,
+     "name": "Sentier du Berger",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "08:00",
+       "end": "23:00"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21225,
+     "name": "Sentier du Danchet",
+     "level": "blue",
+     "tag": "descent",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21580,
+     "name": "Sentier du Danchet",
+     "level": "red",
+     "tag": "ascent",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60104,
+     "name": "Tour du Petit Lac",
+     "level": "green",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60027,
+     "name": "Tour du village de St Martin",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "08:00",
+       "end": "23:00"
+      }
+     ],
+     "is_groomed": false
+    }
+   ]
+  },
+  "ski_touring": {
+   "list": [
+    {
+     "id": 14494,
+     "name": "Itinéraire de Brelin",
+     "level": "blue",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 14496,
+     "name": "Itinéraire de Tougnète",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 14495,
+     "name": "Pas de Cherferie",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:40"
+      }
+     ],
+     "is_groomed": false
+    }
+   ]
+  },
+  "snowshoe": {
+   "list": [
+    {
+     "id": 20835,
+     "name": "Bruyères",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60032,
+     "name": "Lac du Lou",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 21232,
+     "name": "Sentier de Téton",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    },
+    {
+     "id": 60030,
+     "name": "Sentier du Mottet",
+     "level": "red",
+     "is_counted": true,
+     "is_fun_area": false,
+     "status": "closed",
+     "opening_hours": [
+      {
+       "start": "09:00",
+       "end": "16:30"
+      }
+     ],
+     "is_groomed": false
+    }
+   ]
+  }
+ },
+ "_research_note": "BACKGROUND ONLY, NOT FOR THE ADAPTER: fetched once on 2026-12-01 22:21 CET from https://api.lesmenuires.com/get/json/area.json (the JSON behind lesmenuires.com/en/live). That host robots.txt is \"Disallow: /\" and it sends x-robots-tag noindex, nofollow, so it must not be used. Kept only because it shows the Les Menuires / Saint-Martin lift and run ids, sectors and lift types used to check the les3vallees.com icon-to-type mapping."
+}
