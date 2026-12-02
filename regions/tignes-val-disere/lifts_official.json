@@ -1,0 +1,1881 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Les Boisses",
+   "no": null,
+   "bottom": 1770,
+   "top": 2181,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Aiguille Percée",
+   "no": null,
+   "bottom": 2426,
+   "top": 2728,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:15",
+     "close": "16:40"
+    }
+   ]
+  },
+  {
+   "n": "La Daille",
+   "no": null,
+   "bottom": 1800,
+   "top": 2290,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Tommeuses",
+   "no": null,
+   "bottom": 2238,
+   "top": 2698,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published Builder 2 Dec 2026: link lift, opens with the Tignes – Val d'Isère link on 28 Nov (Lead decision 1 Dec: Val d'Isère and the link 28 Nov 2026 – 2 May 2027)."
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:15",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Mont Blanc",
+   "no": null,
+   "bottom": 2250,
+   "top": 2507,
+   "minutes": 7.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Tovière",
+   "no": null,
+   "bottom": 2088,
+   "top": 2687,
+   "minutes": 5.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published Builder 2 Dec 2026: link lift, opens with the Tignes – Val d'Isère link on 28 Nov (Lead decision 1 Dec: Val d'Isère and the link 28 Nov 2026 – 2 May 2027)."
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Bollin",
+   "no": null,
+   "bottom": 2107,
+   "top": 2214,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Tignes area opening date; lift listed as in operation (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:10"
+    }
+   ]
+  },
+  {
+   "n": "Tufs",
+   "no": null,
+   "bottom": 2131,
+   "top": 2693,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Tichot",
+   "no": null,
+   "bottom": 2105,
+   "top": 2468,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Grattalu",
+   "no": null,
+   "bottom": 2430,
+   "top": 2751,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Merles",
+   "no": null,
+   "bottom": 2381,
+   "top": 2668,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:20",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:20"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:50"
+    }
+   ]
+  },
+  {
+   "n": "Lavachet",
+   "no": null,
+   "bottom": 2060,
+   "top": 2104,
+   "minutes": 1.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Tignes area opening date; lift listed as in operation (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:10"
+    }
+   ]
+  },
+  {
+   "n": "Palafour",
+   "no": null,
+   "bottom": 2093,
+   "top": 2564,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Chaudannes",
+   "no": null,
+   "bottom": 2050,
+   "top": 2438,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Grand Huit",
+   "no": null,
+   "bottom": 2380,
+   "top": 2596,
+   "minutes": 8.0,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:10"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:15",
+     "close": "16:35"
+    }
+   ]
+  },
+  {
+   "n": "Lanches",
+   "no": null,
+   "bottom": 2110,
+   "top": 2858,
+   "minutes": 9.0,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:15",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Téléphérique de la Grande Motte",
+   "no": null,
+   "bottom": 3034,
+   "top": 3456,
+   "minutes": 5.0,
+   "type": "g",
+   "open": "09:30",
+   "lastRide": "15:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "15:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:30",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Fontaine Froide",
+   "no": null,
+   "bottom": 2385,
+   "top": 2690,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:45"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Le Fornet",
+   "no": null,
+   "bottom": 1944,
+   "top": 2327,
+   "minutes": 2.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "08:50",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Vallon de l'Iseran",
+   "no": null,
+   "bottom": 2340,
+   "top": 2793,
+   "minutes": 11.0,
+   "type": "g",
+   "open": "09:05",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "08:55",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Céma",
+   "no": null,
+   "bottom": 2724,
+   "top": 2795,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Cascade",
+   "no": null,
+   "bottom": 2724,
+   "top": 3121,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Montets",
+   "no": null,
+   "bottom": 3041,
+   "top": 3185,
+   "minutes": 4.0,
+   "type": "s",
+   "open": "09:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:20",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Leissières",
+   "no": null,
+   "bottom": 2696,
+   "top": 2718,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:35"
+    }
+   ]
+  },
+  {
+   "n": "Signal",
+   "no": null,
+   "bottom": 2730,
+   "top": 2927,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Glacier",
+   "no": null,
+   "bottom": 2484,
+   "top": 2806,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:40"
+    }
+   ]
+  },
+  {
+   "n": "Datcha",
+   "no": null,
+   "bottom": 2420,
+   "top": 2618,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:35"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:35"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Laisinant",
+   "no": null,
+   "bottom": 1864,
+   "top": 2590,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Cugnaï",
+   "no": null,
+   "bottom": 2678,
+   "top": 2900,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:15",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Vanoise",
+   "no": null,
+   "bottom": 2724,
+   "top": 3032,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:45",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Funiculaire Perce-Neige",
+   "no": null,
+   "bottom": 2111,
+   "top": 3032,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Funival",
+   "no": null,
+   "bottom": 1798,
+   "top": 2690,
+   "minutes": 4.0,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "08:50",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Bellevarde",
+   "no": null,
+   "bottom": 1830,
+   "top": 2208,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Loyes",
+   "no": null,
+   "bottom": 2152,
+   "top": 2681,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:25",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:25"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:25"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:25"
+    }
+   ]
+  },
+  {
+   "n": "Madeleine",
+   "no": null,
+   "bottom": 2510,
+   "top": 2676,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:25"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:25"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:40"
+    }
+   ]
+  },
+  {
+   "n": "Manchet",
+   "no": null,
+   "bottom": 1940,
+   "top": 2631,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:20",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Grand Pré",
+   "no": null,
+   "bottom": 2491,
+   "top": 2715,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "L'Olympique",
+   "no": null,
+   "bottom": 1835,
+   "top": 2689,
+   "minutes": 5.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "08:50",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "3000",
+   "no": null,
+   "bottom": 2792,
+   "top": 2959,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:30",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Rosset",
+   "no": null,
+   "bottom": 2087,
+   "top": 2143,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Tignes area opening date; lift listed as in operation (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:10"
+    }
+   ]
+  },
+  {
+   "n": "Col des Vés",
+   "no": null,
+   "bottom": 2420,
+   "top": 2773,
+   "minutes": 12.0,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "15:45",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   }
+  },
+  {
+   "n": "Slalom",
+   "no": null,
+   "bottom": 2399,
+   "top": 2500,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Savonnette",
+   "no": null,
+   "bottom": 1839,
+   "top": 1879,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:45"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Village",
+   "no": null,
+   "bottom": 1833,
+   "top": 1879,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "17:00"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ]
+  },
+  {
+   "n": "Rogoney",
+   "no": null,
+   "bottom": 1833,
+   "top": 1991,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "17:10",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "17:10"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "17:10"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:30",
+     "close": "17:25"
+    }
+   ]
+  },
+  {
+   "n": "Pays Désert",
+   "no": null,
+   "bottom": 2647,
+   "top": 2726,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:45",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:10"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:10"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:30",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Chardonnet",
+   "no": null,
+   "bottom": 2105,
+   "top": 2402,
+   "minutes": 5.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Combe Folle",
+   "no": null,
+   "bottom": 2350,
+   "top": 2585,
+   "minutes": 4.0,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   }
+  },
+  {
+   "n": "Aiguille Rouge",
+   "no": null,
+   "bottom": 2160,
+   "top": 2475,
+   "minutes": 7.0,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:05",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Almes",
+   "no": null,
+   "bottom": 2100,
+   "top": 2287,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:10"
+    }
+   ]
+  },
+  {
+   "n": "Col du Palet",
+   "no": null,
+   "bottom": 2430,
+   "top": 2690,
+   "minutes": 6.0,
+   "type": "s",
+   "open": "09:10",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Pyramides",
+   "no": null,
+   "bottom": 2324,
+   "top": 2734,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "08:55",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Paquis",
+   "no": null,
+   "bottom": 2050,
+   "top": 2492,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Marmottes",
+   "no": null,
+   "bottom": 2385,
+   "top": 2690,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:45"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Légettaz",
+   "no": null,
+   "bottom": 1888,
+   "top": 1982,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Borsat",
+   "no": null,
+   "bottom": 2395,
+   "top": 2771,
+   "minutes": 7.0,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Solaise",
+   "no": null,
+   "bottom": 1833,
+   "top": 2551,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "08:50",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Brévières",
+   "no": null,
+   "bottom": 1560,
+   "top": 1770,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:10"
+    }
+   ]
+  },
+  {
+   "n": "Parei",
+   "no": null,
+   "bottom": 1560,
+   "top": 1578,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ]
+  },
+  {
+   "n": "Fresse",
+   "no": null,
+   "bottom": 2214,
+   "top": 2587,
+   "minutes": 7.0,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published Builder 2 Dec 2026: link lift, opens with the Tignes – Val d'Isère link on 28 Nov (Lead decision 1 Dec: Val d'Isère and the link 28 Nov 2026 – 2 May 2027)."
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:15",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Snowpark",
+   "no": null,
+   "bottom": 2399,
+   "top": 2500,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Off-season\" in the live feed on 1 Dec 2026 (not in the opening plan yet); per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Lanches (La Daille)",
+   "no": null,
+   "bottom": 1798,
+   "top": 1840,
+   "minutes": 1.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "Val d'Isère opening date; lift listed as in operation for the 28 Nov - 19 Dec period (status Closed at reading time) on 1 Dec 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-19",
+     "close": "16:45"
+    },
+    {
+     "from": "2026-12-20",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Replat",
+   "no": null,
+   "bottom": 2380,
+   "top": 2387,
+   "minutes": 3.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "listed \"Coming soon\" in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Marais",
+   "no": null,
+   "bottom": 2168,
+   "top": 2725,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:25",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-05-02",
+    "expected": true,
+    "note": "not yet listed in the live feed on 1 Dec 2026; per-lift opening date not published"
+   },
+   "hours": [
+    {
+     "from": "2026-11-21",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-05-02",
+     "open": "09:25",
+     "close": "16:40"
+    }
+   ]
+  }
+ ]
+}

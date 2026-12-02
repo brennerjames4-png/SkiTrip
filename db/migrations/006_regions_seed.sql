@@ -59,4 +59,16 @@ select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
   ('Warth–Schröcken', '2026-12-04', '2027-04-11', 'Linked to Lech by the Auenfeldjet, which runs only while Warth–Schröcken is open.')) a(name, o, c, notes)
 where r.slug = 'ski-arlberg'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('tignes-val-disere', 'Tignes–Val d''Isère', 'FR', 'Europe/Paris', 45.4595, 6.9635, 45.403, 6.855, 45.516, 7.072, '92e210692baa')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Tignes', '2026-11-21', '2027-05-02', 'Val Claret, Le Lac, Le Lavachet, Tignes 1800 (with Les Boisses), Les Brévières and the Grande Motte glacier. Lifts open in stages from 21 Nov; the link lifts Tovière, Tommeuses and Fresse from 28 Nov.'),
+  ('Val d''Isère', '2026-11-28', '2027-05-02', 'La Daille, the centre, Le Fornet and the Pissaillas glacier. The Tignes – Val d''Isère link opens the same day.')) a(name, o, c, notes)
+where r.slug = 'tignes-val-disere'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 commit;
