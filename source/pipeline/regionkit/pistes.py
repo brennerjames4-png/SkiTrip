@@ -82,7 +82,7 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
         if len(c) < 2 or not any(fr.inside(*p, 30) for p in c): continue
         o = by_id.get(w['id']) or by_no.get(str(t.get('ref') or '')) or by_name.get(norm(t.get('name')))
         if not o:
-            log.append(('lift', 'osm-not-official', f"OSM {w['id']} {at} '{t.get('name')}' not in the official list: left out"))
+            log.append(('lift', 'osm-not-official', f"OSM {w['id']} {at} '{t.get('name') or ''}' not in the official list: left out"))
             continue
         if id(o) in used:
             log.append(('lift', 'duplicate', f"OSM {w['id']} is a second way for official lift {_no(o)}{o['name']}: left out")); continue
