@@ -130,7 +130,7 @@ def links(transport, lifts, cfg, log):
     for i, A in enumerate(groups):
         for B in groups[i + 1:]:
             best = None
-            for lbl in set(A['lines']) & set(B['lines']):
+            for lbl in sorted(set(A['lines']) & set(B['lines'])):      # sorted, so equal times always pick the same line
                 for line in line_ids(lbl):
                     if line.get('status') == 'suspended': continue
                     r = ride(line, A['stops'], B['stops'])
@@ -139,7 +139,7 @@ def links(transport, lifts, cfg, log):
                     if rr is None: continue
                     wait = (line.get('every_min') or cfg.get('busWaitDefaultMin', 40)) / 2
                     t = (rr + wait) * 60
-                    if best is None or t < best[0]: best = (round(t), line['name'])
+                    if best is None or (round(t), line['name']) < best: best = (round(t), line['name'])
             if best:
                 out.append(dict(a=A['lifts'][0], b=B['lifts'][0], kind='bus', t=best[0], line=best[1]))
             pa, pb = lifts_xy[A['lifts'][0]], lifts_xy[B['lifts'][0]]
