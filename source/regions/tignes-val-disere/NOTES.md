@@ -619,13 +619,19 @@ file) holds, for every run in `data.json` (same order, with the name repeated so
 come from here, with "(approximate)" for GLO-30 runs and "(measured on survey terrain data)" otherwise.
 
 **Method.** Each run line is resampled every 5 m. Heights are the median of 5 points across the line (±10 m), read
-bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Hollows the line crosses (a stream bed, a
-road cut) are filled to the next point downhill that is higher, the way a groomed piste bridges them; without that a line
-dipping into a gully reads as an 80–90% pitch. Runs drawn uphill are read downhill.
-- `avg` = drop ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a 30% run the sine-based
-  figure some resorts publish is about 1.5 points lower.
-- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. `max` is never below `pitch50`, `pitch50` never
-  below `avg`.
+bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Runs drawn uphill are read downhill.
+- **Hollows** the line crosses (a stream bed, a road cut, the far side of a bank) are bridged to the next higher point
+  downhill, the way a groomed piste bridges them; without that a line dipping into a gully reads as an 80–90% pitch. Only
+  hollows up to 10 m deep, or up to 40 m deep and no longer than 150 m, are bridged (`FILL_*` in `run_facts.py`). A
+  deeper or longer one is a real dip (a snowpark, a fun slope, a run that goes down and climbs back out) and stays as it
+  is. Before this rule (Verifier S1), such lines were flattened to about 0%: e.g. a Campiglio snowpark read "0% average,
+  1% at its steepest". The rule changed the numbers of 2–7 runs per area; all other runs are unchanged.
+- `avg` = total descent ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a line that only goes
+  down (nearly every run) that is drop ÷ length. On a 30% run the sine-based figure some resorts publish is about 1.5
+  points lower.
+- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. Both count height change either way, so a line
+  that climbs back out of a dip still shows its slopes. `max` is never below `pitch50`, `pitch50` never below `avg`.
+- `zTop` / `zBot` = highest and lowest point of the line (its start and end unless it climbs on the way).
 - `asp` = direction the slope faces: the downhill fall line of the terrain (cross-slope gradient over ±10 m), as a
   length-weighted mean of unit vectors; flat bits (under 3%) don't vote.
 - `sun` uses the app's own sun position (`sunPos`) and shade test (`lit`, ported to numpy) on the app's own terrain
@@ -637,8 +643,8 @@ dipping into a gully reads as an 80–90% pitch. Runs drawn uphill are read down
   smooths short pitches). The numbers are constants at the top of `run_facts.py`.
 
 **Terrain source.** IGN **RGE ALTI** through the Géoplateforme WMS-R, as for Les 3 Vallées (2 m reads, 2 km tiles,
-`source/.cache/ign-rgealti/`, 32 tiles for this area). Licence Ouverte 2.0; attribution "Altitudes: IGN – RGE ALTI®,
-Licence Ouverte 2.0". All 420 runs are covered (`src: "ign-rgealti"`).
+`source/.cache/ign-rgealti/`, 32 tiles for this area). Licence Ouverte 2.0; attribution "Altitudes: IGN – RGE ALTI®
+(Géoplateforme, read Dec 2026), Licence Ouverte 2.0". All 420 runs are covered (`src: "ign-rgealti"`).
 
 **Check of the frame and terrain: lift ends.** The source height at each lift's first and last point against `zb` / `zt` in `data.json` (128 ends): median difference -0.4 m, median absolute 1.3 m, 124 within 15 m. Largest: [(19.0, 'Borsat top'), (18.0, 'Montets top'), (-18.0, 'Aiguille Rouge top'), (-15.0, "Vallon de l'Iseran base")] (a station drawn a little off its real spot, or a lift altitude from an old list).
 
@@ -680,10 +686,10 @@ Derived check (tignes-val-disere): **57 of 76** runs whose official drop ÷ offi
 | Run | Colour | Official length, drop | Official avg % | Our length | Our avg % | Diff | Official top–bottom / ours (m) | Result |
 |---|---|---|---|---|---|---|---|---|
 | Cairn (Grande Motte) | blue | 1360 m, 207 m | 15.2 | 1457 m | 16.2 | +0.7 | 2823–2616 / 2853–2617 | pass |
-| Génépy (Grande Motte) | blue | 3958 m, 569 m | 14.4 | 4448 m | 15.3 | +0.8 | 3010–2441 / 3016–2334 | pass |
+| Génépy (Grande Motte) | blue | 3958 m, 569 m | 14.4 | 4448 m | 16.0 | +1.4 | 3010–2441 / 3016–2306 | pass |
 | Isolée (Grande Motte) | blue | 818 m, 130 m | 15.9 | 1044 m | 12.8 | -3.1 | 2583–2453 / 2574–2441 | pass |
 | Prariond (Grande Motte) | blue | 1835 m, 348 m | 19.0 | 1810 m | 18.7 | -0.3 | 2588–2240 / 2583–2245 | pass |
-| Cirse (Grande Motte) | red | 392 m, 96 m | 24.5 | 544 m | 10.6 | -13.8 | 2242–2146 / 2166–2108 | fail |
+| Cirse (Grande Motte) | red | 392 m, 96 m | 24.5 | 544 m | 10.9 | -13.6 | 2242–2146 / 2166–2108 | fail |
 | Dahu (Grande Motte) | red | 392 m, 178 m | 45.4 | 1065 m | 18.8 | -26.6 | 3030–2852 / 3031–2867 | fail |
 | Double M (Grande Motte) | red | 2950 m, 753 m | 25.5 | 3189 m | 23.1 | -2.4 | 2859–2106 / 2818–2107 | pass |
 | Epena (Grande Motte) | red | 409 m, 38 m | 9.3 | 665 m | 15.3 | +5.8 | 2848–2810 / 2825–2724 | fail |
@@ -740,7 +746,7 @@ Derived check (tignes-val-disere): **57 of 76** runs whose official drop ÷ offi
 | Perce-Neige (Aiguille Percée) | blue | 846 m, 177 m | 20.9 | 988 m | 18.6 | -2.3 | 2598–2421 / 2598–2411 | pass |
 | Petit Col (Aiguille Percée) | blue | 2070 m, 289 m | 14.0 | 3527 m | 14.7 | +0.5 | 2339–2050 / 2483–2050 | pass |
 | Poney (Aiguille Percée) | blue | 127 m, 12 m | 9.4 | 1195 m | 16.0 | +6.4 | 2550–2538 / 2613–2483 | fail |
-| Rhododendron (Aiguille Percée) | blue | 1417 m, 321 m | 22.7 | 1495 m | 18.6 | -4.0 | 2483–2162 / 2346–2164 | pass |
+| Rhododendron (Aiguille Percée) | blue | 1417 m, 321 m | 22.7 | 1495 m | 19.3 | -3.3 | 2483–2162 / 2346–2164 | pass |
 | Ancolie (Aiguille Percée) | red | 578 m, 145 m | 25.1 | 608 m | 23.0 | -2.1 | 2568–2423 / 2565–2425 | pass |
 | Arcosses (Aiguille Percée) | red | 1118 m, 40 m | 3.6 | 918 m | 13.1 | +9.4 | 2158–2118 / 2157–2044 | fail |
 | Bleuets (Aiguille Percée) | red | 817 m, 245 m | 30.0 | 854 m | 28.6 | -1.4 | 2439–2194 / 2436–2191 | pass |

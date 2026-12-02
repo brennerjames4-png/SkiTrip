@@ -50,13 +50,19 @@ file) holds, for every run in `data.json` (same order, with the name repeated so
 come from here, with "(approximate)" for GLO-30 runs and "(measured on survey terrain data)" otherwise.
 
 **Method.** Each run line is resampled every 5 m. Heights are the median of 5 points across the line (±10 m), read
-bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Hollows the line crosses (a stream bed, a
-road cut) are filled to the next point downhill that is higher, the way a groomed piste bridges them; without that a line
-dipping into a gully reads as an 80–90% pitch. Runs drawn uphill are read downhill.
-- `avg` = drop ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a 30% run the sine-based
-  figure some resorts publish is about 1.5 points lower.
-- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. `max` is never below `pitch50`, `pitch50` never
-  below `avg`.
+bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Runs drawn uphill are read downhill.
+- **Hollows** the line crosses (a stream bed, a road cut, the far side of a bank) are bridged to the next higher point
+  downhill, the way a groomed piste bridges them; without that a line dipping into a gully reads as an 80–90% pitch. Only
+  hollows up to 10 m deep, or up to 40 m deep and no longer than 150 m, are bridged (`FILL_*` in `run_facts.py`). A
+  deeper or longer one is a real dip (a snowpark, a fun slope, a run that goes down and climbs back out) and stays as it
+  is. Before this rule (Verifier S1), such lines were flattened to about 0%: e.g. a Campiglio snowpark read "0% average,
+  1% at its steepest". The rule changed the numbers of 2–7 runs per area; all other runs are unchanged.
+- `avg` = total descent ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a line that only goes
+  down (nearly every run) that is drop ÷ length. On a 30% run the sine-based figure some resorts publish is about 1.5
+  points lower.
+- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. Both count height change either way, so a line
+  that climbs back out of a dip still shows its slopes. `max` is never below `pitch50`, `pitch50` never below `avg`.
+- `zTop` / `zBot` = highest and lowest point of the line (its start and end unless it climbs on the way).
 - `asp` = direction the slope faces: the downhill fall line of the terrain (cross-slope gradient over ±10 m), as a
   length-weighted mean of unit vectors; flat bits (under 3%) don't vote.
 - `sun` uses the app's own sun position (`sunPos`) and shade test (`lit`, ported to numpy) on the app's own terrain
@@ -73,7 +79,8 @@ dipping into a gully reads as an 80–90% pitch. Runs drawn uphill are read down
 (HTTP range reads) and keeps the bounds in `source/.cache/pat-lidar2009/<folder>/index.json`. about 30 tiles used (1 m and 2 m), about 420 MB
 cached. All 219 runs are covered (`src: "pat-lidar2009"`).
 - **Licence: CC BY 3.0 IT** (the folder's `licenza.pdf`). Attribution (in the app's credits line): "DTM: Provincia autonoma
-  di Trento – Ufficio Sistemi Informativi, rilievo lidar 2009 – PAT (CC BY 3.0 IT)".
+  di Trento – Ufficio Sistemi Informativi – Servizio autorizzazioni e valutazioni ambientali, rilievo lidar 2009 – PAT
+  (CC BY 3.0 IT)", as `licenza.pdf` asks.
 - Tried first: the newer **LiDAR 2014 + 2018** DTM (plan §12) from the STEM portal `siat.provincia.tn.it/stem/`, which
   times out from here; the province's geoserver has no WCS for it. The 2009 survey is still a bare-earth LiDAR DTM; pistes
   graded since then can differ by a few metres locally.
@@ -107,11 +114,11 @@ Spot-check (campiglio-dolomiti): **7 of 8** published figures within ±5 points.
 | Spinale Direttissima 70 (Spinale) | black | – / 70 | whole app run | 30.6 / 69 / 66 | – | -1.4 / -4.4 | pass | pat-lidar2009 |
 | Pancugolo 90 (5 Laghi) | black | – / 69 | whole app run | 47.4 / 69 / 66 | – | +0.3 / -2.9 | pass | pat-lidar2009 |
 | Tulot 100 (Pinzolo) | black | – / 70 | whole app run | 35.4 / 70 / 56 | – | +0.0 / -13.8 | pass | pat-lidar2009 |
-| Plaza (Pinzolo) | blue | 36 / – | whole app run | 43.6 / 70 / 63 | +4.0 | – / – | pass | pat-lidar2009 |
+| Plaza (Pinzolo) | blue | 36 / – | whole app run | 44.5 / 70 / 63 | +4.6 | – / – | pass | pat-lidar2009 |
 | Little Grizzly 37 (Marilleva) | black | – / 69.4 | whole app run | 24.3 / 67 / 61 | – | -2.1 / -8.6 | pass | pat-lidar2009 |
 | Nera Folgarida 1 (Folgarida) | black | – / 63 | whole app run | 31.6 / 58 / 50 | – | -4.7 / -12.6 | pass | pat-lidar2009 |
 
-Steeper than the colour suggests (blue/green/path with max > 30% or pitch50 > 27%; red with max > 45%): 40 named runs, steepest 30 shown (the full list: run_facts.py --check)
+Steeper than the colour suggests (blue/green/path with max > 30% or pitch50 > 27%; red with max > 45%): 41 named runs, steepest 30 shown (the full list: run_facts.py --check)
 
 | Run | Colour | Avg % | Max % (20 m) | Pitch 50 m % | Terrain |
 |---|---|---|---|---|---|

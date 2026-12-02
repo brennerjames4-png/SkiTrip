@@ -381,13 +381,19 @@ file) holds, for every run in `data.json` (same order, with the name repeated so
 come from here, with "(approximate)" for GLO-30 runs and "(measured on survey terrain data)" otherwise.
 
 **Method.** Each run line is resampled every 5 m. Heights are the median of 5 points across the line (±10 m), read
-bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Hollows the line crosses (a stream bed, a
-road cut) are filled to the next point downhill that is higher, the way a groomed piste bridges them; without that a line
-dipping into a gully reads as an 80–90% pitch. Runs drawn uphill are read downhill.
-- `avg` = drop ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a 30% run the sine-based
-  figure some resorts publish is about 1.5 points lower.
-- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. `max` is never below `pitch50`, `pitch50` never
-  below `avg`.
+bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Runs drawn uphill are read downhill.
+- **Hollows** the line crosses (a stream bed, a road cut, the far side of a bank) are bridged to the next higher point
+  downhill, the way a groomed piste bridges them; without that a line dipping into a gully reads as an 80–90% pitch. Only
+  hollows up to 10 m deep, or up to 40 m deep and no longer than 150 m, are bridged (`FILL_*` in `run_facts.py`). A
+  deeper or longer one is a real dip (a snowpark, a fun slope, a run that goes down and climbs back out) and stays as it
+  is. Before this rule (Verifier S1), such lines were flattened to about 0%: e.g. a Campiglio snowpark read "0% average,
+  1% at its steepest". The rule changed the numbers of 2–7 runs per area; all other runs are unchanged.
+- `avg` = total descent ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a line that only goes
+  down (nearly every run) that is drop ÷ length. On a 30% run the sine-based figure some resorts publish is about 1.5
+  points lower.
+- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. Both count height change either way, so a line
+  that climbs back out of a dip still shows its slopes. `max` is never below `pitch50`, `pitch50` never below `avg`.
+- `zTop` / `zBot` = highest and lowest point of the line (its start and end unless it climbs on the way).
 - `asp` = direction the slope faces: the downhill fall line of the terrain (cross-slope gradient over ±10 m), as a
   length-weighted mean of unit vectors; flat bits (under 3%) don't vote.
 - `sun` uses the app's own sun position (`sunPos`) and shade test (`lit`, ported to numpy) on the app's own terrain
@@ -402,11 +408,15 @@ dipping into a gully reads as an 80–90% pitch. Runs drawn uphill are read down
 (`cartografia.servizirl.it/arcgis2/rest/services/BaseMap/DTM5_RL_img/ImageServer/exportImage`, float GeoTIFF, EPSG:32632,
 5 km tiles cached in `source/.cache/lombardia-dtm5/`, 3 tiles, 12 MB). No key, no account; the server has no robots.txt.
 All 172 runs are covered (`src: "lombardia-dtm5"`).
-- **Licence: not confirmed (owner).** The Geoportale's legal notes say each dataset is either CC BY 4.0 or CC BY-NC-ND 4.0,
-  set in the dataset's catalogue record ("limitazioni d'uso"). I could not open the DTM 5x5 record (the INSPIRE geoportal
-  host doesn't resolve from here; the Geoportale search is interactive). If it turns out to be NC-ND, switch Livigno to
-  GLO-30 (`run_facts.py livigno --glo30`) before the app charges money. Attribution used in the app's credits line:
-  "DTM 5x5: Regione Lombardia – Geoportale della Lombardia".
+- **Licence: CC BY 4.0** (settled by the Verifier, 2 Dec 2026). The dataset's official RNDT record (Regione Lombardia's
+  own metadata, harvested by the EU data portal) gives `dct:license` = CC BY 4.0 (legalcode.it) on every distribution,
+  access "noLimitations": https://data.europa.eu/data/datasets/r_lombar-dfc98d60-5f02-4a2b-8113-5ad24cc53a9c . The
+  Geoportale's legal notes (https://www.geoportale.regione.lombardia.it/note-legali) say each product is CC BY 4.0 or
+  CC BY-NC-ND 4.0 as its record says; this one is not NC-ND, so commercial use is fine with attribution, a link to the
+  licence and a note of changes. The ImageServer used is not one of the record's listed distributions (WMS, ZIP, viewer)
+  but serves the same dataset. Attribution in `run_facts.json` and the app's credits line: "DTM 5x5 (ed. 2015): Regione
+  Lombardia – Geoportale della Lombardia, CC BY 4.0 (gradients computed from it)"; the licence link is in
+  `src.lombardia-dtm5.licence_url`.
 - Tried first: a WCS for the DTM 5x5 (none found; the WCS in INSPIRE search results is Emilia-Romagna's) and the
   Geoportale download service (clip-and-zip, interactive).
 
