@@ -1,5 +1,5 @@
 {
- "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season. The app reads open per lift. Built by build_region.py.",
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
  "lifts": [
   {
    "n": "Übungshangbahn",
@@ -15,20 +15,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "08:45",
-     "time": "16:15",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:15"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:45",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:45"
     }
    ]
   },
@@ -40,19 +38,24 @@
    "minutes": 4.2,
    "type": "g",
    "open": "08:30",
-   "lastRide": "16:15",
+   "lastRide": "16:00",
    "season": {
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
+     "to": "2027-01-31",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-01",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
+     "open": "08:30",
+     "close": "16:15"
     }
    ]
   },
@@ -69,16 +72,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:20",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Arlenmähderbahn",
@@ -94,22 +88,13 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Schindlergratbahn",
    "no": null,
    "bottom": 2039,
-   "top": 2642,
+   "top": 2579,
    "minutes": 7.7,
    "type": "g",
    "open": "09:15",
@@ -119,15 +104,7 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:15",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   "note": "Ends at 2579 m. The mid station on the Schindlergrat (2643 m) is an exit for experts only."
   },
   {
    "n": "Mattunbahn",
@@ -142,16 +119,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Kapallbahn",
@@ -166,16 +134,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Steffisalp-Express",
@@ -190,16 +149,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-04",
-     "to": "2027-04-11",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "from the official map description, which gives no season/date; confirm for 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Wannenkopfbahn (Übungslift)",
@@ -214,16 +164,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-04",
-     "to": "2027-04-11",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "from the official map description, which gives no season/date; confirm for 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Wartherhorn-Express",
@@ -238,16 +179,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-04",
-     "to": "2027-04-11",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "from the official map description, which gives no season/date; confirm for 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Jägeralp-Express",
@@ -262,16 +194,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-04",
-     "to": "2027-04-11",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "from the official map description, which gives no season/date; confirm for 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Hochalpbahn",
@@ -286,16 +209,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-04",
-     "to": "2027-04-11",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "from the official map description, which gives no season/date; confirm for 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Salober-Jet",
@@ -310,8 +224,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Sonnen-Jet",
@@ -326,8 +239,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Ski-Schaukel-Falken (Spielboden)",
@@ -342,8 +254,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Ski-Schaukel-Falken (Körbersee)",
@@ -358,8 +269,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Hexenbodenbahn",
@@ -375,20 +285,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "08:45",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:30"
     }
    ]
   },
@@ -406,20 +314,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:15"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:45",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:45"
     }
    ]
   },
@@ -438,20 +344,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:30"
     }
    ]
   },
@@ -470,20 +374,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:15",
-     "time": "16:05",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:15",
+     "close": "16:05"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:35",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:35"
     }
    ]
   },
@@ -501,20 +403,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "08:45",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:30"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:30"
     }
    ]
   },
@@ -532,20 +432,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:30"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:30"
     }
    ]
   },
@@ -562,16 +460,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Muldenlift",
@@ -587,16 +476,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:35",
-     "time": "16:35",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Kindlisfeldlift",
@@ -612,16 +492,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:35",
-     "time": "16:40",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Galzigbahn",
@@ -636,16 +507,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Osthangbahn",
@@ -660,16 +522,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Zammermoosbahn",
@@ -684,16 +537,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Tanzbödenbahn",
@@ -708,16 +552,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Vallugabahn I",
@@ -733,16 +568,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:55",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Vallugabahn II",
@@ -759,16 +585,8 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ],
-   "note": "Skis and boards up to the Valluga summit only with a professional mountain guide (Area Head decision, STATUS.md)."
+   "rideDown": true,
+   "note": "Skis and boards up to the Valluga summit only with a professional mountain guide. Without a guide you ride back down."
   },
   {
    "n": "Albonagratbahn",
@@ -778,20 +596,25 @@
    "minutes": 7.0,
    "type": "c",
    "open": "08:50",
-   "lastRide": "16:15",
+   "lastRide": "16:00",
    "season": {
     "from": null,
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
+     "to": "2027-01-31",
+     "open": "08:50",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-01",
      "to": "2027-04-18",
-     "opens": "08:50",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
+     "open": "08:50",
+     "close": "16:15"
     }
    ]
   },
@@ -808,16 +631,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Rendlbahn",
@@ -833,16 +647,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the 2 Dec list; official FAQ: Rendl usually opens a week or the weekend before Christmas"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Gampbergbahn",
@@ -858,16 +663,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Riffelbahn I",
@@ -883,16 +679,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Riffelbahn II",
@@ -908,16 +695,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Gampenbahn",
@@ -932,16 +710,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Karhornbahn",
@@ -956,16 +725,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-04",
-     "to": "2027-04-11",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "from the official map description, which gives no season/date; confirm for 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Sonnencruiser",
@@ -980,8 +740,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Kuchlbahn",
@@ -996,8 +755,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Übungslift Oberlech",
@@ -1012,16 +770,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:45",
-     "note": "official operating hours winter 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Kriegerhornbahn",
@@ -1037,20 +786,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:30"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:45",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:45"
     }
    ]
   },
@@ -1068,20 +815,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:15",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:15",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:15"
     }
    ]
   },
@@ -1099,16 +844,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Übungslift Gampen I",
@@ -1124,16 +860,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:50",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Schüttbodenlift",
@@ -1150,20 +877,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:15",
-     "time": "16:05",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:15",
+     "close": "16:05"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:35",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:35"
     }
    ]
   },
@@ -1181,16 +906,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Maienseelift II",
@@ -1206,16 +922,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Salzbödenlift",
@@ -1231,16 +938,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Übungslift Gampen II",
@@ -1256,16 +954,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:50",
-     "time": "16:00",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Nassereinlift",
@@ -1281,16 +970,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:30",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Fangbahn",
@@ -1306,16 +986,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:30",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Walchlift",
@@ -1331,16 +1002,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Rüfikopfbahn I",
@@ -1357,20 +1019,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "15:50",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "15:50"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:20",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:20"
     }
    ]
   },
@@ -1389,20 +1049,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "15:50",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "15:50"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:20",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:20"
     }
    ]
   },
@@ -1420,16 +1078,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Übungslift St. Christoph",
@@ -1444,16 +1093,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:30",
-     "time": "15:30",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Nasserein-Kinderpark (Übungslift)",
@@ -1469,16 +1109,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "15:30",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Angerlift",
@@ -1494,16 +1125,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Bergbahn Lech-Oberlech",
@@ -1519,37 +1141,30 @@
     "to": "2027-04-18",
     "expected": false
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-11-25",
      "to": "2026-12-01",
-     "opens": "08:00",
-     "time": "18:00",
-     "note": "pre-season, official"
+     "open": "08:00",
+     "close": "18:00"
     },
     {
      "from": "2026-12-02",
      "to": "2026-12-18",
-     "opens": "07:00",
-     "time": "00:00",
-     "note": "runs until midnight (village link, also evenings)",
-     "after_midnight": true
+     "open": "07:00",
+     "close": "00:00"
     },
     {
      "from": "2026-12-19",
      "to": "2027-04-18",
-     "opens": "07:00",
-     "time": "01:00",
-     "note": "runs until 01:00 (village link); end date = Lech season end, confirm whether it continues after",
-     "after_midnight": true
+     "open": "07:00",
+     "close": "01:00"
     },
     {
      "from": "2026-12-31",
      "to": "2026-12-31",
-     "opens": "07:00",
-     "time": "02:00",
-     "note": "New Year's Eve until 02:00",
-     "after_midnight": true
+     "open": "07:00",
+     "close": "02:00"
     }
    ]
   },
@@ -1567,20 +1182,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "08:45",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:30"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:45",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:45"
     }
    ]
   },
@@ -1599,20 +1212,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:10"
     }
    ]
   },
@@ -1629,8 +1240,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Balmengratlift",
@@ -1647,20 +1257,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:30"
     }
    ]
   },
@@ -1678,20 +1286,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:15",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:15"
     }
    ]
   },
@@ -1710,20 +1316,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:15"
     }
    ]
   },
@@ -1741,16 +1345,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:10",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Vallugalift",
@@ -1766,16 +1361,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Rauzlift",
@@ -1791,16 +1377,7 @@
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:20",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
-    }
-   ]
+   }
   },
   {
    "n": "Hasensprungbahn",
@@ -1817,20 +1394,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:15"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:30"
     }
    ]
   },
@@ -1849,20 +1424,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:15",
-     "time": "15:45",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:15",
+     "close": "15:45"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:15",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:15"
     }
    ]
   },
@@ -1880,20 +1453,18 @@
     "to": "2027-04-18",
     "expected": true
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:30"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "17:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "17:00"
     }
    ]
   },
@@ -1912,20 +1483,18 @@
     "expected": true,
     "note": "runs only while Warth-Schröcken is open (official FAQ), although its hours table says 2 Dec - 18 Apr"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-04",
      "to": "2027-02-05",
-     "opens": "09:15",
-     "time": "16:00",
-     "note": "official hours 09:15-16:00; clamped to the Warth-Schröcken season (the hours table prints 2 Dec 2026 - 5 Feb 2027)"
+     "open": "09:15",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-11",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official hours 09:00-16:00; clamped to the Warth-Schröcken season (the hours table prints 6 Feb - 18 Apr 2027)"
+     "open": "09:00",
+     "close": "16:00"
     }
    ],
    "rideDown": true
@@ -1943,16 +1512,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-04",
-     "to": "2027-04-11",
-     "opens": "10:00",
-     "time": "15:30",
-     "note": "10:00-12:00 and 13:00-15:30 per official map description (undated)"
-    }
-   ]
+   }
   },
   {
    "n": "Hinterwieslift",
@@ -1969,20 +1529,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:30"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:30"
     }
    ]
   },
@@ -2001,20 +1559,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:30"
     }
    ]
   },
@@ -2031,16 +1587,7 @@
     "from": "2026-12-02",
     "to": "2027-04-18",
     "expected": true
-   },
-   "closes": [
-    {
-     "from": "2026-12-02",
-     "to": "2027-04-18",
-     "opens": "09:00",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
-    }
-   ]
+   }
   },
   {
    "n": "Flexenbahn",
@@ -2057,20 +1604,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:05",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:05"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:10",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:10"
     }
    ],
    "rideDown": true
@@ -2090,20 +1635,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:10",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:10"
     }
    ]
   },
@@ -2122,20 +1665,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:10",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:30",
+     "close": "16:10"
     }
    ],
    "rideDown": true
@@ -2148,20 +1689,25 @@
    "minutes": 6.7,
    "type": "g",
    "open": "08:30",
-   "lastRide": "16:15",
+   "lastRide": "16:00",
    "season": {
     "from": null,
     "to": "2027-04-18",
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
+     "to": "2027-01-31",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-01",
      "to": "2027-04-18",
-     "opens": "08:30",
-     "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
+     "open": "08:30",
+     "close": "16:15"
     }
    ]
   },
@@ -2178,8 +1724,7 @@
     "from": "2026-12-04",
     "to": "2027-04-11",
     "expected": true
-   },
-   "closes": []
+   }
   },
   {
    "n": "Madlochbahn",
@@ -2196,20 +1741,18 @@
     "expected": true,
     "note": "not on the official 2 Dec 2026 opening list; opens later as snow allows"
    },
-   "closes": [
+   "hours": [
     {
      "from": "2026-12-02",
      "to": "2027-02-05",
-     "opens": "09:00",
-     "time": "16:00",
-     "note": "official operating hours winter 2026/27"
+     "open": "09:00",
+     "close": "16:00"
     },
     {
      "from": "2027-02-06",
      "to": "2027-04-18",
-     "opens": "08:45",
-     "time": "16:30",
-     "note": "official operating hours winter 2026/27"
+     "open": "08:45",
+     "close": "16:30"
     }
    ]
   }

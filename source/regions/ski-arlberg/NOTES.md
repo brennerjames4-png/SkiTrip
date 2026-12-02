@@ -72,7 +72,9 @@ no errors (only the harness's blocked outside request for the weather, and Swift
   table by colour: blue 127 vs 127 km, red 69 vs 80 km, black 20 vs 25 km, ski routes 64 vs 67 km.
 - [x] **Lifts:** 84 of 85 drawn (Superbabylift is not in OSM). Type, official base/top, ride minutes (skiresort.info, an
   aggregator, flagged in research), last ride per lift (77 published; the other 8 Warth–Schröcken lifts use the 16:30 default,
-  confirm), opening time per lift (76), per-lift season dates. **Direction:** every lift oriented by the official altitudes
+  confirm), opening time per lift (76), hours by date range for 31 lifts (27 Lech–Zürs lifts from 6 Feb, the Albona lifts from
+  1 Feb, the Bergbahn Lech–Oberlech to midnight / 01:00 / 02:00 on New Year's Eve; the app picks the range for the day since
+  the 2 Dec shared fix), per-lift season dates. **Direction:** every lift oriented by the official altitudes
   against the DEM; 0 drawn the wrong way in OSM. 153 of 168 stations within ±15 m on the grid (13 lifts with a station further
   off, each explained below).
 - [x] **Run cards:** number, colour, length (official where published, `runs_official.json`), drop, average and steepest
@@ -108,7 +110,8 @@ no errors (only the harness's blocked outside request for the weather, and Swift
 - [x] **Multi-stop with stay times:** St Anton → stop MooserWirt (stay 45 min) → Lech, leave 09:00: 2 h 02 (`*-route-stop`).
 - [x] **Season dates per sub-area and per lift:** on Thu 3 Dec, Lech → Warth warns "Not running on Thu 3 Dec: Auenfeldjet"
   (Warth–Schröcken opens 4 Dec) and the Steffisalp-Express is not running; per-lift `season` from research.
-- [x] **Lift times:** every lift step shows its last ride; after the lifts close the route falls back to the buses.
+- [x] **Lift times:** every lift step shows its last ride for that day (e.g. Zürserseebahn 16:00 until 5 Feb, 16:15 from 6 Feb;
+  Bergbahn Lech–Oberlech card "Runs 07:00–01:00" on 15 Jan); after the lifts close the route falls back to the buses.
 - [x] **Live status:** the saved skiarlberg.at tables (`tests/live/fixtures/arlberg_*_table.html`, pre-season: only the Bergbahn
   Lech–Oberlech open) applied in the app: 84 of 84 drawn lifts and 196 named runs matched by id; only "Superbabylift" unmatched
   (not drawn). Closed lifts and runs faded (`*-live-fade`). `node --test tests/live/live.test.mjs` passes.
@@ -120,7 +123,9 @@ no errors (only the harness's blocked outside request for the weather, and Swift
   Schüttbodenlift, 185 Schüttboden-Zürs, 40 min at Tritt-Alpe, Trittalpbahn, 123 Familienabfahrt, 703 bus Zürs → Lech =
   3 lifts, 3 runs named "Steinmännle (181)", "Schüttboden-Zürs (185)", "Familienabfahrt (123)", the Tritt-Alpe stop; the bus
   ride is not a run. `tests/strava` skiday tests still 8/8.
-- [x] **GPS area box:** the app's `inside()` uses the area's own grid (bbox s 47.088 w 10.062 n 47.276 e 10.312).
+- [x] **GPS area box:** the app's `inArea()` uses the area's own grid (bbox s 47.088 w 10.062 n 47.276 e 10.312) minus
+  `region.json` `gpsExclude` [47.088, 10.062, 47.160, 10.125] (Klösterle Sonnenkopf, out of scope; 2 Dec fix). Checked in the
+  app: Eisbar Glattingrat is outside, St Anton and Gasthaus Älpele inside; the nearest drawn run is about 790 m from that box.
 - [x] **My places, après check, route home:** shared code, unchanged; the Après chip lists the 14 après huts and the 14 après
   town spots.
 - [x] **Plans, reservations, pins in the DB:** `db/seed_ski_arlberg.sql` applied twice on a throwaway local Postgres after
@@ -138,17 +143,28 @@ no errors (only the harness's blocked outside request for the weather, and Swift
 All five White Ring run legs have official length and drop (the only official drops in the area; research
 `validation_runs`). The model is the whole OSM run with that number; the official figure is the White Ring leg, lift to lift.
 
-| Run | Official | Model (build) | Why |
-|---|---|---|---|
-| 185 Schüttboden-Zürs | 1607 m, 248 m | 1531 m (−4.7 %), 239 m (−3.4 %) | **Within 5 %.** |
-| 181 Steinmännle | 1634 m, 366 m | 1699 m (+4.0 %), 339 m (−7.3 %) | Length within 5 %. The leg runs Rüfikopf top (official 2345 m) to the Schüttbodenlift (1977 m). OSM's 181 ends 133 m before the lift, 14 m higher, and the 45 m grid puts the Rüfikopf top 17 m low (raw GLO-30: 2331 m). Raw-DEM drop top to lift: 357 m (−2.5 %). No OSM way to patch. |
-| 170 Madloch - Zug (ski route) | 4187 m, 954 m | 3810 m (−9.0 %), 946 m (−0.8 %) | Drop within 1 %, top and bottom match the Madloch and Zugerberg stations. The marked route is drawn straighter in OSM than the official measured line. |
-| 125 Hexenboden Direkte | 1798 m, 466 m | 1635 m (−9.1 %), 434 m (−6.8 %) | The White Ring leg starts at the **Trittalp** top (2166 m) and ends in Zürs, taking the lower part of 125 and the last of 123. OSM's 125 is the whole run from the Hexenboden top (2246 m) to where 123 takes over (1805 m). The routed leg Trittalp top → Seekopf base is about 1.9 km and 463 m (−0.6 %). |
-| 200 Kriegeralpe-Petersboden-Oberlech-Lech | 4236 m, 644 m | 3556 m (−16 %), 600 m (−6.8 %) | The leg starts at the Balmengrat top (2094 m); OSM's 200 starts 50 m lower at Kriegeralpe, reached from Balmengrat on 220/239 (about 0.7 km). With that piece, about 4.25 km and 651 m (+1 %). |
+**What the app shows (checked 2 Dec in the app):** the run card gives the **official length** for all five (published in
+`runs_official.json`; 186 of 186 drawn runs with a published length show it), and "about … drop" is the model drop below.
+"Model length" is what the card would show without an official figure (the pieces joined, slope distance: `runLen`).
+"Pieces summed" is the sum of every OSM piece with that number (`runStats` L, used only for the average gradient); it counts
+parallel and overlapping pieces, which is why the Verifier's figures for 200 (4676 m) and 181 (1654 m) differ from the model
+length. Both are listed so the table matches the app.
+
+| Run | Official (White Ring leg) | Card length (official run list) | Model length | Pieces summed | Drop (card) | Status | Why |
+|---|---|---|---|---|---|---|---|
+| 185 Schüttboden-Zürs | 1607 m, 248 m | 1450 m | 1531 m (−4.7 %) | 1507 m | 239 m (−3.4 %) | **Within 5 %** | The card's 1450 m is the run list's own figure for the whole run; 1607 m is the White Ring leg. |
+| 181 Steinmännle | 1634 m, 366 m | 1660 m | 1699 m (+4.0 %) | 1654 m | 339 m (−7.3 %) | **Known gap (drop)** | The leg runs Rüfikopf top (official 2345 m) to the Schüttbodenlift (1977 m). OSM's 181 ends 133 m before the lift, 14 m higher, and the 45 m grid puts the Rüfikopf top 17 m low (raw GLO-30: 2331 m). Raw-DEM drop top to lift: 357 m (−2.5 %). Terrain grid, not refined. |
+| 170 Madloch - Zug (ski route) | 4187 m, 954 m | 4139 m | 3810 m (−9.0 %) | 3942 m | 946 m (−0.8 %) | **Known gap (length)** | Drop within 1 %, top and bottom match the Madloch and Zugerberg stations. The marked route is drawn straighter in OSM than the official measured line; no other OSM way to join. |
+| 125 Hexenboden Direkte | 1798 m, 466 m | 1761 m | 1635 m (−9.1 %) | 1799 m | 434 m (−6.8 %) | **Known gap (different stretch)** | The White Ring leg starts at the **Trittalp** top (2166 m) and ends in Zürs, taking the lower part of 125 and the last of 123. OSM's 125 is the whole run from the Hexenboden top (2246 m) to where 123 takes over (1805 m). The routed leg Trittalp top → Seekopf base is about 1.9 km and 463 m (−0.6 %). |
+| 200 Kriegeralpe-Petersboden-Oberlech-Lech | 4236 m, 644 m | 5160 m | 3556 m (−16 %) | 4677 m | 600 m (−6.8 %) | **Known gap (different stretch)** | The leg starts at the Balmengrat top (2094 m); OSM's 200 starts 50 m lower at Kriegeralpe, reached from Balmengrat on 220/239 (about 0.7 km). With that piece, about 4.25 km and 651 m (+1 %). Joining 220/239 into 200 would mislabel two other numbered runs, so it is not done. |
+
+Drops read 3–7 % low on ridge-top runs: the 45 m grid smooths ridge tops (Rüfikopf top 2328 m on the grid against 2345 m).
+Per the Lead, the grid is not refined for the whole area for this.
 
 Lift stations off by more than 15 m on the grid (raw GLO-30 at the OSM station in brackets):
-- **Schindlergratbahn top −81 (−73):** OSM tags the top station `ele:local=2579`, and the terrain within 150 m peaks at 2577 m.
-  The official 2642 m looks like the Schindlerspitze (2645 m) height. The card shows the official figure; confirm.
+- **Schindlergratbahn top:** fixed 2 Dec. The official top is now the **end station, 2579 m** (OSM `ele:local=2579`; the
+  Arlberger Bergbahnen lift list); 2642 m was the expert-only mid station on the Schindlergrat (2643 m), which the card now
+  mentions in a note. On the 45 m grid the end of the line reads 2561 m (−18): grid smoothing near the crest.
 - **Vallugabahn II −24 / −24 (−15 / −14), Rüfikopfbahn I/II top −28 / −17 (−16 / −14), Muggengratbahn top −17 (−9),
   Schafalplift top −16, Angerlift top −15:** stations on crags or ridges; the DEM and the 45 m grid read low there.
 - **Flexenbahn base −19 (−19), Zammermoosbahn base −19 (−12):** OSM's Flexenbahn bottom is tagged "estimated" in position.
@@ -181,18 +197,23 @@ If the larger areas (Les 3 Vallées) need it: a coarser grid far from the pistes
 - **Lift data:** ride minutes from an aggregator; St Anton hours are one table with no spring date range; Warth–Schröcken hours
   undated and 8 lifts with no published closing time (16:30 default); Kitzeliftle altitudes from the DEM; 19 lifts `confirm` in research.
 - **Opening days:** 42 lifts (incl. Flexenbahn) have no first day; the calendar treats them as open, live status corrects it.
-- **Valluga II** guide-only note is in the data but not on the lift card (shared request 9).
+- **Valluga II** is `rideDown` (2 Dec): routes from its top go back down by the cable car; the card shows the guide-only note.
+- **Validation runs (2 Dec):** 4 of 5 White Ring legs stay outside 5 % on length or drop (table above): two measure a
+  different stretch from OSM's run, 170's OSM line is straighter, and ridge-top drops read 3–7 % low on the 45 m grid.
+- **Albona I/II and Albonagratbahn** close at 16:00 until 31 Jan (official live table, 2 Dec) and 16:15 from 1 Feb (the
+  operator's undated table, 2024/25 pattern; confirm in February).
 - **Huts and spots:** 22 hut altitudes from the DEM (research), 33 huts and 43 spots `confirm` in research; Kriegeralpe and
   ARL ONE phones disagree between sources.
 - **Buses:** Warth main-season Dorfbus timetable not published (pre-season times used); the 750 has no interval (40 min default).
 - **"Open now" vs "open today"** in the skiarlberg.at tables is still unknown (Lead decision 2: re-check on 4–5 Dec).
 - **Phone overview** fits Warth to St Christoph; St Anton and Rendl are a pan away (the area is about 19 × 21 km).
-- **Klösterle Sonnenkopf** (later add): its lifts, 5 huts, pistes and bus.
+- **Klösterle Sonnenkopf** (later add): its lifts, 5 huts, pistes and bus. Its east side is inside the terrain box but
+  outside the GPS area (`gpsExclude`).
 
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 06:25 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 08:24 UTC by `python3 source/pipeline/build_region.py ski-arlberg` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -213,92 +234,92 @@ Generated 02 Dec 2026 06:25 UTC by `python3 source/pipeline/build_region.py ski-
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
-| None | Übungshangbahn | c | 1718 | 1716 (-2) | 1829 | 1823 (-6) |  |
-| None | Albonabahn I | g | 1408 | 1411 (+3) | 1845 | 1837 (-8) |  |
-| None | Valfagehrbahn | c | 1663 | 1661 (-2) | 2280 | 2271 (-9) |  |
-| None | Arlenmähderbahn | c | 1834 | 1825 (-9) | 2331 | 2320 (-11) |  |
-| None | Schindlergratbahn | g | 2039 | 2025 (-14) | 2642 | 2561 (-81) | top off > 15 m |
-| None | Mattunbahn | c | 1675 | 1668 (-7) | 1885 | 1875 (-10) |  |
-| None | Kapallbahn | c | 1846 | 1839 (-7) | 2328 | 2322 (-6) |  |
-| None | Steffisalp-Express | c | 1518 | 1515 (-3) | 1887 | 1884 (-3) |  |
-| None | Wannenkopfbahn (Übungslift) | c | 1518 | 1514 (-4) | 1599 | 1596 (-3) |  |
-| None | Wartherhorn-Express | c | 1762 | 1756 (-6) | 2046 | 2037 (-9) |  |
-| None | Jägeralp-Express | c | 1589 | 1585 (-4) | 2038 | 2027 (-11) |  |
-| None | Hochalpbahn | c | 1914 | 1909 (-5) | 2044 | 2034 (-10) |  |
-| None | Salober-Jet | c | 1659 | 1656 (-3) | 2044 | 2033 (-11) |  |
-| None | Sonnen-Jet | c | 1652 | 1648 (-4) | 2042 | 2033 (-9) |  |
-| None | Ski-Schaukel-Falken (Spielboden) | c | 1696 | 1694 (-2) | 1811 | 1802 (-9) |  |
-| None | Ski-Schaukel-Falken (Körbersee) | c | 1678 | 1675 (-3) | 1811 | 1802 (-9) |  |
-| None | Hexenbodenbahn | c | 1715 | 1713 (-2) | 2246 | 2238 (-8) |  |
-| None | Trittalpbahn | c | 1878 | 1876 (-2) | 2166 | 2156 (-10) |  |
-| None | Muggengratbahn | c | 2150 | 2148 (-2) | 2440 | 2423 (-17) | top off > 15 m |
-| None | Schafalplift | s | 1989 | 1985 (-4) | 2065 | 2049 (-16) | top off > 15 m |
-| None | Schlosskopfbahn | c | 1435 | 1432 (-3) | 1773 | 1766 (-7) |  |
-| None | Schlegelkopfbahn I | c | 1441 | 1439 (-2) | 1808 | 1804 (-4) |  |
-| None | Nassereinbahn | g | 1291 | 1285 (-6) | 1863 | 1852 (-11) |  |
-| None | Muldenlift | s | 1305 | 1308 (+3) | 1355 | 1354 (-1) |  |
-| None | Kindlisfeldlift | s | 1300 | 1314 (+14) | 1348 | 1365 (+17) | top off > 15 m |
-| None | Galzigbahn | g | 1320 | 1310 (-10) | 2086 | 2081 (-5) |  |
-| None | Osthangbahn | c | 1854 | 1844 (-10) | 2180 | 2168 (-12) |  |
-| None | Zammermoosbahn | c | 1695 | 1676 (-19) | 2183 | 2174 (-9) | base off > 15 m |
-| None | Tanzbödenbahn | c | 1976 | 1964 (-12) | 2180 | 2170 (-10) |  |
-| None | Vallugabahn I | g | 2091 | 2085 (-6) | 2645 | 2631 (-14) |  |
-| None | Vallugabahn II | g | 2642 | 2618 (-24) | 2810 | 2786 (-24) | base off > 15 m, top off > 15 m |
-| None | Albonagratbahn | c | 2085 | 2080 (-5) | 2394 | 2382 (-12) |  |
-| None | St. Christophbahn | c | 1781 | 1775 (-6) | 2182 | 2172 (-10) |  |
-| None | Rendlbahn | g | 1309 | 1304 (-5) | 2030 | 2024 (-6) |  |
-| None | Gampbergbahn | c | 2009 | 1998 (-11) | 2400 | 2394 (-6) |  |
-| None | Riffelbahn I | c | 1888 | 1881 (-7) | 2432 | 2421 (-11) |  |
-| None | Riffelbahn II | c | 2293 | 2288 (-5) | 2645 | 2633 (-12) |  |
-| None | Gampenbahn | c | 1310 | 1308 (-2) | 1850 | 1840 (-10) |  |
-| None | Karhornbahn | c | 1930 | 1923 (-7) | 2056 | 2046 (-10) |  |
-| None | Sonnencruiser | c | 1718 | 1714 (-4) | 1992 | 1981 (-11) |  |
-| None | Kuchlbahn | c | 1649 | 1648 (-1) | 1720 | 1713 (-7) |  |
-| None | Übungslift Oberlech | s | 1634 | 1630 (-4) | 1721 | 1714 (-7) |  |
-| None | Kriegerhornbahn | c | 1801 | 1799 (-2) | 2172 | 2158 (-14) |  |
-| None | Weibermahdbahn | c | 1786 | 1778 (-8) | 1923 | 1911 (-12) |  |
-| None | Maassbahn | c | 1710 | 1697 (-13) | 2054 | 2045 (-9) |  |
-| None | Übungslift Gampen I | s | 1840 | 1828 (-12) | 1911 | 1901 (-10) |  |
-| None | Schüttbodenlift | s | 1977 | 1976 (-1) | 2132 | 2124 (-8) |  |
-| None | Maienseelift I + II | s | 1750 | 1768 (+18) | 1857 | 1864 (+7) | base off > 15 m |
-| None | Maienseelift II | s | 1750 | 1768 (+18) | 1857 | 1864 (+7) | base off > 15 m |
-| None | Salzbödenlift | s | 1950 | 1941 (-9) | 2044 | 2042 (-2) |  |
-| None | Übungslift Gampen II | s | 1840 | 1828 (-12) | 1878 | 1866 (-12) |  |
-| None | Nassereinlift | s | 1290 | 1294 (+4) | 1350 | 1341 (-9) |  |
-| None | Fangbahn | c | 1317 | 1315 (-2) | 1581 | 1580 (-1) |  |
-| None | Walchlift | s | 1408 | 1414 (+6) | 1532 | 1539 (+7) |  |
-| None | Rüfikopfbahn I | g | 1460 | 1448 (-12) | 2350 | 2322 (-28) | top off > 15 m |
-| None | Rüfikopfbahn II | g | 1457 | 1450 (-7) | 2345 | 2328 (-17) | top off > 15 m |
-| None | Schlegelkopfbahn II | c | 1441 | 1439 (-2) | 1829 | 1821 (-8) |  |
-| None | Übungslift St. Christoph | s | 1766 | 1768 (+2) | 1782 | 1778 (-4) |  |
-| None | Nasserein-Kinderpark (Übungslift) | s | 1315 | 1302 (-13) | 1323 | 1312 (-11) |  |
-| None | Angerlift | s | 1408 | 1407 (-1) | 1453 | 1438 (-15) | top off > 15 m |
-| None | Bergbahn Lech-Oberlech | g | 1442 | 1437 (-5) | 1659 | 1648 (-11) |  |
-| None | Petersbodenbahn | c | 1645 | 1645 (+0) | 1930 | 1923 (-7) |  |
-| None | Rotschrofenbahn | c | 1866 | 1857 (-9) | 2132 | 2122 (-10) |  |
-| None | Körbliftle | s | 1658 | 1659 (+1) | 1680 | 1686 (+6) |  |
-| None | Balmengratlift | s | 2099 | 2086 (-13) | 2094 | 2087 (-7) |  |
-| None | Seekopfbahn | c | 1698 | 1697 (-1) | 2212 | 2201 (-11) |  |
-| None | Zürserseebahn | c | 1720 | 1719 (-1) | 2211 | 2201 (-10) |  |
-| None | Schöngrabenlift | s | 2067 | 2091 (+24) | 2302 | 2324 (+22) | base off > 15 m, top off > 15 m |
-| None | Vallugalift | s | 2464 | 2457 (-7) | 2578 | 2570 (-8) |  |
-| None | Rauzlift | s | 1630 | 1637 (+7) | 1672 | 1661 (-11) |  |
-| None | Hasensprungbahn | c | 1869 | 1864 (-5) | 2050 | 2038 (-12) |  |
-| None | Steinmähderbahn | c | 1822 | 1816 (-6) | 2309 | 2305 (-4) |  |
-| None | Zugerbergbahn | g | 1486 | 1489 (+3) | 2091 | 2085 (-6) |  |
-| None | Auenfeldjet | g | 1719 | 1714 (-5) | 1786 | 1778 (-8) |  |
-| None | Kitzeliftle (Übungslift) | s | 1483 | 1483 (-0) | 1493 | 1494 (+1) |  |
-| None | Hinterwieslift | s | 1475 | 1479 (+4) | 1662 | 1663 (+1) |  |
-| None | Übungslift Flühen | s | 1456 | 1450 (-6) | 1537 | 1533 (-4) |  |
-| None | Babylift Zürs | s | 1724 | 1719 (-5) | 1781 | 1791 (+10) |  |
-| None | Flexenbahn | g | 1665 | 1646 (-19) | 2227 | 2214 (-13) | base off > 15 m |
-| None | Trittkopfbahn II | g | 2227 | 2213 (-14) | 2420 | 2414 (-6) |  |
-| None | Trittkopfbahn I | g | 1724 | 1717 (-7) | 2227 | 2213 (-14) |  |
-| None | Albonabahn II | g | 1641 | 1636 (-5) | 2321 | 2312 (-9) |  |
-| None | Dorfbahn Warth | g | 1499 | 1498 (-1) | 1575 | 1568 (-7) |  |
-| None | Madlochbahn | c | 2161 | 2159 (-2) | 2446 | 2434 (-12) |  |
+|  | Übungshangbahn | c | 1718 | 1716 (-2) | 1829 | 1823 (-6) |  |
+|  | Albonabahn I | g | 1408 | 1411 (+3) | 1845 | 1837 (-8) |  |
+|  | Valfagehrbahn | c | 1663 | 1661 (-2) | 2280 | 2271 (-9) |  |
+|  | Arlenmähderbahn | c | 1834 | 1825 (-9) | 2331 | 2320 (-11) |  |
+|  | Schindlergratbahn | g | 2039 | 2025 (-14) | 2579 | 2561 (-18) | top off > 15 m |
+|  | Mattunbahn | c | 1675 | 1668 (-7) | 1885 | 1875 (-10) |  |
+|  | Kapallbahn | c | 1846 | 1839 (-7) | 2328 | 2322 (-6) |  |
+|  | Steffisalp-Express | c | 1518 | 1515 (-3) | 1887 | 1884 (-3) |  |
+|  | Wannenkopfbahn (Übungslift) | c | 1518 | 1514 (-4) | 1599 | 1596 (-3) |  |
+|  | Wartherhorn-Express | c | 1762 | 1756 (-6) | 2046 | 2037 (-9) |  |
+|  | Jägeralp-Express | c | 1589 | 1585 (-4) | 2038 | 2027 (-11) |  |
+|  | Hochalpbahn | c | 1914 | 1909 (-5) | 2044 | 2034 (-10) |  |
+|  | Salober-Jet | c | 1659 | 1656 (-3) | 2044 | 2033 (-11) |  |
+|  | Sonnen-Jet | c | 1652 | 1648 (-4) | 2042 | 2033 (-9) |  |
+|  | Ski-Schaukel-Falken (Spielboden) | c | 1696 | 1694 (-2) | 1811 | 1802 (-9) |  |
+|  | Ski-Schaukel-Falken (Körbersee) | c | 1678 | 1675 (-3) | 1811 | 1802 (-9) |  |
+|  | Hexenbodenbahn | c | 1715 | 1713 (-2) | 2246 | 2238 (-8) |  |
+|  | Trittalpbahn | c | 1878 | 1876 (-2) | 2166 | 2156 (-10) |  |
+|  | Muggengratbahn | c | 2150 | 2148 (-2) | 2440 | 2423 (-17) | top off > 15 m |
+|  | Schafalplift | s | 1989 | 1985 (-4) | 2065 | 2049 (-16) | top off > 15 m |
+|  | Schlosskopfbahn | c | 1435 | 1432 (-3) | 1773 | 1766 (-7) |  |
+|  | Schlegelkopfbahn I | c | 1441 | 1439 (-2) | 1808 | 1804 (-4) |  |
+|  | Nassereinbahn | g | 1291 | 1285 (-6) | 1863 | 1852 (-11) |  |
+|  | Muldenlift | s | 1305 | 1308 (+3) | 1355 | 1354 (-1) |  |
+|  | Kindlisfeldlift | s | 1300 | 1314 (+14) | 1348 | 1365 (+17) | top off > 15 m |
+|  | Galzigbahn | g | 1320 | 1310 (-10) | 2086 | 2081 (-5) |  |
+|  | Osthangbahn | c | 1854 | 1844 (-10) | 2180 | 2168 (-12) |  |
+|  | Zammermoosbahn | c | 1695 | 1676 (-19) | 2183 | 2174 (-9) | base off > 15 m |
+|  | Tanzbödenbahn | c | 1976 | 1964 (-12) | 2180 | 2170 (-10) |  |
+|  | Vallugabahn I | g | 2091 | 2085 (-6) | 2645 | 2631 (-14) |  |
+|  | Vallugabahn II | g | 2642 | 2618 (-24) | 2810 | 2786 (-24) | base off > 15 m, top off > 15 m |
+|  | Albonagratbahn | c | 2085 | 2080 (-5) | 2394 | 2382 (-12) |  |
+|  | St. Christophbahn | c | 1781 | 1775 (-6) | 2182 | 2172 (-10) |  |
+|  | Rendlbahn | g | 1309 | 1304 (-5) | 2030 | 2024 (-6) |  |
+|  | Gampbergbahn | c | 2009 | 1998 (-11) | 2400 | 2394 (-6) |  |
+|  | Riffelbahn I | c | 1888 | 1881 (-7) | 2432 | 2421 (-11) |  |
+|  | Riffelbahn II | c | 2293 | 2288 (-5) | 2645 | 2633 (-12) |  |
+|  | Gampenbahn | c | 1310 | 1308 (-2) | 1850 | 1840 (-10) |  |
+|  | Karhornbahn | c | 1930 | 1923 (-7) | 2056 | 2046 (-10) |  |
+|  | Sonnencruiser | c | 1718 | 1714 (-4) | 1992 | 1981 (-11) |  |
+|  | Kuchlbahn | c | 1649 | 1648 (-1) | 1720 | 1713 (-7) |  |
+|  | Übungslift Oberlech | s | 1634 | 1630 (-4) | 1721 | 1714 (-7) |  |
+|  | Kriegerhornbahn | c | 1801 | 1799 (-2) | 2172 | 2158 (-14) |  |
+|  | Weibermahdbahn | c | 1786 | 1778 (-8) | 1923 | 1911 (-12) |  |
+|  | Maassbahn | c | 1710 | 1697 (-13) | 2054 | 2045 (-9) |  |
+|  | Übungslift Gampen I | s | 1840 | 1828 (-12) | 1911 | 1901 (-10) |  |
+|  | Schüttbodenlift | s | 1977 | 1976 (-1) | 2132 | 2124 (-8) |  |
+|  | Maienseelift I + II | s | 1750 | 1768 (+18) | 1857 | 1864 (+7) | base off > 15 m |
+|  | Maienseelift II | s | 1750 | 1768 (+18) | 1857 | 1864 (+7) | base off > 15 m |
+|  | Salzbödenlift | s | 1950 | 1941 (-9) | 2044 | 2042 (-2) |  |
+|  | Übungslift Gampen II | s | 1840 | 1828 (-12) | 1878 | 1866 (-12) |  |
+|  | Nassereinlift | s | 1290 | 1294 (+4) | 1350 | 1341 (-9) |  |
+|  | Fangbahn | c | 1317 | 1315 (-2) | 1581 | 1580 (-1) |  |
+|  | Walchlift | s | 1408 | 1414 (+6) | 1532 | 1539 (+7) |  |
+|  | Rüfikopfbahn I | g | 1460 | 1448 (-12) | 2350 | 2322 (-28) | top off > 15 m |
+|  | Rüfikopfbahn II | g | 1457 | 1450 (-7) | 2345 | 2328 (-17) | top off > 15 m |
+|  | Schlegelkopfbahn II | c | 1441 | 1439 (-2) | 1829 | 1821 (-8) |  |
+|  | Übungslift St. Christoph | s | 1766 | 1768 (+2) | 1782 | 1778 (-4) |  |
+|  | Nasserein-Kinderpark (Übungslift) | s | 1315 | 1302 (-13) | 1323 | 1312 (-11) |  |
+|  | Angerlift | s | 1408 | 1407 (-1) | 1453 | 1438 (-15) | top off > 15 m |
+|  | Bergbahn Lech-Oberlech | g | 1442 | 1437 (-5) | 1659 | 1648 (-11) |  |
+|  | Petersbodenbahn | c | 1645 | 1645 (+0) | 1930 | 1923 (-7) |  |
+|  | Rotschrofenbahn | c | 1866 | 1857 (-9) | 2132 | 2122 (-10) |  |
+|  | Körbliftle | s | 1658 | 1659 (+1) | 1680 | 1686 (+6) |  |
+|  | Balmengratlift | s | 2099 | 2086 (-13) | 2094 | 2087 (-7) |  |
+|  | Seekopfbahn | c | 1698 | 1697 (-1) | 2212 | 2201 (-11) |  |
+|  | Zürserseebahn | c | 1720 | 1719 (-1) | 2211 | 2201 (-10) |  |
+|  | Schöngrabenlift | s | 2067 | 2091 (+24) | 2302 | 2324 (+22) | base off > 15 m, top off > 15 m |
+|  | Vallugalift | s | 2464 | 2457 (-7) | 2578 | 2570 (-8) |  |
+|  | Rauzlift | s | 1630 | 1637 (+7) | 1672 | 1661 (-11) |  |
+|  | Hasensprungbahn | c | 1869 | 1864 (-5) | 2050 | 2038 (-12) |  |
+|  | Steinmähderbahn | c | 1822 | 1816 (-6) | 2309 | 2305 (-4) |  |
+|  | Zugerbergbahn | g | 1486 | 1489 (+3) | 2091 | 2085 (-6) |  |
+|  | Auenfeldjet | g | 1719 | 1714 (-5) | 1786 | 1778 (-8) |  |
+|  | Kitzeliftle (Übungslift) | s | 1483 | 1483 (-0) | 1493 | 1494 (+1) |  |
+|  | Hinterwieslift | s | 1475 | 1479 (+4) | 1662 | 1663 (+1) |  |
+|  | Übungslift Flühen | s | 1456 | 1450 (-6) | 1537 | 1533 (-4) |  |
+|  | Babylift Zürs | s | 1724 | 1719 (-5) | 1781 | 1791 (+10) |  |
+|  | Flexenbahn | g | 1665 | 1646 (-19) | 2227 | 2214 (-13) | base off > 15 m |
+|  | Trittkopfbahn II | g | 2227 | 2213 (-14) | 2420 | 2414 (-6) |  |
+|  | Trittkopfbahn I | g | 1724 | 1717 (-7) | 2227 | 2213 (-14) |  |
+|  | Albonabahn II | g | 1641 | 1636 (-5) | 2321 | 2312 (-9) |  |
+|  | Dorfbahn Warth | g | 1499 | 1498 (-1) | 1575 | 1568 (-7) |  |
+|  | Madlochbahn | c | 2161 | 2159 (-2) | 2446 | 2434 (-12) |  |
 
-Missing from OSM (not drawn): None Superbabylift
+Missing from OSM (not drawn): Superbabylift
 
 ### Runs
 
@@ -407,19 +428,19 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | roads.json | 44,937 |
 | patches.json | 24,067 |
 | runs_official.json | 20,637 |
-| lifts_official.json | 49,417 |
+| lifts_official.json | 33,217 |
 | forest.txt | 261,584 |
 
 ### Mismatch log
 
 - **lift / missing-from-osm** (1)
-  - official lift None Superbabylift has no OSM line: not drawn
+  - official lift Superbabylift has no OSM line: not drawn
 - **lift / osm-not-official** (10)
   - OSM 49852972 chair_lift 'Obermoosbahn' not in the official list: left out
   - OSM 49852981 chair_lift 'Obermuribahn' not in the official list: left out
   - OSM 49852992 chair_lift 'Glattingratbahn' not in the official list: left out
   - OSM 329457391 avalanche 'Lawinensprengseilbahn Valfagehr' not in the official list: left out
-  - OSM 368336422 chair_lift 'None' not in the official list: left out
+  - OSM 368336422 chair_lift '' not in the official list: left out
   - OSM 549661080 rope_tow 'Märchenlandlift' not in the official list: left out
   - OSM 549661081 rope_tow 'Fuchslochlift' not in the official list: left out
   - OSM 660999299 proposed '(Projekt) 8-MGD Dorfbahn Schröcken' not in the official list: left out

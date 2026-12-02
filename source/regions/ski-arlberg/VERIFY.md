@@ -291,3 +291,25 @@ Fri 15 Jan 2027 unless stated.
 - **Opening-day sample:** today's live replies (30 lifts and 26 runs open) are saved at
   `source/shots/ski-arlberg-verify/lifts_live_20261202.html` and `slopes_live_20261202.html`. They could become a second
   test fixture, since the committed one has only one open lift.
+
+---
+
+## Fixes (2 Dec)
+
+Fixer pass on `area/ski-arlberg` (shared fixes on `phase1/pipeline`, merged here). Re-check only these items. Checked in
+the app at 375 × 812 with Playwright on the published page (`?region=ski-arlberg`, clock 15 Jan 2027 12:30): no page or
+console errors. Ski Arlberg is still `hidden` in `region.json`.
+
+| Item | What was done | Result now |
+|---|---|---|
+| **F1 / check 1** hours by date range ignored | Shared: the pipeline writes every research `closes` / `opens` range into `lifts_official.json` `hours`; the app (`liftHM`) picks the range covering the day in the area's time zone for the lift card, the lift list and routing (waits, closing, "last ride" warnings). Shortest matching range wins; a closing at or before the opening is after midnight (also in live hours). | Zürserseebahn 16:00 on 5 Feb, 16:15 from 6 Feb. Rüfikopfbahn I 08:30–16:20 on 1 Mar. Bergbahn Lech–Oberlech 18:00 (30 Nov), 00:00 (10 Dec), 02:00 (31 Dec), 01:00 (15 Jan); its card reads "Runs 07:00–01:00" on 15 Jan. |
+| **F2** Schindlergrat top | Research `top_m` 2642 → **2579** (end station), with the 2643 m expert-only mid station in a card note. | Card "2,039 m → 2,579 m". On the 45 m grid the line end reads 2561 m (−18, grid smoothing; NOTES). |
+| **F3** Albona I/II, Albonagratbahn | `closes`: 16:00 from 2 Dec to 31 Jan (official live table, 2 Dec), 16:15 from 1 Feb (operator's undated table, 2024/25 pattern, `confirm`). | 16:00 on 3 Dec; 16:15 on 10 Feb. |
+| **F4** Vallugabahn II dead end | `rideDown` + card note: skis and boards up only with a guide, otherwise ride back down. | Top of Vallugabahn II → St Anton (Easiest): ride Valluga II down, 92 Vallugagrat, Vallugalift, 85 → … → 50, 30 min. Card shows the note. |
+| **F5** "season –18 Apr" | Shared `liftSeasonTxt`: only an end date reads "season until 18 Apr" (only a start: "season from …"). | 42 lifts read "season until 18 Apr"; none show a bare dash. |
+| **F6** GPS box takes in Klösterle Sonnenkopf | Shared: `region.json` `gpsExclude` boxes are left out of "inside the ski area" (blue dot, Ski days, location sharing); terrain unchanged. Arlberg: [47.088, 10.062, 47.160, 10.125]. | Eisbar Glattingrat outside; St Anton and Gasthaus Älpele inside; nearest drawn run about 790 m from the box. |
+| **F7 / 2a** NOTES validation table vs the app | Table rewritten with what the app shows: card length (official run list), model length (`runLen`), pieces summed (`runStats` L), card drop. Remaining misses are known gaps with reasons. | 185 within 5 %. 181 drop −7.3 %, 125 and 200 a different stretch from OSM's run, 170 length −9 %: accepted known gaps (45 m grid not refined, per the Lead). 186 of 186 drawn runs with a published length show it on the card. |
+| **2b** lift stations | Schindlergrat fixed (F2). The other 12 are terrain-grid effects or doubtful official figures (Schöngraben), listed in NOTES. | 153 of 168 within ±15 m on the grid (Schindlergrat still −18 on the grid, now against the right station). |
+| shared request 6, 7 | Overpass: an empty reply is a failure and never cached. Report: no "None" for missing lift numbers or OSM names. | NOTES has no "None". |
+| Ski days | Shared `skiday.js` change (a run ends off the piste network). | `checks/skiday_lap.mjs` PASS; `tests/strava` 16/16, UI check pass. |
+| **F8** provenance (Intermaps lengths/altitudes) | **Not changed: needs the Lead's / owner's decision** (keep, or replace from allowed sources). | Open. |

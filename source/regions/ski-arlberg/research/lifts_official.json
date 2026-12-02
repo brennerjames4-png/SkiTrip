@@ -1008,8 +1008,8 @@
    "type_letter": "g",
    "official_type": "Mono-cable gondola",
    "base_m": 2039,
-   "top_m": 2642,
-   "altitude_source": "official (Ski Arlberg map data, Intermaps)",
+   "top_m": 2579,
+   "altitude_source": "base: official (Ski Arlberg map data, Intermaps); top: end station 2579 m (Fixer 2 Dec 2026, from the Verifier's check)",
    "length_m": 1945,
    "length_source": "aggregator",
    "seats": 10,
@@ -1050,7 +1050,9 @@
    "notes": [
     "2024/25 table: same closing time all season; only the opening time was sometimes 15 min later before 1 Feb"
    ],
-   "confirm": false
+   "confirm": false,
+   "altitude_note": "The 2019 gondola has a mid station at 2643 m on the Schindlergrat (the old top, exit only, expert queue only) and its end station at 2579 m near the Vallugalift top, where every cabin arrives. The 2642 m in the Intermaps data is the mid station. Sources: Arlberger Bergbahnen lift list (Bergstation 2.579 m, Austria-Forum/Wikipedia), remontees-mecaniques.net reportage 8016, skiresort.com.",
+   "note": "Ends at 2579 m. The mid station on the Schindlergrat (2643 m) is an exit for experts only."
   },
   {
    "num": null,
@@ -1273,7 +1275,9 @@
     "2024/25 table: same closing time all season; only the opening time was sometimes 15 min later before 1 Feb"
    ],
    "confirm": false,
-   "note": "Skis and boards up to the Valluga summit only with a professional mountain guide (Area Head decision, STATUS.md)."
+   "note": "Skis and boards up to the Valluga summit only with a professional mountain guide. Without a guide you ride back down.",
+   "rideDown": true,
+   "rideDown_note": "Fixer 2 Dec 2026 (Verifier F4): the summit has no marked way down; the official access rule (days_note) allows skis only with a guide, so everyone else rides back down. Routing returns by the cable car."
   },
   {
    "num": null,
@@ -1794,10 +1798,20 @@
    "closes": [
     {
      "from": "2026-12-02",
+     "to": "2027-01-31",
+     "opens": "08:30",
+     "time": "16:00",
+     "source": "https://www.skiarlberg.at/en/st-anton/live-info/cable-cars-lifts",
+     "note": "Fixer 2 Dec 2026: the official live table shows 16:00 on 2 Dec 2026 (Verifier F3); in 2024/25 these lifts closed at 16:00 until 31 Jan"
+    },
+    {
+     "from": "2027-02-01",
      "to": "2027-04-18",
      "opens": "08:30",
      "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
+     "confirm": true,
+     "source": "https://arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+     "note": "16:15 as in Arlberger Bergbahnen's current (undated) table, from 1 Feb as in 2024/25; confirm on the live table in February"
     }
    ],
    "lunch_break": null,
@@ -1849,10 +1863,20 @@
    "closes": [
     {
      "from": "2026-12-02",
+     "to": "2027-01-31",
+     "opens": "08:30",
+     "time": "16:00",
+     "source": "https://www.skiarlberg.at/en/st-anton/live-info/cable-cars-lifts",
+     "note": "Fixer 2 Dec 2026: the official live table shows 16:00 on 2 Dec 2026 (Verifier F3); in 2024/25 these lifts closed at 16:00 until 31 Jan"
+    },
+    {
+     "from": "2027-02-01",
      "to": "2027-04-18",
      "opens": "08:30",
      "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
+     "confirm": true,
+     "source": "https://arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+     "note": "16:15 as in Arlberger Bergbahnen's current (undated) table, from 1 Feb as in 2024/25; confirm on the live table in February"
     }
    ],
    "lunch_break": null,
@@ -1904,10 +1928,20 @@
    "closes": [
     {
      "from": "2026-12-02",
+     "to": "2027-01-31",
+     "opens": "08:50",
+     "time": "16:00",
+     "source": "https://www.skiarlberg.at/en/st-anton/live-info/cable-cars-lifts",
+     "note": "Fixer 2 Dec 2026: the official live table shows 16:00 on 2 Dec 2026 (Verifier F3); in 2024/25 these lifts closed at 16:00 until 31 Jan"
+    },
+    {
+     "from": "2027-02-01",
      "to": "2027-04-18",
      "opens": "08:50",
      "time": "16:15",
-     "note": "current daily hours published by Arlberger Bergbahnen on 1 Dec 2026 (no date ranges given); in 2024/25 the same table had an extra column \"from 1 Feb\""
+     "confirm": true,
+     "source": "https://arlbergerbergbahnen.com/en/winter/ski-area/cable-cars-and-pistes/",
+     "note": "16:15 as in Arlberger Bergbahnen's current (undated) table, from 1 Feb as in 2024/25; confirm on the live table in February"
     }
    ],
    "lunch_break": null,
