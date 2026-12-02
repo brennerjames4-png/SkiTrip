@@ -53,6 +53,10 @@ const css=document.createElement('style');css.textContent=`
 #planp .card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(15,76,129,.05);text-align:left;width:100%;box-shadow:none;min-height:64px}
 #planp .card .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff;font:800 18px Archivo,sans-serif}
 #planp .card b{display:block;font-size:15px}#planp .card small{display:block;font-size:12.5px;color:var(--sub,#5b6773);font-weight:600}
+#planp .acard{display:grid;gap:4px;margin:0 0 8px}#planp .acard .card{margin:0}
+#planp .adl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 4px 0 58px;font-size:12.5px;font-weight:600;color:var(--sub,#5b6773)}#planp .adl span{flex:1}#planp .adl .ok{color:#1d6b3a}
+#planp .adl button{min-height:34px;padding:0 14px;border-radius:17px;font-size:13px;box-shadow:none;background:rgba(15,76,129,.09);color:var(--accent)}#planp .adl button[data-sure]{background:rgba(200,30,30,.1);color:#b42318}
+#planp .abar{flex-basis:100%;display:block;height:6px;border-radius:3px;background:rgba(15,76,129,.12);overflow:hidden}#planp .abar b{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
 #planp .card.on{outline:2px solid var(--accent)}#planp .card.on[data-area]{color:var(--ink)}
 #planp .mem{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#planp .mem span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08)}
 #planp .mem span.ph{opacity:.55;font-style:italic}
@@ -236,19 +240,36 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
   stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
  renderStravaCard();svRefresh();
  $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
-// Ski areas (the area picker): every map in this build, from the region index inlined in the page (works offline). Areas
-// marked hidden in region.json (the _stub test area) only show with ?dev=1. Picking another area reloads the map there.
-function renderAreas(){const dev=/[?&]dev=1\b/.test(location.search)||lsGet('urc_dev')==='1',R=(window.SKI_REGIONS||[]).filter(r=>!r.hidden||dev||r.slug===REG.slug);
+// Ski areas (the area picker): every map in SkiTrip. Website: the region index inlined in the page (works offline). App:
+// the area list from areas.js (the catalogue last fetched from the server, else the built-in list), and per area whether
+// it is kept on the phone: "Downloaded" with Remove, or its download size with Download, a progress bar while it
+// downloads, and a plain line when offline. Areas marked hidden (the _stub test area) only show with ?dev=1; areas that
+// need a newer app build ask for an update. Picking another area reloads the map there (the app downloads it first).
+function renderAreas(){const A=window.SkiAreas,app=!!(A&&A.NATIVE),dev=/[?&]dev=1\b/.test(location.search)||lsGet('urc_dev')==='1',list=()=>(window.SKI_REGIONS||[]).filter(r=>!r.hidden||dev||r.slug===REG.slug);
  const season=r=>{const a=r.areas||[];return a.length&&a[0].open?'Season '+dayLabel(a.map(x=>x.open).sort()[0])+' – '+dayLabel(a.map(x=>x.close).sort().pop()):''};
- const card=r=>`<button class="card${r.slug===REG.slug?' on':''}" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc((r.areas||[]).map(a=>a.dbName||a.label||a.name).sort().join(' · '))}</small><small>${esc(season(r))}</small></span><span><small>${r.slug===REG.slug?'Open':'Switch'}</small></span></button>`;
- pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="sub">Every 3D ski map in SkiTrip. More areas are on the way.</p>
+ const dl=r=>{if(!app)return'';const s=A.status(r.slug),on=navigator.onLine!==false,size=A.fmtMB(r.bytes||0);
+  if(!A.usable(r))return`<div class="adl"><span>Needs a newer SkiTrip. Update the app to open it.</span></div>`;
+  if(s.busy){const p=Math.min(100,Math.round(s.busy.got/Math.max(1,s.busy.total)*100));return`<div class="adl"><span>Downloading… ${p}%</span><i class="abar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Downloading ${esc(r.name)}"><b style="width:${p}%"></b></i></div>`}
+  if(s.kept)return`<div class="adl"><span class="ok">Downloaded · ${esc(A.fmtMB(s.bytes||r.bytes||0))}${s.v!==r.v?' · update next time it opens':''}</span><button data-rm="${esc(r.slug)}">Remove</button></div>`;
+  return on?`<div class="adl"><span>Not downloaded · ${esc(size)}</span><button data-dl="${esc(r.slug)}">Download</button></div>`:`<div class="adl"><span>Not downloaded. You're offline: connect to the internet to download it.</span></div>`};
+ const card=r=>{const c=`<button class="card${r.slug===REG.slug?' on':''}" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc((r.areas||[]).map(a=>a.dbName||a.label||a.name).sort().join(' · '))}</small><small>${esc(season(r))}</small></span><span><small>${r.slug===REG.slug?'Open':'Switch'}</small></span></button>`;return app?`<div class="acard">${c}${dl(r)}</div>`:c};
+ pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="sub">Every 3D ski map in SkiTrip.${app?' Areas you open are kept on this phone, so they work with no signal.':''} More areas are on the way.</p>
   <input id="aFind" class="favin" type="search" placeholder="Find a ski area or town" aria-label="Find a ski area or town" autocomplete="off" style="width:100%;margin:2px 0 8px"><div id="aList"></div>`;
  const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const draw=()=>{const q=nrm($('aFind').value).trim(),L=R.filter(r=>!q||nrm([r.name,r.shortName,r.country,...(r.areas||[]).map(a=>a.label+' '+a.town),...(r.subAreas||[]).map(s=>s.name)].join(' ')).includes(q));
+ const draw=()=>{if(!$('aFind'))return;const q=nrm($('aFind').value).trim(),R=list(),L=R.filter(r=>!q||nrm([r.name,r.shortName,r.country,...(r.areas||[]).map(a=>a.label+' '+a.town),...(r.subAreas||[]).map(s=>s.name)].join(' ')).includes(q));
   $('aList').innerHTML=L.map(card).join('')||'<p class="empty">No ski area matches that.</p>';
-  pp.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{const s=b.dataset.area;if(s!==REG.slug){openRegion(s);return}
-   closePlan();setMode('over');st.orb.tx=CAM.tx;st.orb.tz=CAM.tz;st.orb.r=CAM.r;showToast('You\'re on the '+b.querySelector('b').textContent+' map')})};
- $('aFind').oninput=draw;draw();$('pBackG').onclick=()=>go(authed()?'account':'plan')}
+  pp.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{const s=b.dataset.area,r=R.find(x=>x.slug===s);
+   if(app&&r&&!A.usable(r)){showToast('Update SkiTrip from the App Store to open '+r.name);return}
+   if(s!==REG.slug){if(app&&!A.status(s).kept&&navigator.onLine===false){showToast('You\'re offline. Connect to the internet to download '+r.name+'.');return}openRegion(s);return}
+   closePlan();setMode('over');st.orb.tx=CAM.tx;st.orb.tz=CAM.tz;st.orb.r=CAM.r;showToast('You\'re on the '+b.querySelector('b').textContent+' map')});
+  pp.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const s=b.dataset.dl,r=R.find(x=>x.slug===s);
+   A.download(s).then(()=>showToast((r?r.name:'The area')+' is downloaded. It works with no signal now.'),e=>showToast(e&&e.offline?'You\'re offline. Connect to the internet to download it.':'Couldn\'t download it. Try again.'));draw()});
+  pp.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},4000);return}
+   const s=b.dataset.rm;A.remove(s).then(()=>showToast(s===REG.slug?'Removed from this phone. The map stays open until you switch area.':'Removed from this phone.'))})};
+ $('aFind').oninput=draw;draw();$('pBackG').onclick=()=>go(authed()?'account':'plan');
+ // the app redraws as downloads progress and when a fresh area list arrives
+ if(app&&!renderAreas.hooked){renderAreas.hooked=1;let t=0;window.addEventListener('skiareas',()=>{if(plan.view!=='areas'||t)return;t=setTimeout(()=>{t=0;if(plan.view==='areas'&&renderAreas.draw)renderAreas.draw()},120)})}
+ renderAreas.draw=draw}
 function invite(){const t=activeTrip()||(plan.data&&plan.data.trip);if(!t)return;const url=SITE_URL+'?join='+encodeURIComponent(t.invite_code),text='Join "'+t.name+'" on SkiTrip';
  if(navigator.share)navigator.share({title:'SkiTrip',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>showToast('Invite link copied: send it to your group')).catch(()=>prompt('Copy this invite link',url));else prompt('Copy this invite link',url)}
 

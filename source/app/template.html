@@ -18,18 +18,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <script>
 // ---------- ski areas: the page is the app shell; an area's files are fetched when it is opened ----------
-// SKI_REGIONS is every area in this build (each region.json plus v = content version and files = what it ships), inlined
-// by pipeline/assemble.py. The area opened is ?region=<slug>, else the last one opened (urc_region), else the first listed.
-// Its files load from regions/<slug>/ (next to index.html) while three.js downloads; the map script starts once they're in.
+// SKI_REGIONS is every area in this build (each region.json plus v = content version, files = what it ships, sizes = bytes
+// per file), inlined by pipeline/assemble.py. In the iOS app it is only the fallback list: the app ships no area files.
+// areas.js (below) picks the area (?region=<slug>, else the last one opened, urc_region, else the first listed) and loads
+// its files into window.__RG_P: on the website from regions/<slug>/ next to index.html; in the app from the copy kept on
+// the phone, downloading it the first time. The map script starts once they're in.
 window.SKI_REGIONS=/*__REGIONS__*/[];
-(()=>{const R=window.SKI_REGIONS,by=s=>s&&R.find(r=>r.slug===s);let last=null;try{last=localStorage.getItem('urc_region')}catch(e){}
- const reg=by(new URLSearchParams(location.search).get('region'))||by(last)||R.find(r=>!r.hidden)||R[0];window.SKI_REGION=reg;
- // one retry after a second, for a dropped request on a weak connection
- const get=(f,text,again)=>fetch('regions/'+reg.slug+'/'+f+'?v='+reg.v).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return text?r.text():r.json()}).catch(e=>{if(again)throw e;return new Promise(ok=>setTimeout(ok,1000)).then(()=>get(f,text,1))});
- const opt=(f,d,text)=>reg.files.includes(f)?get(f,text):Promise.resolve(d);
- window.__RG_P=Promise.all([get('data.json'),get('hm.txt',1),opt('osm_towns.json',{boxes:[],names:[],B:[],R:[],A:[]}),opt('spots.json',[]),opt('roads.json',{}),opt('patches.json',{}),opt('runs_official.json',{}),opt('lifts_official.json',{}),opt('forest.txt',null,1)])
-  .then(([data,hm,osm,spots,roads,patches,runsOff,liftsOff,forest])=>({region:reg,data,hm:hm.trim(),osm,spots,roads,patches,runsOff,liftsOff,forest:forest&&forest.trim()}));
- window.__RG_P.catch(()=>{})})();
+/*__AREAS__*/
 </script>
 <style>
 /* VOICE: a ski-school trail board you can fly into — clear, outdoorsy, confident
@@ -977,10 +972,17 @@ $('load').classList.add('hide');RS.ready=true;invalidate(500);
 }
 </script>
 <script>
-// Start the map once the area's files are in. If they can't be fetched (offline and not opened before), say so.
+// Start the map once the area's files are in. If they can't be loaded, say so plainly (in the app: offline and never
+// downloaded is "connect to the internet once", with a retry and any area that is kept on the phone).
 window.__RG_P.then(rg=>{window.__RG=rg;const s=document.createElement('script');s.textContent=document.getElementById('appsrc').textContent;document.body.appendChild(s)},e=>{
- const R=window.SKI_REGIONS,r=window.SKI_REGION,d=R.find(x=>!x.hidden)||R[0],l=document.getElementById('load');console.error('SkiTrip: could not load the ski area',e);
- l.innerHTML='<div style="text-align:center;padding:24px;max-width:340px">Couldn’t load the '+(r?r.name:'ski area')+' map. Check your connection and try again.'+(d&&r&&d.slug!==r.slug?'<br><br><a href="?region='+d.slug+'" onclick="try{localStorage.setItem(\'urc_region\',\''+d.slug+'\')}catch(e){}">Open '+d.name+'</a>':'')+'</div>'});
+ const R=window.SKI_REGIONS,r=window.SKI_REGION,A=window.SkiAreas,l=document.getElementById('load'),h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');console.error('SkiTrip: could not load the ski area',e);
+ const go=(d,label)=>'<br><br><a href="?region='+encodeURIComponent(d.slug)+'" onclick="try{localStorage.setItem(\'urc_region\','+h(JSON.stringify(d.slug))+')}catch(e){}">'+label+h(d.name)+'</a>';
+ if(A&&A.NATIVE){const k=A.kept(),d=R.find(x=>x!==r&&!x.hidden&&k.includes(x.slug));
+  l.innerHTML='<div style="text-align:center;padding:24px;max-width:340px"><b>'+h(r?r.name:'Ski area')+'</b><br>'+(e&&e.tooNew?'This ski area needs a newer version of SkiTrip. Update the app from the App Store.':e&&e.offline?'Connect to the internet once to download this ski area. After that it works with no signal.':'Couldn’t download this ski area. Check your connection and try again.')+
+   '<br><br><button id="loadRetry" style="min-height:44px;padding:0 22px;border-radius:22px;border:0;background:#0f4c81;color:#fff;font:700 15px Archivo,system-ui,sans-serif">Try again</button>'+(d?go(d,'Open '):'')+'</div>';
+  document.getElementById('loadRetry').onclick=()=>location.reload();return}
+ const d=R.find(x=>!x.hidden)||R[0];
+ l.innerHTML='<div style="text-align:center;padding:24px;max-width:340px">Couldn’t load the '+(r?h(r.name):'ski area')+' map. Check your connection and try again.'+(d&&r&&d.slug!==r.slug?go(d,'Open '):'')+'</div>'});
 </script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:'&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
