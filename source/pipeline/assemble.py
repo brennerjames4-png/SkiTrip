@@ -13,7 +13,14 @@ Every area is checked first (validate()): a broken area stops the build, so it n
 import pathlib, json, hashlib, re, base64
 R = pathlib.Path(__file__).resolve().parent.parent
 # the files the app fetches for an area (data.json and hm.txt are required)
-APP_FILES = ['data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json', 'patches.json', 'runs_official.json', 'lifts_official.json', 'forest.txt']
+APP_FILES = ['data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json', 'patches.json', 'runs_official.json', 'lifts_official.json', 'forest.txt',
+             'run_facts.json']
+# Optional files newer than installed app builds. An installed app (app/areas.js clean()) drops a catalogue entry that names a
+# file it doesn't know, so these are never listed in a catalogue entry's "files" (regions/catalogue.json and, from it, the
+# database catalogue): they go under "extra" instead, which old builds ignore and new builds read. New builds also ask for
+# them when downloading an area even when the catalogue doesn't list them (the trip API serves "files" only). The page's
+# built-in area list (index.html) lists them in "files" like any other file.
+EXTRA_FILES = ['run_facts.json']
 # The newest app build this code is. An area whose region.json says "minApp": N with N above an installed app's build is
 # shown in that app as "update the app" instead of opening. Raise it (here and SKI_APP_BUILD in app/areas.js) when the
 # app learns to draw something old builds can't. See docs/REMOTE_AREAS.md.
@@ -72,6 +79,12 @@ def validate(d, reg, files):
     if len(b64('hm.txt')) != g['nx'] * g['ny'] * 2: bad(f'hm.txt does not match the {g["nx"]}x{g["ny"]} grid')
     if 'forest.txt' in files and len(b64('forest.txt')) != g['nx'] * g['ny']: bad(f'forest.txt does not match the {g["nx"]}x{g["ny"]} grid')
     if not data['runs'] and not data['lifts']: bad('data.json has no runs and no lifts')
+    if 'run_facts.json' in files:
+        rf = json.loads((d / 'run_facts.json').read_text())
+        if not isinstance(rf.get('facts'), list): bad('run_facts.json has no "facts" list')
+        if len(rf['facts']) != len(data['runs']) or any((f or {}).get('n', '') != (r.get('n') or '') for f, r in zip(rf['facts'], data['runs'])):
+            warn.append(f'area {n}: run_facts.json does not match data.json (made for another version of the runs); the app ignores it '
+                        f'and shows its own estimate until it is rebuilt (python3 source/pipeline/run_facts.py {n})')
     ad = (reg.get('live') or {}).get('adapter')
     if ad and ad not in live_adapters():
         warn.append(f'area {n}: live source "{ad}" has no adapter in status.js; the map opens without live status until an app update adds it')
@@ -103,9 +116,12 @@ def catalogue(idx):
     out = []
     for i, r in enumerate(idx):
         reg = {k: v for k, v in r.items() if k not in ('v', 'files', 'sizes')}
-        out.append({'slug': r['slug'], 'v': r['v'], 'files': [{'name': f, 'bytes': r['sizes'][f]} for f in ['region.json'] + r['files']],
-                    'bytes': sum(r['sizes'].values()), 'hidden': bool(r.get('hidden')), 'minApp': int(r.get('minApp', 1)),
-                    'sort': r.get('sort', (i + 1) * 10), 'region': reg})
+        e = {'slug': r['slug'], 'v': r['v'], 'files': [{'name': f, 'bytes': r['sizes'][f]} for f in ['region.json'] + r['files'] if f not in EXTRA_FILES],
+             'bytes': sum(r['sizes'].values()), 'hidden': bool(r.get('hidden')), 'minApp': int(r.get('minApp', 1)),
+             'sort': r.get('sort', (i + 1) * 10), 'region': reg}
+        ex = [{'name': f, 'bytes': r['sizes'][f]} for f in r['files'] if f in EXTRA_FILES]
+        if ex: e['extra'] = ex
+        out.append(e)
     return {'format': 1, 'regions': out}
 
 if __name__ == '__main__':

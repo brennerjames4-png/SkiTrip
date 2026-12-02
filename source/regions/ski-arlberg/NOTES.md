@@ -750,3 +750,114 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 549652226 '' 34 m: duplicate of OSM 1471910849 'Familienabfahrt'
   - OSM 156122803 'Vallugagrat' 18 m: duplicate of OSM 216147027 'Vallugagrat'
 <!-- build_region:end -->
+
+## Run facts (Session 2, builder F, 2 Dec 2026)
+**What it is.** `run_facts.json` (made by `python3 source/pipeline/run_facts.py ski-arlberg`; the app loads it as an optional
+file) holds, for every run in `data.json` (same order, with the name repeated so the app can tell a stale file):
+`avg`, `max`, `pitch50`, `asp`, `zTop`, `zBot`, `len`, `sun` (share of the run in sun for each hour 08–17 on 15 Jan and
+15 Mar), `fit` (level + reason) and `src`. The run card's "Gradient about X% average, Y% at its steepest" and its drop now
+come from here, with "(approximate)" for GLO-30 runs and "(measured on survey terrain data)" otherwise.
+
+**Method.** Each run line is resampled every 5 m. Heights are the median of 5 points across the line (±10 m), read
+bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Runs drawn uphill are read downhill.
+- **Hollows** the line crosses (a stream bed, a road cut, the far side of a bank) are bridged to the next higher point
+  downhill, the way a groomed piste bridges them; without that a line dipping into a gully reads as an 80–90% pitch. Only
+  hollows up to 10 m deep, or up to 40 m deep and no longer than 150 m, are bridged (`FILL_*` in `run_facts.py`). A
+  deeper or longer one is a real dip (a snowpark, a fun slope, a run that goes down and climbs back out) and stays as it
+  is. Before this rule (Verifier S1), such lines were flattened to about 0%: e.g. a Campiglio snowpark read "0% average,
+  1% at its steepest". The rule changed the numbers of 2–7 runs per area; all other runs are unchanged.
+- `avg` = total descent ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a line that only goes
+  down (nearly every run) that is drop ÷ length. On a 30% run the sine-based figure some resorts publish is about 1.5
+  points lower.
+- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. Both count height change either way, so a line
+  that climbs back out of a dip still shows its slopes. `max` is never below `pitch50`, `pitch50` never below `avg`.
+- `zTop` / `zBot` = highest and lowest point of the line (its start and end unless it climbs on the way).
+- `asp` = direction the slope faces: the downhill fall line of the terrain (cross-slope gradient over ±30 m), as a
+  length-weighted mean of unit vectors; flat bits (under 3%) don't vote.
+- `sun` uses the app's own sun position (`sunPos`) and shade test (`lit`, ported to numpy) on the app's own terrain
+  (`hm.txt`), points every 20 m, 3 m above the snow, mean of hh:00, hh:20 and hh:40. So the file agrees with the map. One
+  difference: the app stops its shade test at a fixed 3,300 m ceiling; here the ceiling is the area's highest point.
+- `fit`: beginner = `max` ≤ 25% and `pitch50` ≤ 22%; intermediate = `max` ≤ 40%; advanced = anything steeper on-piste;
+  advanced_plus = marked ski routes (`k: "U"`) only. Colour can only make a run harder (green/blue/path → at least
+  beginner, red/park → intermediate, black → advanced). On GLO-30 runs both beginner limits are 5 points tighter (GLO-30
+  smooths short pitches). The numbers are constants at the top of `run_facts.py`.
+
+**Terrain source: Copernicus GLO-30 for every run** (`src: "glo30"`, shown as "approximate"). Attribution is
+already in `region.json` `dataNotes`. GLO-30 is a 30 m **surface** model (trees and buildings included) and smooths short
+pitches, so `max` tends to read low on steep blacks (Langer Zug: ours 66%, published steepest section 80%) and can read
+high where a line runs past a building or a forest edge.
+
+What I tried for Tirol (St. Anton, St. Christoph) and Vorarlberg (Lech, Zürs, Warth, Schröcken, Stuben), none usable:
+- **Land Tirol "Gelände Tirol" WMS/WCS** (0.5–1 m DGM): the host `gis.tirol.gv.at` resolves but every request times out
+  from here (also the ArcGIS REST root). The ALS download app is per sheet and interactive.
+- **BEV ALS DTM 1 m** (Austria-wide, CC BY 4.0, COG tiles on `data.bev.gv.at`): its robots.txt disallows `/download`, so
+  I did not fetch it.
+- **geoland.at Austria DGM 10 m** (`gis.ktn.gv.at/OGD/...`): host unreachable from here.
+- **Vorarlberg VoGIS** (`vogis.cnv.at`): serves rendered WMS images, not heights, and was unreachable too.
+If the owner can download the BEV 1 m tiles for the two 50 km cells covering the area (EPSG:3035 N2650000/N2700000 ×
+E4300000) by hand, `terrain_src.py` can read local GeoTIFFs with a small addition.
+
+**Check of the frame and terrain: lift ends.** The source height at each lift's first and last point against `zb` / `zt` in `data.json` (168 ends): median difference -4.5 m, median absolute 5.2 m, 157 within 15 m. Largest: [(25.0, 'Schöngrabenlift base'), (24.0, 'Schöngrabenlift top'), (-19.0, 'Flexenbahn base'), (17.0, 'Maienseelift II base')] (a station drawn a little off its real spot, or a lift altitude from an old list).
+
+**Spot-check result: 0 of 1 published run** (the only published gradient is Langer Zug's 80% steepest section; ours
+on GLO-30 is 66%, which is what a 30 m model does to a short steep pitch). **Gap, said honestly: Arlberg has no other
+published gradients** (W1). The 7 averages W1 derived from official length and drop all match ours within ±5 (marked
+"derived"); they check the drop and length, not the steepness. Ski routes (yellow, `k: "U"`, 74 runs) are all
+`advanced_plus`.
+
+Runs drawn uphill in `data.json` (read downhill for the facts; the map draws them as they are): [Stallmähder - Fang, Auenfeld (Anschluss Lech Zürs), 379, Zugertobel, Übungshang, Mittelstation–Rauz-Stuben, Sonnleiten, Sonnleiten, Familienabfahrt] (numbers are unnamed pieces, by `data.json` index).
+
+### Spot-check against `research/gradients.json`, colour disagreements
+
+Made by `run_facts.py` (columns: what was published, the stretch compared, ours as average / steepest 20 m / steepest 100 m). "Steeper than the colour suggests" lists runs worth a later "steep section" warning; `pitch50` is the better figure for that (a 20 m `max` can be one steep step, or a mapped line clipping a bank).
+
+Spot-check (ski-arlberg): **0 of 1** published figures within ±5 points. Judged on the average where one is published (ours as tan or sine, whichever is closer, since sources differ); max-only rows on our 20 m max. Race-course rows are compared over the course's stated altitudes only.
+
+| Run (app sub-area) | Colour | Published avg / max % | Compared over | Ours avg / max 20 m / max 100 m % | Diff avg | Diff max (20 m / 100 m) | Result | Terrain; note |
+|---|---|---|---|---|---|---|---|---|
+| Langerzug 215 (Lech – Oberlech – Zürs) | black | – / 80 | whole app run | 19.3 / 66 / 63 | – | -14.3 / -17.5 | fail | glo30 |
+| Langerzug 215 (Lech – Oberlech – Zürs) | black | 18.9 / – | whole app run | 19.3 / 66 / 63 | +0.1 | – / – | derived, pass | glo30; avg derived from official length / drop |
+| Muggengrat - Täli 144 (Lech – Oberlech – Zürs) | red | 17.1 / – | whole app run | 17.5 / 90 / 63 | +0.2 | – / – | derived, pass | glo30; avg derived from official length / drop |
+| Steinmännle 181 (Lech – Oberlech – Zürs) | red | 22.4 / – | whole app run | 21.0 / 43 / 42 | -1.4 | – / – | derived, pass | glo30; avg derived from official length / drop |
+| Schüttboden-Zürs 185 (Lech – Oberlech – Zürs) | blue | 15.4 / – | whole app run | 16.2 / 35 / 29 | +0.6 | – / – | derived, pass | glo30; avg derived from official length / drop |
+| Hexenboden Direkte 125 (Lech – Oberlech – Zürs) | red | 25.9 / – | whole app run | 27.5 / 55 / 50 | +0.6 | – / – | derived, pass | glo30; avg derived from official length / drop |
+| Madloch - Zug 170 (Lech – Oberlech – Zürs) | ski route | 22.8 / – | whole app run | 25.7 / 68 / 61 | +2.1 | – / – | derived, pass | glo30; avg derived from official length / drop |
+| Kriegeralpe-Oberlech-Lech 200 (Lech – Oberlech – Zürs) | blue | 15.2 / – | whole app run | 16.6 / 47 / 39 | +1.2 | – / – | derived, pass | glo30; avg derived from official length / drop |
+
+Steeper than the colour suggests (blue/green/path with max > 30% or pitch50 > 27%; red with max > 45%): 95 named runs, steepest 30 shown (the full list: run_facts.py --check)
+
+| Run | Colour | Avg % | Max % (20 m) | Pitch 50 m % | Terrain |
+|---|---|---|---|---|---|
+| Muggengrat - Täli 144 (Lech – Oberlech – Zürs) | red | 18 | 90 | 76 | glo30 |
+| Gampberg 6 (St. Anton – St. Christoph – Stuben) | red | 28 | 71 | 67 | glo30 |
+| Jazzi 151 (Lech – Oberlech – Zürs) | red | 25 | 65 | 63 | glo30 |
+| Direktzufahrt Albona 108 (St. Anton – St. Christoph – Stuben) | red | 28 | 58 | 57 | glo30 |
+| Geißrück 226 (Lech – Oberlech – Zürs) | red | 29 | 58 | 56 | glo30 |
+| Tonisböden 121 (Lech – Oberlech – Zürs) | red | 33 | 58 | 58 | glo30 |
+| Hexenboden Standard 120 (Lech – Oberlech – Zürs) | red | 38 | 58 | 56 | glo30 |
+| Mähder 153 (Lech – Oberlech – Zürs) | red | 33 | 56 | 55 | glo30 |
+| Hexenboden Direkte 125 (Lech – Oberlech – Zürs) | red | 27 | 55 | 53 | glo30 |
+| Sonnleiten 107 (St. Anton – St. Christoph – Stuben) | red | 23 | 55 | 52 | glo30 |
+| Pfannenbach 77 (St. Anton – St. Christoph – Stuben) | red | 26 | 54 | 52 | glo30 |
+| Südhang 124 (Lech – Oberlech – Zürs) | red | 30 | 52 | 51 | glo30 |
+| Seelehang 105 (St. Anton – St. Christoph – Stuben) | red | 24 | 52 | 51 | glo30 |
+| Michischuss 236 (Lech – Oberlech – Zürs) | red | 24 | 52 | 49 | glo30 |
+| Speed Sulzen 227 (Lech – Oberlech – Zürs) | red | 24 | 52 | 50 | glo30 |
+| Gstans 44 (St. Anton – St. Christoph – Stuben) | red | 23 | 52 | 51 | glo30 |
+| Valfagehrjoch 85 (St. Anton – St. Christoph – Stuben) | red | 22 | 51 | 50 | glo30 |
+| Pazieltal 122 (Lech – Oberlech – Zürs) | red | 22 | 51 | 50 | glo30 |
+| Madloch - Zürsersee 165 (Lech – Oberlech – Zürs) | red | 16 | 51 | 47 | glo30 |
+| Muggengrat - Zürsersee 145 (Lech – Oberlech – Zürs) | blue | 16 | 51 | 48 | glo30 |
+| Albona 106 (St. Anton – St. Christoph – Stuben) | red | 23 | 50 | 49 | glo30 |
+| Hohe Standard 158 (Lech – Oberlech – Zürs) | red | 25 | 49 | 49 | glo30 |
+| Rendl - Talabfahrt 1 (St. Anton – St. Christoph – Stuben) | red | 21 | 49 | 48 | glo30 |
+| Nasserein 33 (St. Anton – St. Christoph – Stuben) | red | 35 | 49 | 48 | glo30 |
+| Gampbergloch 8 (St. Anton – St. Christoph – Stuben) | red | 27 | 49 | 47 | glo30 |
+| Steinmähder 223 (Lech – Oberlech – Zürs) | red | 31 | 49 | 48 | glo30 |
+| Stanton Speed 12 (St. Anton – St. Christoph – Stuben) | red | 23 | 48 | 44 | glo30 |
+| Tanzböden Direkte 62 (St. Anton – St. Christoph – Stuben) | red | 27 | 48 | 46 | glo30 |
+| Furkamähder 228 (Lech – Oberlech – Zürs) | red | 22 | 48 | 46 | glo30 |
+| Kriegeralpe-Oberlech-Lech 200 (Lech – Oberlech – Zürs) | blue | 17 | 47 | 45 | glo30 |
+
+Gentler than the colour suggests (black, longer than 200 m, max under 30%): 0
+
