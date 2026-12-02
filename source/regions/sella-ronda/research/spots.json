@@ -1,0 +1,3371 @@
+{
+ "area": "sella-ronda",
+ "checked": "2026-12-02",
+ "researcher": "E4 Town Spots",
+ "kinds": "bar / après / restaurant / night (maps to app codes bar / apres / eat / night)",
+ "method": "Village bars, après spots, night spots and well-known restaurants in the 12 villages in scope. Primary sources are the tourism offices' own listings, read 2 Dec 2026: valgardena.it gastronomy sheets (Ortisei, Santa Cristina, Selva; each with its own pin and 2026/27 dates), altabadia.org gastronomy sheets (Corvara, Colfosco, La Villa, San Cassiano, Badia), fassa.com services (Canazei, Campitello) and arabba.it 'Ristoranti & locali' (Arabba). Coordinates: the listing pin when it agrees with OSM, otherwise the OSM node (always named in coord_source). arabba.it gives one generic pin for every venue, so Arabba and Malga Ciapela use OSM. Hours are the listing's winter 2026/27 period; the listings print all seven day boxes even where a venue's own text names a closing day, so 'daily' means 'as listed' and known closing days are put in conflicts. Spots that are only in OSM or only on aggregators are marked confirm. Village values: Ortisei, Santa Cristina, Selva (incl. Plan de Gralba, in part), Corvara, Colfosco, La Villa, San Cassiano, Badia (Pedraces / San Leonardo / Sompunt in part), Arabba, Malga Ciapela, Canazei, Campitello di Fassa. 'aliases' holds venue-name variants; 'village_aliases' holds the German/Ladin village names for matching. Summer-only places, shops, pastry shops/ice-cream cafés and pass-top or on-slope huts are left out; every venue was checked against both hut files' huts lists (name, alias and a 40 m distance test) and none is in both layers. Notes are written in our own words.",
+ "spots": [
+  {
+   "name": "Café Adler",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Cafe Adler",
+    "Adler Bar"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.574518,
+   "lon": 11.671404,
+   "coord_source": "valgardena.it pin (OSM node 11801472767 within 10 m)",
+   "kind": "après",
+   "hours": "3 Dec 2026 – 7 Apr 2027: daily 07:00–23:59 (tourist office listing)",
+   "phone": "+39 335 5420182",
+   "website": null,
+   "note": "Bar on the main street in front of the Adler hotel, billed as bar and après-ski: snacks, drinks and cocktails into the evening.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/adler/9B5635E948F94C33B6CBE13411831ABA/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/adler/9B5635E948F94C33B6CBE13411831ABA/",
+    "https://www.openstreetmap.org/node/11801472767"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Café Haiti",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Haiti"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.573348,
+   "lon": 11.673631,
+   "coord_source": "OSM node 1636849149 (valgardena.it pin 46.5853,11.6948 is a copy of the Baita Pauli pin, 1.8 km away)",
+   "kind": "après",
+   "hours": "Open all year: daily 07:45–22:00 (tourist office listing).",
+   "phone": "+39 0471 796290",
+   "website": null,
+   "note": "Café with a terrace in the centre, listed for cakes, snacks and après-ski.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/haiti/939D44E8A50147CDA500C65DC57ACD97/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/haiti/939D44E8A50147CDA500C65DC57ACD97/",
+    "https://www.openstreetmap.org/node/1636849149"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Coordinates: valgardena.it pin duplicates Baita Pauli (on the La Longia run); OSM node in the village used."
+   ]
+  },
+  {
+   "name": "Soviso",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.574291,
+   "lon": 11.673371,
+   "coord_source": "valgardena.it pin (OSM node 2756051369 within 10 m)",
+   "kind": "après",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 08:00–18:00 (tourist office listing)",
+   "phone": "+39 0471 786139",
+   "website": null,
+   "note": "Bar on Streda Rezia with breakfast in the morning and an aperitif with live music in the late afternoon.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/soviso/22158AE719C30C2B7AE3D3F9F746E8C2/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/soviso/22158AE719C30C2B7AE3D3F9F746E8C2/",
+    "https://www.openstreetmap.org/node/2756051369"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "conflicts": [
+    "Listing hours end at 18:00 but its own description promises live-music aperitif 17:00–20:00."
+   ]
+  },
+  {
+   "name": "Pitla Stua",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.572488,
+   "lon": 11.675784,
+   "coord_source": "valgardena.it pin (OSM node 9152026334 within 5 m)",
+   "kind": "bar",
+   "hours": "All year; daily 07:30–20:30 (as listed)",
+   "phone": "+39 329 0506630",
+   "website": null,
+   "note": "Small wine bar and café near the Alpe di Siusi gondola, with aperitifs, events and live music.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/pitla-stua/1EFBAC9B41E102AE00CA2125A9E921DA/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/pitla-stua/1EFBAC9B41E102AE00CA2125A9E921DA/",
+    "https://www.openstreetmap.org/node/9152026334"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Phone: valgardena.it +39 329 0506630; OSM +39 0471 796187."
+   ]
+  },
+  {
+   "name": "Bar Four",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Four"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.575187,
+   "lon": 11.671209,
+   "coord_source": "valgardena.it pin (OSM node 11630490136 within 5 m)",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 7 Apr 2027: daily 07:30–22:00 (tourist office listing)",
+   "phone": "+39 0471 796700",
+   "website": null,
+   "note": "Cocktail bar and pizzeria in the pedestrian centre; wood-oven pizza, cakes and drinks all day.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/four/2B3E44633FE6D70B540FD9F4876FA177/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/four/2B3E44633FE6D70B540FD9F4876FA177/",
+    "https://www.openstreetmap.org/node/11630490136"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "La Cërcia Vinotheque",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "La Cercia",
+    "Cërcia"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.574215,
+   "lon": 11.671596,
+   "coord_source": "OSM node 2756046760 (valgardena.it pin 46.5741,11.6723 is rounded, about 55 m off)",
+   "kind": "night",
+   "hours": "23 Nov 2026 – 31 Mar 2027: daily 16:00–01:00 (tourist office listing)",
+   "phone": "+39 333 1522847",
+   "website": "https://www.cercia.it",
+   "note": "Wine and cocktail bar in the centre, open late (to 01:00): South Tyrolean wines, long drinks and local dishes.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/la-ceercia-vinotheque/40E80169826C9F57100D4117A2764A61/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/la-ceercia-vinotheque/40E80169826C9F57100D4117A2764A61/",
+    "https://www.openstreetmap.org/node/2756046760"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Snetonstube",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Sneton"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.576266,
+   "lon": 11.671294,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "bar",
+   "hours": "23 Nov 2026 – 12 May 2027: daily 11:00–00:00 (tourist office listing)",
+   "phone": "+39 0471 786489",
+   "website": "https://www.sneton.it",
+   "note": "Family-run wine bar and stube at the north end of the centre, open from late morning to midnight.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/snetonstube/2FB9AC1FC9784318B5F357643BBC417D/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/snetonstube/2FB9AC1FC9784318B5F357643BBC417D/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Winebar La Cantina",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "La Cantina"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.573911,
+   "lon": 11.673505,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "bar",
+   "hours": "All year; daily 17:00–23:59 (as listed)",
+   "phone": "+39 377 3437050",
+   "website": null,
+   "note": "Evening wine bar for gin-tonic, South Tyrolean wine and cold plates; open to midnight.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/winebar-la-cantina/7929D57953B44C3C3B867B5FE7F4C439/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/winebar-la-cantina/7929D57953B44C3C3B867B5FE7F4C439/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Bar 181",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "181",
+    "Pub 181"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "part": "Western end of the village (Streda Purger, Ju n chël Busc)",
+   "lat": 46.574535,
+   "lon": 11.658715,
+   "coord_source": "valgardena.it pin (OSM node 1636849145 within 25 m; OSM reverse lookup gives Streda Purger, Ortisei). About 1 km west of the centre beside Lamm, Latin Food and E-Quattro, so the distance is real, not a pin error.",
+   "kind": "bar",
+   "hours": "15 Nov 2026 – 16 May 2027: daily 07:15–01:00 (tourist office listing)",
+   "phone": "+39 0471 786492",
+   "website": null,
+   "note": "Bar-pizzeria at the western entrance of the village, about 1 km from the centre; long hours to 01:00.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/bar-181/D36BAECA86016BD0438D5B44D77BF120/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/bar-181/D36BAECA86016BD0438D5B44D77BF120/",
+    "https://www.openstreetmap.org/node/1636849145",
+    "https://nominatim.openstreetmap.org/reverse?lat=46.574565&lon=11.658449&format=json"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Zicoria Brasserie",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Zicoria"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.571039,
+   "lon": 11.676171,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 09:00–23:59 (tourist office listing)",
+   "phone": "+39 0471 796785",
+   "website": "https://www.zicoria.com",
+   "note": "Wine and cocktail bar with a gourmet restaurant and a sunset terrace facing the Sella; south side of the village.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/zicoria-brasserie/824D84D629E711D599D20050DA7125DB/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/zicoria-brasserie/824D84D629E711D599D20050DA7125DB/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Utia da Palmer",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.570511,
+   "lon": 11.678006,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "bar",
+   "hours": "Not published; check locally.",
+   "phone": "+39 377 3617000",
+   "website": "https://www.scuola-sci.com",
+   "note": "Ski-school bar-bistro at the Palmer beginner area at the foot of the village, for a drink while the kids ski.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/utia-da-palmer/C2AD78AA1B1AEC0B29654E70FFBB6006/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/utia-da-palmer/C2AD78AA1B1AEC0B29654E70FFBB6006/"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Mauriz Keller",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Maurizkeller"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.574229,
+   "lon": 11.671418,
+   "coord_source": "valgardena.it pin (OSM node 10679888105 within 10 m)",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 28 Mar 2027: daily 11:30–14:00, 17:00–21:30 (tourist office listing)",
+   "phone": "+39 0471 797301",
+   "website": "https://www.maurizkeller.com",
+   "note": "Restaurant-pizzeria in an old cellar building on Streda Rezia, at the heart of the village.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/maurizkeller/171B100C91FA41D4825A9FCAF1644FAE/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/maurizkeller/171B100C91FA41D4825A9FCAF1644FAE/",
+    "https://www.openstreetmap.org/node/10679888105"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Tubladel",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.5706,
+   "lon": 11.6788,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "25 Nov 2026 – 4 Apr 2027: daily 12:00–14:30, 18:30–22:00 (tourist office listing)",
+   "phone": "+39 0471 796879",
+   "website": "https://www.tubladel.com",
+   "note": "Well-known restaurant in an old barn-style house; regional cooking, meat from a Catalan oven.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/tubladel/AADA7001456C419595561730F9136237/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/tubladel/AADA7001456C419595561730F9136237/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Anna Stuben",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Anna Stuben – Hotel Gardena Grödnerhof"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.5722,
+   "lon": 11.6732,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 27 Mar 2027: daily 19:00–23:30 (tourist office listing)",
+   "phone": "+39 0471 796315",
+   "website": "https://www.annastuben.it",
+   "note": "Fine-dining restaurant (1 Michelin star) in the Hotel Gardena; dinner only, closed Sundays.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/anna-stuben-hotel-gardena-groednerhof/824D84E229E711D599D20050DA7125DB/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/anna-stuben-hotel-gardena-groednerhof/824D84E229E711D599D20050DA7125DB/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Turonda Pizza & Bistrot",
+   "village": "Ortisei",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Turonda"
+   ],
+   "village_aliases": [
+    "St. Ulrich",
+    "St. Ulrich in Gröden",
+    "Urtijëi"
+   ],
+   "lat": 46.574846,
+   "lon": 11.670495,
+   "coord_source": "valgardena.it pin (OSM node 9987846455 within 5 m)",
+   "kind": "restaurant",
+   "hours": "1 Dec 2026 – 4 Apr 2027: daily 12:00–22:30 (tourist office listing)",
+   "phone": "+39 338 5085349",
+   "website": "https://www.turonda.it",
+   "note": "Neapolitan and gourmet pizza plus a cocktail bar, open through the afternoon.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/turonda-pizza-bistrot/E07CD16C939C5F32B35EF0DC2E6EE0D9/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/turonda-pizza-bistrot/E07CD16C939C5F32B35EF0DC2E6EE0D9/",
+    "https://www.openstreetmap.org/node/9987846455"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Snowbar",
+   "village": "Santa Cristina",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Apreski Snowbar",
+    "Après Snowbar"
+   ],
+   "village_aliases": [
+    "Santa Cristina Valgardena",
+    "St. Christina",
+    "St. Christina in Gröden",
+    "S. Crestina"
+   ],
+   "lat": 46.55714,
+   "lon": 11.729279,
+   "coord_source": "valgardena.it pin (OSM node 2755978092 within 60 m)",
+   "kind": "après",
+   "hours": "7 Dec 2026 – 6 Apr 2027: daily 08:00–22:00 (tourist office listing)",
+   "phone": "+39 0471 777900",
+   "website": "https://www.apresvalgardena.it",
+   "note": "Après hut right on the finish slope of the Saslong World Cup run, on the valley floor below Santa Cristina; pizza, burgers and raclette, open into the evening.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/snowbar/495FE0D309EC6242E3CFC2D6A148FD75/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/snowbar/495FE0D309EC6242E3CFC2D6A148FD75/",
+    "https://www.openstreetmap.org/node/2755978092",
+    "https://www.apresvalgardena.it/"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "valgardena.it files it under Selva; the pin sits on the Saslong finish area beside Santa Cristina, so it is placed in Santa Cristina."
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "La Spina",
+   "village": "Santa Cristina",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Santa Cristina Valgardena",
+    "St. Christina",
+    "St. Christina in Gröden",
+    "S. Crestina"
+   ],
+   "lat": 46.55847,
+   "lon": 11.726286,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "night",
+   "hours": "1 Nov 2026 – 28 Mar 2027: daily 17:00–02:00 (tourist office listing)",
+   "phone": "+39 388 7550157",
+   "website": null,
+   "note": "Lounge bar in the village, open late (17:00–02:00 in winter).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/la-spina/04C0BF654A9437E6EE6E99A0C33DD90E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/la-spina/04C0BF654A9437E6EE6E99A0C33DD90E/"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ],
+   "conflicts": [
+    "Phone in the listing (+39 388 7550157) is the same number valgardena.it gives for Rifugio Seceda; check."
+   ]
+  },
+  {
+   "name": "Cristallo Bar Bistro",
+   "village": "Santa Cristina",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Cristallo"
+   ],
+   "village_aliases": [
+    "Santa Cristina Valgardena",
+    "St. Christina",
+    "St. Christina in Gröden",
+    "S. Crestina"
+   ],
+   "lat": 46.557768,
+   "lon": 11.72606,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "bar",
+   "hours": "3 Dec 2026 – 4 Apr 2027: daily 08:00–22:30 (tourist office listing)",
+   "phone": "+39 338 4602585",
+   "website": "https://www.cristallo.bz",
+   "note": "Hotel bar-bistro in the centre: cocktails, ice cream and food all day until late evening.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/cristallo-bar-bistro/C0DF8A7076D911D18F2900A02427D15E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/cristallo-bar-bistro/C0DF8A7076D911D18F2900A02427D15E/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Steakhouse La Tambra",
+   "village": "Santa Cristina",
+   "valley": "Val Gardena",
+   "aliases": [
+    "La Tambra"
+   ],
+   "village_aliases": [
+    "Santa Cristina Valgardena",
+    "St. Christina",
+    "St. Christina in Gröden",
+    "S. Crestina"
+   ],
+   "lat": 46.558,
+   "lon": 11.7239,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "3 Dec 2026 – 7 Apr 2027: daily 12:00–22:00 (tourist office listing)",
+   "phone": "+39 0471 790063",
+   "website": "https://www.tambra-steakhouse.it",
+   "note": "Steakhouse with charcoal-oven steaks and wood-oven pizza in a wooden dining room.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/steakhouse-la-tambra/C0DF8E3676D911D18F2900A02427D15E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/steakhouse-la-tambra/C0DF8E3676D911D18F2900A02427D15E/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Da Peppi",
+   "village": "Santa Cristina",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Santa Cristina Valgardena",
+    "St. Christina",
+    "St. Christina in Gröden",
+    "S. Crestina"
+   ],
+   "lat": 46.558995,
+   "lon": 11.717308,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "6 Dec 2026 – 31 Mar 2027: daily 12:00–14:00, 17:30–00:00 (tourist office listing)",
+   "phone": "+39 0471 793335",
+   "website": null,
+   "note": "Restaurant-pizzeria with homemade pasta, open to midnight.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/da-peppi/C7D0349AB84911D2AFB8006008816738/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/da-peppi/C7D0349AB84911D2AFB8006008816738/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Velù",
+   "village": "Santa Cristina",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Velu"
+   ],
+   "village_aliases": [
+    "Santa Cristina Valgardena",
+    "St. Christina",
+    "St. Christina in Gröden",
+    "S. Crestina"
+   ],
+   "lat": 46.558372,
+   "lon": 11.725955,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "5 Dec 2026 – 4 Apr 2027: daily 12:00–22:00, 16:00–22:00 (tourist office listing)",
+   "phone": "+39 0471 214186",
+   "website": null,
+   "note": "Ladin dishes with a modern twist in a family-friendly room in the centre.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/velu/9EA0CB9C520EF612984CDF57004D60E9/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/velu/9EA0CB9C520EF612984CDF57004D60E9/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Après-Ski Luislkeller",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Luislkeller",
+    "Luisl Keller"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.553065,
+   "lon": 11.763005,
+   "coord_source": "OSM node 1948870933 (valgardena.it pin 46.5531,11.7632 is rounded, 20 m)",
+   "kind": "après",
+   "hours": "3 Dec 2026 – 4 Apr 2027: daily 15:30–01:00 (tourist office listing); own site says daily until 01:30.",
+   "phone": "+39 0471 794596",
+   "website": "https://www.luislkeller.com",
+   "note": "The best-known après bar in the valley, in the centre of Selva on the Sella Ronda: DJs every afternoon and evening from 15:30.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-val-gardena/apres-ski-luislkeller/2184E22AEA0111D3A09D006097A8F6AC/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-val-gardena/apres-ski-luislkeller/2184E22AEA0111D3A09D006097A8F6AC/",
+    "https://www.openstreetmap.org/node/1948870933",
+    "https://www.luislkeller.com"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Closing: listing 01:00, own site 01:30."
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Après-Ski Bar Saltos",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Saltos"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.553303,
+   "lon": 11.763665,
+   "coord_source": "valgardena.it pin (OSM node 6028639983 within 5 m)",
+   "kind": "après",
+   "hours": "16 Nov 2026 – 17 Apr 2027: daily 07:00–02:00 (tourist office listing)",
+   "phone": "+39 335 6849031",
+   "website": "https://www.barsaltos.com",
+   "note": "Après and biker bar next to the ski school near the Ciampinoi lifts; live music, DJ sets and dancing, open from breakfast to 02:00.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/apres-ski-bar-saltos/D5AE018CE93711D3A09D006097A8F6AC/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/apres-ski-bar-saltos/D5AE018CE93711D3A09D006097A8F6AC/",
+    "https://www.openstreetmap.org/node/6028639983"
+   ],
+   "confirm": false,
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Kronestube",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.553025,
+   "lon": 11.763256,
+   "coord_source": "valgardena.it pin (OSM node 6351808062 within 10 m)",
+   "kind": "après",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 12:00–21:00 (tourist office listing)",
+   "phone": "+39 0471 794480",
+   "website": null,
+   "note": "Bar beside Luislkeller in the centre for après-ski, snacks and beer.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/kronestube/D5AE0168E93711D3A09D006097A8F6AC/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/kronestube/D5AE0168E93711D3A09D006097A8F6AC/",
+    "https://www.openstreetmap.org/node/6351808062"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "conflicts": [
+    "Listing gives winter hours 12:00–21:00; a val-gardena.com guide says 10:00–01:00. Listing used."
+   ]
+  },
+  {
+   "name": "La Stua",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.55193,
+   "lon": 11.762969,
+   "coord_source": "OSM way 41994635 (valgardena.it pin 46.5519,11.7629 agrees)",
+   "kind": "après",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 09:00–00:00 (tourist office listing)",
+   "phone": "+39 333 3517686",
+   "website": "https://www.la-stua.com",
+   "note": "Wooden bar-restaurant at the foot of the Ciampinoi slopes in Selva centre; après DJ 16:00–19:00 and live music some evenings.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/la-stua/D5AE015EE93711D3A09D006097A8F6AC/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/la-stua/D5AE015EE93711D3A09D006097A8F6AC/",
+    "https://www.openstreetmap.org/way/41994635",
+    "https://www.la-stua.com"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Phone: listing +39 333 3517686; own site +39 0471 795072. OSM hours 15:30–23:00 vs listing 09:00–00:00."
+   ]
+  },
+  {
+   "name": "Speckkeller",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.550265,
+   "lon": 11.765553,
+   "coord_source": "valgardena.it pin (OSM node 6525121933 within 15 m)",
+   "kind": "après",
+   "hours": "4 Dec 2026 – 31 Mar 2027: daily 16:00–00:00 (tourist office listing)",
+   "phone": "+39 0471 794657",
+   "website": "https://www.speckkeller.com",
+   "note": "Bar-restaurant near the Ciampinoi base for après and evening food (pork knuckle on Wednesdays, ribs on Fridays).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/speckkeller/C0DF9C5076D911D18F2900A02427D15E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/speckkeller/C0DF9C5076D911D18F2900A02427D15E/",
+    "https://www.openstreetmap.org/node/6525121933"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Closed Sundays per its own description and OSM; the listing shows all days."
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Greens Wine Bar & Yuki Sushi",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Green's",
+    "Greens Wine Bar"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.554773,
+   "lon": 11.758395,
+   "coord_source": "valgardena.it pin (OSM node 3132017307 within 15 m)",
+   "kind": "night",
+   "hours": "27 Nov 2026 – 4 Apr 2027: daily 11:00–01:00 (tourist office listing)",
+   "phone": "+39 338 4631060",
+   "website": "https://www.greenswinebar.it",
+   "note": "Cocktail and wine bar with sushi in the centre, open until 01:00.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/greens-wine-bar-yuki-sushi/D9B4D99279D9BAE9727E6EE97CF7204D/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/greens-wine-bar-yuki-sushi/D9B4D99279D9BAE9727E6EE97CF7204D/",
+    "https://www.openstreetmap.org/node/3132017307"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Bar Oswald",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.555973,
+   "lon": 11.755539,
+   "coord_source": "valgardena.it pin (OSM node 6525165916 within 5 m)",
+   "kind": "bar",
+   "hours": "1 Dec 2026 – 30 Apr 2027: daily 06:00–22:00 (tourist office listing)",
+   "phone": "+39 391 4238719",
+   "website": "https://www.valgardenataxi.it",
+   "note": "Pub-style bar on the main street: beer, cocktails, sport on TV and a sun terrace.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/bar-oswald/4206CF9CFA75D1664ECC5822E183F31B/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/bar-oswald/4206CF9CFA75D1664ECC5822E183F31B/",
+    "https://www.openstreetmap.org/node/6525165916"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Alpstay Bistrot B24",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "B24"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.557327,
+   "lon": 11.759775,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "bar",
+   "hours": "2 Dec 2026 – 4 Apr 2027: daily 15:00–00:00 (tourist office listing)",
+   "phone": "+39 0471 774444",
+   "website": "https://www.alpstay.eu",
+   "note": "Champagne and cocktail bar with a bistro in the centre, open from mid-afternoon to midnight.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/alpstay-bistrot-b24/C0DF967976D911D18F2900A02427D15E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/alpstay-bistrot-b24/C0DF967976D911D18F2900A02427D15E/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Granbaita Bar & Lounge",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Granbaita Lounge Bar"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.556655,
+   "lon": 11.758031,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "bar",
+   "hours": "10 Jun 2026 – 6 Apr 2027: daily 08:00–22:00 (tourist office listing)",
+   "phone": "+39 0471 795210",
+   "website": "https://www.hotelgranbaita.com",
+   "note": "Hotel lounge bar on the main street for coffee, aperitifs and cocktails after skiing.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/granbaita-bar-lounge/7EE0B4A6C2AB31ADD28EFF6529DABECB/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/granbaita-bar-lounge/7EE0B4A6C2AB31ADD28EFF6529DABECB/",
+    "https://www.openstreetmap.org/node/11676681713"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Danter Eat",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.555667,
+   "lon": 11.767964,
+   "coord_source": "valgardena.it pin (OSM node 11622882698 within 30 m)",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 07:45–18:30 (tourist office listing)",
+   "phone": "+39 338 3172650",
+   "website": "https://www.dantercepies.it",
+   "note": "Bar-bistro at the Dantercepies gondola base station, open through the ski day.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-val-gardena/danter-eat/605D9B74D37CC48A5C598240BC1280F7/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-val-gardena/danter-eat/605D9B74D37CC48A5C598240BC1280F7/",
+    "https://www.openstreetmap.org/node/11622882698"
+   ],
+   "confirm": false,
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Stübele",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Stuebele",
+    "Restaurant Pizzeria Stübele"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.553888,
+   "lon": 11.763346,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 11 Apr 2027: daily 17:30–23:30 (tourist office listing)",
+   "phone": "+39 0471 771508",
+   "website": "https://www.hotelsunvalley.it",
+   "note": "Restaurant-pizzeria near the Dantercepies road in the centre; kitchen open until 23:00.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/stuebele/C0DF966B76D911D18F2900A02427D15E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/stuebele/C0DF966B76D911D18F2900A02427D15E/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Belavara",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.557554,
+   "lon": 11.759427,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 09:30–21:30 (tourist office listing)",
+   "phone": "+39 379 2036631",
+   "website": "https://www.belavara.it",
+   "note": "Farm-to-table restaurant and pizzeria in the centre, meat from its own farm.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/belavara/B149C0F0672A00CD44EB0CD392EC65CF/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/belavara/B149C0F0672A00CD44EB0CD392EC65CF/"
+   ],
+   "confirm": false,
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Freina",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.551932,
+   "lon": 11.762153,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "3 Dec 2026 – 3 Apr 2027: daily 11:00–21:30 (tourist office listing)",
+   "phone": "+39 0471 795110",
+   "website": "https://www.restaurantfreina.com",
+   "note": "Family-run restaurant right on the Sella Ronda slopes at the edge of the centre.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/freina/C0DF951F76D911D18F2900A02427D15E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/freina/C0DF951F76D911D18F2900A02427D15E/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Nives",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.556036,
+   "lon": 11.756995,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "27 Nov 2026 – 4 Apr 2027: daily 08:30–23:00 (tourist office listing)",
+   "phone": "+39 0471 773329",
+   "website": "https://www.restaurant-nives.com",
+   "note": "Restaurant with local dishes and meat and cheese fondue; private dining in the wine cellar.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/nives/342DC11C4F245107EBD3556766190CA5/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/nives/342DC11C4F245107EBD3556766190CA5/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Sal Fëur",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Sal Feur"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "lat": 46.555962,
+   "lon": 11.760153,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "5 Dec 2026 – 28 Mar 2027: daily 12:00–14:15, 18:00–22:00 (tourist office listing)",
+   "phone": "+39 0471 773153",
+   "website": "https://www.salfeur.com",
+   "note": "Traditional cooking and pizza with a good wine cellar, café-bar downstairs.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/sal-feeur/D5AE0155E93711D3A09D006097A8F6AC/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/sal-feeur/D5AE0155E93711D3A09D006097A8F6AC/"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Muliné",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [
+    "Muline"
+   ],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "part": "Valley floor toward Santa Cristina",
+   "lat": 46.555569,
+   "lon": 11.735839,
+   "coord_source": "valgardena.it listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 14 Mar 2027: daily 12:00–15:00, 18:00–21:00 (tourist office listing)",
+   "phone": "+39 0471 773293",
+   "website": "https://www.muline.it",
+   "note": "Rustic valley-floor restaurant on the road between Selva and Santa Cristina; lunch and dinner.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/muline/DB2B083B236B41399406142951E0249A/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/muline/DB2B083B236B41399406142951E0249A/"
+   ],
+   "confirm": false,
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Valpudra",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "part": "Plan de Gralba",
+   "lat": 46.533381,
+   "lon": 11.772741,
+   "coord_source": "valgardena.it pin (OSM node 7254789745 within 5 m)",
+   "kind": "restaurant",
+   "hours": "3 Dec 2026 – 4 Apr 2027: daily 07:30–22:00 (tourist office listing)",
+   "phone": "+39 0471 794015",
+   "website": "https://www.valpudra.com",
+   "note": "Restaurant-bar on the slopes at the Plan de Gralba lift hub, with a terrace; open into the evening.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/valpudra/C0DF9A7176D911D18F2900A02427D15E/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/valpudra/C0DF9A7176D911D18F2900A02427D15E/",
+    "https://www.openstreetmap.org/node/7254789745"
+   ],
+   "confirm": false,
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "SooChic",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "part": "Plan de Gralba",
+   "lat": 46.532688,
+   "lon": 11.773418,
+   "coord_source": "OSM node 2755977561",
+   "kind": "restaurant",
+   "hours": "Daily 10:00–24:00 (OSM; season not stated).",
+   "phone": null,
+   "website": "https://www.soochic-restaurant.com/",
+   "note": "Restaurant at Plan de Gralba, a few steps from the lift hub.",
+   "source": "https://www.openstreetmap.org/node/2755977561",
+   "sources": [
+    "https://www.openstreetmap.org/node/2755977561"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "season"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Iglo",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "part": "Plan de Gralba",
+   "lat": 46.534159,
+   "lon": 11.772336,
+   "coord_source": "OSM way 680367879",
+   "kind": "bar",
+   "hours": "Not published; check locally.",
+   "phone": null,
+   "website": null,
+   "note": "Bar at the Plan de Gralba lift hub (OSM only).",
+   "source": "https://www.openstreetmap.org/way/680367879",
+   "sources": [
+    "https://www.openstreetmap.org/way/680367879"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "still open"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Da Tamosso",
+   "village": "Selva",
+   "valley": "Val Gardena",
+   "aliases": [],
+   "village_aliases": [
+    "Selva di Val Gardena",
+    "Wolkenstein",
+    "Wolkenstein in Gröden",
+    "Sëlva"
+   ],
+   "part": "Plan de Gralba",
+   "lat": 46.533682,
+   "lon": 11.772573,
+   "coord_source": "OSM way 427952919",
+   "kind": "restaurant",
+   "hours": "Not published; check locally.",
+   "phone": "+39 0471 795451",
+   "website": null,
+   "note": "Hotel restaurant at Plan de Gralba (OSM only).",
+   "source": "https://www.openstreetmap.org/way/427952919",
+   "sources": [
+    "https://www.openstreetmap.org/way/427952919"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "L'Murin",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "L'Murin – Hotel La Perla",
+    "Murin"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.546797,
+   "lon": 11.876714,
+   "coord_source": "altabadia.org pin (OSM node 2105994361 within 30 m)",
+   "kind": "après",
+   "hours": "26 Nov 2026 – 4 Apr 2027: daily 15:30–20:45 (tourist office listing)",
+   "phone": "+39 0471 831000",
+   "website": "http://www.hotel-laperla.it",
+   "note": "Après bar in an old mill building at Hotel La Perla, just up from the Col Alto gondola base: music, drinks and party from mid-afternoon.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/lmurin-hotel-la-perla",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/lmurin-hotel-la-perla",
+    "https://www.openstreetmap.org/node/2105994361"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Iceberg Lounge Bar",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Iceberg",
+    "Hotel Col Alto"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.552335,
+   "lon": 11.874601,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "après",
+   "hours": "Not published; check locally.",
+   "phone": "+39 0471 831100",
+   "website": "http://www.colalto.it",
+   "note": "Lounge and cocktail bar of the Hotel Col Alto at the Col Alto gondola base; sparkling wines and live-music evenings.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/iceberg-lounge-bar-hotel-col-alto",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/iceberg-lounge-bar-hotel-col-alto"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Bistrot Music Club & Bar La Perla",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "La Perla Music Club"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.546816,
+   "lon": 11.87664,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "night",
+   "hours": "4 Dec 2026 – 28 Mar 2027: daily 08:00–00:00; kitchen 12:00–21:15 (tourist office listing)",
+   "phone": "+39 0471 831000",
+   "website": "http://www.hotel-laperla.it",
+   "note": "Hotel La Perla bistro and bar with music, open until midnight.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistrot-music-club-bar-la-perla",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistrot-music-club-bar-la-perla"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Toccami Wine Bar – Cocktail Lounge",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Toccami"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.548,
+   "lon": 11.8748,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "night",
+   "hours": "4 Dec 2026 – 29 Mar 2027: daily 07:30–00:00 (tourist office listing)",
+   "phone": "+39 0471 836139",
+   "website": "https://www.marmolada.org",
+   "note": "Wine and cocktail lounge on Strada Col Alt, open until midnight.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/toccami-wine-bar-cocktail-lounge",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/toccami-wine-bar-cocktail-lounge"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Website in the listing is marmolada.org (the hotel it belongs to); kept as given."
+   ]
+  },
+  {
+   "name": "Posta Zirm Taverna",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Posta Zirm"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.547459,
+   "lon": 11.875765,
+   "coord_source": "OSM node 2610563635 (Posta Zirm hotel; altabadia.org pin 46.5475,11.8754 agrees)",
+   "kind": "après",
+   "hours": "Not published; check locally.",
+   "phone": "+39 0471 833894",
+   "website": "http://www.postazirm.com",
+   "note": "Tavern of the Posta Zirm hotel near the Col Alto gondola, with pizzeria and terrace.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/posta-zirm-taverna",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/posta-zirm-taverna",
+    "https://www.openstreetmap.org/node/2610563635"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "kind"
+   ]
+  },
+  {
+   "name": "Bar Scuola Sci Corvara",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.547429,
+   "lon": 11.872548,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "3 Dec 2026 – 4 Apr 2027: daily 07:30–19:30 (tourist office listing)",
+   "phone": "+39 0471 830845",
+   "website": "http://www.scuolascicorvara.it",
+   "note": "Ski-school bar in the Boè lift area.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bar-scuola-sci-corvara",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bar-scuola-sci-corvara"
+   ],
+   "confirm": false,
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Snack Bar Corf",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Corf"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.5487,
+   "lon": 11.8719,
+   "coord_source": "altabadia.org pin (OSM node 1623822137 within 15 m)",
+   "kind": "bar",
+   "hours": "Daily 07:00–19:00 (OSM; tourist office lists no hours).",
+   "phone": "+39 0471 836903",
+   "website": null,
+   "note": "Family snack bar opposite the Boè gondola since 1982; breakfast, quick food and an after-ski drink.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/snack-bar-corf",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/snack-bar-corf",
+    "https://www.openstreetmap.org/node/1623822137"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Burjé1968 – Bistrot & Terrace",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Burjé1968",
+    "Burje 1968"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.547829,
+   "lon": 11.872488,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 28 Mar 2027: daily 12:00–14:00; kitchen 12:00–14:00 (tourist office listing)",
+   "phone": "+39 0471 836043",
+   "website": "http://www.burje1968.it",
+   "note": "Bistro with a terrace at the Boè base for a light lunch.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/burje1968-bistrotterrace",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/burje1968-bistrotterrace"
+   ],
+   "confirm": false,
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "La Stüa de Michil",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Stüa de Michil"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.546805,
+   "lon": 11.876639,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 28 Mar 2027: daily 19:00–21:30 (tourist office listing)",
+   "phone": "+39 0471 831000",
+   "website": "http://www.hotel-laperla.it",
+   "note": "Fine-dining restaurant of Hotel La Perla (chef Simone Cantafio); dinner only.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-stuea-de-michil-simone-cantafio",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-stuea-de-michil-simone-cantafio"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Adlerkeller",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Adlerkeller – Restaurant & Grill"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.551691,
+   "lon": 11.873859,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "3 Dec 2026 – 31 Mar 2027: daily 12:00–14:00, 18:30–22:00; kitchen 12:00–14:00, 18:30–22:00 (tourist office listing)",
+   "phone": "+39 329 7127354",
+   "website": null,
+   "note": "Wooden restaurant and grill with Ladin specialities, meat and wine.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/adlerkeller-restaurant-grill",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/adlerkeller-restaurant-grill"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Ostaria La Fontana",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.5464,
+   "lon": 11.8761,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "2 Dec 2026 – 7 Apr 2027: daily 08:00–22:00; kitchen 12:00–14:00, 17:30–21:15 (tourist office listing)",
+   "phone": "+39 0471 836000",
+   "website": "http://www.lafontana.com",
+   "note": "Ladin and Mediterranean cooking in the upper village.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/ostaria-la-fontana",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/ostaria-la-fontana"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Pizzeria Restaurant Fornella",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Fornella"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.551957,
+   "lon": 11.872834,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 12:00–14:00, 18:00–21:30; kitchen 12:00–14:00, 18:00–21:30 (tourist office listing)",
+   "phone": "+39 0471 1682432",
+   "website": "http://www.morin.it/it/pizzeria-fornella.html",
+   "note": "Pizzeria-restaurant in the centre.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pizzeria-restaurant-fornella",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pizzeria-restaurant-fornella"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Phone: altabadia.org +39 0471 1682432; OSM +39 0471 836103."
+   ]
+  },
+  {
+   "name": "Pizzeria Restaurant Salvan",
+   "village": "Corvara",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Salvan"
+   ],
+   "village_aliases": [
+    "Corvara in Badia",
+    "Corvara"
+   ],
+   "lat": 46.551279,
+   "lon": 11.865662,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "1 Dec 2026 – 29 Mar 2027: daily 11:00–00:00; kitchen 12:00–22:00 (tourist office listing)",
+   "phone": "+39 0471 830258",
+   "website": "https://www.salvancorvara.it/IT/index.html",
+   "note": "Pizza and Tyrolean dishes, open until midnight; on the road toward Colfosco.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pizzeria-restaurant-salvan",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pizzeria-restaurant-salvan"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "JH Bar Jägerhof",
+   "village": "Colfosco",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Jägerhof Bar",
+    "JH-Bar"
+   ],
+   "village_aliases": [
+    "Kolfuschg",
+    "Calfosch"
+   ],
+   "lat": 46.554054,
+   "lon": 11.851709,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 30 Mar 2027: daily 07:00–00:00 (tourist office listing)",
+   "phone": "+39 0471 836123",
+   "website": "https://www.jh-hotel.it/restaurant/",
+   "note": "Hotel bar on the main street, a meeting point from breakfast to late evening with cocktails and music.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/jh-bar-jaegerhof",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/jh-bar-jaegerhof"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Altrove Bar – Food – Lounge",
+   "village": "Colfosco",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Altrove"
+   ],
+   "village_aliases": [
+    "Kolfuschg",
+    "Calfosch"
+   ],
+   "lat": 46.5529,
+   "lon": 11.8562,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "Not published; check locally.",
+   "phone": "+39 339 6432737",
+   "website": "http://www.peter-altabadia.it",
+   "note": "Bar-lounge with sandwiches, ham and cheese boards; listed as pub and disco.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/altrove-bar-food-lounge",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/altrove-bar-food-lounge"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Bistro La Scola",
+   "village": "Colfosco",
+   "valley": "Alta Badia",
+   "aliases": [
+    "La Scola"
+   ],
+   "village_aliases": [
+    "Kolfuschg",
+    "Calfosch"
+   ],
+   "lat": 46.550403,
+   "lon": 11.854211,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "après",
+   "hours": "1 Dec 2026 – 4 Apr 2027: daily 07:00–19:00; kitchen 11:00–15:00 (tourist office listing)",
+   "phone": "+39 0471 836218",
+   "website": "https://www.msrc.it",
+   "note": "Bistro-bar at the foot of the Colfosco slopes, where all the local runs finish.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistro-la-scola",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistro-la-scola"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Restaurant Pizzeria Luianta",
+   "village": "Colfosco",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Luianta"
+   ],
+   "village_aliases": [
+    "Kolfuschg",
+    "Calfosch"
+   ],
+   "lat": 46.5503,
+   "lon": 11.8453,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "3 Dec 2026 – 4 Apr 2027: daily 07:30–23:30; kitchen 12:00–15:00, 18:30–22:00 (tourist office listing)",
+   "phone": "+39 0471 836005",
+   "website": "http://www.luianta.it",
+   "note": "Ladin specialities, daily fish and pizza, lunch and dinner.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-pizzeria-luianta",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-pizzeria-luianta"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Restaurant Mathiaskeller",
+   "village": "Colfosco",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Mathiaskeller"
+   ],
+   "village_aliases": [
+    "Kolfuschg",
+    "Calfosch"
+   ],
+   "lat": 46.5507,
+   "lon": 11.8452,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "2 Dec 2026 – 4 Apr 2027: daily 09:30–21:30; kitchen 12:00–21:30 (tourist office listing)",
+   "phone": "+39 0471 836754",
+   "website": null,
+   "note": "Ladin and traditional cooking with a big sun terrace.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-mathiaskeller",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-mathiaskeller"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Luis Trenker Rollerstube",
+   "village": "Colfosco",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Rollerstube",
+    "Hotel Cappella"
+   ],
+   "village_aliases": [
+    "Kolfuschg",
+    "Calfosch"
+   ],
+   "lat": 46.552606,
+   "lon": 11.847628,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "12 Dec 2026 – 4 Apr 2027: daily 08:00–23:00; kitchen 19:00–21:00 (tourist office listing)",
+   "phone": "+39 0471 836183",
+   "website": "http://www.hotelcappella.com",
+   "note": "Elegant restaurant of the Hotel Cappella, painted walls with Ladin legends.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/luis-trenker-rollerstube-hotel-cappella-relais-chateaux",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/luis-trenker-rollerstube-hotel-cappella-relais-chateaux"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Glam's",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Glams"
+   ],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.583853,
+   "lon": 11.904546,
+   "coord_source": "altabadia.org pin (OSM node 11569339537 within 20 m)",
+   "kind": "bar",
+   "hours": "3 Dec 2026 – 3 Apr 2027: daily 08:00–22:00 (tourist office listing)",
+   "phone": "+39 338 8867609",
+   "website": "http://www.glamaltabadia.it",
+   "note": "Music bistro-bar on Strada Colz in the centre; listed as pub and disco.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/glams",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/glams",
+    "https://www.openstreetmap.org/node/11569339537"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "An older OSM node 2587982806 called Glam's sits in Corvara; the tourist office places it in La Villa."
+   ]
+  },
+  {
+   "name": "Paul's Pub",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Pauls Pub"
+   ],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.586009,
+   "lon": 11.90429,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "night",
+   "hours": "Not published; check locally.",
+   "phone": "+39 347 9893343",
+   "website": null,
+   "note": "Classic pub with many beers, billiards, darts, sport on TV and rock music.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pauls-pub",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pauls-pub"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Enoteque L'Vin",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [
+    "L'Vin"
+   ],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.584431,
+   "lon": 11.904459,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "night",
+   "hours": "5 Dec 2026 – 4 Apr 2027: daily 17:00–00:00 (tourist office listing)",
+   "phone": "+39 0471 847030",
+   "website": "http://www.lamajun.it/it/",
+   "note": "Wine bar with some 500 labels, open late.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/enoteque-lvin",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/enoteque-lvin"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Listing grid says 17:00–00:00; its own text says 17:00–02:00."
+   ]
+  },
+  {
+   "name": "B-Side Alpine Hi-Fi Listening Bar",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [
+    "B-Side"
+   ],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.583247,
+   "lon": 11.904559,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 29 Mar 2027: daily 10:00–23:00; kitchen 12:00–14:00, 19:00–21:00 (tourist office listing)",
+   "phone": "+39 0471 847174",
+   "website": "https://www.b-sidebar.it",
+   "note": "Hi-fi listening bar with cocktails at the Hotel Soleil.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/b-side-alpine-hi-fi-listening-bar",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/b-side-alpine-hi-fi-listening-bar"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Bar Manuela",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.586466,
+   "lon": 11.901745,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "5 Oct 2026 – 4 Apr 2027: daily 07:30–00:00 (tourist office listing)",
+   "phone": "+39 338 9384101",
+   "website": "http://www.residencemanuela.it/",
+   "note": "Bar with a big terrace for aperitifs, coffee and snacks, open until midnight.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bar-manuela",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bar-manuela"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Steakhouse L'Faná",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [
+    "L'Fana Steakhouse"
+   ],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.584567,
+   "lon": 11.904858,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 17:00–01:00; kitchen 18:00–23:00 (tourist office listing)",
+   "phone": "+39 0471 847025",
+   "website": "http://www.lfana.com",
+   "note": "Grill dinners in a rustic Tyrolean room, bar open to 01:00.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/steakhouse-lfana",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/steakhouse-lfana",
+    "https://www.openstreetmap.org/node/349238903"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Restaurant La Tor",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [
+    "La Tor"
+   ],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.58827,
+   "lon": 11.902882,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "3 Dec 2026 – 28 Mar 2027: daily 10:00–14:00, 16:30–22:30; kitchen 12:00–14:00, 18:00–21:30 (tourist office listing)",
+   "phone": "+39 0471 844091",
+   "website": "http://www.dolomit.it",
+   "note": "Restaurant-pizzeria mixing local and international dishes.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-la-tor",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-la-tor"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Snack Stampfer Walter",
+   "village": "La Villa",
+   "valley": "Alta Badia",
+   "aliases": [],
+   "village_aliases": [
+    "Stern",
+    "La Ila"
+   ],
+   "lat": 46.5846,
+   "lon": 11.903,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "Not published; check locally.",
+   "phone": "+39 331 3311032",
+   "website": null,
+   "note": "Snack bar at the foot of the Gardenaccia slope by the valley station.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/snack-stampfer-walter",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/snack-stampfer-walter"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Cafè Ploner",
+   "village": "San Cassiano",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Café Ploner"
+   ],
+   "village_aliases": [
+    "St. Kassian",
+    "San Ciascian"
+   ],
+   "lat": 46.570936,
+   "lon": 11.932043,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "Not published; check locally.",
+   "phone": "+39 0471 840500",
+   "website": "http://www.sonnenburg.bz.it",
+   "note": "Café-patisserie in the village centre for coffee, aperitifs and snacks.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/cafe-ploner",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/cafe-ploner",
+    "https://www.openstreetmap.org/node/4439524362"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "La Vedla",
+   "village": "San Cassiano",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Da La Vedla"
+   ],
+   "village_aliases": [
+    "St. Kassian",
+    "San Ciascian"
+   ],
+   "lat": 46.5718,
+   "lon": 11.9306,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "2 Dec 2026 – 29 Mar 2027: daily 11:00–23:00; kitchen 12:00–14:00, 18:30–21:30 (tourist office listing)",
+   "phone": "+39 377 5945557",
+   "website": "http://www.lavedla.it/",
+   "note": "Historic restaurant-pizzeria opposite the church; also the village aperitif bar.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-pizzeria-bar-la-vedla",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-pizzeria-bar-la-vedla",
+    "https://www.openstreetmap.org/node/439750542"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "OSM says closed Tuesday; listing shows daily."
+   ]
+  },
+  {
+   "name": "Pizzeria Restaurant L'Tiac",
+   "village": "San Cassiano",
+   "valley": "Alta Badia",
+   "aliases": [
+    "L'Tiac"
+   ],
+   "village_aliases": [
+    "St. Kassian",
+    "San Ciascian"
+   ],
+   "lat": 46.56853,
+   "lon": 11.937559,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "30 Nov 2026 – 15 Apr 2027: daily 12:00–14:00, 18:00–23:00; kitchen 12:00–14:00, 18:00–23:00 (tourist office listing)",
+   "phone": "+39 0471 840044",
+   "website": "http://www.iltiac.it",
+   "note": "Tyrolean-style restaurant with wood-oven pizza.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pizzeria-restaurant-ltiac",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pizzeria-restaurant-ltiac"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Restaurant Mumant",
+   "village": "San Cassiano",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Mumant"
+   ],
+   "village_aliases": [
+    "St. Kassian",
+    "San Ciascian"
+   ],
+   "lat": 46.56962,
+   "lon": 11.938326,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 18:00–21:30; kitchen 18:00–21:30 (tourist office listing)",
+   "phone": "+39 0471 849544",
+   "website": "http://www.mumant.it",
+   "note": "Elegant dinner restaurant with big windows.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-mumant",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-mumant"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Snack Mangutsch",
+   "village": "San Cassiano",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Snack Mangutsch Ferdinando"
+   ],
+   "village_aliases": [
+    "St. Kassian",
+    "San Ciascian"
+   ],
+   "lat": 46.5672,
+   "lon": 11.9377,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "Not published; check locally.",
+   "phone": "+39 0471 849267",
+   "website": null,
+   "note": "Small snack bar at the Piz Sorega valley station.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/snack-mangutsch-ferdinando",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/snack-mangutsch-ferdinando"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Badia Pub",
+   "village": "Badia",
+   "valley": "Alta Badia",
+   "aliases": [],
+   "village_aliases": [
+    "Abtei",
+    "Pedraces",
+    "Pedratsches",
+    "San Leonardo",
+    "St. Leonhard",
+    "San Linert"
+   ],
+   "part": "Pedraces",
+   "lat": 46.607204,
+   "lon": 11.896541,
+   "coord_source": "altabadia.org pin (OSM way 459071671 within 20 m)",
+   "kind": "night",
+   "hours": "25 Nov 2026 – 18 Apr 2027: daily 15:30–01:00; kitchen 16:00–00:00 (tourist office listing)",
+   "phone": "+39 389 6836901",
+   "website": "https://it-it.facebook.com/Badia-Pub-314226540539/",
+   "note": "Pub-pizzeria in Pedraces open to 01:00, with billiards and live-music dinners.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bar-restaurant-badia-pub",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bar-restaurant-badia-pub",
+    "https://www.openstreetmap.org/way/459071671",
+    "https://badia-pub.com/"
+   ],
+   "confirm": false,
+   "conflicts": [
+    "Phone: altabadia.org +39 389 6836901; OSM +39 351 327 9791."
+   ]
+  },
+  {
+   "name": "Dolomites Safari Lounge Bar",
+   "village": "Badia",
+   "valley": "Alta Badia",
+   "aliases": [],
+   "village_aliases": [
+    "Abtei",
+    "Pedraces",
+    "Pedratsches",
+    "San Leonardo",
+    "St. Leonhard",
+    "San Linert"
+   ],
+   "part": "Sompunt (between Pedraces and La Villa)",
+   "lat": 46.5964,
+   "lon": 11.8944,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 30 Mar 2027: daily 15:00–23:00 (tourist office listing)",
+   "phone": "+39 0471 847015",
+   "website": "http://www.lechdasompunt.it",
+   "note": "Gin and cocktail bar with a view of the Dolomites, afternoon to 23:00.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/dolomites-safari-lounge-bar",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/dolomites-safari-lounge-bar"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Bistrot Badia Hill",
+   "village": "Badia",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Badia Hill"
+   ],
+   "village_aliases": [
+    "Abtei",
+    "Pedraces",
+    "Pedratsches",
+    "San Leonardo",
+    "St. Leonhard",
+    "San Linert"
+   ],
+   "part": "Pedraces",
+   "lat": 46.606645,
+   "lon": 11.894808,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 20 Mar 2027: daily 17:00–00:00; kitchen 18:30–21:30 (tourist office listing)",
+   "phone": "+39 0471 1808060",
+   "website": "http://www.badiahill.com",
+   "note": "Hotel bistro with grilled meat, seafood and pasta, bar open to midnight.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistrot-badia-hill",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bistrot-badia-hill"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Ustaria Posta",
+   "village": "Badia",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Restorant Ustaria Posta"
+   ],
+   "village_aliases": [
+    "Abtei",
+    "Pedraces",
+    "Pedratsches",
+    "San Leonardo",
+    "St. Leonhard",
+    "San Linert"
+   ],
+   "part": "Pedraces",
+   "lat": 46.6086,
+   "lon": 11.8944,
+   "coord_source": "altabadia.org pin (OSM node 3806515685 within 10 m)",
+   "kind": "restaurant",
+   "hours": "1 Dec 2026 – 14 Mar 2027: daily 06:30–22:00; kitchen 11:30–13:30, 18:30–20:45 (tourist office listing)",
+   "phone": "+39 0471 839735",
+   "website": "http://www.ustariaposta.it",
+   "note": "Traditional inn with generous home cooking.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restorant-ustaria-posta",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restorant-ustaria-posta",
+    "https://www.openstreetmap.org/node/3806515685"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Restaurant L'Nagler",
+   "village": "Badia",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Nagler"
+   ],
+   "village_aliases": [
+    "Abtei",
+    "Pedraces",
+    "Pedratsches",
+    "San Leonardo",
+    "St. Leonhard",
+    "San Linert"
+   ],
+   "part": "San Leonardo",
+   "lat": 46.610336,
+   "lon": 11.894037,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "5 Oct 2026 – 4 Apr 2027: daily 08:00–00:00; kitchen 12:00–22:00 (tourist office listing)",
+   "phone": "+39 0471 838038",
+   "website": "http://www.nagler.bz",
+   "note": "Bar, pizzeria and restaurant open from morning to midnight.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-lnagler",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-lnagler"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Lüch Alfarëi",
+   "village": "Badia",
+   "valley": "Alta Badia",
+   "aliases": [
+    "Restaurant Lüch Alfarëi"
+   ],
+   "village_aliases": [
+    "Abtei",
+    "Pedraces",
+    "Pedratsches",
+    "San Leonardo",
+    "St. Leonhard",
+    "San Linert"
+   ],
+   "part": "San Leonardo area",
+   "lat": 46.616958,
+   "lon": 11.907964,
+   "coord_source": "altabadia.org listing pin",
+   "kind": "restaurant",
+   "hours": "1 Dec 2026 – 30 Apr 2027: daily 19:30–22:00; kitchen 19:30–22:00 (tourist office listing)",
+   "phone": "+39 0471 839825",
+   "website": "http://www.ladinia.it/it/foto-panoramiche-360/135-l%C3%BCch-alfar%C3%ABi",
+   "note": "Ladin farmhouse dinners (fixed menu) in one of the oldest farms of the valley.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-luech-alfarei",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-luech-alfarei"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Ristorante Pizzeria Bar Peter",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Bar Peter",
+    "Restaurant Bar Peter Pizzeria Après Ski"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.497387,
+   "lon": 11.873976,
+   "coord_source": "OSM node 360588931",
+   "kind": "après",
+   "hours": "Winter season with the lifts; daily hours not published (arabba.it).",
+   "phone": "+39 0436 79126",
+   "website": "https://www.barpeter.it",
+   "note": "Bar-restaurant on the church square whose sun terrace turns into the village après spot at the end of the day.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristorante-pizzeria-bar-peter/112-6836.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristorante-pizzeria-bar-peter/112-6836.html",
+    "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+    "https://www.openstreetmap.org/node/360588931"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Mister X",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Ristorante Mister X",
+    "Mr. X"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.496909,
+   "lon": 11.872354,
+   "coord_source": "OSM way 199519860",
+   "kind": "après",
+   "hours": "Winter season only; hours not published (arabba.it).",
+   "phone": "+39 348 5684654",
+   "website": null,
+   "note": "Family bar-restaurant at the Burz chairlift base, winter only; home cooking and sandwiches.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristorante-mister-x/112-6837.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristorante-mister-x/112-6837.html",
+    "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+    "https://www.openstreetmap.org/way/199519860"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Snack & Wine Bar Heidi",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Bar Heidi"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.498451,
+   "lon": 11.876106,
+   "coord_source": "OSM node 9383867384",
+   "kind": "bar",
+   "hours": "Winter season (closed summer 2026); hours not published (arabba.it).",
+   "phone": "+39 340 1998169",
+   "website": null,
+   "note": "Alpine-modern wine bar near the centre for aperitifs, boards and panini.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/snack-wine-bar-heidi/112-6864.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/snack-wine-bar-heidi/112-6864.html",
+    "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+    "https://www.openstreetmap.org/node/9383867384"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Pìco Café",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Lounge Bar Pico Café",
+    "Pico Cafe"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.497029,
+   "lon": 11.875075,
+   "coord_source": "OSM node 13536655777",
+   "kind": "bar",
+   "hours": "Hours not published (arabba.it).",
+   "phone": "+39 0436 79128",
+   "website": null,
+   "note": "Lounge bar beside the church: coffee, homemade cakes, cocktails and wine.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/lounge-bar-pico-caf%C3%A9/112-6863.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/lounge-bar-pico-caf%C3%A9/112-6863.html",
+    "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+    "https://www.openstreetmap.org/node/13536655777"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Birreria Music Pub La Stube",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "La Stube"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.498008,
+   "lon": 11.873148,
+   "coord_source": "OSM node 9307287663",
+   "kind": "night",
+   "hours": "Not published; check locally.",
+   "phone": null,
+   "website": null,
+   "note": "Beer and music pub on Via Boè in the village (no tourist-office listing).",
+   "source": "https://www.openstreetmap.org/node/9307287663",
+   "sources": [
+    "https://www.openstreetmap.org/node/9307287663",
+    "https://www.swipein.restaurant/en/restaurant/birreria-music-pub-la-stube-arabba"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "still open"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Ristorante Pizzeria Al Tablè",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Al Table",
+    "Al Tablè"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.497789,
+   "lon": 11.875786,
+   "coord_source": "OSM node 5210313026",
+   "kind": "restaurant",
+   "hours": "Daily 12:00–14:30, 18:30–23:00 (OSM); arabba.it points to the owner's Google listing for current hours.",
+   "phone": "+39 0436 781262",
+   "website": null,
+   "note": "Large restaurant-pizzeria with a wood oven and terrace near the Arabba roundabout.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristorante-pizzeria-al-tabl%C3%A8/112-6838.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristorante-pizzeria-al-tabl%C3%A8/112-6838.html",
+    "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+    "https://www.openstreetmap.org/node/5210313026"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Bar Pizzeria 7 Sass",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Pizzeria 7 Sass",
+    "7 Sass"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.49837,
+   "lon": 11.872993,
+   "coord_source": "OSM node 9301302401",
+   "kind": "restaurant",
+   "hours": "Pizzeria evenings 18:00–21:30 (OSM); bar-only 11:00–14:00 and 17:00–20:00 in the current pre-season period (arabba.it); closed Thursday evening.",
+   "phone": "+39 334 3218325",
+   "website": null,
+   "note": "Small bar-pizzeria with a wood oven at the Hotel Porta Vescovo, centre of Arabba; closed Thursday evenings.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/bar-pizzeria-7-sass/112-6862.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/bar-pizzeria-7-sass/112-6862.html",
+    "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+    "https://www.openstreetmap.org/node/9301302401"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Miky's Grill",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Mikys Grill"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.496901,
+   "lon": 11.871779,
+   "coord_source": "OSM node 12473373362",
+   "kind": "restaurant",
+   "hours": "Hours not published (arabba.it).",
+   "phone": "+39 0436 79119",
+   "website": "https://www.mikysgrill.it",
+   "note": "Wooden grill restaurant near the Burz chairlift, meat cooked on an open grill; also an aperitif stop.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/miky-s-grill/112-6835.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/miky-s-grill/112-6835.html",
+    "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+    "https://www.openstreetmap.org/node/12473373362"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Hotel Alpenrose restaurant",
+   "village": "Arabba",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Alpenrose"
+   ],
+   "village_aliases": [
+    "Rèba",
+    "Livinallongo del Col di Lana",
+    "Fodom"
+   ],
+   "lat": 46.495776,
+   "lon": 11.86799,
+   "coord_source": "OSM way 469171443",
+   "kind": "restaurant",
+   "hours": "Daily 08:30–20:00 (OSM; season not stated).",
+   "phone": "+39 0436 750076",
+   "website": "https://www.alpenrosearabba.it/",
+   "note": "Hotel restaurant at the western end of Arabba (OSM only; not on the arabba.it list).",
+   "source": "https://www.openstreetmap.org/way/469171443",
+   "sources": [
+    "https://www.openstreetmap.org/way/469171443"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "open to non-residents"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Bar Funivia",
+   "village": "Malga Ciapela",
+   "valley": "Arabba–Marmolada",
+   "aliases": [],
+   "village_aliases": [
+    "Rocca Pietore"
+   ],
+   "lat": 46.427315,
+   "lon": 11.910701,
+   "coord_source": "OSM way 199506000",
+   "kind": "après",
+   "hours": "With the Marmolada cable car season; hours not published.",
+   "phone": null,
+   "website": null,
+   "note": "Bar with a terrace right in front of the Marmolada cable-car base; breakfast, snacks and a drink after the glacier run.",
+   "source": "https://www.openstreetmap.org/way/199506000",
+   "sources": [
+    "https://www.openstreetmap.org/way/199506000",
+    "https://wanderlog.com/place/details/10633637/bar-funivia"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "El Morbin",
+   "village": "Malga Ciapela",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "el Morbin"
+   ],
+   "village_aliases": [
+    "Rocca Pietore"
+   ],
+   "lat": 46.425288,
+   "lon": 11.90385,
+   "coord_source": "OSM way 294666572",
+   "kind": "restaurant",
+   "hours": "Daily 08:00–21:00 (OSM; season not stated).",
+   "phone": null,
+   "website": null,
+   "note": "Restaurant in the Malga Ciapela hamlet, a few minutes below the cable-car base.",
+   "source": "https://www.openstreetmap.org/way/294666572",
+   "sources": [
+    "https://www.openstreetmap.org/way/294666572"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "season"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Bar Pineta",
+   "village": "Malga Ciapela",
+   "valley": "Arabba–Marmolada",
+   "aliases": [
+    "Pineta"
+   ],
+   "village_aliases": [
+    "Rocca Pietore"
+   ],
+   "lat": 46.427954,
+   "lon": 11.911722,
+   "coord_source": "OSM node 5039958028",
+   "kind": "bar",
+   "hours": "Not published; check locally.",
+   "phone": null,
+   "website": null,
+   "note": "Bar in the hamlet near the cable-car car park.",
+   "source": "https://www.openstreetmap.org/node/5039958028",
+   "sources": [
+    "https://www.openstreetmap.org/node/5039958028"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "still open"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "Après Ski Paradìs",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Après Ski Paradis",
+    "Paradis"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.475752,
+   "lon": 11.7737,
+   "coord_source": "OSM way 59273945 (fassa.com pin agrees within 15 m)",
+   "kind": "après",
+   "hours": "Winter only, from about 14:30 (to 21:30 on the pre-season weekends listed); 2026/27 daily hours not yet listed.",
+   "phone": "+39 0462 601482",
+   "website": "http://www.skiparadis.com",
+   "note": "Small, packed après bar at the end of the Pista del Bosco back into Canazei near the Pecol gondola base; DJs and party from early afternoon.",
+   "source": "https://www.fassa.com/en/services/apres-ski-paradis",
+   "sources": [
+    "https://www.fassa.com/en/services/apres-ski-paradis",
+    "https://www.openstreetmap.org/way/59273945"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "From the huts file (village_base_handoff). Not in any huts list."
+  },
+  {
+   "name": "La Baita Canazei",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "La Baita"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "part": "Ciasates meadows / ski-school area (bottom of FA-L162 Avisio)",
+   "lat": 46.472595,
+   "lon": 11.771556,
+   "coord_source": "fassa.com listing pin (OSM way 1083007749 \"Bait De Ca'\", a bar building, within 5 m; probably the same venue under an old or misspelt name)",
+   "kind": "après",
+   "hours": "Used in winter by the ski school (its own listing text); fassa.com lists only summer 2026 hours (10:00–20:00, closed Thursday outside August). 2026/27 winter hours not yet listed.",
+   "phone": "+39 0462 602688",
+   "website": null,
+   "note": "Small bar (25 seats) of the Canazei Marmolada ski school on the Ciasates meadows across the Avisio from the village, by the beginner area; terrace facing Sella and Pordoi, music and après-ski, snacks and dishes of the day.",
+   "source": "https://www.fassa.com/en/services/la-baita-canazei",
+   "sources": [
+    "https://www.fassa.com/en/services/la-baita-canazei",
+    "https://www.openstreetmap.org/way/1083007749"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "winter hours"
+   ],
+   "handoff": "From huts_arabba_fassa.json village_base_handoff (E3b, second round). Not in any huts list."
+  },
+  {
+   "name": "Rosengarten Après Ski",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Rosengarten",
+    "Bar Rosengarten"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.47655,
+   "lon": 11.773739,
+   "coord_source": "OSM node 13481829223 (fassa.com pin is the same point as Paradìs, so not used)",
+   "kind": "après",
+   "hours": "Winter: kitchen 14:30–24:00 (fassa.com); dates not listed.",
+   "phone": "+39 0462 601120",
+   "website": "http://rosengartenpubapresski.fassa.com",
+   "note": "Après pub in the centre with live music or DJs, cocktails and beer; kitchen 14:30 to midnight.",
+   "source": "https://www.fassa.com/en/services/rosengarten-apres-ski",
+   "sources": [
+    "https://www.fassa.com/en/services/rosengarten-apres-ski",
+    "https://www.openstreetmap.org/node/13481829223"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "dates"
+   ],
+   "conflicts": [
+    "fassa.com pin for Rosengarten is identical to the Paradìs pin; OSM node used."
+   ]
+  },
+  {
+   "name": "Bar International Après-Ski",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Bar International"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476635,
+   "lon": 11.774198,
+   "coord_source": "fassa.com listing pin",
+   "kind": "après",
+   "hours": "Winter hours not yet listed (only summer 2026 on fassa.com).",
+   "phone": "+39 0462 601375",
+   "website": "https://www.albergointernational.it/it/apres-ski-canazei.htm",
+   "note": "Bar-restaurant between the square, the Belvedere gondola base and the end of the Pista del Bosco; breakfast, aperitifs and après.",
+   "source": "https://www.fassa.com/en/services/bar-international-apres-ski",
+   "sources": [
+    "https://www.fassa.com/en/services/bar-international-apres-ski"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Après Ski Cliff",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Cliff"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.475274,
+   "lon": 11.772456,
+   "coord_source": "OSM node 13399571552 (fassa.com pin agrees)",
+   "kind": "après",
+   "hours": "Last listed season (28 Jan – 7 Apr 2026): daily 16:00–23:30; 2026/27 not yet listed. OSM: daily 16:00–24:00.",
+   "phone": "+39 392 9098762",
+   "website": "http://www.cliffcanazei.it",
+   "note": "After-ski bar with a dance floor and DJ music in the centre, one of the liveliest in the valley.",
+   "source": "https://www.fassa.com/en/services/apres-ski-cliff",
+   "sources": [
+    "https://www.fassa.com/en/services/apres-ski-cliff",
+    "https://www.openstreetmap.org/node/13399571552"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "2026/27 dates"
+   ]
+  },
+  {
+   "name": "Kaiserkeller Pub & Wine",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Kaiserkeller"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476961,
+   "lon": 11.769799,
+   "coord_source": "OSM node 13096495691 (fassa.com pin agrees)",
+   "kind": "night",
+   "hours": "Winter opening 4 Dec 2026 (own site, opening night 17:00–02:00); fassa.com lists only autumn 2026 at 17:30–02:00.",
+   "phone": "+39 0462 836769",
+   "website": "http://www.kaiserkellercanazei.it",
+   "note": "Disco-pub on the ground floor of the Schloss Hotel Dolomiti in the centre: from aperitif to late night, dancing and DJs.",
+   "source": "https://www.fassa.com/en/services/kaiserkeller-pub-wine",
+   "sources": [
+    "https://www.fassa.com/en/services/kaiserkeller-pub-wine",
+    "https://www.openstreetmap.org/node/13096495691",
+    "http://www.kaiserkellercanazei.it"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "regular winter hours"
+   ]
+  },
+  {
+   "name": "Hexen Klub",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Hexen Klub Disco",
+    "Hexen",
+    "Le Streghe"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476809,
+   "lon": 11.769875,
+   "coord_source": "Provisional: fassa.com pin, which is identical to the Kaiserkeller pin (Strèda Dolomites 80). Own address Strèda Dolomites 5, which fassa.com calls the edge of Canazei; OSM has no node, house number or Le Streghe entry, and Nominatim only finds the street. Needs a local check.",
+   "kind": "night",
+   "hours": "Night club, from 23:00 (own site: winter event 7 Dec 2026, start 23:00); fassa.com lists only autumn 2026 Saturdays 23:00–04:00.",
+   "phone": "+39 0462 600018",
+   "website": "http://www.hexencanazei.it/",
+   "note": "The biggest nightclub in Val di Fassa: two rooms with different music and guest DJs; late nights only.",
+   "source": "https://www.fassa.com/en/services/hexen-klub-disco",
+   "sources": [
+    "https://www.fassa.com/en/services/hexen-klub-disco",
+    "http://www.hexencanazei.it/"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "coordinates",
+    "regular winter nights"
+   ],
+   "conflicts": [
+    "fassa.com pin is identical to the Kaiserkeller pin though the address differs (Strèda Dolomites 5 vs 80); no OSM node. Pin kept, marked confirm."
+   ]
+  },
+  {
+   "name": "Osteria La Montanara",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "La Montanara"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.477443,
+   "lon": 11.77334,
+   "coord_source": "fassa.com listing pin",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 4 Apr 2027: daily 16:00–24:00; restaurant 19:00–22:00 (fassa.com).",
+   "phone": "+39 0462 602610",
+   "website": "http://ristoranteosterialamontanara.fassa.com",
+   "note": "Tavern in an old frescoed house in the historic centre, busy from aperitif time; dinner 19:00–22:00.",
+   "source": "https://www.fassa.com/en/services/osteria-la-montanara",
+   "sources": [
+    "https://www.fassa.com/en/services/osteria-la-montanara",
+    "https://www.openstreetmap.org/node/4949207822"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Wine Bar Valentini",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476853,
+   "lon": 11.774075,
+   "coord_source": "fassa.com listing pin",
+   "kind": "bar",
+   "hours": "Winter only (December–April); last listed hours 15:30–20:30 (Feb–Mar 2026).",
+   "phone": "+39 0462 601134",
+   "website": "https://enotecavalentini.com",
+   "note": "Vaulted wine bar next to the Valentini wine shop for aperitifs with cured meats and cheese; winter only.",
+   "source": "https://www.fassa.com/en/services/wine-bar-valentini",
+   "sources": [
+    "https://www.fassa.com/en/services/wine-bar-valentini"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "2026/27 hours"
+   ]
+  },
+  {
+   "name": "Bar Esso",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.475924,
+   "lon": 11.771754,
+   "coord_source": "fassa.com listing pin",
+   "kind": "bar",
+   "hours": "Open all year except two weeks in late May; daily hours not listed.",
+   "phone": "+39 0462 601325",
+   "website": "http://baresso.fassa.com",
+   "note": "Year-round bar with a heated outdoor area: coffee, aperitifs, cocktails and craft beer.",
+   "source": "https://www.fassa.com/en/services/bar-esso",
+   "sources": [
+    "https://www.fassa.com/en/services/bar-esso",
+    "https://www.openstreetmap.org/node/3389055949"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Bistrot Artù",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Alla Locanda – Bistrot Artù"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476279,
+   "lon": 11.767309,
+   "coord_source": "fassa.com listing pin",
+   "kind": "bar",
+   "hours": "4 Dec 2026 – 4 Apr 2027: 11:00–23:00, closed Wednesday; restaurant 12:00–14:00, 19:00–21:00 (fassa.com).",
+   "phone": "+39 0462 888023",
+   "website": "http://www.locandadegliartisti.art",
+   "note": "Bistro-bar of the Art Hotel for wine, cocktails and boards; Alla Locanda restaurant inside.",
+   "source": "https://www.fassa.com/en/services/alla-locanda-bistrot-artu",
+   "sources": [
+    "https://www.fassa.com/en/services/alla-locanda-bistrot-artu"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Kaiserstube",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.477041,
+   "lon": 11.769553,
+   "coord_source": "OSM node 7240893487 (fassa.com pin within 30 m)",
+   "kind": "restaurant",
+   "hours": "OSM: daily 10:00–14:30, 19:00–22:00; fassa.com lists only summer 2026.",
+   "phone": "+39 0462 600199",
+   "website": "https://www.kaiserstubecanazei.it",
+   "note": "Restaurant-pizzeria-steakhouse beside the Schloss Hotel Dolomiti, Alpine wooden rooms.",
+   "source": "https://www.fassa.com/en/services/kaiserstube",
+   "sources": [
+    "https://www.fassa.com/en/services/kaiserstube",
+    "https://www.openstreetmap.org/node/7240893487"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "winter hours"
+   ]
+  },
+  {
+   "name": "El Pael",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476545,
+   "lon": 11.768447,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 4 Apr 2027: dinner daily 19:00–22:00; lunch 12:00–14:00 Tue, Thu–Sun (fassa.com).",
+   "phone": "+39 0462 601433",
+   "website": "https://www.elpael.com",
+   "note": "One of the most recommended restaurants in the village: Ladin pasta, grilled meat and tartare.",
+   "source": "https://www.fassa.com/en/services/el-pael",
+   "sources": [
+    "https://www.fassa.com/en/services/el-pael",
+    "https://www.openstreetmap.org/node/5411852730"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Scoiattolo",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476873,
+   "lon": 11.771699,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "21 Dec 2026 – 10 Jan 2027: dinner daily 18:30–22:30, lunch Wed–Sun 12:00–14:30; 11 Jan – 14 Mar 2027: dinner daily 17:30–22:30, lunch Wed–Sun 12:00–13:30 (fassa.com).",
+   "phone": "+39 0462 601799",
+   "website": "https://ristorantecanazei.it/",
+   "note": "Pizzeria-restaurant in the centre with a mountain-style room and local woodcarvings.",
+   "source": "https://www.fassa.com/en/services/scoiattolo",
+   "sources": [
+    "https://www.fassa.com/en/services/scoiattolo",
+    "https://www.openstreetmap.org/node/3302466500"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Wine & Dine",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.476643,
+   "lon": 11.770189,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "22 Dec 2026 – 4 Apr 2027: 18:30–21:30, closed Tuesday (fassa.com).",
+   "phone": "+39 0462 601111",
+   "website": "http://www.hotelcrocebianca.com",
+   "note": "Michelin-listed restaurant beside the Hotel Croce Bianca; dinner in winter.",
+   "source": "https://www.fassa.com/en/services/wine-dine",
+   "sources": [
+    "https://www.fassa.com/en/services/wine-dine"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Ristorante Hotel Laurin",
+   "village": "Canazei",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Laurin"
+   ],
+   "village_aliases": [
+    "Cianacei"
+   ],
+   "lat": 46.477424,
+   "lon": 11.769783,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 4 Apr 2027: Tue–Sun 12:00–15:00, 19:00–22:00; closed Monday (fassa.com).",
+   "phone": "+39 0462 601286",
+   "website": "https://www.laurinhotel.net",
+   "note": "Restaurant with a veranda and Tyrolean dishes; restaurant only (no pizza) in 2026/27.",
+   "source": "https://www.fassa.com/en/services/ristorante-hotel-laurin",
+   "sources": [
+    "https://www.fassa.com/en/services/ristorante-hotel-laurin"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Na Bela Vida",
+   "village": "Campitello di Fassa",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Ciampedel"
+   ],
+   "lat": 46.476398,
+   "lon": 11.74234,
+   "coord_source": "OSM node 9144490193 (fassa.com pin within 10 m)",
+   "kind": "après",
+   "hours": "Autumn 2026 listing: Tue–Sun 16:00–01:30; winter 2026/27 not yet listed.",
+   "phone": "+39 340 3200977",
+   "website": "https://www.nabelavida.it/",
+   "note": "Young, informal pub in the centre with cocktails, craft beer, burgers and a terrace; the village après stop.",
+   "source": "https://www.fassa.com/en/services/na-bela-vida",
+   "sources": [
+    "https://www.fassa.com/en/services/na-bela-vida",
+    "https://www.openstreetmap.org/node/9144490193"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "winter hours"
+   ],
+   "handoff": "Covers the \"Campitello base venues\" handoff (village base of FA-L141)."
+  },
+  {
+   "name": "Kupferkanne",
+   "village": "Campitello di Fassa",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Ciampedel"
+   ],
+   "lat": 46.473325,
+   "lon": 11.735037,
+   "coord_source": "fassa.com listing pin",
+   "kind": "night",
+   "hours": "Winter only (closed in summer); hours not listed.",
+   "phone": "+39 0462 750135",
+   "website": "http://www.kupferkanne.it",
+   "note": "Long-standing tavern-pub and wine bar with a fireplace and a small dance floor; theme nights with local bands until late. Winter only.",
+   "source": "https://www.fassa.com/en/services/kupferkanne",
+   "sources": [
+    "https://www.fassa.com/en/services/kupferkanne"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "handoff": "Covers the \"Campitello base venues\" handoff."
+  },
+  {
+   "name": "La Stua de Macoch",
+   "village": "Campitello di Fassa",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Stua De Macoch"
+   ],
+   "village_aliases": [
+    "Ciampedel"
+   ],
+   "lat": 46.476144,
+   "lon": 11.742073,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 28 Mar 2027: daily 12:00–21:00, bistro service at the bar (fassa.com).",
+   "phone": "+39 0462 750501",
+   "website": "https://www.hotelladina.it/",
+   "note": "Traditional stube restaurant of the Hotel Ladina; bistro service at the bar in winter.",
+   "source": "https://www.fassa.com/en/services/la-stua-de-macoch",
+   "sources": [
+    "https://www.fassa.com/en/services/la-stua-de-macoch",
+    "https://www.openstreetmap.org/node/9144688122"
+   ],
+   "confirm": false,
+   "handoff": "Covers the \"Campitello base venues\" handoff."
+  },
+  {
+   "name": "Tobià",
+   "village": "Campitello di Fassa",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Ciampedel"
+   ],
+   "lat": 46.47645,
+   "lon": 11.740757,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "27 Nov 2026 – 4 Apr 2027: daily 12:00–21:30 (fassa.com).",
+   "phone": "+39 0462 750339",
+   "website": "http://www.tobiacampitello.com/",
+   "note": "Restaurant on the village square in a converted barn; Italian and local dishes.",
+   "source": "https://www.fassa.com/en/services/tobia",
+   "sources": [
+    "https://www.fassa.com/en/services/tobia",
+    "https://www.openstreetmap.org/node/6739988301"
+   ],
+   "confirm": false,
+   "handoff": "Covers the \"Campitello base venues\" handoff."
+  },
+  {
+   "name": "Della Villa",
+   "village": "Campitello di Fassa",
+   "valley": "Val di Fassa",
+   "aliases": [],
+   "village_aliases": [
+    "Ciampedel"
+   ],
+   "lat": 46.47593,
+   "lon": 11.739651,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "Daily 12:00–14:45, 18:00–22:45 (fassa.com, January 2026 – April 2027).",
+   "phone": "+39 348 3587221",
+   "website": "http://ristorantepizzzeriadellavilla.fassa.com",
+   "note": "Elegant restaurant-pizzeria with meat and fish, Italian style.",
+   "source": "https://www.fassa.com/en/services/della-villa",
+   "sources": [
+    "https://www.fassa.com/en/services/della-villa",
+    "https://www.openstreetmap.org/node/9144412337"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Ristorante Hotel Crepes de Sela",
+   "village": "Campitello di Fassa",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Crepes de Sela"
+   ],
+   "village_aliases": [
+    "Ciampedel"
+   ],
+   "lat": 46.474685,
+   "lon": 11.739246,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "4 Dec 2026 – 28 Mar 2027: daily 11:30–14:00, 18:30–21:00 (fassa.com).",
+   "phone": "+39 0462 750538",
+   "website": "http://www.crepesdesela.it",
+   "note": "Family-run hotel restaurant with Italian, Trentino and Ladin dishes, vegetarian and gluten-free options.",
+   "source": "https://www.fassa.com/en/services/ristorante-hotel-crepes-de-sela",
+   "sources": [
+    "https://www.fassa.com/en/services/ristorante-hotel-crepes-de-sela"
+   ],
+   "confirm": false
+  },
+  {
+   "name": "Ostaria DaStè",
+   "village": "Campitello di Fassa",
+   "valley": "Val di Fassa",
+   "aliases": [
+    "Ostaria Daste"
+   ],
+   "village_aliases": [
+    "Ciampedel"
+   ],
+   "lat": 46.476739,
+   "lon": 11.745468,
+   "coord_source": "fassa.com listing pin",
+   "kind": "restaurant",
+   "hours": "5 Dec 2026 – 4 Apr 2027: Tue–Sun 19:00–21:00 (fassa.com).",
+   "phone": "+39 339 1548086",
+   "website": "https://ostariadaste.it/",
+   "note": "Small wooden osteria on the walking/cross-country track to Canazei; dinner only.",
+   "source": "https://www.fassa.com/en/services/ostaria-daste",
+   "sources": [
+    "https://www.fassa.com/en/services/ostaria-daste"
+   ],
+   "confirm": false
+  }
+ ],
+ "counts": {
+  "total": 114,
+  "by_kind": {
+   "après": 22,
+   "bar": 31,
+   "night": 12,
+   "restaurant": 49
+  },
+  "confirm": 39
+ },
+ "per_village": {
+  "Ortisei": 15,
+  "Santa Cristina": 6,
+  "Selva": 20,
+  "Corvara": 13,
+  "Colfosco": 6,
+  "La Villa": 8,
+  "San Cassiano": 5,
+  "Badia": 6,
+  "Arabba": 9,
+  "Malga Ciapela": 3,
+  "Canazei": 16,
+  "Campitello di Fassa": 7
+ },
+ "per_village_kind": {
+  "Ortisei/après": 3,
+  "Ortisei/bar": 7,
+  "Ortisei/night": 1,
+  "Ortisei/restaurant": 4,
+  "Santa Cristina/après": 1,
+  "Santa Cristina/bar": 1,
+  "Santa Cristina/night": 1,
+  "Santa Cristina/restaurant": 3,
+  "Selva/après": 5,
+  "Selva/bar": 5,
+  "Selva/night": 1,
+  "Selva/restaurant": 9,
+  "Corvara/après": 3,
+  "Corvara/bar": 2,
+  "Corvara/night": 2,
+  "Corvara/restaurant": 6,
+  "Colfosco/après": 1,
+  "Colfosco/bar": 2,
+  "Colfosco/restaurant": 3,
+  "La Villa/bar": 4,
+  "La Villa/night": 2,
+  "La Villa/restaurant": 2,
+  "San Cassiano/bar": 2,
+  "San Cassiano/restaurant": 3,
+  "Badia/bar": 1,
+  "Badia/night": 1,
+  "Badia/restaurant": 4,
+  "Arabba/après": 2,
+  "Arabba/bar": 2,
+  "Arabba/night": 1,
+  "Arabba/restaurant": 4,
+  "Malga Ciapela/après": 1,
+  "Malga Ciapela/bar": 1,
+  "Malga Ciapela/restaurant": 1,
+  "Canazei/après": 5,
+  "Canazei/bar": 4,
+  "Canazei/night": 2,
+  "Canazei/restaurant": 5,
+  "Campitello di Fassa/après": 1,
+  "Campitello di Fassa/night": 1,
+  "Campitello di Fassa/restaurant": 5
+ },
+ "handoffs_handled": [
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Danter Eat",
+   "result": "added (Selva, bar)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Belavara",
+   "result": "added (Selva, restaurant)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Muliné",
+   "result": "added (Selva, restaurant; valley floor toward Santa Cristina)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "La Ciajota",
+   "result": "left out (see left_out)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Utia da Palmer",
+   "result": "added (Ortisei, bar)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Snowbar",
+   "result": "added (Santa Cristina, après)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Après-ski bar Saltos / Luislkeller / Speckkeller",
+   "result": "all three added (Selva, après)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Valpudra, Da Tamosso, SooChic, Iglo (Plan de Gralba)",
+   "result": "all four added (Selva, part Plan de Gralba); Da Tamosso, SooChic and Iglo marked confirm"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Bar Scuola Sci Corvara, Snack Bar Corf, Burjé1968",
+   "result": "all three added (Corvara)"
+  },
+  {
+   "from": "huts_gardena_altabadia.json",
+   "name": "Hotel Col Alto / Iceberg Lounge Bar",
+   "result": "added as Iceberg Lounge Bar (Corvara, après); the hotel lunch restaurant is not listed separately"
+  },
+  {
+   "from": "huts_arabba_fassa.json",
+   "name": "Après Ski Paradìs (Canazei)",
+   "result": "added (Canazei, après); re-checked after E3b updated the handoff, pin agrees within 15 m"
+  },
+  {
+   "from": "huts_arabba_fassa.json",
+   "name": "La Baita Canazei",
+   "result": "added (Canazei, après, confirm: winter hours not yet listed)"
+  },
+  {
+   "from": "huts_arabba_fassa.json",
+   "name": "Arabba village bars (Peter, Al Tablè, Heidi, La Stube, Pìco Café, Mister X, 7 Sass)",
+   "result": "all seven added (Arabba)"
+  },
+  {
+   "from": "huts_arabba_fassa.json",
+   "name": "Hotel Alpenrose restaurant (Arabba)",
+   "result": "added (Arabba, restaurant, confirm)"
+  },
+  {
+   "from": "huts_arabba_fassa.json",
+   "name": "Malga Ciapela base (Bar Funivia, El Morbin, Bar Pineta, Agriturismo Malga Ciapela)",
+   "result": "Bar Funivia, El Morbin, Bar Pineta added (confirm); Agriturismo left out (see left_out)"
+  },
+  {
+   "from": "huts_arabba_fassa.json",
+   "name": "Campitello di Fassa base venues",
+   "result": "7 Campitello spots added (Na Bela Vida, Kupferkanne, La Stua de Macoch, Tobià, Della Villa, Crepes de Sela, Ostaria DaStè)"
+  }
+ ],
+ "gaps": [
+  "Malga Ciapela: only 3 spots, all from OSM (no tourism-office listing with hours found; dolomiti.org lists load by script). Hours and current opening need a local check.",
+  "Santa Cristina: small village, 6 spots; one après (Snowbar on the Saslong finish) and one late bar (La Spina). No club.",
+  "Selva has no true nightclub; its late venues are the après bars (Luislkeller to 01:00–01:30, Saltos to 02:00) and Greens Wine Bar (to 01:00). Same for Ortisei (La Cërcia to 01:00).",
+  "San Cassiano: no après or night venue in the village itself; its après is on the hill (Las Vegas Lodge and others are in the huts file). Only a snack bar at the Piz Sorega base.",
+  "Corvara and La Villa have no nightclub either: late options are hotel bars and wine bars to midnight (La Perla Music Club, Toccami, Paul's Pub, L'Vin). Colfosco and Badia have no nightclub; late options are hotel bars (JH Bar to midnight) and Badia Pub (to 01:00).",
+  "Canazei: 2026/27 winter hours are not yet on fassa.com for Cliff, Paradìs, Bar International, Rosengarten, Kaiserkeller, Hexen and Kupferkanne (Campitello); listings still show last winter or summer/autumn 2026. Kaiserkeller's own site confirms the winter opening on 4 Dec 2026, Hexen's a first event on 7 Dec 2026.",
+  "Arabba: arabba.it gives no daily hours for any venue (all marked confirm); La Stube is not on the tourist-office list at all.",
+  "Alba di Canazei treated as a separate hamlet at the Ciampac lift (out of scope), not the Canazei village part; its venues are listed under left_out as later adds.",
+  "Hexen Klub coordinates: fassa.com reuses the Kaiserkeller pin. The own address (Strèda Dolomites 5, edge of Canazei) could not be placed: OSM has no node or house number and Nominatim only finds the street. Kept provisional with confirm."
+ ],
+ "left_out": [
+  "On-slope, lift-top and pass-top restaurants and huts (huts files, E3a/E3b): e.g. Pra Valentini and Baita Cianel (Selva/Ciampinoi), Las Vegas Lodge, Club Moritzino, Rifugio Col Alt, Rifugio Des Alpes, Bellavista and Bar Pecol (Pecol), Baita Pauli (La Longia run, Ortisei). Not repeated here.",
+  "La Ciajota (Selva, handoff): a daytime kiosk at the Vallunga entrance for walkers and cross-country skiers, 1 km beyond the village; not a bar/après/restaurant venue for skiers. https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/la-ciajota/",
+  "Agriturismo Malga Ciapela (handoff): no listing, location or winter hours found.",
+  "Bar Okay (Plan da Tieja, between Santa Cristina and Selva): daytime roadside bar (07:30–18:00, OSM), not a village evening or après spot. https://www.openstreetmap.org/node/11622939099",
+  "Eguia Craft Brewery (Santa Cristina): summer only (4 Jun – 30 Sep 2027). https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/eguia-craft-brewery/",
+  "Gioia Squisitezze (Ortisei): summer only (21 May – 1 Oct 2027).",
+  "Loungebar Fever and Siglu (Ortisei), Bar Aaritz and Bar Europa (Selva), Koffy (Santa Cristina), Ciamin / Ciasa Verena / L'Got (Corvara), Bar Sadla (Colfosco), Pub Evita / Tirol / Bar Agnello (Campitello): OSM only, no tourism-office listing or current source found.",
+  "Durni's Pub (La Villa): OSM only; its listed website (business.site) is a retired service. Not confirmed open.",
+  "Glam's node in Corvara (OSM 2587982806): stale; Glam's is in La Villa per altabadia.org.",
+  "Ciasa Salares restaurants (Cocun Cellar, Infiní, Bona Lüna Dine Bar) and Saré / La Raisc: on the Armentarola road 2–3 km beyond San Cassiano, the Lagazuoi/Hidden Valley side that is out of scope for v1. Later adds.",
+  "Alba di Canazei venues (La Teneta, El Binocol, Perlage, El Resolè, Tobià de Zeli, Symphony): Alba is the Ciampac lift hamlet, out of scope for v1. Later adds.",
+  "Wurstelstand Pippotto (Canazei bus stop): take-away stand, not a bar or restaurant.",
+  "Pastry shops, cafés, ice-cream parlours and wine shops (e.g. Pasticceria Genziana Arabba, Pasticceria Marlene and Enoteca La Scaletta Campitello, Bar Panaval Santa Cristina, I Dolci di Ricky Badia, Stüa dal Tê Corvara): shops/cafés, left out as for Campiglio.",
+  "Hotel dinner-only restaurants with no public profile beyond the listing (many in all valleys): a few well-known ones kept (Anna Stuben, La Stüa de Michil, Wine & Dine), the rest left out to keep the list to well-known spots."
+ ],
+ "conflicts_summary": [
+  "Café Haiti (Ortisei): valgardena.it pin is a copy of the Baita Pauli pin 1.8 km away; OSM node in the village used.",
+  "Rosengarten (Canazei): fassa.com pin identical to Paradìs; OSM node used. Hexen Klub: fassa.com pin identical to Kaiserkeller, no OSM node; kept, confirm.",
+  "Snowbar: valgardena.it files it under Selva; it sits on the Saslong finish by Santa Cristina and is placed there.",
+  "Luislkeller closing: listing 01:00 vs own site 01:30. Kronestube: listing 12:00–21:00 vs a guide's 10:00–01:00. La Stua: listing 09:00–00:00 vs OSM 15:30–23:00; phone differs from own site.",
+  "Enoteque L'Vin: listing 17:00–00:00 vs its own text 17:00–02:00. Soviso: listing ends 18:00 vs live music to 20:00 in its text.",
+  "Closing days not shown in listings: Speckkeller (Sun), La Vedla (Tue, OSM).",
+  "Phones differ between listing and OSM: Pitla Stua, Fornella, Badia Pub. La Spina's listed phone equals Rifugio Seceda's.",
+  "Glam's: OSM has a stale node in Corvara; tourism office places it in La Villa."
+ ],
+ "sources": [
+  "https://www.valgardena.it/en/addresses/ (gastronomy detail sheets, list from the valgardena.it sitemap as collected by E3a; read 1–2 Dec 2026)",
+  "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/ (detail sheets, slugs from https://www.altabadia.org/sitemap-en.xml)",
+  "https://www.fassa.com/en/services/ (detail sheets, slugs from https://www.fassa.com/sitemap.xml)",
+  "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+  "http://www.kaiserkellercanazei.it , http://www.hexencanazei.it/ , https://www.luislkeller.com , https://www.la-stua.com (own sites, read 2 Dec 2026)",
+  "OpenStreetMap via Overpass API (amenity bar/pub/nightclub/biergarten/restaurant/cafe and all named amenities, bbox 46.40,11.65,46.62,11.95), data © OpenStreetMap contributors (ODbL)",
+  "https://www.swipein.restaurant/en/restaurant/birreria-music-pub-la-stube-arabba ; https://wanderlog.com/place/details/10633637/bar-funivia (aggregators, cross-check only)",
+  "parts/huts_gardena_altabadia.json and parts/huts_arabba_fassa.json village_base_handoff blocks (E3a, E3b, 2 Dec 2026)"
+ ]
+}

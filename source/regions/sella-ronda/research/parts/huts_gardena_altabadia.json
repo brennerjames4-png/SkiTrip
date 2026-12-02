@@ -1,0 +1,3666 @@
+{
+ "area": "sella-ronda",
+ "part": "E3a: Val Gardena (in-scope sectors) + Alta Badia, incl. Passo Gardena",
+ "checked": "2026-12-02",
+ "researcher": "E3a Huts & Après Researcher",
+ "method": "Completeness list taken from the hut names printed on the official 2026/27 Dolomiti Superski piste maps for Val Gardena–Seiser Alm (InDesign file of 4 Nov 2026) and Alta Badia (2 Nov 2026), read as text (names and printed altitudes only; nothing copied). Each venue then checked one by one on the tourism offices' own detail pages: valgardena.it (opening dates and daily hours for 2026/27, phone, website, map pin) and altabadia.org (opening dates, hours incl. hot-food hours, phone, website, map pin), plus venue sites for Ciampinoi, Jimmi, Piz Boè Alpine Lounge and Crëp de Munt. OSM (Overpass, 2 Dec 2026) used to cross-check positions, add venues missing from the tourism lists, and to find the nearest lifts and runs. Elevations: Alta Badia uses the hut altitudes printed on the official map; Val Gardena uses venue-published figures, OSM ele tags, or EU-DEM 25 m (flagged).",
+ "counts": {
+  "huts": 81,
+  "Val Gardena": 44,
+  "Alta Badia": 37,
+  "apres": 6,
+  "confirm": 60,
+  "on_official_map": 72,
+  "edge": 9,
+  "village_base_handoff": 10,
+  "left_out": 21,
+  "boundary_left_to_E3b": 10
+ },
+ "season": "Lifts in Val Gardena and Alta Badia run 4 Dec 2026–4 Apr 2027 (valgardena.it); many huts publish 4 Dec–4 Apr.",
+ "huts": [
+  {
+   "name": "Rifugio Seceda",
+   "aliases": [
+    "Seceda Bergstation",
+    "Utia Seceda",
+    "Restaurant Seceda",
+    "Seceda Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.597861,
+   "lon": 11.724354,
+   "coord_source": "valgardena.it pin (OSM node 9679415726 agrees)",
+   "ele_m": 2425,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:30–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 388 7550157",
+   "website": "https://www.restaurantseceda.com",
+   "apres": false,
+   "note": "Right at the top of the Furnes–Seceda cable car; big panorama terrace, the highest in the valley. Homemade tagliatelle.",
+   "near": {
+    "lifts": [
+     "VG-L3 Furnes – Seceda (top) 15 m",
+     "VG-L81 Catores Martin (top) 158 m",
+     "VG-L8 Fermeda (top) 373 m"
+    ],
+    "runs": [
+     "VG-curona Curona 31 m",
+     "VG-seceda-fermeda Seceda - Fermeda 31 m",
+     "VG-catores Catores 84 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Seceda",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/seceda-bergstation-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/seceda-bergstation-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/9679415726"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Sofie",
+   "aliases": [
+    "Sofie Hütte",
+    "Sofie-Hütte",
+    "Rifugio Sofie"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.597665,
+   "lon": 11.727176,
+   "coord_source": "valgardena.it pin (OSM way 84867557 agrees)",
+   "ele_m": 2446,
+   "ele_source": "venue (8025 ft, the name of its house gin)",
+   "ele_note": "OSM ele 2412, DEM 2418.",
+   "hours": "Daily 08:00–17:00, 4 Dec 2026–29 Mar 2027.",
+   "phone": "+39 335 5271240",
+   "website": "https://www.seceda.com",
+   "apres": false,
+   "note": "A few minutes from the Seceda top station. Good food and wine list, own gin '8025', bouldering wall for kids.",
+   "near": {
+    "lifts": [
+     "VG-L81 Catores Martin (top) 217 m",
+     "VG-L3 Furnes – Seceda (top) 219 m",
+     "VG-L8 Fermeda (top) 313 m"
+    ],
+    "runs": [
+     "VG-seceda-fermeda Seceda - Fermeda 14 m",
+     "VG-catores Catores 123 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Sofie",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/sofie-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/sofie-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/84867557"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Mastlè",
+   "aliases": [
+    "Mastle Hütte",
+    "Mastlé"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.594849,
+   "lon": 11.730008,
+   "coord_source": "valgardena.it pin (OSM way 41950775 agrees)",
+   "ele_m": 2300,
+   "ele_source": "venue description",
+   "ele_note": "OSM ele 2285, DEM 2286.",
+   "hours": "Daily 09:00–17:00, 14 Dec 2026–31 Mar 2027.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Rustic hut below Seceda with a cosy terrace; homemade traditional food.",
+   "near": {
+    "lifts": [
+     "VG-L81 Catores Martin (bottom) 205 m"
+    ],
+    "runs": [
+     "VG-catores-fermeda Catores - Fermeda 3 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Mastlè",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/mastle-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/mastle-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/41950775"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "phone",
+    "opening start (14 Dec, ten days after the lifts)"
+   ]
+  },
+  {
+   "name": "Baita Daniel",
+   "aliases": [
+    "Daniel Hütte",
+    "Danielhütte",
+    "Rifugio Daniel"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.594835,
+   "lon": 11.733441,
+   "coord_source": "valgardena.it pin (OSM way 41950774 agrees)",
+   "ele_m": 2240,
+   "ele_source": "venue description",
+   "ele_note": "OSM ele 2196, DEM 2230.",
+   "hours": "Daily 08:30–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 334 5215599",
+   "website": "https://www.danielseceda.it",
+   "apres": false,
+   "note": "Sunny hut on the Seceda pastures with a wide Dolomites view; a classic lunch stop.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-fermeda-1 Fermeda 1 40 m",
+     "VG-catores-fermeda Catores - Fermeda 51 m",
+     "VG-fermeda-2 Fermeda 2 58 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_checked": {
+    "url": "https://www.danielseceda.it",
+    "says": "Venue site (daily 09:00–17:00) mentions relaxing with food and hot drinks after skiing, no après/DJ."
+   },
+   "map_label": "Daniel",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/daniel-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/daniel-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/41950774"
+   ]
+  },
+  {
+   "name": "Baita Troier",
+   "aliases": [
+    "Troier Hütte",
+    "Troierhütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.597901,
+   "lon": 11.739321,
+   "coord_source": "valgardena.it pin (OSM way 41950772 agrees)",
+   "ele_m": 2250,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2282.",
+   "hours": "Daily 09:00–17:00, 12 Dec 2026–4 Apr 2027.",
+   "phone": "+39 339 8212373",
+   "website": "https://www.troier.com",
+   "apres": false,
+   "note": "Small hut east of Seceda with a big view over the Dolomites UNESCO peaks.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-fermeda-2 Fermeda 2 17 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Troier",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/troier-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/troier-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/41950772"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Fermeda",
+   "aliases": [
+    "Fermeda Hütte",
+    "Rifugio Fermeda"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.591075,
+   "lon": 11.736832,
+   "coord_source": "valgardena.it pin (OSM way 127051060 agrees)",
+   "ele_m": 2111,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2117.",
+   "hours": "Daily 07:30–20:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 0471 1632522",
+   "website": "https://www.fermeda.com",
+   "apres": false,
+   "note": "Hut since 1937 at the Fermeda chairlift; lunch and dinner.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-fermeda-1 Fermeda 1 38 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Fermeda",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/fermeda-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/fermeda-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/127051060"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Cuca",
+   "aliases": [
+    "Cuca Hütte",
+    "Rifugio Cuca"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.587749,
+   "lon": 11.739814,
+   "coord_source": "valgardena.it pin (OSM way 152231003 agrees)",
+   "ele_m": 2020,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2049.",
+   "hours": "Daily 09:00–18:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 335 8060345",
+   "website": "https://www.cucaseceda.it",
+   "apres": false,
+   "note": "Traditional Tyrolean food in a proper alpine hut between Seceda and Col Raiser.",
+   "near": {
+    "lifts": [
+     "VG-L8 Fermeda (bottom) 84 m"
+    ],
+    "runs": [
+     "VG-fermeda-1 Fermeda 1 35 m",
+     "VG-colraiser-fermeda Colraiser - Fermeda 125 m",
+     "VG-fermeda-s-cristina Fermeda - S.Cristina 142 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Cuca",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/cuca-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/cuca-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/152231003"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Rifugio Col Raiser",
+   "aliases": [
+    "Almhotel Col Raiser",
+    "Col Raiser Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.585005,
+   "lon": 11.745192,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 2106,
+   "ele_source": "venue description",
+   "ele_note": "Col Raiser top 2103 m on the official map; DEM 2092.",
+   "hours": "Daily 07:00–23:00, 4 Dec 2026–4 Apr 2027 (hotel restaurant; lunch on the terrace, small gourmet room in the evening).",
+   "phone": "+39 0471 796302",
+   "website": "https://www.colraiser.com",
+   "apres": false,
+   "note": "Hotel restaurant beside the Col Raiser gondola top; sun terrace facing Sassolungo, small gourmet dining room in winter. Book for dinner.",
+   "near": {
+    "lifts": [
+     "VG-L14 Col Raiser (top) 21 m",
+     "VG-L12 Cisles (top) 161 m"
+    ],
+    "runs": [
+     "VG-colraiser-fermeda Colraiser - Fermeda 32 m",
+     "VG-gran-pela Gran Pela 38 m",
+     "VG-pitla-pela Pitla Pela 144 m",
+     "VG-pitla-pela-variante Pitla Pela Variante 144 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Col Raiser",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/almhotel-col-raiser/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/almhotel-col-raiser/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ]
+  },
+  {
+   "name": "Baita Odles",
+   "aliases": [
+    "Odles Hütte",
+    "Rifugio Odles"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.585574,
+   "lon": 11.745651,
+   "coord_source": "valgardena.it pin (OSM way 29751171 agrees)",
+   "ele_m": 2107,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2094.",
+   "hours": "Daily 08:30–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 338 2005571",
+   "website": "https://www.odles.info",
+   "apres": false,
+   "note": "Next to the Col Raiser top station; Tyrolean food with a view of the Odle.",
+   "near": {
+    "lifts": [
+     "VG-L14 Col Raiser (top) 73 m",
+     "VG-L12 Cisles (top) 177 m"
+    ],
+    "runs": [
+     "VG-colraiser-fermeda Colraiser - Fermeda 20 m",
+     "VG-gran-pela Gran Pela 88 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Odles",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/odles-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/odles-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/29751171"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Nëidia",
+   "aliases": [
+    "Neidia Hütte",
+    "Neidia Schwaige",
+    "Nëidia"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.58581,
+   "lon": 11.740029,
+   "coord_source": "valgardena.it pin (OSM way 237592903 agrees)",
+   "ele_m": 2000,
+   "ele_source": "venue description",
+   "ele_note": "DEM 2025.",
+   "hours": "Daily 09:00–16:30, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 338 7910872",
+   "website": "",
+   "apres": false,
+   "note": "Farm hut of the Puze farm; dishes made with its own farm produce.",
+   "near": {
+    "lifts": [
+     "VG-L8 Fermeda (bottom) 133 m"
+    ],
+    "runs": [
+     "VG-fermeda-s-cristina Fermeda - S.Cristina 34 m",
+     "VG-colraiser-fermeda Colraiser - Fermeda 51 m",
+     "VG-fermeda-1 Fermeda 1 75 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Nëidia",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/neidia-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/neidia-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/237592903"
+   ]
+  },
+  {
+   "name": "Baita Gamsblut",
+   "aliases": [
+    "Gamsblut Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.581002,
+   "lon": 11.740329,
+   "coord_source": "valgardena.it pin (OSM way 152231018 agrees)",
+   "ele_m": 1952,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 1936.",
+   "hours": "Daily 08:30–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 339 4007899",
+   "website": "https://www.gamsblut.it",
+   "apres": false,
+   "note": "Cosy, family-friendly hut with a panoramic terrace; breakfast and dinner by booking.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-fermeda-s-cristina Fermeda - S.Cristina 1 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Gamsblut",
+   "conflicts": [
+    "Phone: valgardena.it +39 339 4007899; OSM +39 338 8601244. OSM hours say Tue–Sun (closed Monday); tourism office says daily."
+   ],
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/gamsblut-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/gamsblut-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/152231018"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "rest day"
+   ]
+  },
+  {
+   "name": "Baita Sangon",
+   "aliases": [
+    "Sangon Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.576379,
+   "lon": 11.747303,
+   "coord_source": "valgardena.it pin (OSM way 121497030 agrees)",
+   "ele_m": 1823,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 1831.",
+   "hours": "Daily 08:30–17:30, 4 Dec 2026–28 Mar 2027.",
+   "phone": "+39 331 4273484",
+   "website": "https://www.sangon.it",
+   "apres": false,
+   "note": "At the foot of Seceda on the run down to Santa Cristina; homemade food and South Tyrolean (incl. natural) wines.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-colraiser Colraiser 36 m",
+     "VG-fermeda-s-cristina Fermeda - S.Cristina 83 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Sangon",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/sangon-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/sangon-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121497030"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Ciaulonch",
+   "aliases": [
+    "Ciaulonch Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.582824,
+   "lon": 11.752877,
+   "coord_source": "valgardena.it pin (OSM node 12872892182 agrees)",
+   "ele_m": 1951,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 09:00–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 338 7573150",
+   "website": "",
+   "apres": false,
+   "note": "Hut by a small lake with a mini zoo and playground; dinner on request.",
+   "near": {
+    "lifts": [
+     "VG-L12 Cisles (bottom) 147 m"
+    ],
+    "runs": [
+     "VG-pitla-pela Pitla Pela 88 m",
+     "VG-pitla-pela-variante Pitla Pela Variante 88 m",
+     "VG-colraiser Colraiser 147 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Ciaulonch",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/ciaulonch-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/ciaulonch-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/12872892182"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Juac",
+   "aliases": [
+    "Juac Hütte",
+    "Rifugio Juac"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.573082,
+   "lon": 11.749942,
+   "coord_source": "valgardena.it pin (OSM way 121497039 agrees)",
+   "ele_m": 1905,
+   "ele_source": "venue description",
+   "hours": "Daily 08:00–17:00, 25 Dec 2026–29 Mar 2027; open some evenings in winter.",
+   "phone": "+39 335 8082321",
+   "website": "https://www.juac.it",
+   "apres": false,
+   "note": "Quiet hut on the Juac pasture above Selva, a short walk off the Col Raiser–Selva runs; dorm beds. Opens later than the lifts.",
+   "near": {
+    "lifts": [],
+    "runs": []
+   },
+   "on_official_map": true,
+   "near_flag": "No official lift station within 400 m and no official run within 150 m.",
+   "map_label": "Juac",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/juac-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/juac-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121497039"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "near (off-piste access)"
+   ]
+  },
+  {
+   "name": "Baita Pramulin",
+   "aliases": [
+    "Pramulin Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Col Raiser",
+   "lat": 46.5681,
+   "lon": 11.7364,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1581,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 09:00–19:00, 5 Dec 2026–4 Apr 2027; Thursday evenings to 20:30.",
+   "phone": "+39 333 6202884",
+   "website": "",
+   "apres": false,
+   "note": "Family hut with playground and petting zoo; also reachable by car.",
+   "near": {
+    "lifts": [
+     "VG-L14 Col Raiser (bottom) 350 m",
+     "VG-L11 Gherdëina Ronda (top) 354 m"
+    ],
+    "runs": [
+     "VG-colraiser Colraiser 44 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Pramulin",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/pramulin-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/pramulin-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "near"
+   ]
+  },
+  {
+   "name": "Baita Curona",
+   "aliases": [
+    "Curona Hütte",
+    "Rifugio Curona"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.589305,
+   "lon": 11.722606,
+   "coord_source": "valgardena.it pin (OSM way 150974874 agrees)",
+   "ele_m": 2175,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2191.",
+   "hours": "Daily 09:00–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 339 5208704",
+   "website": "https://www.curona.it",
+   "apres": false,
+   "note": "Below the Odle on the Seceda–Ortisei side; comfortable hut with big views.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-la-longia La Longia 19 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Curona",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/curona-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/curona-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/150974874"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Costamula",
+   "aliases": [
+    "Restaurant Costamula"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.58463,
+   "lon": 11.694303,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1539,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 10:00–17:00 (to 18:00 on some days), dinner 19:00–23:00; 4 Dec 2026–29 Mar 2027.",
+   "phone": "+39 371 5676548",
+   "website": "https://www.costamula.com",
+   "apres": false,
+   "note": "Refined South Tyrolean cooking in a farmhouse from 1608, on the La Longia run down to Ortisei. Book for dinner.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-la-longia-furnes La Longia - Furnes 10 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Costamula",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/costamula/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/costamula/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "exact daily hours"
+   ]
+  },
+  {
+   "name": "Baita Pauli",
+   "aliases": [
+    "Pauli Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.5853,
+   "lon": 11.6948,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1565,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 339 3238833",
+   "website": "https://www.baitapauli.com",
+   "apres": true,
+   "note": "On the La Longia run from Seceda to Ortisei, about 10 minutes above the Seceda valley station. Grill and South Tyrolean dishes until 16:00, then après-ski.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-la-longia-furnes La Longia - Furnes 19 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_source": {
+    "url": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/baita-pauli/",
+    "says": "Tourism office hut page: food until 16:00, then après-ski."
+   },
+   "map_label": "Pauli",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/baita-pauli/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/baita-pauli/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Caffè Val d'Anna",
+   "aliases": [
+    "Café Restaurant Val d'Anna",
+    "Annatal"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Seceda",
+   "lat": 46.5801,
+   "lon": 11.687118,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1363,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 10:00–19:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 371 1240866",
+   "website": "https://www.valdanna.com",
+   "apres": false,
+   "note": "Café-restaurant in the Val d'Anna, about 1 km above Ortisei at the bottom of the La Longia run; also an easy walk from the village.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-la-longia-furnes La Longia - Furnes 14 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Val d'Anna / Annatal",
+   "edge": true,
+   "edge_note": "Close to Ortisei; the Area Head may prefer to hand it to Town Spots.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/caffe-val-danna-annatal/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/caffe-val-danna-annatal/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Rifugio Ciampinoi",
+   "aliases": [
+    "Ristorante Ciampinoi",
+    "Ciampinoi Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Ciampinoi",
+   "lat": 46.5388,
+   "lon": 11.753297,
+   "coord_source": "OSM way 426625750",
+   "ele_m": 2254,
+   "ele_source": "venue site and official map (Ciampinoi 2254 m)",
+   "ele_note": "DEM 2221.",
+   "hours": "Daily 08:00–17:00 (as shown for its last published season; 2026/27 dates not yet on the site). Opens with the lifts, call ahead.",
+   "phone": "+39 339 5617609",
+   "website": "https://www.ristorante-ciampinoi.com",
+   "apres": false,
+   "note": "At the top of the Ciampinoi gondola from Selva, start of the Saslong; bar and restaurant with Sassolungo views. Second number +39 0471 796196.",
+   "near": {
+    "lifts": [
+     "VG-L22 Piza Pranseies (top) 12 m",
+     "VG-L18 Sochers – Ciampinoi (top) 51 m"
+    ],
+    "runs": [
+     "VG-ciampinoi-piza-pranseies Ciampinoi - Piza Pranseies 22 m",
+     "VG-ciampinoi-4 Ciampinoi 4 39 m",
+     "VG-saslong Saslong 46 m",
+     "VG-ciampinoi-3 Ciampinoi 3 49 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Ciampinoi",
+   "source": "https://www.ristorante-ciampinoi.com",
+   "sources": [
+    "https://www.ristorante-ciampinoi.com",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/426625750"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Baita Saslonch",
+   "aliases": [
+    "Saslonch Hütte",
+    "Rifugio Saslong"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Ciampinoi",
+   "lat": 46.540562,
+   "lon": 11.753139,
+   "coord_source": "valgardena.it pin (OSM way 131188263 agrees)",
+   "ele_m": 2105,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2160.",
+   "hours": "Daily 08:30–18:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 339 8392560",
+   "website": "https://www.saslonch.com",
+   "apres": false,
+   "note": "Just below the Ciampinoi top; generous platters, soups and South Tyrolean classics from chef Karl.",
+   "near": {
+    "lifts": [
+     "VG-L22 Piza Pranseies (top) 195 m",
+     "VG-L18 Sochers – Ciampinoi (top) 216 m"
+    ],
+    "runs": [
+     "VG-saslong-b Saslong B 7 m",
+     "VG-ciampinoi-3 Ciampinoi 3 36 m",
+     "VG-saslong Saslong 58 m",
+     "VG-ciampinoi-4 Ciampinoi 4 146 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Saslonch",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/saslonch-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/saslonch-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/131188263"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Sochers Club",
+   "aliases": [
+    "Sochers"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Ciampinoi",
+   "lat": 46.543212,
+   "lon": 11.740798,
+   "coord_source": "OSM node 11621968283",
+   "ele_m": 1941,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 0471 792101",
+   "website": "",
+   "apres": false,
+   "note": "Restaurant at the Saslong gondola top / Sochers chairlift area on the Saslong side of Ciampinoi.",
+   "near": {
+    "lifts": [
+     "VG-L17 Saslong (top) 34 m",
+     "VG-L18 Sochers – Ciampinoi (bottom) 103 m",
+     "VG-L19 Sochers (bottom) 113 m"
+    ],
+    "runs": [
+     "VG-saslong-b Saslong B 41 m",
+     "VG-saslong Saslong 65 m",
+     "VG-sochers Sochers 72 m",
+     "VG-sochers-2 Sochers 2 72 m"
+    ]
+   },
+   "on_official_map": false,
+   "source": "https://www.openstreetmap.org/node/11621968283",
+   "sources": [
+    "https://www.openstreetmap.org/node/11621968283"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "still operating 2026/27",
+    "apres"
+   ]
+  },
+  {
+   "name": "Baita Cianel",
+   "aliases": [
+    "Cianel"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Ciampinoi",
+   "lat": 46.552535,
+   "lon": 11.740464,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1611,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Small hut on the lower slopes between Ciampinoi/Saslong and Santa Cristina.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-saslong-b Saslong B 93 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Cianel",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/cianel/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/cianel/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "near"
+   ]
+  },
+  {
+   "name": "Lisa's Alm",
+   "aliases": [
+    "Lisas Alm",
+    "lisas' alm"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Ciampinoi",
+   "lat": 46.552191,
+   "lon": 11.729171,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1591,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 09:00–18:00, 4 Dec 2026–6 Apr 2027; dinner Wednesday and Friday on request.",
+   "phone": "+39 339 7400659",
+   "website": "",
+   "apres": false,
+   "note": "Farm hut with homemade pasta and its own farm meat, on the lower Saslong side above Santa Cristina.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-saslong Saslong 48 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "lisas' alm",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/lisas-alm-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/lisas-alm-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "near"
+   ]
+  },
+  {
+   "name": "Monte Pana Dolomites Hotel (restaurant)",
+   "aliases": [
+    "Monte Pana"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Monte Pana",
+   "lat": 46.550907,
+   "lon": 11.718657,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1636,
+   "ele_source": "EU-DEM 25 m (official map Monte Pana 1667 m)",
+   "hours": "Daily 08:30–18:30, 3 Dec 2026–4 Apr 2027.",
+   "phone": "+39 0471 793600",
+   "website": "https://www.montepana.it",
+   "apres": false,
+   "note": "Hotel restaurant, bar and café with a sun terrace on the Monte Pana plateau, at the foot of Sassolungo.",
+   "near": {
+    "lifts": [
+     "VG-L24 Tschucky (bottom) 216 m",
+     "VG-L23 Mont de Seura (bottom) 227 m",
+     "VG-L24 Tschucky (top) 237 m"
+    ],
+    "runs": []
+   },
+   "on_official_map": true,
+   "map_label": "Monte Pana - Dolomites Hotel",
+   "edge": true,
+   "edge_note": "Hotel on the Monte Pana plateau (lift hub, also reached by road).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/monte-pana-dolomites-hotel/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/monte-pana-dolomites-hotel/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ]
+  },
+  {
+   "name": "Sas View",
+   "aliases": [
+    "Cendevaves Sas View"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Monte Pana",
+   "lat": 46.551468,
+   "lon": 11.713379,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1634,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:30–23:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 0471 792062",
+   "website": "https://www.cendevaves.it",
+   "apres": false,
+   "note": "Tyrolean-style restaurant with open kitchen and a terrace facing Sassolungo, by the Cendevaves lift at Monte Pana.",
+   "near": {
+    "lifts": [
+     "VG-L26 Puntea (bottom) 32 m",
+     "VG-L27 Cendevaves (bottom) 64 m",
+     "VG-L28 Parallel (bottom) 99 m"
+    ],
+    "runs": [
+     "VG-puntea-2 Puntea 2 21 m",
+     "VG-puntea-1 Puntea 1 33 m",
+     "VG-cendevaves-1 Cendevaves 1 51 m",
+     "VG-cendevaves-2 Cendevaves 2 51 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Sas View",
+   "edge": true,
+   "edge_note": "Hotel restaurant on the Monte Pana plateau.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/sas-view/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/sas-view/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ]
+  },
+  {
+   "name": "Baita Vallongia",
+   "aliases": [
+    "Vallongia Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Ciampinoi",
+   "lat": 46.533859,
+   "lon": 11.755254,
+   "coord_source": "valgardena.it pin (OSM way 255045727 agrees)",
+   "ele_m": 2040,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:30–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 338 7690757",
+   "website": "https://www.baita-vallongia.com",
+   "apres": false,
+   "note": "At the foot of Sassolungo facing the Sella; home cooking and a sunny terrace with deckchairs.",
+   "near": {
+    "lifts": [
+     "VG-L22 Piza Pranseies (bottom) 14 m",
+     "VG-L44 Piz Sella (top) 387 m"
+    ],
+    "runs": [
+     "VG-piz-sella-5-black Piz Sella 5 31 m",
+     "VG-piz-sella-5-red Piz Sella 5 31 m",
+     "VG-ciampinoi-5 Ciampinoi 5 53 m",
+     "VG-ciampinoi-5-variante Ciampinoi 5 - variante 53 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Vallongia",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/vallongia-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/vallongia-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/255045727"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Rifugio Emilio Comici",
+   "aliases": [
+    "Comici Hütte",
+    "Emilio-Comici-Hütte",
+    "E. Comici"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Comici / Piz Sella",
+   "lat": 46.52886,
+   "lon": 11.748066,
+   "coord_source": "valgardena.it pin (OSM way 41964731 agrees)",
+   "ele_m": 2153,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2146.",
+   "hours": "Daily 09:00–16:30, 3 Dec 2026–4 Apr 2027.",
+   "phone": "+39 0471 1930388",
+   "website": "https://www.rifugiocomici.com",
+   "apres": false,
+   "note": "Famous for fish and seafood at 2,150 m under Sassolungo; between the Comici I and Comici II chairlifts. Book ahead.",
+   "near": {
+    "lifts": [
+     "VG-L51 Comici 1 (top) 46 m",
+     "VG-L52 Comici 2 (bottom) 50 m",
+     "VG-L52 Comici 2 (top) 390 m"
+    ],
+    "runs": [
+     "VG-sef-red Sef 2 m",
+     "VG-sef-blue Sef 2 m",
+     "VG-comici-tramans Comici - Tramans 16 m",
+     "VG-comici-ii Comici II 17 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_checked": {
+    "url": "https://www.rifugiocomici.com/de/comici-nights",
+    "says": "No daily après; six themed 'Comici Dine & Dance' evenings (31 Dec 2026, 15 Jan, 29 Jan, 12 Feb, 19 Feb, 12 Mar 2027)."
+   },
+   "map_label": "E. Comici",
+   "conflicts": [
+    "Phone: valgardena.it +39 0471 1930388; OSM +39 0471 794121 (older number)."
+   ],
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/rifugio-emilio-comici/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/rifugio-emilio-comici/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/41964731"
+   ]
+  },
+  {
+   "name": "Piz Sella",
+   "aliases": [
+    "Rifugio Piz Sella",
+    "Piz Sella Restaurant"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Comici / Piz Sella",
+   "lat": 46.531886,
+   "lon": 11.750904,
+   "coord_source": "OSM way 1231665960",
+   "ele_m": 2201,
+   "ele_source": "EU-DEM 25 m",
+   "ele_note": "Official map labels Piz Sella 2284 m (the summit area).",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "Restaurant at the top of the Piz Sella cable car from Plan de Gralba.",
+   "near": {
+    "lifts": [
+     "VG-L44 Piz Sella (top) 14 m",
+     "VG-L52 Comici 2 (top) 46 m",
+     "VG-L52 Comici 2 (bottom) 377 m"
+    ],
+    "runs": [
+     "VG-piz-sella-5-black Piz Sella 5 15 m",
+     "VG-piz-sella-5-red Piz Sella 5 15 m",
+     "VG-paprica Paprica 31 m",
+     "VG-comici-ii Comici II 35 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Piz Sella",
+   "source": "https://www.openstreetmap.org/way/1231665960",
+   "sources": [
+    "https://www.openstreetmap.org/way/1231665960",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "website",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Sa Sela",
+   "aliases": [
+    "Sa-Sela Hütte",
+    "Sa Sela"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Comici / Piz Sella",
+   "lat": 46.522351,
+   "lon": 11.754958,
+   "coord_source": "valgardena.it pin (OSM way 255045739 nearby)",
+   "ele_m": 2102,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:30–16:30, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 339 3320509",
+   "website": "",
+   "apres": false,
+   "note": "Proper alpine hut at the foot of Sassolungo with Tyrolean food and a big playground.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-gran-paradiso Gran Paradiso 49 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Sa Sela",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/sa-sela-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/sa-sela-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/255045739"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Gran Paradiso",
+   "aliases": [
+    "Gran Paradiso Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Plan de Gralba",
+   "lat": 46.525441,
+   "lon": 11.758786,
+   "coord_source": "valgardena.it pin (OSM way 347599100 agrees)",
+   "ele_m": 2030,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 2015.",
+   "hours": "Daily 09:00–16:00, 5 Dec 2026–4 Apr 2027.",
+   "phone": "",
+   "website": "https://www.granparadiso-huette.it",
+   "apres": false,
+   "note": "Hut at the top of the Gran Paradiso chairlift from Plan de Gralba, on the Sella Ronda route towards Passo Sella.",
+   "near": {
+    "lifts": [
+     "VG-L50 Gran Paradiso (bottom) 30 m",
+     "VG-L53 Sotsaslong (bottom) 58 m",
+     "VG-L51 Comici 1 (bottom) 121 m"
+    ],
+    "runs": [
+     "VG-gran-paradiso Gran Paradiso 21 m",
+     "VG-gran-paradiso-piz-seteur Gran Paradiso - Piz Seteur 35 m",
+     "VG-sotsaslong Sotsaslong 75 m",
+     "VG-sef-red Sef 119 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Gran Paradiso",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/gran-paradiso-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/gran-paradiso-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/347599100"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "phone"
+   ]
+  },
+  {
+   "name": "Baita Ciavaz",
+   "aliases": [
+    "Ciavaz Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Plan de Gralba",
+   "lat": 46.523925,
+   "lon": 11.765049,
+   "coord_source": "valgardena.it pin (OSM way 1288962057 agrees)",
+   "ele_m": 2021,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:00–18:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 335 6159953",
+   "website": "https://www.baitaciavaz.it",
+   "apres": false,
+   "note": "Sun terrace, playground and animals, on the Sella Ronda side between Plan de Gralba and Passo Sella.",
+   "near": {
+    "lifts": [
+     "VG-L49 Città dei Sassi (bottom) 64 m",
+     "VG-L45 Piz Setëur 1 (top) 283 m",
+     "VG-L48 Piz Setëur – Sole (top) 286 m"
+    ],
+    "runs": [
+     "VG-piz-seteur-citta-dei-sassi Piz Seteur - Città dei Sassi 35 m",
+     "VG-sole-piz-seteur Sole/Piz Seteur 97 m (DSS label point only)",
+     "VG-falk Falk 123 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Ciavaz",
+   "conflicts": [
+    "Phone: valgardena.it +39 335 6159953; OSM +39 377 395 8817."
+   ],
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/ciavaz-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/ciavaz-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/1288962057"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Utia Sole",
+   "aliases": [
+    "Baita Sole",
+    "Sole Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Plan de Gralba",
+   "lat": 46.524267,
+   "lon": 11.767352,
+   "coord_source": "valgardena.it pin (OSM way 707430597 agrees)",
+   "ele_m": 1995,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 09:00–17:00, 5 Dec 2026–4 Apr 2027.",
+   "phone": "+39 0471 773333",
+   "website": "https://www.utiasole.it",
+   "apres": false,
+   "note": "Near the Sole chairlift towards Passo Sella, facing the Sella group.",
+   "near": {
+    "lifts": [
+     "VG-L48 Piz Setëur – Sole (bottom) 199 m",
+     "VG-L49 Città dei Sassi (bottom) 226 m",
+     "VG-L45 Piz Setëur 1 (top) 361 m"
+    ],
+    "runs": [
+     "VG-falk Falk 88 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Utia Sole",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/utia-sole-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/utia-sole-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/707430597"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Piz Setëur",
+   "aliases": [
+    "Piz Seteur Hütte",
+    "Piz Seteur"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Plan de Gralba",
+   "lat": 46.5261,
+   "lon": 11.7631,
+   "coord_source": "valgardena.it pin (OSM node 11952338555 agrees)",
+   "ele_m": 2053,
+   "ele_source": "EU-DEM 25 m",
+   "ele_note": "Official map labels Piz Seteur 2063 m.",
+   "hours": "Daily 08:00–17:00, 4 Dec 2026–5 Apr 2027.",
+   "phone": "+39 0471 773767",
+   "website": "https://www.pizseteur.it",
+   "apres": false,
+   "note": "At the top of the Piz Seteur lifts above Plan de Gralba; wide panorama. A pub sits in the same spot (OSM).",
+   "near": {
+    "lifts": [
+     "VG-L48 Piz Setëur – Sole (top) 30 m",
+     "VG-L45 Piz Setëur 1 (top) 47 m",
+     "VG-L46 Piz Setëur 2 (bottom) 274 m"
+    ],
+    "runs": [
+     "VG-falk Falk 23 m",
+     "VG-piz-seteur-citta-dei-sassi Piz Seteur - Città dei Sassi 55 m",
+     "VG-gran-paradiso-piz-seteur Gran Paradiso - Piz Seteur 131 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Piz Setëur",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/piz-seteur/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/piz-seteur/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/11952338555"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Ciadinat",
+   "aliases": [
+    "Ciadinat Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Plan de Gralba",
+   "lat": 46.534126,
+   "lon": 11.759126,
+   "coord_source": "valgardena.it pin (OSM node 11618972132 agrees)",
+   "ele_m": 2007,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:30–16:30, 4 Dec 2026–4 Apr 2027; dinners on request (to 22:00).",
+   "phone": "+39 333 5959277",
+   "website": "https://www.ciadinat.it",
+   "apres": false,
+   "note": "Traditional hut dating from 1857, between Ciampinoi and Plan de Gralba; dinners on request.",
+   "near": {
+    "lifts": [
+     "VG-L22 Piza Pranseies (bottom) 297 m"
+    ],
+    "runs": [
+     "VG-ciampinoi-6 Ciampinoi 6 24 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Ciadinat",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/ciadinat-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/ciadinat-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/11618972132"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Pra Valentini",
+   "aliases": [
+    "Prà Valentini"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Ciampinoi",
+   "lat": 46.547545,
+   "lon": 11.766803,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1594,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 10:00–23:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 346 7857595",
+   "website": "https://www.pravalentini.it",
+   "apres": true,
+   "note": "Homemade burgers and pasta, with après-ski; on the lower slopes just above Selva.",
+   "near": {
+    "lifts": [
+     "VG-L33 Fungeia (bottom) 102 m",
+     "VG-L33 Fungeia (top) 132 m",
+     "VG-L29 Ciampinoi (bottom) 283 m"
+    ],
+    "runs": [
+     "VG-fungeia-campo-freina Fungeia - Campo Freina 24 m",
+     "VG-collegamento-ciampinoi-costabella Collegamento Ciampinoi - Costabella 75 m",
+     "VG-spacca-ossi-funtanes Spacca Ossi / Funtanes 96 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_source": {
+    "url": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/pra-valentini/",
+    "says": "Tourism office hut page lists après-ski."
+   },
+   "map_label": "Pra Valentini",
+   "edge": true,
+   "edge_note": "On the slope edge of Selva village.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/pra-valentini/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/pra-valentini/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "near"
+   ]
+  },
+  {
+   "name": "Dantercëpies Mountain Lounge",
+   "aliases": [
+    "Rifugio Dantercepies",
+    "Dantercepies Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Dantercepies",
+   "lat": 46.553792,
+   "lon": 11.799851,
+   "coord_source": "valgardena.it pin (OSM node 11618860963 agrees)",
+   "ele_m": 2300,
+   "ele_source": "official map (Dantercepies 2300 m) and venue",
+   "ele_note": "DEM 2289.",
+   "hours": "Daily 08:30–18:00, 3 Dec 2026–6 Apr 2027.",
+   "phone": "+39 335 1050389",
+   "website": "https://www.dantercepies.com",
+   "apres": false,
+   "note": "At the top of the Dantercepies gondola above Passo Gardena, on the Val Gardena–Alta Badia border; Tyrolean food and wide views.",
+   "near": {
+    "lifts": [
+     "VG-L40 Dantercepies II (top) 11 m",
+     "VG-L41 Cir (top) 380 m"
+    ],
+    "runs": [
+     "VG-frea Frea 17 m",
+     "VG-dantercepies-red Dantercepies 32 m",
+     "VG-dantercepies-blue Dantercepies 32 m",
+     "VG-val-setus-red Val Setus 48 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Dantercëpies Mountain Lounge",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/dantercepies-mountain-lounge-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/dantercepies-mountain-lounge-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/11618860963"
+   ]
+  },
+  {
+   "name": "Baita Panorama",
+   "aliases": [
+    "Panorama Hütte",
+    "Rifugio Panorama"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Dantercepies",
+   "lat": 46.552029,
+   "lon": 11.793737,
+   "coord_source": "valgardena.it pin (OSM node 11618899280 agrees)",
+   "ele_m": 2130,
+   "ele_source": "venue description",
+   "ele_note": "DEM 2114.",
+   "hours": "Daily 09:00–17:00, 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 335 7073056",
+   "website": "https://www.baitapanorama.it",
+   "apres": false,
+   "note": "Five minutes from the Dantercepies gondola mid-station; table service, homemade cakes, sun terrace and playground. Table booking online.",
+   "near": {
+    "lifts": [
+     "VG-L43 Panorama (bottom) 48 m",
+     "VG-L30 Dantercepies I (top) 185 m",
+     "VG-L40 Dantercepies II (bottom) 187 m"
+    ],
+    "runs": [
+     "VG-dantercepies-red Dantercepies 37 m",
+     "VG-dantercepies-blue Dantercepies 37 m",
+     "VG-panorama Panorama 51 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Panorama",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/panorama-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/panorama-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/11618899280"
+   ]
+  },
+  {
+   "name": "Baita Pastura",
+   "aliases": [
+    "Col Pastura",
+    "Pastura Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Dantercepies",
+   "lat": 46.553017,
+   "lon": 11.769157,
+   "coord_source": "valgardena.it pin (OSM node 11618897829 agrees)",
+   "ele_m": 1746,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:00–17:00, 4 Dec 2026–3 Apr 2027.",
+   "phone": "+39 338 3172653",
+   "website": "https://www.col-pastura.it",
+   "apres": false,
+   "note": "Sheltered sunny terrace and local dishes on the lower Dantercepies slopes above Selva.",
+   "near": {
+    "lifts": [
+     "VG-L31 Costabella (top) 56 m",
+     "VG-L30 Dantercepies I (bottom) 308 m",
+     "VG-L31 Costabella (bottom) 399 m"
+    ],
+    "runs": [
+     "VG-costabella Costabella 54 m",
+     "VG-variante-costabella Variante Costabella 55 m (DSS label point only)"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Pastura",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/pastura-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/pastura-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/11618897829"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Baita Ciampac",
+   "aliases": [
+    "Ciampac Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Dantercepies",
+   "lat": 46.56177,
+   "lon": 11.770456,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 1610,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:30–19:00, 4 Dec 2026–4 Apr 2027; candlelight dinner Tuesdays and Thursdays (to 22:00).",
+   "phone": "+39 0471 794576",
+   "website": "https://www.baitaciampac.com",
+   "apres": false,
+   "note": "Hut at the Selva end of the Dantercepies area; candlelight dinners twice a week.",
+   "near": {
+    "lifts": [
+     "VG-L25 Val (bottom) 35 m"
+    ],
+    "runs": [
+     "VG-vallelunga Vallelunga 24 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Ciampac",
+   "edge": true,
+   "edge_note": "On the slope edge of Selva village.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/ciampac-hut/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/ciampac-hut/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "near"
+   ]
+  },
+  {
+   "name": "Hospiz Passo Gardena",
+   "aliases": [
+    "Hospiz Grödner Joch",
+    "Ospizio Passo Gardena"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Passo Gardena",
+   "lat": 46.549632,
+   "lon": 11.806541,
+   "coord_source": "valgardena.it pin",
+   "ele_m": 2121,
+   "ele_source": "official Alta Badia map (Passo Gardena 2121 m)",
+   "ele_note": "The Val Gardena map labels the pass 2137 m; DEM 2118.",
+   "hours": "Daily 08:00–18:00, 3 Dec 2026–3 Apr 2027.",
+   "phone": "+39 0471 1553501",
+   "website": "https://www.hospizpassogardena.com",
+   "apres": false,
+   "note": "Hotel restaurant right on the Passo Gardena pass, between the Dantercepies and Cir/Frara lifts; open to non-guests.",
+   "near": {
+    "lifts": [
+     "VG-L41 Cir (bottom) 51 m",
+     "VG-L42 Val Setus (bottom) 354 m"
+    ],
+    "runs": [
+     "VG-val-setus-red Val Setus 48 m",
+     "VG-val-setus-red-4_216219 Val Setus 48 m",
+     "VG-frea Frea 56 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Hospiz",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/hospiz-passo-gardena/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/hospiz-passo-gardena/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ]
+  },
+  {
+   "name": "Chalet Resciesa",
+   "aliases": [
+    "Chalet Raschötz"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Rasciesa",
+   "lat": 46.59768,
+   "lon": 11.67881,
+   "coord_source": "valgardena.it pin (OSM way 41878006 agrees)",
+   "ele_m": 2103,
+   "ele_source": "OSM ele tag",
+   "hours": "Daily 09:00–16:00, 25 Dec 2026–28 Mar 2027.",
+   "phone": "+39 331 6711056",
+   "website": "https://www.chaletresciesa.it",
+   "apres": false,
+   "note": "South Tyrolean dishes near the top of the Rasciesa funicular above Ortisei.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-resciesa-furnes Resciesa - Furnes 51 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Chalet Resciesa",
+   "edge": true,
+   "edge_note": "Rasciesa is a funicular sledging/walking mountain on the Val Gardena pass with no ski runs and no piste link to Seceda.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/chalet-resciesa/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/chalet-resciesa/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/41878006"
+   ]
+  },
+  {
+   "name": "Baita Cason",
+   "aliases": [
+    "Cason Saltnerhütte",
+    "Saltner Hütte Raschötz"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Rasciesa",
+   "lat": 46.598599,
+   "lon": 11.681742,
+   "coord_source": "valgardena.it pin (OSM way 41878008 agrees)",
+   "ele_m": 2118,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Daily 08:30–16:00, 26 Dec 2026–7 Mar 2027.",
+   "phone": "+39 348 8223647",
+   "website": "",
+   "apres": false,
+   "note": "Five minutes from the Rasciesa funicular top; calm spot for families.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "VG-resciesa-furnes Resciesa - Furnes 90 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Cason (assumed to be this one)",
+   "edge": true,
+   "edge_note": "Rasciesa: no ski runs. The map label 'Cason' could also mean the summer-only Cason at Mont de Sëura.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/baita-cason-saltnerhuette/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/baita-cason-saltnerhuette/",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/41878008"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "which hut the map label means",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Utia de Resciesa",
+   "aliases": [
+    "Rifugio Resciesa",
+    "Schutzhütte Raschötz",
+    "Raschötz Hütte"
+   ],
+   "valley": "Val Gardena",
+   "sub_area": "Rasciesa",
+   "lat": 46.600446,
+   "lon": 11.662151,
+   "coord_source": "OSM way 41875349",
+   "ele_m": 2170,
+   "ele_source": "OSM ele tag",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 328 3345986",
+   "website": "http://www.rifugioresciesa.com/",
+   "apres": false,
+   "note": "Mountain hut on the Rasciesa ridge, a walk from the funicular top.",
+   "near": {
+    "lifts": [],
+    "runs": []
+   },
+   "on_official_map": true,
+   "near_flag": "No official lift station within 400 m and no official run within 150 m.",
+   "map_label": "Utia de Resciesa / Raschötz Hütte",
+   "edge": true,
+   "edge_note": "Rasciesa: no ski runs. The map shows two labels here; they may be one hut or two.",
+   "source": "https://www.openstreetmap.org/way/41875349",
+   "sources": [
+    "https://www.openstreetmap.org/way/41875349",
+    "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "winter opening",
+    "hours",
+    "one or two huts"
+   ]
+  },
+  {
+   "name": "Rifugio Jimmi",
+   "aliases": [
+    "Jimmy Hütte",
+    "Jimmi Hütte",
+    "Rifugio Jimmy",
+    "Ütia Jimmi"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Passo Gardena",
+   "lat": 46.5561,
+   "lon": 11.8107,
+   "coord_source": "altabadia.org pin (OSM way 42108886 agrees)",
+   "ele_m": 2222,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 09:00–17:00 in winter (2026/27 dates not published; lifts run 4 Dec 2026–4 Apr 2027).",
+   "phone": "+39 377 3203130",
+   "website": "https://www.jimmihuette.it/it/",
+   "apres": false,
+   "note": "Above Passo Gardena by the Cir/Jimmi lifts on the Colfosco side; sun terrace with Sella and Sassolungo views, Tyrolean rooms. Book online. Second number +39 0471 836776.",
+   "near": {
+    "lifts": [
+     "AB-L40 Frara (top) 86 m"
+    ],
+    "runs": [
+     "AB-40-frara Frara 6 m",
+     "AB-41-frara-val-setus Frara - Val Setus 9 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_checked": {
+    "url": "https://www.jimmihuette.it/it/",
+    "says": "Venue site: no après, DJ or bar party mentioned; daytime 09:00–17:00."
+   },
+   "map_label": "Jimmi",
+   "source": "https://www.jimmihuette.it/it/",
+   "sources": [
+    "https://www.jimmihuette.it/it/",
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/jimmi-hut",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42108886"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "season dates"
+   ]
+  },
+  {
+   "name": "Ütia Col Pradat",
+   "aliases": [
+    "Rifugio Col Pradat",
+    "Col Pradat Hütte",
+    "Col Pradat Lodge"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Colfosco",
+   "lat": 46.5615,
+   "lon": 11.8591,
+   "coord_source": "altabadia.org pin (OSM way 490383046 agrees)",
+   "ele_m": 2038,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 09:00–24:00, early December to mid-April (venue's general season; exact 2026/27 dates not posted).",
+   "phone": "+39 0471 836188",
+   "website": "https://www.colpradat.com",
+   "apres": true,
+   "note": "Next to the Col Pradat lift top under Sassongher; terrace looking into the Val de Mesdì and towards Marmolada. Also a small lodge; its site has an après-ski events page.",
+   "near": {
+    "lifts": [
+     "AB-L45 Col Pradat (top) 42 m"
+    ],
+    "runs": [
+     "AB-45A Variante Col Pradat 62 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_source": {
+    "url": "https://www.colpradat.com",
+    "says": "Venue site has an 'Apres Ski' events page (content not readable); open to 24:00. Details unconfirmed."
+   },
+   "map_label": "ColPradat",
+   "source": "https://www.colpradat.com",
+   "sources": [
+    "https://www.colpradat.com",
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-col-pradat",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/490383046"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "season dates",
+    "apres"
+   ]
+  },
+  {
+   "name": "Rifugio Edelweiss",
+   "aliases": [
+    "Ütia Edelweiss",
+    "Edelweisshütte"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Colfosco",
+   "lat": 46.5636,
+   "lon": 11.8533,
+   "coord_source": "altabadia.org pin (OSM way 42141392 agrees)",
+   "ele_m": 1822,
+   "ele_source": "official Alta Badia map",
+   "hours": "Opens with the lifts, call ahead. Hut dinner Thursdays by booking (snowcat transfer).",
+   "phone": "+39 0471 836024",
+   "website": "http://www.rifugioedelweiss.it",
+   "apres": false,
+   "note": "On the Colfosco slopes by the Stella Alpina/Forcelles chairlift bottoms; Ladin and Mediterranean dishes, popular Sella Ronda stop.",
+   "near": {
+    "lifts": [
+     "AB-L49 Stella Alpina (bottom) 49 m",
+     "AB-L50 Forcelles (bottom) 160 m",
+     "AB-L46 Colfosco (top) 235 m"
+    ],
+    "runs": [
+     "AB-45A Variante Col Pradat 30 m",
+     "AB-45 Col Pradat 32 m",
+     "AB-49 Stella Alpina 73 m",
+     "AB-49A Stella Alpina variante 73 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Edelweiss",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/edelweiss-hut",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/edelweiss-hut",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42141392"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Ütia Forcelles",
+   "aliases": [
+    "Rifugio Forcelles"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Colfosco",
+   "lat": 46.558603,
+   "lon": 11.841296,
+   "coord_source": "OSM way 1566949306",
+   "ele_m": 2101,
+   "ele_source": "OSM ele tag",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 333 9393995",
+   "website": "https://www.utiaforcelles.it/",
+   "apres": false,
+   "note": "Near the Forcelles chairlift top above Colfosco (run AB-50).",
+   "near": {
+    "lifts": [
+     "AB-L50 Forcelles (top) 93 m"
+    ],
+    "runs": [
+     "AB-50 Forcelles 28 m"
+    ]
+   },
+   "on_official_map": false,
+   "source": "https://www.openstreetmap.org/way/1566949306",
+   "sources": [
+    "https://www.openstreetmap.org/way/1566949306",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "opening status 2026/27",
+    "not on the 2026/27 map or tourism list"
+   ]
+  },
+  {
+   "name": "Ristorante Mesoles",
+   "aliases": [
+    "Mesoles"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Colfosco",
+   "lat": 46.5489,
+   "lon": 11.8364,
+   "coord_source": "altabadia.org pin (OSM way 42150263 agrees)",
+   "ele_m": 1730,
+   "ele_source": "official Alta Badia map",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 0471 836023",
+   "website": "http://www.mesoles.it",
+   "apres": false,
+   "note": "Roadside restaurant on the way up to Passo Gardena, beside the Frara run (AB-40); large car park.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "AB-40-frara Frara 80 m",
+     "AB-40-frara-sodlisia Frara - Sodlisia 80 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Mesoles",
+   "conflicts": [
+    "Phone: altabadia.org +39 0471 836023; OSM +39 0471 836822."
+   ],
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-mesoles",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-mesoles",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42150263"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Rifugio Col Alt",
+   "aliases": [
+    "Ütia Col Alt",
+    "Rifugio Col Alto"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Col Alt",
+   "lat": 46.552651,
+   "lon": 11.886325,
+   "coord_source": "OSM way 42265456",
+   "ele_m": 1980,
+   "ele_source": "OSM ele tag",
+   "ele_note": "DEM 1956.",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 0471 836324",
+   "website": "https://rifugiocolalt.it",
+   "apres": false,
+   "note": "At the top of the Col Alto gondola from Corvara; restaurant plus a self-service corner (OSM).",
+   "near": {
+    "lifts": [
+     "AB-L1 Col Alto (top) 2 m",
+     "AB-L2 Braia Fraida (bottom) 377 m"
+    ],
+    "runs": [
+     "AB-4 Col Alt 4 18 m",
+     "AB-x-col-alt-braia-fraida Col Alt - Braia Fraida 18 m"
+    ]
+   },
+   "on_official_map": false,
+   "map_note": "Not named on the 2026/27 map; the Col Alto gondola top is.",
+   "source": "https://www.openstreetmap.org/way/42265456",
+   "sources": [
+    "https://www.openstreetmap.org/way/42265456",
+    "https://www.alta-badia.org/de/freizeit-aktiv/berge-wandern/huetteninfo-alta-badia/",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website (certificate error when read)",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "Ütia Piz Arlara",
+   "aliases": [
+    "Piz Arlara",
+    "Rifugio Piz Arlara"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Col Alt",
+   "lat": 46.5492,
+   "lon": 11.8989,
+   "coord_source": "altabadia.org pin (OSM way 42265455 agrees)",
+   "ele_m": 2040,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 09:00–17:00, kitchen 10:00–16:00; 4 Dec 2026–4 Apr 2027. Daytime only.",
+   "phone": "+39 329 0656602",
+   "website": "http://www.pizarlara.it",
+   "apres": false,
+   "note": "At the top of the Arlara chairlift; Ladin and Tyrolean cooking with a Mediterranean touch, run by the Vittur family. Aperitifs and food events.",
+   "near": {
+    "lifts": [
+     "AB-L21 Arlara (top) 29 m",
+     "AB-L32 Pre Ciablun (bottom) 53 m"
+    ],
+    "runs": [
+     "AB-6A Arlara - Pralongiá  II 13 m",
+     "AB-5-arlara Arlara 36 m",
+     "AB-5-braia-fraida-arlara Braia Fraida - Arlara 36 m",
+     "AB-5-col-alt-5 Col Alt 5 36 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Piz Arlara",
+   "source": "http://www.pizarlara.it",
+   "sources": [
+    "http://www.pizarlara.it",
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/piz-arlara",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42265455"
+   ]
+  },
+  {
+   "name": "Ütia Boconara",
+   "aliases": [
+    "Rifugio Boconara",
+    "Boconara 1927"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Col Alt",
+   "lat": 46.5427,
+   "lon": 11.8886,
+   "coord_source": "altabadia.org pin (OSM way 252339997 agrees)",
+   "ele_m": 1680,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 08:45–18:45, kitchen 11:30–15:30; 4 Dec 2026–4 Apr 2027. Dinner Wednesday and Friday by booking.",
+   "phone": "+39 0471 836780",
+   "website": "http://www.boconara.com",
+   "apres": false,
+   "note": "Cosy, quiet hut on the Arlara slopes above Corvara; traditional dishes from local produce.",
+   "near": {
+    "lifts": [
+     "AB-L14 Pralongià I (top) 305 m",
+     "AB-L13 Capanna Nera (top) 311 m",
+     "AB-L21 Arlara (bottom) 382 m"
+    ],
+    "runs": [
+     "AB-5-arlara Arlara 75 m",
+     "AB-5-braia-fraida-arlara Braia Fraida - Arlara 75 m",
+     "AB-5-col-alt-5 Col Alt 5 75 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Boconara",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/boconara-hut",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/boconara-hut",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/252339997"
+   ]
+  },
+  {
+   "name": "Piz Boè Alpine Lounge",
+   "aliases": [
+    "Rifugio Piz Boè",
+    "Boè Alpine Lounge",
+    "Kelina",
+    "Amiré",
+    "Pizza Boè"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Boè",
+   "lat": 46.526612,
+   "lon": 11.862638,
+   "coord_source": "altabadia.org pin (OSM node 8486382365 agrees)",
+   "ele_m": 2224,
+   "ele_source": "official Alta Badia map",
+   "ele_note": "Venue says 2,200 m; OSM ele 2198.",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 0471 1888166",
+   "website": "http://www.boealpinelounge.it",
+   "apres": false,
+   "note": "Modern hut beside the Boè gondola top: KELINA fine dining (book), AMIRÉ lounge/bistro and self-service Piz(za) Boè. Season-closing vintage party on 4 Apr 2027.",
+   "near": {
+    "lifts": [
+     "AB-L19 Boè (top) 21 m",
+     "AB-L20 Vallon (bottom) 118 m"
+    ],
+    "runs": [
+     "AB-22 Boé - Campolongo 3 m",
+     "AB-1-boe Boé 71 m",
+     "AB-1-vallon Vallon 71 m",
+     "AB-x-collegamento-boe-vallon Collegamento Boé - Vallon 71 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Piz Boé Alpine Lounge",
+   "source": "https://www.boealpinelounge.it/",
+   "sources": [
+    "https://www.boealpinelounge.it/",
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/piz-boe-alpine-lounge",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/8486382365"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Ütia Crëp de Munt",
+   "aliases": [
+    "Rifugio Crëp de Munt",
+    "Crep de Mont"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Boè",
+   "lat": 46.5303,
+   "lon": 11.8754,
+   "coord_source": "altabadia.org pin (OSM way 42313113 agrees)",
+   "ele_m": 2000,
+   "ele_source": "official Alta Badia map and venue",
+   "hours": "Daily for lunch (exact hours not published). Opens with the lifts, call ahead.",
+   "phone": "+39 349 3574435",
+   "website": "http://www.crepdemunt.it",
+   "apres": false,
+   "note": "Right on the slopes by the Crep de Mont chairlift, family-run, terrace facing Marmolada. Winter Tuesday evenings for skinners/snowshoers; dinner by booking.",
+   "near": {
+    "lifts": [
+     "AB-L17 Crep de Mont (top) 18 m"
+    ],
+    "runs": [
+     "AB-1A Boé variante 0 m",
+     "AB-2-crep-de-mont Crep De Mont 112 m",
+     "AB-2-boe-crep-de-mont Boé - Crep de Mont 112 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Crëp deMunt",
+   "source": "https://www.crepdemunt.it/",
+   "sources": [
+    "https://www.crepdemunt.it/",
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-crep-de-munt",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42313113"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Rifugio Pralongià",
+   "aliases": [
+    "Ütia Pralongià",
+    "Pralongiá hut",
+    "Rifugio Alpino Pralongiá"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Pralongià",
+   "lat": 46.533609,
+   "lon": 11.916561,
+   "coord_source": "altabadia.org pin (OSM way 199512074 agrees)",
+   "ele_m": 2157,
+   "ele_source": "official Alta Badia map",
+   "ele_note": "Venue says 2,200 m; DEM 2118.",
+   "hours": "Daily 08:00–17:00, hot food 11:30–15:30; 5 Dec 2026–4 Apr 2027.",
+   "phone": "+39 0471 836072",
+   "website": "http://www.pralongia.it",
+   "apres": false,
+   "note": "On top of the Pralongià plateau where several chairlifts meet; alpine cooking with an Italian touch, rooms too.",
+   "near": {
+    "lifts": [
+     "AM-L27 Incisa (top) 48 m"
+    ],
+    "runs": [
+     "AB-9-pralongia-san-cassiano Pralongiá - San Cassiano 64 m (DSS label point only)",
+     "AB-9-piz-sorega-b-armentarola Piz Sorega B - Armentarola 110 m",
+     "AB-8-capanna-nera Capanna Nera 120 m",
+     "AB-8-costes-da-l-ega Costes da l'Ega 120 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_checked": {
+    "url": "http://www.pralongia.it",
+    "says": "Venue site: dining, spa and rooms; no après mentioned."
+   },
+   "map_label": "Pralongiá",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pralongia-hut",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pralongia-hut",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/199512074"
+   ]
+  },
+  {
+   "name": "Ütia Punta Trieste",
+   "aliases": [
+    "Rifugio Punta Trieste"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Pralongià",
+   "lat": 46.5348,
+   "lon": 11.9048,
+   "coord_source": "altabadia.org pin (OSM way 120735723 agrees)",
+   "ele_m": 2028,
+   "ele_source": "official Alta Badia map",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 0471 836643",
+   "website": "http://www.puntatrieste.it",
+   "apres": false,
+   "note": "On the Pralongià plateau, reached by the Pralongià chairlift from the Planac car park (Corvara golf course); views to Marmolada and Sella.",
+   "near": {
+    "lifts": [
+     "AB-L15 Pralongià (top) 47 m"
+    ],
+    "runs": [
+     "AB-21B-pralongia-punta-trieste Pralongiá  - Punta Trieste 15 m",
+     "AB-21A Seggiovia Pralongiá 15 m",
+     "AB-21B-seggiovia-pralongia Seggiovia Pralongiá 15 m",
+     "AB-21B-seggiovia-pralongia-p-ta-trieste-rif-marmotta Seggiovia Pralongiá (P.ta Trieste - Rif. Marmotta) 15 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "PuntaTrieste",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-punta-trieste",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-punta-trieste",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/120735723"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Ütia La Marmotta",
+   "aliases": [
+    "Rifugio La Marmotta",
+    "La Marmota"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Pralongià",
+   "lat": 46.530123,
+   "lon": 11.901627,
+   "coord_source": "OSM way 42315706",
+   "ele_m": 1950,
+   "ele_source": "OSM ele tag",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 338 8562094",
+   "website": "",
+   "apres": false,
+   "note": "Small hut on the Pralongià runs (AB-21 / AB-21A area).",
+   "near": {
+    "lifts": [
+     "AM-L27 Incisa (bottom) 178 m"
+    ],
+    "runs": [
+     "AB-21A Seggiovia Pralongiá 27 m",
+     "AB-21B-seggiovia-pralongia Seggiovia Pralongiá 27 m",
+     "AB-21B-seggiovia-pralongia-p-ta-trieste-rif-marmotta Seggiovia Pralongiá (P.ta Trieste - Rif. Marmotta) 27 m",
+     "AB-21B-pralongia-punta-trieste Pralongiá  - Punta Trieste 66 m"
+    ]
+   },
+   "on_official_map": false,
+   "source": "https://www.openstreetmap.org/way/42315706",
+   "sources": [
+    "https://www.openstreetmap.org/way/42315706",
+    "https://www.alta-badia.org/de/freizeit-aktiv/berge-wandern/huetteninfo-alta-badia/"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "map label (an unnamed altitude may be this hut)"
+   ]
+  },
+  {
+   "name": "Rifugio Capanna Nera",
+   "aliases": [
+    "Capanna Nera hut",
+    "Ütia Capanna Nera"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Pralongià",
+   "lat": 46.5404,
+   "lon": 11.8945,
+   "coord_source": "altabadia.org pin (OSM way 42315968 agrees)",
+   "ele_m": 1778,
+   "ele_source": "OSM ele tag",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 366 6642230",
+   "website": "http://www.residencevila.com",
+   "apres": false,
+   "note": "On the Pralongià slope near the Corvara golf course (Capanna Nera lift); sun terrace, 10 minutes' walk from Corvara.",
+   "near": {
+    "lifts": [
+     "AB-L14 Pralongià I (top) 370 m"
+    ],
+    "runs": [
+     "AB-31 Pralongiá  I (Rif. Marmotta - Planac) 37 m",
+     "AB-8-capanna-nera Capanna Nera 145 m",
+     "AB-8-costes-da-l-ega Costes da l'Ega 145 m",
+     "AB-8-la-baita-pralongia-valle La Baita - Pralongiá valle 145 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Capanna Nera",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/capanna-nera-hut",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/capanna-nera-hut",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42315968"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m"
+   ]
+  },
+  {
+   "name": "La Baita",
+   "aliases": [],
+   "valley": "Alta Badia",
+   "sub_area": "Pralongià",
+   "lat": 46.539439,
+   "lon": 11.902777,
+   "coord_source": "OSM node 6209700485",
+   "ele_m": 1894,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "OSM-only restaurant on the Pralongià side above Corvara; not in tourism lists.",
+   "near": {
+    "lifts": [
+     "AB-L16 Pralongià II (top) 56 m"
+    ],
+    "runs": [
+     "AB-7 Biok - Pralongiá II 12 m",
+     "AB-8-capanna-nera Capanna Nera 16 m",
+     "AB-8-costes-da-l-ega Costes da l'Ega 16 m",
+     "AB-8-la-baita-pralongia-valle La Baita - Pralongiá valle 16 m"
+    ]
+   },
+   "on_official_map": false,
+   "source": "https://www.openstreetmap.org/node/6209700485",
+   "sources": [
+    "https://www.openstreetmap.org/node/6209700485"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "exists / open 2026/27",
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Ütia de Bioch",
+   "aliases": [
+    "Ütia Bioch",
+    "Rifugio Bioch",
+    "Bioch"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz Sorega",
+   "lat": 46.547056,
+   "lon": 11.909695,
+   "coord_source": "altabadia.org pin (OSM way 42316314 agrees)",
+   "ele_m": 2079,
+   "ele_source": "official Alta Badia map and venue",
+   "hours": "Daily 08:30–16:15, hot food 10:00–16:00; 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 329 5914008",
+   "website": "http://www.bioch.it",
+   "apres": false,
+   "note": "At the top of the Biok chairlift; famous wine cellar (1,200+ labels, mostly South Tyrolean) and gourmet ski-safari events. Book ahead.",
+   "near": {
+    "lifts": [
+     "AB-L8 Biok (top) 22 m"
+    ],
+    "runs": [
+     "AB-7 Biok - Pralongiá II 21 m",
+     "AB-13 Biok 22 m",
+     "AB-10 Biok - Saraghes 22 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_checked": {
+    "url": "http://www.bioch.it",
+    "says": "No regular après; one event 'Wine on the Snow with DJ Party' on 4 Mar 2027. Venue hours 08:30–17:00."
+   },
+   "map_label": "Bioch",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bioch",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bioch",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42316314"
+   ]
+  },
+  {
+   "name": "Las Vegas Lodge",
+   "aliases": [
+    "Ütia Las Vegas",
+    "Rifugio Las Vegas"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz Sorega",
+   "lat": 46.554168,
+   "lon": 11.921625,
+   "coord_source": "altabadia.org pin (OSM way 42317064 agrees)",
+   "ele_m": 2017,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 07:00–24:00, kitchen 11:30–15:00 and 19:00–22:00, pizza 11:30–17:00; 3 Dec 2026–6 Apr 2027.",
+   "phone": "+39 0471 840138",
+   "website": "http://www.lasvegasonline.it",
+   "apres": true,
+   "note": "Near the Piz Sorega gondola top; table service, après-ski terrace, DJ party on Wednesday evenings, candlelit dinners and snowcat breakfast from 07:15. Sledge down to the valley.",
+   "near": {
+    "lifts": [
+     "AB-L9 Ciampai (top) 145 m",
+     "AB-L30 La Fraina (bottom) 213 m",
+     "AB-L11 Piz Sorega (top) 263 m"
+    ],
+    "runs": [
+     "AB-x-ciampai-la-fraina Ciampai - La Fraina 32 m",
+     "AB-28 Ciampai 72 m",
+     "AB-11 Piz Sorega B 119 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_source": {
+    "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/las-vegas-lodge",
+    "says": "Tourism office hut page: après-ski terrace; DJ party every Wednesday evening."
+   },
+   "map_label": "Las Vegas Lodge",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/las-vegas-lodge",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/las-vegas-lodge",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42317064"
+   ]
+  },
+  {
+   "name": "Rifugio Piz Sorega",
+   "aliases": [
+    "Piz Sorega"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz Sorega",
+   "lat": 46.556351,
+   "lon": 11.922195,
+   "coord_source": "OSM way 42318371",
+   "ele_m": 2003,
+   "ele_source": "OSM ele tag (official map labels Piz Sorega 2003 m)",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 0471 849434",
+   "website": "",
+   "apres": false,
+   "note": "At the top of the Piz Sorega gondola from San Cassiano.",
+   "near": {
+    "lifts": [
+     "AB-L30 La Fraina (bottom) 40 m",
+     "AB-L11 Piz Sorega (top) 57 m",
+     "AB-L10 Codes (top) 72 m"
+    ],
+    "runs": [
+     "AB-28 Ciampai 19 m",
+     "AB-30 Codes 30 m (DSS label point only)",
+     "AB-12 Piz Sorega A 67 m",
+     "AB-23 La Fraina 75 m"
+    ]
+   },
+   "on_official_map": false,
+   "map_note": "'2003 m' is printed at Piz Sorega on the map without a hut name.",
+   "source": "https://www.openstreetmap.org/way/42318371",
+   "sources": [
+    "https://www.openstreetmap.org/way/42318371",
+    "https://www.alta-badia.org/de/freizeit-aktiv/berge-wandern/huetteninfo-alta-badia/",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website"
+   ]
+  },
+  {
+   "name": "La Ütia",
+   "aliases": [
+    "La Ütia Piz Sorega"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz Sorega",
+   "lat": 46.553357,
+   "lon": 11.931348,
+   "coord_source": "altabadia.org pin (OSM way 121606192 agrees)",
+   "ele_m": 1900,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 08:30–17:00, December–April (OSM). Opens with the lifts, call ahead.",
+   "phone": "+39 335 1432422",
+   "website": "",
+   "apres": false,
+   "note": "Family-run bar and restaurant with terrace on the Piz Sorega slopes towards San Cassiano.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "AB-11 Piz Sorega B 35 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "La Ütia",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-uetia",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-uetia",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121606192"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Ütia Malga Saraghes",
+   "aliases": [
+    "Saraghes",
+    "Rifugio Saraghes"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz Sorega",
+   "lat": 46.550022,
+   "lon": 11.932096,
+   "coord_source": "altabadia.org pin (OSM way 42310777 agrees)",
+   "ele_m": 1837,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 09:00–18:00, hot food 11:00–15:30; 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 335 7897164",
+   "website": "http://www.miaaltabadia.it/rifugi/saraghes/",
+   "apres": false,
+   "note": "Alpine hut with a large sunny terrace, playground and small petting zoo, on the Biok–Saraghes run (AB-10).",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "AB-9-piz-sorega-b-armentarola Piz Sorega B - Armentarola 31 m",
+     "AB-10 Biok - Saraghes 39 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_checked": {
+    "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-malga-saraghes",
+    "says": "Tourism page and yesalps listing describe a quiet family hut; no après."
+   },
+   "map_label": "Saraghes",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-malga-saraghes",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-malga-saraghes",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42310777"
+   ]
+  },
+  {
+   "name": "Ütia Pic Pre",
+   "aliases": [
+    "Ütia Pic Prè",
+    "Rifugio Pic Pre"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz Sorega",
+   "lat": 46.562549,
+   "lon": 11.930101,
+   "coord_source": "altabadia.org pin (OSM way 121606232 agrees)",
+   "ele_m": 1824,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 09:00–17:00, hot food 11:30–16:00; 4 Dec 2026–31 Mar 2027.",
+   "phone": "+39 329 4369568",
+   "website": "http://www.picpre.it",
+   "apres": false,
+   "note": "On red run 12 down to San Cassiano and the sledge run; homemade dishes, Kaiserschmarrn, gluten-free options. Weekly snowcat dinner by booking.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "AB-12 Piz Sorega A 37 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Pic Pre",
+   "conflicts": [
+    "Phone: altabadia.org +39 329 4369568; OSM +39 0471 840108."
+   ],
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-pic-pre",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-pic-pre",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121606232"
+   ]
+  },
+  {
+   "name": "Ütia Prè I Still",
+   "aliases": [
+    "Ütia Prè I Still - Rosa Alpina"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz Sorega",
+   "lat": 46.549524,
+   "lon": 11.916711,
+   "coord_source": "OSM node 4346448500",
+   "ele_m": 1992,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "OSM lists it as a hut linked to the Rosa Alpina hotel in San Cassiano, near the Biok–Saraghes run.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "AB-10 Biok - Saraghes 128 m"
+    ]
+   },
+   "on_official_map": false,
+   "source": "https://www.openstreetmap.org/node/4346448500",
+   "sources": [
+    "https://www.openstreetmap.org/node/4346448500"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "open to the public",
+    "hours"
+   ]
+  },
+  {
+   "name": "Club Moritzino",
+   "aliases": [
+    "Club Moritzino Piz La Ila",
+    "Moritzino"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.56516,
+   "lon": 11.90667,
+   "coord_source": "altabadia.org pin (OSM way 121606209 agrees)",
+   "ele_m": 2100,
+   "ele_source": "official Alta Badia map and venue",
+   "hours": "Daily 08:30–17:00, hot food 12:00–15:30; 4 Dec 2026–4 Apr 2027. Dinner Wednesday and Saturday by booking (snowcat).",
+   "phone": "+39 0471 847403",
+   "website": "http://www.moritzino.it",
+   "apres": true,
+   "note": "Alta Badia's party hut at the Piz La Ila gondola top: DJ and dancing, fish-focused menu, candlelit dinners at 2,100 m. Book for lunch and dinner.",
+   "near": {
+    "lifts": [
+     "AB-L6 Bamby (top) 53 m",
+     "AB-L5 Piz La Ila (top) 54 m"
+    ],
+    "runs": [
+     "AB-16B Bamby 2 41 m",
+     "AB-18 Pre Dai Corf 42 m",
+     "AB-17-altin Altin 46 m",
+     "AB-17-gran-risa Gran Risa 46 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_source": {
+    "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/club-moritzino-piz-la-ila-2100-m",
+    "says": "Tourism office hut page: DJ, dance and entertainment."
+   },
+   "map_label": "Club Moritzino",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/club-moritzino-piz-la-ila-2100-m",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/club-moritzino-piz-la-ila-2100-m",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121606209"
+   ]
+  },
+  {
+   "name": "Ice Bar Piz La Ila",
+   "aliases": [
+    "Ice Bar"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.564722,
+   "lon": 11.905708,
+   "coord_source": "OSM node 12598735398",
+   "ele_m": 2066,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "",
+   "website": "",
+   "apres": true,
+   "note": "Outdoor bar by the Bamby chairlift top next to Club Moritzino (OSM). Likely part of Moritzino.",
+   "near": {
+    "lifts": [
+     "AB-L6 Bamby (top) 47 m",
+     "AB-L5 Piz La Ila (top) 86 m",
+     "AB-L4 Pre dai Corf (top) 335 m"
+    ],
+    "runs": [
+     "AB-18 Pre Dai Corf 12 m",
+     "AB-17-altin Altin 110 m",
+     "AB-16B Bamby 2 110 m",
+     "AB-17-gran-risa Gran Risa 110 m"
+    ]
+   },
+   "on_official_map": false,
+   "apres_source": {
+    "url": "https://www.openstreetmap.org/node/12598735398",
+    "says": "OSM bar beside Club Moritzino; après role assumed from its type, unconfirmed."
+   },
+   "source": "https://www.openstreetmap.org/node/12598735398",
+   "sources": [
+    "https://www.openstreetmap.org/node/12598735398"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "operator",
+    "hours",
+    "apres"
+   ]
+  },
+  {
+   "name": "Ütia Bamby",
+   "aliases": [
+    "Rifugio Bamby",
+    "Bamby"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.561309,
+   "lon": 11.910961,
+   "coord_source": "altabadia.org pin (OSM node 6364064352 agrees)",
+   "ele_m": 1830,
+   "ele_source": "official Alta Badia map",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 0471 1633019",
+   "website": "",
+   "apres": false,
+   "note": "Directly on the red Bamby run (AB-16A) from Piz La Ila towards San Cassiano, by the Bamby chairlift.",
+   "near": {
+    "lifts": [
+     "AB-L6 Bamby (bottom) 232 m",
+     "AB-L30 La Fraina (top) 259 m"
+    ],
+    "runs": [
+     "AB-16A Bamby 35 m",
+     "AB-15 Roby - Bamby 124 m"
+    ]
+   },
+   "on_official_map": true,
+   "apres_checked": {
+    "url": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bamby",
+    "says": "No après mentioned on the tourism page; no own site found."
+   },
+   "map_label": "Bamby",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bamby",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-bamby",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/node/6364064352"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website"
+   ]
+  },
+  {
+   "name": "Ütia I Tablà",
+   "aliases": [
+    "Rifugio I Tablà",
+    "I Tablá"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.551665,
+   "lon": 11.907374,
+   "coord_source": "altabadia.org pin (OSM way 255567587 agrees)",
+   "ele_m": 2040,
+   "ele_source": "official Alta Badia map and venue",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 333 2884417",
+   "website": "http://www.itabla.it",
+   "apres": false,
+   "note": "Between La Villa, Corvara and San Cassiano at 2,040 m; sunny terrace, traditional dishes plus recipes from starred chefs.",
+   "near": {
+    "lifts": [
+     "AB-L2 Braia Fraida (top) 86 m",
+     "AB-L22 La Para (bottom) 147 m",
+     "AB-L7 La Brancia (top) 195 m"
+    ],
+    "runs": [
+     "AB-15 Roby - Bamby 47 m",
+     "AB-20-braia-fraida-intermedia-roby Braia Fraida intermedia - Roby 61 m",
+     "AB-20-braia-fraida-roby Braia Fraida - Roby 61 m",
+     "AB-20-colz-la-rua Colz - la Rüa 61 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "I Tablà",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/i-tabla",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/i-tabla",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/255567587"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Ütia La Brancia",
+   "aliases": [
+    "Rifugio La Brancia",
+    "La Brancia hut"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.552707,
+   "lon": 11.906712,
+   "coord_source": "altabadia.org pin (OSM way 121606039 agrees)",
+   "ele_m": 2044,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 09:00–17:00, hot food 11:00–16:00; 4 Dec 2026–4 Apr 2027.",
+   "phone": "+39 0471 836895",
+   "website": "",
+   "apres": false,
+   "note": "Family hut since 1964 on the ridge above all the Alta Badia villages, at the La Brancia chairlift top.",
+   "near": {
+    "lifts": [
+     "AB-L2 Braia Fraida (top) 69 m",
+     "AB-L7 La Brancia (top) 74 m",
+     "AB-L3 Roby (bottom) 111 m"
+    ],
+    "runs": [
+     "AB-14 La Brancia 14 21 m",
+     "AB-6 La Brancia - Pralongiá  II 48 m",
+     "AB-20-braia-fraida-intermedia-roby Braia Fraida intermedia - Roby 73 m",
+     "AB-20-braia-fraida-roby Braia Fraida - Roby 73 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "LaBrancia",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-brancia-hut",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-brancia-hut",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121606039"
+   ]
+  },
+  {
+   "name": "Ütia La Fraina",
+   "aliases": [
+    "Rifugio La Fraina",
+    "La Fraina"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.555261,
+   "lon": 11.905275,
+   "coord_source": "altabadia.org pin (OSM way 121606203 agrees)",
+   "ele_m": 2003,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 09:30–16:00, 10 Dec 2026–31 Mar 2027.",
+   "phone": "+39 0471 836833",
+   "website": "http://www.lafraina.it",
+   "apres": false,
+   "note": "Small rustic hut with terrace and playground near the La Fraina chairlift.",
+   "near": {
+    "lifts": [
+     "AB-L3 Roby (bottom) 196 m",
+     "AB-L7 La Brancia (top) 240 m",
+     "AB-L2 Braia Fraida (top) 362 m"
+    ],
+    "runs": [
+     "AB-15 Roby - Bamby 66 m",
+     "AB-19 Roby 70 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "LaFraina",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-fraina",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-fraina",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121606203"
+   ]
+  },
+  {
+   "name": "Ütia La Para",
+   "aliases": [
+    "Rifugio La Para",
+    "La Para"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.553858,
+   "lon": 11.91272,
+   "coord_source": "altabadia.org pin (OSM way 121606108 agrees)",
+   "ele_m": 1950,
+   "ele_source": "official Alta Badia map",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "+39 338 8199105",
+   "website": "http://www.utialapara.com",
+   "apres": false,
+   "note": "Tyrolean-style hut on the main La Brancia link between La Villa, San Cassiano and Corvara, opposite the La Para drag lift and boardercross.",
+   "near": {
+    "lifts": [
+     "AB-L22 La Para (top) 75 m",
+     "AB-L7 La Brancia (bottom) 176 m",
+     "AB-L8 Biok (bottom) 184 m"
+    ],
+    "runs": [
+     "AB-14 La Brancia 14 4 m",
+     "AB-29 La Para 109 m",
+     "AB-13 Biok 133 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "LaPara",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-la-para",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-la-para",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/121606108"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Rifugio Ciampai",
+   "aliases": [
+    "Ütia Ciampai"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Piz La Ila",
+   "lat": 46.555548,
+   "lon": 11.915387,
+   "coord_source": "OSM way 259258409",
+   "ele_m": 1903,
+   "ele_source": "EU-DEM 25 m",
+   "hours": "Opens with the lifts, call ahead.",
+   "phone": "",
+   "website": "",
+   "apres": false,
+   "note": "By the Ciampai and La Brancia chairlift bottoms (runs AB-28, AB-13, AB-14).",
+   "near": {
+    "lifts": [
+     "AB-L9 Ciampai (bottom) 29 m",
+     "AB-L7 La Brancia (bottom) 102 m",
+     "AB-L8 Biok (bottom) 111 m"
+    ],
+    "runs": [
+     "AB-28 Ciampai 43 m",
+     "AB-13 Biok 65 m",
+     "AB-14 La Brancia 14 65 m"
+    ]
+   },
+   "on_official_map": false,
+   "source": "https://www.openstreetmap.org/way/259258409",
+   "sources": [
+    "https://www.openstreetmap.org/way/259258409",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "exists / open 2026/27",
+    "hours",
+    "phone"
+   ]
+  },
+  {
+   "name": "Ütia Florian",
+   "aliases": [
+    "Florian Hütte",
+    "Rifugio Florian"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Gardenaccia",
+   "lat": 46.585553,
+   "lon": 11.896296,
+   "coord_source": "altabadia.org pin",
+   "ele_m": 1450,
+   "ele_source": "official Alta Badia map",
+   "hours": "Food and grill 11:00–17:00 (tourism office). Dinner Tuesday and Friday by booking. Opens with the lifts, call ahead.",
+   "phone": "+39 333 6770105",
+   "website": "http://www.plaoen.it/de/florian-hutte/restaurant-auf-der-piste-la-villa",
+   "apres": false,
+   "note": "On the Gardenaccia slope above La Villa; local food and grilled snacks.",
+   "near": {
+    "lifts": [
+     "AB-L58 Doninz (top) 293 m"
+    ],
+    "runs": [
+     "AB-25-boe-costes-da-l-ega Boé - Costes da l'Ega 9 m",
+     "AB-25-doninz-colz Doninz - Colz 9 m",
+     "AB-25-gardenaccia-b Gardenaccia B 9 m",
+     "AB-25-gardenaccia-nera Gardenaccia nera 9 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Florian",
+   "conflicts": [
+    "Phone: altabadia.org detail +39 333 6770105; altabadia hut list +39 0471 847045."
+   ],
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-florian",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-florian",
+    "https://www.alta-badia.org/de/freizeit-aktiv/berge-wandern/huetteninfo-alta-badia/",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "season dates"
+   ]
+  },
+  {
+   "name": "Ütia Paraciora",
+   "aliases": [
+    "Rifugio Paraciora"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "Badia",
+   "lat": 46.597055,
+   "lon": 11.899674,
+   "coord_source": "altabadia.org pin",
+   "ele_m": 1380,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 08:30–20:00, hot food 11:00–17:00; 15 Dec 2026–28 Mar 2027.",
+   "phone": "+39 348 1901014",
+   "website": "http://www.paraciora.it",
+   "apres": false,
+   "note": "Family hut since 1993 between Badia and La Villa, on the Sompunt side; local cooking.",
+   "near": {
+    "lifts": [
+     "AB-L64 Sponata (top) 234 m",
+     "AB-L63 Pradüc (bottom) 243 m"
+    ],
+    "runs": [
+     "AB-27 Sponata 74 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Paraciora",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-paraciora",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-paraciora",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "near"
+   ]
+  },
+  {
+   "name": "Ütia L'Tamà",
+   "aliases": [
+    "Ütia L'Tamá",
+    "Rifugio L'Tamà"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "La Crusc",
+   "lat": 46.609327,
+   "lon": 11.909416,
+   "coord_source": "altabadia.org pin",
+   "ele_m": 1515,
+   "ele_source": "official Alta Badia map",
+   "hours": "Opens with the lifts, call ahead. Dinner Thursdays by booking.",
+   "phone": "+39 333 4918190",
+   "website": "",
+   "apres": false,
+   "note": "Bar-restaurant in the middle of the Santa Croce ski slope above Badia; also reachable on foot or by car.",
+   "near": {
+    "lifts": [],
+    "runs": [
+     "AB-52-la-crusc-1 La Crusc 1 27 m",
+     "AB-52-la-crusc-1-baby-la-crusc La Crusc 1 - Baby La Crusc 27 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "L'Tamá",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-ltama",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-ltama",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ]
+  },
+  {
+   "name": "Ütia Nagler",
+   "aliases": [
+    "Rifugio Nagler",
+    "Skihütte Nagler"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "La Crusc",
+   "lat": 46.613153,
+   "lon": 11.923599,
+   "coord_source": "altabadia.org pin (OSM way 236469686 agrees)",
+   "ele_m": 1850,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 08:30–16:15, hot food 11:00–16:00; 28 Nov 2026–4 Apr 2027.",
+   "phone": "+39 335 6932118",
+   "website": "http://www.utianagler.it",
+   "apres": false,
+   "note": "Below Sasso Santa Croce by the La Crusc chairlifts; homemade cajincì, polenta and strudel.",
+   "near": {
+    "lifts": [
+     "AB-L62 La Crusc 2 (bottom) 54 m",
+     "AB-L61 La Crusc 1 (top) 84 m"
+    ],
+    "runs": [
+     "AB-53-la-crusc-2 La Crusc 2 50 m",
+     "AB-53b La Crusc 2 variante 50 m",
+     "AB-53-praduc-sponata Pradüc - Sponata 50 m",
+     "AB-52-la-crusc-1 La Crusc 1 56 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Nagler",
+   "conflicts": [
+    "Phone: altabadia.org detail +39 335 6932118; altabadia hut list +39 347 9092898."
+   ],
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-nagler",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-nagler",
+    "https://www.alta-badia.org/de/freizeit-aktiv/berge-wandern/huetteninfo-alta-badia/",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/236469686"
+   ]
+  },
+  {
+   "name": "Ütia Lé",
+   "aliases": [
+    "Rifugio Lé",
+    "Utia Lee"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "La Crusc",
+   "lat": 46.611994,
+   "lon": 11.923866,
+   "coord_source": "altabadia.org pin (OSM way 66372743 agrees)",
+   "ele_m": 1850,
+   "ele_source": "official Alta Badia map",
+   "hours": "Daily 08:30–16:45 (hours shown on its site for 2025/26; 2026/27 dates not posted yet).",
+   "phone": "+39 347 2383927",
+   "website": "http://www.utiale.it",
+   "apres": false,
+   "note": "Next to Ütia Nagler on the La Crusc slopes; Ladin dishes plus recipes from starred chefs.",
+   "near": {
+    "lifts": [
+     "AB-L61 La Crusc 1 (top) 61 m",
+     "AB-L62 La Crusc 2 (bottom) 103 m"
+    ],
+    "runs": [
+     "AB-52A La Crusc 1 variante 32 m",
+     "AB-53-la-crusc-2 La Crusc 2 58 m",
+     "AB-53b La Crusc 2 variante 58 m",
+     "AB-53-praduc-sponata Pradüc - Sponata 58 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "Lé",
+   "source": "http://www.utiale.it",
+   "sources": [
+    "http://www.utiale.it",
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-le",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/66372743"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "season dates",
+    "hours for 2026/27"
+   ]
+  },
+  {
+   "name": "Rifugio La Crusc – Santa Croce",
+   "aliases": [
+    "Ospizio Santa Croce",
+    "Heiligkreuz-Hospiz",
+    "La Crusc"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "La Crusc",
+   "lat": 46.614368,
+   "lon": 11.938748,
+   "coord_source": "altabadia.org pin (OSM way 42321524 agrees)",
+   "ele_m": 2045,
+   "ele_source": "official Alta Badia map",
+   "hours": "Open all day in season (venue). Season 19 Dec 2026–26 Mar 2027 per OSM; the venue site says 'closed at the moment'. Opens with the lifts, call ahead.",
+   "phone": "+39 0471 839874",
+   "website": "http://www.lacrusc.com",
+   "apres": false,
+   "note": "Historic hospice by the pilgrimage church (1484) under Sas dla Crusc, at the top of La Crusc 2; famous Kaiserschmarrn with bilberry jam.",
+   "near": {
+    "lifts": [
+     "AB-L62 La Crusc 2 (top) 164 m"
+    ],
+    "runs": [
+     "AB-53-la-crusc-2 La Crusc 2 56 m",
+     "AB-53b La Crusc 2 variante 56 m",
+     "AB-53-praduc-sponata Pradüc - Sponata 56 m"
+    ]
+   },
+   "on_official_map": true,
+   "map_label": "La Crusc- Santa Croce",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-crusc-santa-croce-hut",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/la-crusc-santa-croce-hut",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/42321524"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "season dates",
+    "hours"
+   ]
+  },
+  {
+   "name": "Ranch da André",
+   "aliases": [
+    "Ranch da Andrè"
+   ],
+   "valley": "Alta Badia",
+   "sub_area": "La Crusc",
+   "lat": 46.638741,
+   "lon": 11.922483,
+   "coord_source": "altabadia.org pin",
+   "ele_m": 1855,
+   "ele_source": "official Alta Badia map",
+   "hours": "09:00–16:30, 5 Dec 2026–4 Apr 2027; closed Mondays except Christmas, Carnival and Easter weeks.",
+   "phone": "+39 0471 843174",
+   "website": "",
+   "apres": false,
+   "note": "Family hut on the Armentara meadows north of La Crusc; Ladin food and grilled meat. Off the ski runs (walk or cross-country).",
+   "near": {
+    "lifts": [],
+    "runs": []
+   },
+   "on_official_map": true,
+   "near_flag": "No official lift station within 400 m and no official run within 150 m.",
+   "map_label": "Ranch da André",
+   "edge": true,
+   "edge_note": "Shown on the map but away from the lifts.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/ranch-da-andre",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/ranch-da-andre",
+    "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "near (how skiers reach it)"
+   ]
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "Danter Eat",
+   "why": "At the Dantercepies gondola base station in Selva village.",
+   "lat": 46.555667,
+   "lon": 11.767964,
+   "phone": "+39 338 3172650",
+   "hours": "Daily 07:45–18:30, 4 Dec 2026–4 Apr 2027.",
+   "apres": false,
+   "on_official_map": false,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-val-gardena/danter-eat/"
+  },
+  {
+   "name": "Belavara",
+   "why": "Restaurant in Selva village centre; named on the official map.",
+   "lat": 46.557554,
+   "lon": 11.759427,
+   "phone": "+39 379 2036631",
+   "hours": "Daily 09:30–21:30, 4 Dec 2026–4 Apr 2027.",
+   "apres": false,
+   "on_official_map": true,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/belavara/"
+  },
+  {
+   "name": "Muliné",
+   "why": "Valley-floor restaurant between Selva and Santa Cristina (lunch 12–15, dinner 18–21, to 14 Mar 2027); named on the official map.",
+   "lat": 46.555569,
+   "lon": 11.735839,
+   "phone": "+39 0471 773293",
+   "apres": false,
+   "on_official_map": true,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/muline/"
+  },
+  {
+   "name": "La Ciajota",
+   "why": "Kiosk at the Vallunga entrance (cross-country/walking), edge of Selva; named on the official map.",
+   "lat": 46.5642,
+   "lon": 11.77362,
+   "phone": "+39 333 5217201",
+   "hours": "Daily 09:30–17:00, 19 Dec 2026–4 Apr 2027.",
+   "apres": false,
+   "on_official_map": true,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/la-ciajota/"
+  },
+  {
+   "name": "Utia da Palmer",
+   "why": "Ski-school bar-bistro at the Palmer beginner area in Ortisei; named on the official map.",
+   "lat": 46.570511,
+   "lon": 11.678006,
+   "phone": "+39 377 3617000",
+   "apres": false,
+   "on_official_map": true,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/utia-da-palmer/"
+  },
+  {
+   "name": "Snowbar",
+   "why": "On the Saslong finish slope at Santa Cristina valley floor; après bar.",
+   "lat": 46.55714,
+   "lon": 11.729279,
+   "phone": "+39 0471 777900",
+   "hours": "Daily 08:00–22:00, 7 Dec 2026–6 Apr 2027.",
+   "apres": true,
+   "on_official_map": false,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/snowbar/"
+  },
+  {
+   "name": "Après-ski bar Saltos / Luislkeller / Speckkeller",
+   "why": "Selva village après bars near the Ciampinoi base.",
+   "apres": true,
+   "on_official_map": false,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/apres-ski-bar-saltos/"
+  },
+  {
+   "name": "Valpudra, Da Tamosso, SooChic, Iglo (Plan de Gralba)",
+   "why": "Hotel restaurants/bars at the Plan de Gralba lift hub (hamlet at 1800 m, road access); not named on the map. Valpudra: daily 07:30–22:00, 3 Dec 2026–4 Apr 2027, +39 0471 794015. SooChic: OSM daily 10:00–24:00.",
+   "lat": 46.533381,
+   "lon": 11.772741,
+   "apres": null,
+   "on_official_map": false,
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/valpudra/",
+   "confirm": true
+  },
+  {
+   "name": "Bar Scuola Sci Corvara, Snack Bar Corf, Burjé1968",
+   "why": "Corvara village, at the Boè gondola base.",
+   "apres": null,
+   "on_official_map": false,
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/snack-bar-corf"
+  },
+  {
+   "name": "Hotel Col Alto / Iceberg Lounge Bar",
+   "why": "Corvara village at the Col Alto gondola base; lounge bar with live music.",
+   "apres": true,
+   "on_official_map": false,
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/iceberg-lounge-bar-hotel-col-alto"
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Rifugio Franz Kostner al Vallon",
+   "valley": "Alta Badia",
+   "why": "Its own site lists only a summer 2027 opening (12 Jun–3 Oct 2027); not named on the 2026/27 map. 2550 m, near the Vallon chairlift top. Phone +39 0471 836757.",
+   "source": "http://www.rifugiokostner.it",
+   "confirm": true
+  },
+  {
+   "name": "Rifugio Sponata",
+   "valley": "Alta Badia",
+   "why": "Closed for winter 2026/27 (tourism office). Still shown on the 2026/27 map (Sponata 1703 m).",
+   "phone": "+39 0471 847847",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/sponata-hut"
+  },
+  {
+   "name": "Rifugio Gardenacia",
+   "valley": "Alta Badia",
+   "why": "Off the ski runs (40 min walk from the Gardenaccia lift); OSM gives June–September only and it is not on the 2026/27 map. The alta-badia.org hut list prints the same generic winter dates for every hut, so it does not settle this.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/gardenacia-hut"
+  },
+  {
+   "name": "Ütia da Rit",
+   "valley": "Alta Badia",
+   "why": "Closed in winter (tourism office); La Val, no lifts.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-da-rit"
+  },
+  {
+   "name": "Rifugio Puez",
+   "valley": "Alta Badia",
+   "why": "Summer only (valgardena.it: 4 Jun–10 Oct 2027); high hiking hut, no lifts.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/puez-hut/"
+  },
+  {
+   "name": "Rifugio Pisciadù (F. Cavazza)",
+   "valley": "Alta Badia",
+   "why": "Summer hiking hut on the Sella group; no lifts.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-f-cavazza-al-pisciadu"
+  },
+  {
+   "name": "Malga Munt Planfistì",
+   "valley": "Alta Badia",
+   "why": "Small farm alp near Passo Campolongo, not on the 2026/27 map and no winter hours anywhere; likely summer only.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/malga-munt-planfisti",
+   "confirm": true
+  },
+  {
+   "name": "Malga Munt Pasciantadù",
+   "valley": "Alta Badia",
+   "why": "OSM-only alp above Badia; not on the map or tourism lists.",
+   "source": "https://www.openstreetmap.org/way/42319832",
+   "confirm": true
+  },
+  {
+   "name": "Ciablun / Lüch de Survisc",
+   "valley": "Alta Badia",
+   "why": "Farm restaurants in La Val, no lifts, not on the map.",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/ciablun"
+  },
+  {
+   "name": "Ütia de Trausines",
+   "valley": "Alta Badia",
+   "why": "Only a name and phone (+39 335 8088530) in the alta-badia.org hut list; not on the map, no location found.",
+   "source": "https://www.alta-badia.org/de/freizeit-aktiv/berge-wandern/huetteninfo-alta-badia/",
+   "confirm": true
+  },
+  {
+   "name": "Ütia Ćiampciôs",
+   "valley": "Alta Badia",
+   "why": "OSM-only hut in the Puez area; no lifts.",
+   "source": "https://www.openstreetmap.org/way/214369968"
+  },
+  {
+   "name": "Baita Pieralongia",
+   "valley": "Val Gardena",
+   "why": "Summer only (June–October).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/pieralongia-hut/"
+  },
+  {
+   "name": "Lech Sant",
+   "valley": "Val Gardena",
+   "why": "Summer only (21 Jun–21 Sep).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/lech-sant-refuge/"
+  },
+  {
+   "name": "Baita Sëurasas",
+   "valley": "Val Gardena",
+   "why": "Summer only (12 Jun–18 Oct).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/seeurasas-hut/"
+  },
+  {
+   "name": "Cason (Mont de Sëura)",
+   "valley": "Val Gardena",
+   "why": "Summer only (June–October).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/cason-hut-mont-de-seeura/"
+  },
+  {
+   "name": "Rifugio Firenze / Regensburger Hütte",
+   "valley": "Val Gardena",
+   "why": "Summer only (1 Jun–17 Oct 2027).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/regensburger-huette/"
+  },
+  {
+   "name": "Rifugio Vicenza",
+   "valley": "Val Gardena",
+   "why": "Summer only (7 Jun–27 Sep 2027).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/s-cristina-val-gardena/refuge-vicenza/"
+  },
+  {
+   "name": "Rifugio Stevia",
+   "valley": "Val Gardena",
+   "why": "Hiking hut above Selva, off the ski runs and not on the map; no winter hours published.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/stevia-hut/"
+  },
+  {
+   "name": "Chalet Gérard",
+   "valley": "Val Gardena",
+   "why": "Open in winter (08:00–23:00, 4 Dec–29 Mar) but no lift or run within 400 m (OSM) and not on the 2026/27 map; reached by road or walk. Area Head may want it as a Town Spot or edge hut.",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/chalet-gerard-the-mountain-lodge/",
+   "confirm": true
+  },
+  {
+   "name": "Rifugio Scotoni, Capanna Alpina, La Locia, Malga Valparola",
+   "valley": "Alta Badia",
+   "why": "Armentarola / Lagazuoi 'Hidden Valley' sector, out for v1 (later add). Scotoni, Capanna Alpina and La Locia are printed on the Alta Badia map.",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  {
+   "name": "Mont Sëuc and other Alpe di Siusi huts",
+   "valley": "Val Gardena",
+   "why": "Alpe di Siusi is out for v1 (later add).",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/ortisei-val-gardena/mont-seeuc/"
+  }
+ ],
+ "boundary_left_to_E3b": [
+  {
+   "name": "Ütia Cherz",
+   "why": "Area Head decision: Arabba side of Campolongo, E3b has it. On the Alta Badia map (Cherz 2088 m), by the Cherz I/II chairlifts.",
+   "phone": "+39 0436 79270",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-cherz"
+  },
+  {
+   "name": "Incisa Lodge",
+   "why": "Area Head decision: E3b has it. On the Alta Badia map (Incisa Lodge 1940 m), Incisa lift.",
+   "phone": "+39 320 0966662",
+   "source": "https://www.incisalodge.com"
+  },
+  {
+   "name": "Rifugio La Viza",
+   "why": "Area Head decision: E3b has it. Vizza chairlift bottom, Belluno side.",
+   "source": "https://www.openstreetmap.org/way/199514208"
+  },
+  {
+   "name": "Rifugio La Ciasota",
+   "why": "Area Head decision: E3b has it. Vizza/Masarei chairlift bottoms, Belluno side.",
+   "source": "https://www.openstreetmap.org/way/199514348"
+  },
+  {
+   "name": "Passo Sella Dolomiti Mountain Resort / L'Angolino del Sella",
+   "why": "Passo Sella pass-top venue (E3b). valgardena.it lists it under Selva; on the VG map as 'Passo Sella/Sellajoch Mountain Resort'.",
+   "phone": "+39 0471 795136",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/l-angolino-del-sella/"
+  },
+  {
+   "name": "Rifugio Toni Demetz",
+   "why": "At the top of the Forcella Sassolungo lift that leaves from Passo Sella (E3b's pass); Selva municipality. Winter opening not checked.",
+   "phone": "+39 335 6586796",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/toni-demetz-hut/"
+  },
+  {
+   "name": "Ütia La Tambra (Passo Campolongo)",
+   "why": "Passo Campolongo pass-top venue (E3b). On the Alta Badia map (La Tambra 1920 m).",
+   "phone": "+39 0471 1930303",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-la-tambra"
+  },
+  {
+   "name": "Rifugio Bec de Roces",
+   "why": "Arabba-side Campolongo lift (E3b). On the Alta Badia map (Bec de Roces 2160 m).",
+   "phone": "+39 0436 79193",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/bec-de-roces-hut"
+  },
+  {
+   "name": "Hotel Boè (Passo Campolongo)",
+   "why": "Pass-top at Campolongo (E3b).",
+   "source": "https://www.openstreetmap.org/way/199514201"
+  },
+  {
+   "name": "Carlo Valentini, Salei, Rodella 2222, Fienile Monte, Baita Miara, Friedrich August, Maria (Sass Pordoi)",
+   "why": "Passo Sella / Col Rodella / Pordoi venues printed on the Val Gardena map; Val di Fassa (E3b).",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf"
+  }
+ ],
+ "gaps": [
+  "Hours not published for 2026/27 for a good part of the Alta Badia huts (altabadia.org pages without times; venue sites not all read). These carry 'Opens with the lifts, call ahead.' and confirm.",
+  "The alta-badia.org 'Hütteninfo' list prints 04.12.2026–07.04.2027 as winter opening for every hut, including huts that are closed in winter, so it was used only for phone numbers.",
+  "'near' uses the official keys from parts/lifts_gardena_altabadia.json (DSS station coordinates; stations within 400 m, nearest 3) and parts/runs_gardena_altabadia.json (runs within 150 m, nearest 4; run lines from the OSM ways that file links to each run, or the DSS label point where it has no OSM way). Huts with neither carry near_flag. AM-L27 Incisa comes from parts/lifts_arabba_fassa.json, which has no station coordinates, so the ends of the OSM way it links (30067735) are used.",
+  "Après: the official après lists (valgardena.it 'Huts & Après Ski', altabadia.org 'Bars & nightlife', and the valley portals) name village bars only, no huts. Hut après flags therefore rest on the tourism office's own hut pages or the venue's own site; each flag is sourced in apres_source, and huts checked and found without après carry apres_checked.",
+  "Not named on the 2026/27 map but found in OSM/tourism lists (kept, flagged): Rifugio Col Alt, Rifugio Piz Sorega, Ütia La Marmotta, Ütia Forcelles, Sochers Club, Rifugio Ciampai, Ice Bar Piz La Ila, Ütia Prè I Still, La Baita.",
+  "Unnamed altitudes printed on the Alta Badia map near huts (2003 m = Piz Sorega top; 1900 m, 2050 m, 1901 m unexplained) may be hut labels that lost their name in the text layer.",
+  "Rasciesa huts are on the Val Gardena map but Rasciesa has no ski runs; included as edge.",
+  "Val Gardena map label 'Sella' (near the Passo Sella labels) not matched to a venue; probably a Passo Sella hotel (E3b side).",
+  "Piz Sella (new restaurant at the cable car top): no phone, site or hours found.",
+  "Village and pass boundaries: Plan de Gralba hub venues handed to Town Spots; Passo Sella and Passo Campolongo pass-top venues left to E3b."
+ ],
+ "sources": [
+  "https://www.dolomitisuperski.com/dam/jcr:b8977e3a-44c3-4a63-bd80-c17519e677cc/04_Val_Gardena_Seiser_Alm_DSS_Karte_fuer_web_2025-2026.pdf",
+  "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
+  "https://base.valgardena.it/sitemap/gastronomy.xml",
+  "https://www.altabadia.org/en/culinary/mountain-huts-dolomites",
+  "https://www.altabadia.org/sitemap-en.xml",
+  "https://www.alta-badia.org/de/freizeit-aktiv/berge-wandern/huetteninfo-alta-badia/",
+  "https://www.ristorante-ciampinoi.com",
+  "https://www.jimmihuette.it/it/",
+  "https://www.colpradat.com",
+  "http://www.pizarlara.it",
+  "http://www.utiale.it",
+  "https://www.incisalodge.com",
+  "http://www.cherz.it/",
+  "http://www.lacrusc.com",
+  "http://www.rifugiokostner.it",
+  "http://www.puntatrieste.it",
+  "http://www.itabla.it",
+  "https://www.boealpinelounge.it/",
+  "https://www.crepdemunt.it/",
+  "https://overpass-api.de (via maps.mail.ru mirror), amenity/tourism + aerialway + piste:type=downhill in 46.49–46.63 N, 11.64–11.98 E",
+  "EU-DEM 25 m via api.opentopodata.org"
+ ]
+}

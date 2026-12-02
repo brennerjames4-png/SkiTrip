@@ -1,0 +1,3469 @@
+{
+ "area": "sella-ronda",
+ "part": "E3b huts: Arabba–Marmolada + Val di Fassa core",
+ "checked": "2026-12-02 (AH fixes applied)",
+ "researcher": "E3b Huts & Après Researcher (part B)",
+ "method": "Hut list built from the official Dolomiti Superski 2026/27 maps: the Arabba–Marmolada map (hut icons, some labelled) and the Sella Ronda map (hut icons with names for every valley). The Val di Fassa–Carezza map draws no hut icons, so Fassa huts rest on the Sella Ronda map. Each hut then checked one by one: Fassa on fassa.com service pages (APT Val di Fassa: 2026/27 dates, hours, phones, pins), Arabba on arabba.it (contacts) and the Alta Badia hut list (2026/27 dates), then the huts' own sites. Coordinates from OSM (way/node id in 'osm') or the tourist-office pin; elevations from the hut label on an official map or the hut's site, checked against E2's lift-station heights and EU-DEM 25 m. Where no hours are published: 'Opens with the lifts; hours not published, call ahead.' Dolomiti Superski venue pages refused automated access (403) and were not used.",
+ "counts": {
+  "huts": 49,
+  "by_valley": {
+   "Arabba–Marmolada": 22,
+   "Val di Fassa": 27
+  },
+  "apres": 4,
+  "confirm": 38,
+  "on_official_map": 48,
+  "left_out": 13,
+  "village_base_handoff": 6,
+  "boundary_for_E3a": 4,
+  "no_daily_hours": 31,
+  "no_lift_or_run_nearby": 1
+ },
+ "piste_map_hut_icons": {
+  "arabba_marmolada_map": "24 black hut icons in or touching scope: Serauta, Passo Fedaia, run-50 mid (La Cianel), Capanna Bill, Baita Sole, Baita Dovich, Passo Padon, Porta Vescovo, Pescoi, Cèsa da Fuoch (unlabelled), Belvedere, Fodom (unlabelled), Lezuo (unlabelled), Passo Pordoi (unlabelled), Sass Pordoi, Burz, Plan Boè, Bec de Roces, Passo Campolongo x2, Monte Cherz, La Vizza, Passo Incisa, Pralongià. All matched except the second Passo Campolongo icon (gap); Pralongià handed to E3a.",
+  "sella_ronda_map": "Every named hut icon in Arabba–Marmolada and Fassa core is in the huts list, left_out (Fedaia lake/road venues, Pian Schiavaneis, Monti Pallidi) or boundary_for_E3a (Sella).",
+  "val_di_fassa_map": "No hut icons drawn."
+ },
+ "huts": [
+  {
+   "name": "Rifugio Luigi Gorza",
+   "aliases": [
+    "Rifugio Gorza",
+    "Porta Vescovo hut",
+    "Ristorante Viel dal Pan (Porta Vescovo)"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Porta Vescovo",
+   "lat": 46.47304,
+   "lon": 11.86802,
+   "ele_m": 2478,
+   "ele_source": "official piste map spot height 'Porta Vescovo 2478 m' = AM-L1 top station; DEM 2478 agrees",
+   "hours": "Open 4 Dec 2026 to 18 Apr 2027 with the Porta Vescovo cable car; daily hours not published, call ahead.",
+   "phone": "+39 0436 79472",
+   "website": "https://rifugiogorza.it/",
+   "apres": false,
+   "note": "At the top of the Porta Vescovo cable car, with a big terrace facing the Marmolada glacier. Table service, self-service and snack bar. Start of Arabba's steep black runs.",
+   "near": "top of AM-L1 Porta Vescovo cable car; start of AM-3 Fodoma, AM-5 Sourasass, AM-6 Ornella and AM-1 Salere",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon, Porta Vescovo)",
+    "Sella Ronda 2026/27 (labelled 'Luigi Gorza')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199519380",
+   "source": "https://rifugiogorza.it/",
+   "sources": [
+    "https://rifugiogorza.it/",
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-luigi-gorza/110-6828.html",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199519380",
+    "https://www.openstreetmap.org/node/3457477484",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "alias_note": "OSM and the Porta Vescovo lift site list a 'Viel dal Pan' restaurant at the same point with the same phone; treated as the same building. Not the summer-only Rifugio Vièl dal Pan on the trail toward Pordoi (left_out).",
+   "confirm_fields": [
+    "daily hours",
+    "Viel dal Pan restaurant = same venue"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L1",
+      "end": "top",
+      "m": 70
+     },
+     {
+      "key": "AM-L9",
+      "end": "top",
+      "m": 321
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-1",
+      "m": 42
+     },
+     {
+      "key": "AM-6",
+      "m": 111
+     },
+     {
+      "key": "AM-5",
+      "m": 190
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Ristoro Cèsa da Fuoch",
+   "aliases": [
+    "Cesa da Fuoch",
+    "Ciasa da Fuoch"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Porta Vescovo",
+   "lat": 46.4813,
+   "lon": 11.87968,
+   "ele_m": 2152,
+   "ele_source": "EU-DEM 25 m at the OSM point (no published figure); AM-L10 Sass de la Vegla base 2152 nearby agrees",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 392 377 8083",
+   "website": null,
+   "apres": true,
+   "note": "Ladin kitchen cooked in view (fresh pasta, grill, pizza and focaccia) in the Pescoi area below Porta Vescovo; the tourist office pitches it for aperitifs with finger food on the way down to Arabba.",
+   "near": "red AM-6 Ornella above Arabba, by the bottom of AM-L10 Sass de la Vegla; arabba.it says it is at the mid-station of the 'Europa 1' gondola (shown dashed on the map, not on the 2026/27 lift list)",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (unlabelled icon beside Pescoi)",
+    "Sella Ronda 2026/27 (labelled 'Cesa Da Fuoch')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/1368801269",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristoro-cesa-da-fuoch/110-6829.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristoro-cesa-da-fuoch/110-6829.html",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/1368801269",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "ele_m (DEM)",
+    "apres (aperitifs only per tourist office)",
+    "Europa 1 mid-station access in 2026/27"
+   ],
+   "confirm": true,
+   "apres_source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/ristoro-cesa-da-fuoch/110-6829.html",
+   "apres_note": "Arabba tourist office: meeting point for aperitifs with finger food, on the last run down to Arabba.",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L10",
+      "end": "bottom",
+      "m": 25
+     },
+     {
+      "key": "AM-L10",
+      "end": "top",
+      "m": 971
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-6",
+      "m": 25
+     },
+     {
+      "key": "AM-9",
+      "m": 71
+     },
+     {
+      "key": "AM-13",
+      "m": 366
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Pescoi",
+   "aliases": [
+    "Baita Pescoi",
+    "Rifugio Pescoi"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Porta Vescovo",
+   "lat": 46.4818,
+   "lon": 11.88133,
+   "ele_m": 2150,
+   "ele_source": "EU-DEM 25 m at the OSM point (no published figure)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Small hut at the bottom of the Sass de la Vegla chairlift, where the Mesola / Sass de la Vegla blues meet the Ornella red. No contact or hours found.",
+   "near": "bottom of AM-L10 Sass de la Vegla; end of AM-9 Sass de la Vegla, on AM-6 Ornella",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (labelled 'Pescoi')",
+    "Sella Ronda 2026/27 (labelled 'Pescoi')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/366023892",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/366023892",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "website",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L10",
+      "end": "bottom",
+      "m": 163
+     },
+     {
+      "key": "AM-L10",
+      "end": "top",
+      "m": 968
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-6",
+      "m": 43
+     },
+     {
+      "key": "AM-9",
+      "m": 168
+     },
+     {
+      "key": "AM-13",
+      "m": 410
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Burz",
+   "aliases": [
+    "Rifugio Col de Burz"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Campolongo",
+   "lat": 46.50005,
+   "lon": 11.86111,
+   "ele_m": 1943,
+   "ele_source": "official piste maps 'Burz 1943 m' (Arabba and Sella Ronda maps; OSM 1943); AM-L5 Burz top 1931, DEM 1928",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0436 79399",
+   "website": "https://www.burz.it/",
+   "apres": false,
+   "note": "Wood-and-glass hut a few minutes up the Burz chair from Arabba, with a terrace looking at Piz Boè and Porta Vescovo; kids' play area. Mixes local and international dishes.",
+   "near": "top of AM-L5 Burz chairlift; start of AM-21 Burz (black), AM-22 Avoie and AM-25 Plan Boè",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (labelled 'Burz 1943 m')",
+    "Sella Ronda 2026/27 (labelled 'Burz')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199514204",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-burz/110-6822.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-burz/110-6822.html",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199514204",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "note_site": "burz.it did not answer on 2 Dec 2026.",
+   "confirm_fields": [
+    "hours"
+   ],
+   "confirm": true,
+   "apres_note": "No après mention on arabba.it; an English ski guide and skiresort.info mention après there (aggregators, not used).",
+   "apres_source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-burz/110-6822.html",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L5",
+      "end": "top",
+      "m": 43
+     },
+     {
+      "key": "AM-L6",
+      "end": "bottom",
+      "m": 534
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-22",
+      "m": 22
+     },
+     {
+      "key": "AM-21",
+      "m": 28
+     },
+     {
+      "key": "AM-23",
+      "m": 191
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Plan Boè",
+   "aliases": [
+    "Plan Boé"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Campolongo",
+   "lat": 46.50598,
+   "lon": 11.86144,
+   "ele_m": 1810,
+   "ele_source": "official piste maps 'Plan Boè 1810 m'; AM-L6 Le Pale base 1809, DEM 1807. Hut site says 1820 m.",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0436 79339",
+   "website": "https://www.rifugio-planboe.com/",
+   "apres": false,
+   "note": "On the clockwise Sella Ronda between Arabba and Passo Campolongo, at the foot of the Le Pale chair. Ladin dishes or quick gourmet sandwiches.",
+   "near": "~140 m from the bottom of AM-L6 Le Pale; on AM-24 Savinè and AM-27 Le Pale, end of AM-25 Plan Boè",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at Plan Boè)",
+    "Sella Ronda 2026/27 (labelled 'Plan Boé 1810 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199514202",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-plan-boè/110-5069.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-plan-boè/110-5069.html",
+    "https://rifugio-planboe.com/",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199514202",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L6",
+      "end": "bottom",
+      "m": 136
+     },
+     {
+      "key": "AM-L5",
+      "end": "top",
+      "m": 693
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-24",
+      "m": 18
+     },
+     {
+      "key": "AM-27",
+      "m": 43
+     },
+     {
+      "key": "AM-26",
+      "m": 81
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Bec de Roces",
+   "aliases": [
+    "Bec de Roces"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Campolongo",
+   "lat": 46.512835,
+   "lon": 11.864775,
+   "ele_m": 2076,
+   "ele_source": "official Arabba map spot height '2076 m' at the AM-L6/AM-L7 top beside the hut; DEM 2076 at the hut's own coordinates",
+   "ele_note": "Hut site, OSM and the Sella Ronda map say 2160 m; that figure is 80 m above the lift top and the DEM, so the lift-top height is used.",
+   "hours": "Winter season 4 Dec 2026 to 4 Apr 2027 (hut site); daily hours not published, call ahead.",
+   "phone": "+39 0436 79193",
+   "website": "https://becderoces.it/",
+   "apres": false,
+   "note": "Family-run hut right on the clockwise Sella Ronda run from Passo Campolongo down to Arabba; sunny terrace facing the Sella. A short skier-only lift brings you to the door.",
+   "near": "top of AM-L7 Campolongo (~55 m) and AM-L6 Le Pale (~130 m); on AM-29 Campolongo, AM-39 Rutort and AM-24 Savinè",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (labelled 'Bec de Roces')",
+    "Sella Ronda 2026/27 (labelled 'Bec de Roces 2160 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199514203",
+   "source": "https://becderoces.it/",
+   "sources": [
+    "https://becderoces.it/",
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-bec-de-roces/110-6825.html",
+    "https://www.alta-badia.org/en/leisure-activities/mountains-and-hiking/mountain-huts-in-the-alta-badia",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199514203",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Season end: hut site 4 Apr 2027; Alta Badia hut list 7 Apr 2027 (hut site wins).",
+    "Altitude: published 2160 m vs map/DEM 2076 m."
+   ],
+   "confirm_fields": [
+    "daily hours",
+    "ele_m"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L7",
+      "end": "top",
+      "m": 56
+     },
+     {
+      "key": "AM-L6",
+      "end": "top",
+      "m": 128
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-29",
+      "m": 22
+     },
+     {
+      "key": "AM-39",
+      "m": 34
+     },
+     {
+      "key": "AM-24",
+      "m": 56
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Ütia La Tambra",
+   "aliases": [
+    "Rifugio Ütia La Tambra",
+    "La Tambra"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Campolongo",
+   "lat": 46.51953,
+   "lon": 11.87318,
+   "ele_m": 1875,
+   "ele_source": "hut site 1875 m = Passo Campolongo (official maps 'Passo Campolongo 1875 m'); DEM 1841 at the OSM node",
+   "hours": "Daily 08:30–17:00 in winter (hut site); season 4 Dec 2026 to 7 Apr 2027 (Alta Badia hut list).",
+   "phone": "+39 0471 1930303",
+   "website": "https://www.utialatambra.it/",
+   "apres": false,
+   "note": "On the Passo Campolongo road by the Cherz lifts, with a big car park. Three Ladin-style rooms with large windows; local dishes and pizza.",
+   "near": "Passo Campolongo, by the bottoms of AM-L31 Cherz 1 and AM-L24 Cherz 2 (AM-L7 Campolongo also starts at the pass); on AM-30 Cherz 1, AM-29 Campolongo and AM-39 Rutort",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (one of two icons at Passo Campolongo)",
+    "Sella Ronda 2026/27 (labelled 'La Tambra')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/5102753459",
+   "source": "https://www.utialatambra.it/",
+   "sources": [
+    "https://www.utialatambra.it/",
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-ütia-la-tambra/110-6827.html",
+    "https://www.alta-badia.org/en/leisure-activities/mountains-and-hiking/mountain-huts-in-the-alta-badia",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/5102753459",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L31",
+      "end": "bottom",
+      "m": 75
+     },
+     {
+      "key": "AM-L24",
+      "end": "bottom",
+      "m": 106
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-30",
+      "m": 31
+     },
+     {
+      "key": "AM-29",
+      "m": 59
+     },
+     {
+      "key": "AM-39",
+      "m": 68
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Ütia Cherz",
+   "aliases": [
+    "Rifugio Cherz",
+    "Monte Cherz hut"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Cherz",
+   "lat": 46.5169,
+   "lon": 11.88481,
+   "ele_m": 2088,
+   "ele_source": "Sella Ronda map hut label 'Cherz 2088 m'; Arabba map 'Monte Cherz 2095 m' (OSM 2095); AM-L24/L31 top 2074, DEM 2076",
+   "hours": "Season 4 Dec 2026 to 7 Apr 2027 (Alta Badia hut list); daily hours not published, call ahead.",
+   "phone": "+39 0436 79270",
+   "website": "http://www.cherz.it/",
+   "apres": false,
+   "note": "On top of Monte Cherz where the two Cherz chairs from Passo Campolongo arrive; gateway to the wide blue runs toward La Vizza and Pralongià.",
+   "near": "top of AM-L31 Cherz 1 and AM-L24 Cherz 2; start of AM-30 Cherz 1, AM-31 Cherz 2 and AM-32 La Vizza",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'Monte Cherz 2095 m')",
+    "Sella Ronda 2026/27 (labelled 'Cherz 2088 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199514205",
+   "source": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-cherz",
+   "sources": [
+    "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/uetia-cherz",
+    "https://www.alta-badia.org/en/leisure-activities/mountains-and-hiking/mountain-huts-in-the-alta-badia",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199514205",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "edge": true,
+   "edge_note": "Served by Arabba lifts and drawn on the Arabba map, but the Alta Badia tourist office lists it under Corvara. Area Head: keep one copy. Area Head decision 2 Dec: kept in E3b.",
+   "confirm_fields": [
+    "daily hours",
+    "ele_m (maps disagree 2088/2095)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L24",
+      "end": "top",
+      "m": 43
+     },
+     {
+      "key": "AM-L31",
+      "end": "top",
+      "m": 54
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-32",
+      "m": 16
+     },
+     {
+      "key": "AM-31",
+      "m": 27
+     },
+     {
+      "key": "AM-30",
+      "m": 47
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio La Viza",
+   "aliases": [
+    "La Vizza",
+    "Rifugio La Vizza"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Cherz",
+   "lat": 46.51615,
+   "lon": 11.90625,
+   "ele_m": 1760,
+   "ele_source": "official piste maps 'La Vizza 1760 m' (OSM 1760); DEM 1762; AM-L25 La Vizza base 1764",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 328 0620315",
+   "website": null,
+   "apres": false,
+   "note": "Simple hut on the Cherz plateau, known for its home-baked bread; at the low point where the La Vizza and Masarei chairs start.",
+   "near": "bottom of AM-L25 La Vizza and AM-L28 Masarei; end of AM-32 La Vizza, start of AM-34 Pista del Sole",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'La Vizza 1760 m')",
+    "Sella Ronda 2026/27 (labelled 'La Vizza 1760 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199514208",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-la-viza/110-74100.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-la-viza/110-74100.html",
+    "https://caiveneto.it/res/files/strutture/rifugi/schede-pdf/scheda rifugio La Viza.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199514208",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Phone: arabba.it +39 328 0620315; CAI Veneto sheet gives the manager as 0437 590387 (arabba.it used)."
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L25",
+      "end": "bottom",
+      "m": 25
+     },
+     {
+      "key": "AM-L28",
+      "end": "bottom",
+      "m": 139
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-32",
+      "m": 15
+     },
+     {
+      "key": "AM-33",
+      "m": 113
+     },
+     {
+      "key": "AM-34",
+      "m": 114
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "La Ciasota",
+   "aliases": [
+    "Rifugio La Ciasota"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Cherz",
+   "lat": 46.51641,
+   "lon": 11.90754,
+   "ele_m": 1761,
+   "ele_source": "EU-DEM 25 m at the OSM way (no published figure)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Second small hut next to La Viza at the La Vizza lift base. Named on the Sella Ronda map only; no listing, phone or hours found.",
+   "near": "by the bottom of AM-L25 La Vizza and AM-L28 Masarei",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'La Ciasota')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199514348",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199514348",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "open in winter 2026/27",
+    "hours",
+    "phone"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L28",
+      "end": "bottom",
+      "m": 71
+     },
+     {
+      "key": "AM-L25",
+      "end": "bottom",
+      "m": 93
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-34",
+      "m": 44
+     },
+     {
+      "key": "AM-33",
+      "m": 46
+     },
+     {
+      "key": "AM-32",
+      "m": 62
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Incisa Lodge",
+   "aliases": [
+    "Ütia Incisa",
+    "Rifugio Passo Incisa"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Cherz",
+   "lat": 46.52825,
+   "lon": 11.90238,
+   "ele_m": 1950,
+   "ele_source": "Arabba map 'Passo Incisa 1950 m'; DEM 1928; AM-L27 Incisa base 1932",
+   "hours": "Season 4 Dec 2026 to 7 Apr 2027 (Alta Badia hut list); daily hours not published, call ahead.",
+   "phone": "+39 320 0966662",
+   "website": null,
+   "apres": false,
+   "note": "At Passo Incisa, where the Incisa drag lift starts toward Pralongià.",
+   "near": "bottom of AM-L27 Incisa; on AM-33 Incisa",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'Passo Incisa 1950 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199514206",
+   "source": "https://www.alta-badia.org/en/leisure-activities/mountains-and-hiking/mountain-huts-in-the-alta-badia",
+   "sources": [
+    "https://www.alta-badia.org/en/leisure-activities/mountains-and-hiking/mountain-huts-in-the-alta-badia",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/199514206",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "edge": true,
+   "edge_note": "On an Arabba lift and the Arabba map, but listed by the Alta Badia tourist office (Corvara). Area Head: keep one copy. Area Head decision 2 Dec: kept in E3b.",
+   "confirm_fields": [
+    "daily hours",
+    "website"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L27",
+      "end": "bottom",
+      "m": 48
+     },
+     {
+      "key": "AM-L28",
+      "end": "top",
+      "m": 1160
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-33",
+      "m": 47
+     },
+     {
+      "key": "AM-34",
+      "m": 1018
+     },
+     {
+      "key": "AM-35",
+      "m": 1026
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Padon",
+   "aliases": [
+    "Padon"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Padon",
+   "lat": 46.46308,
+   "lon": 11.89312,
+   "ele_m": 2370,
+   "ele_source": "official piste maps 'Passo Padon 2370 m' (AM-L12 Antercrëp top 2370); OSM 2407, DEM 2367",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Panoramic hut at Passo Padon on the Marmolada link: top of the Padon chair from Malga Ciapela and the Antercrëp chair; start of the red Padon run down to Passo Fedaia.",
+   "near": "top of AM-L13 Padon and AM-L12 Antercrëp; start of AM-50 Padon and AM-7 Antercrëp",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'Passo Padon 2370 m')",
+    "Sella Ronda 2026/27 (labelled 'Padon')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199519641",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199519641",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "OSM tags opening_hours 'Jun 1 - Sep 30' (summer only), but both 2026/27 official maps draw a hut icon at Passo Padon and Dolomiti Superski lists Rifugio Padon under Arabba (page refused automated access). Winter opening unconfirmed."
+   ],
+   "confirm_fields": [
+    "open in winter 2026/27",
+    "hours",
+    "phone",
+    "ele_m"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L13",
+      "end": "top",
+      "m": 103
+     },
+     {
+      "key": "AM-L12",
+      "end": "top",
+      "m": 129
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-50",
+      "m": 47
+     },
+     {
+      "key": "AM-7",
+      "m": 62
+     },
+     {
+      "key": "AM-8",
+      "m": 827
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Fedaia",
+   "aliases": [
+    "Passo Fedaia hut"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Marmolada",
+   "lat": 46.45353,
+   "lon": 11.88789,
+   "ele_m": 2057,
+   "ele_source": "official piste maps 'Passo Fedaia 2057 m'; hut site says 2057 m (and 2075 m elsewhere on the same page); DEM 2052",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0437 722007",
+   "website": "https://www.rifugiofedaia.com/",
+   "apres": false,
+   "note": "Historic hut-hotel at Passo Fedaia on the Veneto side of the lake, where the Bellunese glacier run comes in and the Padon red continues down to Malga Ciapela.",
+   "near": "Passo Fedaia; on AM-50 Padon, end of AM-60 Bellunese / AM-65 Finau",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'Passo Fedaia 2057 m')",
+    "Sella Ronda 2026/27 (icon at 'Passo Fedaia', unlabelled)"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199519388",
+   "source": "https://www.rifugiofedaia.com/",
+   "sources": [
+    "https://www.rifugiofedaia.com/",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199519388",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "that the pass icon means this hut"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L13",
+      "end": "top",
+      "m": 1178
+     },
+     {
+      "key": "AM-L14",
+      "end": "top",
+      "m": 1243
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-50",
+      "m": 18
+     },
+     {
+      "key": "AM-60",
+      "m": 80
+     },
+     {
+      "key": "AM-65",
+      "m": 958
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "La Cianel",
+   "aliases": [
+    "Pizzeria Bar Ristorante La Cianel"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Marmolada",
+   "lat": 46.45213,
+   "lon": 11.8954,
+   "ele_m": 1943,
+   "ele_source": "Sella Ronda map label 'La Cianel 1943 m'; DEM 1949",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Pizzeria-bar on the Padon red between Passo Fedaia and Capanna Bill.",
+   "near": "on AM-50 Padon, between Passo Fedaia and Capanna Bill",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (unlabelled icon on run 50)",
+    "Sella Ronda 2026/27 (labelled 'La Cianel 1943 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199519528",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/199519528",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L14",
+      "end": "top",
+      "m": 647
+     },
+     {
+      "key": "AM-L13",
+      "end": "bottom",
+      "m": 1193
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-50",
+      "m": 57
+     },
+     {
+      "key": "AM-60",
+      "m": 320
+     },
+     {
+      "key": "AM-52",
+      "m": 644
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Capanna Bill",
+   "aliases": [
+    "Capanna Bill"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Marmolada",
+   "lat": 46.45133,
+   "lon": 11.90369,
+   "ele_m": 1780,
+   "ele_source": "Sella Ronda map 'Capanna Bill 1780 m'; DEM 1800",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0437 722100",
+   "website": "https://capannabill.com/",
+   "apres": false,
+   "note": "Hut-hotel on the Fedaia road above Malga Ciapela, where the Padon run arrives and the Padon chair leaves for the Sella Ronda side. Bar with wine and snacks between runs. Second number +39 389 191 7491.",
+   "near": "by the top of AM-L14 Campo Scuola (~50 m); on AM-50 Padon, AM-52 Campo Scuola and AM-53 Val d'Arei. The AM-L13 Padon chair starts ~750 m away (OSM).",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (labelled 'Capanna Bill')",
+    "Sella Ronda 2026/27 (labelled 'Capanna Bill 1780 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199519406",
+   "source": "https://capannabill.com/",
+   "sources": [
+    "https://capannabill.com/",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199519406",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours"
+   ],
+   "confirm": true,
+   "apres_note": "Own site mentions après-ski only for the wider area, not the hut.",
+   "apres_source": "https://capannabill.com/",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L14",
+      "end": "top",
+      "m": 50
+     },
+     {
+      "key": "AM-L13",
+      "end": "bottom",
+      "m": 750
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-50",
+      "m": 66
+     },
+     {
+      "key": "AM-52",
+      "m": 80
+     },
+     {
+      "key": "AM-53",
+      "m": 80
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Tabià Palazza",
+   "aliases": [
+    "Tabia Palazza"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Marmolada",
+   "lat": 46.45054,
+   "lon": 11.90413,
+   "ele_m": 1779,
+   "ele_source": "EU-DEM 25 m at the OSM node (no published figure)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0437 522994",
+   "website": null,
+   "apres": false,
+   "note": "Restaurant in an old hay barn next to Capanna Bill, by the Campo Scuola slope.",
+   "near": "beside Capanna Bill, by the top of AM-L14 Campo Scuola; on AM-52 Campo Scuola, AM-53 Val d'Arei and AM-50 Padon",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Tabià Palazza')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/4672038297",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/4672038297",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "note_phone": "Phone from OSM only.",
+   "confirm_fields": [
+    "hours",
+    "phone (OSM)",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L14",
+      "end": "top",
+      "m": 53
+     },
+     {
+      "key": "AM-L13",
+      "end": "bottom",
+      "m": 656
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-52",
+      "m": 29
+     },
+     {
+      "key": "AM-53",
+      "m": 40
+     },
+     {
+      "key": "AM-50",
+      "m": 48
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Ristorante Self-Service Serauta",
+   "aliases": [
+    "Rifugio Serauta",
+    "Serauta restaurant"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Marmolada",
+   "lat": 46.437745,
+   "lon": 11.879352,
+   "ele_m": 2950,
+   "ele_source": "AM-L42 top / AM-L43 base station 2950 m (E2 lift file); Arabba map labels 'Serauta 2944 m'; DEM 2882 on the cliff",
+   "hours": "Opens with the Marmolada cable cars; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Self-service restaurant in the Serauta cable car station, next to the Great War museum (marked 'M' on the map). Last stop before the Punta Rocca glacier top.",
+   "near": "AM-L42 top / AM-L43 Serauta – Punta Rocca bottom station; on AM-60 Bellunese",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'Serauta 2944 m')",
+    "Sella Ronda 2026/27 (labelled 'Serauta 2944 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/6215529985",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/6215529985",
+    "https://www.openstreetmap.org/node/312683471",
+    "https://cortinacultura.dolomiti.org/en/marmolada/food/restaurants/serauta-restaurant-marmolada"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "ele_m (2950 vs 2944)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L42",
+      "end": "top",
+      "m": 15
+     },
+     {
+      "key": "AM-L43",
+      "end": "bottom",
+      "m": 15
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-65",
+      "m": 150
+     },
+     {
+      "key": "AM-60",
+      "m": 199
+     },
+     {
+      "key": "AM-50",
+      "m": 1843
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Baita Dovich",
+   "aliases": [
+    "Albergo & Ristorante Baita Dovich"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Marmolada",
+   "lat": 46.43707,
+   "lon": 11.90881,
+   "ele_m": 1583,
+   "ele_source": "EU-DEM 25 m at the OSM node (no published figure)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 348 494 4015",
+   "website": "https://www.baitadovich.it/",
+   "apres": false,
+   "note": "Family hotel-restaurant (since 1965) on the blue Val d'Arei run just above Malga Ciapela, beside the planned Val d'Arei gondola.",
+   "near": "on AM-53 Val d'Arei (~85 m), ~1 km above the Malga Ciapela base; beside the planned Val d'Arei gondola (lift 15, 'in project', not in the lift list)",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (labelled 'Baita Dovich')",
+    "Sella Ronda 2026/27 (labelled 'Dovich')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/11973795771",
+   "source": "https://www.baitadovich.it/",
+   "sources": [
+    "https://www.baitadovich.it/",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/11973795771",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "OSM opening_hours 'Tu-Su 12:00-14:00' (unverified, not used)."
+   ],
+   "confirm_fields": [
+    "hours",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L14",
+      "end": "bottom",
+      "m": 702
+     },
+     {
+      "key": "AM-L13",
+      "end": "bottom",
+      "m": 882
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-53",
+      "m": 85
+     },
+     {
+      "key": "AM-52",
+      "m": 882
+     },
+     {
+      "key": "AM-50",
+      "m": 1551
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Baita Sole",
+   "aliases": [],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Marmolada",
+   "lat": 46.43333,
+   "lon": 11.90747,
+   "ele_m": 1537,
+   "ele_source": "EU-DEM 25 m at the OSM node (no published figure)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Small hut on the Val d'Arei blue near the Malga Ciapela cable car. No contact or hours found.",
+   "near": "on AM-53 Val d'Arei (~35 m); ~700 m from the bottom of AM-L41 Malga Ciapela cable car",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (labelled 'Baita Sole')",
+    "Sella Ronda 2026/27 (labelled 'Sole')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/540198497",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/540198497",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L41",
+      "end": "bottom",
+      "m": 674
+     },
+     {
+      "key": "AM-L41",
+      "end": "top",
+      "m": 770
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-53",
+      "m": 33
+     },
+     {
+      "key": "AM-52",
+      "m": 1285
+     },
+     {
+      "key": "AM-50",
+      "m": 1935
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Albergo Ristoro Lezuo",
+   "aliases": [
+    "Lezuo",
+    "Ristoro Lezuo"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Passo Pordoi",
+   "lat": 46.48396,
+   "lon": 11.82249,
+   "ele_m": 2142,
+   "ele_source": "EU-DEM 25 m at the OSM way (no published figure)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0436 79131",
+   "website": "https://www.ristorolezuo.it",
+   "apres": false,
+   "note": "Hotel-restaurant on the Arabba side of Passo Pordoi, on the Belvedere red down toward Arabba, a short way below the Lezuo gondola and Maria chair.",
+   "near": "on AM-40 Belvedere 1 (~40 m) and AM-45 Arabba; ~320 m below the bottoms of AM-L125 Maria and AM-L124 Lezuo",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (unlabelled icon on runs 40/45)",
+    "Sella Ronda 2026/27 (labelled 'Lezuo')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199516830",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/199516830",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "note_site": "ristorolezuo.it returned an error on 2 Dec 2026; phone from OSM.",
+   "confirm_fields": [
+    "hours",
+    "phone (OSM)",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L125",
+      "end": "bottom",
+      "m": 322
+     },
+     {
+      "key": "AM-L124",
+      "end": "bottom",
+      "m": 355
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-40",
+      "m": 42
+     },
+     {
+      "key": "AM-45",
+      "m": 79
+     },
+     {
+      "key": "AM-41",
+      "m": 208
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Fodom",
+   "aliases": [
+    "Baita Fodom"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Passo Pordoi",
+   "lat": 46.4868,
+   "lon": 11.82455,
+   "ele_m": 2090,
+   "ele_source": "Sella Ronda map label 'Fodom 2090 m'; DEM 2086; AM-L124 base 2078 / AM-L125 base 2091 (E2)",
+   "hours": "Winter only, daily 08:00–17:30; evenings on request (hut site).",
+   "phone": "+39 0436 79425",
+   "website": "https://www.rifugiofodom.it/",
+   "apres": false,
+   "note": "Winter-only hut at the foot of the Lezuo gondola and Maria chair below Passo Pordoi on the Arabba side; run by the Detomaso Gabrieli family.",
+   "near": "bottom of AM-L124 Lezuo gondola and AM-L125 Maria chairlift (~50 m); on AM-42 Maria and AM-40 Belvedere 1",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at the base of lifts 124/125)",
+    "Sella Ronda 2026/27 (labelled 'Fodom 2090 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199516789",
+   "source": "https://www.rifugiofodom.it/",
+   "sources": [
+    "https://www.rifugiofodom.it/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/199516789",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "2026/27 season dates"
+   ],
+   "confirm": true,
+   "apres_note": "Own site: evenings on request only; skiresort.info has an 'après-ski at Rifugio Fodom' photo (aggregator, not used).",
+   "apres_source": "https://www.rifugiofodom.it/",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L124",
+      "end": "bottom",
+      "m": 47
+     },
+     {
+      "key": "AM-L125",
+      "end": "bottom",
+      "m": 60
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-42",
+      "m": 29
+     },
+     {
+      "key": "AM-40",
+      "m": 42
+     },
+     {
+      "key": "AM-41",
+      "m": 158
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Bar Giusy",
+   "aliases": [
+    "Snack Bar Giusy",
+    "Bar Giusy & Ristorante Maria",
+    "Bar Maria Ristorante"
+   ],
+   "valley": "Arabba–Marmolada",
+   "sub_area": "Passo Pordoi",
+   "lat": 46.48769,
+   "lon": 11.81367,
+   "ele_m": 2236,
+   "ele_source": "AM-L126 Fodom top station 2236 m (E2); the pin is ~110 m from it and ~80 m from the AM-L125 Maria top",
+   "hours": "Winter only; daily hours not published, call ahead.",
+   "phone": "+39 347 1487563",
+   "website": "https://www.bargiusy.it/",
+   "apres": false,
+   "note": "Winter-only snack bar at Passo Pordoi where the Fodom gondola from Pont de Vauz arrives; panoramic terrace over the Fodom valley, hot sandwiches, local cold cuts and homemade cakes.",
+   "near": "Passo Pordoi, ~110 m from the top of AM-L126 Fodom and ~80 m from the top of AM-L125 Maria; AM-42 Maria and AM-4 Pordoi start here",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (Passo Pordoi icon, shared with the pass venues)"
+   ],
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/snack-bar-giusy/110-6866.html",
+   "sources": [
+    "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/snack-bar-giusy/110-6866.html",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "research/parts/lifts_arabba_fassa.json (E2 lift altitudes, cross-check)",
+    "https://www.bargiusy.it/",
+    "https://www.openstreetmap.org/node/11293652617"
+   ],
+   "confirm_fields": [
+    "hours",
+    "OSM node = this venue"
+   ],
+   "confirm": true,
+   "osm": "https://www.openstreetmap.org/node/11293652617",
+   "coords_note": "The bar's own site names it 'Bar Giusy & Ristorante Maria' at Loc. Passo Pordoi 3; OSM node 11293652617 'Bar Maria Ristorante' at the pass is used as its pin.",
+   "conflicts": [
+    "Address: arabba.it 'Passo Pordoi, 2'; own site 'Loc. Passo Pordoi, 3'. Own site also lists +39 379 276 8641."
+   ],
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L125",
+      "end": "top",
+      "m": 77
+     },
+     {
+      "key": "AM-L126",
+      "end": "top",
+      "m": 108
+     }
+    ],
+    "runs": []
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Maria",
+   "aliases": [
+    "Rifugio Maria – Terrazza delle Dolomiti",
+    "Maria Hütte",
+    "Sass Pordoi hut"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Passo Pordoi",
+   "lat": 46.50044,
+   "lon": 11.80771,
+   "ele_m": 2950,
+   "ele_source": "FA-L103 Sass Pordoi top station 2950 m (piste maps 'Sass Pordoi 2950 m'; OSM 2950)",
+   "hours": "Daily 09:00–16:30 from 22 Dec 2026 to 4 Apr 2027; lunch 11:30–14:30 (tourist office).",
+   "phone": "+39 0462 608899",
+   "website": null,
+   "apres": false,
+   "note": "At the top of the Sass Pordoi cable car, a huge sun terrace over the Dolomites. No groomed run down: return by cable car, or the Val Lasties / Forcella Pordoi off-piste descents with a guide. Second number +39 0462 608811.",
+   "near": "top of FA-L103 Passo Pordoi – Sass Pordoi cable car (no piste)",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'Sass Pordoi 2950 m')",
+    "Sella Ronda 2026/27 (labelled 'Maria')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/42257301",
+   "source": "https://www.fassa.com/en/services/rifugio-maria-terrazza-delle-dolomiti",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-maria-terrazza-delle-dolomiti",
+    "https://www.fassa.com/en/accommodation/maria",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/42257301"
+   ],
+   "conflicts": [
+    "Opening: 22 Dec 2026 per tourist office; Sass Pordoi cable car season may start earlier. Coordinates: OSM building used (tourist-office pin ~150 m east, DEM 2899)."
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L103",
+      "end": "top",
+      "m": 18
+     },
+     {
+      "key": "FA-L103",
+      "end": "bottom",
+      "m": 1313
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-7",
+      "m": 1318
+     },
+     {
+      "key": "AM-42",
+      "m": 1485
+     },
+     {
+      "key": "FA-8",
+      "m": 1758
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Ristorante Hotel Savoia",
+   "aliases": [
+    "Hotel Savoia Passo Pordoi"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Passo Pordoi",
+   "lat": 46.4873,
+   "lon": 11.81316,
+   "ele_m": 2239,
+   "ele_source": "Passo Pordoi 2239 m (official piste maps)",
+   "hours": "Daily 19 Dec 2026 to 28 Mar 2027: lunch 12:00–15:30 (kitchen until 14:30), dinner 19:00–20:00 (tourist office).",
+   "phone": "+39 0462 601717",
+   "website": null,
+   "apres": false,
+   "note": "Hotel restaurant right on Passo Pordoi, a few steps from the Sass Pordoi cable car and the Sella Ronda crossing.",
+   "near": "Passo Pordoi, ~130–160 m from the tops of AM-L125 Maria and AM-L126 Fodom; the FA-L103 Sass Pordoi cable car base is on the pass; AM-42 Maria ~120 m",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 and Sella Ronda 2026/27 (Passo Pordoi icon, unlabelled)"
+   ],
+   "source": "https://www.fassa.com/en/services/ristorante-hotel-savoia",
+   "sources": [
+    "https://www.fassa.com/en/services/ristorante-hotel-savoia",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+   ],
+   "note_coords": "Coordinates from the tourist-office pin.",
+   "confirm_fields": [
+    "which pass venue the map icon means"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L125",
+      "end": "top",
+      "m": 127
+     },
+     {
+      "key": "AM-L126",
+      "end": "top",
+      "m": 161
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-42",
+      "m": 121
+     },
+     {
+      "key": "FA-7",
+      "m": 298
+     },
+     {
+      "key": "AM-41",
+      "m": 547
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Belvedere",
+   "aliases": [
+    "Belvedere"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.47624,
+   "lon": 11.80731,
+   "ele_m": 2328,
+   "ele_source": "EU-DEM 25 m at the OSM way; maps label the Belvedere top 'Belvedere 2377 m' (place label, not the hut)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Hut at the top of Belvedere, where the Belvedere reds drop toward Pordoi and Arabba. No listing found.",
+   "near": "on FA-2 Vernel (~45 m); ~240 m from the tops of FA-L108 Belvedere and FA-L104 Toè",
+   "on_official_map": true,
+   "map_refs": [
+    "Arabba–Marmolada 2026/27 (icon at 'Belvedere 2377 m')",
+    "Sella Ronda 2026/27 (labelled 'Belvedere')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/226339862",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+    "https://www.openstreetmap.org/way/226339862",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "ele_m",
+    "exact position"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L108",
+      "end": "top",
+      "m": 239
+     },
+     {
+      "key": "FA-L104",
+      "end": "top",
+      "m": 241
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-2",
+      "m": 46
+     },
+     {
+      "key": "FA-3",
+      "m": 208
+     },
+     {
+      "key": "FA-2b",
+      "m": 238
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Sass Becè",
+   "aliases": [
+    "Rifugio Sass Becé",
+    "Sas Becè"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.478388,
+   "lon": 11.812601,
+   "ele_m": 2395,
+   "ele_source": "Sella Ronda map hut label 'Sas Becè 2395 m'; FA-L107 top 2400, AM-L124 top 2394, DEM 2400",
+   "ele_note": "OSM tags 2423 m (the Fassa map's 'Belvedere 2423 m' label); not used.",
+   "hours": "Daily 08:30–17:00 from 4 Dec 2026 to 4 Apr 2027 (tourist office).",
+   "phone": "+39 333 4593034",
+   "website": null,
+   "apres": false,
+   "note": "Ski-in-only hut on the Belvedere crest at the Sass Becè and Lezuo lift tops, on the Sella Ronda between Canazei and Arabba. Second number +39 351 9056086.",
+   "near": "top of FA-L107 Sass Becè and AM-L124 Lezuo; start of FA-1 Sass Becé and the AM-40/41 Belvedere runs",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Sas Becè 2395 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199516795",
+   "source": "https://www.fassa.com/en/services/rifugio-sass-bece",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-sass-bece",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199516795",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L107",
+      "end": "top",
+      "m": 30
+     },
+     {
+      "key": "AM-L124",
+      "end": "top",
+      "m": 61
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-1",
+      "m": 12
+     },
+     {
+      "key": "AM-40",
+      "m": 15
+     },
+     {
+      "key": "AM-41",
+      "m": 33
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Fredarola",
+   "aliases": [
+    "Fredarola Harbor"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.47799,
+   "lon": 11.81468,
+   "ele_m": 2388,
+   "ele_source": "Sella Ronda map label 'Fredarola 2388 m'; hut site and OSM 2370, DEM 2369",
+   "hours": "Daily 08:30–17:00 from 4 Dec 2026 to 4 Apr 2027; kitchen 12:00–14:00 (tourist office).",
+   "phone": "+39 0462 602072",
+   "website": "https://www.fredarola.it/",
+   "apres": false,
+   "note": "Partly renovated hut beside Sass Becè on the Belvedere slopes, several dining rooms, big terrace and wood-fired pizza. No dogs. Second number +39 335 5654072.",
+   "near": "next to Rifugio Sass Becè, ~140 m from the top of AM-L124 Lezuo and ~190 m from FA-L107 Sass Becè; on AM-40 Belvedere 1",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Fredarola 2388 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/199516790",
+   "source": "https://www.fassa.com/en/services/rifugio-fredarola",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-fredarola",
+    "https://www.fredarola.it/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/199516790",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Altitude: map 2388 m vs hut site 2370 m (map used)."
+   ],
+   "confirm": false,
+   "apres_note": "Tourist office does not mention après; skiresort.info lists it (aggregator, not used).",
+   "apres_source": "https://www.fassa.com/en/services/rifugio-fredarola",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "AM-L124",
+      "end": "top",
+      "m": 143
+     },
+     {
+      "key": "FA-L107",
+      "end": "top",
+      "m": 189
+     }
+    ],
+    "runs": [
+     {
+      "key": "AM-40",
+      "m": 18
+     },
+     {
+      "key": "AM-41",
+      "m": 143
+     },
+     {
+      "key": "FA-1",
+      "m": 143
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Kristiania",
+   "aliases": [
+    "Rifugio Kristiania",
+    "Ristorante Kristiania"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48259,
+   "lon": 11.8018,
+   "ele_m": 2150,
+   "ele_source": "EU-DEM 25 m at the OSM way; matches the FA-L107/FA-L108 bottom stations 2149 (E2)",
+   "hours": "Daily 09:00–17:00 from 17 Dec 2026 to 4 Apr 2027; closed in summer (tourist office).",
+   "phone": "+39 347 7302796",
+   "website": null,
+   "apres": false,
+   "note": "Winter-only restaurant on the Belvedere slopes near the Kristiania chairlift.",
+   "near": "by the bottoms of FA-L107 Sass Becè and FA-L108 Belvedere (~50 m); on FA-1 Sass Becé, FA-6 Pian Frataces and FA-3 Belvedere",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Kristiania')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/95282973",
+   "source": "https://www.fassa.com/en/services/kristiania",
+   "sources": [
+    "https://www.fassa.com/en/services/kristiania",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/95282973",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Position: tourist-office pin (46.48512, 11.79559) sits on Sun Bait's pin ~600 m west; OSM way used (matches the map label and lies ~50 m from the Sass Becè/Belvedere chair bottoms)."
+   ],
+   "confirm_fields": [
+    "exact position"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L107",
+      "end": "bottom",
+      "m": 43
+     },
+     {
+      "key": "FA-L108",
+      "end": "bottom",
+      "m": 60
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-1",
+      "m": 35
+     },
+     {
+      "key": "FA-6",
+      "m": 45
+     },
+     {
+      "key": "FA-3",
+      "m": 65
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Baita Gherdeccia",
+   "aliases": [
+    "Gherdecia"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48089,
+   "lon": 11.80006,
+   "ele_m": 2162,
+   "ele_source": "EU-DEM 25 m at the OSM way; FA-L105 Pian Frataces – Gherdecia top 2199",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Sunny family-run chalet in the middle of the Belvedere slopes, near the top of the Gherdecia gondola.",
+   "near": "on FA-2 Vernel, FA-4b and FA-3; ~170 m from the bottoms of FA-L108 Belvedere and FA-L107 Sass Becè",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Gherdeccia')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/95420745",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/95420745",
+    "https://www.gamberorosso.it/notizie/rubriche/itinerari/dove-mangiare-val-di-fassa-rifugi/",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L108",
+      "end": "bottom",
+      "m": 171
+     },
+     {
+      "key": "FA-L107",
+      "end": "bottom",
+      "m": 187
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-2",
+      "m": 43
+     },
+     {
+      "key": "FA-4b",
+      "m": 66
+     },
+     {
+      "key": "FA-3",
+      "m": 82
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Sun Bait",
+   "aliases": [
+    "Rifugio SunBait",
+    "Sunbait"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48448,
+   "lon": 11.79562,
+   "ele_m": 2059,
+   "ele_source": "EU-DEM 25 m at the tourist-office pin (= OSM way); FA-L106 Kristiania base 2058",
+   "hours": "Daily 10:00–15:30 from 4 Dec 2026 to 27 Mar 2027; dinner on request (tourist office).",
+   "phone": "+39 0471 1930224",
+   "website": "https://sunbait.it/",
+   "apres": true,
+   "note": "Hut on the Pordoi road side of the Belvedere pistes with terrace, pizzeria and an après-ski corner. Tables and events on +39 349 4390720.",
+   "near": "by the bottom of FA-L106 Kristiania – Col dei Rossi; on FA-6 Pian Frataces",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Sun Bait')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/1342631032",
+   "source": "https://www.fassa.com/en/services/sun-bait",
+   "sources": [
+    "https://www.fassa.com/en/services/sun-bait",
+    "https://sunbait.it/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/1342631032",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "OSM opening_hours 09:00–17:00; tourist office 10:00–15:30 (tourist office used)."
+   ],
+   "confirm_fields": [
+    "apres times (site lists après-ski, no times; tourist office closes it 15:30)"
+   ],
+   "confirm": true,
+   "apres_source": "https://sunbait.it/",
+   "apres_note": "Own site lists an Après Ski section (no times; tourist office closes it 15:30).",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L106",
+      "end": "bottom",
+      "m": 79
+     },
+     {
+      "key": "FA-L123",
+      "end": "bottom",
+      "m": 392
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-6",
+      "m": 32
+     },
+     {
+      "key": "FA-2",
+      "m": 39
+     },
+     {
+      "key": "FA-4b",
+      "m": 59
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Baita El Brodol",
+   "aliases": [
+    "El Brodol"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48335,
+   "lon": 11.7944,
+   "ele_m": 2053,
+   "ele_source": "EU-DEM 25 m at the OSM building",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Small hut on the lower Belvedere slopes above Pecol, between Sun Bait and Ciampolin. No listing found.",
+   "near": "on FA-5 Col dei Rossi (~75 m), near FA-2 and FA-6; ~220 m from the bottom of FA-L106 Kristiania – Col dei Rossi",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'El Brodol')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/226345607",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/226345607",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L106",
+      "end": "bottom",
+      "m": 222
+     },
+     {
+      "key": "FA-L104",
+      "end": "bottom",
+      "m": 495
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-5",
+      "m": 74
+     },
+     {
+      "key": "FA-2",
+      "m": 99
+     },
+     {
+      "key": "FA-6",
+      "m": 100
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Ciampolin",
+   "aliases": [
+    "Ciampolin"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48371,
+   "lon": 11.79078,
+   "ele_m": 2001,
+   "ele_source": "EU-DEM 25 m at the tourist-office pin (no published figure)",
+   "hours": "Daily 08:30–17:30 from 4 Dec 2026 to 28 Mar 2027; kitchen 11:30–15:00 (tourist office).",
+   "phone": "+39 0462 602200",
+   "website": null,
+   "apres": false,
+   "note": "Hut just above Pecol in the middle of the Belvedere ski area. Second number +39 335 7584039.",
+   "near": "on FA-2 Vernel (~55 m) above Pecol; ~350 m from the FA-L101 top / FA-L102 bottom at Pecol",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Ciampolin')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/95420781",
+   "source": "https://www.fassa.com/en/services/rifugio-ciampolin",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-ciampolin",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/95420781",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "apres_note": "Tourist office mentions pizza with aperitifs before heading down, not après-ski.",
+   "apres_source": "https://www.fassa.com/en/services/rifugio-ciampolin",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L101",
+      "end": "top",
+      "m": 345
+     },
+     {
+      "key": "FA-L102",
+      "end": "bottom",
+      "m": 356
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-2",
+      "m": 53
+     },
+     {
+      "key": "FA-5",
+      "m": 180
+     },
+     {
+      "key": "FA-6",
+      "m": 201
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Bellavista (Pecol)",
+   "aliases": [
+    "Hotel Bellavista Pecol"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48166,
+   "lon": 11.78774,
+   "ele_m": 1918,
+   "ele_source": "EU-DEM 25 m at the OSM node; FA-L101 Pecol station 1921",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Hotel at Pecol on the Pordoi road, by the Canazei gondola's Pecol station. Hut icon on the Sella Ronda map; restaurant hours not found.",
+   "near": "Pecol, by the top of FA-L101 Canazei – Pecol",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Bellavista')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/4309629821",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/4309629821",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "edge": true,
+   "edge_note": "Road-side hotel at the Pecol gondola station; Area Head may prefer Town Spots.",
+   "confirm_fields": [
+    "restaurant open to skiers",
+    "hours",
+    "phone"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L101",
+      "end": "top",
+      "m": 63
+     },
+     {
+      "key": "FA-L102",
+      "end": "bottom",
+      "m": 96
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-5",
+      "m": 96
+     },
+     {
+      "key": "FA-9",
+      "m": 107
+     },
+     {
+      "key": "FA-2",
+      "m": 145
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Bar Pecol (Gran Bar)",
+   "aliases": [
+    "Pecol",
+    "Bar Pecol Gran Bar"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48077,
+   "lon": 11.78939,
+   "ele_m": 1931,
+   "ele_source": "EU-DEM 25 m at the OSM node; FA-L101 Pecol station 1921",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Bar at the Pecol gondola station, where the Canazei gondola meets the Col dei Rossi cable car. The map's 'Pecol' icon is matched to this bar; El Flinch café (OSM) is next door.",
+   "near": "Pecol: by the bottoms of FA-L104 Toè and FA-L102 Pecol – Col dei Rossi and the FA-L101 top; on FA-9 Diego and FA-2 Vernel",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (icon labelled 'Pecol')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/11487060107",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/11487060107",
+    "https://www.openstreetmap.org/node/13466876066",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "which venue the 'Pecol' icon means",
+    "hours",
+    "phone"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L104",
+      "end": "bottom",
+      "m": 47
+     },
+     {
+      "key": "FA-L102",
+      "end": "bottom",
+      "m": 76
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-9",
+      "m": 20
+     },
+     {
+      "key": "FA-2",
+      "m": 22
+     },
+     {
+      "key": "FA-5",
+      "m": 47
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Tita Piaz",
+   "aliases": [
+    "Hotel Tita Piaz"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Belvedere",
+   "lat": 46.48015,
+   "lon": 11.78966,
+   "ele_m": 1927,
+   "ele_source": "EU-DEM 25 m at the tourist-office pin",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0462 601223",
+   "website": null,
+   "apres": false,
+   "note": "Hotel at Pecol (Strèda de Pordoi 38) next to the gondola station; hut icon on the Sella Ronda map. Restaurant hours not published. Second number +39 348 5669921.",
+   "near": "Pecol, by the bottom of FA-L104 Toè (~25 m); on FA-2 Vernel and FA-9 Diego",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Tita Piaz')"
+   ],
+   "source": "https://www.fassa.com/en/accommodation/tita-piaz",
+   "sources": [
+    "https://www.fassa.com/en/accommodation/tita-piaz",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "edge": true,
+   "edge_note": "Road-side hotel at Pecol; Area Head may prefer Town Spots.",
+   "confirm_fields": [
+    "restaurant open to skiers",
+    "hours"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L104",
+      "end": "bottom",
+      "m": 24
+     },
+     {
+      "key": "FA-L102",
+      "end": "bottom",
+      "m": 128
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-2",
+      "m": 24
+     },
+     {
+      "key": "FA-9",
+      "m": 40
+     },
+     {
+      "key": "FA-5",
+      "m": 115
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Lupo Bianco",
+   "aliases": [
+    "Rifugio Lupo Bianco",
+    "Hotel Lupo Bianco",
+    "Lëuf Blanch"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Lupo Bianco",
+   "lat": 46.49083,
+   "lon": 11.78129,
+   "ele_m": 1726,
+   "ele_source": "EU-DEM 25 m at the OSM way; Pian Frataces 1715 m (map)",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Hotel-hut at the Pordoi/Sella road junction where the Sella Ronda run from Col Rodella arrives and skiers cross to Pian Frataces. Hours not found.",
+   "near": "~130 m from the bottom of FA-L105 Pian Frataces – Gherdecia; on FA-11 3-Tre (Sella Ronda run from Col Rodella) and FA-6 Pian Frataces",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Lupo Bianco')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/95282967",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/95282967",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "website"
+   ],
+   "confirm": true,
+   "apres_note": "No official après mention found.",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L105",
+      "end": "bottom",
+      "m": 128
+     },
+     {
+      "key": "FA-L155",
+      "end": "bottom",
+      "m": 171
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-11",
+      "m": 66
+     },
+     {
+      "key": "FA-6",
+      "m": 79
+     },
+     {
+      "key": "FA-11bis",
+      "m": 200
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Snack Bar Pian de Frataces",
+   "aliases": [
+    "Pian de Frataces",
+    "Pian Frataces"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Lupo Bianco",
+   "lat": 46.4909,
+   "lon": 11.7825,
+   "ele_m": 1733,
+   "ele_source": "EU-DEM 25 m at the tourist-office pin; map 'Pian Frataces 1715 m'; FA-L105 base 1734",
+   "hours": "Daily 08:00–17:00 from 18 Dec 2026 to 4 Apr 2027 (tourist office).",
+   "phone": "+39 0462 600209",
+   "website": "https://snackbarpiandefrataces.fassa.com",
+   "apres": false,
+   "note": "Snack bar at the Pian Frataces gondola base, the Sella Ronda crossing between Col Rodella and Belvedere. Second number +39 339 6421035.",
+   "near": "bottom of FA-L105 Pian Frataces – Gherdecia; end of FA-6 Pian Frataces",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Pian de Frataces')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/95282963",
+   "source": "https://www.fassa.com/en/services/snack-bar-pian-de-frataces",
+   "sources": [
+    "https://www.fassa.com/en/services/snack-bar-pian-de-frataces",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/95282963",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L105",
+      "end": "bottom",
+      "m": 44
+     },
+     {
+      "key": "FA-L155",
+      "end": "bottom",
+      "m": 197
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-6",
+      "m": 22
+     },
+     {
+      "key": "FA-11",
+      "m": 76
+     },
+     {
+      "key": "FA-6bis",
+      "m": 194
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Baita Pradel",
+   "aliases": [
+    "Pradel"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Lupo Bianco",
+   "lat": 46.49158,
+   "lon": 11.78,
+   "ele_m": 1744,
+   "ele_source": "EU-DEM 25 m at the tourist-office pin; FA-L155 Pradel – Salei base 1732",
+   "hours": "Daily 09:00–17:00 from 4 Dec 2026 to 4 Apr 2027; kitchen 11:00–15:00; dinners for 10+ by booking 19:00–21:00 (tourist office).",
+   "phone": "+39 329 6321859",
+   "website": null,
+   "apres": false,
+   "note": "Hut at the foot of the Pradel – Salei gondola, the anticlockwise Sella Ronda link up toward Passo Sella. Second number +39 349 6074771.",
+   "near": "bottom of FA-L155 Pradel – Salei (~120 m); on FA-11 3-Tre",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Pradel')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/8756602282",
+   "source": "https://www.fassa.com/en/services/baita-pradel",
+   "sources": [
+    "https://www.fassa.com/en/services/baita-pradel",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/8756602282",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L155",
+      "end": "bottom",
+      "m": 118
+     },
+     {
+      "key": "FA-L105",
+      "end": "bottom",
+      "m": 248
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-11",
+      "m": 28
+     },
+     {
+      "key": "FA-11bis",
+      "m": 134
+     },
+     {
+      "key": "FA-6",
+      "m": 159
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Bar Ristorante Dolomites",
+   "aliases": [
+    "Dolomites"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Col Rodella",
+   "lat": 46.49729,
+   "lon": 11.76504,
+   "ele_m": 2016,
+   "ele_source": "EU-DEM 25 m at the OSM way",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Bar-restaurant by the Sella road on the Sella Ronda run from Col Rodella down to Lupo Bianco, under the Pradel – Salei gondola. No listing found.",
+   "near": "on FA-11 3-Tre (~40 m), the Sella Ronda run from Col Rodella to Lupo Bianco, under FA-L155 Pradel – Salei",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Dolomites')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/289037954",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/289037954",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L151",
+      "end": "bottom",
+      "m": 731
+     },
+     {
+      "key": "FA-L153",
+      "end": "bottom",
+      "m": 780
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-11",
+      "m": 38
+     },
+     {
+      "key": "FA-12",
+      "m": 323
+     },
+     {
+      "key": "FA-11-agon",
+      "m": 402
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Des Alpes",
+   "aliases": [
+    "Des Alpes"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Col Rodella",
+   "lat": 46.49671,
+   "lon": 11.75168,
+   "ele_m": 2395,
+   "ele_source": "Sella Ronda map label 'Des Alpes 2395 m'; OSM 2387, DEM 2387; FA-L141 top 2400, FA-L152 top 2381",
+   "hours": "Daily 08:30–17:00 from 4 Dec 2026 to 4 Apr 2027 (tourist office).",
+   "phone": "+39 0462 601184",
+   "website": "https://www.rifugiodesalpes.it/",
+   "apres": true,
+   "note": "Hut right by the top of the Campitello – Col Rodella cable car, with a terrace on the Sassolungo and Sella. Second number +39 346 2381529.",
+   "near": "by the tops of FA-L151 Salei – Rodella, FA-L152 Rodella – Des Alpes and FA-L141 Campitello – Col Rodella; start of FA-12 Rodella",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Des Alpes 2395 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/65400061",
+   "source": "https://www.fassa.com/en/services/rifugio-des-alpes",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-des-alpes",
+    "https://www.rifugiodesalpes.it/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/65400061",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "apres_source": "https://www.fassa.com/en/services/rifugio-des-alpes",
+   "apres_note": "Tourist office: winter outdoor bar ('aviary') with entertainment, music and drinks at the Col Rodella top.",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L151",
+      "end": "top",
+      "m": 30
+     },
+     {
+      "key": "FA-L152",
+      "end": "top",
+      "m": 37
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-12",
+      "m": 25
+     },
+     {
+      "key": "FA-gabia",
+      "m": 489
+     },
+     {
+      "key": "FA-11",
+      "m": 522
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Col Rodella",
+   "aliases": [
+    "Col Rodella"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Col Rodella",
+   "lat": 46.49539,
+   "lon": 11.74805,
+   "ele_m": 2484,
+   "ele_source": "OSM 2484 = 'Col Rodella 2485 m' summit label on the maps; DEM 2376 at the OSM point",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Hut on the Col Rodella summit above the cable car. A climbing-hut listing gives winter opening December–April, but no hut icon is drawn on the 2026/27 maps.",
+   "near": "Col Rodella summit, a short walk above FA-L141 top",
+   "on_official_map": false,
+   "osm": "https://www.openstreetmap.org/way/130038304",
+   "source": "https://www.planetmountain.com/en/mountain-huts/rifugio-col-rodella-valle-di-fassa.html",
+   "sources": [
+    "https://www.planetmountain.com/en/mountain-huts/rifugio-col-rodella-valle-di-fassa.html",
+    "https://www.openstreetmap.org/way/130038304",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "OSM phone +39 346 2381529 is Rifugio Des Alpes' second number; not used."
+   ],
+   "confirm_fields": [
+    "open in winter 2026/27",
+    "hours",
+    "phone",
+    "ele_m"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L141",
+      "end": "top",
+      "m": 254
+     },
+     {
+      "key": "FA-L152",
+      "end": "top",
+      "m": 324
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-12",
+      "m": 269
+     },
+     {
+      "key": "FA-gabia",
+      "m": 523
+     },
+     {
+      "key": "FA-13",
+      "m": 792
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Baita Rodella 2222",
+   "aliases": [
+    "Rodella 2222",
+    "Baita Rodella Hütte 2222"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Col Rodella",
+   "lat": 46.50102,
+   "lon": 11.75456,
+   "ele_m": 2222,
+   "ele_source": "name and FA-L155 Pradel – Salei top 2222 (E2); DEM 2202",
+   "hours": "Daily 09:00–16:00 from 4 Dec 2026 to 4 Apr 2027; kitchen 11:00–15:00. Dinners Wed and Sat from 19:00 and some Christmas evenings, by booking, with snowcat/quad transfer (tourist office).",
+   "phone": "+39 392 5354500",
+   "website": "https://rodella2222.com/",
+   "apres": false,
+   "note": "South Tyrolean-style hut in the middle of the Col Rodella pistes, near the top of the Pradel – Salei gondola. Book for the hut evenings.",
+   "near": "on FA-12 Rodella and FA-11 3-Tre; ~160 m from the bottom of FA-L152 Rodella – Des Alpes and ~220 m from the top of FA-L155 Pradel – Salei",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Rodella 2222')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/964320024",
+   "source": "https://www.fassa.com/en/services/baita-rodella-2222",
+   "sources": [
+    "https://www.fassa.com/en/services/baita-rodella-2222",
+    "https://rodella2222.com/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/964320024",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L152",
+      "end": "bottom",
+      "m": 160
+     },
+     {
+      "key": "FA-L155",
+      "end": "top",
+      "m": 217
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-12",
+      "m": 12
+     },
+     {
+      "key": "FA-11",
+      "m": 28
+     },
+     {
+      "key": "FA-13",
+      "m": 77
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Baita Miara Hütte",
+   "aliases": [
+    "Miara"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Col Rodella",
+   "lat": 46.50171,
+   "lon": 11.74999,
+   "ele_m": 2274,
+   "ele_source": "EU-DEM 25 m at the OSM way",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 333 256 2188",
+   "website": "https://www.baita-miara-huette.it",
+   "apres": false,
+   "note": "Hut on the Col Rodella slopes between Salei and the Norei chairs. Website loads no readable hours.",
+   "near": "on FA-12 Rodella (~15 m) and near FA-13 Cinque Dita; ~200 m from the tops of FA-L155 Pradel – Salei and FA-L156 Gabia",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Miara')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/430645851",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+   "sources": [
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/430645851",
+    "https://www.baita-miara-huette.it/",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm_fields": [
+    "hours",
+    "phone (OSM)",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L155",
+      "end": "top",
+      "m": 196
+     },
+     {
+      "key": "FA-L156",
+      "end": "top",
+      "m": 202
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-12",
+      "m": 16
+     },
+     {
+      "key": "FA-13",
+      "m": 89
+     },
+     {
+      "key": "FA-gabia",
+      "m": 201
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Salei",
+   "aliases": [
+    "Salei",
+    "Hotel Rifugio Salei"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Col Rodella",
+   "lat": 46.50373,
+   "lon": 11.75226,
+   "ele_m": 2225,
+   "ele_source": "hut site 2225 m; OSM 2225, DEM 2221",
+   "hours": "Daily 08:30–16:00 from 4 Dec 2026 to 4 Apr 2027; kitchen 12:00–15:00. Closed 4 Dec and 5, 6, 12, 13, 14 Apr (tourist office).",
+   "phone": "+39 345 8894389",
+   "website": "https://www.rifugiosalei.it/",
+   "apres": true,
+   "note": "Hotel-hut with wellness on the Sella Ronda between Passo Sella and Col Rodella; a stop on the anticlockwise route. Also +39 335 7536315.",
+   "near": "on FA-14 Salei (~15 m); ~130 m from the bottom of FA-L154 Ciavazes – Grohmann and ~160 m from the FA-L155 top",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Salei')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/95420782",
+   "source": "https://www.fassa.com/en/services/rifugio-salei",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-salei",
+    "https://www.rifugiosalei.it/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/95420782",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Tourist office lists a closure on 4 Dec (opening day) while the hut site says open from 4 Dec 2026."
+   ],
+   "confirm_fields": [
+    "4 Dec opening"
+   ],
+   "confirm": true,
+   "apres_source": "https://www.fassa.com/en/services/rifugio-salei",
+   "apres_note": "Tourist office: après-ski with music every day and live music at least twice a week.",
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L154",
+      "end": "bottom",
+      "m": 130
+     },
+     {
+      "key": "FA-L155",
+      "end": "top",
+      "m": 159
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-14",
+      "m": 13
+     },
+     {
+      "key": "FA-12",
+      "m": 82
+     },
+     {
+      "key": "FA-15",
+      "m": 110
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Fienile Monte",
+   "aliases": [
+    "Fienile Monte Chalet"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Passo Sella",
+   "lat": 46.50336,
+   "lon": 11.74968,
+   "ele_m": 2260,
+   "ele_source": "EU-DEM 25 m at the tourist-office pin (no published figure)",
+   "hours": "Daily 10:00–16:00 from 4 Dec 2026 to 4 Apr 2027 (own site); Saturday dinner by booking from 19:30 with snowcat from Passo Sella.",
+   "phone": "+39 335 7536315",
+   "website": "https://www.fienilemonte.it/",
+   "apres": false,
+   "note": "Converted hay barn below Passo Sella, winter-only; lunch daily, Saturday chalet dinners and festive evenings on 26, 28, 30 Dec and 2 Jan.",
+   "near": "on FA-13 Cinque Dita and FA-14 Salei (~60 m); ~240 m from the top of FA-L155 Pradel – Salei",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Fienile Monte')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/7271768687",
+   "source": "https://www.fienilemonte.it/",
+   "sources": [
+    "https://www.fienilemonte.it/",
+    "https://www.fassa.com/en/services/fienile-monte",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/7271768687",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "conflicts": [
+    "Hours: own site 10:00–16:00; tourist office 10:00–16:30 with kitchen 11:30–15:00 (own site used)."
+   ],
+   "confirm_fields": [
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L155",
+      "end": "top",
+      "m": 240
+     },
+     {
+      "key": "FA-L154",
+      "end": "top",
+      "m": 286
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-13",
+      "m": 55
+     },
+     {
+      "key": "FA-14",
+      "m": 63
+     },
+     {
+      "key": "FA-12",
+      "m": 152
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Carlo Valentini",
+   "aliases": [
+    "Carlo Valentini"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Passo Sella",
+   "lat": 46.506,
+   "lon": 11.75734,
+   "ele_m": 2218,
+   "ele_source": "OSM 2218; DEM 2205",
+   "hours": "Daily 08:30–20:30 from 4 Dec 2026 to 4 Apr 2027; kitchen 12:00–14:00 and 19:00–21:00; New Year's Eve dinner by booking (tourist office).",
+   "phone": "+39 0462 601183",
+   "website": "https://www.rifugiocarlovalentini.com/",
+   "apres": false,
+   "note": "Road-accessible hut-hotel just below Passo Sella on the Fassa side, at the edge of the Col Rodella pistes. Second number +39 339 8482308.",
+   "near": "just below Passo Sella by the road; ~335 m from the bottom of FA-L154 Ciavazes – Grohmann and from FA-15 Grohmann",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Carlo Valentini')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/68827782",
+   "source": "https://www.fassa.com/en/services/rifugio-carlo-valentini",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-carlo-valentini",
+    "https://www.rifugiocarlovalentini.com/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/68827782",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L154",
+      "end": "bottom",
+      "m": 335
+     },
+     {
+      "key": "FA-L153",
+      "end": "bottom",
+      "m": 430
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-15",
+      "m": 335
+     },
+     {
+      "key": "FA-14",
+      "m": 385
+     },
+     {
+      "key": "FA-13",
+      "m": 430
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Rifugio Friedrich August",
+   "aliases": [
+    "Rifugio Federico Augusto",
+    "Friedrich-August-Hütte"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Col Rodella",
+   "lat": 46.50068,
+   "lon": 11.74536,
+   "ele_m": 2298,
+   "ele_source": "Sella Ronda map 'Friedrich August 2298 m'; OSM 2300, DEM 2290",
+   "hours": "Daily 11:00–17:30 from 4 Dec 2026 to 4 Apr 2027. Dinners Wed and Sat at 19:00 (daily 5–8 Dec and 20 Dec–7 Jan except 31 Dec), snowcat by booking (tourist office).",
+   "phone": "+39 353 3605674",
+   "website": null,
+   "apres": false,
+   "note": "Ski-in hut on the ridge west of Col Rodella toward Sassopiatto, by the Gabia drag lift; winter evenings with snowcat transfer.",
+   "near": "by FA-L156 Gabia drag lift, west of Col Rodella",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Friedrich August 2298 m')"
+   ],
+   "osm": "https://www.openstreetmap.org/way/363936658",
+   "source": "https://www.fassa.com/en/services/rifugio-friedrich-august",
+   "sources": [
+    "https://www.fassa.com/en/services/rifugio-friedrich-august",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/363936658",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "confirm": false,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L156",
+      "end": "bottom",
+      "m": 57
+     },
+     {
+      "key": "FA-L156",
+      "end": "top",
+      "m": 171
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-gabia",
+      "m": 8
+     },
+     {
+      "key": "FA-12",
+      "m": 269
+     },
+     {
+      "key": "FA-13",
+      "m": 362
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "L'Angolino del Sella (Passo Sella Dolomiti Mountain Resort)",
+   "aliases": [
+    "Passo Sella Dolomiti Mountain Resort",
+    "Utia de Sela",
+    "Sellajochhaus",
+    "Rifugio Passo Sella"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Passo Sella",
+   "lat": 46.50921,
+   "lon": 11.75682,
+   "ele_m": 2178,
+   "ele_source": "EU-DEM 25 m at the OSM node; map 'Passo Sella 2244 m' is the pass label",
+   "hours": "Lunch 11:30–15:30, dinner 19:00–22:00 from 4 Dec 2026 to 4 Apr 2027 (Val Gardena tourist office); closing days not shown.",
+   "phone": "+39 0471 795136",
+   "website": "https://www.passosella-resort.com/",
+   "apres": false,
+   "note": "Restaurant of the hotel resort on top of Passo Sella, beside the Sasso Levante chair; the Sella Ronda crosses here between Val Gardena and Val di Fassa. A bar is in the same building (OSM).",
+   "near": "Passo Sella, ~110 m from the FA-L55 Sasso Levante station (the OSM lower end); no official run within 150 m",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Passo Sella / Sellajoch Mountain Resort')"
+   ],
+   "osm": "https://www.openstreetmap.org/node/11619041603",
+   "source": "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/wolkenstein-groeden/l-angolino-del-sella/4FEBB3C0B599DFCFC580F88FC5A809B1/",
+   "sources": [
+    "https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/wolkenstein-groeden/l-angolino-del-sella/4FEBB3C0B599DFCFC580F88FC5A809B1/",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/node/11619041603",
+    "https://www.openstreetmap.org/node/11622977288",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "edge": true,
+   "edge_note": "Pass-top venue in Selva di Val Gardena municipality (South Tyrol); given to E3b as a Passo Sella pass-top venue. Area Head: keep one copy if E3a also lists it. Area Head decision 2 Dec: kept in E3b.",
+   "confirm_fields": [
+    "closing days",
+    "ele_m (DEM)"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L55",
+      "end": "bottom",
+      "m": 108
+     },
+     {
+      "key": "FA-L154",
+      "end": "bottom",
+      "m": 597
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-15",
+      "m": 567
+     },
+     {
+      "key": "FA-14",
+      "m": 643
+     },
+     {
+      "key": "FA-12",
+      "m": 769
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": false
+  },
+  {
+   "name": "Albergo Maria Flora",
+   "aliases": [
+    "Hotel Maria Flora",
+    "Alb. Maria Flora"
+   ],
+   "valley": "Val di Fassa",
+   "sub_area": "Passo Sella",
+   "lat": 46.50814,
+   "lon": 11.76773,
+   "ele_m": 2245,
+   "ele_source": "EU-DEM 25 m at the tourist-office pin",
+   "hours": "Opens with the lifts; hours not published, call ahead.",
+   "phone": "+39 0462 601116",
+   "website": null,
+   "apres": false,
+   "note": "Hotel on the Fassa side of Passo Sella (Strèda de Sela 18) with a bar; hut icon on the Sella Ronda map. Off the main pistes, by the road.",
+   "near": "Passo Sella road east of the pass; nearest lift station FA-L55 ~840 m, nearest official run ~1 km",
+   "on_official_map": true,
+   "map_refs": [
+    "Sella Ronda 2026/27 (labelled 'Alb. Maria Flora')"
+   ],
+   "source": "https://www.fassa.com/en/accommodation/maria-flora",
+   "sources": [
+    "https://www.fassa.com/en/accommodation/maria-flora",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.openstreetmap.org/way/95648920",
+    "EU-DEM 25 m via api.opentopodata.org"
+   ],
+   "edge": true,
+   "edge_note": "Hotel by the pass road, not on a piste.",
+   "confirm_fields": [
+    "bar/restaurant open to skiers",
+    "hours"
+   ],
+   "confirm": true,
+   "nearest_osm": {
+    "lift_stations": [
+     {
+      "key": "FA-L55",
+      "end": "bottom",
+      "m": 840
+     },
+     {
+      "key": "FA-L153",
+      "end": "bottom",
+      "m": 1022
+     }
+    ],
+    "runs": [
+     {
+      "key": "FA-13",
+      "m": 1022
+     },
+     {
+      "key": "FA-11",
+      "m": 1077
+     },
+     {
+      "key": "FA-12",
+      "m": 1148
+     }
+    ]
+   },
+   "no_lift_or_run_nearby": true
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "Après Ski Paradìs (Canazei)",
+   "why": "Canazei village bar at the end of the home run from Belvedere; tourist office: DJ sets and entertainment from early afternoon to dinner. Pin from the tourist office (OSM w59273945 agrees).",
+   "lat": 46.47567,
+   "lon": 11.77386,
+   "apres": true,
+   "near": "bottom of FA-L101 Canazei – Pecol",
+   "source": "https://www.fassa.com/en/services/apres-ski-paradis",
+   "confirm": false
+  },
+  {
+   "name": "Arabba village bars at the lift base (Ristorante Pizzeria Bar Peter, Al Tablè, Snack & Wine Bar Heidi, Birreria La Stube, Pìco Café, Mister X, Bar Pizzeria 7 Sass)",
+   "why": "In Arabba village at the Porta Vescovo / Burz / Portados lift bases; listed by arabba.it under bars and restaurants.",
+   "apres": true,
+   "near": "bottom of AM-L1, AM-L3, AM-L5, AM-L8",
+   "source": "https://www.arabba.it/it/ristoranti-locali-arabba-dolomiti/111-0.html",
+   "confirm": true
+  },
+  {
+   "name": "Hotel Alpenrose restaurant (Arabba)",
+   "why": "Arabba village (OSM w469171443, Mo–Su 08:30–20:00 per OSM).",
+   "lat": 46.49578,
+   "lon": 11.86799,
+   "source": "https://www.openstreetmap.org/way/469171443",
+   "confirm": true
+  },
+  {
+   "name": "Malga Ciapela base (Bar Funivia, El Morbin, Bar Pineta, Agriturismo Malga Ciapela)",
+   "why": "At the Malga Ciapela cable car base / hamlet.",
+   "lat": 46.42731,
+   "lon": 11.9107,
+   "near": "bottom of AM-L41 Malga Ciapela cable car",
+   "source": "https://www.openstreetmap.org/way/199506000",
+   "confirm": true
+  },
+  {
+   "name": "Campitello di Fassa base venues",
+   "why": "Village base of FA-L141 Campitello – Col Rodella; none found on the slopes there.",
+   "near": "bottom of FA-L141",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:ec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf"
+  },
+  {
+   "name": "La Baita Canazei",
+   "why": "Small bar (25 seats) by the Canazei ski-school meadows, Strèda de Costa 8/A; tourist office mentions music and après-ski.",
+   "lat": 46.4726,
+   "lon": 11.77156,
+   "apres": true,
+   "near": "Canazei ski-school area (FA-L162 Avisio)",
+   "source": "https://www.fassa.com/en/services/la-baita-canazei"
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Scontrèda – Pian Schiavaneis",
+   "why": "Closed for winter 2026/27: its own site says it reopens in May 2027 (hours 08:30–18:30 when open). On the Sella Ronda map.",
+   "lat": 46.49875,
+   "lon": 11.79123,
+   "source": "https://www.pianschiavaneis.it/",
+   "on_official_map": true
+  },
+  {
+   "name": "Rifugio Monti Pallidi",
+   "why": "Open 4 Dec 2026–31 Mar 2027 but the tourist office says food is for hut guests only this winter; dinners by booking. On the Sella Ronda map; by the Sella road at Pian Schiavaneis (1850 m).",
+   "lat": 46.49827,
+   "lon": 11.79127,
+   "phone": "+39 0462 602288",
+   "source": "https://www.fassa.com/en/services/rifugio-monti-pallidi",
+   "on_official_map": true
+  },
+  {
+   "name": "Ristorante Hotel Col di Lana (Passo Pordoi)",
+   "why": "Winter service is dinner only (19:00–20:30, 13 Dec 2026–28 Mar 2027); no lunch for skiers.",
+   "lat": 46.48776,
+   "lon": 11.81137,
+   "phone": "+39 0462 601277",
+   "source": "https://www.fassa.com/en/services/ristorante-hotel-col-di-lana"
+  },
+  {
+   "name": "Rifugio Castiglioni Marmolada",
+   "why": "At the Fedaia dam, reached by road; no piste reaches it and it opens only 24 Dec 2026–6 Jan 2027 (11:00–15:00). Icon on the Sella Ronda map but off the runs.",
+   "lat": 46.46348,
+   "lon": 11.86206,
+   "source": "https://www.fassa.com/en/services/rifugio-castiglioni-marmolada",
+   "on_official_map": true
+  },
+  {
+   "name": "Fedaia lake venues (Diga, Dolomia, Museo, Vernel, Cima 11 / Rifugio Cima Undici, Bar Vernel, Col de Cuk)",
+   "why": "Around Lago di Fedaia on the road, not on any run; named on the Sella Ronda map without pistes. No winter ski access.",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+  },
+  {
+   "name": "Pian dei Fiacconi",
+   "why": "Named on the Sella Ronda map on the Marmolada north face, away from all runs; no winter service found.",
+   "source": "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+  },
+  {
+   "name": "Rifugio Vièl dal Pan",
+   "why": "Summer hut on the Viel dal Pan trail (OSM w172769987, 2432 m); not on the winter maps. Not the Porta Vescovo restaurant of the same name.",
+   "lat": 46.47428,
+   "lon": 11.83418,
+   "source": "https://www.openstreetmap.org/way/172769987",
+   "confirm": true
+  },
+  {
+   "name": "Rifugio Forcella Pordoi",
+   "why": "Summer only (on the off-piste Forcella Pordoi descent from Sass Pordoi); not on the winter maps.",
+   "lat": 46.50189,
+   "lon": 11.8124,
+   "source": "https://www.openstreetmap.org/way/42253280"
+  },
+  {
+   "name": "Rifugio Capanna Piz Fassa",
+   "why": "Summer only (OSM 'Jun 15 - Sep 30'), Piz Boè summit.",
+   "source": "https://www.openstreetmap.org/way/42223145"
+  },
+  {
+   "name": "Rifugio Boè",
+   "why": "Summer only (OSM 'Jun 20 - Sep 20'), Sella plateau.",
+   "source": "https://www.openstreetmap.org/way/42224521"
+  },
+  {
+   "name": "Rifugio Onorio Falier",
+   "why": "Summer hut on the Marmolada south side, off the ski area.",
+   "source": "https://www.openstreetmap.org/way/199506055"
+  },
+  {
+   "name": "Rifugio Sandro Pertini",
+   "why": "Summer only (mid Jun–end Sep), Sassopiatto.",
+   "source": "https://www.openstreetmap.org/way/291725843"
+  },
+  {
+   "name": "Rifugio Contrin, Baita Locia Contrin, Malga Contrin",
+   "why": "Val Contrin summer huts; outside the ski area.",
+   "source": "https://www.openstreetmap.org/way/172896399"
+  }
+ ],
+ "boundary_for_E3a": [
+  {
+   "name": "Rifugio Alpino Pralongià",
+   "why": "Drawn black on the Arabba map at the top of AM-L27 Incisa / AM-L28 Masarei, but it is an Alta Badia hut (San Cassiano). Arabba tourist office lists it: +39 0471 836072, pralongia.it, winter 5 Dec 2026–4 Apr 2027 (hut site) vs 4 Dec–7 Apr (Alta Badia list).",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/rifugio-alpino-pralongià/110-5070.html"
+  },
+  {
+   "name": "Malga Munt Planfistì",
+   "why": "15 min on foot from Passo Campolongo on the Corvara side, beside the Alta Badia pistes; +39 0471 836095; Alta Badia list 4 Dec 2026–7 Apr 2027. Left to E3a.",
+   "source": "https://www.arabba.it/it/strutture-gastronomia/mangiare-bere/malga-munt-planfistì/110-6832.html"
+  },
+  {
+   "name": "Sellaalm / Malga Sella",
+   "why": "Just below Passo Sella on the Gardena side (2100 m, Selva); winter mid-Dec to early Apr, closed Wednesdays; +39 3200 25 99 25. Gardena-side hut toward Passo Sella, so E3a.",
+   "source": "http://www.sellaalm.it/"
+  },
+  {
+   "name": "Ütia Toni Demetz",
+   "why": "Forcella Sassolungo, top of the lift from Passo Sella (OSM w125011241, 2685 m). Not drawn on the maps checked. Left to E3a.",
+   "source": "https://www.openstreetmap.org/way/125011241"
+  }
+ ],
+ "gaps": [
+  "Second hut icon at Passo Campolongo on the Arabba map not identified (one is Ütia La Tambra). Candidates at the pass: Hotel Boè (OSM w199514201), Dolomites Mountain Hotel Laguscei, Hotel Monte Cherz (both listed by altabadia.org). Not added.",
+  "No daily hours published for 31 huts (written as 'Opens with the lifts; hours not published, call ahead', with season dates where known): mostly Arabba–Marmolada (arabba.it gives contacts only) and the smaller Belvedere/Pecol huts with no tourist-office page.",
+  "No contact found for Pescoi, La Ciasota, Rifugio Padon, La Cianel, Serauta, Baita Sole, Rifugio Belvedere, Gherdeccia, El Brodol, Bellavista, Bar Pecol, Lupo Bianco, Bar Ristorante Dolomites, Rifugio Col Rodella.",
+  "Rifugio Padon winter opening unconfirmed (OSM says summer only; both maps draw an icon).",
+  "No bar found at the Punta Rocca top station (3265 m); none drawn on the maps.",
+  "Passo Pordoi has several hotels (Savoia, Col di Lana, Sporthotel Passo Pordoi, Hotel Pordoi) and OSM bars ('Bar Funivia' n335691573 at the Sass Pordoi base, 'Bar Maria Ristorante' n11293652617). Only Hotel Savoia (lunch) and Bar Giusy are confirmed for skiers.",
+  "OSM-only places near huts, not added: In Sella bar (Passo Sella, w237861722), El Flinch café (Pecol), Aidin restaurant (pordoi.com, n12431036302, below Pordoi on the Fassa side; not on maps).",
+  "Elevations from DEM (no published figure): Cèsa da Fuoch, Pescoi, La Ciasota, Tabià Palazza, Dovich, Sole, Lezuo, Rifugio Belvedere, Kristiania, Gherdeccia, Sun Bait, El Brodol, Ciampolin, Bellavista, Bar Pecol, Tita Piaz, Lupo Bianco, Pian de Frataces, Pradel, Dolomites, Miara, Fienile Monte, L'Angolino, Maria Flora.",
+  "Run numbers in 'near' come from the 2026/27 piste maps and E1's runs_arabba_fassa.json; lift keys from E2's lifts_arabba_fassa.json. Area Head to cross-check.",
+  "Proximity check (AH fix 1, 2 Dec): every hut measured against OSM geometry of E2's lifts (osm_id) and E1's runs (osm_ways), fetched via Overpass. Distances are in each hut's 'nearest_osm'. Only Albergo Maria Flora has no lift station within 400 m and no official run within 150 m ('no_lift_or_run_nearby': true). Rifugio Maria (Sass Pordoi), L'Angolino del Sella and Rifugio Carlo Valentini have a lift station but no run within 150 m.",
+  "Lezuo/Fodom map icons swapped after the proximity check: Fodom is at the AM-L124/L125 base, Lezuo on run AM-40.",
+  "Après (AH fix 2): no official après list exists on fassa.com or arabba.it. Flags set from each venue's tourist-office or own page: Salei, Des Alpes, Sun Bait, Cèsa da Fuoch. Checked and left false: Burz, Lupo Bianco, Capanna Bill, Fredarola, Fodom, Ciampolin (reasons in 'apres_note'). The bottom of the Canazei home run has après bars in the village (Après Ski Paradìs, La Baita Canazei: handed to Town Spots). Nothing found at the Campitello or Pecol bottoms.",
+  "Lift and run keys re-checked against lifts_arabba_fassa.json and runs_arabba_fassa.json on 2 Dec: all exist (the planned lift 15 Val d'Arei is named without a key). Re-check if E1b/E2b renumber."
+ ],
+ "sources": [
+  "https://www.dolomitisuperski.com/dam/jcr:24e65194-51d4-4aae-9072-c34516f66d5f/06_Arabba_DSS_Karte_fuer_web_2025-2026.pdf",
+  "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+  "https://www.dolomitisuperski.com/dam/jcr:ec0bf2cd-4323-4211-b339-b2863f94ff3f/05_Val_di_Fassa_DSS_Karte_fuer_web_2025-2026.pdf",
+  "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella",
+  "https://www.arabba.it/it/rifugi-alpini-malghe-arabba-dolomiti/26-0.html",
+  "https://www.alta-badia.org/en/leisure-activities/mountains-and-hiking/mountain-huts-in-the-alta-badia",
+  "OpenStreetMap via Overpass API (bbox 46.40,11.71,46.535,11.96), © OpenStreetMap contributors, ODbL",
+  "Nominatim (OSM) name lookups",
+  "EU-DEM 25 m via api.opentopodata.org",
+  "research/parts/lifts_arabba_fassa.json",
+  "research/parts/runs_arabba_fassa.json"
+ ],
+ "reference_map_local": [
+  "source/reference/sella-ronda/dolomitisuperski_arabba-marmolada-map_2026-11-05.pdf",
+  "source/reference/sella-ronda/dolomitisuperski_val-di-fassa-carezza-map-2026-27_2026-11-05.pdf",
+  "source/reference/sella-ronda/dolomitisuperski_sellaronda-map-2026-27_2026-11-02.pdf (saved by another researcher; used here)"
+ ],
+ "sub_area_names": [
+  "Porta Vescovo",
+  "Campolongo",
+  "Cherz",
+  "Padon",
+  "Marmolada",
+  "Passo Pordoi",
+  "Belvedere",
+  "Lupo Bianco",
+  "Col Rodella",
+  "Passo Sella"
+ ],
+ "area_head_decisions": [
+  "Ütia Cherz, Incisa Lodge, Rifugio La Viza and La Ciasota stay in E3b (E3a copies removed by the Area Head).",
+  "L'Angolino del Sella belongs to E3b: Passo Sella counts as Val di Fassa."
+ ]
+}

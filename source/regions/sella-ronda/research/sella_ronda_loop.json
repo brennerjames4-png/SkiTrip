@@ -1,0 +1,2614 @@
+{
+  "area": "sella-ronda",
+  "checked": "2026-12-02",
+  "researcher": "E6 Seasons & Trip-Finder (Sella Ronda)",
+  "method": "Official facts from Dolomiti Superski (DSS): the Sellaronda page, the 2026/27 Sellaronda map PDF, and the DSS interactive ski map, whose vector layers 'sellarondaClockwise' and 'sellarondaCounterClockwise' flag every lift and run on each route. The legs were put in order by joining the end of each map line to the start of the next (gaps under 15 m except where noted). Each lift and run was then looked up in the DSS live-info detail for that map id (status, hours, season, altitudes, length, run number), read on 2 Dec 2026 at 05:04-05:06 Rome time. Valley sites used for cross-checks. Ride minutes are not published by DSS, so ride_min is null; nothing was estimated from lift speeds. live_id = the DSS map/live id.",
+  "loop": {
+    "official_length_km": 44,
+    "km_on_skis": 23,
+    "km_on_lifts": 21,
+    "time_estimate": "about 6 hours for the whole loop",
+    "time_breakdown_alta_badia": "Alta Badia's page splits it as about 2 h on lifts (plus queues) and about 1.5 h of skiing, about 6 h with breaks.",
+    "difficulty": "medium (needs some stamina); suits average skiers",
+    "latest_start_advice": "Set off before 10:00 and reach the last pass by 15:30 at the latest (DSS). Val Gardena says start on the circuit by 10:00 at the latest.",
+    "pass_needed": "Dolomiti Superski pass (crosses several ski areas)",
+    "signs": {
+      "clockwise": "orange",
+      "anticlockwise": "green"
+    },
+    "dss_favourite": "anticlockwise (green)",
+    "season": {
+      "from": "2026-12-04",
+      "to": "2027-04-04",
+      "source": "https://www.dolomitisuperski.com/en/areas/val-gardena-alpe-di-siusi",
+      "note": "DSS area pages (Val Gardena, Alta Badia, Arabba/Marmolada, Val di Fassa/Carezza) all give Sellaronda orange and green 'Season: 04/12/2026 - 04/04/2027'."
+    },
+    "status_reading": {
+      "read_at": "2026-12-02T05:10+01:00",
+      "clockwise": "closed",
+      "anticlockwise": "closed",
+      "source": "https://www.dolomitisuperski.com/en/areas/val-gardena-alpe-di-siusi",
+      "also": "valgardena.it open-lifts page: clockwise closed (updated 02.12.2026 04:55), counter-clockwise closed (updated 19.11.2026 15:12) https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/"
+    },
+    "source": "https://www.dolomitisuperski.com/en/experiences/winteractivities/ski-circuits/sellaronda",
+    "sources": [
+      "https://www.dolomitisuperski.com/en/experiences/winteractivities/ski-circuits/sellaronda",
+      "https://www.valgardena.it/en/ski-snowboard/skiing-area/sellaronda/",
+      "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/sellaronda-ski-tour",
+      "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf"
+    ],
+    "conflict_note": "Alta Badia's own Sellaronda page gives 40 km in total with 26 km of runs. DSS (2026/27 page) and Val Gardena both give 44 km = 23 km on skis + 21 km on lifts. DSS wins (consortium, current). The DSS lift lengths on each route add up to about 17-18 km (see summary); the 21 km figure is DSS's own and is kept as the official number."
+  },
+  "passes": [
+    {
+      "name": "Passo Gardena",
+      "aliases": [
+        "Grödner Joch",
+        "Jëuf de Frea"
+      ],
+      "between": [
+        "Val Gardena",
+        "Alta Badia"
+      ],
+      "clockwise_seq": "2-3 (Dantercepies II up, Val Setus - Plans down to Colfosco)",
+      "anticlockwise_seq": "34-35 (Frara up, Frara - Val Setus down)"
+    },
+    {
+      "name": "Passo Campolongo",
+      "aliases": [
+        "Campolongo Pass",
+        "Ju de Ciaulunch"
+      ],
+      "between": [
+        "Alta Badia",
+        "Arabba–Marmolada"
+      ],
+      "clockwise_seq": "8-9 (Boé - Campolongo down, Campolongo chair up)",
+      "anticlockwise_seq": "26-27 (Rutort down, Costoratta up)",
+      "confirm": true,
+      "note": "Ladin alias not checked on an official page."
+    },
+    {
+      "name": "Passo Pordoi",
+      "aliases": [
+        "Pordoijoch"
+      ],
+      "between": [
+        "Arabba–Marmolada",
+        "Val di Fassa"
+      ],
+      "clockwise_seq": "18-21 (Fodom up to the pass, Maria, Lezuo up, Sass Becé down into Fassa)",
+      "anticlockwise_seq": "15-17 (Sass Becé up, Belvedere 1 and Arabba runs down)"
+    },
+    {
+      "name": "Passo Sella",
+      "aliases": [
+        "Sellajoch",
+        "Jouf de Sela"
+      ],
+      "between": [
+        "Val di Fassa",
+        "Val Gardena"
+      ],
+      "clockwise_seq": "23-27 (Pradel - Salei up, Ciavazes - Grohmann up, Martinelli / Sas Betit down)",
+      "anticlockwise_seq": "8-11 (Gran Paradiso and Sasso Levante up, Cinque Dita down)",
+      "confirm": true,
+      "note": "Ladin alias not checked on an official page."
+    }
+  ],
+  "starting_points": {
+    "clockwise": [
+      {
+        "village": "Selva (Wolkenstein / Sëlva)",
+        "join_at_seq": 1,
+        "lift": "Dantercepies I"
+      },
+      {
+        "village": "Colfosco (Kolfuschg / Calfosch)",
+        "join_at_seq": 6,
+        "lift": "Borest"
+      },
+      {
+        "village": "Corvara (Corvara in Badia)",
+        "join_at_seq": 7,
+        "lift": "Boé"
+      },
+      {
+        "village": "Passo Campolongo",
+        "join_at_seq": 9,
+        "lift": "Campolongo"
+      },
+      {
+        "village": "Arabba (Rèba)",
+        "join_at_seq": 12,
+        "lift": "Arabba Fly / Portados"
+      },
+      {
+        "village": "Passo Pordoi",
+        "join_at_seq": 19,
+        "lift": "(run Maria, then Lezuo)"
+      },
+      {
+        "village": "Canazei / Campitello (via Belvedere or Col Rodella lifts, not on the DSS route layer)",
+        "join_at_seq": 22,
+        "lift": "reach Pian Frataces, then Pradel - Salei",
+        "edge": true,
+        "confirm": true,
+        "note": "Canazei - Pecol gondola and Campitello - Col Rodella cable car feed the loop but are not flagged in the DSS route layer; exact joining point not stated by DSS."
+      },
+      {
+        "village": "Plan de Gralba",
+        "join_at_seq": 31,
+        "lift": "Plan de Gralba"
+      }
+    ],
+    "anticlockwise": [
+      {
+        "village": "Selva (Wolkenstein / Sëlva)",
+        "join_at_seq": 1,
+        "lift": "Ciampinoi"
+      },
+      {
+        "village": "Plan de Gralba",
+        "join_at_seq": 4,
+        "lift": "Piz Seteur 1"
+      },
+      {
+        "village": "Passo Sella",
+        "join_at_seq": 10,
+        "lift": "Sasso Levante"
+      },
+      {
+        "village": "Canazei / Campitello (via Belvedere or Col Rodella lifts)",
+        "join_at_seq": 13,
+        "lift": "Pian Frataces - Gherdecia",
+        "edge": true,
+        "confirm": true,
+        "note": "Feeder lifts not on the DSS route layer."
+      },
+      {
+        "village": "Passo Pordoi",
+        "join_at_seq": 16,
+        "lift": "(runs Belvedere 1 / Arabba)"
+      },
+      {
+        "village": "Arabba (Rèba)",
+        "join_at_seq": 20,
+        "lift": "Arabba Fly / Burz"
+      },
+      {
+        "village": "Passo Campolongo",
+        "join_at_seq": 27,
+        "lift": "Costoratta"
+      },
+      {
+        "village": "Corvara (Corvara in Badia)",
+        "join_at_seq": 30,
+        "lift": "Borest"
+      },
+      {
+        "village": "Colfosco (Kolfuschg / Calfosch)",
+        "join_at_seq": 32,
+        "lift": "Sodlisia / Plans"
+      }
+    ],
+    "source": "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski?skicircuits=SR-CW",
+    "note": "Join points are where each village's lift sits on the DSS route lines; DSS does not publish a per-village start list."
+  },
+  "clockwise": {
+    "signs": "orange",
+    "source": "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski?skicircuits=SR-CW",
+    "summary": {
+      "legs": 37,
+      "lifts": 16,
+      "runs": 21,
+      "walks": 0,
+      "lift_length_m_sum_dss": 17754,
+      "lifts_missing_length": [],
+      "run_length_m_sum_dss_known": 14506,
+      "runs_missing_length": [
+        "Val Setus - Plans",
+        "Portados",
+        "Salere",
+        "Alpenrose",
+        "Maria",
+        "Pradel-Salei-Grohmann",
+        "Piz Seteur-Plan de Gralba",
+        "Collegamento Ciampinoi - Costabella"
+      ],
+      "note": "Sums of DSS lengths, for cross-check only. Run lengths are whole-run DSS lengths, and some runs are only partly used by the route (e.g. Boé, 3-Tre, Dantercepies), so the run sum is not the km on skis. Official figures: 44 km = 23 km skiing + 21 km lifts."
+    },
+    "legs": [
+      {
+        "seq": 1,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Dantercepies",
+        "name": "Dantercepies I",
+        "live_id": "378",
+        "lift_type": "Gondola",
+        "from": "Selva (Dantercepies valley station)",
+        "to": "Dantercepies I top station (2170 m)",
+        "alt_from_m": 1651,
+        "alt_to_m": 2170,
+        "length_m": 1438,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-02",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=378",
+        "from_latlon": "46.55567,11.76807",
+        "to_latlon": "46.55048,11.79468",
+        "lift_key": "VG-L30"
+      },
+      {
+        "seq": 2,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Dantercepies",
+        "name": "Dantercepies II",
+        "live_id": "185959",
+        "lift_type": "Gondola",
+        "from": "Dantercepies II valley station (2170 m)",
+        "to": "Dantercepies top station (above Passo Gardena)",
+        "alt_from_m": 2170,
+        "alt_to_m": 2295,
+        "length_m": 489,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-02",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=185959",
+        "from_latlon": "46.55048,11.79468",
+        "to_latlon": "46.55367,11.79983",
+        "lift_key": "VG-L40"
+      },
+      {
+        "seq": 3,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Passo Gardena",
+        "name": "Val Setus - Plans",
+        "live_id": "216221",
+        "colour": "red",
+        "no": null,
+        "from": "Dantercepies top station (above Passo Gardena)",
+        "to": "piste junction (46.54894,11.82678)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216221",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.55367,11.79983",
+        "to_latlon": "46.54894,11.82678",
+        "run_key": "VG-val-setus-plans"
+      },
+      {
+        "seq": 4,
+        "kind": "run",
+        "valley": "Alta Badia",
+        "sub_area": "Colfosco",
+        "name": "Frara variante dx",
+        "live_id": "215741",
+        "colour": "blue",
+        "no": "40A",
+        "alt_from_m": 1760,
+        "alt_to_m": 1670,
+        "length_m": 797,
+        "from": "piste junction (46.54894,11.82678)",
+        "to": "piste junction (46.54788,11.84326)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215741",
+        "from_latlon": "46.54894,11.82678",
+        "to_latlon": "46.54788,11.84326",
+        "run_key": "AB-40A"
+      },
+      {
+        "seq": 5,
+        "kind": "run",
+        "valley": "Alta Badia",
+        "sub_area": "Colfosco",
+        "name": "Frara - Sodlisia",
+        "live_id": "215722",
+        "colour": "blue",
+        "no": "40",
+        "alt_from_m": 1663,
+        "alt_to_m": 1623,
+        "length_m": 485,
+        "from": "piste junction (46.54788,11.84326)",
+        "to": "Colfosco (Borest station)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215722",
+        "from_latlon": "46.54788,11.84326",
+        "to_latlon": "46.54989,11.8539",
+        "run_key": "AB-40-frara-sodlisia"
+      },
+      {
+        "seq": 6,
+        "kind": "lift",
+        "valley": "Alta Badia",
+        "sub_area": "Colfosco–Corvara",
+        "name": "Borest",
+        "live_id": "316",
+        "lift_type": "Gondola",
+        "from": "Colfosco (Borest station)",
+        "to": "Corvara (Boè / Borest stations)",
+        "alt_from_m": 1542,
+        "alt_to_m": 1601,
+        "length_m": 1288,
+        "ride_min": null,
+        "hours": "08:30-16:25",
+        "last_ride": "16:25",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "note": "Borest is a near-level gondola between Colfosco and Corvara used in both directions.",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=316",
+        "from_latlon": "46.54989,11.8539",
+        "to_latlon": "46.54812,11.87124",
+        "lift_key": "AB-L34"
+      },
+      {
+        "seq": 7,
+        "kind": "lift",
+        "valley": "Alta Badia",
+        "sub_area": "Boè",
+        "name": "Boé",
+        "live_id": "303",
+        "lift_type": "Gondola",
+        "from": "Corvara (Boè / Borest stations)",
+        "to": "Boé top station (2194 m)",
+        "alt_from_m": 1541,
+        "alt_to_m": 2194,
+        "length_m": 2521,
+        "ride_min": null,
+        "hours": "08:30-16:15",
+        "last_ride": "16:15",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=303",
+        "from_latlon": "46.54812,11.87124",
+        "to_latlon": "46.52675,11.86283",
+        "lift_key": "AB-L19"
+      },
+      {
+        "seq": 8,
+        "kind": "run",
+        "valley": "Alta Badia",
+        "sub_area": "Boè",
+        "name": "Boé - Campolongo",
+        "live_id": "215765",
+        "colour": "red",
+        "no": "22",
+        "alt_from_m": 2191,
+        "alt_to_m": 1966,
+        "length_m": 1023,
+        "from": "Boé top station (2194 m)",
+        "to": "Passo Campolongo",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215765",
+        "from_latlon": "46.52675,11.86283",
+        "to_latlon": "46.51942,11.87159",
+        "run_key": "AB-22"
+      },
+      {
+        "seq": 9,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Campolongo",
+        "live_id": "1674918416",
+        "lift_type": "Chairlift 4",
+        "from": "Passo Campolongo",
+        "to": "Campolongo top station (2095 m)",
+        "alt_from_m": 1855,
+        "alt_to_m": 2095,
+        "length_m": 906,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=1674918416",
+        "from_latlon": "46.51942,11.87159",
+        "to_latlon": "46.51304,11.8642",
+        "lift_key": "AM-L7",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 10,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Le Pale",
+        "live_id": "215774",
+        "colour": "red",
+        "no": "27",
+        "alt_from_m": 2085,
+        "alt_to_m": 1798,
+        "length_m": 1265,
+        "from": "Campolongo top station (2095 m)",
+        "to": "piste junction (46.50489,11.8606)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215774",
+        "from_latlon": "46.51304,11.8642",
+        "to_latlon": "46.50489,11.8606",
+        "run_key": "AM-27"
+      },
+      {
+        "seq": 11,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Arabba",
+        "name": "Rientro",
+        "live_id": "612505",
+        "colour": "blue",
+        "no": "26",
+        "alt_from_m": 1800,
+        "alt_to_m": 1610,
+        "length_m": 1294,
+        "from": "piste junction (46.50489,11.8606)",
+        "to": "Arabba village (Arabba Fly lower end)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=612505",
+        "from_latlon": "46.50489,11.8606",
+        "to_latlon": "46.4978,11.86918",
+        "run_key": "AM-26"
+      },
+      {
+        "seq": 12,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Arabba",
+        "name": "Arabba Fly",
+        "live_id": "6495742",
+        "lift_type": "Chairlift 6",
+        "from": "Arabba village (Arabba Fly lower end)",
+        "to": "Arabba (Portados valley station / Arabba Fly upper end)",
+        "alt_from_m": 1639,
+        "alt_to_m": 1670,
+        "length_m": 427,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=6495742",
+        "from_latlon": "46.4978,11.86918",
+        "to_latlon": "46.49449,11.8721",
+        "lift_key": "AM-L8",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 13,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Porta Vescovo",
+        "name": "Portados",
+        "live_id": "11724639",
+        "lift_type": "Gondola",
+        "from": "Arabba (Portados valley station / Arabba Fly upper end)",
+        "to": "Portados top station (2122 m)",
+        "alt_from_m": 1630,
+        "alt_to_m": 2122,
+        "length_m": 1328,
+        "ride_min": null,
+        "hours": "09:00-16:00",
+        "last_ride": "16:00",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=11724639",
+        "from_latlon": "46.49449,11.8721",
+        "to_latlon": "46.48386,11.86729",
+        "lift_key": "AM-L3",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 14,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Porta Vescovo",
+        "name": "Portados",
+        "live_id": "215797",
+        "colour": "red",
+        "no": "11",
+        "from": "Portados top station (2122 m)",
+        "to": "Carpazza valley station (1934 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215797",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.48374,11.86729",
+        "to_latlon": "46.4874,11.85854",
+        "run_key": "AM-11",
+        "key_note": "Matched by run name and valley; the run list uses a different DSS map id (1762759413) from the route layer.",
+        "no_source": "run list (AM-11)"
+      },
+      {
+        "seq": 15,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Porta Vescovo",
+        "name": "Carpazza",
+        "live_id": "525",
+        "lift_type": "Chairlift 6",
+        "from": "Carpazza valley station (1934 m)",
+        "to": "Carpazza top station (2350 m)",
+        "alt_from_m": 1934,
+        "alt_to_m": 2350,
+        "length_m": 1362,
+        "ride_min": null,
+        "hours": "08:50-16:15",
+        "last_ride": "16:15",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-18"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=525",
+        "from_latlon": "46.4874,11.85854",
+        "to_latlon": "46.47475,11.86678",
+        "lift_key": "AM-L9",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 16,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Porta Vescovo",
+        "name": "Salere",
+        "live_id": "215805",
+        "colour": "red",
+        "no": "1",
+        "from": "Carpazza top station (2350 m)",
+        "to": "piste junction (46.48527,11.85596)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215805",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.47475,11.86678",
+        "to_latlon": "46.48527,11.85596",
+        "run_key": "AM-1",
+        "key_note": "Matched by run name and valley; the run list uses a different DSS map id (1762759434) from the route layer.",
+        "no_source": "run list (AM-1)"
+      },
+      {
+        "seq": 17,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Passo Pordoi",
+        "name": "Alpenrose",
+        "live_id": "215768",
+        "colour": "red",
+        "no": "46",
+        "from": "piste junction (46.48527,11.85596)",
+        "to": "Fodom valley station (1855 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215768",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.48527,11.85596",
+        "to_latlon": "46.48811,11.84464",
+        "run_key": "AM-46",
+        "key_note": "Matched by run name and valley; the run list uses a different DSS map id (1762759334) from the route layer.",
+        "no_source": "run list (AM-46)"
+      },
+      {
+        "seq": 18,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Passo Pordoi",
+        "name": "Fodom",
+        "live_id": "523",
+        "lift_type": "Gondola",
+        "from": "Fodom valley station (1855 m)",
+        "to": "Passo Pordoi (Fodom top station)",
+        "alt_from_m": 1855,
+        "alt_to_m": 2234,
+        "length_m": 2223,
+        "ride_min": null,
+        "hours": "09:00-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-11"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=523",
+        "from_latlon": "46.48811,11.84464",
+        "to_latlon": "46.48787,11.81442",
+        "lift_key": "AM-L126",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 19,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Passo Pordoi",
+        "name": "Maria",
+        "live_id": "215787",
+        "colour": "blue",
+        "no": "42",
+        "from": "Passo Pordoi (Fodom top station)",
+        "to": "Lezuo valley station (2080 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215787",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.48787,11.81442",
+        "to_latlon": "46.48657,11.82507",
+        "run_key": "AM-42",
+        "key_note": "Matched by run name and valley; the run list uses a different DSS map id (1762759393) from the route layer.",
+        "no_source": "run list (AM-42)"
+      },
+      {
+        "seq": 20,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Passo Pordoi",
+        "name": "Lezuo",
+        "live_id": "521",
+        "lift_type": "Gondola",
+        "from": "Lezuo valley station (2080 m)",
+        "to": "Lezuo top station (2420 m)",
+        "alt_from_m": 2080,
+        "alt_to_m": 2420,
+        "length_m": 1235,
+        "ride_min": null,
+        "hours": "09:00-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-11"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=521",
+        "from_latlon": "46.48657,11.82507",
+        "to_latlon": "46.47877,11.81322",
+        "lift_key": "AM-L124",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 21,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Belvedere",
+        "name": "Sass Becé",
+        "live_id": "216061",
+        "colour": "red",
+        "no": "1",
+        "alt_from_m": 2422,
+        "alt_to_m": 2062,
+        "length_m": 1657,
+        "from": "Lezuo top station (2420 m)",
+        "to": "piste junction (46.48338,11.79811)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216061",
+        "from_latlon": "46.47877,11.81322",
+        "to_latlon": "46.48338,11.79811",
+        "run_key": "FA-1"
+      },
+      {
+        "seq": 22,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Belvedere",
+        "name": "Pian Frataces",
+        "map_name": "Del Bosco",
+        "live_id": "216044",
+        "colour": "red",
+        "no": "6",
+        "alt_from_m": 2076,
+        "alt_to_m": 1726,
+        "length_m": 2265,
+        "from": "piste junction (46.48338,11.79811)",
+        "to": "Pian Frataces (Pradel - Salei valley station)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216044",
+        "note": "DSS map layer names this segment 'Del Bosco'; the DSS slope detail calls it 'Pian Frataces' (FA-6).",
+        "from_latlon": "46.48338,11.79811",
+        "to_latlon": "46.49237,11.78112",
+        "run_key": "FA-6"
+      },
+      {
+        "seq": 23,
+        "kind": "lift",
+        "valley": "Val di Fassa",
+        "sub_area": "Col Rodella",
+        "name": "Pradel - Salei",
+        "live_id": "466",
+        "lift_type": "Gondola",
+        "from": "Pian Frataces (Pradel - Salei valley station)",
+        "to": "Salei (Pradel - Salei top station, Passo Sella side)",
+        "alt_from_m": 1728,
+        "alt_to_m": 2232,
+        "length_m": 2428,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2025-12-04",
+          "to": "2026-04-07"
+        },
+        "confirm": true,
+        "confirm_fields": [
+          "season"
+        ],
+        "note": "DSS lift detail still shows last season's dates (04/12/2025 - 07/04/2026); the 2026/27 Val di Fassa dates (4 Dec 2026 - 4 Apr 2027) very likely apply but are not shown for this lift.",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=466",
+        "from_latlon": "46.49237,11.78112",
+        "to_latlon": "46.50229,11.75245",
+        "lift_key": "FA-L155",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 24,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Passo Sella",
+        "name": "Pradel-Salei-Grohmann",
+        "live_id": "862518910",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": null,
+        "from": "Salei (Pradel - Salei top station, Passo Sella side)",
+        "to": "Ciavazes - Grohmann valley station (2211 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=862518910",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.50229,11.75245",
+        "to_latlon": "46.50418,11.75383",
+        "run_key": "FA-pradel-salei-grohmann"
+      },
+      {
+        "seq": 25,
+        "kind": "lift",
+        "valley": "Val di Fassa",
+        "sub_area": "Passo Sella",
+        "name": "Ciavazes - Grohmann",
+        "live_id": "465",
+        "lift_type": "Chairlift 4",
+        "from": "Ciavazes - Grohmann valley station (2211 m)",
+        "to": "Ciavazes - Grohmann top station (2326 m)",
+        "alt_from_m": 2211,
+        "alt_to_m": 2326,
+        "length_m": 515,
+        "ride_min": null,
+        "hours": "08:45-16:40",
+        "last_ride": "16:40",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=465",
+        "from_latlon": "46.50418,11.75383",
+        "to_latlon": "46.50525,11.74713",
+        "lift_key": "FA-L154",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 26,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Passo Sella",
+        "name": "Martinelli",
+        "live_id": "216200",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 1220,
+        "from": "Ciavazes - Grohmann top station (2326 m)",
+        "to": "piste junction (46.50926,11.75657)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216200",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.50525,11.74713",
+        "to_latlon": "46.50926,11.75657",
+        "run_key": "FA-martinelli"
+      },
+      {
+        "seq": 27,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Passo Sella",
+        "name": "Sas Betit",
+        "live_id": "216201",
+        "colour": "blue",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 750,
+        "from": "piste junction (46.50926,11.75657)",
+        "to": "Piz Seteur/Sole valley station (1895 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216201",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.50926,11.75657",
+        "to_latlon": "46.52285,11.76876",
+        "run_key": "FA-sas-betit"
+      },
+      {
+        "seq": 28,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Piz Sella",
+        "name": "Piz Seteur/Sole",
+        "live_id": "405",
+        "lift_type": "Chairlift 4",
+        "from": "Piz Seteur/Sole valley station (1895 m)",
+        "to": "Piz Seteur/Sole top station (2040 m)",
+        "alt_from_m": 1895,
+        "alt_to_m": 2040,
+        "length_m": 527,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-03",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=405",
+        "from_latlon": "46.52285,11.76876",
+        "to_latlon": "46.52568,11.76275",
+        "lift_key": "VG-L48"
+      },
+      {
+        "seq": 29,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Piz Sella",
+        "name": "Falk",
+        "live_id": "216180",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 1900,
+        "from": "Piz Seteur/Sole top station (2040 m)",
+        "to": "piste junction (46.53147,11.77322)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216180",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.52568,11.76275",
+        "to_latlon": "46.53147,11.77322",
+        "run_key": "VG-falk"
+      },
+      {
+        "seq": 30,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Plan de Gralba",
+        "name": "Piz Seteur-Plan de Gralba",
+        "live_id": "862518911",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": null,
+        "from": "piste junction (46.53147,11.77322)",
+        "to": "Plan de Gralba",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=862518911",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.53147,11.77322",
+        "to_latlon": "46.53442,11.77168",
+        "run_key": "VG-piz-seteur-plan-de-gralba"
+      },
+      {
+        "seq": 31,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Plan de Gralba",
+        "name": "Plan de Gralba",
+        "live_id": "404",
+        "lift_type": "Ski lift",
+        "from": "Plan de Gralba",
+        "to": "Plan de Gralba drag top",
+        "alt_from_m": 1786,
+        "alt_to_m": 1871,
+        "length_m": 531,
+        "ride_min": null,
+        "hours": "08:15-17:00",
+        "last_ride": "17:00",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=404",
+        "from_latlon": "46.53442,11.77168",
+        "to_latlon": "46.53241,11.76533",
+        "lift_key": "VG-L47"
+      },
+      {
+        "seq": 32,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Plan de Gralba",
+        "name": "Plan de Gralba",
+        "live_id": "216185",
+        "colour": "blue",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 350,
+        "from": "Plan de Gralba drag top",
+        "to": "piste junction (46.5356,11.77031)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216185",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.53241,11.76533",
+        "to_latlon": "46.5356,11.77031",
+        "run_key": "VG-plan-de-gralba"
+      },
+      {
+        "seq": 33,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Ciampinoi",
+        "name": "Spacca Ossi / Funtanes",
+        "live_id": "216181",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 1000,
+        "from": "piste junction (46.5356,11.77031)",
+        "to": "Fungeia valley station (1587 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216181",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.5356,11.77031",
+        "to_latlon": "46.5467,11.76687",
+        "run_key": "VG-spacca-ossi-funtanes"
+      },
+      {
+        "seq": 34,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Ciampinoi",
+        "name": "Fungeia",
+        "live_id": "400",
+        "lift_type": "Chairlift 3",
+        "from": "Fungeia valley station (1587 m)",
+        "to": "Fungeia top station (1619 m)",
+        "alt_from_m": 1587,
+        "alt_to_m": 1619,
+        "length_m": 135,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=400",
+        "from_latlon": "46.5467,11.76687",
+        "to_latlon": "46.54706,11.76516",
+        "lift_key": "VG-L33"
+      },
+      {
+        "seq": 35,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Ciampinoi",
+        "name": "Collegamento Ciampinoi - Costabella",
+        "live_id": "79388405",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": 2372,
+        "alt_to_m": 2124,
+        "length_m": 1166,
+        "from": "Fungeia top station (1619 m)",
+        "to": "Costabella valley station (1577 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=79388405",
+        "confirm": true,
+        "note": "DSS detail repeats number 13 and the altitudes/length of Cinque Dita (FA-13); looks like a copy error in the DSS record.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.54706,11.76516",
+        "to_latlon": "46.55249,11.76395",
+        "run_key": "VG-collegamento-ciampinoi-costabella",
+        "key_note": "DSS number 13 dropped: copied from Cinque Dita; the run list gives no number."
+      },
+      {
+        "seq": 36,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Ciampinoi",
+        "name": "Costabella",
+        "live_id": "379",
+        "lift_type": "Chairlift 4",
+        "from": "Costabella valley station (1577 m)",
+        "to": "Costabella top station (1755 m)",
+        "alt_from_m": 1577,
+        "alt_to_m": 1755,
+        "length_m": 401,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=379",
+        "from_latlon": "46.55249,11.76395",
+        "to_latlon": "46.55249,11.76928",
+        "lift_key": "VG-L31"
+      },
+      {
+        "seq": 37,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Ciampinoi",
+        "name": "Costabella",
+        "live_id": "216111",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": 1750,
+        "alt_to_m": 1685,
+        "length_m": 500,
+        "from": "Costabella top station (1755 m)",
+        "to": "Selva (Dantercepies valley station)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216111",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.55249,11.76928",
+        "to_latlon": "46.55567,11.76807",
+        "run_key": "VG-costabella"
+      }
+    ],
+    "alternatives": [
+      {
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Savinè",
+        "live_id": "612624",
+        "colour": "red",
+        "no": "24",
+        "alt_from_m": 2078,
+        "alt_to_m": 1810,
+        "length_m": 1021,
+        "from_latlon": "46.51304,11.8642",
+        "to_latlon": "46.50489,11.8606",
+        "note": "alternative to seq 10 (Le Pale): same start and end",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=612624",
+        "run_key": "AM-24"
+      }
+    ],
+    "critical_lifts": [
+      {
+        "seq": 1,
+        "name": "Dantercepies I",
+        "valley": "Val Gardena",
+        "why": "leaves Selva for Passo Gardena",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-02",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=378"
+          }
+        ]
+      },
+      {
+        "seq": 2,
+        "name": "Dantercepies II",
+        "valley": "Val Gardena",
+        "why": "top lift to Passo Gardena",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-02",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=185959"
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "name": "Boé",
+        "valley": "Alta Badia",
+        "why": "Corvara up to Boè, towards Passo Campolongo",
+        "last_ride": "16:15",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:15",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=303"
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "name": "Campolongo",
+        "valley": "Arabba–Marmolada",
+        "why": "Passo Campolongo up on the Arabba side",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=1674918416"
+          }
+        ]
+      },
+      {
+        "seq": 13,
+        "name": "Portados",
+        "valley": "Arabba–Marmolada",
+        "why": "Arabba up towards Porta Vescovo/Pordoi side",
+        "last_ride": "16:00",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:00",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=11724639"
+          }
+        ]
+      },
+      {
+        "seq": 15,
+        "name": "Carpazza",
+        "valley": "Arabba–Marmolada",
+        "why": "next lift towards Pordoi",
+        "last_ride": "16:15",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-18",
+            "time": "16:15",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=525"
+          }
+        ]
+      },
+      {
+        "seq": 18,
+        "name": "Fodom",
+        "valley": "Arabba–Marmolada",
+        "why": "Arabba side up to Passo Pordoi",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-11",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=523"
+          }
+        ]
+      },
+      {
+        "seq": 20,
+        "name": "Lezuo",
+        "valley": "Arabba–Marmolada",
+        "why": "Pordoi side up to Sass Becè (into Val di Fassa)",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-11",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=521"
+          }
+        ]
+      },
+      {
+        "seq": 23,
+        "name": "Pradel - Salei",
+        "valley": "Val di Fassa",
+        "why": "Pian Frataces up to Salei (Passo Sella side)",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2025-12-04",
+            "to": "2026-04-07",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=466"
+          }
+        ]
+      },
+      {
+        "seq": 25,
+        "name": "Ciavazes - Grohmann",
+        "valley": "Val di Fassa",
+        "why": "last lift before crossing Passo Sella into Val Gardena",
+        "last_ride": "16:40",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:40",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=465"
+          }
+        ]
+      },
+      {
+        "seq": 28,
+        "name": "Piz Seteur/Sole",
+        "valley": "Val Gardena",
+        "why": "Val Gardena side, towards Plan de Gralba",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-03",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=405"
+          }
+        ]
+      },
+      {
+        "seq": 31,
+        "name": "Plan de Gralba",
+        "valley": "Val Gardena",
+        "why": "drag at Plan de Gralba",
+        "last_ride": "17:00",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "17:00",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=404"
+          }
+        ]
+      },
+      {
+        "seq": 36,
+        "name": "Costabella",
+        "valley": "Val Gardena",
+        "why": "last lift before Selva",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=379"
+          }
+        ]
+      }
+    ]
+  },
+  "anticlockwise": {
+    "signs": "green",
+    "source": "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski?skicircuits=SR-ACW",
+    "summary": {
+      "legs": 41,
+      "lifts": 18,
+      "runs": 22,
+      "walks": 1,
+      "lift_length_m_sum_dss": 17176,
+      "lifts_missing_length": [
+        "Piz Seteur 2"
+      ],
+      "run_length_m_sum_dss_known": 20027,
+      "runs_missing_length": [
+        "Piz Seteur - Gran Paradiso",
+        "Pian Frataces - Gherdecia - Sass Becè",
+        "Belvedere 1",
+        "Arabba",
+        "Salere",
+        "Rientro",
+        "Val Setus - Plans"
+      ],
+      "note": "Sums of DSS lengths, for cross-check only. Run lengths are whole-run DSS lengths, and some runs are only partly used by the route (e.g. Boé, 3-Tre, Dantercepies), so the run sum is not the km on skis. Official figures: 44 km = 23 km skiing + 21 km lifts."
+    },
+    "legs": [
+      {
+        "seq": 1,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Ciampinoi",
+        "name": "Ciampinoi",
+        "live_id": "395",
+        "lift_type": "Gondola",
+        "from": "Selva (Ciampinoi valley station)",
+        "to": "Ciampinoi top station (2252 m)",
+        "alt_from_m": 1571,
+        "alt_to_m": 2252,
+        "length_m": 1707,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=395",
+        "from_latlon": "46.55308,11.76155",
+        "to_latlon": "46.53867,11.75331",
+        "lift_key": "VG-L29"
+      },
+      {
+        "seq": 2,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Ciampinoi",
+        "name": "Ciampinoi 5",
+        "live_id": "216093",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": 2240,
+        "alt_to_m": 1860,
+        "length_m": 1800,
+        "from": "Ciampinoi top station (2252 m)",
+        "to": "piste junction (46.53395,11.75486)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216093",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.53867,11.75331",
+        "to_latlon": "46.53395,11.75486",
+        "run_key": "VG-ciampinoi-5"
+      },
+      {
+        "seq": 3,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Piz Sella",
+        "name": "Piz Sella 5",
+        "live_id": "216177",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 1500,
+        "from": "piste junction (46.53395,11.75486)",
+        "to": "Plan de Gralba (Piz Seteur 1 valley station)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216177",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.53395,11.75486",
+        "to_latlon": "46.53241,11.77116",
+        "run_key": "VG-piz-sella-5-red"
+      },
+      {
+        "seq": 4,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Piz Sella",
+        "name": "Piz Seteur 1",
+        "live_id": "402",
+        "lift_type": "Gondola",
+        "from": "Plan de Gralba (Piz Seteur 1 valley station)",
+        "to": "Piz Seteur 1 top station (2002 m)",
+        "alt_from_m": 1793,
+        "alt_to_m": 2002,
+        "length_m": 1092,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=402",
+        "from_latlon": "46.53241,11.77116",
+        "to_latlon": "46.52757,11.76018",
+        "lift_key": "VG-L45"
+      },
+      {
+        "seq": 5,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Piz Sella",
+        "name": "Piz Seteur 2",
+        "live_id": "28366637",
+        "lift_type": null,
+        "ride_min": null,
+        "confirm": true,
+        "confirm_fields": [
+          "lift_type",
+          "length_m",
+          "hours",
+          "season",
+          "exists_2026_27"
+        ],
+        "note": "In the DSS Sellaronda counterclockwise map layer, but the DSS lift detail for this id came back empty on 2 Dec 2026. May be renamed, merged with Piz Seteur 1, or no longer run. Check with the lift company / E2.",
+        "from": "Piz Seteur 1 top station (2002 m)",
+        "to": "piste junction (46.52285,11.76121)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=28366637",
+        "from_latlon": "46.52757,11.76018",
+        "to_latlon": "46.52285,11.76121",
+        "lift_key": "VG-L46"
+      },
+      {
+        "seq": 6,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Piz Sella",
+        "name": "Piz Seteur - Gran Paradiso",
+        "live_id": "76408941",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": 2372,
+        "alt_to_m": 2124,
+        "length_m": 1200,
+        "from": "piste junction (46.52285,11.76121)",
+        "to": "piste junction (46.52568,11.76275)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=76408941",
+        "confirm": true,
+        "note": "DSS detail repeats the number, altitudes and drop of Cinque Dita (FA-13, 2372->2124 m); looks like a copy error in the DSS record.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.52285,11.76121",
+        "to_latlon": "46.52568,11.76275",
+        "run_key": "VG-piz-seteur-gran-paradiso",
+        "key_note": "DSS number 13 dropped: copied from Cinque Dita; the run list gives no number."
+      },
+      {
+        "seq": 7,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Piz Sella",
+        "name": "Piz Seteur - Comici",
+        "live_id": "436693",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 450,
+        "from": "piste junction (46.52568,11.76275)",
+        "to": "Gran Paradiso valley station (2000 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=436693",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.52568,11.76275",
+        "to_latlon": "46.52486,11.75898",
+        "run_key": "VG-piz-seteur-comici"
+      },
+      {
+        "seq": 8,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Passo Sella",
+        "name": "Gran Paradiso",
+        "live_id": "407",
+        "lift_type": "Chairlift 8 with canopy",
+        "from": "Gran Paradiso valley station (2000 m)",
+        "to": "Gran Paradiso top station (2209 m)",
+        "alt_from_m": 2000,
+        "alt_to_m": 2209,
+        "length_m": 987,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-03",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=407",
+        "from_latlon": "46.52486,11.75898",
+        "to_latlon": "46.51753,11.75177",
+        "lift_key": "VG-L50"
+      },
+      {
+        "seq": 9,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Passo Sella",
+        "name": "Città dei Sassi",
+        "live_id": "216105",
+        "colour": "blue",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 1600,
+        "from": "Gran Paradiso top station (2209 m)",
+        "to": "Sasso Levante valley station (2175 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216105",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.51753,11.75177",
+        "to_latlon": "46.51021,11.75726",
+        "run_key": "VG-citta-dei-sassi"
+      },
+      {
+        "seq": 10,
+        "kind": "lift",
+        "valley": "Val di Fassa",
+        "sub_area": "Passo Sella",
+        "name": "Sasso Levante",
+        "live_id": "418",
+        "lift_type": "Chairlift 6",
+        "from": "Sasso Levante valley station (2175 m)",
+        "to": "Sasso Levante top station (Passo Sella area)",
+        "alt_from_m": 2175,
+        "alt_to_m": 2376,
+        "length_m": 1105,
+        "ride_min": null,
+        "hours": "09:00-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=418",
+        "from_latlon": "46.51021,11.75726",
+        "to_latlon": "46.50572,11.74387",
+        "lift_key": "FA-L55",
+        "key_note": "Area Head decision: Passo Sella lifts are Val di Fassa; key FA-L55 (the Val Gardena part also lists it as VG-L55)."
+      },
+      {
+        "seq": 11,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Col Rodella",
+        "name": "Cinque Dita",
+        "live_id": "216033",
+        "colour": "red",
+        "no": "13",
+        "alt_from_m": 2372,
+        "alt_to_m": 2124,
+        "length_m": 1166,
+        "from": "Sasso Levante top station (Passo Sella area)",
+        "to": "piste junction (46.5017,11.75623)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216033",
+        "from_latlon": "46.50572,11.74387",
+        "to_latlon": "46.5017,11.75623",
+        "run_key": "FA-13"
+      },
+      {
+        "seq": 12,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Belvedere",
+        "name": "3-Tre",
+        "live_id": "216052",
+        "colour": "red",
+        "no": "11",
+        "alt_from_m": 2394,
+        "alt_to_m": 1721,
+        "length_m": 3303,
+        "from": "piste junction (46.5017,11.75623)",
+        "to": "Pian Frataces (Pian Frataces - Gherdecia valley station)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216052",
+        "from_latlon": "46.5017,11.75623",
+        "to_latlon": "46.49083,11.78249",
+        "run_key": "FA-11"
+      },
+      {
+        "seq": 13,
+        "kind": "lift",
+        "valley": "Val di Fassa",
+        "sub_area": "Belvedere",
+        "name": "Pian Frataces - Gherdecia",
+        "live_id": "453",
+        "lift_type": "Gondola",
+        "from": "Pian Frataces (Pian Frataces - Gherdecia valley station)",
+        "to": "Pian Frataces - Gherdecia top station (2202 m)",
+        "alt_from_m": 1726,
+        "alt_to_m": 2202,
+        "length_m": 1901,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=453",
+        "from_latlon": "46.49083,11.78249",
+        "to_latlon": "46.4822,11.80498",
+        "lift_key": "FA-L105",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 14,
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Belvedere",
+        "name": "Pian Frataces - Gherdecia - Sass Becè",
+        "live_id": "72932",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": null,
+        "from": "Pian Frataces - Gherdecia top station (2202 m)",
+        "to": "Sass Becé valley station (2147 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=72932",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.4822,11.80498",
+        "to_latlon": "46.4822,11.80138",
+        "run_key": "FA-pian-frataces-gherdecia-sass-bece"
+      },
+      {
+        "seq": 15,
+        "kind": "lift",
+        "valley": "Val di Fassa",
+        "sub_area": "Belvedere",
+        "name": "Sass Becé",
+        "live_id": "455",
+        "lift_type": "Chairlift 6",
+        "from": "Sass Becé valley station (2147 m)",
+        "to": "Sass Becé top station (2422 m)",
+        "alt_from_m": 2147,
+        "alt_to_m": 2422,
+        "length_m": 919,
+        "ride_min": null,
+        "hours": "09:00-16:40",
+        "last_ride": "16:40",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=455",
+        "from_latlon": "46.4822,11.80138",
+        "to_latlon": "46.4783,11.81219",
+        "lift_key": "FA-L107",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 16,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Passo Pordoi",
+        "name": "Belvedere 1",
+        "live_id": "215775",
+        "colour": "red",
+        "no": "40",
+        "from": "Sass Becé top station (2422 m)",
+        "to": "piste junction (46.48456,11.82266)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215775",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.4783,11.81219",
+        "to_latlon": "46.48456,11.82266",
+        "run_key": "AM-40",
+        "key_note": "Matched by run name and valley; the run list uses a different DSS map id (1762759355) from the route layer.",
+        "no_source": "run list (AM-40)"
+      },
+      {
+        "seq": 17,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Passo Pordoi",
+        "name": "Arabba",
+        "live_id": "215769",
+        "colour": "blue",
+        "no": "45",
+        "from": "piste junction (46.48456,11.82266)",
+        "to": "Alpenrose valley station (1854 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215769",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.48456,11.82266",
+        "to_latlon": "46.48811,11.84481",
+        "run_key": "AM-45",
+        "key_note": "Matched by run name and valley; the run list uses a different DSS map id (1762759345) from the route layer.",
+        "no_source": "run list (AM-45)"
+      },
+      {
+        "seq": 18,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Passo Pordoi",
+        "name": "Alpenrose",
+        "live_id": "186022",
+        "lift_type": "Chairlift 6",
+        "from": "Alpenrose valley station (1854 m)",
+        "to": "Alpenrose top station (1985 m)",
+        "alt_from_m": 1854,
+        "alt_to_m": 1985,
+        "length_m": 911,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-11"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=186022",
+        "from_latlon": "46.48811,11.84481",
+        "to_latlon": "46.4861,11.85579",
+        "lift_key": "AM-L127",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 19,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Porta Vescovo",
+        "name": "Salere",
+        "live_id": "215805",
+        "colour": "red",
+        "no": "1",
+        "from": "Alpenrose top station (1985 m)",
+        "to": "Arabba (Portados valley station / Arabba Fly upper end)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215805",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.4861,11.85579",
+        "to_latlon": "46.49449,11.8721",
+        "run_key": "AM-1",
+        "key_note": "Matched by run name and valley; the run list uses a different DSS map id (1762759434) from the route layer.",
+        "no_source": "run list (AM-1)"
+      },
+      {
+        "seq": 20,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Arabba",
+        "name": "Arabba Fly",
+        "live_id": "6495742",
+        "lift_type": "Chairlift 6",
+        "from": "Arabba (Portados valley station / Arabba Fly upper end)",
+        "to": "Arabba village (Arabba Fly lower end)",
+        "alt_from_m": 1670,
+        "alt_to_m": 1639,
+        "length_m": 427,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "note": "Arabba Fly is a short village chairlift used in both directions; on the green route it is ridden from the Portados end back across the village (map line runs from the upper end).",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=6495742",
+        "from_latlon": "46.49449,11.8721",
+        "to_latlon": "46.4978,11.86918",
+        "lift_key": "AM-L8",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 21,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Arabba",
+        "name": "Rientro",
+        "live_id": "65186381",
+        "colour": "blue",
+        "no": "38",
+        "alt_from_m": 1724,
+        "alt_to_m": 1609,
+        "length_m": 5218,
+        "from": "Arabba village (Arabba Fly lower end)",
+        "to": "Burz valley station (1610 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=65186381",
+        "confirm": true,
+        "note": "DSS gives 5218 m for a 115 m drop; the map line is about 270 m. Length looks wrong.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.4978,11.86918",
+        "to_latlon": "46.49721,11.87193",
+        "run_key": "AM-38"
+      },
+      {
+        "seq": 22,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Burz",
+        "live_id": "509",
+        "lift_type": "Chairlift 4",
+        "from": "Burz valley station (1610 m)",
+        "to": "Burz top station (1933 m)",
+        "alt_from_m": 1610,
+        "alt_to_m": 1933,
+        "length_m": 876,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=509",
+        "from_latlon": "46.49721,11.87193",
+        "to_latlon": "46.49969,11.86077",
+        "lift_key": "AM-L5",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 23,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Avoie",
+        "live_id": "215773",
+        "colour": "blue",
+        "no": "22",
+        "alt_from_m": 1938,
+        "alt_to_m": 1778,
+        "length_m": 671,
+        "from": "Burz top station (1933 m)",
+        "to": "piste junction (46.50336,11.86111)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215773",
+        "from_latlon": "46.49969,11.86077",
+        "to_latlon": "46.50336,11.86111",
+        "run_key": "AM-22"
+      },
+      {
+        "seq": 24,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Plan Boè",
+        "live_id": "612504",
+        "colour": "blue",
+        "no": "25",
+        "alt_from_m": 1939,
+        "alt_to_m": 1798,
+        "length_m": 163,
+        "from": "piste junction (46.50336,11.86111)",
+        "to": "Le Pale valley station (1790 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=612504",
+        "from_latlon": "46.50336,11.86111",
+        "to_latlon": "46.50489,11.8606",
+        "run_key": "AM-25"
+      },
+      {
+        "seq": 25,
+        "kind": "lift",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Le Pale",
+        "live_id": "510",
+        "lift_type": "Chairlift 4",
+        "from": "Le Pale valley station (1790 m)",
+        "to": "Le Pale top station (2078 m)",
+        "alt_from_m": 1790,
+        "alt_to_m": 2078,
+        "length_m": 877,
+        "ride_min": null,
+        "hours": "08:45-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=510",
+        "from_latlon": "46.50489,11.8606",
+        "to_latlon": "46.51281,11.86317",
+        "lift_key": "AM-L6",
+        "key_note": "Matched by lift name (the Arabba/Fassa lift list has no DSS map id)."
+      },
+      {
+        "seq": 26,
+        "kind": "run",
+        "valley": "Arabba–Marmolada",
+        "sub_area": "Campolongo",
+        "name": "Rutort",
+        "live_id": "215804",
+        "colour": "blue",
+        "no": "39",
+        "alt_from_m": 2083,
+        "alt_to_m": 1853,
+        "length_m": 955,
+        "from": "Le Pale top station (2078 m)",
+        "to": "Passo Campolongo",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215804",
+        "from_latlon": "46.51281,11.86317",
+        "to_latlon": "46.52025,11.87244",
+        "run_key": "AM-39"
+      },
+      {
+        "seq": 27,
+        "kind": "lift",
+        "valley": "Alta Badia",
+        "sub_area": "Campolongo",
+        "name": "Costoratta",
+        "live_id": "306",
+        "lift_type": "Chairlift 8 with canopy",
+        "from": "Passo Campolongo",
+        "to": "Costoratta top station (2061 m)",
+        "alt_from_m": 1844,
+        "alt_to_m": 2061,
+        "length_m": 679,
+        "ride_min": null,
+        "hours": "08:30-16:15",
+        "last_ride": "16:15",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=306",
+        "from_latlon": "46.52025,11.87244",
+        "to_latlon": "46.52556,11.86781",
+        "lift_key": "AB-L23"
+      },
+      {
+        "seq": 28,
+        "kind": "run",
+        "valley": "Alta Badia",
+        "sub_area": "Boè",
+        "name": "Boé - Costoratta",
+        "live_id": "215681",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": 2071,
+        "alt_to_m": 2039,
+        "length_m": 404,
+        "from": "Costoratta top station (2061 m)",
+        "to": "piste junction (46.52698,11.86729)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215681",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.52556,11.86781",
+        "to_latlon": "46.52698,11.86729",
+        "run_key": "AB-x-boe-costoratta"
+      },
+      {
+        "seq": 29,
+        "kind": "run",
+        "valley": "Alta Badia",
+        "sub_area": "Boè",
+        "name": "Boé",
+        "live_id": "215680",
+        "colour": "red",
+        "no": "1",
+        "alt_from_m": 2195,
+        "alt_to_m": 1538,
+        "length_m": 3300,
+        "from": "piste junction (46.52698,11.86729)",
+        "to": "Corvara (Boè / Borest stations)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215680",
+        "from_latlon": "46.52698,11.86729",
+        "to_latlon": "46.54812,11.87124",
+        "run_key": "AB-1-boe"
+      },
+      {
+        "seq": 30,
+        "kind": "lift",
+        "valley": "Alta Badia",
+        "sub_area": "Colfosco–Corvara",
+        "name": "Borest",
+        "live_id": "316",
+        "lift_type": "Gondola",
+        "from": "Corvara (Boè / Borest stations)",
+        "to": "Colfosco (Borest station)",
+        "alt_from_m": 1601,
+        "alt_to_m": 1542,
+        "length_m": 1288,
+        "ride_min": null,
+        "hours": "08:30-16:25",
+        "last_ride": "16:25",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "note": "Borest is a near-level gondola between Colfosco and Corvara used in both directions.",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=316",
+        "from_latlon": "46.54812,11.87124",
+        "to_latlon": "46.54989,11.8539",
+        "lift_key": "AB-L34"
+      },
+      {
+        "seq": 31,
+        "kind": "walk",
+        "valley": "Alta Badia",
+        "sub_area": null,
+        "name": "Short walk/skate between Borest top (Colfosco) and the Sodlisia chair",
+        "from": "Colfosco (Borest station)",
+        "to": "Sodlisia valley station (1573 m)",
+        "length_m": null,
+        "confirm": true,
+        "confirm_fields": [
+          "kind",
+          "length_m"
+        ],
+        "note": "Gap of about 145 m between the two DSS map lines; not stated as a walk on any official page. Could be a short ski link.",
+        "source": "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski?skicircuits=SR-ACW",
+        "from_latlon": "46.54989,11.8539",
+        "to_latlon": "46.55001,11.85579"
+      },
+      {
+        "seq": 32,
+        "kind": "lift",
+        "valley": "Alta Badia",
+        "sub_area": "Colfosco",
+        "name": "Sodlisia",
+        "live_id": "317",
+        "lift_type": "Chairlift 8 with canopy",
+        "from": "Sodlisia valley station (1573 m)",
+        "to": "Sodlisia top station (1681 m)",
+        "alt_from_m": 1573,
+        "alt_to_m": 1681,
+        "length_m": 784,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=317",
+        "from_latlon": "46.55001,11.85579",
+        "to_latlon": "46.55024,11.84498",
+        "lift_key": "AB-L36"
+      },
+      {
+        "seq": 33,
+        "kind": "run",
+        "valley": "Alta Badia",
+        "sub_area": "Colfosco",
+        "name": "Sodlisia - Frara",
+        "live_id": "215708",
+        "colour": "blue",
+        "no": "36A",
+        "alt_from_m": 1684,
+        "alt_to_m": 1669,
+        "length_m": 215,
+        "from": "Sodlisia top station (1681 m)",
+        "to": "Plans valley station (1663 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=215708",
+        "from_latlon": "46.55024,11.84498",
+        "to_latlon": "46.548,11.84309",
+        "run_key": "AB-36A"
+      },
+      {
+        "seq": 34,
+        "kind": "lift",
+        "valley": "Alta Badia",
+        "sub_area": "Colfosco",
+        "name": "Plans",
+        "live_id": "319",
+        "lift_type": "Gondola",
+        "from": "Plans valley station (1663 m)",
+        "to": "Plans top station (1836 m)",
+        "alt_from_m": 1663,
+        "alt_to_m": 1836,
+        "length_m": 1158,
+        "ride_min": null,
+        "hours": "08:35-16:15",
+        "last_ride": "16:15",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=319",
+        "from_latlon": "46.548,11.84309",
+        "to_latlon": "46.54812,11.82747",
+        "lift_key": "AB-L39"
+      },
+      {
+        "seq": 35,
+        "kind": "lift",
+        "valley": "Alta Badia",
+        "sub_area": "Passo Gardena",
+        "name": "Frara",
+        "live_id": "320",
+        "lift_type": "Gondola",
+        "from": "Frara valley station (1836 m)",
+        "to": "Frara top station (Passo Gardena area)",
+        "alt_from_m": 1836,
+        "alt_to_m": 2220,
+        "length_m": 1430,
+        "ride_min": null,
+        "hours": "08:35-16:15",
+        "last_ride": "16:15",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=320",
+        "from_latlon": "46.54812,11.82747",
+        "to_latlon": "46.55591,11.81202",
+        "lift_key": "AB-L40"
+      },
+      {
+        "seq": 36,
+        "kind": "run",
+        "valley": "Alta Badia",
+        "sub_area": "Passo Gardena",
+        "name": "Frara - Val Setus",
+        "live_id": "216131",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": null,
+        "alt_to_m": null,
+        "length_m": 500,
+        "from": "Frara top station (Passo Gardena area)",
+        "to": "Val Setus valley station (2152 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216131",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.55591,11.81202",
+        "to_latlon": "46.55237,11.8091",
+        "run_key": "AB-41-frara-val-setus"
+      },
+      {
+        "seq": 37,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Passo Gardena",
+        "name": "Val Setus",
+        "live_id": "388",
+        "lift_type": "Chairlift 4",
+        "from": "Val Setus valley station (2152 m)",
+        "to": "Val Setus top station (2255 m)",
+        "alt_from_m": 2152,
+        "alt_to_m": 2255,
+        "length_m": 379,
+        "ride_min": null,
+        "hours": "08:30-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-04",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=388",
+        "from_latlon": "46.55237,11.8091",
+        "to_latlon": "46.55426,11.80498",
+        "lift_key": "VG-L42"
+      },
+      {
+        "seq": 38,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Passo Gardena",
+        "name": "Val Setus - Plans",
+        "live_id": "216221",
+        "colour": "red",
+        "no": null,
+        "from": "Val Setus top station (2255 m)",
+        "to": "piste junction (46.55142,11.80773)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216221",
+        "confirm": true,
+        "note": "DSS slope detail came back empty on 2 Dec 2026; name and colour from the DSS map layer only.",
+        "confirm_fields": [
+          "alt_from_m",
+          "alt_to_m",
+          "length_m",
+          "no"
+        ],
+        "from_latlon": "46.55426,11.80498",
+        "to_latlon": "46.55142,11.80773",
+        "run_key": "VG-val-setus-plans"
+      },
+      {
+        "seq": 39,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Dantercepies",
+        "name": "Frea",
+        "live_id": "216097",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": 2290,
+        "alt_to_m": 2120,
+        "length_m": 1000,
+        "from": "piste junction (46.55142,11.80773)",
+        "to": "Cir valley station (2125 m)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216097",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.55142,11.80773",
+        "to_latlon": "46.55012,11.80635",
+        "run_key": "VG-frea"
+      },
+      {
+        "seq": 40,
+        "kind": "lift",
+        "valley": "Val Gardena",
+        "sub_area": "Dantercepies",
+        "name": "Cir",
+        "live_id": "387",
+        "lift_type": "Chairlift 4",
+        "from": "Cir valley station (2125 m)",
+        "to": "Dantercepies top area",
+        "alt_from_m": 2125,
+        "alt_to_m": 2299,
+        "length_m": 656,
+        "ride_min": null,
+        "hours": "09:00-16:30",
+        "last_ride": "16:30",
+        "season": {
+          "from": "2026-12-03",
+          "to": "2027-04-04"
+        },
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=387",
+        "from_latlon": "46.55012,11.80635",
+        "to_latlon": "46.55426,11.8",
+        "lift_key": "VG-L41"
+      },
+      {
+        "seq": 41,
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Dantercepies",
+        "name": "Dantercepies",
+        "live_id": "216112",
+        "colour": "red",
+        "no": null,
+        "alt_from_m": 2290,
+        "alt_to_m": 1636,
+        "length_m": 3000,
+        "from": "Dantercepies top area",
+        "to": "Selva (Ciampinoi valley station)",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216112",
+        "confirm": true,
+        "confirm_fields": [
+          "no"
+        ],
+        "from_latlon": "46.55426,11.8",
+        "to_latlon": "46.55308,11.76155",
+        "run_key": "VG-dantercepies-red"
+      }
+    ],
+    "alternatives": [
+      {
+        "kind": "run",
+        "valley": "Val di Fassa",
+        "sub_area": "Belvedere",
+        "name": "3-Tre var. agonistica",
+        "live_id": "216051",
+        "colour": "red",
+        "no": "11",
+        "alt_from_m": 1970,
+        "alt_to_m": 1838,
+        "length_m": 680,
+        "from_latlon": "46.49166,11.77752",
+        "to_latlon": "46.49083,11.78249",
+        "note": "variant on the lower part of seq 12 (3-Tre), joins at the Pian Frataces - Gherdecia base",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216051",
+        "run_key": "FA-11-agon"
+      },
+      {
+        "kind": "run",
+        "valley": "Val Gardena",
+        "sub_area": "Dantercepies",
+        "name": "Dantercepies",
+        "live_id": "216114",
+        "colour": "blue",
+        "no": null,
+        "alt_from_m": 2290,
+        "alt_to_m": 1824,
+        "length_m": 700,
+        "from_latlon": "46.55426,11.8",
+        "to_latlon": "46.55178,11.79382",
+        "note": "blue variant for the top part of seq 41 (red Dantercepies); rejoins the red run",
+        "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?slopePid=216114",
+        "run_key": "VG-dantercepies-blue"
+      }
+    ],
+    "critical_lifts": [
+      {
+        "seq": 1,
+        "name": "Ciampinoi",
+        "valley": "Val Gardena",
+        "why": "leaves Selva",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=395"
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "name": "Piz Seteur 1",
+        "valley": "Val Gardena",
+        "why": "Plan de Gralba up towards Passo Sella",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=402"
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "name": "Gran Paradiso",
+        "valley": "Val Gardena",
+        "why": "towards Passo Sella",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-03",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=407"
+          }
+        ]
+      },
+      {
+        "seq": 10,
+        "name": "Sasso Levante",
+        "valley": "Val Gardena",
+        "why": "up to Passo Sella, then down into Val di Fassa",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=418"
+          }
+        ]
+      },
+      {
+        "seq": 13,
+        "name": "Pian Frataces - Gherdecia",
+        "valley": "Val di Fassa",
+        "why": "Pian Frataces up towards Pordoi",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=453"
+          }
+        ]
+      },
+      {
+        "seq": 15,
+        "name": "Sass Becé",
+        "valley": "Val di Fassa",
+        "why": "up to Sass Becè, then down to Passo Pordoi/Arabba side",
+        "last_ride": "16:40",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:40",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=455"
+          }
+        ]
+      },
+      {
+        "seq": 18,
+        "name": "Alpenrose",
+        "valley": "Arabba–Marmolada",
+        "why": "Arabba side lift before Arabba",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-11",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=186022"
+          }
+        ]
+      },
+      {
+        "seq": 22,
+        "name": "Burz",
+        "valley": "Arabba–Marmolada",
+        "why": "Arabba up towards Passo Campolongo",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=509"
+          }
+        ]
+      },
+      {
+        "seq": 25,
+        "name": "Le Pale",
+        "valley": "Arabba–Marmolada",
+        "why": "towards Passo Campolongo",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=510"
+          }
+        ]
+      },
+      {
+        "seq": 27,
+        "name": "Costoratta",
+        "valley": "Alta Badia",
+        "why": "Passo Campolongo up on the Alta Badia side",
+        "last_ride": "16:15",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:15",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=306"
+          }
+        ]
+      },
+      {
+        "seq": 34,
+        "name": "Plans",
+        "valley": "Alta Badia",
+        "why": "Colfosco up towards Passo Gardena",
+        "last_ride": "16:15",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:15",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=319"
+          }
+        ]
+      },
+      {
+        "seq": 35,
+        "name": "Frara",
+        "valley": "Alta Badia",
+        "why": "up to Passo Gardena (Frara)",
+        "last_ride": "16:15",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:15",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=320"
+          }
+        ]
+      },
+      {
+        "seq": 37,
+        "name": "Val Setus",
+        "valley": "Val Gardena",
+        "why": "Passo Gardena area, towards Val Gardena",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-04",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=388"
+          }
+        ]
+      },
+      {
+        "seq": 40,
+        "name": "Cir",
+        "valley": "Val Gardena",
+        "why": "up to Dantercepies top, then down to Selva",
+        "last_ride": "16:30",
+        "closes": [
+          {
+            "from": "2026-12-03",
+            "to": "2027-04-04",
+            "time": "16:30",
+            "source": "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0?liftPid=387"
+          }
+        ]
+      }
+    ]
+  },
+  "last_lift_note": "last_ride = the closing time in each lift's DSS live detail (read 2 Dec 2026). DSS shows one time per lift with no date ranges, so later spring hours are not known. Val Gardena opens most lifts at 08:00 from 14 Mar to 4 Apr 2027 (opening only; no later closing announced). Earliest closings on each route: clockwise Portados 16:00 (Arabba), then Boé and Carpazza 16:15; anticlockwise Costoratta, Plans and Frara 16:15. DSS advice (last pass by 15:30) is the safe rule.",
+  "flags": [
+    "Pradel - Salei (Val di Fassa, clockwise seq 23): DSS detail still shows 2025/26 season dates.",
+    "Piz Seteur 2 (anticlockwise seq 5): in the DSS route layer but the DSS lift detail is empty. Check it exists in 2026/27 (E2).",
+    "Run numbers: DSS slope details give numbers mostly for Alta Badia, Arabba and Val di Fassa; most Val Gardena runs on the route have no number in DSS. Two Val Gardena records (Piz Seteur - Gran Paradiso, Collegamento Ciampinoi - Costabella) copy Cinque Dita's number and altitudes, so they are marked confirm.",
+    "Several Arabba runs on the route (Portados, Salere, Alpenrose, Maria, Belvedere 1, Arabba) returned no DSS slope detail; colours from the map layer only.",
+    "Arabba lifts on the route close on different dates: Portados, Campolongo, Burz, Le Pale, Arabba Fly 4 Apr 2027; Fodom, Lezuo, Alpenrose 11 Apr; Carpazza 18 Apr. So the full loop runs to 4 Apr 2027, matching the DSS Sellaronda season.",
+    "The DSS map tileset is named 'Winter23_24' but the route layers are versioned (_05 / _04) and the lift details carry 2026/27 seasons; the route should still be checked against the 2026/27 PDF map before it ships."
+  ],
+  "gaps": [
+    "Official ride minutes per lift are not published by DSS (only length and altitudes).",
+    "No official per-direction time estimate (only about 6 h overall).",
+    "No date-range changes to last-ride times published for 2027.",
+    "Run numbers missing for most Val Gardena legs and for Val Setus - Plans, Frara - Val Setus, Frea, Dantercepies (DSS).",
+    "Place names at some lift stations given as '<lift> top/valley station (altitude)' rather than a named place."
+  ],
+  "sources": [
+    "https://www.dolomitisuperski.com/en/experiences/winteractivities/ski-circuits/sellaronda",
+    "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski?skicircuits=SR-CW",
+    "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski?skicircuits=SR-ACW",
+    "https://www.dolomitisuperski.com/dam/jcr:5ee6268f-a09e-4046-a690-f673c77abda7/DSS_SellaRonda_2026-2027_web.pdf",
+    "https://www.dolomitisuperski.com/en/dss/live-info/cartina/dolomiti-superski/dssContent/0",
+    "https://www.dolomitisuperski.com/en/areas/val-gardena-alpe-di-siusi",
+    "https://www.dolomitisuperski.com/en/areas/alta-badia",
+    "https://www.valgardena.it/en/ski-snowboard/skiing-area/sellaronda/",
+    "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/",
+    "https://www.valgardena.it/en/winter-holidays-dolomites/events-highlights/springskiing-val-gardena/early-skiing/",
+    "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/sellaronda-ski-tour"
+  ],
+  "keys_note": "lift_key / run_key added 2 Dec 2026 from parts/lifts_gardena_altabadia.json, parts/lifts_arabba_fassa.json, parts/runs_gardena_altabadia.json, parts/runs_arabba_fassa.json (matched by DSS id, else by name within the valley). Area Head decision applied: Passo Sella lifts/runs are Val di Fassa (Sasso Levante FA-L55; Martinelli, Sas Betit, Pradel-Salei-Grohmann moved to Val di Fassa). Legs without a key say why in key_note. Five more run keys set 2 Dec 2026 after E1b added them to parts/runs_arabba_fassa.json (matched by DSS id and route direction).",
+  "keys_summary": {
+    "lifts_keyed": 34,
+    "runs_keyed": 46,
+    "legs_without_key": []
+  }
+}

@@ -1,0 +1,6496 @@
+{
+ "area": "sella-ronda",
+ "checked": "2026-12-02",
+ "researcher": "E5 Live & Transport",
+ "by": "E5 Live & Transport",
+ "summary": "Ski buses differ by valley. Val Gardena and Alta Badia: public südtirolmobil buses (STA network) incl. ski-bus lines, free only with the accommodation guest pass (Val Gardena Guest Pass / South Tyrol Guest Pass), never with the ski pass. Val di Fassa: APT ski-bus network, paid (€4/day). Arabba–Marmolada: no ski bus; one Dolomiti Bus regional line (3 runs/day). No public bus crosses Passo Gardena, Sella, Pordoi or Campolongo in winter (lines 471/472/473 and the Trentino Canazei–Pordoi–Arabba–Corvara line run June–October only), so the Sella Ronda loop has no bus fallback; the published option is a taxi. Stop coordinates come from the official GTFS feeds (STA, updated daily; Trentino Trasporti).",
+ "method": "STA official GTFS (ftp.sta.bz.it, file dated 2 Dec 2026 00:18) read in scratch: all trips with ≥2 stops in a box around the Sella group; stop order from the longest common pattern; times summarised for Thu 10 Dec 2026 (valid timetable, pre-season) and for Wed 14 Jan 2026 (last winter, reference only, because the 2026/27 timetable from 13 Dec is not yet in the feed). Fassa ski bus from the APT timetable PDFs (2026/27). Dolomiti Bus from its 2026/27 PDFs. valgardena.it timetable PDFs were not read: they sit under /dl/, which robots.txt disallows. Lift-to-stop distances are straight lines from the DSS valley-station point (Open Data Hub) to the nearest winter stop.",
+ "counts": {
+  "lines": 19,
+  "stop_entries": 301,
+  "stop_entries_with_coords": 295,
+  "walking_links": 6,
+  "lift_access_rows": 60
+ },
+ "fare_rules": [
+  {
+   "valley": "Val Gardena",
+   "text": "Public buses incl. ski buses 352–358 free with the Val Gardena Guest Pass (partner accommodation); Nightbus and Monte Pana–Saltria excluded; otherwise südtirolmobil fare. Tickets must be validated each ride; on 352/353/354 only online tickets. Ski pass not mentioned as valid.",
+   "free_with": [
+    "Val Gardena Guest Pass"
+   ],
+   "source": "https://www.valgardena.it/en/bus-schedule/"
+  },
+  {
+   "valley": "Alta Badia",
+   "text": "All buses of the Alta Badia network incl. winter ski buses free with the South Tyrol Guest Pass (member accommodation), except the Badia ski bus; otherwise südtirolmobil fare.",
+   "free_with": [
+    "South Tyrol Guest Pass (Alto Adige Guest Pass)"
+   ],
+   "source": "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+  },
+  {
+   "valley": "Val di Fassa",
+   "text": "Ski bus paid, not included in the Guest Card or ski pass: 1 day €4 / €2 with Fassa Guest Card; 3 days €10/€5; 7 days €20/€9; under-12s free. Daytime service 3 Dec 2026 – 4 Apr 2027.",
+   "free_with": [],
+   "source": "https://www.fassa.com/en/ski-bus-service"
+  },
+  {
+   "valley": "Arabba–Marmolada",
+   "text": "No ski bus found for 2026/27 (Dolomiti Bus 2026/27 ski buses are Cortina only; last winter's S42 Alleghe – Malga Ciapela – Padon chair is not listed for 2026/27). Regional line 3 is paid.",
+   "free_with": [],
+   "source": "https://dolomitibus.it/it/skibus-2027",
+   "confirm": true
+  }
+ ],
+ "no_winter_bus_over_passes": {
+  "text": "In the STA GTFS, lines 471 (Val Gardena – Passo Sella), 472 (Val Gardena – Sella – Pordoi – Campolongo – Val Badia/Arabba) and 473 (Val Gardena – Passo Gardena – Val Badia) run only 7 Jun – 11 Oct 2026; no winter trips. The Trentino Trasporti Canazei – Passo Pordoi – Arabba – Corvara timetable on fassa.com is for 27 Jun – 9 Sep 2026. So between valleys around the Sella there is no winter bus.",
+  "source": [
+   "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+   "https://www.valgardena.it/en/bus-schedule/",
+   "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20ARRIVARE/Orari-Timetables-Trentino-Trasporti_Canazei-Passo-Pordoi-Arabba-Corvara_27.06.2026-09.09.2026.pdf"
+  ]
+ },
+ "missed_last_lift": {
+  "text": "No official 'rescue' shuttle around the Sella was found on Dolomiti Superski, valgardena.it, altabadia.org, arabba.it or fassa.com. With no winter bus over the passes, the way back is a taxi (Alta Badia Taxi Consortium +39 0471 180180 is listed by the tourist office; other valleys' taxi lists not collected), or the long public-transport detour via Brunico/Bolzano (not modelled). The valley sites advise starting the loop by about 10:00 and being over the last pass by about 15:30 (val-gardena.com, a commercial site, not official).",
+  "source": [
+   "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/alta-badia-taxi-consortium",
+   "https://www.val-gardena.com/en/winter/sella-ronda/"
+  ],
+  "confirm": true
+ },
+ "gtfs": {
+  "sta": {
+   "url": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+   "also": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit_bus.zip",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit_flex.zip"
+   ],
+   "updated": "daily (file 2 Dec 2026 00:18)",
+   "coverage": "timetable year to 12 Dec 2026 plus last winter; the 2026/27 timetable (from 13 Dec) not yet included",
+   "licence": "reported as CC0 via the province open-data portal; not verified",
+   "confirm": true,
+   "realtime": "no official GTFS-RT found; BusOne (proxy.busone.app/sta/…) republishes it, free only for non-commercial use: not recommended"
+  },
+  "trentino": {
+   "url": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+   "feed_window": "2026-09-10 to 2027-06-25",
+   "coverage": "regional lines only; APT Fassa ski buses not included",
+   "licence": "open data on trentinotrasporti.it (licence not checked)",
+   "confirm": true
+  },
+  "dolomitibus": "no open GTFS found (Mobility Database has none); PDFs only"
+ },
+ "lines": [
+  {
+   "kind": "bus",
+   "id": "vg-352",
+   "line": "352",
+   "name": "Val Gardena Express 352: Pontives – Ortisei – S. Cristina – Selva – Plan (some runs to Funivia Plan de Gralba)",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Free with the Val Gardena Guest Pass (given by partner accommodation); otherwise a normal südtirolmobil ticket. No source says the ski pass covers it. Tickets for 352/353/354 only online (app), not on board.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "352",
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (5 trips) on 20261210",
+   "stops": [
+    {
+     "name": "Pontives, Huck",
+     "lat": 46.584441,
+     "lon": 11.634877,
+     "gtfs_stop_id": "it:22021:1122:0:8810",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Roncadizza, Tennis",
+     "lat": 46.574703,
+     "lon": 11.645811,
+     "gtfs_stop_id": "it:22021:1123:0:8812",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Arnaria",
+     "lat": 46.572971,
+     "lon": 11.649499,
+     "gtfs_stop_id": "it:22021:1124:0:8814",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Scholer",
+     "lat": 46.574518,
+     "lon": 11.657274,
+     "gtfs_stop_id": "it:22021:1125:0:40891",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Vanadis",
+     "lat": 46.574274,
+     "lon": 11.661947,
+     "gtfs_stop_id": "it:22021:1126:0:1337",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Luna",
+     "lat": 46.57465,
+     "lon": 11.665124,
+     "gtfs_stop_id": "it:22021:2791:0:2406",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Sarteur",
+     "lat": 46.574903,
+     "lon": 11.667407,
+     "gtfs_stop_id": "it:22021:1127:0:8818",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Piazza S. Antonio",
+     "lat": 46.573424,
+     "lon": 11.674069,
+     "gtfs_stop_id": "it:22021:894:0:8819",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Betania",
+     "lat": 46.570347,
+     "lon": 11.682883,
+     "gtfs_stop_id": "it:22021:1128:0:8821",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Skasa",
+     "lat": 46.567658,
+     "lon": 11.688153,
+     "gtfs_stop_id": "it:22021:1129:0:8823",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Coi",
+     "lat": 46.564829,
+     "lon": 11.697056,
+     "gtfs_stop_id": "it:22021:1130:0:8825",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Soplajes",
+     "lat": 46.560526,
+     "lon": 11.707763,
+     "gtfs_stop_id": "it:22021:1131:0:8827",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Municipio",
+     "lat": 46.557962,
+     "lon": 11.721374,
+     "gtfs_stop_id": "it:22021:1132:0:8829",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dorives",
+     "lat": 46.557689,
+     "lon": 11.731707,
+     "gtfs_stop_id": "it:22021:1134:0:1584",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Dosses",
+     "lat": 46.558703,
+     "lon": 11.728418,
+     "gtfs_stop_id": "it:22021:1133:0:8831",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dorives",
+     "lat": 46.557787,
+     "lon": 11.731359,
+     "gtfs_stop_id": "it:22021:1134:0:1585",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Poza",
+     "lat": 46.558227,
+     "lon": 11.742693,
+     "gtfs_stop_id": "it:22021:1135:0:8834",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Predes",
+     "lat": 46.556836,
+     "lon": 11.750008,
+     "gtfs_stop_id": "it:22021:1136:0:8836",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Piazza Nives",
+     "lat": 46.555865,
+     "lon": 11.755947,
+     "gtfs_stop_id": "it:22021:1137:0:8838",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Ciampinoi",
+     "lat": 46.55352,
+     "lon": 11.761386,
+     "gtfs_stop_id": "it:22021:1138:0:8840",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, La Bula",
+     "lat": 46.551579,
+     "lon": 11.763479,
+     "gtfs_stop_id": "it:22021:1139:0:8842",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan, Stazion",
+     "lat": 46.546091,
+     "lon": 11.768966,
+     "gtfs_stop_id": "it:22021:1140:0:8844",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "Ortisei, Piazza S. Antonio",
+     "towards": "Plan, Stazion",
+     "departures": 20,
+     "first": "07:30",
+     "last": "17:48",
+     "every_min_09_17": 25.0,
+     "all_departures": [
+      "07:30",
+      "08:00",
+      "08:20",
+      "09:00",
+      "09:20",
+      "09:40",
+      "10:00",
+      "10:40",
+      "11:00",
+      "11:30",
+      "12:30",
+      "13:30",
+      "14:10",
+      "14:50",
+      "15:40",
+      "16:00",
+      "16:20",
+      "16:40",
+      "17:08",
+      "17:48"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Ortisei, Piazza S. Antonio",
+     "towards": "Plan, Stazion",
+     "departures": 34,
+     "first": "08:02",
+     "last": "18:52",
+     "every_min_09_17": 20,
+     "all_departures": [
+      "08:02",
+      "08:22",
+      "08:42",
+      "09:02",
+      "09:22",
+      "09:42",
+      "10:02",
+      "10:22",
+      "10:42",
+      "11:02",
+      "11:22",
+      "11:42",
+      "12:12",
+      "12:42",
+      "13:12",
+      "13:42",
+      "14:12",
+      "14:32",
+      "14:52",
+      "15:15",
+      "15:30",
+      "15:45",
+      "16:00",
+      "16:15",
+      "16:30",
+      "16:45",
+      "17:00",
+      "17:15",
+      "17:30",
+      "17:52",
+      "18:07",
+      "18:22",
+      "18:37",
+      "18:52"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Selva, Piazza Nives",
+     "towards": "Ortisei, Piazza S. Antonio",
+     "departures": 24,
+     "first": "07:13",
+     "last": "17:18",
+     "every_min_09_17": 20,
+     "all_departures": [
+      "07:13",
+      "07:33",
+      "07:53",
+      "08:23",
+      "08:43",
+      "09:03",
+      "09:31",
+      "09:43",
+      "10:03",
+      "10:23",
+      "10:53",
+      "11:54",
+      "12:53",
+      "13:33",
+      "14:13",
+      "14:43",
+      "15:03",
+      "15:23",
+      "15:43",
+      "16:12",
+      "16:18",
+      "16:38",
+      "16:58",
+      "17:18"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Selva, Piazza Nives",
+     "towards": "Ortisei, Piazza S. Antonio",
+     "departures": 34,
+     "first": "07:15",
+     "last": "18:35",
+     "every_min_09_17": 20,
+     "all_departures": [
+      "07:15",
+      "07:35",
+      "07:55",
+      "08:15",
+      "08:55",
+      "09:15",
+      "09:35",
+      "09:55",
+      "10:15",
+      "10:35",
+      "10:55",
+      "11:25",
+      "11:55",
+      "12:25",
+      "12:55",
+      "13:25",
+      "13:55",
+      "14:25",
+      "14:50",
+      "15:05",
+      "15:20",
+      "15:35",
+      "15:50",
+      "16:05",
+      "16:20",
+      "16:35",
+      "16:50",
+      "17:05",
+      "17:20",
+      "17:35",
+      "17:50",
+      "18:05",
+      "18:20",
+      "18:35"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Selva, La Bula",
+     "towards": "Funivia Plan de Gralba",
+     "departures": 4,
+     "first": "09:02",
+     "last": "17:50",
+     "every_min_09_17": 200.0,
+     "all_departures": [
+      "09:02",
+      "10:42",
+      "15:42",
+      "17:50"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Selva, La Bula",
+     "towards": "Funivia Plan de Gralba",
+     "departures": 0,
+     "first": null,
+     "last": null,
+     "every_min_09_17": null,
+     "all_departures": []
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Funivia Plan de Gralba",
+     "towards": "Selva, Piazza Nives",
+     "departures": 3,
+     "first": "09:19",
+     "last": "16:00",
+     "every_min_09_17": 200.5,
+     "all_departures": [
+      "09:19",
+      "11:42",
+      "16:00"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Funivia Plan de Gralba",
+     "towards": "Selva, Piazza Nives",
+     "departures": 0,
+     "first": null,
+     "last": null,
+     "every_min_09_17": null,
+     "all_departures": []
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "vg-353",
+   "line": "353",
+   "name": "Val Gardena Express 353: Pontives – Ortisei – S. Cristina – Funivia Saslong-Ruacia / Seggiovia Monte Pana",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-04-04",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Free with the Val Gardena Guest Pass (given by partner accommodation); otherwise a normal südtirolmobil ticket. No source says the ski pass covers it. Tickets for 352/353/354 only online (app), not on board.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "353",
+   "times_note": "Not yet in the GTFS for 2026/27 (starts 22 Dec); times shown are last winter's (14 Jan 2026) for scale only.",
+   "confirm": true,
+   "confirm_fields": [
+    "service"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (23 trips) on 20260114",
+   "stops": [
+    {
+     "name": "Pontives, Huck",
+     "lat": 46.584441,
+     "lon": 11.634877,
+     "gtfs_stop_id": "it:22021:1122:0:8810",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Roncadizza, Tennis",
+     "lat": 46.574703,
+     "lon": 11.645811,
+     "gtfs_stop_id": "it:22021:1123:0:8812",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Arnaria",
+     "lat": 46.572971,
+     "lon": 11.649499,
+     "gtfs_stop_id": "it:22021:1124:0:8814",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Scholer",
+     "lat": 46.574518,
+     "lon": 11.657274,
+     "gtfs_stop_id": "it:22021:1125:0:40891",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Vanadis",
+     "lat": 46.574274,
+     "lon": 11.661947,
+     "gtfs_stop_id": "it:22021:1126:0:1337",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Luna",
+     "lat": 46.57465,
+     "lon": 11.665124,
+     "gtfs_stop_id": "it:22021:2791:0:2406",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Sarteur",
+     "lat": 46.574903,
+     "lon": 11.667407,
+     "gtfs_stop_id": "it:22021:1127:0:8818",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Piazza S. Antonio",
+     "lat": 46.573424,
+     "lon": 11.674069,
+     "gtfs_stop_id": "it:22021:894:0:8819",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Betania",
+     "lat": 46.570347,
+     "lon": 11.682883,
+     "gtfs_stop_id": "it:22021:1128:0:8821",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Skasa",
+     "lat": 46.567658,
+     "lon": 11.688153,
+     "gtfs_stop_id": "it:22021:1129:0:8823",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Coi",
+     "lat": 46.564829,
+     "lon": 11.697056,
+     "gtfs_stop_id": "it:22021:1130:0:8825",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Soplajes",
+     "lat": 46.560526,
+     "lon": 11.707763,
+     "gtfs_stop_id": "it:22021:1131:0:8827",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Municipio",
+     "lat": 46.557962,
+     "lon": 11.721374,
+     "gtfs_stop_id": "it:22021:1132:0:8829",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dorives",
+     "lat": 46.557689,
+     "lon": 11.731707,
+     "gtfs_stop_id": "it:22021:1134:0:1584",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Maciaconi",
+     "lat": 46.55853,
+     "lon": 11.728148,
+     "gtfs_stop_id": "it:22021:2792:0:2375",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Funivia Saslong-Ruacia",
+     "lat": 46.556883,
+     "lon": 11.730022,
+     "gtfs_stop_id": "it:22021:2766:0:1981",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20260114",
+     "from_stop": "Ortisei, Piazza S. Antonio",
+     "towards": "Funivia Saslong-Ruacia",
+     "departures": 31,
+     "first": "08:15",
+     "last": "17:40",
+     "every_min_09_17": 10.0,
+     "all_departures": [
+      "08:15",
+      "08:25",
+      "08:35",
+      "08:45",
+      "08:55",
+      "09:05",
+      "09:15",
+      "09:25",
+      "09:35",
+      "09:45",
+      "09:55",
+      "10:05",
+      "10:15",
+      "10:25",
+      "10:35",
+      "10:45",
+      "10:55",
+      "11:05",
+      "11:15",
+      "11:25",
+      "14:10",
+      "15:10",
+      "15:40",
+      "15:55",
+      "16:10",
+      "16:25",
+      "16:40",
+      "16:55",
+      "17:10",
+      "17:25",
+      "17:40"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Funivia Saslong-Ruacia",
+     "towards": "Ortisei, Piazza S. Antonio",
+     "departures": 31,
+     "first": "08:33",
+     "last": "17:58",
+     "every_min_09_17": 10,
+     "all_departures": [
+      "08:33",
+      "08:43",
+      "08:53",
+      "09:03",
+      "09:13",
+      "09:23",
+      "09:33",
+      "09:43",
+      "09:53",
+      "10:03",
+      "10:13",
+      "10:23",
+      "10:33",
+      "10:43",
+      "10:53",
+      "11:03",
+      "11:23",
+      "14:28",
+      "14:58",
+      "15:13",
+      "15:28",
+      "15:43",
+      "15:58",
+      "16:13",
+      "16:28",
+      "16:43",
+      "16:58",
+      "17:13",
+      "17:28",
+      "17:43",
+      "17:58"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "vg-354",
+   "line": "354",
+   "name": "Val Gardena Express 354: S. Cristina – Selva – Plan de Gralba (Funivia Plan de Gralba)",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-29",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Free with the Val Gardena Guest Pass (given by partner accommodation); otherwise a normal südtirolmobil ticket. No source says the ski pass covers it. Tickets for 352/353/354 only online (app), not on board.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "354",
+   "times_note": "Not yet in the GTFS for 2026/27 (starts 22 Dec); times are last winter's (14 Jan 2026), for scale only.",
+   "confirm": true,
+   "confirm_fields": [
+    "service"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (4 trips) on 20260114",
+   "stops": [
+    {
+     "name": "S. Cristina, Municipio",
+     "lat": 46.557962,
+     "lon": 11.721374,
+     "gtfs_stop_id": "it:22021:1132:0:8829",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dorives",
+     "lat": 46.557689,
+     "lon": 11.731707,
+     "gtfs_stop_id": "it:22021:1134:0:1584",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Dosses",
+     "lat": 46.558703,
+     "lon": 11.728418,
+     "gtfs_stop_id": "it:22021:1133:0:8831",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dorives",
+     "lat": 46.557787,
+     "lon": 11.731359,
+     "gtfs_stop_id": "it:22021:1134:0:1585",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Poza",
+     "lat": 46.558227,
+     "lon": 11.742693,
+     "gtfs_stop_id": "it:22021:1135:0:8834",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Predes",
+     "lat": 46.556836,
+     "lon": 11.750008,
+     "gtfs_stop_id": "it:22021:1136:0:8836",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Piazza Nives",
+     "lat": 46.555865,
+     "lon": 11.755947,
+     "gtfs_stop_id": "it:22021:1137:0:8838",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Ciampinoi",
+     "lat": 46.55352,
+     "lon": 11.761386,
+     "gtfs_stop_id": "it:22021:1138:0:8840",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, La Bula",
+     "lat": 46.551579,
+     "lon": 11.763479,
+     "gtfs_stop_id": "it:22021:1139:0:8842",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan, Dopolavoro",
+     "lat": 46.54608,
+     "lon": 11.769435,
+     "gtfs_stop_id": "it:22021:3441:0:34411",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan, Alpino",
+     "lat": 46.545034,
+     "lon": 11.771364,
+     "gtfs_stop_id": "it:22021:1333:0:8848",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Merch",
+     "lat": 46.54531,
+     "lon": 11.776309,
+     "gtfs_stop_id": "it:22021:1332:0:8850",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Funivia Plan de Gralba",
+     "lat": 46.533876,
+     "lon": 11.772009,
+     "gtfs_stop_id": "it:22021:2788:0:2178",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20260114",
+     "from_stop": "S. Cristina, Dosses",
+     "towards": "Funivia Plan de Gralba",
+     "departures": 9,
+     "first": "08:09",
+     "last": "18:09",
+     "every_min_09_17": 55.0,
+     "all_departures": [
+      "08:09",
+      "08:59",
+      "09:49",
+      "10:39",
+      "11:29",
+      "15:09",
+      "16:09",
+      "17:09",
+      "18:09"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Funivia Plan de Gralba",
+     "towards": "S. Cristina, Dosses",
+     "departures": 8,
+     "first": "08:37",
+     "last": "17:35",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "08:37",
+      "09:27",
+      "10:17",
+      "11:07",
+      "14:35",
+      "15:35",
+      "16:35",
+      "17:35"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "vg-355-3",
+   "line": "355.3",
+   "name": "Ortisei local bus 355.3 = Skibus 4 (Ortisei – Rodra – Costamula, calls at Ortisei Seceda valley station)",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Free with the Val Gardena Guest Pass (given by partner accommodation); otherwise a normal südtirolmobil ticket. No source says the ski pass covers it. Tickets for 352/353/354 only online (app), not on board.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "355.3",
+   "times_note": "2026/27 winter ski-bus times not yet in the GTFS (the GTFS has the timetable to 12 Dec 2026); last winter shown.",
+   "confirm": true,
+   "confirm_fields": [
+    "service"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (1 trips) on 20260114",
+   "stops": [
+    {
+     "name": "Ortisei, Piazza S. Antonio",
+     "lat": 46.573424,
+     "lon": 11.674069,
+     "gtfs_stop_id": "it:22021:894:0:8819",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Purger",
+     "lat": 46.575475,
+     "lon": 11.670646,
+     "gtfs_stop_id": "it:22021:2465:0:1611",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Anderlan",
+     "lat": 46.577266,
+     "lon": 11.669899,
+     "gtfs_stop_id": "it:22021:3285:0:3376",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Scurcià",
+     "lat": 46.578435,
+     "lon": 11.667633,
+     "gtfs_stop_id": "it:22021:3538:0:35381",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Lastei",
+     "lat": 46.578646,
+     "lon": 11.668609,
+     "gtfs_stop_id": "it:22021:2752:0:2326",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Sassela",
+     "lat": 46.578909,
+     "lon": 11.671611,
+     "gtfs_stop_id": "it:22021:2753:0:2327",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Rodra",
+     "lat": 46.579055,
+     "lon": 11.676147,
+     "gtfs_stop_id": "it:22021:2592:0:1966",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Bataian",
+     "lat": 46.57963,
+     "lon": 11.678864,
+     "gtfs_stop_id": "it:22021:3103:0:31032",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Tiscion",
+     "lat": 46.580851,
+     "lon": 11.681705,
+     "gtfs_stop_id": "it:22021:2827:0:2456",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ronch",
+     "lat": 46.582297,
+     "lon": 11.6841,
+     "gtfs_stop_id": "it:22021:2593:0:1968",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Martin",
+     "lat": 46.583227,
+     "lon": 11.688218,
+     "gtfs_stop_id": "it:22021:2594:0:1969",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Costamula",
+     "lat": 46.584295,
+     "lon": 11.69408,
+     "gtfs_stop_id": "it:22021:2595:0:1971",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Martin",
+     "lat": 46.583227,
+     "lon": 11.688218,
+     "gtfs_stop_id": "it:22021:2594:0:1969",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ronch",
+     "lat": 46.582443,
+     "lon": 11.684394,
+     "gtfs_stop_id": "it:22021:2593:0:1967",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Tiscion",
+     "lat": 46.580783,
+     "lon": 11.681506,
+     "gtfs_stop_id": "it:22021:2827:0:2457",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Bataian",
+     "lat": 46.579641,
+     "lon": 11.678787,
+     "gtfs_stop_id": "it:22021:3103:0:3032",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Rodra",
+     "lat": 46.579172,
+     "lon": 11.676532,
+     "gtfs_stop_id": "it:22021:2592:0:1965",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Cuca",
+     "lat": 46.578817,
+     "lon": 11.677467,
+     "gtfs_stop_id": "it:22021:2932:0:2685",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Seceda",
+     "lat": 46.577045,
+     "lon": 11.67396,
+     "gtfs_stop_id": "it:22021:2754:0:2328",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Scolina",
+     "lat": 46.576444,
+     "lon": 11.67196,
+     "gtfs_stop_id": "it:22021:3412:0:34121",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Calonia",
+     "lat": 46.575323,
+     "lon": 11.672179,
+     "gtfs_stop_id": "it:22021:3417:0:34171",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, La Curta",
+     "lat": 46.575092,
+     "lon": 11.673955,
+     "gtfs_stop_id": "it:22021:3286:0:3377",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Belaval",
+     "lat": 46.57413,
+     "lon": 11.676244,
+     "gtfs_stop_id": "it:22021:2211:0:3343",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Grones",
+     "lat": 46.573278,
+     "lon": 11.678786,
+     "gtfs_stop_id": "it:22021:3287:0:3378",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Stua Zirm",
+     "lat": 46.572181,
+     "lon": 11.679907,
+     "gtfs_stop_id": "it:22021:5012:0:2202",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Scuole",
+     "lat": 46.571545,
+     "lon": 11.679406,
+     "gtfs_stop_id": "it:22021:3288:0:3379",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Piazza S. Antonio",
+     "lat": 46.573424,
+     "lon": 11.674069,
+     "gtfs_stop_id": "it:22021:894:0:8819",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20260114",
+     "from_stop": "Ortisei, Piazza S. Antonio",
+     "towards": "Ortisei, Seceda",
+     "departures": 13,
+     "first": "07:00",
+     "last": "18:00",
+     "every_min_09_17": 60.0,
+     "all_departures": [
+      "07:00",
+      "07:50",
+      "08:50",
+      "09:50",
+      "10:50",
+      "11:50",
+      "12:35",
+      "13:05",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "vg-355-4",
+   "line": "355.4",
+   "name": "Ortisei local bus 355.4 = Skibus 4/5 (Ortisei – Ronc/Grien – Resciesa – Seceda – Hotel Gardena)",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Free with the Val Gardena Guest Pass (given by partner accommodation); otherwise a normal südtirolmobil ticket. No source says the ski pass covers it. Tickets for 352/353/354 only online (app), not on board.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "355.4",
+   "times_note": "Last winter's GTFS pattern; 2026/27 timetable PDF exists but sits under valgardena.it/dl/ which robots.txt disallows (not read).",
+   "confirm": true,
+   "confirm_fields": [
+    "service",
+    "stops"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (9 trips) on 20260114",
+   "stops": [
+    {
+     "name": "Ortisei, Piazza S. Antonio",
+     "lat": 46.573424,
+     "lon": 11.674069,
+     "gtfs_stop_id": "it:22021:894:0:8819",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Sureghes",
+     "lat": 46.572985,
+     "lon": 11.672847,
+     "gtfs_stop_id": "it:22021:2826:0:2455",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Hotel Gardena",
+     "lat": 46.57255,
+     "lon": 11.672186,
+     "gtfs_stop_id": "it:22021:2816:0:2189",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Rainel",
+     "lat": 46.570526,
+     "lon": 11.670612,
+     "gtfs_stop_id": "it:22021:2814:0:2193",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ronc",
+     "lat": 46.570051,
+     "lon": 11.667848,
+     "gtfs_stop_id": "it:22021:2812:0:2197",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Furdenan",
+     "lat": 46.569634,
+     "lon": 11.669916,
+     "gtfs_stop_id": "it:22021:2813:0:2196",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Rainel",
+     "lat": 46.570426,
+     "lon": 11.670659,
+     "gtfs_stop_id": "it:22021:2814:0:2194",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Panoramik",
+     "lat": 46.57162,
+     "lon": 11.671958,
+     "gtfs_stop_id": "it:22021:2815:0:2192",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Hotel Gardena",
+     "lat": 46.572403,
+     "lon": 11.67274,
+     "gtfs_stop_id": "it:22021:2816:0:2190",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Sureghes",
+     "lat": 46.573068,
+     "lon": 11.67276,
+     "gtfs_stop_id": "it:22021:2826:0:2722",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Purger",
+     "lat": 46.575475,
+     "lon": 11.670646,
+     "gtfs_stop_id": "it:22021:2465:0:1611",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Plan de Mureda",
+     "lat": 46.576874,
+     "lon": 11.670898,
+     "gtfs_stop_id": "it:22021:2931:0:2218",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Resciesa",
+     "lat": 46.577685,
+     "lon": 11.67236,
+     "gtfs_stop_id": "it:22021:5014:0:2219",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Seceda",
+     "lat": 46.577045,
+     "lon": 11.67396,
+     "gtfs_stop_id": "it:22021:2754:0:2328",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Planlim",
+     "lat": 46.577073,
+     "lon": 11.668519,
+     "gtfs_stop_id": "it:22021:2466:0:1609",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Villa Emilia",
+     "lat": 46.57728,
+     "lon": 11.665827,
+     "gtfs_stop_id": "it:22021:2467:0:1606",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Tinderla",
+     "lat": 46.57784,
+     "lon": 11.659538,
+     "gtfs_stop_id": "it:22021:2468:0:1604",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Miraortisei",
+     "lat": 46.577892,
+     "lon": 11.658079,
+     "gtfs_stop_id": "it:22021:2469:0:1602",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Pradac",
+     "lat": 46.578924,
+     "lon": 11.653182,
+     "gtfs_stop_id": "it:22021:2470:0:1600",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Grien",
+     "lat": 46.579199,
+     "lon": 11.654527,
+     "gtfs_stop_id": "it:22021:2471:0:1599",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Pradac",
+     "lat": 46.578924,
+     "lon": 11.653182,
+     "gtfs_stop_id": "it:22021:2470:0:1600",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Miraortisei",
+     "lat": 46.577845,
+     "lon": 11.658194,
+     "gtfs_stop_id": "it:22021:2469:0:1603",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Tinderla",
+     "lat": 46.577767,
+     "lon": 11.659586,
+     "gtfs_stop_id": "it:22021:2468:0:1605",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Villa Emilia",
+     "lat": 46.577326,
+     "lon": 11.665764,
+     "gtfs_stop_id": "it:22021:2467:0:1607",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Planlim",
+     "lat": 46.57701,
+     "lon": 11.668529,
+     "gtfs_stop_id": "it:22021:2466:0:1608",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Plan de Mureda",
+     "lat": 46.576874,
+     "lon": 11.670898,
+     "gtfs_stop_id": "it:22021:2931:0:2218",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Resciesa",
+     "lat": 46.577685,
+     "lon": 11.67236,
+     "gtfs_stop_id": "it:22021:5014:0:2219",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Seceda",
+     "lat": 46.577045,
+     "lon": 11.67396,
+     "gtfs_stop_id": "it:22021:2754:0:2328",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Calonia",
+     "lat": 46.575323,
+     "lon": 11.672179,
+     "gtfs_stop_id": "it:22021:3417:0:34171",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, La Curta",
+     "lat": 46.575092,
+     "lon": 11.673955,
+     "gtfs_stop_id": "it:22021:3286:0:3377",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Belaval",
+     "lat": 46.57413,
+     "lon": 11.676244,
+     "gtfs_stop_id": "it:22021:2211:0:3343",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Grones",
+     "lat": 46.573278,
+     "lon": 11.678786,
+     "gtfs_stop_id": "it:22021:3287:0:3378",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Stua Zirm",
+     "lat": 46.572181,
+     "lon": 11.679907,
+     "gtfs_stop_id": "it:22021:5012:0:2202",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Scuole",
+     "lat": 46.571545,
+     "lon": 11.679406,
+     "gtfs_stop_id": "it:22021:3288:0:3379",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Piazza S. Antonio",
+     "lat": 46.573424,
+     "lon": 11.674069,
+     "gtfs_stop_id": "it:22021:894:0:8819",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20260114",
+     "from_stop": "Ortisei, Piazza S. Antonio",
+     "towards": "Ortisei, Seceda",
+     "departures": 9,
+     "first": "08:18",
+     "last": "18:28",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "08:18",
+      "09:18",
+      "10:18",
+      "11:18",
+      "14:28",
+      "15:28",
+      "16:28",
+      "17:28",
+      "18:28"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "vg-357",
+   "line": "357",
+   "name": "Selva citybus 357 = Skibus 22/23: La Sëlva – Piazza Nives – Dantercepies – Daunëi",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-12-11",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Free with the Val Gardena Guest Pass (given by partner accommodation); otherwise a normal südtirolmobil ticket. No source says the ski pass covers it. Tickets for 352/353/354 only online (app), not on board.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "357",
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (9 trips) on 20261210",
+   "stops": [
+    {
+     "name": "La Sëlva, Dlaces",
+     "lat": 46.554993,
+     "lon": 11.73679,
+     "gtfs_stop_id": "it:22021:2499:0:1799",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Sëlva, Sasslong",
+     "lat": 46.555662,
+     "lon": 11.739655,
+     "gtfs_stop_id": "it:22021:2498:0:1797",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Sëlva, Corda",
+     "lat": 46.555446,
+     "lon": 11.74194,
+     "gtfs_stop_id": "it:22021:2497:0:1796",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Pineta",
+     "lat": 46.555909,
+     "lon": 11.749269,
+     "gtfs_stop_id": "it:22021:2496:0:1794",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Piazza Nives",
+     "lat": 46.555865,
+     "lon": 11.755947,
+     "gtfs_stop_id": "it:22021:1137:0:8838",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Ciampinoi",
+     "lat": 46.55352,
+     "lon": 11.761386,
+     "gtfs_stop_id": "it:22021:1138:0:8840",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Sun Valley",
+     "lat": 46.553638,
+     "lon": 11.763544,
+     "gtfs_stop_id": "it:22021:2493:0:1792",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dantercepies",
+     "lat": 46.555967,
+     "lon": 11.767733,
+     "gtfs_stop_id": "it:22021:2492:0:2946",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Vallunga",
+     "lat": 46.558798,
+     "lon": 11.767147,
+     "gtfs_stop_id": "it:22021:2491:0:1790",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Col",
+     "lat": 46.559945,
+     "lon": 11.762508,
+     "gtfs_stop_id": "it:22021:2490:0:1789",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Igloo",
+     "lat": 46.558529,
+     "lon": 11.75706,
+     "gtfs_stop_id": "it:22021:2489:0:2173",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Tëmpla",
+     "lat": 46.557993,
+     "lon": 11.753171,
+     "gtfs_stop_id": "it:22021:2485:0:1783",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Daunëi, Fanes",
+     "lat": 46.559621,
+     "lon": 11.754689,
+     "gtfs_stop_id": "it:22021:2486:0:1784",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Daunëi, Valin",
+     "lat": 46.561904,
+     "lon": 11.756318,
+     "gtfs_stop_id": "it:22021:2487:0:1786",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Daunëi, Daniel",
+     "lat": 46.562552,
+     "lon": 11.754055,
+     "gtfs_stop_id": "it:22021:2488:0:2442",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "Selva, Piazza Nives",
+     "towards": "Dantercepies",
+     "departures": 9,
+     "first": "07:50",
+     "last": "17:36",
+     "every_min_09_17": 50,
+     "all_departures": [
+      "07:50",
+      "08:36",
+      "09:26",
+      "10:16",
+      "11:06",
+      "15:06",
+      "15:56",
+      "16:46",
+      "17:36"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Selva, Piazza Nives",
+     "towards": "Dantercepies",
+     "departures": 9,
+     "first": "07:50",
+     "last": "17:36",
+     "every_min_09_17": 50,
+     "all_departures": [
+      "07:50",
+      "08:36",
+      "09:26",
+      "10:16",
+      "11:06",
+      "15:06",
+      "15:56",
+      "16:46",
+      "17:36"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Dantercepies",
+     "towards": "Selva, Piazza Nives",
+     "departures": 9,
+     "first": "08:18",
+     "last": "18:08",
+     "every_min_09_17": 50,
+     "all_departures": [
+      "08:18",
+      "09:08",
+      "09:58",
+      "10:48",
+      "11:38",
+      "15:38",
+      "16:28",
+      "17:18",
+      "18:08"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Dantercepies",
+     "towards": "Selva, Piazza Nives",
+     "departures": 9,
+     "first": "08:18",
+     "last": "18:08",
+     "every_min_09_17": 50,
+     "all_departures": [
+      "08:18",
+      "09:08",
+      "09:58",
+      "10:48",
+      "11:38",
+      "15:38",
+      "16:28",
+      "17:18",
+      "18:08"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "vg-358",
+   "line": "358",
+   "name": "S. Cristina citybus 358: Cristauta – Puzé – S. Cristina Dosses – Plan da Tieja – Col Raiser (loop)",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Free with the Val Gardena Guest Pass (given by partner accommodation); otherwise a normal südtirolmobil ticket. No source says the ski pass covers it. Tickets for 352/353/354 only online (app), not on board.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "358",
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (5 trips) on 20261210",
+   "stops": [
+    {
+     "name": "Cristauta",
+     "lat": 46.566348,
+     "lon": 11.724469,
+     "gtfs_stop_id": "it:22021:2705:0:2293",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Runcaudie",
+     "lat": 46.566268,
+     "lon": 11.722547,
+     "gtfs_stop_id": "it:22021:3256:0:3331",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Creusc",
+     "lat": 46.561886,
+     "lon": 11.719861,
+     "gtfs_stop_id": "it:22021:3255:0:3329",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Puzé",
+     "lat": 46.562214,
+     "lon": 11.718194,
+     "gtfs_stop_id": "it:22021:2476:0:1767",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Mauron",
+     "lat": 46.562109,
+     "lon": 11.724504,
+     "gtfs_stop_id": "it:22021:3254:0:3328",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Oberaldoss",
+     "lat": 46.56245,
+     "lon": 11.726413,
+     "gtfs_stop_id": "it:22021:2477:0:1765",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Inaz",
+     "lat": 46.56303,
+     "lon": 11.729639,
+     "gtfs_stop_id": "it:22021:3253:0:3326",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Bucinea",
+     "lat": 46.562254,
+     "lon": 11.73238,
+     "gtfs_stop_id": "it:22021:2478:0:3478",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Puent de Scimon",
+     "lat": 46.561037,
+     "lon": 11.730557,
+     "gtfs_stop_id": "it:22021:3367:0:3479",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Dosses",
+     "lat": 46.559335,
+     "lon": 11.72871,
+     "gtfs_stop_id": "it:22021:1133:0:1695",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan da Tieja, Scuola Media",
+     "lat": 46.560651,
+     "lon": 11.734674,
+     "gtfs_stop_id": "it:22021:1142:0:2684",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan da Tieja, Anri",
+     "lat": 46.561073,
+     "lon": 11.735439,
+     "gtfs_stop_id": "it:22021:2479:0:1770",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Gardenia",
+     "lat": 46.562246,
+     "lon": 11.735694,
+     "gtfs_stop_id": "it:22021:2480:0:1769",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Col Raiser",
+     "lat": 46.564829,
+     "lon": 11.736463,
+     "gtfs_stop_id": "it:22021:2481:0:1771",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Gardenia",
+     "lat": 46.5625,
+     "lon": 11.735628,
+     "gtfs_stop_id": "it:22021:2480:0:24802",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan da Tieja, Anri",
+     "lat": 46.560959,
+     "lon": 11.735342,
+     "gtfs_stop_id": "it:22021:2479:0:1768",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan da Tieja, Scuola Media",
+     "lat": 46.560591,
+     "lon": 11.733771,
+     "gtfs_stop_id": "it:22021:1142:0:8866",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Dosses",
+     "lat": 46.559076,
+     "lon": 11.728645,
+     "gtfs_stop_id": "it:22021:1133:0:1763",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Bucinea",
+     "lat": 46.562676,
+     "lon": 11.732779,
+     "gtfs_stop_id": "it:22021:2478:0:1764",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Inaz",
+     "lat": 46.563042,
+     "lon": 11.729875,
+     "gtfs_stop_id": "it:22021:3253:0:3325",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Oberaldoss",
+     "lat": 46.562488,
+     "lon": 11.726324,
+     "gtfs_stop_id": "it:22021:2477:0:1766",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Mauron",
+     "lat": 46.562066,
+     "lon": 11.724398,
+     "gtfs_stop_id": "it:22021:3254:0:3327",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Creusc",
+     "lat": 46.561886,
+     "lon": 11.719861,
+     "gtfs_stop_id": "it:22021:3255:0:3329",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Puzé",
+     "lat": 46.562214,
+     "lon": 11.718194,
+     "gtfs_stop_id": "it:22021:2476:0:1767",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "S. Cristina, Dosses",
+     "towards": "Col Raiser",
+     "departures": 17,
+     "first": "08:12",
+     "last": "18:16",
+     "every_min_09_17": 30.0,
+     "all_departures": [
+      "08:12",
+      "08:36",
+      "08:56",
+      "09:16",
+      "09:36",
+      "10:06",
+      "10:36",
+      "11:06",
+      "14:46",
+      "15:16",
+      "15:36",
+      "15:56",
+      "16:16",
+      "16:46",
+      "17:16",
+      "17:46",
+      "18:16"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "S. Cristina, Dosses",
+     "towards": "Col Raiser",
+     "departures": 17,
+     "first": "08:14",
+     "last": "18:16",
+     "every_min_09_17": 30.0,
+     "all_departures": [
+      "08:14",
+      "08:36",
+      "08:56",
+      "09:16",
+      "09:36",
+      "10:06",
+      "10:36",
+      "11:06",
+      "14:46",
+      "15:16",
+      "15:36",
+      "15:56",
+      "16:16",
+      "16:46",
+      "17:16",
+      "17:46",
+      "18:16"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Col Raiser",
+     "towards": "S. Cristina, Dosses",
+     "departures": 10,
+     "first": "08:16",
+     "last": "18:20",
+     "every_min_09_17": 30,
+     "all_departures": [
+      "08:16",
+      "10:10",
+      "10:40",
+      "11:10",
+      "14:50",
+      "16:20",
+      "16:50",
+      "17:20",
+      "17:50",
+      "18:20"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Col Raiser",
+     "towards": "S. Cristina, Dosses",
+     "departures": 10,
+     "first": "08:18",
+     "last": "18:20",
+     "every_min_09_17": 30,
+     "all_departures": [
+      "08:18",
+      "10:10",
+      "10:40",
+      "11:10",
+      "14:50",
+      "16:20",
+      "16:50",
+      "17:20",
+      "17:50",
+      "18:20"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "vg-n352",
+   "line": "N352",
+   "name": "Nightliner Selva – Ortisei",
+   "valley": "Val Gardena",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-12-13",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "fare": {
+    "rule": "Paid; the Val Gardena Guest Pass is not valid on the Nightbus.",
+    "source": "https://www.valgardena.it/en/bus-schedule/"
+   },
+   "free": null,
+   "gtfs_route_short_name": "N352",
+   "times_note": "Last winter's Saturday shown (GTFS); 2026/27 days and times not checked.",
+   "confirm": true,
+   "confirm_fields": [
+    "service"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (1 trips) on 20260117",
+   "stops": [
+    {
+     "name": "Roncadizza, Tennis",
+     "lat": 46.574703,
+     "lon": 11.645811,
+     "gtfs_stop_id": "it:22021:1123:0:8812",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Arnaria",
+     "lat": 46.572971,
+     "lon": 11.649499,
+     "gtfs_stop_id": "it:22021:1124:0:8814",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Scholer",
+     "lat": 46.574518,
+     "lon": 11.657274,
+     "gtfs_stop_id": "it:22021:1125:0:40891",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Vanadis",
+     "lat": 46.574274,
+     "lon": 11.661947,
+     "gtfs_stop_id": "it:22021:1126:0:1337",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Sarteur",
+     "lat": 46.574903,
+     "lon": 11.667407,
+     "gtfs_stop_id": "it:22021:1127:0:8818",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Mariele",
+     "lat": 46.573062,
+     "lon": 11.673412,
+     "gtfs_stop_id": "it:22021:2784:0:2424",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Piazza S. Antonio",
+     "lat": 46.573424,
+     "lon": 11.674069,
+     "gtfs_stop_id": "it:22021:894:0:8819",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ortisei, Betania",
+     "lat": 46.570347,
+     "lon": 11.682883,
+     "gtfs_stop_id": "it:22021:1128:0:8821",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Skasa",
+     "lat": 46.567658,
+     "lon": 11.688153,
+     "gtfs_stop_id": "it:22021:1129:0:8823",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Coi",
+     "lat": 46.564829,
+     "lon": 11.697056,
+     "gtfs_stop_id": "it:22021:1130:0:8825",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Soplajes",
+     "lat": 46.560526,
+     "lon": 11.707763,
+     "gtfs_stop_id": "it:22021:1131:0:8827",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Municipio",
+     "lat": 46.557962,
+     "lon": 11.721374,
+     "gtfs_stop_id": "it:22021:1132:0:8829",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dorives",
+     "lat": 46.557689,
+     "lon": 11.731707,
+     "gtfs_stop_id": "it:22021:1134:0:1584",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cristina, Dosses",
+     "lat": 46.558703,
+     "lon": 11.728418,
+     "gtfs_stop_id": "it:22021:1133:0:8831",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Dorives",
+     "lat": 46.557787,
+     "lon": 11.731359,
+     "gtfs_stop_id": "it:22021:1134:0:1585",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Poza",
+     "lat": 46.558227,
+     "lon": 11.742693,
+     "gtfs_stop_id": "it:22021:1135:0:8834",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Predes",
+     "lat": 46.556836,
+     "lon": 11.750008,
+     "gtfs_stop_id": "it:22021:1136:0:8836",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Piazza Nives",
+     "lat": 46.555865,
+     "lon": 11.755947,
+     "gtfs_stop_id": "it:22021:1137:0:8838",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, Ciampinoi",
+     "lat": 46.55352,
+     "lon": 11.761386,
+     "gtfs_stop_id": "it:22021:1138:0:8840",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Selva, La Bula",
+     "lat": 46.551579,
+     "lon": 11.763479,
+     "gtfs_stop_id": "it:22021:1139:0:8842",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Plan, Stazion",
+     "lat": 46.546091,
+     "lon": 11.768966,
+     "gtfs_stop_id": "it:22021:1140:0:8844",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20260117",
+     "from_stop": "Selva, Piazza Nives",
+     "towards": "Ortisei, Piazza S. Antonio",
+     "departures": 1,
+     "first": "03:03",
+     "last": "03:03",
+     "every_min_09_17": null,
+     "all_departures": [
+      "03:03"
+     ]
+    },
+    {
+     "date": "20260117",
+     "from_stop": "Ortisei, Piazza S. Antonio",
+     "towards": "Selva, Piazza Nives",
+     "departures": 1,
+     "first": "03:37",
+     "last": "03:37",
+     "every_min_09_17": null,
+     "all_departures": [
+      "03:37"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.valgardena.it/en/bus-schedule/"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "ab-460",
+   "line": "460",
+   "name": "460 Brunico – Badia (Pedraces) – La Villa – Corvara – Colfosco (in-area stops only)",
+   "valley": "Alta Badia",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "all year",
+    "to": "all year",
+    "source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   },
+   "fare": {
+    "rule": "Free with the South Tyrol (Südtirol Alto Adige) Guest Pass from member accommodation, which covers all Alta Badia buses incl. winter ski buses except the Badia ski bus; otherwise a normal südtirolmobil ticket. No source says the ski pass covers it.",
+    "source": "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   },
+   "free": null,
+   "gtfs_route_short_name": "460",
+   "times_note": "Weekdays every 30 min by day, Saturdays every 60 min (GTFS, 10 and 12 Dec 2026). Same pattern last winter.",
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (31 trips) on 20261210",
+   "stops": [
+    {
+     "name": "Colfosco, Mesules",
+     "lat": 46.548817,
+     "lon": 11.837982,
+     "gtfs_stop_id": "it:22021:3064:0:2953",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Pecëi",
+     "lat": 46.55097,
+     "lon": 11.845517,
+     "gtfs_stop_id": "it:22021:1325:0:7350",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Ufficio Turistico",
+     "lat": 46.553674,
+     "lon": 11.851503,
+     "gtfs_stop_id": "it:22021:1324:0:7443",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Col Pradat",
+     "lat": 46.552965,
+     "lon": 11.855405,
+     "gtfs_stop_id": "it:22021:1323:0:7348",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Pera Ciaslat",
+     "lat": 46.550803,
+     "lon": 11.857249,
+     "gtfs_stop_id": "it:22021:1322:0:7346",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Pré Surega",
+     "lat": 46.551148,
+     "lon": 11.866151,
+     "gtfs_stop_id": "it:22021:1321:0:7344",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551929,
+     "lon": 11.874098,
+     "gtfs_stop_id": "it:22021:1319:1:7341",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Municipio",
+     "lat": 46.549488,
+     "lon": 11.874543,
+     "gtfs_stop_id": "it:22021:2840:0:2506",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Autostazione",
+     "lat": 46.547296,
+     "lon": 11.875457,
+     "gtfs_stop_id": "it:22021:1320:0:7342",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551897,
+     "lon": 11.874292,
+     "gtfs_stop_id": "it:22021:1319:1:7340",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Punt da Bos",
+     "lat": 46.558751,
+     "lon": 11.880173,
+     "gtfs_stop_id": "it:22021:1318:0:7338",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Verda",
+     "lat": 46.566749,
+     "lon": 11.887447,
+     "gtfs_stop_id": "it:22021:1317:0:7336",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Funtanacia",
+     "lat": 46.573099,
+     "lon": 11.89187,
+     "gtfs_stop_id": "it:22021:1316:0:7334",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Ciastel Colz",
+     "lat": 46.57638,
+     "lon": 11.893793,
+     "gtfs_stop_id": "it:22021:2889:0:2259",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Casa della cultura",
+     "lat": 46.583501,
+     "lon": 11.904001,
+     "gtfs_stop_id": "it:22021:1315:0:7332",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Scuole",
+     "lat": 46.585895,
+     "lon": 11.903999,
+     "gtfs_stop_id": "it:22021:1204:0:7330",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Boscdaplan",
+     "lat": 46.590226,
+     "lon": 11.90286,
+     "gtfs_stop_id": "it:22021:1302:0:1369",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Sompunt",
+     "lat": 46.596759,
+     "lon": 11.900428,
+     "gtfs_stop_id": "it:22021:1301:0:1371",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Badia, Sotparacia",
+     "lat": 46.601696,
+     "lon": 11.897766,
+     "gtfs_stop_id": "it:22021:1300:0:7328",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Badia, Deméz",
+     "lat": 46.603809,
+     "lon": 11.89643,
+     "gtfs_stop_id": "it:22021:1299:0:7326",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Badia, Pedraces",
+     "lat": 46.610375,
+     "lon": 11.893737,
+     "gtfs_stop_id": "it:22021:1298:0:7324",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Puntac",
+     "lat": 46.616799,
+     "lon": 11.89344,
+     "gtfs_stop_id": "it:22021:1297:0:1483",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "Corvara, Autostazione",
+     "towards": "Colfosco, Mesules",
+     "departures": 34,
+     "first": "05:43",
+     "last": "22:12",
+     "every_min_09_17": 30.0,
+     "all_departures": [
+      "05:43",
+      "06:13",
+      "06:43",
+      "07:13",
+      "07:50",
+      "07:53",
+      "08:43",
+      "09:13",
+      "09:43",
+      "10:13",
+      "10:43",
+      "11:13",
+      "11:43",
+      "12:13",
+      "12:43",
+      "13:13",
+      "13:43",
+      "14:13",
+      "14:43",
+      "15:13",
+      "15:43",
+      "16:13",
+      "16:24",
+      "16:43",
+      "17:13",
+      "17:43",
+      "18:13",
+      "18:43",
+      "19:12",
+      "19:42",
+      "20:12",
+      "20:42",
+      "21:12",
+      "22:12"
+     ]
+    },
+    {
+     "date": "20261212",
+     "from_stop": "Corvara, Autostazione",
+     "towards": "Colfosco, Mesules",
+     "departures": 17,
+     "first": "06:13",
+     "last": "22:12",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "06:13",
+      "07:13",
+      "08:13",
+      "09:13",
+      "10:13",
+      "11:13",
+      "12:13",
+      "13:13",
+      "14:13",
+      "15:13",
+      "16:13",
+      "17:13",
+      "18:13",
+      "19:12",
+      "20:12",
+      "21:12",
+      "22:12"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Colfosco, Mesules",
+     "towards": "Corvara, Autostazione",
+     "departures": 34,
+     "first": "04:46",
+     "last": "21:35",
+     "every_min_09_17": 30,
+     "all_departures": [
+      "04:46",
+      "05:28",
+      "06:05",
+      "06:35",
+      "07:05",
+      "07:35",
+      "08:05",
+      "08:35",
+      "09:05",
+      "09:35",
+      "10:05",
+      "10:35",
+      "11:05",
+      "11:35",
+      "12:05",
+      "12:35",
+      "13:05",
+      "13:35",
+      "14:05",
+      "14:35",
+      "15:05",
+      "15:35",
+      "16:05",
+      "16:35",
+      "17:05",
+      "17:35",
+      "18:05",
+      "18:35",
+      "19:05",
+      "19:35",
+      "20:05",
+      "20:35",
+      "21:05",
+      "21:35"
+     ]
+    },
+    {
+     "date": "20261212",
+     "from_stop": "Colfosco, Mesules",
+     "towards": "Corvara, Autostazione",
+     "departures": 16,
+     "first": "05:28",
+     "last": "21:35",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "05:28",
+      "06:35",
+      "07:35",
+      "08:35",
+      "09:35",
+      "10:35",
+      "11:35",
+      "12:35",
+      "13:35",
+      "14:35",
+      "15:35",
+      "16:35",
+      "17:35",
+      "18:35",
+      "19:35",
+      "21:35"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "La Villa, Casa della cultura",
+     "towards": "Corvara, Autostazione",
+     "departures": 35,
+     "first": "05:33",
+     "last": "22:03",
+     "every_min_09_17": 30.0,
+     "all_departures": [
+      "05:33",
+      "06:03",
+      "06:33",
+      "07:03",
+      "07:20",
+      "07:40",
+      "07:43",
+      "08:33",
+      "09:03",
+      "09:33",
+      "10:03",
+      "10:33",
+      "11:03",
+      "11:33",
+      "12:03",
+      "12:33",
+      "13:03",
+      "13:33",
+      "14:03",
+      "14:33",
+      "15:03",
+      "15:33",
+      "16:03",
+      "16:14",
+      "16:33",
+      "17:03",
+      "17:33",
+      "18:03",
+      "18:33",
+      "19:03",
+      "19:33",
+      "20:03",
+      "20:33",
+      "21:03",
+      "22:03"
+     ]
+    },
+    {
+     "date": "20261212",
+     "from_stop": "La Villa, Casa della cultura",
+     "towards": "Corvara, Autostazione",
+     "departures": 17,
+     "first": "06:03",
+     "last": "22:03",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "06:03",
+      "07:03",
+      "08:03",
+      "09:03",
+      "10:03",
+      "11:03",
+      "12:03",
+      "13:03",
+      "14:03",
+      "15:03",
+      "16:03",
+      "17:03",
+      "18:03",
+      "19:03",
+      "20:03",
+      "21:03",
+      "22:03"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Corvara, Autostazione",
+     "towards": "La Villa, Casa della cultura",
+     "departures": 37,
+     "first": "04:55",
+     "last": "21:47",
+     "every_min_09_17": 30,
+     "all_departures": [
+      "04:55",
+      "05:37",
+      "06:17",
+      "06:47",
+      "07:17",
+      "07:32",
+      "07:47",
+      "08:17",
+      "08:47",
+      "09:17",
+      "09:40",
+      "09:47",
+      "10:17",
+      "10:40",
+      "10:47",
+      "11:17",
+      "11:47",
+      "12:17",
+      "12:47",
+      "13:17",
+      "13:47",
+      "14:17",
+      "14:47",
+      "15:17",
+      "15:47",
+      "16:17",
+      "16:47",
+      "17:17",
+      "17:47",
+      "18:17",
+      "18:47",
+      "19:17",
+      "19:47",
+      "20:17",
+      "20:47",
+      "21:17",
+      "21:47"
+     ]
+    },
+    {
+     "date": "20261212",
+     "from_stop": "Corvara, Autostazione",
+     "towards": "La Villa, Casa della cultura",
+     "departures": 18,
+     "first": "05:37",
+     "last": "21:47",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "05:37",
+      "06:47",
+      "07:47",
+      "08:47",
+      "09:40",
+      "09:47",
+      "10:40",
+      "10:47",
+      "11:47",
+      "12:47",
+      "13:47",
+      "14:47",
+      "15:47",
+      "16:47",
+      "17:47",
+      "18:47",
+      "19:47",
+      "21:47"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "Badia, Pedraces",
+     "towards": "La Villa, Casa della cultura",
+     "departures": 36,
+     "first": "05:25",
+     "last": "21:55",
+     "every_min_09_17": 30,
+     "all_departures": [
+      "05:25",
+      "05:55",
+      "06:25",
+      "06:55",
+      "07:12",
+      "07:32",
+      "07:35",
+      "08:25",
+      "08:55",
+      "09:25",
+      "09:55",
+      "10:25",
+      "10:55",
+      "11:25",
+      "11:55",
+      "12:25",
+      "12:55",
+      "13:25",
+      "13:55",
+      "14:25",
+      "14:55",
+      "15:25",
+      "15:40",
+      "15:55",
+      "16:10",
+      "16:25",
+      "16:55",
+      "17:25",
+      "17:55",
+      "18:25",
+      "18:55",
+      "19:25",
+      "19:55",
+      "20:25",
+      "20:55",
+      "21:55"
+     ]
+    },
+    {
+     "date": "20261212",
+     "from_stop": "Badia, Pedraces",
+     "towards": "La Villa, Casa della cultura",
+     "departures": 19,
+     "first": "05:55",
+     "last": "21:55",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "05:55",
+      "06:55",
+      "07:55",
+      "08:55",
+      "09:55",
+      "10:55",
+      "11:55",
+      "12:55",
+      "13:55",
+      "14:55",
+      "15:40",
+      "15:55",
+      "16:10",
+      "16:55",
+      "17:55",
+      "18:55",
+      "19:55",
+      "20:55",
+      "21:55"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "La Villa, Casa della cultura",
+     "towards": "Badia, Pedraces",
+     "departures": 36,
+     "first": "05:03",
+     "last": "21:57",
+     "every_min_09_17": 30,
+     "all_departures": [
+      "05:03",
+      "05:45",
+      "06:27",
+      "06:57",
+      "07:27",
+      "07:57",
+      "08:27",
+      "08:57",
+      "09:27",
+      "09:50",
+      "09:57",
+      "10:27",
+      "10:50",
+      "10:57",
+      "11:27",
+      "11:57",
+      "12:27",
+      "12:57",
+      "13:27",
+      "13:57",
+      "14:27",
+      "14:57",
+      "15:27",
+      "15:57",
+      "16:27",
+      "16:57",
+      "17:27",
+      "17:57",
+      "18:27",
+      "18:57",
+      "19:27",
+      "19:57",
+      "20:27",
+      "20:57",
+      "21:27",
+      "21:57"
+     ]
+    },
+    {
+     "date": "20261212",
+     "from_stop": "La Villa, Casa della cultura",
+     "towards": "Badia, Pedraces",
+     "departures": 18,
+     "first": "05:45",
+     "last": "21:57",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "05:45",
+      "06:57",
+      "07:57",
+      "08:57",
+      "09:50",
+      "09:57",
+      "10:50",
+      "10:57",
+      "11:57",
+      "12:57",
+      "13:57",
+      "14:57",
+      "15:57",
+      "16:57",
+      "17:57",
+      "18:57",
+      "19:57",
+      "21:57"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "ab-465",
+   "line": "465",
+   "name": "465 Corvara – La Villa – San Cassiano – Armentarola – Sciaré (winter)",
+   "valley": "Alta Badia",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "winter (in GTFS to 12 Dec 2026; ran all of winter 2025/26)",
+    "to": null,
+    "source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   },
+   "fare": {
+    "rule": "Free with the South Tyrol (Südtirol Alto Adige) Guest Pass from member accommodation, which covers all Alta Badia buses incl. winter ski buses except the Badia ski bus; otherwise a normal südtirolmobil ticket. No source says the ski pass covers it.",
+    "source": "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   },
+   "free": null,
+   "gtfs_route_short_name": "465",
+   "confirm": true,
+   "confirm_fields": [
+    "season"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (15 trips) on 20261210",
+   "stops": [
+    {
+     "name": "Sciaré",
+     "lat": 46.553313,
+     "lon": 11.968533,
+     "gtfs_stop_id": "it:22021:1312:0:7365",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Pre de Vì",
+     "lat": 46.559619,
+     "lon": 11.957917,
+     "gtfs_stop_id": "it:22021:1311:0:7363",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Armentarola",
+     "lat": 46.561146,
+     "lon": 11.95453,
+     "gtfs_stop_id": "it:22021:1310:0:7361",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Strada Glira",
+     "lat": 46.564003,
+     "lon": 11.94743,
+     "gtfs_stop_id": "it:22021:1309:0:7359",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "S. Cassiano, Strada Berto",
+     "lat": 46.569795,
+     "lon": 11.933924,
+     "gtfs_stop_id": "it:22021:1308:0:7358",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Scunëi",
+     "lat": 46.573623,
+     "lon": 11.928558,
+     "gtfs_stop_id": "it:22021:1307:0:7355",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Costadedoi",
+     "lat": 46.577056,
+     "lon": 11.92454,
+     "gtfs_stop_id": "it:22021:1306:0:7353",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Ciampidel",
+     "lat": 46.58127,
+     "lon": 11.919154,
+     "gtfs_stop_id": "it:22021:1305:0:7351",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Biei",
+     "lat": 46.583583,
+     "lon": 11.912125,
+     "gtfs_stop_id": "it:22021:1304:0:1581",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Casa della cultura",
+     "lat": 46.583076,
+     "lon": 11.903731,
+     "gtfs_stop_id": "it:22021:1315:0:7333",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Funtanacia",
+     "lat": 46.574026,
+     "lon": 11.892585,
+     "gtfs_stop_id": "it:22021:1316:0:7335",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Verda",
+     "lat": 46.567341,
+     "lon": 11.887166,
+     "gtfs_stop_id": "it:22021:1317:0:7337",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Punt da Bos",
+     "lat": 46.558978,
+     "lon": 11.880446,
+     "gtfs_stop_id": "it:22021:1318:0:7339",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551929,
+     "lon": 11.874098,
+     "gtfs_stop_id": "it:22021:1319:1:7341",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Municipio",
+     "lat": 46.549488,
+     "lon": 11.874543,
+     "gtfs_stop_id": "it:22021:2840:0:2506",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Autostazione",
+     "lat": 46.547296,
+     "lon": 11.875457,
+     "gtfs_stop_id": "it:22021:1320:0:7342",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "Corvara, Autostazione",
+     "towards": "S. Cassiano, Strada Berto",
+     "departures": 14,
+     "first": "06:54",
+     "last": "20:02",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "06:54",
+      "08:02",
+      "09:02",
+      "10:02",
+      "11:02",
+      "12:02",
+      "13:02",
+      "14:02",
+      "15:02",
+      "16:02",
+      "17:02",
+      "18:02",
+      "19:02",
+      "20:02"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Corvara, Autostazione",
+     "towards": "S. Cassiano, Strada Berto",
+     "departures": 14,
+     "first": "06:54",
+     "last": "20:02",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "06:54",
+      "08:02",
+      "09:02",
+      "10:02",
+      "11:02",
+      "12:02",
+      "13:02",
+      "14:02",
+      "15:02",
+      "16:02",
+      "17:02",
+      "18:02",
+      "19:02",
+      "20:02"
+     ]
+    },
+    {
+     "date": "20261210",
+     "from_stop": "S. Cassiano, Strada Berto",
+     "towards": "Corvara, Autostazione",
+     "departures": 15,
+     "first": "06:32",
+     "last": "20:40",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "06:32",
+      "07:30",
+      "08:40",
+      "09:40",
+      "10:40",
+      "11:40",
+      "12:40",
+      "13:40",
+      "14:40",
+      "15:40",
+      "16:40",
+      "17:40",
+      "18:40",
+      "19:40",
+      "20:40"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "S. Cassiano, Strada Berto",
+     "towards": "Corvara, Autostazione",
+     "departures": 13,
+     "first": "07:30",
+     "last": "19:40",
+     "every_min_09_17": 60,
+     "all_departures": [
+      "07:30",
+      "08:40",
+      "09:40",
+      "10:40",
+      "11:40",
+      "12:40",
+      "13:40",
+      "14:40",
+      "15:40",
+      "16:40",
+      "17:40",
+      "18:40",
+      "19:40"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "ab-466-1",
+   "line": "466.1",
+   "name": "466.1 Corvara local bus (Sassongher – Boé – Autostazione – Camping loop)",
+   "valley": "Alta Badia",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-03",
+    "to": "(2025/26 ran to 7 Apr)",
+    "source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   },
+   "fare": {
+    "rule": "Free with the South Tyrol (Südtirol Alto Adige) Guest Pass from member accommodation, which covers all Alta Badia buses incl. winter ski buses except the Badia ski bus; otherwise a normal südtirolmobil ticket. No source says the ski pass covers it.",
+    "source": "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   },
+   "free": null,
+   "gtfs_route_short_name": "466.1",
+   "confirm": true,
+   "confirm_fields": [
+    "season.to"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (12 trips) on 20261210",
+   "stops": [
+    {
+     "name": "Corvara, Sassongher",
+     "lat": 46.555769,
+     "lon": 11.869565,
+     "gtfs_stop_id": "it:22021:3061:0:2949",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Bivio Merscia",
+     "lat": 46.555088,
+     "lon": 11.869085,
+     "gtfs_stop_id": "it:22021:3541:0:35412",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Sassongher",
+     "lat": 46.554876,
+     "lon": 11.870731,
+     "gtfs_stop_id": "it:22021:3384:0:3508",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Morin",
+     "lat": 46.554118,
+     "lon": 11.87257,
+     "gtfs_stop_id": "it:22021:3062:0:2951",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Cialciara",
+     "lat": 46.55312,
+     "lon": 11.873261,
+     "gtfs_stop_id": "it:22021:3385:0:3510",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Boé",
+     "lat": 46.548222,
+     "lon": 11.871906,
+     "gtfs_stop_id": "it:22021:3066:0:2956",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Autostazione",
+     "lat": 46.547296,
+     "lon": 11.875457,
+     "gtfs_stop_id": "it:22021:1320:0:7342",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551897,
+     "lon": 11.874292,
+     "gtfs_stop_id": "it:22021:1319:1:7340",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Pré Surega",
+     "lat": 46.551193,
+     "lon": 11.865775,
+     "gtfs_stop_id": "it:22021:1321:0:7345",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Camping",
+     "lat": 46.550792,
+     "lon": 11.860601,
+     "gtfs_stop_id": "it:22021:3383:0:3506",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Pré Surega",
+     "lat": 46.551148,
+     "lon": 11.866151,
+     "gtfs_stop_id": "it:22021:1321:0:7344",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Boé",
+     "lat": 46.548222,
+     "lon": 11.871906,
+     "gtfs_stop_id": "it:22021:3066:0:2956",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Autostazione",
+     "lat": 46.547296,
+     "lon": 11.875457,
+     "gtfs_stop_id": "it:22021:1320:0:7342",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551897,
+     "lon": 11.874292,
+     "gtfs_stop_id": "it:22021:1319:1:7340",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Cialciara",
+     "lat": 46.552982,
+     "lon": 11.873397,
+     "gtfs_stop_id": "it:22021:3385:0:3509",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Morin",
+     "lat": 46.554293,
+     "lon": 11.872435,
+     "gtfs_stop_id": "it:22021:3062:0:2950",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Sassongher",
+     "lat": 46.554982,
+     "lon": 11.87045,
+     "gtfs_stop_id": "it:22021:3384:0:3507",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Bivio Merscia",
+     "lat": 46.555142,
+     "lon": 11.869075,
+     "gtfs_stop_id": "it:22021:3541:0:35411",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Sassongher",
+     "lat": 46.555769,
+     "lon": 11.869565,
+     "gtfs_stop_id": "it:22021:3061:0:2949",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "Corvara, Sassongher",
+     "towards": "Corvara, Boé",
+     "departures": 14,
+     "first": "08:20",
+     "last": "17:20",
+     "every_min_09_17": 35.0,
+     "all_departures": [
+      "08:20",
+      "08:55",
+      "09:30",
+      "10:05",
+      "10:40",
+      "11:10",
+      "13:20",
+      "13:55",
+      "14:30",
+      "15:05",
+      "15:40",
+      "16:15",
+      "16:50",
+      "17:20"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Corvara, Sassongher",
+     "towards": "Corvara, Boé",
+     "departures": 14,
+     "first": "08:20",
+     "last": "17:20",
+     "every_min_09_17": 35.0,
+     "all_departures": [
+      "08:20",
+      "08:55",
+      "09:30",
+      "10:05",
+      "10:40",
+      "11:10",
+      "13:20",
+      "13:55",
+      "14:30",
+      "15:05",
+      "15:40",
+      "16:15",
+      "16:50",
+      "17:20"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "ab-466-2",
+   "line": "466.2",
+   "name": "466.2 Corvara local bus (Agá – Boé – Autostazione loop)",
+   "valley": "Alta Badia",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-03",
+    "to": "(2025/26 ran to 7 Apr)",
+    "source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   },
+   "fare": {
+    "rule": "Free with the South Tyrol (Südtirol Alto Adige) Guest Pass from member accommodation, which covers all Alta Badia buses incl. winter ski buses except the Badia ski bus; otherwise a normal südtirolmobil ticket. No source says the ski pass covers it.",
+    "source": "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   },
+   "free": null,
+   "gtfs_route_short_name": "466.2",
+   "confirm": true,
+   "confirm_fields": [
+    "season.to"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (8 trips) on 20261210",
+   "stops": [
+    {
+     "name": "Corvara, Agá",
+     "lat": 46.554001,
+     "lon": 11.86938,
+     "gtfs_stop_id": "it:22021:3307:0:3407",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Morin",
+     "lat": 46.554118,
+     "lon": 11.87257,
+     "gtfs_stop_id": "it:22021:3062:0:2951",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Cialciara",
+     "lat": 46.55312,
+     "lon": 11.873261,
+     "gtfs_stop_id": "it:22021:3385:0:3510",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Boé",
+     "lat": 46.548222,
+     "lon": 11.871906,
+     "gtfs_stop_id": "it:22021:3066:0:2956",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Autostazione",
+     "lat": 46.547296,
+     "lon": 11.875457,
+     "gtfs_stop_id": "it:22021:1320:0:7342",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551897,
+     "lon": 11.874292,
+     "gtfs_stop_id": "it:22021:1319:1:7340",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Boé",
+     "lat": 46.548222,
+     "lon": 11.871906,
+     "gtfs_stop_id": "it:22021:3066:0:2956",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Autostazione",
+     "lat": 46.547296,
+     "lon": 11.875457,
+     "gtfs_stop_id": "it:22021:1320:0:7342",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551897,
+     "lon": 11.874292,
+     "gtfs_stop_id": "it:22021:1319:1:7340",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Cialciara",
+     "lat": 46.552982,
+     "lon": 11.873397,
+     "gtfs_stop_id": "it:22021:3385:0:3509",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Morin",
+     "lat": 46.554256,
+     "lon": 11.871403,
+     "gtfs_stop_id": "it:22021:3062:0:30623",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Agá",
+     "lat": 46.554001,
+     "lon": 11.86938,
+     "gtfs_stop_id": "it:22021:3307:0:3407",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "Corvara, Agá",
+     "towards": "Corvara, Boé",
+     "departures": 33,
+     "first": "07:55",
+     "last": "17:45",
+     "every_min_09_17": 20.0,
+     "all_departures": [
+      "07:55",
+      "08:10",
+      "08:25",
+      "08:40",
+      "08:45",
+      "09:05",
+      "09:10",
+      "09:25",
+      "09:40",
+      "09:45",
+      "10:05",
+      "10:10",
+      "10:25",
+      "10:40",
+      "10:45",
+      "11:05",
+      "11:10",
+      "11:25",
+      "11:45",
+      "13:25",
+      "13:45",
+      "14:05",
+      "14:25",
+      "14:45",
+      "15:05",
+      "15:25",
+      "15:45",
+      "16:05",
+      "16:25",
+      "16:45",
+      "17:05",
+      "17:25",
+      "17:45"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Corvara, Agá",
+     "towards": "Corvara, Boé",
+     "departures": 33,
+     "first": "07:55",
+     "last": "17:45",
+     "every_min_09_17": 20.0,
+     "all_departures": [
+      "07:55",
+      "08:10",
+      "08:25",
+      "08:40",
+      "08:45",
+      "09:05",
+      "09:10",
+      "09:25",
+      "09:40",
+      "09:45",
+      "10:05",
+      "10:10",
+      "10:25",
+      "10:40",
+      "10:45",
+      "11:05",
+      "11:10",
+      "11:25",
+      "11:45",
+      "13:25",
+      "13:45",
+      "14:05",
+      "14:25",
+      "14:45",
+      "15:05",
+      "15:25",
+      "15:45",
+      "16:05",
+      "16:25",
+      "16:45",
+      "17:05",
+      "17:25",
+      "17:45"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "ab-466-3",
+   "line": "466.3",
+   "name": "466.3 Colfosco local bus (Mesules – Ufficio Turistico – Ski School – Costa; some runs from Corvara Camping)",
+   "valley": "Alta Badia",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "2026-12-03",
+    "to": "(2025/26 ran to 7 Apr)",
+    "source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   },
+   "fare": {
+    "rule": "Free with the South Tyrol (Südtirol Alto Adige) Guest Pass from member accommodation, which covers all Alta Badia buses incl. winter ski buses except the Badia ski bus; otherwise a normal südtirolmobil ticket. No source says the ski pass covers it.",
+    "source": "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   },
+   "free": null,
+   "gtfs_route_short_name": "466.3",
+   "confirm": true,
+   "confirm_fields": [
+    "season.to"
+   ],
+   "note": "altabadia.org describes a 'Corvara–Calfosch Express' every 30 min between Corvara and Colfosco lifts; which GTFS route that is (460 overlap or 466.x) is not stated.",
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (1 trips) on 20261210",
+   "stops": [
+    {
+     "name": "Colfosco, Mesules",
+     "lat": 46.548817,
+     "lon": 11.837982,
+     "gtfs_stop_id": "it:22021:3064:0:2953",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Pecëi",
+     "lat": 46.55097,
+     "lon": 11.845517,
+     "gtfs_stop_id": "it:22021:1325:0:7350",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Ufficio Turistico",
+     "lat": 46.553674,
+     "lon": 11.851503,
+     "gtfs_stop_id": "it:22021:1324:0:7443",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Val Str. Val",
+     "lat": 46.553317,
+     "lon": 11.853545,
+     "gtfs_stop_id": "it:22021:3046:0:3027",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Col Pradat",
+     "lat": 46.552965,
+     "lon": 11.855405,
+     "gtfs_stop_id": "it:22021:1323:0:7348",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Sorá",
+     "lat": 46.553909,
+     "lon": 11.857595,
+     "gtfs_stop_id": "it:22021:3382:0:3504",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Lüch de Sorá",
+     "lat": 46.554059,
+     "lon": 11.859155,
+     "gtfs_stop_id": "it:22021:3486:0:34861",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Costa",
+     "lat": 46.554273,
+     "lon": 11.861749,
+     "gtfs_stop_id": "it:22021:3381:0:3503",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Lüch de Sorá",
+     "lat": 46.554245,
+     "lon": 11.859974,
+     "gtfs_stop_id": "it:22021:3486:0:34862",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Sorá",
+     "lat": 46.553991,
+     "lon": 11.857925,
+     "gtfs_stop_id": "it:22021:3382:0:3505",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Ski School",
+     "lat": 46.550245,
+     "lon": 11.854389,
+     "gtfs_stop_id": "it:22021:3380:0:3502",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Pera Ciaslat",
+     "lat": 46.550803,
+     "lon": 11.857249,
+     "gtfs_stop_id": "it:22021:1322:0:7346",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Camping",
+     "lat": 46.550792,
+     "lon": 11.860601,
+     "gtfs_stop_id": "it:22021:3383:0:3506",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261210",
+     "from_stop": "Colfosco, Mesules",
+     "towards": "Colfosco, Costa",
+     "departures": 14,
+     "first": "08:50",
+     "last": "17:35",
+     "every_min_09_17": 20.0,
+     "all_departures": [
+      "08:50",
+      "09:10",
+      "10:30",
+      "10:50",
+      "11:10",
+      "13:46",
+      "14:30",
+      "14:50",
+      "15:10",
+      "15:30",
+      "15:50",
+      "16:20",
+      "17:05",
+      "17:35"
+     ]
+    },
+    {
+     "date": "20260114",
+     "from_stop": "Colfosco, Mesules",
+     "towards": "Colfosco, Costa",
+     "departures": 14,
+     "first": "08:50",
+     "last": "17:35",
+     "every_min_09_17": 20.0,
+     "all_departures": [
+      "08:50",
+      "09:10",
+      "10:30",
+      "10:50",
+      "11:10",
+      "13:46",
+      "14:30",
+      "14:50",
+      "15:10",
+      "15:30",
+      "15:50",
+      "16:20",
+      "17:05",
+      "17:35"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "ab-n460",
+   "line": "N460",
+   "name": "N460 night bus Corvara – La Villa (– Badia)",
+   "valley": "Alta Badia",
+   "operator": "südtirolmobil / altoadigemobilità (STA network; agency in GTFS: altoadigemobilità)",
+   "season": {
+    "from": "weekends in winter",
+    "to": null,
+    "source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   },
+   "fare": {
+    "rule": "Free with the South Tyrol (Südtirol Alto Adige) Guest Pass from member accommodation, which covers all Alta Badia buses incl. winter ski buses except the Badia ski bus; otherwise a normal südtirolmobil ticket. No source says the ski pass covers it.",
+    "source": "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   },
+   "free": null,
+   "gtfs_route_short_name": "N460",
+   "confirm": true,
+   "confirm_fields": [
+    "season",
+    "fare"
+   ],
+   "stops_pattern_note": "stop order of the longest common pattern in the STA GTFS (1 trips) on 20261212",
+   "stops": [
+    {
+     "name": "Puntac",
+     "lat": 46.617016,
+     "lon": 11.893425,
+     "gtfs_stop_id": "it:22021:1297:0:1482",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Badia, Pedraces",
+     "lat": 46.61028,
+     "lon": 11.893575,
+     "gtfs_stop_id": "it:22021:1298:0:7325",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Badia, Deméz",
+     "lat": 46.603757,
+     "lon": 11.896349,
+     "gtfs_stop_id": "it:22021:1299:0:7327",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Badia, Sotparacia",
+     "lat": 46.601884,
+     "lon": 11.897437,
+     "gtfs_stop_id": "it:22021:1300:0:7329",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Sompunt",
+     "lat": 46.596695,
+     "lon": 11.900137,
+     "gtfs_stop_id": "it:22021:1301:0:1372",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Boscdaplan",
+     "lat": 46.589745,
+     "lon": 11.902664,
+     "gtfs_stop_id": "it:22021:1302:0:1370",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Scuole",
+     "lat": 46.585899,
+     "lon": 11.903856,
+     "gtfs_stop_id": "it:22021:1204:0:7331",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "La Villa, Casa della cultura",
+     "lat": 46.583076,
+     "lon": 11.903731,
+     "gtfs_stop_id": "it:22021:1315:0:7333",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Funtanacia",
+     "lat": 46.574026,
+     "lon": 11.892585,
+     "gtfs_stop_id": "it:22021:1316:0:7335",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Verda",
+     "lat": 46.567341,
+     "lon": 11.887166,
+     "gtfs_stop_id": "it:22021:1317:0:7337",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Punt da Bos",
+     "lat": 46.558978,
+     "lon": 11.880446,
+     "gtfs_stop_id": "it:22021:1318:0:7339",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551929,
+     "lon": 11.874098,
+     "gtfs_stop_id": "it:22021:1319:1:7341",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Municipio",
+     "lat": 46.549488,
+     "lon": 11.874543,
+     "gtfs_stop_id": "it:22021:2840:0:2506",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Autostazione",
+     "lat": 46.547296,
+     "lon": 11.875457,
+     "gtfs_stop_id": "it:22021:1320:0:7342",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Municipio",
+     "lat": 46.550038,
+     "lon": 11.874481,
+     "gtfs_stop_id": "it:22021:2840:0:2507",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Strada Col Alt",
+     "lat": 46.551897,
+     "lon": 11.874292,
+     "gtfs_stop_id": "it:22021:1319:1:7340",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Corvara, Pré Surega",
+     "lat": 46.551193,
+     "lon": 11.865775,
+     "gtfs_stop_id": "it:22021:1321:0:7345",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Pera Ciaslat",
+     "lat": 46.550881,
+     "lon": 11.857031,
+     "gtfs_stop_id": "it:22021:1322:0:7347",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Col Pradat",
+     "lat": 46.553012,
+     "lon": 11.855304,
+     "gtfs_stop_id": "it:22021:1323:0:7349",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Ufficio Turistico",
+     "lat": 46.553664,
+     "lon": 11.851189,
+     "gtfs_stop_id": "it:22021:1324:0:7444",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Strada Pecëi",
+     "lat": 46.550748,
+     "lon": 11.845048,
+     "gtfs_stop_id": "it:22021:1325:0:1704",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    },
+    {
+     "name": "Colfosco, Mesules",
+     "lat": 46.548817,
+     "lon": 11.837982,
+     "gtfs_stop_id": "it:22021:3064:0:2953",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+    }
+   ],
+   "service": [
+    {
+     "date": "20261212",
+     "from_stop": "Corvara, Autostazione",
+     "towards": "La Villa, Casa della cultura",
+     "departures": 3,
+     "first": "21:00",
+     "last": "01:10",
+     "every_min_09_17": null,
+     "all_departures": [
+      "21:00",
+      "23:10",
+      "01:10"
+     ]
+    },
+    {
+     "date": "20261212",
+     "from_stop": "La Villa, Casa della cultura",
+     "towards": "Corvara, Autostazione",
+     "departures": 3,
+     "first": "22:58",
+     "last": "03:13",
+     "every_min_09_17": null,
+     "all_departures": [
+      "22:58",
+      "00:58",
+      "03:13"
+     ]
+    }
+   ],
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "fa-skibus-1-2-4",
+   "line": "Fassa Skibus 1, 2, 4 (low season)",
+   "name": "Val di Fassa ski bus: Penia – Alba – Canazei – Campitello (line 1 on to Mazzin – Pera – Pozza – Vigo; line 4 shuttles Penia – Alba lifts)",
+   "valley": "Val di Fassa",
+   "operator": "APT Val di Fassa ski-bus service (operator not named on the page; confirm)",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2026-12-18",
+    "also": {
+     "from": "2027-03-15",
+     "to": "2027-04-04"
+    },
+    "source": "https://www.fassa.com/en/ski-bus-service"
+   },
+   "fare": {
+    "rule": "Paid (not included in the ski pass or the Val di Fassa Guest Card): 1 day €4 (€2 with Fassa Guest Card), 3 days €10 (€5), 7 days €20 (€9); children to 12 free. Tickets on board (cash / contactless), tourist offices, QR code, OpenMove.",
+    "source": [
+     "https://www.fassa.com/en/ski-bus-service",
+     "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_03122026-18122026_15032027-04042027.pdf"
+    ]
+   },
+   "free": false,
+   "stops": [
+    {
+     "name": "Penia Panarel",
+     "fassa_stop_no": "102",
+     "lat": 46.456575,
+     "lon": 11.801529,
+     "gtfs_stop_id": "1390PN",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Penia Piccola Cèsa",
+     "fassa_stop_no": "103",
+     "lat": null,
+     "lon": null,
+     "gtfs_stop_id": null,
+     "coord_source": null,
+     "note": "not in any open feed; between Penia Panarel and Alba lifts",
+     "confirm": true
+    },
+    {
+     "name": "Alba Impianti/Lifts Belvedere/Ciampac",
+     "fassa_stop_no": "108",
+     "lat": 46.459391,
+     "lon": 11.786084,
+     "gtfs_stop_id": "1380FC",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+     "note": "TT GTFS 'Alba. Impianti Ciampac' (opposite side: 1380FR 46.458437,11.789031); for Alba–Ciampac and Alba–Col dei Rossi"
+    },
+    {
+     "name": "Alba (Htl Ariston area; Fassa stops Alpino al Cavalletto / My Kosher nearby)",
+     "fassa_stop_no": null,
+     "lat": 46.466322,
+     "lon": 11.780889,
+     "gtfs_stop_id": "1380HA",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+     "note": "TT GTFS stop; Fassa ski-bus stop names differ, match confirm"
+    },
+    {
+     "name": "Canazei Impianti/Lifts Belvedere",
+     "fassa_stop_no": "123",
+     "lat": 46.474085,
+     "lon": 11.774368,
+     "gtfs_stop_id": "1360FB",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+     "note": "TT GTFS 'Canazei. Impianti Belvedere' (opposite side 1360FR 46.474072,11.774719); 22 m from the Canazei–Pecol gondola base"
+    },
+    {
+     "name": "Canazei Il Caminetto",
+     "fassa_stop_no": "135",
+     "lat": 46.479178,
+     "lon": 11.759193,
+     "gtfs_stop_id": "1360CA",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Campitello Impianti/Lifts Col Rodella",
+     "fassa_stop_no": "205",
+     "lat": null,
+     "lon": null,
+     "gtfs_stop_id": null,
+     "coord_source": null,
+     "note": "no open coordinates; the Col Rodella cable-car base (DSS/ODH) is 46.475517, 11.745993; TT GTFS 'Campitello. Piazza' (46.476513, 11.740901) is ~405 m away",
+     "confirm": true
+    },
+    {
+     "name": "Campitello Piazza/Square",
+     "fassa_stop_no": "206",
+     "lat": 46.476513,
+     "lon": 11.740901,
+     "gtfs_stop_id": "1350",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    }
+   ],
+   "service": [
+    {
+     "at": "Canazei Impianti/Lifts Belvedere",
+     "towards": "Campitello / Vigo",
+     "departures": 33,
+     "first": "07:58",
+     "last": "19:08",
+     "every_note": "about every 20 min (lines 1+2 combined)"
+    },
+    {
+     "at": "Campitello Impianti/Lifts Col Rodella",
+     "towards": "Canazei / Alba / Penia",
+     "departures": 32,
+     "first": "08:20",
+     "last": "19:08",
+     "every_note": "about every 20 min"
+    },
+    {
+     "at": "Alba Impianti/Lifts Belvedere/Ciampac",
+     "towards": "Canazei / Campitello",
+     "departures": 54,
+     "first": "07:52",
+     "last": "19:02",
+     "every_note": "lines 1/2 plus the line-4 Penia–Alba shuttle (every 20 min)"
+    }
+   ],
+   "service_method": "counted from the official timetable PDF (both directions, one-way counts at the stop)",
+   "timetable_url": "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_03122026-18122026_15032027-04042027.pdf",
+   "source": [
+    "https://www.fassa.com/en/ski-bus-service",
+    "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_03122026-18122026_15032027-04042027.pdf"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "fa-skibus-1-5",
+   "line": "Fassa Skibus 1, 2, 3A, 3B, 4, 5 (high season)",
+   "name": "Val di Fassa ski bus, high-season network: Penia – Alba – Canazei – Campitello – Mazzin – Pera – Pozza – Vigo",
+   "valley": "Val di Fassa",
+   "operator": "APT Val di Fassa ski-bus service (confirm operator)",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14",
+    "source": "https://www.fassa.com/en/ski-bus-service"
+   },
+   "fare": {
+    "rule": "Paid (not included in the ski pass or the Val di Fassa Guest Card): 1 day €4 (€2 with Fassa Guest Card), 3 days €10 (€5), 7 days €20 (€9); children to 12 free. Tickets on board (cash / contactless), tourist offices, QR code, OpenMove.",
+    "source": [
+     "https://www.fassa.com/en/ski-bus-service",
+     "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_03122026-18122026_15032027-04042027.pdf"
+    ]
+   },
+   "free": false,
+   "stops": [
+    {
+     "name": "Penia Panarel",
+     "fassa_stop_no": "102",
+     "lat": 46.456575,
+     "lon": 11.801529,
+     "gtfs_stop_id": "1390PN",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Penia Piccola Cèsa",
+     "fassa_stop_no": "103",
+     "lat": null,
+     "lon": null,
+     "gtfs_stop_id": null,
+     "coord_source": null,
+     "note": "not in any open feed; between Penia Panarel and Alba lifts",
+     "confirm": true
+    },
+    {
+     "name": "Alba Impianti/Lifts Belvedere/Ciampac",
+     "fassa_stop_no": "108",
+     "lat": 46.459391,
+     "lon": 11.786084,
+     "gtfs_stop_id": "1380FC",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+     "note": "TT GTFS 'Alba. Impianti Ciampac' (opposite side: 1380FR 46.458437,11.789031); for Alba–Ciampac and Alba–Col dei Rossi"
+    },
+    {
+     "name": "Alba (Htl Ariston area; Fassa stops Alpino al Cavalletto / My Kosher nearby)",
+     "fassa_stop_no": null,
+     "lat": 46.466322,
+     "lon": 11.780889,
+     "gtfs_stop_id": "1380HA",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+     "note": "TT GTFS stop; Fassa ski-bus stop names differ, match confirm"
+    },
+    {
+     "name": "Canazei Impianti/Lifts Belvedere",
+     "fassa_stop_no": "123",
+     "lat": 46.474085,
+     "lon": 11.774368,
+     "gtfs_stop_id": "1360FB",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+     "note": "TT GTFS 'Canazei. Impianti Belvedere' (opposite side 1360FR 46.474072,11.774719); 22 m from the Canazei–Pecol gondola base"
+    },
+    {
+     "name": "Canazei Il Caminetto",
+     "fassa_stop_no": "135",
+     "lat": 46.479178,
+     "lon": 11.759193,
+     "gtfs_stop_id": "1360CA",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Campitello Impianti/Lifts Col Rodella",
+     "fassa_stop_no": "205",
+     "lat": null,
+     "lon": null,
+     "gtfs_stop_id": null,
+     "coord_source": null,
+     "note": "no open coordinates; the Col Rodella cable-car base (DSS/ODH) is 46.475517, 11.745993; TT GTFS 'Campitello. Piazza' (46.476513, 11.740901) is ~405 m away",
+     "confirm": true
+    },
+    {
+     "name": "Campitello Piazza/Square",
+     "fassa_stop_no": "206",
+     "lat": 46.476513,
+     "lon": 11.740901,
+     "gtfs_stop_id": "1350",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    }
+   ],
+   "service": [
+    {
+     "at": "Canazei Impianti/Lifts Belvedere",
+     "towards": "Campitello / Vigo",
+     "departures": 65,
+     "first": "07:38",
+     "last": "19:13",
+     "every_note": "about every 10 min"
+    },
+    {
+     "at": "Campitello Impianti/Lifts Col Rodella",
+     "towards": "Canazei / Alba / Penia",
+     "departures": 41,
+     "first": "07:55",
+     "last": "18:22",
+     "every_note": "about every 15 min"
+    },
+    {
+     "at": "Alba Impianti/Lifts Belvedere/Ciampac",
+     "towards": "Canazei / Campitello",
+     "departures": 88,
+     "first": "07:32",
+     "last": "20:15",
+     "every_note": "very frequent (several lines)"
+    }
+   ],
+   "service_method": "counted from the official timetable PDF",
+   "timetable_url": "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_19122026-14032027.pdf",
+   "source": [
+    "https://www.fassa.com/en/ski-bus-service",
+    "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_19122026-14032027.pdf"
+   ]
+  },
+  {
+   "kind": "road_train",
+   "id": "fa-trenino-canazei",
+   "name": "Tourist road train Canazei (hotel Centrale – hotel La Campagnola – Belvedere gondola – Piaz G. Marconi)",
+   "valley": "Val di Fassa",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14",
+    "source": "https://www.fassa.com/en/ski-bus-service"
+   },
+   "fare": {
+    "rule": "listed with the paid ski-bus network; fare not checked",
+    "source": "https://www.fassa.com/en/ski-bus-service"
+   },
+   "free": null,
+   "stops": [],
+   "confirm": true,
+   "confirm_fields": [
+    "stops",
+    "times",
+    "fare"
+   ],
+   "timetable_url": "http://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Orari-trenino-Canazei_AR_19122026-14032027.pdf",
+   "source": [
+    "https://www.fassa.com/en/ski-bus-service"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "fa-tt-b101",
+   "line": "B101",
+   "name": "Trentino Trasporti B101 Cavalese – Predazzo – Moena – Vigo – Pozza – Campitello – Canazei – Alba – Penia (regional line)",
+   "valley": "Val di Fassa",
+   "operator": "Trentino Trasporti",
+   "season": {
+    "from": "2026-09-10",
+    "to": "2027-06-25",
+    "source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   },
+   "fare": {
+    "rule": "paid regional fare (not checked)",
+    "source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   },
+   "free": false,
+   "stops": [
+    {
+     "name": "Campitello. Piazza",
+     "fassa_stop_no": null,
+     "lat": 46.476513,
+     "lon": 11.740901,
+     "gtfs_stop_id": "1350",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Canazei. Htl Caminetto",
+     "fassa_stop_no": null,
+     "lat": 46.479178,
+     "lon": 11.759193,
+     "gtfs_stop_id": "1360CA",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Canazei. Impianti Belvedere",
+     "fassa_stop_no": null,
+     "lat": 46.474085,
+     "lon": 11.774368,
+     "gtfs_stop_id": "1360FB",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Alba. Impianti Ciampac",
+     "fassa_stop_no": null,
+     "lat": 46.459391,
+     "lon": 11.786084,
+     "gtfs_stop_id": "1380FC",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    },
+    {
+     "name": "Penia. Htl Panarel",
+     "fassa_stop_no": null,
+     "lat": 46.456575,
+     "lon": 11.801529,
+     "gtfs_stop_id": "1390PN",
+     "coord_source": "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+    }
+   ],
+   "note": "Valley line; the official GTFS (feed 10 Sep 2026 – 25 Jun 2027) has only this line in the core area, not the APT ski buses. Times not summarised.",
+   "source": [
+    "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   ]
+  },
+  {
+   "kind": "bus",
+   "id": "am-db-3",
+   "line": "Dolomiti Bus 3",
+   "name": "Dolomiti Bus line 3 Agordo – Alleghe – Caprile – Pieve di Livinallongo – Arabba",
+   "valley": "Arabba–Marmolada",
+   "operator": "Dolomiti Bus",
+   "season": {
+    "from": "2026-11-23",
+    "to": "2027-06-08",
+    "source": "https://dolomitibus.it/it/linee-extraurbane-invernale-2026"
+   },
+   "fare": {
+    "rule": "paid regional fare (not checked)",
+    "source": "https://dolomitibus.it/it/linee-extraurbane-invernale-2026"
+   },
+   "free": false,
+   "stops": [
+    {
+     "name": "Arabba",
+     "lat": 46.497502,
+     "lon": 11.87425,
+     "gtfs_stop_id": "it:22025:95537:0:6579",
+     "coord_source": "ftp://ftp.sta.bz.it/gtfs/google_transit.zip (STA feed's 'Arabba' stop, used by summer line 472; same stop for Dolomiti Bus assumed)",
+     "confirm": true
+    },
+    {
+     "name": "Pieve di Livinallongo",
+     "lat": null,
+     "lon": null,
+     "confirm": true
+    },
+    {
+     "name": "Caprile",
+     "lat": null,
+     "lon": null,
+     "confirm": true
+    }
+   ],
+   "service": [
+    {
+     "at": "Arabba",
+     "towards": "Caprile / Agordo",
+     "days": "weekdays (non-school)",
+     "departures": 3,
+     "times": [
+      "06:20",
+      "09:55",
+      "15:54"
+     ]
+    },
+    {
+     "at": "Arabba (arrivals)",
+     "towards": "from Caprile",
+     "days": "weekdays (non-school)",
+     "departures": 3,
+     "times": [
+      "08:58",
+      "14:30",
+      "18:35"
+     ]
+    }
+   ],
+   "note": "Not a ski bus. Valid from 7 Dec 2026 (non-school weekday sheet). No service to Malga Ciapela; useful only as a slow valley link (Arabba – Caprile ~40 min).",
+   "timetable_url": "https://dolomitibus.it/files/orari/invernali/Linea03_NS26_v0.pdf",
+   "source": [
+    "https://dolomitibus.it/it/linee-extraurbane-invernale-2026",
+    "https://dolomitibus.it/files/orari/invernali/Linea03_NS26_v0.pdf"
+   ]
+  }
+ ],
+ "walking_links": [
+  {
+   "id": "walk-ortisei-la-curta",
+   "kind": "escalator_tunnel",
+   "name": "'La Curta' escalator tunnel: Ortisei Piazza S. Antonio ↔ Ortisei–Furnes–Seceda valley station",
+   "valley": "Val Gardena",
+   "to": {
+    "name": "Ortisei–Furnes gondola valley station (lift 2)",
+    "lat": 46.576695,
+    "lon": 11.675426
+   },
+   "length_m": 295,
+   "climb_m": 59,
+   "minutes": "5–7",
+   "hours": "tunnel open 24 h; escalators stop at night (hours not published)",
+   "facts": "6 covered escalators + 4 moving walkways",
+   "source": [
+    "https://www.seceda.it/en/info",
+    "https://www.valgardena.it/en/summer-holidays-dolomites/trekking/seceda/the-way-to-the-seceda/"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "escalator hours"
+   ],
+   "from": {
+    "name": "Ortisei, Piazza S. Antonio (bus stop)",
+    "lat": 46.573424,
+    "lon": 11.674069,
+    "gtfs_stop_id": "it:22021:894:0:8819"
+   }
+  },
+  {
+   "id": "lift-gherdeina-ronda",
+   "kind": "lift_link",
+   "name": "Gherdëina Ronda (DSS lift 11, underground ropeway): S. Cristina (Saslong / Dorives) ↔ Col Raiser valley station",
+   "valley": "Val Gardena",
+   "to": {
+    "lat": 46.564916,
+    "lon": 11.736457,
+    "near_stop": "Col Raiser (bus 358)"
+   },
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "hours": "08:30–16:00",
+   "note": "A lift, so E2 owns it; listed here because it joins the Saslong/Ciampinoi side with Col Raiser/Seceda without a bus.",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/"
+   ],
+   "from": {
+    "lat": 46.557208,
+    "lon": 11.73135,
+    "near_stop": "Dorives (60 m)"
+   }
+  },
+  {
+   "id": "walk-selva-nives-dantercepies",
+   "kind": "walk",
+   "name": "Selva Piazza Nives → Dantercepies gondola base",
+   "valley": "Val Gardena",
+   "straight_line_m": 897,
+   "alt": "bus 357 (Skibus 22/23) stops at 'Dantercepies' 38 m from the base",
+   "method": "straight line, bus-stop coordinate to DSS valley-station point",
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "walking route"
+   ]
+  },
+  {
+   "id": "walk-selva-nives-ciampinoi",
+   "kind": "walk",
+   "name": "Selva Piazza Nives → Ciampinoi gondola base",
+   "valley": "Val Gardena",
+   "straight_line_m": 951,
+   "alt": "bus 352 stop 'Selva, La Bula' is 233 m from the base",
+   "method": "straight line",
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen"
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "walking route"
+   ]
+  },
+  {
+   "id": "walk-corvara-centre-boe",
+   "kind": "walk",
+   "name": "Corvara Autostazione → Boé gondola base",
+   "valley": "Alta Badia",
+   "straight_line_m": 350,
+   "alt": "stop 'Corvara, Boé' 63 m from the base (460, 464, 466.1, 466.2)",
+   "method": "straight line",
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ],
+   "confirm": true
+  },
+  {
+   "id": "walk-arabba-lifts",
+   "kind": "walk",
+   "name": "Arabba village stop → Porta Vescovo cable car / Burz chair / Arabba Fly",
+   "valley": "Arabba–Marmolada",
+   "straight_line_m": {
+    "Porta Vescovo": 217,
+    "Burz": 197,
+    "Arabba Fly": 571
+   },
+   "note": "Arabba has no ski bus; village and lift bases are walkable.",
+   "method": "straight line from the STA 'Arabba' stop to DSS valley points",
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen"
+   ],
+   "confirm": true
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "Boé",
+   "dss_region": "3",
+   "dss_number": "19",
+   "live_id": "3_303",
+   "base": [
+    46.5486,
+    11.871287
+   ],
+   "nearest_stop": "Corvara, Boé",
+   "stop_lat": 46.548222,
+   "stop_lon": 11.871906,
+   "gtfs_stop_id": "it:22021:3066:0:2956",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "466.1",
+    "466.2"
+   ],
+   "walk_m_approx": 63,
+   "second_stop": {
+    "stop": "Corvara, Municipio",
+    "m": 268,
+    "lines": [
+     "460",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Sodlisia",
+   "dss_region": "3",
+   "dss_number": "36",
+   "live_id": "3_317",
+   "base": [
+    46.550136,
+    11.845288
+   ],
+   "nearest_stop": "Colfosco, Strada Pecëi",
+   "stop_lat": 46.550748,
+   "stop_lon": 11.845048,
+   "gtfs_stop_id": "it:22021:1325:0:1704",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "466.3",
+    "N460"
+   ],
+   "walk_m_approx": 70,
+   "second_stop": {
+    "stop": "Colfosco, Mesules",
+    "m": 578,
+    "lines": [
+     "460",
+     "466.3",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Colfosco",
+   "dss_region": "3",
+   "dss_number": "46",
+   "live_id": "3_322",
+   "base": [
+    46.550254,
+    11.85339
+   ],
+   "nearest_stop": "Colfosco, Ski School",
+   "stop_lat": 46.550245,
+   "stop_lon": 11.854389,
+   "gtfs_stop_id": "it:22021:3380:0:3502",
+   "feed": "sta",
+   "lines": [
+    "466.3"
+   ],
+   "walk_m_approx": 76,
+   "second_stop": {
+    "stop": "Pera Ciaslat",
+    "m": 287,
+    "lines": [
+     "460",
+     "466.3",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Borest",
+   "dss_region": "3",
+   "dss_number": "34",
+   "live_id": "3_316",
+   "base": [
+    46.548524,
+    11.870905
+   ],
+   "nearest_stop": "Corvara, Boé",
+   "stop_lat": 46.548222,
+   "stop_lon": 11.871906,
+   "gtfs_stop_id": "it:22021:3066:0:2956",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "466.1",
+    "466.2"
+   ],
+   "walk_m_approx": 84,
+   "second_stop": {
+    "stop": "Corvara, Municipio",
+    "m": 298,
+    "lines": [
+     "460",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Col Alto",
+   "dss_region": "3",
+   "dss_number": "1",
+   "live_id": "3_296",
+   "base": [
+    46.547645,
+    11.876567
+   ],
+   "nearest_stop": "Corvara, Autostazione",
+   "stop_lat": 46.547296,
+   "stop_lon": 11.875457,
+   "gtfs_stop_id": "it:22021:1320:0:7342",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "466.1",
+    "466.2",
+    "N460"
+   ],
+   "walk_m_approx": 93,
+   "second_stop": {
+    "stop": "Corvara, Municipio",
+    "m": 257,
+    "lines": [
+     "460",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Pezzei",
+   "dss_region": "3",
+   "dss_number": "37",
+   "live_id": "3_318",
+   "base": [
+    46.551501,
+    11.846604
+   ],
+   "nearest_stop": "Colfosco, Strada Pecëi",
+   "stop_lat": 46.55097,
+   "stop_lon": 11.845517,
+   "gtfs_stop_id": "it:22021:1325:0:7350",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "466.3",
+    "N460"
+   ],
+   "walk_m_approx": 102,
+   "second_stop": {
+    "stop": "Colfosco, Ufficio Turistico",
+    "m": 425,
+    "lines": [
+     "460",
+     "466.3",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Doninz",
+   "dss_region": "3",
+   "dss_number": "58",
+   "live_id": "3_334",
+   "base": [
+    46.584014,
+    11.902869
+   ],
+   "nearest_stop": "La Villa, Casa della cultura",
+   "stop_lat": 46.583501,
+   "stop_lon": 11.904001,
+   "gtfs_stop_id": "it:22021:1315:0:7332",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 104,
+   "second_stop": {
+    "stop": "La Villa, Scuole",
+    "m": 223,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Costes da l'Ega",
+   "dss_region": "3",
+   "dss_number": "29",
+   "live_id": "3_308",
+   "base": [
+    46.547333,
+    11.87244
+   ],
+   "nearest_stop": "Corvara, Boé",
+   "stop_lat": 46.548222,
+   "stop_lon": 11.871906,
+   "gtfs_stop_id": "it:22021:3066:0:2956",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "466.1",
+    "466.2"
+   ],
+   "walk_m_approx": 107,
+   "second_stop": {
+    "stop": "Corvara, Autostazione",
+    "m": 231,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "466.1",
+     "466.2",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Gardenaccia",
+   "dss_region": "3",
+   "dss_number": "56",
+   "live_id": "3_332",
+   "base": [
+    46.585662,
+    11.902182
+   ],
+   "nearest_stop": "La Villa, Scuole",
+   "stop_lat": 46.585899,
+   "stop_lon": 11.903856,
+   "gtfs_stop_id": "it:22021:1204:0:7331",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 131,
+   "second_stop": {
+    "stop": "La Villa, Casa della cultura",
+    "m": 278,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "La Crusc 1",
+   "dss_region": "3",
+   "dss_number": "61",
+   "live_id": "3_348",
+   "base": [
+    46.609281,
+    11.896696
+   ],
+   "nearest_stop": "Badia, Plan dl Feur",
+   "stop_lat": 46.609268,
+   "stop_lon": 11.894788,
+   "gtfs_stop_id": "it:22021:3085:0:3005",
+   "feed": "sta",
+   "lines": [
+    "460"
+   ],
+   "walk_m_approx": 146,
+   "second_stop": {
+    "stop": "Badia, Pedraces",
+    "m": 257,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "La Rüa",
+   "dss_region": "3",
+   "dss_number": "57",
+   "live_id": "3_333",
+   "base": [
+    46.581751,
+    11.902697
+   ],
+   "nearest_stop": "La Villa, Casa della cultura",
+   "stop_lat": 46.583076,
+   "stop_lon": 11.903731,
+   "gtfs_stop_id": "it:22021:1315:0:7333",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 167,
+   "second_stop": {
+    "stop": "La Villa, Scuole",
+    "m": 470,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Baby La Crusc",
+   "dss_region": "3",
+   "dss_number": "60",
+   "live_id": "3_347",
+   "base": [
+    46.608456,
+    11.89674
+   ],
+   "nearest_stop": "Badia, Plan dl Feur",
+   "stop_lat": 46.609268,
+   "stop_lon": 11.894788,
+   "gtfs_stop_id": "it:22021:3085:0:3005",
+   "feed": "sta",
+   "lines": [
+    "460"
+   ],
+   "walk_m_approx": 174,
+   "second_stop": {
+    "stop": "Badia, Pedraces",
+    "m": 313,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Colz",
+   "dss_region": "3",
+   "dss_number": "54",
+   "live_id": "3_336",
+   "base": [
+    46.581784,
+    11.902266
+   ],
+   "nearest_stop": "La Villa, Casa della cultura",
+   "stop_lat": 46.583076,
+   "stop_lon": 11.903731,
+   "gtfs_stop_id": "it:22021:1315:0:7333",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 182,
+   "second_stop": {
+    "stop": "La Villa, Scuole",
+    "m": 473,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Abrusé",
+   "dss_region": "3",
+   "dss_number": "18",
+   "live_id": "3_315",
+   "base": [
+    46.549842,
+    11.870475
+   ],
+   "nearest_stop": "Corvara, Boé",
+   "stop_lat": 46.548222,
+   "stop_lon": 11.871906,
+   "gtfs_stop_id": "it:22021:3066:0:2956",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "466.1",
+    "466.2"
+   ],
+   "walk_m_approx": 211,
+   "second_stop": {
+    "stop": "Corvara, Municipio",
+    "m": 307,
+    "lines": [
+     "460",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Col d'Altin",
+   "dss_region": "3",
+   "dss_number": "59",
+   "live_id": "3_335",
+   "base": [
+    46.583992,
+    11.906757
+   ],
+   "nearest_stop": "La Villa, Casa della cultura",
+   "stop_lat": 46.583501,
+   "stop_lon": 11.904001,
+   "gtfs_stop_id": "it:22021:1315:0:7332",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 218,
+   "second_stop": {
+    "stop": "La Villa, Scuole",
+    "m": 299,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Armentarola",
+   "dss_region": "3",
+   "dss_number": "12",
+   "live_id": "3_343",
+   "base": [
+    46.559072,
+    11.953242
+   ],
+   "nearest_stop": "Armentarola",
+   "stop_lat": 46.5611,
+   "stop_lon": 11.95424,
+   "gtfs_stop_id": "it:22021:1310:0:7362",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "465"
+   ],
+   "walk_m_approx": 238,
+   "second_stop": {
+    "stop": "Pre de Vì",
+    "m": 363,
+    "lines": [
+     "460",
+     "465"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Capanna Nera",
+   "dss_region": "3",
+   "dss_number": "13",
+   "live_id": "3_298",
+   "base": [
+    46.545246,
+    11.876733
+   ],
+   "nearest_stop": "Corvara, Autostazione",
+   "stop_lat": 46.547296,
+   "stop_lon": 11.875457,
+   "gtfs_stop_id": "it:22021:1320:0:7342",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "466.1",
+    "466.2",
+    "N460"
+   ],
+   "walk_m_approx": 248,
+   "second_stop": {
+    "stop": "Corvara, Boé",
+    "m": 496,
+    "lines": [
+     "460",
+     "464",
+     "466.1",
+     "466.2"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Pradüc",
+   "dss_region": "3",
+   "dss_number": "63",
+   "live_id": "3_350",
+   "base": [
+    46.599167,
+    11.90048
+   ],
+   "nearest_stop": "Sompunt",
+   "stop_lat": 46.596759,
+   "stop_lon": 11.900428,
+   "gtfs_stop_id": "it:22021:1301:0:1371",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 268,
+   "second_stop": {
+    "stop": "Badia, Sotparacia",
+    "m": 349,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Piz La Ila",
+   "dss_region": "3",
+   "dss_number": "5",
+   "live_id": "3_329",
+   "base": [
+    46.581442,
+    11.900913
+   ],
+   "nearest_stop": "La Villa, Casa della cultura",
+   "stop_lat": 46.583076,
+   "stop_lon": 11.903731,
+   "gtfs_stop_id": "it:22021:1315:0:7333",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 282,
+   "second_stop": {
+    "stop": "La Villa, Scuole",
+    "m": 544,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Piz Sorega",
+   "dss_region": "3",
+   "dss_number": "11",
+   "live_id": "3_342",
+   "base": [
+    46.567742,
+    11.93785
+   ],
+   "nearest_stop": "S. Cassiano, Strada Berto",
+   "stop_lat": 46.569527,
+   "stop_lon": 11.934549,
+   "gtfs_stop_id": "it:22021:1308:0:7357",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "465"
+   ],
+   "walk_m_approx": 321,
+   "second_stop": {
+    "stop": "Strada Glira",
+    "m": 842,
+    "lines": [
+     "460",
+     "465"
+    ]
+   },
+   "confirm": true,
+   "note": "more than 300 m; check the walking route",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Plans",
+   "dss_region": "3",
+   "dss_number": "39",
+   "live_id": "3_319",
+   "base": [
+    46.548095,
+    11.843059
+   ],
+   "nearest_stop": "Colfosco, Strada Pecëi",
+   "stop_lat": 46.550748,
+   "stop_lon": 11.845048,
+   "gtfs_stop_id": "it:22021:1325:0:1704",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "466.3",
+    "N460"
+   ],
+   "walk_m_approx": 332,
+   "second_stop": {
+    "stop": "Colfosco, Mesules",
+    "m": 396,
+    "lines": [
+     "460",
+     "466.3",
+     "N460"
+    ]
+   },
+   "confirm": true,
+   "note": "more than 300 m; check the walking route",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Ferata Gran Risa",
+   "dss_region": "3",
+   "dss_number": "55",
+   "live_id": "3_331",
+   "base": [
+    46.580508,
+    11.901002
+   ],
+   "nearest_stop": "La Villa, Casa della cultura",
+   "stop_lat": 46.583076,
+   "stop_lon": 11.903731,
+   "gtfs_stop_id": "it:22021:1315:0:7333",
+   "feed": "sta",
+   "lines": [
+    "460",
+    "464",
+    "465",
+    "N460"
+   ],
+   "walk_m_approx": 354,
+   "second_stop": {
+    "stop": "La Villa, Scuole",
+    "m": 638,
+    "lines": [
+     "460",
+     "464",
+     "465",
+     "N460"
+    ]
+   },
+   "confirm": true,
+   "note": "more than 300 m; check the walking route",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Col Pradat",
+   "dss_region": "3",
+   "dss_number": "45",
+   "live_id": "3_321",
+   "base": [
+    46.557969,
+    11.854969
+   ],
+   "nearest_stop": "Colfosco, Strada Sorá",
+   "stop_lat": 46.553909,
+   "stop_lon": 11.857595,
+   "gtfs_stop_id": "it:22021:3382:0:3504",
+   "feed": "sta",
+   "lines": [
+    "466.3"
+   ],
+   "walk_m_approx": 494,
+   "second_stop": {
+    "stop": "Colfosco, Strada Val Str. Val",
+    "m": 529,
+    "lines": [
+     "466.3"
+    ]
+   },
+   "confirm": true,
+   "note": "more than 300 m; check the walking route",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Col Raiser",
+   "dss_region": "4",
+   "dss_number": "14",
+   "live_id": "4_360",
+   "base": [
+    46.564962,
+    11.736635
+   ],
+   "nearest_stop": "Col Raiser",
+   "stop_lat": 46.564829,
+   "stop_lon": 11.736463,
+   "gtfs_stop_id": "it:22021:2481:0:1771",
+   "feed": "sta",
+   "lines": [
+    "358"
+   ],
+   "walk_m_approx": 20,
+   "second_stop": {
+    "stop": "Gardenia",
+    "m": 284,
+    "lines": [
+     "358"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Piz Sella",
+   "dss_region": "4",
+   "dss_number": "44",
+   "live_id": "4_401",
+   "base": [
+    46.533678,
+    11.771984
+   ],
+   "nearest_stop": "Funivia Plan de Gralba",
+   "stop_lat": 46.533876,
+   "stop_lon": 11.772009,
+   "gtfs_stop_id": "it:22021:2788:0:2178",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "352",
+    "354"
+   ],
+   "walk_m_approx": 22,
+   "second_stop": {
+    "stop": "Plan, Alpino",
+    "m": 1264,
+    "lines": [
+     "172",
+     "352",
+     "354"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "S. Cristina - Monte Pana",
+   "dss_region": "4",
+   "dss_number": "15",
+   "live_id": "4_369",
+   "base": [
+    46.556487,
+    11.723297
+   ],
+   "nearest_stop": "Seggiovia Monte Pana",
+   "stop_lat": 46.55666,
+   "stop_lon": 11.723136,
+   "gtfs_stop_id": "it:22021:2793:0:1982",
+   "feed": "sta",
+   "lines": [
+    "351",
+    "352",
+    "353"
+   ],
+   "walk_m_approx": 23,
+   "second_stop": {
+    "stop": "S. Cristina, Municipio",
+    "m": 220,
+    "lines": [
+     "172",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "360",
+     "N352"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Resciesa",
+   "dss_region": "4",
+   "dss_number": "4",
+   "live_id": "4_363",
+   "base": [
+    46.57785,
+    11.672129
+   ],
+   "nearest_stop": "Ortisei, Resciesa",
+   "stop_lat": 46.577685,
+   "stop_lon": 11.67236,
+   "gtfs_stop_id": "it:22021:5014:0:2219",
+   "feed": "sta",
+   "lines": [
+    "355.4"
+   ],
+   "walk_m_approx": 25,
+   "second_stop": {
+    "stop": "Ortisei, Sassela",
+    "m": 124,
+    "lines": [
+     "355.3"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Dantercepies I",
+   "dss_region": "4",
+   "dss_number": "30",
+   "live_id": "4_378",
+   "base": [
+    46.555658,
+    11.767953
+   ],
+   "nearest_stop": "Dantercepies",
+   "stop_lat": 46.555967,
+   "stop_lon": 11.767733,
+   "gtfs_stop_id": "it:22021:2492:0:2946",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 38,
+   "second_stop": {
+    "stop": "Vallunga",
+    "m": 350,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Saslong",
+   "dss_region": "4",
+   "dss_number": "17",
+   "live_id": "4_391",
+   "base": [
+    46.556842,
+    11.729415
+   ],
+   "nearest_stop": "Funivia Saslong-Ruacia",
+   "stop_lat": 46.556883,
+   "stop_lon": 11.730022,
+   "gtfs_stop_id": "it:22021:2766:0:1981",
+   "feed": "sta",
+   "lines": [
+    "351",
+    "352",
+    "353"
+   ],
+   "walk_m_approx": 47,
+   "second_stop": {
+    "stop": "Dorives",
+    "m": 182,
+    "lines": [
+     "172",
+     "350",
+     "352",
+     "353",
+     "354",
+     "360",
+     "N352"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Piz Seteur 1",
+   "dss_region": "4",
+   "dss_number": "45",
+   "live_id": "4_402",
+   "base": [
+    46.532559,
+    11.771413
+   ],
+   "nearest_stop": "Funivia Plan de Gralba",
+   "stop_lat": 46.532881,
+   "stop_lon": 11.771867,
+   "gtfs_stop_id": "it:22021:2788:0:2643",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "352",
+    "354"
+   ],
+   "walk_m_approx": 50,
+   "second_stop": {
+    "stop": "Plan, Alpino",
+    "m": 1387,
+    "lines": [
+     "172",
+     "352",
+     "354"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Costabella",
+   "dss_region": "4",
+   "dss_number": "31",
+   "live_id": "4_379",
+   "base": [
+    46.552427,
+    11.764014
+   ],
+   "nearest_stop": "Selva, La Bula",
+   "stop_lat": 46.552018,
+   "stop_lon": 11.763553,
+   "gtfs_stop_id": "it:22021:1139:0:8841",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "350",
+    "352",
+    "354",
+    "360",
+    "N352"
+   ],
+   "walk_m_approx": 58,
+   "second_stop": {
+    "stop": "Sun Valley",
+    "m": 139,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Gherdeina Ronda",
+   "dss_region": "4",
+   "dss_number": "11",
+   "live_id": "4_358",
+   "base": [
+    46.557208,
+    11.73135
+   ],
+   "nearest_stop": "Dorives",
+   "stop_lat": 46.557689,
+   "stop_lon": 11.731707,
+   "gtfs_stop_id": "it:22021:1134:0:1584",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "350",
+    "352",
+    "353",
+    "354",
+    "360",
+    "N352"
+   ],
+   "walk_m_approx": 60,
+   "second_stop": {
+    "stop": "Funivia Saslong-Ruacia",
+    "m": 108,
+    "lines": [
+     "351",
+     "352",
+     "353"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Plan de Gralba",
+   "dss_region": "4",
+   "dss_number": "47",
+   "live_id": "4_404",
+   "base": [
+    46.534417,
+    11.7715
+   ],
+   "nearest_stop": "Funivia Plan de Gralba",
+   "stop_lat": 46.533876,
+   "stop_lon": 11.772009,
+   "gtfs_stop_id": "it:22021:2788:0:2178",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "352",
+    "354"
+   ],
+   "walk_m_approx": 72,
+   "second_stop": {
+    "stop": "Plan, Alpino",
+    "m": 1181,
+    "lines": [
+     "172",
+     "352",
+     "354"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Plan da Tieja",
+   "dss_region": "4",
+   "dss_number": "16",
+   "live_id": "4_361",
+   "base": [
+    46.560457,
+    11.73119
+   ],
+   "nearest_stop": "Puent de Scimon",
+   "stop_lat": 46.561037,
+   "stop_lon": 11.730557,
+   "gtfs_stop_id": "it:22021:3367:0:3479",
+   "feed": "sta",
+   "lines": [
+    "358"
+   ],
+   "walk_m_approx": 81,
+   "second_stop": {
+    "stop": "Plan da Tieja, Scuola Media",
+    "m": 198,
+    "lines": [
+     "350",
+     "358"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Ortisei - Alpe di Siusi",
+   "dss_region": "4",
+   "dss_number": "1",
+   "live_id": "4_365",
+   "base": [
+    46.572953,
+    11.67127
+   ],
+   "nearest_stop": "Hotel Gardena",
+   "stop_lat": 46.57255,
+   "stop_lon": 11.672186,
+   "gtfs_stop_id": "it:22021:2816:0:2189",
+   "feed": "sta",
+   "lines": [
+    "355.4"
+   ],
+   "walk_m_approx": 83,
+   "second_stop": {
+    "stop": "Ortisei, Sureghes",
+    "m": 115,
+    "lines": [
+     "355.4"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Campo Freina",
+   "dss_region": "4",
+   "dss_number": "38",
+   "live_id": "4_396",
+   "base": [
+    46.551491,
+    11.762101
+   ],
+   "nearest_stop": "Selva, La Bula",
+   "stop_lat": 46.551579,
+   "stop_lon": 11.763479,
+   "gtfs_stop_id": "it:22021:1139:0:8842",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "350",
+    "352",
+    "354",
+    "360",
+    "N352"
+   ],
+   "walk_m_approx": 106,
+   "second_stop": {
+    "stop": "Selva, Ciampinoi",
+    "m": 232,
+    "lines": [
+     "172",
+     "350",
+     "352",
+     "354",
+     "357",
+     "360",
+     "N352"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Larciunei",
+   "dss_region": "4",
+   "dss_number": "34",
+   "live_id": "4_381",
+   "base": [
+    46.556665,
+    11.766552
+   ],
+   "nearest_stop": "Dantercepies",
+   "stop_lat": 46.555967,
+   "stop_lon": 11.767733,
+   "gtfs_stop_id": "it:22021:2492:0:2946",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 119,
+   "second_stop": {
+    "stop": "Vallunga",
+    "m": 235,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Ortisei-Furnes",
+   "dss_region": "4",
+   "dss_number": "2",
+   "live_id": "4_355",
+   "base": [
+    46.576695,
+    11.675426
+   ],
+   "nearest_stop": "Ortisei, Seceda",
+   "stop_lat": 46.577045,
+   "stop_lon": 11.67396,
+   "gtfs_stop_id": "it:22021:2754:0:2328",
+   "feed": "sta",
+   "lines": [
+    "355.3",
+    "355.4"
+   ],
+   "walk_m_approx": 119,
+   "second_stop": {
+    "stop": "Ortisei, La Curta",
+    "m": 211,
+    "lines": [
+     "355.3",
+     "355.4"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Cadepunt",
+   "dss_region": "4",
+   "dss_number": "35",
+   "live_id": "4_382",
+   "base": [
+    46.559305,
+    11.764014
+   ],
+   "nearest_stop": "Col",
+   "stop_lat": 46.559945,
+   "stop_lon": 11.762508,
+   "gtfs_stop_id": "it:22021:2490:0:1789",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 135,
+   "second_stop": {
+    "stop": "Vallunga",
+    "m": 243,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Risaccia 2",
+   "dss_region": "4",
+   "dss_number": "37",
+   "live_id": "4_385",
+   "base": [
+    46.557184,
+    11.768162
+   ],
+   "nearest_stop": "Dantercepies",
+   "stop_lat": 46.555967,
+   "stop_lon": 11.767733,
+   "gtfs_stop_id": "it:22021:2492:0:2946",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 139,
+   "second_stop": {
+    "stop": "Vallunga",
+    "m": 192,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Terza punta",
+   "dss_region": "4",
+   "dss_number": "39",
+   "live_id": "4_397",
+   "base": [
+    46.552059,
+    11.76149
+   ],
+   "nearest_stop": "Selva, La Bula",
+   "stop_lat": 46.552018,
+   "stop_lon": 11.763553,
+   "gtfs_stop_id": "it:22021:1139:0:8841",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "350",
+    "352",
+    "354",
+    "360",
+    "N352"
+   ],
+   "walk_m_approx": 158,
+   "second_stop": {
+    "stop": "Selva, Ciampinoi",
+    "m": 163,
+    "lines": [
+     "172",
+     "350",
+     "352",
+     "354",
+     "357",
+     "360",
+     "N352"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Fungeia",
+   "dss_region": "4",
+   "dss_number": "33",
+   "live_id": "4_400",
+   "base": [
+    46.546632,
+    11.766954
+   ],
+   "nearest_stop": "Plan, Stazion",
+   "stop_lat": 46.546091,
+   "stop_lon": 11.768966,
+   "gtfs_stop_id": "it:22021:1140:0:8844",
+   "feed": "sta",
+   "lines": [
+    "350",
+    "352",
+    "354",
+    "360",
+    "N352"
+   ],
+   "walk_m_approx": 165,
+   "second_stop": {
+    "stop": "Plan, Dopolavoro",
+    "m": 193,
+    "lines": [
+     "172",
+     "352",
+     "354"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Mickey Mouse",
+   "dss_region": "4",
+   "dss_number": "40",
+   "live_id": "4_386",
+   "base": [
+    46.557924,
+    11.762596
+   ],
+   "nearest_stop": "Col",
+   "stop_lat": 46.559945,
+   "stop_lon": 11.762508,
+   "gtfs_stop_id": "it:22021:2490:0:1789",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 225,
+   "second_stop": {
+    "stop": "Vallunga",
+    "m": 356,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Nives",
+   "dss_region": "4",
+   "dss_number": "32",
+   "live_id": "4_380",
+   "base": [
+    46.557548,
+    11.75971
+   ],
+   "nearest_stop": "Igloo",
+   "stop_lat": 46.558529,
+   "stop_lon": 11.75706,
+   "gtfs_stop_id": "it:22021:2489:0:2173",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 230,
+   "second_stop": {
+    "stop": "Selva, Piazza Nives",
+    "m": 328,
+    "lines": [
+     "172",
+     "350",
+     "352",
+     "354",
+     "357",
+     "360",
+     "N352"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Ciampinoi",
+   "dss_region": "4",
+   "dss_number": "29",
+   "live_id": "4_395",
+   "base": [
+    46.549734,
+    11.764926
+   ],
+   "nearest_stop": "Selva, La Bula",
+   "stop_lat": 46.551579,
+   "stop_lon": 11.763479,
+   "gtfs_stop_id": "it:22021:1139:0:8842",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "350",
+    "352",
+    "354",
+    "360",
+    "N352"
+   ],
+   "walk_m_approx": 233,
+   "second_stop": {
+    "stop": "Sun Valley",
+    "m": 447,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Pudra",
+   "dss_region": "4",
+   "dss_number": "56",
+   "live_id": "4_403",
+   "base": [
+    46.531728,
+    11.774406
+   ],
+   "nearest_stop": "Funivia Plan de Gralba",
+   "stop_lat": 46.532881,
+   "stop_lon": 11.771867,
+   "gtfs_stop_id": "it:22021:2788:0:2643",
+   "feed": "sta",
+   "lines": [
+    "172",
+    "352",
+    "354"
+   ],
+   "walk_m_approx": 233,
+   "second_stop": {
+    "stop": "Plan, Alpino",
+    "m": 1498,
+    "lines": [
+     "172",
+     "352",
+     "354"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Furdenan",
+   "dss_region": "4",
+   "dss_number": "6",
+   "live_id": "4_366",
+   "base": [
+    46.569512,
+    11.673509
+   ],
+   "nearest_stop": "Rainel",
+   "stop_lat": 46.570426,
+   "stop_lon": 11.670659,
+   "gtfs_stop_id": "it:22021:2814:0:2194",
+   "feed": "sta",
+   "lines": [
+    "355.4"
+   ],
+   "walk_m_approx": 240,
+   "second_stop": {
+    "stop": "Panoramik",
+    "m": 263,
+    "lines": [
+     "355.4"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Palmer",
+   "dss_region": "4",
+   "dss_number": "7",
+   "live_id": "4_367",
+   "base": [
+    46.569174,
+    11.673448
+   ],
+   "nearest_stop": "Rainel",
+   "stop_lat": 46.570426,
+   "stop_lon": 11.670659,
+   "gtfs_stop_id": "it:22021:2814:0:2194",
+   "feed": "sta",
+   "lines": [
+    "355.4"
+   ],
+   "walk_m_approx": 255,
+   "second_stop": {
+    "stop": "Furdenan",
+    "m": 275,
+    "lines": [
+     "355.4"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Biancaneve",
+   "dss_region": "4",
+   "dss_number": "36",
+   "live_id": "4_383",
+   "base": [
+    46.557439,
+    11.763509
+   ],
+   "nearest_stop": "Col",
+   "stop_lat": 46.559945,
+   "stop_lon": 11.762508,
+   "gtfs_stop_id": "it:22021:2490:0:1789",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 289,
+   "second_stop": {
+    "stop": "Vallunga",
+    "m": 310,
+    "lines": [
+     "357"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Val",
+   "dss_region": "4",
+   "dss_number": "25",
+   "live_id": "4_377",
+   "base": [
+    46.5619,
+    11.770875
+   ],
+   "nearest_stop": "Vallunga",
+   "stop_lat": 46.558798,
+   "stop_lon": 11.767147,
+   "gtfs_stop_id": "it:22021:2491:0:1790",
+   "feed": "sta",
+   "lines": [
+    "357"
+   ],
+   "walk_m_approx": 447,
+   "second_stop": {
+    "stop": "Col",
+    "m": 676,
+    "lines": [
+     "357"
+    ]
+   },
+   "confirm": true,
+   "note": "more than 300 m; check the walking route",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ]
+  },
+  {
+   "lift": "Canazei - Pecol",
+   "dss_region": "5",
+   "dss_number": "101",
+   "live_id": "5_450",
+   "base": [
+    46.474252,
+    11.774829
+   ],
+   "nearest_stop": "Canazei. Impianti Belvedere",
+   "stop_lat": 46.474072,
+   "stop_lon": 11.774719,
+   "gtfs_stop_id": "63",
+   "feed": "tt",
+   "lines": [
+    "B101",
+    "Fassa Skibus (paid)"
+   ],
+   "walk_m_approx": 22,
+   "second_stop": {
+    "stop": "Canazei. Via Pareda",
+    "m": 374,
+    "lines": [
+     "B101"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   ]
+  },
+  {
+   "lift": "Alba - Ciampac",
+   "dss_region": "5",
+   "dss_number": "131",
+   "live_id": "5_442",
+   "base": [
+    46.458203,
+    11.788772
+   ],
+   "nearest_stop": "Alba. Impianti Ciampac",
+   "stop_lat": 46.458437,
+   "stop_lon": 11.789031,
+   "gtfs_stop_id": "60",
+   "feed": "tt",
+   "lines": [
+    "B101",
+    "Fassa Skibus (paid)"
+   ],
+   "walk_m_approx": 33,
+   "second_stop": {
+    "stop": "Penia. Str. Pian Trevisan",
+    "m": 280,
+    "lines": [
+     "B101"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   ]
+  },
+  {
+   "lift": "Alba - Col dei Rossi",
+   "dss_region": "5",
+   "dss_number": "130",
+   "live_id": "5_6484200",
+   "base": [
+    46.45805,
+    11.789865
+   ],
+   "nearest_stop": "Alba. Impianti Ciampac",
+   "stop_lat": 46.458437,
+   "stop_lon": 11.789031,
+   "gtfs_stop_id": "60",
+   "feed": "tt",
+   "lines": [
+    "B101",
+    "Fassa Skibus (paid)"
+   ],
+   "walk_m_approx": 77,
+   "second_stop": {
+    "stop": "Penia. Str. Pian Trevisan",
+    "m": 195,
+    "lines": [
+     "B101"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   ]
+  },
+  {
+   "lift": "Col de Lin",
+   "dss_region": "5",
+   "dss_number": "161",
+   "live_id": "5_468",
+   "base": [
+    46.473834,
+    11.73631
+   ],
+   "nearest_stop": "Campitello. Htl Salvan",
+   "stop_lat": 46.473882,
+   "stop_lon": 11.737634,
+   "gtfs_stop_id": "5962",
+   "feed": "tt",
+   "lines": [
+    "B101"
+   ],
+   "walk_m_approx": 102,
+   "second_stop": {
+    "stop": "Campitello. Piazza",
+    "m": 512,
+    "lines": [
+     "B101"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   ]
+  },
+  {
+   "lift": "Avisio",
+   "dss_region": "5",
+   "dss_number": "162",
+   "live_id": "5_457",
+   "base": [
+    46.474451,
+    11.769202
+   ],
+   "nearest_stop": "Canazei. Via Pareda",
+   "stop_lat": 46.476292,
+   "stop_lon": 11.770949,
+   "gtfs_stop_id": "5805",
+   "feed": "tt",
+   "lines": [
+    "B101"
+   ],
+   "walk_m_approx": 244,
+   "second_stop": {
+    "stop": "Canazei. Impianti Belvedere",
+    "m": 425,
+    "lines": [
+     "B101"
+    ]
+   },
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   ]
+  },
+  {
+   "lift": "Campitello - Col Rodella",
+   "dss_region": "5",
+   "dss_number": "141",
+   "live_id": "5_461",
+   "base": [
+    46.475517,
+    11.745993
+   ],
+   "nearest_stop": "Campitello Impianti/Lifts Col Rodella (Fassa ski bus stop 205, coordinates not published)",
+   "stop_lat": 46.476723,
+   "stop_lon": 11.741524,
+   "gtfs_stop_id": "66",
+   "feed": "tt",
+   "lines": [
+    "Fassa Skibus 1",
+    "2",
+    "3A/3B (high season)"
+   ],
+   "walk_m_approx": null,
+   "second_stop": {
+    "stop": "Campitello. Piazza (TT B101)",
+    "m": 405,
+    "lines": [
+     "B101"
+    ]
+   },
+   "confirm": true,
+   "note": "the ski bus serves a stop named for the lift; its exact position is not in any open feed",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip"
+   ]
+  },
+  {
+   "lift": "Burz",
+   "dss_region": "6",
+   "dss_number": "5",
+   "live_id": "6_509",
+   "base": [
+    46.497054,
+    11.871766
+   ],
+   "nearest_stop": "Arabba (Dolomiti Bus 3, ~3 runs/day)",
+   "stop_lat": 46.497502,
+   "stop_lon": 11.87425,
+   "gtfs_stop_id": "it:22021:1320:0:7342",
+   "feed": "dolomitibus (coord from STA GTFS)",
+   "lines": [
+    "Dolomiti Bus 3"
+   ],
+   "walk_m_approx": 197,
+   "second_stop": {
+    "stop": "Corvara, Boé",
+    "m": 5690,
+    "lines": [
+     "460",
+     "464",
+     "466.1",
+     "466.2"
+    ]
+   },
+   "note": "Arabba has no ski bus; this is the regional line stop",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ],
+   "confirm": true
+  },
+  {
+   "lift": "Portados",
+   "dss_region": "6",
+   "dss_number": "3",
+   "live_id": "6_11724639",
+   "base": [
+    46.4957,
+    11.87446
+   ],
+   "nearest_stop": "Arabba (Dolomiti Bus 3, ~3 runs/day)",
+   "stop_lat": 46.497502,
+   "stop_lon": 11.87425,
+   "gtfs_stop_id": "it:22021:1320:0:7342",
+   "feed": "dolomitibus (coord from STA GTFS)",
+   "lines": [
+    "Dolomiti Bus 3"
+   ],
+   "walk_m_approx": 201,
+   "second_stop": {
+    "stop": "Corvara, Boé",
+    "m": 5843,
+    "lines": [
+     "460",
+     "464",
+     "466.1",
+     "466.2"
+    ]
+   },
+   "note": "Arabba has no ski bus; this is the regional line stop",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ],
+   "confirm": true
+  },
+  {
+   "lift": "Porta Vescovo",
+   "dss_region": "6",
+   "dss_number": "1",
+   "live_id": "6_506",
+   "base": [
+    46.495579,
+    11.874739
+   ],
+   "nearest_stop": "Arabba (Dolomiti Bus 3, ~3 runs/day)",
+   "stop_lat": 46.497502,
+   "stop_lon": 11.87425,
+   "gtfs_stop_id": "it:22021:1320:0:7342",
+   "feed": "dolomitibus (coord from STA GTFS)",
+   "lines": [
+    "Dolomiti Bus 3"
+   ],
+   "walk_m_approx": 217,
+   "second_stop": {
+    "stop": "Corvara, Boé",
+    "m": 5858,
+    "lines": [
+     "460",
+     "464",
+     "466.1",
+     "466.2"
+    ]
+   },
+   "note": "Arabba has no ski bus; this is the regional line stop",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ],
+   "confirm": true
+  },
+  {
+   "lift": "Arabba Fly",
+   "dss_region": "6",
+   "dss_number": "8",
+   "live_id": "6_6495742",
+   "base": [
+    46.499478,
+    11.867366
+   ],
+   "nearest_stop": "Arabba (Dolomiti Bus 3, ~3 runs/day)",
+   "stop_lat": 46.497502,
+   "stop_lon": 11.87425,
+   "gtfs_stop_id": "it:22021:1320:0:7342",
+   "feed": "dolomitibus (coord from STA GTFS)",
+   "lines": [
+    "Dolomiti Bus 3"
+   ],
+   "walk_m_approx": 571,
+   "second_stop": {
+    "stop": "Corvara, Boé",
+    "m": 5431,
+    "lines": [
+     "460",
+     "464",
+     "466.1",
+     "466.2"
+    ]
+   },
+   "note": "Arabba has no ski bus; this is the regional line stop",
+   "method": "straight line from the DSS valley-station point (Open Data Hub) to the nearest stop served in winter (STA GTFS; Trentino GTFS in Fassa)",
+   "source": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen",
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip"
+   ],
+   "confirm": true
+  }
+ ],
+ "not_in_scope_v1": [
+  {
+   "name": "Monte Pana – Saltria ski bus (Alpe di Siusi link)",
+   "note": "paid; Guest Pass not valid; 4 Dec 2026 – 29 Mar 2027; edge/exit link only",
+   "source": "https://www.valgardena.it/en/bus-schedule/"
+  },
+  {
+   "name": "Val Gardena Skibus 11/12/13 (S. Cristina) and Skibus 21 (Selva: Col Raiser – Rainel – Ciampinoi – Dantercepies – Nives)",
+   "note": "listed on valgardena.it for 2026/27 but not in the STA GTFS (likely run by the lift companies); timetables are PDFs under /dl/ (robots-disallowed). Add if the Lead wants them: stops and times need another source.",
+   "source": "https://www.valgardena.it/en/bus-schedule/",
+   "confirm": true
+  },
+  {
+   "name": "Ortisei Skibus 1, 2, 5, 6 (355.1, 355.2 and the Grohmann/Sciron/Meisules lines)",
+   "note": "hamlet feeders, not lift links (except via Piazza S. Antonio / La Curta)",
+   "source": "https://www.valgardena.it/en/bus-schedule/"
+  },
+  {
+   "name": "Lines 350, 351, 360, 172, 180 (regional), 464 (La Val – Longiarù), Fassa lines 6–13 (Pozza–Vigo–Moena–Lusia–San Pellegrino), Pozza road train",
+   "note": "outside the core or not lift links",
+   "source": [
+    "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+    "https://www.fassa.com/en/ski-bus-service"
+   ]
+  },
+  {
+   "name": "Dolomiti Bus S42 Masarè – Alleghe – Malga Ciapela – Seggiovia Padon",
+   "note": "ran 26 Dec 2025 – 22 Mar 2026; not listed for 2026/27",
+   "source": "https://dolomitibus.it/it/skibus-2026",
+   "confirm": true
+  }
+ ],
+ "gaps": [
+  "2026/27 Val Gardena and Alta Badia winter timetables (from 13 Dec) are not yet in the STA GTFS; re-pull the GTFS after 13 Dec. Times for 353, 354, 355.x and N352 are last winter's.",
+  "valgardena.it timetable PDFs (/dl/) not read because robots.txt disallows /dl/.",
+  "Fassa ski-bus stop coordinates: 2 core stops (Campitello Impianti Col Rodella, Penia Piccola Cèsa) have none; Overpass/OSM was unreachable during this run.",
+  "Operator of the Fassa ski bus not named on fassa.com.",
+  "STA GTFS licence not confirmed on an official page.",
+  "No official missed-last-lift service found."
+ ],
+ "sources": [
+  "ftp://ftp.sta.bz.it/gtfs/google_transit.zip",
+  "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip",
+  "https://www.valgardena.it/en/bus-schedule/",
+  "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/mobility-in-the-valley",
+  "https://www.altabadia.org/en/how-to-get-to-alta-badia-dolomites/mobility/south-tyrol-guest-pass",
+  "https://www.fassa.com/en/ski-bus-service",
+  "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_03122026-18122026_15032027-04042027.pdf",
+  "https://www.fassa.com/02-file-documenti-APT/PIANIFICA/COME%20MUOVERSI/Skibus/Penia-Alba-Canazei-Campitello-Mazzin-Pera-Pozza-Vigo_AR_19122026-14032027.pdf",
+  "https://dolomitibus.it/it/linee-extraurbane-invernale-2026",
+  "https://dolomitibus.it/it/skibus-2027",
+  "https://www.seceda.it/en/info",
+  "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen"
+ ]
+}
