@@ -16,7 +16,7 @@ The iOS app is the same map and planner as the website, wrapped in a native shel
 | Export compliance | `ITSAppUsesNonExemptEncryption = false` (standard HTTPS only) |
 | Privacy manifest | `App/PrivacyInfo.xcprivacy`: no tracking; email address and user content collected for app functionality; UserDefaults reason CA92.1 |
 | Build check | Release archive builds cleanly with Xcode 27.2 (unsigned test archive, Nov 2026) |
-| Offline | three.js and the Archivo font are bundled inside the app, so it makes no CDN or Google Fonts calls |
+| Offline | three.js and the Archivo font are bundled inside the app, so it makes no CDN or Google Fonts calls. Ski-area maps are not bundled: each is downloaded from the website the first time it's opened and kept on the phone for offline use (see [REMOTE_AREAS.md](REMOTE_AREAS.md)) |
 | Trip API | Accepts the app's origin (`capacitor://localhost`) |
 | Privacy policy | https://brennerjames4-png.github.io/SkiTrip/privacy.html |
 | Support URL | https://github.com/brennerjames4-png/SkiTrip/issues |
@@ -93,6 +93,7 @@ Every time the website changes, run `python3 source/pipeline/publish.py` and the
 
 | Guideline | Risk | How it's handled |
 |---|---|---|
+| 2.5.2 Software requirements | Downloading code that changes the app | Only map data is downloaded (JSON and base64 text: heightmap, runs, lifts, places), never JavaScript or HTML; the app's code is all in the build. A new live-status source needs an app update. Release builds have no App Transport Security exception (test builds made with `AREA_BASE=http://…` add `NSAllowsLocalNetworking`; never submit one). See [REMOTE_AREAS.md](REMOTE_AREAS.md) |
 | 4.2 Minimum functionality | Apple rejects apps that are "just a website" | Interactive 3D map, offline use, routing with lift times, native location, shared planning |
 | 2.1 Completeness | Crashes, placeholder content, broken links | Use a demo trip with real names; test on a real phone first |
 | 4.0 Design | Web-page look | Native-style search, chips, bottom sheet, 44 pt tap targets, safe areas around the notch and home bar, no browser pop-ups, no long-press web callouts |
