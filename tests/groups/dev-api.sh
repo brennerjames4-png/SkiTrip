@@ -14,5 +14,5 @@ M=../../db/migrations
 PGOPTIONS=--client-min-messages=warning psql -h "$D" -p "$PORT" -U postgres -q -v ON_ERROR_STOP=1 \
   -c 'create schema neon_auth; create table neon_auth."user" (id text primary key);' \
   -f $M/001_schema.sql -f $M/002_seed.sql -f $M/003_location_sharing.sql -f $M/005_expert_level.sql -f $M/007_plan_item_region.sql \
-  -f $M/014_plan_item_party_size.sql postgres
+  -f $M/014_plan_item_party_size.sql -f $M/015_advanced_plus.sql postgres
 node dev-api.mjs

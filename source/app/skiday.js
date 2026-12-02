@@ -18,7 +18,7 @@ const hyp=Math.hypot;
 // geo: {xy(lat,lon)->[x,z] metres, elev(x,z)->m|null, inside(x,z)->bool, runs:[{a,n,no,k,p:[x,z,...]}], lifts:[{n,a,m,p}],
 //       towns:[{n,k,x,z}], venues:[{n,x,z,ap}] (huts and bars, for naming stops), clock(ms)->{h} (local hour, for lunch / après),
 //       resort:{subArea: resort name} (for the activity title), name (the ski area, when no run is matched)}
-// Expert skiers (setLevel('expert')): a steady descent away from any piste also counts as a run (off-piste).
+// Advanced Plus skiers (setLevel('advanced_plus'), formerly 'expert'): a steady descent away from any piste also counts as a run (off-piste).
 function init(geo){const idx=new Map(),R=C.runNear+C.slack+10,cs=C.cell;
  const add=(kind,id,P)=>{let s=0;const len=[0];for(let k=2;k<P.length;k+=2){s+=hyp(P[k]-P[k-2],P[k+1]-P[k-1]);len.push(s)}
   for(let k=0;k+3<P.length;k+=2){const ax=P[k],az=P[k+1],bx=P[k+2],bz=P[k+3],sg={kind,id,ax,az,bx,bz,s0:len[k/2],L:hyp(bx-ax,bz-az)};
@@ -27,7 +27,7 @@ function init(geo){const idx=new Map(),R=C.runNear+C.slack+10,cs=C.cell;
  const lifts=(geo.lifts||[]).map((L,id)=>({n:L.n,a:L.a,m:L.m||5,len:add('lift',id,L.p),top:[L.p[L.p.length-2],L.p[L.p.length-1]],bot:[L.p[0],L.p[1]]}));
  const runs=(geo.runs||[]).map((r,id)=>{add('run',id,r.p);return{a:r.a,n:r.n,no:r.no,k:r.k}});
  G={xy:geo.xy,elev:geo.elev||(()=>null),inside:geo.inside||(()=>true),towns:geo.towns||[],venues:geo.venues||[],clock:geo.clock||null,resort:geo.resort||{},name:geo.name||'the ski area',lifts,runs,idx};return G}
-function setLevel(k){C.offPiste=k==='expert'}
+function setLevel(k){C.offPiste=k==='advanced_plus'||k==='expert'}   // 'expert': phones not yet moved to the new name (plan.js maps it once)
 // The lift a position is on, if any: how far along it (s, from the bottom station), its length, and the seconds left to the
 // top at the lift's own speed (ride time m minutes over its length). Used to keep GPS coarse during the ride.
 function liftAt(x,z,maxD=40){const nb=near(x,z);if(!nb.lift||nb.lift.d>maxD)return null;const L=G.lifts[nb.lift.id],v=L.len/(L.m*60);
@@ -64,7 +64,7 @@ function label(P){const n=P.length,L=new Array(n),cum=[0];for(let i=1;i<n;i++)cu
     // riding a gondola down: steady, straight, along the line, and not on top of a piste
     else if(ds<=-C.liftProg&&v<=-C.liftClimb&&straight>.97&&(!nb.run||nb.run.d>40))k='lift'}}
   if(!k&&nb.run&&nb.run.d<=C.runNear+sl&&spd>=C.runSpeed&&v<=C.runClimbMax)k='run';
-  // expert: off-piste, a steady descent anywhere in the ski area away from lifts and towns
+  // Advanced Plus: off-piste, a steady descent anywhere in the ski area away from lifts and towns
   if(!k&&C.offPiste&&spd>=C.runSpeed&&v<=-C.offDrop&&G.inside(p.x,p.z)&&!inTown(p.x,p.z))k='run';
   if(!k&&!G.inside(p.x,p.z))k='out';
   if(!k&&inTown(p.x,p.z))k='town';
