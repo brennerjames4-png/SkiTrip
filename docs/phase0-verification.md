@@ -114,3 +114,23 @@ python3 -m http.server 8773 --bind 127.0.0.1 &  NODE_PATH=tests/strava/node_modu
 python3 -m http.server 8774 --bind 127.0.0.1 &  (cd tests/strava && BASE=http://127.0.0.1:8774/ npm test)
 python3 -m http.server 8772 --bind 127.0.0.1 &  PW=$PWD/tests/strava/node_modules/playwright-core/index.mjs node source/pipeline/perf_bench.mjs after
 ```
+
+## Shared changes for new areas (2 Dec 2026, branch `phase1/pipeline`)
+
+Changes: forest from `forest.txt` (ESA WorldCover) when an area has one; per-lift `season {from, to}`; live-status
+adapters and trip API sources for Livigno (skipasslivigno.com), Ski Arlberg (skiarlberg.at tables) and Tignes–Val d'Isère
+(Lumiplan Lumiplay, tignes.net fallback), parsers shared in `source/app/live_parsers.js`; one retry for a failed area-file
+request. **Before** = `phase1/pipeline` at `eb2be43`; **after** = the same with these commits, both built with `publish.py`.
+
+| Check | Before | After | Same? |
+|---|---|---|---|
+| Campiglio screenshots (14) | taken twice (A, B) | taken once | **Yes**: overview, route and walk identical; the rest within the run-to-run noise A vs B shows (moving skiers and cabins, the 1 px hut / town label shift) |
+| Behaviour fingerprint (90 routes, seasons, lift days, run lengths, places, menus, help text) | `fingerprint.mjs` | `fingerprint.mjs` | **Yes**: identical, no differences at all |
+| `nav_harness.cjs` | ALL OK | ALL OK | **Yes** (a first baseline run failed once on a dropped request for the area files in the geolocation page; re-run ALL OK; that is why the loader now retries once) |
+| `tests/strava` | 16/16, UI check passed, server 1/15 | 16/16, UI check passed, server 1/15 | **Yes** (server: no Strava actions on this branch's API, as on main) |
+| `area_switch.mjs` (stub ↔ Campiglio, storage kept) | — | 17/17 | Pass |
+| `tests/live/live.test.mjs` (new) | — | 7/7 | Pass: parsers on the researchers' saved samples (Livigno 32 lifts, 21 open, hours from every card; Arlberg 85 lifts + 205 runs by id, 55 ski routes, 1 Unknown; Lumiplay 341 items, 69 open/planned; tignes.net names and statuses); the API copy of the parsers is current; `lift_status` per area with mocked sources, 10-minute cache, failed reads not retried within 10 minutes, Tignes fallback, unknown area 404 |
+
+New areas in the browser (checked with the saved Livigno sample and the stub; no console errors):
+- Livigno: the saved skipasslivigno rows match 31 of 32 lifts by number (the Olympic Park chair, lift 26, is not on the map yet); 155 run pieces get a status from the lifts that serve them (66 of 74 named runs open with 21 lifts open); run cards say "Lift open" / "Lifts closed"; the help text credits Skipass Livigno; lift cards show their own season (e.g. "season 5 Dec–2 May"). The valley floor and the town are now clear of trees, and the forest sits on the slopes where WorldCover has it.
+- Livigno has no green runs or ski routes in its data, so its legend is unchanged. The stub (one `G`, one `U`) shows Green and Ski route in the legend and the ski-a-run menu, draws the ski route dashed, and Easiest and No blacks both take the green run ("green runs only").
