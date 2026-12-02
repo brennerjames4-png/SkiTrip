@@ -273,6 +273,7 @@ def main():
         avg = max(0.0, drop / max(L, 1) * 100)
         mx = steepest(h, s, WIN_MAX) if n >= 2 else 0.0
         p50 = steepest(h, s, WIN_PITCH) if n >= 2 else 0.0
+        p50 = max(p50, avg)          # a window never reads gentler than the whole run (short runs: windows don't tile it)
         mx = max(mx, p50)
         da = ASPECT_D.get(src, ASPECT_D_DEFAULT)
         gx = (H[1] - H[2]) / (2 * da); gy = (H[3] - H[4]) / (2 * da)      # dh/deast, dh/dnorth
@@ -300,6 +301,8 @@ def main():
     print(f'wrote {dest} ({dest.stat().st_size // 1024} KB): {len(runs)} runs, sources {used}; drawn uphill: {len(ups)}', file=sys.stderr)
     if ups: print('  uphill:', ups[:20], file=sys.stderr)
     if a.check or (d / 'research/gradients.json').exists():
+        global SHOW
+        if a.check: SHOW = 10 ** 6
         print(check(a.slug, data, out, profiles))
 
 
@@ -435,6 +438,9 @@ def derived(slug, data, out, profiles):
             f'Official top–bottom / ours (m) | Result |\n|---|---|---|---|---|---|---|---|---|\n' + '\n'.join(lines) + '\n\n')
 
 
+SHOW = 30
+
+
 def disagreements(data, out):
     """named runs whose steepness disagrees with their colour (PLAN §4 step 4)"""
     NR = named_runs(data, out['facts'])
@@ -448,8 +454,9 @@ def disagreements(data, out):
         elif r['k'] == 'K' and v['max'] < 30 and v['len'] > 200:
             easy.append(f"| {nm} | black | {v['avg']:.0f} | {v['max']:.0f} | {v['pitch50']:.0f} | {', '.join(v['src'])} |")
     h = '| Run | Colour | Avg % | Max % (20 m) | Pitch 50 m % | Terrain |\n|---|---|---|---|---|---|\n'
-    s = f'Steeper than the colour suggests (blue/green/path with max > {BEGINNER_MAX + 5}% or pitch50 > {BEGINNER_PITCH50 + 5}%; red with max > {INTERMEDIATE_MAX + 5}%): {len(steep)}\n\n'
-    s += (h + '\n'.join(steep) + '\n\n') if steep else ''
+    s = (f'Steeper than the colour suggests (blue/green/path with max > {BEGINNER_MAX + 5}% or pitch50 > {BEGINNER_PITCH50 + 5}%; '
+         f'red with max > {INTERMEDIATE_MAX + 5}%): {len(steep)} named runs' + (f', steepest {SHOW} shown (the full list: run_facts.py --check)' if len(steep) > SHOW else '') + '\n\n')
+    s += (h + '\n'.join(steep[:SHOW]) + '\n\n') if steep else ''
     s += f'Gentler than the colour suggests (black, longer than 200 m, max under 30%): {len(easy)}\n\n'
     s += (h + '\n'.join(easy) + '\n') if easy else ''
     return s
