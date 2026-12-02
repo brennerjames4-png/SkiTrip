@@ -6,10 +6,11 @@
 // Each point is labelled from a ±20 s window: 'lift' (moving steadily along a lift line, climbing), 'run' (near a piste,
 // moving, not climbing), 'out' (outside the mapped area), 'town', 'idle' or 'other'. Short blips are absorbed into their
 // neighbours, lifts must last a minute and climb 30 m, and a "run" is everything you ski between two lift rides that
-// drops at least 50 m. Elevation for detection comes from the map's terrain model (steady), GPS altitude is the fallback.
+// drops at least 50 m and stays on the pistes (a bus, a car, a walk through town or a long stretch away from any piste ends
+// it). Elevation for detection comes from the map's terrain model (steady), GPS altitude is the fallback.
 const SkiDay=(()=>{
 const C={offPiste:false,offDrop:.4,stopMin:240,venueNear:110,maxAcc:60,win:20,liftNear:40,runNear:80,slack:25,liftProg:.6,liftClimb:.2,runSpeed:1.8,runClimbMax:.15,idleSpeed:.6,
- minSeg:25,liftMinDur:60,liftMinClimb:30,runMinDrop:50,startDrop:40,gap:300,cell:150,
+ minSeg:25,offRunM:300,hopS:120,liftMinDur:60,liftMinClimb:30,runMinDrop:50,startDrop:40,gap:300,cell:150,
  thinM:5,thinS:20,preS:480,moveM:30,stopS:90*60,leftS:20*60,cutH:18,armH:7.5};
 let G=null;
 const hyp=Math.hypot;
@@ -92,7 +93,15 @@ function summarize(raw){const P=prep(raw),S=segments(P);let runs=0,vert=0,dist=0
  const close=()=>{if(cur&&cur.drop>=C.runMinDrop){runs++;const nm=Object.entries(cur.names).filter(e=>e[1]>=Math.max(60,cur.dist*.2)).sort((a,b)=>cur.first[a[0]]-cur.first[b[0]]).map(e=>e[0]);
    list.push({t0:cur.t0,t1:cur.t1,name:nm.slice(0,3).join(' → ')||(cur.off>cur.dist*.5?'Off-piste':'Connecting runs'),k:cur.k,drop:Math.round(cur.drop),dist:Math.round(cur.dist),top:+cur.top.toFixed(1),off:cur.off>=cur.dist*.3})}
   cur=null};
- for(const s of S){if(s.k==='lift'){close();if(s.drop<0)lifts++;moving+=s.t1-s.t0}
+ // off the piste network: town (a bus or a walk through the village), outside the area, a long stretch on the move away
+ // from any piste (a bus or car on the road), and a short "run" between two of those with no lift ride since the last run
+ // (the bus passing a piste on its way down the valley)
+ const offNet=s=>s&&(s.k==='town'||s.k==='out'||(s.k==='other'&&path(P,s.i0,s.i1)>=C.offRunM));
+ let lifted=true;const off=S.map((s,i)=>{if(s.k==='lift'){lifted=true;return false}
+  const o=offNet(s)||(s.k==='run'&&!lifted&&s.t1-s.t0<C.hopS&&offNet(S[i-1])&&(!S[i+1]||offNet(S[i+1])));if(s.k==='run'&&!o)lifted=false;return!!o});
+ for(const [i,s] of S.entries()){if(s.k==='lift'){close();if(s.drop<0)lifts++;moving+=s.t1-s.t0}
+  // leaving the piste network ends the run (standing still on the piste doesn't)
+  else if(off[i])close();
   else if(s.k==='run'){const d=Math.max(0,s.drop),len=path(P,s.i0,s.i1);vert+=d;dist+=len;moving+=s.t1-s.t0;
    if(!cur)cur={t0:s.t0,t1:s.t1,drop:0,dist:0,top:0,names:{},first:{},off:0,kw:{},k:null};cur.t1=s.t1;cur.drop+=d;cur.dist+=len;
    const m=P[(s.i0+s.i1)>>1],nb=near(m.x,m.z),r=nb.run&&G.runs[nb.run.id],res=r&&G.resort[r.a];if(res)area[res]=(area[res]||0)+d+1;

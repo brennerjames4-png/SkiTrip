@@ -100,28 +100,52 @@ def roads(osm, fr, cfg):
 
 
 def _hm(s):
-    h, m = s.split(':'); return int(h) * 60 + int(m)
+    m = re.match(r'\s*(\d{1,2})[:.](\d\d)', str(s))        # "06:35*" (marked runs) reads as 06:35
+    return int(m.group(1)) * 60 + int(m.group(2))
 
 
 def links(transport, lifts, cfg, log):
     """walk and bus links between lift bottom stations (roads.json links); suspended lines go to suspendedLinks"""
-    by_no = {L['no']: L for L in lifts if L.get('no')}
-    groups = []                                           # (lift names, stop name, lines)
+    from .pistes import norm
+    by_no = {str(L['no']).lower(): L for L in lifts if L.get('no')}
+    by_id = {str(L['id']): L for L in lifts if L.get('id')}
+    by_nm = {norm(L['n']): L for L in lifts}
+    def find_lift(tok):
+        """a lift_access entry names a lift by number, live id or name (short forms: unique name prefix)"""
+        t = str(tok).strip()
+        if t.lower() in by_no: return by_no[t.lower()]
+        if t in by_id: return by_id[t]
+        k = norm(t)
+        if k in by_nm: return by_nm[k]
+        c = [L for n, L in by_nm.items() if k and (n.startswith(k) or n.replace(' ', '').startswith(k.replace(' ', '')))]
+        return c[0] if len(c) == 1 else None
+    groups = []                                           # (lift names, stop keys, line labels)
     for a in transport.get('lift_access', []):
-        names = [by_no[n]['n'] for n in re.split(r'[/,]\s*', str(a['lift'])) if n in by_no]
+        L = None
+        for k in ('id', 'live_id', 'intermaps_id', 'lumiplan_id'):
+            if a.get(k) and str(a[k]) in by_id: L = [by_id[str(a[k])]]; break
+        if not L:
+            one = find_lift(a['lift'])
+            L = [one] if one else [x for x in (find_lift(t) for t in re.split(r'\s*[/,]\s*', str(a['lift']))) if x]
+        names = list(dict.fromkeys(x['n'] for x in L))
         if not names: log.append(('transport', 'lift', f"lift_access {a['lift']}: no such lift on the map")); continue
-        stops = [s.strip() for s in a['stop'].split(';')]
-        lines = [l.strip() for l in a['lines'].split(',')]
+        stops = {norm(x) for x in a['stop'].split(';') if x.strip()}
+        lines = [l.strip() for l in str(a['lines']).split(',') if l.strip()]
         groups.append(dict(lifts=names, stops=stops, lines=lines))
     def line_ids(lbl):
-        return [l for l in transport['lines'] if l['id'] == lbl or l['id'].startswith(lbl + '-') or l['id'].startswith(lbl)]
+        """a label is a line's ref ("760", "Dorfbus") or its id or id prefix ("blu", "trepalle")"""
+        lo = lbl.lower()
+        return [l for l in transport['lines'] if str(l.get('ref') or '').lower() == lo or l['id'] == lbl
+                or l['id'].startswith(lbl + '-') or (not l.get('ref') and l['id'].startswith(lbl))]
+    def skeys(st):
+        return {norm(st.get(k)) for k in ('name', 'osm_name', 'name_ascii') if st.get(k)}
     def ride(line, sa, sb):
-        T = [(s['name'], s.get('first')) for s in line['stops']]
+        T = [(skeys(s), s.get('first')) for s in line['stops']]
         best = None
         for i, (na, ta) in enumerate(T):
-            if na not in sa or not ta: continue
+            if not (na & sa) or not ta: continue
             for j, (nb, tb) in enumerate(T):
-                if j <= i or nb not in sb or not tb: continue
+                if j <= i or not (nb & sb) or not tb: continue
                 d = _hm(tb) - _hm(ta)
                 if d < 0: d += 24 * 60
                 if best is None or d < best: best = d
@@ -130,7 +154,7 @@ def links(transport, lifts, cfg, log):
     for i, A in enumerate(groups):
         for B in groups[i + 1:]:
             best = None
-            for lbl in set(A['lines']) & set(B['lines']):
+            for lbl in sorted(set(A['lines']) & set(B['lines'])):      # sorted, so equal times always pick the same line
                 for line in line_ids(lbl):
                     if line.get('status') == 'suspended': continue
                     r = ride(line, A['stops'], B['stops'])
@@ -139,7 +163,7 @@ def links(transport, lifts, cfg, log):
                     if rr is None: continue
                     wait = (line.get('every_min') or cfg.get('busWaitDefaultMin', 40)) / 2
                     t = (rr + wait) * 60
-                    if best is None or t < best[0]: best = (round(t), line['name'])
+                    if best is None or (round(t), line['name']) < best: best = (round(t), line['name'])
             if best:
                 out.append(dict(a=A['lifts'][0], b=B['lifts'][0], kind='bus', t=best[0], line=best[1]))
             pa, pb = lifts_xy[A['lifts'][0]], lifts_xy[B['lifts'][0]]
@@ -149,8 +173,8 @@ def links(transport, lifts, cfg, log):
     # suspended shuttles (e.g. Livigno Skilink): kept for the record, not routed
     for line in transport['lines']:
         if line.get('status') != 'suspended': continue
-        names = [s['name'] for s in line['stops']]
-        gs = [g for g in groups if set(g['stops']) & set(names)]
+        names = set().union(*[skeys(s) for s in line['stops']]) if line['stops'] else set()
+        gs = [g for g in groups if g['stops'] & names]
         for i, A in enumerate(gs):
             for B in gs[i + 1:]:
                 sus.append(dict(a=A['lifts'][0], b=B['lifts'][0], kind='bus', line=line['name'], status='suspended'))

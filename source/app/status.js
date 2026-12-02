@@ -16,6 +16,8 @@ const LIVE_KEY=RKEY('urc_live'),LIVE_EVERY=10*60e3;
 // The trip API only answers origins it accepts (the live site and the local preview on :8765), so other local test servers
 // don't log refused requests.
 const LIVE_SERVER=/github\.io$/.test(location.hostname)||location.port==='8765';
+// a closing time at or before the opening one is after midnight ("07:00 - 01:00": the Lech–Oberlech village cable car)
+const liveTo=hr=>{const f=+hr[1]*60+ +hr[2],t=+hr[3]*60+ +hr[4];return(t<=f?t+1440:t)*60};
 const liveNrm=s=>(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const LIVE_CFG=REG.live||null;
 
@@ -42,7 +44,7 @@ const skiit={
    liftObjs.forEach((o,i)=>{const L=o.L,nm=liveNrm(L.n);let sc=h.length>=2?Math.abs(L.zb-h[0])+Math.abs(L.zt-h[1]):200;if(xn&&(nm===xn||nm.includes(xn)||xn.includes(nm)))sc-=40;if(sc<bs){bs=sc;best=i}});
    if(best<0||bs>30){c.unmatched.push(x.name);return}
    c.lifts[1]++;if(x.open)c.lifts[0]++;
-   const hr=x.hrs.match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/),v={open:x.open,hrs:x.hrs,from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?(+hr[3]*60+ +hr[4])*60:null};
+   const hr=x.hrs.match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/),v={open:x.open,hrs:x.hrs,from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null};
    const prev=lifts.get(best);if(!prev||x.open)lifts.set(best,v)});   // listed twice (the Pinzolo link): open wins
   const S=items.filter(x=>x.kind==='slopes'),byKey=new Map(),byNo=new Map(),nNo=new Map();
   S.forEach(x=>{if(!x.no)return;const k=am[x.area]+'|'+x.no;if(!byKey.has(k))byKey.set(k,x);if(!byNo.has(x.no))byNo.set(x.no,x);nNo.set(x.no,(nNo.get(x.no)||0)+1)});
@@ -55,7 +57,7 @@ const skiit={
 // ---------- helpers for the adapters below (their parsers are in live_parsers.js, shared with the trip API) ----------
 // Every source is read at most once per LIVE_EVERY per area: the trip API caches per area, and the app keeps its last
 // reading (with its time) on the phone and doesn't fetch again before that (liveRefresh).
-const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?(+hr[3]*60+ +hr[4])*60:null}};
+const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null}};
 // lift names without the type words, so "Teola Pianoni bassi chair lift" or "TSD DES LANCHES" compare with the map's names
 const liftNrm=s=>liveNrm(String(s||'').replace(/\b(chair ?lift|drag ?lift|gondola|cable ?car|ski ?lift|t-bar|funicular|tsd|ts|tc|tk|tph|tp|t[ée]l[ée]si[èe]ge( d[ée]brayable)?|t[ée]l[ée]ski|t[ée]l[ée]cabine|t[ée]l[ée]ph[ée]rique)\b/gi,''));
 // the source's id for a lift or run: data.json "id", else lifts_official.json liveId / intermaps_id / lumiplan_id
