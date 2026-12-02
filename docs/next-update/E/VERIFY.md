@@ -120,3 +120,35 @@ I drove the real `db/api/index.mjs` with no `DATABASE_URL` against **live Open-M
 - **Station data outside the archives.** As the builder states: Campiglio and Livigno only have 1 Feb–15 Mar 2026; there are no licensed Lech/Zürs stations; and no Courchevel/Méribel hourly station. C-LAEF can't be scored until this winter accumulates.
 - **Feeding B and C.** Those workstreams aren't built; only the exported functions were checked.
 - **`tests/groups/dev-api.sh` harness for weather.** The page only asks for weather on github.io, port 8765 or native (`SERVER` in `wx.js`), so the 8781 harness never shows it. I used a static server on 8765 with the API mocked, as `chip.check.mjs` does.
+
+## Re-check, 2 Dec 2026 (after 190290e and 50cc25f)
+
+I re-checked the fixes by trying them again, the same way as the first pass (headless Chromium at 390×844, API mocked from W4's fixtures; my own scripts, not committed).
+
+| Fix | Result | Evidence |
+|---|---|---|
+| 2. Inversion note only where it applies | **fixed** | Campiglio inversion fixture (inversion 801→1,374 m), at 08:00 and 08:30. **Pradalago** (1,548→2,110 m) card: "Base 2°, top 2°, feels −3° in the wind", with no note (`recheck-card-pradalago.jpg`). On the ride the chip shows no note at 1,577 / 1,838 / 2,112 m. **Daolasa 1** (814→1,376 m) card: "Base 3°, top 7°, feels 3° in the wind · warmer up high today" (`recheck-card-daolasa1.jpg`). Ride chip: 4° "warmer up high" at 841 m, 6° "warmer up high" at 1,103 m, 7° with no note at 1,378 m, the top of the warm layer (`recheck-ride-daolasa1-*.jpg`). The map-view chip at 1,550 m (above the layer) shows no note. The Tignes normal-day card in `chip.check.mjs` no longer says "warmer up high today". |
+| 3. BACKTEST "now" caveat | **fixed** | BACKTEST.md now opens with "What this measures: accuracy for 'now', not for 12–48 hours ahead", names the archive's first-hours stitching and the previous-runs API as the way to measure later hours. The script docstring says the same and notes that despike is skipped. |
+| 4. Stable backtest cache | **fixed** | Two separate Python runs for Campiglio against an empty cache folder: run 1 made 11 downloads in 11 s; run 2 made 0 downloads in 2 s. Both gave MAE 1.18 and 28 %, and there is one archive file per key (sha1). |
+| 5. Single-node lapse fallback | **fixed** | `profileFn` returns null with fewer than 2 nodes; `lapse1` is gone from `wxpoint.js` and the API copy. |
+| 6. Age wording | **fixed** | A 40 h old saved profile shows "40 h old". |
+| 7. "Forecast ended" | **fixed** | A 60 h old saved profile with no signal shows "--° · Forecast ended · updates with signal". |
+| 8. Dev-view legend | **fixed** | The legend "━ now ━ +3 h ━ +6 h ━ +9 h ━ +12 h ● sample points (now)" is under the chart. |
+| 9. Time zones in the toast | **fixed** | The chip-tap toast reads "19:17 · Sun has set. Forecast from 19:17." and the dev view says "fetched … 19:17:39". Both are in the area's time zone (Europe/Rome) on a device set to Asia/Jerusalem. |
+
+Tests after the fixes: `node --test tests/weather/*.test.mjs` 17/17; `node tests/weather/chip.check.mjs` passed; `tests/live` 7/7; `tests/groups` 9/9; `validate_check.py` all 6 areas; `run-db-test.sh` 5/5. A fresh `python3 source/pipeline/publish.py` gives **no diff** against the committed output. The page made 0 Open-Meteo calls and threw no errors. I did not re-run `app.check.mjs`: the fixes don't touch area loading, and it passed in the first pass.
+
+### Accuracy, judged as the plan defines done
+
+§8 says "Weather backtest meets section 2E targets per area, **or the gap is explained**", and the BE card in §10.5 says "backtest targets met **or gap explained**". **The gap is explained honestly and adequately**:
+- The numbers reproduce exactly from a fresh download.
+- The "model asked directly at the stations" reference rows show the shortfall comes from the forecast models, not the app's profile. The models get 3–43 % of inversion pair-hours right even at the stations' own positions.
+- The per-station errors pin it on valley cold pools and exposed or low-class sites.
+- The point-choice and setting experiments are shown.
+- The data gaps are listed per area.
+- The "now"-only scope is now stated.
+- A concrete fix (station nowcast) is proposed and correctly marked as needing the owner.
+
+My own extra check supports their claim that the note is trustworthy when it appears: when "warmer up high" shows, the stations confirm an inversion 75–100 % of the time.
+
+**Final verdict: PASS.** Every §2E item is demonstrable, and the accuracy item is met in the plan's "or the gap is explained" sense. **For the owner**, not this session: the 80 % inversion target and the French MAE target are still not met. Meeting them means adding the live-station correction in the trip API (it needs a go-ahead and, for France, the Météo-France API account).
