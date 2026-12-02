@@ -5,7 +5,7 @@
 // github.io page. The function keeps the signed session cookie value and hands it to the client as an opaque token; the
 // client sends it back as `Authorization: Bearer <token>` and the function checks it with Neon Auth (cached briefly).
 //
-// POST JSON {action, ...}. Public: regions, lift_status {region?} (live lifts and slopes; Campiglio from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
+// POST JSON {action, ...}. Public: regions (also GET ?action=regions, cacheable 5 min), lift_status {region?} (live lifts and slopes; Campiglio from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
 // Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
 //   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id},
 //   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
@@ -229,11 +229,23 @@ const PUBLIC = {
     if (!c.items) throw new Bad('Live status is unavailable right now', 503);
     return { region, at: c.at, items: c.items };
   },
+  // The ski-area list. Old apps read slug, name, country, center_lat/lon, map_version and areas from `regions`; those
+  // stay. The app catalogue (008) adds per area: v (content version = map_version), files [{name, bytes}], bytes, region
+  // (region.json), minApp, sort. `regions` lists only areas switched on; `hidden` lists the switched-off ones (the app
+  // uses it to hide an area its built-in list still has). Before 008 is applied it answers the old way.
   async regions() {
-    return { regions: await many(`select r.slug, r.name, r.country, r.center_lat, r.center_lon, r.map_version,
-        coalesce((select json_agg(json_build_object('name', a.name, 'open', a.season_open, 'close', a.season_close) order by a.name)
-                  from region_areas a where a.region_id = r.id), '[]'::json) as areas
-      from regions r order by r.name`) };
+    const areas = `coalesce((select json_agg(json_build_object('name', a.name, 'open', a.season_open, 'close', a.season_close) order by a.name)
+                  from region_areas a where a.region_id = r.id), '[]'::json) as areas`;
+    let rows;
+    try {
+      rows = await many(`select r.slug, r.name, r.country, r.center_lat, r.center_lon, r.map_version, ${areas},
+          r.map_version as v, r.files, r.bytes, r.region_json as region, r.hidden, r.min_app as "minApp", r.sort_order as sort
+        from regions r order by r.sort_order, r.name`);
+    } catch (e) {
+      if (!/column .* does not exist/i.test(e.message)) throw e;
+      return { regions: await many(`select r.slug, r.name, r.country, r.center_lat, r.center_lon, r.map_version, ${areas} from regions r order by r.name`) };
+    }
+    return { format: 1, regions: rows.filter(r => !r.hidden), hidden: rows.filter(r => r.hidden) };
   },
   async auth_send(b) {
     const email = str(b.email, 254, 'email');
@@ -462,24 +474,33 @@ const PRIVATE = {
 };
 
 function cors(origin) {
-  const h = { 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' };
+  const h = { 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' };
   if (ORIGINS.has(origin)) h['Access-Control-Allow-Origin'] = origin;
   return h;
 }
-const json = (body, status, origin) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...cors(origin) } });
+const json = (body, status, origin, extra = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...cors(origin), ...extra } });
+// the area list changes only when an area is published or switched: browsers and caches may keep it for 5 minutes
+const CATALOGUE_CACHE = { 'Cache-Control': 'public, max-age=300' };
 
 export default {
   async fetch(request) {
     const origin = request.headers.get('origin') || '';
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
-    if (request.method === 'GET') return json({ ok: true, service: 'skitrip trip api' }, 200, origin);
+    if (request.method === 'GET') {
+      // GET ?action=regions: the same area list as POST {action:'regions'}, cacheable
+      if (new URL(request.url).searchParams.get('action') === 'regions') {
+        try { if (!SQL_URL) throw new Error('DATABASE_URL missing'); return json(await PUBLIC.regions({}), 200, origin, CATALOGUE_CACHE); }
+        catch (e) { console.error(e); return json({ error: 'Server error' }, 500, origin); }
+      }
+      return json({ ok: true, service: 'skitrip trip api' }, 200, origin);
+    }
     if (request.method !== 'POST') return json({ error: 'POST only' }, 405, origin);
     try {
       if (!SQL_URL) throw new Error('DATABASE_URL missing');
       const raw = await request.text();
       if (raw.length > 20000) throw new Bad('Request too large', 413);
       const b = JSON.parse(raw || '{}');
-      if (Object.hasOwn(PUBLIC, b.action)) return json(await PUBLIC[b.action](b), 200, origin);
+      if (Object.hasOwn(PUBLIC, b.action)) return json(await PUBLIC[b.action](b), 200, origin, b.action === 'regions' ? CATALOGUE_CACHE : {});
       if (!Object.hasOwn(PRIVATE, b.action)) throw new Bad('Unknown action');
       const user = await userFor(request);
       const me = await profileFor(user);
