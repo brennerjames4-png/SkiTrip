@@ -1,9 +1,250 @@
 # Les 3 Vallées: region notes
 
+All eight resorts: Courchevel (1850, Moriond 1650, Village 1550, Le Praz 1300), La Tania, Méribel (with Mottaret and Méribel
+Village), Brides-les-Bains (Olympe gondola only, no pistes), Saint-Martin-de-Belleville, Les Menuires (Croisette, Bruyères,
+Reberty, La Masse), Val Thorens and Orelle. Built by the Phase 1 pipeline (`python3 source/pipeline/build_region.py
+les-3-vallees`) from `research/`, `region.json`, `build.json` and `patches.json`. The Area Builder's notes (files, decisions,
+checklist, gaps, performance) are above the generated block. The block between the build_region markers is rewritten on every
+build. Last Builder pass: 2 Dec 2026, branch `area/les-3-vallees` (shared pipeline from `phase1/pipeline` up to 3cb382f).
+
+## Files
+
+| File | What it is | Made by |
+|---|---|---|
+| `region.json` | Config the app reads: names, origin, bbox, hBase 500, French difficulty, 8 season areas (one per resort, each with its own dates), 8 sub-areas (1:1, Brides `liftsOnly`), weather point (Saulire Express mid-station), camera, 4 booking towns with the trip-finder level split. **No `live` key** (Lead decision 1). `"hidden": true` | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
+| `build.json` | Pipeline settings: 46 m grid, no lift or run numbers, 13 village boxes, 17 town labels at the main lift bases, `liftCloseDefault` 16:30 | hand |
+| `patches.json` | `removeRuns` (15: 14 off-piste OSM lines and a stray "Chandon"), `renameRuns` (7: wrong cross-resort name matches) | hand |
+| `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json` | App files | build_region.py |
+| `huts.json` | Huts with lat/lon for the DB seed | build_region.py |
+| `db/seed_les_3_vallees.sql` | DB seed migration file (region, 8 season areas, 195 places). **Not applied.** The Lead moves it to `db/migrations/` at release | `node db/gen_seed.mjs les-3-vallees …`, then made re-runnable (006 style) |
+| `checks/skiday_lap.mjs` | Ski days check: a synthetic lap over the area's own lift and piste lines | hand |
+
+## Sources
+
+- **Terrain:** Copernicus GLO-30 (attribution in `region.json` `dataNotes` and the build block). **Forests:** ESA WorldCover 2021.
+- **Pistes, lifts, peaks, roads, buildings, streets:** © OpenStreetMap contributors, ODbL 1.0 (Overpass, 2 Dec 2026).
+- **Run list (names, colours):** the lift companies' official live lists on les3vallees.com (one page per valley), meribel.net
+  and courchevel.com, cross-checked against the official 2026/27 piste maps (kept in `source/reference/les-3-vallees/`,
+  git-ignored, for fact-checking only). No resort numbers its runs. Official lengths for 13 runs and drops for 6 (press kits).
+- **Lifts:** the official live list on les3vallees.com (158 lifts: names, hours, opening dates), the French national lift
+  register STRMTG CAIRN (extract of 1 Aug 2026: type, base/top altitude, length, speed; copy in `source/reference/`) and the
+  official Les 3 Vallées Footmap 2026/27 (ride times). Ride minutes for lifts without a Footmap time = register length / speed.
+- **Huts:** courchevel.com and meribel.net mountain-restaurant listings (Apidae venue pages), les3vallees.com, lesmenuires.com,
+  st-martin-belleville.com, orelle.net, lift-company and venue sites, OSM for positions (`research/huts.json`).
+- **Town spots:** les3vallees.com "where to go out" pages and the tourist-office bar listings, venue sites, OSM positions.
+- **Buses:** official GTFS on transport.data.gouv.fr (Courchevel skibus, Méribus, Vallée des Belleville skibus, Val Thorens),
+  lesmenuires.com and st-martin-belleville.com timetables, the Footmap for the gondola links.
+- **Seasons:** les3vallees.com live list per lift, resort sites and press releases (`research/area_info.json`).
+- **Not used:** api.lesmenuires.com (robots.txt disallows it; two early one-off reads stay as background notes only, Lead
+  decision 2), valthorens.com and courchevel.com/api (robots / bot protection). No Google imagery and no copied map art.
+
+## Decisions
+
+- **Terrain grid 46 m (324 × 625 = 202,500 nodes).** The box is about 14.9 × 28.5 km because the area runs 29 km north to south,
+  from Brides-les-Bains (600 m) to the Orelle gondola base in the Maurienne. 30 m would be about 470k nodes, and the published
+  area has to stay at 2.5 MB or less. 46 m keeps the node count close to Ski Arlberg's (196k at 45 m). The grid is lightly
+  smoothed (pipeline), so sharp summit stations read 10–35 m low (see Lift stations below).
+- **Sub-areas = the 8 resorts, each its own season area.** Courchevel 4 Dec–18 Apr (Village and Moriond from 5 Dec, Moriond
+  lifts to 11 Apr by per-lift dates), La Tania 5 Dec–11 Apr (Lead decision 3), Méribel 5 Dec–18 Apr, Brides 5 Dec–9 Apr,
+  Saint-Martin 12 Dec–18 Apr, Les Menuires 5 Dec–18 Apr, Val Thorens and Orelle 21 Nov–2 May. Per-lift `season` from the live
+  list on top of that.
+- **No live status** (Lead decision 1). No adapter and no `live` key. Cards show season dates and each lift's published hours.
+  `seasonNote` and `dataNotes` say so.
+- **Lift count:** 158 on the official live list (canonical, Lead decision 4) + Olympe 3 (the third OSM section inside the live
+  list's "Olympe 2") = 159 in `lifts_official.json`. The press figure of 169 probably counts beginner carpets and planned
+  lifts; Brides' site says 161. 26 of the 159 are magic carpets, which the pipeline never draws.
+- **Repeated lift names made unique** (the app keys lift cards by name): Altiport (Courchevel / Méribel), Granges
+  (Moriond / Les Menuires), Doron (Mottaret / Les Menuires), Stade (Méribel / Les Menuires). `name_official` and `live_name`
+  are kept in research.
+- **Olympe gondola (Brides – Les Allues – Le Raffort – Méribel):** three OSM sections, so three lifts: Olympe 1, Olympe 2,
+  Olympe 3 (live "Olympe 2" covers 2 and 3). The mid-stations use terrain heights (the register has one record, 1112 → 1442 m).
+  First ride 08:30 on 5–11 Dec, then 07:45; last 17:30 (date-range `hours`).
+- **Links ridden downhill (`rideDown`):** Olympe 1/2/3, Praz, Grangettes, Jardin Alpin, Petit Moriond, Preyerand, Chalets and
+  the Orelle gondola. Without them there is no way down to Brides, Le Praz or Orelle at the end of the day.
+- **Combes (Méribel):** one OSM line covers both sections, so it is drawn once as "Combes" (ride 10:20, Footmap); Combes 2 is
+  not drawn.
+- **Register altitudes that do not fit the line:** 9 lifts (Doron (Les Menuires), Loze A, Loze B, Adret, Teppes, Loze,
+  Tougnète 2, Preyerand, Jardin d'Enfants) had register base/top figures 40–300 m off both the OSM line and the DEM (wrong
+  register record or a renewed lift). They use terrain heights; the register values stay in research as `register_base_m` /
+  `register_top_m`, `confirm`.
+- **Hut altitudes:** Chez Pépé Nicolas (1907), Chalet du Sunny (2395), Aiguilles de Péclet (2938) and Caron (3186, the Cime
+  Caron top station; the venue's "3200" is its name) use the terrain/station heights; published figures kept as
+  `ele_published_m`. Les Roches Blanches has no position (gap).
+- **Off-piste lines removed:** 14 OSM freeride/backcountry lines (couloirs on the Saulire, Lac de Lou par la Masse, Roches
+  Grises…) are not on any 2026/27 run list. They are not marked or secured, and the router would send people down them.
+- **Wrong cross-resort names fixed** (`renameRuns`): an "Altiport" piece in Val Thorens, a "Variante" and three "Bleue" pieces
+  at Moriond took names of other resorts' runs; they are drawn unnamed. Two "Jardin d'Enfants" pieces in 1850 are renamed
+  "Jardin d'Enfants 1850" so they do not take the Les Menuires lift's name.
+- **Télécorde du Lac Bleu** (2025 rope tow, Courchevel) is not drawn: the only OSM "Télécorde" is about 1,860 m up and 1.2 km
+  away (another tow), so it is not this lift.
+- **Town labels** sit at the main lift base of each village so routes start and end where people board; Les Allues, Reberty,
+  Méribel Altiport and the Col de la Loze are extra labels (place / pass).
+- **Default walk run:** Combe de la Saulire (Courchevel); default route Courchevel 1850 → Le Rond Point (Méribel).
+- **Camera:** opens on the whole area (r 31,000 m desktop, 42,000 m phone), looking north-west so all three valleys show.
+- **Research edits by the Builder** (marked `Builder 2 Dec 2026` in the files, with `builder_edits` notes): the lift renames,
+  Olympe 3, `rideDown`, Rhodos 1/2 mid-station on terrain, Combes, the 9 terrain altitudes, `lift_access` lines joined into a
+  string and `every_min` filled from the GTFS sample day, Combes / Altiport names in `transport.json`, the 4 hut altitudes, and
+  the two "Le Zinc (Fahrenheit Seven …)" town spots given their town in the name (the app and the DB key places by name).
+
+## Section 2 checklist (evidence)
+
+Screenshots (scratch, deleted after the check): `desk-*.png` at 1280 × 800 and `phone-*.png` at 375 × 812, taken with a copy of
+`source/pipeline/shot.py` (only change: mobile size and an `eval:` step) on the assembled page (`?region=les-3-vallees`, clock
+faked to Fri 15 Jan 2027 11:30 Paris). Console: no errors. The only failed requests are the harness's own (the blocked weather
+request and a missing `icons/icon-192.png` in the scratch site).
+
+### Map and terrain
+- [x] **3D terrain, Overview / Walk / Follow:** `*-overview` (the whole area), `*-walk` (Mont de la Chambre, Lac de la Chambre
+  Rouge in view), `*-follow`.
+- [x] **Runs from OSM, checked against the official list:** 316 of 364 official live-list rows drawn, with the official name and
+  colour (no resort numbers its runs). The 48 not in OSM are mostly stadiums, Zen/beginner zones and "Bas" sections (list in
+  the build block). 35 OSM colours overridden by the official ones, 7 wrong names fixed, 59 phantom, duplicate or off-piste ways
+  removed. Map length by kind: blue 244, red 162, green 71, black 46 km, parks 11 km (535 km; the press says 600 km). Official
+  lengths exist for 13 runs only (`runs_official.json`); validation below.
+- [x] **Lifts:** 130 of 159 drawn: 54 chairs, 43 gondolas/cable cars, 33 drags. Not drawn: 26 magic carpets (pipeline rule),
+  Châtelet (new chair, not in OSM), Combes 2 (one OSM line for both sections), Télécorde du Lac Bleu (not in OSM). Type from the
+  register; base/top from the register (117) or terrain (13, labelled); ride minutes on all 130 (Footmap or length/speed); last
+  ride per lift on all 130 (the 18 Mottaret lifts with no published hours on the Méribel company's 16:30 rule, `confirm`); opening time on
+  116; per-lift season on all; hours by date range on 3 (Olympe 1 first week, Preyerand night opening to 23:00 from 19 Dec,
+  Grand Fond 16:00 → 16:30 from 6 Feb). **Direction:** every lift oriented by its official altitudes (or terrain uphill); 0
+  drawn the wrong way in OSM. 218 of 234 stations within ±15 m (each outlier explained below).
+- [x] **Run cards:** colour, length (official where published), drop, average and steepest gradient, sun window (shared card
+  code; route lists in `*-route`).
+- [x] **Arrows, route focus, poles, trees, skiers, cabins:** arrows and route focus in `*-route` (yellow line); trees from
+  `forest.txt` (WorldCover: 70–85 % below 1,500 m, under 10 % above 2,100 m) in every view; cabins and poles in `*-ride`
+  (Saulire 2, Cime Caron); other skiers in `*-follow`.
+- [x] **Real local sun:** Europe/Paris; the chip shows "Sun in the south" at 11:30.
+
+### Towns
+- [x] **OSM buildings and streets, every village:** 13 boxes, 4,624 buildings, 1,790 street pieces (724 named), table in the build
+  block: Courchevel 1850, Moriond, Village, Le Praz, La Tania, Méribel, Mottaret, Méribel Village, Brides-les-Bains,
+  Saint-Martin, Les Menuires, Val Thorens, Orelle (Francoz). `*-town-1850` and `*-town-vt` show buildings, street names (Rue
+  Émile Allais, Grande Rue, Rue du Bouchet…) and spots. 110 of 112 town spots are in a box; La Bouitte (hamlet of Saint-Marcel below Saint-Martin) and Chez Kathy (600 m east
+  of the Orelle gondola) are just outside, on open ground.
+- [x] **Procedural chalets only where OSM has none:** the app adds chalets only around a town label, outside its OSM box. Here:
+  around Les Allues (a hamlet on the Olympe gondola with no box), the Col de la Loze pass label, and on the edges of each
+  village where its box was trimmed to keep the area under 2.5 MB.
+- [x] **Roads, buses, walk edges:** 105 bus + 42 walk links between lift bottom stations (`roads.json`), from the official GTFS
+  (Courchevel, Méribus, Belleville, Val Thorens), plus the Olympe gondola (three lift sections, ridden both ways). Routing checks
+  on 15 Jan: Val Thorens 13:00 → Brides-les-Bains rides Olympe 2 and 1 down (1 h 30); Brides 09:00 → La Tania goes up the Olympe,
+  Rhodos and Loze (1 h 08); Orelle → Val Thorens by the Orelle gondola and Rosaël (40 min); Val Thorens → Orelle over Cime Caron
+  and down the gondola; Saint-Martin → Méribel by Saint-Martin 1 and Express (31 min).
+
+### Places
+- [x] **Huts and après:** 66 placed (10 après), hours on 66 (39 "opens with the lifts / not yet published, call ahead"), phone on
+  58, elevation on all. `*-hut` (Chez Pépé Nicolas on the phone, Le Rond Point on desktop: après tag, hours, phone,
+  Directions / Add as stop / Add to plan / Start here / Save place / Google Maps).
+- [x] **Town spots:** 112 in a separate layer (bars 56, restaurants 24, après 21, night 11; 1850 18, Les Menuires 18, Méribel 15,
+  Val Thorens 14, Saint-Martin 12, Brides 8, Moriond 6, Mottaret 5, La Tania 4, Village 3, Le Praz 3, Méribel Village 3,
+  Orelle 3).
+- [x] **Google Maps / Go here / Add as stop / Start here / Save place:** same card code as Campiglio (hut card screenshots).
+
+### Routing and live data
+- [x] **Quickest / no blacks / easiest:** Courchevel 1850 → Le Rond Point (stop) → Val Thorens on 15 Jan at 09:00: quickest takes Couloir Tournier
+  (black) off the Saulire; easiest goes Creux → Marcassin → Biche → Marmotte (red/blue), 5 min longer (`*-route-easy`).
+- [x] **Multi-stop with stay times:** Courchevel 1850 → stop Le Rond Point (stay 45 min) → Val Thorens, leave 09:00: 2 h 04,
+  6 lifts (Verdons, Saulire, Côtes, Tougnète 1, Plattières, Côte Brune) (`*-route`).
+- [x] **Season dates per sub-area and per lift:** on Thu 26 Nov, Méribel → Courchevel 1850 says "There is no open way at this date
+  and time … Not running on Thu 26 Nov: Rhodos 1, Rhodos 2, Loze" and shows the season note; Val Thorens → Orelle works on
+  23 Nov (both open from 21 Nov).
+- [x] **Lift times:** every lift step shows its last ride for the day (Cime Caron 15:45, Olympe 17:30, Côtes 16:50).
+- [ ] **Live status:** not built, by Lead decision 1 (the les3vallees.com terms forbid reuse without written permission). Ships
+  with season dates and lift hours only.
+- [x] **Weather chip:** `region.json` weather = Saulire Express mid-station, 45.3893 N 6.5881 E, 2057 m (chip in every shot; the
+  harness blocks Open-Meteo, so it shows "--°").
+
+### Everything else
+- [x] **Ski days:** `node source/regions/les-3-vallees/checks/skiday_lap.mjs` → PASS: Jardin Alpin, Bellecôte, Verdons, 40 min at
+  Il Rifugio, Vizelle, Combe Saulire and on down Verdons, bus 1850 → Le Praz = 3 lifts, 2 runs ("Bellecôte", "Combe Saulire →
+  Verdons": one descent with no lift between), the Il Rifugio stop; the bus ride is not a run.
+- [x] **GPS area box:** `inArea()` uses the area's own grid (bbox s 45.200 w 6.490 n 45.458 e 6.680). No `gpsExclude` is needed:
+  nothing out of scope is drawn inside the box.
+- [x] **My places, après check, route home:** shared code, unchanged; the Après chip lists the 10 après huts and 21 après spots.
+- [x] **Plans, reservations, pins in the DB:** `db/seed_les_3_vallees.sql` applied twice on a throwaway local Postgres after
+  migrations 001 and 003–007: 1 region, 8 areas, 195 places both times (all 178 huts and spots have an area; the 17 towns have
+  none). Not run on Neon.
+- [x] **Trip finder:** `bookingTowns` Courchevel (with La Tania; stays 1850, Moriond, Village, Le Praz, La Tania), Méribel (with
+  Brides; Méribel, Mottaret, Méribel Village, Brides), Les Menuires–Saint-Martin, Val Thorens–Orelle, each with Booking.com and
+  Airbnb, a description and `levels` from the map's runs (share of named run length, as `trip.js` works it out): Courchevel
+  G 16 / B 37 / R 32 / K 12 %, Méribel 11 / 36 / 39 / 9, Les Menuires 7 / 63 / 19 / 9, Val Thorens 9 / 48 / 36 / 7. No resort
+  publishes run lengths; the official run counts are in each `levels.how`.
+- [x] **Offline (sw.js, iOS bundle):** shared code; Les 3 Vallées is in the region index (`publish.py` run, `regions/les-3-vallees/`
+  published at the repo root, 2,401,293 bytes; hidden until the Lead removes `hidden`).
+
+## Validation runs
+
+Official length and drop from the press kits (research `validation_runs`); model figures from the build block.
+
+| Run | Official | Model | Result | Why |
+|---|---|---|---|---|
+| Combe du Vallon (Méribel) | 3382 m, 1000 m | 3213 m (−5.0 %), 957 m (−4.3 %) | **Within 5 %** | |
+| Rocher Noir (Les Menuires) | 1400 m, 500 m | 1463 m (+4.5 %), 502 m (+0.5 %) | **Within 5 %** | |
+| Eclipse (Courchevel) | 3300 m, 970 m | 2915 m (−11.7 %), 868 m (−10.5 %) | **Known gap** | OSM's Eclipse ends at 1360 m above Le Praz (official bottom about 1300 m, the World Cup finish). Jockeys is a parallel piece, not the missing end, so it was not joined. |
+| Couloir Tournier Vertical Xperience (Méribel) | 530 m, 208 m | 715 m, 315 m | **Known gap (different stretch)** | The official figure is the couloir only; OSM's line includes the run-out below it. |
+| Combe de Rosaël (Orelle) | 2000 m, 500 m | 1439 m (−28 %), 459 m (−8 %) | **Known gap (OSM shorter)** | The official run starts at the Cime Caron top (3200 m); OSM's line starts lower (3103 m on the grid). |
+| Masse (Les Menuires) | 800 m, 300 m | 736 m (−8 %), 245 m (−18 %) | **Known gap (rounded)** | The official figures are round numbers; top and bottom match La Masse 2 stations. |
+
+## Lift stations off by more than 15 m (raw GLO-30 at the OSM station in brackets)
+
+- **Cime Caron top −26 (−11), Bouchet top −33 (−24), Péclet top −18 (−11), Bellecôte top −26:** summit stations on crags; the
+  46 m grid smooths summits.
+- **Verdons −26 / −25, Roys −26 / −29, Côtes −17 / −17:** the same offset at both ends, so the register figures look about 20 m
+  high (or a different datum); the lines are on the right slope. Confirm.
+- **Rocher de l'Ombre top +17, Tovets base +19, Mûres Rouges base +19, Mickey top −15:** small; OSM end points a little off the
+  stations.
+- **Inuits −27 / −119:** OSM's line is about 500 m long against the register's 1,119 m: OSM is incomplete. Known gap.
+
+## Performance
+
+Terrain: 46 m grid, 324 × 625 = **202,500 nodes** (Ski Arlberg 196k, Livigno 103k, Campiglio 91k). Published area
+(`regions/les-3-vallees/` after `publish.py`): **2,401,293 bytes** (limit 2.5 MB): `osm_towns.json` 963 KB (4,624 buildings
+in 13 villages; boxes trimmed from 1.08 MB to get under the limit), `hm.txt` 540 KB, `data.json` 435 KB, `forest.txt` 270 KB,
+`roads.json` 100 KB, the rest 91 KB.
+
+`perf_bench.mjs` (iPhone viewport, touch, 4× CPU throttle, Metal), two runs each, on this branch's published root:
+
+| | Les 3 Vallées | Campiglio |
+|---|---|---|
+| Map ready (ms) | 4690, 5321 | 2404, 2474, 2449 |
+| Transferred (bytes) | 2,818,942 | 1,025,232 |
+| Gesture fps / triangles | 25.4, 25.7 / 3.1 M | 14.9, 15.0, 14.9 / 1.2 M |
+| Follow ride fps / triangles | 60, 59.8 / 5.1 M | 60 / 3.6 M |
+| Long tasks during gestures | 0 | 0 |
+
+Frame rates are fine (the gesture figure is higher than Campiglio's because the phone camera starts much further out, so the
+scripted pan moves fewer screen pixels; Follow holds 60 fps). **Time to the map is about twice Campiglio's** (about 5 s against
+2.5 s at 4× throttle): 2.8× the download and 2.2× the terrain nodes plus 4,624 buildings to extrude. Within the area's own files
+the only levers are a coarser grid (worse summits, already 10–35 m low) or fewer village buildings (fewer streets in town
+views). The better fix is shared: a coarser grid far from the pistes (keep 46 m within about 1 km of a lift or run, 90 m
+elsewhere) would roughly halve the mesh and `hm.txt`/`forest.txt` here. That is an app + pipeline change, so it is reported,
+not made.
+
+## Known gaps
+
+- **No live status** (Lead decision 1): waiting on the owner and the Les 3 Vallées association. The parser can be written against
+  the saved sample, but it stays off.
+- **Not in OSM, so not drawn:** Châtelet chair (Méribel), Télécorde du Lac Bleu (Courchevel), the second section of Combes, and
+  48 official run rows (stadiums, beginner zones, "Bas" sections; list in the build block). Inuits drag drawn only in part.
+- **Magic carpets:** 26 on the official list, none drawn (pipeline rule for every area).
+- **Cable cars show as "Gondola":** the app has three lift types (gondola, chair, drag); the 6 cable cars and the funitel are
+  gondolas on the card. Shared code, same for every area.
+- **Lift hours:** 18 Méribel-Mottaret lifts have no published 2026/27 hours (16:30 default, `confirm`; re-check when Mottaret
+  opens on 5 Dec). Spring times: only Grand Fond's change on 6 Feb is published for Val Thorens / Orelle; the others keep their
+  winter time. 13 lifts use terrain altitudes (9 register figures that do not fit, 4 mid-stations).
+- **Runs into a closed resort:** before 5 Dec, Val Thorens → Les Menuires is routed down the Les Menuires runs (lifts are checked
+  against the season; runs are not). Shared routing behaviour.
+- **Hut data:** Les Roches Blanches has no position; most hut and spot hours are 2025/26 patterns or "call ahead" (`confirm`);
+  Val Thorens huts rest on the map, les3vallees.com and venue sites (valthorens.com blocked).
+- **Buses:** Courchevel high-season timetable is one combined table; Orelle S42 times only as an image (not routed); Brides
+  shuttle stops unpublished.
+- **Validation:** 4 of 6 official runs outside 5 %, each explained above. Official lengths exist for 13 runs only.
+- **Map length 535 km vs press 600 km:** OSM lacks 48 official run rows, and the press total is the resorts' own figure with no
+  per-run length table behind it, so the two cannot be reconciled run by run.
+
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 02 Dec 2026 09:14 UTC by `python3 source/pipeline/build_region.py les-3-vallees` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 02 Dec 2026 09:34 UTC by `python3 source/pipeline/build_region.py les-3-vallees` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -277,7 +518,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | data.json | 434,957 |
 | hm.txt | 540,000 |
 | osm_towns.json | 962,625 |
-| spots.json | 29,894 |
+| spots.json | 29,917 |
 | roads.json | 99,675 |
 | patches.json | 5,113 |
 | runs_official.json | 1,513 |

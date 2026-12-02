@@ -1,7 +1,7 @@
 # Les 3 Vallées: Area Head status
 
 Slug: `les-3-vallees` · Scope: all 8 resorts: Courchevel (1850, Moriond 1650, Village 1550, Le Praz 1300, La Tania), Méribel (incl. Mottaret, Méribel Village), Brides-les-Bains (Olympe gondola), Saint-Martin-de-Belleville, Les Menuires, Val Thorens, Orelle · France, Europe/Paris.
-Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Phase: **research complete, ready for Builder** (2 Dec 2026). All eight research files passed Area Head review; known gaps and open questions below.
+Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Phase: **built, published hidden, ready for the Verifier** (Area Builder, 2 Dec 2026; research complete the same morning). All eight research files passed Area Head review; known gaps and open questions below.
 
 ## Step log
 
@@ -92,3 +92,22 @@ Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Pha
 3. **La Tania season row (5 Dec 2026 – 11 Apr 2027):** added to the area's seasons. The phase plan's table 5.1 will be updated when the area is merged.
 4. **Lift count (158 live list vs 169 press):** the live list is canonical. The press figure probably counts carpets/beginner lifts and planned lifts; note it in NOTES.md.
 5. **"Opened" meaning:** the Verifier checks during lift hours (5 Dec or later), if live status is ever switched on.
+
+## Area Builder (card F), 2 Dec 2026
+
+Branch `area/les-3-vallees`, worktree `.worktrees/area-les-3-vallees`. Details, evidence and gaps in `NOTES.md`.
+
+- **Built** `region.json` (hidden, 8 season areas incl. La Tania 5 Dec–11 Apr, no live key), `build.json` (46 m grid, 13 village
+  boxes, 17 town labels), `patches.json` (15 removed off-piste/stray lines, 7 renames). Research fixes marked `Builder 2 Dec
+  2026`: unique lift names (Altiport, Granges, Doron, Stade), Olympe split into 3 OSM sections, 10 `rideDown` links, 13 lifts on
+  terrain altitudes (9 register figures do not fit), bus `lift_access` lines, 4 hut altitudes, the two "Le Zinc" spots.
+- **Result:** 130 of 159 lifts drawn (26 carpets by pipeline rule; Châtelet, Télécorde du Lac Bleu and Combes 2 not in OSM), 0
+  reversed; 218 of 234 stations within ±15 m; 316 of 364 official run rows drawn; 66 huts, 112 town spots, 147 bus/walk links;
+  4 booking towns for the trip finder.
+- **Checks:** `checks/skiday_lap.mjs` PASS; DB seed `db/seed_les_3_vallees.sql` applied twice on a throwaway local Postgres (1
+  region, 8 areas, 195 places; not applied to Neon); screenshots at desktop and 375 × 812 with no console errors; routes across
+  all three valleys, Brides by the Olympe, Orelle, and the pre-season date check.
+- **Published** with `publish.py` (still hidden): 2,401,293 bytes, 202,500 terrain nodes. perf_bench: 60 fps on Follow, gestures
+  fine; time to the map about 5 s against Campiglio's 2.5 s (4× throttle). Shared fix suggested in NOTES "Performance".
+- **For the owner / Lead:** live status still waits on the association's permission; the slower first load (shared
+  coarser-grid idea); 18 Mottaret lifts' hours to re-check on 5 Dec; cable cars show as "Gondola" (shared).
