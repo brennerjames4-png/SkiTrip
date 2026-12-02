@@ -666,8 +666,12 @@ const uTemp=c=>Math.round(units.t==='f'?c*9/5+32:c)+'°';
 var LIVE={ok:false,day:null,at:0,lifts:new Map(),runs:new Map(),counts:null};
 function liveLift(i,day){return LIVE.ok&&day===LIVE.day?LIVE.lifts.get(i)||null:null}
 function liveRun(i,day){return LIVE.ok&&day===LIVE.day?LIVE.runs.get(i)||null:null}
-function liveRunClosedNow(i){if(!LIVE.ok)return false;const s=LIVE.runs.get(i);return !!(s&&!s.open&&LIVE.day===italyNow().day)}
-function liveLiftClosedNow(i){if(!LIVE.ok)return false;const s=LIVE.lifts.get(i);return !!(s&&!s.open&&LIVE.day===italyNow().day)}
+// Closed today, for the map's fading: today's live reading when there is one, else the season calendar (an area with no live
+// source, a lift or run the source doesn't list, or no reading yet), the same rule as routing and the Runs / Lifts lists.
+function liveRunClosedNow(i){const d=italyNow().day,s=LIVE.ok&&LIVE.day===d?LIVE.runs.get(i):null;if(s)return !s.open;
+ try{return !!runs[i]&&!runOpen(runs[i],d)}catch(e){return false}}   // (runOpen is defined further down)
+function liveLiftClosedNow(i){const d=italyNow().day,s=LIVE.ok&&LIVE.day===d?LIVE.lifts.get(i):null;if(s)return !s.open;
+ try{return !!liftObjs[i]&&!liftOpen(liftObjs[i].L,d)}catch(e){return false}}
 function setUnits(k,v){units[k]=v;try{localStorage.setItem(UNIT_KEY,JSON.stringify(units))}catch(e){}
  document.querySelectorAll('[data-alt]').forEach(e=>e.textContent=uAlt(+e.dataset.alt));
  window.dispatchEvent(new Event('units'))}
@@ -1164,6 +1168,8 @@ function liftOpen(L,day){const x=LOFF.get(L.n);if(x&&x.alsoD!=null&&day<=x.alsoD
 const runArea=r=>areaOf(r.a),runOpen=(o,day)=>{const s=SEAS[runArea(o.r)];return !s||(day>=s[0]&&day<=s[1])};
 const areaSeasonTxt=n=>{const a=REG.areas.find(x=>x.name===n);return a?`season ${dShort(a.open)}–${dShort(a.close)}`:n+' season'};
 const liftSeasonTxt=L=>{const x=LOFF.get(L.n),f=x&&x.season&&x.season.from,t=x&&x.season&&x.season.to;return f&&t?`season ${dShort(f)}–${dShort(t)}`:t?`season until ${dShort(t)}`:f?`season from ${dShort(f)}`:liftArea(L)+' season'};
+// Fade what is out of season straight away (the live reading, when an area has one, redraws this when it arrives).
+setTimeout(()=>{if(typeof routeFocus==='function'&&typeof lastFocus!=='undefined')routeFocus(lastFocus[0],lastFocus[1])},0);
 
 // ---------- routing graph ----------
 const V=[],adj=[];const addV=(x,y,z,info)=>{V.push({x,y,z,info});adj.push([]);return V.length-1};
@@ -2670,7 +2676,7 @@ lyr.appendChild($('legend'));
  set.querySelectorAll('[data-u] button').forEach(b=>b.onclick=()=>{setUnits(b.parentElement.dataset.u,b.dataset.v);sync()});sync()}
 addEventListener('units',()=>{IDX=null});
 addEventListener('live',()=>{if(!listp.classList.contains('hide')&&(curList==='runs'||curList==='lifts'))renderList(curList);if(card.dataset.k==='run'||card.dataset.k==='lift')showCard(card.dataset.k,card.dataset.i)});
-lyr.appendChild(el('p',{class:'note lvleg'},'Faded runs and lifts are closed today (live from the lift company).'));lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
+lyr.appendChild(el('p',{class:'note lvleg'},(REG.live?'Faded runs and lifts are closed today (live from the lift company; season dates when there is no live reading).':'Faded runs and lifts are closed today, going by the season dates. There is no live lift status for this area yet.')));lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
 lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 

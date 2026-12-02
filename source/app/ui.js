@@ -83,7 +83,7 @@ lyr.appendChild($('legend'));
  set.querySelectorAll('[data-u] button').forEach(b=>b.onclick=()=>{setUnits(b.parentElement.dataset.u,b.dataset.v);sync()});sync()}
 addEventListener('units',()=>{IDX=null});
 addEventListener('live',()=>{if(!listp.classList.contains('hide')&&(curList==='runs'||curList==='lifts'))renderList(curList);if(card.dataset.k==='run'||card.dataset.k==='lift')showCard(card.dataset.k,card.dataset.i)});
-lyr.appendChild(el('p',{class:'note lvleg'},'Faded runs and lifts are closed today (live from the lift company).'));lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
+lyr.appendChild(el('p',{class:'note lvleg'},(REG.live?'Faded runs and lifts are closed today (live from the lift company; season dates when there is no live reading).':'Faded runs and lifts are closed today, going by the season dates. There is no live lift status for this area yet.')));lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
 lyr.appendChild(el('p',{class:'attr'},'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'));
 const shBody=$('shBody');[card,$('routep'),$('planp'),listp].forEach(p=>shBody.appendChild(p));
 
