@@ -195,3 +195,21 @@ for now; worth a look when the card is reworked.
 - `les-3-vallees-eclipse.jpg`
 - `tignes-val-disere-genepy.jpg` (O1)
 - `tignes-map-with-face-card.jpg` (full screen; units in ft because of the headless locale)
+
+## Re-check (Verifier V, 2 Dec 2026, later the same day)
+
+Builder fixes 604c8c9, c4c2f50, ac873f6 and 0fe9896 (on top of my 5d97e3c), re-checked by trying them.
+
+| Item | Result |
+|---|---|
+| **M1 licence** | ✓ Fixed. `run_facts.json` `src` for every area: Livigno `CC BY 4.0` with licence URL and RNDT record; Campiglio `CC BY 3.0 IT` + URL; 3V/Tignes Licence Ouverte 2.0 + URL; Arlberg Copernicus. The help-text credit, read in the page per area, says: Livigno "DTM 5x5 (ed. 2015): Regione Lombardia – Geoportale della Lombardia, CC BY 4.0 (gradients computed from it)"; Campiglio names the full office (N3 ✓); IGN credit adds "(Géoplateforme, read Dec 2026)"; Arlberg's full Copernicus text is in dataNotes. Livigno NOTES and STATUS no longer say "not confirmed". |
+| **S1 V-shaped lines** | ✓ Fixed. Facts: Campiglio snowpark #121 avg 0.0→8.2, max 0.6→32.8 (my centreline: 33), fit beginner→intermediate; Speedy Run #1051 0.0/0.3→11.2/46.8 (mine 47); 3V #904 drop 34→144 m. Cards: snowpark "8% average, 33% at its steepest", about 46 m drop; Speedy Run "14% / 47%". **Normal runs did not move:** against the previous files, Livigno 0 runs changed; Arlberg 2, Campiglio 1, 3V 3, Tignes 5 changed by >2 points or metres, all of them lines with a deep hollow (e.g. Génépy avg 15.3→16.0, max 43.2→44.3). Sun and aspect: 0 runs changed. On 60 re-opened cards, only S1 runs changed beyond 1 point (Hexenboden Direkte, Skiweg Campiglio and Génépy moved by 1). Side effect, noted not blocking: `steepest()` now counts climbs too, so "Bumpy Run – Bump'N'Jump" max went 25.9→34.3 (my downhill-only max: 26). That's defensible for a park line, but worth knowing. |
+| **S2 broken file, fake-iOS download** | ✓ Fixed. I built `mobile/www` against a local area server, with Capacitor faked (the app.check fake), the trip API offline, and a fresh download each time. Livigno truncated JSON (HTTP 200): downloaded, kept, opens, `run_facts.json` not kept, card shows the old estimate. Arlberg 404: same. 3V HTML instead of JSON: same. Tignes connection reset mid-request: same. Campiglio good file: kept, run facts used, card "31% average, 69% at its steepest (measured on survey terrain data)". That closes the "not checked" item about a run card in the native path. No page errors beyond the expected 404 / reset resource lines. |
+| **S3 Node 24** | ✓ Documented in STATUS: `node --test tests/runfacts/*.test.mjs` (15 pass on v24.9.0). The directory form still errors, as expected; it's a Node quirk, not the repo. SESSION-STATE's test list doesn't mention runfacts yet (nice). |
+| **N1 rounded fit** | ✓ 6 band-edge runs moved: Alpage Haut, Dalles, Pont Abatte, Merles to intermediate (max 40.0); Bellecôte-Pralong and Plan Fontaine (greens) to beginner (max 24.2/25.0, pitch50 22.0/21.6). Re-ran my all-runs rule check: **0 violations** in all five areas (beginner ≤ 25 / 22, GLO-30 ≤ 20 / 17; intermediate ≤ 40; colour only harder; `U` only = advanced_plus; fit = max(terrain, colour)). |
+| Tests | ✓ runfacts 15/15, live 7/7, groups 9/9, `tests/areas`: validate (6 areas), DB 5/5, app.check all passed. |
+| Fresh `publish.py` | ✓ `git status` clean afterwards: committed build output equals a fresh publish. |
+
+**Final verdict: PASS.** M1, S1, S2 and S3 are fixed, N1 and N3 are done, and no fit rule is broken. The owner decisions
+O1–O4 above still stand (O1, how strict the level bands are on the mapped line, matters before the Day Planner routes by
+`fit`). N2 and N4 remain nice-to-haves.
