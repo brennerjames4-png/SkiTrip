@@ -8,7 +8,7 @@
 //  - offline with a profile kept on the phone: still a reading, with its age once it is over an hour old;
 //  - ?dev=1: the profile chart opens.
 // Needs: python3 source/pipeline/publish.py, tests/areas/node_modules (playwright). Run: node tests/weather/chip.check.mjs
-// SHOTS=<folder> saves screenshots (docs/next-update/E/screens).
+// SHOTS=<folder> saves screenshots (PNG; the copies in docs/next-update/E/screens are JPEG).
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
