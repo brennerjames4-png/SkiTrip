@@ -18,7 +18,7 @@ const FILES=['region.json','data.json','hm.txt','osm_towns.json','spots.json','r
 // know, so the catalogue lists these under "extra"). Downloads ask for them even when the catalogue doesn't name them (the
 // trip API serves "files" only); a 404, a failed download or a copy that doesn't parse just leaves it out (the run card
 // then shows its own estimate), it never stops the area downloading. See pipeline/assemble.py EXTRA_FILES.
-const EXTRA=['run_facts.json'];
+const EXTRA=['run_facts.json','slope.json'];
 const SLUG=/^[a-z0-9_][a-z0-9-]{1,62}$/,VER=/^[0-9a-f]{6,64}$/;
 const C=window.Capacitor,NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -53,8 +53,9 @@ window.SKI_REGION=reg;
 // Turns an area's files into what the map script reads (window.__RG). get(f) gives a file's text.
 function build(r,get){const opt=(f,d,text)=>r.files.includes(f)?get(f).then(t=>text?t:JSON.parse(t)):Promise.resolve(d);
  return Promise.all([get('data.json').then(JSON.parse),get('hm.txt'),opt('osm_towns.json',{boxes:[],names:[],B:[],R:[],A:[]}),opt('spots.json',[]),opt('roads.json',{}),opt('patches.json',{}),opt('runs_official.json',{}),opt('lifts_official.json',{}),opt('forest.txt',null,1),
-  opt('run_facts.json',null).catch(()=>null)])   // run facts are a nice-to-have: a bad copy never stops the map opening
-  .then(([data,hm,osm,spots,roads,patches,runsOff,liftsOff,forest,runFacts])=>({region:r,data,hm:hm.trim(),osm,spots,roads,patches,runsOff,liftsOff,forest:forest&&forest.trim(),runFacts}))}
+  opt('run_facts.json',null).catch(()=>null),   // run facts are a nice-to-have: a bad copy never stops the map opening
+  opt('slope.json',null).catch(()=>null)])   // so is the slope overlay (Advanced Plus): without it the overlay is just unavailable
+  .then(([data,hm,osm,spots,roads,patches,runsOff,liftsOff,forest,runFacts,slope])=>({region:r,data,hm:hm.trim(),osm,spots,roads,patches,runsOff,liftsOff,forest:forest&&forest.trim(),runFacts,slope}))}
 
 // ---------- website: files next to the page, one retry after a second for a dropped request on a weak connection ----------
 function webLoad(r){const get=(f,again)=>fetch('regions/'+r.slug+'/'+f+'?v='+r.v).then(x=>{if(!x.ok)throw new Error(f+' '+x.status);return x.text()}).catch(e=>{if(again)throw e;return new Promise(ok=>setTimeout(ok,1000)).then(()=>get(f,1))});
