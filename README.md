@@ -63,21 +63,42 @@ python3 -m http.server 8765
 
 Then open http://localhost:8765. Test at an iPhone-sized viewport as well as desktop.
 
-## Data pipeline (only needed to change terrain or runs)
+## Data pipeline (only needed to change terrain, runs or towns)
 
 ```bash
 python3 -m venv source/.venv && source/.venv/bin/pip install -r source/requirements.txt
 ```
 
-Run the steps in this order, from anywhere. They read and write Campiglio's region folder (`source/regions/campiglio-dolomiti/`); making the area an argument is Phase 1.
+One command builds an area's app files from its region folder:
 
-1. `build.py`: RBF terrain reconstruction, giving `data/raw/H2.npy` and `data/meta.json`
-2. `export.py`: gives `data.json` and `hm.txt` (heightmap base from `region.json` `hBase`)
-3. `fix_runs.py`: applies official run numbers and colours, and drops the phantom 16 km unnamed run
-4. `profile_fix.py --write`: fits run gradients to their difficulty (use `--diag` to inspect without writing)
-5. `assemble.py`: builds the page
+```bash
+python3 source/pipeline/build_region.py <slug> [--refresh-osm]
+```
 
-Town data (`osm_parse.py` then `osm_convert.py`) needs raw `.osm` downloads that are **not** in the bundle. `osm_towns.json` is already built, so only re-run these to refresh the town data.
+It reads `region.json`, `build.json` (pipeline settings: grid `step`, `liftAreas` by official number, `numberedAreas`,
+`numbersUnique`, `villages` boxes, `towns`, `walkLinkM`), `patches.json` and `research/*.json` (runs, lifts, huts,
+spots, transport). It writes `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `huts.json`, `spots.json`,
+`roads.json`, `runs_official.json`, `lifts_official.json`, and the validation report into `NOTES.md` (between the
+`build_region` markers; hand-written notes outside them stay). Downloads are cached in `source/.cache/` (git-ignored).
+
+- **Terrain:** Copernicus GLO-30 (AWS open data) sampled to the grid; no profile fitting. **Forests:** ESA WorldCover tree cover → `forest.txt`.
+- **Pistes, lifts, towns, peaks, roads:** OpenStreetMap via Overpass (`overpass-api.de`, else `overpass.osm.ch`).
+- **Official tables:** matched by the OSM ids the research lists, then official number (`area + number`, or area-wide
+  with `numbersUnique`), then name (`osm_names`, a cut-short OSM name, group names such as "Amerikan" ↔ "Amerikan Nord/Sud",
+  "X destra/sinistra" ↔ one OSM way). Lifts are flipped when OSM draws them against the official base/top altitudes.
+  OSM freeride/backcountry pistes and official "ski route" runs become kind `U`.
+- **Live ids:** data.json lifts and runs get `id` (text) from the official tables: `id`, `live_id`, `liveId`,
+  `intermaps_id`, `map_id` (runs), `lumiplan_id`, in that order.
+- **`patches.json` for the pipeline:** `removeRuns` (`{osm}` or `{name}`, with `why`), `forceFlipLifts` (official names),
+  `nameRuns` (`{osm: [way ids], run, sub_area, why}`: OSM ways that belong to an official run), `extendLift`
+  (`{lift: name or number, end: top|bottom, m?}`: carry the drawn line on, by `m` metres or to the official altitude).
+- **Buses:** lines from `research/transport.json` become walk/bus links between lift bottom stations in `roads.json`;
+  suspended lines go to `suspendedLinks` (not routed).
+
+Campiglio has no `build.json` and keeps its reconstructed terrain: `build_region.py campiglio-dolomiti` re-runs the old
+steps (`export.py`, `fix_runs.py`, `profile_fix.py --write`, from `raw/H2.npy` and `meta.json`) and checks that
+`data.json` and `hm.txt` come out unchanged. `build.py` (the RBF terrain) and the town scripts (`osm_parse.py`,
+`osm_convert.py`, which need raw `.osm` downloads not in the bundle) are only for Campiglio and are not re-run.
 
 `shot.py` is a headless screenshot harness. It serves the page over a local http server (the area files are fetched) and blocks every other host. It needs Playwright and three.js r128 (`source/node_modules`, `mobile/node_modules`, or `THREE_JS=<path>`). Usage: `shot.py [mobile] js:<code> wait:<ms> name:<file> shot …`. `FAKE=<epoch ms>` fakes the clock, `SEED=<n>` makes `Math.random` repeatable, `QUERY=?region=<slug>` opens another area.
 
