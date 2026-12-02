@@ -1,0 +1,12 @@
+{
+  "name": "skitrip-live-status-tests",
+  "private": true,
+  "type": "module",
+  "description": "Live status: parsers and lift_status per area (live.test.mjs, no dependencies) and the once-a-day rule on a throwaway local Postgres (daily.test.mjs via run-daily-test.sh).",
+  "scripts": {
+    "test": "node --test live.test.mjs && sh run-daily-test.sh"
+  },
+  "devDependencies": {
+    "pg": "8.23.1"
+  }
+}
