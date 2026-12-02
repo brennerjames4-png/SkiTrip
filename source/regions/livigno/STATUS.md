@@ -77,3 +77,26 @@ Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Pha
 2. **Run live status:** accepted. A run counts as open when a lift serving it is open, and the card says "lift open", not "run open". If an official per-run feed appears, replace this rule.
 3. **Live-source terms:** none are published. Fetch skipasslivigno.com server-side through the trip API at most once every 10 minutes, cache it, and credit the source in the help text. The app fetches directly with the same rate limit. Revisit if the site publishes terms.
 4. **Run count (74 / 78 / 83):** the canonical list is the official lift company lists as filtered in `runs_official.json` (77 runs to build + 4 parks). The other counts are marketing totals; note the difference in NOTES.md.
+
+## Area Builder (agent F) log
+
+- **2 Dec 2026:** fixes from the first build's report (hut altitudes, village boxes, `nameRuns` proposals), Ski days check,
+  DB seed migration file, trip-finder levels, merge of `phase1/pipeline` (forest, per-lift seasons, live adapter), rebuild,
+  screenshots at desktop and iPhone size. Every section-2 box is ticked in NOTES.md with evidence, or listed as a known gap.
+  Livigno is `hidden` in region.json until the owner has seen it.
+
+## Shared-code requests
+
+1. **`patches.json` `nameRuns` in `build_region.py` / `pistes.build_runs`:** before matching, give the listed OSM way ids the
+   official run name (`{osm: [ids], run, sub_area, why}`). Livigno's entries: Centrale ← 761566074 (fixes its drop: 718 →
+   776 m vs official 771 m) and The Beach – Snowpark ← 1502772983, 1502772984. Simulated locally: official runs matched
+   64 → 65 of 81, Centrale validation −7.2 % / −6.8 % → +5.6 % / +0.7 %. Other areas will need the same (unnamed OSM pieces
+   of named runs are common).
+2. **Lift line extension (optional):** a `patches.json` way to extend a lift's drawn line to its official length
+   (Livigno lift 18 Doss: OSM line ~60 m short at the top, top station −35 m). Low priority: cards use the official altitudes.
+3. **Variant rule both ways (small):** `pistes.build_runs` maps official "X destra/sinistra/nord/sud" onto an OSM "X" way, but
+   not an official group name "X" onto OSM "X Nord" + "X Sud" (Livigno: Amerikan). Would make the report count it as matched.
+4. **Deterministic `roads.json`:** when two bus lines give the same link time, the chosen `line` label flips between builds
+   (set ordering in `places.links`); sort the candidates so rebuilds are byte-identical.
+5. **At release (Lead):** move `source/regions/livigno/db/seed_livigno.sql` into `db/migrations/` with the next number, run
+   `publish.py` (the root `regions/livigno/` copy predates this pass), and remove `"hidden": true`.

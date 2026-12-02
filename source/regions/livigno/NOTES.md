@@ -1,60 +1,152 @@
 # Livigno: region notes
 
-Mottolino side (with Trepalle) and the Carosello 3000 / Sitas–Tagliede side. First build by the Phase 1 pipeline
-(`python3 source/pipeline/build_region.py livigno`) from `research/` (copied unchanged from `area/livigno`), `region.json`,
-`build.json` and `patches.json`. The Area Builder owns this file from here: add sources, decisions and gaps above the
-generated block; the block between the build_region markers is rewritten on every build.
+Mottolino side (with Trepalle) and the Carosello 3000 / Sitas–Tagliede side. Built by the Phase 1 pipeline
+(`python3 source/pipeline/build_region.py livigno`) from `research/`, `region.json`, `build.json` and `patches.json`.
+Area Builder notes (sources, decisions, checklist, gaps) are above the generated block; the block between the
+build_region markers is rewritten on every build. Last Builder pass: 2 Dec 2026, branch `area/livigno` (shared changes
+from `phase1/pipeline` merged: forest.txt, per-lift seasons, `skipasslivigno` live adapter).
 
 ## Files
 
 | File | What it is | Made by |
 |---|---|---|
-| `region.json` | Config read by the app: names, origin, bbox, hBase 1700, seasons per area, weather point, camera, booking towns | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
-| `build.json` | Pipeline settings: 30 m grid, lift sub-areas by official number, Mottolino as the only numbered area, village boxes, town labels | hand |
-| `patches.json` | Hut fixes and street renames (app); removeRuns and forceFlipLifts (pipeline). Empty so far | hand |
-| `data.json`, `hm.txt`, `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json` | App files | build_region.py |
-| `huts.json` | Huts with lat/lon for the DB seed (`db/gen_seed.mjs`) | build_region.py |
-| `forest.txt` | Tree cover per terrain-grid node from ESA WorldCover: base64 Uint8 (0–255 = 0–100 %), same nx × ny and row order as `hm.txt`. **Not read by the app yet** (see below) | build_region.py |
+| `region.json` | Config read by the app: names, origin, bbox, hBase 1700, seasons per area, weather point, camera, live source, booking towns with the trip-finder level split. `"hidden": true` until the owner has seen the area (the Lead removes it at merge) | hand (from `research/area_info.json` and the Lead decisions in STATUS.md) |
+| `build.json` | Pipeline settings: 30 m grid, lift sub-areas by official number, Mottolino as the only numbered area, 8 village boxes, town labels | hand |
+| `patches.json` | Hut fixes and street renames (app; none needed); removeRuns, forceFlipLifts (pipeline; none needed); `nameRuns` (proposed, not read by the pipeline yet: see Shared-code requests in STATUS.md) | hand |
+| `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json` | App files | build_region.py |
+| `huts.json` | Huts with lat/lon for the DB seed | build_region.py |
+| `db/seed_livigno.sql` | DB seed migration file (region, 4 season areas, 35 places). **Not applied.** The Lead moves it to `db/migrations/` at release | `node db/gen_seed.mjs livigno …`, then made re-runnable (006 style) |
+| `checks/skiday_lap.mjs` | Ski days detection check on a synthetic lap over Livigno's own lift and piste lines | hand |
 
-## Decisions in the build
+## Decisions
 
-- **Terrain:** Copernicus GLO-30 at 30 m, its own resolution. The area is small, so 397 × 260 = 103k nodes, about
-  Campiglio's 91k at 60 m. No profile fitting. Height 1790–3039 m fits hBase 1700 with no clipping.
+- **Terrain:** Copernicus GLO-30 at 30 m (397 × 260 = 103k nodes, about Campiglio's 91k at 60 m). No profile fitting.
 - **Sub-areas:** the Area Head's canonical four (Mottolino incl. Trepalle and lift 26; Carosello 3000; Sitas–Tagliede;
-  Village nursery), one season area each. Runs take the official sub-area when matched, else the sub-area of the lift
-  whose top is nearest the run's top.
+  Village nursery). Runs take the official sub-area when matched, else that of the lift whose top is nearest the run's top.
 - **Run keys:** Mottolino number where there is one, else sub-area + name (Lead decision).
-- **Skilink suspended** (Lead decision 1): its links are in `roads.json` `suspendedLinks`, which the app does not read.
-  Routing between the sides uses the bus lines that run (Blue, Green, Red, Yellow, Line 5 Trepalle) plus walking. Bus
-  time = timetable ride between the two stops + half the interval. When Skilink runs again, move its entries to `links`
-  (with `t`) or mark the line `running` in `research/transport.json` and rebuild.
-- **Live status:** `region.json` names adapter `skipasslivigno`, which `status.js` does not have yet, so the map shows
-  no live status until the Lead adds it (Lead decisions 2 and 3).
+- **Run count:** the canonical list is `research/runs_official.json` (77 runs to build + 4 parks, Lead decision 4). The
+  marketing totals differ (ski-pass office 74 runs; livigno.eu 78 runs, 115 km).
+- **Skilink suspended** (Lead decision 1): its links stay in `roads.json` `suspendedLinks` (not routed). Routing between
+  the sides uses the free town buses (Blue, Green, Red, Yellow, Line 5 Trepalle) plus walking. The trip-finder text says so.
+- **Live status** (Lead decisions 2 and 3): adapter `skipasslivigno`, lifts by official number (`data.json` lifts keep `no`);
+  runs show "lift open" from their serving lifts.
+- **Hut altitudes (2 Dec):** Tea da Borch, Tea da Cip e Ciop and La Tana del Gatto keep their OSM positions (re-checked on
+  Overpass: node 444384339; node 8349782020 + building way 674466288; node 6337648219 + building way 454256140). Their
+  published altitudes (1900, 1950, 1980 m, round figures on skipasslivigno.com) were 38–87 m off the terrain there, so
+  `ele_m` is now the GLO-30 height at the position (1987, 2007, 1944 m), with the published figure kept in
+  `ele_published_m` and the reason in `ele_source` (`confirm: true`).
+- **Village boxes (2 Dec):** added *Livigno – Val Federia* (35 buildings, the Federia hamlet and its chapel up the Val
+  Federia road) and *Livigno – Teola* (7 buildings below the Mottolino gondola); widened *Livigno – centre* west to 10.120
+  (4 buildings by Tagliede) and *Trepalle – north* east to 10.190 (9 buildings). The remaining OSM buildings outside the
+  boxes are single mountain buildings (huts, lift stations, barns).
 
-## What the app needs (shared code, for the Lead)
+## Section 2 checklist (evidence)
 
-1. **Forests from data.** `template.html` `forestD()` uses a fixed treeline (1960 m ± 110 m). In Livigno the valley floor
-   is 1816 m and the real treeline is near 2300 m (WorldCover: 56 % tree cover at 1900–2100 m, 17 % at 2200 m, 2 % at
-   2300 m), so the map now draws forest in the town and the valley meadows and none on the wooded slopes above about 2000 m.
-   Needed: fetch `forest.txt` when the area lists it (add it to `assemble.py` `APP_FILES` and the loader in `<head>`),
-   and use it in `forestD()` (bilinear sample, 0–255 → density) instead of the treeline rule when present.
-2. **Staged lift opening.** Lifts open on different days (28 Nov to 20 Dec, `season.from` per lift in
-   `lifts_official.json`); the app only knows a season per area (plus `alsoOpenUntil`). Needed: honour a per-lift
-   `season.from` / `season.to` from `lifts_official.json`.
-3. **Live adapter** `skipasslivigno` (keyed by official lift number; `data.json` lifts carry `no`).
+Screenshots: `source/shots/livigno/` (git-ignored), `desk-*.png` at 1280 × 800 and `phone-*.png` at 390 × 844, taken with
+`source/pipeline/shot.py` on the assembled page (`?region=livigno`, clock faked to Thu 10 Dec 2026 11:30). Console: no
+errors (only the harness's blocked outside requests and SwiftShader GL performance notes).
+
+### Map and terrain
+- [x] **3D terrain, Overview / Walk / Follow:** `*-overview`, `*-walk`, `*-follow`.
+- [x] **Runs from OSM, checked against the official lists:** 64 of 81 current official runs matched (name, colour; Mottolino's
+  numbers on 20 numbered runs). Official lengths in `runs_official.json` for the 40 runs that publish one. 5 OSM colours
+  overridden by the official ones, 3 shortened OSM names corrected, 7 duplicate ways removed (Mismatch log below). The
+  17 not matched are in Known gaps, each with the reason.
+- [x] **Lifts:** 31 of 32 drawn (lift 26 is not in OSM). Type, official base/top altitude, ride minutes (skiresort.com,
+  flagged as an aggregator; lift 28 estimated from length), last ride per lift (16:20–17:00, skipasslivigno.com) and
+  per-lift season dates are in `lifts_official.json`. **Direction:** every lift oriented by the official base/top
+  altitudes against the DEM; 0 drawn the wrong way in OSM. 60 of 62 stations within ±15 m (two explained below).
+- [x] **Run cards:** number (Mottolino), colour, length (official where published, "about" otherwise; `mapfx.js`
+  runLenInfo by number or by area + name), drop, average and steepest gradient, sun window. `*-route-*` lists show the run names.
+- [x] **Arrows, route focus, poles, trees, skiers, cabins:** arrows and route focus in `desk-route-easiest`, `desk-hut-card`;
+  poles and gondola cabin in `desk-lift-ride`; trees from `forest.txt` in every view (on the wooded slopes up to ~2300 m,
+  none on the town and valley floor); other skiers in `*-follow`.
+- [x] **Real local sun:** Europe/Rome; the chip shows "Sun in the south" at 11:30; an unfaked run at 06:45 Rome showed
+  pre-dawn light.
+
+### Towns
+- [x] **OSM buildings and streets, every village:** 8 boxes, 1,954 buildings (table below): Livigno (Florin/Forcola,
+  San Rocco/Saroch, centre, north, Val Federia, Teola) and Trepalle (north, south). `*-town-streets` (Livigno centre,
+  street names, lamps, snow banks), `*-trepalle`.
+- [x] **Procedural chalets only where OSM has none:** none are placed (0 procedural houses: every town label's
+  surroundings are inside an OSM box).
+- [x] **Roads, buses, walk edges:** 59 bus + 28 walk links between lift bottom stations; Skilink in `suspendedLinks`.
+  `desk-route-stop` uses the town bus (Livigno → San Rocco, about 21 min) to reach Carosello 3000 I.
+
+### Places
+- [x] **Huts and après:** 12 placed (Fat Cat moves daily, not placed). Hours on 13/13, phone on 12/13, après flag on
+  Camanel di Planon; elevation on all. `*-hut-card` (Camanel: après tag, hours, phone, Directions / Add as stop / Add to
+  plan / Start here / Save place / Google Maps).
+- [x] **Town spots:** 19 (Livigno: 5 après, 3 bars, 4 night, 4 restaurants; Trepalle: 2 restaurants, 1 bar), separate layer.
+- [x] **Google Maps / Go here / Add as stop / Start here / Save place:** same card code as Campiglio (hut card screenshot).
+
+### Routing and live data
+- [x] **Quickest / no blacks / easiest:** Livigno → Camanel (Teola chair, blues only, 23 min) in all three; Camanel →
+  Livigno quickest takes 26 Giorgio Rocca (black), easiest goes 19 Autostrada, Planon drag, 20 Delle Cime → 5 Degli
+  Amanti → 2 Pemonte 2 → 3 Mottolino, reds and blues (`*-route-easiest`).
+- [x] **Multi-stop with stay times:** Livigno → stop Tea da Borch (stay 45 min) → Ristoro Carosello 3000: 1 h 30, bus,
+  3 lifts (`*-route-stop`).
+- [x] **Season dates per sub-area and per lift:** Sitas–Tagliede closed on 29 Nov (day 1), so Livigno → Rifugio Costaccia
+  went round by Carosello; open on 10 Dec it takes lifts 25 + 27 (27 min). Per-lift seasons are honoured after the merge:
+  Planon and Altavista closed until 5 Dec, Doss until 4 Dec, Monte Sponda open from 28 Nov.
+- [x] **Lift times:** each lift step shows its last ride; Camanel → Livigno at 16:30 skis down (lifts closing).
+- [x] **Live status:** the saved skipasslivigno page (`tests/live/fixtures/livigno_skipass_lifts.html`) applied in the app:
+  21 of 31 drawn lifts open, 66 of 74 named runs "lift open"; only "Olympic Park chair lift" unmatched (not drawn).
+  Closed lifts and runs faded (`t-live.png`).
+- [x] **Weather chip:** `region.json` weather = Mottolino top 46.528 N 10.163 E, 2402 m (chip shown in every desktop
+  shot; the harness blocks Open-Meteo, so it shows "--°").
+
+### Everything else
+- [x] **Ski days:** `node source/regions/livigno/checks/skiday_lap.mjs` → PASS: gondola 3, run 3 Mottolino, gondola 3,
+  40 min stop at M'Eating Point, run 5 Degli Amanti, town bus to San Rocco, Carosello 3000 I + II, run Centrale =
+  4 lifts, 3 runs named "Mottolino (3)", "Degli Amanti (5)", "Centrale"; the bus ride is not a run. `tests/strava`
+  skiday tests still 8/8.
+- [x] **GPS area box:** the app's `inside()` uses the area's own grid (bbox s 46.495 w 10.05 n 46.565 e 10.205, minus 30 m).
+- [x] **My places, après check, route home:** shared code, unchanged; the "Après" chip lists Camanel and the 5 après town spots.
+- [x] **Plans, reservations, pins in the DB:** `db/seed_livigno.sql` applied twice on a throwaway local Postgres after
+  migrations 001 and 003–007: 1 region, 4 areas, 35 places (28 with an area; towns and the 3 Trepalle spots have none). Not run on Neon.
+- [x] **Trip finder:** `bookingTowns` Livigno (stays Livigno and Trepalle, Booking.com and Airbnb), description, and
+  `levels` B 28 / R 56 / K 13 / park 3 % of 73.6 km named runs (official: 28 / 55 / 17 %, 115 km).
+- [ ] **Offline (sw.js, iOS bundle):** shared; Livigno is in the region index once published (`publish.py`, the Lead's step).
+
+## Validation runs after the fixes
+
+| Run | Official | Now (build) | With `nameRuns` (simulated) | Why |
+|---|---|---|---|---|
+| Giorgio Rocca (26) | 1300 m, 445 m drop | 1424 m (+9.5 %), 443 m (−0.6 %) | same | OSM ends match the official top and bottom within 6 m; the OSM line is longer than the published figure (plan length 1346 m). Nothing to patch. The card shows the official 1300 m. |
+| Sponda FIS (16) | 1650 m, 445 m | 1588 m (−3.8 %), 410 m (−7.8 %) | same | OSM starts 37 m below the official top. Unnamed way 761337656 joins it from the lift 5 top; with it the drop is 436 m (−1.9 %) but the length 1885 m (+14 %), so it is not mapped (the official route is shorter than any OSM path). Card shows 1650 m. |
+| Centrale | 3380 m, 771 m | 3136 m (−7.2 %), 718 m (−6.8 %) | 3568 m (+5.6 %), 776 m (+0.7 %) | OSM's Centrale stops at 2019 m; unnamed way 761566074 continues it from 40 m away down to 1961 m. Proposed in `nameRuns`; needs the pipeline change. Card shows 3380 m. |
+
+Lift stations off by more than 15 m:
+- **18 Doss, top −35 m:** official length 468 m; the OSM line is 397 m long and ends at 1961 m. The terrain reaches
+  1990–1996 m about 455–470 m from the base along the same line, so OSM's line is cut ~60 m short at the top. The card uses
+  the official altitudes; only the drawn line is short (no lift-geometry patch exists; Shared-code request).
+- **2 Planon, top −16 m:** the OSM top node is on a narrow ridge 50 m from the lift 5 top; GLO-30 at full resolution gives
+  2560 m there (−12 m), the 30 m grid smooths it to 2556 m. Within DEM and position error; left as it is.
 
 ## Known gaps
 
-- Lift 26 Olympic Park has no OSM line, so it is not drawn.
-- 17 official runs are not in OSM (list in the report). 4 official snow parks have no matching OSM line except the
-  Mottolino park pieces.
-- Validation runs are outside ±5 %, because the OSM lines do not cover the whole runs (Sponda FIS starts about 280 m
-  below the chair top; Centrale stops at 2019 m) or run longer than the official figure (Giorgio Rocca, whose ends match
-  the official top and bottom within 6 m). The terrain itself checks out: 60 of 62 lift stations within ±15 m.
-- Huts whose research position disagrees with the terrain by more than 30 m: Tea da Borch (+87 m), Tea da Cip e Ciop
-  (+57 m), La Tana del Gatto (−38 m). Their coordinates need checking.
-- Lift 18 Doss top is 35 m below the official top at the OSM end point; lift 2 Planon top 16 m.
-- About 30 OSM buildings at 46.550 N, 10.09–10.11 E (west of the north box, up the Val Federia road) are outside the village boxes, so they are not drawn.
+- **Lift 26 Olympic Park:** not in OSM (built 2025; nothing tagged, not even `construction`); not drawn. The live feed's row for it is ignored.
+- **17 official runs not matched to OSM** (re-checked on the cached OSM data and a fresh Overpass query on 2 Dec: name, `piste:name`,
+  `name:it`, `loc_name`, `old_name`, `alt_name`, route relations, area polygons; only Mottolino's own Scoiattolo 23 came back):
+  - *Amerikan* (Village): the lift 10 group name; OSM has Amerikan Nord and Amerikan Sud, both official and drawn.
+  - *Bob* (Village, lift 20): OSM has two parallel ways from the lift 20 top, both named "Ski School Area"; one of them may be Bob, which cannot be told from the sources.
+  - *Verdolin* (Mottolino 11): not on the 2026/27 Mottolino map either (`confirm` in research); probably not marked this season.
+  - *Delle Streghe, Fontana sud, Mirko, Valle* (Carosello) and *Puffi, Scoiattoli, Costaccia, Valentina, Fontana nord,
+    Half Pipe, Botarel I* (Sitas): no OSM way carries these names, and the official maps do not name runs, so unnamed OSM
+    ways cannot be assigned without guessing. Note: OSM's "Cunabella" way 49766880 (1424 m, 359 m drop, lift 27 top to
+    Tagliede) fits the official *Costaccia* (1328 m, 339 m) far better than the official Cunabella (208 m, 60 m): likely an
+    OSM naming error, flagged for a check, not applied.
+  - Parks: *Olympic Livigno Snowpark* (not in OSM); *The Beach – Snowpark* is the unnamed snow-park ways 1502772983/4
+    (`nameRuns`, waiting on the pipeline); *The Beach – Kids Cross* has no separate OSM way.
+- 16 named OSM runs are not on the official lists (kept with OSM colour): see the build report.
+- 43 of 83 official runs have no published length: their cards say "about" with the map length.
+- Ride minutes come from an aggregator (skiresort.com); lift 28 has none (estimated), lift 26 none. Spring 2027 lift hours
+  not published yet.
+- Town-spot hours are all `confirm` (no 2026/27 hours published); Mottolino huts list only Mottolino's main phone line.
+- Red/Yellow bus timetables end 5 Dec 2026; the next ones need fetching.
+- Sitas–Tagliede area opens 2 Dec (Area Head decision), so lift 29a Botarel's own 1 Dec date has no effect.
+- `roads.json` flips the line label of one bus link (Blue 1 / Yellow 4, same time) between builds: pipeline set ordering.
 
 <!-- build_region:start -->
 ## Build report (build_region.py)
