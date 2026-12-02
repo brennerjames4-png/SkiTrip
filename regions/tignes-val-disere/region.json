@@ -1,0 +1,202 @@
+{
+ "slug": "tignes-val-disere",
+ "hidden": true,
+ "name": "Tignes–Val d'Isère",
+ "shortName": "Tignes",
+ "resortName": "Tignes–Val d'Isère",
+ "headline": "Tignes · Val d'Isère · two glaciers",
+ "headlineShort": "Tignes–Val d'Isère",
+ "placesText": "Tignes–Val d'Isère: Tignes (Val Claret, Le Lac, Le Lavachet, Tignes 1800, Les Brévières and the Grande Motte glacier) and Val d'Isère (La Daille, the centre, Le Fornet and the Pissaillas glacier), linked over Tovière and the Col de Fresse",
+ "country": "FR",
+ "mapVersion": "tignes-val-disere-v1",
+ "tz": "Europe/Paris",
+ "origin": {
+  "lat": 45.4595,
+  "lon": 6.9635
+ },
+ "bbox": {
+  "s": 45.403,
+  "w": 6.855,
+  "n": 45.516,
+  "e": 7.072
+ },
+ "hBase": 1000,
+ "difficulty": "fr",
+ "liftOpenDefault": "09:00",
+ "season": {
+  "start": "2026-11-21",
+  "end": "2027-05-02"
+ },
+ "weather": {
+  "lat": 45.4558044,
+  "lon": 6.9196246,
+  "elev": 2687,
+  "name": "Tovière gondola top"
+ },
+ "gmSuffix": "Tignes–Val d'Isère, Savoie, France",
+ "camera": {
+  "tx": 0,
+  "tz": 1500,
+  "r": 18500,
+  "rPhone": 39000,
+  "th": -0.5,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2300,
+  "amp": 800,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Double M",
+  "from": "Tignes Le Lac",
+  "to": "La Folie Douce"
+ },
+ "live": {
+  "adapter": "lumiplan",
+  "source": "https://www.tignes.net/ski/domaine-skiable/ouvertures-temps-reel",
+  "credit": "Lumiplan, for ALTTA (Tignes) and Val d'Isère Téléphériques (STVI)"
+ },
+ "areas": [
+  {
+   "name": "Tignes",
+   "label": "Tignes",
+   "town": "Tignes Le Lac",
+   "dbName": "Tignes",
+   "open": "2026-11-21",
+   "close": "2027-05-02",
+   "notes": "Val Claret, Le Lac, Le Lavachet, Tignes 1800 (with Les Boisses), Les Brévières and the Grande Motte glacier. Lifts open in stages from 21 Nov; the link lifts Tovière, Tommeuses and Fresse from 28 Nov."
+  },
+  {
+   "name": "Val d'Isère",
+   "label": "Val d'Isère",
+   "town": "Val d'Isère",
+   "dbName": "Val d'Isère",
+   "open": "2026-11-28",
+   "close": "2027-05-02",
+   "notes": "La Daille, the centre, Le Fornet and the Pissaillas glacier. The Tignes – Val d'Isère link opens the same day."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Grande Motte",
+   "area": "Tignes",
+   "town": "Val Claret",
+   "resort": "Tignes"
+  },
+  {
+   "name": "Tovière",
+   "area": "Tignes",
+   "town": "Tignes Le Lac",
+   "resort": "Tignes"
+  },
+  {
+   "name": "Palet",
+   "area": "Tignes",
+   "town": "Val Claret",
+   "resort": "Tignes"
+  },
+  {
+   "name": "Aiguille Percée",
+   "area": "Tignes",
+   "town": "Tignes Le Lac",
+   "resort": "Tignes"
+  },
+  {
+   "name": "Bellevarde",
+   "area": "Val d'Isère",
+   "town": "Val d'Isère",
+   "resort": "Val d'Isère"
+  },
+  {
+   "name": "Solaise",
+   "area": "Val d'Isère",
+   "town": "Val d'Isère",
+   "resort": "Val d'Isère"
+  },
+  {
+   "name": "Le Fornet",
+   "area": "Val d'Isère",
+   "town": "Le Fornet",
+   "resort": "Val d'Isère"
+  },
+  {
+   "name": "Pissaillas",
+   "area": "Val d'Isère",
+   "town": "Le Fornet",
+   "resort": "Val d'Isère"
+  }
+ ],
+ "seasonNote": "Season 21 Nov 2026 to 2 May 2027 in Tignes; Val d'Isère and the Tignes – Val d'Isère link (Tovière, Tommeuses, Fresse, Borsat) from 28 Nov. Lifts open in stages as snow allows, so check Open now: the live lift and run status comes from the lift companies' own feed.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run names, colours and lengths and lift altitudes, ride minutes and hours follow the lift companies' official data (Lumiplan, for ALTTA in Tignes and STVI in Val d'Isère); neither resort numbers its runs. A few lift stations use the terrain model where the official figure does not fit it. Free village buses from the official timetables (ALTTA, Valbus) and the GTFS published by the Communauté de Communes Haute-Tarentaise (Licence Ouverte); bus ride times between stops are estimated. Terrain is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Many huts open with the lifts, so call ahead.",
+ "bookingTowns": [
+  {
+   "key": "tignes",
+   "title": "Tignes",
+   "subAreas": [
+    "Grande Motte",
+    "Tovière",
+    "Palet",
+    "Aiguille Percée"
+   ],
+   "mapTown": "Tignes Le Lac",
+   "levels": {
+    "G": 6,
+    "B": 42,
+    "R": 25,
+    "K": 22,
+    "O": 5,
+    "km": 99.8,
+    "lifts": 30,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Official run lengths (Lumiplan) exist for most runs but the map's own lengths are used, as for the other areas; the official run counts for Tignes (Lumiplan list, green/blue/red/black) are 9 / 34 / 21 / 18."
+   },
+   "desc": "Tignes is a cluster of high, snow-sure villages around a lake at about 2,100 m: Val Claret and Le Lac at the top, Le Lavachet next door, and Tignes 1800 and Les Brévières lower down. The Grande Motte glacier above Val Claret, reached by an underground funicular, has long reds and blues up to 3,456 m, and the Tovière gondola and the Tufs chair link straight into Val d'Isère.",
+   "stays": [
+    {
+     "name": "Tignes",
+     "booking": "Tignes, Savoie, France",
+     "airbnb": "Tignes--France"
+    },
+    {
+     "name": "Tignes Le Lac",
+     "booking": "Tignes Le Lac, Tignes, France",
+     "airbnb": "Tignes-Le-Lac--Tignes--France"
+    },
+    {
+     "name": "Val Claret",
+     "booking": "Val Claret, Tignes, France",
+     "airbnb": "Val-Claret--Tignes--France"
+    }
+   ]
+  },
+  {
+   "key": "val-disere",
+   "title": "Val d'Isère",
+   "subAreas": [
+    "Bellevarde",
+    "Solaise",
+    "Le Fornet",
+    "Pissaillas"
+   ],
+   "mapTown": "Val d'Isère",
+   "levels": {
+    "G": 16,
+    "B": 36,
+    "R": 33,
+    "K": 13,
+    "O": 3,
+    "km": 114.6,
+    "lifts": 34,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Official run lengths (Lumiplan) exist for most runs but the map's own lengths are used, as for the other areas; the official run counts for Val d'Isère (Lumiplan list, green/blue/red/black) are 12 / 31 / 24 / 11."
+   },
+   "desc": "Val d'Isère is a proper valley village at 1,850 m, stretching from La Daille through the centre to Le Fornet. Bellevarde above it is home to the Face World Cup black and big open reds, Solaise has gentler blues for building confidence, and the Pissaillas glacier above Le Fornet goes past 3,000 m. Lifts from La Daille climb straight to the Tignes link.",
+   "stays": [
+    {
+     "name": "Val d'Isère",
+     "booking": "Val d'Isère, Savoie, France",
+     "airbnb": "Val-d'Isère--France"
+    }
+   ]
+  }
+ ]
+}
