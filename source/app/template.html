@@ -204,6 +204,10 @@ const inside=(x,z)=>x>G.x0+30&&x<G.x1-30&&-z>G.y0+30&&-z<G.y1-30;
 // its original 77030 / 111190, so nothing on its map moves.
 const ORG=REG.origin,KX=REG.kx||111320*Math.cos(ORG.lat*Math.PI/180),KY=REG.ky||111190;
 const LL=(la,lo)=>[(lo-ORG.lon)*KX,-(la-ORG.lat)*KY],unLL=(x,z)=>[ORG.lat-z/KY,ORG.lon+x/KX];
+// GPS "inside the ski area": the terrain box, minus region.json gpsExclude boxes [s, w, n, e] (terrain the map draws but the
+// area leaves out, e.g. Klösterle Sonnenkopf in the Ski Arlberg box). Drives the blue dot, Ski days and location sharing.
+const GPS_OUT=(REG.gpsExclude||[]).map(b=>{const [x0,z1]=LL(b[0],b[1]),[x1,z0]=LL(b[2],b[3]);return[x0,x1,z0,z1]});
+const inArea=(x,z)=>inside(x,z)&&!GPS_OUT.some(b=>x>=b[0]&&x<=b[1]&&z>=b[2]&&z<=b[3]);
 // Difficulty kinds: G green (France: the easiest), B blue, S ski path, R red, K black, U ski route (marked, not groomed:
 // drawn dashed, and treated like black in "No blacks" and "Easiest"), P snowpark.
 const COL={G:'#1f9d55',B:'#2f6fd6',S:'#5b8fe0',R:'#d8322d',K:'#16181b',U:'#e8590c',P:'#f08a1c'};

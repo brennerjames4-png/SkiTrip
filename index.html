@@ -542,6 +542,10 @@ const inside=(x,z)=>x>G.x0+30&&x<G.x1-30&&-z>G.y0+30&&-z<G.y1-30;
 // its original 77030 / 111190, so nothing on its map moves.
 const ORG=REG.origin,KX=REG.kx||111320*Math.cos(ORG.lat*Math.PI/180),KY=REG.ky||111190;
 const LL=(la,lo)=>[(lo-ORG.lon)*KX,-(la-ORG.lat)*KY],unLL=(x,z)=>[ORG.lat-z/KY,ORG.lon+x/KX];
+// GPS "inside the ski area": the terrain box, minus region.json gpsExclude boxes [s, w, n, e] (terrain the map draws but the
+// area leaves out, e.g. Klösterle Sonnenkopf in the Ski Arlberg box). Drives the blue dot, Ski days and location sharing.
+const GPS_OUT=(REG.gpsExclude||[]).map(b=>{const [x0,z1]=LL(b[0],b[1]),[x1,z0]=LL(b[2],b[3]);return[x0,x1,z0,z1]});
+const inArea=(x,z)=>inside(x,z)&&!GPS_OUT.some(b=>x>=b[0]&&x<=b[1]&&z>=b[2]&&z<=b[3]);
 // Difficulty kinds: G green (France: the easiest), B blue, S ski path, R red, K black, U ski route (marked, not groomed:
 // drawn dashed, and treated like black in "No blacks" and "Easiest"), P snowpark.
 const COL={G:'#1f9d55',B:'#2f6fd6',S:'#5b8fe0',R:'#d8322d',K:'#16181b',U:'#e8590c',P:'#f08a1c'};
@@ -1491,7 +1495,7 @@ const SHARE_EVERY=60e3,SHARE_STILL=120e3;
 function sharePoint(lat,lon,acc,heading,speed,alt,at){if(!share.on||!isFinite(lat)||!isFinite(lon))return;const [x,z]=LL(lat,lon),t=at||Date.now(),L=share.lastPt;
  if(L&&Math.hypot(x-L.x,z-L.z)<Math.max(15,(acc||0)/2)&&t-L.t<SHARE_STILL)return;share.lastPt={x,z,t};
  share.q.push({lat:+lat.toFixed(6),lon:+lon.toFixed(6),acc:acc==null?null:Math.round(acc),heading:heading==null||heading<0?null:Math.round(heading),speed:speed==null||speed<0?null:+speed.toFixed(1),alt:alt==null?null:Math.round(alt),
-  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:tripOnThisMap()&&inside(x,z),source:NAT?'app':'web'});
+  at:at||Date.now(),state:document.hidden?'background':'foreground',device:DEVICE,in_area:tripOnThisMap()&&inArea(x,z),source:NAT?'app':'web'});
  if(share.q.length>500)share.q=share.q.slice(-500);lsSet(SK,JSON.stringify(share.q));
  if(Date.now()-(share.lastSent||0)>=SHARE_EVERY)flushShare()}
 async function postNative(body){const t=lsGet(AK),H=window.Capacitor.Plugins.CapacitorHttp;
@@ -1936,7 +1940,7 @@ const svOn=()=>!!(sv.status&&sv.status.configured&&sv.status.connected&&sv.statu
 const svBrowser=()=>NAT&&window.Capacitor.Plugins.Browser;
 const svOpenExt=url=>{if(svBrowser())svBrowser().open({url}).catch(()=>{location.href=url});else window.open(url,'_blank','noopener')};
 
-SkiDay.init({xy:LL,inside,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:skiClock,name:REG.resortName||REG.name,resort:Object.fromEntries((REG.subAreas||[]).filter(s=>s.resort).map(s=>[s.name,s.resort])),
+SkiDay.init({xy:LL,inside:inArea,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:skiClock,name:REG.resortName||REG.name,resort:Object.fromEntries((REG.subAreas||[]).filter(s=>s.resort).map(s=>[s.name,s.resort])),
  venues:[...D.huts.map(h=>({n:h.n,x:h.x,z:h.z,ap:!!h.ap})),...SPOTS.filter(p=>/apres|bar|night|eat/.test(p.c||'')).map(p=>({n:p.n,x:p.x,z:p.z,ap:/apres|bar|night/.test(p.c)}))],
  elev:(x,z)=>x>G.x0&&x<G.x1&&-z>G.y0&&-z<G.y1?hAt(x,z):null});
 SkiDay.setLevel(typeof mySkill==='function'?mySkill():'');
@@ -2605,9 +2609,9 @@ function onFix(p){const [x,z]=LL(p.lat,p.lon),acc=Math.max(5,p.acc||30),hd=(p.sp
  const far=areaDist(x,z)>FAR_M;if(far!==gps.far){gps.far=far;if(gps.id!=null)geoSub('map',mapGeoOpt(),mapGeoCb)}   // coarse fixes while far away
  const m=gps.moveAt;if(!m||Math.hypot(x-m[0],z-m[1])>MOVE_M){gps.moveAt=[x,z];if(m){gps.movedAt=Date.now();if(!wakeLock)wake()}}
  // Same spot, same circle, same heading: keep the new time but skip the redraw (and the camera follow).
- if(prev&&gps.inside===inside(x,z)&&Math.hypot(x-prev.x,z-prev.z)<1.5&&Math.abs(acc-prev.acc)<prev.acc*.25&&(hd==null)===(prev.hd==null)&&(hd==null||Math.abs(((hd-prev.hd+540)%360)-180)<15)){prev.t=Date.now();if(gps.inside)favFix(prev);return}   // the après check still counts the time spent here
+ if(prev&&gps.inside===inArea(x,z)&&Math.hypot(x-prev.x,z-prev.z)<1.5&&Math.abs(acc-prev.acc)<prev.acc*.25&&(hd==null)===(prev.hd==null)&&(hd==null||Math.abs(((hd-prev.hd+540)%360)-180)<15)){prev.t=Date.now();if(gps.inside)favFix(prev);return}   // the après check still counts the time spent here
  mapInvalidate();gps.fix={x,z,acc,hd,t:Date.now()};
- if(!inside(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
+ if(!inArea(x,z)){if(gps.inside||!gps.warned)showToast('You\'re outside the ski area, so the map is in viewing mode.');if(gps.inside){hasMe=false;updateMe()}gps.warned=true;gps.inside=false;setLocBtn();return}
  const first=!gps.inside;gps.inside=true;
  if(mode==='over'&&!st.ride){st.pos.set(x,0,z);hasMe=true;updateMe()}
  if(first||gps.follow)fly(x,z,first?Math.min(st.orb.r,2200):st.orb.r);setLocBtn();favFix(gps.fix)}

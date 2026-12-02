@@ -53,6 +53,7 @@ This builds the page and copies `index.html`, `source/app/static/*` (icons, app 
 | | `liveId` (or `intermaps_id`, `lumiplan_id`) | The live source's id for the lift, when `data.json` has no `id`. |
 | `data.json` lifts | `no` | Lift number (Livigno: the live source matches by it). |
 | `data.json` lifts and runs | `id` | The live source's id (Ski Arlberg `L_41361` / `R_41167`, Lumiplan `5333`), as text. Runs need it for per-run status; otherwise they fall back to number + name. |
+| `region.json` | `gpsExclude: [[s, w, n, e], …]` | Boxes inside the terrain box that don't count as "inside the ski area" for GPS (the blue dot, Ski days, location sharing): terrain the map draws but the area leaves out (Ski Arlberg: Klösterle Sonnenkopf). |
 | `region.json` `live` | `adapter` | `skiit` (Campiglio), `skipasslivigno` (Livigno), `skiarlberg` (Ski Arlberg), `lumiplan` (Tignes–Val d'Isère). Optional `urls`, `minItems` override the adapter's defaults. |
 | | `credit` | Credited in the help text ("Live lift and slope status: …") unless `dataNotes` already names it. |
 
