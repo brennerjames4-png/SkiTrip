@@ -26,12 +26,19 @@
   "start": "2026-11-21",
   "end": "2027-05-02"
  },
- "weather": {
-  "lat": 45.4558044,
-  "lon": 6.9196246,
-  "elev": 2687,
-  "name": "Tovière gondola top"
- },
+ "weather": {"lat": 45.4558044, "lon": 6.9196246, "elev": 2687, "name": "Tovière gondola top", "model": "best_match",
+  "points": [
+   {"name": "Les Brévières (Brévières gondola base)", "role": "lowest village, Tignes (north)", "lat": 45.50624, "lon": 6.92115, "elev": 1560},
+   {"name": "Tignes Le Lac (Tovière base)", "role": "village, Tignes Le Lac", "lat": 45.46823, "lon": 6.90723, "elev": 2088},
+   {"name": "Val Claret (Funiculaire Perce-Neige base)", "role": "village, Val Claret", "lat": 45.45196, "lon": 6.8989, "elev": 2111},
+   {"name": "Grande Motte (Funiculaire Perce-Neige top)", "role": "glacier top, Tignes (south-west)", "lat": 45.4239, "lon": 6.89186, "elev": 3032},
+   {"name": "Aiguille Percée (chair top)", "role": "top, Tignes north-west side", "lat": 45.48451, "lon": 6.88872, "elev": 2728},
+   {"name": "Val d'Isère centre (L'Olympique base)", "role": "village, Val d'Isère", "lat": 45.44672, "lon": 6.97622, "elev": 1835},
+   {"name": "Bellevarde (L'Olympique top)", "role": "top, between the two resorts", "lat": 45.44298, "lon": 6.95149, "elev": 2689},
+   {"name": "Solaise (Solaise gondola top)", "role": "top, Val d'Isère south-east", "lat": 45.43214, "lon": 6.99383, "elev": 2551},
+   {"name": "Le Fornet (Le Fornet cable car base)", "role": "hamlet, upper Isère valley (east)", "lat": 45.45036, "lon": 7.01157, "elev": 1944},
+   {"name": "Pissaillas (Cascade chair top)", "role": "highest top, Pissaillas glacier (far east)", "lat": 45.42204, "lon": 7.06031, "elev": 3121}
+  ]},
  "gmSuffix": "Tignes–Val d'Isère, Savoie, France",
  "camera": {
   "tx": -1750,
