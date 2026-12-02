@@ -68,7 +68,7 @@ test('danger 3: the warning comes first, recommends a mountain guide, flagged sl
     const h = html(f), iW = h.indexOf('class="cvwarn"'), iF = h.indexOf('Slopes the bulletin names'), iB = h.indexOf('Official avalanche bulletin'), iT = h.indexOf('Snow by slope direction');
     assert.ok(iW > 0 && iW < iF && iF < iB && iB < iT, `${name} order ${iW} ${iF} ${iB} ${iT}`);
     assert.match(h.slice(iW, iF), /qualified mountain guide/);
-    assert.match(h.slice(iW, iF), /Conditions look unfavourable according to .*'s bulletin/);
+    assert.match(h.slice(iW, iF), /Conditions look unfavourable according to .*(?:'s bulletin|the bulletins of)/);
     assert.ok(f.st.flagged.length, name + ' flagged');
   }
   // the overlay gets the flagged aspects/elevations, "treeline" turned into the area's tree line in metres
@@ -81,7 +81,7 @@ test('calm days: favourable wording with the issuer, full brief, table rows for 
   for (const name of ['campiglio-dolomiti-calm', 'livigno-calm', 'ski-arlberg-calm', 'les-3-vallees-calm', 'tignes-val-disere-calm']) {
     const f = fixture(name), h = html(f);
     assert.equal(f.st.allowOffPiste, true, name); assert.ok(f.st.snowTable, name);
-    assert.match(h, /Conditions look mostly favourable according to .*'s bulletin/);
+    assert.match(h, /Conditions look mostly favourable according to .*(?:'s bulletin|the bulletins of)/);
     for (const b of f.st.snowTable.bands) assert.equal(b.rows.reduce((n, r) => n + r.aspects.length, 0), 8, name + ' ' + b.name);
     assert.match(h, /Snow feel is estimated from the weather forecast/);
     assert.match(h, /Marked ski routes[\s\S]*marked ski route/);

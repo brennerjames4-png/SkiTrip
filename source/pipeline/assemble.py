@@ -131,7 +131,7 @@ if __name__ == '__main__':
     s = s.replace('/*__NAV__*/', (R / 'app/nav.js').read_text())  # turn-by-turn guidance: voice cues + Apple Watch
     s = s.replace('/*__STRAVA__*/', (R / 'app/skiday.js').read_text() + '\n' + (R / 'app/strava.js').read_text())  # ski-day recording + Strava upload
     s = s.replace('/*__STATUS__*/', (R / 'app/live_parsers.js').read_text() + '\n' + (R / 'app/status.js').read_text())  # live lift and slope status: parsers + an adapter per area
-    s = s.replace('/*__UI__*/', (R / 'app/ui.js').read_text().replace('/*__FAVS__*/', (R / 'app/favs.js').read_text()).replace('/*__DAYS__*/', (R / 'app/days.js').read_text()).replace('/*__TRIP__*/', (R / 'app/trip.js').read_text()).replace('/*__WX__*/', (R / 'app/wxpoint.js').read_text() + '\n' + (R / 'app/wx.js').read_text())).replace('/*__UICSS__*/', (R / 'app/ui.css').read_text())  # map-app shell
+    s = s.replace('/*__UI__*/', (R / 'app/ui.js').read_text().replace('/*__FAVS__*/', (R / 'app/favs.js').read_text()).replace('/*__DAYS__*/', (R / 'app/days.js').read_text()).replace('/*__TRIP__*/', (R / 'app/trip.js').read_text()).replace('/*__COND__*/', '\n'.join((R / f'app/{f}.js').read_text() for f in ('snowrules', 'avalanche', 'condview', 'cond'))).replace('/*__WX__*/', (R / 'app/wxpoint.js').read_text() + '\n' + (R / 'app/wx.js').read_text())).replace('/*__UICSS__*/', (R / 'app/ui.css').read_text())  # map-app shell (+ the Advanced Plus off-piste brief: snow rules, bulletins, markup, panel)
     s = s.replace('/*__AREAS__*/', (R / 'app/areas.js').read_text())  # area picking, loading, downloads kept on the phone (app)
     warnings = []
     idx = regions(warnings)

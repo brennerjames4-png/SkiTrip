@@ -49,6 +49,7 @@ const css=document.createElement('style');css.textContent=`
 #planp .gdel button.dz{background:#b42318;color:#fff}#planp .gdel button.dz:disabled{opacity:.45}
 #planp .who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .aprules{margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.4}.aprules li{margin:0 0 7px}.aprules li:nth-last-child(-n+2){font-weight:700}
+.apacc h3{margin:0}#apYes{background:var(--accent);color:#fff;width:100%;min-height:48px;border-radius:24px;margin:4px 0}#apNo{width:100%;min-height:44px;background:transparent;box-shadow:none;color:var(--sub)}
 #planp .who button{min-height:48px;font-weight:800;background:rgba(15,76,129,.09);box-shadow:none}
 #planp input,#planp textarea{font:600 16px Archivo,system-ui,sans-serif;width:100%;min-height:46px;border:0;border-radius:12px;padding:8px 12px;background:rgba(15,76,129,.08);color:var(--ink);-webkit-user-select:text;user-select:text}
 #planp input.code{letter-spacing:.35em;font-size:22px;text-align:center}
