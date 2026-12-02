@@ -31,6 +31,9 @@ def osm_ids(o):
         v = o.get(k)
         for x in (v if isinstance(v, list) else [v]):
             if isinstance(x, dict): x = x.get('id')
+            if isinstance(x, str) and '/' in x:          # "way/56681520" (Tignes)
+                if not x.startswith('way/'): continue
+                x = x[4:]
             try: out.append(int(x))
             except (TypeError, ValueError): pass
     return out
