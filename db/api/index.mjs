@@ -23,7 +23,8 @@ const SITE = 'https://brennerjames4-png.github.io';   // origin presented to Neo
 const AUTH = process.env.NEON_AUTH_BASE_URL || 'https://ep-cold-rain-bg9qsluv.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
 const COOKIE = '__Secure-neon-auth.session_token';
 const KINDS = new Set(['ski_route', 'lunch', 'apres', 'dinner', 'lesson', 'rental', 'transfer', 'meetup', 'free', 'custom']);
-const SEATED = new Set(['lunch', 'dinner', 'apres']);   // plan items that can say how many people the table is booked for
+const SEATED = new Set(['lunch', 'dinner', 'apres']);
+const SKILLS = ['beginner', 'intermediate', 'advanced', 'advanced_plus'];   // trip_members.skill (migration 015)   // plan items that can say how many people the table is booked for
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -504,9 +505,16 @@ const PRIVATE = {
   async update_me(b, user, me) {
     const name = str(b.name, 40, 'name');
     const gear = b.gear == null ? null : ['ski', 'board'].includes(b.gear) ? b.gear : (() => { throw new Bad('gear is ski or board'); })();
-    const skill = b.skill == null ? null : ['beginner', 'intermediate', 'advanced'].includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
+    // Advanced Plus replaced Expert (migration 015). Older app builds still send 'expert': refused, and they fall back to 'advanced'.
+    const skill = b.skill == null ? null : SKILLS.includes(b.skill) ? b.skill : (() => { throw new Bad('bad skill'); })();
     await sql(`update profiles set display_name = coalesce($2, display_name), default_gear = coalesce($3, default_gear) where id = $1`, [me.id, name, gear]);
-    if (gear || skill) await sql(`update trip_members set gear = coalesce($2, gear), skill = coalesce($3, skill) where profile_id = $1`, [me.id, gear, skill]);
+    if (gear || skill) {
+      try { await sql(`update trip_members set gear = coalesce($2, gear), skill = coalesce($3, skill) where profile_id = $1`, [me.id, gear, skill]); }
+      catch (e) {   // until 015 is applied the database's check still lists 'expert', not 'advanced_plus': say so, so the app saves 'advanced'
+        if (/skill_check/.test(e.message)) throw new Bad('bad skill: advanced_plus needs migration 015');
+        throw e;
+      }
+    }
     return { ok: true };
   },
 

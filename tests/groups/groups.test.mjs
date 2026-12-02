@@ -5,7 +5,8 @@
 //  - delete_trip: owner only (or the first signed-in member while the owner is an unclaimed placeholder), typed
 //    confirmation, cascades, unclaimed placeholders cleaned up,
 //  - leave_trip: membership, "going" marks and shared locations go; an owner hands over; the last signed-in member can't leave,
-//  - party_size on lunch / dinner / après, before and after migration 014; delete_account takes location history too.
+//  - party_size on lunch / dinner / après, before and after migration 014; delete_account takes location history too,
+//  - skill advanced_plus before and after migration 015 (Advanced Plus replaces Expert).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -151,6 +152,22 @@ test('delete_account: the person\'s shared location history goes too', async () 
   ok(await Dd('delete_account', { confirm: 'DELETE' }));
   assert.equal((await q1(`select count(*)::int n from member_location_history where profile_id = $1`, [did])).n, 0);
   assert.equal((await q1(`select count(*)::int n from member_locations where profile_id = $1`, [did])).n, 0);
+});
+
+test('skill: advanced_plus is refused (as "skill") until 015, which moves "expert" rows across; "expert" is refused after', async () => {
+  const pid = (await q1(`select id from profiles where auth_user_id = 'user-b'`)).id;
+  const r0 = await B('update_me', { skill: 'advanced_plus' });          // 005's check (live today) has no advanced_plus
+  assert.equal(r0.status, 400); assert.match(r0.j.error, /skill/);      // the app then saves 'advanced' and keeps Advanced Plus on the phone
+  ok(await B('update_me', { skill: 'advanced' }));
+  assert.equal((await B('update_me', { skill: 'expert' })).status, 400);   // never written by the API (old apps fall back to advanced)
+  await db.query(`update trip_members set skill = 'expert' where profile_id = $1`, [pid]);   // as if set by hand under 005
+  await db.query(M('015_advanced_plus.sql')); await db.query(M('015_advanced_plus.sql'));    // re-runnable
+  assert.equal((await q1(`select count(*)::int n from trip_members where skill = 'expert'`)).n, 0);
+  assert.equal((await q1(`select skill from trip_members where profile_id = $1 limit 1`, [pid])).skill, 'advanced_plus');
+  ok(await B('update_me', { skill: 'advanced_plus' }));
+  assert.equal(ok(await B('load', { trip_id: ok(await B('me')).trips[0].id })).members.find(m => m.id === pid).skill, 'advanced_plus');
+  assert.equal((await B('update_me', { skill: 'expert' })).status, 400);
+  await assert.rejects(db.query(`update trip_members set skill = 'expert' where profile_id = $1`, [pid]), /skill_check/);
 });
 
 test.after(() => db.end());

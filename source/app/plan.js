@@ -48,6 +48,7 @@ const css=document.createElement('style');css.textContent=`
 #planp .gdel{margin-top:8px;padding:10px;border-radius:12px;background:rgba(200,30,30,.06)}#planp .gdel p{margin:0 0 6px;font-size:13px}
 #planp .gdel button.dz{background:#b42318;color:#fff}#planp .gdel button.dz:disabled{opacity:.45}
 #planp .who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aprules{margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.4}.aprules li{margin:0 0 7px}.aprules li:nth-last-child(-n+2){font-weight:700}
 #planp .who button{min-height:48px;font-weight:800;background:rgba(15,76,129,.09);box-shadow:none}
 #planp input,#planp textarea{font:600 16px Archivo,system-ui,sans-serif;width:100%;min-height:46px;border:0;border-radius:12px;padding:8px 12px;background:rgba(15,76,129,.08);color:var(--ink);-webkit-user-select:text;user-select:text}
 #planp input.code{letter-spacing:.35em;font-size:22px;text-align:center}
@@ -88,10 +89,30 @@ const memberName=id=>(plan.data.members.find(m=>m.id===id)||{}).name||'?';
 const ready=()=>authed()&&plan.data&&me();
 
 // Refresh who you are + your groups, use a pending invite, then the active group's plan.
-// ---------- ski level: beginner / intermediate / advanced / expert. Kept on this phone too (urc_skill), because ski-day
-// recording uses it without an account: experts get off-piste descents counted as runs (SkiDay.setLevel).
+// ---------- ski level: beginner / intermediate / advanced / advanced_plus. Kept on this phone too (urc_skill), because ski-day
+// recording uses it without an account: Advanced Plus riders get off-piste descents counted as runs (SkiDay.setLevel), and
+// the off-piste conditions brief (cond.js). Advanced Plus replaced the old "expert" level (owner, 2 Dec 2026; migration 015).
 const SKK='urc_skill';
+if(lsGet(SKK)==='expert')lsSet(SKK,'advanced_plus');   // once: phones that picked "Expert" before the rename
+const SKILLS=[['beginner','Beginner'],['intermediate','Intermediate'],['advanced','Advanced'],['advanced_plus','Advanced Plus']];
+const AP_LINE='Advanced Plus: off-piste, for strong, experienced riders';
 function mySkill(){return lsGet(SKK)||''}
+// ---------- Advanced Plus: the screen someone must accept the first time they pick it (plan §7). Accepting is remembered on
+// this phone under a versioned key: change AP_KEY when the rules on the screen change, so everyone sees them again.
+const AP_KEY='urc_ap_accept_v1';
+const apAccepted=()=>lsGet(AP_KEY)==='1';
+const AP_RULES=['Advanced Plus adds off-piste information for the ski area: the official avalanche bulletin, the weather, and our own estimate of how the snow will feel by slope direction and time of day.',
+ 'It is information, never a verdict. SkiTrip never calls a slope safe. It only says whether conditions look favourable or unfavourable according to the avalanche service\'s bulletin.',
+ 'With no current avalanche bulletin (none, or one published more than 24 hours ago) SkiTrip shows no off-piste information at all.',
+ 'At avalanche danger level 4 or 5, SkiTrip makes no off-piste suggestions anywhere. At level 3 it warns you first and recommends a qualified mountain guide.',
+ 'There are no off-piste turn-by-turn directions. Only marked ski routes published by the resort are listed, labelled "marked ski route".',
+ 'Off-piste: carry an avalanche transceiver, shovel and probe and know how to use them. In Italy this is required by law in avalanche terrain.',
+ 'This is not a substitute for a qualified mountain guide.'];
+// host: the panel to draw in; yes/no: what happens after Accept / Not now (declining never sets the level)
+function apAcceptScreen(host,yes,no){host.innerHTML=`<div class="ph apacc"><h3>Advanced Plus: please read</h3></div><p class="sub">${esc(AP_LINE)}.</p>
+  <ul class="aprules">${AP_RULES.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <button class="pri" id="apYes">I understand and accept</button><button class="lnk" id="apNo">Not now</button>`;
+ host.querySelector('#apYes').onclick=()=>{lsSet(AP_KEY,'1');yes&&yes()};host.querySelector('#apNo').onclick=()=>{no&&no()}}
 function setMySkill(k){lsSet(SKK,k||null);if(typeof SkiDay!=='undefined'&&SkiDay.setLevel)SkiDay.setLevel(k);window.dispatchEvent(new Event('skill'))}
 // ---------- gear (skis / snowboard): profile is the source of truth, cached on the device (urc_gear) ----------
 const GPK='urc_gear_pending';
@@ -239,18 +260,23 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
  pp.innerHTML=`<div class="ph"><h3>Account</h3><button id="pBackG">Done</button></div><p class="sub">Signed in as ${esc(plan.me.email)}</p>
   <label for="aName">Your name (what your group sees)</label><input id="aName" maxlength="40" value="${esc(P.name)}">
   <div class="two"><select id="aGear"><option value="">Skis or board?</option><option value="ski">Skis</option><option value="board">Snowboard</option></select>
-  <select id="aSkill"><option value="">Level?</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="expert">Expert: anything, off-piste too</option></select></div>
+  <select id="aSkill"><option value="">Level?</option>${SKILLS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
   <p class="note" id="aSkillNote" style="margin:4px 0 0"></p>
   <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p>
   <div id="pStrava" class="card" style="display:block;cursor:default"></div><div class="sep"></div>
   <button class="lnk" id="aGroups">Your groups</button><button class="lnk" id="aAreas">Ski areas</button><button class="lnk" id="aOut" style="color:#b42318">Sign out</button><button class="lnk" id="aDel" style="color:#b42318;background:transparent">Delete my account</button>`;
- $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=m.skill==null||(m.skill==='advanced'&&mySkill()==='expert')?mySkill():m.skill;
- const skNote=()=>{$('aSkillNote').textContent=$('aSkill').value==='expert'?'Ski days also count off-piste descents as runs, and tracking stays precise away from the pistes.':''};skNote();$('aSkill').onchange=skNote;
+ $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=plan.apPick||(m.skill==null||m.skill==='expert'||(m.skill==='advanced'&&mySkill()==='advanced_plus')?mySkill():m.skill);plan.apPick=null;
+ const skNote=()=>{$('aSkillNote').textContent=$('aSkill').value==='advanced_plus'?AP_LINE+'. Ski days also count off-piste descents as runs, and the off-piste conditions brief appears on the map.':''};skNote();
+ // first time someone picks Advanced Plus: the rules screen; Not now puts the level back
+ let skWas=$('aSkill').value;$('aSkill').onchange=()=>{const v=$('aSkill').value;
+  if(v==='advanced_plus'&&!apAccepted()){const name=$('aName').value,g=$('aGear').value,back=skWas;
+   apAcceptScreen(pp,()=>{plan.apPick='advanced_plus';renderAccount();$('aName').value=name;$('aGear').value=g;skNote()},()=>{plan.apPick=back||'';renderAccount();$('aName').value=name;$('aGear').value=g});return}
+  skWas=v;skNote()};
  $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
  $('aSave').onclick=async()=>{const sk=$('aSkill').value||null;setMySkill(sk);
-  // until the server knows "expert" (db/migrations/005), save it on this phone and show the group "advanced"
+  // until the server knows "advanced_plus" (db/migrations/015), save it on this phone and show the group "advanced"
   const up=k=>api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:k});
-  try{try{await up(sk)}catch(e){if(sk==='expert'&&/skill/i.test(e.message))await up('advanced');else throw e}$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
+  try{try{await up(sk)}catch(e){if(sk==='advanced_plus'&&/skill/i.test(e.message))await up('advanced');else throw e}$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
  $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
   stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
  renderStravaCard();svRefresh();
