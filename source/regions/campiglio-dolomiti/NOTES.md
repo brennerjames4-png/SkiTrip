@@ -34,6 +34,13 @@ Madonna di Campiglio, Pinzolo and Folgarida–Marilleva. This folder is the area
 - **Time zone.** `Europe/Rome` through `Intl`. Before Phase 0 the offset was hard-coded (+1, +2 from 28 Mar 2027 01:00 UTC);
   that is the same for the whole season, and now also right outside it.
 
+## Live status terms (checked 2 Dec 2026)
+
+Terms (checked 2 Dec 2026): ski.it, `/en/info-live/lift-status` and `/en/info-live/slopes`. robots.txt
+([ski.it/robots.txt](https://www.ski.it/robots.txt)) allows both paths. The website has no terms of use; the only terms page is for
+the mobile app ([app terms](https://www.ski.it/en/app/terms-and-conditions-of-use)) and covers the app's design and content.
+**Verdict: no restriction found**; stays on the 10-minute rule. Details: `research/terms.md`.
+
 ## Rebuilding (Phase 1)
 
 `python3 source/pipeline/build_region.py campiglio-dolomiti` takes the **legacy path**: Campiglio has no `build.json`

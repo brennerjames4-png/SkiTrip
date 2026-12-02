@@ -208,7 +208,7 @@ function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas
  else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
  else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
  else if(k==='runs'){title='Runs';areas=['All',...RUN_AREAS];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
- else{title='Lifts';areas=['All',...REG.areas.map(a=>a.name)];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>{const lv=liveLift(r.li,day);return Object.assign({},r,{e:lv?(lv.open?'Open now':lv.later?'Not open yet':'Closed'):liftOpen(r.L,day)?'Open today':'Closed today',shut:lv?!lv.open:!liftOpen(r.L,day)})})}
+ else{title='Lifts';areas=['All',...REG.areas.map(a=>a.name)];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>{const lv=liveLift(r.li,day);return Object.assign({},r,{e:lv?(lv.open?(LIVE_DAILY?'Open today':'Open now'):lv.later?'Not open yet':'Closed'):liftOpen(r.L,day)?'Open today':'Closed today',shut:lv?!lv.open:!liftOpen(r.L,day)})})}
  if(k==='runs')rows=rows.map(r=>{const lv=liveRun(r.ri,day);return lv?Object.assign({},r,{e:(lv.open?'Open · ':lv.later?'Not open yet · ':'Closed · ')+r.e,shut:!lv.open}):runOpen(runs[r.ri],day)?r:Object.assign({},r,{e:'Closed today · '+r.e,shut:true})});
  // live status: show what's open first, or only open / only closed
  if((k==='runs'||k==='lifts')&&LIVE.ok&&LIVE.day===day){if(liveShow==='open')rows=rows.filter(r=>!r.shut);else if(liveShow==='closed')rows=rows.filter(r=>r.shut);else rows=rows.slice().sort((a,b)=>(a.shut?1:0)-(b.shut?1:0))}

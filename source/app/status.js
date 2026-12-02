@@ -119,7 +119,25 @@ const lumiplan={parse:j=>LiveParsers.lumiplay(j),urls:['https://public.lumiplay.
 // most 10 minutes later) opens it.
 const LUMI_OPEN=/^(OPEN|ouvert)/,LUMI_LATER=/^(FORECAST|DELAYED|prevision|retarde)/;
 const lumiDay=items=>items.some(x=>LUMI_OPEN.test(x.state||''))?items.map(x=>LUMI_LATER.test(x.state||'')?Object.assign({},x,{open:false,later:true}):x):items;
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan};
+
+// ---------- les3vallees.com (Les 3 Vallées: one page for all 8 resorts, 158 lifts and 383 runs) ----------
+// Read ONCE A DAY, after 09:45 Paris time, by the trip API only (owner decision 2 Dec 2026: the site's terms limit reuse of
+// its data; region.json live.every = "daily"). Never fetched from the phone, not even as a fallback. The reply carries the
+// time the API read the page, which the lists and cards show ("checked today at 09:46"). Matched by valley + name
+// (LiveParsers.match3v). Off season, and Closed while the season calendar says closed too (Les Menuires before its opening
+// day), keep the season calendar. Forecast (scheduled) counts as open today: there is no later reading to open it.
+// The reading time travels as items.readAt (never items.at: every array already has a built-in .at function).
+const les3vallees={parse:h=>LiveParsers.les3vallees(h),
+ async fetch(){const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative({action:'lift_status',region:REG.slug}):LIVE_SERVER?await api('lift_status',{region:REG.slug}):null;
+  if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.readAt=r.at;return items},
+ match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),seen=new Set();
+  const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
+   ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
+  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x));c.lifts[1]++;if(x.open)c.lifts[0]++});
+  m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'});const k=runKey(o.r);if(!seen.has(k)){seen.add(k);c.slopes[1]++;if(x.open)c.slopes[0]++}});
+  c.unmatched=items.filter(x=>!m.used.has(x)).map(x=>x.valley+': '+x.name);
+  return{lifts,runs:rs,counts:c}}};
+const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan,les3vallees};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
@@ -132,23 +150,35 @@ function liveApply(items,at){const m=liveMatch(items);Object.assign(LIVE,{ok:tru
 
 const liveFetch=()=>LIVE_AD?LIVE_AD.fetch(LIVE_CFG):Promise.reject(new Error('no live source for this area'));
 let liveBusy=false,liveErr=LIVE_AD?'':'No live open / closed status for this area yet; showing the season calendar.';
-async function liveRefresh(force){if(!LIVE_AD||liveBusy||(document.hidden&&!force))return;if(!force&&LIVE.ok&&Date.now()-LIVE.at<LIVE_EVERY-5e3)return;
+// Once-a-day sources (LIVE_DAILY): today's reading, once on the phone, is final until midnight in the area. Before it the app
+// asks the trip API (which answers from its database) at most every 30 minutes, and not at all before live.after.
+const LIVE_TRY=RKEY('urc_live_try'),LIVE_ASK=30*60e3,LIVE_AFTER=LIVE_CFG&&LIVE_CFG.after||'00:00';
+function liveDaily(){let c=null;try{c=JSON.parse(lsGet(LIVE_KEY)||'null')}catch(e){}const day=italyNow().day;
+ if(c&&c.items&&c.day===day){if(!LIVE.ok||LIVE.day!==day)liveApply(c.items,c.at);return false}
+ if(liveHm(Date.now())<LIVE_AFTER){liveErr=`Live status is checked once a day, after ${LIVE_AFTER}; until then the season calendar.`;window.dispatchEvent(new Event('live'));return false}
+ let t=0;try{t=+lsGet(LIVE_TRY)||0}catch(e){}if(Date.now()-t<LIVE_ASK)return false;
+ try{lsSet(LIVE_TRY,String(Date.now()))}catch(e){}return true}
+async function liveRefresh(force){if(!LIVE_AD||liveBusy||(document.hidden&&!force))return;
+ if(LIVE_DAILY){if(!liveDaily())return}
+ else if(!force&&LIVE.ok&&Date.now()-LIVE.at<LIVE_EVERY-5e3)return;
  // never more than one read per LIVE_EVERY per area, even across reloads: a fresh reading on the phone is used as it is
- if(LIVE_AD!==skiit){let c=null;try{c=JSON.parse(lsGet(LIVE_KEY)||'null')}catch(e){}if(c&&c.items&&c.day===italyNow().day&&Date.now()-c.at<LIVE_EVERY-5e3){if(!LIVE.ok)liveApply(c.items,c.at);return}}
+ if(!LIVE_DAILY&&LIVE_AD!==skiit){let c=null;try{c=JSON.parse(lsGet(LIVE_KEY)||'null')}catch(e){}if(c&&c.items&&c.day===italyNow().day&&Date.now()-c.at<LIVE_EVERY-5e3){if(!LIVE.ok)liveApply(c.items,c.at);return}}
  liveBusy=true;
  try{const items=await liveFetch();if(items.length<(LIVE_CFG.minItems||1))throw new Error('the status page looked different');
-  const at=Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items}))}
- catch(e){liveErr='Couldn\'t get live status right now; showing the season calendar.';window.dispatchEvent(new Event('live'))}
+  const at=typeof items.readAt==='number'?items.readAt:Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items:[...items]}))}
+ catch(e){liveErr=LIVE_DAILY?`Today's live status isn't in yet (it is checked once a day, after ${LIVE_AFTER}); showing the season calendar.`:'Couldn\'t get live status right now; showing the season calendar.';window.dispatchEvent(new Event('live'))}
  finally{liveBusy=false}}
 // Today's last reading first (offline, or before the first refresh lands).
 try{const c=JSON.parse(lsGet(LIVE_KEY)||'null');if(c&&c.items&&c.day===italyNow().day)setTimeout(()=>liveApply(c.items,c.at),0)}catch(e){}
 setTimeout(()=>liveRefresh(true),1500);setInterval(()=>liveRefresh(false),60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveRefresh(false)});
 
-const liveHm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:REG.tz});
+const liveHm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:REG.tz});
+// when the reading was taken: "Live from the lift company · 10:42", or for once-a-day sources "Live status checked today at 09:46"
+const liveWhen=()=>LIVE_DAILY?`Live status checked today at ${liveHm(LIVE.at)} · read once a day`:`Live from the lift company · ${liveHm(LIVE.at)}${Date.now()-LIVE.at>30*60e3?' (not updated for a while)':''}`;
 // The header of the Runs and Lifts lists: how many are open, when it was read, and an All / Open / Closed filter.
 function liveSummary(k,show){if(!LIVE.ok||LIVE.day!==italyNow().day)return`<p class="note lvnote">${esc(liveErr||'Getting live open / closed status…')}</p>`;
  const [o,n]=LIVE.counts[k==='lifts'?'lifts':'slopes'];
- return`<div class="lvsum"><div><b>${o} of ${n} ${k==='lifts'?'lifts':'slopes'} open now</b><small>Live from the lift company · ${liveHm(LIVE.at)}${Date.now()-LIVE.at>30*60e3?' (not updated for a while)':''}</small></div>
+ return`<div class="lvsum"><div><b>${o} of ${n} ${k==='lifts'?'lifts':'slopes'} open ${LIVE_DAILY?'today':'now'}</b><small>${liveWhen()}</small></div>
   <div class="lvseg">${['all','open','closed'].map(v=>`<button data-live="${v}" class="${show===v?'on':''}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div></div>`}
 window.__live={LIVE,apply:liveApply,parse:liveParse,match:liveMatch,refresh:liveRefresh,adapters:LIVE_ADAPTERS,cfg:LIVE_CFG};

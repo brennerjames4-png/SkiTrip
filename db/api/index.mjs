@@ -186,7 +186,52 @@ function tignesnet(body){let html=body;if(/^\s*\{/.test(body)){try{const j=JSON.
   out.push({kind:LIFT_ICONS.test(ic)?'lifts':'slopes',id:null,no:'',name,open:/^(ouvert|prevision|retarde)/.test(st)?true:/^(ferme|hors-periode|arrete)/.test(st)?false:null,state:st,hrs:hrsOf(un((seg.match(/datas__detail-horaires">([\s\S]*?)<\/div>/)||[])[1]))})}
  return out}
 
-return{skipasslivigno,skiarlberg,lumiplay,tignesnet,hrsOf,un}})();
+// Les 3 Vallées: https://www.les3vallees.com/en/live/lifts-and-trails-opening, one server-rendered page for all 8 resorts.
+// Read at most once a day, by the trip API only (owner decision 2 Dec 2026: the site's terms limit reuse of its data).
+// The page has four valley blocks (prl__state-action-name), each with categories (prl__state-table-action-name: Lifts,
+// Alpine ski slopes, Sledding trails, Pedestrian trails, Fun zones) of items (prl__state-track-item). Only lifts and alpine
+// runs are kept. No ids: an item is its valley, kind and name. Status tag: success = Opened, warning = Forecast (scheduled
+// today: counted as open today, like Lumiplan's FORECAST), error = Closed, disabled = Closed (off season: no information,
+// the app keeps the season calendar). Hours "HH:MM HH:MM". Lift type only from its icon (hash of the SVG paths: g gondola,
+// cable car, funitel, open gondola; c chairlifts; s drag lift, rope tow; m magic carpet). Run colour from the dot.
+const L3V_STATE={success:'open',warning:'forecast',error:'closed',disabled:'off'};
+const L3V_ICON={'47dbb62e':'g','1bbd8bc1':'g','0a6a1599':'g','88b1d21d':'g','39e195e2':'c','7165b12b':'c','ca2806bb':'c','e036d632':'s','65f4e922':'s','9525d5a8':'m'};
+const L3V_DIFF={'#32a071':'G','#00a0ff':'B','#d71b0d':'R','#000':'K','#000000':'K'};
+const fnv=s=>{let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return x.toString(16).padStart(8,'0')};
+function les3vallees(html){const out=[],marks=[...String(html||'').matchAll(/prl__state-(action-name|table-action-name|track-item)"/g)];let valley='',kind=null;
+ marks.forEach((m,k)=>{const seg=html.slice(m.index+m[0].length,k+1<marks.length?marks[k+1].index:html.length);
+  if(m[1]==='action-name'){valley=un(seg.split('</span>')[0].replace(/^>/,''));kind=null;return}
+  if(m[1]==='table-action-name'){const c=un(seg.replace(/<svg[\s\S]*?<\/svg>/g,'').split('</span>')[0].replace(/^>/,''));kind=/^(lifts|remont)/i.test(c)?'lifts':/^(alpine|pistes? de ski alpin)/i.test(c)?'slopes':null;return}
+  if(!kind)return;
+  const [label,rest='']=seg.split('prl__state-track-tag'),nm=label.match(/prl__state-track-label-container">\s*<span>([\s\S]*?)<\/span>/),tag=(rest.match(/tag tag--([a-z]+)"/)||[])[1]||'';
+  if(!nm)return;const h=label.match(/label-schedule">\s*(\d{1,2})[:h](\d\d)\s*[-–]?\s*(\d{1,2})[:h](\d\d)/),state=L3V_STATE[tag]||'';
+  const r={kind,valley,name:un(nm[1]),open:state==='open'||state==='forecast'?true:state==='closed'?false:null,state,hrs:h?`${h[1].padStart(2,'0')}:${h[2]} - ${h[3].padStart(2,'0')}:${h[4]}`:''};
+  if(kind==='lifts'){const svg=(label.match(/<svg[\s\S]*?<\/svg>/)||[''])[0];r.type=L3V_ICON[fnv([...svg.matchAll(/\sd="([^"]*)"/g)].map(x=>x[1]).join('|'))]||''}
+  else r.diff=L3V_DIFF[((label.match(/<circle[^>]*fill="([^"]+)"/)||[])[1]||'').toLowerCase()]||'';
+  out.push(r)});
+ return out}
+// Les 3 Vallées rows -> the map's lifts and runs. Names repeat across valleys (Altiport, Granges, Doron, Stade), so a row
+// matches only inside its valley: cfg.valleys {"Courchevel Valley": ["Courchevel", "La Tania"], …} maps each valley block to
+// the map's sub-areas (data.json "a"). Names compare without accents, case, punctuation, trailing dots ("Altiport.") and a
+// trailing "(…)" the map adds to tell repeated names apart. A name listed twice in one valley (Reberty chair + carpet,
+// "3 Vallées" chairlift + funitel) is split by lift type (data.json "t") or run colour ("k"); if that still leaves more than
+// one row and they disagree, the item keeps the season calendar. cfg.alias {"Olympe 3": "Olympe 2"} (lifts only): a map lift that the page
+// lists under another name. A name found in no valley of its own but exactly once on the whole page is taken from there.
+// things: [{kind:'lifts'|'slopes', i, name, area, type|diff}] -> {lifts: Map(i -> row), runs: Map(i -> row), used: Set(row)}
+const l3vName=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/[.\s]+$/,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function match3v(rows,things,cfg){cfg=cfg||{};const valleyOf=new Map(),idx=new Map(),all=new Map(),out={lifts:new Map(),runs:new Map(),used:new Set()};
+ Object.entries(cfg.valleys||{}).forEach(([v,as])=>as.forEach(a=>valleyOf.set(a,l3vName(v))));
+ rows.forEach(x=>{if(x.kind!=='lifts'&&x.kind!=='slopes')return;const n=l3vName(x.name),k=l3vName(x.valley)+'|'+x.kind+'|'+n,g=x.kind+'|'+n;
+  if(!idx.has(k))idx.set(k,[]);idx.get(k).push(x);if(!all.has(g))all.set(g,[]);all.get(g).push(x)});
+ things.forEach(t=>{const n=l3vName(t.kind==='lifts'&&(cfg.alias||{})[t.name]||t.name);let c=idx.get(valleyOf.get(t.area)+'|'+t.kind+'|'+n);
+  if(!c){const g=all.get(t.kind+'|'+n);if(g&&g.length===1)c=g}
+  if(!c||!c.length)return;
+  if(c.length>1){const f=t.kind==='lifts'?c.filter(x=>x.type&&x.type===t.type):c.filter(x=>x.diff&&x.diff===t.diff);if(f.length)c=f}
+  if(c.length>1&&c.some(x=>x.state!==c[0].state))return;
+  (t.kind==='lifts'?out.lifts:out.runs).set(t.i,c[0]);c.forEach(x=>out.used.add(x))});
+ return out}
+
+return{skipasslivigno,skiarlberg,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un}})();
 // ---- end live_parsers.js ----
 const UA = { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' };
 const getText = (u, o = {}) => fetch(u, { ...o, headers: { ...UA, ...(o.headers || {}) } }).then(r => r.ok ? r.text() : '');
@@ -213,12 +258,64 @@ const LIVE_SOURCES = {
     const pages = await Promise.all(['653', '664'].map(st => postForm('https://www.tignes.net/wp-admin/admin-ajax.php', { action: 'get_lumiplan_data_pistes', saison: 'hiver', station: st, type: 'all', lang: 'en_GB' })));
     return pages.flatMap(LiveParsers.tignesnet);
   } },
+  // Les 3 Vallées: the les3vallees.com live page (all 8 resorts). Its terms limit reuse of its data, so by owner decision
+  // (2 Dec 2026) it is read at most ONCE A DAY, after 09:45 Paris time, with one retry an hour after a failed try (liveDaily).
+  // A reading needs 140 lifts and 340 runs (1 Dec 2026: 158 and 383). Lifts and alpine runs only.
+  'les-3-vallees': { every: 'daily', after: '09:45', tz: 'Europe/Paris', tries: 2, retryMin: 60,
+    ok: rows => rows.filter(x => x.kind === 'lifts').length >= 140 && rows.filter(x => x.kind === 'slopes').length >= 340,
+    read: async () => LiveParsers.les3vallees(await getText('https://www.les3vallees.com/en/live/lifts-and-trails-opening', { signal: AbortSignal.timeout(20000) })) },
 };
 const LIVE_EVERY = 10 * 60e3;   // at most one read per area per 10 minutes, failed reads included
+// Sources read once a day (every: 'daily'). The rule: at most one read that returns data per calendar day in the area's time
+// zone, made after `after` (local time); one retry `retryMin` minutes after a failed try; never more than `tries` tries a
+// day. Tries and the day's reading live in the live_reads table (migration 014), so the rule holds when the function
+// restarts, scales to zero or runs twice at once: a try is claimed in ONE statement (insert, or update under the rule's
+// conditions; Postgres serialises the two on the row), and only the request whose claim returned a row contacts the source.
+// A retry needs the earlier try recorded as failed (live_reads.failed): if a read's outcome is unknown (the function stopped
+// mid-read, or a good reading couldn't be saved), there is no retry that day, so the source never returns data twice a day.
+// If the database can't be reached, the source is not read. Everyone else gets today's stored reading, or 503.
+const localDay = (tz, ms) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
+const localHM = (tz, ms) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ms);
+async function liveDaily(region, src) {
+  const now = Date.now(), iso = new Date(now).toISOString(), day = localDay(src.tz, now);
+  const answer = (at, items) => ({ region, at, items, every: 'daily' });
+  const mem = liveCache.get(region);
+  if (mem && mem.day === day && mem.items) return answer(mem.at, mem.items);   // today's reading, already in this instance
+  const wait = new Bad(`Live status is checked once a day after ${src.after}`, 503);
+  if (localHM(src.tz, now) < src.after) throw wait;
+  const claim = await write1(`t as (insert into live_reads as l (region, day, tried_at)
+      select $1, ($2::timestamptz at time zone $3)::date, array[$2::timestamptz]
+      where ($2::timestamptz at time zone $3)::time >= $4::time
+      on conflict (region, day) do update set tried_at = l.tried_at || excluded.tried_at
+        where l.ok_at is null and cardinality(l.tried_at) < $5::int and l.failed = cardinality(l.tried_at)
+          and l.tried_at[cardinality(l.tried_at)] <= $2::timestamptz - make_interval(mins => $6::int)
+      returning day::text as day, cardinality(tried_at) as n)`, [region, iso, src.tz, src.after, src.tries, src.retryMin]);
+  if (claim) {
+    let items = [];
+    try { items = await src.read(); } catch (e) { items = []; }
+    if (src.ok(items)) {
+      liveCache.set(region, { day: claim.day, at: now, items });
+      try {
+        await sql(`update live_reads set ok_at = $3::timestamptz, items = $4::jsonb where region = $1 and day = $2::date`, [region, claim.day, iso, items]);
+        await sql(`update live_reads set items = null where region = $1 and day < $2::date and items is not null`, [region, claim.day]);   // kept for its own day only
+      } catch (e) { console.error(e); }
+      return answer(now, items);
+    }
+    // recorded as failed, so one retry is allowed later; if this write is lost, the outcome stays unknown and no retry happens
+    try { await sql(`update live_reads set failed = $3::int where region = $1 and day = $2::date and ok_at is null`, [region, claim.day, claim.n]); } catch (e) { console.error(e); }
+  }
+  const row = await one(`select day::text as day, ok_at, items from live_reads
+    where region = $1 and day = ($2::timestamptz at time zone $3)::date and ok_at is not null and items is not null`, [region, iso, src.tz]);
+  if (!row) throw wait;
+  const at = Date.parse(row.ok_at);
+  liveCache.set(region, { day: row.day, at, items: row.items });
+  return answer(at, row.items);
+}
 const PUBLIC = {
   async lift_status(b) {
     const region = (b && str(b.region, 64, 'region')) || 'campiglio-dolomiti', src = LIVE_SOURCES[region];
     if (!src) throw new Bad('No live status for this area yet', 404);
+    if (src.every === 'daily') return liveDaily(region, src);
     let c = liveCache.get(region) || { at: 0, items: null, tried: 0 };
     if (Date.now() - c.tried > LIVE_EVERY) {
       c.tried = Date.now(); liveCache.set(region, c);

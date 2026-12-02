@@ -41,6 +41,7 @@ This checks every area (files present and parsing, heightmap matching the grid, 
 - Only the open area's files are downloaded. On the website the offline worker keeps every area you've opened. The iOS app bundles no area files: it downloads an area the first time it's opened and keeps it on the phone (see *iOS app* below).
 - Per-area things saved on the phone use `urc_<name>:<slug>` keys (`urc_me`, `urc_favs`, `urc_dwell`, `urc_live`, `urc_wx`, `urc_ski_state`); preferences, account and trip keys stay global. The old Campiglio keys were moved into the Campiglio slot once.
 - Live status uses an adapter per area (`status.js`, `region.json` `live`); ski.it is Campiglio's. The trip API's `lift_status` takes `{region}` (Campiglio when it's missing). Parsers for the newer sources are in `source/app/live_parsers.js`; the trip API carries a copy (`node db/sync_live_parsers.mjs` after editing). Tests: `node --test tests/live/live.test.mjs`. Each source is read at most once per 10 minutes per area (trip API cache; the app keeps its last reading).
+- **Once a day:** a source with `live.every: "daily"` (Les 3 Vallées, whose terms limit reuse of its data: owner decision 2 Dec 2026) is read by the trip API at most once per local day, after `live.after` (09:45), with one retry 60 minutes after a failed try and never more than 2 tries a day. The tries and the day's reading are in the `live_reads` table (migration `014_live_reads.sql`), so the limit survives restarts and several function instances; the API never reads the source if the database is out of reach. The app only ever asks the trip API for these areas (no direct fetch from the phone), keeps today's reading once it has it, and shows when it was taken. Test: `sh tests/live/run-daily-test.sh` (throwaway local Postgres; `npm install` in `tests/live` once).
 
 ### Region file fields the app reads (beyond Phase 0)
 
@@ -57,7 +58,9 @@ This checks every area (files present and parsing, heightmap matching the grid, 
 | `data.json` lifts and runs | `id` | The live source's id (Ski Arlberg `L_41361` / `R_41167`, Lumiplan `5333`), as text. Runs need it for per-run status; otherwise they fall back to number + name. |
 | `data.json` `grid` | `lod: 2` | Written by `build.json` `fastLoad` (big areas). Far from the map the terrain is stored on a grid twice as coarse; the app draws those 2 × 2 blocks with 2 triangles instead of 8 on phones, paints them at half resolution, measures labels in one go and finds the nearest graph vertex from a grid. Areas without it take none of these paths. |
 | `region.json` | `gpsExclude: [[s, w, n, e], …]` | Boxes inside the terrain box that don't count as "inside the ski area" for GPS (the blue dot, Ski days, location sharing): terrain the map draws but the area leaves out (Ski Arlberg: Klösterle Sonnenkopf). |
-| `region.json` `live` | `adapter` | `skiit` (Campiglio), `skipasslivigno` (Livigno), `skiarlberg` (Ski Arlberg), `lumiplan` (Tignes–Val d'Isère). Optional `urls`, `minItems` override the adapter's defaults. |
+| `region.json` `live` | `adapter` | `skiit` (Campiglio), `skipasslivigno` (Livigno), `skiarlberg` (Ski Arlberg), `lumiplan` (Tignes–Val d'Isère), `les3vallees` (Les 3 Vallées). Optional `urls`, `minItems` override the adapter's defaults. |
+| | `every`, `after` | `"daily"` and `"HH:MM"`: the source is read once a day after that local time (the trip API holds the matching rule in `LIVE_SOURCES`). Cards and lists then say *Open today* and "Live status checked today at …". |
+| | `valleys`, `alias` | Les 3 Vallées: the live page's valley blocks → the map's sub-areas (`data.json` `a`), and map lift names the page lists under another name (`"Olympe 3": "Olympe 2"`). |
 | | `credit` | Credited in the help text ("Live lift and slope status: …") unless `dataNotes` already names it. |
 
 Run cards say *Open now / Closed today* (Campiglio), *Run open / Run closed* (sources with per-run status), or *Lift open / Lifts closed* (Livigno: a run counts as open when a lift it is reached from is open).
@@ -259,7 +262,7 @@ cd mobile && npm install && npm run sync && npm run open
 - Very first launch with no internet: "Connect to the internet once to download this ski area" with a *Try again* button.
 - **Map › All ski areas** shows each area as *Downloaded* (with *Remove*), or its download size (with *Download*), a progress bar while downloading, and a plain line when offline.
 - The area list comes from the trip API's `regions` (the catalogue in the database), saved on the phone; with no catalogue it uses the list built into the page. A new version of a kept area downloads in the background and is used from the next open.
-- Areas whose `min_app` is above the app's build (`APP_BUILD` in `areas.js` and `assemble.py`, now 2) say "Needs a newer SkiTrip".
+- Areas whose `min_app` is above the app's build (`APP_BUILD` in `areas.js` and `assemble.py`, now 3) say "Needs a newer SkiTrip".
 - The website is unchanged: it loads `regions/<slug>/` next to the page and its offline worker keeps them.
 - Design, Apple's rules and risks: [docs/REMOTE_AREAS.md](docs/REMOTE_AREAS.md).
 
