@@ -64,9 +64,10 @@ test('M2: one region unrated, the others rated: the whole area is not rated (no 
     for (const r of [[{ mainValue: 'no_rating' }], [], [{ mainValue: 'bogus' }]]) {
       const f = fixture(name, oneRegion(id, r)), st = A.riderGate(f.st, AP), h = html(f, st), m = `${name} ${id} ${JSON.stringify(r)}`;
       assert.equal(st.current, true, m); assert.deepEqual(st.unrated, [id], m); assert.equal(st.allowOffPiste, false, m); assert.equal(st.snowTable, null, m);
-      assert.ok(st.danger >= 2, m + ': the rated regions still give a level'); assert.match(h, /Danger not rated/, m);
+      assert.ok(st.danger >= 2, m + ': the rated regions still give a level');
       assert.match(h, /no danger rating for part of this area \(/, m); assert.match(h, /not rated/, m);
-      noOffPiste(h, m); assert.doesNotMatch(h, /cvwarn"/, m + ': no level-3 "if you go" advice either');
+      if (st.danger === 3) { assert.match(h, /cvwarn"/, m + ': §7 level-3 warning first'); noOffPiste(h.replace(/Conditions look unfavourable[^<]*/g, ''), m); }
+      else { assert.match(h, /Danger not rated/, m); noOffPiste(h, m); assert.doesNotMatch(h, /cvwarn"/, m + ': no level-3 advice'); }
       assert.equal(f.brief.tables[st.skiDay], undefined, m + ': no server table for that day');
     }
   }
@@ -153,4 +154,24 @@ test('M3/S1/S4 wiring in the page code: guard on the timer, visibilitychange, le
   assert.doesNotMatch(c, /SlopeOverlay\.set\(/, 'only the guard switches the overlay');
   assert.match(s, /btn\('Slope overlay',b=>\{const C=window\.Conditions;if\(!C\|\|typeof C\.toggleOverlay!=='function'\)return;C\.toggleOverlay\(\)/);
   assert.match(s, /if\(\/\^\(localhost\|127/);
+});
+
+// Lead fixes after the re-check: §7 "danger 3: warning first" also when part of the area is unrated; prototype keys are not
+// danger levels; a level / rules change in another tab closes the gate at once (storage event).
+test('danger 3 with one unrated region: the level-3 warning and guide line still come first, no off-piste content', () => {
+  const f = fixture('campiglio-dolomiti-high', oneRegion('IT-32-TN-05', [])), st = A.riderGate(f.st, AP), h = html(f, st);
+  assert.equal(st.allowOffPiste, false);
+  const w = h.indexOf('Avalanche danger 3 (considerable)'), n = h.indexOf('no danger rating for part of this area');
+  assert.ok(w >= 0, 'level-3 warning shown'); assert.ok(n > w, 'not-rated note after the warning');
+  assert.match(h, /go with a qualified mountain guide/); assert.doesNotMatch(h, /<b>Danger not rated<\/b>/);
+  noOffPiste(h.replace(/Conditions look unfavourable[^<]*/g, ''), 'level 3 + unrated');
+});
+test('prototype keys are not danger levels and do not break the view', () => {
+  for (const v of ['__proto__', 'constructor', 'toString', 'hasOwnProperty']) assert.equal(A.levelOf(v), null, v);
+  const f = fixture('livigno-calm', allRatings([{ mainValue: '__proto__' }])), st = A.riderGate(f.st, AP);
+  assert.equal(st.allowOffPiste, false); noOffPiste(html(f, st), '__proto__ rating');
+});
+test('a level or rules change in another tab closes the gate at once (storage listener wired)', () => {
+  const c = fs.readFileSync(new URL('../../source/app/cond.js', import.meta.url), 'utf8');
+  assert.match(c, /addEventListener\('storage',\(\)=>\{syncChip\(\);guard\.check\(\)/);
 });

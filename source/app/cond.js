@@ -100,6 +100,8 @@
  const syncChip=()=>{const on=DEVC||mySkill()==='advanced_plus';if(on&&!chipB.isConnected){const ref=chips.querySelector('[data-c="days"]');chips.insertBefore(chipB,ref||null)}else if(!on&&chipB.isConnected)chipB.remove()};
  syncChip();addEventListener('skill',()=>{syncChip();guard.check();if(mySkill()==='advanced_plus')load();if(open())render()});   // away from Advanced Plus: overlay off
  addEventListener('units',()=>{if(open())render()});
+ // a level or rules change in another tab: close the gate here at once, not at the next minute tick
+ addEventListener('storage',()=>{syncChip();guard.check();open()&&render()});
  // the kept brief ages: redraw while open (a bulletin can run out), refresh every 30 min while open, once at start for AP riders
  setInterval(()=>{guard.check();if(open()){if(!document.hidden)load();render()}},60e3);   // the guard runs with the panel closed too
  document.addEventListener('visibilitychange',()=>{guard.check();if(!document.hidden&&open())render()});

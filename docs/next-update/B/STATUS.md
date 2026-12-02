@@ -155,3 +155,10 @@ Everything now fails closed. Tests: `tests/conditions/gates.test.mjs` (7 tests, 
 - `B-4-campiglio-level3.jpg` and `B-4b-campiglio-level3-table.jpg`: warning, flagged slopes first, the table.
 - `B-5-arlberg-level4.jpg`: danger 4, "no off-piste suggestions today", no table.
 - `B-6-stale-no-bulletin.jpg`: "No current avalanche bulletin".
+
+## Lead fixes after the Verifier re-check (PASS, bf4f34d)
+- §7 "danger 3: warning first" now also holds when part of the area is unrated: the level-3 warning + guide line and the flagged slopes come first, then a note that part of the area is unrated; still no off-piste content (`condview.js`).
+- Danger words that are object prototype keys (`__proto__`, `constructor`, …) are not levels and no longer break the view (`avalanche.js` levelOf).
+- A level or rules change in another tab closes the gate at once (`storage` listener in `cond.js`).
+- Left as is: one extra fetch right after leaving Advanced Plus (harmless).
+- Tests: `tests/conditions/gates.test.mjs` +3 tests, M2 test updated for the level-3 case. All node suites 107/107; chip check, app.check, groups 10/10 pass; sync checks clean; fresh publish matches.

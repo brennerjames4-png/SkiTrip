@@ -4009,7 +4009,7 @@ const Avalanche=(()=>{
  const LEVEL={low:1,moderate:2,considerable:3,high:4,very_high:5};
  // EAWS mainValue -> 1..5, case and spacing ignored ("HIGH", "Very high", "very-high"). no_snow counts as low. Anything else
  // (missing, "no_rating", unknown words) is null = NOT RATED, and an unrated bulletin never allows off-piste content (fail closed)
- const levelOf=v=>{if(typeof v!=='string')return null;const k=v.trim().toLowerCase().replace(/[\s-]+/g,'_');return k==='no_snow'?1:LEVEL[k]??null};
+ const levelOf=v=>{if(typeof v!=='string')return null;const k=v.trim().toLowerCase().replace(/[\s-]+/g,'_');return k==='no_snow'?1:Object.prototype.hasOwnProperty.call(LEVEL,k)?LEVEL[k]:null};   // own keys only ("__proto__", "constructor" are not levels)
  const LEVEL_NAME=['','Low','Moderate','Considerable','High','Very high'];
  const PROBLEM={new_snow:'New snow',wind_slab:'Wind slab',persistent_weak_layers:'Persistent weak layers',wet_snow:'Wet snow',gliding_snow:'Gliding snow',cornices:'Cornices',no_distinct_avalanche_problem:'No distinct avalanche problem',favourable_situation:'Favourable situation'};
  const TEND={increasing:'Increasing',steady:'Steady',decreasing:'Decreasing'};
@@ -4254,10 +4254,12 @@ const CondView=(()=>{
    const nrNames=()=>{const L=(st.unrated||[]).map(id=>{for(const b of bs){const r=b.regions.find(x=>x.id===id);if(r)return r.name||id}return id});return L.length?` (${E(L.join(', '))})`:''};
    if(known&&lv>=4){out.push(`<div class="cvwarn cv4"><b>Avalanche danger ${E(lvTxt(lv))} according to ${by}.</b><p>Conditions look unfavourable according to ${by}. SkiTrip makes no off-piste suggestions today.</p></div>`);
     if(nr)out.push(`<p class="cvnote">The bulletin gives no danger rating for part of this area${nrNames()}.</p>`)}
+   // §7 danger 3: the warning and the guide line come first, also when part of the area is unrated (then no off-piste content either)
+   else if(known&&lv===3){out.push(`<div class="cvwarn"><b>Avalanche danger 3 (considerable) according to ${by}.</b><p>Conditions look unfavourable according to ${by}. If you go off-piste today, go with a qualified mountain guide.</p></div>`);
+    out.push(flaggedBox(st,o));
+    if(nr)out.push(`<p class="cvnote">The bulletin gives no danger rating for part of this area${nrNames()}, so SkiTrip shows no further off-piste information.</p>`)}
    // M1: no usable danger rating (missing, empty, no_rating, unknown value) is never favourable: no verdict, no off-piste content
    else if(nr){out.push(`<div class="cvnone"><b>Danger not rated</b><p>The bulletin gives no danger rating for ${st.unrated&&st.unrated.length&&st.unrated.length<(st.covered||0)?'part of this area'+nrNames():'this area'}, so SkiTrip shows no off-piste information. Check the avalanche service yourself before going off-piste.</p></div>`)}
-   else if(lv===3){out.push(`<div class="cvwarn"><b>Avalanche danger 3 (considerable) according to ${by}.</b><p>Conditions look unfavourable according to ${by}. If you go off-piste today, go with a qualified mountain guide.</p></div>`);
-    out.push(flaggedBox(st,o))}
    else if(lv===1||lv===2)out.push(`<div class="cvok">${chip(lv)}<p>Conditions look ${lv===1?'favourable':'mostly favourable'} according to ${by}: avalanche danger ${E(lvTxt(lv))}.${lv===2?' Note the avalanche problems below.':''}</p></div>`);
    if(st.split.length)out.push(`<p class="cvsplit">Danger differs across the area: ${st.split.map(s=>`${E(s.name)} ${s.lv==null?'not rated':E(s.lv)}`).join(', ')}. The highest counts.</p>`);
    bs.forEach(b=>out.push(bulletinBox(b,st,o,true)));
@@ -4376,6 +4378,8 @@ if(typeof module!=='undefined')module.exports=CondView;
  const syncChip=()=>{const on=DEVC||mySkill()==='advanced_plus';if(on&&!chipB.isConnected){const ref=chips.querySelector('[data-c="days"]');chips.insertBefore(chipB,ref||null)}else if(!on&&chipB.isConnected)chipB.remove()};
  syncChip();addEventListener('skill',()=>{syncChip();guard.check();if(mySkill()==='advanced_plus')load();if(open())render()});   // away from Advanced Plus: overlay off
  addEventListener('units',()=>{if(open())render()});
+ // a level or rules change in another tab: close the gate here at once, not at the next minute tick
+ addEventListener('storage',()=>{syncChip();guard.check();open()&&render()});
  // the kept brief ages: redraw while open (a bulletin can run out), refresh every 30 min while open, once at start for AP riders
  setInterval(()=>{guard.check();if(open()){if(!document.hidden)load();render()}},60e3);   // the guard runs with the panel closed too
  document.addEventListener('visibilitychange',()=>{guard.check();if(!document.hidden&&open())render()});

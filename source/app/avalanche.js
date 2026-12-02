@@ -17,7 +17,7 @@ const Avalanche=(()=>{
  const LEVEL={low:1,moderate:2,considerable:3,high:4,very_high:5};
  // EAWS mainValue -> 1..5, case and spacing ignored ("HIGH", "Very high", "very-high"). no_snow counts as low. Anything else
  // (missing, "no_rating", unknown words) is null = NOT RATED, and an unrated bulletin never allows off-piste content (fail closed)
- const levelOf=v=>{if(typeof v!=='string')return null;const k=v.trim().toLowerCase().replace(/[\s-]+/g,'_');return k==='no_snow'?1:LEVEL[k]??null};
+ const levelOf=v=>{if(typeof v!=='string')return null;const k=v.trim().toLowerCase().replace(/[\s-]+/g,'_');return k==='no_snow'?1:Object.prototype.hasOwnProperty.call(LEVEL,k)?LEVEL[k]:null};   // own keys only ("__proto__", "constructor" are not levels)
  const LEVEL_NAME=['','Low','Moderate','Considerable','High','Very high'];
  const PROBLEM={new_snow:'New snow',wind_slab:'Wind slab',persistent_weak_layers:'Persistent weak layers',wet_snow:'Wet snow',gliding_snow:'Gliding snow',cornices:'Cornices',no_distinct_avalanche_problem:'No distinct avalanche problem',favourable_situation:'Favourable situation'};
  const TEND={increasing:'Increasing',steady:'Steady',decreasing:'Decreasing'};

@@ -90,10 +90,12 @@ const CondView=(()=>{
    const nrNames=()=>{const L=(st.unrated||[]).map(id=>{for(const b of bs){const r=b.regions.find(x=>x.id===id);if(r)return r.name||id}return id});return L.length?` (${E(L.join(', '))})`:''};
    if(known&&lv>=4){out.push(`<div class="cvwarn cv4"><b>Avalanche danger ${E(lvTxt(lv))} according to ${by}.</b><p>Conditions look unfavourable according to ${by}. SkiTrip makes no off-piste suggestions today.</p></div>`);
     if(nr)out.push(`<p class="cvnote">The bulletin gives no danger rating for part of this area${nrNames()}.</p>`)}
+   // §7 danger 3: the warning and the guide line come first, also when part of the area is unrated (then no off-piste content either)
+   else if(known&&lv===3){out.push(`<div class="cvwarn"><b>Avalanche danger 3 (considerable) according to ${by}.</b><p>Conditions look unfavourable according to ${by}. If you go off-piste today, go with a qualified mountain guide.</p></div>`);
+    out.push(flaggedBox(st,o));
+    if(nr)out.push(`<p class="cvnote">The bulletin gives no danger rating for part of this area${nrNames()}, so SkiTrip shows no further off-piste information.</p>`)}
    // M1: no usable danger rating (missing, empty, no_rating, unknown value) is never favourable: no verdict, no off-piste content
    else if(nr){out.push(`<div class="cvnone"><b>Danger not rated</b><p>The bulletin gives no danger rating for ${st.unrated&&st.unrated.length&&st.unrated.length<(st.covered||0)?'part of this area'+nrNames():'this area'}, so SkiTrip shows no off-piste information. Check the avalanche service yourself before going off-piste.</p></div>`)}
-   else if(lv===3){out.push(`<div class="cvwarn"><b>Avalanche danger 3 (considerable) according to ${by}.</b><p>Conditions look unfavourable according to ${by}. If you go off-piste today, go with a qualified mountain guide.</p></div>`);
-    out.push(flaggedBox(st,o))}
    else if(lv===1||lv===2)out.push(`<div class="cvok">${chip(lv)}<p>Conditions look ${lv===1?'favourable':'mostly favourable'} according to ${by}: avalanche danger ${E(lvTxt(lv))}.${lv===2?' Note the avalanche problems below.':''}</p></div>`);
    if(st.split.length)out.push(`<p class="cvsplit">Danger differs across the area: ${st.split.map(s=>`${E(s.name)} ${s.lv==null?'not rated':E(s.lv)}`).join(', ')}. The highest counts.</p>`);
    bs.forEach(b=>out.push(bulletinBox(b,st,o,true)));
