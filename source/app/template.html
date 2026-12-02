@@ -1043,12 +1043,12 @@ function frame(now){RS.raf=0;const dt=Math.max(0,Math.min(.05,(now-last)/1000));
  if(busy||moved)kick();else if(settling)setTimeout(kick,220)}
 
 /*__FX__*/
+/*__SLOPE__*/
 /*__PLAN__*/
 /*__STRAVA__*/
 /*__STATUS__*/
 /*__UI__*/
 /*__NAV__*/
-/*__SLOPE__*/
 // test and debug API (window.campiglio is the older name the harnesses use)
 window.__crowd=crowd;window.__scene=scene;window.skimap={region:REG,LL,unLL,townStreets,removePin,clearPins,runStats,runs,SPOTS,showCard,setMode,startRide,findRoute,PL,addPin,addStop,setA,setB,openPlan,planLoad,showItem,st,invalidate};Object.assign(window.skimap,{setBase:window.setBase,clearBase:window.clearBase});window.campiglio=window.skimap;
 {const DF=REG.defaults||{};renderSelects();$('rFrom').value=String(PL.findIndex(p=>p.n===DF.from));{const h=favPL('stay')>=0?favPL('stay'):favPL('base');if(h>=0)$('rFrom').value=String(h)}$('rTo').value=DF.to?String(PL.findIndex(p=>new RegExp(DF.to).test(p.n))):''}

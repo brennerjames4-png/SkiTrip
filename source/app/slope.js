@@ -1,6 +1,6 @@
 // ---------- slope overlay (Advanced Plus): slope angle and aspect from real terrain, bulletin aspects highlighted ----------
-// Inlined by pipeline/assemble.py at /*__SLOPE__*/ (template.html), so it shares the map's scope (RG, REG, scene, tg,
-// THREE, invalidate, $). Data: regions/<slug>/slope.json from pipeline/slope_grid.py (optional, under the catalogue's
+// Inlined by pipeline/assemble.py at /*__SLOPE__*/ (template.html, before plan.js and ui.js, so they can use it as they
+// start), so it shares the map's scope (RG, REG, scene, tg, THREE, invalidate, $). Data: regions/<slug>/slope.json from pipeline/slope_grid.py (optional, under the catalogue's
 // "extra" list; areas.js loads it as RG.slope). No file, or a broken one: available() is false and nothing else changes.
 // Plan §2B (map overlay) and §7: information only. It shows how steep the ground is and which way it faces; it says
 // nothing about the snow, never calls a slope safe, draws no lines or routes, and is off until something calls set(true)
