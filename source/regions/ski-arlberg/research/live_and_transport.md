@@ -11,7 +11,7 @@ Files in this folder:
 - `live_sample_skiarlberg_lifts_table.html`: **primary source**, the full lift table, all 85 rows.
 - `live_sample_skiarlberg_slopes_table.html`: **primary source**, the full slope and ski-route table, all 205 rows.
 - `live_sample_skiarlberg_ids.json`: one row per table item (kind, id, name, state, type, difficulty or hours, and the region for lifts), plus the id cross-check against E1 and E2.
-- `live_sample_intermaps_data.json`: background only, not used (see 2.3). Trimmed copy of the Intermaps feed.
+- ~~`live_sample_intermaps_data.json`~~: removed 2 Dec 2026 (F8). It was a trimmed copy of the disallowed Intermaps feed.
 
 ---
 
@@ -64,7 +64,7 @@ The resort tourism sites only link to or embed skiarlberg.at and the Intermaps m
 ### 2.3 Intermaps feed: background only, not used (robots.txt)
 - `GET https://skiarlberg.intermaps.com/skiarlberg/data?lang=en` is the JSON behind the official interactive map. It has 85 lifts, 200 slopes and ski routes with status, the same `L_`/`R_` ids, and lift altitudes. It has no hours, and it sends `Access-Control-Allow-Origin: *`.
 - Its robots.txt ([skiarlberg.intermaps.com/robots.txt](https://skiarlberg.intermaps.com/robots.txt)) is `Disallow: /*/`, which covers the data path. **Lead decision: do not use it.**
-- The trimmed copy `live_sample_intermaps_data.json` is kept only as reference for field meanings, e.g. the valley and top altitudes E2 used.
+- The trimmed copy `live_sample_intermaps_data.json` was removed on 2 Dec 2026 (F8, owner decision): no data from this path is kept. The lift altitudes E2 had taken from it were replaced from the Wikipedia lift table (or the DEM), and the run lengths dropped (`lifts_official.json` `f8_replacement`, `runs_official.json` `length_note`).
 - Its 16 `routes` items are not ski runs: 3 toboggan runs, 9 cross-country sections and 4 status-less "Bus line" items.
 - 5 slope ids are in the skiarlberg.at table but not in this feed: R_41533 217 Schafalp, R_41870 274 Wartherhorn, R_136844 307 Skiroute, R_41257 Piste Rauzlift, R_41256 Piste Fun Slope. The primary table covers them, so nothing is lost.
 

@@ -25,10 +25,10 @@ Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Pha
 | Agent | Output | Counts | Review |
 |---|---|---|---|
 | E1 Runs | `research/runs_official.json` | 205 runs + 3 parks + 4 fun slopes. 150 pistes (77 blue / 55 red / 18 black) + **55 ski routes** (33 ski route, 22 extreme; kind `U`). By sector: St Anton 81, Lech–Zürs 77, Warth–Schröcken 47. 192 with official length, 5 with official drop, 5 `confirm`. 7 official runs not in OSM; 7 named OSM pistes not official (+54 off-piste variants, 57 unnamed). White Ring in `suggested_loops` (12 steps, 21,688 m / 5,439 m). 3 validation runs (all Lech: 200, 125, 181). | **Passed.** |
-| E2 Lifts | `research/lifts_official.json` | 85 lifts = official total (12 gondolas, 5 cable cars, 43 chairs, 25 drags). Altitudes 84/85, closing time 77/85, ride minutes 85/85 (84 from skiresort.info, an aggregator), OSM id 83, Intermaps id 85/85. 19 `confirm`. No official lift numbers (`num` null). | Sent back once: Auenfeldjet ranges; Oberlech cable car after-midnight times. **Passed on re-check** (ranges now 4 Dec–11 Apr; `after_midnight` set). |
+| E2 Lifts | `research/lifts_official.json` | 85 lifts = official total (12 gondolas, 5 cable cars, 43 chairs, 25 drags). Altitudes 84/85, closing time 77/85, ride minutes 85/85 (84 from skiresort.info, an aggregator), OSM id 83, live-table `L_` id 85/85 (key `intermaps_id`). Altitudes, lengths and capacities replaced on 2 Dec (F8, below). 19 `confirm`. No official lift numbers (`num` null). | Sent back once: Auenfeldjet ranges; Oberlech cable car after-midnight times. **Passed on re-check** (ranges now 4 Dec–11 Apr; `after_midnight` set). |
 | E3 Huts & Après | `research/huts.json` | 48 huts (St Anton 18, St Christoph 3, Stuben 3, Zürs 4, Lech 3, Oberlech 4, Zug 2, Warth 5, Schröcken 6). 14 après, 33 `confirm`. All 25 in-scope hut icons on the 2026/27 map covered. 8 base bars handed to E4. 5 Sonnenkopf huts under `later_add`. `ah_decisions` recorded. | Sent back once: Hochalphütte altitude, Burg Treff vs the Oberlech icon, AH decisions. **Passed on re-check.** |
 | E4 Town Spots | `research/spots.json` | 65 spots (St Anton 21, Lech 18, Warth 7, Zürs 6, Stuben 5, Schröcken 4, Oberlech 3, Zug 1, St Christoph 0). 43 `confirm`. All within the in-scope villages; none duplicate a hut. | Sent back once: dropped 5 duplicates of huts, added Bistro Mila; Robi's Rodelstall = old name of Thony's Barn (same address and phone; `aka`). Thony's Barn (Nasserein, toboggan-run bottom) is a different place from E3's Thony's hut (ex-Rodelalm, ~1.1 km away). Umbrella bar Steffisalp / WunderBAR / Pub "Best Of" kept as separate venues. **Passed on re-check.** |
-| E5 Live & Transport | `research/live_and_transport.md`, `research/transport.json`, `live_sample_skiarlberg_lifts_table.html` (85 rows), `live_sample_skiarlberg_slopes_table.html` (205 rows), `live_sample_skiarlberg_ids.json`, `live_sample_intermaps_data.json` (background only) | **Primary live source: the skiarlberg.at POST tables** (Lead decision 1). Lift region ids: 3 = all, 164 St Anton, 4 Lech–Zürs, 327 Warth–Schröcken. Ids map exactly to E1/E2. 26 bus line entries, 281 stops (all with coordinates; 1 is a hotel position, `confirm`), 13 gondola links, 27 lift-to-stop links. | Sent back once (stops, sources, feed notes), then a second task after the Lead decision. **Passed on re-check.** Region slope tables not checked (`confirm`). |
+| E5 Live & Transport | `research/live_and_transport.md`, `research/transport.json`, `live_sample_skiarlberg_lifts_table.html` (85 rows), `live_sample_skiarlberg_slopes_table.html` (205 rows), `live_sample_skiarlberg_ids.json` (`live_sample_intermaps_data.json` deleted 2 Dec, F8) | **Primary live source: the skiarlberg.at POST tables** (Lead decision 1). Lift region ids: 3 = all, 164 St Anton, 4 Lech–Zürs, 327 Warth–Schröcken. Ids map exactly to E1/E2. 26 bus line entries, 281 stops (all with coordinates; 1 is a hotel position, `confirm`), 13 gondola links, 27 lift-to-stop links. | Sent back once (stops, sources, feed notes), then a second task after the Lead decision. **Passed on re-check.** Region slope tables not checked (`confirm`). |
 | E6 Seasons & Trip-Finder | `research/area_info.json` | 5 season rows + Sonnenkopf as a later add. 2 vs 9 Dec settled on 2 Dec. Weather point Galzig top 2086 m. Stats 301 km pistes, >200 km ski routes, 85 lifts, top 2811 m. 7 towns. | Sent back once: per-region lift defaults. **Passed on re-check** (St Anton 08:30–16:15 confirm; Lech–Zürs 09:00–16:00, then 08:30–16:30 from 6 Feb 2027; Warth 09:00–16:15 confirm). |
 
 ## Decisions by the Area Head (small conflicts settled)
@@ -90,3 +90,25 @@ Sent to the Lead on 2 Dec; items 1–5 landed on `phase1/pipeline` the same day 
 8. **Open (app):** suggested loops. The White Ring (`research/runs_official.json` `suggested_loops`, 12 steps, 22 km / 5,500 m) can't be offered as a route yet. Lead: noted for later (Sella Ronda needs the same). Known gap.
 9. **Open (app, small):** lift cards don't show `lifts_official.json` `note` (Valluga II guide-only). The note is in the data now.
 10. **Open (app, perf):** see `NOTES.md` Performance: Arlberg is 2.1 MB to load and its map is ready about 0.2–0.3 s after Campiglio on the 4×-throttled iPhone bench. Not a blocker; the larger areas would gain from a coarser grid far from the pistes.
+
+## F8 provenance fix (2 Dec 2026)
+
+Owner decision: replace everything taken from `skiarlberg.intermaps.com/skiarlberg/data` (robots.txt `Disallow: /*/`, only
+`detail-info-*`, `tipp-*`, `gallery-*` allowed) from allowed sources before Ski Arlberg goes public. Robots.txt checked for
+every site used.
+
+- **Lift altitudes (158 values, 79 lifts):** 150 from the German Wikipedia lift table ("Skigebiet Ski Arlberg", revision
+  265410770), 3 tops from the official detail-info pages (Hochalpbahn, Jägeralp-Express, Wartherhorn-Express), 3 from the DEM
+  (Übungslift Oberlech both ends: Wikipedia is 110 m above the terrain; the Rauzlift top), 2 none (Superbabylift, not drawn).
+  27 lifts moved, by up to 18 m. 152 of 168 stations within ±15 m on the 45 m grid (was 153); the new miss, Zugerbergbahn top
+  −20 m (raw DEM −10), is backed by the official White Ring rise of 615 m. All misses explained in NOTES.
+- **Other lift fields:** 25 lengths and 82 capacities from Wikipedia (3 capacities dropped); type and chair seats from the
+  skiarlberg.at live table. The 85 `L_` ids and the run `R_` ids are the skiarlberg.at table's map-link ids (`id_source`); kept.
+- **Run lengths:** all 192 dropped (no allowed per-run source). The app falls back to the measured OSM length ("≈";
+  `mapfx.js runLenInfo`). Run 138, 154 and 310 names now cite the Ski Guide 2026/27. The 5 park / fun-slope ids that existed
+  only in the feed were removed (2 drawn parks lose their live id; they had no live-table row anyway).
+- **Deleted:** `research/live_sample_intermaps_data.json` (a trimmed copy of the feed). `region.json`: the levels notes no longer
+  quote run-table km sums, and `dataNotes` names Wikipedia for lift altitudes and says run lengths are measured on the map.
+- **Checks:** rebuilt with `build_region.py`; `checks/skiday_lap.mjs` PASS; `tests/live` 7/7; validation report unchanged
+  (model values). Published with `publish.py`; still `hidden`.
+

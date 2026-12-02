@@ -27,8 +27,7 @@
   },
   "interactive_map": {
    "url": "https://skiarlberg.intermaps.com/skiarlberg",
-   "data": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "note": "Official Ski Arlberg interactive map (operated by Intermaps for Ski Arlberg, linked from every live-table row). 200 slope records with number, title, difficulty type and length in metres (192 with length). No drop or altitudes per run. Used for length_m."
+   "note": "Official Ski Arlberg interactive map (operated by Intermaps for Ski Arlberg, linked from every live-table row). Its data feed is disallowed by robots.txt and is not used (F8, 2 Dec 2026); only the robots-allowed detail-info-* pages are. The R_ ids in map_id are the ids in the skiarlberg.at live table's map links."
   },
   "map_2026_27": {
    "url": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
@@ -84,12 +83,13 @@
   "distinct_numbers": 191,
   "on_2026_27_map": 192,
   "live_list_only": 13,
-  "with_official_length": 192,
+  "with_official_length": 0,
   "with_official_drop": 5,
   "confirm_true": 5,
   "not_in_osm": 7,
   "valley_runs": 18,
-  "runs_for_builder": 203
+  "runs_for_builder": 203,
+  "with_official_length_note": "F8: lengths from the disallowed map data feed dropped; cards show the OSM length"
  },
  "runs": [
   {
@@ -100,7 +100,7 @@
    "name_ascii": "Rendl - Talabfahrt",
    "colour": "red",
    "kind": "P",
-   "length_m": 4357,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -125,8 +125,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41167",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:2",
@@ -136,7 +135,7 @@
    "name_ascii": "Tobel",
    "colour": "red",
    "kind": "P",
-   "length_m": 1400,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -153,8 +152,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41168",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:3",
@@ -165,7 +163,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1758,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -181,8 +179,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41177",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:4",
@@ -193,7 +190,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 513,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -209,8 +206,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41248",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:5",
@@ -220,7 +216,7 @@
    "name_ascii": "Gampberg Direkte",
    "colour": "black",
    "kind": "P",
-   "length_m": 611,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -236,8 +232,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41170",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:6",
@@ -247,7 +242,7 @@
    "name_ascii": "Gampberg",
    "colour": "red",
    "kind": "P",
-   "length_m": 2651,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -266,8 +261,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41169",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:7",
@@ -278,7 +272,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 502,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -294,8 +288,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41178",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:8",
@@ -305,7 +298,7 @@
    "name_ascii": "Gampbergloch",
    "colour": "red",
    "kind": "P",
-   "length_m": 807,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -321,8 +314,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41251",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:9",
@@ -332,7 +324,7 @@
    "name_ascii": "Uebungswiese",
    "colour": "blue",
    "kind": "P",
-   "length_m": 360,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -348,8 +340,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41171",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:10",
@@ -360,7 +351,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 705,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -376,8 +367,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41179",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:11",
@@ -387,7 +377,7 @@
    "name_ascii": "Salzboeden",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1952,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -403,8 +393,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41172",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:12",
@@ -414,7 +403,7 @@
    "name_ascii": "Stanton Speed",
    "colour": "red",
    "kind": "P",
-   "length_m": 333,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -430,8 +419,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41173",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:13",
@@ -441,7 +429,7 @@
    "name_ascii": "Wasserloch",
    "colour": "blue",
    "kind": "P",
-   "length_m": 340,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -457,8 +445,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41176",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:14",
@@ -468,7 +455,7 @@
    "name_ascii": "Riffel 1",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2432,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -485,8 +472,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41174",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:15",
@@ -496,7 +482,7 @@
    "name_ascii": "Riffelkar",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1071,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -508,8 +494,7 @@
    "in_osm": false,
    "status": "current",
    "map_id": "R_41175",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:16",
@@ -520,7 +505,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 648,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -536,8 +521,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41180",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:25",
@@ -547,7 +531,7 @@
    "name_ascii": "Hinterer Stock",
    "colour": "red",
    "kind": "P",
-   "length_m": 825,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -564,8 +548,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41148",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:26",
@@ -575,7 +558,7 @@
    "name_ascii": "Stock",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2937,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -591,8 +574,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41147",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:27",
@@ -602,7 +584,7 @@
    "name_ascii": "Hopplweg",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3420,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -625,8 +607,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41151",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:28",
@@ -636,7 +617,7 @@
    "name_ascii": "Mattunbahn Zufahrt",
    "colour": "blue",
    "kind": "P",
-   "length_m": 472,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -655,8 +636,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41152",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:29",
@@ -666,7 +646,7 @@
    "name_ascii": "Gruen - St. Anton",
    "colour": "red",
    "kind": "P",
-   "length_m": 1822,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -682,8 +662,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41149",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:30",
@@ -693,7 +672,7 @@
    "name_ascii": "Platti Standard",
    "colour": "black",
    "kind": "P",
-   "length_m": 2298,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -710,8 +689,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41150",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:31",
@@ -721,7 +699,7 @@
    "name_ascii": "Stallmaehder - Fang",
    "colour": "blue",
    "kind": "P",
-   "length_m": 5329,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -750,8 +728,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41153",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:32",
@@ -762,7 +739,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 326,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -778,8 +755,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41164",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:33",
@@ -789,7 +765,7 @@
    "name_ascii": "Nasserein",
    "colour": "red",
    "kind": "P",
-   "length_m": 1178,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -806,8 +782,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41154",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:34",
@@ -817,7 +792,7 @@
    "name_ascii": "Fang",
    "colour": "black",
    "kind": "P",
-   "length_m": 2355,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -836,8 +811,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41155",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:40",
@@ -848,7 +822,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 2547,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -865,7 +839,6 @@
    "status": "current",
    "map_id": "R_41165",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Famous Mattun / Mattunjoch ski route below the Valluga."
   },
   {
@@ -877,7 +850,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1532,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -893,8 +866,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41166",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:42",
@@ -904,7 +876,7 @@
    "name_ascii": "Kandahar - Kapall",
    "colour": "black",
    "kind": "P",
-   "length_m": 1002,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -924,7 +896,6 @@
    "status": "current",
    "map_id": "R_41156",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Famous Kandahar race piste (Kapall section). OSM also has a ski-route way labelled as groomed only during races."
   },
   {
@@ -935,7 +906,7 @@
    "name_ascii": "Fasch",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2209,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -951,8 +922,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41157",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:44",
@@ -962,7 +932,7 @@
    "name_ascii": "Gstans",
    "colour": "red",
    "kind": "P",
-   "length_m": 3080,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -982,8 +952,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41158",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:50",
@@ -993,7 +962,7 @@
    "name_ascii": "Zammermoos - St. Anton",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3521,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1016,8 +985,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41132",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:51",
@@ -1028,7 +996,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 1652,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1051,8 +1019,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41141",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:52",
@@ -1062,7 +1029,7 @@
    "name_ascii": "Kandahar Galzig",
    "colour": "black",
    "kind": "P",
-   "length_m": 2146,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1084,7 +1051,6 @@
    "status": "current",
    "map_id": "R_41133",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Famous Kandahar run (Galzig section)."
   },
   {
@@ -1095,7 +1061,7 @@
    "name_ascii": "Seichboeden",
    "colour": "blue",
    "kind": "P",
-   "length_m": 978,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1112,8 +1078,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41135",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:54",
@@ -1124,7 +1089,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 823,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1140,8 +1105,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41209",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:55",
@@ -1151,7 +1115,7 @@
    "name_ascii": "Steissbachtal",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1174,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1167,8 +1131,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41198",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:56",
@@ -1178,7 +1141,7 @@
    "name_ascii": "Steissbachtal Zufahrt",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1150,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1194,8 +1157,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41134",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:57",
@@ -1205,7 +1167,7 @@
    "name_ascii": "Steissbachtal Arlenrain",
    "colour": "red",
    "kind": "P",
-   "length_m": 847,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1222,8 +1184,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41199",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:58",
@@ -1233,7 +1194,7 @@
    "name_ascii": "Arlensattel",
    "colour": "black",
    "kind": "P",
-   "length_m": 966,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1250,8 +1211,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41137",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:59",
@@ -1261,7 +1221,7 @@
    "name_ascii": "Schwarze Wand",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1124,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1277,8 +1237,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41136",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:60",
@@ -1288,7 +1247,7 @@
    "name_ascii": "Skiweg Tanzboeden",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1409,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1304,8 +1263,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41205",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:61",
@@ -1315,7 +1273,7 @@
    "name_ascii": "Tanzboeden",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1434,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1332,8 +1290,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41201",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:62",
@@ -1343,7 +1300,7 @@
    "name_ascii": "Tanzboeden Direkte",
    "colour": "red",
    "kind": "P",
-   "length_m": 379,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1359,8 +1316,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41202",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:63",
@@ -1370,7 +1326,7 @@
    "name_ascii": "Osthang Einfahrt",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2689,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1386,8 +1342,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41200",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:64",
@@ -1397,7 +1352,7 @@
    "name_ascii": "St. Christoph",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3516,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1415,8 +1370,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41203",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:65",
@@ -1426,7 +1380,7 @@
    "name_ascii": "Maiensee",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2514,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1444,8 +1398,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41204",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:66",
@@ -1456,7 +1409,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 1428,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1472,8 +1425,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41246",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:75",
@@ -1484,7 +1436,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 970,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1500,8 +1452,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41247",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:76",
@@ -1511,7 +1462,7 @@
    "name_ascii": "Arlenmaehder",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2141,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1529,8 +1480,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41138",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:77",
@@ -1540,7 +1490,7 @@
    "name_ascii": "Pfannenbach",
    "colour": "red",
    "kind": "P",
-   "length_m": 1848,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1556,8 +1506,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41139",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:78",
@@ -1567,7 +1516,7 @@
    "name_ascii": "Ulmerhuette",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1474,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1585,8 +1534,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41206",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:79",
@@ -1597,7 +1545,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 844,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1613,8 +1561,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41142",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:80",
@@ -1624,7 +1571,7 @@
    "name_ascii": "Innere Schweinstroege",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1181,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1644,8 +1591,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41207",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:85",
@@ -1655,7 +1601,7 @@
    "name_ascii": "Valfagehrjoch",
    "colour": "red",
    "kind": "P",
-   "length_m": 1665,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1672,8 +1618,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41208",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:86",
@@ -1684,7 +1629,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 2237,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1702,7 +1647,6 @@
    "status": "current",
    "map_id": "R_41143",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Famous Schindler Kar ski route."
   },
   {
@@ -1714,7 +1658,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 779,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1731,7 +1675,6 @@
    "status": "current",
    "map_id": "R_41144",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Famous Schindler Kar ski route."
   },
   {
@@ -1743,7 +1686,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 549,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1759,8 +1702,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41145",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:90",
@@ -1771,7 +1713,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1262,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1788,7 +1730,6 @@
    "status": "current",
    "map_id": "R_41146",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Famous Mattun / Mattunjoch ski route below the Valluga."
   },
   {
@@ -1800,7 +1741,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 478,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1816,8 +1757,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41243",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:92",
@@ -1827,7 +1767,7 @@
    "name_ascii": "Vallugagrat",
    "colour": "red",
    "kind": "P",
-   "length_m": 924,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1846,7 +1786,6 @@
    "status": "current",
    "map_id": "R_41140",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Vallugagrat: highest piste reached by Valluga I. The Valluga summit (Valluga II cable car) is not a run: skiers may only ride up with a professional guide and ski off-piste (skiarlberg.at St. Anton freeriding page)."
   },
   {
@@ -1857,7 +1796,7 @@
    "name_ascii": "Valfagehr",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3370,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1882,8 +1821,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41188",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:101",
@@ -1894,7 +1832,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 2460,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1912,8 +1850,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41191",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:102",
@@ -1923,7 +1860,7 @@
    "name_ascii": "Rauztobel",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2530,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -1943,8 +1880,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41183",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:103a",
@@ -1975,7 +1911,7 @@
    "map_id": "R_41181",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
    "length_source": null,
-   "notes": "No length in the official interactive map data. Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\".",
+   "notes": "Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\".",
    "osm_ids_research": [
     29712319,
     29712517,
@@ -1994,7 +1930,7 @@
    "name_ascii": "Mittelstation-Rauz-Stuben",
    "colour": "red",
    "kind": "P",
-   "length_m": 2460,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2012,7 +1948,6 @@
    "status": "current",
    "map_id": "R_41182",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Run 103 is listed as two segments with different colours (one easy, one medium) under the same number; map legend shows \"103 103\".",
    "osm_ids_research": [
     29712319,
@@ -2032,7 +1967,7 @@
    "name_ascii": "Mittelstation - Passage - Stuben",
    "colour": "red",
    "kind": "P",
-   "length_m": 3830,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2051,8 +1986,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41184",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:105",
@@ -2062,7 +1996,7 @@
    "name_ascii": "Seelehang",
    "colour": "red",
    "kind": "P",
-   "length_m": 2940,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2080,8 +2014,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41185",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:106",
@@ -2091,7 +2024,7 @@
    "name_ascii": "Albona",
    "colour": "red",
    "kind": "P",
-   "length_m": 1920,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2108,8 +2041,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41187",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:107",
@@ -2119,7 +2051,7 @@
    "name_ascii": "Sonnleiten",
    "colour": "red",
    "kind": "P",
-   "length_m": 2620,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2141,8 +2073,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41186",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:piste-angerlift",
@@ -2169,8 +2100,7 @@
    "status": "live_list_only",
    "map_id": "R_41189",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "st-anton:piste-walchlift",
@@ -2180,7 +2110,7 @@
    "name_ascii": "Piste Walchlift",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1480,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2197,8 +2127,7 @@
    "in_osm": true,
    "status": "live_list_only",
    "map_id": "R_41190",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:piste-rauzlift",
@@ -2221,8 +2150,7 @@
    "status": "live_list_only",
    "map_id": "R_41257",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "st-anton:piste-fun-slope",
@@ -2245,8 +2173,7 @@
    "status": "live_list_only",
    "map_id": "R_41256",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "st-anton:piste-kindlisfeldlift",
@@ -2256,7 +2183,7 @@
    "name_ascii": "Piste Kindlisfeldlift",
    "colour": "blue",
    "kind": "P",
-   "length_m": 578,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2272,8 +2199,7 @@
    "in_osm": true,
    "status": "live_list_only",
    "map_id": "R_41159",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:piste-muldenlift",
@@ -2283,7 +2209,7 @@
    "name_ascii": "Piste Muldenlift",
    "colour": "blue",
    "kind": "P",
-   "length_m": 578,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2299,8 +2225,7 @@
    "in_osm": true,
    "status": "live_list_only",
    "map_id": "R_41160",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:piste-nassereinlift",
@@ -2310,7 +2235,7 @@
    "name_ascii": "Piste Nassereinlift",
    "colour": "blue",
    "kind": "P",
-   "length_m": 580,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2327,8 +2252,7 @@
    "in_osm": true,
    "status": "live_list_only",
    "map_id": "R_41161",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:piste-nasserein-kinderpark",
@@ -2355,8 +2279,7 @@
    "status": "live_list_only",
    "map_id": "R_41162",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "st-anton:piste-uebungslifte-gampen-i-ii",
@@ -2384,8 +2307,7 @@
    "status": "live_list_only",
    "map_id": "R_41163",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "st-anton:108",
@@ -2395,7 +2317,7 @@
    "name_ascii": "Direktzufahrt Albona",
    "colour": "red",
    "kind": "P",
-   "length_m": 593,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2411,8 +2333,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41268",
-   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs"
   },
   {
    "key": "st-anton:67",
@@ -2440,8 +2361,7 @@
    "status": "current",
    "map_id": "R_108373",
    "source": "https://www.skiarlberg.at/en/st-anton/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "lech-zuers:120",
@@ -2451,7 +2371,7 @@
    "name_ascii": "Hexenboden Standard",
    "colour": "red",
    "kind": "P",
-   "length_m": 675,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2467,8 +2387,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41400",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:121",
@@ -2478,7 +2397,7 @@
    "name_ascii": "Tonisboeden",
    "colour": "red",
    "kind": "P",
-   "length_m": 477,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2494,8 +2413,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41407",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:122",
@@ -2505,7 +2423,7 @@
    "name_ascii": "Pazieltal",
    "colour": "red",
    "kind": "P",
-   "length_m": 1344,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2521,8 +2439,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41408",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:123",
@@ -2532,7 +2449,7 @@
    "name_ascii": "Familienabfahrt",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3897,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2558,8 +2475,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41387",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:124",
@@ -2569,7 +2485,7 @@
    "name_ascii": "Suedhang",
    "colour": "red",
    "kind": "P",
-   "length_m": 307,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2585,8 +2501,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41505",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:125",
@@ -2596,7 +2511,7 @@
    "name_ascii": "Hexenboden Direkte",
    "colour": "red",
    "kind": "P",
-   "length_m": 1761,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2617,13 +2532,12 @@
    "status": "current",
    "map_id": "R_41411",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "white_ring_leg": {
     "length_m": 1798,
     "drop_m": 466,
     "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
    },
-   "notes": "Official White Ring facts table gives this leg as 1798 m long with 466 m drop (interactive map length 1761 m; the White Ring leg may not cover the whole run)."
+   "notes": "Official White Ring facts table gives this leg as 1798 m long with 466 m drop (the leg may not cover the whole run, so the card does not use it)."
   },
   {
    "key": "lech-zuers:126",
@@ -2633,7 +2547,7 @@
    "name_ascii": "Obere Familienabfahrt",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1498,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2650,8 +2564,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41394",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:127",
@@ -2661,7 +2574,7 @@
    "name_ascii": "Trittalp",
    "colour": "blue",
    "kind": "P",
-   "length_m": 402,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2677,8 +2590,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41506",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:128",
@@ -2688,7 +2600,7 @@
    "name_ascii": "Uebungshang",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2484,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2707,8 +2619,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41507",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:129",
@@ -2719,7 +2630,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 674,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2735,8 +2646,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41432",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:134",
@@ -2747,7 +2657,7 @@
    "map_name": "Balmen oben",
    "colour": "red",
    "kind": "P",
-   "length_m": 3801,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2764,7 +2674,6 @@
    "status": "current",
    "map_id": "R_41415",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Balmen oben\" (live table: \"Balmen\")."
   },
   {
@@ -2776,7 +2685,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 785,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2793,8 +2702,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41477",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:136",
@@ -2805,7 +2713,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 665,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2821,8 +2729,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41476",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:137",
@@ -2832,7 +2739,7 @@
    "name_ascii": "Zwischenabfahrt",
    "colour": "red",
    "kind": "P",
-   "length_m": 724,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2848,8 +2755,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41416",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:138",
@@ -2859,7 +2765,7 @@
    "name_ascii": "Skiweg Ochsenboden",
    "colour": "red",
    "kind": "P",
-   "length_m": 740,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2876,8 +2782,8 @@
    "status": "current",
    "map_id": "R_41508",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "notes": "Name blank on the skiarlberg.at live table; number and name taken from the official Ski Arlberg interactive map (Intermaps) record for the same map id."
+   "notes": "Name blank on the skiarlberg.at live table; number and name from the official Ski Guide 2026/27 map legend (F8, 2 Dec 2026).",
+   "name_source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132 (Ski Guide 2026/27 legend; the live-table row has a blank name)"
   },
   {
    "key": "lech-zuers:139",
@@ -2888,7 +2794,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 2170,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2905,8 +2811,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41436",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:144",
@@ -2916,7 +2821,7 @@
    "name_ascii": "Muggengrat - Taeli",
    "colour": "red",
    "kind": "P",
-   "length_m": 4250,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2933,8 +2838,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41401",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:145",
@@ -2944,7 +2848,7 @@
    "name_ascii": "Muggengrat - Zuersersee",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2226,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2962,8 +2866,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41384",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:150",
@@ -2973,7 +2876,7 @@
    "name_ascii": "Muggengrat",
    "colour": "blue",
    "kind": "P",
-   "length_m": 621,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -2985,8 +2888,7 @@
    "in_osm": false,
    "status": "current",
    "map_id": "R_41509",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:151",
@@ -2996,7 +2898,7 @@
    "name_ascii": "Jazzi",
    "colour": "red",
    "kind": "P",
-   "length_m": 1829,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3013,8 +2915,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41403",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:152",
@@ -3025,7 +2926,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 649,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3041,8 +2942,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41418",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:153",
@@ -3052,7 +2952,7 @@
    "name_ascii": "Maehder",
    "colour": "red",
    "kind": "P",
-   "length_m": 2364,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3068,8 +2968,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41404",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:154",
@@ -3080,7 +2979,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 892,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3097,8 +2996,8 @@
    "status": "current",
    "map_id": "R_41417",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "notes": "Name blank on the skiarlberg.at live table; number and name taken from the official Ski Arlberg interactive map (Intermaps) record for the same map id."
+   "notes": "Name blank on the skiarlberg.at live table; number and name from the official Ski Guide 2026/27 map legend (F8, 2 Dec 2026).",
+   "name_source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132 (Ski Guide 2026/27 legend; the live-table row has a blank name)"
   },
   {
    "key": "lech-zuers:155",
@@ -3109,7 +3008,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 786,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3126,8 +3025,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41443",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:156",
@@ -3137,7 +3035,7 @@
    "name_ascii": "Linherabfahrt",
    "colour": "red",
    "kind": "P",
-   "length_m": 1040,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3153,8 +3051,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41405",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:157",
@@ -3164,7 +3061,7 @@
    "name_ascii": "Seekopf Standard",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2655,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3182,8 +3079,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41385",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:158",
@@ -3193,7 +3089,7 @@
    "name_ascii": "Hohe Standard",
    "colour": "red",
    "kind": "P",
-   "length_m": 1153,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3210,8 +3106,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41406",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:159",
@@ -3221,7 +3116,7 @@
    "name_ascii": "Madlochalm",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2561,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3242,8 +3137,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41386",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:160",
@@ -3254,7 +3148,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 2089,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3270,8 +3164,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41492",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:165",
@@ -3281,7 +3174,7 @@
    "name_ascii": "Madloch - Zuersersee",
    "colour": "red",
    "kind": "P",
-   "length_m": 1982,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3298,8 +3191,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41402",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:170",
@@ -3310,7 +3202,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 4139,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3331,13 +3223,12 @@
    "status": "current",
    "map_id": "R_41420",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "white_ring_leg": {
     "length_m": 4187,
     "drop_m": 954,
     "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
    },
-   "notes": "Official White Ring facts table gives this leg as 4187 m long with 954 m drop (interactive map length 4139 m; the White Ring leg may not cover the whole run). Madloch-Zug is a ski route and is part of Der Weisse Ring."
+   "notes": "Official White Ring facts table gives this leg as 4187 m long with 954 m drop (the leg may not cover the whole run, so the card does not use it). Madloch-Zug is a ski route and is part of Der Weisse Ring."
   },
   {
    "key": "lech-zuers:171",
@@ -3348,7 +3239,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 775,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3364,8 +3255,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41419",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:172",
@@ -3376,7 +3266,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 485,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3394,8 +3284,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41421",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:173",
@@ -3407,7 +3296,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 2519,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3424,7 +3313,6 @@
    "status": "current",
    "map_id": "R_41433",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Rinderhütte-Lech\" (live table: \"Madloch - Lech\"). Different name, not just spelling: confirm which name the 2026/27 signage uses.",
    "confirm": true
   },
@@ -3437,7 +3325,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 3731,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3455,8 +3343,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41430",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:178",
@@ -3467,7 +3354,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1892,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3483,8 +3370,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41431",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:180",
@@ -3494,7 +3380,7 @@
    "name_ascii": "Monzabonsee",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2740,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3511,8 +3397,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41392",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:181",
@@ -3522,7 +3407,7 @@
    "name_ascii": "Steinmaennle",
    "colour": "red",
    "kind": "P",
-   "length_m": 1660,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3539,13 +3424,12 @@
    "status": "current",
    "map_id": "R_41510",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "white_ring_leg": {
     "length_m": 1634,
     "drop_m": 366,
     "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
    },
-   "notes": "Official White Ring facts table gives this leg as 1634 m long with 366 m drop (interactive map length 1660 m; the White Ring leg may not cover the whole run)."
+   "notes": "Official White Ring facts table gives this leg as 1634 m long with 366 m drop (the leg may not cover the whole run, so the card does not use it)."
   },
   {
    "key": "lech-zuers:182",
@@ -3556,7 +3440,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 1056,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3572,8 +3456,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41424",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:183",
@@ -3583,7 +3466,7 @@
    "name_ascii": "Kurtschuss",
    "colour": "red",
    "kind": "P",
-   "length_m": 300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3599,8 +3482,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41503",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:184",
@@ -3610,7 +3492,7 @@
    "name_ascii": "Schuettboden",
    "colour": "blue",
    "kind": "P",
-   "length_m": 590,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3626,8 +3508,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41504",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:185",
@@ -3637,7 +3518,7 @@
    "name_ascii": "Schuettboden-Zuers",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1450,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3654,13 +3535,12 @@
    "status": "current",
    "map_id": "R_41393",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "white_ring_leg": {
     "length_m": 1607,
     "drop_m": 248,
     "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
    },
-   "notes": "Official White Ring facts table gives this leg as 1607 m long with 248 m drop (interactive map length 1450 m; the White Ring leg may not cover the whole run)."
+   "notes": "Official White Ring facts table gives this leg as 1607 m long with 248 m drop (the leg may not cover the whole run, so the card does not use it)."
   },
   {
    "key": "lech-zuers:200",
@@ -3671,7 +3551,7 @@
    "map_name": "Kriegeralpe-Petersboden-Oberlech-Lech",
    "colour": "blue",
    "kind": "P",
-   "length_m": 5160,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3699,13 +3579,12 @@
    "status": "current",
    "map_id": "R_41388",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "white_ring_leg": {
     "length_m": 4236,
     "drop_m": 644,
     "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring"
    },
-   "notes": "Name on the 2026/27 Ski Guide map legend: \"Kriegeralpe-Petersboden-Oberlech-Lech\" (live table: \"Kriegeralpe-Oberlech-Lech\"). Official White Ring facts table gives this leg as 4236 m long with 644 m drop (interactive map length 5160 m; the White Ring leg may not cover the whole run)."
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Kriegeralpe-Petersboden-Oberlech-Lech\" (live table: \"Kriegeralpe-Oberlech-Lech\"). Official White Ring facts table gives this leg as 4236 m long with 644 m drop (the leg may not cover the whole run, so the card does not use it)."
   },
   {
    "key": "lech-zuers:201",
@@ -3715,7 +3594,7 @@
    "name_ascii": "Schlegelkopf-Rud Alpe-Lech",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3614,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3740,8 +3619,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41389",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:202",
@@ -3752,7 +3630,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1524,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3768,8 +3646,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41481",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:203",
@@ -3780,7 +3657,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1257,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3796,8 +3673,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41426",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:204",
@@ -3808,7 +3684,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 696,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3824,8 +3700,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41427",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:207",
@@ -3835,7 +3710,7 @@
    "name_ascii": "Hinterwies-Rud Alpe",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1441,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3854,8 +3729,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41499",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:208",
@@ -3865,7 +3739,7 @@
    "name_ascii": "Waldabfahrt-Oberlech",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1250,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3882,8 +3756,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41409",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:209",
@@ -3893,7 +3766,7 @@
    "name_ascii": "Slalomhang",
    "colour": "red",
    "kind": "P",
-   "length_m": 700,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3910,8 +3783,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41422",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:210",
@@ -3921,7 +3793,7 @@
    "name_ascii": "Grubenalpe-Oberlech-Lech",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2665,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3949,8 +3821,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41398",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:211",
@@ -3961,7 +3832,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -3977,8 +3848,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41434",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:212",
@@ -3988,7 +3858,7 @@
    "name_ascii": "Schlosskopf-Lech",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1590,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4005,8 +3875,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41399",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:215",
@@ -4016,7 +3885,7 @@
    "name_ascii": "Langerzug",
    "colour": "black",
    "kind": "P",
-   "length_m": 4520,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4034,7 +3903,6 @@
    "status": "current",
    "map_id": "R_41423",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Langer Zug: promoted by Ski Arlberg as one of the steepest ski runs in the world."
   },
   {
@@ -4046,7 +3914,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1420,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4062,8 +3930,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41425",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:217",
@@ -4090,8 +3957,7 @@
    "status": "live_list_only",
    "map_id": "R_41533",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "lech-zuers:218",
@@ -4101,7 +3967,7 @@
    "name_ascii": "Fluehen",
    "colour": "blue",
    "kind": "P",
-   "length_m": 810,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4120,8 +3986,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41523",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:220",
@@ -4131,7 +3996,7 @@
    "name_ascii": "Furka-Steinmaehder",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1394,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4151,8 +4016,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41395",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:221",
@@ -4163,7 +4027,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 835,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4179,8 +4043,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41428",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:222",
@@ -4191,7 +4054,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 652,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4207,8 +4070,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41429",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:223",
@@ -4218,7 +4080,7 @@
    "name_ascii": "Steinmaehder",
    "colour": "red",
    "kind": "P",
-   "length_m": 1641,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4234,8 +4096,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41412",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:224",
@@ -4245,7 +4106,7 @@
    "name_ascii": "Steinmaehder",
    "colour": "red",
    "kind": "P",
-   "length_m": 649,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4261,8 +4122,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41531",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:226a",
@@ -4272,7 +4132,7 @@
    "name_ascii": "Geissrueck",
    "colour": "red",
    "kind": "P",
-   "length_m": 710,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4290,7 +4150,6 @@
    "status": "current",
    "map_id": "R_41532",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\").",
    "osm_ids_research": [
     253933667,
@@ -4307,7 +4166,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 680,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4325,7 +4184,6 @@
    "status": "current",
    "map_id": "R_41534",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Run 226 is listed as two segments under one number: one medium piste, one ski route (map legend shows \"226 226\").",
    "osm_ids_research": [
     253933667,
@@ -4341,7 +4199,7 @@
    "name_ascii": "Speed Sulzen",
    "colour": "red",
    "kind": "P",
-   "length_m": 954,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4357,8 +4215,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41413",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:228",
@@ -4368,7 +4225,7 @@
    "name_ascii": "Furkamaehder",
    "colour": "red",
    "kind": "P",
-   "length_m": 759,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4384,8 +4241,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41414",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:229",
@@ -4395,7 +4251,7 @@
    "name_ascii": "Furkamaehder",
    "colour": "red",
    "kind": "P",
-   "length_m": 293,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4411,8 +4267,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41511",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:235",
@@ -4422,7 +4277,7 @@
    "name_ascii": "Mohnenmaehder",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2889,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4439,8 +4294,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41391",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:236",
@@ -4450,7 +4304,7 @@
    "name_ascii": "Michischuss",
    "colour": "red",
    "kind": "P",
-   "length_m": 1434,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4469,8 +4323,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41410",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:237",
@@ -4480,7 +4333,7 @@
    "name_ascii": "Seeli",
    "colour": "blue",
    "kind": "P",
-   "length_m": 757,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4497,8 +4350,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41397",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:238",
@@ -4508,7 +4360,7 @@
    "name_ascii": "Hasensprung",
    "colour": "blue",
    "kind": "P",
-   "length_m": 950,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4524,8 +4376,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41396",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:239",
@@ -4535,7 +4386,7 @@
    "name_ascii": "zur Hasensprungbahn",
    "colour": "blue",
    "kind": "P",
-   "length_m": 250,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4554,8 +4405,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41390",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:240",
@@ -4565,7 +4415,7 @@
    "name_ascii": "Mohnenmaehder",
    "colour": "red",
    "kind": "P",
-   "length_m": 1350,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4581,8 +4431,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41500",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:241",
@@ -4593,7 +4442,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 1000,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4609,8 +4458,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41456",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:242",
@@ -4621,7 +4469,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 449,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4637,8 +4485,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41435",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:243",
@@ -4648,7 +4495,7 @@
    "name_ascii": "Weibermahd",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1025,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4669,8 +4516,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41501",
-   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs"
   },
   {
    "key": "lech-zuers:140",
@@ -4697,8 +4543,7 @@
    "status": "current",
    "map_id": "R_41577",
    "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "warth-schroecken:251",
@@ -4708,7 +4553,7 @@
    "name_ascii": "Salober",
    "colour": "black",
    "kind": "P",
-   "length_m": 1900,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4727,8 +4572,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41818",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:252",
@@ -4738,7 +4582,7 @@
    "name_ascii": "Fluehli",
    "colour": "black",
    "kind": "P",
-   "length_m": 850,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4754,8 +4598,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41819",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:253",
@@ -4765,7 +4608,7 @@
    "name_ascii": "Ochsakopf",
    "colour": "black",
    "kind": "P",
-   "length_m": 1700,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4782,8 +4625,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41820",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:254",
@@ -4794,7 +4636,7 @@
    "map_name": "Familienabfahrt",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3100,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4820,7 +4662,6 @@
    "status": "current",
    "map_id": "R_41821",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Familienabfahrt\" (live table: \"Schöniplätz\"). Different name, not just spelling: confirm which name the 2026/27 signage uses.",
    "confirm": true
   },
@@ -4832,7 +4673,7 @@
    "name_ascii": "Koerbersee",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1250,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4850,8 +4691,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41822",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:257",
@@ -4862,7 +4702,7 @@
    "map_name": "Spielboda",
    "colour": "blue",
    "kind": "P",
-   "length_m": 900,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4883,7 +4723,6 @@
    "status": "current",
    "map_id": "R_41823",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Spielboda\" (live table: \"Spielboden\")."
   },
   {
@@ -4894,7 +4733,7 @@
    "name_ascii": "Auenfeld (Anschluss Lech Zuers)",
    "colour": "red",
    "kind": "P",
-   "length_m": 3200,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4912,8 +4751,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41824",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:259",
@@ -4923,7 +4761,7 @@
    "name_ascii": "Sunnamahd",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4942,8 +4780,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41826",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:260",
@@ -4953,7 +4790,7 @@
    "name_ascii": "Kuchl",
    "colour": "red",
    "kind": "P",
-   "length_m": 750,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -4969,8 +4806,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41827",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:261",
@@ -4980,7 +4816,7 @@
    "name_ascii": "Kuchl + Koerb",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5004,8 +4840,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41828",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:262",
@@ -5015,7 +4850,7 @@
    "name_ascii": "Gamssprung",
    "colour": "black",
    "kind": "P",
-   "length_m": 1150,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5031,8 +4866,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41825",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:264",
@@ -5043,7 +4877,7 @@
    "map_name": "Schöniplätz",
    "colour": "red",
    "kind": "P",
-   "length_m": 300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5060,7 +4894,6 @@
    "status": "current",
    "map_id": "R_41833",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Schöniplätz\" (live table: \"Schöniplatz\")."
   },
   {
@@ -5071,7 +4904,7 @@
    "name_ascii": "Wannenkopf",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1000,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5089,8 +4922,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41842",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:267",
@@ -5100,7 +4932,7 @@
    "name_ascii": "Wartherhorn",
    "colour": "red",
    "kind": "P",
-   "length_m": 2500,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5117,8 +4949,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41834",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:268",
@@ -5128,7 +4959,7 @@
    "name_ascii": "Graueggen",
    "colour": "black",
    "kind": "P",
-   "length_m": 500,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5144,8 +4975,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41838",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:269",
@@ -5155,7 +4985,7 @@
    "name_ascii": "Dorfabfahrt",
    "colour": "blue",
    "kind": "P",
-   "length_m": 550,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5172,8 +5002,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41869",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:270",
@@ -5183,7 +5012,7 @@
    "name_ascii": "Luchere",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5200,8 +5029,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41841",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:271",
@@ -5211,7 +5039,7 @@
    "name_ascii": "Wartherhorn",
    "colour": "black",
    "kind": "P",
-   "length_m": 300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5227,8 +5055,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41836",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:272",
@@ -5238,7 +5065,7 @@
    "name_ascii": "Wartherhorn",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1800,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5256,8 +5083,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41835",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:273",
@@ -5267,7 +5093,7 @@
    "name_ascii": "Wartherhorn",
    "colour": "black",
    "kind": "P",
-   "length_m": 1000,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5283,8 +5109,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41862",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:274a",
@@ -5294,7 +5119,7 @@
    "name_ascii": "Rennstrecke Wartherhorn",
    "colour": "red",
    "kind": "P",
-   "length_m": 600,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5310,8 +5135,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41837",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:274b",
@@ -5339,7 +5163,7 @@
    "map_id": "R_41870",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
    "length_source": null,
-   "notes": "Two rows numbered 274 on the live table: \"Rennstrecke Wartherhorn\" (race course, on the map legend) and this \"Wartherhorn\" row (not separately on the map legend). No length in the official interactive map data. Same OSM way as the race course; no length on the interactive map. Possibly a duplicate record of 274 Rennstrecke Wartherhorn.",
+   "notes": "Two rows numbered 274 on the live table: \"Rennstrecke Wartherhorn\" (race course, on the map legend) and this \"Wartherhorn\" row (not separately on the map legend). Same OSM way as the race course; no length on the interactive map. Possibly a duplicate record of 274 Rennstrecke Wartherhorn.",
    "confirm": true,
    "builder": "Builder 2 Dec 2026: skipped as a probable duplicate of 274 (research builder_note); its name now only aliases 274"
   },
@@ -5351,7 +5175,7 @@
    "name_ascii": "Kleinhoernle",
    "colour": "red",
    "kind": "P",
-   "length_m": 1200,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5367,8 +5191,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41840",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:276",
@@ -5378,7 +5201,7 @@
    "name_ascii": "Steffisfall",
    "colour": "black",
    "kind": "P",
-   "length_m": 300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5394,8 +5217,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41839",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:280",
@@ -5405,7 +5227,7 @@
    "name_ascii": "Holzboden",
    "colour": "black",
    "kind": "P",
-   "length_m": 1000,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5421,8 +5243,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41847",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:281",
@@ -5432,7 +5253,7 @@
    "name_ascii": "Holzboden",
    "colour": "red",
    "kind": "P",
-   "length_m": 1300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5449,8 +5270,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41846",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:282",
@@ -5461,7 +5281,7 @@
    "map_name": "Abfahrt Jägeralp",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3600,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5483,7 +5303,6 @@
    "status": "current",
    "map_id": "R_41848",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Abfahrt Jägeralp\" (live table: \"Jägeralpe\")."
   },
   {
@@ -5494,7 +5313,7 @@
    "name_ascii": "Walserschuss",
    "colour": "black",
    "kind": "P",
-   "length_m": 1800,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5511,8 +5330,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41845",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:284",
@@ -5522,7 +5340,7 @@
    "name_ascii": "Stapf",
    "colour": "blue",
    "kind": "P",
-   "length_m": 2100,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5541,8 +5359,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41844",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:285",
@@ -5552,7 +5369,7 @@
    "name_ascii": "Stapf",
    "colour": "black",
    "kind": "P",
-   "length_m": 300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5568,8 +5385,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41843",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:286",
@@ -5580,7 +5396,7 @@
    "map_name": "Jägeralp",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1500,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5599,7 +5415,6 @@
    "status": "current",
    "map_id": "R_41850",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
    "notes": "Name on the 2026/27 Ski Guide map legend: \"Jägeralp\" (live table: \"Jägeralpe\")."
   },
   {
@@ -5610,7 +5425,7 @@
    "name_ascii": "Abfahrt Warth",
    "colour": "blue",
    "kind": "P",
-   "length_m": 3700,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5633,8 +5448,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41849",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:291",
@@ -5644,7 +5458,7 @@
    "name_ascii": "Bremstel",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1200,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5661,8 +5475,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41829",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:292",
@@ -5672,7 +5485,7 @@
    "name_ascii": "Karhorn",
    "colour": "red",
    "kind": "P",
-   "length_m": 1100,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5689,8 +5502,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41830",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:293",
@@ -5700,7 +5512,7 @@
    "name_ascii": "Karhorn",
    "colour": "blue",
    "kind": "P",
-   "length_m": 900,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5718,8 +5530,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41831",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:294",
@@ -5729,7 +5540,7 @@
    "name_ascii": "Hochalpe",
    "colour": "blue",
    "kind": "P",
-   "length_m": 1450,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5750,8 +5561,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41832",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:301",
@@ -5762,7 +5572,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 500,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5778,8 +5588,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41851",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:302",
@@ -5790,7 +5599,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "extreme ski route",
-   "length_m": 300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5806,8 +5615,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41852",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:303",
@@ -5818,7 +5626,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 1300,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5834,8 +5642,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41853",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:304",
@@ -5846,7 +5653,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 1100,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5862,8 +5669,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41854",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:305",
@@ -5874,7 +5680,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 1100,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5890,8 +5696,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41855",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:307a",
@@ -5915,8 +5720,7 @@
    "status": "current",
    "map_id": "R_136904",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": null,
-   "notes": "No length in the official interactive map data."
+   "length_source": null
   },
   {
    "key": "warth-schroecken:308",
@@ -5927,7 +5731,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 500,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5943,8 +5747,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41856",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:309",
@@ -5955,7 +5758,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 4000,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -5971,8 +5774,7 @@
    "in_osm": true,
    "status": "current",
    "map_id": "R_41857",
-   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs"
   },
   {
    "key": "warth-schroecken:310",
@@ -5983,7 +5785,7 @@
    "colour": "ski route",
    "kind": "U",
    "route_grade": "ski route",
-   "length_m": 3720,
+   "length_m": null,
    "drop_m": null,
    "top_m": null,
    "bottom_m": null,
@@ -6005,8 +5807,8 @@
    "status": "current",
    "map_id": "R_41872",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
-   "length_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "notes": "Name blank on the skiarlberg.at live table; number and name taken from the official Ski Arlberg interactive map (Intermaps) record for the same map id."
+   "notes": "Name blank on the skiarlberg.at live table; number and name from the official Ski Guide 2026/27 map legend (F8, 2 Dec 2026).",
+   "name_source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132 (Ski Guide 2026/27 legend; the live-table row has a blank name)"
   },
   {
    "key": "warth-schroecken:paulis-abenteuerland",
@@ -6030,7 +5832,7 @@
    "map_id": "R_60614",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
    "length_source": null,
-   "notes": "Children's adventure area listed as an easy slope on the live table (no number). No length in the official interactive map data."
+   "notes": "Children's adventure area listed as an easy slope on the live table (no number)."
   },
   {
    "key": "warth-schroecken:307b",
@@ -6056,7 +5858,7 @@
    "map_id": "R_136844",
    "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/ski-runs",
    "length_source": null,
-   "notes": "Name on the 2026/27 Ski Guide map legend: \"Sichelmahd\" (live table: \"Skiroute\"). Only in the all-area live table (not the Warth-Schröcken table) and not on the map legend; 307 on the map is Sichelmahd. Probably a duplicate/placeholder record. No length in the official interactive map data.",
+   "notes": "Name on the 2026/27 Ski Guide map legend: \"Sichelmahd\" (live table: \"Skiroute\"). Only in the all-area live table (not the Warth-Schröcken table) and not on the map legend; 307 on the map is Sichelmahd. Probably a duplicate/placeholder record.",
    "confirm": true,
    "builder": "Builder 2 Dec 2026: skipped, stray \"Skiroute\" row (research builder_note)"
   },
@@ -6077,7 +5879,6 @@
    ],
    "in_osm": true,
    "status": "current",
-   "map_id": "R_41221",
    "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
    "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Rendl mountain station)"
   },
@@ -6098,7 +5899,6 @@
    ],
    "in_osm": true,
    "status": "current",
-   "map_id": "R_41437",
    "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
    "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Schlegelkopfbahn)"
   },
@@ -6115,7 +5915,6 @@
    "osm_ids": [],
    "in_osm": false,
    "status": "current",
-   "map_id": "R_41579",
    "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
    "builder": "Builder 2 Dec 2026: copied from parks[] so build_region.py (which reads runs[] only) draws it; OSM way found by name and position (at the Schlosskopfbahn)"
   }
@@ -6199,9 +5998,7 @@
    "colour": "park",
    "kind": "park",
    "location": "at the Rendl mountain station",
-   "map_id": "41221",
-   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
-   "map_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
   },
   {
    "key": "lech-zuers:lech-snowpark",
@@ -6211,9 +6008,7 @@
    "colour": "park",
    "kind": "park",
    "location": "at the Schlegelkopfbahn",
-   "map_id": "41437",
-   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
-   "map_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
   },
   {
    "key": "lech-zuers:lech-familypark",
@@ -6223,9 +6018,7 @@
    "colour": "park",
    "kind": "park",
    "location": "at the Schlosskopfbahn",
-   "map_id": "41579",
-   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
-   "map_source": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de"
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
   }
  ],
  "fun_slopes": [
@@ -6233,14 +6026,12 @@
    "sub_area": "St. Anton – St. Christoph – Stuben",
    "name": "Fun Slope (Galzig, at the Osthangbahn / Tanzbödenbahn)",
    "in_runs_as": "st-anton:piste-fun-slope",
-   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
-   "map_id": "41210"
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
   },
   {
    "sub_area": "Lech – Oberlech – Zürs",
    "name": "Lech Funslope (at the Schlosskopfbahn)",
-   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132",
-   "map_id": "41580"
+   "source": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132"
   },
   {
    "sub_area": "Warth-Schröcken",
@@ -6373,12 +6164,11 @@
      "run_key": "lech-zuers:200"
     }
    ],
-   "steps_note": "Steps, lengths and altitude differences are the official facts table (for lifts drop_m means height gained). The table has no run between the top of Seekopf/Zürsersee and the Madloch lift; the interactive map's White Ring highlight uses 157 Seekopf Standard there, and also lists 123 Familienabfahrt with 125 and 172 Madloch-Zug with 170. The table's own rows do not add up exactly to its totals (rows give 21,836 m / 5,430 m with 7a), so the totals are confirm.",
+   "steps_note": "Steps, lengths and altitude differences are the official facts table (for lifts drop_m means height gained). The table has no run between the top of Seekopf/Zürsersee and the Madloch lift; The table's own rows do not add up exactly to its totals (rows give 21,836 m / 5,430 m with 7a), so the totals are confirm.",
    "confirm": true,
    "sources": [
     "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
-    "https://www.skiarlberg.at/api/backend/download/en/asset?id=2133",
-    "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de (menu item \"White Ring\", ordered ids)"
+    "https://www.skiarlberg.at/api/backend/download/en/asset?id=2133"
    ]
   },
   {
@@ -6390,7 +6180,7 @@
    "official_length_m": 85000,
    "official_drop_m": 18000,
    "steps": null,
-   "steps_note": "Step-by-step sequence not transcribed (out of scope for this card). Interactive map menu item \"Run of Fame\" lists its run/lift ids.",
+   "steps_note": "Step-by-step sequence not transcribed (out of scope for this card).",
    "sources": [
     "https://www.skiarlberg.at/api/backend/download/en/asset?id=2372",
     "https://www.skiarlberg.at/api/backend/download/en/asset?id=841"
@@ -6408,7 +6198,7 @@
    "top_m": null,
    "bottom_m": null,
    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
-   "osm_note": "White Ring leg figures. Interactive map gives 5160 m for the whole run; OSM ways with ref 200 / matching name sum ~4747 m (includes branches)."
+   "osm_note": "White Ring leg figures. OSM ways with ref 200 / matching name sum ~4747 m (includes branches)."
   },
   {
    "name": "Hexenboden Direkte",
@@ -6420,7 +6210,7 @@
    "top_m": null,
    "bottom_m": null,
    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
-   "osm_note": "Interactive map 1761 m; OSM ~1811 m."
+   "osm_note": "OSM ~1811 m."
   },
   {
    "name": "Steinmännle",
@@ -6432,7 +6222,7 @@
    "top_m": null,
    "bottom_m": null,
    "source": "https://www.skiarlberg.at/en/lech-zuers/winter/highlights-in-the-ski-resort/the-white-ring",
-   "osm_note": "Interactive map 1660 m; OSM ~1660 m."
+   "osm_note": "OSM ~1660 m."
   },
   {
    "name": "Schüttboden-Zürs",
@@ -6459,7 +6249,7 @@
    "osm_note": "Builder 2 Dec 2026: added from the White Ring facts table (suggested_loops step) so all five White Ring run legs are checked"
   }
  ],
- "validation_note": "No official per-run drop is published for St. Anton or Warth runs (e.g. the Kandahar runs 42/52 have only the interactive-map length). St. Anton route-level check available: \"Der Weisse Rausch\" race course, Vallugagrat (start 2,640 m) to St. Anton, about 7.5 km and over 1,320 m drop, via Valfagehrjoch, Ulmer Hütte and Moos (interactive map highlight: runs 92, 85, 78, 56, 55, 50); it includes an ~150 m on-foot climb, so it is not a clean run (https://www.skiarlberg.at/en/st-anton/winter/highlights-in-the-ski-resort/the-white-thrill). Also official from the White Ring table: 185 Schüttboden-Zürs 1607 m / 248 m and 170 Madloch-Zug (ski route) 4187 m / 954 m.",
+ "validation_note": "No official per-run drop is published for St. Anton or Warth runs (e.g. the Kandahar runs 42/52 have only the interactive-map length). St. Anton route-level check available: \"Der Weisse Rausch\" race course, Vallugagrat (start 2,640 m) to St. Anton, about 7.5 km and over 1,320 m drop, via Valfagehrjoch, Ulmer Hütte and Moos; it includes an ~150 m on-foot climb, so it is not a clean run (https://www.skiarlberg.at/en/st-anton/winter/highlights-in-the-ski-resort/the-white-thrill). Also official from the White Ring table: 185 Schüttboden-Zürs 1607 m / 248 m and 170 Madloch-Zug (ski route) 4187 m / 954 m.",
  "flags": {
   "official_not_in_osm": [
    "15 Riffelkar (st-anton)",
@@ -6566,7 +6356,7 @@
   "conflicts": [
    "Name differences live table vs 2026/27 map legend: 173 \"Madloch - Lech\" vs \"Rinderhütte-Lech\"; 254 \"Schöniplätz\" vs \"Familienabfahrt\" (both confirm). Spelling-only: 134 Balmen/Balmen oben, 200 adds \"Petersboden\" on the map, 257 Spielboden/Spielboda, 264 Schöniplatz/Schöniplätz, 282 Jägeralpe/Abfahrt Jägeralp, 286 Jägeralpe/Jägeralp.",
    "Lengths: interactive-map lengths differ from the White Ring facts table for the same runs (185: 1450 vs 1607 m; 200: 5160 vs 4236 m; 125: 1761 vs 1798 m; 181: 1660 vs 1634 m; 170: 4139 vs 4187 m). The White Ring figures are per leg of the circuit; the map figure is per run. Both kept.",
-   "Colours: the skiarlberg.at live table and the official interactive map agree on the difficulty of every run (0 conflicts). Run 103 and run 226 each have two segments with different colours/kinds under one number.",
+   "Colours: from the skiarlberg.at live table. Run 103 and run 226 each have two segments with different colours/kinds under one number.",
    "OSM refs 225 (Skiroute Stockmahd) and 230 (Skiroute Gipsloch) near Lech/Zug are not on the 2026/27 list: probably retired routes."
   ]
  },
@@ -6575,11 +6365,6 @@
    "id": "live_table",
    "url": "https://www.skiarlberg.at/en/live-info/ski-runs",
    "what": "Official all-area run table (number, name, difficulty, type, status); sector pages /en/st-anton/…, /en/lech-zuers/…, /en/warth-schroecken/live-info/ski-runs"
-  },
-  {
-   "id": "interactive_map_data",
-   "url": "https://skiarlberg.intermaps.com/skiarlberg/data?lang=de",
-   "what": "Official interactive map data: slope records with number, difficulty type and length (m); White Ring / Run of Fame / White Thrill highlight id lists"
   },
   {
    "id": "ski_guide_2026_27",
@@ -6633,10 +6418,11 @@
   }
  ],
  "colour_conflicts_settled": {
-  "rule": "Colour from the skiarlberg.at live-table difficulty: easy = blue, medium difficulty = red, challenging = black, ski route / extreme ski route = \"ski route\" (kind U). The official interactive map types agree for every run, so nothing needed settling.",
+  "rule": "Colour from the skiarlberg.at live-table difficulty: easy = blue, medium difficulty = red, challenging = black, ski route / extreme ski route = \"ski route\" (kind U).",
   "settled": [],
   "still_open": [],
   "source": "https://www.skiarlberg.at/en/live-info/ski-runs"
  },
- "builder_note": "Builder: add every run in runs[] except keys warth-schroecken:307b (stray \"Skiroute\" row) and warth-schroecken:274b (probable duplicate of 274 Rennstrecke Wartherhorn) until confirmed. Pistes are kind P; ski routes kind U (show as \"ski route\", not patrolled). Use \"key\" (sector:number, a/b for split numbers) as the run id; the live table name is \"name\" (matches the live feed), map_name is the 2026/27 map spelling where different. Parks are separate (parks[]). drop/top/bottom are null except the White Ring legs (white_ring_leg). Klösterle Sonnenkopf is excluded."
+ "builder_note": "Builder: add every run in runs[] except keys warth-schroecken:307b (stray \"Skiroute\" row) and warth-schroecken:274b (probable duplicate of 274 Rennstrecke Wartherhorn) until confirmed. Pistes are kind P; ski routes kind U (show as \"ski route\", not patrolled). Use \"key\" (sector:number, a/b for split numbers) as the run id; the live table name is \"name\" (matches the live feed), map_name is the 2026/27 map spelling where different. Parks are separate (parks[]). drop/top/bottom are null except the White Ring legs (white_ring_leg). Klösterle Sonnenkopf is excluded.",
+ "length_note": "F8 (2 Dec 2026, owner decision): run length_m is null for every run. The only per-run lengths were in the Ski Arlberg interactive-map data feed (skiarlberg.intermaps.com/skiarlberg/data), which robots.txt disallows, and no allowed source (skiarlberg.at, the lift companies, the Ski Guide PDF, the detail-info pages, Wikipedia / Austria-Forum) publishes them per run. The run card shows the measured OSM length (≈) instead. The five White Ring legs keep their official length and drop from skiarlberg.at (validation_runs, suggested_loops); they are legs, not whole runs, so they are not used as card lengths. 192 lengths dropped."
 }
