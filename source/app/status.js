@@ -126,9 +126,10 @@ const lumiDay=items=>items.some(x=>LUMI_OPEN.test(x.state||''))?items.map(x=>LUM
 // time the API read the page, which the lists and cards show ("checked today at 09:46"). Matched by valley + name
 // (LiveParsers.match3v). Off season, and Closed while the season calendar says closed too (Les Menuires before its opening
 // day), keep the season calendar. Forecast (scheduled) counts as open today: there is no later reading to open it.
+// The reading time travels as items.readAt (never items.at: every array already has a built-in .at function).
 const les3vallees={parse:h=>LiveParsers.les3vallees(h),
  async fetch(){const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative({action:'lift_status',region:REG.slug}):LIVE_SERVER?await api('lift_status',{region:REG.slug}):null;
-  if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.at=r.at;return items},
+  if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.readAt=r.at;return items},
  match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),seen=new Set();
   const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
    ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
@@ -164,7 +165,7 @@ async function liveRefresh(force){if(!LIVE_AD||liveBusy||(document.hidden&&!forc
  if(!LIVE_DAILY&&LIVE_AD!==skiit){let c=null;try{c=JSON.parse(lsGet(LIVE_KEY)||'null')}catch(e){}if(c&&c.items&&c.day===italyNow().day&&Date.now()-c.at<LIVE_EVERY-5e3){if(!LIVE.ok)liveApply(c.items,c.at);return}}
  liveBusy=true;
  try{const items=await liveFetch();if(items.length<(LIVE_CFG.minItems||1))throw new Error('the status page looked different');
-  const at=items.at||Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items:[...items]}))}
+  const at=typeof items.readAt==='number'?items.readAt:Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items:[...items]}))}
  catch(e){liveErr=LIVE_DAILY?`Today's live status isn't in yet (it is checked once a day, after ${LIVE_AFTER}); showing the season calendar.`:'Couldn\'t get live status right now; showing the season calendar.';window.dispatchEvent(new Event('live'))}
  finally{liveBusy=false}}
 // Today's last reading first (offline, or before the first refresh lands).

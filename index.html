@@ -2471,7 +2471,7 @@ function les3vallees(html){const out=[],marks=[...String(html||'').matchAll(/prl
 // the map's sub-areas (data.json "a"). Names compare without accents, case, punctuation, trailing dots ("Altiport.") and a
 // trailing "(…)" the map adds to tell repeated names apart. A name listed twice in one valley (Reberty chair + carpet,
 // "3 Vallées" chairlift + funitel) is split by lift type (data.json "t") or run colour ("k"); if that still leaves more than
-// one row and they disagree, the item keeps the season calendar. cfg.alias {"Olympe 3": "Olympe 2"}: a map lift that the page
+// one row and they disagree, the item keeps the season calendar. cfg.alias {"Olympe 3": "Olympe 2"} (lifts only): a map lift that the page
 // lists under another name. A name found in no valley of its own but exactly once on the whole page is taken from there.
 // things: [{kind:'lifts'|'slopes', i, name, area, type|diff}] -> {lifts: Map(i -> row), runs: Map(i -> row), used: Set(row)}
 const l3vName=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/[.\s]+$/,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -2479,7 +2479,7 @@ function match3v(rows,things,cfg){cfg=cfg||{};const valleyOf=new Map(),idx=new M
  Object.entries(cfg.valleys||{}).forEach(([v,as])=>as.forEach(a=>valleyOf.set(a,l3vName(v))));
  rows.forEach(x=>{if(x.kind!=='lifts'&&x.kind!=='slopes')return;const n=l3vName(x.name),k=l3vName(x.valley)+'|'+x.kind+'|'+n,g=x.kind+'|'+n;
   if(!idx.has(k))idx.set(k,[]);idx.get(k).push(x);if(!all.has(g))all.set(g,[]);all.get(g).push(x)});
- things.forEach(t=>{const n=l3vName((cfg.alias||{})[t.name]||t.name);let c=idx.get(valleyOf.get(t.area)+'|'+t.kind+'|'+n);
+ things.forEach(t=>{const n=l3vName(t.kind==='lifts'&&(cfg.alias||{})[t.name]||t.name);let c=idx.get(valleyOf.get(t.area)+'|'+t.kind+'|'+n);
   if(!c){const g=all.get(t.kind+'|'+n);if(g&&g.length===1)c=g}
   if(!c||!c.length)return;
   if(c.length>1){const f=t.kind==='lifts'?c.filter(x=>x.type&&x.type===t.type):c.filter(x=>x.diff&&x.diff===t.diff);if(f.length)c=f}
@@ -2618,9 +2618,10 @@ const lumiDay=items=>items.some(x=>LUMI_OPEN.test(x.state||''))?items.map(x=>LUM
 // time the API read the page, which the lists and cards show ("checked today at 09:46"). Matched by valley + name
 // (LiveParsers.match3v). Off season, and Closed while the season calendar says closed too (Les Menuires before its opening
 // day), keep the season calendar. Forecast (scheduled) counts as open today: there is no later reading to open it.
+// The reading time travels as items.readAt (never items.at: every array already has a built-in .at function).
 const les3vallees={parse:h=>LiveParsers.les3vallees(h),
  async fetch(){const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative({action:'lift_status',region:REG.slug}):LIVE_SERVER?await api('lift_status',{region:REG.slug}):null;
-  if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.at=r.at;return items},
+  if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.readAt=r.at;return items},
  match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),seen=new Set();
   const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
    ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
@@ -2656,7 +2657,7 @@ async function liveRefresh(force){if(!LIVE_AD||liveBusy||(document.hidden&&!forc
  if(!LIVE_DAILY&&LIVE_AD!==skiit){let c=null;try{c=JSON.parse(lsGet(LIVE_KEY)||'null')}catch(e){}if(c&&c.items&&c.day===italyNow().day&&Date.now()-c.at<LIVE_EVERY-5e3){if(!LIVE.ok)liveApply(c.items,c.at);return}}
  liveBusy=true;
  try{const items=await liveFetch();if(items.length<(LIVE_CFG.minItems||1))throw new Error('the status page looked different');
-  const at=items.at||Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items:[...items]}))}
+  const at=typeof items.readAt==='number'?items.readAt:Date.now();liveApply(items,at);liveErr='';lsSet(LIVE_KEY,JSON.stringify({at,day:LIVE.day,items:[...items]}))}
  catch(e){liveErr=LIVE_DAILY?`Today's live status isn't in yet (it is checked once a day, after ${LIVE_AFTER}); showing the season calendar.`:'Couldn\'t get live status right now; showing the season calendar.';window.dispatchEvent(new Event('live'))}
  finally{liveBusy=false}}
 // Today's last reading first (offline, or before the first refresh lands).

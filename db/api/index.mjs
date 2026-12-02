@@ -215,7 +215,7 @@ function les3vallees(html){const out=[],marks=[...String(html||'').matchAll(/prl
 // the map's sub-areas (data.json "a"). Names compare without accents, case, punctuation, trailing dots ("Altiport.") and a
 // trailing "(…)" the map adds to tell repeated names apart. A name listed twice in one valley (Reberty chair + carpet,
 // "3 Vallées" chairlift + funitel) is split by lift type (data.json "t") or run colour ("k"); if that still leaves more than
-// one row and they disagree, the item keeps the season calendar. cfg.alias {"Olympe 3": "Olympe 2"}: a map lift that the page
+// one row and they disagree, the item keeps the season calendar. cfg.alias {"Olympe 3": "Olympe 2"} (lifts only): a map lift that the page
 // lists under another name. A name found in no valley of its own but exactly once on the whole page is taken from there.
 // things: [{kind:'lifts'|'slopes', i, name, area, type|diff}] -> {lifts: Map(i -> row), runs: Map(i -> row), used: Set(row)}
 const l3vName=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/[.\s]+$/,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -223,7 +223,7 @@ function match3v(rows,things,cfg){cfg=cfg||{};const valleyOf=new Map(),idx=new M
  Object.entries(cfg.valleys||{}).forEach(([v,as])=>as.forEach(a=>valleyOf.set(a,l3vName(v))));
  rows.forEach(x=>{if(x.kind!=='lifts'&&x.kind!=='slopes')return;const n=l3vName(x.name),k=l3vName(x.valley)+'|'+x.kind+'|'+n,g=x.kind+'|'+n;
   if(!idx.has(k))idx.set(k,[]);idx.get(k).push(x);if(!all.has(g))all.set(g,[]);all.get(g).push(x)});
- things.forEach(t=>{const n=l3vName((cfg.alias||{})[t.name]||t.name);let c=idx.get(valleyOf.get(t.area)+'|'+t.kind+'|'+n);
+ things.forEach(t=>{const n=l3vName(t.kind==='lifts'&&(cfg.alias||{})[t.name]||t.name);let c=idx.get(valleyOf.get(t.area)+'|'+t.kind+'|'+n);
   if(!c){const g=all.get(t.kind+'|'+n);if(g&&g.length===1)c=g}
   if(!c||!c.length)return;
   if(c.length>1){const f=t.kind==='lifts'?c.filter(x=>x.type&&x.type===t.type):c.filter(x=>x.diff&&x.diff===t.diff);if(f.length)c=f}
@@ -271,6 +271,8 @@ const LIVE_EVERY = 10 * 60e3;   // at most one read per area per 10 minutes, fai
 // day. Tries and the day's reading live in the live_reads table (migration 014), so the rule holds when the function
 // restarts, scales to zero or runs twice at once: a try is claimed in ONE statement (insert, or update under the rule's
 // conditions; Postgres serialises the two on the row), and only the request whose claim returned a row contacts the source.
+// A retry needs the earlier try recorded as failed (live_reads.failed): if a read's outcome is unknown (the function stopped
+// mid-read, or a good reading couldn't be saved), there is no retry that day, so the source never returns data twice a day.
 // If the database can't be reached, the source is not read. Everyone else gets today's stored reading, or 503.
 const localDay = (tz, ms) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
 const localHM = (tz, ms) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ms);
@@ -285,7 +287,7 @@ async function liveDaily(region, src) {
       select $1, ($2::timestamptz at time zone $3)::date, array[$2::timestamptz]
       where ($2::timestamptz at time zone $3)::time >= $4::time
       on conflict (region, day) do update set tried_at = l.tried_at || excluded.tried_at
-        where l.ok_at is null and cardinality(l.tried_at) < $5::int
+        where l.ok_at is null and cardinality(l.tried_at) < $5::int and l.failed = cardinality(l.tried_at)
           and l.tried_at[cardinality(l.tried_at)] <= $2::timestamptz - make_interval(mins => $6::int)
       returning day::text as day, cardinality(tried_at) as n)`, [region, iso, src.tz, src.after, src.tries, src.retryMin]);
   if (claim) {
@@ -299,6 +301,8 @@ async function liveDaily(region, src) {
       } catch (e) { console.error(e); }
       return answer(now, items);
     }
+    // recorded as failed, so one retry is allowed later; if this write is lost, the outcome stays unknown and no retry happens
+    try { await sql(`update live_reads set failed = $3::int where region = $1 and day = $2::date and ok_at is null`, [region, claim.day, claim.n]); } catch (e) { console.error(e); }
   }
   const row = await one(`select day::text as day, ok_at, items from live_reads
     where region = $1 and day = ($2::timestamptz at time zone $3)::date and ok_at is not null and items is not null`, [region, iso, src.tz]);

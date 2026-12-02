@@ -98,7 +98,9 @@ day**. robots.txt allows the live pages ([robots.txt](https://www.les3vallees.co
   `db/api/index.mjs` `liveDaily`); the phone and the website ask the trip API, never les3vallees.com, not even as a fallback. The
   tries and the day's reading are kept in the `live_reads` table (migration 014), so the rule holds across restarts and several
   function instances; a try is claimed in one SQL statement before the site is contacted, and nothing is read if the database
-  is out of reach. The reading is served until the end of that Paris day; the next day's first try drops older days' items.
+  is out of reach. A retry needs the earlier try recorded as failed: if a try's outcome is unknown (the function stopped
+  mid-read, or a good reading couldn't be saved), there is no retry that day. The reading is served until the end of that
+  Paris day; the next day's first try drops older days' items.
   Status and hours only, no text or images copied. Credit: "Live lift and slope status: Les 3 Vallées (les3vallees.com)".
 - **Source:** `GET https://www.les3vallees.com/en/live/lifts-and-trails-opening` (one page, all 8 resorts). Parser
   `LiveParsers.les3vallees` (`source/app/live_parsers.js`); lifts and alpine runs only. A reading needs 140 lifts and 340 runs.

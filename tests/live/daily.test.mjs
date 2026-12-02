@@ -14,12 +14,13 @@ const pool = new pg.Pool({ host: process.env.PG_TEST_HOST, port: +process.env.PG
 process.env.DATABASE_URL = 'postgresql://u:p@fake-neon.test/neondb';
 const GOOD = fs.readFileSync(new URL('./fixtures/les3vallees_live.html', import.meta.url), 'utf8');
 const J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
-let page = 'good', slow = 0, reads = 0, dbDown = false;
+let page = 'good', slow = 0, reads = 0, dbDown = false, failSave = false;
 globalThis.fetch = async (url, o = {}) => {
   const u = new URL(url);
   if (u.hostname === 'fake-neon.test') {
     if (dbDown) return J({ message: 'db unavailable' }, 503);
     const b = JSON.parse(o.body);
+    if (failSave && /set ok_at/.test(b.query)) return J({ message: 'db write failed' }, 500);
     try { return J({ rows: (await pool.query(b.query, b.params)).rows }); } catch (e) { return J({ message: e.message }, 400); }
   }
   if (u.hostname === 'www.les3vallees.com') {
@@ -110,10 +111,20 @@ test('summer time: 09:45 Paris is 07:45 UTC', async () => {
   at('2027-07-01T07:45:00Z'); r = await ask(await instance()); assert.equal(r.s, 200); assert.equal(reads, 8);
 });
 
+test('a good read that could not be saved: no second read that day (its outcome is unknown)', async () => {
+  failSave = true;
+  at('2027-07-03T08:00:00Z'); let r = await ask(await instance()); failSave = false;
+  assert.equal(r.s, 200, 'this instance still answers with what it read'); assert.equal(reads, 9);
+  for (const t of ['2027-07-03T09:01:00Z', '2027-07-03T12:00:00Z', '2027-07-03T20:00:00Z']) { at(t); r = await ask(await instance()); assert.equal(r.s, 503); }
+  assert.equal(reads, 9, 'no retry: the site never returns data twice in one day');
+  assert.deepEqual(await row('2027-07-03'), { tries: 1, ok: false, has_items: false });
+  at('2027-07-04T08:00:00Z'); r = await ask(await instance()); assert.equal(r.s, 200); assert.equal(reads, 10, 'the next day as normal');
+});
+
 test('the database is out of reach: the site is not read', async () => {
   dbDown = true;
   at('2027-07-02T08:00:00Z'); const r = await ask(await instance()); dbDown = false;
-  assert.equal(r.s, 500); assert.equal(reads, 8);
+  assert.equal(r.s, 500); assert.equal(reads, 10);
 });
 
 test('the table itself refuses a third try', async () => {
