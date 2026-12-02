@@ -841,7 +841,7 @@ function runLen(o){if(!o.r.n)return len3(o.sp);const key=runKey(o.r);if(_runLen.
 const fmtLen=m=>uLen(m,true);
 function runStats(o){const same=o.r.n?runs.filter(q=>q.r.n&&runKey(q.r)===runKey(o.r)):[];const set=same.length?same:[o];let L=0,drop=0,mx=0,top=-1e9,bot=1e9;
  if(RF&&set.every(q=>RF.facts[q.i])){let fl=0,ap=false;   // run facts: real terrain (src "approximate" = GLO-30)
-  set.forEach(q=>{const f=RF.facts[q.i],sr=RF.src&&RF.src[f.src];L+=q.r.L;fl+=f.len;drop+=Math.max(0,f.zTop-f.zBot);mx=Math.max(mx,f.max);top=Math.max(top,f.zTop);bot=Math.min(bot,f.zBot);if(!sr||sr.approx)ap=true});
+  set.forEach(q=>{const f=RF.facts[q.i],sr=RF.src&&RF.src[f.src];L+=q.r.L;fl+=f.len;drop+=f.avg*f.len/100;mx=Math.max(mx,f.max);top=Math.max(top,f.zTop);bot=Math.min(bot,f.zBot);if(!sr||sr.approx)ap=true});
   return{L,vert:Math.round(top-bot),avg:Math.round(drop/Math.max(1,fl)*100),max:Math.round(mx),src:ap?'approximate':'measured on survey terrain data'}}
  set.forEach(q=>{const sp=q.sp;L+=q.r.L;drop+=Math.max(0,sp[0].y-sp[sp.length-1].y);top=Math.max(top,sp[0].y);bot=Math.min(bot,sp[sp.length-1].y);
   for(let k=0;k+3<sp.length;k++){const h=Math.hypot(sp[k+3].x-sp[k].x,sp[k+3].z-sp[k].z);if(h>30)mx=Math.max(mx,(sp[k].y-sp[k+3].y)/h)}});

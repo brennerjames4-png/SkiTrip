@@ -16,7 +16,8 @@ const TRIP_API='https://br-nameless-darkness-bg308duf-tripapi.compute.c-9.eu-cen
 const FILES=['region.json','data.json','hm.txt','osm_towns.json','spots.json','roads.json','patches.json','runs_official.json','lifts_official.json','forest.txt'];
 // Optional files newer than the catalogue's "files" list (older app builds drop a catalogue entry naming a file they don't
 // know, so the catalogue lists these under "extra"). Downloads ask for them even when the catalogue doesn't name them (the
-// trip API serves "files" only); a 404 just means the area doesn't have one yet. See pipeline/assemble.py EXTRA_FILES.
+// trip API serves "files" only); a 404, a failed download or a copy that doesn't parse just leaves it out (the run card
+// then shows its own estimate), it never stops the area downloading. See pipeline/assemble.py EXTRA_FILES.
 const EXTRA=['run_facts.json'];
 const SLUG=/^[a-z0-9_][a-z0-9-]{1,62}$/,VER=/^[0-9a-f]{6,64}$/;
 const C=window.Capacitor,NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform());
@@ -96,7 +97,7 @@ const offlineErr=(slug,e)=>Object.assign(new Error('offline'),{offline:true,slug
 function download(slug,onp){if(busy[slug])return busy[slug];
  const e=bySlug(slug);if(!e)return Promise.reject(new Error('unknown area '+slug));
  if(!usable(e))return Promise.reject(Object.assign(new Error('needs a newer app'),{tooNew:true}));
- const names=['region.json',...e.files],probe=EXTRA.filter(f=>!names.includes(f)),total=e.bytes||1;let got=0;
+ const names=['region.json',...e.files.filter(f=>!EXTRA.includes(f))],total=e.bytes||1;let got=0;
  const tick=()=>{progress[slug]={got,total};if(onp)onp(got,total);emit('progress',{slug,got,total})};
  const one=async(f,maybe)=>{const url=AREA_BASE+slug+'/'+f+'?v='+e.v;let res;
   try{res=await fetch(url,{cache:'no-store'});if(maybe&&!res.ok)return null}catch(x){if(maybe)return null;
@@ -109,7 +110,8 @@ function download(slug,onp){if(busy[slug])return busy[slug];
   const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}return new TextDecoder().decode(all)};
  const run=(async()=>{if(navigator.onLine===false)throw offlineErr(slug);tick();
   const T={};for(const f of names)T[f]=await one(f);
-  for(const f of probe){const t=await one(f,1);if(t!=null){T[f]=t;names.push(f)}}
+  for(const f of EXTRA){const t=await one(f,1).catch(()=>null);let ok=t!=null;try{if(ok&&f.endsWith('.json'))JSON.parse(t)}catch(x){ok=false}
+   if(ok){T[f]=t;names.push(f)}}
   // only data: every JSON file must parse, region.json must be this area's, the heightmap must be base64 text
   for(const f of names)if(f.endsWith('.json'))JSON.parse(T[f]);
   const region=JSON.parse(T['region.json']);if(!region||region.slug!==slug)throw new Error('region.json is not '+slug);
