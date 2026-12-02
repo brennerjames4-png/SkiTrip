@@ -1,0 +1,142 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run through ./build.py (build_region.py plus the two funiculars, see NOTES.md). step: terrain grid (m). liftAreas: empty (no resort numbers its lifts; lifts keep their research sub_area, the Lumiplan sector). numberedAreas: none (no resort numbers its runs; runs match by OSM id, then name). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints, at the main lift base of each village). Order matters: the app keeps the first of two overlapping town labels, so Val d'Isère comes before La Daille. walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "step": 35,
+ "stepNote": "35 m: the box is about 17.0 x 12.6 km, so 486 x 360 = 175k nodes (Les 3 Vallées 202k at 46 m, Ski Arlberg 196k at 45 m, Livigno 103k at 30 m). At 35 m or less the pipeline does not smooth the DEM, which keeps the glacier and summit stations (3000-3456 m) close to their official altitudes.",
+ "liftAreas": {},
+ "numberedAreas": [],
+ "liftCloseDefault": "16:30",
+ "villages": [
+  {
+   "n": "Val Claret",
+   "box": [
+    45.449,
+    6.8955,
+    45.46,
+    6.906
+   ]
+  },
+  {
+   "n": "Tignes Le Lac",
+   "box": [
+    45.46,
+    6.899,
+    45.4745,
+    6.911
+   ]
+  },
+  {
+   "n": "Le Lavachet",
+   "box": [
+    45.4665,
+    6.911,
+    45.477,
+    6.92
+   ]
+  },
+  {
+   "n": "Tignes 1800 and Les Boisses",
+   "box": [
+    45.493,
+    6.9195,
+    45.501,
+    6.935
+   ]
+  },
+  {
+   "n": "Les Brévières",
+   "box": [
+    45.503,
+    6.916,
+    45.514,
+    6.926
+   ]
+  },
+  {
+   "n": "La Daille",
+   "box": [
+    45.454,
+    6.96,
+    45.4645,
+    6.973
+   ]
+  },
+  {
+   "n": "Val d'Isère Centre",
+   "box": [
+    45.4395,
+    6.973,
+    45.454,
+    6.996
+   ]
+  },
+  {
+   "n": "Le Fornet",
+   "box": [
+    45.447,
+    6.999,
+    45.4535,
+    7.019
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Val Claret",
+   "lat": 45.4525,
+   "lon": 6.899,
+   "k": "town"
+  },
+  {
+   "n": "Tignes Le Lac",
+   "lat": 45.4682,
+   "lon": 6.9072,
+   "k": "town"
+  },
+  {
+   "n": "Le Lavachet",
+   "lat": 45.471,
+   "lon": 6.9143,
+   "k": "town"
+  },
+  {
+   "n": "Tignes 1800",
+   "lat": 45.4978,
+   "lon": 6.9236,
+   "k": "town"
+  },
+  {
+   "n": "Les Brévières",
+   "lat": 45.5062,
+   "lon": 6.9211,
+   "k": "town"
+  },
+  {
+   "n": "Val d'Isère",
+   "lat": 45.4468,
+   "lon": 6.9768,
+   "k": "town"
+  },
+  {
+   "n": "La Daille",
+   "lat": 45.4607,
+   "lon": 6.9638,
+   "k": "town"
+  },
+  {
+   "n": "Le Fornet",
+   "lat": 45.4503,
+   "lon": 7.0115,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1000,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 20,
+ "peakSpacingM": 1500,
+ "stopWords": [
+  "piste",
+  "liaison",
+  "retour",
+  "variante"
+ ]
+}

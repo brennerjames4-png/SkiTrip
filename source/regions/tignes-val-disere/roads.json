@@ -1,0 +1,2840 @@
+{
+ "_doc": "roads: main roads outside the village boxes from OSM (trunk to tertiary), [lat, lon] points. links: walk and bus links between the bottom stations of two named lifts, both ways (t = seconds: bus ride from the timetable plus half the interval; walks are timed by distance). suspendedLinks: shuttles the operator has suspended (not routed; move them to links when they run again). Built by build_region.py from OSM and research/transport.json.",
+ "roads": [
+  {
+   "n": "Avenue de la Grande Motte",
+   "p": [
+    [
+     45.45342,
+     6.89817
+    ],
+    [
+     45.45596,
+     6.89841
+    ],
+    [
+     45.45809,
+     6.89895
+    ],
+    [
+     45.45825,
+     6.89912
+    ]
+   ]
+  },
+  {
+   "n": "D 85B · Route des Avanchers",
+   "p": [
+    [
+     45.5158,
+     6.91548
+    ],
+    [
+     45.51528,
+     6.91552
+    ],
+    [
+     45.51422,
+     6.91532
+    ],
+    [
+     45.51215,
+     6.91647
+    ],
+    [
+     45.5113,
+     6.91761
+    ],
+    [
+     45.51079,
+     6.91885
+    ]
+   ]
+  },
+  {
+   "n": "D 85B · Rue Saint-Pierre aux Liens",
+   "p": [
+    [
+     45.51079,
+     6.91885
+    ],
+    [
+     45.51043,
+     6.91967
+    ],
+    [
+     45.51012,
+     6.91996
+    ],
+    [
+     45.50946,
+     6.92006
+    ],
+    [
+     45.50896,
+     6.91984
+    ],
+    [
+     45.50767,
+     6.92002
+    ],
+    [
+     45.50724,
+     6.92026
+    ],
+    [
+     45.50708,
+     6.92072
+    ]
+   ]
+  },
+  {
+   "n": "D 87A",
+   "p": [
+    [
+     45.4727,
+     6.91028
+    ],
+    [
+     45.47412,
+     6.91166
+    ],
+    [
+     45.47451,
+     6.91291
+    ],
+    [
+     45.47536,
+     6.91479
+    ]
+   ]
+  },
+  {
+   "n": "D 87A · Avenue des Neiges",
+   "p": [
+    [
+     45.47004,
+     6.90748
+    ],
+    [
+     45.47023,
+     6.90757
+    ],
+    [
+     45.47132,
+     6.90903
+    ],
+    [
+     45.4727,
+     6.91028
+    ]
+   ]
+  },
+  {
+   "n": "D 87A · Avenue du Lac",
+   "p": [
+    [
+     45.45852,
+     6.89896
+    ],
+    [
+     45.45933,
+     6.89939
+    ],
+    [
+     45.46069,
+     6.9004
+    ],
+    [
+     45.46109,
+     6.90055
+    ],
+    [
+     45.46161,
+     6.90035
+    ],
+    [
+     45.46289,
+     6.89901
+    ],
+    [
+     45.46449,
+     6.89861
+    ]
+   ]
+  },
+  {
+   "n": "D 87A · Avenue du Lac",
+   "p": [
+    [
+     45.46602,
+     6.89964
+    ],
+    [
+     45.46649,
+     6.90085
+    ],
+    [
+     45.46741,
+     6.90249
+    ],
+    [
+     45.46775,
+     6.90375
+    ]
+   ]
+  },
+  {
+   "n": "D 87A · Route du Glattier",
+   "p": [
+    [
+     45.47789,
+     6.9217
+    ],
+    [
+     45.47784,
+     6.92217
+    ],
+    [
+     45.47798,
+     6.92281
+    ],
+    [
+     45.47854,
+     6.92304
+    ],
+    [
+     45.47929,
+     6.92417
+    ],
+    [
+     45.48044,
+     6.92434
+    ],
+    [
+     45.4809,
+     6.9241
+    ],
+    [
+     45.48106,
+     6.92413
+    ],
+    [
+     45.48145,
+     6.92492
+    ],
+    [
+     45.48188,
+     6.92514
+    ],
+    [
+     45.48206,
+     6.92537
+    ],
+    [
+     45.4823,
+     6.92647
+    ],
+    [
+     45.48248,
+     6.92653
+    ],
+    [
+     45.4829,
+     6.92641
+    ],
+    [
+     45.48359,
+     6.92693
+    ],
+    [
+     45.48442,
+     6.92698
+    ],
+    [
+     45.48624,
+     6.92861
+    ],
+    [
+     45.48651,
+     6.92856
+    ],
+    [
+     45.48665,
+     6.92841
+    ],
+    [
+     45.48685,
+     6.92784
+    ],
+    [
+     45.48758,
+     6.92669
+    ]
+   ]
+  },
+  {
+   "n": "D 87B · Route des Ruines",
+   "p": [
+    [
+     45.49592,
+     6.92486
+    ],
+    [
+     45.49613,
+     6.92479
+    ],
+    [
+     45.49643,
+     6.92416
+    ],
+    [
+     45.49674,
+     6.92383
+    ],
+    [
+     45.49702,
+     6.92374
+    ],
+    [
+     45.49768,
+     6.92311
+    ],
+    [
+     45.49851,
+     6.92255
+    ],
+    [
+     45.49863,
+     6.9226
+    ],
+    [
+     45.49865,
+     6.92278
+    ],
+    [
+     45.49844,
+     6.92375
+    ],
+    [
+     45.49886,
+     6.92413
+    ],
+    [
+     45.49889,
+     6.92396
+    ],
+    [
+     45.49866,
+     6.92369
+    ],
+    [
+     45.49868,
+     6.92348
+    ],
+    [
+     45.49961,
+     6.9217
+    ],
+    [
+     45.49972,
+     6.9216
+    ],
+    [
+     45.49977,
+     6.92172
+    ],
+    [
+     45.49952,
+     6.92204
+    ],
+    [
+     45.49929,
+     6.92278
+    ],
+    [
+     45.49923,
+     6.92333
+    ],
+    [
+     45.49928,
+     6.92347
+    ],
+    [
+     45.49939,
+     6.92347
+    ],
+    [
+     45.49941,
+     6.92285
+    ],
+    [
+     45.49959,
+     6.92233
+    ],
+    [
+     45.50062,
+     6.92078
+    ],
+    [
+     45.50102,
+     6.91993
+    ],
+    [
+     45.50285,
+     6.91833
+    ],
+    [
+     45.50288,
+     6.91853
+    ],
+    [
+     45.50197,
+     6.91952
+    ],
+    [
+     45.50129,
+     6.92095
+    ],
+    [
+     45.50112,
+     6.9215
+    ],
+    [
+     45.50101,
+     6.92287
+    ],
+    [
+     45.50143,
+     6.92299
+    ],
+    [
+     45.50189,
+     6.92297
+    ],
+    [
+     45.50226,
+     6.92246
+    ],
+    [
+     45.50302,
+     6.92086
+    ],
+    [
+     45.50398,
+     6.92075
+    ],
+    [
+     45.5043,
+     6.92035
+    ],
+    [
+     45.50443,
+     6.92043
+    ],
+    [
+     45.50439,
+     6.92062
+    ],
+    [
+     45.50333,
+     6.92176
+    ],
+    [
+     45.50328,
+     6.92193
+    ],
+    [
+     45.50338,
+     6.92207
+    ],
+    [
+     45.5037,
+     6.92187
+    ],
+    [
+     45.50425,
+     6.92194
+    ],
+    [
+     45.50471,
+     6.92152
+    ],
+    [
+     45.50563,
+     6.92123
+    ],
+    [
+     45.50623,
+     6.92065
+    ],
+    [
+     45.50677,
+     6.92063
+    ]
+   ]
+  },
+  {
+   "n": "D 87a · Route du Barrage",
+   "p": [
+    [
+     45.49563,
+     6.92773
+    ],
+    [
+     45.49563,
+     6.92827
+    ],
+    [
+     45.49473,
+     6.9309
+    ],
+    [
+     45.4947,
+     6.93166
+    ],
+    [
+     45.49486,
+     6.93232
+    ],
+    [
+     45.49542,
+     6.93307
+    ],
+    [
+     45.49646,
+     6.93339
+    ],
+    [
+     45.4968,
+     6.93324
+    ],
+    [
+     45.49741,
+     6.93262
+    ]
+   ]
+  },
+  {
+   "n": "D 87a · Route du Glattier",
+   "p": [
+    [
+     45.49068,
+     6.92536
+    ],
+    [
+     45.49224,
+     6.92527
+    ],
+    [
+     45.49304,
+     6.92501
+    ],
+    [
+     45.49323,
+     6.9253
+    ],
+    [
+     45.49316,
+     6.92564
+    ],
+    [
+     45.49301,
+     6.92575
+    ],
+    [
+     45.49227,
+     6.92559
+    ],
+    [
+     45.4922,
+     6.92576
+    ],
+    [
+     45.49227,
+     6.92594
+    ],
+    [
+     45.49316,
+     6.92613
+    ],
+    [
+     45.49447,
+     6.9259
+    ],
+    [
+     45.49473,
+     6.92613
+    ],
+    [
+     45.49551,
+     6.92742
+    ]
+   ]
+  },
+  {
+   "n": "D 902",
+   "p": [
+    [
+     45.45415,
+     7.03662
+    ],
+    [
+     45.45395,
+     7.0365
+    ],
+    [
+     45.4536,
+     7.03587
+    ],
+    [
+     45.45344,
+     7.0352
+    ],
+    [
+     45.45332,
+     7.03514
+    ],
+    [
+     45.45322,
+     7.03531
+    ],
+    [
+     45.45344,
+     7.03582
+    ],
+    [
+     45.45378,
+     7.03772
+    ],
+    [
+     45.45378,
+     7.03923
+    ],
+    [
+     45.45397,
+     7.03971
+    ],
+    [
+     45.45386,
+     7.03982
+    ],
+    [
+     45.45377,
+     7.03976
+    ],
+    [
+     45.45353,
+     7.03847
+    ],
+    [
+     45.45315,
+     7.03744
+    ],
+    [
+     45.45193,
+     7.03451
+    ],
+    [
+     45.45154,
+     7.03397
+    ],
+    [
+     45.4504,
+     7.03075
+    ],
+    [
+     45.44993,
+     7.02999
+    ],
+    [
+     45.44904,
+     7.02742
+    ],
+    [
+     45.44836,
+     7.02498
+    ],
+    [
+     45.44698,
+     7.02209
+    ],
+    [
+     45.44579,
+     7.02029
+    ],
+    [
+     45.44528,
+     7.01933
+    ],
+    [
+     45.44502,
+     7.01857
+    ],
+    [
+     45.44489,
+     7.0185
+    ],
+    [
+     45.44483,
+     7.01862
+    ],
+    [
+     45.44585,
+     7.02197
+    ],
+    [
+     45.44642,
+     7.02298
+    ],
+    [
+     45.44682,
+     7.02403
+    ],
+    [
+     45.44681,
+     7.02421
+    ],
+    [
+     45.44668,
+     7.02423
+    ],
+    [
+     45.44627,
+     7.02323
+    ],
+    [
+     45.44536,
+     7.02221
+    ],
+    [
+     45.44489,
+     7.0212
+    ],
+    [
+     45.44403,
+     7.0198
+    ],
+    [
+     45.44355,
+     7.01919
+    ],
+    [
+     45.44278,
+     7.01856
+    ],
+    [
+     45.44274,
+     7.01828
+    ],
+    [
+     45.44293,
+     7.01759
+    ],
+    [
+     45.44283,
+     7.01708
+    ],
+    [
+     45.44252,
+     7.01676
+    ],
+    [
+     45.44201,
+     7.01677
+    ],
+    [
+     45.44183,
+     7.01658
+    ],
+    [
+     45.44179,
+     7.01534
+    ],
+    [
+     45.44211,
+     7.01363
+    ],
+    [
+     45.44193,
+     7.01237
+    ],
+    [
+     45.44195,
+     7.01153
+    ],
+    [
+     45.44151,
+     7.00987
+    ],
+    [
+     45.44132,
+     7.00853
+    ],
+    [
+     45.44031,
+     7.00654
+    ],
+    [
+     45.43897,
+     7.00519
+    ],
+    [
+     45.437,
+     7.00411
+    ],
+    [
+     45.43663,
+     7.00372
+    ],
+    [
+     45.43618,
+     7.00293
+    ],
+    [
+     45.43514,
+     7.00223
+    ],
+    [
+     45.4347,
+     7.00226
+    ],
+    [
+     45.43418,
+     7.002
+    ],
+    [
+     45.43401,
+     7.00205
+    ],
+    [
+     45.43371,
+     7.00251
+    ],
+    [
+     45.43354,
+     7.0026
+    ],
+    [
+     45.433,
+     7.00231
+    ],
+    [
+     45.43224,
+     7.00208
+    ],
+    [
+     45.43174,
+     7.00175
+    ],
+    [
+     45.43147,
+     7.00172
+    ],
+    [
+     45.43123,
+     7.0019
+    ],
+    [
+     45.43116,
+     7.00214
+    ],
+    [
+     45.43129,
+     7.00274
+    ],
+    [
+     45.43153,
+     7.00292
+    ],
+    [
+     45.43219,
+     7.00291
+    ],
+    [
+     45.43277,
+     7.00333
+    ],
+    [
+     45.43351,
+     7.00328
+    ],
+    [
+     45.43382,
+     7.00396
+    ],
+    [
+     45.43455,
+     7.00486
+    ],
+    [
+     45.43504,
+     7.00505
+    ],
+    [
+     45.43566,
+     7.00508
+    ],
+    [
+     45.43617,
+     7.00561
+    ],
+    [
+     45.43712,
+     7.00627
+    ],
+    [
+     45.43717,
+     7.00646
+    ],
+    [
+     45.43706,
+     7.00652
+    ],
+    [
+     45.43675,
+     7.00625
+    ],
+    [
+     45.43563,
+     7.00572
+    ],
+    [
+     45.43472,
+     7.00599
+    ],
+    [
+     45.43425,
+     7.00593
+    ],
+    [
+     45.43419,
+     7.00609
+    ],
+    [
+     45.43473,
+     7.00627
+    ],
+    [
+     45.43529,
+     7.00615
+    ],
+    [
+     45.43605,
+     7.00673
+    ],
+    [
+     45.43716,
+     7.00842
+    ],
+    [
+     45.43833,
+     7.00963
+    ],
+    [
+     45.43859,
+     7.01037
+    ],
+    [
+     45.43848,
+     7.01048
+    ],
+    [
+     45.43812,
+     7.01032
+    ],
+    [
+     45.4379,
+     7.01045
+    ],
+    [
+     45.43717,
+     7.01204
+    ],
+    [
+     45.43705,
+     7.01256
+    ],
+    [
+     45.43621,
+     7.01378
+    ],
+    [
+     45.43597,
+     7.01388
+    ],
+    [
+     45.4355,
+     7.01383
+    ],
+    [
+     45.43504,
+     7.01433
+    ],
+    [
+     45.43388,
+     7.0152
+    ],
+    [
+     45.43286,
+     7.01724
+    ],
+    [
+     45.43177,
+     7.01826
+    ],
+    [
+     45.4304,
+     7.0191
+    ],
+    [
+     45.42884,
+     7.02116
+    ],
+    [
+     45.42679,
+     7.02209
+    ],
+    [
+     45.42597,
+     7.02268
+    ],
+    [
+     45.42514,
+     7.02267
+    ],
+    [
+     45.42422,
+     7.02281
+    ],
+    [
+     45.42381,
+     7.02306
+    ],
+    [
+     45.42359,
+     7.02361
+    ],
+    [
+     45.42371,
+     7.0248
+    ],
+    [
+     45.42339,
+     7.02609
+    ],
+    [
+     45.42343,
+     7.02696
+    ],
+    [
+     45.42302,
+     7.02796
+    ],
+    [
+     45.42251,
+     7.02871
+    ],
+    [
+     45.42219,
+     7.02877
+    ],
+    [
+     45.42117,
+     7.02751
+    ],
+    [
+     45.42095,
+     7.02742
+    ],
+    [
+     45.42023,
+     7.02878
+    ],
+    [
+     45.41885,
+     7.02869
+    ],
+    [
+     45.41871,
+     7.02877
+    ],
+    [
+     45.41875,
+     7.02897
+    ],
+    [
+     45.41906,
+     7.02911
+    ],
+    [
+     45.41934,
+     7.02979
+    ],
+    [
+     45.41935,
+     7.03017
+    ],
+    [
+     45.41903,
+     7.02972
+    ],
+    [
+     45.41876,
+     7.02967
+    ],
+    [
+     45.41815,
+     7.03038
+    ],
+    [
+     45.41717,
+     7.03075
+    ],
+    [
+     45.41695,
+     7.03134
+    ],
+    [
+     45.41701,
+     7.03179
+    ],
+    [
+     45.4172,
+     7.03197
+    ],
+    [
+     45.41781,
+     7.03213
+    ],
+    [
+     45.41871,
+     7.03282
+    ],
+    [
+     45.41909,
+     7.03497
+    ],
+    [
+     45.41973,
+     7.03604
+    ],
+    [
+     45.4207,
+     7.03734
+    ],
+    [
+     45.42071,
+     7.03757
+    ],
+    [
+     45.42054,
+     7.03753
+    ],
+    [
+     45.42015,
+     7.03692
+    ],
+    [
+     45.41919,
+     7.03627
+    ],
+    [
+     45.41824,
+     7.03534
+    ],
+    [
+     45.41791,
+     7.03513
+    ],
+    [
+     45.4174,
+     7.03507
+    ],
+    [
+     45.41705,
+     7.03479
+    ],
+    [
+     45.41655,
+     7.03409
+    ],
+    [
+     45.41556,
+     7.03352
+    ],
+    [
+     45.41524,
+     7.03303
+    ],
+    [
+     45.41437,
+     7.03231
+    ],
+    [
+     45.41316,
+     7.03028
+    ],
+    [
+     45.41243,
+     7.0297
+    ],
+    [
+     45.41123,
+     7.02911
+    ],
+    [
+     45.41001,
+     7.02771
+    ],
+    [
+     45.40944,
+     7.02757
+    ],
+    [
+     45.4086,
+     7.02798
+    ],
+    [
+     45.40796,
+     7.02775
+    ],
+    [
+     45.40755,
+     7.02785
+    ],
+    [
+     45.40675,
+     7.0277
+    ],
+    [
+     45.40638,
+     7.02797
+    ],
+    [
+     45.40619,
+     7.02841
+    ]
+   ]
+  },
+  {
+   "n": "D 902",
+   "p": [
+    [
+     45.40599,
+     7.02894
+    ],
+    [
+     45.40546,
+     7.02926
+    ],
+    [
+     45.40482,
+     7.03017
+    ],
+    [
+     45.40474,
+     7.03052
+    ],
+    [
+     45.40484,
+     7.03107
+    ],
+    [
+     45.40433,
+     7.03209
+    ],
+    [
+     45.40383,
+     7.03232
+    ],
+    [
+     45.40326,
+     7.03288
+    ]
+   ]
+  },
+  {
+   "n": "D 902",
+   "p": [
+    [
+     45.45092,
+     7.01286
+    ],
+    [
+     45.45261,
+     7.01729
+    ],
+    [
+     45.45302,
+     7.01967
+    ],
+    [
+     45.45261,
+     7.02123
+    ],
+    [
+     45.45267,
+     7.02188
+    ],
+    [
+     45.45257,
+     7.02228
+    ],
+    [
+     45.45226,
+     7.02281
+    ],
+    [
+     45.45178,
+     7.02299
+    ],
+    [
+     45.45146,
+     7.02357
+    ],
+    [
+     45.45143,
+     7.02411
+    ],
+    [
+     45.45244,
+     7.02699
+    ],
+    [
+     45.45264,
+     7.02866
+    ],
+    [
+     45.45386,
+     7.03177
+    ],
+    [
+     45.45473,
+     7.03367
+    ],
+    [
+     45.45498,
+     7.03491
+    ],
+    [
+     45.45493,
+     7.03618
+    ],
+    [
+     45.4548,
+     7.03657
+    ],
+    [
+     45.45444,
+     7.03668
+    ]
+   ]
+  },
+  {
+   "n": "D 902",
+   "p": [
+    [
+     45.49738,
+     6.93295
+    ],
+    [
+     45.49853,
+     6.93203
+    ],
+    [
+     45.49948,
+     6.93146
+    ],
+    [
+     45.49836,
+     6.93192
+    ],
+    [
+     45.49716,
+     6.93316
+    ],
+    [
+     45.49571,
+     6.93413
+    ],
+    [
+     45.49515,
+     6.93509
+    ]
+   ]
+  },
+  {
+   "n": "D 902",
+   "p": [
+    [
+     45.50522,
+     6.92825
+    ],
+    [
+     45.50454,
+     6.9292
+    ],
+    [
+     45.50374,
+     6.92985
+    ],
+    [
+     45.50298,
+     6.93016
+    ],
+    [
+     45.50179,
+     6.93025
+    ],
+    [
+     45.50121,
+     6.9306
+    ],
+    [
+     45.50016,
+     6.93099
+    ],
+    [
+     45.49948,
+     6.93146
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Avenue Olympique",
+   "p": [
+    [
+     45.45753,
+     6.96796
+    ],
+    [
+     45.45557,
+     6.9695
+    ],
+    [
+     45.4547,
+     6.97036
+    ],
+    [
+     45.45299,
+     6.97315
+    ],
+    [
+     45.45152,
+     6.9749
+    ],
+    [
+     45.45044,
+     6.97702
+    ],
+    [
+     45.45017,
+     6.97732
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Avenue du Prariond",
+   "p": [
+    [
+     45.44891,
+     6.98013
+    ],
+    [
+     45.44815,
+     6.98192
+    ],
+    [
+     45.44671,
+     6.98645
+    ],
+    [
+     45.44657,
+     6.98788
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Route de l'Estive",
+   "p": [
+    [
+     45.51555,
+     6.91654
+    ],
+    [
+     45.51474,
+     6.91687
+    ],
+    [
+     45.51389,
+     6.91748
+    ],
+    [
+     45.51093,
+     6.92138
+    ],
+    [
+     45.5103,
+     6.92244
+    ],
+    [
+     45.50969,
+     6.9239
+    ],
+    [
+     45.50897,
+     6.92465
+    ],
+    [
+     45.5075,
+     6.92535
+    ],
+    [
+     45.50673,
+     6.92656
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Route de la Plaine de la Daille",
+   "p": [
+    [
+     45.46263,
+     6.96431
+    ],
+    [
+     45.46162,
+     6.96476
+    ],
+    [
+     45.45973,
+     6.96621
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Route des Gorges",
+   "p": [
+    [
+     45.46282,
+     6.96423
+    ],
+    [
+     45.46368,
+     6.9632
+    ],
+    [
+     45.46547,
+     6.96159
+    ],
+    [
+     45.46678,
+     6.95991
+    ],
+    [
+     45.46716,
+     6.9596
+    ],
+    [
+     45.46753,
+     6.95955
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Route des Hameaux",
+   "p": [
+    [
+     45.4825,
+     6.94541
+    ],
+    [
+     45.48038,
+     6.9465
+    ],
+    [
+     45.48002,
+     6.94692
+    ],
+    [
+     45.4796,
+     6.94785
+    ],
+    [
+     45.47873,
+     6.94912
+    ],
+    [
+     45.47753,
+     6.95019
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Route des Hameaux",
+   "p": [
+    [
+     45.47681,
+     6.94996
+    ],
+    [
+     45.4765,
+     6.9493
+    ],
+    [
+     45.47603,
+     6.94915
+    ],
+    [
+     45.47512,
+     6.94916
+    ],
+    [
+     45.47446,
+     6.94853
+    ],
+    [
+     45.47426,
+     6.94858
+    ],
+    [
+     45.47403,
+     6.94885
+    ],
+    [
+     45.47377,
+     6.95017
+    ]
+   ]
+  },
+  {
+   "n": "D 902 · Route du Fornet",
+   "p": [
+    [
+     45.4466,
+     6.98813
+    ],
+    [
+     45.44737,
+     6.99307
+    ],
+    [
+     45.44739,
+     6.99731
+    ],
+    [
+     45.44787,
+     7.00146
+    ],
+    [
+     45.44819,
+     7.00326
+    ],
+    [
+     45.44831,
+     7.00634
+    ],
+    [
+     45.44855,
+     7.00716
+    ],
+    [
+     45.44959,
+     7.0095
+    ],
+    [
+     45.45044,
+     7.0109
+    ],
+    [
+     45.45047,
+     7.01129
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Bollin",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Tichot",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Tichot",
+   "kind": "walk"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Tufs",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Tufs",
+   "kind": "walk"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Tovière",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Palafour",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Almes",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 990,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 1050,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Funiculaire Perce-Neige",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 1050,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Bollin",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Tichot",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Tichot",
+   "kind": "walk"
+  },
+  {
+   "a": "Lanches",
+   "b": "Tufs",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Tufs",
+   "kind": "walk"
+  },
+  {
+   "a": "Lanches",
+   "b": "Tovière",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Palafour",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Almes",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 990,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 1050,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Lanches",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 1050,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Tichot",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Tichot",
+   "kind": "walk"
+  },
+  {
+   "a": "Bollin",
+   "b": "Tufs",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Tufs",
+   "kind": "walk"
+  },
+  {
+   "a": "Bollin",
+   "b": "Tovière",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Palafour",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Almes",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 990,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 1050,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Bollin",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 1050,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Tufs",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Tufs",
+   "kind": "walk"
+  },
+  {
+   "a": "Tichot",
+   "b": "Tovière",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Palafour",
+   "kind": "bus",
+   "t": 810,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Almes",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 810,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 990,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tichot",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 990,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Tovière",
+   "kind": "bus",
+   "t": 810,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Palafour",
+   "kind": "bus",
+   "t": 750,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Almes",
+   "kind": "bus",
+   "t": 810,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 750,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 810,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 870,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tufs",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 930,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tovière",
+   "b": "Palafour",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tovière",
+   "b": "Almes",
+   "kind": "walk"
+  },
+  {
+   "a": "Tovière",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tovière",
+   "b": "Chardonnet",
+   "kind": "walk"
+  },
+  {
+   "a": "Tovière",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 450,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tovière",
+   "b": "Rosset",
+   "kind": "walk"
+  },
+  {
+   "a": "Tovière",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tovière",
+   "b": "Lavachet",
+   "kind": "walk"
+  },
+  {
+   "a": "Tovière",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tovière",
+   "b": "Paquis",
+   "kind": "walk"
+  },
+  {
+   "a": "Tovière",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Tovière",
+   "b": "Chaudannes",
+   "kind": "walk"
+  },
+  {
+   "a": "Tovière",
+   "b": "Les Boisses",
+   "kind": "bus",
+   "t": 1560,
+   "line": "Ligne Tignes 1800 (Tignes 1800 → Tignes 2100 Gare Routière)"
+  },
+  {
+   "a": "Palafour",
+   "b": "Almes",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Palafour",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Palafour",
+   "b": "Chardonnet",
+   "kind": "walk"
+  },
+  {
+   "a": "Palafour",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 450,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Palafour",
+   "b": "Rosset",
+   "kind": "walk"
+  },
+  {
+   "a": "Palafour",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Palafour",
+   "b": "Lavachet",
+   "kind": "walk"
+  },
+  {
+   "a": "Palafour",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Palafour",
+   "b": "Paquis",
+   "kind": "walk"
+  },
+  {
+   "a": "Palafour",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Palafour",
+   "b": "Chaudannes",
+   "kind": "walk"
+  },
+  {
+   "a": "Almes",
+   "b": "Chardonnet",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Almes",
+   "b": "Chardonnet",
+   "kind": "walk"
+  },
+  {
+   "a": "Almes",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 450,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Almes",
+   "b": "Rosset",
+   "kind": "walk"
+  },
+  {
+   "a": "Almes",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Almes",
+   "b": "Lavachet",
+   "kind": "walk"
+  },
+  {
+   "a": "Almes",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Almes",
+   "b": "Paquis",
+   "kind": "walk"
+  },
+  {
+   "a": "Almes",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Almes",
+   "b": "Chaudannes",
+   "kind": "walk"
+  },
+  {
+   "a": "Almes",
+   "b": "Les Boisses",
+   "kind": "bus",
+   "t": 1560,
+   "line": "Ligne Tignes 1800 (Tignes 1800 → Tignes 2100 Gare Routière)"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Rosset",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Rosset",
+   "kind": "walk"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Lavachet",
+   "kind": "walk"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 630,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Paquis",
+   "kind": "walk"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 630,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Chardonnet",
+   "b": "Chaudannes",
+   "kind": "walk"
+  },
+  {
+   "a": "Rosset",
+   "b": "Lavachet",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Rosset",
+   "b": "Lavachet",
+   "kind": "walk"
+  },
+  {
+   "a": "Rosset",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Rosset",
+   "b": "Paquis",
+   "kind": "walk"
+  },
+  {
+   "a": "Rosset",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 570,
+   "line": "Ligne Tignes 2100 (Val Claret → Le Lavachet)"
+  },
+  {
+   "a": "Rosset",
+   "b": "Chaudannes",
+   "kind": "walk"
+  },
+  {
+   "a": "Lavachet",
+   "b": "Paquis",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Lavachet",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Lavachet",
+   "b": "Chaudannes",
+   "kind": "walk"
+  },
+  {
+   "a": "Paquis",
+   "b": "Chaudannes",
+   "kind": "bus",
+   "t": 510,
+   "line": "Ligne Tignes 2100 (Le Lavachet → Val Claret)"
+  },
+  {
+   "a": "Les Boisses",
+   "b": "Brévières",
+   "kind": "bus",
+   "t": 1200,
+   "line": "Ligne Tignes 1550 (Les Brévières → Tignes 1800)"
+  },
+  {
+   "a": "Les Boisses",
+   "b": "Brévières",
+   "kind": "walk"
+  },
+  {
+   "a": "Les Boisses",
+   "b": "Funival",
+   "kind": "bus",
+   "t": 1800,
+   "line": "Navette Tignes – Val d'Isère (Tignes 1800 → Val d'Isère)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Funival",
+   "kind": "bus",
+   "t": 300,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Funival",
+   "kind": "walk"
+  },
+  {
+   "a": "La Daille",
+   "b": "Lanches (La Daille)",
+   "kind": "bus",
+   "t": 300,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Lanches (La Daille)",
+   "kind": "walk"
+  },
+  {
+   "a": "La Daille",
+   "b": "L'Olympique",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Bellevarde",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Solaise",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Village",
+   "kind": "bus",
+   "t": 600,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Rogoney",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 1020,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "La Daille",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 1260,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Funival",
+   "b": "Lanches (La Daille)",
+   "kind": "bus",
+   "t": 300,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Funival",
+   "b": "L'Olympique",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Funival",
+   "b": "Bellevarde",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Funival",
+   "b": "Solaise",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Funival",
+   "b": "Village",
+   "kind": "bus",
+   "t": 600,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Funival",
+   "b": "Rogoney",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Funival",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Funival",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 1020,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Funival",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 1260,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "L'Olympique",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "Bellevarde",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "Solaise",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "Village",
+   "kind": "bus",
+   "t": 600,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "Rogoney",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 1020,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Lanches (La Daille)",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 1260,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Village",
+   "kind": "bus",
+   "t": 360,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Village",
+   "kind": "walk"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 420,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Savonnette",
+   "kind": "walk"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Légettaz",
+   "kind": "bus",
+   "t": 570,
+   "line": "Train Bleu (Blue): Rond-Point des Pistes ↔ Legettaz"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Légettaz",
+   "kind": "walk"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 600,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "L'Olympique",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 840,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Bellevarde",
+   "b": "Village",
+   "kind": "bus",
+   "t": 360,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Bellevarde",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 420,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Bellevarde",
+   "b": "Savonnette",
+   "kind": "walk"
+  },
+  {
+   "a": "Bellevarde",
+   "b": "Légettaz",
+   "kind": "bus",
+   "t": 570,
+   "line": "Train Bleu (Blue): Rond-Point des Pistes ↔ Legettaz"
+  },
+  {
+   "a": "Bellevarde",
+   "b": "Légettaz",
+   "kind": "walk"
+  },
+  {
+   "a": "Bellevarde",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 600,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Bellevarde",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 840,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Solaise",
+   "b": "Village",
+   "kind": "bus",
+   "t": 360,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Solaise",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 420,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Solaise",
+   "b": "Savonnette",
+   "kind": "walk"
+  },
+  {
+   "a": "Solaise",
+   "b": "Légettaz",
+   "kind": "bus",
+   "t": 570,
+   "line": "Train Bleu (Blue): Rond-Point des Pistes ↔ Legettaz"
+  },
+  {
+   "a": "Solaise",
+   "b": "Légettaz",
+   "kind": "walk"
+  },
+  {
+   "a": "Solaise",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 600,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Solaise",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 840,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Village",
+   "b": "Rogoney",
+   "kind": "bus",
+   "t": 360,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Village",
+   "b": "Rogoney",
+   "kind": "walk"
+  },
+  {
+   "a": "Village",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 360,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Village",
+   "b": "Savonnette",
+   "kind": "walk"
+  },
+  {
+   "a": "Village",
+   "b": "Légettaz",
+   "kind": "bus",
+   "t": 570,
+   "line": "Train Bleu (Blue): Rond-Point des Pistes ↔ Legettaz"
+  },
+  {
+   "a": "Village",
+   "b": "Légettaz",
+   "kind": "walk"
+  },
+  {
+   "a": "Village",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 480,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Village",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 780,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Rogoney",
+   "b": "Savonnette",
+   "kind": "bus",
+   "t": 420,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Rogoney",
+   "b": "Savonnette",
+   "kind": "walk"
+  },
+  {
+   "a": "Rogoney",
+   "b": "Légettaz",
+   "kind": "bus",
+   "t": 570,
+   "line": "Train Bleu (Blue): Rond-Point des Pistes ↔ Legettaz"
+  },
+  {
+   "a": "Rogoney",
+   "b": "Légettaz",
+   "kind": "walk"
+  },
+  {
+   "a": "Rogoney",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 600,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Rogoney",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 840,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  },
+  {
+   "a": "Savonnette",
+   "b": "Légettaz",
+   "kind": "bus",
+   "t": 570,
+   "line": "Train Bleu (Blue): Rond-Point des Pistes ↔ Legettaz"
+  },
+  {
+   "a": "Savonnette",
+   "b": "Légettaz",
+   "kind": "walk"
+  },
+  {
+   "a": "Savonnette",
+   "b": "Laisinant",
+   "kind": "bus",
+   "t": 420,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Savonnette",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 720,
+   "line": "Train Rouge (Red), direction La Daille (RD)"
+  },
+  {
+   "a": "Laisinant",
+   "b": "Le Fornet",
+   "kind": "bus",
+   "t": 540,
+   "line": "Train Rouge (Red), direction Le Fornet (RT)"
+  }
+ ],
+ "suspendedLinks": []
+}

@@ -57,7 +57,7 @@ const skiit={
 // ---------- helpers for the adapters below (their parsers are in live_parsers.js, shared with the trip API) ----------
 // Every source is read at most once per LIVE_EVERY per area: the trip API caches per area, and the app keeps its last
 // reading (with its time) on the phone and doesn't fetch again before that (liveRefresh).
-const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null}};
+const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null,later:!!x.later}};
 // lift names without the type words, so "Teola Pianoni bassi chair lift" or "TSD DES LANCHES" compare with the map's names
 const liftNrm=s=>liveNrm(String(s||'').replace(/\b(chair ?lift|drag ?lift|gondola|cable ?car|ski ?lift|t-bar|funicular|tsd|ts|tc|tk|tph|tp|t[ée]l[ée]si[èe]ge( d[ée]brayable)?|t[ée]l[ée]ski|t[ée]l[ée]cabine|t[ée]l[ée]ph[ée]rique)\b/gi,''));
 // the source's id for a lift or run: data.json "id", else lifts_official.json liveId / intermaps_id / lumiplan_id
@@ -78,7 +78,7 @@ function liveMatchLifts(items,c){const lifts=new Map(),byId=new Map(),byNo=new M
 function liveMatchRuns(items,c){const rs=new Map(),S=items.filter(x=>x.kind!=='lifts'&&x.open!=null),byId=new Map(),seen=new Set();S.forEach(x=>{if(x.id!=null)byId.set(String(x.id),x)});
  runs.forEach(o=>{const r=o.r,id=runLiveId(r);let x=id&&byId.get(id);
   if(!x&&r.n){const rn=liveNrm(r.n);x=S.find(s=>s.name&&liveNrm(s.name)===rn&&(!s.no||!r.no||String(s.no)===String(r.no)))}
-  if(x){rs.set(o.i,{open:x.open,via:'run'});const k=r.n?runKey(r):'#'+o.i;if(!seen.has(k)){seen.add(k);c.slopes[1]++;if(x.open)c.slopes[0]++}}});
+  if(x){rs.set(o.i,{open:x.open,via:'run',later:!!x.later});const k=r.n?runKey(r):'#'+o.i;if(!seen.has(k)){seen.add(k);c.slopes[1]++;if(x.open)c.slopes[0]++}}});
  return rs}
 // Runs from lifts (no per-run source): a run is open today when a lift it is reached from (ride up, then ski and walk
 // without another lift) is open. Runs no lift reaches keep the season calendar. Cards say "Lift open" / "Lifts closed".
@@ -111,7 +111,14 @@ const skiarlberg={parse:h=>LiveParsers.skiarlberg(h),urls:['https://www.skiarlbe
 const lumiplan={parse:j=>LiveParsers.lumiplay(j),urls:['https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/dynamicPoiData?lang=en'],minItems:100,
  fetch(cfg){const u=cfg.urls||lumiplan.urls,min=cfg.minItems||lumiplan.minItems;
   return liveVia(async H=>LiveParsers.lumiplay(liveText(await H.get({url:u[0],headers:{'Accept':'application/json'}}))),min)},
- match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
+ match(items){const c=liveCounts(),its=lumiDay(items);return{lifts:liveMatchLifts(its,c),runs:liveMatchRuns(its,c),counts:c}}};
+// FORECAST / DELAYED (tignes.net: prevision / retarde) mean "planned to open today". Before the lifts start, every item says
+// that, so it counts as open (a plan for later today goes as normal). Once any lift or run in the reading is OPEN, the day
+// has started, and an item still planned or delayed is not open yet (Verifier 2 Dec 2026, 11:48: the Golf run was FORECAST
+// while the app said "Run open" and routed over it): closed for directions, "Not open yet" on cards. The next reading (at
+// most 10 minutes later) opens it.
+const LUMI_OPEN=/^(OPEN|ouvert)/,LUMI_LATER=/^(FORECAST|DELAYED|prevision|retarde)/;
+const lumiDay=items=>items.some(x=>LUMI_OPEN.test(x.state||''))?items.map(x=>LUMI_LATER.test(x.state||'')?Object.assign({},x,{open:false,later:true}):x):items;
 const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
