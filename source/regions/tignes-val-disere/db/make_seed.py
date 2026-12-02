@@ -3,12 +3,14 @@ Runs `node db/gen_seed.mjs tignes-val-disere <tmp>` and keeps only its places in
 (region_id, map_key) do update), with each town spot given its resort's season area (the generator only knows each
 area's main town). The regions row and its season areas come from region.json through publish.py -> regions/catalogue.json
 -> db/gen_regions.mjs (009_region_catalogue_seed.sql, hidden areas included), so this file needs 008 and 009 first.
-Writes db/seed_tignes_val_disere.sql next to this script. NOT APPLIED anywhere but a throwaway local Postgres."""
+Writes db/seed_tignes_val_disere.sql next to this script and the same SQL as db/migrations/013_tignes_val_disere_places.sql (the
+release migration, as 3V's 010-012). NOT APPLIED anywhere but a throwaway local Postgres."""
 import pathlib, subprocess, tempfile, re, json
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 SLUG = 'tignes-val-disere'
 OUT = HERE / 'seed_tignes_val_disere.sql'
+MIG = ROOT / 'db/migrations/013_tignes_val_disere_places.sql'
 SPOT_AREA = {'Tignes Val Claret': 'Tignes', 'Tignes Le Lac': 'Tignes', 'Tignes Le Lavachet': 'Tignes', 'Tignes 1800': 'Tignes',
              'Tignes Les Brévières': 'Tignes', "Val d'Isère Centre": "Val d'Isère", "Val d'Isère La Daille": "Val d'Isère",
              "Val d'Isère Le Fornet": "Val d'Isère"}
@@ -51,4 +53,15 @@ on conflict (region_id, map_key) do update set kind = excluded.kind, name = excl
 commit;
 """
 OUT.write_text(hdr + body + tail)
-print(f'wrote {OUT.relative_to(ROOT)}: {n_places} places, {n_fix} spot areas set')
+mhdr = f"""-- Tignes–Val d'Isère places: {n_places} places (24 huts, town spots, towns) for the region tignes-val-disere.
+-- Moved into db/migrations ahead of release (2 Dec 2026), as 010-012 were for the areas before it, so the release only has to
+-- un-hide the area. Places only: the regions row and its two season areas come from 009_region_catalogue_seed.sql (generated
+-- from region.json by publish.py -> regions/catalogue.json -> db/gen_regions.mjs; hidden areas included), so run after 009.
+-- Made by `python3 source/regions/tignes-val-disere/db/make_seed.py` (node db/gen_seed.mjs tignes-val-disere, places insert
+-- only, {n_fix} town spots given their resort's season area by village). Re-runnable: on conflict (region_id, map_key) do update.
+-- Same SQL as source/regions/tignes-val-disere/db/seed_tignes_val_disere.sql. NOT APPLIED. Run on Neon only when the owner says
+-- to release Tignes–Val d'Isère. Tested on a throwaway local Postgres after 001-012: applied twice, same rows.
+begin;
+"""
+MIG.write_text(mhdr + body + tail)
+print(f'wrote {OUT.relative_to(ROOT)} and {MIG.relative_to(ROOT)}: {n_places} places, {n_fix} spot areas set')

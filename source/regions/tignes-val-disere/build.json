@@ -1,5 +1,5 @@
 {
- "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run through ./build.py (build_region.py plus the two funiculars, see NOTES.md). step: terrain grid (m). liftAreas: empty (no resort numbers its lifts; lifts keep their research sub_area, the Lumiplan sector). numberedAreas: none (no resort numbers its runs; runs match by OSM id, then name). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints, at the main lift base of each village). walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run through ./build.py (build_region.py plus the two funiculars, see NOTES.md). step: terrain grid (m). liftAreas: empty (no resort numbers its lifts; lifts keep their research sub_area, the Lumiplan sector). numberedAreas: none (no resort numbers its runs; runs match by OSM id, then name). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints, at the main lift base of each village). Order matters: the app keeps the first of two overlapping town labels, so Val d'Isère comes before La Daille. walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
  "step": 35,
  "stepNote": "35 m: the box is about 17.0 x 12.6 km, so 486 x 360 = 175k nodes (Les 3 Vallées 202k at 46 m, Ski Arlberg 196k at 45 m, Livigno 103k at 30 m). At 35 m or less the pipeline does not smooth the DEM, which keeps the glacier and summit stations (3000-3456 m) close to their official altitudes.",
  "liftAreas": {},
@@ -111,15 +111,15 @@
    "k": "town"
   },
   {
-   "n": "La Daille",
-   "lat": 45.4607,
-   "lon": 6.9638,
-   "k": "town"
-  },
-  {
    "n": "Val d'Isère",
    "lat": 45.4468,
    "lon": 6.9768,
+   "k": "town"
+  },
+  {
+   "n": "La Daille",
+   "lat": 45.4607,
+   "lon": 6.9638,
    "k": "town"
   },
   {
