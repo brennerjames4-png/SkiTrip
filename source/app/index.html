@@ -156,15 +156,28 @@ async function appLoad(r){const x=await index(),have=x[r.slug];
 // regions/catalogue.json (for a trip API that doesn't serve it yet). Then kept areas with a newer version update.
 // A trip API that answers the old way (entries with no v / files / region, as before migration 008) gives nothing usable
 // here, so the app falls back to catalogue.json, and with neither it keeps the list it has (saved, else built-in).
-async function refresh(){const take=list=>{const ok=(Array.isArray(list)?list:[]).filter(e=>clean(e));return ok.length?ok:null};let list=null;
- try{const res=await fetch(TRIP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'regions'})});
+// Resolves with {ok, added:[area names], updated:[slugs], reload} or {ok:false, offline} (no server reached) / {ok:false}.
+// `fresh` (the Refresh button) skips the 5-minute cache on catalogue.json. Website: the area list comes with the page, so
+// it compares the page's list with catalogue.json and asks for a reload (`reload`) when an area was added or changed.
+let REFRESHING=null;
+const shown=r=>!r.hidden||/[?&]dev=1\b/.test(location.search)||ls.get('urc_dev')==='1';
+function refresh(fresh){return REFRESHING||(REFRESHING=doRefresh(fresh).finally(()=>{REFRESHING=null}))}
+async function doRefresh(fresh){const take=list=>{const ok=(Array.isArray(list)?list:[]).filter(e=>clean(e));return ok.length?ok:null};let list=null,net=false;
+ if(navigator.onLine===false)return {ok:false,offline:true};
+ const before=new Map(window.SKI_REGIONS.map(r=>[r.slug,r.v]));
+ const diff=L=>{const added=[],updated=[];for(const r of L.map(clean).filter(Boolean)){if(!before.has(r.slug)){if(shown(r)&&usable(r))added.push(r.name)}else if(before.get(r.slug)!==r.v)updated.push(r.slug)}return {added,updated}};
+ if(!NATIVE){try{const res=await fetch('regions/catalogue.json?t='+Date.now(),{cache:'no-store'});net=true;if(res.ok)list=take((await res.json()).regions)}catch(e){}
+  if(!list)return {ok:false,offline:!net};
+  const d=diff(list);return Object.assign({ok:true,reload:!!(d.added.length||d.updated.length)},d)}
+ try{const res=await fetch(TRIP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'regions'})});net=true;
   if(res.ok){const j=await res.json();list=take([...(Array.isArray(j.regions)?j.regions:[]),...(Array.isArray(j.hidden)?j.hidden:[])])}}catch(e){}
- if(!list){const url=AREA_BASE+'catalogue.json?t='+Math.floor(Date.now()/3e5);
-  try{const res=await fetch(url);if(res.ok)list=take((await res.json()).regions)}catch(e){try{list=take(JSON.parse(await nativeText(url)).regions)}catch(x){}}}
- if(!list)return false;
+ if(!list){const url=AREA_BASE+'catalogue.json?t='+(fresh?Date.now():Math.floor(Date.now()/3e5));
+  try{const res=await fetch(url,fresh?{cache:'no-store'}:{});net=true;if(res.ok)list=take((await res.json()).regions)}catch(e){try{list=take(JSON.parse(await nativeText(url)).regions);net=true}catch(x){}}}
+ if(!list)return {ok:false,offline:!net};
+ const {added}=diff(list),updated=[];
  ls.set('urc_catalogue',JSON.stringify({at:Date.now(),regions:list}));window.SKI_REGIONS=merged();emit('change',{catalogue:true});
- const x=await index();for(const s of Object.keys(x)){const e=bySlug(s);if(e&&e.v!==x[s].v&&usable(e))await download(s).catch(()=>{})}
- return true}
+ const x=await index();for(const s of Object.keys(x)){const e=bySlug(s);if(e&&e.v!==x[s].v&&usable(e))await download(s).then(()=>updated.push(s),()=>{})}
+ return {ok:true,added,updated,reload:false}}
 
 const fmtMB=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 window.SkiAreas={NATIVE,APP_BUILD,AREA_BASE,storage:NATIVE?store.kind:'website',usable,download,remove,refresh,fmtMB,
@@ -1617,6 +1630,7 @@ function openRegion(slug){lsSet('urc_region',slug);const u=new URL(location.href
 const css=document.createElement('style');css.textContent=`
 #planp h3{font:800 20px/1.15 Archivo,sans-serif;margin:0}
 #planp .ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#planp .phb{display:flex;gap:6px;flex-shrink:0}#planp #aRef .rfi{display:inline-block;font-style:normal}#planp #aRef.busy{opacity:.7;pointer-events:none}#planp #aRef.busy .rfi{animation:rfspin .9s linear infinite}@keyframes rfspin{to{transform:rotate(360deg)}}
 #planp .ph button,#planp .lnk{min-height:40px;font-size:13px;box-shadow:none;background:rgba(15,76,129,.09);padding:0 12px}
 #planp .sub{font-size:13px;color:var(--sub,#5b6773);margin:2px 0 6px}
 #planp .day{font:800 14px Archivo,sans-serif;margin:10px 0 2px;opacity:.85}
@@ -1626,6 +1640,10 @@ const css=document.createElement('style');css.textContent=`
 #planp .it .ia{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 #planp .it .ia button{min-height:40px;font-size:13px;padding:0 12px;box-shadow:none;background:rgba(15,76,129,.09)}
 #planp .it .ia button.in{background:var(--accent);color:#fff}
+#planp .it p.seat{font-weight:700;opacity:.9}#planp .it p.seat.warn{color:#b54708}#planp .it p.seat.warn i{font-style:normal;margin-right:3px}
+#planp .gact{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}#planp .gact button{background:transparent;color:#b42318;box-shadow:none;min-height:40px;font-size:13px}
+#planp .gdel{margin-top:8px;padding:10px;border-radius:12px;background:rgba(200,30,30,.06)}#planp .gdel p{margin:0 0 6px;font-size:13px}
+#planp .gdel button.dz{background:#b42318;color:#fff}#planp .gdel button.dz:disabled{opacity:.45}
 #planp .who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #planp .who button{min-height:48px;font-weight:800;background:rgba(15,76,129,.09);box-shadow:none}
 #planp input,#planp textarea{font:600 16px Archivo,system-ui,sans-serif;width:100%;min-height:46px;border:0;border-radius:12px;padding:8px 12px;background:rgba(15,76,129,.08);color:var(--ink);-webkit-user-select:text;user-select:text}
@@ -1656,6 +1674,12 @@ async function api(action,body={}){const h={'Content-Type':'application/json'},t
  if(!r.ok)throw Object.assign(new Error(j.error||'Request failed'),{status:r.status});return j}
 const activeTrip=()=>plan.trips&&plan.trips.find(t=>t.id===lsGet(GK));
 const me=()=>plan.data&&plan.data.members.find(m=>m.id===plan.data.me);
+// Seats (lunch, dinner, après): who an item is for is the whole group as it is now, minus anyone who marked themselves
+// out of it, so the warning follows people joining and leaving. Booked for fewer than that: a warning sign.
+const SEATED={lunch:1,dinner:1,apres:1};
+function seatInfo(it,members){if(!SEATED[it.kind]||!(it.party_size>0))return null;const ids=new Set(members.map(m=>m.id)),out=(it.people||[]).filter(p=>p.status==='out'&&ids.has(p.profile_id)).length,n=Math.max(0,members.length-out);
+ return {booked:it.party_size,n,out,short:it.party_size<n,text:'Booked for '+it.party_size+(it.party_size<n?(out?', '+n+' people coming':', group is '+n):'')}}
+window.__seatInfo=seatInfo;
 const placeById=id=>plan.data&&plan.data.places.find(p=>p.id===id);
 const memberName=id=>(plan.data.members.find(m=>m.id===id)||{}).name||'?';
 const ready=()=>authed()&&plan.data&&me();
@@ -1837,7 +1861,7 @@ function renderAreas(){const A=window.SkiAreas,app=!!(A&&A.NATIVE),dev=/[?&]dev=
   if(s.kept)return`<div class="adl"><span class="ok">Downloaded · ${esc(A.fmtMB(s.bytes||r.bytes||0))}${s.v!==r.v?' · update next time it opens':''}</span><button data-rm="${esc(r.slug)}">Remove</button></div>`;
   return on?`<div class="adl"><span>Not downloaded · ${esc(size)}</span><button data-dl="${esc(r.slug)}">Download</button></div>`:`<div class="adl"><span>Not downloaded. You're offline: connect to the internet to download it.</span></div>`};
  const card=r=>{const c=`<button class="card${r.slug===REG.slug?' on':''}" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc((r.areas||[]).map(a=>a.dbName||a.label||a.name).sort().join(' · '))}</small><small>${esc(season(r))}</small></span><span><small>${r.slug===REG.slug?'Open':'Switch'}</small></span></button>`;return app?`<div class="acard">${c}${dl(r)}</div>`:c};
- pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><button id="pBackG">Back</button></div><p class="sub">Every 3D ski map in SkiTrip.${app?' Areas you open are kept on this phone, so they work with no signal.':''} More areas are on the way.</p>
+ pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><span class="phb"><button id="aRef" title="Check for new and updated ski areas"><i class="rfi" aria-hidden="true">↻</i> Refresh</button><button id="pBackG">Back</button></span></div><p class="sub">Every 3D ski map in SkiTrip.${app?' Areas you open are kept on this phone, so they work with no signal.':''} More areas are on the way.</p>
   <input id="aFind" class="favin" type="search" placeholder="Find a ski area or town" aria-label="Find a ski area or town" autocomplete="off" style="width:100%;margin:2px 0 8px"><div id="aList"></div>`;
  const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const draw=()=>{if(!$('aFind'))return;const q=nrm($('aFind').value).trim(),R=list(),L=R.filter(r=>!q||nrm([r.name,r.shortName,r.country,...(r.areas||[]).map(a=>a.label+' '+a.town),...(r.subAreas||[]).map(s=>s.name)].join(' ')).includes(q));
@@ -1851,6 +1875,15 @@ function renderAreas(){const A=window.SkiAreas,app=!!(A&&A.NATIVE),dev=/[?&]dev=
   pp.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},4000);return}
    const s=b.dataset.rm;A.remove(s).then(()=>showToast(s===REG.slug?'Removed from this phone. The map stays open until you switch area.':'Removed from this phone.'))})};
  $('aFind').oninput=draw;draw();$('pBackG').onclick=()=>go(authed()?'account':'plan');
+ // Refresh: checks the server's area list now. App: new areas appear and kept areas with a newer version download.
+ // Website: the list comes with the page, so a change reloads the page to pick it up.
+ $('aRef').onclick=async()=>{const b=$('aRef');if(!A||!A.refresh||b.classList.contains('busy'))return;b.classList.add('busy');b.setAttribute('aria-busy','true');let r;
+  try{r=await A.refresh(true)}catch(e){r={ok:false}}plan.regions=null;
+  if(b.isConnected){b.classList.remove('busy');b.removeAttribute('aria-busy')}
+  if(!r||!r.ok){showToast(r&&r.offline?'No connection, try again':'Couldn\'t check for updates. Try again.');return}
+  const n=r.updated.length,msg=r.added.length?'New area'+(r.added.length>1?'s':'')+': '+r.added.join(', ')+(n?' · '+n+' updated':''):n?n+' area'+(n>1?'s':'')+' updated':'Up to date';
+  if(r.reload){showToast(msg+'. Reloading…');setTimeout(()=>location.reload(),1400);return}
+  showToast(msg);if(plan.view==='areas')draw()};
  // the app redraws as downloads progress and when a fresh area list arrives
  if(app&&!renderAreas.hooked){renderAreas.hooked=1;let t=0;window.addEventListener('skiareas',()=>{if(plan.view!=='areas'||t)return;t=setTimeout(()=>{t=0;if(plan.view==='areas'&&renderAreas.draw)renderAreas.draw()},120)})}
  renderAreas.draw=draw}
@@ -1874,12 +1907,23 @@ function renderTrip(){const d=plan.data;
  if(!days.length)h+=`<p class="empty">Nothing planned yet. Add a lunch, an après or a ski route. From any hut or bar card, tap <b>Add to plan</b>; after finding a route, tap <b>Save to plan</b>.</p>`;
  days.forEach(day=>{h+=`<div class="day">${dayLabel(day)}</div>`;byDay[day].forEach(it=>{const pl=placeById(it.place_id),going=it.people.filter(p=>p.status==='going'),mine=it.people.find(p=>p.profile_id===d.me);
   h+=`<div class="it" style="--kc:${KCOL[it.kind]||'#ccc'}"><div class="t">${it.start_time||'—'}${it.end_time?`<small>to ${it.end_time}</small>`:''}<small>${esc(KIND[it.kind]||it.kind)}</small></div><div>
-   <b>${esc(it.title)}</b>${pl?`<p>${esc(pl.name)}</p>`:''}${it.notes?`<p>${esc(it.notes)}</p>`:''}
+   <b>${esc(it.title)}</b>${pl?`<p>${esc(pl.name)}</p>`:''}${(si=>si?`<p class="seat${si.short?' warn':''}"${si.short?` role="status" aria-label="Warning: ${esc(si.text)}"`:''}>${si.short?'<i aria-hidden="true">⚠</i>':''}${esc(si.text)}</p>`:'')(seatInfo(it,d.members))}${it.notes?`<p>${esc(it.notes)}</p>`:''}
    <p>${going.length?`Going: ${going.map(p=>esc(memberName(p.profile_id))).join(', ')}`:'Nobody in yet'}</p>
    <div class="ia"><button data-in="${esc(it.id)}" class="${mine&&mine.status==='going'?'in':''}">${mine&&mine.status==='going'?'I\'m in ✓':'I\'m in'}</button>
    ${it.route||pl?`<button data-show="${esc(it.id)}">${it.route?'Show route':'Show on map'}</button>`:''}<button data-ed="${esc(it.id)}">Edit</button></div></div></div>`})});
+ const others=d.members.some(x=>x.claimed&&x.id!==d.me);
+ h+=`<div class="gact">${others?'<button id="gLeave">Leave group</button>':''}${d.trip.can_delete?'<button id="gDel">Delete group</button>':''}</div><div id="gDelBox"></div>`;
  pp.innerHTML=h;
- $('pGroups').onclick=()=>go('groups');$('pAcct').onclick=()=>go('account');$('pAdd').onclick=()=>{plan.edit={};renderPlan()};$('pInvite').onclick=invite;
+ $('pGroups').onclick=()=>go('groups');
+ const gone=msg=>{lsSet(GK,null);lsSet(CK,null);plan.data=null;plan.trips=(plan.trips||[]).filter(t=>t.id!==d.trip.id);plan.view='groups';showToast(msg);planLoad()};
+ if($('gLeave'))$('gLeave').onclick=async()=>{const b=$('gLeave');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to leave '+d.trip.name;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Leave group'}},4000);return}
+  b.disabled=true;if(m&&m.sharing)stopShare();try{await api('leave_trip',{trip_id:d.trip.id});gone('You left '+d.trip.name)}catch(e){plan.err=e.message;renderPlan()}};
+ if($('gDel'))$('gDel').onclick=()=>{const box=$('gDelBox');if(box.innerHTML){box.innerHTML='';return}
+  box.innerHTML=`<div class="gdel"><p><b>Delete ${esc(d.trip.name)} for everyone?</b> The whole plan and any shared locations go, for all ${d.members.length} ${d.members.length===1?'member':'members'}. Nobody's account is deleted. This can't be undone.</p>
+   <label for="gDelIn">Type DELETE to confirm</label><input id="gDelIn" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="DELETE">
+   <div class="row"><button class="dz" id="gDelGo" disabled>Delete group</button><button id="gDelNo">Cancel</button></div><p class="note" id="gDelMsg"></p></div>`;
+  $('gDelIn').oninput=()=>{$('gDelGo').disabled=$('gDelIn').value.trim()!=='DELETE'};$('gDelNo').onclick=()=>{box.innerHTML=''};$('gDelIn').focus();
+  $('gDelGo').onclick=async()=>{const g=$('gDelGo');g.disabled=true;if(m&&m.sharing)stopShare();try{await api('delete_trip',{trip_id:d.trip.id,confirm:'DELETE'});gone(d.trip.name+' was deleted')}catch(e){$('gDelMsg').textContent=e.message;g.disabled=false}}};$('pAcct').onclick=()=>go('account');$('pAdd').onclick=()=>{plan.edit={};renderPlan()};$('pInvite').onclick=invite;
  if($('pStay'))$('pStay').onclick=()=>{if(window.__trip)window.__trip.openTrip({in:d.trip.start_date,out:d.trip.end_date,n:d.members.length,name:d.trip.name})};
  pp.querySelectorAll('[data-in]').forEach(b=>b.onclick=async()=>{const it=items.find(x=>x.id===b.dataset.in),mine=it.people.find(p=>p.profile_id===d.me);
   b.disabled=true;try{await api('rsvp',{trip_id:d.trip.id,id:it.id,status:mine&&mine.status==='going'?'out':'going'});await planLoad()}catch(e){plan.err=e.message;renderPlan()}});
@@ -1897,12 +1941,16 @@ function renderForm(it){const isNew=!it.id,day=it.day||lsGet(DK)||isoOfDay(Math.
   <label for="pKind">What</label><select id="pKind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}"${(it.kind||'lunch')===k?' selected':''}>${v}</option>`).join('')}</select>
   <label for="pTitle">Title</label><input id="pTitle" maxlength="120" value="${esc(it.title||'')}" placeholder="e.g. Lunch at Graffer">
   <label for="pPlace">Where</label><select id="pPlace">${placeOptsDB(it.place_id)}</select>
+  <div id="pSeatW"><label for="pSeat">Booked for (people)</label><input id="pSeat" type="number" inputmode="numeric" min="1" max="200" step="1" value="${esc(it.party_size||'')}" placeholder="Not booked / not sure"><p class="note" id="pSeatN" style="margin:2px 0 0"></p></div>
   <label for="pNotes">Notes</label><textarea id="pNotes" maxlength="2000" placeholder="Booking name, who's paying, meet at the gondola…">${esc(it.notes||'')}</textarea>
   ${it.route?`<p class="note">Includes a saved ski route: ${esc(it.route.name||'')}</p>`:''}
   <div class="row"><button class="pri" id="pSave">${isNew?'Add':'Save'}</button>${isNew?'':'<button id="pDel" style="background:rgba(200,30,30,.09);color:#b42318">Delete</button>'}</div><p class="note" id="pMsg"></p>`;
  $('pBack').onclick=()=>{plan.edit=null;renderPlan()};
+ const seatUI=()=>{const k=$('pKind').value,on=!!SEATED[k];$('pSeatW').style.display=on?'':'none';if(!on)return;const v=parseInt($('pSeat').value,10),si=v>0&&seatInfo({kind:k,party_size:v,people:it.people||[]},plan.data.members);
+  $('pSeatN').textContent=si&&si.short?'⚠ '+si.text:'The group is '+plan.data.members.length+' people now.'};
+ $('pKind').addEventListener('change',seatUI);$('pSeat').oninput=seatUI;seatUI();
  $('pPlace').onchange=()=>{if(!$('pTitle').value){const p=placeById($('pPlace').value);if(p)$('pTitle').value=(KIND[$('pKind').value]||'')+' at '+p.name}};
- $('pSave').onclick=async()=>{const item={id:it.id,day:$('pDay').value,start_time:$('pSt').value||null,end_time:$('pEt').value||null,kind:$('pKind').value,title:$('pTitle').value,place_id:$('pPlace').value||null,notes:$('pNotes').value,route:it.route||null};
+ $('pSave').onclick=async()=>{const item={id:it.id,day:$('pDay').value,start_time:$('pSt').value||null,end_time:$('pEt').value||null,kind:$('pKind').value,title:$('pTitle').value,place_id:$('pPlace').value||null,notes:$('pNotes').value,route:it.route||null,party_size:SEATED[$('pKind').value]&&$('pSeat').value?parseInt($('pSeat').value,10):null};
   $('pSave').disabled=true;try{await api('save_item',{trip_id:plan.data.trip.id,item});lsSet(DK,item.day);plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message;$('pSave').disabled=false}};
  if($('pDel'))$('pDel').onclick=async()=>{const b=$('pDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete for everyone';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},4000);return}try{await api('delete_item',{trip_id:plan.data.trip.id,id:it.id});plan.edit=null;await planLoad()}catch(e){$('pMsg').textContent=e.message}}}
 
@@ -3149,9 +3197,10 @@ TRIP_TOWNS.forEach(t=>t.mix=tripMix(t.areas));
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return isoDay(d)};
 const nightsOf=q=>Math.round((new Date(q.out+'T12:00:00')-new Date(q.in+'T12:00:00'))/864e5);
-// Default: the next Saturday to Saturday week, €100 ± €30 a night each, 6 people, both sites.
+// Default: the next Saturday to Saturday week, €100 ± €30 a night each, 2 people, both sites. From a group's plan it
+// takes the group's size instead (openTrip pre.n).
 function tripDefaults(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));const i=isoDay(d);
- return{in:i,out:addDays(i,7),price:100,pm:30,per:'pp',n:6,site:'both'}}
+ return{in:i,out:addDays(i,7),price:100,pm:30,per:'pp',n:2,site:'both'}}
 const tripQ=(()=>{const def=tripDefaults();let q=null;try{q=JSON.parse(localStorage.getItem(TRIP_KEY)||'null')}catch(e){}
  q=Object.assign(def,q||{});if(!(q.in>isoDay(new Date())))Object.assign(q,{in:def.in,out:def.out});return q})();   // old dates roll forward
 const tripSave=()=>{try{localStorage.setItem(TRIP_KEY,JSON.stringify(tripQ))}catch(e){}};

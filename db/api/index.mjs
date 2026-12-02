@@ -7,8 +7,8 @@
 //
 // POST JSON {action, ...}. Public: regions (also GET ?action=regions, cacheable 5 min), lift_status {region?} (live lifts and slopes; Campiglio from ski.it), auth_send {email}, auth_verify {email, otp}, auth_password (example.com test accounts).
 // Signed in: auth_signout, delete_account {confirm:'DELETE'}, me, update_me {name?, gear?, skill?}, create_trip {region, name, start_date?, end_date?},
-//   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id},
-//   save_item {trip_id, item}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
+//   join_trip {code}, claim_member {trip_id, profile_id}, load {trip_id}, leave_trip {trip_id}, delete_trip {trip_id, confirm:'DELETE'},
+//   save_item {trip_id, item (party_size on lunch / dinner / apres)}, delete_item {trip_id, id}, rsvp {trip_id, id, status},
 //   set_sharing {trip_id, on}, share_location {trip_id, points[]}, location_status {trip_id}.
 // Groups are trips (one group per trip). Invite codes are only for joining; plans need membership.
 
@@ -21,6 +21,7 @@ const SITE = 'https://brennerjames4-png.github.io';   // origin presented to Neo
 const AUTH = process.env.NEON_AUTH_BASE_URL || 'https://ep-cold-rain-bg9qsluv.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
 const COOKIE = '__Secure-neon-auth.session_token';
 const KINDS = new Set(['ski_route', 'lunch', 'apres', 'dinner', 'lesson', 'rental', 'transfer', 'meetup', 'free', 'custom']);
+const SEATED = new Set(['lunch', 'dinner', 'apres']);   // plan items that can say how many people the table is booked for
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -98,6 +99,13 @@ async function tripOf(profile, tripId) {
   if (!t) throw new Bad('You are not in this group', 403);
   return t;
 }
+// Who may delete a group: its owner, or, while the owner is still an unclaimed placeholder (a group from before sign-in),
+// the signed-in member who joined first.
+const CAN_DELETE = `select (m.role = 'owner' and p.auth_user_id is not null) or (
+    not exists (select 1 from trip_members o join profiles q on q.id = o.profile_id where o.trip_id = $1 and o.role = 'owner' and q.auth_user_id is not null)
+    and $2 = (select x.profile_id from trip_members x join profiles q on q.id = x.profile_id
+              where x.trip_id = $1 and q.auth_user_id is not null order by x.joined_at, x.profile_id limit 1)) as ok
+  from trip_members m join profiles p on p.id = m.profile_id where m.trip_id = $1 and m.profile_id = $2`;
 async function itemOf(trip, id) {
   if (!UUID.test(id || '')) throw new Bad('Bad item id');
   const it = await one(`select id from plan_items where id = $1 and trip_id = $2 and archived_at is null`, [id, trip.id]);
@@ -107,7 +115,7 @@ async function itemOf(trip, id) {
 const newCode = () => 'ski-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 
 const ITEMS = `select i.id, i.day, to_char(i.start_time, 'HH24:MI') as start_time, to_char(i.end_time, 'HH24:MI') as end_time,
-    i.kind, i.title, i.place_id, i.notes, i.route, i.sort_order, i.created_by, i.updated_at,
+    i.kind, i.title, i.place_id, i.notes, i.route, i.sort_order, i.created_by, i.updated_at, (to_jsonb(i)->>'party_size')::int as party_size,
     coalesce((select json_agg(json_build_object('profile_id', pp.profile_id, 'status', pp.status))
               from plan_item_people pp where pp.plan_item_id = i.id), '[]'::json) as people
   from plan_items i where i.trip_id = $1 and i.archived_at is null`;
@@ -300,6 +308,8 @@ const PRIVATE = {
            where x.trip_id = m.trip_id and x.profile_id <> $1 and p.auth_user_id is not null order by x.joined_at limit 1)`, [me.id]],
       [`delete from trip_members where profile_id = $1`, [me.id]],
       [`delete from plan_item_people where profile_id = $1`, [me.id]],
+      [`delete from member_locations where profile_id = $1`, [me.id]],
+      [`delete from member_location_history where profile_id = $1`, [me.id]],
       [`update profiles set auth_user_id = null, display_name = 'Former member', avatar_url = null, default_gear = null where id = $1`, [me.id]],
       [`delete from neon_auth."user" where id::text = $1`, [user.id]],
     ]);
@@ -370,6 +380,44 @@ const PRIVATE = {
     return { ok: true, profile: await one(`select id, display_name as name, default_gear as gear from profiles where id = $1`, [ph.id]) };
   },
 
+  // Leave a group: your membership, your "going" marks and your shared locations in it go; plan items you added stay.
+  // An owner hands the group to the signed-in member who joined first. The last signed-in member deletes it instead.
+  async leave_trip(b, user, me) {
+    const trip = await tripOf(me, b.trip_id);
+    const next = await one(`select x.profile_id as id from trip_members x join profiles p on p.id = x.profile_id
+      where x.trip_id = $1 and x.profile_id <> $2 and p.auth_user_id is not null order by x.joined_at, x.profile_id limit 1`, [trip.id, me.id]);
+    if (!next) throw new Bad('You\'re the only one signed in to this group. Delete the group instead.', 409);
+    await tx([
+      ...(trip.role === 'owner' ? [[`update trip_members set role = 'owner' where trip_id = $1 and profile_id = $2`, [trip.id, next.id]]] : []),
+      [`delete from plan_item_people pp using plan_items i where i.id = pp.plan_item_id and i.trip_id = $1 and pp.profile_id = $2`, [trip.id, me.id]],
+      [`delete from member_locations where trip_id = $1 and profile_id = $2`, [trip.id, me.id]],
+      [`delete from member_location_history where trip_id = $1 and profile_id = $2`, [trip.id, me.id]],
+      [`delete from trip_members where trip_id = $1 and profile_id = $2`, [trip.id, me.id]],
+    ]);
+    return { ok: true };
+  },
+
+  // Delete a group for everyone (owner only, typed confirmation): the plan, reservations, pins, polls and shared
+  // locations go with it (ON DELETE CASCADE). Placeholder names nobody claimed, that were only in this group, go too.
+  async delete_trip(b, user, me) {
+    if (b.confirm !== 'DELETE') throw new Bad('Confirm first');
+    const trip = await tripOf(me, b.trip_id);
+    const ok = await one(CAN_DELETE, [trip.id, me.id]);
+    if (!ok || !ok.ok) throw new Bad('Only the group\'s owner can delete it. You can leave it instead.', 403);
+    const ph = (await many(`select p.id from trip_members m join profiles p on p.id = m.profile_id where m.trip_id = $1 and p.auth_user_id is null`, [trip.id])).map(x => x.id);
+    await tx([
+      [`delete from trips where id = $1`, [trip.id]],
+      [`delete from profiles p where p.id = any($1::uuid[]) and p.auth_user_id is null
+         and not exists (select 1 from trip_members m where m.profile_id = p.id)
+         and not exists (select 1 from trips t where t.created_by = p.id)
+         and not exists (select 1 from plan_items i where i.created_by = p.id)
+         and not exists (select 1 from reservations r where r.created_by = p.id or r.paid_by = p.id)
+         and not exists (select 1 from trip_pins x where x.created_by = p.id)
+         and not exists (select 1 from polls x where x.created_by = p.id)`, ['{' + ph.join(',') + '}']],
+    ]);
+    return { ok: true };
+  },
+
   // ---------- location sharing (opt-in per group; also used to verify background tracking works) ----------
   async set_sharing(b, user, me) {
     const trip = await tripOf(me, b.trip_id);
@@ -420,6 +468,7 @@ const PRIVATE = {
       many(ITEMS + ` order by i.day, i.start_time nulls last, i.sort_order, i.created_at`, [trip.id]),
     ]);
     delete trip.region_id;
+    trip.can_delete = !!((await one(CAN_DELETE, [trip.id, me.id])) || {}).ok;
     return { trip, me: me.id, members, places, items };
   },
 
@@ -440,19 +489,22 @@ const PRIVATE = {
     const route = it.route && typeof it.route === 'object' ? it.route : null;
     if (route && JSON.stringify(route).length > 8000) throw new Bad('Route too large');
     const notes = str(it.notes, 2000, 'notes');
+    // how many people the table is booked for (lunch, dinner, après); empty = not said
+    const ps = SEATED.has(it.kind) && it.party_size != null && it.party_size !== '' ? Number(it.party_size) : null;
+    if (ps != null && !(Number.isInteger(ps) && ps >= 1 && ps <= 200)) throw new Bad('Booked for: a number of people from 1 to 200');
     let row;
     if (it.id) {
       await itemOf(trip, it.id);
-      row = await write1(`t as (update plan_items set day = $3, start_time = $4, end_time = $5, kind = $6, title = $7, place_id = $8, notes = $9, route = $10::jsonb
-                       where id = $1 and trip_id = $2 returning id)`, [it.id, trip.id, it.day, st, et, it.kind, title, place, notes, route]);
+      row = await write1(`t as (update plan_items set day = $3, start_time = $4, end_time = $5, kind = $6, title = $7, place_id = $8, notes = $9, route = $10::jsonb,
+                       party_size = $11::smallint where id = $1 and trip_id = $2 returning id)`, [it.id, trip.id, it.day, st, et, it.kind, title, place, notes, route, ps]);
     } else {
       row = await write1(`ins as (
-          insert into plan_items (trip_id, day, start_time, end_time, kind, title, place_id, notes, route, created_by, sort_order)
-          values ($1, $2::date, $3::time, $4::time, $5, $6, $7::uuid, $8, $9::jsonb, $10::uuid,
+          insert into plan_items (trip_id, day, start_time, end_time, kind, title, place_id, notes, route, created_by, party_size, sort_order)
+          values ($1, $2::date, $3::time, $4::time, $5, $6, $7::uuid, $8, $9::jsonb, $10::uuid, $11::smallint,
                   (select coalesce(max(sort_order), 0) + 1 from plan_items where trip_id = $1 and day = $2::date))
           returning id),
         t as (insert into plan_item_people (plan_item_id, profile_id, status) select id, $10::uuid, 'going' from ins returning plan_item_id as id)`,
-        [trip.id, it.day, st, et, it.kind, title, place, notes, route, me.id]);
+        [trip.id, it.day, st, et, it.kind, title, place, notes, route, me.id, ps]);
     }
     return { item: await one(ITEMS + ` and i.id = $2`, [trip.id, row.id]) };
   },

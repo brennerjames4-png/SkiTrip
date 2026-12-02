@@ -130,15 +130,28 @@ async function appLoad(r){const x=await index(),have=x[r.slug];
 // regions/catalogue.json (for a trip API that doesn't serve it yet). Then kept areas with a newer version update.
 // A trip API that answers the old way (entries with no v / files / region, as before migration 008) gives nothing usable
 // here, so the app falls back to catalogue.json, and with neither it keeps the list it has (saved, else built-in).
-async function refresh(){const take=list=>{const ok=(Array.isArray(list)?list:[]).filter(e=>clean(e));return ok.length?ok:null};let list=null;
- try{const res=await fetch(TRIP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'regions'})});
+// Resolves with {ok, added:[area names], updated:[slugs], reload} or {ok:false, offline} (no server reached) / {ok:false}.
+// `fresh` (the Refresh button) skips the 5-minute cache on catalogue.json. Website: the area list comes with the page, so
+// it compares the page's list with catalogue.json and asks for a reload (`reload`) when an area was added or changed.
+let REFRESHING=null;
+const shown=r=>!r.hidden||/[?&]dev=1\b/.test(location.search)||ls.get('urc_dev')==='1';
+function refresh(fresh){return REFRESHING||(REFRESHING=doRefresh(fresh).finally(()=>{REFRESHING=null}))}
+async function doRefresh(fresh){const take=list=>{const ok=(Array.isArray(list)?list:[]).filter(e=>clean(e));return ok.length?ok:null};let list=null,net=false;
+ if(navigator.onLine===false)return {ok:false,offline:true};
+ const before=new Map(window.SKI_REGIONS.map(r=>[r.slug,r.v]));
+ const diff=L=>{const added=[],updated=[];for(const r of L.map(clean).filter(Boolean)){if(!before.has(r.slug)){if(shown(r)&&usable(r))added.push(r.name)}else if(before.get(r.slug)!==r.v)updated.push(r.slug)}return {added,updated}};
+ if(!NATIVE){try{const res=await fetch('regions/catalogue.json?t='+Date.now(),{cache:'no-store'});net=true;if(res.ok)list=take((await res.json()).regions)}catch(e){}
+  if(!list)return {ok:false,offline:!net};
+  const d=diff(list);return Object.assign({ok:true,reload:!!(d.added.length||d.updated.length)},d)}
+ try{const res=await fetch(TRIP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'regions'})});net=true;
   if(res.ok){const j=await res.json();list=take([...(Array.isArray(j.regions)?j.regions:[]),...(Array.isArray(j.hidden)?j.hidden:[])])}}catch(e){}
- if(!list){const url=AREA_BASE+'catalogue.json?t='+Math.floor(Date.now()/3e5);
-  try{const res=await fetch(url);if(res.ok)list=take((await res.json()).regions)}catch(e){try{list=take(JSON.parse(await nativeText(url)).regions)}catch(x){}}}
- if(!list)return false;
+ if(!list){const url=AREA_BASE+'catalogue.json?t='+(fresh?Date.now():Math.floor(Date.now()/3e5));
+  try{const res=await fetch(url,fresh?{cache:'no-store'}:{});net=true;if(res.ok)list=take((await res.json()).regions)}catch(e){try{list=take(JSON.parse(await nativeText(url)).regions);net=true}catch(x){}}}
+ if(!list)return {ok:false,offline:!net};
+ const {added}=diff(list),updated=[];
  ls.set('urc_catalogue',JSON.stringify({at:Date.now(),regions:list}));window.SKI_REGIONS=merged();emit('change',{catalogue:true});
- const x=await index();for(const s of Object.keys(x)){const e=bySlug(s);if(e&&e.v!==x[s].v&&usable(e))await download(s).catch(()=>{})}
- return true}
+ const x=await index();for(const s of Object.keys(x)){const e=bySlug(s);if(e&&e.v!==x[s].v&&usable(e))await download(s).then(()=>updated.push(s),()=>{})}
+ return {ok:true,added,updated,reload:false}}
 
 const fmtMB=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 window.SkiAreas={NATIVE,APP_BUILD,AREA_BASE,storage:NATIVE?store.kind:'website',usable,download,remove,refresh,fmtMB,
