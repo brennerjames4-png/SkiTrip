@@ -298,4 +298,5 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeSugg();lyr.classList.re
 /*__DAYS__*/
 /*__TRIP__*/
 /*__COND__*/
+/*__DAYPLAN__*/
 }

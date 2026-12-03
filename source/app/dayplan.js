@@ -1,0 +1,467 @@
+// ---------- Day Planner core: a timed plan for one ski day (pure functions, no DOM) ----------
+// Plan §2C, §5.3, §6. Inlined into the page by pipeline/assemble.py (placeholder /*__DAYPLAN__*/, with dayplan_page.js,
+// which builds `ctx` from the map's routing graph and exposes window.__dayplan), and loaded by node for tests/dayplan.
+//
+// planDay(answers, ctx) -> plan;  replan(plan, state, ctx) -> plan (from where the rider is now);  check(plan, state, ctx)
+// says whether a re-plan is due (a lift on the plan closed, or the rider is 20+ min behind).
+//
+// Everything comes in through ctx (nothing global):
+//   V, adj          the page's routing graph (template.html "routing graph"): V[i] = {x, y, z, info:{run,k}|{lift,end}},
+//                   adj[i] = [{to, kind:'run'|'link'|'walk'|'lift'|'bus', t (s), d (m), ref, k, dn}]
+//   liftV[li]       [bottom vertex, top vertex] of lift li;  lifts[li] = data.json lift {n, t, m, zb, zt, a}
+//   runs[ri]        data.json run {n, no, k, a, L};  facts = run_facts.json facts (same order) or null
+//   huts[]          data.json huts + {v (vertex), walk (m off the network)}
+//   liftState(li, day) -> {open, os, cs, last}   open today and first/last ride (s), exactly as route() decides
+//   runOpen(ri, day) -> bool                      exactly as route() decides
+//   route(src, dst, t0, day, mode, ignoreClose, opt) -> {path:[{v, e, from}], arr} | null   (template.html route())
+//   day (season day), date 'YYYY-MM-DD', dayStartMs (local midnight, ms), now (ms)
+//   wx(x, z, alt, ms) -> {t, f, w, g, d, cc, z, c} | null   (WxPoint.at on the area's weather profile)
+//   conditions      Conditions.state() result (allowOffPiste is already false unless Advanced Plus + rules accepted + a
+//                   current, rated bulletin at danger 1–3);  SnowRules (optional), snowExtra {hs24, hs48, hs72, ...}
+//   gear, guide     the §7 lines (Avalanche.GEAR / GUIDE);  slug, treeline
+//
+// Times in a plan are seconds since local midnight of the plan day (t0, t1); `hm(t)` formats them.
+const DayPlan=(()=>{
+ const LEVELS=['beginner','intermediate','advanced','advanced_plus'];
+ const LEVEL_NAME={beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced',advanced_plus:'Advanced Plus'};
+ // Level bands (owner decision 3 Dec 2026): the steepest 50 m (run facts pitch50) and the colour; colour only makes a run
+ // harder. The same rule as source/pipeline/run_facts.py fit_of (tests/dayplan checks every run of every area agrees).
+ const BANDS={beginner_pitch50:22,intermediate_pitch50:35,glo30_margin:5};
+ const FLOOR={G:0,B:0,S:0,R:1,P:1,K:2,U:3};
+ const COLOUR={G:'green',B:'blue',S:'ski path',R:'red',K:'black',U:'ski route',P:'snowpark'};
+ const num=x=>typeof x==='number'&&isFinite(x);
+ const lvIdx=l=>{const i=LEVELS.indexOf(l==='expert'?'advanced_plus':l);return i<0?0:i};
+ // the level a run needs. fact: run facts entry (pitch50, src); kind: data.json colour letter.
+ // No fact (no run facts for the area): the safe side of the colour (greens/blues intermediate, reds advanced).
+ function levelFit(fact,kind){
+  if(kind==='U')return'advanced_plus';
+  const fl=FLOOR[kind]??0;
+  if(!fact||!num(fact.pitch50))return LEVELS[Math.max(fl,kind==='K'||kind==='R'||kind==='P'?2:1)];
+  const m=fact.src==='glo30'?BANDS.glo30_margin:0,p=fact.pitch50;
+  const t=p<=BANDS.beginner_pitch50-m?0:p<=BANDS.intermediate_pitch50?1:2;
+  return LEVELS[Math.max(t,fl)]}
+
+ // ---- day types (PLAN §6; tuned on the five live areas, see docs/next-update/C/STATUS.md) ----
+ // active: minutes of skiing + lifts + connections aimed for [lo, hi]; lunch minutes by kind; breaks (count, minutes);
+ // eff: weight of "skiing per minute"; gentle: preference for gentler runs; rep: penalty per repeat of the same loop;
+ // explore: bonus for new lifts / sub-areas; long: bonus for long descents; pace: ski-time factor on top of the level's.
+ const TYPES={
+  chill:{active:[150,210],lunch:{hut:90,quick:40,packed:30},breaks:2,breakMin:25,eff:.6,gentle:1,rep:.05,explore:0,long:0,pace:1.15},
+  classic:{active:[240,300],lunch:{hut:60,quick:30,packed:20},breaks:1,breakMin:15,eff:1,gentle:.3,rep:.25,explore:.1,long:.1,pace:1},
+  big:{active:[330,390],lunch:{hut:35,quick:25,packed:15},breaks:0,breakMin:10,eff:1.5,gentle:0,rep:.2,explore:.15,long:.3,pace:1},
+  progress:{active:[210,270],lunch:{hut:60,quick:30,packed:20},breaks:1,breakMin:15,eff:.8,gentle:0,rep:.03,explore:0,long:0,pace:1.05,stretch:.25},
+  explore:{active:[240,330],lunch:{hut:60,quick:30,packed:20},breaks:1,breakMin:15,eff:1,gentle:.2,rep:.4,explore:.5,long:.15,pace:1}};
+ // ski-time factor by level (the routing graph's speeds are a confident skier's: 7 m/s on a blue)
+ const PACE=[1.6,1.25,1,1];
+ const SPARE=1800;          // every lift is boarded at least 30 min before its last ride
+ const LUNCH_EARLY=1800,LUNCH_LATE=1500;   // lunch lands within -30 / +25 min of the chosen time when it can
+ const REACH=1200;          // lift bottoms within 20 min without a lift count as "here"
+
+ const pad=n=>String(n).padStart(2,'0');
+ const hm=t=>{t=Math.round(t/60);return pad(Math.floor(t/60)%24)+':'+pad(t%60)};
+ const secs=x=>typeof x==='number'?x:typeof x==='string'&&/^\d{1,2}:\d{2}$/.test(x)?(+x.split(':')[0])*3600+(+x.split(':')[1])*60:null;
+ const runLabel=r=>r&&r.n?(r.no?r.no+' · ':'')+r.n:'connecting run';
+ const runCard=r=>r&&r.n?(r.no?r.no+' ':'')+r.n:'a connecting run';
+ const liftWord=t=>t==='g'?'gondola':t==='s'?'drag lift':'chairlift';
+ const liftCard=L=>/gondola|chair|lift|bahn|cabin|t[ée]l[ée]|sesselbahn/i.test(L.n)?L.n:L.n+' '+liftWord(L.t);
+
+ // ---- a small binary heap Dijkstra over ctx.adj (or its reverse) ----
+ function heap(){const h=[];return{h,push(c,i){h.push([c,i]);let k=h.length-1;while(k>0){const p=(k-1)>>1;if(h[p][0]<h[k][0]||(h[p][0]===h[k][0]&&h[p][1]<=h[k][1]))break;[h[p],h[k]]=[h[k],h[p]];k=p}},
+  pop(){const top=h[0],last=h.pop();if(h.length){h[0]=last;let k=0;for(;;){const l=2*k+1,r=l+1;let m=k;const lt=(a,b)=>h[a][0]<h[b][0]||(h[a][0]===h[b][0]&&h[a][1]<h[b][1]);if(l<h.length&&lt(l,m))m=l;if(r<h.length&&lt(r,m))m=r;if(m===k)break;[h[m],h[k]]=[h[k],h[m]];k=m}}return top}}}
+ // generic search. edgeCost(e, from) -> seconds or null (not allowed); sources: [[vertex, cost0]]; stop(v, cost) -> true to end;
+ // maxC: give up past this cost. Returns {cost: Float64Array, prev: Int32Array, pe: Array}
+ function search(n,adjOf,sources,edgeCost,maxC=Infinity,stop=null){const cost=new Float64Array(n).fill(Infinity),prev=new Int32Array(n).fill(-1),pe=new Array(n),H=heap();
+  for(const [v,c] of sources){if(c<cost[v]){cost[v]=c;H.push(c,v)}}
+  while(H.h.length){const [c,i]=H.pop();if(c>cost[i])continue;if(c>maxC)break;if(stop&&stop(i,c))break;
+   for(const e of adjOf(i)){const w=edgeCost(e,i);if(w==null)continue;const nc=c+w,to=e.to;if(nc<cost[to]){cost[to]=nc;prev[to]=i;pe[to]=e;H.push(nc,to)}}}
+  return{cost,prev,pe}}
+ const pathTo=(S,src,dst)=>{if(!isFinite(S.cost[dst]))return null;const p=[];for(let i=dst;i!==src&&i>=0;i=S.prev[i]){p.push({v:i,e:S.pe[i],from:S.prev[i]});if(p.length>1e6)return null}return p.reverse()};
+ // reverse adjacency, built once per graph
+ const REV=new WeakMap();
+ function revAdj(adj){let r=REV.get(adj);if(r)return r;r=adj.map(()=>[]);adj.forEach((es,i)=>es.forEach(e=>r[e.to].push(Object.assign({},e,{to:i,orig:e.to}))));REV.set(adj,r);return r}
+
+ // ---- hut opening hours (free text): never invented. {known, open, lunchOnly, why} ----
+ const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+ function hutHours(h,date,tL,dur){const s=String(h.hrs||''),low=s.toLowerCase(),out={known:false,open:true,why:''};
+  if(/not on a piste/.test(low))return Object.assign(out,{open:false,why:'not on a piste'});
+  // season dates "4 Dec 2026–18 Apr 2027" (skipped when they are last season's)
+  const dm=/(\d{1,2}) ([a-z]{3})[a-z]* (\d{4})\s*[–-]\s*(\d{1,2}) ([a-z]{3})[a-z]* (\d{4})/.exec(low);
+  if(dm&&!/last season|not yet published|\(20\d\d\/\d\d:/.test(low.slice(0,dm.index))&&MON[dm[2]]!=null&&MON[dm[5]]!=null&&date){
+   const a=Date.UTC(+dm[3],MON[dm[2]],+dm[1]),b=Date.UTC(+dm[6],MON[dm[5]],+dm[4]),d=Date.parse(date+'T00:00:00Z');
+   if(d<a||d>b)return Object.assign(out,{open:false,known:true,why:'closed on this date'})}
+  const R=[];const re=/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g;let m;
+  while((m=re.exec(s))){const a=+m[1]*3600+ +m[2]*60;let b=+m[3]*3600+ +m[4]*60;if(b<=a)b+=86400;const pre=low.slice(Math.max(0,m.index-28),m.index);
+   if(a>=17*3600)continue;   // evenings
+   R.push({a,b,food:/lunch|kitchen|food|hot food/.test(pre),apres:/apr[eè]s|dj|party|music/.test(pre)&&!/lunch|kitchen|food/.test(pre)})}
+  const from=/(?:daily|winter|open|kitchen)[^.;]*?from (\d{1,2}):(\d{2})/.exec(low);
+  if(!R.length&&from&&+from[1]<17)R.push({a:+from[1]*3600+ +from[2]*60,b:17*3600,food:false});
+  const food=R.filter(r=>r.food),day=R.filter(r=>!r.apres&&r.a<14*3600),use=food.length?food:day;
+  if(use.length){out.known=true;const ok=use.some(r=>r.a<=tL+600&&r.b>=tL+Math.min(dur,45)*60);if(!ok)Object.assign(out,{open:false,why:'not open at lunchtime'});return out}
+  if(R.length)return Object.assign(out,{open:false,known:true,why:'après only'});
+  if(h.ap&&!/lift hours|with the lifts|lunch|food|kitchen|restaurant/.test(low))return Object.assign(out,{open:false,why:'après bar'});
+  if(/evenings? (only|from)|fondue/.test(low)&&!/lunch|daily \d/.test(low))return Object.assign(out,{open:false,why:'evenings'});
+  return out}   // open with the lifts as far as we know: "check hours"
+ const selfService=h=>/\bsb[- ]|self[- ]service|bbq|schirmbar|beach bar|snack|bar$/i.test(h.n+' '+(h.hrs||''));
+ const noReserv=h=>/no (table )?reservations/i.test(h.hrs||'');
+
+ // ---- the planner ----
+ function norm(a,ctx){const A=Object.assign({who:'me',dayType:'classic',gear:'ski',likes:{},lunch:{type:'hut',at:'12:30'}},a||{});
+  A.likes=Object.assign({},A.likes||{});A.lunch=Object.assign({type:'hut',at:'12:30'},A.lunch||{});
+  if(!TYPES[A.dayType])A.dayType='classic';
+  let lv=lvIdx(A.level||'intermediate');
+  if(A.who==='group'&&A.groupLowest)lv=Math.min(lv,lvIdx(A.groupLowest));
+  if(A.dayType==='progress'&&lv===0)A.progressNote='Progress days start at Intermediate: this plan stays on Beginner runs.';
+  A.lv=lv;A.levelName=LEVELS[lv];
+  A.t0=secs(A.startTime)??9*3600;A.tF=secs(A.finishTime)??16*3600;A.tL=secs(A.lunch.at)??12.5*3600;
+  const br=A.breaks;A.nBreaks=br==null?TYPES[A.dayType].breaks:typeof br==='number'?Math.max(0,Math.min(4,br|0)):br==='none'?0:br==='lots'?3:br==='some'?2:TYPES[A.dayType].breaks;
+  return A}
+ function vertexOf(p,ctx){if(!p)return null;if(num(p.v))return p.v;if(num(p.lift)&&ctx.liftV[p.lift])return ctx.liftV[p.lift][p.top?1:0];if(num(p.hut)&&ctx.huts[p.hut])return ctx.huts[p.hut].v;return null}
+
+ function planDay(answers,ctx){
+  const A=norm(answers,ctx),T=TYPES[A.dayType],lv=A.lv,day=ctx.day,V=ctx.V,adj=ctx.adj,n=V.length;
+  const C=ctx._dp||(ctx._dp={desc:new Map(),fit:null});
+  const warnings=[];if(A.progressNote)warnings.push(A.progressNote);
+  const facts=ctx.facts&&ctx.facts.length===ctx.runs.length?ctx.facts:null;
+  if(!facts)warnings.push('No gradient data for this area: runs are judged by colour only, on the safe side.');
+  if(!C.fit||C.facts!==facts){C.facts=facts;C.fit=ctx.runs.map((r,i)=>lvIdx(levelFit(facts&&facts[i],r.k)))}
+  const fit=C.fit;
+  // the run pool: fit <= level; Progress adds the easiest runs one level up (intermediates only: reds/blues with a 50 m
+  // pitch up to 7 points over the intermediate limit; never blacks or ski routes, never on connections, at most 1 loop in 4)
+  const pace=PACE[lv]*T.pace;
+  const stretchOk=ri=>T.stretch&&lv===1&&fit[ri]===2&&ctx.runs[ri].k!=='U'&&ctx.runs[ri].k!=='K'&&facts&&facts[ri]&&facts[ri].pitch50<=BANDS.intermediate_pitch50+7;
+  const runOk=ri=>fit[ri]<=lv;
+  const openRun=ri=>ctx.runOpen(ri,day);
+  const pitch=ri=>facts&&facts[ri]&&num(facts[ri].pitch50)?facts[ri].pitch50:BANDS.intermediate_pitch50;
+  const gentleW=ri=>1+T.gentle*Math.max(0,pitch(ri)-12)/40+(lv<=1?Math.max(0,pitch(ri)-15)/60:0);
+  const LS=new Map();const ls=li=>{let s=LS.get(li);if(!s){s=ctx.liftState(li,day)||{open:false};LS.set(li,s)}return s};
+  // vertex rule (the same as route()'s opt.runOk): never enter a vertex of a run outside the pool
+  const vOk=(to,ok)=>{const r=V[to].info.run;return r==null||(ok(r)&&openRun(r))};
+  const skiCost=(ok,w)=>(e)=>{if(e.kind==='lift'||e.kind==='bus')return null;if(!vOk(e.to,ok))return null;return e.kind==='walk'?e.t:e.t*pace*(e.kind==='run'&&w?w(e.ref):1)};
+  const routeOpt={runOk:ri=>runOk(ri),runW:ri=>gentleW(ri)};
+  const isBase=new Map();ctx.liftV.forEach(([b],li)=>{if(!isBase.has(b))isBase.set(b,[]);isBase.get(b).push(li)});
+  const liftEdge=li=>{const [b,t]=ctx.liftV[li];return adj[b].find(e=>e.kind==='lift'&&e.ref===li&&!e.dn&&e.to===t)};
+  const wxAt=(x,z,alt,t)=>{if(!ctx.wx)return null;try{return ctx.wx(x,z,alt,ctx.dayStartMs+t*1000)}catch(e){return null}};
+  // descents from the top of lift li to every lift bottom (cached per graph, pool, day)
+  function descents(li,stretch){const key=`${lv}|${stretch?1:0}|${A.dayType}|${day}|${li}`;let D=C.desc.get(key);if(D)return D;
+   const top=ctx.liftV[li][1],ok=stretch?(ri=>runOk(ri)||stretchOk(ri)):runOk;
+   const S=search(n,i=>adj[i],[[top,0]],skiCost(ok,gentleW),4*3600);
+   D=[];for(const [b,lis] of isBase){if(!isFinite(S.cost[b]))continue;const p=pathTo(S,top,b);if(!p)continue;
+    let d=0,ski=0,tt=0,vert=0,str=false;const rs=[];
+    for(const s of p){const e=s.e;tt+=e.kind==='walk'?e.t:e.t*pace;if(e.kind==='run'||e.kind==='link'){d+=e.d||0;vert+=Math.max(0,V[s.from].y-V[s.v].y)}if(e.kind==='run'){ski+=e.d||0;if(!rs.includes(e.ref))rs.push(e.ref);if(!runOk(e.ref))str=true}}
+    if(ski<150)continue;D.push({b,lis,path:p,t:tt,d,vert,runs:rs,stretch:str})}
+   C.desc.set(key,D);return D}
+  // approximate time to a set of targets (reverse search; lifts open today, hours ignored): for look-ahead only
+  const R=revAdj(adj);
+  function toward(targets){if(!targets.length)return null;return search(n,i=>R[i],targets.map(v=>[v,0]),e=>{
+   if(e.kind==='lift'){const s=ls(e.ref);return s.open?e.t:null}
+   if(!vOk(e.orig,runOk))return null;return e.kind==='run'||e.kind==='link'?e.t*pace:e.t}).cost}
+  const fwdAll=src=>search(n,i=>adj[i],[[src,0]],e=>{if(e.kind==='lift'){const s=ls(e.ref);return s.open?e.t:null}if(!vOk(e.to,runOk))return null;return e.kind==='run'||e.kind==='link'?e.t*pace:e.t},4*3600);
+
+  // ---- weather, sun and snow per run / lift (cached per half hour) ----
+  const md=(ctx.date||'2027-01-15').slice(5);const doy=(()=>{const [m,d]=md.split('-').map(Number);let x=[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d;if(m>=9)x-=365;return x})();
+  const sunKey=doy<=44?'01-15':'03-15';
+  const sunShare=(ri,t)=>{const f=facts&&facts[ri],a=f&&f.sun&&f.sun[sunKey];if(!a)return null;const x=Math.max(0,Math.min(9,t/3600-8)),i=Math.floor(x),j=Math.min(9,i+1);return(a[i]+(a[j]-a[i])*(x-i))/100};
+  const season=ctx.SnowRules?ctx.SnowRules.season(ctx.date||'2027-01-15'):'MID';
+  const SN=new Map();
+  function snow(ri,t){if(!ctx.SnowRules||!facts||!facts[ri])return null;const slot=Math.round(t/1800),k=ri+'|'+slot;if(SN.has(k))return SN.get(k);
+   const f=facts[ri],r=ctx.runs[ri],v=V[ctx.runV?ctx.runV[ri][0]:0];const z=(f.zTop+f.zBot)/2,w=v?wxAt(v.x,v.z,z,slot*1800):null;let out=null;
+   if(w){const sh=sunShare(ri,slot*1800);const x=Object.assign({aspect:f.asp[1],z,hour:slot/2,date:ctx.date,T:w.t,FL:w.z,W:w.w,G:w.g,Wdir:w.d,C:w.cc,
+     inSun:sh!=null&&sh>=.5&&(w.cc==null||w.cc<60),treeline:ctx.treeline||2000,snowing:w.c!=null&&((w.c>=71&&w.c<=77)||w.c===85||w.c===86)},ctx.snowExtra||{});
+    try{out=ctx.SnowRules.evaluate(x,{context:'piste'})}catch(e){out=null}if(out)out.T=w.t}
+   SN.set(k,out);return out}
+  const WX=new Map();
+  function liftTopWx(li,t){const slot=Math.round(t/1800),k=li+'|'+slot;if(WX.has(k))return WX.get(k);const tv=V[ctx.liftV[li][1]];const w=wxAt(tv.x,tv.z,ctx.lifts[li].zt||tv.y,slot*1800);WX.set(k,w);return w}
+
+  // ---- area altitude range (views, quiet) ----
+  let zmin=Infinity,zmax=-Infinity;ctx.lifts.forEach(L=>{if(num(L.zb))zmin=Math.min(zmin,L.zb);if(num(L.zt))zmax=Math.max(zmax,L.zt)});if(!isFinite(zmin)){zmin=0;zmax=3000}
+
+  // ---- the path walker: exact timings, lift hours, the 30-min spare; builds steps ----
+  function walk(path,t0,o={}){let t=t0;const steps=[],bad=[];let cur=null,minSpare=Infinity;const flush=()=>{if(cur){steps.push(cur);cur=null}};
+   for(const s of path){const e=s.e,a=V[s.from],b=V[s.v];
+    if(e.kind==='lift'){flush();const st=ls(e.ref),L=ctx.lifts[e.ref];
+     if(!st.open){bad.push(`${L.n} is not running`);}
+     const wait=Math.max(0,(st.os||0)-t);if(wait>=120)steps.push({t0:t,t1:t+wait,kind:'break',ref:e.ref,name:`Wait for ${L.n}`,note:`first ride ${hm(st.os)}`,wait:true,vs:[s.from]});
+     const board=t+wait;if(board>st.cs)bad.push(`${L.n} closes at ${st.last||hm(st.cs)}`);else if(board>st.cs-SPARE)bad.push(`${L.n}: less than 30 min before its last ride`);
+     minSpare=Math.min(minSpare,st.cs-board);
+     steps.push({t0:board,t1:board+e.t,kind:'lift',ref:e.ref,name:L.n,dn:!!e.dn,lift:L.t,note:`${e.dn?'ride down · ':''}last ride ${st.last||hm(st.cs)}`,vs:[s.from,s.v],top:e.dn?L.zb:L.zt});t=board+e.t;continue}
+    if(e.kind==='run'||e.kind==='link'){const dt=e.t*pace,ri=e.kind==='run'?e.ref:null;
+     if(ri!=null&&!openRun(ri))bad.push(`${runLabel(ctx.runs[ri])} is closed`);
+     const r=ri!=null?ctx.runs[ri]:null,named=r&&r.n;
+     if(cur&&cur.kind==='run'&&(!named||cur.unnamed||cur.ref===ri||(cur.rn&&r&&r.n===cur.rn))){
+      if(named&&cur.unnamed){cur.ref=ri;cur.rn=r.n;cur.unnamed=false}
+     }else{flush();cur={t0:t,t1:t,kind:'run',ref:ri,rn:named?r.n:null,unnamed:!named,d:0,vert:0,ks:[],runs:[],vs:[s.from]}}
+     cur.t1=t+dt;cur.d+=e.d||0;cur.vert+=Math.max(0,a.y-b.y);cur.vs.push(s.v);if(r){if(!cur.ks.includes(r.k))cur.ks.push(r.k);if(!cur.runs.includes(ri))cur.runs.push(ri)}t+=dt;continue}
+    // walk / bus
+    if(e.kind==='walk'&&cur&&cur.kind==='run'&&(e.d||0)<60){cur.t1=t+e.t;cur.vs.push(s.v);t+=e.t;continue}
+    if(cur&&cur.kind==='link'&&cur.bus===(e.kind==='bus')){cur.t1=t+e.t;cur.d+=e.d||0;cur.vs.push(s.v);t+=e.t;continue}
+    flush();cur={t0:t,t1:t+e.t,kind:'link',bus:e.kind==='bus',d:e.d||0,vs:[s.from,s.v]};t+=e.t}
+   flush();
+   // a few seconds on a named run (where runs touch) joins the run step before it (or after it)
+   for(let i=0;i<steps.length;i++){const x=steps[i];if(x.kind!=='run'||x.t1-x.t0>=40)continue;
+    const j=steps[i-1]&&steps[i-1].kind==='run'?i-1:steps[i+1]&&steps[i+1].kind==='run'?i+1:-1;if(j<0)continue;const y=steps[j];
+    if(j<i){y.t1=x.t1;y.vs=y.vs.concat(x.vs.slice(1))}else{y.t0=x.t0;y.vs=x.vs.concat(y.vs.slice(1))}
+    y.d+=x.d;y.vert+=x.vert;x.ks.forEach(k=>{if(!y.ks.includes(k))y.ks.push(k)});x.runs.forEach(r=>{if(!y.runs.includes(r))y.runs.push(r)});if(y.unnamed&&!x.unnamed){y.ref=x.ref;y.rn=x.rn;y.unnamed=false}
+    steps.splice(i,1);i--}
+   // name the ski steps
+   for(const st of steps)if(st.kind==='run'){const order={G:0,S:1,B:2,P:3,R:4,K:5,U:6};st.colour=st.ks.slice().sort((x,y)=>order[x]-order[y]).pop()||'B';
+    const r=st.ref!=null?ctx.runs[st.ref]:null;st.name=r&&r.n?runLabel(r):'Connecting run';st.mins=Math.max(1,Math.round((st.t1-st.t0)/60))}
+   else if(st.kind==='link'){st.name=st.bus?'Ski bus / transfer':'Walk or skate';st.mins=Math.max(1,Math.round((st.t1-st.t0)/60))}
+   else st.mins=Math.max(0,Math.round((st.t1-st.t0)/60));
+   return{steps:steps.filter(s=>!(s.kind==='link'&&s.t1-s.t0<45&&!s.bus)),t,bad,minSpare}}
+
+  // ---- start, finish, lunch targets ----
+  const src=vertexOf(A.start,ctx)??vertexOf({lift:0},ctx);
+  const fin=vertexOf(A.finishPlace,ctx)??src;
+  const plan={answers:A,level:A.levelName,dayType:A.dayType,day,date:ctx.date,steps:[],lunch:null,totals:null,spareMin:null,warnings,groupNote:'',meetPoints:[],offPiste:[],cards:[]};
+  if(src==null){warnings.push('No start point.');return finishPlan(plan)}
+  const lunchKind=A.lunch.type==='skip'?null:A.lunch.type;
+  const lunchMin=lunchKind?(num(A.lunch.mins)?A.lunch.mins:T.lunch[lunchKind==='quick'?'quick':lunchKind==='packed'?'packed':'hut']):0;
+  // huts open around lunch, on the network, not après-only; the must-do hut first
+  const hutInfo=ctx.huts.map((h,i)=>({h,i,hrs:hutHours(h,ctx.date,A.tL,lunchMin)}));
+  // each hut's way in at this level: its own network point when the level allows it, else the nearest allowed point within
+  // 150 m (a hut beside a red run is still reachable from the blue next to it)
+  {const key=`hut|${lv}|${day}`;let HV=C.desc.get(key);
+   if(!HV){HV=ctx.huts.map(h=>{if(h.v==null||(h.walk||0)>250)return null;if(vOk(h.v,runOk))return{v:h.v,walk:h.walk||0};let best=null,bd=150;
+     for(let i=0;i<n;i++){const p=V[i],dx=p.x-h.x;if(dx>bd||dx<-bd)continue;const d=Math.hypot(dx,p.z-h.z);if(d<bd&&vOk(i,runOk)){bd=d;best=i}}
+     return best==null?null:{v:best,walk:bd}});C.desc.set(key,HV)}
+   hutInfo.forEach((x,i)=>{x.v=HV[i]?HV[i].v:null;x.walk=HV[i]?HV[i].walk:null})}
+  const lunchHuts=lunchKind&&lunchKind!=='packed'?hutInfo.filter(x=>x.hrs.open&&x.v!=null):[];
+  const mustHut=A.likes.mustDo&&num(A.likes.mustDo.hut)?A.likes.mustDo.hut:null;
+  const toHut=lunchHuts.length?toward(lunchHuts.map(x=>x.v)):null;
+  // every loop must end where the finish can still be reached at this level (no stranding); only when the start itself
+  // can't reach the finish does the plan stay near the lifts and say how to get down
+  const toFin=toward([fin]);const finKnown=isFinite(toFin[src]),finSoft=!finKnown,canFin=v=>isFinite(toFin[v]);
+  if(!finKnown)warnings.push('There is no way to your finish point on runs at your level: the plan keeps you near the lifts and says how to get down.');
+  // must-do run / lift / peak
+  const must=A.likes.mustDo||{};let mustV=null,mustDone=false;
+  if(num(must.run)&&ctx.runV&&ctx.runV[must.run]){if(fit[must.run]>lv){warnings.push(`${runLabel(ctx.runs[must.run])} is above the plan's level (${LEVEL_NAME[A.levelName]}), so it's left out.`);mustDone=true}else mustV=ctx.runV[must.run][0]}
+  else if(num(must.lift)&&ctx.liftV[must.lift])mustV=ctx.liftV[must.lift][1];
+  const toMust=mustV!=null?toward([mustV]):null;
+  // a lift bottom is "alive" when another loop at the level can start from it (no dead ends before the last hour)
+  const reachCost=e=>{if(e.kind==='lift')return null;if(!vOk(e.to,runOk))return null;return e.kind==='run'||e.kind==='link'?e.t*pace:e.t};
+  const ALIVE=new Map();
+
+  // ---- state and the greedy loop ----
+  const S0={v:src,t:A.t0,active:0,steps:[],loops:0,stretch:0,used:new Map(),usedLift:new Map(),subs:new Set(),lunch:null,breaks:0,mustDone,cards:[],transfers:0,left:new Set()};
+  const stack=[];let st=S0;
+  const deadline=A.tF;
+  const breakAt=[];if(A.nBreaks){const span=deadline-A.t0;for(let k=0;k<A.nBreaks;k++){let tb=A.t0+span*(k+1)/(A.nBreaks+1);if(lunchKind&&Math.abs(tb-A.tL)<5400)tb=tb<A.tL?A.tL-5400:A.tL+lunchMin*60+5400;breakAt.push(tb)}breakAt.sort((a,b)=>a-b)}
+  const finishLeg=(v,t)=>{if(v===fin)return{steps:[],t,bad:[],minSpare:Infinity,ok:t<=deadline+60};const r=ctx.route(v,fin,t,day,null,false,routeOpt);if(!r)return null;const w=walk(r.path,t);w.ok=!w.bad.length&&w.t<=deadline+60;return w};
+  const clone=s=>Object.assign({},s,{steps:s.steps.slice(),cards:s.cards.slice(),left:new Set(s.left),used:new Map(s.used),usedLift:new Map(s.usedLift),subs:new Set(s.subs)});
+  const add=(s,steps,active)=>{for(const x of steps){s.steps.push(x);if(x.kind!=='break'&&x.kind!=='lunch')s.active+=x.t1-x.t0}};
+  let guard=0;const targetHi=T.active[1]*60,targetLo=T.active[0]*60;
+  for(;;){if(++guard>160)break;
+   // lunch now?
+   if(lunchKind&&!st.lunch){const dH=toHut?toHut[st.v]:Infinity;
+    if(lunchKind==='packed'||!isFinite(dH)?st.t>=A.tL-600:st.t+dH>=A.tL-600||st.t>=A.tL){const s2=clone(st);if(doLunch(s2)){stack.push(st);st=s2;continue}
+     st.lunch={failed:true};warnings.push('No hut open at lunchtime is reachable on runs at your level: bring a packed lunch.')}}
+   // a break now?
+   if(st.breaks<breakAt.length&&st.t>=breakAt[st.breaks]&&st.t+T.breakMin*60+(canFin(st.v)?toFin[st.v]:0)<=deadline-900){const s2=clone(st);s2.steps.push(breakStep(st.v,st.t,T.breakMin*60));s2.t+=T.breakMin*60;s2.breaks++;st=s2;continue}
+   if(st.active>=targetHi-300)break;
+   const cand=candidates(st);let took=false;if(ctx.debug)(plan.debug||(plan.debug=[])).push({t:hm(st.t),v:st.v,n:cand.length,top:cand.slice(0,6).map(c=>({li:c.li,end:c.end,score:+c.score.toFixed(3),text:c.text}))});
+   for(const c of cand){const s2=clone(st);const w=walk(c.path,st.t);if(w.bad.length)continue;
+    if(w.t>A.tF)continue;
+    // look-ahead: the finish (validated with route() once it gets near) and lunch
+    const est=canFin(c.end)?toFin[c.end]:finSoft?0:Infinity;if(!isFinite(est))continue;
+    if(w.t+est>deadline-300)continue;
+    if(canFin(c.end)&&w.t+est>deadline-5400){const f=finishLeg(c.end,w.t);if(!f||!f.ok)continue}
+    if(!canFin(c.end)&&w.t>deadline-1800)continue;
+    if(c.stretch)w.steps.forEach(x=>{x.stretch=true});
+    add(s2,w.steps);s2.t=w.t;s2.v=c.end;s2.loops++;if(c.stretch)s2.stretch++;
+    s2.used.set(c.key,(s2.used.get(c.key)||0)+1);s2.usedLift.set(c.li,(s2.usedLift.get(c.li)||0)+1);c.subs.forEach(x=>s2.subs.add(x));
+    if(c.must)s2.mustDone=true;
+    s2.cards.push({t0:st.t,text:c.text,from:st.steps.length,to:s2.steps.length});
+    stack.push(st);st=s2;took=true;break}
+   if(!took){
+    // nothing to ski from here at this level: move to lifts that have runs at the level (a lift, bus or walk away)
+    if(!cand.length&&st.transfers<3){const s2=transfer(st);if(s2){stack.push(st);st=s2;continue}}
+    if(lunchKind&&!st.lunch&&st.t>=A.tL-7200){const s2=clone(st);if(doLunch(s2)){stack.push(st);st=s2;continue}st.lunch={failed:true};warnings.push('No hut open at lunchtime is reachable on runs at your level: bring a packed lunch.')}
+    break}}
+  // finish: from here, else step back loop by loop until the way home works
+  let F=finishLeg(st.v,st.t);
+  while(stack.length&&(F?!F.ok:!finSoft)){st=stack.pop();F=finishLeg(st.v,st.t)}
+  if(!F){const b=isBase.get(st.v);warnings.push(`No way back to the finish on runs at your level from ${b?'the bottom of '+ctx.lifts[b[0]].n:'here'}: take a lift down, the ski bus or a taxi, or ask the lift staff.`);F={steps:[],t:st.t,bad:[],minSpare:Infinity}}
+  else if(!F.ok){F.bad.forEach(b=>warnings.push(b));if(F.t>deadline+60)warnings.push(`Getting back takes until ${hm(F.t)}, after your finish time.`)}
+  if(lunchKind&&!st.lunch)warnings.push(lunchKind==='packed'?'Packed lunch: no stop planned (eat at a lift station or a picnic spot).':'Lunch didn\'t fit in this plan: no hut at your level is reachable near your lunch time.');
+  else if(st.lunch&&st.lunch.failed)st.lunch=null;
+  const steps=[];for(const x of st.steps.concat(F.steps)){const l=steps[steps.length-1];
+   if(l&&x.kind==='link'&&l.kind==='link'&&!!l.bus===!!x.bus&&Math.abs(l.t1-x.t0)<1){l.t1=x.t1;l.d=(l.d||0)+(x.d||0);l.vs=l.vs.concat(x.vs.slice(1));l.mins=Math.max(1,Math.round((l.t1-l.t0)/60));continue}steps.push(x)}
+  const end=F.t;steps.push({t0:end,t1:end,kind:'finish',ref:fin,name:'Finish',mins:0,vs:[fin],note:end<deadline-1200?`${Math.round((deadline-end)/60)} min before your finish time`:''});
+  plan.steps=steps;plan.lunch=st.lunch;plan.cards=st.cards||[];
+  if(must&&(num(must.run)||num(must.lift))&&!st.mustDone&&!S0.mustDone)warnings.push('The must-do didn\'t fit: try an earlier start or a longer day.');
+  {let most=0,key='';for(const [k,c] of st.used)if(c>most){most=c;key=k}
+   if(most>=6&&most>=st.loops*.5){const L=ctx.lifts[+key.split('>')[0]];warnings.push(`Few runs at ${LEVEL_NAME[A.levelName]} level can be reached from here, so the plan repeats ${L.n} ${most} times. Starting in another part of the area gives more variety.`)}}
+  if(!st.loops){const where=new Set();ctx.liftV.forEach((_,li)=>{if(ls(li).open&&descents(li,false).some(D=>alive(D.b)))where.add(ctx.lifts[li].a)});
+   const fromHere=candidates(S0).length>0;
+   warnings.push(fromHere?`No runs at ${LEVEL_NAME[A.levelName]} level from here lead back to your finish point on runs at that level. Choose a finish at the bottom of the lifts you'll ski, or plan to take a lift down at the end.`:where.size?`No runs at ${LEVEL_NAME[A.levelName]} level can be reached from your start on lifts and runs at that level. Runs at this level are in: ${[...where].join(', ')}.`:`This ski area has no runs open at ${LEVEL_NAME[A.levelName]} level today.`)}
+  else if(st.active<targetLo-900&&A.tF-A.t0>4*3600)warnings.push(`Only ${Math.round(st.active/60)} min of skiing fits (a ${A.dayType} day aims for ${T.active[0]}–${T.active[1]} min): lift hours, the finish point or your level limit it.`);
+  return finishPlan(plan);
+
+  // ---- helpers that use the closure ----
+  function breakStep(v,t,dur){const p=V[v];let near=null,nd=160;ctx.huts.forEach((h,i)=>{const d=Math.hypot(h.x-p.x,h.z-p.z);if(d<nd&&hutInfo[i].hrs.open){nd=d;near=h}});
+   const base=isBase.get(v);const where=near?near.n:base?'Bottom of '+ctx.lifts[base[0]].n:'a lift station';
+   return{t0:t,t1:t+dur,kind:'break',ref:near?ctx.huts.indexOf(near):null,name:near?`Break at ${near.n}`:`Break at ${where}`,mins:Math.round(dur/60),vs:[v],note:near?'coffee, warm up':'rest'}}
+  function transfer(s){const F=fwdAll(s.v),opts=[];
+   for(const [b,lis] of isBase){if(b===s.v||s.left.has(b)||!isFinite(F.cost[b]))continue;
+    if(!lis.some(li=>{const x=ls(li);return x.open&&s.t+F.cost[b]<=x.cs-SPARE-1800&&descents(li,false).length}))continue;opts.push([F.cost[b],b])}
+   opts.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+   for(const [,b] of opts.slice(0,6)){const r=ctx.route(s.v,b,s.t,day,null,false,routeOpt);if(!r)continue;const w=walk(r.path,s.t);if(w.bad.length||w.t>deadline-3600)continue;
+    if(canFin(b)?w.t+toFin[b]>deadline-600:!finSoft)continue;
+    const s2=clone(s);s2.left.add(s.v);add(s2,w.steps);s2.t=w.t;s2.v=b;s2.transfers++;
+    const L=ctx.lifts[isBase.get(b)[0]];s2.cards.push({t0:s.t,text:`Go to the bottom of ${L.n}, ${Math.max(1,Math.round((w.t-s.t)/60))} min`,from:s.steps.length,to:s2.steps.length,transfer:true});return s2}
+   return null}
+  function doLunch(s){
+   if(lunchKind==='packed'){const p=V[s.v],base=isBase.get(s.v);s.steps.push({t0:s.t,t1:s.t+lunchMin*60,kind:'lunch',ref:null,name:'Packed lunch',mins:lunchMin,vs:[s.v],note:base?`at the bottom of ${ctx.lifts[base[0]].n}: find a bench or picnic area`:'find a bench or picnic area'});
+    s.lunch={hut:null,packed:true,t0:s.t,mins:lunchMin};s.t+=lunchMin*60;return true}
+   const F=fwdAll(s.v);const opts=[];
+   for(const x of lunchHuts){const d=F.cost[x.v];if(!isFinite(d))continue;const arr=s.t+d;
+    if(arr>A.tL+LUNCH_LATE+1800&&x.i!==mustHut)continue;
+    let sc=Math.abs(arr-A.tL)/60;if(x.i===mustHut)sc-=1000;if(x.hrs.known)sc-=5;if(x.h.ph)sc-=3;if(lunchKind==='quick'&&selfService(x.h))sc-=8;if(A.likes.views&&num(x.h.e))sc-=(x.h.e-zmin)/(zmax-zmin+1)*10;
+    if(A.likes.sun==='sun'||A.likes.sun==null){/* sun: higher huts are sunnier at midday in midwinter */sc-=num(x.h.e)?(x.h.e-zmin)/(zmax-zmin+1)*4:0}
+    opts.push({x,sc,d})}
+   opts.sort((a,b)=>a.sc-b.sc||a.x.i-b.x.i);
+   for(const o of opts.slice(0,8)){const r=ctx.route(s.v,o.x.v,s.t,day,null,false,routeOpt);if(!r&&o.x.v!==s.v)continue;
+    const w=r?walk(r.path,s.t):{steps:[],t:s.t,bad:[]};if(w.bad.length)continue;
+    const wk=(o.x.walk||0)/1.1,ta=w.t+wk;
+    const fl=finishLeg(o.x.v,ta+lunchMin*60+wk);if(!fl||!fl.ok)continue;
+    const h=o.x.h,self=selfService(h),book=lunchKind==='hut'&&!self&&!noReserv(h)&&(/reserv|book/i.test(h.hrs||'')||(ta>=11.75*3600&&ta<=13.5*3600));
+    add(s,w.steps);
+    const note=[o.x.walk>40?`${Math.round(o.x.walk)} m walk from the piste`:'',o.x.hrs.known?'':'check hours',book?'book ahead':'',noReserv(h)?'no reservations: go before 12:00 or after 13:30':''].filter(Boolean).join(' · ');
+    s.steps.push({t0:ta,t1:ta+lunchMin*60,kind:'lunch',ref:o.x.i,name:h.n,mins:lunchMin,vs:[o.x.v],note,top:h.e,walk:Math.round(o.x.walk||0)});
+    s.lunch={hut:h.n,hutIndex:o.x.i,hrs:h.hrs||'',phone:h.ph||'',bookAhead:book,checkHours:!o.x.hrs.known,t0:ta,mins:lunchMin,alt:h.e||null};
+    s.t=ta+lunchMin*60+wk;s.v=o.x.v;return true}
+   return false}
+  function alive(b){if(ALIVE.has(b))return ALIVE.get(b);const Rb=search(n,i=>adj[i],[[b,0]],reachCost,REACH);let ok=false;
+   for(const [bb,lis] of isBase){if(isFinite(Rb.cost[bb])&&lis.some(li=>ls(li).open&&descents(li,false).length)){ok=true;break}}ALIVE.set(b,ok);return ok}
+  function candidates(s){const out=[];
+   const reach=search(n,i=>adj[i],[[s.v,0]],reachCost,REACH);
+   const stretchAllowed=T.stretch&&lv===1&&(s.stretch+1)<=T.stretch*(s.loops+1);
+   const hour=s.t/3600;
+   for(const [b,lis] of isBase){const rc=reach.cost[b];if(!isFinite(rc))continue;
+    for(const li of lis){const st=ls(li);if(!st.open)continue;const le=liftEdge(li);if(!le)continue;
+     const tb=Math.max(s.t+rc,st.os||0);if(tb>st.cs-SPARE)continue;
+     const L=ctx.lifts[li];
+     const tTop=tb+le.t,w=liftTopWx(li,tTop);
+     let topPen=0;if(w){const early=tTop<10.5*3600?1.5:1;topPen=(Math.max(0,-12-(w.f??w.t))/8+Math.max(0,(w.g||0)-45)/25)*early*.4}
+     const pools=stretchAllowed?[false,true]:[false];
+     for(const stretch of pools)for(const D of descents(li,stretch)){if(stretch&&!D.stretch)continue;
+      const end=D.b,tEnd=tTop+D.t,loopT=tEnd-s.t;if(tEnd>A.tF)continue;
+      if(!alive(end)&&!(canFin(end)&&tEnd>=deadline-3600))continue;
+      // quality of the descent (length-weighted over its runs)
+      let q=0,wsum=0;const subs=new Set();let mustHit=false,notes=[];
+      for(const ri of D.runs){const r=ctx.runs[ri],f=facts&&facts[ri],len=f?f.len:r.L||100;wsum+=len;let x=0;subs.add(r.a);
+       const tr=tTop+(D.t*(D.runs.indexOf(ri)+.5)/D.runs.length);
+       const sh=sunShare(ri,tr);if(sh!=null){x+=A.likes.sun==='shade'?.4*(1-sh):A.likes.sun==='sun'?.4*sh:.15*sh}
+       const sn=snow(ri,tr);if(sn){const cf=sn.confidence==='low'?.5:1;x+=cf*({powder:.3,packed:0,soft:(tr<13*3600?.1:-.2),heavy:-.6,icy:tr<10*3600?-.4:-.3,crust:-.25,'wind-affected':-.15}[sn.label]||0)}
+       if((season==='LATE'||season==='SPRING')&&sh!=null&&sh>=.5&&tr>=13*3600&&sn&&sn.T!=null&&sn.T>=2)x-=.5;   // spring: past its soft point
+       if(T.gentle||lv<=1)x-=Math.max(0,pitch(ri)-(lv===0?14:lv===1?25:32))/40*(T.gentle+(lv<=1?.5:0));
+       if(A.gear==='board'&&f&&f.avg<6&&f.len>250)x-=.3;
+       if(f&&tr>=15*3600&&tr<=16.5*3600&&f.zBot<=zmin+(zmax-zmin)*.25)x-=A.likes.quiet?.6:.25;   // the main way down at 15:30
+       if(A.likes.quiet&&f&&f.zBot<=zmin+(zmax-zmin)*.15)x-=.1;
+       if(num(must.run)&&ri===must.run)mustHit=true;
+       q+=x*len}
+      q=wsum?q/wsum:0;
+      if(A.likes.views)q+=.25*((L.zt||zmin)-zmin)/(zmax-zmin+1);
+      if(A.likes.long||T.long)q+=(A.likes.long?.3:T.long)*Math.min(1,D.d/3000);
+      if(A.gear==='board'&&L.t==='s')q-=.3;
+      q-=topPen;
+      const key=li+'>'+end,rep=s.used.get(key)||0,lrep=s.usedLift.get(li)||0;
+      let bonus=-T.rep*rep-.05*lrep;
+      if(T.explore){if(!lrep)bonus+=.3*T.explore*2;for(const a of subs)if(!s.subs.has(a))bonus+=.2*T.explore*2}
+      if(D.stretch)bonus+=.4;
+      if(mustHit&&!s.mustDone)bonus+=3;
+      if(num(must.lift)&&li===must.lift&&!s.mustDone)bonus+=3;
+      const skiMin=D.t/60,value=skiMin*(1+q)+bonus*10;
+      let score=T.eff*value/(loopT/60)+(1-T.eff)*(1+q)+bonus;
+      // look-ahead: lunch near its time, the finish, the must-do
+      if(lunchKind&&lunchKind!=='packed'&&!s.lunch&&toHut){const dh=toHut[end];if(!isFinite(dh))score-=2;else{const slack=A.tL-(tEnd+dh);if(slack<-LUNCH_LATE)continue;const urg=Math.max(0,Math.min(1,1-(A.tL-tEnd)/5400));score-=urg*dh/600*.5}}
+      if(!canFin(end)){if(!finSoft)continue;score-=.4}else{const df=toFin[end];const urg=Math.max(0,Math.min(1,1-(A.tF-tEnd-df)/5400));score-=urg*df/600*.6}
+      if(toMust&&!s.mustDone){const dm=toMust[end];if(isFinite(dm))score-=Math.min(1,(s.t-A.t0)/14400)*dm/1200}
+      if(s.active+loopT>targetHi+600)continue;
+      const reachP=pathTo(reach,s.v,b)||[];
+      const runsTxt=D.runs.filter(ri=>ctx.runs[ri].n).map(ri=>runCard(ctx.runs[ri]));
+      const text=`Take ${liftCard(L)}, ski ${runsTxt.length?runsTxt.slice(0,3).join(' → '):'the connecting runs'}, ${Math.max(1,Math.round(D.t/60))} min`;
+      out.push({li,end,key,score,path:reachP.concat([{v:ctx.liftV[li][1],e:le,from:b}],D.path),stretch:D.stretch,subs,must:mustHit||(num(must.lift)&&li===must.lift),text})}}}
+   out.sort((a,b)=>b.score-a.score||a.li-b.li||a.end-b.end);return out.slice(0,25)}
+ }
+
+ // totals, temperatures, group notes, off-piste: shared by planDay and replan
+ function finishPlan(plan){return plan}
+ function decorate(plan,ctx){const A=plan.answers,V=ctx.V;let km=0,vert=0,lifts=0,ski=0,lift=0,br=0,wait=0,lunch=0,walk=0;
+  const wxAt=(x,z,alt,t)=>{if(!ctx.wx)return null;try{return ctx.wx(x,z,alt,ctx.dayStartMs+t*1000)}catch(e){return null}};
+  for(const s of plan.steps){const d=s.t1-s.t0;
+   if(s.kind==='run'){km+=s.d||0;vert+=s.vert||0;ski+=d}else if(s.kind==='lift'){lifts++;lift+=d}else if(s.kind==='break'){if(s.wait)wait+=d;else br+=d}else if(s.kind==='lunch')lunch+=d;else if(s.kind==='link')walk+=d;
+   const v=V[s.kind==='lift'?s.vs[s.vs.length-1]:s.vs[0]];
+   if(v){const alt=s.kind==='lift'?(s.top??v.y):s.kind==='lunch'&&num(s.top)?s.top:v.y;const w=wxAt(v.x,v.z,alt,s.kind==='lift'?s.t1:s.t0);s.tempC=w&&num(w.t)?Math.round(w.t):null;if(w&&num(w.f)&&w.f<=(w.t??0)-4)s.feelsC=Math.round(w.f)}else s.tempC=null;
+   if(s.kind==='run'){const r=s.ref!=null?ctx.runs[s.ref]:null;s.note=[COLOUR[s.colour]||'',(s.d>=50?((s.d/1000).toFixed(1)+' km'):'')].filter(Boolean).join(' · ')}
+   s.mins=Math.max(s.kind==='finish'?0:s.kind==='lift'?1:0,Math.round(d/60));
+   s.text=s.kind==='lift'?`${s.dn?'Ride down':'Take'} ${liftCard(ctx.lifts[s.ref])}, ${s.mins} min`:s.kind==='run'?`Ski ${s.name}, ${s.mins} min`:s.kind==='lunch'?(s.ref==null?'Packed lunch':`Lunch at ${s.name}`):s.kind==='finish'?'Finish':s.name}
+  if(!ctx.wx)plan.warnings.push('No weather forecast here: temperatures are not shown.');
+  plan.totals={km:Math.round(km/100)/10,vert:Math.round(vert),lifts,skiMin:Math.round(ski/60),liftMin:Math.round(lift/60),breakMin:Math.round(br/60),lunchMin:Math.round(lunch/60),waitMin:Math.round(wait/60),walkMin:Math.round(walk/60),activeMin:Math.round((ski+lift+walk)/60)};
+  // spare before the relevant last lift: the smallest gap between boarding a lift and its last ride
+  let sp=Infinity;for(const s of plan.steps)if(s.kind==='lift'){const st=ctx.liftState(s.ref,plan.day);if(st&&num(st.cs))sp=Math.min(sp,(st.cs-s.t0)/60)}
+  plan.spareMin=isFinite(sp)?Math.floor(sp):null;
+  // group: planned to the lowest level; regroup at lift bottoms and lunch
+  if(A.who==='group'){plan.groupNote=`Planned for the group's lowest level (${LEVEL_NAME[A.levelName]}): everyone can ski every run on it.`;
+   const seen=new Set();for(const s of plan.steps){if(s.kind==='lift'&&!seen.has('L'+s.ref)){seen.add('L'+s.ref);plan.meetPoints.push({t:s.t0,name:`Bottom of ${ctx.lifts[s.ref].n}`,v:s.vs[0],kind:'lift-bottom'})}
+    else if(s.kind==='lunch'){plan.meetPoints.push({t:s.t0,name:s.name,v:s.vs[0],kind:'lunch'})}else if(s.kind==='finish')plan.meetPoints.push({t:s.t0,name:'Finish',v:s.vs[0],kind:'finish'})}
+   if(plan.meetPoints.length>10){const keep=plan.meetPoints.filter(m=>m.kind!=='lift-bottom'),lb=plan.meetPoints.filter(m=>m.kind==='lift-bottom');const step=Math.ceil(lb.length/7);plan.meetPoints=lb.filter((m,i)=>i%step===0).concat(keep).sort((a,b)=>a.t-b.t)}}
+  plan.offPiste=offPiste(A,ctx);
+  plan.lunch=plan.lunch?Object.assign({},plan.lunch):null;
+  return plan}
+
+ // ---- off-piste ideas: information only, Advanced Plus + ticked + Conditions.state().allowOffPiste (plan §7) ----
+ const ASP_ORDER=['N','NE','E','SE','S','SW','W','NW'];
+ function offPiste(A,ctx){const c=ctx.conditions;
+  if(A.levelName!=='advanced_plus'||A.offPiste!==true||!c||c.allowOffPiste!==true)return[];
+  if(c.current!==true||!num(c.danger)||c.danger<1||c.danger>3||c.noSuggest)return[];   // belt and braces: the same gates again
+  const gear=ctx.gear||'Off-piste: carry an avalanche transceiver, shovel and probe and know how to use them. In Italy this is required by law in avalanche terrain.';
+  const guide=ctx.guide||'This is not a substitute for a qualified mountain guide.';
+  const iss=(c.issuers||[]).join(', ')||'the avalanche service',at=c.issuedAt?new Date(c.issuedAt).toISOString().slice(0,16).replace('T',' ')+' UTC':'';
+  const out=[];
+  if(c.danger===3){out.push({kind:'warning',text:`Considerable avalanche danger (level 3) according to ${iss}'s bulletin. Off-piste needs expert judgement: go with a qualified mountain guide.`});out.push({kind:'guide',text:guide})}
+  out.push({kind:'source',text:`According to ${iss}'s bulletin${at?' issued '+at:''}: danger level ${c.danger}${c.dangerName?' ('+c.dangerName+')':''}.`});
+  const m=x=>x==null?null:Math.round(x).toLocaleString('en-GB')+' m';
+  for(const f of (c.flagged||[]).slice(0,6)){const asp=(f.aspects||[]).slice().sort((a,b)=>ASP_ORDER.indexOf(a)-ASP_ORDER.indexOf(b)).join(', '),band=f.lower!=null&&f.upper!=null?`between ${m(f.lower)} and ${m(f.upper)}`:f.lower!=null?`above ${m(f.lower)}`:f.upper!=null?`below ${m(f.upper)}`:'at all heights';
+   out.push({kind:'flagged',text:`The bulletin flags ${asp} slopes ${band}${f.type&&f.type!=='danger'?' ('+String(f.type).replace(/_/g,' ')+')':''}: conditions there look unfavourable according to ${iss}.`})}
+  const T=c.snowTable;if(T&&Array.isArray(T.bands))for(const b of T.bands)for(const r of (b.rows||[]).slice(0,3))out.push({kind:'snow',text:`${b.name}, ${r.aspects.join('/')}: ${r.text}.`});
+  out.push({kind:'note',text:'Ideas only: no off-piste lines are planned or routed. Marked ski routes on the plan are labelled "Ski route · marked, not groomed".'});
+  out.push({kind:'gear',text:gear});if(c.danger!==3)out.push({kind:'guide',text:guide});
+  return out}
+
+ function plan(answers,ctx){const p=planDay(answers,ctx);return decorate(p,ctx)}
+ // lifts with at least one way down at this level (open on ctx.day): where to start, or where a level's runs are
+ // o.loop: only lifts you can come back to at the level (a way down ends where the lift's bottom can be reached again)
+ function liftsFor(level,ctx,o={}){const lv=lvIdx(level),facts=ctx.facts&&ctx.facts.length===ctx.runs.length?ctx.facts:null,V=ctx.V,adj=ctx.adj,n=V.length;
+  const fit=ctx.runs.map((r,i)=>lvIdx(levelFit(facts&&facts[i],r.k))),base=new Set(ctx.liftV.map(x=>x[0])),out=[];
+  const okV=to=>{const r=V[to].info.run;return r==null||(fit[r]<=lv&&ctx.runOpen(r,ctx.day))};
+  const R=o.loop?revAdj(adj):null;
+  ctx.liftV.forEach(([b,t],li)=>{const st=ctx.liftState(li,ctx.day);if(!st||!st.open)return;const ends=[];
+   const S=search(n,i=>adj[i],[[t,0]],e=>{if(e.kind==='lift'||e.kind==='bus')return null;if(!okV(e.to))return null;return e.t},3*3600);
+   for(const x of base)if(x!==t&&isFinite(S.cost[x])){let d=0;for(let i=x;i!==t&&i>=0;i=S.prev[i])if(S.pe[i]&&S.pe[i].kind==='run')d+=S.pe[i].d||0;if(d>=150)ends.push(x)}
+   if(!ends.length)return;
+   if(o.loop){const back=search(n,i=>R[i],[[b,0]],e=>{if(e.kind==='lift')return ctx.liftState(e.ref,ctx.day).open?e.t:null;if(!okV(e.orig))return null;return e.t},4*3600).cost;
+    if(!ends.some(x=>isFinite(back[x])))return}
+   out.push({li,n:ctx.lifts[li].n,a:ctx.lifts[li].a,v:b})});
+  return out}
+
+ // ---- re-plan from where the rider is now ----
+ // state: {v (vertex), t (s since local midnight), stepIndex?, lunchDone?}
+ function replan(old,state,ctx){const A=Object.assign({},old.answers);
+  A.start={v:state.v};A.startTime=state.t;
+  const lunchDone=state.lunchDone||(old.lunch&&old.lunch.t0!=null&&old.lunch.t0<state.t);
+  if(lunchDone)A.lunch=Object.assign({},A.lunch,{type:'skip'});
+  const before=old.steps.filter(s=>s.kind==='break'&&!s.wait&&s.t1<=state.t).length;A.breaks=Math.max(0,(A.nBreaks||0)-before);
+  delete A.lv;delete A.t0;delete A.tF;delete A.tL;delete A.nBreaks;delete A.progressNote;delete A.levelName;
+  const p=plan(A,ctx);if(lunchDone&&old.lunch){p.lunch=old.lunch;p.warnings=p.warnings.filter(w=>!/^Lunch|^Packed/.test(w))}
+  p.replanned={at:state.t,reason:state.reason||''};return p}
+ // is a re-plan due? A lift or run still ahead on the plan has closed, or the rider is 20+ min behind.
+ function check(p,state,ctx){const i=num(state.stepIndex)?state.stepIndex:p.steps.findIndex(s=>s.t1>state.t);
+  if(i<0)return{replan:false};
+  for(const s of p.steps.slice(i)){if(s.kind==='lift'){const st=ctx.liftState(s.ref,p.day);if(!st||!st.open)return{replan:true,reason:`${ctx.lifts[s.ref].n} has closed`}}
+   if(s.kind==='run')for(const ri of s.runs||[])if(!ctx.runOpen(ri,p.day))return{replan:true,reason:`${runLabel(ctx.runs[ri])} has closed`}}
+  const behind=state.t-p.steps[i].t0;if(behind>=1200)return{replan:true,reason:`${Math.round(behind/60)} min behind the plan`};
+  return{replan:false}}
+
+ return{LEVELS,LEVEL_NAME,BANDS,TYPES,PACE,SPARE,levelFit,lvIdx,hutHours,liftsFor,planDay:plan,replan,check,hm,secs,search}})();
+if(typeof module!=='undefined')module.exports=DayPlan;
