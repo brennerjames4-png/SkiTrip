@@ -13,8 +13,18 @@
    and could take the name of an OSM way. Here they are left out of the run index only; the research file keeps them, and
    OSM ways with those names stay on the map with their OSM colour (as any piste not on the official list does).
 
-Area Builder, 3 Dec 2026. Drop 2 once regionkit/pistes.py skips status "other" (request in STATUS.md, "Builder")."""
-import sys, pathlib
+3. Lift lines. build_lifts walks the OSM ways by id and takes the first that matches an official lift by osm_id, ref or name;
+   a later way for the same lift is a "duplicate" and left out. Two things go wrong here:
+   - Corbeau: the research gives the Morgins chair its OSM way (24898742), but a Châtel platter also tagged "Corbeau"
+     (24898740, a lower id) matches by name first, so the platter was drawn as the Morgins chair. Here, an aerialway that is
+     no official lift's own osm_id but carries the name of a lift that has one is hidden from lift matching (logged).
+   - Dromonts 1 and 2 (Avoriaz) are each three OSM ways end to end; only the first, about 250 of about 400 m, was drawn. CHAIN
+     joins the follow-on ways onto the research's way (they share end nodes; checked in join()).
+   build_lifts gets a copy of the OSM index with those ways changed; runs and everything else read the original.
+
+Area Builder, 3 Dec 2026. Drop 2 once regionkit/pistes.py skips status "other", and 3 once build_lifts prefers an official
+osm_id over a name match and joins osm_ids chains (requests in STATUS.md, "Builder")."""
+import sys, pathlib, copy
 SLUG = 'portes-du-soleil'
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'pipeline'))
@@ -23,15 +33,46 @@ from regionkit import fetch, pistes
 FULL = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
         'https://overpass.private.coffee/api/interpreter']
 _index = pistes._official_index
+_lifts = pistes.build_lifts
+CHAIN = {317027129: [704966470, 704966473],   # Dromonts 1
+         30685905: [704966471, 704966472]}    # Dromonts 2
 
 
 def official_index(runs_doc):
     return _index(dict(runs_doc, runs=[r for r in runs_doc['runs'] if r.get('status') != 'other']))
 
 
+def join(osm, first, rest):
+    w = dict(osm.ways[first]); nodes = list(w['nodes'])
+    for i in rest:
+        nxt = osm.ways[i]['nodes']
+        assert nxt[0] == nodes[-1], f'OSM {i} does not start where the chain from {first} ends'
+        nodes += nxt[1:]
+    w['nodes'] = nodes
+    return w
+
+
+def build_lifts(osm, fr, ter, official, cfg, patches, log):
+    own = {i for o in official for i in pistes.osm_ids(o)}
+    named = {pistes.norm(o['name']) for o in official if pistes.osm_ids(o)}
+    view = copy.copy(osm); view.ways = dict(osm.ways)
+    for first, rest in CHAIN.items():
+        if first in view.ways and all(i in view.ways for i in rest):
+            view.ways[first] = join(osm, first, rest)
+            for i in rest: del view.ways[i]
+            log.append(('lift', 'joined', f"OSM {first} + {', '.join(map(str, rest))}: one lift line (build.py CHAIN)"))
+    for i, w in list(view.ways.items()):
+        t = w['tags']
+        if t.get('aerialway') and i not in own and pistes.norm(t.get('name')) in named:
+            del view.ways[i]
+            log.append(('lift', 'name-only', f"OSM {i} {t['aerialway']} '{t.get('name')}': same name as an official lift that has its own OSM way: not that lift, left out"))
+    return _lifts(view, fr, ter, official, cfg, patches, log)
+
+
 def setup():
     fetch.OVERPASS[:] = FULL
     pistes._official_index = official_index
+    pistes.build_lifts = build_lifts
 
 
 if __name__ == '__main__':
