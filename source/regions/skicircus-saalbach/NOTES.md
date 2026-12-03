@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 17:40 UTC by `python3 source/pipeline/build_region.py skicircus-saalbach` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 03 Dec 2026 17:50 UTC by `python3 source/pipeline/build_region.py skicircus-saalbach` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -216,7 +216,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | roads.json | 13,708 |
 | patches.json | 6,165 |
 | runs_official.json | 313 |
-| lifts_official.json | 17,654 |
+| lifts_official.json | 17,675 |
 | forest.txt | 202,064 |
 
 ### Mismatch log

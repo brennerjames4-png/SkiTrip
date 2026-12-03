@@ -12,6 +12,10 @@ Edits (3 Dec 2026):
                          D1b Reiterkogel II          = OSM 1514822049 'Reiterkogelbahn II' (continues D1's top station)
                          I5 Übungslift Vorderglemm   = OSM 440930214 'Babylift Vorderglemm'
                          I6 Übungslift Viehhofen     = OSM 440930069 'Babylift Viehhofen'
+                       rideDown on E1 Reckmoos Nord I: the official Tyrol Circuit (research/pack/research/day_planner.json, from the
+                       saalbach.com ski-circuits page) goes F1, F2, run 110, then 'E1+E2 Reckmoos Nord I+II', E3. Run 110 ends at
+                       E1's top station (1424 m) and E2 starts at E1's bottom station (1371 m), so on that circuit E1 is ridden down
+                       and E2 up. Without it the map has no way from the Fieberbrunn side (F lifts) to Reckmoos and Saalbach.
   runs_official.json   Zone A (Schattberg, runs 1-15): sub_area from the map, not from an official source. The pack leaves
                        these 21 runs as 'Zone A' because no allowed source says which side they belong to. Each run gets
                        the side its OSM line ends on: the village it runs down to, or the side of the lift it ends at
@@ -81,6 +85,12 @@ ZONE_A = {
     '15': (H_, 'ends at the A3 Westgipfelbahn I valley station in Hinterglemm'),
 }
 
+RIDE_DOWN = {
+    'E1': "the official Tyrol Circuit (saalbach.com ski-circuits page, in research/pack/research/day_planner.json) goes F2 Streuböden II, "
+          "run 110, then 'E1+E2 Reckmoos Nord I+II': run 110 ends at E1's top station (1424 m) and E2 starts at E1's bottom station "
+          "(1371 m), so E1 is ridden down from the Lärchfilzkogel side to the shared station and E2 up to Reckmoos",
+}
+
 ROUTE_BLOCKS = [(30, 87, 'Hinterglemm'), (101, 125, 'Fieberbrunn'), (145, 169, 'Saalbach'), (200, 222, 'Leogang')]
 
 HUT_OSM = {
@@ -99,8 +109,11 @@ def lifts():
         e = LIFT_OSM.get(L.get('num'))
         if e and L.get('osm_id') != e[0]:
             L['osm_id'] = e[0]; L['osm_id_source'] = f'Area Builder {DATE}: ' + e[1]
+        why = RIDE_DOWN.get(L.get('num'))
+        if why and not L.get('rideDown'):
+            L['rideDown'] = True; L['rideDown_basis'] = f'Area Builder {DATE}, derived (not stated as such): ' + why
     note(d, f"{DATE}, Area Builder (prep_research.py): osm_id + osm_id_source added to A7, D1b, I5, I6 (OSM ways without the official code "
-            "or name). No other field changed.")
+            "or name); rideDown + rideDown_basis on E1 Reckmoos Nord I (ridden down on the official Tyrol Circuit). No other field changed.")
     save('lifts_official.json', d)
 
 
