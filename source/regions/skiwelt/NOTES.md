@@ -147,7 +147,7 @@ records keep their values.
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 17:06 UTC by `python3 source/pipeline/build_region.py skiwelt` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 03 Dec 2026 17:16 UTC by `python3 source/pipeline/build_region.py skiwelt` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -358,14 +358,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 205,191 |
+| data.json | 206,020 |
 | hm.txt | 475,736 |
 | osm_towns.json | 1,067,173 |
-| spots.json | 9,985 |
+| spots.json | 11,342 |
 | roads.json | 47,203 |
 | patches.json | 12,569 |
 | runs_official.json | 23,324 |
-| lifts_official.json | 34,940 |
+| lifts_official.json | 37,585 |
 | forest.txt | 237,868 |
 
 ### Mismatch log
