@@ -844,27 +844,9 @@
    "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; no opening hours published in the feed yet",
    "sources": [
     "https://skimap.skiwelt.at/en/winter/tellerschlepplift-salvista.html"
-   ]
-  },
-  {
-   "name": "Pfaringlift",
-   "sub_area": "Hopfgarten / Itter / Kelchsau",
-   "type": "baby lift",
-   "type_letter": "s",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 160,
-   "seats": null,
-   "ride_min": null,
-   "num": "39",
-   "closes": null,
-   "opens": null,
-   "season": null,
-   "confirm": true,
-   "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; no opening hours published in the feed yet",
-   "sources": [
-    "https://skimap.skiwelt.at/en/winter/pfaringlift.html"
-   ]
+   ],
+   "osm_id": 1238600132,
+   "osm_id_source": "Area Builder 3 Dec 2026: OSM way 1238600132 ('Tellerlift Salvista', Itter): the only Salvista drag lift in OSM; the feed's start point (47.4719, 12.1486) is 1.8 km from it, so the position comes from OSM"
   },
   {
    "name": "Förderband Kelchsau",
@@ -921,7 +903,9 @@
    "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; S6: number 26 is what the official skimap list page shows; the 40 in the other source is unconfirmed (Hohe Salve gondola is 42 on the same page). Keep 26.",
    "sources": [
     "https://skimap.skiwelt.at/en/winter/cablecar-hexenwasser.html"
-   ]
+   ],
+   "osm_id": 19049362,
+   "osm_id_source": "Area Builder 3 Dec 2026: OSM way 19049362 (gondola, ref 40, name Hexenwasserbahn): feed start point 68 m from its bottom station, length 1900 m vs 1.8 km; OSM ref 40 is the \"other source\" number in area_info season_conflicts"
   },
   {
    "name": "8er Gondelbahn Hohe Salve",
@@ -2246,46 +2230,6 @@
    ]
   },
   {
-   "name": "Hochfeldlift-Schwoich",
-   "sub_area": "Scheffau",
-   "type": "drag lift",
-   "type_letter": "s",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 556,
-   "seats": null,
-   "ride_min": null,
-   "num": "73",
-   "closes": null,
-   "opens": null,
-   "season": null,
-   "confirm": true,
-   "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; no opening hours published in the feed yet; no start coordinates in the feed",
-   "sources": [
-    "https://skimap.skiwelt.at/en/winter/hochfeldlift-schwoich.html"
-   ]
-  },
-  {
-   "name": "Babylift Schwoich",
-   "sub_area": "Scheffau",
-   "type": "baby lift",
-   "type_letter": "s",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 125,
-   "seats": null,
-   "ride_min": null,
-   "num": "74",
-   "closes": null,
-   "opens": null,
-   "season": null,
-   "confirm": true,
-   "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; no opening hours published in the feed yet; no start coordinates in the feed",
-   "sources": [
-    "https://skimap.skiwelt.at/en/winter/babylift-schwoich.html"
-   ]
-  },
-  {
    "name": "Babylift",
    "sub_area": "Scheffau",
    "type": "drag lift",
@@ -2776,6 +2720,75 @@
    "sources": [
     "https://skimap.skiwelt.at/en/winter/schneeberg.html"
    ]
+  }
+ ],
+ "builder_edits": [
+  "3 Dec 2026 Area Builder: osm_id added to 26 Hexenwasser and 33 Tellerschlepplift Salvista (osm_id_source on each); name and number do not match OSM",
+  "3 Dec 2026 Area Builder: 39 Pfaringlift, 73 Hochfeldlift-Schwoich, 74 Babylift Schwoich moved to lifts_out_of_scope (records unchanged, reason in out_of_scope); the map draws the connected ski area only"
+ ],
+ "lifts_out_of_scope": [
+  {
+   "name": "Pfaringlift",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "type": "baby lift",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 160,
+   "seats": null,
+   "ride_min": null,
+   "num": "39",
+   "closes": null,
+   "opens": null,
+   "season": null,
+   "confirm": true,
+   "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; no opening hours published in the feed yet",
+   "sources": [
+    "https://skimap.skiwelt.at/en/winter/pfaringlift.html"
+   ],
+   "out_of_scope": "Area Builder 3 Dec 2026: Pfaringlift: part_of_connected_area false in the pack; its site (47.5007 N, 12.0336 E) is west of Itter, outside the nine SkiWelt access villages; not in OSM"
+  },
+  {
+   "name": "Hochfeldlift-Schwoich",
+   "sub_area": "Scheffau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 556,
+   "seats": null,
+   "ride_min": null,
+   "num": "73",
+   "closes": null,
+   "opens": null,
+   "season": null,
+   "confirm": true,
+   "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; no opening hours published in the feed yet; no start coordinates in the feed",
+   "sources": [
+    "https://skimap.skiwelt.at/en/winter/hochfeldlift-schwoich.html"
+   ],
+   "out_of_scope": "Area Builder 3 Dec 2026: Hochfeldlift-Schwoich: part_of_connected_area false; Schwoich is a separate village ski hill near Kufstein, not one of the nine SkiWelt access villages, and not linked to the ski area"
+  },
+  {
+   "name": "Babylift Schwoich",
+   "sub_area": "Scheffau",
+   "type": "baby lift",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 125,
+   "seats": null,
+   "ride_min": null,
+   "num": "74",
+   "closes": null,
+   "opens": null,
+   "season": null,
+   "confirm": true,
+   "confirm_note": "base_m/top_m not in the official feed (feed gives only vertical drop); ride_min not published; no opening hours published in the feed yet; no start coordinates in the feed",
+   "sources": [
+    "https://skimap.skiwelt.at/en/winter/babylift-schwoich.html"
+   ],
+   "out_of_scope": "Area Builder 3 Dec 2026: Babylift Schwoich: as 73"
   }
  ]
 }
