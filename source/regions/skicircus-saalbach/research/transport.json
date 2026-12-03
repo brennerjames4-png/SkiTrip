@@ -13,6 +13,7 @@
    "first": "07:38 (from Viehhofen Glemmerhof, 2024/25 timetable, read from flattened PDF text)",
    "last": "about 17:24 (2024/25 timetable); saalbach.com 2026/27 text says 'until 17:00'",
    "frequency": "Every 20 or 30 minutes depending on the season, 08:30-17:00 (saalbach.com). 2024/25 timetable: 20-min cycle, 10 min in the peak period.",
+   "every_min": null,
    "stops": [
     {
      "name": "Viehhofen Glemmerhof",
@@ -204,11 +205,80 @@
    "name": "Skibus Viehhofen - Schönleitenbahn (Postbus 'Ski Schönleitenbahn')",
    "kind": "bus",
    "operator": "Postbus (timetable printed 16.11.2026); viehhofen.at: shared service of Viehhofen tourist office and the mountain lift operators",
-   "season": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
    "free": true,
    "first": "08:20 (viehhofen.at service window start)",
    "last": "16:50 (viehhofen.at service window end); Postbus timetable text shows departures up to about 17:00",
    "frequency": "11.12.-18.12.2026 and 13.03.-04.04.2027: every 20 min 08:20-11:30, hourly 11:30-14:50, every 20 min 14:50-16:50. 19.12.2026-12.03.2027: every 10 min 08:20-11:30, every 20 min 11:30-14:50, every 10 min 14:50-16:50.",
+   "every_min": null,
+   "every_min_windows": [
+    {
+     "from": "2026-12-11",
+     "to": "2026-12-18",
+     "windows": [
+      [
+       "08:20",
+       "11:30",
+       20
+      ],
+      [
+       "11:30",
+       "14:50",
+       60
+      ],
+      [
+       "14:50",
+       "16:50",
+       20
+      ]
+     ]
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-12",
+     "windows": [
+      [
+       "08:20",
+       "11:30",
+       10
+      ],
+      [
+       "11:30",
+       "14:50",
+       20
+      ],
+      [
+       "14:50",
+       "16:50",
+       10
+      ]
+     ]
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-04-04",
+     "windows": [
+      [
+       "08:20",
+       "11:30",
+       20
+      ],
+      [
+       "11:30",
+       "14:50",
+       60
+      ],
+      [
+       "14:50",
+       "16:50",
+       20
+      ]
+     ]
+    }
+   ],
    "stops": [
     {
      "name": "Viehhofen Glemmerhof",
@@ -290,6 +360,7 @@
    "first": null,
    "last": null,
    "frequency": null,
+   "every_min": null,
    "stops": [],
    "confirm": true,
    "confirm_note": "Only the title and validity dates are readable on the HTML page. The PDF behind saalbach.com /download__9724810 is disallowed by robots.txt; the leogang.com copy was not read. Stops, first/last and frequency unknown.",
@@ -300,11 +371,15 @@
    "name": "Skibus Viehhofen - 12er KOGEL / Zwölferkogelbahn (early-season timetable)",
    "kind": "bus",
    "operator": null,
-   "season": null,
+   "season": {
+    "from": "2026-11-27",
+    "to": "2026-12-03"
+   },
    "free": true,
    "first": null,
    "last": null,
    "frequency": null,
+   "every_min": null,
    "stops": [],
    "confirm": true,
    "confirm_note": "Season ended on 3 Dec 2026, so it matters only for date logic. Timetable not readable. 'Zwölfer_Winterstart' on leogang.com is probably the same plan: not verified.",
@@ -320,6 +395,7 @@
    "first": null,
    "last": null,
    "frequency": "roughly hourly in the daytime, fewer runs at midday (read from flattened timetable text)",
+   "every_min": null,
    "stops": [
     {
      "name": "Bahnhof Abzweigung (about 700 m to Leogang station)",
@@ -401,6 +477,7 @@
    "first": null,
    "last": null,
    "frequency": "about hourly in the morning and afternoon (flattened timetable text)",
+   "every_min": null,
    "stops": [
     {
      "name": "Saalfelden BHF",
@@ -502,6 +579,7 @@
    "first": "08:16 from Fieberbrunn Bergbahnen; 08:50 from Leogang Krallerhof/Steinbergbahn",
    "last": "16:40 from Fieberbrunn Bergbahnen; 17:15 from Leogang Krallerhof/Steinbergbahn",
    "frequency": "7 trips per direction, 1-2 h apart, no fixed interval; about 28 min end to end",
+   "every_min": null,
    "stops": [
     {
      "name": "Fieberbrunn Bergbahnen",
@@ -593,6 +671,7 @@
    "first": null,
    "last": null,
    "frequency": null,
+   "every_min": null,
    "stops": [
     {
      "name": "Bundesstraße (stop named in the ski bus leaflet)",
@@ -614,6 +693,7 @@
    "first": "Mon-Sat 06:00 and Sun/holiday 06:48 (Hinterglemm-direction column); 06:10 Mon-Sat and 06:55 Sun (Zell am See-direction column)",
    "last": "19:55 (Hinterglemm-direction column) and 20:06 (Zell am See-direction column), all day types",
    "frequency": "No headway stated; several departures per hour at some times (individual departures only)",
+   "every_min": null,
    "stops": [
     {
      "name": "Zell am See Schüttdorf Gymnasium/HAK",
@@ -870,6 +950,7 @@
    "first": "05:53 (Hochfilzen) / 06:15 (Waidring), Mon-Fri",
    "last": "18:57 (Hochfilzen) / 19:10 (Waidring), Mon-Fri; Sat/Sun/holiday last 18:25 / 18:48",
    "frequency": null,
+   "every_min": null,
    "stops": [
     {
      "name": "Hochfilzen Bergbahnen",
@@ -966,6 +1047,7 @@
    "first": null,
    "last": null,
    "frequency": null,
+   "every_min": null,
    "stops": [],
    "confirm": true,
    "confirm_note": "Timetable not read. Included only because it is the road link from Fieberbrunn towards Kitzbühel/St. Johann.",
@@ -981,6 +1063,7 @@
    "first": null,
    "last": null,
    "frequency": null,
+   "every_min": null,
    "stops": [],
    "confirm": true,
    "confirm_note": "The three PDFs are on a robots-disallowed path (/*download__), so they were not read. Their season and year are not stated on the page; the file IDs (84260xx-84261xx) are older than the 2026/27 uploads, so they may be previous-season leaflets. The 8302 line and the Fieberbrunn-Leogang skibus both call at Hochfilzen, which may cover the TirolS (E5/E6) access: not verified.",
@@ -996,6 +1079,7 @@
    "first": null,
    "last": null,
    "frequency": null,
+   "every_min": null,
    "stops": [
     {
      "name": "Asitz",

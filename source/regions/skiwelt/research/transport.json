@@ -16,11 +16,13 @@
    "first": "08:40",
    "last": "16:50",
    "frequency": null,
+   "every_min": null,
    "stops": [
     {
      "name": "Feuring",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:48"
     },
     {
      "name": "Feuring-Abzweigung",
@@ -48,14 +50,15 @@
      "lon": null
     },
     {
-     "name": "Grittlmühle/Hof (some runs only)",
+     "name": "Grittlmühle/Hof",
      "lat": null,
      "lon": null
     },
     {
      "name": "Tanzerabfahrt",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:20"
     },
     {
      "name": "Reitlwirt",
@@ -63,7 +66,7 @@
      "lon": null
     },
     {
-     "name": "Maria-Luisenbad / Camping (some runs)",
+     "name": "Maria-Luisenbad / Camping",
      "lat": null,
      "lon": null
     },
@@ -80,7 +83,8 @@
     {
      "name": "Gondelbahnen Brixen",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:40"
     }
    ],
    "confirm": true,
@@ -99,7 +103,39 @@
    "first": null,
    "last": null,
    "frequency": null,
-   "stops": [],
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Wörgl Bahnhof",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hopfgarten",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Westendorf",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Brixen im Thale",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kirchberg",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Bahnhof",
+     "lat": null,
+     "lon": null
+    }
+   ],
    "confirm": true,
    "confirm_note": "stops, frequency and times are not in what was read; regional lines 860/861 and the train are described on https://www.kitzbueheler-alpen.com/de/bri/aktuelles/bus-bahn.html",
    "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
@@ -117,6 +153,7 @@
    "first": null,
    "last": "17:00",
    "frequency": null,
+   "every_min": null,
    "stops": [
     {
      "name": "Bahnhof",
@@ -198,6 +235,7 @@
    "first": null,
    "last": null,
    "frequency": null,
+   "every_min": null,
    "stops": [],
    "confirm": true,
    "confirm_note": "stops and times NOT collected: the operator's own page bus.skiwelt.at is robots-disallowed and was not read; the leaflet found is the late-season plan",
@@ -213,11 +251,55 @@
    "first": null,
    "last": null,
    "frequency": "free connecting bus every 5 min",
+   "every_min": 5,
    "stops": [],
    "confirm": true,
    "confirm_note": "year and last departure not stated",
    "source": "https://skiwelt.at/cz/spojeni.html"
+  },
+  {
+   "id": "brixen-evening",
+   "name": "Brixen im Thale extended ski bus (evening runs from Gondelbahnen Brixen)",
+   "kind": "bus",
+   "operator": null,
+   "season": null,
+   "free": null,
+   "first": null,
+   "last": null,
+   "frequency": null,
+   "every_min": 60,
+   "stops": [
+    {
+     "name": "Gondelbahnen Brixen",
+     "lat": null,
+     "lon": null,
+     "first": "17:15",
+     "last": "19:15"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "Only the departure stop is recorded: the intermediate stops of the evening table could not be read reliably. Validity dates and fare are not stated for this table. Per-stop times beyond the departures at Gondelbahnen Brixen not readable.",
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
   }
  ],
- "lift_access": []
+ "lift_access": [
+  {
+   "lift": "6er Gondelbahn Hochbrixen",
+   "lift_no": 1,
+   "stop": "Gondelbahnen Brixen",
+   "lines": "brixen-z, brixen-evening",
+   "walk_m": null,
+   "confirm": true,
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
+  },
+  {
+   "lift": "8er- SkiWeltbahn",
+   "lift_no": 11,
+   "stop": "Gondelbahnen Brixen",
+   "lines": "brixen-z, brixen-evening",
+   "walk_m": null,
+   "confirm": true,
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
+  }
+ ]
 }

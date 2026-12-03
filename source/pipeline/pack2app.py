@@ -44,7 +44,7 @@ def season_of(o):
     return {k: v for k, v in (('from', f), ('to', t)) if iso(v)} or None
 
 
-def lift(o):
+def lift(o, resort_season=None):
     out = {k: o.get(k) for k in ('name', 'sub_area', 'type', 'type_letter', 'base_m', 'top_m', 'length_m', 'seats', 'ride_min')}
     out['num'] = str(o['number'] if o.get('number') is not None else o['no']) if (o.get('number') is not None or o.get('no') is not None) else None
     ranges = o.get('hours') if isinstance(o.get('hours'), list) else o.get('hours_by_date') if isinstance(o.get('hours_by_date'), list) else []
@@ -63,6 +63,10 @@ def lift(o):
     op = o.get('opens')
     out['opens'] = op if hm(op) else (closes[0].get('opens') if closes else None)
     out['season'] = season_of(o)
+    rs = (resort_season or {}).get(o.get('resort'))
+    if not out['season'] and rs:
+        out['season'] = rs['season']; out['season_note'] = rs['note']
+        o = {**o, 'confirm': o.get('confirm') or rs.get('confirm')}
     if notes or o.get('runs_only_on') or o.get('season_note'):
         out['days_note'] = '; '.join(map(str, notes + [x for x in (o.get('runs_only_on'), o.get('season_note')) if x]))
     flag, note = confirm_of(o)
@@ -70,6 +74,17 @@ def lift(o):
     if note: out['confirm_note'] = note
     if o.get('note') or o.get('notes'): out['note'] = o.get('note') or o.get('notes')
     out['sources'] = o.get('sources') or ([o['source']] if o.get('source') else [])
+    return out
+
+
+def resort_seasons(doc):
+    """Portes du Soleil follow-up: sector_seasons_2026_27.resorts [{resort, open_from, close}] -> {resort: season} for lifts with none"""
+    out = {}
+    for r in (doc.get('sector_seasons_2026_27') or {}).get('resorts', []):
+        if iso(r.get('open_from')) or iso(r.get('close')):
+            out[r['resort']] = {'season': {k: v for k, v in (('from', r.get('open_from')), ('to', r.get('close'))) if iso(v)},
+                                'note': f"resort season from the research follow-up ({r.get('source')}" + (f"; close: {r['close_source']}" if r.get('close_source') else '') + ')',
+                                'confirm': bool(r.get('confirm'))}
     return out
 
 
@@ -92,6 +107,8 @@ def place(o, keys):
     out = {k: o.get(k) for k in keys}
     if 'apres' in out: out['apres'] = bool(out['apres'])
     if isinstance(out.get('near'), list): out['near'] = ', '.join(map(str, out['near']))
+    if o.get('duplicate_of_feed_id') is not None:
+        out['map'] = False; out['map_note'] = f"duplicate of feed id {o['duplicate_of_feed_id']} (research follow-up 3 Dec 2026): kept in the data, not drawn"
     flag, note = confirm_of(o)
     if flag: out['confirm'] = True
     if note: out['confirm_note'] = note
@@ -103,11 +120,12 @@ def transport(t):
     lines = []
     for i, l in enumerate(t.get('lines') or []):
         stops = l.get('stops') if isinstance(l.get('stops'), list) else [{'name': s} for s in l.get('stops_towards_lift') or []]
-        stops = [{'name': s, 'lat': None, 'lon': None} if isinstance(s, str) else {k: s.get(k) for k in ('name', 'lat', 'lon')} for s in stops]
+        stops = [{'name': s, 'lat': None, 'lon': None} if isinstance(s, str) else {k: s.get(k) for k in ('name', 'lat', 'lon', 'first', 'last') if k in ('name', 'lat', 'lon') or s.get(k)} for s in stops]
         lid = l.get('id') or re.sub(r'[^a-z0-9]+', '-', f"{l.get('sub_pack') or ''} {l.get('name') or i}".lower()).strip('-')
         out = {'id': lid, 'name': l.get('name'), 'kind': 'bus', 'operator': l.get('operator'), 'season': season_of(l),
                'free': l.get('free_with_skipass'), 'first': l.get('first') or l.get('first_from_lift'), 'last': l.get('last') or l.get('last_from_lift'),
-               'frequency': l.get('frequency'), 'stops': stops}
+               'frequency': l.get('frequency'), 'every_min': l.get('every_min') if isinstance(l.get('every_min'), (int, float)) else None,
+               **({'every_min_windows': l['every_min_windows']} if l.get('every_min_windows') else {}), 'stops': stops}
         flag, note = confirm_of(l)
         if flag: out['confirm'] = True
         if note: out['confirm_note'] = note
@@ -118,7 +136,7 @@ def transport(t):
         if not a.get('nearest_stop'): continue
         stop = re.sub(r'\s*\([^)]*\)\s*$', '', a['nearest_stop']).strip()
         served = [l['id'] for l in lines if any((s.get('name') or '').strip().lower() == stop.lower() for s in l['stops'])]
-        access.append({'lift': a.get('lift_name') or a.get('lift_no'), 'lift_no': a.get('lift_no'), 'stop': stop, 'lines': ', '.join(served),
+        access.append({'lift': a.get('lift_name') or a.get('lift_no'), 'lift_no': a.get('lift_no'), 'stop': stop, 'lines': ', '.join(a['lines']) if isinstance(a.get('lines'), list) else (a.get('lines') or ', '.join(served)),
                        'walk_m': a.get('walk_m'), 'confirm': bool(a.get('confirm')), 'source': a.get('source')})
     return {'lines': lines, 'lift_access': access}
 
@@ -139,7 +157,7 @@ def main():
     head = lambda doc: {'area': slug, 'checked': doc.get('checked'), 'converted_by': 'source/pipeline/pack2app.py from research/pack/ (field names only; values unchanged)'}
     li, ru, hu, sp, tr = (L(f) for f in ('lifts_official.json', 'runs_official.json', 'huts.json', 'spots.json', 'transport.json'))
     out = {
-        'lifts_official.json': {**head(li), 'lifts': [lift(o) for o in li['lifts']]},
+        'lifts_official.json': {**head(li), 'lifts': [lift(o, resort_seasons(li)) for o in li['lifts']]},
         'runs_official.json': {**head(ru), 'runs': [run(o) for o in ru['runs']], 'validation_runs': [run(o) for o in ru.get('validation_runs', [])]},
         'huts.json': {**head(hu), 'huts': [place(o, ('name', 'sub_area', 'village', 'lat', 'lon', 'ele_m', 'hours', 'phone', 'website', 'apres', 'note', 'near', 'on_official_map')) for o in hu['huts']]},
         'spots.json': {**head(sp), 'spots': [place(o, ('name', 'village', 'sub_area', 'lat', 'lon', 'kind', 'hours', 'phone', 'website', 'address', 'note')) for o in sp['spots']]},

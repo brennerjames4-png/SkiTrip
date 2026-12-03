@@ -47,7 +47,98 @@
     "additional_z_bus_tanzerabfahrt_gondelbahnen": "2026-12-19 to 2027-03-13",
     "evening_runs_dates": "not stated in the folder text read"
    },
-   "fixed_s6": "season 19 Dec-13 Mar applies only to the additional Z bus (Tanzerabfahrt - Gondelbahnen); the Z timetable is valid 12 Dec 2026 to about 29 Mar 2027 per the 2026/27 folder https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf; evening-run dates not stated (S6 verifier). Times 08:40 / 16:50 / 17:15, 18:15, 19:15 match."
+   "fixed_s6": "season 19 Dec-13 Mar applies only to the additional Z bus (Tanzerabfahrt - Gondelbahnen); the Z timetable is valid 12 Dec 2026 to about 29 Mar 2027 per the 2026/27 folder https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf; evening-run dates not stated (S6 verifier). Times 08:40 / 16:50 / 17:15, 18:15, 19:15 match.",
+   "season_ranges": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-13",
+     "applies_to": "additional Z bus Feuring/Brixenbach -> Gondelbahnen Brixen (folder says 19.12.2026 to and including 13.03.2027)"
+    }
+   ],
+   "season_source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+   "season_checked": "2026-12-03",
+   "every_min": null,
+   "every_min_note": "Interval not printed in the folder (read 2026-12-03 through a summariser); no value set.",
+   "stops": [
+    {
+     "name": "Feuring",
+     "first": "08:48",
+     "last": null,
+     "first_source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+     "first_checked": "2026-12-03",
+     "confirm": true,
+     "confirm_note": "Read through a summariser from a table whose columns the summariser called ambiguous; 08:48 at Feuring and 08:20 at Tanzerabfahrt are the first runs of the additional Z bus towards the lift; 08:40 at Gondelbahnen Brixen is the first return departure. Check against the PDF before relying on it."
+    },
+    {
+     "name": "Feuring-Abzweigung",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Hubertus Apartments",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Brixenbach",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Brixenbachl / Winkl",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Maria-Luisenbad / Camping",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Grittlmühle/Hof",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Tanzerabfahrt",
+     "first": "08:20",
+     "last": null,
+     "first_source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+     "first_checked": "2026-12-03",
+     "confirm": true,
+     "confirm_note": "Read through a summariser from a table whose columns the summariser called ambiguous; 08:48 at Feuring and 08:20 at Tanzerabfahrt are the first runs of the additional Z bus towards the lift; 08:40 at Gondelbahnen Brixen is the first return departure. Check against the PDF before relying on it."
+    },
+    {
+     "name": "Reitlwirt",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Maria-Luisenbad / Camping",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Salvenpark / RE:MIND",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Brixnerwirt",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Gondelbahnen Brixen",
+     "first": "08:40",
+     "last": null,
+     "first_source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+     "first_checked": "2026-12-03",
+     "confirm": true,
+     "confirm_note": "Read through a summariser from a table whose columns the summariser called ambiguous; 08:48 at Feuring and 08:20 at Tanzerabfahrt are the first runs of the additional Z bus towards the lift; 08:40 at Gondelbahnen Brixen is the first return departure. Check against the PDF before relying on it."
+    }
+   ],
+   "stops_first_note": "Only 3 of 13 stops have a first time; the rest of the table is not readable (column alignment)."
   },
   {
    "id": "woergl-kitzbuehel",
@@ -55,14 +146,49 @@
    "village": "Brixental valley",
    "season": {
     "from": "2026-12-19",
-    "to": "until further notice, expected 2027-03-29"
+    "to": "until revoked, expected 2027-03-29",
+    "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+    "checked": "2026-12-03"
    },
-   "stops": null,
+   "stops": [
+    {
+     "name": "Wörgl Bahnhof",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Hopfgarten",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Westendorf",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Brixen im Thale",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Kirchberg",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Kitzbühel Bahnhof",
+     "first": null,
+     "last": null
+    }
+   ],
    "line_no": "Kfl. 4051 (folder text)",
    "free_with_skipass": true,
    "free_note": "free for passengers with a valid ski pass or guest card",
    "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
-   "confirm": "stops, frequency and times are not in what was read; regional lines 860/861 and the train are described on https://www.kitzbueheler-alpen.com/de/bri/aktuelles/bus-bahn.html"
+   "confirm": "stops, frequency and times are not in what was read; regional lines 860/861 and the train are described on https://www.kitzbueheler-alpen.com/de/bri/aktuelles/bus-bahn.html",
+   "stops_first_note": "Route towns as printed in the folder; the folder says the timetable is published separately, so no times.",
+   "every_min": null
   },
   {
    "id": "westendorf",
@@ -112,11 +238,66 @@
     "from": "20 Dec (year not stated)"
    },
    "source": "https://skiwelt.at/cz/spojeni.html",
-   "confirm": "year and last departure not stated"
+   "confirm": "year and last departure not stated",
+   "every_min": 5
+  },
+  {
+   "id": "brixen-evening",
+   "name": "Brixen im Thale extended ski bus (evening runs from Gondelbahnen Brixen)",
+   "village": "Brixen im Thale",
+   "stops": [
+    {
+     "name": "Gondelbahnen Brixen",
+     "first": "17:15",
+     "last": "19:15"
+    }
+   ],
+   "departures_from_gondelbahnen": [
+    "17:15",
+    "18:15",
+    "19:15"
+   ],
+   "every_min": 60,
+   "every_min_basis": "inferred from three hourly departures; the folder prints no interval",
+   "season": null,
+   "free_with_skipass": null,
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+   "checked": "2026-12-03",
+   "confirm": true,
+   "confirm_note": "Only the departure stop is recorded: the intermediate stops of the evening table could not be read reliably. Validity dates and fare are not stated for this table. Per-stop times beyond the departures at Gondelbahnen Brixen not readable."
   }
  ],
- "lift_access": null,
- "lift_access_note": "Not built: needs stop coordinates, which are not in the sources read (bus.skiwelt.at disallowed for crawlers; PDFs give names only). Main team: take the bus stops from the operator or VVT data.",
+ "lift_access": [
+  {
+   "lift_no": 1,
+   "lift_name": "6er Gondelbahn Hochbrixen",
+   "nearest_stop": "Gondelbahnen Brixen",
+   "walk_m": null,
+   "lines": [
+    "brixen-z",
+    "brixen-evening"
+   ],
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+   "checked": "2026-12-03",
+   "confirm": true,
+   "confirm_note": "The folder names the stop 'Gondelbahnen Brixen' (plural) as the last Z stop and first evening stop but does not print lift numbers. Lifts 1 and 11 are the two Brixen valley gondolas in lifts_official.json; assignment is by name only. The folder mentions the Hochbrixen gondola only for its ticket machines."
+  },
+  {
+   "lift_no": 11,
+   "lift_name": "8er- SkiWeltbahn",
+   "nearest_stop": "Gondelbahnen Brixen",
+   "walk_m": null,
+   "lines": [
+    "brixen-z",
+    "brixen-evening"
+   ],
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+   "checked": "2026-12-03",
+   "confirm": true,
+   "confirm_note": "Assigned by the plural stop name 'Gondelbahnen Brixen'; folder prints no lift number."
+  }
+ ],
+ "lift_access_note": "FOLLOW-UP 3 Dec 2026: only the Brixen gondola stop could be tied to lifts from a readable source (folder above). All other SkiWelt lifts still have no assigned stop: the Westendorf 2025/26 timetable and the Wilder Kaiser leaflet were not usable and bus.skiwelt.at is disallowed.",
  "village_links": [
   {
    "link": "Brixen/Hochbrixen <-> Westendorf",
@@ -165,6 +346,7 @@
   "Wilder Kaiser ski bus stops and times",
   "Westendorf 2026/27 timetable",
   "Hopfgarten / Itter / Kelchsau local buses",
-  "lift_access table (needs stop coordinates)"
+  "lift_access table (needs stop coordinates)",
+  "FOLLOW-UP 3 Dec 2026 (job A): Wilder Kaiser ski buses: no allowed 2026/27 source with stops and times found (bus.skiwelt.at disallowed; the Going leaflet is the late-season plan). Westendorf 2026/27: not found; only the 2025/26 timetable exists. Per-stop times for Brixen Z: 3 of 13 stops. GTFS: the shell could not reach open GTFS hosts. Suggested route: the Tyrol VVT GTFS feed is published via Mobilitaetsverbuende Oesterreich (data.mobilitaetsverbuende.at; Transitland shows the VVT feed with attribution 'Data source: Mobilitaetsverbuende Oesterreich OG - data.mobilitaetsverbuende.at'); confirm the licence on the portal."
  ]
 }

@@ -470,17 +470,17 @@
    "lat": 47.4824,
    "lon": 12.1956,
    "ele_m": null,
-   "hours": "Opens with the lifts; call ahead",
+   "hours": "Monday-Sunday 10:00-16:00, 2026-12-05 to 2027-04-04",
    "phone": null,
-   "website": null,
+   "website": "www.salvenmoos.at",
    "apres": false,
    "note": "Per the official hut list: directly at a mountain lift station.",
    "near": null,
    "on_official_map": true,
    "confirm": true,
-   "confirm_note": "ele_m not in the feed; near (lift/run) not in the feed; no opening hours in the feed; no phone published; S6: appears twice (Söll feed_id 374 and Scheffau feed_id 427) with identical coordinates; an official page lists Salvenmoos at Salvenberg 13/14, 6306 Söll, no phone. The Scheffau record is probably a wrong-village duplicate; confirm and drop one. Hut count 74 may really be 73 distinct huts.",
+   "confirm_note": "ele_m not in the feed; near (lift/run) not in the feed; no phone published; FOLLOW-UP 3 Dec 2026: official page https://www.skiwelt.at/en/soell/info/salvenmoos.html lists ONE Alpengasthof Salvenmoos at Salvenberg 13/14, 6306 Söll (no phone). Previous email from the feed was info@franzlhof.com; the page gives info@salvenmoos.at. Feed id 374 is the correct record.",
    "sources": [
-    "https://www.skiwelt.at/en/info/keatalm-skihuette/"
+    "https://www.skiwelt.at/en/soell/info/salvenmoos.html"
    ]
   },
   {
@@ -917,8 +917,10 @@
    "note": "Per the official hut list: directly at a mountain lift station, cash only.",
    "near": null,
    "on_official_map": true,
+   "map": false,
+   "map_note": "duplicate of feed id 374 (research follow-up 3 Dec 2026): kept in the data, not drawn",
    "confirm": true,
-   "confirm_note": "ele_m not in the feed; near (lift/run) not in the feed; no opening hours in the feed; no phone published; S6: appears twice (Söll feed_id 374 and Scheffau feed_id 427) with identical coordinates; an official page lists Salvenmoos at Salvenberg 13/14, 6306 Söll, no phone. The Scheffau record is probably a wrong-village duplicate; confirm and drop one. Hut count 74 may really be 73 distinct huts.",
+   "confirm_note": "ele_m not in the feed; near (lift/run) not in the feed; no opening hours in the feed; no phone published; FOLLOW-UP 3 Dec 2026: probable wrong-village duplicate of feed id 374 (Söll). The official page https://www.skiwelt.at/en/soell/info/salvenmoos.html names only Söll (Salvenberg 13/14, 6306 Söll) and does not mention Scheffau; the source URL this row cites (https://www.skiwelt.at/en/info/salvenmoos/) did not load on 2026-12-03. Row kept so counts stay unchanged: the owner decides to drop it (decision 5). If dropped, count_total 74 becomes 73.",
    "sources": [
     "https://www.skiwelt.at/en/info/salvenmoos/"
    ]

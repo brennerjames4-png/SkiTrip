@@ -811,26 +811,34 @@
    "lat": 47.4824,
    "lon": 12.1956,
    "ele_m": null,
-   "hours": "Opens with the lifts; call ahead",
-   "hours_ranges": [],
+   "hours": "Monday-Sunday 10:00-16:00, 2026-12-05 to 2027-04-04",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-04",
+     "days": "Mon-Sun",
+     "open": "10:00",
+     "close": "16:00"
+    }
+   ],
    "phone": null,
-   "email": "info@franzlhof.com",
-   "website": null,
+   "email": "info@salvenmoos.at",
+   "website": "www.salvenmoos.at",
    "apres": false,
    "apres_basis": "inferred from the name; confirm",
    "note": "Per the official hut list: directly at a mountain lift station.",
    "near": null,
    "on_official_map": true,
-   "source": "https://www.skiwelt.at/en/info/keatalm-skihuette/",
+   "source": "https://www.skiwelt.at/en/soell/info/salvenmoos.html",
    "feed_id": 374,
    "checked": "2026-12-03",
    "confirm": [
     "ele_m not in the feed",
     "near (lift/run) not in the feed",
-    "no opening hours in the feed",
     "no phone published",
-    "S6: appears twice (Söll feed_id 374 and Scheffau feed_id 427) with identical coordinates; an official page lists Salvenmoos at Salvenberg 13/14, 6306 Söll, no phone. The Scheffau record is probably a wrong-village duplicate; confirm and drop one. Hut count 74 may really be 73 distinct huts."
-   ]
+    "FOLLOW-UP 3 Dec 2026: official page https://www.skiwelt.at/en/soell/info/salvenmoos.html lists ONE Alpengasthof Salvenmoos at Salvenberg 13/14, 6306 Söll (no phone). Previous email from the feed was info@franzlhof.com; the page gives info@salvenmoos.at. Feed id 374 is the correct record."
+   ],
+   "address": "Salvenberg 13/14, 6306 Söll"
   },
   {
    "name": "Bar & Restaurant Hexenalm",
@@ -1565,8 +1573,9 @@
     "near (lift/run) not in the feed",
     "no opening hours in the feed",
     "no phone published",
-    "S6: appears twice (Söll feed_id 374 and Scheffau feed_id 427) with identical coordinates; an official page lists Salvenmoos at Salvenberg 13/14, 6306 Söll, no phone. The Scheffau record is probably a wrong-village duplicate; confirm and drop one. Hut count 74 may really be 73 distinct huts."
-   ]
+    "FOLLOW-UP 3 Dec 2026: probable wrong-village duplicate of feed id 374 (Söll). The official page https://www.skiwelt.at/en/soell/info/salvenmoos.html names only Söll (Salvenberg 13/14, 6306 Söll) and does not mention Scheffau; the source URL this row cites (https://www.skiwelt.at/en/info/salvenmoos/) did not load on 2026-12-03. Row kept so counts stay unchanged: the owner decides to drop it (decision 5). If dropped, count_total 74 becomes 73."
+   ],
+   "duplicate_of_feed_id": 374
   },
   {
    "name": "Kummereralm (Hut)",
@@ -2510,5 +2519,6 @@
    ]
   }
  ],
- "note_s6": "S6 verifier: icon_count_on_piste_map still null (piste map not read). 74 rows = count_total. 3 huts have no coordinates, ele_m null for all, near null for all. Duplicate map_no 27 (Hohe Salve summit, two huts) and 56 (Kaiserlounge/Bergkaiser) are probably real shared numbers; Salvenmoos is a duplicate (see record). Hut village names (Scheffau, Hopfgarten, Going) differ from build_hints village names (Scheffau am Wilden Kaiser, Hopfgarten im Brixental, Going am Wilden Kaiser)."
+ "note_s6": "S6 verifier: icon_count_on_piste_map still null (piste map not read). 74 rows = count_total. 3 huts have no coordinates, ele_m null for all, near null for all. Duplicate map_no 27 (Hohe Salve summit, two huts) and 56 (Kaiserlounge/Bergkaiser) are probably real shared numbers; Salvenmoos is a duplicate (see record). Hut village names (Scheffau, Hopfgarten, Going) differ from build_hints village names (Scheffau am Wilden Kaiser, Hopfgarten im Brixental, Going am Wilden Kaiser).",
+ "note_followup": "3 Dec 2026: Salvenmoos is one hut (Söll, feed id 374); Scheffau row (feed id 427) is a duplicate. Answer for owner decision 5: drop the Scheffau row."
 }

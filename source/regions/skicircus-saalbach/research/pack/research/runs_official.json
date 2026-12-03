@@ -3751,5 +3751,48 @@
    "note": "separate Ski ALPIN CARD area"
   }
  ],
- "map_read_status": "Piste map not read for run names: the run-name pass could not open the JPG in a browser tab. sub_area is set from code blocks (see each run sub_area_basis); names, lengths and drops remain null. Open item for Session 6 / main team."
+ "map_read_status": "Piste map not read for run names: the run-name pass could not open the JPG in a browser tab. sub_area is set from code blocks (see each run sub_area_basis); names, lengths and drops remain null. Open item for Session 6 / main team.",
+ "followup_20261203": {
+  "names": {
+   "finding": "The Skicircus replaced colloquial piste names by numbers when it introduced its new slope guidance system; the 138 numbered runs therefore have no official names to fill. Names stay null.",
+   "sources": [
+    "https://saalbach.com/en/service/stories/ski-this-way_m_326564",
+    "https://www.saalbach.com/en/winter/ski-resort/piste-guiding-system"
+   ],
+   "detail": "The saalbach.com story says the slope numbers follow international models and that pistes lost their colloquial names (examples named there are old names that are no longer official). The piste-guiding-system page says the slopes are numbered clockwise like the zones and does not list names.",
+   "checked": "2026-12-03",
+   "confirm": false
+  },
+  "zones": {
+   "letters": {
+    "A": "Schattberg",
+    "B": "Zwölferkogel",
+    "C": "Hochalm",
+    "D": "Reiterkogel",
+    "E": "Reckmoos",
+    "F": "Streuböden",
+    "G": "Bernkogel",
+    "H": "Kohlmais",
+    "I": "Schönleiten",
+    "L": "Asitz"
+   },
+   "source": "https://www.saalbach.com/en/winter/ski-resort/piste-guiding-system",
+   "note": "Page speaks of 10 alphanumerical zones and lists the letters above (no J). It does not say which village each zone belongs to.",
+   "checked": "2026-12-03"
+  },
+  "zone_a_sub_area": {
+   "finding": "No allowed source states whether the 21 zone-A (Schattberg, runs 1-15) runs belong to Saalbach or Hinterglemm. Neither the piste-guiding-system page nor the 'ski this way' story says. The pack's own lifts_official.json already splits zone-A lifts between Saalbach (A1, A2, A5, A6, A10, A11, A12) and Hinterglemm (A3, A4, A7, A8, A9), so zone A spans both sides and a single side cannot be derived. sub_area stays null with confirm.",
+   "sources": [
+    "https://www.saalbach.com/en/winter/ski-resort/piste-guiding-system",
+    "https://saalbach.com/en/service/stories/ski-this-way_m_326564"
+   ],
+   "checked": "2026-12-03",
+   "confirm": true
+  },
+  "length_drop": {
+   "finding": "Official length and drop per run: not on any allowed page read (saalbach.com live list, circuits page, piste-guiding-system page give codes, colours and zones only). Left null.",
+   "checked": "2026-12-03",
+   "confirm": true
+  }
+ }
 }

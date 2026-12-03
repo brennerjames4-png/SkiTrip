@@ -63,7 +63,18 @@
    "note": "From the 2024 leaflet; runs daily from about 08:00-08:30 until the lifts close",
    "stops": null,
    "confirm": true,
-   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf"
+   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf",
+   "every_min": 15,
+   "service_window": {
+    "from": "08:30",
+    "to": "lifts close (08:00 in February)",
+    "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf",
+    "checked": "2026-12-03"
+   },
+   "free_with_skipass": null,
+   "free": true,
+   "leaflet_year": null,
+   "every_min_note": "Leaflet text 'about one bus every 15 min'. Leaflet file name says 2024; the year is not printed, and 2026/27 operation is not confirmed."
   },
   {
    "sub_pack": "chatel",
@@ -71,7 +82,16 @@
    "frequency": "about every 20 min",
    "stops": null,
    "confirm": true,
-   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf"
+   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf",
+   "every_min": 20,
+   "service_window": {
+    "from": "08:30",
+    "to": "lifts close (08:00 in February)",
+    "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf",
+    "checked": "2026-12-03"
+   },
+   "free": true,
+   "every_min_note": "Leaflet text 'about one bus every 20 min'; same leaflet-year caveat."
   },
   {
    "sub_pack": "chatel",
@@ -79,7 +99,16 @@
    "frequency": "about every 15 min",
    "stops": null,
    "confirm": true,
-   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf"
+   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf",
+   "every_min": 15,
+   "service_window": {
+    "from": "08:30",
+    "to": "lifts close (08:00 in February)",
+    "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf",
+    "checked": "2026-12-03"
+   },
+   "free": true,
+   "every_min_note": "Leaflet text 'about one bus every 15 min'; same leaflet-year caveat."
   },
   {
    "sub_pack": "switzerland",
@@ -93,7 +122,54 @@
    ],
    "season": "2026-12-19 to 2027-04-04",
    "frequency": "every 15 min high season; line 2 every 30 min low season",
-   "fixed_s6": "replaced \"2024/25 dates seen only\": regiondentsdumidi.ch page states the shuttle runs 19 Dec 2026 - 4 Apr 2027 (fetched 2026-12-03 by verifier)"
+   "fixed_s6": "replaced \"2024/25 dates seen only\": regiondentsdumidi.ch page states the shuttle runs 19 Dec 2026 - 4 Apr 2027 (fetched 2026-12-03 by verifier)",
+   "season_from_to": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "free": true,
+   "free_source": "https://www.regiondentsdumidi.ch/en/589741-ski-bus-morgins-7057",
+   "every_min_by_period": {
+    "line_2_high": {
+     "every_min": 15,
+     "ranges": [
+      [
+       "2026-12-19",
+       "2027-01-08"
+      ],
+      [
+       "2027-02-08",
+       "2027-03-05"
+      ],
+      [
+       "weekends to 2027-03-29"
+      ]
+     ]
+    },
+    "line_2_low": {
+     "every_min": 30,
+     "ranges": [
+      [
+       "2027-01-11",
+       "2027-02-05",
+       "Mon-Fri"
+      ],
+      [
+       "2027-03-08",
+       "2027-03-26",
+       "Mon-Fri"
+      ],
+      [
+       "2027-03-30",
+       "2027-04-04",
+       "daily"
+      ]
+     ]
+    }
+   },
+   "morgins_gondola_stop": "Gondola side (in front of the bridge to the ticket offices): buses toward Corbeau chairlift and En Archoz; junction in front of the Carillon: buses toward Morgins Lake.",
+   "stops_first_note": "Only the Morgins gondola stop is described on the page; the full stop sequence and per-stop times are in a 'Schedule 2026-2027' PDF that could not be read.",
+   "followup_checked": "2026-12-03"
   },
   {
    "sub_pack": "switzerland",
@@ -116,5 +192,8 @@
  ],
  "lift_access": null,
  "lift_access_note": "not built: no stop coordinates or lift base coordinates read this session",
- "cross_border_links_on_feed": "see links_official.json (29 link rows: Avoriaz-Châtel, Avoriaz-Les Crosets via Chavanette / Les Cases / Mossettes, Châtel-Morgins, Châtel-Torgon, Les Crosets-Morgins, Champoussin-Morgins, Morzine-Les Gets, La Chapelle-Torgon, etc.)"
+ "cross_border_links_on_feed": "see links_official.json (29 link rows: Avoriaz-Châtel, Avoriaz-Les Crosets via Chavanette / Les Cases / Mossettes, Châtel-Morgins, Châtel-Torgon, Les Crosets-Morgins, Champoussin-Morgins, Morzine-Les Gets, La Chapelle-Torgon, etc.)",
+ "gaps": [
+  "FOLLOW-UP 3 Dec 2026 (job A): none of the 11 Portes du Soleil lines got a stop list with times. Per-stop times need the operators' PDFs (Morgins 'Schedule 2026-2027', Châtel leaflet has no per-stop times for lines 1-3, Morzine shuttle page has only route descriptions and summer 2022 dates) or the Haute-Savoie GTFS (transport.data.gouv.fr 'Réseau interurbain - Haute-Savoie (74)', file GTFS_haute_savoie.zip, listed 2026-09-10 to 2027-08-31; the listing page shows 'Licence Ouverte 2.0' for the sister Transdev Mont Blanc Bus datasets - confirm the licence on the dataset page before use). The shell could not download any GTFS file this session."
+ ]
 }

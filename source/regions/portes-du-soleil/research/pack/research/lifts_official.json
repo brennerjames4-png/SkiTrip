@@ -3150,5 +3150,245 @@
   }
  ],
  "confirm": true,
- "confirm_note": "S6: base_m/top_m/length_m/ride_min are null for all rows except Chavannes Express base/top (Les Gets, unverified); seats only from the code prefix. Needs 2026/27 piste map or operator pages."
+ "confirm_note": "S6: base_m/top_m/length_m/ride_min are null for all rows except Chavannes Express base/top (Les Gets, unverified); seats only from the code prefix. Needs 2026/27 piste map or operator pages.",
+ "sector_seasons_2026_27": {
+  "note": "Season dates per resort for winter 2026/27, first read 3 Dec 2026. Dates are 'subject to snow conditions' on every source. No source read gives per-lift opening or last-ride times (see hours_followup).",
+  "domain": {
+   "from": "2026-12-19",
+   "to": "2027-04-18",
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+   "checked": "2026-12-03",
+   "confirm": true,
+   "confirm_note": "A search snippet of the same page shows 'From 11 December 2026 to 18 April 2027'; the page read in full says 19 December. 11 Dec is the Avoriaz opening (seeavoriaz.com, seemorzine.com)."
+  },
+  "resorts": [
+   {
+    "resort": "Abondance",
+    "sub_pack": null,
+    "open_from": "2026-12-19",
+    "close": null,
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "checked": "2026-12-03",
+    "confirm": true
+   },
+   {
+    "resort": "Avoriaz / Montriond",
+    "sub_pack": "france",
+    "partial_open": [
+     "2026-12-05",
+     "2026-12-06"
+    ],
+    "open_from": "2026-12-11",
+    "close": "2027-04-18",
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "close_source": "https://www.seemorzine.com/lifts/dates",
+    "checked": "2026-12-03",
+    "confirm": true,
+    "confirm_note": "Open date from the operator-side page; close date from seemorzine.com (third-party travel site)."
+   },
+   {
+    "resort": "Morzine",
+    "sub_pack": "france",
+    "open_from": "2026-12-19",
+    "close": "2027-04-04",
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "close_source": "https://www.seemorzine.com/lifts/dates",
+    "checked": "2026-12-03",
+    "confirm": true,
+    "confirm_note": "Close date from seemorzine.com (third-party travel site)."
+   },
+   {
+    "resort": "Les Gets",
+    "sub_pack": "france",
+    "pre_opening": [
+     "2026-12-12",
+     "2026-12-13"
+    ],
+    "open_from": "2026-12-19",
+    "close": "2027-04-11",
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "close_source": "https://www.seemorzine.com/lifts/dates",
+    "checked": "2026-12-03",
+    "confirm": true,
+    "confirm_note": "Pre-opening weekend 'weather permitting'. Close date from seemorzine.com; lesgets.com not used (hours page excluded by brief)."
+   },
+   {
+    "resort": "Roc d'Enfer / Saint-Jean-d'Aulps",
+    "sub_pack": "france",
+    "open_from": "2026-12-19",
+    "close": null,
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "checked": "2026-12-03",
+    "confirm": true
+   },
+   {
+    "resort": "Châtel",
+    "sub_pack": "chatel",
+    "partial_open": [
+     "2026-12-05",
+     "2026-12-06"
+    ],
+    "partial_open_range": [
+     "2026-12-11",
+     "2026-12-18"
+    ],
+    "open_from": null,
+    "close": null,
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "checked": "2026-12-03",
+    "confirm": true,
+    "confirm_note": "Page gives partial opening (weekend 5-6 Dec with the Avoriaz link; Linga / Pré la Joux sector partly 11-18 Dec) and no full-opening or closing date. Whole-domain date 19 Dec assumed by the app only if the owner agrees."
+   },
+   {
+    "resort": "La Chapelle-d'Abondance",
+    "sub_pack": "chatel",
+    "open_from": "2026-12-19",
+    "close": null,
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "checked": "2026-12-03",
+    "confirm": true
+   },
+   {
+    "resort": "Torgon",
+    "sub_pack": null,
+    "open_from": "2026-12-19",
+    "close": null,
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "checked": "2026-12-03",
+    "confirm": true,
+    "confirm_note": "skiinfo.fr (aggregator) gives 2027-01-02 for Torgon; the operator-side page says 19 Dec. Not settled."
+   },
+   {
+    "resort": "Morgins / Champoussin",
+    "sub_pack": "switzerland",
+    "partial_open": [
+     "2026-12-12",
+     "2026-12-13"
+    ],
+    "open_from": "2026-12-18",
+    "close": "2027-04-04",
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "close_source": "https://www.skipass-pds-ch.ch/en/timetable-winter",
+    "checked": "2026-12-03",
+    "confirm": false
+   },
+   {
+    "resort": "Champéry / Les Crosets",
+    "sub_pack": "switzerland",
+    "partial_open": [
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08"
+    ],
+    "open_from": "2026-12-18",
+    "close": "2027-04-11",
+    "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "close_source": "https://www.skipass-pds-ch.ch/en/timetable-winter",
+    "checked": "2026-12-03",
+    "confirm": false,
+    "confirm_note": "Page: Champéry cable car, Planachaux, Mossettes and Grand-Conche chairlifts from Fri 2026-12-11; 'entire Swiss ski area 18 December'. Swiss operator page: Swiss resort opens Fri 2026-12-18, Portes du Soleil Sat 2026-12-19."
+   }
+  ]
+ },
+ "hours_followup": {
+  "finding": "Per-lift opening time and last ride: not published as text on any page read. en.portesdusoleil.com/openings page states no lift times and links a separate 'Lift opening hours' page that returned only a season banner; skipass-pds-ch.ch winter 2026/27 page gives season dates and ticket-office hours only (Champéry 08:15-16:45, Les Crosets 08:15-16:45, Morgins 08:15-16:45, Champoussin 08:30-14:00, Grand-Paradis 08:30-13:30, La Chapelle 08:45-13:00 from 2026-12-19: these are ticket-office hours, NOT lift hours) and one lift time (Les Crosets chairlift 09:00-16:20 daily until 2026-12-04). skipass-avoriaz.com page holds no times.",
+  "resort_wide_rules": [
+   {
+    "resort": "Avoriaz / Morzine",
+    "rule": "Prodains Express generally 09:00-17:00 for skiers (pedestrians 07:00-21:00); other lifts approximately 09:00-16:00 daily",
+    "source": "https://www.seemorzine.com/lifts/dates",
+    "checked": "2026-12-03",
+    "confirm": true,
+    "confirm_note": "Third-party travel site, approximate wording ('approximately'); not an operator page. Not copied onto lifts."
+   }
+  ],
+  "swiss_chairlift_pre_season": {
+   "lift": "Les Crosets chairlift",
+   "opens": "09:00",
+   "last_ride": "16:20",
+   "to": "2026-12-04",
+   "source": "https://www.skipass-pds-ch.ch/en/timetable-winter",
+   "checked": "2026-12-03",
+   "confirm": true,
+   "confirm_note": "Pre-season only (ends 4 Dec 2026); the summariser reported it as 'open daily from 9:00 a.m. to 4:20 p.m.'."
+  },
+  "blocked_not_used": [
+   "lesgets.com lift hours (excluded by brief)",
+   "skipass-pds-ch.ch 2024/25 per-lift tables seen in a search snippet are an old season and were not used"
+  ],
+  "checked": "2026-12-03"
+ },
+ "torgon": {
+  "status": "list for owner decision 2 (placement not decided); kept apart from the 147 rows so count_total stays 147",
+  "lifts": [
+   {
+    "name": "Tronchey",
+    "code": "TSD4",
+    "type": "detachable chairlift",
+    "type_letter": "c",
+    "seats": 4,
+    "built": 1995,
+    "manufacturer": "Von Roll"
+   },
+   {
+    "name": "Fignards",
+    "code": "TKE1",
+    "type": "drag lift (reel)",
+    "type_letter": "s",
+    "built": 1992,
+    "manufacturer": "Leitner"
+   },
+   {
+    "name": "Chaux Longe",
+    "code": "TKE1",
+    "type": "drag lift (reel)",
+    "type_letter": "s",
+    "built": 1992,
+    "manufacturer": "Baco",
+    "note": "renovated 2015"
+   },
+   {
+    "name": "Djeu des Têtes",
+    "code": "TKE1/2",
+    "type": "drag lift (reel)",
+    "type_letter": "s",
+    "built": 1992,
+    "manufacturer": "Leitner"
+   },
+   {
+    "name": "Conche 2000",
+    "code": "TKE2",
+    "type": "drag lift (reel)",
+    "type_letter": "s",
+    "built": 1987,
+    "manufacturer": "Leitner"
+   },
+   {
+    "name": "Tour de Don",
+    "code": "TKE1",
+    "type": "drag lift (reel)",
+    "type_letter": "s",
+    "built": 1978,
+    "manufacturer": "Baco",
+    "note": "renovated 2014"
+   }
+  ],
+  "fields_null": [
+   "number",
+   "base_m",
+   "top_m",
+   "length_m",
+   "ride_min",
+   "hours"
+  ],
+  "source": "https://www.passionportesdusoleil.com/torgon/remontees-mecaniques",
+  "source_type": "enthusiast database (not the operator); the page has a 'dismantled lifts' section so it is dated",
+  "also": "https://www.skiinfo.fr/valais/torgon/plans-des-pistes (aggregator): 7 lifts = 1 four-seat chair + 6 drag lifts/carpets, 6 pistes, 1150-2001 m",
+  "checked": "2026-12-03",
+  "confirm": true,
+  "confirm_note": "Six current lifts on the enthusiast page vs seven on skiinfo.fr: one lift (probably a beginner carpet) is missing from this list. No allowed operator page with a Torgon lift list could be opened (en.portesdusoleil.com Torgon lift page returned an error). Altitudes, lengths and ride times not on the page: null, not guessed.",
+  "runs": null,
+  "runs_note": "Torgon run names/colours: not found from an allowed source this session (skiinfo.fr aggregator states '6 pistes' only)."
+ }
 }
