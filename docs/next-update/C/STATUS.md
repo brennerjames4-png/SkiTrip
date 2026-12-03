@@ -57,21 +57,24 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
 
 ## How it plans (PLAN §6)
 
-1. **Candidate loops**: any lift bottom you can reach within 20 min without a lift, then the lift, then a cached descent tree from the top to every lift bottom. A loop counts only if it has at least 150 m of runs, stays inside the level's pool, and every run on it is open that day.
+1. **Candidate loops**: any lift bottom you can reach within 10 min on runs and walks (no lift, no bus), then the lift, then a cached descent tree from the top to every lift bottom. A loop counts only if it has at least 150 m of runs and at most 5 min of walking, stays inside the level's pool, and every run on it is open that day. A loop is the lift plus the named runs skied (the same runs to another bottom count as the same loop).
 2. **Scoring**: each loop's score combines:
    - skiing per minute (by day type) and gentleness;
    - sun, snow label and the spring penalty;
    - the cold or windy top penalty;
    - quiet runs (the main way down is avoided at 15:00–16:30), views and long runs;
-   - a repeat penalty and an explore bonus;
+   - a repeat penalty that grows with each repeat (−(rep + .1) × n × (1 + n/2) for the n-th repeat of a loop, −.05 × m × (1 + m/2) for the m-th ride of a lift) and an explore bonus;
+   - −.03 per minute of walking on the loop;
    - the must-do;
    - look-ahead to lunch and to the finish.
 3. **Rules each loop must pass**:
    - the exact path walker obeys lift hours (with waits for the first ride) and boards every lift at least 30 min before its last ride;
    - it must end where the finish can still be reached at the level. Within 90 min of the deadline the way home is checked with `route()` itself;
-   - it must not end in a dead end (no other loop at the level can start there).
-4. **Transfers** when nothing can be skied from the current spot. **Backtracking** loop by loop if the way home fails.
-5. **Lunch** at an open hut near the chosen time. Hours are read from the hut's text; if there are none it says "check hours". Après-only, evening-only, off-piste and out-of-season huts are left out. The hut is reached by a level-safe access point within 150 m.
+   - it must not end in a dead end (no other loop at the level can start there);
+   - **variety caps** (Lead review 3 Dec): at most 6 laps of one loop a day, 4 when its skiing takes under 4 min, 3 under 1.5 min; at most (the lift's longest loop's cap + 2) rides of one lift on loops; at most 60 min of walking on loops a day; Beginners: once lifts pass 60 min, lift time stays under 70 % of skiing + lifts. Laps ridden before a re-plan count towards the caps.
+4. **Zone moves**: when less than 1,500 m of level-safe runs are left to ski "here" (a small zone, or its loops at their caps), the planner looks for the richest zone within 60 min by lifts up or down, level-safe runs, walks and buses, routed with `route()` and the level rule. Zone value is the metres of distinct runs on loops still open to the rider; a zone must be worth 1.5 × here and 800 m more, and each minute of travel costs 50 m. A move must leave something to ski on arrival and still reach the finish 40 min before the finish time. It must not ride a lift and then ski runs already skied that day (that would be a lap in disguise). The card says how: "Take Valley Gondola up to the beginner slopes at Beta, 10 min" or "Take X down, Y up and the ski bus to the beginner slopes at Z, 29 min". Zone moves and transfers share 75 min of travel a day. **Transfers** (the nearest bottom with loops left) when nothing at all can be skied here. **Backtracking** loop by loop if the way home fails.
+5. **Shorter day**: when the caps stop the day early (under the day type's low target, less 15 min), the plan ends and says "Beginner terrain here is small: this is a shorter day (N min of skiing, M min on lifts) rather than more laps of the same runs.", naming larger zones of that level elsewhere in the area if there are any. A day that ends over an hour before lunch has no lunch warning.
+6. **Lunch** at an open hut near the chosen time. Hours are read from the hut's text; if there are none it says "check hours". Après-only, evening-only, off-piste and out-of-season huts are left out. The hut is reached by a level-safe access point within 150 m.
 
 ## Tuning (record of the numbers)
 
@@ -83,23 +86,29 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
 | progress | 210–270 | 60 / 30 / 20 | 1 × 15 | at most 1 loop in 4 a step up (intermediates only; reds/blues ≤ 42 % pitch50, never blacks or ski routes) |
 | explore | 240–330 | 60 / 30 / 20 | 1 × 15 | repeat .4, explore .5 |
 
-- **Active time**: minutes of skiing, lifts and connections. Lunch, breaks and lift waits are not counted.
+- **Active time**: minutes of skiing and lifts. Walks, buses, lunch, breaks and lift waits are not counted (until 3 Dec walks counted, and plans filled the day with walking: Livigno beginners walked about 4 h).
+- **Variety** (3 Dec): loop cap 6 / 4 (skiing < 4 min) / 3 (< 1.5 min); lift cap = longest loop's cap + 2; repeat penalty −(rep + .1) × n × (1 + n/2); walking on loops ≤ 60 min a day, −.03 per minute; a way down walks ≤ 5 min; Beginner lift share ≤ 70 % after the first 60 min of lifts.
+- **Zones** (3 Dec): look for a move below 1,500 m left here; move within 60 min, for 1.5 × here and +800 m, 50 m per travel minute; zone moves + transfers ≤ 75 min a day; arrive with something to ski and 40 min of slack to the finish.
 - **Pace by level**: Beginner × 1.6, Intermediate × 1.25, Advanced and Advanced Plus × 1. These multiply the graph's ski times.
 - **Spare**: 30 min before each lift's last ride.
 - **Lunch window**: from 30 min before to 25 min after the chosen time when possible.
-- **"Here"**: lift bottoms within 20 min without a lift.
+- **"Here"**: lift bottoms within 10 min on runs and walks (no lift, no bus).
 
-## Results: headless harness, 48 seeded plans per area, 20 Jan 2027, every check passing
+## Results: headless harness, 48 seeded plans per area, 20 Jan 2027, every check passing (after the variety fix, 3 Dec)
+
+Averages over the plans that ski. Skiing / lift minutes, the most laps of one loop, and plans with a zone move or a "shorter day":
 
 | Area | Beginner | Intermediate | Advanced | Advanced Plus | ms per plan |
 |---|---|---|---|---|---|
-| Campiglio | 7/12 ski · 20 km · 36 lifts | 12/12 · 33 km · 5,900 m | 10/12 · 32 km · 7,800 m | 12/12 · 36 km | 2–13 |
-| Livigno | 11/12 · 3.6 km · 9 lifts | 11/12 · 12 km | 12/12 · 11 km | 11/12 · 11 km | 3–11 |
-| Arlberg | **0/12** (known gap, warned) | 11/12 · 28 km | 12/12 · 24 km | 12/12 · 25 km | 3–26 |
-| Les 3 Vallées | 11/12 · 11 km · 26 lifts | 12/12 · 25 km | 12/12 · 28 km | 12/12 · 24 km | 9–51 |
-| Tignes | 11/12 · 14 km · 19 lifts | 10/12 · 15 km | 10/12 · 29 km | 11/12 · 30 km | 3–23 |
+| Campiglio | 7/12 · 2.3 km · ski 11 / lifts 23 · laps ≤ 4 · 7 shorter | 10/12 · 31 km · 102 / 98 · ≤ 6 · 9 moves | 10/12 · 44 km · 122 / 168 · ≤ 5 | 12/12 · 44 km · 122 / 160 · ≤ 5 | 2–17 |
+| Livigno | 11/12 · 4.4 km · 20 / 62 · ≤ 4 · 10 shorter | 11/12 · 25 km · 89 / 111 · ≤ 6 | 12/12 · 28 km · 85 / 141 · ≤ 4 | 11/12 · 22 km · 67 / 127 · ≤ 6 | 3–13 |
+| Arlberg | **0/12** (known gap, warned) | 11/12 · 29 km · 98 / 113 · ≤ 4 | 12/12 · 37 km · 102 / 148 · ≤ 3 | 12/12 · 36 km · 100 / 142 · ≤ 2 | 4–36 |
+| Les 3 Vallées | 11/12 · 7.0 km · 33 / 68 · ≤ 6 · 9 shorter | 12/12 · 40 km · 138 / 122 · ≤ 3 | 12/12 · 45 km · 128 / 146 · ≤ 3 | 12/12 · 42 km · 120 / 144 · ≤ 6 | 16–89 |
+| Tignes | 11/12 · 10.6 km · 47 / 71 · ≤ 6 · 10 shorter | 10/12 · 14 km · 50 / 80 · ≤ 4 · 9 shorter | 10/12 · 38 km · 107 / 141 · ≤ 6 | 11/12 · 35 km · 101 / 128 · ≤ 6 | 6–25 |
 
-- **Active time**: averages 281–305 min across these mostly classic-type random plans.
+- **Before the fix** (same harness): beginner days were full-length laps or walks: Campiglio beginners 36 lift rides a day (Bamby 23 times per loop), Livigno beginners 3.6 km with about 4 h of walking. km were lower for every level (e.g. Les 3 Vallées intermediates 25 → 40 km) because walking counted as active time.
+- **Active time** (skiing + lifts) now averages 200–290 min for Intermediate and above. Beginner days are mostly shorter days, and say so.
+- **Walking budget trade-off**: without the 60 min walking cap Tignes intermediates would get 183 min instead of 130 (their loops need walks between lifts); kept at 60 min.
 - **Plans without skiing**: these start where nothing at the level can be reached (a town, a far base). Each carries a warning that names where the level's runs are.
 - **What the harness checks on every plan**:
   - every vertex of every step against the level limits (colour and pitch50, the GLO-30 margin included, connections included);
@@ -108,10 +117,11 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
   - lunch at a hut with matching hours and phone;
   - off-piste suppression in 8 bulletin states × 3 rider set-ups;
   - determinism (twice, with the cache cleared);
-  - a live lift closure leading to `check()` and `replan()` without that lift, and the behind / on-time check.
+  - a live lift closure leading to `check()` and `replan()` without that lift, and the behind / on-time check;
+  - variety: no loop more than 6 times and no lift more than 8 times on loops (from the ride cards), `plan.laps` matches the cards, Beginner loops at most 70 % lift riding once past 75 min of lifts, zone cards in the "Take … to the … slopes at …" form.
 
 **Tests:**
-- `tests/dayplan/dayplan.test.mjs`: 17 pure tests on a fixture area using the page's real `route()`.
+- `tests/dayplan/dayplan.test.mjs`: 20 pure tests on a fixture area using the page's real `route()` (lap caps and the shorter day; a zone move up a gondola to a richer beginner zone and back down; laps carried into a re-plan).
 - `tests/dayplan/areas.test.mjs`: the five-area harness (`PLANS=n`, `DP_STATS=1`, `DP_DUMP=file`; about 55 s for 48 plans).
 
 ## Screens (Builder C2, `source/app/dayplan_ui.js`)
@@ -142,7 +152,8 @@ Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it sha
 
 - **Arlberg beginners: no plan.** With the GLO-30 margin the beginner limit is 17 %. The Gampen nursery descent ends at the Kapall base, and Mattun doesn't lead back. Every Arlberg beginner plan says so. Kept as `KNOWN_GAPS` in the harness.
 - **Campiglio beginners**: no beginner terrain around Madonna itself. Plans from there transfer, or warn.
-- **Beginners lap small areas**: the plan warns "repeats X N times" when it does.
+- **Small beginner zones give short days** (Campiglio Bamby: 4 laps, 8 min of skiing; Livigno, Les 3 Vallées, Tignes beginners: mostly 1–2 h). That is the data under the 22 % rule plus the caps; the plan says so and names larger zones when there are any.
+- **One way down per lift and bottom**: the descent tree keeps the best path to each bottom, so a second run between the same lift and bottom (fixture: Wide Way beside Meadow) is never offered.
 - **Beginner lunch**: many huts can't be reached on beginner runs, so the plan suggests a packed lunch.
 - **"No way back" warnings**: when the finish can't be reached at the level, the plan keeps you near the lifts and says to take a lift down, the bus or a taxi.
 - **Weather in the harness**: it uses a synthetic forecast. In the page, temperatures come from E's profile (`window.__wx.state.P`). Without one the plan says "No weather forecast here".
@@ -150,7 +161,7 @@ Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it sha
 - **Book ahead** is a heuristic: a sit-down hut, not self-service and not "no reservations", where the hours mention booking or arrival is 11:45–13:30.
 
 - **Screens, not done:** no edit of single steps (change answers and re-plan instead); the group items are written as new items each time Save is tapped on a new plan (the button is off once saved; an older saved plan isn't replaced); "20+ min behind" needs GPS on the plan (no GPS: no lateness offer, closures still are).
-- **Campiglio Beginner from Madonna** laps the Bamby area many times (the core warns "repeats Bamby 23 times"); picking another start lift gives more variety.
+- **Campiglio Beginner from Madonna** (fixed 3 Dec): it used to lap Bamby 23 times per loop (46 rides, 1 h 25 skiing vs 3 h 36 lifts). It now does 4 laps (8 min of skiing, 19 min on lifts) and says the beginner terrain is small. No richer beginner zone can be reached from Bamby on beginner runs and lifts: Grual (Pinzolo) is the only other loop, and its ways down don't lead back to a finish.
 - **Off-piste chips** of B's slope overlay float over the bottom of the plan list when the overlay is on (B's UI, not changed here).
 
 ## Owner questions
@@ -158,7 +169,8 @@ Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it sha
 1. Should the GLO-30 margin (5 points) also apply to the intermediate limit? It applies only to Beginner now, as in the brief. Applying it would drop Arlberg's intermediate share from 27 % to 17 % of runs.
 2. Arlberg beginners: should the plan say "no beginner day here", or allow the Gampen descent with a lift down?
 3. Progress days: intermediates only for now; a beginner gets a note. Is that right?
-4. Skiing time in the day types is counted as active time (skiing + lifts + connections). Is that the intended reading of "Classic ~4–5 h"?
+4. Skiing time in the day types is counted as active time (skiing + lifts; walks no longer count). Is that the intended reading of "Classic ~4–5 h"?
+8. Variety caps (3 Dec, tune): 6 laps of one loop (4 / 3 for very short loops), 60 min of walking on loops, Beginner lift share 70 %. They make small-zone beginner days short (Campiglio from Bamby: 4 laps). Is that the right trade, or should nursery lifts allow more laps?
 5. Book-ahead heuristic as above: is that acceptable?
 6. Saving a plan twice (e.g. after a re-plan): add new items (now) or replace the earlier day-plan items for that day?
 7. Re-plan offer when 20+ min behind: keep 20 min, or make it depend on the day type (e.g. later for Chill)?
