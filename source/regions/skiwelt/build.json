@@ -1,0 +1,275 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run it through build.py (python source/regions/skiwelt/build.py), which reads the run number from OSM names and drops the ref of OSM ways whose number several official rows share (see build.py and prep_research.py). step: terrain grid (m). liftAreas: the pack's build_hints (lift number -> sub-area), without 39, 73 and 74 (out of scope). numberedAreas: all six; SkiWelt numbers runs after their lift across the whole area, so numbersUnique is on. villages: boxes [s, w, n, e] for OSM buildings and streets, sized from the OSM buildings nearest each village's place node (2nd-98th percentile + 60 m; Area Builder 3 Dec 2026). towns: labels at the main lift base of each village (routing endpoints); Kelchsau and Kirchberg as place labels (no drawn SkiWelt lift in the village). walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "step": 50,
+ "stepNote": "50 m: the box is about 20 x 22 km (Kelchsau in the south-west to Going in the north-east), 400 x 446 = 178k nodes (Les 3 Vallées 201k at 46 m, Ski Arlberg 196k at 45 m). Each area is downloaded on its own, so the published area should stay at or under about 2.5 MB.",
+ "liftAreas": {
+  "Brixen im Thale": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "17",
+   "18"
+  ],
+  "Hopfgarten / Itter / Kelchsau": [
+   "20",
+   "22",
+   "30",
+   "21",
+   "23",
+   "24",
+   "25",
+   "27b",
+   "27a",
+   "31",
+   "33",
+   "36"
+  ],
+  "Söll": [
+   "26",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "51",
+   "57",
+   "58",
+   "59"
+  ],
+  "Ellmau / Going": [
+   "80",
+   "81",
+   "82",
+   "84",
+   "86",
+   "88",
+   "89a",
+   "89b",
+   "90",
+   "91",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "102",
+   "107",
+   "108",
+   "89c"
+  ],
+  "Scheffau": [
+   "60",
+   "61",
+   "62",
+   "64",
+   "65",
+   "66",
+   "67",
+   "69",
+   "70",
+   "71",
+   "77",
+   "78",
+   "79"
+  ],
+  "Westendorf (incl. Ki-West)": [
+   "110",
+   "111",
+   "112",
+   "120",
+   "114",
+   "115",
+   "117",
+   "118",
+   "119",
+   "125",
+   "126"
+  ]
+ },
+ "numberedAreas": [
+  "Brixen im Thale",
+  "Hopfgarten / Itter / Kelchsau",
+  "Söll",
+  "Ellmau / Going",
+  "Scheffau",
+  "Westendorf (incl. Ki-West)"
+ ],
+ "numbersUnique": true,
+ "villages": [
+  {
+   "n": "Westendorf",
+   "box": [
+    47.4247,
+    12.21,
+    47.4354,
+    12.2266
+   ]
+  },
+  {
+   "n": "Ellmau",
+   "box": [
+    47.5035,
+    12.286,
+    47.5179,
+    12.3147
+   ]
+  },
+  {
+   "n": "Söll",
+   "box": [
+    47.4967,
+    12.1825,
+    47.5098,
+    12.204
+   ]
+  },
+  {
+   "n": "Scheffau am Wilden Kaiser",
+   "box": [
+    47.5237,
+    12.246,
+    47.5324,
+    12.2566
+   ]
+  },
+  {
+   "n": "Hopfgarten im Brixental",
+   "box": [
+    47.4474,
+    12.15,
+    47.4558,
+    12.1641
+   ]
+  },
+  {
+   "n": "Kirchberg in Tirol",
+   "box": [
+    47.438,
+    12.3049,
+    47.4563,
+    12.3266
+   ]
+  },
+  {
+   "n": "Brixen im Thale",
+   "box": [
+    47.4444,
+    12.2424,
+    47.457,
+    12.2566
+   ]
+  },
+  {
+   "n": "Going am Wilden Kaiser",
+   "box": [
+    47.5115,
+    12.3151,
+    47.5217,
+    12.3396
+   ]
+  },
+  {
+   "n": "Kelchsau",
+   "box": [
+    47.385,
+    12.1264,
+    47.3945,
+    12.1391
+   ]
+  },
+  {
+   "n": "Itter",
+   "box": [
+    47.4639,
+    12.1369,
+    47.4759,
+    12.15
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Söll",
+   "lat": 47.49629,
+   "lon": 12.1983,
+   "k": "town"
+  },
+  {
+   "n": "Scheffau am Wilden Kaiser",
+   "lat": 47.52002,
+   "lon": 12.24894,
+   "k": "town"
+  },
+  {
+   "n": "Ellmau",
+   "lat": 47.50785,
+   "lon": 12.29313,
+   "k": "town"
+  },
+  {
+   "n": "Going am Wilden Kaiser",
+   "lat": 47.51312,
+   "lon": 12.31779,
+   "k": "town"
+  },
+  {
+   "n": "Hopfgarten im Brixental",
+   "lat": 47.44688,
+   "lon": 12.16252,
+   "k": "town"
+  },
+  {
+   "n": "Itter",
+   "lat": 47.48581,
+   "lon": 12.16298,
+   "k": "town"
+  },
+  {
+   "n": "Brixen im Thale",
+   "lat": 47.4494,
+   "lon": 12.2433,
+   "k": "town"
+  },
+  {
+   "n": "Westendorf",
+   "lat": 47.42748,
+   "lon": 12.21406,
+   "k": "town"
+  },
+  {
+   "n": "Ki-West (Kirchberg)",
+   "lat": 47.40437,
+   "lon": 12.30602,
+   "k": "town"
+  },
+  {
+   "n": "Kirchberg in Tirol",
+   "lat": 47.44759,
+   "lon": 12.31445,
+   "k": "place"
+  },
+  {
+   "n": "Kelchsau",
+   "lat": 47.38785,
+   "lon": 12.13466,
+   "k": "place"
+  }
+ ],
+ "townsNote": "Town labels sit at the valley station of each village's main lift (from the drawn OSM lifts): Söll 26 Hexenwasser, Scheffau 61, Ellmau 80 Hartkaiserbahn, Going 100 Astbergbahn, Hopfgarten 20, Itter 30, Brixen 1 Hochbrixen, Westendorf 110, Ki-West 120. Kirchberg in Tirol and Kelchsau sit at their OSM place nodes: Kirchberg village is 4.5 km north of the KiWest station (its own lifts are KitzSki, out of scope) and Kelchsau's only lift (36 Förderband) is not in OSM.",
+ "walkLinkM": 1200,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 2000
+}
