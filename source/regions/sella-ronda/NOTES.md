@@ -241,7 +241,7 @@ in `research/odh_lifts_20261203.json`. No archive copy was fetched again.
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 16:49 UTC by `python3 source/pipeline/build_region.py sella-ronda` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 03 Dec 2026 16:50 UTC by `python3 source/pipeline/build_region.py sella-ronda` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -583,14 +583,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 297,584 |
+| data.json | 298,934 |
 | hm.txt | 575,328 |
 | osm_towns.json | 952,145 |
-| spots.json | 36,523 |
+| spots.json | 37,470 |
 | roads.json | 143,864 |
 | patches.json | 29,717 |
-| runs_official.json | 23,468 |
-| lifts_official.json | 60,711 |
+| runs_official.json | 22,996 |
+| lifts_official.json | 62,259 |
 | forest.txt | 287,664 |
 
 ### Mismatch log
