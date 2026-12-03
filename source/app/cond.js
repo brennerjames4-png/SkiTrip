@@ -69,7 +69,7 @@
    if(!C.brief||b.at>=C.brief.at){C.brief=b;try{localStorage.setItem(CK,JSON.stringify(b))}catch(e){}}C.err='';C.offline=false}
   catch(e){C.err='Couldn’t refresh: '+(navigator.onLine===false?'no connection':e.message);C.offline=!!C.brief;C.t=Date.now()-25*60e3}   // retry in ~5 min
   finally{C.busy=false}
-  guard.check();if(open())render()}
+  dispatchEvent(new Event('conditions'));guard.check();if(open())render()}
  async function loadFix(){if(C.fixLoaded)return;C.fixLoaded=true;const slug=FIX.replace(/-(calm|high)$/,'');
   try{const g=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
    const [json,H,reg]=await Promise.all([g(`tests/conditions/fixtures/${FIX}.json`),g(`tests/conditions/fixtures/wx/${FIX}.json`).catch(()=>null),slug===REG.slug?Promise.resolve(REG):g(`regions/${slug}/region.json`)]);
@@ -79,7 +79,7 @@
    C.area=area;C.fixNow=t;C.brief=Avalanche.brief(area,bs,H,[{key:'fixture',ok:true}],Avalanche.devNow(bs),SnowRules);
    C.devNote=`Dev fixture "${FIX}"${slug!==REG.slug?` (${reg.shortName||slug})`:''}: ${new Date(t).toISOString().slice(0,16).replace('T',' ')} UTC counts as now, in dev mode only.`}
   catch(e){C.err='Fixture: '+e.message}
-  guard.check();if(open())render()}
+  dispatchEvent(new Event('conditions'));guard.check();if(open())render()}
  // ---- the panel (in the list sheet, like Ski days) ----
  const open=()=>curList==='cond'&&!listp.classList.contains('hide')&&apAccepted();   // not while the rules screen is up
  function render(){if(!REG.avalanche&&!FIX){listp.innerHTML='<div class="lh"><h3 style="margin:0">Off-piste conditions</h3></div><p class="note">There is no avalanche bulletin source for this area yet, so SkiTrip shows no off-piste information here.</p>';return}
@@ -111,4 +111,4 @@
  addEventListener('load',()=>{const L=REG.avalanche?Avalanche.srcList(REG.avalanche.source).map(s=>Avalanche.SOURCES[s]).filter(Boolean):[];if(!L.length)return;
   const s=$('hSmall');if(s&&!/Avalanche bulletin/.test(s.textContent))s.textContent+=' '+L.map(x=>x.credit).join(' ');
   const a=document.querySelector('#lyr .attr');if(a&&!/avalanche/i.test(a.innerHTML))a.insertAdjacentHTML('beforeend',' · Avalanche bulletins: '+L.map(x=>`<a href="${esc(x.lic.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', '))});
- window.Conditions={state,open:openCond,refresh:()=>load(true),brief:()=>C.brief,check:()=>guard.check(),overlayOn:()=>guard.isOn(),toggleOverlay:()=>{const r=guard.toggle();if(open())render();return r}}}
+ window.Conditions={state,area:()=>(C.area||AREA()).slug,open:openCond,refresh:()=>load(true),brief:()=>C.brief,check:()=>guard.check(),overlayOn:()=>guard.isOn(),toggleOverlay:()=>{const r=guard.toggle();if(open())render();return r}}}

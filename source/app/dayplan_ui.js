@@ -59,7 +59,7 @@ const defDay=()=>{const N=italyNow();return Math.max(0,Math.min(SEASON_N,N.day+(
 const q15=h=>{const m=Math.ceil(h*4)/4;return dpHM(m*3600)};
 const favPL=k=>PL.find(p=>p.fav===k&&p.g==='My places')||null;
 const gpsHere=()=>!!(gps.inside&&gps.fix);
-function freshQ(){const s=dpGet(DPK_ANS)||{};const sk=typeof mySkill==='function'&&mySkill();const lv=DPL.includes(sk)?sk:'intermediate';
+function freshQ(){const s=dpGet(DPK_ANS)||{};const sk=typeof mySkill==='function'&&mySkill();const lv=apLv(DPL.includes(sk)?sk:'intermediate');
  const q=Object.assign({who:'me',level:lv,groupLowest:lv,gear:gear.kind,dayType:'classic',start:{kind:'lift',lift:null},finish:{kind:'same',lift:null},startTime:'09:00',finishTime:'16:00',
   lunch:{type:'hut',at:'12:30'},likes:{sun:'any',quiet:false,long:false,views:false,must:''},breaks:'auto',offPiste:false},s);
  q.level=lv;q.gear=gear.kind;q.likes=Object.assign({sun:'any',quiet:false,long:false,views:false,must:''},s.likes||{});q.lunch=Object.assign({type:'hut',at:'12:30'},s.lunch||{});
@@ -79,10 +79,12 @@ function groupLevels(){const d=typeof plan!=='undefined'&&plan.data;if(!d||!d.me
  return{lowest:low.skill,who:low.name+(me&&low.name===me.name?' (you)':''),missing:set.length-known.length,group:d.trip.name}}
 const effLevel=q=>q.who==='group'?DPL[Math.min(DPL.indexOf(q.level),DPL.indexOf(q.groupLowest||q.level))]:q.level;
 // off-piste: shown only to Advanced Plus, and only while Conditions.state() allows it
-function offState(){let st=null;try{st=window.Conditions?window.Conditions.state():null}catch(e){st=null}
- if(st&&st.allowOffPiste===true)return{ok:true,st};
- const why=!st?'No current avalanche bulletin.':!st.rider?'Accept the Advanced Plus rules first (Off-piste chip).':st.noSuggest?`Avalanche danger is level ${st.danger}: no off-piste ideas.`:!st.current?'No current avalanche bulletin.':!st.rated?'The bulletin has no danger rating for part of this area.':'Not available today.';
- return{ok:false,st,why}}
+// (the gate is __dayplan.offGate: Conditions.state() now, this area, the rider's level and rules, and the plan's day = the bulletin's day)
+const dpISO=d=>new Date(SEASON0+d*864e5).toISOString().slice(0,10);
+function offState(q){q=q||DP.q;try{return __dayplan.offGate(dpISO(q.day),effLevel(q))}catch(e){return{ok:false,st:null,why:'No current avalanche bulletin.'}}}
+// Advanced Plus (ski routes, off-piste ideas) needs the rules screen accepted on this phone; without it, Advanced at most
+const apOK=()=>typeof apAccepted==='function'&&apAccepted()===true;
+const apLv=l=>l==='advanced_plus'&&!apOK()?'advanced':l;
 // lifts to start from: ones with a way down at the level that comes back (cached per level and day)
 const liftCache=new Map();
 function startLifts(lv,day){const k=lv+'|'+day;if(liftCache.has(k))return liftCache.get(k);let L=[];try{L=__dayplan.liftsFor(lv,{day},{loop:true})}catch(e){}
@@ -103,10 +105,10 @@ function mustOpts(lv){const ctx=__dayplan.ctx({day:DP.q.day}),facts=ctx.facts&&c
 function placeRef(p,q,isStart){if(p.kind==='gps'&&gpsHere())return{v:nearestV(gps.fix.x,gps.fix.z)[0]};if(p.kind==='home'||p.kind==='base'){const f=favPL(p.kind==='home'?'stay':'base');if(f)return{v:f.v}}
  if(p.kind==='lift'&&p.lift!=null&&liftObjs[p.lift])return{lift:p.lift};if(isStart){const li=nearLift(startLifts(effLevel(q),q.day));if(li!=null)return{lift:li}}return undefined}
 function toAnswers(q){const o=offState(),m=/^([rhl]):(\d+)$/.exec(q.likes.must||'');
- return{who:q.who,level:q.level,groupLowest:q.who==='group'?q.groupLowest:undefined,gear:q.gear,dayType:q.dayType,start:placeRef(q.start,q,true),startTime:q.startTime,finishTime:q.finishTime,
+ return{who:q.who,level:apLv(q.level),groupLowest:q.who==='group'?apLv(q.groupLowest||q.level):undefined,gear:q.gear,dayType:q.dayType,start:placeRef(q.start,q,true),startTime:q.startTime,finishTime:q.finishTime,
   finishPlace:q.finish.kind==='same'?undefined:placeRef(q.finish,q,false),lunch:{type:q.lunch.type,at:q.lunch.at},
   likes:{sun:q.likes.sun==='any'?undefined:q.likes.sun,quiet:!!q.likes.quiet,long:!!q.likes.long,views:!!q.likes.views,mustDo:m?{[{r:'run',h:'hut',l:'lift'}[m[1]]]:+m[2]}:undefined},
-  breaks:q.breaks==='auto'?undefined:q.breaks,offPiste:effLevel(q)==='advanced_plus'&&q.offPiste===true&&o.ok}}
+  breaks:q.breaks==='auto'?undefined:q.breaks,offPiste:apLv(effLevel(q))==='advanced_plus'&&q.offPiste===true&&o.ok}}
 const placeName=(p,isStart)=>p.kind==='gps'?'Where you are now':p.kind==='home'?'Home':p.kind==='base'?'Base camp':p.kind==='same'?'Where you started':p.lift!=null&&liftObjs[p.lift]?'Bottom of '+liftObjs[p.lift].L.n:isStart?'A lift at your level':'';
 
 // ---------- question screens ----------
@@ -117,7 +119,7 @@ const LUNCH_TXT={hut:['Sit-down at a hut','A table at a mountain hut'],quick:['Q
 const timeOpts=(a,b,sel)=>{let o='';for(let t=a;t<=b+1e-6;t+=.25){const v=dpHM(t*3600);o+=`<option value="${v}"${v===sel?' selected':''}>${v}</option>`}return o};
 function screens(){const q=DP.q,lv=effLevel(q),S=['who','level','gear','type','start','time','finish','lunch','likes','breaks'];if(lv==='advanced_plus'&&offState().ok)S.push('offpiste');return S}
 const opt=(id,on,title,sub,dis)=>`<button class="dpo${on?' on':''}" data-o="${esc(id)}" aria-pressed="${!!on}"${dis?' disabled':''}><span>${esc(title)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
-function askHTML(){const q=DP.q,S=screens(),k=S[Math.min(DP.step,S.length-1)],n=S.length,i=S.indexOf(k)+1,lv=effLevel(q);let h='';
+function askHTML(){DP.offOK=offState().ok;const q=DP.q,S=screens(),k=S[Math.min(DP.step,S.length-1)],n=S.length,i=S.indexOf(k)+1,lv=effLevel(q);let h='';
  const head=(t,s)=>`<p class="dpq">${t}</p>${s?`<p class="dpsub">${s}</p>`:''}`;
  if(k==='who'){h=head('Who is skiing?')+`<div class="dpopts">${opt('me',q.who==='me','Just me','Planned for your level')}${opt('group',q.who==='group','Our group','Planned for the lowest level in the group, with meeting points')}</div>`}
  else if(k==='level'){if(q.who==='group'){const g=DP.group;h=head('Lowest level in the group','Everyone can ski every run on the plan.')+
@@ -154,7 +156,8 @@ function askHTML(){const q=DP.q,S=screens(),k=S[Math.min(DP.step,S.length-1)],n=
   ${last?'':'<button class="dpskip" id="dpNow">Plan now with these answers</button>'}${DP.plan?'<button class="dpskip" id="dpToPlan">Back to my plan</button>':''}${DP.msg?`<p class="dpnote">${esc(DP.msg)}</p>`:''}`}
 function bindAsk(){const q=DP.q,k=$('dpScr').dataset.k;
  listp.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const v=b.dataset.o;
-  if(k==='who'){q.who=v;if(v==='group'&&DP.group&&DP.group.lowest)q.groupLowest=DP.group.lowest}else if(k==='level'){if(q.who==='group')q.groupLowest=v;else q.level=v}else if(k==='gear')q.gear=v;else if(k==='type')q.dayType=v;
+  if(k==='who'){q.who=v;if(v==='group'&&DP.group&&DP.group.lowest)q.groupLowest=DP.group.lowest}else if(k==='level'){const set=()=>{if(q.who==='group')q.groupLowest=v;else q.level=v};
+   if(v==='advanced_plus'&&!apOK()&&typeof apAcceptScreen==='function'){apAcceptScreen(listp,()=>{set();liftCache.clear();render()},()=>render());shBody.scrollTop=0;return}if(v==='advanced_plus'&&!apOK())return;set()}else if(k==='gear')q.gear=v;else if(k==='type')q.dayType=v;
   else if(k==='start')q.start={kind:v,lift:v==='lift'?(q.start.lift??null):null};else if(k==='finish')q.finish={kind:v,lift:v==='lift'?(q.finish.lift??(q.start.lift??0)):null};
   else if(k==='lunch')q.lunch.type=v;else if(k==='breaks')q.breaks=v;render()});
  const sel=(id,f)=>{const s=$(id);if(s)s.onchange=()=>{f(s.value);render()}};
@@ -173,11 +176,27 @@ function makePlan(){const q=DP.q;fixLift(q)
  saveQ();DP.busy=true;listp.innerHTML='<div class="dph"><h3>Plan my day</h3></div><p class="dpnote">Planning…</p>';
  setTimeout(()=>{let p=null;try{p=__dayplan.plan(toAnswers(q),{day:q.day})}catch(e){DP.busy=false;DP.msg='Couldn’t make a plan: '+e.message;render();return}
   DP.busy=false;DP.msg='';DP.view='plan';setPlan(p,{q:Object.assign({},q)});DP.saved=null;DP.saveMsg='';render();if(isPhone())setSnap('half');fitPlan()},30)}
-function setPlan(p,extra){DP.plan=p;DP.focus=null;keepPlan(extra);drawPlan()}
+function setPlan(p,extra){p.region=REG.slug;const q=DP.q||{};p.offWanted=!!(p.answers&&p.answers.offPiste)||(q.offPiste===true&&apLv(effLevel(q))==='advanced_plus');
+ const g=__dayplan.offGate(p.date,p.level);p.offFrom=p.offPiste&&p.offPiste.length&&g.ok?{at:g.st.issuedAt,danger:g.st.danger,day:g.st.bulletinDay}:null;if(!p.offFrom)p.offPiste=[];
+ DP.plan=p;DP.focus=null;offCheck();keepPlan(extra);drawPlan()}
+// Fail closed, every time the plan is shown and whenever the conditions, the level, the rules or the clock move on: a plan
+// keeps its off-piste ideas only while __dayplan.offGate allows them NOW for its day and level, from the same bulletin
+// (issue time and danger) they were made from. Otherwise they are dropped from the view and from the kept copy, and the
+// reason is shown. An Advanced Plus plan (it may hold ski routes) needs the rules accepted on this phone, or it goes.
+function offCheck(){const p=DP.plan;if(!p)return false;let changed=false;
+ if(p.region&&p.region!==REG.slug){DP.plan=null;clearDraw();return true}
+ if(p.level==='advanced_plus'&&!apOK()){if(DP.day)stopDay(false);DP.plan=null;clearDraw();dpSet(DPK_LAST,null);DP.view='ask';DP.msg='Your Advanced Plus plan was removed: the Advanced Plus rules aren’t accepted on this phone.';return true}
+ const g=__dayplan.offGate(p.date,p.level);
+ if(p.offPiste&&p.offPiste.length){const f=p.offFrom;
+  const why=!g.ok?g.why:!f||f.at!==g.st.issuedAt||f.danger!==g.st.danger||f.day!==g.st.bulletinDay?'The avalanche bulletin has changed since this plan was made. Make a new plan for current ideas.':null;
+  if(why){p.offPiste=[];p.offFrom=null;p.offWhy=why;changed=true}}
+ else if(p.level==='advanced_plus'){const why=!g.ok?g.why:p.offWanted?(p.offWhy||'The avalanche bulletin has changed since this plan was made. Make a new plan for current ideas.'):null;if(why!==(p.offWhy||null)){p.offWhy=why;changed=true}}
+ if(changed)keepPlan();return changed}
 function keepPlan(extra){if(!DP.plan)return;const k=dpGet(DPK_LAST)||{};dpSet(DPK_LAST,Object.assign({},k,extra||{},{plan:DP.plan,date:DP.plan.date,at:Date.now(),saved:DP.saved||k.saved||null}))}
 // a kept plan counts until its day has passed
 function restore(){const k=dpGet(DPK_LAST);if(!k||!k.plan||!k.date)return false;const iso=new Date(SEASON0+today()*864e5).toISOString().slice(0,10);if(k.date<iso){dpSet(DPK_LAST,null);return false}
- DP.plan=k.plan;DP.saved=k.saved||null;if(k.q&&!DP.q)DP.q=Object.assign(freshQ(),k.q);return true}
+ if(k.plan.region&&k.plan.region!==REG.slug)return false;
+ DP.plan=k.plan;DP.saved=k.saved||null;if(k.q&&!DP.q)DP.q=Object.assign(freshQ(),k.q);offCheck();return !!DP.plan}
 
 // ---------- the plan view ----------
 const KC=s=>s.kind==='run'?COL[s.colour]||COL.B:s.kind==='lift'?'#14202b':s.kind==='lunch'?'#7d5a3c':s.kind==='finish'?'#1d6b3a':'#c9d3dc';
@@ -200,7 +219,7 @@ function stepHTML(r,p){const s=r.s;if(s.kind==='lunch'){const L=p.lunch||{},ph=S
 function wxLine(p){const has=p.steps.some(s=>s.tempC!=null),P=window.__wx&&__wx.state&&__wx.state.P;
  if(!has)return `<p class="dpnote" id="dpWx">Weather unavailable${P?' for this day':''}: no temperatures shown.</p>`;
  const age=P&&P.at?Date.now()-P.at:0;return `<p class="dpnote" id="dpWx">Temperatures from the live weather profile at each step's height${age>3600e3?`, kept on this phone (${Math.round(age/3600e3)} h old)`:''}.</p>`}
-function offHTML(p){if(!p.offPiste||!p.offPiste.length)return'';let st=null;try{st=window.Conditions&&Conditions.state()}catch(e){}
+function offHTML(p){offCheck();if(!p.offPiste||!p.offPiste.length)return p.offWhy?`<p class="dpnote" id="dpOffNo">Off-piste ideas: not shown. ${esc(p.offWhy)}</p>`:'';let st=null;try{st=window.Conditions&&Conditions.state()}catch(e){}
  const links=st&&st.bulletins?[...new Map(st.bulletins.filter(b=>b.link).map(b=>[b.link,b])).values()]:[];
  return `<div class="dpoff" id="dpOffIdeas"><h4>Off-piste ideas (information only)</h4>${p.offPiste.map(o=>`<p class="${o.kind==='warning'?'w':o.kind==='gear'||o.kind==='guide'?'g':''}">${esc(o.text)}</p>`).join('')}
   ${links.length?`<p>${links.map(b=>`<a href="${esc(b.link)}" target="_blank" rel="noopener">Bulletin: ${esc(String(b.iss||'avalanche service').replace(/\s*\(.*\)$/,''))}</a>`).join(' · ')}</p>`:''}</div>`}
@@ -218,7 +237,7 @@ function planHTML(){const p=DP.plan,T=p.totals,q=DP.q||{};const lv=DPN[p.level]|
   ${p.spareMin!=null?`<p class="dptime" id="dpSpare"><span>Every lift boarded at least ${p.spareMin} min before its last ride.</span></p>`:''}`:''}
   ${p.warnings.map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
   ${p.groupNote?`<p class="dpgrp" id="dpGroup">${esc(p.groupNote)}</p>${p.meetPoints.length?`<p class="dplab">Meeting points</p><ul class="dpmeet">${p.meetPoints.map(m=>`<li>${dpHM(m.t)} · ${esc(m.name)}</li>`).join('')}</ul>`:''}`:''}
-  <div class="dpbar">${DP.day?'':`<button class="pri" id="dpStart">Start day</button>`}<button id="dpSave"${DP.saved?' disabled':''}>${DP.saved?'Saved to group':'Save to group plan'}</button><button id="dpEdit">Change answers</button><button id="dpNew">New plan</button></div>
+  <div class="dpbar">${DP.day?'':`<button class="pri" id="dpStart">Start day</button>`}${toItems(p).length?`<button id="dpSave"${DP.saved?' disabled':''}>${DP.saved?'Saved to group':'Save to group plan'}</button>`:''}<button id="dpEdit">Change answers</button><button id="dpNew">New plan</button></div>
   ${DP.saveMsg?`<p class="dpnote" id="dpSaveMsg">${esc(DP.saveMsg)}</p>`:'<p class="dpnote" id="dpSaveMsg" hidden></p>'}
   ${wxLine(p)}
   <ol class="dplist" id="dpList">${R.map(r=>r.c?cardHTML(r,p):stepHTML(r,p)).join('')}</ol>
@@ -234,7 +253,7 @@ function bindPlan(){listp.querySelectorAll('[data-card]').forEach(b=>b.onclick=e
 
 // ---------- the sheet ----------
 const isOpen=()=>curList==='dayplan'&&!listp.classList.contains('hide');
-function render(){if(DP.busy)return;if(DP.view==='plan'&&DP.plan){listp.innerHTML=planHTML();bindPlan()}else{if(!DP.q)DP.q=freshQ();listp.innerHTML=askHTML();bindAsk()}}
+function render(){if(DP.busy)return;offCheck();if(DP.view==='plan'&&!DP.plan)DP.view='ask';if(DP.view==='plan'&&DP.plan){listp.innerHTML=planHTML();bindPlan()}else{if(!DP.q)DP.q=freshQ();listp.innerHTML=askHTML();bindAsk()}}
 function openDayPlan(){closeSugg();card.classList.add('hide');curList='dayplan';
  if(!DP.plan)restore();DP.view=DP.plan?'plan':'ask';if(!DP.plan){DP.q=freshQ();DP.step=0}
  DP.group=groupLevels();if(typeof authed==='function'&&authed()&&!DP.group&&typeof planLoad==='function')planLoad().then(()=>{DP.group=groupLevels();if(isOpen()&&DP.view==='ask')render()}).catch(()=>{});
@@ -269,6 +288,10 @@ function drawPlan(){clearDraw();const p=DP.plan;if(!p)return;const g=new THREE.G
 function fitPlan(ci){const p=DP.plan;if(!p||mode!=='over')return;const c=ci!=null?p.cards[ci]:null,S=c?p.steps.slice(c.from,c.to):p.steps;const pts=[];S.forEach(s=>stepPts(s).forEach(q=>pts.push(q)));if(!pts.length)return;
  let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});mx/=pts.length;mz/=pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-mx,q.z-mz)));fly(mx,mz,Math.max(1600,Math.min(20000,r*2.6)))}
 window.__dpui={state:DP,open:openDayPlan,render,draw:()=>DP.draw,legs:()=>DP.day&&DP.day.legs,tick:()=>tick(),answers:()=>DP.q&&toAnswers(DP.q),toItems:()=>DP.plan&&toItems(DP.plan)};
+// re-check whenever something moves: another tab (level, rules, kept bulletin), this tab's level, a conditions refresh, the clock
+function reCheck(){const was=DP.plan,c=offCheck();if(!isOpen())return;
+ if(c||was!==DP.plan||(DP.view==='ask'&&DP.q&&offState().ok!==DP.offOK))render()}
+addEventListener('storage',reCheck);addEventListener('skill',reCheck);addEventListener('conditions',reCheck);setInterval(reCheck,60e3);document.addEventListener('visibilitychange',reCheck);
 
 // ---------- Start day: the plan as directions (nav.js), leg by leg; re-plan offers, never silent ----------
 // The plan's own vertices become route() paths: each pair of neighbours is an edge of the graph (the core's steps are
@@ -282,9 +305,10 @@ function edgesOf(chain,t0,day,runOk){const path=[];
   const Rr=route(a.v,b,t0,day,'fast',false,{runOk})||route(a.v,b,t0,day,'fast',true,{runOk});if(Rr)Rr.path.forEach(x=>path.push(x))}
  return path}
 function navLegs(p){const runOk=levelOk(p),legs=[];let cur=null;
- const close=(name,i)=>{if(cur&&cur.chain.length>1){const path=edgesOf(cur.chain,cur.t0,p.day,runOk);if(path.length)legs.push({path,src:cur.chain[0].v,dst:path[path.length-1].v,name,from:cur.from,to:i})}cur=null};
+ const close=(name,i)=>{if(cur&&cur.chain.length>1){const path=edgesOf(cur.chain,cur.t0,p.day,runOk);if(path.length)legs.push({path,src:cur.chain[0].v,dst:path[path.length-1].v,name,s0:cur.s0,s1:i})}cur=null};
  p.steps.forEach((s,i)=>{if(s.kind==='lunch'||s.kind==='finish'||(s.kind==='break'&&!s.wait)){close(s.kind==='lunch'?(s.ref==null?'your lunch stop':s.name):s.kind==='finish'?'the finish':s.name.replace(/^Break at /,''),i);return}
-  if(s.kind==='break')return;if(!cur)cur={chain:[],t0:s.t0,from:i};const vs=s.kind==='lift'?[s.vs[0],s.vs[s.vs.length-1]]:s.vs;
+  if(s.kind!=='run'&&s.kind!=='lift'&&s.kind!=='link')return;   // waits for a lift and anything else that isn't a movement
+  const vs=(s.kind==='lift'?[s.vs[0],s.vs[s.vs.length-1]]:s.vs||[]).filter(v=>v!=null&&V[v]);if(!vs.length)return;if(!cur)cur={chain:[],t0:s.t0,s0:i};
   vs.forEach((v,j)=>{const L=cur.chain[cur.chain.length-1];if(L&&L.v===v)return;cur.chain.push({v,kind:s.kind==='lift'&&j>0?'lift':'ski'})})});
  close('the finish',p.steps.length-1);return legs}
 const nowT=()=>Math.round(italyNow().h*3600);
@@ -299,13 +323,15 @@ function stopDay(say){const D=DP.day;if(!D)return;clearInterval(D.timer);DP.day=
 // which step the rider is on: from the directions' progress (the vertex last passed on the current leg)
 function curStep(){const N=__nav.nav,D=DP.day,p=DP.plan;if(!N.on||!N.engaged||!N.P.length)return null;let ix=N.cum.findIndex(c=>c>=N.prog);if(ix<0)ix=N.P.length-1;
  let k=ix;while(k>0&&N.P[k].v==null)k--;const pt=N.P[k],L=D.legs[pt.leg];if(!L||pt.v==null)return null;const t=nowT();let pick=null;
- for(let i=L.from;i<=Math.min(p.steps.length-1,L.to);i++){const s=p.steps[i];if(s.vs.includes(pt.v)){if(pick==null||s.t0<=t)pick=i}}
+ for(let i=L.s0;i<=Math.min(p.steps.length-1,L.s1);i++){const s=p.steps[i];if(s.vs.includes(pt.v)){if(pick==null||s.t0<=t)pick=i}}
  return pick==null?null:{i:pick,v:pt.v}}
 const STILL=s=>s.kind==='lunch'||s.kind==='break'||s.kind==='finish';
 function tick(){const D=DP.day,p=DP.plan;if(!D||!p)return;if(p.day!==italyNow().day){if(isOpen())render();return}
  const c=curStep(),t=nowT();let st={t};
  if(c){const s=p.steps[c.i];// a long stop (lunch, a break): behind only once its planned end has passed
-  st={t:STILL(s)?s.t0+Math.max(0,t-s.t1):t,stepIndex:c.i};D.behind=Math.max(0,Math.round((st.t-s.t0)/60))}else D.behind=null;
+  st={t:STILL(s)?s.t0+Math.max(0,t-s.t1):t,stepIndex:c.i};D.behind=Math.max(0,Math.round((st.t-s.t0)/60))}
+ else{D.behind=null;const i=p.steps.findIndex(s=>s.t1>t);   // no GPS on the plan: the step the clock is in; waiting for a lift, lunch or a break is never "behind"
+  if(i>=0){const s=p.steps[i];st={t:STILL(s)?s.t0+Math.max(0,t-s.t1):t,stepIndex:i}}}
  let r={replan:false};try{r=__dayplan.check(p,st)}catch(e){}
  if(r.replan){const key=r.reason.replace(/\d+ min/,'min');const last=D.dismissed[key];if(!last||Date.now()-last>15*60e3){if(D.alertKey!==key||!D.alert){D.alert=r.reason[0].toUpperCase()+r.reason.slice(1)+'.';D.alertKey=key;
    showToast(D.alert+' Open Plan my day to re-plan.',6000);if(typeof navSpeak==='function')navSpeak(r.reason+'. Open the planner to re-plan.')}}}
@@ -313,7 +339,7 @@ function tick(){const D=DP.day,p=DP.plan;if(!D||!p)return;if(p.day!==italyNow().
  if(isOpen()&&DP.view==='plan')render()}
 addEventListener('live',()=>{if(DP.day)tick()});
 function doReplan(){const D=DP.day,p=DP.plan;if(!p)return;const c=D&&curStep();let v=c?c.v:null;if(v==null&&gps.fix)v=nearestV(gps.fix.x,gps.fix.z)[0];if(v==null)v=p.steps[0].vs[0];
- let np=null;try{np=__dayplan.replan(p,{v,t:nowT(),reason:D&&D.alert||''})}catch(e){showToast('Couldn’t re-plan: '+e.message);return}
+ let np=null;try{np=__dayplan.replan(p,{v,t:nowT(),reason:D&&D.alert||''},{day:p.day})}catch(e){showToast('Couldn’t re-plan: '+e.message);return}
  const wasOn=!!D;if(wasOn)stopDay(false);setPlan(np,{});DP.saved=null;if(wasOn)startDay();render()}
 
 // ---------- save to the group plan (plan.js save path): ski_route items for the skiing blocks, a lunch item ----------
@@ -338,9 +364,10 @@ async function saveToGroup(){const p=DP.plan;if(!p)return;const msg=t=>{DP.saveM
  const b=$('dpSave');if(b){b.disabled=true;b.textContent='Saving…'}
  try{if(!ready())await planLoad();if(!ready()||!plan.data){msg('No group yet: this plan is kept on this phone only. Create or join a group to share it.');return}
   if(plan.data.trip.region&&plan.data.trip.region.slug&&plan.data.trip.region.slug!==REG.slug){msg(`Your group ${plan.data.trip.name} is for another ski area: this plan is kept on this phone only.`);return}
-  const its=toItems(p);for(const it of its){const k=it.place_key;delete it.place_key;if(k){const pl=(plan.data.places||[]).find(x=>x.map_key===k);if(pl)it.place_id=pl.id}
+  const its=toItems(p);if(!its.length){msg('Nothing to save: this plan has no skiing and no lunch.');return}for(const it of its){const k=it.place_key;delete it.place_key;if(k){const pl=(plan.data.places||[]).find(x=>x.map_key===k);if(pl)it.place_id=pl.id}
    await api('save_item',{trip_id:plan.data.trip.id,item:it})}
   DP.saved={at:Date.now(),trip:plan.data.trip.name,n:its.length};keepPlan();await planLoad();
-  msg(`Saved to ${plan.data.trip.name}: ${its.filter(i=>i.kind==='ski_route').length} ski block${its.filter(i=>i.kind==='ski_route').length===1?'':'s'}${its.some(i=>i.kind==='lunch')?' and lunch':''}, on ${dpDate(p.day)}.`)}
+  const nb=its.filter(i=>i.kind==='ski_route').length,what=[nb?`${nb} ski block${nb===1?'':'s'}`:'',its.some(i=>i.kind==='lunch')?'lunch':''].filter(Boolean).join(' and ');
+  msg(`Saved to ${plan.data.trip.name}: ${what}, on ${dpDate(p.day)}.`)}
  catch(e){msg((e.offline?'You’re offline: ':'Couldn’t save: ')+e.message+' The plan is kept on this phone.')}}
 }

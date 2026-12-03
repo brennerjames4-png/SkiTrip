@@ -210,6 +210,89 @@ try {
     ok(O.offBox && /transceiver, shovel and probe/.test(txt) && /not a substitute for a qualified mountain guide/.test(txt) && !/\bsafe\b/i.test(txt), 'off-piste ideas as information with the gear and guide lines');
     await page.evaluate(() => document.getElementById('dpOffIdeas').scrollIntoView());
     await shot(page, 'C-32-offpiste-ideas.jpg');
+    const offNow = async () => page.evaluate(() => ({ box: !!document.getElementById('dpOffIdeas'), why: (document.getElementById('dpOffNo') || {}).textContent || '',
+      kept: ((JSON.parse(localStorage.getItem('urc_dp_last:campiglio-dolomiti') || '{}').plan || {}).offPiste || []).length }));
+    const offPlan = async () => { await page.click('#dpNew'); await tapThrough(page, { offpiste: p => p.click('#dpOff') }); return planInfo(page); };
+    // M1: a level change in another tab drops the ideas at once (view and kept copy), with the reason
+    const tab2 = await ctx.newPage(); await tab2.goto(BASE + 'regions/catalogue.json');
+    await tab2.evaluate(() => localStorage.setItem('urc_skill', 'advanced'));
+    await page.waitForFunction(() => !document.getElementById('dpOffIdeas'), null, { timeout: 10000 });
+    let o = await offNow(); log('other tab level change', o);
+    ok(!o.box && o.kept === 0 && /Advanced Plus/.test(o.why), 'M1: level changed in another tab: off-piste ideas dropped at once, from the kept plan too, reason shown');
+    await tab2.evaluate(() => localStorage.setItem('urc_skill', 'advanced_plus')); await tab2.close();
+    ok((await offPlan()).off > 0, 'a new plan has ideas again');
+    // M1: a newer bulletin (here the danger-3 fixture): the kept ideas came from another bulletin, so they go, with the reason
+    await page.goto(BASE + '?region=campiglio-dolomiti&dev=1&cond=campiglio-dolomiti-high'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 });
+    await page.waitForFunction(() => Conditions.state().danger === 3, null, { timeout: 20000 }); await page.click('#dpChip'); await page.waitForTimeout(300);
+    o = await offNow(); log('kept plan, another bulletin', o);
+    ok(!o.box && o.kept === 0 && /bulletin has changed/.test(o.why), 'M1: kept plan after a new bulletin: its ideas are dropped, "make a new plan"');
+    // M2: a plan for another day doesn't use today's bulletin
+    await page.goto(BASE + '?region=campiglio-dolomiti&dev=1&cond=campiglio-dolomiti-calm'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 });
+    await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await page.click('#dpChip');
+    await page.click('#dpNew');
+    const d0 = await page.evaluate(() => __dpui.state.q.day);
+    let why2 = '';
+    const seen2 = await tapThrough(page, { time: p => p.selectOption('#dpDay', String(d0 + 1)), breaks: async p => { why2 = await p.textContent('#dpOffNo').catch(() => ''); await shot(p, 'C-34-offpiste-other-day.jpg'); } });
+    const O2 = await planInfo(page); log('other day', seen2.includes('offpiste'), why2, O2.off);
+    ok(!seen2.includes('offpiste') && /covers today only/.test(why2) && O2.off === 0 && !O2.offBox, 'M2: plan for tomorrow: no off-piste question or ideas, "The avalanche bulletin covers today only"');
+    await ctx.close();
+  }
+  // ---------------- M1: Livigno, a kept plan at danger 4 and with no bulletin (the Verifier's repro) ----------------
+  {
+    const { ctx, page } = await open('livigno', { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' }, q: '&dev=1&cond=livigno-calm' });
+    const go = async q => { await page.goto(BASE + '?region=livigno' + q); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 }); await page.waitForTimeout(800); };
+    const offNow = async () => page.evaluate(() => ({ box: !!document.getElementById('dpOffIdeas'), why: (document.getElementById('dpOffNo') || {}).textContent || '',
+      kept: ((JSON.parse(localStorage.getItem('urc_dp_last:livigno') || '{}').plan || {}).offPiste || []).length }));
+    const offPlan = async () => { await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await page.click('#dpChip');
+      if (await page.$('#dpNew')) await page.click('#dpNew'); await tapThrough(page, { offpiste: p => p.click('#dpOff') }); return planInfo(page); };
+    ok((await offPlan()).off > 0, 'Livigno danger 2: a plan with off-piste ideas');
+    await go('&dev=1&cond=livigno-high'); await page.waitForFunction(() => Conditions.state().danger === 4, null, { timeout: 20000 }); await page.click('#dpChip'); await page.waitForTimeout(300);
+    let o = await offNow(); log('livigno kept plan at danger 4', o);
+    ok(!o.box && o.kept === 0 && /danger is level 4/.test(o.why), 'M1: kept plan at danger 4: no off-piste ideas, the danger reason shown');
+    await shot(page, 'C-33-kept-plan-danger-4.jpg');
+    await go('&dev=1&cond=livigno-calm'); ok((await offPlan()).off > 0, 'calm again: a new plan has ideas');
+    await go(''); await page.click('#dpChip'); await page.waitForTimeout(300);
+    o = await offNow(); log('livigno kept plan, no bulletin', o);
+    ok(!o.box && o.kept === 0 && /No current avalanche bulletin/.test(o.why), 'M1: kept plan with no bulletin: no off-piste ideas, "No current avalanche bulletin"');
+    await ctx.close();
+  }
+  // ---------------- M3: Advanced Plus in the planner needs the rules screen (Ski Arlberg, profile Advanced, not accepted) ----------------
+  {
+    const { ctx, page } = await open('ski-arlberg', { ls: { urc_skill: 'advanced' } });
+    await page.click('#dpChip'); await page.click('#dpNext');
+    await page.click('[data-o="advanced_plus"]');
+    ok(!!(await page.$('#apYes')) && !!(await page.$('#apNo')), 'M3: picking Advanced Plus in the planner shows the rules screen');
+    await shot(page, 'C-35-ap-rules-in-planner.jpg');
+    await page.click('#apNo');
+    ok(await page.evaluate(() => __dpui.state.q.level === 'advanced' && document.getElementById('dpScr').dataset.k === 'level'), 'M3: "Not now" keeps the level (Advanced)');
+    await page.evaluate(() => { __dpui.state.q.level = 'advanced_plus'; });   // even if the level got there some other way
+    ok(await page.evaluate(() => __dpui.answers().level === 'advanced'), 'M3: without the rules accepted the planner plans Advanced at most');
+    await page.evaluate(() => { __dpui.state.q.level = 'advanced'; });
+    await tapThrough(page, { type: pick('explore') });
+    const A = await planInfo(page); log('arlberg explore, not accepted', A.level, A.colours);
+    ok(A.level === 'advanced' && !A.colours.includes('U'), 'M3: no ski route on the plan without the rules');
+    await page.click('#dpEdit'); await page.click('#dpNext'); await page.click('[data-o="advanced_plus"]'); await page.click('#apYes');
+    ok(await page.evaluate(() => __dpui.state.q.level === 'advanced_plus' && localStorage.getItem('urc_ap_accept_v1') === '1'), 'M3: accepting sets the planner level to Advanced Plus');
+    await ctx.close();
+  }
+  // ---------------- M4: Start day on a plan that starts with a wait (Les 3 Vallées, Beginner, before the first lift opens) ----------------
+  {
+    const { ctx, page } = await open('les-3-vallees', { ls: { urc_skill: 'beginner' } });
+    await page.click('#dpChip');
+    await tapThrough(page, { time: p => p.selectOption('#dpT0', '08:00') });
+    const W0 = await page.evaluate(() => { const s = __dpui.state.plan.steps[0]; return { kind: s.kind, wait: !!s.wait, name: s.name }; }); log('first step', W0);
+    ok(W0.kind === 'break' && W0.wait, 'Les 3 Vallées plan starting at 08:00 begins with a wait for the first lift');
+    await page.click('#dpStart'); await page.waitForTimeout(600);
+    const N = await page.evaluate(() => { const n = __nav.nav; return { on: n.on, finite: n.cum.every(Number.isFinite), pts: n.P.length, say: (__nav.manoeuvres()[0] || {}).say || '', legs: __dpui.legs().length }; }); log('nav', N);
+    ok(N.on && N.finite && N.pts > 2 && N.say && !/NaN/.test(N.say) && N.legs > 0, 'M4: Start day on a plan that starts with a wait: directions on, no "NaN"');
+    ok(await page.evaluate(() => !__dpui.state.day.alert), 'M4: waiting for the first lift is not "behind the plan" (no GPS yet)');
+    const eng = await page.evaluate(() => { const P = __nav.nav.P, q = P[Math.min(3, P.length - 1)]; for (let i = 0; i < 4; i++) __nav.navFix(q.x, q.z, 8, 1, Date.now() + i * 1000); return __nav.nav.engaged; });
+    ok(eng, 'M4: a GPS fix on the plan engages the directions');
+    await shot(page, 'C-36-start-day-after-wait.jpg');
+    await page.click('#dpStop');
+    // S7: a plan with nothing to save offers no Save button
+    const s7 = await page.evaluate(() => { const P = __dpui.state.plan, keep = P.steps; P.steps = keep.filter(s => s.kind !== 'run' && s.kind !== 'lift' && s.kind !== 'lunch'); const n = __dpui.toItems().length; __dpui.render(); const b = !!document.getElementById('dpSave'); P.steps = keep; __dpui.render(); return { n, b }; });
+    ok(s7.n === 0 && !s7.b, 'S7: no skiing and no lunch: no Save button (nothing saved, no "0 ski blocks")');
     await ctx.close();
   }
   // ---------------- Livigno, not signed in ----------------
