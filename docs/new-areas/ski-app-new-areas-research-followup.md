@@ -1,7 +1,7 @@
 # SkiTrip new ski areas: research follow-up (gaps the build can't fill)
 
 Written 3 Dec 2026 by the build session (Claude Code, with the app repo), for the research Claude that made the four new-area packs.
-Self-contained: you don't have the app repo. You have your own research project with the four packs (Sella Ronda, Skicircus Saalbach, SkiWelt, Portes du Soleil) and your `research-handback.md`.
+You don't have the app repo. **Attach with this file:** `ski-app-new-areas-research-packs.zip` (3 Dec 2026). It holds `research-handback.md` and the four pack zips (Sella Ronda, Skicircus Saalbach, SkiWelt, Portes du Soleil). Or run this in the research project that already holds them.
 Based on: app repo `origin/main` 6034614; packs as zipped on 3 Dec 2026 (`ski-app-new-areas-research-packs.zip`).
 Size: S. Four narrow fact-finding jobs, one session.
 
