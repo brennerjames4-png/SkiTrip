@@ -1,21 +1,21 @@
-# C. Day Planner: status (Builder C1, planner core)
+# C. Day Planner: status (Builder C1 planner core, Builder C2 screens)
 
 Branch `next/day-planner`, worktree `.worktrees/day-planner`. Nothing pushed, deployed or applied on Neon.
-Written 3 Dec 2026. Builder C2 builds the screens on top of this API.
+Written 3 Dec 2026 (C1 core), screens added the same day (C2, section "Screens" below).
 
 ## PLAN §2C
 
 | Item | State |
 |---|---|
-| Entry "Plan my day", question screens | C2 (the answers object below is what the screens fill) |
+| Entry "Plan my day", question screens | [x] C2: map chip + Plan panel card; 10 screens (11 for Advanced Plus when allowed), defaults, Back, progress |
 | Day types Chill / Classic / Big day / Progress / Explore | [x] `DayPlan.TYPES` |
 | Timed plan: ride cards, lunch (hours, phone, book ahead), breaks, 30 min spare before last lifts, totals, temperature per step | [x] |
 | Obeys lift closing times and live closures | [x] the same rules as `route()` (live reading for that day, otherwise the season calendar and `liftHM`) |
 | Level via run facts | [x] `DayPlan.levelFit`. This is the owner's 3 Dec rule on the steepest 50 m, the same as `run_facts.py` `fit_of`. A test checks every run of every area |
 | Sun timing, spring soft point, snow label | [x] run sun shares by hour (`run_facts` sun 01-15 / 03-15), `SnowRules.evaluate` per run and half-hour, spring penalty after 13:00 on sunny slopes at T ≥ 2 °C |
 | Cold or windy lift tops avoided early | [x] a penalty from E's weather at the lift top, × 1.5 before 10:30 |
-| "Start day", nav, re-plan offer | C2. The core gives `check()` (lift or run ahead closed, 20+ min behind) and `replan()` |
-| Save to group plan | C2 |
+| "Start day", nav, re-plan offer | [x] C2: nav.js leg by leg, `check()` every 30 s and on live updates, re-plan only on tap, Stop day |
+| Save to group plan | [x] C2: ski_route items (morning / afternoon) + lunch item via `save_item`; not signed in / no group: kept on the phone, said so |
 | Group mode: lowest level, meeting points | [x] `groupNote`, `meetPoints` (lift bottoms, lunch, finish; at most 10) |
 | Beginner never on a red, black or a run over the beginner limit, in every area | [x] checked in the harness on every vertex of every plan, connections included |
 | Off-piste ideas | [x] information only. They appear only when the level is Advanced Plus, the rider ticked them, and `Conditions.state().allowOffPiste === true` (current bulletin, danger 1–3). They include the gear line and the guide line. Level 3 puts the warning first. Nothing off-piste is ever routed |
@@ -114,6 +114,30 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
 - `tests/dayplan/dayplan.test.mjs`: 17 pure tests on a fixture area using the page's real `route()`.
 - `tests/dayplan/areas.test.mjs`: the five-area harness (`PLANS=n`, `DP_STATS=1`, `DP_DUMP=file`; about 55 s for 48 plans).
 
+## Screens (Builder C2, `source/app/dayplan_ui.js`)
+
+Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it shares ui.js's sheet, list panel, chips and map helpers. Plain text, own layout.
+
+| §2C item | What it does |
+|---|---|
+| 1 Entry | "Plan my day" chip on the map (after the weather chip) and a "Plan my day" card at the top of the Plan panel (plan and group views). Both open the questions, or the day's plan if there is one. |
+| 2 Questions | One screen each: who (just me / my group: lowest level in the group, from members' skills), level (from the profile), gear, day type, start lift (nearest to you, only lifts that fit the level), day + start time, finish time + place, lunch (sit-down hut, quick bite, packed, skip) and the time, likes (sun or shade, quiet, long runs, views, one must-do), breaks. Advanced Plus gets an off-piste screen only when `Conditions.state().allowOffPiste` is true; otherwise the breaks screen says why not (no bulletin, rules not accepted, danger 4+, not rated). Defaults on every screen, "Plan now with these answers" from any screen, Back, "2 of 10" progress. Answers are kept on the phone for next time. |
+| 3 Plan view | Header (type, level, date, "re-planned"), totals (km, metres down, lift rides; skiing / lifts / breaks / walking times), the spare time before the last lifts, warnings, group note + meeting points, the action bar, the weather line, then the timed ride cards (each opens to its steps with times, last ride and temperature), lunch (hours, tap-to-call, "Book ahead"), breaks, finish. Temperatures come from E's profile (`__wx.state.P`, live or the offline copy); without one: "Weather unavailable: no temperatures shown." Advanced Plus off-piste ideas: information only, with the issuer, issue time, bulletin link, gear line and guide line. "Change answers" / "New plan". |
+| 4 Map | Runs in their colour with a yellow edge, lifts dark with a yellow edge, walks grey; Start / Lunch / Finish marks. Tapping a card focuses that leg (the rest fades) and flies to it. Closing the panel clears the drawing (kept while the day is running). |
+| 5 Start day | Splits the plan into nav legs at lunch, breaks and the finish and starts `nav.js` on them (GPS on). Re-routes during the day keep the plan's level (`navSetRoute` takes `routeOpt`, see nav.js below). `__dayplan.check()` runs every 30 s and on every live update; a closed lift or run ahead, or 20+ min behind, shows a box "Re-plan from here / Keep my plan" plus a toast and a spoken line. Nothing changes until tapped; "Keep" quiets it for 15 min. Re-plan uses `__dayplan.replan()` from where you are and restarts directions. "Stop day" ends directions; the plan stays. |
+| 6 Save | Signed in with a group in this area: a "Morning skiing" and "Afternoon skiing" `ski_route` item (lift list in the notes, the map route under "Show route") and a "Lunch at …" item linked to the hut's place, via `save_item`. Not signed in, no group, a group for another area, or offline: the plan stays on the phone and the message says so. |
+| 7 Offline | Everything is computed on the phone from the area data. The last plan is kept (`urc_dp_last`) until its day has passed, and shows again after a reload. |
+| 8 Tests | `tests/dayplan/ui.check.mjs` (33 checks, see below). |
+| 9 Screenshots | `docs/next-update/screens/C-*.jpg` (390×844). |
+
+**nav.js change (small):** `navSetRoute(legs, {routeOpt, onReroute})`: the off-route re-route passes `routeOpt` to `route()` (so a Beginner never gets re-routed onto a red), and `onReroute` lets the Day Planner redraw its own line. Without the options nav behaves as before.
+
+**Core bug found and fixed (216fd15):** after the final pass that folds short connections into neighbouring steps, ride cards still pointed at the old step numbers, so every card after a merge was one step off (a card could hold the next card's lift, and the lunch row could be missed). The cards' from / to are now remapped. Tests: a fixture test in `dayplan.test.mjs`, and a card check over real plans in `areas.test.mjs` (the old core fails it in all five areas).
+
+**UI check** (`node tests/dayplan/ui.check.mjs`; local harness `tests/groups/dev-api.sh`, headless Chromium 390×844, clock fixed 20 Jan 2027 08:50): entry chip + panel card; the 10 screens tapped through with defaults; Campiglio Intermediate plan with cards, map line and marks, temperatures, no black/ski route; lunch row; card focus; Start day starts nav with the level-safe re-route; a live lift closure offers a re-plan, nothing silent, re-plan avoids it; Stop day; Save writes the ski_route + lunch items once each (read back with `load`); Campiglio Beginner (no red/black/ski route) and Advanced; reload keeps the plan; Advanced Plus off-piste screen hidden without a bulletin (reason shown) and shown with the dev bulletin fixture (ideas with gear and guide lines); Livigno not signed in (plan, map, "Weather unavailable", "kept on this phone only"), Livigno Beginner; New plan clears the map; no page errors.
+
+**Screenshots** (`docs/next-update/screens/`): C-01-entry-map, C-02-entry-plan-panel, C-q01-who … C-q10-breaks (each question), C-10-plan-intermediate, C-11-map-plan-focused, C-12-map-plan, C-13-start-day, C-14-replan-offer, C-15-saved-group-plan, C-20-plan-beginner, C-21-plan-advanced, C-30-offpiste-hidden, C-31-offpiste-shown, C-32-offpiste-ideas, C-40-livigno-plan.
+
 ## Gaps
 
 - **Arlberg beginners: no plan.** With the GLO-30 margin the beginner limit is 17 %. The Gampen nursery descent ends at the Kapall base, and Mattun doesn't lead back. Every Arlberg beginner plan says so. Kept as `KNOWN_GAPS` in the harness.
@@ -125,6 +149,10 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
 - **Live closures** are read through `liveLift` / `liveRun`, exactly as `route()` does. The descent cache clears when `LIVE.at` changes.
 - **Book ahead** is a heuristic: a sit-down hut, not self-service and not "no reservations", where the hours mention booking or arrival is 11:45–13:30.
 
+- **Screens, not done:** no edit of single steps (change answers and re-plan instead); the group items are written as new items each time Save is tapped on a new plan (the button is off once saved; an older saved plan isn't replaced); "20+ min behind" needs GPS on the plan (no GPS: no lateness offer, closures still are).
+- **Campiglio Beginner from Madonna** laps the Bamby area many times (the core warns "repeats Bamby 23 times"); picking another start lift gives more variety.
+- **Off-piste chips** of B's slope overlay float over the bottom of the plan list when the overlay is on (B's UI, not changed here).
+
 ## Owner questions
 
 1. Should the GLO-30 margin (5 points) also apply to the intermediate limit? It applies only to Beginner now, as in the brief. Applying it would drop Arlberg's intermediate share from 27 % to 17 % of runs.
@@ -132,3 +160,5 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
 3. Progress days: intermediates only for now; a beginner gets a note. Is that right?
 4. Skiing time in the day types is counted as active time (skiing + lifts + connections). Is that the intended reading of "Classic ~4–5 h"?
 5. Book-ahead heuristic as above: is that acceptable?
+6. Saving a plan twice (e.g. after a re-plan): add new items (now) or replace the earlier day-plan items for that day?
+7. Re-plan offer when 20+ min behind: keep 20 min, or make it depend on the day type (e.g. later for Chill)?
