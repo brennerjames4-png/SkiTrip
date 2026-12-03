@@ -1,0 +1,170 @@
+{
+ "area": "skiwelt",
+ "checked": "2026-12-03",
+ "status": "PARTIAL: stop coordinates and full timetables are not in this pack (see gaps).",
+ "lines": [
+  {
+   "id": "brixen-z",
+   "name": "Brixen im Thale ski bus (Z line, extra all-day service)",
+   "village": "Brixen im Thale",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-13"
+   },
+   "stops_towards_lift": [
+    "Feuring",
+    "Feuring-Abzweigung",
+    "Hubertus Apartments",
+    "Brixenbach",
+    "Brixenbachl / Winkl",
+    "Maria-Luisenbad / Camping",
+    "Grittlmühle/Hof (some runs only)",
+    "Tanzerabfahrt",
+    "Reitlwirt",
+    "Maria-Luisenbad / Camping (some runs)",
+    "Salvenpark / RE:MIND",
+    "Brixnerwirt",
+    "Gondelbahnen Brixen"
+   ],
+   "first_from_lift": "08:40",
+   "last_from_lift": "16:50",
+   "arrive_at_lift_first_last": [
+    "08:30",
+    "17:08"
+   ],
+   "evening_extension_from_lift": [
+    "17:15",
+    "18:15",
+    "19:15"
+   ],
+   "frequency": null,
+   "cost": "not stated for the Z line or evening runs (the folder says only the Wörgl-Kitzbühel line is free with ski pass or guest card)",
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+   "confirm": "folder was read through a summariser and some stop rows look misaligned; a 12 Dec 2026 - 29 Mar 2027 Z timetable is also printed and its line is unclear; a Piste Fun bus runs 12 Feb - ~29 Mar 2027",
+   "free_with_skipass": null,
+   "season_s6": {
+    "z_timetable": "2026-12-12 to about 2027-03-29",
+    "additional_z_bus_tanzerabfahrt_gondelbahnen": "2026-12-19 to 2027-03-13",
+    "evening_runs_dates": "not stated in the folder text read"
+   },
+   "fixed_s6": "season 19 Dec-13 Mar applies only to the additional Z bus (Tanzerabfahrt - Gondelbahnen); the Z timetable is valid 12 Dec 2026 to about 29 Mar 2027 per the 2026/27 folder https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf; evening-run dates not stated (S6 verifier). Times 08:40 / 16:50 / 17:15, 18:15, 19:15 match."
+  },
+  {
+   "id": "woergl-kitzbuehel",
+   "name": "Free ski bus Wörgl - Hopfgarten - Westendorf - Brixen im Thale - Kirchberg - Kitzbühel Bahnhof",
+   "village": "Brixental valley",
+   "season": {
+    "from": "2026-12-19",
+    "to": "until further notice, expected 2027-03-29"
+   },
+   "stops": null,
+   "line_no": "Kfl. 4051 (folder text)",
+   "free_with_skipass": true,
+   "free_note": "free for passengers with a valid ski pass or guest card",
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf",
+   "confirm": "stops, frequency and times are not in what was read; regional lines 860/861 and the train are described on https://www.kitzbueheler-alpen.com/de/bri/aktuelles/bus-bahn.html"
+  },
+  {
+   "id": "westendorf",
+   "name": "Westendorf ski bus",
+   "village": "Westendorf",
+   "season": {
+    "from": "2025-12-20",
+    "to": "2026-04-06",
+    "note": "LAST WINTER'S timetable; no 2026/27 version found"
+   },
+   "stops_towards_lift": [
+    "Bahnhof",
+    "Gasthaus Aschenwald",
+    "Bichling Ost - Zausinger",
+    "Bichlingerhof",
+    "Brixentalerhof / Hotel Austria",
+    "Billa - Zentrum",
+    "Hotel Schermer",
+    "Burgweghof",
+    "Windau Lodge",
+    "Holzham - Niedernbichl",
+    "Campingplatz",
+    "Moosen - Heisenhof",
+    "Gondelbahn Westendorf"
+   ],
+   "last_from_lift": "17:00",
+   "free_with_skipass": null,
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfahrplan-westendorf-a3hoch-ansicht-3-1.pdf",
+   "confirm": "2025/26 timetable only; the Westendorf and Kirchberg ski bus lines are not named on the regional bus page for 2026/27"
+  },
+  {
+   "id": "wilder-kaiser",
+   "name": "Wilder Kaiser ski bus (Söll - Scheffau - Ellmau - Going)",
+   "village": "Söll / Scheffau / Ellmau / Going",
+   "free_with_skipass": null,
+   "free_note": "free with the Wilder Kaiser Card (guest card) per the Going timetable leaflet",
+   "stops": null,
+   "source": "https://www.ellmau-going.at/fileadmin/user_upload/Skibusplan-Going-Nachsaison__1_.pdf",
+   "confirm": "stops and times NOT collected: the operator's own page bus.skiwelt.at is robots-disallowed and was not read; the leaflet found is the late-season plan"
+  },
+  {
+   "id": "ki-west-shuttle",
+   "name": "Ki-West lift to Pengelstein I shuttle (to KitzSki)",
+   "village": "Westendorf / Kirchberg",
+   "frequency": "free connecting bus every 5 min",
+   "season": {
+    "from": "20 Dec (year not stated)"
+   },
+   "source": "https://skiwelt.at/cz/spojeni.html",
+   "confirm": "year and last departure not stated"
+  }
+ ],
+ "lift_access": null,
+ "lift_access_note": "Not built: needs stop coordinates, which are not in the sources read (bus.skiwelt.at disallowed for crawlers; PDFs give names only). Main team: take the bus stops from the operator or VVT data.",
+ "village_links": [
+  {
+   "link": "Brixen/Hochbrixen <-> Westendorf",
+   "out": "Hochbrixen lift (1), SkiWeltbahn (11)",
+   "back": "Windau run (111), Choralmbahn (112), Kandleralm run (11), Sonnenband (18), Sonnenlift (12), Hochbrixen lift (1)"
+  },
+  {
+   "link": "Brixen <-> Hopfgarten",
+   "out": "Kälbersalvenbahn (2)",
+   "back": "Foischingbahn (25), via Kälberalm runs 2 or 2b"
+  },
+  {
+   "link": "Brixen <-> Söll",
+   "out": "Kälbersalvenbahn (2), Siller-Keat (51) to Hochsöll",
+   "back": "Keat (43), Siller-Keat (51), Filzbodenbahn (7); alternative via Hohe Salve lift (42) and south run 2c to Brixen"
+  },
+  {
+   "link": "Scheffau <-> Ellmau/Going",
+   "out": "Köglbahn (97), Tanzboden run (99a), Tanzbodenbahn (99)",
+   "back": "Eiberg Ellmau-Going connection (96-99) or Tanzboden descent (99) and Kaiserexpress connection (96b)"
+  },
+  {
+   "link": "Going/Ellmau local",
+   "out": "Hausberg descent (90), Hartkaiserbahn (80)",
+   "back": "Ellmau valley run (80 or 80a) to Hausberg (90) to Going"
+  },
+  {
+   "link": "Söll <-> Itter <-> Hopfgarten via Hohe Salve",
+   "out": "Salvenbahn 2 (22) to Hohe Salve, then 22/30 and 30/31 to Söll or Itter",
+   "back": "Salvenbahn 2 (22) from Hopfgarten, then 22/30 and 30/31"
+  },
+  {
+   "link": "Brixen <-> Scheffau via Aualm",
+   "out": "Aualmbahn (71), then runs 2a, 6 or 6b to Brixen",
+   "back": "Jochbahn (6), then 65a, 72 or 70 to Scheffau"
+  },
+  {
+   "link": "Ki-West <-> KitzSki (Pengelstein)",
+   "out": "Ki-West lift (120), then the shuttle to Pengelstein I",
+   "back": "shuttle back to the Ki-West lift (120)"
+  }
+ ],
+ "village_links_note": "From the official 'connections' page, paraphrased (https://skiwelt.at/cz/spojeni.html, Czech-language URL with English content). The page was read through a summariser, so check the lift/run numbers against the piste map. No last-lift times are given anywhere on it: the last-lift risk for each link is the closing time of the return lift in lifts_official.json (mostly 16:00-16:30 until 29 Jan, 16:30-16:45 after).",
+ "gaps": [
+  "bus stop coordinates",
+  "Wilder Kaiser ski bus stops and times",
+  "Westendorf 2026/27 timetable",
+  "Hopfgarten / Itter / Kelchsau local buses",
+  "lift_access table (needs stop coordinates)"
+ ]
+}

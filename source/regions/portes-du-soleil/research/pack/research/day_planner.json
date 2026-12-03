@@ -1,0 +1,115 @@
+{
+ "area": "portes-du-soleil",
+ "checked": "2026-12-03",
+ "status": "thin: rule-based beginner picks from the live page names only; everything marked confirm",
+ "beginner_zones": [
+  {
+   "name": "Avoriaz village practice area",
+   "sub_area": "Plateau/station",
+   "lifts": [
+    "Tk Ecoles 1",
+    "Tk Ecoles 2",
+    "Tk Dromonts 1",
+    "Tk Dromonts 2"
+   ],
+   "runs": [
+    "Champ Ski Plateau",
+    "Dromonts",
+    "Trashers"
+   ],
+   "why": "green runs and school drag lifts in the resort sector",
+   "confirm": true,
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "name": "Morzine Pleney and Nyon beginner zones",
+   "sub_area": "Pleney / Nyon",
+   "lifts": [
+    "Tapis Viking",
+    "Tapis de Nabor",
+    "Tapis de l'Aiglon",
+    "Tk Mas Verjus"
+   ],
+   "runs": [
+    "Zone Débutants",
+    "Mas Verjus",
+    "Zone Débutants",
+    "La Chouette"
+   ],
+   "why": "sector rows named beginner zone / green",
+   "confirm": true,
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+   "fixed_s6": "run names matched to runs_official.json: both \"Zone Débutants\" rows share one name (sub_area Pleney and Nyon, resort Morzine)"
+  },
+  {
+   "name": "Super-Châtel beginner area",
+   "sub_area": "Super Châtel",
+   "lifts": [
+    "Tk des Coquelets",
+    "Tk des Poussins",
+    "Tk des Poussinets",
+    "Tapis Super-Châtel"
+   ],
+   "runs": [
+    "Coquelet",
+    "Poussin",
+    "Tapis Super",
+    "Débutant"
+   ],
+   "why": "green runs and carpets",
+   "confirm": true,
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "name": "Pré la Joux green runs",
+   "sub_area": "Pré la Joux",
+   "lifts": [
+    "Tapis de Pré la Joux",
+    "Tk du Rubis",
+    "Tk de Covagnys"
+   ],
+   "runs": [
+    "Les Rubis",
+    "Les Covagnys",
+    "La Belette Superieure",
+    "La Belette Inferieure"
+   ],
+   "why": "five green rows",
+   "confirm": true,
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+   "fixed_s6": "\"La Belette\" is \"La Belette Superieure\" / \"La Belette Inferieure\" in runs_official.json (Châtel, Pré la Joux); a different \"Belette\" blue run is at Braitaz"
+  },
+  {
+   "name": "Les Crosets / Champéry blue runs",
+   "sub_area": "Remontees champery",
+   "lifts": [
+    "10 Crosets",
+    "12 Pauvre Conche"
+   ],
+   "runs": [
+    "6 Les Crosets",
+    "17 Pauvre Conche"
+   ],
+   "why": "blue-coloured numbered runs near the Swiss hub (not a beginner zone: no official beginner label read)",
+   "confirm": true,
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  }
+ ],
+ "classic_routes": [],
+ "classic_routes_note": "No official classic route (Swiss Wall, border-crossing tours) was read this session: no source, so none invented. Candidates to research: the Franco-Swiss tour via Chavanette / Mossettes, Avoriaz-Châtel via Chaux Fleurie.",
+ "famous_runs": [],
+ "famous_runs_note": "No lengths in the feed, so no longest-run list; no official \"famous run\" source read.",
+ "lunch_tips": [],
+ "lunch_tips_note": "No ratings or booking sources read; see huts.json for candidates.",
+ "freeride": {
+  "zones": [],
+  "avalanche_bulletin": {
+   "name": "FR: Météo-France mountain bulletin (Chablais); CH: SLF avalanche bulletin",
+   "url": null,
+   "language": "FR / DE-EN",
+   "confirm": true,
+   "note": "Not opened this session. The live pages show an avalanche risk figure (2/5, 4/5) per station point."
+  }
+ },
+ "sun_tips": null
+}

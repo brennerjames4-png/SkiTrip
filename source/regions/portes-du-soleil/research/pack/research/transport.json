@@ -1,0 +1,120 @@
+{
+ "area": "portes-du-soleil",
+ "checked": "2026-12-03",
+ "status": "partial: line names and sources only; no stop lists, coordinates, timetables for 2026/27, or lift_access",
+ "lines": [
+  {
+   "sub_pack": "france",
+   "name": "Morzine free shuttles (Morzine Navettes)",
+   "operator": "Mont-Blanc Bus / Transdev",
+   "note": "Free; one line starts at Pleney and stops near the Super Morzine gondola, useful to reach Avoriaz and the rest of the Portes du Soleil without walking in ski boots",
+   "season": null,
+   "stops": null,
+   "confirm": true,
+   "source": [
+    "https://en.morzine-avoriaz.com/shuttle.html",
+    "https://www.haute-savoie-tourisme.org/services/transport/navettes/6322528-mont-blanc-bus-transdev"
+   ]
+  },
+  {
+   "sub_pack": "france",
+   "name": "Balad'Aulps Bus",
+   "note": "Winter bus between Les Gets, Morzine, Avoriaz, Montriond, Saint-Jean-d'Aulps and nearby villages; lines 1 and 2",
+   "stops": null,
+   "confirm": true,
+   "source": [
+    "https://en.morzine-avoriaz.com/free-bus-service.html",
+    "https://avoriaz.com/en/staying/access-and-transport/morzine-avoriaz-bus-shuttle-services"
+   ],
+   "confirm_note": "S6: the first source page shows only a summer 2026 timetable; winter operation and \"lines 1 and 2\" not shown there. Check the avoriaz.com source."
+  },
+  {
+   "sub_pack": "france",
+   "name": "Montriond shuttle line M",
+   "note": "Montriond to Morzine; a 2025/26 timetable exists, the 2026/27 one was not seen",
+   "stops": null,
+   "confirm": true,
+   "source": "https://en.morzine-avoriaz.com/brochure/montriond-shuttle-schedules-winter-202-2026-line-m/",
+   "season": "timetable seen is winter 2025/26 only (S6 confirmed)"
+  },
+  {
+   "sub_pack": "france",
+   "name": "Y91 Thonon-les-Bains - Morzine - Les Gets",
+   "note": "Regional line; reaches Avoriaz only at weekends in winter (per Altibus); 2025/26 timetable 20 Dec - 19 Apr seen",
+   "stops": null,
+   "confirm": true,
+   "source": [
+    "https://www.altibus.com/en/top-destinations/morzine-avoriaz/",
+    "https://res.cloudinary.com/resalocal-prod/image/upload/products/91eef9a9-39d2-4878-bc94-314cb8747508/y91.pdf"
+   ]
+  },
+  {
+   "sub_pack": "france",
+   "name": "Y92 Morzine - Cluses",
+   "note": "Regional line to Cluses rail station; extra weekend services to Avoriaz",
+   "stops": null,
+   "confirm": true,
+   "source": "https://res.cloudinary.com/resalocal-prod/image/upload/products/e732091f-98a5-4154-aadb-d06e822aa843/y92.pdf"
+  },
+  {
+   "sub_pack": "chatel",
+   "name": "Châtel free bus line 1: Centre village - Linga - Pré la Joux",
+   "frequency": "about every 15 min",
+   "note": "From the 2024 leaflet; runs daily from about 08:00-08:30 until the lifts close",
+   "stops": null,
+   "confirm": true,
+   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf"
+  },
+  {
+   "sub_pack": "chatel",
+   "name": "Châtel free bus line 2: Petit-Châtel - Freinets - Linga",
+   "frequency": "about every 20 min",
+   "stops": null,
+   "confirm": true,
+   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf"
+  },
+  {
+   "sub_pack": "chatel",
+   "name": "Châtel free bus line 3: Béchigne - Jardy - Linga",
+   "frequency": "about every 15 min",
+   "stops": null,
+   "confirm": true,
+   "source": "https://chatel.com/medias/images/prestataires/494219-bat_bus_2024.pdf"
+  },
+  {
+   "sub_pack": "switzerland",
+   "name": "Morgins winter ski bus",
+   "note": "Line 1 links Corbeau chairlift and Morgins gondola (to Gabelou chair in Châtel when the Corbeau link is closed for lack of snow); line 2 links Morgins lake, gondola and En Archoz. Free/paid not stated in the text read.",
+   "stops": null,
+   "confirm": true,
+   "source": [
+    "https://www.regiondentsdumidi.ch/en/589741-ski-bus-morgins-7057",
+    "https://www.skipass-pds-ch.ch/?p=4474"
+   ],
+   "season": "2026-12-19 to 2027-04-04",
+   "frequency": "every 15 min high season; line 2 every 30 min low season",
+   "fixed_s6": "replaced \"2024/25 dates seen only\": regiondentsdumidi.ch page states the shuttle runs 19 Dec 2026 - 4 Apr 2027 (fetched 2026-12-03 by verifier)"
+  },
+  {
+   "sub_pack": "switzerland",
+   "name": "Champéry shuttles (Rumières, Grand-Paradis, village mini-train)",
+   "stops": null,
+   "confirm": true,
+   "source": "https://www.skipass-pds-ch.ch/?p=4474",
+   "confirm_note": "S6: the cited skipass-pds-ch.ch page (?p=4474) does not mention Champéry shuttles; claim unsupported by that URL."
+  },
+  {
+   "sub_pack": "switzerland",
+   "name": "TPC rail Monthey - Champéry, bus to Morgins and Les Crosets",
+   "note": "Free public transport from Monthey-Ville with a ski pass bought at the TPC station",
+   "stops": null,
+   "confirm": true,
+   "source": "https://www.regiondentsdumidi.ch/en/7626992-tpc-from-rails-to-slopes-77719",
+   "season": null,
+   "confirm_note": "S6: the page shows the free-ride offer for 22 Dec 2025 - 12 Apr 2026 (2025/26); no 2026/27 dates found."
+  }
+ ],
+ "lift_access": null,
+ "lift_access_note": "not built: no stop coordinates or lift base coordinates read this session",
+ "cross_border_links_on_feed": "see links_official.json (29 link rows: Avoriaz-Châtel, Avoriaz-Les Crosets via Chavanette / Les Cases / Mossettes, Châtel-Morgins, Châtel-Torgon, Les Crosets-Morgins, Champoussin-Morgins, Morzine-Les Gets, La Chapelle-Torgon, etc.)"
+}

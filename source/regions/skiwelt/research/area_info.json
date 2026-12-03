@@ -1,0 +1,214 @@
+{
+ "slug": "skiwelt",
+ "name": "SkiWelt Wilder Kaiser - Brixental",
+ "country": "AT",
+ "region": "Tyrol",
+ "checked": "2026-12-03",
+ "description": "A very large Tyrolean ski area between the Wilder Kaiser massif and the Kitzbühel Alps. Villages around the Hohe Salve and along the Brixental valley are linked by gondolas, lifts and long valley runs, so a group can end the day in a different village from where it started. The official feed lists 83 lifts and 227 runs, about 40% of the run length is blue, and several villages have evening skiing.",
+ "stats_official": {
+  "km": 275,
+  "lifts": 81,
+  "villages_about": 9,
+  "huts_marketing": 80,
+  "floodlit_km": 10,
+  "source": "https://www.skiwelt.at/en/ (as noted in the scouting report, not re-fetched this session)",
+  "confirm": true,
+  "verified_s6": "skiwelt.at/en/ home and lift-status page (read 2026-12-03) state 81 lifts, 275 km, 80 huts, nine access points (Brixen, Ellmau, Going, Hopfgarten, Itter, Scheffau, Söll, Westendorf, Kirchberg/Ki-West). Floodlit 10 km not re-found."
+ },
+ "highest_lift_top_m_feed": {
+  "value": 1558,
+  "note": "highest lift top station that has an altitude in the feed; the Hohe Salve summit is higher and is not a lift top",
+  "confirm": true
+ },
+ "stats_feed": {
+  "lifts_listed": 83,
+  "runs_listed": 227,
+  "km_listed": 268.9,
+  "runs_by_colour": {
+   "black": 9,
+   "red": 85,
+   "ski route": 19,
+   "blue": 114
+  },
+  "km_by_colour": {
+   "black": 9.6,
+   "red": 123.0,
+   "ski route": 26.0,
+   "blue": 110.4
+  },
+  "huts_winter_list": 74,
+  "note": "Feed totals are the pack's own counts; marketing totals are shown separately. Run counts include short connections and training lines."
+ },
+ "seasons": [
+  {
+   "sub_area": "Brixen im Thale",
+   "from": "2026-12-05",
+   "to": "2027-03-29",
+   "basis": "earliest and latest winter date range of the lifts in the official feed",
+   "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+  },
+  {
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "from": "2026-12-05",
+   "to": "2027-03-29",
+   "basis": "earliest and latest winter date range of the lifts in the official feed",
+   "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+  },
+  {
+   "sub_area": "Söll",
+   "from": "2026-12-05",
+   "to": "2027-03-29",
+   "basis": "earliest and latest winter date range of the lifts in the official feed",
+   "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+  },
+  {
+   "sub_area": "Ellmau / Going",
+   "from": "2026-12-03",
+   "to": "2027-04-04",
+   "basis": "earliest and latest winter date range of the lifts in the official feed",
+   "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+  },
+  {
+   "sub_area": "Scheffau",
+   "from": "2026-12-05",
+   "to": "2027-03-29",
+   "basis": "earliest and latest winter date range of the lifts in the official feed",
+   "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+  },
+  {
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "from": "2026-12-05",
+   "to": "2027-03-29",
+   "basis": "earliest and latest winter date range of the lifts in the official feed",
+   "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+  }
+ ],
+ "season_official": {
+  "from": "2026-12-05",
+  "to": "2027-03-29",
+  "ellmau_extended_to": "2027-04-04",
+  "early_start": "Ellmau/Going lifts already run from 2026-12-03 in the feed",
+  "source": "https://www.skiwelt.at/en/lift-status-winter.html (hours ranges in the feed)"
+ },
+ "season_conflicts": [
+  {
+   "item": "season end",
+   "a": "2027-03-29 (all lifts in feed except Ellmau)",
+   "b": "2027-04-04 (SkiWelt Ellmau, per homepage \"extended until 4 April 2027\", offer wording)",
+   "status": "FLAG: not settled; official homepage states no closing date, only 5 Dec start (earlier until 3 Dec if snow) and the Ellmau extension",
+   "source": "https://www.skiwelt.at/en/"
+  },
+  {
+   "item": "lift count",
+   "a": "83 (feed/list page)",
+   "b": "81 (marketing text)",
+   "status": "FLAG: unresolved, 2 extra rows not identified",
+   "source": "https://skimap.skiwelt.at/en/winter/"
+  },
+  {
+   "item": "slope km",
+   "a": "268.9 (sum of run lengths)",
+   "b": "275 (marketing)",
+   "status": "FLAG: unresolved",
+   "source": "https://www.skiwelt.at/en/"
+  },
+  {
+   "item": "huts",
+   "a": "74 (hut list; possibly 73 distinct, Salvenmoos twice)",
+   "b": "80 (marketing)",
+   "status": "FLAG: unresolved",
+   "source": "https://www.skiwelt.at/en/"
+  },
+  {
+   "item": "Hexenwasser gondola number",
+   "a": "26 (official list page)",
+   "b": "40 (other source)",
+   "status": "26 kept; 40 not found on the official list",
+   "source": "https://skimap.skiwelt.at/en/winter/"
+  },
+  {
+   "item": "Hochbrixen gondola",
+   "a": "6-seat (official list, runs 2026/27)",
+   "b": "10-seat replacement",
+   "status": "RESOLVED for 2026/27: 6-seat. 10-seat is reported by trade press (not official) for Dec 2027; old gondola last day 29 Mar 2027",
+   "source": "https://www.schneehoehen.de/artikel/neue-10er-gondelbahn-hochbrixen-skiwelt-brixen"
+  }
+ ],
+ "default_lift_hours": {
+  "until_2027-01-29": "08:30-16:00 (first/last varies by lift, 16:00 typical)",
+  "from_2027-01-30": "08:30-16:30 (16:30-16:45 on the big gondolas)",
+  "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+ },
+ "night_skiing": [
+  "Hexenwasser gondola (26), Hexen6er (45), Hans im Glück (47), Söll: Wed-Sat evenings 18:30-21:30 from 25 Dec to 13 Mar",
+  "Astbergbahn (100), Going: Wed-Sat evenings 18:30-21:15, 25 Dec - 27 Feb",
+  "Hartkaiserbahn (80), Ellmau: Fri-Sat 16:30-22:00 on 4-19 Dec 2026 (feed hours range; purpose not stated)"
+ ],
+ "weather_point": {
+  "name": null,
+  "lat": null,
+  "lon": null,
+  "ele_m": null,
+  "confirm": "not chosen (open item, S6 verified still null)"
+ },
+ "towns": [
+  {
+   "name": "Ellmau",
+   "booking_query": "Ellmau, Tyrol, Austria",
+   "airbnb_query": "Ellmau, Tyrol, Austria"
+  },
+  {
+   "name": "Going am Wilden Kaiser",
+   "booking_query": "Going am Wilden Kaiser, Tyrol, Austria",
+   "airbnb_query": "Going am Wilden Kaiser, Tyrol, Austria"
+  },
+  {
+   "name": "Scheffau am Wilden Kaiser",
+   "booking_query": "Scheffau am Wilden Kaiser, Tyrol, Austria",
+   "airbnb_query": "Scheffau am Wilden Kaiser, Tyrol, Austria"
+  },
+  {
+   "name": "Söll",
+   "booking_query": "Söll, Tyrol, Austria",
+   "airbnb_query": "Söll, Tyrol, Austria"
+  },
+  {
+   "name": "Itter",
+   "booking_query": "Itter, Tyrol, Austria",
+   "airbnb_query": "Itter, Tyrol, Austria"
+  },
+  {
+   "name": "Hopfgarten im Brixental",
+   "booking_query": "Hopfgarten im Brixental, Tyrol, Austria",
+   "airbnb_query": "Hopfgarten im Brixental, Tyrol, Austria"
+  },
+  {
+   "name": "Brixen im Thale",
+   "booking_query": "Brixen im Thale, Tyrol, Austria",
+   "airbnb_query": "Brixen im Thale, Tyrol, Austria"
+  },
+  {
+   "name": "Westendorf",
+   "booking_query": "Westendorf, Tyrol, Austria",
+   "airbnb_query": "Westendorf, Tyrol, Austria"
+  },
+  {
+   "name": "Kelchsau",
+   "booking_query": "Kelchsau, Tyrol, Austria",
+   "airbnb_query": "Kelchsau, Tyrol, Austria"
+  },
+  {
+   "name": "Kirchberg in Tirol",
+   "booking_query": "Kirchberg in Tirol, Tyrol, Austria",
+   "airbnb_query": "Kirchberg in Tirol, Tyrol, Austria"
+  }
+ ],
+ "flags": {
+  "live_status": "per-lift (83 entries) and per-run (227) from skiwelt.at's own JSON feeds; terms unclear, so read once a day",
+  "new_2026_27": "not confirmed: the feed carries no 'new' flag. Scouting notes a 10-seat Hochbrixen gondola under construction for 2027 (aggregator-type source); the feed still lists the 6-seat Hochbrixen gondola.",
+  "later_adds": [
+   "Kirchberg / KitzSki (Pengelstein link by shuttle)",
+   "Practice lifts the feed marks as outside the connected area: Pfaringlift, Förderband Kelchsau, Mühlbichl (Übungsbereich im Dorf), Hochfeldlift-Schwoich, Babylift Schwoich"
+  ]
+ }
+}
