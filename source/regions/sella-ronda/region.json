@@ -57,7 +57,7 @@
   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss",
   "credit": "Dolomiti Superski via the Open Data Hub (CC0)",
   "every": "daily",
-  "note": "No adapter in status.js yet (needs a shared change and an app update): the map opens without live lift and slope status. Lifts and runs carry the feed's id ('<region>_<pid>') in data.json for when the adapter exists. The feed updates every 3-4 h and 'open' means open today (Lead decision 1)."
+  "note": "No adapter in status.js yet (needs a shared change and an app update): the map opens without live lift and slope status. Lifts and runs carry the feed's id (region number, underscore, POI id) in data.json for when the adapter exists. The feed updates every 3-4 h and 'open' means open today (Lead decision 1)."
  },
  "areas": [
   {
