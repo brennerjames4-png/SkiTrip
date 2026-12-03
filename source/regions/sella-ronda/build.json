@@ -1,0 +1,236 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run through ./build.py (build_region.py plus the two funiculars and valley-safe lift matching, see NOTES.md). step: terrain grid (m). liftAreas: empty (lift numbers repeat across the four valleys; lifts keep their research sub_area). numberedAreas: none (Alta Badia numbers repeat inside the valley and the four valleys reuse numbers; runs match by OSM id, then name). villages: boxes [s, w, n, e] for OSM buildings and streets, sized to each village's OSM building cluster (probe of OSM building centres, 3 Dec 2026, plus 60 m). towns: town labels (routing endpoints, at the main lift base of each village). walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms. fastLoad: far blocks stored coarse (big area).",
+ "step": 50,
+ "stepNote": "50 m: the box is about 23.0 x 23.4 km (the four valleys around the Sella plus Seceda in the north-west and the Marmolada in the south-east), so 30 m would be about 600k nodes; 50 m gives about 216k (Les 3 Vallées 201k at 46 m, Ski Arlberg 196k at 45 m).",
+ "liftAreas": {},
+ "numberedAreas": [],
+ "liftCloseDefault": "16:30",
+ "villages": [
+  {
+   "n": "Ortisei",
+   "box": [
+    46.5673,
+    11.648,
+    46.5817,
+    11.6864
+   ]
+  },
+  {
+   "n": "Santa Cristina",
+   "box": [
+    46.5557,
+    11.6995,
+    46.5653,
+    11.7332
+   ]
+  },
+  {
+   "n": "Selva",
+   "box": [
+    46.5433,
+    11.7351,
+    46.5633,
+    11.7733
+   ]
+  },
+  {
+   "n": "Plan de Gralba",
+   "box": [
+    46.5323,
+    11.7709,
+    46.5353,
+    11.7741
+   ]
+  },
+  {
+   "n": "Colfosco",
+   "box": [
+    46.5497,
+    11.8433,
+    46.5584,
+    11.8629
+   ]
+  },
+  {
+   "n": "Corvara",
+   "box": [
+    46.5454,
+    11.8634,
+    46.5535,
+    11.8789
+   ]
+  },
+  {
+   "n": "La Villa",
+   "box": [
+    46.5791,
+    11.8947,
+    46.5917,
+    11.908
+   ]
+  },
+  {
+   "n": "San Cassiano",
+   "box": [
+    46.5661,
+    11.9281,
+    46.575,
+    11.9421
+   ]
+  },
+  {
+   "n": "Badia",
+   "box": [
+    46.5959,
+    11.8905,
+    46.6175,
+    11.9087
+   ]
+  },
+  {
+   "n": "Arabba",
+   "box": [
+    46.4942,
+    11.8659,
+    46.501,
+    11.8796
+   ]
+  },
+  {
+   "n": "Malga Ciapela",
+   "box": [
+    46.4242,
+    11.9025,
+    46.436,
+    11.921
+   ]
+  },
+  {
+   "n": "Canazei",
+   "box": [
+    46.4707,
+    11.7585,
+    46.4802,
+    11.779
+   ]
+  },
+  {
+   "n": "Alba",
+   "box": [
+    46.465,
+    11.7772,
+    46.4689,
+    11.7848
+   ]
+  },
+  {
+   "n": "Campitello di Fassa",
+   "box": [
+    46.4728,
+    11.7343,
+    46.4799,
+    11.7463
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Selva",
+   "lat": 46.5557,
+   "lon": 11.768,
+   "k": "town"
+  },
+  {
+   "n": "Ortisei",
+   "lat": 46.5767,
+   "lon": 11.6754,
+   "k": "town"
+  },
+  {
+   "n": "Santa Cristina",
+   "lat": 46.5568,
+   "lon": 11.7294,
+   "k": "town"
+  },
+  {
+   "n": "Plan de Gralba",
+   "lat": 46.5337,
+   "lon": 11.772,
+   "k": "town"
+  },
+  {
+   "n": "Corvara",
+   "lat": 46.5486,
+   "lon": 11.8713,
+   "k": "town"
+  },
+  {
+   "n": "Colfosco",
+   "lat": 46.5503,
+   "lon": 11.8534,
+   "k": "town"
+  },
+  {
+   "n": "La Villa",
+   "lat": 46.5814,
+   "lon": 11.9009,
+   "k": "town"
+  },
+  {
+   "n": "San Cassiano",
+   "lat": 46.5677,
+   "lon": 11.9379,
+   "k": "town"
+  },
+  {
+   "n": "Badia",
+   "lat": 46.6093,
+   "lon": 11.8967,
+   "k": "town"
+  },
+  {
+   "n": "Arabba",
+   "lat": 46.4972,
+   "lon": 11.8741,
+   "k": "town"
+  },
+  {
+   "n": "Malga Ciapela",
+   "lat": 46.4277,
+   "lon": 11.9118,
+   "k": "town"
+  },
+  {
+   "n": "Canazei",
+   "lat": 46.4769,
+   "lon": 11.7711,
+   "k": "town"
+  },
+  {
+   "n": "Alba",
+   "lat": 46.4677,
+   "lon": 11.7806,
+   "k": "town"
+  },
+  {
+   "n": "Campitello di Fassa",
+   "lat": 46.4762,
+   "lon": 11.7415,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1000,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 22,
+ "peakSpacingM": 2000,
+ "stopWords": [
+  "pista",
+  "variante",
+  "collegamento",
+  "skiweg",
+  "raccordo"
+ ]
+}

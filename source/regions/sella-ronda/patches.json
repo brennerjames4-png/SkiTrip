@@ -1,0 +1,558 @@
+{
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts (official lift names to flip after the altitude check), nameRuns ({osm: [way ids], run: official name, sub_area, why}), renameRuns ({osm, name, why}) and extendLift ({lift, end, m?}).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 29503599,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 29503600,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 29503601,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 30792445,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 30792447,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 49357312,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 84653317,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 84653319,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 84653330,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 84653335,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 84656019,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 84656024,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 88188231,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 92326853,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 168921392,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 168921404,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 208093054,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 208093056,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 208093057,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 231319847,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 261902464,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 261902466,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 261902469,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 328527599,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 328528000,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 331371635,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 331371637,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 335033076,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 839380272,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 839380273,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 839380274,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 904657336,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 904658807,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 904658808,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 904659573,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 904659816,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 958450431,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 958450432,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 958450433,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1014605483,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1020077370,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1025917605,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1025917606,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1025934440,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1025934441,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1030955550,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1030955552,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1035818537,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1035818538,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1035818539,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1105216980,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1155880552,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1155880553,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1155880554,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1155880555,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1156102426,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1245196368,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1245196369,
+   "why": "Catinaccio, Buffaure and Ciampac (Vigo, Pozza and Alba di Fassa): a separate ski area inside the terrain box (south of 46.452 N, west of 11.79 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 52331802,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 52331807,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 52331808,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 52331809,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 52331810,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 150856549,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 150856550,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010400,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010403,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010404,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010407,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010409,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010410,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010412,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010414,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 152010415,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 208732386,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 245617418,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 245617420,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 245617421,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 245617424,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 245617425,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 245617426,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 255159933,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 255159936,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 684475121,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 689001374,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 691012574,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 795230337,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 814912656,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 814912658,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 814912659,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 831944265,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 987160553,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 987880369,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1125816033,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1132441961,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1132441962,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1132441963,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1215098015,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1225013106,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1239279485,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1257998132,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1312391169,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1417550132,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1441660914,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1483658249,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1483661796,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1483661797,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1483661798,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1491357903,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1493589769,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1493589771,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1493589772,
+   "why": "Alpe di Siusi / Mont Sëuc: a separate ski area inside the terrain box (46.50-46.5735 N, 11.63-11.695 E), not on the Sella Ronda official list (no official lift there)"
+  },
+  {
+   "osm": 1327570059,
+   "why": "Joel Couloir (Sass Pordoi): freeride couloir, not a marked piste and not on the official list"
+  },
+  {
+   "osm": 1525505563,
+   "why": "Canale Berger (Piz Boè): freeride couloir, not a marked piste and not on the official list"
+  }
+ ],
+ "forceFlipLifts": [],
+ "nameRuns": [
+  {
+   "osm": [
+    1231665956
+   ],
+   "run": "Paprika - Comici1",
+   "sub_area": "Piz Sella",
+   "why": "OSM 'Paprika - Comici I': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    550253466
+   ],
+   "run": "Piz Seteur - Gran Paradiso",
+   "sub_area": "Plan de Gralba",
+   "why": "OSM 'Piz Secteur - Gran Paradiso': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    44283169,
+    49067234
+   ],
+   "run": "Sole/Piz Seteur",
+   "sub_area": "Plan de Gralba",
+   "why": "OSM 'Sole': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    476048943
+   ],
+   "run": "Pista di collegamento Gran Paradiso - Sotsasslong",
+   "sub_area": "Piz Sella",
+   "why": "OSM 'Gran Paradiso - Sotsaslong': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    41990865
+   ],
+   "run": "Variante Costabella",
+   "sub_area": "Selva",
+   "why": "OSM 'Costabella Variante': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    1504498353
+   ],
+   "run": "Collegamento Pralongia 2 - Pralongia 1",
+   "sub_area": "Pralongià",
+   "why": "OSM 'Collegamento Pralongià II - Pralongià I': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    1505386326
+   ],
+   "run": "Piz Sorega - Bioch",
+   "sub_area": "Piz Sorega",
+   "why": "OSM 'Piz Sorega - Biok': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    331580163
+   ],
+   "run": "Plan de Gralba",
+   "sub_area": "Plan de Gralba",
+   "why": "OSM 'Plran de Gralba' (typo): OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    673429271
+   ],
+   "run": "Kids Fun Line",
+   "sub_area": "Alta Badia",
+   "why": "OSM 'Kids Fun Line La Crusc': the official Alta Badia park of that name"
+  },
+  {
+   "osm": [
+    923054911
+   ],
+   "run": "Col Alt - Braia Fraida",
+   "sub_area": "Col Alt",
+   "why": "OSM 'Col Alta - Braia Fraida': OSM name differs in spelling from the official DSS name; same place (checked against the official run point and lift)"
+  },
+  {
+   "osm": [
+    32150676
+   ],
+   "run": "Bamby",
+   "sub_area": "Piz La Ila",
+   "no": "16A",
+   "why": "OSM 'Bamby 1' beside OSM 'Bamby 2' (official 16B): official 16A 'Bamby'"
+  }
+ ],
+ "renameRuns": [],
+ "extendLift": []
+}
