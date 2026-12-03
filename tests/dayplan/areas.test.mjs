@@ -32,6 +32,10 @@ const N = +process.env.PLANS || 48;
 // Kapall mid-station with nothing at beginner level from there, and Mattun, whose way down doesn't come back to a lift
 // at beginner level. The planner says so instead of stranding a beginner.
 const KNOWN_GAPS = { 'ski-arlberg': ['beginner'] };
+// variety (Lead review 3 Dec): no loop (lift + the same way down) more than LOOP_CAP times a day, no lift more than LIFT_CAP
+// times on loops; a beginner day is not mostly lift riding (over LIFT_FREE min of lifts, at most LIFT_SHARE of skiing + lift minutes)
+// (the planner allows 60 min of lifts before the 70 % rule; 75 here leaves room for a zone move's lifts)
+const LOOP_CAP = 6, LIFT_CAP = 8, LIFT_SHARE = +(process.env.DP_LIFT_SHARE || 0.7), LIFT_FREE = 75;
 let chromium = null;
 try { chromium = createRequire(path.join(ROOT, 'tests/areas/package.json'))('playwright').chromium } catch (e) {}
 const THREE = path.join(ROOT, 'mobile/node_modules/three/build/three.min.js');
@@ -74,7 +78,7 @@ function runPlans({ n, seed, LEVELS, TYPES }) {
       if (s.kind === 'lift' && !LIFTS.has(s.ref)) { const x = c.liftState(s.ref, c.day); LIFTS.set(s.ref, [x.open, x.os, x.cs]) }
       return { k: s.kind, t0: Math.round(s.t0), t1: Math.round(s.t1), ref: s.ref, vs: s.vs, vr: (s.vs || []).map(v => c.V[v].info.run ?? -1), colour: s.colour, stretch: !!s.stretch, name: s.name, tempC: s.tempC, text: s.text }
     });
-    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer, from: x.from, to: x.to, t0: Math.round(x.t0) })), level: p.level, groupNote: p.groupNote, meetPoints: p.meetPoints };
+    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer, zone: !!x.zone, key: x.key, li: x.li, from: x.from, to: x.to, t0: Math.round(x.t0) })), laps: p.laps, level: p.level, groupNote: p.groupNote, meetPoints: p.meetPoints };
   };
   const out = [], t0 = performance.now();
   const starts = [...towns.slice(0, 2), ...[0, 1, 2].map(() => pick(bottoms))];
@@ -182,6 +186,19 @@ function checkArea(slug, R) {
       if (L.length !== 1 || !c.text.startsWith('Take ' + L[0].name)) { fails.push(`${w}: card "${c.text}" holds ${S.map(s => s.k + (s.k === 'lift' ? ' ' + s.name : '')).join(', ')}`); break }
     }
     if (a.dayType === 'progress') { const st = new Set(); p.steps.forEach(s => { if (s.stretch) st.add(s.t0) }); }
+    // variety: lap caps (counted from the ride cards) and the beginner lift-time share
+    const byKey = new Map(), byLift = new Map();
+    for (const c of p.cards) if (c.key) { byKey.set(c.key, (byKey.get(c.key) || 0) + 1); byLift.set(c.li, (byLift.get(c.li) || 0) + 1) }
+    const maxLoop = Math.max(0, ...byKey.values()), maxLift = Math.max(0, ...byLift.values());
+    if (maxLoop > LOOP_CAP) fails.push(`${w}: one loop ${maxLoop} times (cap ${LOOP_CAP})`);
+    if (maxLift > LIFT_CAP) fails.push(`${w}: one lift ${maxLift} times on loops (cap ${LIFT_CAP})`);
+    if (!p.laps || p.laps.maxLoop !== maxLoop) fails.push(`${w}: plan.laps ${JSON.stringify(p.laps)} doesn't match the cards (${maxLoop})`);
+    // the share is taken over the loops (ride cards): a lunch hut up a gondola or the way home by lift is not lapping
+    let loopLift = 0, loopSki = 0;
+    for (const c of p.cards) if (c.key) for (const x of p.steps.slice(c.from, c.to)) { if (x.k === 'lift') loopLift += x.t1 - x.t0; else if (x.k === 'run') loopSki += x.t1 - x.t0 }
+    const share = loopLift / Math.max(1, loopLift + loopSki);
+    if (lv === 0 && share > LIFT_SHARE && loopLift > LIFT_FREE * 60) fails.push(`${w}: beginner loops are ${Math.round(share * 100)} % lift riding (ski ${Math.round(loopSki / 60)}, lifts ${Math.round(loopLift / 60)} min)`);
+    for (const c of p.cards) if (c.zone && !/^(Take .+|Ski across) to the (beginner|intermediate|advanced|advanced plus) slopes at .+, \d+ min$/.test(c.text)) fails.push(`${w}: zone card "${c.text}"`);
     // finish on time, else said
     const fin = p.steps[p.steps.length - 1], tF = +a.finishTime.slice(0, 2) * 3600 + +a.finishTime.slice(3) * 60;
     assert.equal(fin.k, 'finish', `${w}: ends with the finish`);
@@ -196,12 +213,12 @@ function checkArea(slug, R) {
         else if (/not on a piste/i.test(h.hrs || '')) fails.push(`${w}: lunch at ${h.n}, not on a piste`);
         if (!p.lunch || p.lunch.hut !== (h && h.n)) fails.push(`${w}: lunch summary doesn't match the step`);
         if (p.lunch && p.lunch.phone !== (h && h.ph || '')) fails.push(`${w}: lunch phone`);
-      } else if (!p.warnings.some(x => /lunch|Lunch|No runs at/.test(x))) fails.push(`${w}: no lunch and no word why`);
+      } else if (!p.warnings.some(x => /lunch|Lunch|No runs at|terrain here is small/.test(x))) fails.push(`${w}: no lunch and no word why`);
     }
     if (a.lunch.type === 'skip' && lunchStep) fails.push(`${w}: lunch skipped but planned`);
     // stats
-    const k = a.level; stats[k] = stats[k] || { plans: 0, withRuns: 0, active: 0, km: 0, lifts: 0, vert: 0, lunch: 0, ms: 0 };
-    const S = stats[k]; S.plans++; S.ms += R.out.find(o => o.i === i).ms; if (loops) { S.withRuns++; S.active += p.totals.activeMin; S.km += p.totals.km; S.lifts += p.totals.lifts; S.vert += p.totals.vert }
+    const k = a.level; stats[k] = stats[k] || { plans: 0, withRuns: 0, active: 0, km: 0, lifts: 0, vert: 0, lunch: 0, ms: 0, ski: 0, lift: 0, maxLoop: 0, zone: 0, short: 0 };
+    const S = stats[k]; S.plans++; S.ms += R.out.find(o => o.i === i).ms; if (loops) { S.withRuns++; S.active += p.totals.activeMin; S.km += p.totals.km; S.lifts += p.totals.lifts; S.vert += p.totals.vert; S.ski += p.totals.skiMin; S.lift += p.totals.liftMin; S.maxLoop = Math.max(S.maxLoop, maxLoop); if (p.cards.some(c => c.zone)) S.zone++; if (p.warnings.some(x => /terrain here is small/.test(x))) S.short++ }
     if (lunchStep && lunchStep.ref != null) S.lunch++;
   }
   return { fails, stats };
@@ -262,7 +279,7 @@ test('Day Planner on the five live areas (headless page)', { skip: SKIP, timeout
     if (process.env.DP_STATS) {
       const f = x => Math.round(x);
       console.log(`${slug} (${R.date}, ${R.out.length} plans, ${R.ms} ms)`);
-      for (const [l, s] of Object.entries(stats)) console.log(`  ${l.padEnd(14)} ${s.withRuns}/${s.plans} ski · active ${f(s.active / Math.max(1, s.withRuns))} min · ${(s.km / Math.max(1, s.withRuns)).toFixed(1)} km · ${f(s.vert / Math.max(1, s.withRuns))} m vert · ${(s.lifts / Math.max(1, s.withRuns)).toFixed(1)} lifts · lunch at a hut ${s.lunch} · ${f(s.ms / s.plans)} ms/plan`);
+      for (const [l, s] of Object.entries(stats)) console.log(`  ${l.padEnd(14)} ${s.withRuns}/${s.plans} ski · active ${f(s.active / Math.max(1, s.withRuns))} min · ${(s.km / Math.max(1, s.withRuns)).toFixed(1)} km · ${f(s.vert / Math.max(1, s.withRuns))} m vert · ${(s.lifts / Math.max(1, s.withRuns)).toFixed(1)} lifts · ski ${f(s.ski / Math.max(1, s.withRuns))} / lifts ${f(s.lift / Math.max(1, s.withRuns))} min · laps max ${s.maxLoop} · zone moves ${s.zone} · shorter day ${s.short} · lunch at a hut ${s.lunch} · ${f(s.ms / s.plans)} ms/plan`);
     }
   });
 });
