@@ -26,18 +26,31 @@
      joins the follow-on ways onto the research's way (they share end nodes; checked in join()).
    build_lifts gets a copy of the OSM index with those ways changed; runs and everything else read the original.
 
+4. Walk links in the villages. research/transport.json has bus lines but no stops, times or lift_access, so build_region.py makes
+   no links and every lift bottom more than 150 m from the next is cut off: Morzine (Pleney side vs Super Morzine), Les Gets
+   (Chavannes vs Mont-Chéry), Morgins (Corbeau and the beginner lifts vs the Morgins chair) and Châtel (Petit-Châtel) were
+   islands for the route planner (checks/islands.txt). WALK adds a walk link (roads.json links, kind walk; the app times it
+   at distance / 1.1 m/s + 30 s) between named lift bottoms in the same village box, 150 m to build.json walkLinkM apart
+   (checked here; a pair that fails is logged and left out). No bus link is made: the research has no stops or times.
+
 Area Builder, 3 Dec 2026. Drop 2 once regionkit/pistes.py skips status "other", and 3 once build_lifts prefers an official
 osm_id over a name match and joins osm_ids chains (requests in STATUS.md, "Builder")."""
-import sys, pathlib, copy
+import sys, pathlib, copy, json, math
 SLUG = 'portes-du-soleil'
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'pipeline'))
-from regionkit import fetch, pistes
+from regionkit import fetch, pistes, places
+from regionkit.geo import Frame
 
 FULL = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
         'https://overpass.private.coffee/api/interpreter']
 _index = pistes._official_index
 _lifts = pistes.build_lifts
+_links = places.links
+WALK = [('Du Pleney', 'Super', 'Morzine'),                   # Pleney gondola <-> Super Morzine gondola
+        ('Chavannes', 'Mont-Chéry gondola', 'Les Gets'),
+        ('Morgins', 'Corbeau', 'Morgins'), ('Morgins', 'Geant', 'Morgins'),
+        ('De Barbossine', 'Petit-Châtel', 'Châtel')]
 CHAIN = {317027129: [704966470, 704966473],   # Dromonts 1
          30685905: [704966471, 704966472]}    # Dromonts 2
 
@@ -74,10 +87,27 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
     return _lifts(view, fr, ter, official, cfg, patches, log)
 
 
+def links(transport, lifts, cfg, log):
+    out, sus = _links(transport, lifts, cfg, log)
+    reg = json.loads((HERE / 'region.json').read_text()); fr = Frame(reg, cfg['step'])
+    box = {v['n']: v['box'] for v in cfg['villages']}; by = {L['n']: L for L in lifts}
+    def inbox(L, b):
+        la, lo = fr.ll(L['p'][0], -L['p'][1]); return b[0] - .004 <= la <= b[2] + .004 and b[1] - .006 <= lo <= b[3] + .006
+    for a, b, v in WALK:
+        A, B = by.get(a), by.get(b)
+        d = math.dist(A['p'][:2], B['p'][:2]) if A and B else None
+        if d is None or not (150 < d <= cfg.get('walkLinkM', 1200)) or not (inbox(A, box[v]) and inbox(B, box[v])):
+            log.append(('transport', 'walk', f'WALK {a} - {b} ({v}): not both drawn, in the village box and 150 m to walkLinkM apart: left out')); continue
+        out.append(dict(a=a, b=b, kind='walk'))
+        log.append(('transport', 'walk', f'{a} - {b} ({v}, {d:.0f} m): walk link between the bottom stations (build.py WALK)'))
+    return out, sus
+
+
 def setup():
     fetch.OVERPASS[:] = FULL
     pistes._official_index = official_index
     pistes.build_lifts = build_lifts
+    places.links = links
 
 
 if __name__ == '__main__':
