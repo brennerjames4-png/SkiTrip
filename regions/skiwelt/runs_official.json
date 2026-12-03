@@ -1,0 +1,1332 @@
+{
+ "_doc": "Official run lengths (metres) from research/runs_official.json (the lift companies' own run lists), keyed by area + official number where the area numbers its runs, else area + name. Built by build_region.py.",
+ "stopWords": [
+  "campo",
+  "skiweg",
+  "variante",
+  "pista",
+  "ill"
+ ],
+ "runs": [
+  {
+   "area": "Brixen im Thale",
+   "no": 1,
+   "name": "Kaslach Downhill",
+   "len": 2793
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 7,
+   "name": "Umfahrung",
+   "len": 530
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Streif",
+   "len": 1853
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Brixen downhill",
+   "len": 2604
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Tanzer downhill",
+   "len": 3493
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 2,
+   "name": "Kälberalm downhill",
+   "len": 3257
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Hochbrixen downhill",
+   "len": 2805
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Kälberalm south downhill",
+   "len": 1469
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 2,
+   "name": "Rennstrecke Brixen",
+   "len": 624
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "South downhill - Hohe Salve",
+   "len": 491
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 3,
+   "name": "Zinsberg downhill",
+   "len": 3479
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 4,
+   "name": "Poldanger downhill",
+   "len": 703
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Holzalm downhill",
+   "len": 3805
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 6,
+   "name": "Joch downhill",
+   "len": 2165
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Joch downhill",
+   "len": 1513
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Filzboden downhill",
+   "len": 1665
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 7,
+   "name": "Filzboden downhill",
+   "len": 3764
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 7,
+   "name": "Geschwindigkeitsmessstrecke Brixen",
+   "len": 227
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Filzboden downhill",
+   "len": 232
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 9,
+   "name": "Hochbrixen practice lift downhill",
+   "len": 167
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 10,
+   "name": "Ski school lift downhill",
+   "len": 160
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 11,
+   "name": "Kandleralm downhill",
+   "len": 5237
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 11,
+   "name": "Umfahrung Marast",
+   "len": 1054
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Götschen downhill",
+   "len": 2323
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 17,
+   "name": "Schusterbühel downhill",
+   "len": 913
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": 18,
+   "name": "Direttissima - Jochbahn",
+   "len": 882
+  },
+  {
+   "area": "Brixen im Thale",
+   "no": null,
+   "name": "Umfahrung Otten",
+   "len": 560
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Hopfgarten downhill",
+   "len": 3293
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Hopfgarten downhill bypass ski route",
+   "len": 1245
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Rigi-Mittelstation Hopfgarten",
+   "len": 1235
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Rigi-Mittelstation Hopfgarten",
+   "len": 2579
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Rigi-Mittelstation Hopfgarten",
+   "len": 1775
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": 22,
+   "name": "Hohe Salve - Rigi",
+   "len": 1043
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Schernthann downhill",
+   "len": 2282
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Schernthann downhill",
+   "len": 727
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Skiweg Schernthann Wildbichl - Foisching",
+   "len": 750
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Foisching downhill",
+   "len": 2472
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Foisching downhill",
+   "len": 1040
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Foisching downhill",
+   "len": 857
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": 26,
+   "name": "Skiroute Klaus",
+   "len": 638
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Zauberteppich Bodenschmied",
+   "len": 156
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Zauberteppich Högerfeld",
+   "len": 184
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Rigi-Kraftalm",
+   "len": 1550
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": 30,
+   "name": "Itter downhill",
+   "len": 3443
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Kraftalm - Kasbichl",
+   "len": 1688
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Kraftalm - Kasbichl",
+   "len": 532
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Rigi - Kraftalm Skiweg",
+   "len": 830
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": 33,
+   "name": "Disc drag lift-Salvista downhill",
+   "len": 437
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Piste Kleine Salve",
+   "len": 620
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Skiroute Hexen6er-Kasbichl",
+   "len": 320
+  },
+  {
+   "area": "Hopfgarten / Itter / Kelchsau",
+   "no": null,
+   "name": "Kraftalm - Kasbichl",
+   "len": 267
+  },
+  {
+   "area": "Söll",
+   "no": 40,
+   "name": "Family downhill",
+   "len": 3830
+  },
+  {
+   "area": "Söll",
+   "no": 40,
+   "name": "Hohe Salve - Kraftalm downhill",
+   "len": 1391
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Söll downhill",
+   "len": 2436
+  },
+  {
+   "area": "Söll",
+   "no": 42,
+   "name": "Black Eagle (Gipfelabfahrt)",
+   "len": 936
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Gipfel - Hangbrücke",
+   "len": 780
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Black Pipe",
+   "len": 510
+  },
+  {
+   "area": "Söll",
+   "no": 43,
+   "name": "Keat downhill",
+   "len": 2882
+  },
+  {
+   "area": "Söll",
+   "no": 43,
+   "name": "Trainingsstrecke Keat",
+   "len": 651
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Skiweg Keat Siller - Hochsöll",
+   "len": 3290
+  },
+  {
+   "area": "Söll",
+   "no": 44,
+   "name": "Stöckl downhill",
+   "len": 782
+  },
+  {
+   "area": "Söll",
+   "no": 45,
+   "name": "Hexen6er-downhill",
+   "len": 1880
+  },
+  {
+   "area": "Söll",
+   "no": 46,
+   "name": "Rinner downhill",
+   "len": 2030
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Hexenwelle",
+   "len": 333
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Boardercross - Red Viper",
+   "len": 320
+  },
+  {
+   "area": "Söll",
+   "no": 47,
+   "name": "Hans in Luck downhill",
+   "len": 1484
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Hans im Glück Skiparcours",
+   "len": 854
+  },
+  {
+   "area": "Söll",
+   "no": 51,
+   "name": "Siller-Keat",
+   "len": 1841
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Siller-Keat",
+   "len": 2747
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Skiweg (Silleralmschiweg)",
+   "len": 1188
+  },
+  {
+   "area": "Söll",
+   "no": 57,
+   "name": "Knolln downhill",
+   "len": 455
+  },
+  {
+   "area": "Söll",
+   "no": 58,
+   "name": "downhill practice lift",
+   "len": 120
+  },
+  {
+   "area": "Söll",
+   "no": null,
+   "name": "Trainingsstrecke Stöckl",
+   "len": 219
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 62,
+   "name": "nach Scheffau",
+   "len": 200
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 80,
+   "name": "Hartkaiserbahn downhill",
+   "len": 3623
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Ellmi´s Zauberteppich Abfahrt III",
+   "len": 18
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Harmstätt",
+   "len": 449
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Hartkaiserbahn downhill",
+   "len": 548
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Fraunwalden downhill",
+   "len": 3070
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Schmiedalm zur Rübezahlalm",
+   "len": 2026
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Umfahrung Seppenbauer",
+   "len": 530
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Umfahrung Seppenbauer",
+   "len": 1946
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 87,
+   "name": "Ranhart",
+   "len": 800
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 88,
+   "name": "Schmiedalm",
+   "len": 1704
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 91,
+   "name": "Ellmis 6er",
+   "len": 1789
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Ellmis 6er",
+   "len": 654
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 96,
+   "name": "Kaiserexpress",
+   "len": 625
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Verbindung Eiberg - Ellmau/Going",
+   "len": 851
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Kaiserexpress",
+   "len": 854
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Kaiserexpress",
+   "len": 1786
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 78,
+   "name": "Verbindung Übungslift Berg - Ellmau/Going",
+   "len": 232
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Verbindung Ostlift - Tanzboden",
+   "len": 512
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 97,
+   "name": "Köglbahn",
+   "len": 1023
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Köglbahn",
+   "len": 2127
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Köglbahn",
+   "len": 1053
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Köglbahn",
+   "len": 309
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 98,
+   "name": "Almbahn",
+   "len": 2687
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Almbahn",
+   "len": 1846
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "zur Almbahn",
+   "len": 882
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 99,
+   "name": "Tanzbodenbahn",
+   "len": 608
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Tanzbodenbahn",
+   "len": 245
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Tanzbodenbahn",
+   "len": 879
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Freeride Strecke",
+   "len": 471
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Trainingsstrecke Ellmau",
+   "len": 462
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Jägerhütte Umfahrung",
+   "len": 608
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Asten",
+   "len": 292
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 81,
+   "name": "Marcherlift",
+   "len": 881
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 82,
+   "name": "Zauberteppich Vetterstätt",
+   "len": 130
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 84,
+   "name": "Vetterstättlift",
+   "len": 1606
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 84,
+   "name": "Vetterstättlift",
+   "len": 2093
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "nach Ellmau Zentrum",
+   "len": 1116
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 85,
+   "name": "Bärenlift / Metzger downhill",
+   "len": 355
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 86,
+   "name": "Kirchbichllift",
+   "len": 496
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 90,
+   "name": "Hausberg",
+   "len": 2998
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Ellmi's magic carpet downhill I",
+   "len": 150
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Ellmi's magic carpet downhill II",
+   "len": 65
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 100,
+   "name": "Astbergbahn Viehap downhill",
+   "len": 770
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Astbergbahn downhill",
+   "len": 520
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Astbergbahn Hollenau downhill",
+   "len": 2591
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Umfahrung Steilhang",
+   "len": 231
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Verbindung Ellmau - Going",
+   "len": 2193
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Sonnenlift",
+   "len": 1651
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 102,
+   "name": "Sonnenlift",
+   "len": 985
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Sonnenlift",
+   "len": 604
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 107,
+   "name": "Maxilift",
+   "len": 180
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 108,
+   "name": "Zauberteppich Astberg",
+   "len": 693
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Wellenbahn Hartkaiser",
+   "len": 358
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": 99,
+   "name": "Slope funpark Kaiserpark",
+   "len": 449
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "80c Skitoure Jägerhütte to 80c",
+   "len": 900
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Steilhang",
+   "len": 1170
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Speicherteich Hartkaiser rot",
+   "len": 630
+  },
+  {
+   "area": "Ellmau / Going",
+   "no": null,
+   "name": "Funslope",
+   "len": 630
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Dorf",
+   "len": 844
+  },
+  {
+   "area": "Scheffau",
+   "no": 60,
+   "name": "Hochlechen downhill",
+   "len": 1597
+  },
+  {
+   "area": "Scheffau",
+   "no": 60,
+   "name": "Brandstadl downhill",
+   "len": 1637
+  },
+  {
+   "area": "Scheffau",
+   "no": 60,
+   "name": "Brandstadl downhill S - middle station",
+   "len": 792
+  },
+  {
+   "area": "Scheffau",
+   "no": 60,
+   "name": "Brandstadl Skiroute",
+   "len": 450
+  },
+  {
+   "area": "Scheffau",
+   "no": 61,
+   "name": "Brandstadl downhill",
+   "len": 1890
+  },
+  {
+   "area": "Scheffau",
+   "no": 78,
+   "name": "Verbindung Ostlift - Übungslift Berg",
+   "len": 385
+  },
+  {
+   "area": "Scheffau",
+   "no": 62,
+   "name": "Verbindung Tanzboden - Scheffau",
+   "len": 388
+  },
+  {
+   "area": "Scheffau",
+   "no": 63,
+   "name": "Moderer Skiroute",
+   "len": 3535
+  },
+  {
+   "area": "Scheffau",
+   "no": 64,
+   "name": "Osthang downhill",
+   "len": 1709
+  },
+  {
+   "area": "Scheffau",
+   "no": 65,
+   "name": "Ostlift - downhill",
+   "len": 1513
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Aualm - Osthang",
+   "len": 581
+  },
+  {
+   "area": "Scheffau",
+   "no": 66,
+   "name": "Skimovie Strecke",
+   "len": 350
+  },
+  {
+   "area": "Scheffau",
+   "no": 66,
+   "name": "Südhang downhill",
+   "len": 2436
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Osthang-Südhang",
+   "len": 958
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Osthang Berg - Südhang",
+   "len": 350
+  },
+  {
+   "area": "Scheffau",
+   "no": 67,
+   "name": "Eiberg I downhill",
+   "len": 2327
+  },
+  {
+   "area": "Scheffau",
+   "no": 67,
+   "name": "Eiberg II - downhill",
+   "len": 1788
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Südhang Osthang",
+   "len": 756
+  },
+  {
+   "area": "Scheffau",
+   "no": 69,
+   "name": "Kummereralmbahn downhill",
+   "len": 1130
+  },
+  {
+   "area": "Scheffau",
+   "no": 69,
+   "name": "Verbindung Muldenlift-Kummereralmbahn",
+   "len": 1343
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Kummereralmbahn downhill II",
+   "len": 1418
+  },
+  {
+   "area": "Scheffau",
+   "no": 70,
+   "name": "Mulden - downhill",
+   "len": 500
+  },
+  {
+   "area": "Scheffau",
+   "no": 70,
+   "name": "Mulden - downhill",
+   "len": 600
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Eiberg Mulden",
+   "len": 298
+  },
+  {
+   "area": "Scheffau",
+   "no": 71,
+   "name": "Aualm - downhill",
+   "len": 2652
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Eiberg - Aualm",
+   "len": 728
+  },
+  {
+   "area": "Scheffau",
+   "no": 72,
+   "name": "Skiroute Hochalm",
+   "len": 519
+  },
+  {
+   "area": "Scheffau",
+   "no": 72,
+   "name": "Verbindung Filzboden - Aualm",
+   "len": 291
+  },
+  {
+   "area": "Scheffau",
+   "no": 77,
+   "name": "Babylift downhill",
+   "len": 234
+  },
+  {
+   "area": "Scheffau",
+   "no": 78,
+   "name": "Practice lift downhill",
+   "len": 566
+  },
+  {
+   "area": "Scheffau",
+   "no": 79,
+   "name": "village practice lift - downhill",
+   "len": 245
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Kinderkaiserland",
+   "len": 136
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Skiweg Kummereralm",
+   "len": 437
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Überfahrt Südhang",
+   "len": 186
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Parkplatz 4 - 4 EUB",
+   "len": 126
+  },
+  {
+   "area": "Scheffau",
+   "no": 99,
+   "name": "Verbindung Brandstadl Tanzboden",
+   "len": 388
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Südhang Aualm",
+   "len": 531
+  },
+  {
+   "area": "Scheffau",
+   "no": null,
+   "name": "Verbindung Tanzboden - Osthang/ Eiberg",
+   "len": 400
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 110,
+   "name": "Alpine rose descent",
+   "len": 2166
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 110,
+   "name": "Umfahrung Alpe Seite",
+   "len": 854
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Hollern downhill",
+   "len": 2841
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Ellmerer downhill",
+   "len": 2325
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 111,
+   "name": "Windau downhill",
+   "len": 5034
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 112,
+   "name": "Alpe Seite",
+   "len": 1273
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 113,
+   "name": "Steindl downhill",
+   "len": 918
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 114,
+   "name": "Talkaser downhill I",
+   "len": 843
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Fun Park - Big Playground ©",
+   "len": 3219
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 114,
+   "name": "Trainingsstrecke Talkaser",
+   "len": 716
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 115,
+   "name": "Laubkogel downhill",
+   "len": 1330
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 117,
+   "name": "Neuhögen downhill",
+   "len": 1363
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Fleiding downhill",
+   "len": 1959
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Höhninger downhill",
+   "len": 786
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Skiweg Fleiding Nord",
+   "len": 796
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Windauberg downhill I",
+   "len": 1647
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 118,
+   "name": "Windauberg downhill II",
+   "len": 1629
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 119,
+   "name": "Gampenkogel downhill I",
+   "len": 1001
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Gampenkogel downhill II",
+   "len": 1700
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 120,
+   "name": "Ki-West downhill",
+   "len": 4693
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 125,
+   "name": "Übungswiese Samerfeld",
+   "len": 457
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 126,
+   "name": "Schneeberg",
+   "len": 455
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 126,
+   "name": "Übungswiese Schneeberg",
+   "len": 1235
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Alte Mittelstation bis Kälberpoint",
+   "len": 482
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Bichling downhill",
+   "len": 777
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "familiy downhill",
+   "len": 1556
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Gampenkogel downhill II bypass",
+   "len": 759
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Kasbühelweg",
+   "len": 1066
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Skiweg Fleiding",
+   "len": 905
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Verbindung Neuhögen - Fleiding",
+   "len": 649
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Skiweg Mayerhof",
+   "len": 224
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Skiroute Schrandl",
+   "len": 4683
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Skiroute Hampfer",
+   "len": 1781
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Skiweg Chor - Talkaser",
+   "len": 825
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Connection Fleiding downhill to the 111er downhill",
+   "len": 540
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Trapberg downhill",
+   "len": 1003
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Verbindung 110 zur Skiwiese",
+   "len": 318
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Connection Chor middle/Hollern downhill",
+   "len": 299
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Verbindung Samerfeld",
+   "len": 290
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Verbindung Übungswiese Schneeberg zur Alpenrosenbahn",
+   "len": 440
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Zufahrt Funpark",
+   "len": 164
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Mini Playground © Schneeberg",
+   "len": 303
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Fun Park - Jump-Line",
+   "len": 3219
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "Neuhögen Steilhang",
+   "len": 152
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": null,
+   "name": "connection 110c family downhill - 110a Hollern downhill",
+   "len": 97
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 120,
+   "name": "Ki-West downhill steep slope Haas Höhe",
+   "len": 301
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 114,
+   "name": "Talkaser downhill II",
+   "len": 535
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 110,
+   "name": "Umfahrung Dorferwald",
+   "len": 103
+  },
+  {
+   "area": "Westendorf (incl. Ki-West)",
+   "no": 126,
+   "name": "Skiweg Schneeberg Berg",
+   "len": 86
+  }
+ ]
+}
