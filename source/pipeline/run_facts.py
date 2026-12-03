@@ -17,7 +17,7 @@ Per run (data.json runs[i], same order; `n` repeats the name so the app can tell
   len      m : horizontal length of the line
   sun      {"01-15": [10 values], "03-15": [...]}: % of the run in sun for each hour 08..17 local time (mean of hh:00,
              hh:20 and hh:40), with terrain shadows, from the app's own sunPos / lit / terrain (hm.txt)
-  fit      [level, reason]: beginner / intermediate / advanced / advanced_plus (bands below; colour can only make it harder)
+  fit      [level, reason]: beginner / intermediate / advanced / advanced_plus (bands below, on pitch50; colour can only make it harder)
   src      terrain source id (see "src" at the top level; glo30 = approximate)
 
 Method: the line is resampled every 5 m, heights are read bilinearly from the source DTM, then lightly smoothed (Gaussian,
@@ -30,16 +30,24 @@ sys.path.insert(0, str(HERE))
 from regionkit import SRC
 from regionkit import terrain_src
 
-# ---- level bands (PLAN §12 decision; tune after testing) ----
-BEGINNER_MAX = 25        # % steepest 20 m
+# ---- level bands (owner decision 3 Dec 2026: judge level on the steepest 50 m; the same rule as DayPlan.levelFit in
+# source/app/dayplan.js, which the Day Planner uses; tests/dayplan checks the two agree on every run) ----
+#   beginner      pitch50 <= BEGINNER_PITCH50 and a green / blue / ski path (never red, black or ski route)
+#   intermediate  pitch50 <= INTERMEDIATE_PITCH50 and not black or ski route
+#   advanced      any other on-piste run;  advanced_plus: resort-marked ski routes (U)
 BEGINNER_PITCH50 = 22    # % steepest 50 m
-INTERMEDIATE_MAX = 40    # % steepest 20 m
-# GLO-30 smooths short pitches (30 m cells) so its max reads low: on GLO-30 runs a beginner fit needs this much margin
-GLO30_MARGIN = 5         # points taken off both beginner limits for glo30 runs
+INTERMEDIATE_PITCH50 = 35  # % steepest 50 m
+# GLO-30 smooths short pitches (30 m cells) so its pitches read low: on GLO-30 runs a beginner fit needs this much margin
+GLO30_MARGIN = 5         # points taken off the beginner limit for glo30 runs (the safe direction; not the intermediate one)
+# kept for the colour-disagreement report only (steepest 20 m), no longer part of the level fit
+REPORT_BEGINNER_MAX = 25
+REPORT_INTERMEDIATE_MAX = 40
 # colour floor: a run is never easier than its colour says
 COLOUR_FLOOR = {'G': 'beginner', 'B': 'beginner', 'S': 'beginner', 'R': 'intermediate', 'P': 'intermediate',
                 'K': 'advanced', 'U': 'advanced_plus'}
 LEVELS = ['beginner', 'intermediate', 'advanced', 'advanced_plus']
+BANDS = {'window_m': 50, 'beginner_pitch50': BEGINNER_PITCH50, 'intermediate_pitch50': INTERMEDIATE_PITCH50, 'glo30_margin': GLO30_MARGIN,
+         'glo30_margin_applies_to': ['beginner'], 'colour': 'beginner only green/blue/ski path; intermediate never black or ski route; ski routes advanced_plus'}
 COLOUR_NAME = {'G': 'green', 'B': 'blue', 'S': 'ski path', 'R': 'red', 'P': 'snowpark', 'K': 'black', 'U': 'ski route'}
 # ---- sampling ----
 STEP = 5.0               # m between samples along a run
@@ -179,17 +187,18 @@ COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 
 
 def fit_of(colour, mx, p50, src):
-    m = GLO30_MARGIN if src == 'glo30' else 0
-    bmax, bp = BEGINNER_MAX - m, BEGINNER_PITCH50 - m
-    if mx <= bmax and p50 <= bp:
-        t, tr = 'beginner', f'gentle: steepest {mx:.0f}%'
-    elif mx <= INTERMEDIATE_MAX:
-        t = 'intermediate'
-        tr = f'steepest {mx:.0f}%, over the {bmax}% beginner limit' if mx > bmax else f'a 50 m pitch of {p50:.0f}%, over the {bp}% beginner limit'
-    else:
-        t, tr = 'advanced', f'steepest {mx:.0f}%, over {INTERMEDIATE_MAX}%'
-    f = COLOUR_FLOOR.get(colour, 'beginner')
+    """[level, reason] from the steepest 50 m and the colour (mx, the steepest 20 m, is shown on the card but no longer
+    decides the level). Colour only ever makes a run harder."""
     if colour == 'U': return 'advanced_plus', 'marked ski route: not groomed or patrolled like a piste'
+    m = GLO30_MARGIN if src == 'glo30' else 0
+    bp, ip = BEGINNER_PITCH50 - m, INTERMEDIATE_PITCH50
+    if p50 <= bp:
+        t, tr = 'beginner', f'gentle: steepest 50 m {p50:.0f}%'
+    elif p50 <= ip:
+        t, tr = 'intermediate', f'a 50 m pitch of {p50:.0f}%, over the {bp}% beginner limit'
+    else:
+        t, tr = 'advanced', f'a 50 m pitch of {p50:.0f}%, over the {ip}% intermediate limit'
+    f = COLOUR_FLOOR.get(colour, 'beginner')
     if LEVELS.index(f) > LEVELS.index(t):
         return f, f'{COLOUR_NAME.get(colour, colour)} run (terrain alone: {tr})'
     return t, tr
@@ -323,7 +332,7 @@ def main():
            'method': {'step_m': STEP, 'smooth_m': SMOOTH_M, 'avg': 'total descent / horizontal length (tan)',
                       'hollows': f'bridged when <= {FILL_ANY_DEPTH:g} m deep, or <= {FILL_GULLY_DEPTH:g} m deep and <= {FILL_GULLY_LEN:g} m long', 'max_window_m': WIN_MAX,
                       'pitch_window_m': WIN_PITCH, 'sun': 'share of the run in sun, hours 08-17 local (mean of hh:00, hh:20, hh:40), app terrain shadows',
-                      'bands': {'beginner_max': BEGINNER_MAX, 'beginner_pitch50': BEGINNER_PITCH50, 'intermediate_max': INTERMEDIATE_MAX, 'glo30_margin': GLO30_MARGIN}},
+                      'bands': BANDS},
            'src': {k: v for k, v in srcs.items() if k in used}, 'facts': facts}
     dest = pathlib.Path(a.out) if a.out else d / 'run_facts.json'
     dest.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
@@ -476,15 +485,15 @@ def disagreements(data, out):
     steep, easy = [], []
     for (n, no, a), v in sorted(NR.items(), key=lambda kv: -kv[1]['max']):
         r = data['runs'][v['ix'][0]]; nm = f"{r['n']}{(' ' + str(r['no'])) if r.get('no') else ''} ({r['a']})"
-        if r['k'] in 'GBS' and (v['max'] > BEGINNER_MAX + 5 or v['pitch50'] > BEGINNER_PITCH50 + 5):
+        if r['k'] in 'GBS' and (v['max'] > REPORT_BEGINNER_MAX + 5 or v['pitch50'] > BEGINNER_PITCH50 + 5):
             steep.append(f"| {nm} | {COLOUR_NAME[r['k']]} | {v['avg']:.0f} | {v['max']:.0f} | {v['pitch50']:.0f} | {', '.join(v['src'])} |")
-        elif r['k'] == 'R' and v['max'] > INTERMEDIATE_MAX + 5:
+        elif r['k'] == 'R' and v['max'] > REPORT_INTERMEDIATE_MAX + 5:
             steep.append(f"| {nm} | red | {v['avg']:.0f} | {v['max']:.0f} | {v['pitch50']:.0f} | {', '.join(v['src'])} |")
         elif r['k'] == 'K' and v['max'] < 30 and v['len'] > 200:
             easy.append(f"| {nm} | black | {v['avg']:.0f} | {v['max']:.0f} | {v['pitch50']:.0f} | {', '.join(v['src'])} |")
     h = '| Run | Colour | Avg % | Max % (20 m) | Pitch 50 m % | Terrain |\n|---|---|---|---|---|---|\n'
-    s = (f'Steeper than the colour suggests (blue/green/path with max > {BEGINNER_MAX + 5}% or pitch50 > {BEGINNER_PITCH50 + 5}%; '
-         f'red with max > {INTERMEDIATE_MAX + 5}%): {len(steep)} named runs' + (f', steepest {SHOW} shown (the full list: run_facts.py --check)' if len(steep) > SHOW else '') + '\n\n')
+    s = (f'Steeper than the colour suggests (blue/green/path with max > {REPORT_BEGINNER_MAX + 5}% or pitch50 > {BEGINNER_PITCH50 + 5}%; '
+         f'red with max > {REPORT_INTERMEDIATE_MAX + 5}%): {len(steep)} named runs' + (f', steepest {SHOW} shown (the full list: run_facts.py --check)' if len(steep) > SHOW else '') + '\n\n')
     s += (h + '\n'.join(steep[:SHOW]) + '\n\n') if steep else ''
     s += f'Gentler than the colour suggests (black, longer than 200 m, max under 30%): {len(easy)}\n\n'
     s += (h + '\n'.join(easy) + '\n') if easy else ''
