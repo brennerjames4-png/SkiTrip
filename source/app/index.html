@@ -4405,7 +4405,7 @@ if(typeof module!=='undefined')module.exports=CondView;
 //   liftV[li]       [bottom vertex, top vertex] of lift li;  lifts[li] = data.json lift {n, t, m, zb, zt, a}
 //   runs[ri]        data.json run {n, no, k, a, L};  facts = run_facts.json facts (same order) or null
 //   huts[]          data.json huts + {v (vertex), walk (m off the network)}
-//   liftState(li, day) -> {open, os, cs, last}   open today and first/last ride (s), exactly as route() decides
+//   liftState(li, day) -> {open, os, cs, last, liveClosed}   open today and first/last ride (s), exactly as route() decides
 //   runOpen(ri, day) -> bool                      exactly as route() decides
 //   route(src, dst, t0, day, mode, ignoreClose, opt) -> {path:[{v, e, from}], arr} | null   (template.html route())
 //   day (season day), date 'YYYY-MM-DD', dayStartMs (local midnight, ms), now (ms)
@@ -4451,15 +4451,23 @@ const DayPlan=(()=>{
  const LUNCH_EARLY=1800,LUNCH_LATE=1500;   // lunch lands within -30 / +25 min of the chosen time when it can
  const REACH=600;           // lift bottoms within 10 min on runs and walks (no lift, no bus) count as "here"
  const DESC_WALK=300;       // a way down (lift top to a lift bottom) walks at most 5 min
- const WALK_DAY=3600,WALK_PEN=.03;   // walking on loops: at most 60 min a day; each minute costs .03 of score (transfers, lunch and the way home don't count)
+ const WALK_DAY=3600,WALK_PEN=.03;   // walking on loops, zone moves and transfers: at most 60 min a day; each minute on a loop costs .03 of score
+ const WALK_LOOP=600;       // a loop walks at most 10 min, or as long as its lift ride and skiing take (walking never dominates a loop: S4)
  // variety (Lead review 3 Dec: an instructor moves a beginner on rather than lapping one lift all day)
  const loopCap=D=>D.t<90?3:D.t<240?4:6;   // laps of one loop (lift + the same way down) a day; fewer for very short loops
  const LIFT_EXTRA=2;        // laps of one lift a day: its longest loop's cap + 2 (a lift with two ways down)
- const SMALL_ZONE=1500;     // m of level-safe runs still to ski "here": below it, look for a richer zone elsewhere
+ const SMALL_ZONE=[1500,4000,4000,4000];   // m of level-safe runs still to ski "here" (by level): below it, look for a richer zone elsewhere
  const ZONE_T=3600;         // a zone move takes at most 60 min (lifts up or down, level-safe runs, walks, buses)
  const LIFT_SHARE=.7,LIFT_FREE=3600;   // beginners: after the first hour of lifts, lift time stays under 70 % of skiing + lifts
- const TRANSIT_DAY=4500;    // zone moves and transfers: at most 75 min a day in all
+ const TRANSIT_DAY=4500;    // zone moves, transfers and the way to lunch: at most 75 min a day in all (a move also counts the longer way home)
+ const TRANSFER_WALK=600;   // a transfer walks at most 10 min (S4: no 15-min walks back to the same lift, again and again)
  const ZONE_GAIN=800,ZONE_RATIO=1.5,ZONE_M_PER_MIN=50;   // move only for 1.5x and +800 m; each transfer minute costs 50 m
+ // Verifier M5: a start or finish in a "pocket" (a practice lift whose only way out on the piste map is its own lift, e.g.
+ // Übungslift Flühen in Lech) is joined to the nearest lift bottom with a real network, on foot through the village: at most
+ // 400 m in a straight line and 60 m of height, walked at 1.1 m/s over 1.3x the straight distance
+ const OFFNET_M=400,OFFNET_DZ=60,POCKET_BASES=3,HUB_BASES=10;
+ const RETRIES=4;           // a day that ends short with time left: try up to 4 other choices at the last zone changes
+ const LUNCH_SLACK=2700;    // lunch starts within 45 min of the chosen time (else the plan says why)
 
  const pad=n=>String(n).padStart(2,'0');
  const hm=t=>{t=Math.round(t/60);return pad(Math.floor(t/60)%24)+':'+pad(t%60)};
@@ -4500,7 +4508,8 @@ const DayPlan=(()=>{
   const from=/(?:daily|winter|open|kitchen)[^.;]*?from (\d{1,2}):(\d{2})/.exec(low);
   if(!R.length&&from&&+from[1]<17)R.push({a:+from[1]*3600+ +from[2]*60,b:17*3600,food:false});
   const food=R.filter(r=>r.food),day=R.filter(r=>!r.apres&&r.a<14*3600),use=food.length?food:day;
-  if(use.length){out.known=true;const ok=use.some(r=>r.a<=tL+600&&r.b>=tL+Math.min(dur,45)*60);if(!ok)Object.assign(out,{open:false,why:'not open at lunchtime'});return out}
+  // hours copied from last season (this season's not yet published) still judge "open at lunch", but say "check hours"
+  if(use.length){out.known=!/not yet published|last season/.test(low);const ok=use.some(r=>r.a<=tL+600&&r.b>=tL+Math.min(dur,45)*60);if(!ok)Object.assign(out,{open:false,why:'not open at lunchtime'});return out}
   if(R.length)return Object.assign(out,{open:false,known:true,why:'après only'});
   if(eve&&!/lunch|daily|lift hours|with the lifts|kitchen|food/.test(low))return Object.assign(out,{open:false,known:true,why:'evenings'});
   if(h.ap&&!/lift hours|with the lifts|lunch|food|kitchen|restaurant/.test(low))return Object.assign(out,{open:false,why:'après bar'});
@@ -4551,19 +4560,39 @@ const DayPlan=(()=>{
    const top=ctx.liftV[li][1],ok=stretch?(ri=>runOk(ri)||stretchOk(ri)):runOk;
    const S=search(n,i=>adj[i],[[top,0]],skiCost(ok,gentleW),4*3600);
    D=[];for(const [b,lis] of isBase){if(!isFinite(S.cost[b]))continue;const p=pathTo(S,top,b);if(!p)continue;
-    let d=0,ski=0,tt=0,vert=0,str=false;const rs=[];
-    for(const s of p){const e=s.e;tt+=e.kind==='walk'?e.t:e.t*pace;if(e.kind==='run'||e.kind==='link'){d+=e.d||0;vert+=Math.max(0,V[s.from].y-V[s.v].y)}if(e.kind==='run'){ski+=e.d||0;if(!rs.includes(e.ref))rs.push(e.ref);if(!runOk(e.ref))str=true}}
+    let d=0,ski=0,tt=0,vert=0,str=false;const rs=[],rd=new Map();
+    for(const s of p){const e=s.e;tt+=e.kind==='walk'?e.t:e.t*pace;if(e.kind==='run'||e.kind==='link'){d+=e.d||0;vert+=Math.max(0,V[s.from].y-V[s.v].y)}if(e.kind==='run'){ski+=e.d||0;rd.set(e.ref,(rd.get(e.ref)||0)+(e.d||0));if(!rs.includes(e.ref))rs.push(e.ref);if(!runOk(e.ref))str=true}}
     let wk=0;for(const s of p)if(s.e.kind==='walk')wk+=s.e.t;
     if(ski<150||wk>DESC_WALK)continue;
-    // a loop is the lift and the runs skied (the same runs to another bottom count as the same loop)
-    const nm=[...new Set(rs.map(ri=>ctx.runs[ri].n).filter(Boolean))].sort();D.push({b,lis,path:p,t:tt,d,vert,runs:rs,stretch:str,key:li+'>'+(nm.length?nm.join('+'):'@'+b)})}
+    // a loop is the lift and the named runs skied after it, as the plan's steps show them (the same runs to another bottom
+    // count as the same loop)
+    const nm=[...new Set(walk(p,0).steps.filter(x=>x.kind==='run'&&x.ref!=null&&ctx.runs[x.ref].n).map(x=>ctx.runs[x.ref].n))].sort();D.push({b,lis,path:p,t:tt,d,vert,runs:rs,rd,stretch:str,key:li+'>'+(nm.length?nm.join('+'):'@'+b)})}
    C.desc.set(key,D);return D}
   // approximate time to a set of targets (reverse search; lifts open today, hours ignored): for look-ahead only
   const R=revAdj(adj);
-  function toward(targets){if(!targets.length)return null;return search(n,i=>R[i],targets.map(v=>[v,0]),e=>{
+  // off-network walks that join a pocket start / finish to the network (XE forward, RX reverse; see bridge() below)
+  const XE=new Map(),RX=new Map();
+  const adjX=i=>{const x=XE.get(i);return x?adj[i].concat(x):adj[i]},revX=i=>{const x=RX.get(i);return x?R[i].concat(x):R[i]};
+  const addX=(a,b,d)=>{const dd=Math.round(d*1.3),e={to:b,kind:'walk',t:Math.round(dd/1.1),d:dd,offNet:true};if(!XE.has(a))XE.set(a,[]);XE.get(a).push(e);if(!RX.has(b))RX.set(b,[]);RX.get(b).push(Object.assign({},e,{to:a,orig:b}))};
+  function toward(targets){if(!targets.length)return null;return search(n,revX,targets.map(v=>[v,0]),e=>{
    if(e.kind==='lift'){const s=ls(e.ref);return s.open?e.t:null}
    if(!vOk(e.orig,runOk))return null;return e.kind==='run'||e.kind==='link'?e.t*pace:e.t}).cost}
-  const fwdAll=src=>search(n,i=>adj[i],[[src,0]],e=>{if(e.kind==='lift'){const s=ls(e.ref);return s.open?e.t:null}if(!vOk(e.to,runOk))return null;return e.kind==='run'||e.kind==='link'?e.t*pace:e.t},4*3600);
+  const fwdCost=e=>{if(e.kind==='lift'){const s=ls(e.ref);return s.open?e.t:null}if(!vOk(e.to,runOk))return null;return e.kind==='run'||e.kind==='link'?e.t*pace:e.t};
+  const fwdAll=(src,maxC=4*3600)=>search(n,adjX,[[src,0]],fwdCost,maxC);
+  const nBases=cost=>{let k=0;for(const b of isBase.keys())if(isFinite(cost[b]))k++;return k};
+  // a pocket: from v (or, rev, to v) the network at this level reaches fewer than 3 lift bottoms. Join its nearest lift bottom
+  // to the nearest lift bottom outside it that reaches (and is reached from) 10+ others, on foot (OFFNET_M, OFFNET_DZ)
+  function bridge(v,rev){const cost=rev?toward([v]):fwdAll(v,2*3600).cost;if(nBases(cost)>=POCKET_BASES)return null;const opts=[];
+   for(const p of isBase.keys()){if(!isFinite(cost[p]))continue;const P=V[p];
+    for(const q of isBase.keys()){if(isFinite(cost[q]))continue;const Q=V[q],d=Math.hypot(P.x-Q.x,P.z-Q.z);if(d<=OFFNET_M&&Math.abs(P.y-Q.y)<=OFFNET_DZ)opts.push([d,p,q])}}
+   opts.sort((a,b)=>a[0]-b[0]||a[2]-b[2]);
+   for(const [d,p,q] of opts.slice(0,8)){if(nBases(fwdAll(q,2*3600).cost)<HUB_BASES||nBases(toward([q]))<HUB_BASES)continue;addX(p,q,d);addX(q,p,d);return{p,q,d}}
+   return null}
+  // route() with the level rule, also through the off-network walks (route() itself doesn't know them)
+  function routeX(a,b,t){const r=ctx.route(a,b,t,day,null,false,routeOpt);if(r||!XE.size)return r;let best=null;
+   for(const [x,es] of XE)for(const e of es){const r1=a===x?{path:[],arr:t}:ctx.route(a,x,t,day,null,false,routeOpt);if(!r1)continue;const t1=(r1.arr??t)+e.t;
+    const r2=e.to===b?{path:[],arr:t1}:ctx.route(e.to,b,t1,day,null,false,routeOpt);if(!r2)continue;if(!best||(r2.arr??0)<best.arr)best={path:r1.path.concat([{v:e.to,e,from:x}],r2.path),arr:r2.arr??0}}
+   return best}
 
   // ---- weather, sun and snow per run / lift (cached per half hour) ----
   const md=(ctx.date||'2027-01-15').slice(5);const doy=(()=>{const [m,d]=md.split('-').map(Number);let x=[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d;if(m>=9)x-=365;return x})();
@@ -4599,7 +4628,8 @@ const DayPlan=(()=>{
       if(named&&cur.unnamed){cur.ref=ri;cur.rn=r.n;cur.unnamed=false}
      }else{flush();cur={t0:t,t1:t,kind:'run',ref:ri,rn:named?r.n:null,unnamed:!named,d:0,vert:0,ks:[],runs:[],vs:[s.from]}}
      cur.t1=t+dt;cur.d+=e.d||0;cur.vert+=Math.max(0,a.y-b.y);cur.vs.push(s.v);if(r){if(!cur.ks.includes(r.k))cur.ks.push(r.k);if(!cur.runs.includes(ri))cur.runs.push(ri)}t+=dt;continue}
-    // walk / bus
+    // walk / bus; an off-network walk (pocket) is a step of its own
+    if(e.offNet){flush();steps.push({t0:t,t1:t+e.t,kind:'link',offNet:true,d:e.d||0,vs:[s.from,s.v]});t+=e.t;continue}
     if(e.kind==='walk'&&cur&&cur.kind==='run'&&(e.d||0)<60){cur.t1=t+e.t;cur.vs.push(s.v);t+=e.t;continue}
     if(cur&&cur.kind==='link'&&cur.bus===(e.kind==='bus')){cur.t1=t+e.t;cur.d+=e.d||0;cur.vs.push(s.v);t+=e.t;continue}
     flush();cur={t0:t,t1:t+e.t,kind:'link',bus:e.kind==='bus',d:e.d||0,vs:[s.from,s.v]};t+=e.t}
@@ -4613,7 +4643,7 @@ const DayPlan=(()=>{
    // name the ski steps
    for(const st of steps)if(st.kind==='run'){const order={G:0,S:1,B:2,P:3,R:4,K:5,U:6};st.colour=st.ks.slice().sort((x,y)=>order[x]-order[y]).pop()||'B';
     const r=st.ref!=null?ctx.runs[st.ref]:null;st.name=r&&r.n?runLabel(r):'Connecting run';st.mins=Math.max(1,Math.round((st.t1-st.t0)/60))}
-   else if(st.kind==='link'){st.name=st.bus?'Ski bus / transfer':'Walk or skate';st.mins=Math.max(1,Math.round((st.t1-st.t0)/60))}
+   else if(st.kind==='link'){st.name=st.offNet?`Walk ${Math.round(st.d/10)*10} m through the village (not on the piste map)`:st.bus?'Ski bus / transfer':'Walk or skate';st.mins=Math.max(1,Math.round((st.t1-st.t0)/60))}
    else st.mins=Math.max(0,Math.round((st.t1-st.t0)/60));
    return{steps:steps.filter(s=>!(s.kind==='link'&&s.t1-s.t0<45&&!s.bus)),t,bad,minSpare}}
 
@@ -4636,10 +4666,27 @@ const DayPlan=(()=>{
   const lunchHuts=lunchKind&&lunchKind!=='packed'?hutInfo.filter(x=>x.hrs.open&&x.v!=null):[];
   const mustHut=A.likes.mustDo&&num(A.likes.mustDo.hut)?A.likes.mustDo.hut:null;
   const toHut=lunchHuts.length?toward(lunchHuts.map(x=>x.v)):null;
-  // every loop must end where the finish can still be reached at this level (no stranding); only when the start itself
-  // can't reach the finish does the plan stay near the lifts and say how to get down
-  const toFin=toward([fin]);const finKnown=isFinite(toFin[src]),finSoft=!finKnown,canFin=v=>isFinite(toFin[v]);
-  if(!finKnown)warnings.push('There is no way to your finish point on runs at your level: the plan keeps you near the lifts and says how to get down.');
+  // every loop must end where the finish can still be reached at this level (no stranding). Pockets first (M5): a start or
+  // finish whose network reaches almost nothing is joined to the network on foot. When the start still can't reach the
+  // finish, the plan aims for the reachable lift bottom nearest to it, ends there and says how to get to the finish (S6)
+  const bridged=[bridge(src,false),bridge(fin,true)].filter(Boolean);
+  let finT=fin,toFin=toward([fin]),finAway=0;
+  if(!isFinite(toFin[src])){const Fc=fwdAll(src,8*3600).cost,P=V[fin];let best=null,bd=Infinity;
+   for(const b of isBase.keys()){if(!isFinite(Fc[b]))continue;const d=Math.hypot(V[b].x-P.x,V[b].z-P.z);if(d<bd-.5||(Math.abs(d-bd)<=.5&&b<best)){bd=d;best=b}}
+   if(best!=null){finT=best;finAway=bd;toFin=toward([best])}}
+  const finKnown=isFinite(toFin[src]),finSoft=!finKnown,canFin=v=>isFinite(toFin[v]);
+  const placeOf=v=>{const b=isBase.get(v);if(b)return'the bottom of '+ctx.lifts[b[0]].n;const h=ctx.huts.findIndex(x=>x.v===v);return h>=0?ctx.huts[h].n:null};
+  const finName=placeOf(fin)||'your finish point';
+  // how to get from v to the finish without skiing: lifts up or down, walks, the ski bus (any level: no runs at all)
+  function howTo(v,t){let r=null;try{r=ctx.route(v,fin,t,day,null,false,{runOk:()=>false})}catch(e){r=null}
+   if(r&&r.path.length){const L=[],seen=new Set();let bus=false;for(const x of r.path){if(x.e.kind==='lift'&&!seen.has(x.e.ref)){seen.add(x.e.ref);L.push(`${ctx.lifts[x.e.ref].n} ${x.e.dn?'down':'up'}`)}if(x.e.kind==='bus')bus=true}
+    if(bus)L.push('the ski bus');if(L.length)return`take ${L.slice(0,-1).join(', ')+(L.length>1?' and ':'')+L[L.length-1]} to ${finName}`}
+   const d=Math.hypot(V[v].x-V[fin].x,V[v].z-V[fin].z);
+   return d<=OFFNET_M?`walk about ${Math.round(d*1.3/10)*10} m to ${finName}`:`take a lift down, the ski bus or a taxi to ${finName}, or ask the lift staff`}
+  if(finT!==fin)warnings.push(`There is no way from your start to ${finName} on lifts and runs at your level: the plan ends at ${placeOf(finT)||'the nearest point'}, about ${Math.round(finAway/10)*10} m from it. From there, ${howTo(finT,A.tF)}.`);
+  else if(finSoft)warnings.push(`There is no way from your start to ${finName} on lifts and runs at your level: the plan stays near the lifts. At the end, ${howTo(src,A.tF)}.`);
+  const cap=t=>t[0].toUpperCase()+t.slice(1);
+  bridged.forEach(x=>warnings.push(`${cap(placeOf(x.p)||'your start')} has no way out on the piste map at your level: the plan walks about ${Math.round(x.d*1.3/10)*10} m through the village to or from ${placeOf(x.q)}.`));
   // must-do run / lift / peak
   const must=A.likes.mustDo||{};let mustV=null,mustDone=false;
   if(num(must.run)&&ctx.runV&&ctx.runV[must.run]){if(fit[must.run]>lv){warnings.push(`${runLabel(ctx.runs[must.run])} is above the plan's level (${LEVEL_NAME[A.levelName]}), so it's left out.`);mustDone=true}else mustV=ctx.runV[must.run][0]}
@@ -4647,162 +4694,283 @@ const DayPlan=(()=>{
   const toMust=mustV!=null?toward([mustV]):null;
   // a lift bottom is "alive" when another loop at the level can start from it (no dead ends before the last hour)
   const reachCost=e=>{if(e.kind==='lift'||e.kind==='bus')return null;if(!vOk(e.to,runOk))return null;return e.kind==='run'||e.kind==='link'?e.t*pace:e.t};
-  const ALIVE=new Map(),LC=new Map(),RS=new Map();
+  const ALIVE=new Map(),LC=new Map(),RS=new Map(),KC=new Map(),PRIOR_L=new Map(A.prior&&A.prior.usedLift||[]),PRIOR_K=new Map(A.prior&&A.prior.used||[]);
 
   // ---- state and the greedy loop ----
-  const S0={v:src,t:A.t0,active:0,steps:[],loops:0,stretch:0,used:new Map(A.prior&&A.prior.used||[]),usedLift:new Map(A.prior&&A.prior.usedLift||[]),subs:new Set(),lunch:null,breaks:0,mustDone,cards:[],transfers:0,left:new Set(),tried:new Set(),zoneMoves:0,walk:0,transit:0,liftT:0,skiT:0,skied:new Set()};
-  const stack=[];let st=S0;
+  // via: {prev (the state before), kind, ban (what was chosen there)}: the day as a chain, for stepping back and retries
+  const S0={v:src,t:A.t0,active:0,steps:[],loops:0,stretch:0,used:new Map(A.prior&&A.prior.used||[]),usedLift:new Map(A.prior&&A.prior.usedLift||[]),subs:new Set(),lunch:null,breaks:0,mustDone,cards:[],transfers:0,left:new Set(),tried:new Set(),zoneMoves:0,walk:0,transit:0,liftT:0,skiT:0,skied:new Set(),noUp:new Map(),via:null,ban:null,why:null,lunchFail:false,gi:0};
+  const GUIDE=Array.isArray(A._guide)&&A._guide.length?A._guide:null;
   const deadline=A.tF;
   const breakAt=[];if(A.nBreaks){const span=deadline-A.t0;for(let k=0;k<A.nBreaks;k++){let tb=A.t0+span*(k+1)/(A.nBreaks+1);if(lunchKind&&Math.abs(tb-A.tL)<5400)tb=tb<A.tL?A.tL-5400:A.tL+lunchMin*60+5400;breakAt.push(tb)}breakAt.sort((a,b)=>a-b)}
-  const finishLeg=(v,t)=>{if(v===fin)return{steps:[],t,bad:[],minSpare:Infinity,ok:t<=deadline+60};const r=ctx.route(v,fin,t,day,null,false,routeOpt);if(!r)return null;const w=walk(r.path,t);w.ok=!w.bad.length&&w.t<=deadline+60;return w};
-  const clone=s=>Object.assign({},s,{steps:s.steps.slice(),cards:s.cards.slice(),left:new Set(s.left),tried:new Set(s.tried),skied:new Set(s.skied),used:new Map(s.used),usedLift:new Map(s.usedLift),subs:new Set(s.subs)});
-  const add=(s,steps,active)=>{for(const x of steps){s.steps.push(x);if(x.kind==='run'||x.kind==='lift'){s.active+=x.t1-x.t0;if(x.kind==='lift')s.liftT+=x.t1-x.t0;else{s.skiT+=x.t1-x.t0;(x.runs||[]).forEach(r=>s.skied.add(r))}}}};   // active: skiing + lifts (walks, buses and waits don't count)
-  let guard=0,capHit=false;const targetHi=T.active[1]*60,targetLo=T.active[0]*60;
-  for(;;){if(++guard>160)break;
-   // lunch now?
-   if(lunchKind&&!st.lunch){const dH=toHut?toHut[st.v]:Infinity;
-    if(lunchKind==='packed'||!isFinite(dH)?st.t>=A.tL-600:st.t+dH>=A.tL-600||st.t>=A.tL){const s2=clone(st);if(doLunch(s2)){stack.push(st);st=s2;continue}
-     st.lunch={failed:true};warnings.push('No hut open at lunchtime is reachable on runs at your level: bring a packed lunch.')}}
-   // a break now?
-   if(st.breaks<breakAt.length&&st.t>=breakAt[st.breaks]&&st.t+T.breakMin*60+(canFin(st.v)?toFin[st.v]:0)<=deadline-900){const s2=clone(st);s2.steps.push(breakStep(st.v,st.t,T.breakMin*60));s2.t+=T.breakMin*60;s2.breaks++;st=s2;continue}
-   if(st.active>=targetHi-300)break;
-   // little left to ski here at this level (a small zone, or its loops at their lap cap): move to a richer zone if one is near
-   if(st.transfers<3&&!st.tried.has(st.v)&&st.t<deadline-3*3600){const zv=zoneValue(st.v,st,st.t);if(zv<SMALL_ZONE){st.tried.add(st.v);const s2=moveZone(st,zv);if(s2){stack.push(st);st=s2;continue}}}
-   const cand=candidates(st);let took=false;if(cand.capped)capHit=true;
-   for(const c of cand){const s2=clone(st);const w=walk(c.path,st.t);if(w.bad.length)continue;
-    if(w.t>A.tF)continue;
-    // look-ahead: the finish (validated with route() once it gets near) and lunch
-    const est=canFin(c.end)?toFin[c.end]:finSoft?0:Infinity;if(!isFinite(est))continue;
-    if(w.t+est>deadline-300)continue;
-    if(canFin(c.end)&&w.t+est>deadline-5400){const f=finishLeg(c.end,w.t);if(!f||!f.ok)continue}
-    if(!canFin(c.end)&&w.t>deadline-1800)continue;
-    if(c.stretch)w.steps.forEach(x=>{x.stretch=true});
-    add(s2,w.steps);s2.t=w.t;s2.v=c.end;s2.loops++;s2.walk+=c.walkT;if(c.stretch)s2.stretch++;
-    s2.used.set(c.key,(s2.used.get(c.key)||0)+1);s2.usedLift.set(c.li,(s2.usedLift.get(c.li)||0)+1);c.subs.forEach(x=>s2.subs.add(x));
-    if(c.must)s2.mustDone=true;
-    s2.cards.push({t0:st.t,text:c.text,from:st.steps.length,to:s2.steps.length,key:c.key,li:c.li});
-    stack.push(st);st=s2;took=true;break}
-   if(!took){
-    // nothing to ski from here at this level: move to lifts that have runs at the level (a lift, bus or walk away)
-    if(!cand.length&&st.transfers<3){const s2=moveZone(st,zoneValue(st.v,st,st.t),true)||transfer(st);if(s2){stack.push(st);st=s2;continue}}
-    if(lunchKind&&!st.lunch&&st.t>=A.tL-7200){const s2=clone(st);if(doLunch(s2)){stack.push(st);st=s2;continue}st.lunch={failed:true};warnings.push('No hut open at lunchtime is reachable on runs at your level: bring a packed lunch.')}
-    break}}
-  // finish: from here, else step back loop by loop until the way home works
-  let F=finishLeg(st.v,st.t);
-  while(stack.length&&(F?!F.ok:!finSoft)){st=stack.pop();F=finishLeg(st.v,st.t)}
-  if(!F){const b=isBase.get(st.v);warnings.push(`No way back to the finish on runs at your level from ${b?'the bottom of '+ctx.lifts[b[0]].n:'here'}: take a lift down, the ski bus or a taxi, or ask the lift staff.`);F={steps:[],t:st.t,bad:[],minSpare:Infinity}}
+  const finishLeg=(v,t)=>{if(v===finT)return{steps:[],t,bad:[],minSpare:Infinity,ok:t<=deadline+60};const r=routeX(v,finT,t);if(!r)return null;const w=walk(r.path,t);w.ok=!w.bad.length&&w.t<=deadline+60;return w};
+  const clone=s=>Object.assign({},s,{steps:s.steps.slice(),cards:s.cards.slice(),left:new Set(s.left),tried:new Set(s.tried),skied:new Set(s.skied),used:new Map(s.used),usedLift:new Map(s.usedLift),subs:new Set(s.subs),noUp:new Map(s.noUp),ban:null,why:null});
+  const walkOf=steps=>steps.reduce((a,x)=>a+(x.kind==='link'&&!x.bus?x.t1-x.t0:0),0);
+  const add=(s,steps)=>{for(const x of steps){s.steps.push(x);if(x.kind==='run'||x.kind==='lift'){s.active+=x.t1-x.t0;if(x.kind==='lift')s.liftT+=x.t1-x.t0;else{s.skiT+=x.t1-x.t0;(x.runs||[]).forEach(r=>s.skied.add(r))}}}};   // active: skiing + lifts (walks, buses and waits don't count)
+  const targetHi=T.active[1]*60,targetLo=T.active[0]*60;
+  let W=T;   // the scoring weights (eff, rep, explore, long): the day type's; a short day may retry with a calmer type's
+  const W0=()=>({hours:0,closed:0,cap:0,walk:0,share:0,fin:0,away:0,lunch:0,time:0,dead:0,target:0});
+  // grow the day greedily from st; strict: every loop is checked against the real way home (after stepping back)
+  function grow(st0,strict){let guard=0,st=clone(st0);st.ban=st0.ban;   // a copy: retries start again from the same states
+   for(;;){if(++guard>160)break;
+    // lunch now?
+    if(lunchKind&&!st.lunch){const dH=toHut?toHut[st.v]:Infinity;
+     if(lunchKind==='packed'||!isFinite(dH)?st.t>=A.tL-600:st.t+dH>=A.tL-600||st.t>=A.tL){const s2=clone(st);if(doLunch(s2)){s2.via={prev:st,kind:'lunch'};st=s2;continue}
+      st.lunch={failed:true};st.lunchFail=true}}
+    // a break now?
+    if(st.breaks<breakAt.length&&st.t>=breakAt[st.breaks]&&st.t+T.breakMin*60+(canFin(st.v)?toFin[st.v]:0)<=deadline-900){const s2=clone(st);s2.steps.push(breakStep(st.v,st.t,T.breakMin*60));s2.t+=T.breakMin*60;s2.breaks++;s2.via={prev:st,kind:'break'};st=s2;continue}
+    if(st.active>=targetHi-300){st.why=null;break}
+    // little left to ski here at this level (a small zone, or its loops at their lap cap): move to a richer zone if one is near
+    // guided (plan() replays a calmer day type's choices first): its next zone move, else its next loop
+    const tok=GUIDE&&st.gi<GUIDE.length?GUIDE[st.gi]:null;
+    if(tok&&tok[0]!=='L'){const s2=tok[0]==='Z'?moveZone(st,0,true,+tok.slice(1)):transfer(st,+tok.slice(1));if(s2){s2.gi=st.gi+1;st=s2;continue}st.gi=Infinity}
+    if(!tok&&st.transfers<3&&!st.tried.has(st.v)&&st.t<deadline-3*3600){const zv=zoneValue(st.v,st,st.t);if(zv<SMALL_ZONE[lv]){st.tried.add(st.v);const s2=moveZone(st,zv);if(s2){st=s2;continue}}}
+    let cand=candidates(st,tok);const why=cand.why;let took=false,lok,hw;
+    if(tok){const g=cand.find(c=>'L'+c.li+'@'+c.end===tok);if(g)cand=[g].concat(cand.filter(c=>c!==g));else st.gi=Infinity}
+    for(const c of cand){const w=walk(c.path,st.t);if(w.bad.length){why.hours++;continue}
+     if(w.t>A.tF){why.time++;continue}
+     // look-ahead: the finish (validated with route() once it gets near, or always when strict) and lunch
+     const est=canFin(c.end)?toFin[c.end]:finSoft?0:Infinity;if(!isFinite(est)){why.away++;continue}
+     if(w.t+est>deadline-300){why.fin++;continue}
+     if(!canFin(c.end)&&w.t>deadline-1800){why.away++;continue}
+     const s2=clone(st);
+     if(c.stretch)w.steps.forEach(x=>{x.stretch=true});
+     add(s2,w.steps);s2.t=w.t;s2.v=c.end;s2.loops++;s2.walk+=c.walkT;if(c.stretch)s2.stretch++;
+     s2.used.set(c.key,(s2.used.get(c.key)||0)+1);s2.usedLift.set(c.li,(s2.usedLift.get(c.li)||0)+1);c.subs.forEach(x=>s2.subs.add(x));
+     if(c.must)s2.mustDone=true;
+     if(overCap(st,w.steps)){why.cap++;continue}
+     // near lunch, once a loop or lift is at its cap: a hut reachable now (inside the caps and the lunch window) must still be
+     // reachable after this loop (else the way to lunch would be one lap too many)
+     if(lunchKind&&lunchKind!=='packed'&&!st.lunch&&w.t>=A.tL-7200&&atCap(s2.steps)){if(lok===undefined)lok=doLunch(clone(st));if(lok&&!doLunch(clone(s2))){why.lunch++;continue}}
+     // near the end (or when strict): the real way home from here, which must not lap a loop or lift past its cap either
+     // (also for a loop that ends 20+ min from the finish after lunch: its way home mustn't add a long walk, S4; and once a
+     // loop or lift is at its cap: the way home mustn't be one lap too many)
+     if(canFin(c.end)&&(strict||w.t+est>deadline-5400||(st.lunch&&est>1200)||atCap(s2.steps))){const f=finishLeg(c.end,w.t);if(!f||!f.ok){why.fin++;continue}if(overCap(s2,f.steps)){why.cap++;continue}
+      const fw=walkOf(f.steps);if(fw>WALK_LOOP){if(hw===undefined){const h=finishLeg(st.v,st.t);hw=h?walkOf(h.steps):0}if(fw>hw+120){why.walk++;continue}}}
+     const ix=w.steps.findIndex(x=>x.kind==='lift'&&x.ref===c.li&&!x.dn),pre=skiedTxt(w.steps.slice(0,ix)).filter(()=>w.steps.slice(0,ix).some(x=>x.kind==='run'&&x.t1-x.t0>=60)),post=skiedTxt(w.steps.slice(ix+1));
+     const text=`${pre.length?'Ski '+pre.join(' → ')+' to the lift, t':'T'}ake ${liftCard(ctx.lifts[c.li])}, ski ${post.length?post.join(' → '):'the connecting runs'}, ${Math.max(1,Math.round(c.dt/60))} min`;
+     s2.cards.push({t0:st.t,text,from:st.steps.length,to:s2.steps.length,key:c.key,li:c.li});
+     s2.via={prev:st,kind:'loop',ban:c.key+'>'+c.end,tok:'L'+c.li+'@'+c.end};if(tok)s2.gi=c===cand[0]&&'L'+c.li+'@'+c.end===tok?st.gi+1:Infinity;st=s2;took=true;break}
+    if(!took){
+     // nothing to ski from here at this level: move to lifts that have runs at the level (a lift, bus or walk away)
+     if(st.transfers<3){const s2=moveZone(st,zoneValue(st.v,st,st.t),true)||transfer(st);if(s2){if(tok)s2.gi=Infinity;st=s2;continue}}
+     // stuck up to 90 min before lunch: rest, then lunch (it often opens new runs near the hut) rather than ending the day
+     if(lunchKind&&!st.lunch&&st.t>=A.tL-5400&&st.t<A.tL-LUNCH_SLACK){const s2=clone(st),d=A.tL-LUNCH_SLACK-st.t;s2.steps.push(Object.assign(breakStep(st.v,st.t,d),{note:'rest before lunch'}));s2.t+=d;s2.via={prev:st,kind:'break'};st=s2;continue}
+     // lunch early rather than ending the day before it: from 45 min before the chosen time (after a rest), or up to 2 h
+     // before it when even a rest wouldn't get there (the plan then says why lunch is early: S2)
+     if(lunchKind&&!st.lunch&&st.t>=A.tL-7200){const s2=clone(st);if(doLunch(s2)){s2.via={prev:st,kind:'lunch'};st=s2;continue}st.lunch={failed:true};st.lunchFail=true}
+     st.why=why;break}}
+   return st}
+  // the way home from the end of the day; else step back (loop by loop) only as far as needed for it to work
+  function finish(st){let F=finishLeg(st.v,st.t),back=0,capBack=0;const why=st.why;
+   for(;;){if(st.via&&(F?!F.ok:!finSoft)){st=st.via.prev;F=finishLeg(st.v,st.t);back++;continue}
+    // (only loops are undone for a cap: never lunch or a break, so the way home may ride a lift once more instead)
+    if(st.via&&st.via.kind==='loop'&&F&&capBack<3&&overCap(st,F.steps)){st=st.via.prev;F=finishLeg(st.v,st.t);capBack++;continue}break}
+   return{st,F,back,why}}
+  const actv=r=>r.st.active+(r.st.lunch&&!r.st.lunch.failed?1:0);
+  let res=finish(grow(S0,false));
+  // stepped back: grow again from there, now checking each loop against the real way home (backs off only as far as needed)
+  if(res.back&&res.st.t<deadline-1800){const r2=finish(grow(clone(res.st),true));r2.back+=res.back;if(actv(r2)>actv(res))res=r2}
+  // a short day with time left: try other choices where the day changed zone (latest first), keep the longest day
+  const isShort=r=>r.st.active<targetLo-900&&(r.F?r.F.t:r.st.t)<deadline-3600;
+  if(isShort(res)){const pts=[];for(let s=res.st;s&&s.via&&pts.length<RETRIES;s=s.via.prev){const p=s.via.prev;
+    if(s.via.kind==='move'||(s.via.kind==='loop'&&!reachSet(p.v).includes(s.v)))pts.push(s.via)}
+   for(const x of pts){const b=clone(x.prev);b.via=x.prev.via;b.ban=new Set([...(x.prev.ban||[]),x.ban]);const r2=finish(grow(b,false));if(actv(r2)>actv(res)+600)res=r2}
+  }
+  // under its target: the same day with a calmer day type's choices (a Classic or Big day is never shorter than the Chill day
+  // the same answers would give, where the terrain allows: M5)
+  for(const k of ['chill','classic']){if(res.st.active>=targetLo-900||W===TYPES[k]||TYPES[k].active[1]>=T.active[1])continue;const W1=W;W=TYPES[k];const r2=finish(grow(S0,false));W=W1;if(actv(r2)>actv(res)+300)res=r2}
+  let st=res.st,F=res.F;
+  {const ch=[];for(let x=st;x&&x.via;x=x.via.prev)if(x.via.kind==='loop')ch.push(x.via.tok);else if(x.via.kind==='move')ch.push(x.via.ban);plan._choices=ch.reverse()}
+  let endV=finT,unreached=finT!==fin;
+  if(!F){unreached=true;endV=st.v;F={steps:[],t:st.t,bad:[],minSpare:Infinity}}
   else if(!F.ok){F.bad.forEach(b=>warnings.push(b));if(F.t>deadline+60)warnings.push(`Getting back takes until ${hm(F.t)}, after your finish time.`)}
-  const small=capHit&&st.active<targetLo-900;
-  const endsEarly=small&&F.t<A.tL-3600;   // a short morning: no lunch to plan
-  if(lunchKind&&!st.lunch&&!endsEarly)warnings.push(lunchKind==='packed'?'Packed lunch: no stop planned (eat at a lift station or a picnic spot).':'Lunch didn\'t fit in this plan: no hut at your level is reachable near your lunch time.');
-  else if(st.lunch&&st.lunch.failed)st.lunch=null;
+  if(unreached&&finT===fin)warnings.push(`No way back to ${finName} on runs at your level from ${placeOf(endV)||'here'}: the plan ends there. Then ${howTo(endV,F.t)}.`);
+  if(st.lunchFail&&lunchKind&&lunchKind!=='packed')warnings.push('No hut open at lunchtime is reachable on runs at your level: bring a packed lunch.');
+  const short=isShort({st,F});
+  const endsEarly=short&&F.t<A.tL-3600;   // a short morning: no lunch to plan (said in the shorter-day line)
+  if(lunchKind&&!(st.lunch&&!st.lunch.failed)&&!endsEarly&&!st.lunchFail)warnings.push(lunchKind==='packed'?'Packed lunch: no stop planned (eat at a lift station or a picnic spot).':'Lunch didn\'t fit in this plan: no hut at your level is reachable near your lunch time.');
+  if(st.lunch&&st.lunch.failed)st.lunch=null;
+  // lunch far from the chosen time (S2): say why
+  if(st.lunch&&Math.abs(st.lunch.t0-A.tL)>LUNCH_SLACK)warnings.push(st.lunch.t0<A.tL?`Lunch is at ${hm(st.lunch.t0)}, earlier than your ${hm(A.tL)}: nothing more at your level fits before it from where you are.`:`Lunch is at ${hm(st.lunch.t0)}, later than your ${hm(A.tL)}: no hut at your level is nearer in time.`);
   // neighbouring connections become one step; `at` maps each old step index to its new one, so the ride cards' from / to
   // (indexes into st.steps) still point at their own steps (C2 fix: without it every card after a merge was one step off)
   const steps=[],at=[];for(const x of st.steps.concat(F.steps)){const l=steps[steps.length-1];
-   if(l&&x.kind==='link'&&l.kind==='link'&&!!l.bus===!!x.bus&&Math.abs(l.t1-x.t0)<1){l.t1=x.t1;l.d=(l.d||0)+(x.d||0);l.vs=l.vs.concat(x.vs.slice(1));l.mins=Math.max(1,Math.round((l.t1-l.t0)/60));at.push(steps.length-1);continue}at.push(steps.length);steps.push(x)}
-  const end=F.t;steps.push({t0:end,t1:end,kind:'finish',ref:fin,name:'Finish',mins:0,vs:[fin],note:end<deadline-1200?`${Math.round((deadline-end)/60)} min before your finish time`:''});
+   if(l&&x.kind==='link'&&l.kind==='link'&&!!l.bus===!!x.bus&&!l.offNet&&!x.offNet&&!l.hutWalk&&!x.hutWalk&&Math.abs(l.t1-x.t0)<1){l.t1=x.t1;l.d=(l.d||0)+(x.d||0);l.vs=l.vs.concat(x.vs.slice(1));l.mins=Math.max(1,Math.round((l.t1-l.t0)/60));at.push(steps.length-1);continue}at.push(steps.length);steps.push(x)}
+  const end=F.t;
+  if(unreached)steps.push({t0:end,t1:end,kind:'finish',ref:fin,name:'End of plan',where:placeOf(endV)||'here',unreached:true,mins:0,vs:[endV],note:`${cap(finName)}: ${howTo(endV,end)}`});
+  else steps.push({t0:end,t1:end,kind:'finish',ref:fin,name:'Finish',mins:0,vs:[fin],note:end<deadline-1200?`${Math.round((deadline-end)/60)} min before your finish time`:''});
   plan.steps=steps;plan.lunch=st.lunch;
-  plan.laps={maxLoop:Math.max(0,...st.used.values()),maxLift:Math.max(0,...st.usedLift.values()),loops:st.loops,zoneMoves:st.zoneMoves};
+  // the laps as the plan reads (each lift ridden up and the named runs after it, the whole day, laps before a re-plan included)
+  // (lift rides: the way home not counted, it may ride a lift once more when nothing else gets there)
+  {const cc=capCounts(st.steps.concat(F.steps)),cl=capCounts(st.steps);plan.laps={maxLoop:Math.max(0,...cc.K.values()),maxLift:Math.max(0,...cl.L.values()),loops:st.loops,zoneMoves:st.zoneMoves}}
   plan.cards=(st.cards||[]).map(c=>{let from=at[c.from]??steps.length-1;if(c.from>0&&at[c.from-1]===from)from++;const to=c.to>0?(at[c.to-1]??steps.length-2)+1:from;return Object.assign({},c,{from,to:Math.max(from,to)})});
   plan.cards=plan.cards.filter(c=>c.to>c.from);   // a connection card whose walk was joined to the one before has no step of its own
+  // every lift ride is on a card (S5): the ways to lunch and home, and anything else between cards, get one too
+  {const cov=new Array(steps.length).fill(false);plan.cards.forEach(c=>{for(let i=c.from;i<c.to;i++)cov[i]=true});
+   const mov=x=>x.kind==='run'||x.kind==='lift'||x.kind==='link'||(x.kind==='break'&&x.wait);const extra=[];
+   for(let i=0;i<steps.length;){if(cov[i]||!mov(steps[i])){i++;continue}let j=i;while(j<steps.length&&!cov[j]&&mov(steps[j]))j++;
+    const seg=steps.slice(i,j);if(seg.some(x=>x.kind==='lift')){const nx=steps[j];extra.push({t0:seg[0].t0,text:legText(seg,nx),from:i,to:j,leg:nx?(nx.kind==='lunch'?'lunch':nx.kind==='finish'?'home':'link'):'home'})}i=j}
+   if(extra.length)plan.cards=plan.cards.concat(extra).sort((a,b)=>a.from-b.from)}
   if(must&&(num(must.run)||num(must.lift))&&!st.mustDone&&!S0.mustDone)warnings.push('The must-do didn\'t fit: try an earlier start or a longer day.');
 
   if(!st.loops){const where=new Set();ctx.liftV.forEach((_,li)=>{if(ls(li).open&&descents(li,false).some(D=>alive(D.b)))where.add(ctx.lifts[li].a)});
    const fromHere=candidates(S0).length>0;
    warnings.push(fromHere?`No runs at ${LEVEL_NAME[A.levelName]} level from here lead back to your finish point on runs at that level. Choose a finish at the bottom of the lifts you'll ski, or plan to take a lift down at the end.`:where.size?`No runs at ${LEVEL_NAME[A.levelName]} level can be reached from your start on lifts and runs at that level. Runs at this level are in: ${[...where].join(', ')}.`:`This ski area has no runs open at ${LEVEL_NAME[A.levelName]} level today.`)}
-  else if(small){const cur=zoneValue(src,S0,A.t0),big=new Set();for(const b of isBase.keys()){const L=ctx.lifts[isBase.get(b)[0]];if(L.a&&!big.has(L.a)&&zoneValue(b,S0,A.t0)>=Math.max(cur*ZONE_RATIO,cur+ZONE_GAIN))big.add(L.a)}
-   const here=ctx.lifts[(isBase.get(st.v)||isBase.get(src)||[0])[0]].a;big.delete(here);
-   warnings.push(`${LEVEL_NAME[A.levelName]} terrain here is small: this is a shorter day (${Math.round(st.skiT/60)} min of skiing, ${Math.round(st.liftT/60)} min on lifts) rather than more laps of the same runs.${big.size?` More ${LEVEL_NAME[A.levelName]} runs are in ${[...big].slice(0,4).join(', ')}: start there for a longer day.`:''}`)}
-  else if(st.active<targetLo-900&&A.tF-A.t0>4*3600)warnings.push(`Only ${Math.round(st.active/60)} min of skiing fits (a ${A.dayType} day aims for ${T.active[0]}–${T.active[1]} min): lift hours, the finish point or your level limit it.`);
+  else if(short&&A.tF-A.t0>3*3600)warnings.push(shortWhy(st,res));
+  plan.short=short?shortCause(st,res):null;
   return plan;
 
   // ---- helpers that use the closure ----
   function breakStep(v,t,dur){const p=V[v];let near=null,nd=160;ctx.huts.forEach((h,i)=>{const d=Math.hypot(h.x-p.x,h.z-p.z);if(d<nd&&hutInfo[i].hrs.open){nd=d;near=h}});
    const base=isBase.get(v);const where=near?near.n:base?'Bottom of '+ctx.lifts[base[0]].n:'a lift station';
    return{t0:t,t1:t+dur,kind:'break',ref:near?ctx.huts.indexOf(near):null,name:near?`Break at ${near.n}`:`Break at ${where}`,mins:Math.round(dur/60),vs:[v],note:near?'coffee, warm up':'rest'}}
+  function andJ(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+  // the main runs of a stretch of steps: the longest (by distance) named runs, in the order skied (S1)
+  function mainRuns(dist,k){const top=new Set([...dist].filter(x=>x[1]>=40).sort((a,b)=>b[1]-a[1]).slice(0,k).map(x=>x[0]));return[...dist.keys()].filter(x=>top.has(x))}
+  // a card for steps between cards that ride a lift (the way to lunch, the way home, a transfer): S5
+  function legText(seg,nx,toTxt){const L=[];seg.forEach(x=>{if(x.kind==='lift'){const t=`${liftCard(ctx.lifts[x.ref])}${x.dn?' down':''}`;if(L[L.length-1]!==t)L.push(t)}});
+   // runs skied before the first lift (from a hut, say) come first: "Ski A, take L, ski B …" (in the order they're done)
+   const k=seg.findIndex(x=>x.kind==='lift'),pre=k>0&&seg.slice(0,k).some(x=>x.kind==='run'&&x.t1-x.t0>=60)?skiedTxt(seg.slice(0,k)):[];
+   const R=skiedTxt(pre.length?seg.slice(k):seg),bus=seg.some(x=>x.kind==='link'&&x.bus),mins=seg.length?Math.max(1,Math.round((seg[seg.length-1].t1-seg[0].t0)/60)):1;
+   const to=toTxt!=null?toTxt:nx&&nx.kind==='lunch'?(nx.ref==null?' to your lunch stop':` to lunch at ${nx.name}`):!nx||nx.kind==='finish'?(unreached?' to the end of the plan':' back to the finish'):'';
+   return`${L.length?(pre.length?'Ski '+pre.join(' → ')+', take ':'Take ')+andJ(L):'Go'}${bus?(L.length?', ':' by ')+'the ski bus':''}${R.length?', ski '+R.join(' → '):''}${to}, ${mins} min`}
+  // lift rides of a move, transfer or the way to lunch count towards the lift caps (S3: never a 7th lap round the caps);
+  // a lift ridden down isn't ridden straight back up (not for the next 2 loops). capped: refuse a ride over the cap
+  function rides(s,steps,capped){if(capped&&overCap(s,steps))return false;
+   for(const x of steps)if(x.kind==='lift'){if(x.dn)s.noUp.set(x.ref,s.loops);else s.usedLift.set(x.ref,(s.usedLift.get(x.ref)||0)+1)}
+   for(const l of lapsOf(steps))s.used.set(l.key,(s.used.get(l.key)||0)+1);return true}
+  // the laps in a stretch of steps: each lift ridden up and the named runs skied after it (until the next lift)
+  function lapsOf(steps){const out=[];let cur=null;for(const x of steps){if(x.kind==='lift'){if(cur)out.push(cur);cur=x.dn?null:{li:x.ref,names:new Set()};continue}
+    if(cur&&x.kind==='run'&&x.ref!=null&&ctx.runs[x.ref].n)cur.names.add(ctx.runs[x.ref].n)}if(cur)out.push(cur);
+   return out.filter(l=>l.names.size).map(l=>({li:l.li,key:l.li+'>'+[...l.names].sort().join('+')}))}
+  function keyCap(key){if(KC.has(key))return KC.get(key);const D=descents(+key.split('>')[0],false).find(D=>D.key===key);const c=D?loopCap(D):6;KC.set(key,c);return c}
+  // would the day so far plus these steps (a loop, the way home or to lunch, a move) ride a lift or lap a loop past its cap?
+  // Counted on the whole day's steps (laps ridden before a re-plan included), the way the plan reads: a lap is a lift and
+  // the named runs after it, also when they are skied after lunch at its top
+  // (only what the new steps add counts: a way to lunch allowed past a cap earlier doesn't block the rest of the day)
+  function capCounts(steps){const L=new Map(PRIOR_L),K=new Map(PRIOR_K);for(const x of steps)if(x.kind==='lift'&&!x.dn)L.set(x.ref,(L.get(x.ref)||0)+1);
+   for(const l of lapsOf(steps))K.set(l.key,(K.get(l.key)||0)+1);return{L,K}}
+  function atCap(steps){const c=capCounts(steps);for(const [li,k] of c.L)if(k>=liftCap(li))return true;for(const [key,k] of c.K)if(k>=keyCap(key))return true;return false}
+  function overCap(s,steps){if(s._ccn!==s.steps.length){s._cc=capCounts(s.steps);s._ccn=s.steps.length}const o=s._cc,a=capCounts(s.steps.concat(steps));
+   for(const [li,k] of a.L)if(k>(o.L.get(li)||0)&&k>liftCap(li))return true;
+   for(const [key,k] of a.K)if(k>(o.K.get(key)||0)&&k>keyCap(key))return true;return false}
+  // the runs a card names: every named run skied for a minute or more, in order (else the longest): S1
+  function skiedTxt(steps){const t=new Map();for(const x of steps)if(x.kind==='run'&&x.ref!=null&&ctx.runs[x.ref].n){const k=runCard(ctx.runs[x.ref]);t.set(k,(t.get(k)||0)+x.t1-x.t0)}
+   const long=[...t].filter(x=>x[1]>=60).map(x=>x[0]);return long.length?long:[...t].sort((a,b)=>b[1]-a[1]).slice(0,1).map(x=>x[0])}
+  function noUp(s,li){return s.noUp.has(li)&&s.loops-s.noUp.get(li)<2}
   // ---- zones: how much level-safe skiing is left near a point, and moving to a richer one ----
-  // a move or transfer that rides a lift and then skis runs already skied today is a lap in disguise (round the caps): not
-  // taken (skiing down from a lunch hut on a known run first is fine)
-  function reskis(w,s){let up=false;for(const x of w.steps){if(x.kind==='lift'&&!x.dn)up=true;else if(up&&x.kind==='run'&&(x.runs||[]).some(r=>s.skied.has(r)&&ctx.runs[r].n))return true}return false}
   function liftCap(li){let c=LC.get(li);if(c==null){c=Math.max(0,...descents(li,false).map(loopCap))+LIFT_EXTRA;LC.set(li,c)}return c}
-  function reachSet(v){let r=RS.get(v);if(r)return r;const S=search(n,i=>adj[i],[[v,0]],reachCost,REACH);r=[];for(const b of isBase.keys())if(isFinite(S.cost[b]))r.push(b);RS.set(v,r);return r}
+  function reachSet(v){let r=RS.get(v);if(r)return r;const S=search(n,adjX,[[v,0]],reachCost,REACH);r=[];for(const b of isBase.keys())if(isFinite(S.cost[b]))r.push(b);RS.set(v,r);return r}
   // m of distinct level-safe runs on loops still open to the rider from v (lift open with 30+ min to spare, under the lap caps,
   // ending where another loop starts and the finish can be reached)
   function zoneValue(v,s,t){let tot=0;const seen=new Set();
-   for(const b of reachSet(v))for(const li of isBase.get(b)){const x=ls(li);if(!x.open||t>x.cs-SPARE-1200||(s.usedLift.get(li)||0)>=liftCap(li))continue;
+   for(const b of reachSet(v))for(const li of isBase.get(b)){const x=ls(li);if(!x.open||t>x.cs-SPARE-1200||(s.usedLift.get(li)||0)>=liftCap(li)||noUp(s,li))continue;
     for(const D of descents(li,false)){if(!alive(D.b)||!(finSoft||canFin(D.b))||(s.used.get(D.key)||0)>=loopCap(D))continue;
      for(const ri of D.runs)if(!seen.has(ri)){seen.add(ri);const f=facts&&facts[ri];tot+=f&&num(f.len)?f.len:ctx.runs[ri].L||100}}}
    return tot}
   // the richest zone within ZONE_T (lifts up or down, level-safe runs and walks, buses), routed with the level rule;
   // any: also when it is no richer than here (nothing left here at all)
-  function moveZone(s,cur,any){const F=fwdAll(s.v),here=new Set(reachSet(s.v)),opts=[];
-   for(const b of isBase.keys()){if(here.has(b)||s.left.has(b)||!isFinite(F.cost[b])||F.cost[b]>ZONE_T)continue;
-    const val=zoneValue(b,s,s.t+F.cost[b]);if(val<=0||(!any&&val<Math.max(cur*ZONE_RATIO,cur+ZONE_GAIN)))continue;
+  function moveZone(s,cur,any,only){const F=fwdAll(s.v),here=new Set(reachSet(s.v)),opts=[],need=any?1:Math.max(cur*ZONE_RATIO,cur+ZONE_GAIN);
+   for(const b of isBase.keys()){if(only!=null&&b!==only)continue;if(here.has(b)||s.left.has(b)||(s.ban&&s.ban.has('Z'+b))||!isFinite(F.cost[b])||F.cost[b]>ZONE_T)continue;
+    const val=zoneValue(b,s,s.t+F.cost[b]);if(val<need)continue;
     opts.push([val-ZONE_M_PER_MIN*F.cost[b]/60,b,val])}
    opts.sort((x,y)=>y[0]-x[0]||x[1]-y[1]);
-   for(const [,b] of opts.slice(0,6)){const r=ctx.route(s.v,b,s.t,day,null,false,routeOpt);if(!r)continue;const w=walk(r.path,s.t);if(w.bad.length||w.t>deadline-2*3600||s.transit+w.t-s.t>TRANSIT_DAY||reskis(w,s))continue;
+   for(const [,b] of opts.slice(0,6)){const r=routeX(s.v,b,s.t);if(!r)continue;const w=walk(r.path,s.t);if(w.bad.length||w.t>deadline-2*3600||s.transit+w.t-s.t+back(s.v,b)>TRANSIT_DAY)continue;
     if(canFin(b)?w.t+toFin[b]>deadline-2400:!finSoft)continue;
-    const s2=clone(s);here.forEach(x=>s2.left.add(x));s2.left.add(s.v);add(s2,w.steps);s2.t=w.t;s2.v=b;s2.transfers++;s2.zoneMoves++;s2.transit+=w.t-s.t;s2.tried.add(b);   // no second move straight away
+    // a move on foot is walked back at the end of the day too (S4: never more walking than skiing because of a move)
+    const wk=walkOf(w.steps);if(s.walk+wk+(wk>WALK_LOOP?Math.min(wk,back(s.v,b)):0)>WALK_DAY)continue;
+    const s2=clone(s);if(!rides(s2,w.steps,true))continue;
+    here.forEach(x=>s2.left.add(x));s2.left.add(s.v);add(s2,w.steps);s2.t=w.t;s2.v=b;s2.transfers++;s2.zoneMoves++;s2.transit+=w.t-s.t;s2.walk+=wk;s2.tried.add(b);   // no second move straight away
+    if(zoneValue(b,s2,w.t)<need)continue;   // still worth it without the lift just ridden down (S3)
     if(!candidates(s2).length)continue;   // something to ski there once we arrive (lift hours, lunch, the way home)
     const L=ctx.lifts[isBase.get(b)[0]],from=ctx.lifts[(isBase.get(s.v)||[])[0]],ups=w.steps.filter(x=>x.kind==='lift').map(x=>`${x.name} ${x.dn?'down':'up'}`);
     if(w.steps.some(x=>x.kind==='link'&&x.bus))ups.push('the ski bus');
-    const via=[...new Set(w.steps.filter(x=>x.kind==='run'&&x.ref!=null&&ctx.runs[x.ref].n).map(x=>runCard(ctx.runs[x.ref])))].slice(0,3);
+    const rd=new Map();w.steps.forEach(x=>{if(x.kind==='run'&&x.ref!=null&&ctx.runs[x.ref].n){const k=runCard(ctx.runs[x.ref]);rd.set(k,(rd.get(k)||0)+(x.d||0))}});const via=mainRuns(rd,3);
     const where=L.a&&(!from||from.a!==L.a)?L.a:'the bottom of '+L.n,lvW=LEVEL_NAME[A.levelName].toLowerCase(),mins=Math.max(1,Math.round((w.t-s.t)/60));
-    const andJ=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
     s2.cards.push({t0:s.t,text:`${ups.length?'Take '+andJ(ups)+(via.length?', ski '+via.join(' → ')+',':''):'Ski '+(via.length?via.join(' → '):'across')} to the ${lvW} slopes at ${where}, ${mins} min`,from:s.steps.length,to:s2.steps.length,transfer:true,zone:true});
-    return s2}
+    s2.via={prev:s,kind:'move',ban:'Z'+b};return s2}
    return null}
-  function transfer(s){const F=fwdAll(s.v),opts=[];
-   for(const [b,lis] of isBase){if(b===s.v||s.left.has(b)||!isFinite(F.cost[b]))continue;
+  // the extra time the way home takes from b than from a (a move far from the finish pays for coming back too)
+  function back(a,b){return canFin(a)&&canFin(b)?Math.max(0,toFin[b]-toFin[a]):0}
+  function transfer(s,only){const F=fwdAll(s.v),opts=[];
+   for(const [b,lis] of isBase){if(only!=null&&b!==only)continue;if(b===s.v||s.left.has(b)||(s.ban&&s.ban.has('T'+b))||!isFinite(F.cost[b]))continue;
     if(!lis.some(li=>{const x=ls(li);return x.open&&s.t+F.cost[b]<=x.cs-SPARE-1800&&descents(li,false).length})||zoneValue(b,s,s.t+F.cost[b])<=0)continue;opts.push([F.cost[b],b])}
    opts.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
-   for(const [,b] of opts.slice(0,6)){const r=ctx.route(s.v,b,s.t,day,null,false,routeOpt);if(!r)continue;const w=walk(r.path,s.t);if(w.bad.length||w.t>deadline-3600||s.transit+w.t-s.t>TRANSIT_DAY||reskis(w,s))continue;
+   for(const [,b] of opts.slice(0,6)){const r=routeX(s.v,b,s.t);if(!r)continue;const w=walk(r.path,s.t);if(w.bad.length||w.t>deadline-3600||s.transit+w.t-s.t>TRANSIT_DAY)continue;
     if(canFin(b)?w.t+toFin[b]>deadline-600:!finSoft)continue;
-    const s2=clone(s);s2.left.add(s.v);add(s2,w.steps);s2.t=w.t;s2.v=b;s2.transfers++;s2.transit+=w.t-s.t;
-    if(!candidates(s2).length)continue;
-    const L=ctx.lifts[isBase.get(b)[0]];s2.cards.push({t0:s.t,text:`Go to the bottom of ${L.n}, ${Math.max(1,Math.round((w.t-s.t)/60))} min`,from:s.steps.length,to:s2.steps.length,transfer:true});return s2}
+    const wk=walkOf(w.steps);if(s.walk+wk>WALK_DAY||wk>TRANSFER_WALK)continue;
+    const s2=clone(s);if(!rides(s2,w.steps,true))continue;s2.left.add(s.v);add(s2,w.steps);s2.t=w.t;s2.v=b;s2.transfers++;s2.transit+=w.t-s.t;s2.walk+=wk;
+    if(zoneValue(b,s2,w.t)<=0||!candidates(s2).length)continue;
+    const L=ctx.lifts[isBase.get(b)[0]];s2.cards.push({t0:s.t,text:legText(w.steps,null,` to the bottom of ${L.n}`),from:s.steps.length,to:s2.steps.length,transfer:true});
+    s2.via={prev:s,kind:'move',ban:'T'+b};return s2}
    return null}
   function doLunch(s){
    if(lunchKind==='packed'){const p=V[s.v],base=isBase.get(s.v);s.steps.push({t0:s.t,t1:s.t+lunchMin*60,kind:'lunch',ref:null,name:'Packed lunch',mins:lunchMin,vs:[s.v],note:base?`at the bottom of ${ctx.lifts[base[0]].n}: find a bench or picnic area`:'find a bench or picnic area'});
     s.lunch={hut:null,packed:true,t0:s.t,mins:lunchMin};s.t+=lunchMin*60;return true}
    const F=fwdAll(s.v);const opts=[];
    for(const x of lunchHuts){const d=F.cost[x.v];if(!isFinite(d))continue;const arr=s.t+d;
-    if(arr>A.tL+LUNCH_LATE+1800&&x.i!==mustHut)continue;
+    if(arr>A.tL+LUNCH_SLACK&&x.i!==mustHut)continue;   // S2: within 45 min of the chosen time (the must-do hut excepted)
     let sc=Math.abs(arr-A.tL)/60;if(x.i===mustHut)sc-=1000;if(x.hrs.known)sc-=5;if(x.h.ph)sc-=3;if(lunchKind==='quick'&&selfService(x.h))sc-=8;if(A.likes.views&&num(x.h.e))sc-=(x.h.e-zmin)/(zmax-zmin+1)*10;
     if(A.likes.sun==='sun'||A.likes.sun==null){/* sun: higher huts are sunnier at midday in midwinter */sc-=num(x.h.e)?(x.h.e-zmin)/(zmax-zmin+1)*4:0}
     opts.push({x,sc,d})}
    opts.sort((a,b)=>a.sc-b.sc||a.x.i-b.x.i);
-   for(const o of opts.slice(0,8)){const r=ctx.route(s.v,o.x.v,s.t,day,null,false,routeOpt);if(!r&&o.x.v!==s.v)continue;
-    const w=r?walk(r.path,s.t):{steps:[],t:s.t,bad:[]};if(w.bad.length)continue;
-    const wk=(o.x.walk||0)/1.1,ta=w.t+wk;
+   // (first the huts within a 10 min walk of the way there, then any: S4)
+   const legs=new Map();
+   for(const short of [true,false])for(const o of opts.slice(0,8)){let w=legs.get(o);if(w===undefined){const r=o.x.v===s.v?null:routeX(s.v,o.x.v,s.t);w=!r&&o.x.v!==s.v?null:r?walk(r.path,s.t):{steps:[],t:s.t,bad:[]};legs.set(o,w)}
+    if(!w||w.bad.length||overCap(s,w.steps))continue;   // never a lap or lift ride past its cap, also on the way to lunch
+    if(short&&walkOf(w.steps)>TRANSFER_WALK)continue;
+    const wk=Math.round((o.x.walk||0)/1.1),ta=w.t+wk;
     const fl=finishLeg(o.x.v,ta+lunchMin*60+wk);if(!fl||!fl.ok)continue;
-    const h=o.x.h,self=selfService(h),book=lunchKind==='hut'&&!self&&!noReserv(h)&&(/reserv|book/i.test(h.hrs||'')||(ta>=11.75*3600&&ta<=13.5*3600));
-    add(s,w.steps);
+    // a lift up to the hut and the run down after lunch are one lap the way the plan reads: within the caps too
+    {const k=fl.steps.findIndex(x=>x.kind==='lift');if(overCap(s,w.steps.concat(k<0?fl.steps:fl.steps.slice(0,k))))continue}
+    const h=o.x.h,self=selfService(h),ph=String(h.ph||'').trim();
+    // "book ahead" only with a phone number to book on (S8)
+    const book=!!ph&&lunchKind==='hut'&&!self&&!noReserv(h)&&(/reserv|book/i.test(h.hrs||'')||(ta>=11.75*3600&&ta<=13.5*3600));
+    add(s,w.steps);rides(s,w.steps,false);s.transit+=w.t-s.t;
+    // the walk between the piste and the hut is a step (S9)
+    if(wk>0)s.steps.push({t0:w.t,t1:ta,kind:'link',hutWalk:true,d:Math.round(o.x.walk||0),name:`Walk to ${h.n}`,vs:[o.x.v]});
     const note=[o.x.walk>40?`${Math.round(o.x.walk)} m walk from the piste`:'',o.x.hrs.known?'':'check hours',book?'book ahead':'',noReserv(h)?'no reservations: go before 12:00 or after 13:30':''].filter(Boolean).join(' · ');
     s.steps.push({t0:ta,t1:ta+lunchMin*60,kind:'lunch',ref:o.x.i,name:h.n,mins:lunchMin,vs:[o.x.v],note,top:h.e,walk:Math.round(o.x.walk||0)});
-    s.lunch={hut:h.n,hutIndex:o.x.i,hrs:h.hrs||'',phone:h.ph||'',bookAhead:book,checkHours:!o.x.hrs.known,t0:ta,mins:lunchMin,alt:h.e||null};
+    if(wk>0)s.steps.push({t0:ta+lunchMin*60,t1:ta+lunchMin*60+wk,kind:'link',hutWalk:true,d:Math.round(o.x.walk||0),name:'Walk back to the piste',vs:[o.x.v]});
+    s.lunch={hut:h.n,hutIndex:o.x.i,hrs:h.hrs||'',phone:ph,bookAhead:book,checkHours:!o.x.hrs.known,t0:ta,mins:lunchMin,alt:h.e||null};
     s.t=ta+lunchMin*60+wk;s.v=o.x.v;return true}
    return false}
-  function alive(b){if(ALIVE.has(b))return ALIVE.get(b);const Rb=search(n,i=>adj[i],[[b,0]],reachCost,REACH);let ok=false;
+  function alive(b){if(ALIVE.has(b))return ALIVE.get(b);const Rb=search(n,adjX,[[b,0]],reachCost,REACH);let ok=false;
    for(const [bb,lis] of isBase){if(isFinite(Rb.cost[bb])&&lis.some(li=>ls(li).open&&descents(li,false).length)){ok=true;break}}ALIVE.set(b,ok);return ok}
-  function candidates(s){const out=[];
-   const reach=search(n,i=>adj[i],[[s.v,0]],reachCost,REACH);
+  // why a day ended short (S10): the last search's reasons for turning loops down, else stepping back for the way home
+  function shortCause(st,res){if(res.back)return'finish';const w=res.why||W0();
+   const c=[['closed',w.closed],['hours',w.hours],['finish',w.fin],['away',w.away],['walk',w.walk],['terrain',w.cap+w.share+w.dead+w.lunch]].sort((a,b)=>b[1]-a[1]);
+   return c[0][1]>0?c[0][0]:'terrain'}
+  function shortWhy(st,res){const c=shortCause(st,res),Lv=LEVEL_NAME[A.levelName],mins=`${Math.round(st.skiT/60)} min of skiing, ${Math.round(st.liftT/60)} min on lifts`;
+   const endT=res.F?res.F.t:st.t,early=lunchKind&&!st.lunch&&endT<A.tL-1800?` It ends at ${hm(endT)}, before your lunch time.`:'';
+   const S=fwdAll(st.v,3600).cost,near=[];ctx.liftV.forEach(([b],li)=>{if(isFinite(S[b]))near.push(li)});
+   if(c==='closed'){const names=[...new Set(near.filter(li=>ls(li).liveClosed).map(li=>ctx.lifts[li].n))].slice(0,3);return`Lift closures today cut this day short${names.length?` (${andJ(names)} ${names.length>1?'are':'is'} closed)`:''}: this is a shorter day (${mins}).${early}`}
+   if(c==='hours'){const cs=near.map(li=>ls(li)).filter(x=>x.open&&num(x.cs)).map(x=>x.cs);const lt=cs.length?Math.max(...cs):null;return`The lifts here stop early today${lt!=null?` (last rides by ${hm(lt)}; every lift is boarded 30 min before its last ride)`:''}: this is a shorter day (${mins}).${early}`}
+   if(c==='walk')return`The other lifts here need more walking than a day allows (at most ${WALK_DAY/60} min of walking between loops): this is a shorter day (${mins}) rather than a day on foot.${early}`;
+   if(c==='finish')return`Getting back to ${finName} by your finish time limits this day: this is a shorter day (${mins}). A finish nearer the lifts you ski, a later finish time or a lift down at the end gives a longer day.${early}`;
+   if(c==='away')return`Every loop has to end where ${finName} can still be reached on runs at your level, and the other lifts near here don't: this is a shorter day (${mins}). A finish nearer the lifts you ski or a lift down at the end gives a longer day.${early}`;
+   const cur=zoneValue(src,S0,A.t0),big=new Set();for(const b of isBase.keys()){const L=ctx.lifts[isBase.get(b)[0]];if(L.a&&!big.has(L.a)&&zoneValue(b,S0,A.t0)>=Math.max(cur*ZONE_RATIO,cur+ZONE_GAIN))big.add(L.a)}
+   const here=ctx.lifts[(isBase.get(st.v)||isBase.get(src)||[0])[0]].a;big.delete(here);
+   return`${Lv} terrain here is small: this is a shorter day (${mins}) rather than more laps of the same runs.${big.size?` More ${Lv} runs are in ${[...big].slice(0,4).join(', ')}: start there for a longer day.`:''}${early}`}
+  function candidates(s,tok){const out=[],why=W0();
+   const reach=search(n,adjX,[[s.v,0]],reachCost,REACH);
    const stretchAllowed=T.stretch&&lv===1&&(s.stretch+1)<=T.stretch*(s.loops+1);
-   const hour=s.t/3600;
    for(const [b,lis] of isBase){const rc=reach.cost[b];if(!isFinite(rc))continue;
-    for(const li of lis){const st=ls(li);if(!st.open)continue;const le=liftEdge(li);if(!le)continue;
-     const tb=Math.max(s.t+rc,st.os||0);if(tb>st.cs-SPARE)continue;
+    for(const li of lis){const st=ls(li);if(!st.open){if(st.liveClosed)why.closed++;continue}const le=liftEdge(li);if(!le)continue;
+     const tb=Math.max(s.t+rc,st.os||0);if(tb>st.cs-SPARE){why.hours++;continue}
+     if(noUp(s,li))continue;
      const L=ctx.lifts[li];
      const tTop=tb+le.t,w=liftTopWx(li,tTop);
      let topPen=0;if(w){const early=tTop<10.5*3600?1.5:1;topPen=(Math.max(0,-12-(w.f??w.t))/8+Math.max(0,(w.g||0)-45)/25)*early*.4}
      const pools=stretchAllowed?[false,true]:[false];
-     const lrep=s.usedLift.get(li)||0;if(lrep>=liftCap(li)){out.capped=true;continue}
+     const lrep=s.usedLift.get(li)||0;if(lrep>=liftCap(li)){out.capped=true;why.cap++;continue}
      for(const stretch of pools)for(const D of descents(li,stretch)){if(stretch&&!D.stretch)continue;
-      const key=D.key,rep=s.used.get(key)||0;if(rep>=loopCap(D)){out.capped=true;continue}
-      const end=D.b,tEnd=tTop+D.t,loopT=tEnd-s.t;if(tEnd>A.tF)continue;
-      if(!alive(end)&&!(canFin(end)&&tEnd>=deadline-3600))continue;
+      const key=D.key,rep=s.used.get(key)||0;if(rep>=loopCap(D)){out.capped=true;why.cap++;continue}
+      const end=D.b,tEnd=tTop+D.t,loopT=tEnd-s.t;if(tEnd>A.tF){why.time++;continue}
+      if(s.ban&&s.ban.has(key+'>'+end))continue;
+      if(!alive(end)&&!(canFin(end)&&tEnd>=deadline-3600)){why.dead++;continue}
       // quality of the descent (length-weighted over its runs)
-      let q=0,wsum=0;const subs=new Set();let mustHit=false,notes=[];
+      let q=0,wsum=0;const subs=new Set();let mustHit=false;
       for(const ri of D.runs){const r=ctx.runs[ri],f=facts&&facts[ri],len=f?f.len:r.L||100;wsum+=len;let x=0;subs.add(r.a);
        const tr=tTop+(D.t*(D.runs.indexOf(ri)+.5)/D.runs.length);
        const sh=sunShare(ri,tr);if(sh!=null){x+=A.likes.sun==='shade'?.4*(1-sh):A.likes.sun==='sun'?.4*sh:.15*sh}
@@ -4816,44 +4984,45 @@ const DayPlan=(()=>{
        q+=x*len}
       q=wsum?q/wsum:0;
       if(A.likes.views)q+=.25*((L.zt||zmin)-zmin)/(zmax-zmin+1);
-      if(A.likes.long||T.long)q+=(A.likes.long?.3:T.long)*Math.min(1,D.d/3000);
+      if(A.likes.long||W.long)q+=(A.likes.long?.3:W.long)*Math.min(1,D.d/3000);
       if(A.gear==='board'&&L.t==='s')q-=.3;
       q-=topPen;
       // repeats cost more each time (variety wins when it exists)
-      let bonus=-(T.rep+.1)*rep*(1+rep/2)-.05*lrep*(1+lrep/2);
-      if(T.explore){if(!lrep)bonus+=.3*T.explore*2;for(const a of subs)if(!s.subs.has(a))bonus+=.2*T.explore*2}
+      let bonus=-(W.rep+.1)*rep*(1+rep/2)-.05*lrep*(1+lrep/2);
+      if(W.explore){if(!lrep)bonus+=.3*W.explore*2;for(const a of subs)if(!s.subs.has(a))bonus+=.2*W.explore*2}
       if(D.stretch)bonus+=.4;
       if(mustHit&&!s.mustDone)bonus+=3;
       if(num(must.lift)&&li===must.lift&&!s.mustDone)bonus+=3;
       const reachP=pathTo(reach,s.v,b)||[];let walkT=0;for(const x of reachP)if(x.e.kind==='walk')walkT+=x.e.t;for(const x of D.path)if(x.e.kind==='walk')walkT+=x.e.t;
-      if(s.walk+walkT>WALK_DAY){out.capped=true;continue}
-      if(lv===0){const lt=s.liftT+le.t,sk=s.skiT+D.t;if(lt>LIFT_FREE&&lt>LIFT_SHARE*(lt+sk)){out.capped=true;continue}}
+      if(s.walk+walkT>WALK_DAY||walkT>Math.max(WALK_LOOP,le.t+D.t)){out.capped=true;why.walk++;continue}   // S4: never more walking than the loop itself
+      // the day type's pace doesn't change the share (a Chill day gets no extra laps for skiing them slower)
+      if(lv===0){const lt=s.liftT+le.t,sk=(s.skiT+D.t)/T.pace;if(lt>LIFT_FREE&&lt>LIFT_SHARE*(lt+sk)){out.capped=true;why.share++;continue}}
       const skiMin=D.t/60,value=skiMin*(1+q)+bonus*10;
-      let score=T.eff*value/(loopT/60)+(1-T.eff)*(1+q)+bonus;
+      let score=W.eff*value/(loopT/60)+(1-W.eff)*(1+q)+bonus;
       // look-ahead: lunch near its time, the finish, the must-do
-      if(lunchKind&&lunchKind!=='packed'&&!s.lunch&&toHut){const dh=toHut[end];if(!isFinite(dh))score-=2;else{const slack=A.tL-(tEnd+dh);if(slack<-LUNCH_LATE)continue;const urg=Math.max(0,Math.min(1,1-(A.tL-tEnd)/5400));score-=urg*dh/600*.5}}
-      if(!canFin(end)){if(!finSoft)continue;score-=.4}else{const df=toFin[end];const urg=Math.max(0,Math.min(1,1-(A.tF-tEnd-df)/5400));score-=urg*df/600*.6}
+      if(lunchKind&&lunchKind!=='packed'&&!s.lunch&&toHut){const dh=toHut[end];if(!isFinite(dh))score-=2;else{const slack=A.tL-(tEnd+dh);if(slack<-LUNCH_LATE){why.lunch++;continue}const urg=Math.max(0,Math.min(1,1-(A.tL-tEnd)/5400));score-=urg*dh/600*.5}}
+      if(!canFin(end)){if(!finSoft){why.fin++;continue}score-=.4}else{const df=toFin[end];const urg=Math.max(0,Math.min(1,1-(A.tF-tEnd-df)/5400));score-=urg*df/600*.6}
       if(toMust&&!s.mustDone){const dm=toMust[end];if(isFinite(dm))score-=Math.min(1,(s.t-A.t0)/14400)*dm/1200}
       score-=WALK_PEN*walkT/60;
-      if(s.active+loopT>targetHi+600)continue;
-      const runsTxt=[...new Set(D.runs.filter(ri=>ctx.runs[ri].n).map(ri=>runCard(ctx.runs[ri])))];
-      const text=`Take ${liftCard(L)}, ski ${runsTxt.length?runsTxt.slice(0,3).join(' → '):'the connecting runs'}, ${Math.max(1,Math.round(D.t/60))} min`;
-      out.push({li,end,key,score,walkT,path:reachP.concat([{v:ctx.liftV[li][1],e:le,from:b}],D.path),stretch:D.stretch,subs,must:mustHit||(num(must.lift)&&li===must.lift),text})}}}
-   out.sort((a,b)=>b.score-a.score||a.li-b.li||a.end-b.end);const top=out.slice(0,25);top.capped=!!out.capped;return top}
+      if(s.active+loopT>targetHi+600){why.target++;continue}
+      out.push({li,end,key,score,walkT,dt:D.t,path:reachP.concat([{v:ctx.liftV[li][1],e:le,from:b}],D.path),stretch:D.stretch,subs,must:mustHit||(num(must.lift)&&li===must.lift)})}}}
+   out.sort((a,b)=>b.score-a.score||a.li-b.li||a.end-b.end);const top=out.slice(0,25);top.capped=!!out.capped;top.why=why;
+   if(tok&&tok[0]==='L'){const g=out.find(c=>'L'+c.li+'@'+c.end===tok);if(g&&!top.includes(g))top.push(g)}   // the guided loop, wherever it ranks
+   return top}
  }
 
  // totals, temperatures, group notes, off-piste: shared by planDay and replan
- function decorate(plan,ctx){const A=plan.answers,V=ctx.V;let km=0,vert=0,lifts=0,ski=0,lift=0,br=0,wait=0,lunch=0,walk=0;
+ function decorate(plan,ctx){const A=plan.answers,V=ctx.V;let km=0,vert=0,lifts=0,ski=0,lift=0,br=0,wait=0,lunch=0,walk=0,bus=0;
   const wxAt=(x,z,alt,t)=>{if(!ctx.wx)return null;try{return ctx.wx(x,z,alt,ctx.dayStartMs+t*1000)}catch(e){return null}};
   for(const s of plan.steps){const d=s.t1-s.t0;
-   if(s.kind==='run'){km+=s.d||0;vert+=s.vert||0;ski+=d}else if(s.kind==='lift'){lifts++;lift+=d}else if(s.kind==='break'){if(s.wait)wait+=d;else br+=d}else if(s.kind==='lunch')lunch+=d;else if(s.kind==='link')walk+=d;
+   if(s.kind==='run'){km+=s.d||0;vert+=s.vert||0;ski+=d}else if(s.kind==='lift'){lifts++;lift+=d}else if(s.kind==='break'){if(s.wait)wait+=d;else br+=d}else if(s.kind==='lunch')lunch+=d;else if(s.kind==='link'){if(s.bus)bus+=d;else walk+=d}
    const v=V[s.kind==='lift'?s.vs[s.vs.length-1]:s.vs[0]];
    if(v){const alt=s.kind==='lift'?(s.top??v.y):s.kind==='lunch'&&num(s.top)?s.top:v.y;const w=wxAt(v.x,v.z,alt,s.kind==='lift'?s.t1:s.t0);s.tempC=w&&num(w.t)?Math.round(w.t):null;if(w&&num(w.f)&&w.f<=(w.t??0)-4)s.feelsC=Math.round(w.f)}else s.tempC=null;
    if(s.kind==='run'){const r=s.ref!=null?ctx.runs[s.ref]:null;s.note=[COLOUR[s.colour]||'',(s.d>=50?((s.d/1000).toFixed(1)+' km'):'')].filter(Boolean).join(' · ')}
    s.mins=Math.max(s.kind==='finish'?0:s.kind==='lift'?1:0,Math.round(d/60));
    s.text=s.kind==='lift'?`${s.dn?'Ride down':'Take'} ${liftCard(ctx.lifts[s.ref])}, ${s.mins} min`:s.kind==='run'?`Ski ${s.name}, ${s.mins} min`:s.kind==='lunch'?(s.ref==null?'Packed lunch':`Lunch at ${s.name}`):s.kind==='finish'?'Finish':s.name}
   if(!ctx.wx)plan.warnings.push('No weather forecast here: temperatures are not shown.');
-  plan.totals={km:Math.round(km/100)/10,vert:Math.round(vert),lifts,skiMin:Math.round(ski/60),liftMin:Math.round(lift/60),breakMin:Math.round(br/60),lunchMin:Math.round(lunch/60),waitMin:Math.round(wait/60),walkMin:Math.round(walk/60),activeMin:Math.round((ski+lift)/60)};
+  plan.totals={km:Math.round(km/100)/10,vert:Math.round(vert),lifts,skiMin:Math.round(ski/60),liftMin:Math.round(lift/60),breakMin:Math.round(br/60),lunchMin:Math.round(lunch/60),waitMin:Math.round(wait/60),walkMin:Math.round(walk/60),busMin:Math.round(bus/60),activeMin:Math.round((ski+lift)/60)};
   // spare before the relevant last lift: the smallest gap between boarding a lift and its last ride
   let sp=Infinity;for(const s of plan.steps)if(s.kind==='lift'){const st=ctx.liftState(s.ref,plan.day);if(st&&num(st.cs))sp=Math.min(sp,(st.cs-s.t0)/60)}
   plan.spareMin=isFinite(sp)?Math.floor(sp):null;
@@ -4885,7 +5054,20 @@ const DayPlan=(()=>{
   out.push({kind:'gear',text:gear});if(c.danger!==3)out.push({kind:'guide',text:guide});
   return out}
 
- function plan(answers,ctx){const p=planDay(answers,ctx);return decorate(p,ctx)}
+ // Chill <= Classic <= Big by active time for the same answers, where the terrain allows (Verifier M5): a Classic or Big day
+ // under its target is planned again following the choices of the next calmer type's day (which has less time free, so it
+ // fits) and then carries on; kept when longer
+ const CALMER={classic:'chill',big:'classic'};
+ function core(answers,ctx){const p=planDay(answers,ctx),dt=p.dayType,lo=CALMER[dt];
+  if(lo&&!(answers&&answers._guide)){const act=x=>x.steps.reduce((a,s)=>a+(s.kind==='run'||s.kind==='lift'?s.t1-s.t0:0),0);
+   if(act(p)<(TYPES[dt].active[0]-15)*60){const q=core(Object.assign({},answers,{dayType:lo}),ctx);
+    if(act(q)>act(p)+300){let best=p;const g=planDay(Object.assign({},answers,{_guide:q._choices}),ctx);if(act(g)>act(p)){delete g.answers._guide;g._choices=p._choices;best=g}
+     // still shorter than the calmer day: that day itself (same answers and rules, planned at the calmer pace, so a faster
+     // rider has time to spare): a Classic day is never shorter than the Chill one, a Big day never than the Classic one
+     if(act(best)<act(q)-300)return Object.assign(q,{dayType:dt,answers:p.answers,calmerPlan:q.calmerPlan||lo});
+     return best}}}
+  return p}
+ function plan(answers,ctx){const p=core(answers,ctx);delete p._choices;return decorate(p,ctx)}
  // lifts with at least one way down at this level (open on ctx.day): where to start, or where a level's runs are
  // o.loop: only lifts you can come back to at the level (a way down ends where the lift's bottom can be reached again)
  function liftsFor(level,ctx,o={}){const lv=lvIdx(level),facts=ctx.facts&&ctx.facts.length===ctx.runs.length?ctx.facts:null,V=ctx.V,adj=ctx.adj,n=V.length;
@@ -4919,7 +5101,10 @@ const DayPlan=(()=>{
   if(i<0)return{replan:false};
   for(const s of p.steps.slice(i)){if(s.kind==='lift'){const st=ctx.liftState(s.ref,p.day);if(!st||!st.open)return{replan:true,reason:`${ctx.lifts[s.ref].n} has closed`}}
    if(s.kind==='run')for(const ri of s.runs||[])if(!ctx.runOpen(ri,p.day))return{replan:true,reason:`${runLabel(ctx.runs[ri])} has closed`}}
-  const behind=state.t-p.steps[i].t0;if(behind>=1200)return{replan:true,reason:`${Math.round(behind/60)} min behind the plan`};
+  // behind: only when the rider's step is known (stepIndex). A wait, lunch or break is behind only once it should have ended;
+  // without a step, time alone says nothing (the rider may be at lunch or waiting for a lift: C2's note)
+  if(num(state.stepIndex)){const s=p.steps[i],still=s.kind==='lunch'||s.kind==='break'||s.kind==='finish';const behind=state.t-(still?s.t1:s.t0);
+   if(behind>=1200)return{replan:true,reason:`${Math.round(behind/60)} min behind the plan`}}
   return{replan:false}}
 
  return{LEVELS,LEVEL_NAME,BANDS,TYPES,PACE,SPARE,levelFit,lvIdx,hutHours,liftsFor,planDay:plan,replan,check,hm,secs,search}})();
@@ -4937,7 +5122,7 @@ if(typeof module!=='undefined')module.exports=DayPlan;
  const dpLifts=liftObjs.map(o=>o.L),dpRuns=runs.map(o=>o.r);
  // the same rules as route(): live reading for that day when there is one, else the season calendar and liftHM's hours
  function liftState(li,day){const L=liftObjs[li].L,lv=liveLift(li,day),H=liftHM(L,day);
-  return{open:!!(lv?lv.open:liftOpen(L,day)),os:lv&&lv.from?lv.from:H.os,cs:lv&&lv.to?lv.to:H.cs,last:lv&&lv.to?fmtT(lv.to/3600):H.c}}
+  return{open:!!(lv?lv.open:liftOpen(L,day)),os:lv&&lv.from?lv.from:H.os,cs:lv&&lv.to?lv.to:H.cs,last:lv&&lv.to?fmtT(lv.to/3600):H.c,liveClosed:!!(lv&&!lv.open&&liftOpen(L,day))}}   // liveClosed: a live closure of a lift the calendar has open (the plan's 'shorter day' line names it)
  function runOpenDay(ri,day){const lv=liveRun(ri,day);return lv?!!lv.open:runOpen(runs[ri],day)}
  function ctx(o={}){const N=italyNow(),day=o.day??N.day,mid=SEASON0+day*864e5,date=new Date(mid).toISOString().slice(0,10);
   const dayStartMs=mid-tzOff(mid+12*36e5)*36e5;
@@ -5189,7 +5374,7 @@ function cardHTML(r,p){const S=r.steps.filter(s=>s.kind!=='link'||s.mins>=2),run
 function stepHTML(r,p){const s=r.s;if(s.kind==='lunch'){const L=p.lunch||{},ph=String(L.phone||'').trim(),tel=ph.replace(/[^\d+]/g,'');
   return `<li class="dpc lunch" data-step="${r.step}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>${esc(s.text)}${L.bookAhead?'<span class="dpbadge">Book ahead</span>':''}</b><p>${s.mins} min${s.note?' · '+esc(s.note):''}</p>
    ${L.hrs?`<p>Hours: ${esc(L.hrs)}</p>`:''}${ph?`<p>Phone: <a href="tel:${esc(tel)}">${esc(ph)}</a></p>`:''}</div><span class="tc">${tmp(s)}</span></li>`}
- if(s.kind==='finish')return `<li class="dpc stop" data-step="${r.step}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>Finish: ${esc(DP.finishName||'your finish point')}</b>${s.note?`<p>${esc(s.note)}</p>`:''}</div><span class="tc">${tmp(s)}</span></li>`;
+ if(s.kind==='finish')return `<li class="dpc stop" data-step="${r.step}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>${s.unreached?`End of plan: ${esc(s.where||'here')}`:`Finish: ${esc(DP.finishName||'your finish point')}`}</b>${s.note?`<p>${esc(s.note)}</p>`:''}</div><span class="tc">${tmp(s)}</span></li>`;
  if(s.kind==='link'&&s.mins<2)return'';
  return `<li class="dpc${s.kind==='break'?' stop':''}" data-step="${r.step}" data-colour="${s.kind==='run'?s.colour:''}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>${esc(s.kind==='link'?s.name+', '+s.mins+' min':s.text)}</b><p>${s.kind==='break'?s.mins+' min'+(s.note?' · '+esc(s.note):''):esc(s.note||'')}</p></div><span class="tc">${tmp(s)}</span></li>`}
 function wxLine(p){const has=p.steps.some(s=>s.tempC!=null),P=window.__wx&&__wx.state&&__wx.state.P;
@@ -5209,7 +5394,7 @@ function planHTML(){const p=DP.plan,T=p.totals,q=DP.q||{};const lv=DPN[p.level]|
  return `<div class="dph"><h3>Your day</h3></div><p class="dpsub">${esc(dt)} · ${esc(lv)}${p.answers&&p.answers.gear==='board'?' · snowboard':''} · ${dpDate(p.day)}${p.replanned?` · re-planned at ${dpHM(p.replanned.at)}`:''}</p>
   ${dayHTML()}
   ${p.steps.length>1?`<div class="dpsum"><div><b>${uLen(T.km*1000)}</b><small>skiing</small></div><div><b>${uAlt(T.vert)}</b><small>down</small></div><div><b>${T.lifts}</b><small>lift ride${T.lifts===1?'':'s'}</small></div></div>
-  <p class="dptime">Skiing ${dur(T.skiMin)} · lifts ${dur(T.liftMin)} · breaks ${dur(T.breakMin+T.lunchMin+T.waitMin)}${T.walkMin?` · walking ${dur(T.walkMin)}`:''}</p>
+  <p class="dptime">Skiing ${dur(T.skiMin)} · lifts ${dur(T.liftMin)} · breaks ${dur(T.breakMin+T.lunchMin+T.waitMin)}${T.walkMin?` · walking ${dur(T.walkMin)}`:''}${T.busMin?` · ski bus ${dur(T.busMin)}`:''}</p>
   ${p.spareMin!=null?`<p class="dptime" id="dpSpare"><span>Every lift boarded at least ${p.spareMin} min before its last ride.</span></p>`:''}`:''}
   ${p.warnings.map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
   ${p.groupNote?`<p class="dpgrp" id="dpGroup">${esc(p.groupNote)}</p>${p.meetPoints.length?`<p class="dplab">Meeting points</p><ul class="dpmeet">${p.meetPoints.map(m=>`<li>${dpHM(m.t)} · ${esc(m.name)}</li>`).join('')}</ul>`:''}`:''}
@@ -5283,6 +5468,7 @@ function edgesOf(chain,t0,day,runOk){const path=[];
 function navLegs(p){const runOk=levelOk(p),legs=[];let cur=null;
  const close=(name,i)=>{if(cur&&cur.chain.length>1){const path=edgesOf(cur.chain,cur.t0,p.day,runOk);if(path.length)legs.push({path,src:cur.chain[0].v,dst:path[path.length-1].v,name,s0:cur.s0,s1:i})}cur=null};
  p.steps.forEach((s,i)=>{if(s.kind==='lunch'||s.kind==='finish'||(s.kind==='break'&&!s.wait)){close(s.kind==='lunch'?(s.ref==null?'your lunch stop':s.name):s.kind==='finish'?'the finish':s.name.replace(/^Break at /,''),i);return}
+  if(s.offNet){close('the village walk',i);return}   // a walk off the piste map (core: pocket lifts) splits legs: nothing to route
   if(s.kind!=='run'&&s.kind!=='lift'&&s.kind!=='link')return;   // waits for a lift and anything else that isn't a movement
   const vs=(s.kind==='lift'?[s.vs[0],s.vs[s.vs.length-1]]:s.vs||[]).filter(v=>v!=null&&V[v]);if(!vs.length)return;if(!cur)cur={chain:[],t0:s.t0,s0:i};
   vs.forEach((v,j)=>{const L=cur.chain[cur.chain.length-1];if(L&&L.v===v)return;cur.chain.push({v,kind:s.kind==='lift'&&j>0?'lift':'ski'})})});

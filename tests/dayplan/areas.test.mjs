@@ -10,7 +10,15 @@
 //  - steps run in time order, the finish is on time (or the plan says why), lunch (hut / quick) is at a hut open at lunch;
 //  - Advanced Plus off-piste ideas only when Conditions.state().allowOffPiste is true (danger 4-5, a stale bulletin, rules
 //    not accepted: none), always with the gear and guide lines, never the word "safe";
-//  - the same inputs give the same plan; a lift closing (live) makes check() ask for a re-plan that avoids it.
+//  - the same inputs give the same plan; a lift closing (live) makes check() ask for a re-plan that avoids it;
+//  - Verifier round 2 (docs/next-update/C/VERIFY.md): every lift ride is on a card that names it, a loop card names every run
+//    skied for a minute or more (S1/S5); laps counted the Verifier's way (each lift up + the named runs after it, the whole day,
+//    ways to lunch and home included) stay within the caps (S3); lunch within 45 min of the chosen time or the plan says why
+//    (S2); walking never more than the active time (S4); no gap between steps (S9); "book ahead" only with a phone (S8); a hut
+//    without published hours says "check hours" (S11); an unreachable finish ends at an "End of plan" step that says how to
+//    get there (S6); walks off the piste map only where the area has no way out (≤ 400 m, said); Chill ≤ Classic ≤ Big by
+//    active time for the same answers (M5); the two M5 repros plan a full day (Les 3 Vallées Mont de la Chambre, Arlberg
+//    Übungslift Flühen); check() counts a lunch, break or wait as behind only once it should have ended.
 // Needs: python3 source/pipeline/publish.py (the built index.html + regions/), mobile/node_modules/three and playwright
 // (tests/areas/node_modules). Skipped when playwright can't be loaded.  Run: node --test tests/dayplan/*.test.mjs
 // PLANS=<n> sets the random plans per area (default 48). DP_STATS=1 prints per-area stats.
@@ -62,7 +70,7 @@ function exe() {
 }
 
 // ---- runs inside the page: many plans, returned compactly with what node needs to check them ----
-function runPlans({ n, seed, LEVELS, TYPES }) {
+function runPlans({ n, seed, LEVELS, TYPES, slug }) {
   const D = window.__dayplan;
   let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
   const c0 = D.ctx({ day: 0, conditions: null });
@@ -76,9 +84,10 @@ function runPlans({ n, seed, LEVELS, TYPES }) {
   const pack = (p, c) => {
     const st = p.steps.map(s => {
       if (s.kind === 'lift' && !LIFTS.has(s.ref)) { const x = c.liftState(s.ref, c.day); LIFTS.set(s.ref, [x.open, x.os, x.cs]) }
-      return { k: s.kind, t0: Math.round(s.t0), t1: Math.round(s.t1), ref: s.ref, vs: s.vs, vr: (s.vs || []).map(v => c.V[v].info.run ?? -1), colour: s.colour, stretch: !!s.stretch, name: s.name, tempC: s.tempC, text: s.text }
+      return { k: s.kind, t0: Math.round(s.t0), t1: Math.round(s.t1), ref: s.ref, vs: s.vs, vr: (s.vs || []).map(v => c.V[v].info.run ?? -1), colour: s.colour, stretch: !!s.stretch, name: s.name, tempC: s.tempC, text: s.text,
+        runs: s.runs, dn: !!s.dn, offNet: !!s.offNet, d: s.d, unreached: !!s.unreached, note: s.note, hutWalk: !!s.hutWalk }
     });
-    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer, zone: !!x.zone, key: x.key, li: x.li, from: x.from, to: x.to, t0: Math.round(x.t0) })), laps: p.laps, level: p.level, groupNote: p.groupNote, meetPoints: p.meetPoints };
+    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer, zone: !!x.zone, key: x.key, li: x.li, from: x.from, to: x.to, t0: Math.round(x.t0) })), laps: p.laps, level: p.level, groupNote: p.groupNote, meetPoints: p.meetPoints, short: p.short };
   };
   const out = [], t0 = performance.now();
   const starts = [...towns.slice(0, 2), ...[0, 1, 2].map(() => pick(bottoms))];
@@ -96,6 +105,25 @@ function runPlans({ n, seed, LEVELS, TYPES }) {
     const c = ctx(); const tt = performance.now(); const p = D.plan(a, { day, wx, conditions: null });
     out.push({ i, a: Object.assign({}, a, { startName: start.n }), ms: Math.round(performance.now() - tt), p: pack(p, c) });
   }
+  // Chill <= Classic <= Big by active time for the same answers (M5)
+  const order = [];
+  for (let k = 0; k < 16 && order.length < 8; k++) {
+    const level = LEVELS[k % 3], gl = good[level]; if (!gl.length) continue;
+    const g = pick(gl), at = { start: { v: g.v }, finishPlace: rnd() < 0.5 ? { v: g.v } : undefined, startTime: pick(['08:30', '09:00', '09:30']), finishTime: pick(['15:30', '16:00', '16:30']), lunch: { type: pick(['hut', 'quick', 'packed']), at: pick(['12:00', '12:30', '13:00']) } };
+    const act = {}; for (const dayType of ['chill', 'classic', 'big']) act[dayType] = D.plan(Object.assign({ level, dayType }, at), { day, wx, conditions: null }).totals.activeMin;
+    order.push({ w: `${level} from Bottom of ${g.n} ${at.startTime}–${at.finishTime}${at.finishPlace ? ' (back there)' : ''}`, act });
+  }
+  // the Verifier's M5 repros: a full day, not a few minutes
+  const m5 = [], LI = nm => D.ctx().lifts.findIndex(L => L.n === nm);
+  const rep = { 'les-3-vallees': ['Mont de la Chambre', '09:00', '16:30'], 'ski-arlberg': ['Übungslift Flühen', '09:00', '16:00'] }[slug];
+  if (rep) { const li = LI(rep[0]), v = D.ctx().liftV[li][0];
+    for (const dayType of ['chill', 'classic', 'big']) { const p = D.plan({ level: 'advanced', dayType, start: { v }, finishPlace: { v }, startTime: rep[1], finishTime: rep[2], lunch: { type: 'hut', at: '12:30' } }, { day, wx, conditions: null });
+      m5.push({ dayType, act: p.totals.activeMin, end: p.steps[p.steps.length - 1].t0, lunch: p.lunch && p.lunch.t0, short: p.short, warnings: p.warnings, offNet: p.steps.filter(s => s.offNet).map(s => s.d) }) } }
+  // check() on a lunch (or wait / break) step: not behind while it should still be going on, nor without a step number
+  let still = null;
+  { const o = out.find(o => o.p.steps.some(s => s.k === 'lunch' && s.t1 - s.t0 >= 1800)); if (o) { const p0 = D.plan(o.a, { day, wx, conditions: null }), li = p0.steps.findIndex(s => s.kind === 'lunch'), L = p0.steps[li];
+    still = { during: D.check(p0, { v: L.vs[0], t: L.t1 - 60, stepIndex: li }, { day, wx, conditions: null }), noIndex: D.check(p0, { v: L.vs[0], t: L.t1 - 60 }, { day, wx, conditions: null }),
+      after: D.check(p0, { v: L.vs[0], t: L.t1 + 1300, stepIndex: li }, { day, wx, conditions: null }) } } }
   // determinism: the same inputs twice (fresh descents cache in between) give the same plan
   const a0 = out[1].a, again = () => JSON.stringify(pack(D.plan(a0, { day, wx, conditions: null }), ctx()));
   const det1 = again(); D.ctx()._dp.desc.clear(); const det2 = again();
@@ -132,7 +160,7 @@ function runPlans({ n, seed, LEVELS, TYPES }) {
     repl.behind = D.check(p0, { v: prev.vs[prev.vs.length - 1], t: at.t0 + 1300, stepIndex: idx }, { day, wx, conditions: null });
     repl.onTime = D.check(p0, { v: prev.vs[prev.vs.length - 1], t: at.t0 + 300, stepIndex: idx }, { day, wx, conditions: null });
   }
-  return { day, date: ctx().date, out, det: det1 === det2 && det1 === JSON.stringify(out[1].p), ap, repl, ms: Math.round(performance.now() - t0), hours: [...LIFTS] };
+  return { day, date: ctx().date, out, det: det1 === det2 && det1 === JSON.stringify(out[1].p), ap, repl, order, m5, still, ms: Math.round(performance.now() - t0), hours: [...LIFTS] };
 }
 
 // ---- checks in node ----
@@ -149,6 +177,8 @@ function checkArea(slug, R) {
     let prevT = -1, stretchLoops = 0;
     for (const s of p.steps) {
       if (s.t0 < prevT - 1) fails.push(`${w}: step ${s.k} ${s.name} at ${s.t0} before the previous ended (${prevT})`);
+      if (prevT >= 0 && s.t0 > prevT + 45) fails.push(`${w}: a ${Math.round(s.t0 - prevT)} s gap before step ${s.k} ${s.name} (S9)`);
+      if (s.offNet && !(s.d <= 400 && p.warnings.some(x => /through the village/.test(x)))) fails.push(`${w}: an off-map walk of ${s.d} m (${s.name}) not said or over 400 m`);
       prevT = Math.max(prevT, s.t1);
       if (s.k === 'lift') {
         const [open, os, cs] = hours.get(s.ref);
@@ -181,18 +211,40 @@ function checkArea(slug, R) {
       const pv = p.steps[c.from - 1], joined = pv && pv.k === 'link' && pv.t0 <= c.t0 + 1 && pv.t1 >= c.t0 - 1;   // its first walk joined to the walk before
       if (!joined && (S[0].t0 - c.t0 < -1 || S[0].t0 - c.t0 > 46)) {   // connections under 45 s are folded away
         fails.push(`${w}: card "${c.text}" starts at ${c.t0}, its first step at ${S[0].t0}`); break }
-      if (c.transfer) continue;
       const L = S.filter(s => s.k === 'lift');
-      if (L.length !== 1 || !c.text.startsWith('Take ' + L[0].name)) { fails.push(`${w}: card "${c.text}" holds ${S.map(s => s.k + (s.k === 'lift' ? ' ' + s.name : '')).join(', ')}`); break }
+      if (c.key) {
+        // a loop card: one lift ridden up, "[Ski <runs> to the lift, t]ake <lift>, ski <runs>, N min", every named run skied
+        // for a minute or more named (S1)
+        const m = c.text.match(/^(?:Ski .+? to the lift, t|T)ake (.*)$/);
+        if (L.length !== 1 || L[0].dn || !m || !m[1].startsWith(L[0].name)) { fails.push(`${w}: card "${c.text}" holds ${S.map(s => s.k + (s.k === 'lift' ? ' ' + s.name : '')).join(', ')}`); break }
+        const miss = S.filter(s => s.k === 'run' && s.t1 - s.t0 >= 61 && s.ref != null && data.runs[s.ref] && data.runs[s.ref].n && !c.text.includes(data.runs[s.ref].n));
+        if (miss.length) { fails.push(`${w}: card "${c.text}" doesn't name ${miss.map(s => data.runs[s.ref].n).join(', ')} (S1)`); break }
+      } else if (!c.zone) {
+        // the way to lunch, home, a transfer: every lift on it named (S5)
+        const miss = L.filter(s => !c.text.includes(s.name));
+        if (miss.length) { fails.push(`${w}: card "${c.text}" doesn't name ${miss.map(s => s.name).join(', ')} (S5)`); break }
+      }
     }
+    // every lift ride is on a card (S5)
+    { const cov = new Set(); for (const c of p.cards) for (let j = c.from; j < c.to; j++) cov.add(j);
+      const off = p.steps.filter((s, j) => s.k === 'lift' && !cov.has(j)); if (off.length) fails.push(`${w}: lift ${off.map(s => s.name).join(', ')} on no card (S5)`) }
     if (a.dayType === 'progress') { const st = new Set(); p.steps.forEach(s => { if (s.stretch) st.add(s.t0) }); }
-    // variety: lap caps (counted from the ride cards) and the beginner lift-time share
-    const byKey = new Map(), byLift = new Map();
-    for (const c of p.cards) if (c.key) { byKey.set(c.key, (byKey.get(c.key) || 0) + 1); byLift.set(c.li, (byLift.get(c.li) || 0) + 1) }
+    // variety: lap caps, counted the Verifier's way on the whole day (each lift ridden up and the named runs skied after it,
+    // until the next lift: ways to lunch and home included, S3), and the beginner lift-time share
+    const byKey = new Map(), byLift = new Map(); let cur = null;
+    const lc = p.cards[p.cards.length - 1], home = lc && /back to the finish|to the end of the plan/.test(lc.text) && lc.to >= p.steps.length - 1 ? lc.from : Infinity;
+    const lap = () => { if (cur && cur.names.size) { const k = cur.li + '>' + [...cur.names].sort().join('+'); byKey.set(k, (byKey.get(k) || 0) + 1) } };
+    p.steps.forEach((s, j) => {
+      if (s.k === 'lift') { lap(); cur = s.dn ? null : { li: s.ref, names: new Set() }; if (!s.dn && j < home) byLift.set(s.ref, (byLift.get(s.ref) || 0) + 1); return }
+      if (cur && s.k === 'run' && s.ref != null && data.runs[s.ref] && data.runs[s.ref].n) cur.names.add(data.runs[s.ref].n);
+    });
+    lap();
     const maxLoop = Math.max(0, ...byKey.values()), maxLift = Math.max(0, ...byLift.values());
-    if (maxLoop > LOOP_CAP) fails.push(`${w}: one loop ${maxLoop} times (cap ${LOOP_CAP})`);
-    if (maxLift > LIFT_CAP) fails.push(`${w}: one lift ${maxLift} times on loops (cap ${LIFT_CAP})`);
-    if (!p.laps || p.laps.maxLoop !== maxLoop) fails.push(`${w}: plan.laps ${JSON.stringify(p.laps)} doesn't match the cards (${maxLoop})`);
+    if (maxLoop > LOOP_CAP) fails.push(`${w}: one loop ${maxLoop} times (cap ${LOOP_CAP}): ${[...byKey].filter(x => x[1] > LOOP_CAP).map(x => x[0]).join(', ')}`);
+    if (maxLift > LIFT_CAP) fails.push(`${w}: one lift ridden up ${maxLift} times before the way home (cap ${LIFT_CAP})`);
+    if (!p.laps || p.laps.maxLoop !== maxLoop || p.laps.maxLift !== maxLift) fails.push(`${w}: plan.laps ${JSON.stringify(p.laps)} doesn't match the steps (${maxLoop}, ${maxLift})`);
+    // walking never more than the active time (S4)
+    if (p.totals.walkMin > Math.max(30, p.totals.activeMin)) fails.push(`${w}: ${p.totals.walkMin} min walking, ${p.totals.activeMin} min active (S4)`);
     // the share is taken over the loops (ride cards): a lunch hut up a gondola or the way home by lift is not lapping
     let loopLift = 0, loopSki = 0;
     for (const c of p.cards) if (c.key) for (const x of p.steps.slice(c.from, c.to)) { if (x.k === 'lift') loopLift += x.t1 - x.t0; else if (x.k === 'run') loopSki += x.t1 - x.t0 }
@@ -203,6 +255,8 @@ function checkArea(slug, R) {
     const fin = p.steps[p.steps.length - 1], tF = +a.finishTime.slice(0, 2) * 3600 + +a.finishTime.slice(3) * 60;
     assert.equal(fin.k, 'finish', `${w}: ends with the finish`);
     if (fin.t0 > tF + 60 && !p.warnings.some(x => /after your finish time|No way back/.test(x))) fails.push(`${w}: finish ${fin.t0} after ${tF} without a warning`);
+    // the finish can't be reached at the level: the plan ends where it really ends and says how to get there (S6)
+    if (fin.unreached && !(fin.name === 'End of plan' && fin.note && p.warnings.some(x => /No way back|no way to your finish|no way out|There is no way from your start/i.test(x)))) fails.push(`${w}: ends short of the finish without saying how to get there`);
     if (p.spareMin != null && p.spareMin < 30) fails.push(`${w}: spare ${p.spareMin} min`);
     // lunch at a hut open at lunch
     const lunchStep = p.steps.find(s => s.k === 'lunch');
@@ -211,9 +265,13 @@ function checkArea(slug, R) {
         const h = data.huts[lunchStep.ref];
         if (!h) fails.push(`${w}: lunch not at a hut`);
         else if (/not on a piste/i.test(h.hrs || '')) fails.push(`${w}: lunch at ${h.n}, not on a piste`);
-        if (!p.lunch || p.lunch.hut !== (h && h.n)) fails.push(`${w}: lunch summary doesn't match the step`);
+        if (!p.lunch || p.lunch.hutIndex !== lunchStep.ref || p.lunch.hut !== lunchStep.name) fails.push(`${w}: lunch summary doesn't match the step`);
         if (p.lunch && p.lunch.phone !== (h && h.ph || '')) fails.push(`${w}: lunch phone`);
-      } else if (!p.warnings.some(x => /lunch|Lunch|No runs at|terrain here is small/.test(x))) fails.push(`${w}: no lunch and no word why`);
+        if (p.lunch && p.lunch.bookAhead && !p.lunch.phone) fails.push(`${w}: "book ahead" at ${p.lunch.hut} without a phone number (S8)`);
+        if (h && /not yet published|last season/i.test(h.hrs || '') && !(p.lunch && p.lunch.checkHours)) fails.push(`${w}: ${h.n} has no published hours but no "check hours" (S11)`);
+        const tL = +a.lunch.at.slice(0, 2) * 3600 + +a.lunch.at.slice(3) * 60;
+        if (Math.abs(lunchStep.t0 - tL) > 2700 && !p.warnings.some(x => /^Lunch is at/.test(x))) fails.push(`${w}: lunch at ${lunchStep.t0}, more than 45 min from ${a.lunch.at}, without a word why (S2)`);
+      } else if (!p.warnings.some(x => /lunch|Lunch|No runs at|no runs open|terrain here is small/.test(x))) fails.push(`${w}: no lunch and no word why`);
     }
     if (a.lunch.type === 'skip' && lunchStep) fails.push(`${w}: lunch skipped but planned`);
     // stats
@@ -236,7 +294,7 @@ test('Day Planner on the five live areas (headless page)', { skip: SKIP, timeout
       await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
       await pg.goto(`http://127.0.0.1:${srv.port}/index.html?region=${slug}`);
       await pg.waitForFunction(() => window.__dayplan && window.skimap, null, { timeout: 180000 });
-      results[slug] = await pg.evaluate(runPlans, { n: N, seed: 1234 + k, LEVELS, TYPES });
+      results[slug] = await pg.evaluate(runPlans, { n: N, seed: 1234 + k, LEVELS, TYPES, slug });
       results[slug].errs = errs;
       await pg.close();
     }));
@@ -267,6 +325,22 @@ test('Day Planner on the five live areas (headless page)', { skip: SKIP, timeout
       assert.doesNotMatch(txt, /\bsafe\b/i, `${slug}: never "safe"`);
       if (cond === 'allowed3') { assert.equal(v[0].kind, 'warning', `${slug}: level 3 warning first`); assert.equal(v[1].kind, 'guide', `${slug}: then the guide line`) }
       assert.ok(v.findIndex(x => x.kind === 'flagged') < v.findIndex(x => x.kind === 'gear'), `${slug}: flagged aspects before the rest`);
+    }
+    // Chill <= Classic <= Big by active time (5 min slack each)
+    const bad = R.order.filter(o => !(o.act.chill <= o.act.classic + 5 && o.act.classic <= o.act.big + 5));
+    assert.deepEqual(bad.map(o => `${o.w}: ${o.act.chill}/${o.act.classic}/${o.act.big}`), [], `${slug}: Chill <= Classic <= Big`);
+    assert.ok(R.order.length >= 6, `${slug}: ordering compared on ${R.order.length} answers`);
+    // M5 repros: a full day (the Verifier saw 104 min ending 10:55, and 28 min ending 09:29)
+    for (const m of R.m5) {
+      assert.ok(m.act >= 180 && m.end >= 14.5 * 3600, `${slug} M5 ${m.dayType}: ${m.act} min active, ends ${m.end}`);
+      assert.ok(m.lunch != null && Math.abs(m.lunch - 12.5 * 3600) <= 2700, `${slug} M5 ${m.dayType}: lunch near 12:30`);
+      // Übungslift Flühen's bottom has no way out on the piste map: a short walk through the village joins it, said so
+      if (slug === 'ski-arlberg') assert.ok(m.offNet.length && m.offNet.every(d => d <= 400) && m.warnings.some(x => /no way out on the piste map/.test(x)), `${slug} M5 ${m.dayType}: the village walk ${JSON.stringify(m.offNet)}`);
+    }
+    if (R.still) {
+      assert.equal(R.still.during.replan, false, `${slug}: still at lunch: not behind`);
+      assert.equal(R.still.noIndex.replan, false, `${slug}: no step number: time alone isn't behind`);
+      assert.ok(R.still.after.replan && /behind/.test(R.still.after.reason), `${slug}: 20+ min past the end of lunch is behind`);
     }
     // re-plan
     if (R.repl) {

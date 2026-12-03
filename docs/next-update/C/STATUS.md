@@ -76,6 +76,39 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
 5. **Shorter day**: when the caps stop the day early (under the day type's low target, less 15 min), the plan ends and says "Beginner terrain here is small: this is a shorter day (N min of skiing, M min on lifts) rather than more laps of the same runs.", naming larger zones of that level elsewhere in the area if there are any. A day that ends over an hour before lunch has no lunch warning.
 6. **Lunch** at an open hut near the chosen time. Hours are read from the hut's text; if there are none it says "check hours". Après-only, evening-only, off-piste and out-of-season huts are left out. The hut is reached by a level-safe access point within 150 m.
 
+### Verifier round 2 (C1 core, 3 Dec; VERIFY.md M5, S1–S11, C2's check() note)
+
+- **M5: the day as a chain, backing off only as far as needed.** Each state keeps the state before it and what was chosen (`via`). When the way home fails, the planner steps back loop by loop until it works, then grows the day again from there. This time every loop is checked against the real way home (`route()`), so a full day isn't thrown away to fix its last loop.
+  - A short day with time left is retried. The planner branches at up to 4 earlier zone changes, banning the choice made there, then tries a calmer day type's weights. It keeps the longest day.
+- **M5: pockets.** If the start or finish reaches fewer than 3 lift bottoms at the level, the planner joins it on foot to the nearest bottom of the main network. The main network is one that reaches, and is reached from, 10+ bottoms. The walk is at most 400 m straight and 60 m of height. The walk is a step ("Walk 280 m through the village (not on the piste map)") and a warning. Example: Arlberg Übungslift Flühen to Rüfikopfbahn I.
+- **M5 / S6: finish out of reach.** The plan aims for the reachable lift bottom nearest the finish. It ends there with an **"End of plan"** step (`unreached`, `where`), and the step's note says how to get to the finish:
+  - lifts up or down and the ski bus, from a route with no runs;
+  - otherwise a walk of up to 400 m;
+  - otherwise "a lift down, the ski bus or a taxi".
+  There is never a finish step without a route.
+- **M5: Chill ≤ Classic ≤ Big.** Under its target, a Classic (Big) day also plans the Chill (Classic) day for the same answers. If that day is more than 5 min longer, the planner replays its choices (loops `L<lift>@<end>`, moves `Z<bottom>`, transfers `T<bottom>`) and then keeps growing. If the result is still shorter, the calmer day itself is returned, planned at the calmer pace (`plan.calmerPlan`). A faster rider then has time to spare.
+- **S10: the shorter-day line names the cause.** Reasons are counted whenever a loop is turned down, and the largest count wins:
+  - closed: a lift closed by the live feed (`liftState().liveClosed`), "Lift closures today cut this day short (X is closed)";
+  - lift hours: "The lifts here stop early today (last rides by 11:30 …)";
+  - the way home by the finish time;
+  - every loop has to end where the finish can still be reached;
+  - walking;
+  - only then terrain (caps, lift share, dead ends).
+  `plan.short` holds the cause.
+- **S1/S5: cards.** A loop card names every named run skied for a minute or more, in order (else the longest): "Ski 7 Panoramica to the lift, take Bassetta chairlift, ski 5 Provetti → 2 Azzurra → 3 Belvedere, 10 min". Every lift ride is on a card. Ways to lunch, home and transfers get their own card naming every lift, e.g. "Take Folgarida gondola and Spolverino chairlift to lunch at Rifugio Spolverino, 15 min" or "Ski 1 Easy Street, take Valley Gondola to the bottom of Beta Chair".
+- **S3/S4: caps and walking over the whole day.** Laps are counted the Verifier's way: each lift ridden up plus the named runs skied after it, until the next lift.
+  - The count covers moves, ways to lunch (a lift up to a hut plus the run down after lunch is one lap) and the way home, including laps ridden before a re-plan.
+  - Only what new steps add is checked against the caps.
+  - Once a loop or lift is at its cap, every loop is checked against the real way home, and near lunch the hut must still be reachable within the caps.
+  - A lift ridden down in a move isn't ridden back up for 2 loops, and the move must be worth it without that lift.
+  - Walking: at most 60 min a day on loops, moves and transfers. Each loop walks at most max(10 min, its lifts and skiing). A transfer walks at most 10 min. A move on foot also counts the walk back. Huts within a 10 min walk of the way there are tried first. After lunch, a loop must not add more than 2 min to a walk home that is already over 10 min. Ski bus minutes are counted apart from walking (`totals.busMin`).
+- **S2: lunch.** Only huts reached within 45 min after the chosen time are considered.
+  - Stuck 45–90 min before lunch: a rest ("rest before lunch") until 45 min before.
+  - Stuck within 2 h of lunch: lunch early.
+  - Lunch more than 45 min from the chosen time gets the reason ("Lunch is at 10:44, earlier than your 12:30: nothing more at your level fits before it from where you are.").
+- **S8**: "book ahead" only with a phone number. **S9**: the walk between piste and hut is a step before and after lunch. **S11**: hours "not yet published" or "last season" give "check hours".
+- **check()**: "behind" only with a step number. A lunch, break or wait is behind only once it should have ended.
+
 ## Tuning (record of the numbers)
 
 | | active min [lo, hi] | lunch min hut / quick / packed | breaks × min | notes |
@@ -91,10 +124,34 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
 - **Zones** (3 Dec): look for a move below 1,500 m left here; move within 60 min, for 1.5 × here and +800 m, 50 m per travel minute; zone moves + transfers ≤ 75 min a day; arrive with something to ski and 40 min of slack to the finish.
 - **Pace by level**: Beginner × 1.6, Intermediate × 1.25, Advanced and Advanced Plus × 1. These multiply the graph's ski times.
 - **Spare**: 30 min before each lift's last ride.
-- **Lunch window**: from 30 min before to 25 min after the chosen time when possible.
+- **Lunch window**: huts reached at most 45 min after the chosen time; rest from 90 min before; early lunch from 2 h before (said when more than 45 min off).
+- **Round 2 numbers** (3 Dec): walking 60 min a day (loops, moves, transfers), per loop ≤ max(10 min, lifts + skiing), transfer ≤ 10 min, the way home after lunch not +2 min past 10 min; pockets < 3 reachable bottoms, joined to a 10+ bottom hub on foot ≤ 400 m and ≤ 60 m of height (walk 1.3 × straight line at 1.1 m/s); 4 retries at zone changes; "small here" by level 1,500 m (Beginner) / 4,000 m (others); a calmer plan replaces the day type's when more than 5 min longer.
 - **"Here"**: lift bottoms within 10 min on runs and walks (no lift, no bus).
 
-## Results: headless harness, 48 seeded plans per area, 20 Jan 2027, every check passing (after the variety fix, 3 Dec)
+## Results: headless harness, 48 seeded plans per area, 20 Jan 2027, every check passing (after Verifier round 2, 3 Dec)
+
+| Area | Beginner | Intermediate | Advanced | Advanced Plus | ms per plan |
+|---|---|---|---|---|---|
+| Campiglio | 6/12 · 2.4 km · ski 12 / lifts 22 · laps ≤ 4 · 6 shorter | 10/12 · 29 km · 99 / 98 · ≤ 6 · 10 moves | 10/12 · 44 km · 123 / 163 · ≤ 4 | 12/12 · 44 km · 122 / 165 · ≤ 5 | 3–41 |
+| Livigno | 12/12 · 6.0 km · 29 / 73 · ≤ 6 · 11 shorter | 12/12 · 26 km · 90 / 108 · ≤ 6 | 12/12 · 30 km · 86 / 137 · ≤ 4 | 11/12 · 26 km · 76 / 126 · ≤ 6 | 18–53 |
+| Arlberg | **0/12** (known gap, warned) | 11/12 · 36 km · 118 / 134 · ≤ 4 | 12/12 · 39 km · 109 / 156 · ≤ 4 | 12/12 · 39 km · 108 / 151 · ≤ 5 | 6–67 |
+| Les 3 Vallées | 11/12 · 9.7 km · 46 / 83 · ≤ 6 · 3 shorter | 12/12 · 41 km · 142 / 128 · ≤ 5 | 12/12 · 45 km · 129 / 147 · ≤ 3 | 12/12 · 43 km · 125 / 150 · ≤ 6 | 67–157 |
+| Tignes | 10/12 · 10.7 km · 48 / 72 · ≤ 6 · 7 shorter | 10/12 · 13 km · 48 / 76 · ≤ 6 | 10/12 · 38 km · 107 / 141 · ≤ 6 | 11/12 · 36 km · 103 / 132 · ≤ 6 | 21–140 |
+
+- **M5 repros** (in the page with the weather profile; the harness repeats both with its synthetic forecast):
+
+  | Repro | Before (Verifier, 6180beb) | After |
+  |---|---|---|
+  | Les 3 Vallées Advanced Classic from Mont de la Chambre, 09:00–16:30, hut 12:30 | 104 min active, ends 10:55 (308 min without the weather profile) | **302 min**, ends 15:41, lunch 12:30 La Cave des Creux (Chill 215, Big 345) |
+  | Arlberg Advanced Classic, start and finish Übungslift Flühen | 4 laps, 28 min, ends 09:29 | **256 min**, ends 15:20, lunch 12:27 Schlegelkopf (Chill 209, Big 317); walks 280 m through the village to Rüfikopfbahn I, said |
+
+- **Chill ≤ Classic ≤ Big** (active time, same answers, 5 min slack):
+  - the harness: 8 answers per area, 40 in all: **0 out of order**;
+  - my scan: 18 per area with start = finish (Arlberg 12), 84 in all: **0** (Verifier: 20 / 56; before the calmer-plan fallback: 5 in Livigno and 2 in Tignes);
+  - the fixture: 27 combinations, 0.
+- **Planning time** (scan, in the page, Les 3 Vallées the slowest): median 20–100 ms, max ≈ 480 ms (a Big day under target plans Classic and Chill too).
+
+### Before round 2 (after the variety fix, 3 Dec)
 
 Averages over the plans that ski. Skiing / lift minutes, the most laps of one loop, and plans with a zone move or a "shorter day":
 
@@ -118,10 +175,23 @@ Averages over the plans that ski. Skiing / lift minutes, the most laps of one lo
   - off-piste suppression in 8 bulletin states × 3 rider set-ups;
   - determinism (twice, with the cache cleared);
   - a live lift closure leading to `check()` and `replan()` without that lift, and the behind / on-time check;
-  - variety: no loop more than 6 times and no lift more than 8 times on loops (from the ride cards), `plan.laps` matches the cards, Beginner loops at most 70 % lift riding once past 75 min of lifts, zone cards in the "Take … to the … slopes at …" form.
+  - variety: Beginner loops at most 70 % lift riding once past 75 min of lifts, zone cards in the "Take … to the … slopes at …" form;
+  - round 2 (3 Dec):
+    - laps counted the Verifier's way on all steps: ≤ 6 per loop, ≤ 8 rides of a lift before the way home, `plan.laps` matching;
+    - every lift on a card that names it; loop cards name every run skied ≥ 1 min;
+    - no gap over 45 s between steps;
+    - walking ≤ max(30, active) min;
+    - lunch within 45 min of the chosen time or a reason; "book ahead" only with a phone; "check hours" for unpublished hours;
+    - an unreached finish ends in "End of plan" with how to get there;
+    - off-map walks ≤ 400 m and said;
+    - Chill ≤ Classic ≤ Big on 8 answers;
+    - both M5 repros a full day (≥ 180 min, ends after 14:30, lunch near 12:30; the Arlberg village walk);
+    - `check()` on a lunch step.
 
 **Tests:**
-- `tests/dayplan/dayplan.test.mjs`: 20 pure tests on a fixture area using the page's real `route()` (lap caps and the shorter day; a zone move up a gondola to a richer beginner zone and back down; laps carried into a re-plan).
+- `tests/dayplan/dayplan.test.mjs`: 27 pure tests on a fixture area using the page's real `route()`:
+  - lap caps and the shorter day; a zone move up a gondola to a richer beginner zone and back down; laps carried into a re-plan;
+  - round 2 (Chill ≤ Classic ≤ Big over 27 combinations; cards, gaps, walking, whole-day laps and no down-and-up move over 108 plans; lunch window and early lunch; book ahead / check hours; S10 causes: live closure, lift hours, terrain; End of plan; `check()` on a lunch).
 - `tests/dayplan/areas.test.mjs`: the five-area harness (`PLANS=n`, `DP_STATS=1`, `DP_DUMP=file`; about 55 s for 48 plans).
 
 ## Screens (Builder C2, `source/app/dayplan_ui.js`)
@@ -160,7 +230,7 @@ Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it sha
   - M3: Ski Arlberg rules screen, "Not now", Advanced at most, no ski route on Explore, accept.
   - M4: Les 3 Vallées Beginner from 08:00, so the plan starts "Wait for Cairn": directions on, no NaN, a fix engages, no false "behind".
   - S7: no Save button.
-- Core note for C1 (not changed): `check()` without `stepIndex` counts time spent in a wait / lunch / break as behind. The screens now always pass `stepIndex`.
+- Core note for C1: `check()` without `stepIndex` counted time spent in a wait / lunch / break as behind. The screens now always pass `stepIndex`. **Fixed in the core too (C1, 3 Dec)**: no "behind" without a step number, and a lunch / break / wait is behind only once it should have ended.
 
 ## Gaps
 
@@ -169,7 +239,12 @@ Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it sha
 - **Small beginner zones give short days** (Campiglio Bamby: 4 laps, 8 min of skiing; Livigno, Les 3 Vallées, Tignes beginners: mostly 1–2 h). That is the data under the 22 % rule plus the caps; the plan says so and names larger zones when there are any.
 - **One way down per lift and bottom**: the descent tree keeps the best path to each bottom, so a second run between the same lift and bottom (fixture: Wide Way beside Meadow) is never offered.
 - **Beginner lunch**: many huts can't be reached on beginner runs, so the plan suggests a packed lunch.
-- **"No way back" warnings**: when the finish can't be reached at the level, the plan keeps you near the lifts and says to take a lift down, the bus or a taxi.
+- **"No way back"**: when the finish can't be reached at the level, the plan ends at the reachable lift bottom nearest to it ("End of plan") and says how to get there (lift down / bus / walk / taxi).
+- **Round 2, still open (C1, 3 Dec):**
+  - **Small or isolated zones still give short days.** Campiglio Bamby or Grual with start = finish: 4 laps, 27–37 min. Tignes Replat: 27 min. The cause is named (terrain, walking, getting back) and larger zones are suggested, but the day is short.
+  - **Walking-heavy beginner zones.** Les 3 Vallées Courchevel 1850 (Belvédère / Mickey / Petit Moriond) and Tignes beginners walk 45–80 min a day against 40–70 min of skiing. Walking stays under the active time (harness check), but not under the skiing time. The connections there are walks or skates of 100–900 m, and the huts are off the piste.
+  - **Days that reach their active target end early** (e.g. a Progress day at 12:49 after a packed lunch). This is the day-type design: the "shorter day" line only shows under the low target.
+  - **Card text for runs under a minute** is left out (the Verifier's soft note).
 - **Weather in the harness**: it uses a synthetic forecast. In the page, temperatures come from E's profile (`window.__wx.state.P`). Without one the plan says "No weather forecast here".
 - **Live closures** are read through `liveLift` / `liveRun`, exactly as `route()` does. The descent cache clears when `LIVE.at` changes.
 - **Book ahead** is a heuristic: a sit-down hut, not self-service and not "no reservations", where the hours mention booking or arrival is 11:45–13:30.
@@ -188,3 +263,6 @@ Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it sha
 5. Book-ahead heuristic as above: is that acceptable?
 6. Saving a plan twice (e.g. after a re-plan): add new items (now) or replace the earlier day-plan items for that day?
 7. Re-plan offer when 20+ min behind: keep 20 min, or make it depend on the day type (e.g. later for Chill)?
+9. Walking and travel (round 2):
+   - Walking is now at most 60 min a day, and never more than the active time (skiing + lifts). Should it also stay under the skiing time? That would make Courchevel 1850 and Tignes beginner days shorter still.
+   - When a Classic day comes out shorter than the Chill day for the same answers, the Chill plan is shown, at the slower pace. Is that acceptable, or should Classic keep its own, shorter plan with a note?

@@ -213,9 +213,12 @@ test('planDay: output shape, ride cards, lunch at an open hut, finish on time, s
   assert.ok(p.spareMin >= 30, `spare ${p.spareMin}`);
   for (const s of p.steps.filter(s => s.kind === 'lift')) assert.ok(s.t0 <= ctx.liftState(s.ref).cs - 1800, 'boarded 30+ min before the last ride');
   assert.ok(p.cards.some(c => /^Take (Blue Chair|Red Gondola), ski .+, \d+ min$/.test(c.text)), p.cards.map(c => c.text).join(' | '));
-  assert.equal(p.lunch.hut, 'Sunny Hut', 'the hut open at lunchtime, not the après bar');
-  assert.equal(p.lunch.phone, '+39 0123 456');
+  // (the fixture's two loops hit their lap caps by noon: the way to Sunny Hut would be a 7th lap of Easy Street, so the
+  // planner keeps a lap of Red Devil for the way to Red Hut: S3 caps also on the way to lunch)
+  assert.ok(['Sunny Hut', 'Red Hut'].includes(p.lunch.hut), `the hut open at lunchtime, not the après bar: ${p.lunch.hut}`);
+  assert.equal(p.lunch.phone, p.lunch.hut === 'Sunny Hut' ? '+39 0123 456' : '');
   assert.equal(p.lunch.checkHours, false);
+  assert.equal(p.lunch.bookAhead && !p.lunch.phone, false, 'no "book ahead" without a phone number (S8)');
   const L = p.steps.find(s => s.kind === 'lunch');
   assert.ok(L.t0 >= H(12.5) - 1800 && L.t0 <= H(12.5) + 1500, `lunch at ${DP.hm(L.t0)}`);
   assert.ok(Number.isFinite(p.steps.find(s => s.kind === 'run').tempC), 'temperature per step from ctx.wx');
@@ -238,7 +241,8 @@ test('ride cards point at their own steps: one lift each, in order, starting at 
       prevTo = c.to;
       if (c.transfer) continue;   // "Go to the bottom of ...": no lift of its own
       assert.equal(L.length, 1, `one lift per ride card: ${c.text} -> ${S.map(s => s.kind).join(',')}`);
-      assert.ok(c.text.startsWith('Take ' + L[0].name), `${c.text} vs ${L[0].name}`);
+      // "[Ski <runs> to the lift, t]ake <lift>, ski <runs>, N min" (S1: the runs skied for a minute or more, in order)
+      assert.match(c.text, new RegExp(`^(Ski .+ to the lift, t|T)ake ${L[0].name}(,| up)`), `${c.text} vs ${L[0].name}`);
     }
   }
 });
@@ -430,6 +434,99 @@ test('check() and replan(): a closed lift ahead or 20+ min behind asks for a re-
   // a closed run ahead
   const B = area(); const q = DP.planDay(base({ level: 'beginner' }), B.ctx); B.closedRun.add(0);
   assert.deepEqual(DP.check(q, { t: H(10) }, B.ctx), { replan: true, reason: '1 · Easy Street has closed' });
+});
+
+// ---------- Verifier round 2 (docs/next-update/C/VERIFY.md): M5, S1-S11, check() ----------
+const every = (fn) => { for (const o of [{}, { side: true }, { beta: true }]) for (const level of ['beginner', 'intermediate', 'advanced']) for (const dayType of ['chill', 'classic', 'big', 'explore'])
+  for (const lunch of [{ type: 'hut', at: '12:30' }, { type: 'hut', at: '12:00' }, { type: 'packed', at: '12:30' }]) fn(DP.planDay(base({ level, dayType, lunch }), area(o).ctx), `${JSON.stringify(o)} ${level} ${dayType} ${lunch.type} ${lunch.at}`, { level, dayType, lunch }) };
+
+test('M5: Chill <= Classic <= Big by active time for the same answers', () => {
+  for (const o of [{}, { side: true }, { beta: true }]) for (const level of ['beginner', 'intermediate', 'advanced']) for (const startTime of ['08:30', '09:00', '10:00']) {
+    const act = Object.fromEntries(['chill', 'classic', 'big'].map(dayType => [dayType, DP.planDay(base({ level, dayType, startTime }), area(o).ctx).totals.activeMin]));
+    assert.ok(act.chill <= act.classic + 5 && act.classic <= act.big + 5, `${JSON.stringify(o)} ${level} ${startTime}: ${act.chill}/${act.classic}/${act.big}`);
+  }
+});
+
+test('S1/S5/S9/S4/S3: cards name every lift and every run skied a minute or more; no gaps; walking never dominates; caps hold the whole day', () => {
+  every((p, w) => {
+    const cov = new Set(); p.cards.forEach(c => { for (let j = c.from; j < c.to; j++) cov.add(j) });
+    p.steps.forEach((s, j) => { if (s.kind === 'lift') assert.ok(cov.has(j), `${w}: ${s.name} at ${DP.hm(s.t0)} on no card`) });
+    for (const c of p.cards) {
+      const S = p.steps.slice(c.from, c.to);
+      for (const x of S.filter(x => x.kind === 'lift' && !c.zone)) assert.ok(c.text.includes(x.name), `${w}: "${c.text}" names ${x.name}`);
+      if (c.key) for (const x of S.filter(x => x.kind === 'run' && x.t1 - x.t0 >= 60)) assert.ok(c.text.includes(x.name.replace(' · ', ' ')), `${w}: "${c.text}" names ${x.name}`);
+    }
+    for (let j = 1; j < p.steps.length; j++) assert.ok(p.steps[j].t0 - p.steps[j - 1].t1 <= 45, `${w}: gap before ${p.steps[j].name} at ${DP.hm(p.steps[j].t0)}`);
+    assert.ok(p.totals.walkMin <= Math.max(30, p.totals.activeMin), `${w}: walking ${p.totals.walkMin} vs active ${p.totals.activeMin}`);
+    // laps the Verifier's way: each lift up and the named runs after it until the next lift (ways to lunch and home included)
+    const K = new Map(); let cur = null; const lap = () => { if (cur && cur.size) { const k = [...cur].sort().join('+'); K.set(k, (K.get(k) || 0) + 1) } };
+    for (const x of p.steps) { if (x.kind === 'lift') { lap(); cur = x.dn ? null : new Set([`L${x.ref}`]); continue } if (cur && x.kind === 'run') x.runs.forEach(r => cur.add(r)) }
+    lap(); assert.ok(Math.max(0, ...K.values()) <= 6, `${w}: a lap ${Math.max(...K.values())} times`);
+    // S3: a move to new slopes never rides a lift down to ride it straight back up (lunch down the valley may)
+    const inMove = j => p.cards.some(c => (c.zone || c.transfer) && j >= c.from && j < c.to);
+    p.steps.forEach((x, j) => { if (x.kind === 'lift' && x.dn && inMove(j)) { const up = p.steps.findIndex((y, k) => k > j && y.kind === 'lift' && y.ref === x.ref && !y.dn);
+      if (up > 0 && inMove(up)) assert.ok(p.cards.filter(c => c.key && c.from > j && c.to <= up).length >= 2, `${w}: ${x.name} down at ${DP.hm(x.t0)} and straight back up`) } });
+  });
+});
+
+test('S2: lunch within 45 min of the chosen time, or the plan says why; a short morning rests or eats early rather than ending', () => {
+  every((p, w, a) => {
+    if (a.lunch.type !== 'hut' || !p.lunch) return;
+    const tL = DP.secs(a.lunch.at);
+    assert.ok(Math.abs(p.lunch.t0 - tL) <= 2700 || p.warnings.some(x => /^Lunch is at \d\d:\d\d, (earlier|later) than your/.test(x)), `${w}: lunch at ${DP.hm(p.lunch.t0)}`);
+  });
+  // the fixture's beginner loop is used up by 10:48: lunch early (said), not a day that ends at 10:48
+  const b = DP.planDay(base({ level: 'beginner' }), area().ctx);
+  assert.ok(b.lunch && b.lunch.hut === 'Sunny Hut', JSON.stringify(b.lunch));
+  assert.ok(b.warnings.some(x => /^Lunch is at 10:\d\d, earlier than your 12:30: nothing more at your level fits before it/.test(x)), b.warnings.join(' | '));
+  // S9: the walk from the piste to the hut is its own step, right before lunch
+  const i = DP.planDay(base(), area().ctx), li = i.steps.findIndex(s => s.kind === 'lunch');
+  assert.ok(i.steps[li - 1].kind === 'link' && i.steps[li - 1].t1 === i.steps[li].t0, `${i.steps[li - 1].name} before lunch`);
+});
+
+test('S8/S11: "book ahead" only with a phone number; huts without published hours say "check hours"', () => {
+  const A = area(); A.ctx.huts[0].ph = '';
+  const p = DP.planDay(base({ level: 'beginner' }), A.ctx);
+  assert.equal(p.lunch.hut, 'Sunny Hut'); assert.equal(p.lunch.bookAhead, false);
+  assert.doesNotMatch(p.steps.find(s => s.kind === 'lunch').note || '', /book ahead/);
+  for (const hrs of ['Hours not yet published', 'Daily 9:00–16:30 (last season)']) {
+    const B = area(); B.ctx.huts[0].hrs = hrs;
+    const q = DP.planDay(base({ level: 'beginner' }), B.ctx);
+    assert.equal(q.lunch.checkHours, true, hrs); assert.match(q.steps.find(s => s.kind === 'lunch').note, /check hours/, hrs);
+  }
+});
+
+test('S10: a shorter day names its cause: lift closures, lift hours, terrain', () => {
+  // the Red Gondola closed today (live): only the Blue Chair loop is left
+  const C = area({ closedLift: [1] }), ls = C.ctx.liftState; C.ctx.liftState = li => Object.assign(ls(li), { liveClosed: li === 1 });
+  const c = DP.planDay(base({ level: 'intermediate' }), C.ctx);
+  assert.ok(c.warnings.some(x => /^Lift closures today cut this day short \(Red Gondola is closed\)/.test(x)), c.warnings.join(' | '));
+  assert.equal(c.short, 'closed');
+  // every lift stops at 11:30
+  const h = DP.planDay(base({ level: 'intermediate' }), area({ hours: [0, 1].map(() => [H(8.5), H(11.5)]) }).ctx);
+  assert.ok(h.warnings.some(x => /^The lifts here stop early today \(last rides by 11:30/.test(x)), h.warnings.join(' | '));
+  assert.equal(h.short, 'hours');
+  // the only beginner loop at its cap: terrain, said as such
+  const t = DP.planDay(base({ level: 'beginner', lunch: { type: 'skip' } }), area().ctx);
+  assert.equal(t.short, 'terrain'); assert.ok(t.warnings.some(x => /^Beginner terrain here is small/.test(x)));
+});
+
+test('S6: a finish out of reach at the level: the plan ends where it really ends and says how to get to the finish', () => {
+  const { ctx, v } = area();
+  const f = DP.planDay(base({ level: 'beginner', start: { v: v.v2 }, finishPlace: { v: 0 } }), ctx);
+  const end = f.steps.at(-1);
+  assert.equal(end.kind, 'finish');
+  if (end.unreached) { assert.equal(end.name, 'End of plan'); assert.ok(end.note && end.where, JSON.stringify(end)) }
+  assert.ok(!f.steps.some((s, j) => j < f.steps.length - 1 && s.kind === 'finish'));
+});
+
+test('check(): a lunch, break or wait is behind only once it should have ended; without a step number time alone is not behind', () => {
+  const A = area(), p = DP.planDay(base(), A.ctx), li = p.steps.findIndex(s => s.kind === 'lunch'), L = p.steps[li];
+  assert.deepEqual(DP.check(p, { t: L.t1 - 60, stepIndex: li }, A.ctx), { replan: false });
+  assert.deepEqual(DP.check(p, { t: L.t1 + 600, stepIndex: li }, A.ctx), { replan: false });
+  const late = DP.check(p, { t: L.t1 + 1300, stepIndex: li }, A.ctx); assert.ok(late.replan && /^2\d min behind the plan$/.test(late.reason), JSON.stringify(late));
+  assert.deepEqual(DP.check(p, { t: L.t1 - 60 }, A.ctx), { replan: false });
+  assert.deepEqual(DP.check(p, { t: L.t0 + 3 * 3600 }, A.ctx), { replan: false });
 });
 
 test('liftsFor: lifts with a way down at the level', () => {

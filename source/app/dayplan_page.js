@@ -10,7 +10,7 @@
  const dpLifts=liftObjs.map(o=>o.L),dpRuns=runs.map(o=>o.r);
  // the same rules as route(): live reading for that day when there is one, else the season calendar and liftHM's hours
  function liftState(li,day){const L=liftObjs[li].L,lv=liveLift(li,day),H=liftHM(L,day);
-  return{open:!!(lv?lv.open:liftOpen(L,day)),os:lv&&lv.from?lv.from:H.os,cs:lv&&lv.to?lv.to:H.cs,last:lv&&lv.to?fmtT(lv.to/3600):H.c}}
+  return{open:!!(lv?lv.open:liftOpen(L,day)),os:lv&&lv.from?lv.from:H.os,cs:lv&&lv.to?lv.to:H.cs,last:lv&&lv.to?fmtT(lv.to/3600):H.c,liveClosed:!!(lv&&!lv.open&&liftOpen(L,day))}}   // liveClosed: a live closure of a lift the calendar has open (the plan's 'shorter day' line names it)
  function runOpenDay(ri,day){const lv=liveRun(ri,day);return lv?!!lv.open:runOpen(runs[ri],day)}
  function ctx(o={}){const N=italyNow(),day=o.day??N.day,mid=SEASON0+day*864e5,date=new Date(mid).toISOString().slice(0,10);
   const dayStartMs=mid-tzOff(mid+12*36e5)*36e5;

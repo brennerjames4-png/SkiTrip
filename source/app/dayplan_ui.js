@@ -213,7 +213,7 @@ function cardHTML(r,p){const S=r.steps.filter(s=>s.kind!=='link'||s.mins>=2),run
 function stepHTML(r,p){const s=r.s;if(s.kind==='lunch'){const L=p.lunch||{},ph=String(L.phone||'').trim(),tel=ph.replace(/[^\d+]/g,'');
   return `<li class="dpc lunch" data-step="${r.step}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>${esc(s.text)}${L.bookAhead?'<span class="dpbadge">Book ahead</span>':''}</b><p>${s.mins} min${s.note?' · '+esc(s.note):''}</p>
    ${L.hrs?`<p>Hours: ${esc(L.hrs)}</p>`:''}${ph?`<p>Phone: <a href="tel:${esc(tel)}">${esc(ph)}</a></p>`:''}</div><span class="tc">${tmp(s)}</span></li>`}
- if(s.kind==='finish')return `<li class="dpc stop" data-step="${r.step}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>Finish: ${esc(DP.finishName||'your finish point')}</b>${s.note?`<p>${esc(s.note)}</p>`:''}</div><span class="tc">${tmp(s)}</span></li>`;
+ if(s.kind==='finish')return `<li class="dpc stop" data-step="${r.step}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>${s.unreached?`End of plan: ${esc(s.where||'here')}`:`Finish: ${esc(DP.finishName||'your finish point')}`}</b>${s.note?`<p>${esc(s.note)}</p>`:''}</div><span class="tc">${tmp(s)}</span></li>`;
  if(s.kind==='link'&&s.mins<2)return'';
  return `<li class="dpc${s.kind==='break'?' stop':''}" data-step="${r.step}" data-colour="${s.kind==='run'?s.colour:''}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>${esc(s.kind==='link'?s.name+', '+s.mins+' min':s.text)}</b><p>${s.kind==='break'?s.mins+' min'+(s.note?' · '+esc(s.note):''):esc(s.note||'')}</p></div><span class="tc">${tmp(s)}</span></li>`}
 function wxLine(p){const has=p.steps.some(s=>s.tempC!=null),P=window.__wx&&__wx.state&&__wx.state.P;
@@ -233,7 +233,7 @@ function planHTML(){const p=DP.plan,T=p.totals,q=DP.q||{};const lv=DPN[p.level]|
  return `<div class="dph"><h3>Your day</h3></div><p class="dpsub">${esc(dt)} · ${esc(lv)}${p.answers&&p.answers.gear==='board'?' · snowboard':''} · ${dpDate(p.day)}${p.replanned?` · re-planned at ${dpHM(p.replanned.at)}`:''}</p>
   ${dayHTML()}
   ${p.steps.length>1?`<div class="dpsum"><div><b>${uLen(T.km*1000)}</b><small>skiing</small></div><div><b>${uAlt(T.vert)}</b><small>down</small></div><div><b>${T.lifts}</b><small>lift ride${T.lifts===1?'':'s'}</small></div></div>
-  <p class="dptime">Skiing ${dur(T.skiMin)} · lifts ${dur(T.liftMin)} · breaks ${dur(T.breakMin+T.lunchMin+T.waitMin)}${T.walkMin?` · walking ${dur(T.walkMin)}`:''}</p>
+  <p class="dptime">Skiing ${dur(T.skiMin)} · lifts ${dur(T.liftMin)} · breaks ${dur(T.breakMin+T.lunchMin+T.waitMin)}${T.walkMin?` · walking ${dur(T.walkMin)}`:''}${T.busMin?` · ski bus ${dur(T.busMin)}`:''}</p>
   ${p.spareMin!=null?`<p class="dptime" id="dpSpare"><span>Every lift boarded at least ${p.spareMin} min before its last ride.</span></p>`:''}`:''}
   ${p.warnings.map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
   ${p.groupNote?`<p class="dpgrp" id="dpGroup">${esc(p.groupNote)}</p>${p.meetPoints.length?`<p class="dplab">Meeting points</p><ul class="dpmeet">${p.meetPoints.map(m=>`<li>${dpHM(m.t)} · ${esc(m.name)}</li>`).join('')}</ul>`:''}`:''}
@@ -307,6 +307,7 @@ function edgesOf(chain,t0,day,runOk){const path=[];
 function navLegs(p){const runOk=levelOk(p),legs=[];let cur=null;
  const close=(name,i)=>{if(cur&&cur.chain.length>1){const path=edgesOf(cur.chain,cur.t0,p.day,runOk);if(path.length)legs.push({path,src:cur.chain[0].v,dst:path[path.length-1].v,name,s0:cur.s0,s1:i})}cur=null};
  p.steps.forEach((s,i)=>{if(s.kind==='lunch'||s.kind==='finish'||(s.kind==='break'&&!s.wait)){close(s.kind==='lunch'?(s.ref==null?'your lunch stop':s.name):s.kind==='finish'?'the finish':s.name.replace(/^Break at /,''),i);return}
+  if(s.offNet){close('the village walk',i);return}   // a walk off the piste map (core: pocket lifts) splits legs: nothing to route
   if(s.kind!=='run'&&s.kind!=='lift'&&s.kind!=='link')return;   // waits for a lift and anything else that isn't a movement
   const vs=(s.kind==='lift'?[s.vs[0],s.vs[s.vs.length-1]]:s.vs||[]).filter(v=>v!=null&&V[v]);if(!vs.length)return;if(!cur)cur={chain:[],t0:s.t0,s0:i};
   vs.forEach((v,j)=>{const L=cur.chain[cur.chain.length-1];if(L&&L.v===v)return;cur.chain.push({v,kind:s.kind==='lift'&&j>0?'lift':'ski'})})});
