@@ -12,6 +12,10 @@
    build_region.py's run index counts every row that is not obsolete, so they would be "official runs missing from OSM"
    and could take the name of an OSM way. Here they are left out of the run index only; the research file keeps them, and
    OSM ways with those names stay on the map with their OSM colour (as any piste not on the official list does).
+   The run index's name table is also left empty: OSM ways are matched to official runs by the osm_ids that prep_research.py
+   assign_runs writes (resort-aware, checks/run_assign.txt) and by Swiss run number, never by name alone. build_runs' name
+   and prefix match works across the whole area and gave Les Gets runs (Marmotte, Ourson, Mélèzes, Le Lac, Les Lanches)
+   the official rows, colours and sub-areas of same-named runs in Châtel, La Chapelle, Avoriaz and Morzine.
 
 3. Lift lines. build_lifts walks the OSM ways by id and takes the first that matches an official lift by osm_id, ref or name;
    a later way for the same lift is a "duplicate" and left out. Two things go wrong here:
@@ -39,7 +43,8 @@ CHAIN = {317027129: [704966470, 704966473],   # Dromonts 1
 
 
 def official_index(runs_doc):
-    return _index(dict(runs_doc, runs=[r for r in runs_doc['runs'] if r.get('status') != 'other']))
+    cur, alias, numbered = _index(dict(runs_doc, runs=[r for r in runs_doc['runs'] if r.get('status') != 'other']))
+    return cur, {}, numbered
 
 
 def join(osm, first, rest):
