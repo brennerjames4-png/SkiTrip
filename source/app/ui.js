@@ -175,7 +175,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))
 // ---------- category lists ----------
 let listKind=null,listArea='All',curList=null,liveShow='all';
 function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
-function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='favs'){openFavs();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}if(k==='cond'){openCond();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
+function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='favs'){openFavs();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}if(k==='cond'){openCond();return}if(k==='dayplan'){openDayPlan();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
 // Where the user is, for "nearest first" lists: GPS when inside the ski area (outside = viewing, so the map centre);
 // without GPS, the saved "You are here", else your Home, else your base camp, else the map centre.
 function userRef(){if(gps.inside&&gps.fix)return{x:gps.fix.x,z:gps.fix.z,what:'your location'};if(gps.fix&&!gps.inside)return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'};

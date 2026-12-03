@@ -168,9 +168,10 @@ function navFix(x,z,acc,speed,t){if(!nav.on||!nav.P.length)return;t=t||Date.now(
 // ---------- re-route from where you are to the current leg's destination ----------
 function navReroute(x,z){const legs=nav.legs;if(!legs)return;const ix=nav.cum.findIndex(c=>c>=nav.prog),li=Math.min(legs.length-1,(nav.P[ix<0?nav.P.length-1:ix]||{}).leg||0);
  const leg=legs[li],src=nearestV(x,z)[0];const N=italyNow(),t0=N.h*3600;
- let R=route(src,leg.dst,t0,nav.day,nav.mode,false)||route(src,leg.dst,t0,nav.day,nav.mode,true);if(!R)return;
+ let R=route(src,leg.dst,t0,nav.day,nav.mode,false,nav.opt)||route(src,leg.dst,t0,nav.day,nav.mode,true,nav.opt);if(!R)return;
  const nl=[Object.assign({},leg,{path:R.path,src,from:{x,z}}),...legs.slice(li+1)];const keep=nav.last;navLoad(nl);nav.last=keep;nav.off=false;nav.engaged=true;
  navCue('reroute',null,'new route found',null);
+ if(nav.onReroute){nav.onReroute(nl);navTick();return}
  const pts=navDrawPts(nl);if(typeof drawRoute==='function'){drawRoute(pts);const fR=new Set(),fL=new Set();nl.forEach(L=>L.path.forEach(s=>{if(s.e.kind==='run')fR.add(s.e.ref);else if(s.e.kind==='lift')fL.add(s.e.ref)}));routeFocus(fR,fL);if(lastRoute)lastRoute.pts=pts;if(typeof mapInvalidate==='function')mapInvalidate()}
  navTick()}
 function navDrawPts(legs){const pts=[{x:V[legs[0].src].x,y:V[legs[0].src].y,z:V[legs[0].src].z}];legs.forEach(L=>L.path.forEach(s=>{const e=s.e,a=V[s.from],b=V[s.v];
@@ -183,10 +184,12 @@ function navWatchStop(){if(nav.watchId!=null){geoUnsub('nav');nav.watchId=null}}
 
 // ---------- lifecycle ----------
 function navLoad(legs){nav.legs=legs;navBuild(legs);nav.prog=0;nav.offN=0;nav.off=false;nav.arrivedT=0;nav.last=null;nav.sf=null;nav.vs=0;nav.devSpd=null;nav.fixDt=0}
+// Called by findRoute() with the route it just drew (and by the Day Planner's "Start day", which passes routeOpt {runOk}
+// so a re-route off the plan stays on runs at the rider's level, and onReroute instead of drawing the yellow route).
 // Called by findRoute() with the route it just drew. Guidance starts by itself if location is already on; otherwise the
 // "Guide me" button starts it (so planning a route at home never asks for location or starts talking).
 function navSetRoute(legs,opts){opts=opts||{};navStop(true);if(!legs||!legs.length){nav.legs=null;navBar();return}legs.forEach((L,i)=>L.last=i===legs.length-1);
- nav.day=opts.day||0;nav.mode=opts.mode||'fast';nav.destName=opts.dest||'';navLoad(legs);navBar();
+ nav.day=opts.day||0;nav.mode=opts.mode||'fast';nav.destName=opts.dest||'';nav.opt=opts.routeOpt||null;nav.onReroute=opts.onReroute||null;navLoad(legs);navBar();
  const G=window.__gps,auto=opts.auto!=null?opts.auto:!!(G&&G.on&&G.inside);if(auto)navStart()}
 function navStart(){if(!nav.legs)return;nav.on=true;nav.engaged=false;navLoad(nav.legs);navUnlockVoice();
  const first=nav.segs.find(g=>g.kind==='run'&&g.id!=='run:~'),m=navNext();
