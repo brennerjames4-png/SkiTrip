@@ -62,7 +62,8 @@ const DayPlan=(()=>{
  // variety (Lead review 3 Dec: an instructor moves a beginner on rather than lapping one lift all day)
  const loopCap=D=>D.t<90?3:D.t<240?4:6;   // laps of one loop (lift + the same way down) a day; fewer for very short loops
  const LIFT_EXTRA=2;        // laps of one lift a day: its longest loop's cap + 2 (a lift with two ways down)
- const SMALL_ZONE=[1500,4000,4000,4000];   // m of level-safe runs still to ski "here" (by level): below it, look for a richer zone elsewhere
+ const SMALL_ZONE=[1500,4000,4000,4000];
+ const ZONE_CAP=30000;   // liftsFor zone: m of runs counted at most (a default start only needs to tell pockets from the main terrain)   // m of level-safe runs still to ski "here" (by level): below it, look for a richer zone elsewhere
  const ZONE_T=3600;         // a zone move takes at most 60 min (lifts up or down, level-safe runs, walks, buses)
  const LIFT_SHARE=.7,LIFT_FREE=3600;   // beginners: after the first hour of lifts, lift time stays under 70 % of skiing + lifts
  const TRANSIT_DAY=4500;    // zone moves, transfers and the way to lunch: at most 75 min a day in all (a move also counts the longer way home)
@@ -210,7 +211,17 @@ const DayPlan=(()=>{
   // (S16: one plan request asks route() the same question many times over: retries, calmer weights, the walking rules.
   // plan() keeps the answers for the request in ctx._rm, keyed by everything route() reads that can differ between them)
   const rk=`${lv}|${A.dayType}|${day}|`;
-  const rte=(a,b,t)=>{if(!RM)return ctx.route(a,b,t,day,null,false,routeOpt);const k=rk+a+','+b+','+t;let r=RM.get(k);if(r===undefined){r=ctx.route(a,b,t,day,null,false,routeOpt);RM.set(k,r)}return r};
+  // Once every lift running today has opened, route() waits for none, so its costs no longer depend on the time and a later
+  // start only takes edges away (lifts past their last ride). The best way found from a to b at t0 is then still the best at
+  // t0+d while every lift on it is still boarded by its last ride (d up to its slack), arriving d later; no way at t0 stays no way.
+  let openAll=null;const allOpen=()=>{if(openAll==null){openAll=0;ctx.liftV.forEach((x,li)=>{const s=ls(li);if(s.open)openAll=Math.max(openAll,s.os)})}return openAll};
+  const slackOf=(r,t)=>{if(!r)return Infinity;let now=t,sl=Infinity;for(const x of r.path){const e=x.e;if(e.kind==='lift')sl=Math.min(sl,ls(e.ref).cs-now);now+=e.t}return sl};
+  const rte=(a,b,t)=>{if(!RM)return ctx.route(a,b,t,day,null,false,routeOpt);const k=rk+a+','+b+','+t;let r=RM.get(k);if(r!==undefined)return r;
+   const kk='S'+rk+a+','+b,L=RM.get(kk);
+   if(L)for(const x of L){const d=t-x.t0;if(d>=0&&d<=x.sl){r=x.r?{path:x.r.path,arr:x.r.arr+d}:null;RM.set(k,r);return r}}
+   r=ctx.route(a,b,t,day,null,false,routeOpt);RM.set(k,r);
+   if(t>=allOpen()){const x={t0:t,r,sl:slackOf(r,t)};if(L)L.push(x);else RM.set(kk,[x])}
+   return r};
   function routeX(a,b,t){const r=rte(a,b,t);if(r||!XE.size)return r;let best=null;
    for(const [x,es] of XE)for(const e of es){const r1=a===x?{path:[],arr:t}:rte(a,x,t);if(!r1)continue;const t1=(r1.arr??t)+e.t;
     const r2=e.to===b?{path:[],arr:t1}:rte(e.to,b,t1);if(!r2)continue;if(!best||(r2.arr??0)<best.arr)best={path:r1.path.concat([{v:e.to,e,from:x}],r2.path),arr:r2.arr??0}}
@@ -752,13 +763,14 @@ const DayPlan=(()=>{
    if(!ends.length)return;
    if(o.loop){const back=search(n,i=>R[i],[[b,0]],e=>{if(e.kind==='lift')return ctx.liftState(e.ref,ctx.day).open?e.t:null;if(!okV(e.orig))return null;return e.t},4*3600).cost;
     if(!ends.some(x=>isFinite(back[x])))return}
-   const L={li,n:ctx.lifts[li].n,a:ctx.lifts[li].a,v:b};
-   // zone: m of distinct runs at the level within an hour of the bottom (open lifts, runs at the level, walks; no bus),
-   // so a default start can prefer the main terrain over a small pocket
-   if(o.zone){const Z=search(n,i=>adj[i],[[b,0]],e=>{if(e.kind==='bus')return null;if(e.kind==='lift')return ctx.liftState(e.ref,ctx.day).open?e.t:null;if(!okV(e.to))return null;return e.t},3600).cost,seen=new Set();let z=0;
-    for(let i=0;i<n;i++)if(isFinite(Z[i]))for(const e of adj[i])if(e.kind==='run'&&isFinite(Z[e.to])&&!seen.has(e.ref)&&fit[e.ref]<=lv){seen.add(e.ref);const f=facts&&facts[e.ref];z+=f&&num(f.len)?f.len:ctx.runs[e.ref].L||100}
-    L.zone=Math.round(z)}
-   out.push(L)});
+   out.push({li,n:ctx.lifts[li].n,a:ctx.lifts[li].a,v:b})});
+  // zone: m of distinct runs at the level within an hour of the bottom (open lifts, runs at the level, walks; no bus), counted
+  // up to ZONE_CAP (the main terrain is far above it), so a default start can prefer the main terrain over a small pocket
+  if(o.zone){const Z=new Map(),len=r=>{const f=facts&&facts[r];return f&&num(f.len)?f.len:ctx.runs[r].L||100};
+   for(const L of out){if(Z.has(L.v)){L.zone=Z.get(L.v);continue}const seen=new Set();let z=0;
+    search(n,i=>adj[i],[[L.v,0]],e=>{if(e.kind==='bus')return null;if(e.kind==='lift')return ctx.liftState(e.ref,ctx.day).open?e.t:null;if(!okV(e.to))return null;return e.t},3600,
+     i=>{const r=V[i].info.run;if(r!=null&&fit[r]<=lv&&!seen.has(r)){seen.add(r);z+=len(r)}return z>=ZONE_CAP});
+    L.zone=Math.round(Math.min(z,ZONE_CAP));Z.set(L.v,L.zone)}}
   return out}
  // default start lifts: the main terrain at the level (zone at least a third of the largest), so "a lift at your level" is not a small pocket
  const mainLifts=L=>{const zs=L.map(x=>x.zone||0),m=Math.max(0,...zs);return m>0?L.filter(x=>(x.zone||0)>=m/3):L};

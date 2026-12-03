@@ -26,7 +26,8 @@ Written 3 Dec 2026 (C1 core), screens added the same day (C2, section "Screens" 
 window.__dayplan.plan(answers, o?)       -> plan
 window.__dayplan.replan(plan, state, o?) -> plan        state {v, t, lunchDone?, reason?}
 window.__dayplan.check(plan, state, o?)  -> {replan, reason?}   state {t, stepIndex?}
-window.__dayplan.liftsFor(level, o?, {loop?}) -> [{li, n, a, v}]   lifts with a way down at the level (start suggestions)
+window.__dayplan.liftsFor(level, o?, {loop?, zone?}) -> [{li, n, a, v, zone?}]   lifts with a way down at the level (start suggestions)
+DayPlan.mainLifts(list)                  -> the lifts on the main terrain (zone ≥ a third of the largest): the default start
 window.__dayplan.places()                -> PL entries (start / finish choices)
 window.__dayplan.ctx(o?), .DayPlan       (o: {day, now, conditions, wx})
 ```
@@ -108,6 +109,29 @@ The only change to `route()` is an optional 7th parameter `opt {runOk, runW}`. `
   - Lunch more than 45 min from the chosen time gets the reason ("Lunch is at 10:44, earlier than your 12:30: nothing more at your level fits before it from where you are.").
 - **S8**: "book ahead" only with a phone number. **S9**: the walk between piste and hut is a step before and after lunch. **S11**: hours "not yet published" or "last season" give "check hours".
 - **check()**: "behind" only with a step number. A lunch, break or wait is behind only once it should have ended.
+
+### Verifier round 2 re-check (Builder C1b, 3 Dec; VERIFY.md M6, S10b, S12–S16)
+
+- **M6: the default path and the regressed starts.**
+  - Walking rule 1 is adf297a's strict per-loop rule again (a loop walks at most max(10 min, its lifts and skiing); a transfer at most 10 min). Rule 2 (any loop, any transfer, while the day's walking stays within max(30 min, active time)) is tried only when walking turned loops down where the day ended, and kept when it adds 5+ min. `finish()` also steps back when the way home would make walking exceed the active time (S4).
+  - The default start ("A lift at your level", no GPS) is the nearest lift **on the main terrain**: `liftsFor(…, {zone: true})` counts the m of runs at the level within an hour of each bottom (lifts, runs at the level, walks; capped at 30 km), and `DayPlan.mainLifts` keeps the lifts whose zone is at least a third of the largest. Picking Cairn by hand still gives a short day, with its real cause ("need long walks").
+  - Default starts (UI path, Verifier's weather profile): L3V Beginner Cairn **9 min → Etoiles 152 min** (106 min walking, under the active time); Arlberg Intermediate Trittalpbahn **76 → Übungshangbahn 226 min**. Every other area/level keeps its default (Livigno 112/230/253, Campiglio 27/304/300, Tignes 177/310/301, L3V Int 297, Adv 306).
+  - Regressed starts (Verifier weather; 6180beb / adf297a / now): Livigno Int Tagliede 260 / 151 / **236**, Campo Scuola 222 / 142 / **213**, Botarel 225 / 129 / **237**; Arlberg Int Albonabahn I 187 / 107 / **200**; Arlberg Int Flühen Classic (S10b) 129 → **216**; L3V Beginner Cairn 71 (121 min walking, invalid) / 9 / **18** (walk cause said).
+  - M5 still holds: L3V Advanced Mont de la Chambre 104 / 302 / **302** (Chill 215, Big 345); Arlberg Advanced Flühen 28 / 256 / **256** (Chill 209, Big 317).
+  - **Harness baseline** (`tests/dayplan/baseline-starts.json`): every suggested start × Beginner / Intermediate / Advanced, Classic 09:00–16:00, hut 12:30, back to the start, the harness weather; 574 starts, each with the best valid result of 6180beb and adf297a (pages built from `git show`). No start may lose more than 30 min against min(baseline, 240 = Classic's low end): **0 do**. Against the raw baseline, 6 starts lose more than 30 min, all against 6180beb, all still 224–296 min (Livigno Int Ski School Area 268 → 224, Del Sole 263 → 226; Campiglio Adv Zeledria 333 → 296; Tignes Adv Palafour 281 → 234, Chardonnet 282 → 243; Arlberg Adv Zürserseebahn 267 → 228). The harness also checks the default start of every area and level (a real day, a known gap, or a shorter day with its cause), the L3V Beginner default (≥ 60 min) and Cairn by hand (short, walk cause).
+- **S15:** a start whose runs at the level never lead back (Campiglio Beginner from the bottom of Folgarida) is planned again with the finish as a soft target: Bamby laps, "None of the runs at your level near your start lead back to …", an "End of plan" with how to get back. Never "no runs reachable" when runs are reachable.
+- **S10b / S12:** the shorter-day cause is counted where the day ended. Loops that can't come back count as "away"; "getting back" wins only when stepping back for the way home cost 15+ min. A calmer fallback that still ends hours early carries the shorter-day line with its cause (L3V i=4/8, Tignes i=29). Harness: a day that ends 3 h early, more than 60 min under target, must say why.
+- **S12, caps:** a zone move is undone too when the way home would ride a loop over its cap (L3V Intermediate Mûres Rouges, Campiglio Fossadei: 7 → 6 laps). Tignes i=29 rides Datcha 8 times: that is its lift cap (6 + 2), within the harness's LIFT_CAP of 8.
+- **S13:** no hut open at lunch reachable at the level: a "Packed lunch" stop at lunchtime (`lunch.packed`, `lunch.fallback`) and "bring a packed lunch (the plan stops for it at HH:MM)". Harness: "bring a packed lunch" never without a lunch stop.
+- **S14:** with `?dev=1&cond=<fixture>` the planner shows **TEST BULLETIN (dev fixture "…"): not a real avalanche bulletin.** on the off-piste question, the breaks screen's off-piste note, the plan (above the warnings) and the off-piste ideas box (`Conditions.fixture()`). ui.check checks it is there with a fixture and absent without.
+- **S16: planning time, results unchanged** (plan signatures identical on the 150 random cases × 4 day types and on 585 starts × 2 weathers):
+  - one plan request keeps route() answers, open runs and the time-independent searches (`ctx._rm`);
+  - once every lift running today has opened, route() waits for none, so a way found from a to b at t0 is reused at t0 + d while every lift on it is still boarded by its last ride (arriving d later); no way stays no way;
+  - walking rule 2 only runs when walking turned loops down where the day ended (in 293 rule-2 runs measured, the others gained a plan only twice).
+  - Timing, in the page, one area at a time, cold descent cache, the Verifier's 30 random cases per area × 4 day types (adf297a → now, median / max ms): Campiglio 11 / 1139 → **9 / 205**; Livigno 23 / 288 → **20 / 154**; Arlberg 34 / 918 → **26 / 223**; L3V 144 / 793 → **90 / 570**; Tignes 43 / 1038 → **29 / 366**. Only one case is over 500 ms: L3V i=18 as a Big day (570 ms; its descents of every lift in reach, for the zone moves). Starts (585, Verifier weather): L3V median 101, max 263.
+
+- **Tests (C1b, 3 Dec):** node suites 130/130 (dayplan unit 29 incl. S10b, S13, S15, zone; the five-area harness with the new checks); ui.check 55/55 (run alone; new: M6 default plan, S14 label with and without a fixture); chip.check passed (port 8765 was held by another checkout's server, so it ran on [::1]:8765); groups 10/10; areas validate + db 5/5 + app.check passed (on ports 888x, 878x were in use); perf_verify: the 2 known failures (pin label, route focus), nothing new.
+- The disk had about 0.5 GB free during these runs; one ui.check run timed out on a click and passed on the re-run.
 
 ## Tuning (record of the numbers)
 
@@ -240,6 +264,11 @@ Inlined into ui.js with the core (`/*__DAYPLAN__*/` in `assemble.py`), so it sha
 - **One way down per lift and bottom**: the descent tree keeps the best path to each bottom, so a second run between the same lift and bottom (fixture: Wide Way beside Meadow) is never offered.
 - **Beginner lunch**: many huts can't be reached on beginner runs, so the plan suggests a packed lunch.
 - **"No way back"**: when the finish can't be reached at the level, the plan ends at the reachable lift bottom nearest to it ("End of plan") and says how to get there (lift down / bus / walk / taxi).
+- **Round 2 re-check, still open (C1b, 3 Dec):**
+  - L3V i=18 Big day plans in 570 ms with a cold descent cache (the page keeps the cache between plans).
+  - `liftsFor` for the start screen takes 0.4–2.3 s on L3V Intermediate / Advanced (1.75 s before the zone figure; cached per level and day).
+  - The L3V Beginner default (Etoiles) walks 106 min against 152 min of skiing and lifts (Courchevel 1850's walks; under the active time, not under the skiing time).
+  - Campiglio Beginner default (Bamby): 27 min, "terrain here is small" (unchanged). Arlberg Beginner: no plan (known gap).
 - **Round 2, still open (C1, 3 Dec):**
   - **Small or isolated zones still give short days.** Campiglio Bamby or Grual with start = finish: 4 laps, 27–37 min. Tignes Replat: 27 min. The cause is named (terrain, walking, getting back) and larger zones are suggested, but the day is short.
   - **Walking-heavy beginner zones.** Les 3 Vallées Courchevel 1850 (Belvédère / Mickey / Petit Moriond) and Tignes beginners walk 45–80 min a day against 40–70 min of skiing. Walking stays under the active time (harness check), but not under the skiing time. The connections there are walks or skates of 100–900 m, and the huts are off the piste.
