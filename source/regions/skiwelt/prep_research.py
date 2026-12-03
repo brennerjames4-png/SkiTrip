@@ -40,6 +40,7 @@ Edits (3 Dec 2026):
                        Unnumbered official rows and rows still unmatched get the OSM ways (without a shared ref) whose
                        name matches (ratio >= 0.85 with the same colour, or >= 0.95), plus two German/English name aliases
                        (NAME_ALIAS). Every decision is listed in checks/run_assign.txt.
+                       80a Harmstätt: drop_m_map 123 m measured on the map (checks/harmstaett.py); the feed's 700 m stays in drop_m.
   huts.json            village: the three short names (Scheffau, Hopfgarten, Going) written as the long town names the
                        spots and town labels use (village_research keeps the old value).
                        Koasa Hütt`n: lat/lon from OSM node 5422640339 (position_source); the pack has no coordinates for
@@ -225,6 +226,14 @@ for r in R['runs']:
     else: keep.append(r)
 R['runs'] = keep
 note(R, f'{DATE} Area Builder: the three Schwoich rows (Hochfeld I, Hochfeld II, Übungspiste) moved to runs_out_of_scope (records unchanged)')
+for r in R['runs']:
+    if r['name'] == 'Harmstätt' and str(r.get('no')) == '80a' and 'drop_m_map' not in r:
+        r['drop_m_map'] = 123
+        r['drop_m_map_note'] = (f'Area Builder {DATE}: measured on the map by checks/harmstaett.py: the last 449 m of OSM 155182818 '
+                                "('Hartkaiserbahn Talabfahrt', 80a, ending at the Harmstätt houses in Ellmau), 970 m to 847 m on the 50 m "
+                                'grid. Reading that piece as Harmstätt is an assumption (OSM has no way of that name; Steilhang 1170 m + '
+                                'Harmstätt 449 m is close to the way\'s 1748 m). drop_m (feed, 700 m) left as it is.')
+note(R, f'{DATE} Area Builder: 80a Harmstätt drop_m_map 123 (measured on the map, see drop_m_map_note); drop_m unchanged')
 assign_runs(R)
 save('runs_official.json', R)
 print('lifts', len(L['lifts']), 'out of scope', len(L['lifts_out_of_scope']), '| validation runs', [(v['no'], v['sub_area']) for v in R['validation_runs']])

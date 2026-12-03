@@ -1277,7 +1277,9 @@
    "confirm_note": "drop 700 m on a 449 m run is implausible: feed error",
    "sources": [
     "https://www.skiwelt.at/en/slope-status.html"
-   ]
+   ],
+   "drop_m_map": 123,
+   "drop_m_map_note": "Area Builder 3 Dec 2026: measured on the map by checks/harmstaett.py: the last 449 m of OSM 155182818 ('Hartkaiserbahn Talabfahrt', 80a, ending at the Harmstätt houses in Ellmau), 970 m to 847 m on the 50 m grid. Reading that piece as Harmstätt is an assumption (OSM has no way of that name; Steilhang 1170 m + Harmstätt 449 m is close to the way's 1748 m). drop_m (feed, 700 m) left as it is."
   },
   {
    "name": "Hartkaiserbahn downhill",
@@ -3644,7 +3646,8 @@
   "3 Dec 2026 Area Builder: osm_ids added to 35 official rows by assign_runs (osm_ids_source on each; decisions in checks/run_assign.txt)",
   "3 Dec 2026 Area Builder: osm_ids added to 37 official rows by assign_runs (osm_ids_source on each; decisions in checks/run_assign.txt)",
   "3 Dec 2026 Area Builder: validation_runs given the sub_area of their official run number (was null); their number moved to no_official (no: null) because numbers 11 and 120 are shared by two rows and the build report would pick the first row with that number; with no number it finds the run by its name",
-  "3 Dec 2026 Area Builder: osm_ids added to 38 official rows by assign_runs (osm_ids_source on each; decisions in checks/run_assign.txt)"
+  "3 Dec 2026 Area Builder: osm_ids added to 38 official rows by assign_runs (osm_ids_source on each; decisions in checks/run_assign.txt)",
+  "3 Dec 2026 Area Builder: 80a Harmstätt drop_m_map 123 (measured on the map, see drop_m_map_note); drop_m unchanged"
  ],
  "runs_out_of_scope": [
   {

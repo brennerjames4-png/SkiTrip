@@ -1,4 +1,4 @@
-"""Write the out-of-scope OSM pistes into patches.json removeRuns (entries with a "scope" key; hand-written entries stay).
+"""Write the out-of-scope OSM pistes into patches.json removeRuns (entries whose why starts "scope: "; hand-written entries stay).
 
     <python> source/regions/skiwelt/scope.py
 
@@ -11,8 +11,9 @@ numbers 17-26 at Niederau), so they must not be drawn or matched. A piste way is
   Ski Juwel Alpbachtal Wildschönau (Niederau; the Schatzberg runs down to Hagermoos above Kelchsau)   west of 12.14 E.
         SkiWelt's westernmost lifts (Hopfgarten, Itter) start east of 12.16 E.
   Schwoich (Hochfeld, lifts 73 and 74, out of scope, see prep_research.py)   north of 47.528 N and west of 12.20 E.
-Reads the same cached Overpass reply as the build (source/.cache/osm/skiwelt-ski-*.json)."""
-import sys, json, pathlib
+Reads the same cached Overpass reply as the build (source/.cache/osm/skiwelt-ski-*.json). Entries carry the OSM id and the
+zone only, since the app downloads patches.json; the zone reasons are in its _scope note."""
+import sys, json, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'pipeline'))
 from regionkit.fetch import overpass, OSM
@@ -40,11 +41,16 @@ def main():
         la = sum(p[0] for p in c) / len(c); lo = sum(p[1] for p in c) / len(c)
         for key, why, inside in ZONES:
             if inside(la, lo):
-                out.append({'osm': w['id'], 'name_osm': t.get('name') or '', 'scope': key, 'why': why}); n[key] = n.get(key, 0) + 1
+                out.append({'osm': w['id'], 'why': f'scope: {key}'}); n[key] = n.get(key, 0) + 1
                 break
     P = json.loads((HERE / 'patches.json').read_text())
-    P['removeRuns'] = [r for r in P.get('removeRuns', []) if 'scope' not in r] + out
-    (HERE / 'patches.json').write_text(json.dumps(P, ensure_ascii=False, indent=1) + '\n')
+    P['removeRuns'] = [r for r in P.get('removeRuns', []) if 'scope' not in r and not str(r.get('why', '')).startswith('scope: ')] + out
+    P['_scope'] = ('removeRuns entries whose why starts "scope: " are written by scope.py (OSM way id only; the app downloads this '
+                   'file, so names are left out): ' + '; '.join(f'{k} = {why}' for k, why, _ in ZONES) + '.')
+    # one entry per line (the app downloads this file)
+    txt = json.dumps(P, ensure_ascii=False, indent=1)
+    txt = re.sub(r'\{\n\s+("osm": \d+),\n\s+("why": "[^"]+")\n\s+\}', r'{\1, \2}', txt)
+    (HERE / 'patches.json').write_text(txt + '\n')
     print('out-of-scope piste ways:', n, 'total', len(out))
 
 
