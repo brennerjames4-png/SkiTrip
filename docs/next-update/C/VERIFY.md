@@ -1,6 +1,206 @@
 # Day Planner (workstream C): Verifier report
 
-## Re-check (round 2, adf297a, 3 Dec 2026)
+## Re-check round 3 (668aa1e, 3 Dec 2026)
+
+**Result: PASS. There are no must-fix items.** All of the following were checked by trying them:
+
+- M6 is fixed. The Les 3 Vallées Beginner default went from 9 min to 145 min.
+- The 4 regressed starts are back to 200–237 min.
+- M1–M5 still hold.
+- S13, S14, S15 and S16 are fixed. S10b is fixed for the reported cases.
+- No default path in the five areas got worse than at 42b9156.
+- The new default start (the nearest lift on the main terrain) never led to a harder run.
+
+Two should-fix items remain:
+- S12 is only partly fixed.
+- A new owner question, S17: the L3V Beginner default now walks 1 h 45.
+
+How I checked:
+- **Checked:** `next/day-planner` at 668aa1e (4a51f76 + 668aa1e). Same method as before: my own level rule from `run_facts.json`, the clock fixed at 2027-01-20 with the normal weather fixtures, and the UI on `tests/groups/dev-api.sh` at 390×844.
+  - Live-mode tests use the `*.github.io` host routed to a static server.
+  - Scripts are in the session scratchpad `verifier-c/r3/`: `suites.sh`, `rand3.mjs` + `analyze3.mjs`, `starts_old.mjs` (writes `starts3.json`), `multi.mjs` + `cases3.json`, and `ui-v3.mjs` (sections A–G).
+- **Ports:**
+  - 8765 and 8782 were held by servers from other checkouts. So `chip.check` and `app.check` ran from a temporary `git archive HEAD` copy in the scratchpad: `chip.check` on `[::1]:8765` (so `cond.js` still sees port 8765), and `app.check` on 8881–8883.
+  - The copy is deleted after this run.
+- I changed no source, tests or data.
+
+### R3-1. Suites (re-run by me at 668aa1e)
+
+| Suite | Result |
+|---|---|
+| `node --test` (all `tests/**/*.test.mjs`) | **146 / 147**. The 1 failure is `tests/strava/server.test.mjs` ("Cannot find package 'pg'"), the same environment gap as rounds 1 and 2. |
+| `tests/dayplan/ui.check.mjs`, run alone | **55 / 55** |
+| weather chip check (copy, `[::1]:8765`) | pass |
+| groups (`dev-api`) | 10 / 10 |
+| `validate_check` + `run-db-test` | pass, 5 / 5 |
+| `app.check` (copy, ports 8881–8883) | pass |
+| `perf_verify` | 24 PASS + the same 2 known FAIL (pin label; route focus doesn't bolden runs) |
+
+### R3-2. M6 and the regressed starts (my own numbers)
+
+Each start is a Classic day, 09:00–16:00, hut lunch at 12:30, back to the start, Verifier weather.
+
+| Area, level, start | 6180beb | adf297a | **668aa1e** |
+|---|---|---|---|
+| **L3V Beginner, all defaults (UI)** | Cairn 71 (121 min walking) | Cairn **9** | **Etoiles 145** (ski 49, walk 105), ends 14:15 (C-V3-05) |
+| L3V Beginner, all defaults, 08:00 start (UI) | — | — | 144, starts with "Wait for Etoiles" |
+| L3V Beginner, Cairn picked by hand | 71 | 9 | 18, with "More lifts at your level from here need long walks…" (cause given) |
+| Livigno Int, Livigno Centro – Tagliede | 260 | 151 | **236** |
+| Livigno Int, Campo Scuola | 222 | 142 | **213** |
+| Livigno Int, Botarel | 225 | 129 | **237** |
+| Arlberg Int, Albonabahn I | 187 | 107 | **200** |
+| Arlberg Int, Übungslift Flühen (S10b) | 28 | 129 | **216** |
+| Arlberg Int, all defaults (UI) | — | Trittalpbahn 76 | **Übungshangbahn 226** |
+
+All 576 suggested starts (every start × Beginner, Intermediate and Advanced) against adf297a:
+- No start loses more than 30 min.
+- 7 starts gain more than 60 min.
+
+Against min(the better of 6180beb and adf297a, 240), 3 starts lose more than 30 min. None of the 3 is new since adf297a:
+- L3V Cairn: the 6180beb figure had 121 min of walking, so it doesn't count.
+- Campiglio Int Fossadei – Malga Cioca: 127 / 79 / 64.
+- Tignes Int Brévières: 217 / 166 / 166.
+
+### R3-3. M1–M5 still hold (UI, `ui-v3` sections A–E: 49 / 49 checks pass, plus 2 / 2 in G)
+
+- **M1:** a kept plan at danger 4 or with no bulletin loses its ideas, in the view and the kept copy (C-V3-01).
+- **M2:** plans for today + 1 and today + 4 show "The avalanche bulletin covers today only." (C-V3-02).
+- **M3:**
+  - the rules screen appears (C-V3-03);
+  - "Not now", a stored profile, stored answers and a group lowest of AP each plan Advanced with no U runs;
+  - after accepting, AP Explore can include U runs.
+- **M4:** Start day after a wait shows no NaN, engages on a fix, and gives no false "behind" (C-V3-04).
+- **M5:**
+  - L3V Advanced Mont de la Chambre: 302 min (Chill 215, Big 345).
+  - Arlberg Advanced Flühen: 263 min (Chill 206, Big 317).
+  - Chill ≤ Classic ≤ Big broke 0 times in 253 sets.
+- **Off-piste gate B1–B8:** every attack still held, including:
+  - live bulletin replaced by danger 4 (C-V3-07);
+  - rules revoked in another tab (C-V3-06);
+  - offline copy (today's or yesterday's);
+  - the 60 s timer the next morning.
+- **Start day:** passes on 6 plans in all areas. All legs are covered, and there is no NaN. The Arlberg village walk is C-V3-09.
+- **Re-plan offer:** asks, never changes the plan by itself (C-V3-10):
+  - 10 min behind: no offer;
+  - 25 min behind: offer;
+  - lunch and a lift closing behave as in round 2;
+  - with no GPS: never an offer.
+- **S7:** no Save button when there is nothing to save (C-V3-11).
+
+### R3-4. Random plans: 150 + 103 default-start plans, all hard rules
+
+- 30 random plans per area, with the same inputs as round 2: all levels, all day types, about 50 % with injected closures. Each also gets a Chill / Classic / Big set.
+- New this round: every **default-start candidate** the UI can pick, planned once each with the day types rotated. A candidate is a main-terrain lift, the same zone ≥ ⅓ rule as the UI. That is 19–22 per area, 103 in all.
+
+| Area | Plans (random + default) | Hard violations | Median / max ms, quiet run (single plan) | Max ms, a Chill / Classic / Big set |
+|---|---|---|---|---|
+| Campiglio | 30 + 19 | 0 | 10 / 208 | 183 |
+| Livigno | 30 + 21 | 0 | 19 / 72 | 139 |
+| Ski Arlberg | 30 + 21 | 0 (3 checker flags, see below) | 25 / 212 | 167 |
+| Les 3 Vallées | 30 + 22 | 0 (3 checker flags) | 79 / 225 | 381 |
+| Tignes – Val d'Isère | 30 + 20 | 0 (1 checker flag) | 29 / 218 | 342 |
+
+None of the 253 plans broke any of these:
+- the level rule;
+- no closed lift used and no closed run skied;
+- lift hours, with the 30 min spare;
+- totals add up;
+- lunch rules (S2, S8, S11);
+- card rules (S1, S5);
+- "End of plan" says where and how (S6);
+- caps (S3) and walking ≤ max(30, active) (S4);
+- day-type order (M5);
+- **new:** "bring a packed lunch" always has a lunch stop (S13).
+
+**S16 timing is fixed:**
+- Single plans: max 225 ms in a quiet run. The overall median is 24 ms and p90 is 117 ms.
+- Chill / Classic / Big sets: max 381 ms.
+- Under full load (suites running alongside), the maxima are 359 / 625 ms, against 1378 / 1501 ms at adf297a.
+- The second run produced identical plans (253 / 253).
+
+The 8 checker flags are not real breaks:
+- **2 false positives:** my off-map check sums the whole day. Each single walk is under 400 m: 2 × 212 m in Arlberg, and 3 × 261 m in L3V from Etoiles.
+- **4 unlisted gaps of 58–75 s:** the rider reaches a lift a minute before it opens (09:10, 09:15 or 09:30) and the wait has no step. Arlberg Auenfeldjet, L3V Teppes × 2, Tignes Mont Blanc. A nit.
+- **2 hidden moves of 24 m / 35 s:** between two runs at the bottom of Übungshangbahn in Zürs, there is no graph edge (Arlberg default candidates, Advanced Explore). A nit.
+
+### R3-5. The new default start (nearest lift on the main terrain)
+
+- **It never gives a harder run.**
+  - The candidates are a subset of `liftsFor`, so each one already has a way down at the level that comes back.
+  - The zone count only crosses runs at the level.
+  - In 103 default-candidate plans and all 20 UI defaults, there were 0 level breaks by my rule. UI colours: Beginner G/B only; Intermediate never K or U; U only with AP and the rules accepted.
+- **It is sensible for Intermediate and above.**
+  - Every Intermediate+ default stays where it was or improves.
+  - Main-terrain lists are 15–126 lifts. Small pockets drop out: for example, Campiglio Beginner keeps Bamby only, and Tignes Beginner keeps Bollin, Lavachet and Brévières.
+
+UI defaults, all screens left at their defaults, by area (Beginner / Intermediate / Advanced / Advanced Plus):
+
+| Area | 42b9156 | 668aa1e |
+|---|---|---|
+| Campiglio | 27 / 305 / 299 / – | 27 / 305 / 299 / 299 (unchanged; Bamby is small terrain) |
+| Livigno | 112 / 230 / 210 / – | 112 / 230 / **253** / 253 |
+| Ski Arlberg | 0 / 76 / 271 / – | 0 / **226** / 271 / 277 (no Beginner runs on GLO-30) |
+| Les 3 Vallées | 9 / 310 / 306 / – | **145** / 310 / 306 / 306 |
+| Tignes | 158 / 310 / 301 / – | **178** (now has a Packed lunch stop) / 310 / 301 / 301 |
+
+- **No regression on any default path.**
+- **For Beginners in L3V it works but is heavy on foot (S17):** see below.
+
+### R3-6. S items
+
+| Item | Status |
+|---|---|
+| S10b, misleading "Getting back" | ✅ for the reported cases. Arlberg Flühen is 216 min with no such line. Campiglio i=1 now gives the right cause ("Every loop has to end where … can still be reached"). The one "Getting back" line left (Campiglio i=11: AP Big, 10:30 start, finish elsewhere, 13:00 early closings) is plausible. |
+| S12, silent short calmer days | ⚠️ **Partly fixed, see below** |
+| S13, packed lunch | ✅ The Tignes Beginner default now has a "Packed lunch" stop at 12:04 and the line "bring a packed lunch (the plan stops for it at 12:04)" (C-V3-12). The random-plan check found 0 breaks. |
+| S14, dev fixture label | ✅ On the live host with `?dev=1&cond=livigno-calm`: "TEST BULLETIN (dev fixture "livigno-calm"): not a real avalanche bulletin." appears on the off-piste question, on the plan and in the ideas box (C-V3-08). Without a fixture, no label anywhere. |
+| S15, Campiglio Folgarida | ✅ Bamby is skied, with "None of the runs at your level near your start lead back to …" and an End of plan with how to get back. "No runs reachable" is no longer shown. |
+| S16, timing | ✅ (R3-4) |
+
+### R3-7. Should-fix (remaining)
+
+**S12 (partly fixed): some calmer-fallback days are still silent about being short.** The builder's harness only checks days that end 3 h or more early, so these slip through:
+
+| Case | Day type | Active | Ends | Early | What it says |
+|---|---|---|---|---|---|
+| L3V i=4 (Beginner, start lift 115, 09:00–16:30, quick lunch) | Classic | 145 min, against a 240 target | 14:16 | 133 min | Only the packed-lunch line (`calmer: true`, `short: null`) |
+| L3V i=8 | Big | 145 min, against 330 | 14:01 | 118 min | No warnings at all |
+| Tignes i=29 (group Intermediate Big, Datcha → L'Olympique) | Big | 160 min | 12:16 | 3 h 14 | Only "There is no way from your start to the bottom of L'Olympique … the plan ends at the bottom of Madeleine". It doesn't say why the day stops at 12:16. `short` is null, and Datcha is ridden 8 times. |
+
+STATUS.md says these 3 cases now carry the shorter-day line. In my runs they don't.
+
+**S17 (new, for the owner): the L3V Beginner default walks 1 h 45 against 49 min of skiing** (C-V3-05).
+- The default is Etoiles, whose bottom "has no way out on the piste map at your level". The plan walks through the village 3 times, and one "Walk or skate" step lasts 30 min (09:14–09:44).
+- It meets the rule (walking ≤ active time, 145 min), and it states its cause.
+- But every L3V Beginner main-terrain candidate walks 73–105 min (Grangettes 148 min active / 73 walk, Belvédère 149 / 79, Praz 153 / 97, Etoiles 142 / 102).
+- Owner question: is a day with more walking than skiing acceptable as the Beginner default? Or should the default prefer the least walking per minute of skiing?
+
+**Minor:**
+- The minutes in the shorter-day line sometimes differ from the totals. This is pre-existing (4 cases in round 2, 10 now).
+  - Example: Campiglio i=11 says "30 min of skiing, 36 min on lifts", but the plan totals 59 and 106.
+  - Example: L3V default says 47 / 91, against 49 / 97.
+- The 1-minute unlisted waits for lift opening and the 24 m Zürs gap from R3-4.
+- Small or isolated zones are unchanged (builders acknowledge these):
+  - Campiglio: Bamby 27, Grual, Sghirlat;
+  - Livigno: Easy Lift 25;
+  - Tignes: Replat 27, plus Intermediate Céma, Montets and Pays Désert;
+  - Arlberg Intermediate: Schafalplift, Salzbödenlift.
+
+### R3-8. Screenshots (390×844, `docs/next-update/screens/`)
+
+| File | Shows |
+|---|---|
+| C-V3-01 to C-V3-04 | M1–M4 still fixed |
+| C-V3-05-l3v-beginner-default-plan.jpg | M6 fixed: the L3V Beginner default is 145 min; also S17 (walking 1 h 45) |
+| C-V3-06 / C-V3-07 | Gate attacks B3 and B5 |
+| C-V3-08-s14-test-bulletin-label.jpg | S14 label on the ideas box, on the live host |
+| C-V3-09 / C-V3-10 | Start day with the Arlberg village walk; the re-plan offer |
+| C-V3-11 | S7: no Save button |
+| C-V3-12-s13-packed-lunch-stop.jpg | S13: the Packed lunch stop on the Tignes Beginner default |
+
+---
+
+## Re-check round 2 (adf297a, 3 Dec 2026)
 
 **Result: FAIL, on one proposed must-fix (M6, Lead to grade).** M1–M5 are all fixed, and I re-checked each one by trying it. Every off-piste gate attack I tried held. Start day and the re-plan offer work. All S items pass, or pass with a small residual.
 
