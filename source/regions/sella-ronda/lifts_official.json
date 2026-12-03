@@ -1,0 +1,3712 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Canazei – Pecol",
+   "no": "101",
+   "bottom": 1446,
+   "top": 1926,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "17:00"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:30"
+    }
+   ]
+  },
+  {
+   "n": "Passo Pordoi – Sass Pordoi",
+   "no": "103",
+   "bottom": 2239,
+   "top": 2950,
+   "minutes": 18.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027); dates from ODH (DSS data) 2026/27: 2026-12-22 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-22",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-22",
+     "to": "2027-04-04",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-22",
+     "to": "2027-04-04",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Piz Sorega",
+   "no": "11",
+   "bottom": 1546,
+   "top": 2001,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_342"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "La Fraina",
+   "no": "30",
+   "bottom": 1791,
+   "top": 2001,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_345"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "La Brancia",
+   "no": "7",
+   "bottom": 1899,
+   "top": 2042,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_338"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Braia Fraida",
+   "no": "2",
+   "bottom": 1905,
+   "top": 2028,
+   "minutes": 5.4,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_297"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Arlara",
+   "no": "21",
+   "bottom": 1701,
+   "top": 2041,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_305"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Masarei",
+   "no": "28",
+   "bottom": 1760,
+   "top": 2126,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "note": "DS 2026/27 list gives no season dates for this lift; region season 04/12/26-18/04/27; ODH has no 2026/27 winter schedule for this lift",
+    "odh": null
+   },
+   "hours": [
+    {
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-18",
+     "close": "16:50"
+    },
+    {
+     "open": "08:50"
+    },
+    {
+     "to": "2027-04-18",
+     "open": "09:10"
+    }
+   ]
+  },
+  {
+   "n": "La Vizza",
+   "no": "25",
+   "bottom": 1760,
+   "top": 2075,
+   "minutes": 11.4,
+   "type": "c",
+   "open": "08:40",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS 2026/27 list gives no season dates for this lift; region season 04/12/26-18/04/27; dates from ODH (DSS data) 2026/27: 2026-12-04 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:40"
+    },
+    {
+     "to": "2027-04-18",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Cherz 1",
+   "no": "31",
+   "bottom": 1840,
+   "top": 2088,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS 2026/27 list gives no season dates for this lift; region season 04/12/26-18/04/27; dates from ODH (DSS data) 2026/27: 2026-12-04 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:10"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Cherz 2",
+   "no": "24",
+   "bottom": 1846,
+   "top": 2088,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:10",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "note": "DS 2026/27 list gives no season dates for this lift; region season 04/12/26-18/04/27; ODH has no 2026/27 winter schedule for this lift",
+    "odh": null
+   },
+   "hours": [
+    {
+     "close": "16:10"
+    },
+    {
+     "to": "2027-04-18",
+     "close": "16:30"
+    },
+    {
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Pralongià I",
+   "no": "14",
+   "bottom": 1730,
+   "top": 1880,
+   "minutes": 4.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Pralongià",
+   "no": "15",
+   "bottom": 1714,
+   "top": 2024,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Boè",
+   "no": "19",
+   "bottom": 1541,
+   "top": 2194,
+   "minutes": 9.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_303"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Gardenaccia",
+   "no": "56",
+   "bottom": 1432,
+   "top": 1786,
+   "minutes": 5.4,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_332"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Doninz",
+   "no": "58",
+   "bottom": 1403,
+   "top": 1447,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_334"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Col Alto",
+   "no": "1",
+   "bottom": 1560,
+   "top": 1980,
+   "minutes": 4.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_296"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Costes da l'Ega",
+   "no": "29",
+   "bottom": 1544,
+   "top": 1612,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_308"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Col Pradat",
+   "no": "45",
+   "bottom": 1720,
+   "top": 2038,
+   "minutes": 3.6,
+   "type": "g",
+   "open": "08:35",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_321"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:35",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Forcelles",
+   "no": "50",
+   "bottom": 1819,
+   "top": 2122,
+   "minutes": 5.4,
+   "type": "c",
+   "open": "08:35",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_323"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:35",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Stella Alpina",
+   "no": "49",
+   "bottom": 1819,
+   "top": 1948,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:35",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_325"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:35",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Pradüc",
+   "no": "63",
+   "bottom": 1351,
+   "top": 1355,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_350"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Sponata",
+   "no": "64",
+   "bottom": 1353,
+   "top": 1713,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_351"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Capanna Nera",
+   "no": "13",
+   "bottom": 1611,
+   "top": 1726,
+   "minutes": 6.6,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Ciampai",
+   "no": "9",
+   "bottom": 1899,
+   "top": 2018,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Biok",
+   "no": "8",
+   "bottom": 1902,
+   "top": 2075,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "La Para",
+   "no": "22",
+   "bottom": 1951,
+   "top": 2050,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Bamby",
+   "no": "6",
+   "bottom": 1788,
+   "top": 2078,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_330"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Piz La Ila",
+   "no": "5",
+   "bottom": 1437,
+   "top": 2084,
+   "minutes": 6.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_329"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Baby La Crusc",
+   "no": "60",
+   "bottom": 1330,
+   "top": 1365,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_347"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Piz Setëur 1",
+   "no": "45",
+   "bottom": 1793,
+   "top": 2002,
+   "minutes": 4.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_402"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Città dei Sassi",
+   "no": "49",
+   "bottom": 2027,
+   "top": 2251,
+   "minutes": 5.4,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_406"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Pian Frataces – Gherdecia",
+   "no": "105",
+   "bottom": 1726,
+   "top": 2202,
+   "minutes": 9.6,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Sass Becè",
+   "no": "107",
+   "bottom": 2147,
+   "top": 2422,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:10"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Antercrëp",
+   "no": "12",
+   "bottom": 2111,
+   "top": 2370,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "DS 2026/27 list gives no season dates for the Marmolada/Padon lifts; region season 04/12/26-18/04/27; the Marmolada cable car closes 4 Apr 2027 (funiviemarmolada.com); dates from ODH (DSS data) 2026/27: 2026-12-12 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-12",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-12",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Padon",
+   "no": "13",
+   "bottom": 1686,
+   "top": 2370,
+   "minutes": 9.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "DS 2026/27 list gives no season dates for the Marmolada/Padon lifts; region season 04/12/26-18/04/27; the Marmolada cable car closes 4 Apr 2027 (funiviemarmolada.com); dates from ODH (DSS data) 2026/27: 2026-12-12 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-12",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-12",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Mesola",
+   "no": "11",
+   "bottom": 2101,
+   "top": 2254,
+   "minutes": 7.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "DS 2026/27 list gives no season dates for this lift; region season 04/12/26-18/04/27; dates from ODH (DSS data) 2026/27: 2026-12-12 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-12",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    },
+    {
+     "from": "2026-12-12",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Burz",
+   "no": "5",
+   "bottom": 1610,
+   "top": 1933,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:30"
+    }
+   ]
+  },
+  {
+   "n": "Le Pale",
+   "no": "6",
+   "bottom": 1790,
+   "top": 2078,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Costoratta",
+   "no": "23",
+   "bottom": 1844,
+   "top": 2061,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_306"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Sodlisia",
+   "no": "36",
+   "bottom": 1573,
+   "top": 1681,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_317"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Plans",
+   "no": "39",
+   "bottom": 1663,
+   "top": 1836,
+   "minutes": 4.2,
+   "type": "g",
+   "open": "08:35",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_319"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:35",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Val Setus",
+   "no": "42",
+   "bottom": 2152,
+   "top": 2255,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_388"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:50"
+    }
+   ]
+  },
+  {
+   "n": "Cir",
+   "no": "41",
+   "bottom": 2125,
+   "top": 2299,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_387"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Nives",
+   "no": "32",
+   "bottom": 1564,
+   "top": 1593,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_380"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:20"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Biancaneve",
+   "no": "36",
+   "bottom": 1593,
+   "top": 1631,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_383"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Sass de la Vegla",
+   "no": "10",
+   "bottom": 2152,
+   "top": 2259,
+   "minutes": 8.4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "DS 2026/27 list gives no season dates for this lift; region season 04/12/26-18/04/27; dates from ODH (DSS data) 2026/27: 2026-12-12 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-12",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    },
+    {
+     "from": "2026-12-12",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Ortisei – Furnes",
+   "no": "2",
+   "bottom": 1261,
+   "top": 1730,
+   "minutes": 12.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_355"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Pradel – Salei",
+   "no": "155",
+   "bottom": 1728,
+   "top": 2232,
+   "minutes": 9.6,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027); ODH still carries the 2025/26 dates (2025-12-04..2026-04-07) for this lift - ignored",
+    "odh": {
+     "from": "2025-12-04",
+     "to": "2026-04-07"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Norei – Cinque Dita",
+   "no": "153",
+   "bottom": 2120,
+   "top": 2365,
+   "minutes": 5.4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Sasso Levante",
+   "no": "55",
+   "bottom": 2175,
+   "top": 2376,
+   "minutes": 7.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Salei – Rodella",
+   "no": "151",
+   "bottom": 2111,
+   "top": 2395,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:15"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Rodella – Des Alpes",
+   "no": "152",
+   "bottom": 2223,
+   "top": 2395,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:15"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Gabia",
+   "no": "156",
+   "bottom": 2293,
+   "top": 2316,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:45"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:15"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:30"
+    }
+   ]
+  },
+  {
+   "n": "Comici 1",
+   "no": "51",
+   "bottom": 2012,
+   "top": 2164,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_408"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Piza Pranseies",
+   "no": "22",
+   "bottom": 2036,
+   "top": 2236,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_394"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-01-30",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-01-31",
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Toè",
+   "no": "104",
+   "bottom": 1926,
+   "top": 2261,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:10"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Kristiania – Col dei Rossi",
+   "no": "106",
+   "bottom": 2058,
+   "top": 2358,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Lezuo",
+   "no": "124",
+   "bottom": 2080,
+   "top": 2420,
+   "minutes": 4.8,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-11"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-11",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Fodom",
+   "no": "126",
+   "bottom": 1855,
+   "top": 2234,
+   "minutes": 7.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-11"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-11",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Malga Ciapela – Coston d'Antermoja",
+   "no": "41",
+   "bottom": 1450,
+   "top": 2350,
+   "minutes": 5.7,
+   "type": "g",
+   "open": "08:40",
+   "lastRide": "15:30",
+   "season": {
+    "from": null,
+    "to": "2027-04-04",
+    "expected_from": "December 2026 (snow permitting)",
+    "note": "official: opening December 2026 snow permitting, closing Sunday 4 Apr 2027 (two weeks before the Arabba region end 18 Apr). 2024/25 it opened 21 Dec, 2025/26 reportedly 13 Dec (aggregator) - typically later than the rest of the Sella Ronda.; ODH has only the summer 2026 schedule for 41/43 (no winter dates yet)",
+    "source": "https://www.funiviemarmolada.com/cosa-fare-in-inverno/orari-e-prezzi/",
+    "odh": null
+   },
+   "hours": [
+    {
+     "close": "15:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:10"
+    },
+    {
+     "open": "08:40"
+    }
+   ],
+   "minutesEstimated": true
+  },
+  {
+   "n": "Campolongo",
+   "no": "7",
+   "bottom": 1855,
+   "top": 2095,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Roby",
+   "no": "3",
+   "bottom": 1931,
+   "top": 2047,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_327"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Cisles",
+   "no": "12",
+   "bottom": 1928,
+   "top": 2102,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-28",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_359"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-03-28",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Saslong",
+   "no": "17",
+   "bottom": 1430,
+   "top": 1966,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_391"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Sochers – Ciampinoi",
+   "no": "18",
+   "bottom": 1963,
+   "top": 2259,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_392"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Mont de Seura",
+   "no": "23",
+   "bottom": 1629,
+   "top": 2045,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_371"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:50"
+    }
+   ]
+  },
+  {
+   "n": "Piz Sella",
+   "no": "44",
+   "bottom": 1804,
+   "top": 2249,
+   "minutes": 8.4,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_401"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Colfosco",
+   "no": "46",
+   "bottom": 1602,
+   "top": 1858,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_322"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Incisa",
+   "no": "27",
+   "bottom": 1950,
+   "top": 2120,
+   "minutes": 7.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": null,
+    "to": "2027-04-18",
+    "note": "DS 2026/27 list gives no season dates for this lift; region season 04/12/26-18/04/27; ODH has no 2026/27 winter schedule for this lift",
+    "odh": null
+   },
+   "hours": [
+    {
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-18",
+     "close": "16:45"
+    },
+    {
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Pralongià II",
+   "no": "16",
+   "bottom": 1897,
+   "top": 2130,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Vallon",
+   "no": "20",
+   "bottom": 2195,
+   "top": 2525,
+   "minutes": 7.2,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_304"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Ferata Gran Risa",
+   "no": "55",
+   "bottom": 1390,
+   "top": 1412,
+   "minutes": 1.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_331"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Colz",
+   "no": "54",
+   "bottom": 1428,
+   "top": 1454,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_336"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Pre dai Corf",
+   "no": "4",
+   "bottom": 1922,
+   "top": 2059,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Gran Paradiso",
+   "no": "50",
+   "bottom": 2000,
+   "top": 2209,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_407"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Sotsaslong",
+   "no": "53",
+   "bottom": 2007,
+   "top": 2182,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_410"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Fermeda",
+   "no": "8",
+   "bottom": 2047,
+   "top": 2519,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_357"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Gherdëina Ronda",
+   "no": "11",
+   "bottom": 1415,
+   "top": 1552,
+   "minutes": 9.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_358"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Costabella",
+   "no": "31",
+   "bottom": 1577,
+   "top": 1755,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_379"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Larciunei",
+   "no": "34",
+   "bottom": 1586,
+   "top": 1625,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_381"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Mickey Mouse",
+   "no": "40",
+   "bottom": 1560,
+   "top": 1570,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_386"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "S. Cristina – Monte Pana",
+   "no": "15",
+   "bottom": 1393,
+   "top": 1632,
+   "minutes": 10.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-28",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_369"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:20"
+    },
+    {
+     "to": "2027-03-28",
+     "close": "16:50"
+    }
+   ]
+  },
+  {
+   "n": "Col d'Altin",
+   "no": "59",
+   "bottom": 1403,
+   "top": 1420,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Val",
+   "no": "25",
+   "bottom": 1615,
+   "top": 1821,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_377"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Panorama",
+   "no": "43",
+   "bottom": 2126,
+   "top": 2225,
+   "minutes": 2.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_389"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Pecol – Col dei Rossi",
+   "no": "102",
+   "bottom": 1926,
+   "top": 2357,
+   "minutes": 7.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:10"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:30"
+    }
+   ]
+  },
+  {
+   "n": "Crep de Mont",
+   "no": "17",
+   "bottom": 1704,
+   "top": 1958,
+   "minutes": 6.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Belvedere",
+   "no": "108",
+   "bottom": 2149,
+   "top": 2270,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Coston d'Antermoja – Serauta",
+   "no": "42",
+   "bottom": 2350,
+   "top": 2950,
+   "minutes": 5.7,
+   "type": "g",
+   "open": "08:40",
+   "lastRide": "15:30",
+   "season": {
+    "from": null,
+    "to": "2027-04-04",
+    "expected_from": "December 2026 (snow permitting)",
+    "note": "official: opening December 2026 snow permitting, closing Sunday 4 Apr 2027 (two weeks before the Arabba region end 18 Apr). 2024/25 it opened 21 Dec, 2025/26 reportedly 13 Dec (aggregator) - typically later than the rest of the Sella Ronda.; ODH has only the summer 2026 schedule for 41/43 (no winter dates yet)",
+    "source": "https://www.funiviemarmolada.com/cosa-fare-in-inverno/orari-e-prezzi/",
+    "odh": null
+   },
+   "hours": [
+    {
+     "close": "15:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:10"
+    },
+    {
+     "open": "08:40"
+    }
+   ],
+   "minutesEstimated": true
+  },
+  {
+   "n": "Serauta – Punta Rocca",
+   "no": "43",
+   "bottom": 2950,
+   "top": 3265,
+   "minutes": 5.2,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "15:40",
+   "season": {
+    "from": null,
+    "to": "2027-04-04",
+    "expected_from": "December 2026 (snow permitting)",
+    "note": "official: opening December 2026 snow permitting, closing Sunday 4 Apr 2027 (two weeks before the Arabba region end 18 Apr). 2024/25 it opened 21 Dec, 2025/26 reportedly 13 Dec (aggregator) - typically later than the rest of the Sella Ronda.; ODH has only the summer 2026 schedule for 41/43 (no winter dates yet)",
+    "source": "https://www.funiviemarmolada.com/cosa-fare-in-inverno/orari-e-prezzi/",
+    "odh": null
+   },
+   "hours": [
+    {
+     "close": "15:40"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:10"
+    },
+    {
+     "open": "08:50"
+    }
+   ],
+   "minutesEstimated": true
+  },
+  {
+   "n": "Plan de Gralba",
+   "no": "47",
+   "bottom": 1786,
+   "top": 1871,
+   "minutes": 3.0,
+   "type": "s",
+   "open": "08:15",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_404"
+   }
+  },
+  {
+   "n": "Fungeia",
+   "no": "33",
+   "bottom": 1587,
+   "top": 1619,
+   "minutes": 1.2,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_400"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Sochers",
+   "no": "19",
+   "bottom": 1949,
+   "top": 2128,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_393"
+   },
+   "hours": [
+    {
+     "from": "2026-12-22",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Ciampinoi",
+   "no": "29",
+   "bottom": 1571,
+   "top": 2252,
+   "minutes": 7.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_395"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-01-30",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-01-31",
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Terza Punta",
+   "no": "39",
+   "bottom": 1575,
+   "top": 1664,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_397"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Abrusé",
+   "no": "18",
+   "bottom": 1532,
+   "top": 1588,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_315"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "La Rüa",
+   "no": "57",
+   "bottom": 1398,
+   "top": 1429,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_333"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Col Raiser",
+   "no": "14",
+   "bottom": 1550,
+   "top": 2096,
+   "minutes": 9.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_360"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Piz Setëur – Sole",
+   "no": "48",
+   "bottom": 1895,
+   "top": 2040,
+   "minutes": 1.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_405"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Campo Freina",
+   "no": "38",
+   "bottom": 1568,
+   "top": 1678,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-17",
+    "to": "2027-03-30",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_396"
+   },
+   "hours": [
+    {
+     "from": "2026-12-17",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-03-30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Furnes – Seceda",
+   "no": "3",
+   "bottom": 1730,
+   "top": 2462,
+   "minutes": 10.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_356"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Campo Scuola",
+   "no": "14",
+   "bottom": 1657,
+   "top": 1784,
+   "minutes": 12.0,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "DS 2026/27 list gives no season dates for the Marmolada/Padon lifts; region season 04/12/26-18/04/27; the Marmolada cable car closes 4 Apr 2027 (funiviemarmolada.com); dates from ODH (DSS data) 2026/27: 2026-12-12 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-12",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-12",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Ciavazes – Grohmann",
+   "no": "154",
+   "bottom": 2211,
+   "top": 2326,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:10"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Maria",
+   "no": "125",
+   "bottom": 2091,
+   "top": 2239,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "note": "DS list and ODH: from 04/12/26; fassa.com: from 13/12 (conflict). ODH used for to (11/04/27).",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-11"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-13",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-12",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-13",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Risaccia 1",
+   "no": "37",
+   "bottom": 1704,
+   "top": 1808,
+   "minutes": 2.4,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_384"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Risaccia 2",
+   "no": "37",
+   "bottom": 1704,
+   "top": 1808,
+   "minutes": 2.4,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_385"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Catores Martin",
+   "no": "81",
+   "bottom": 2287,
+   "top": 2469,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_362"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Pre Ciablun",
+   "no": "32",
+   "bottom": 2004,
+   "top": 2021,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": null,
+   "hours": [
+    {
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Gonzaga",
+   "no": "123",
+   "bottom": 2120,
+   "top": 2187,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "per-lift 2026/27 dates not published; 2024/25 pattern in notes; dates from ODH (DSS data) 2026/27: 2026-12-04 - 2027-04-04",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Plan da Tieja",
+   "no": "16",
+   "bottom": 1758,
+   "top": 1784,
+   "minutes": 1.2,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-03-31",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_361"
+   }
+  },
+  {
+   "n": "Tschucky",
+   "no": "24",
+   "bottom": 1627,
+   "top": 1664,
+   "minutes": 2.4,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_372"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-03-29",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Porta Vescovo",
+   "no": "1",
+   "bottom": 1616,
+   "top": 2478,
+   "minutes": 11.4,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-18"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-18",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:30"
+    }
+   ]
+  },
+  {
+   "n": "Carpazza",
+   "no": "9",
+   "bottom": 1934,
+   "top": 2350,
+   "minutes": 7.8,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-18"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-18",
+     "close": "16:45"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:50"
+    }
+   ]
+  },
+  {
+   "n": "Cadepunt",
+   "no": "35",
+   "bottom": 1586,
+   "top": 1625,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "08:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_382"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:15",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Parallel",
+   "no": "28",
+   "bottom": 1623,
+   "top": 1693,
+   "minutes": 4.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_375"
+   }
+  },
+  {
+   "n": "Puntea",
+   "no": "26",
+   "bottom": 1624,
+   "top": 1677,
+   "minutes": 2.4,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_373"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Cendevaves",
+   "no": "27",
+   "bottom": 1637,
+   "top": 1693,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-01",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_374"
+   }
+  },
+  {
+   "n": "Alpenrose",
+   "no": "127",
+   "bottom": 1854,
+   "top": 1985,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-11"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-11",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Borest",
+   "no": "34",
+   "bottom": 1542,
+   "top": 1601,
+   "minutes": 4.8,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_316"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:25"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:55"
+    }
+   ]
+  },
+  {
+   "n": "Avisio",
+   "no": "162",
+   "bottom": 1445,
+   "top": 1484,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "17:30",
+   "season": {
+    "from": null,
+    "to": null,
+    "note": "per-lift 2026/27 dates not published; 2024/25 pattern in notes; ODH has no 2026/27 winter schedule for this lift",
+    "odh": null
+   },
+   "hours": [
+    {
+     "close": "17:30"
+    },
+    {
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Col de Lin",
+   "no": "161",
+   "bottom": 1411,
+   "top": 1493,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-03-01",
+    "note": "fassa.com 2026/27 lift-specific dates",
+    "odh": {
+     "from": "2026-12-20",
+     "to": "2027-03-01"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-03-01",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-20",
+     "to": "2027-03-01",
+     "open": "09:00"
+    }
+   ]
+  },
+  {
+   "n": "Pudra",
+   "no": "56",
+   "bottom": 1760,
+   "top": 1895,
+   "minutes": 4.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_403"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Pezzei",
+   "no": "37",
+   "bottom": 1613,
+   "top": 1669,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": null,
+   "hours": [
+    {
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Alba – Col dei Rossi",
+   "no": "130",
+   "bottom": 1492,
+   "top": 2358,
+   "minutes": 9.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:40"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:10"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:30"
+    }
+   ]
+  },
+  {
+   "n": "Arabba Fly",
+   "no": "8",
+   "bottom": 1639,
+   "top": 1670,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "08:45"
+    }
+   ]
+  },
+  {
+   "n": "Comici 2",
+   "no": "52",
+   "bottom": 2156,
+   "top": 2243,
+   "minutes": 1.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_409"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Dantercepies I",
+   "no": "30",
+   "bottom": 1651,
+   "top": 2170,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_378"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true
+  },
+  {
+   "n": "Portados",
+   "no": "3",
+   "bottom": 1630,
+   "top": 2122,
+   "minutes": 8.4,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS live list season for this lift",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "close": "16:00"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "open": "09:00"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "08:35"
+    }
+   ]
+  },
+  {
+   "n": "Dantercepies II",
+   "no": "40",
+   "bottom": 2170,
+   "top": 2295,
+   "minutes": 2.3,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A4_185959"
+   },
+   "hours": [
+    {
+     "from": "2026-12-02",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true
+  },
+  {
+   "n": "Piz Setëur 2",
+   "no": "46",
+   "bottom": 1988,
+   "top": 2092,
+   "minutes": 2.4,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04",
+    "source": "https://sassolungo.bz/impianti-di-risalita-inverno/"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Frara",
+   "no": "40",
+   "bottom": 1836,
+   "top": 2220,
+   "minutes": 5.4,
+   "type": "g",
+   "open": "08:35",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_320"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:35",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "La Crusc 2",
+   "no": "62",
+   "bottom": 1838,
+   "top": 2022,
+   "minutes": 3.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_349"
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "La Crusc 1",
+   "no": "61",
+   "bottom": 1339,
+   "top": 1838,
+   "minutes": 9.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A3_348"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "to": "2027-04-04",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Campitello – Col Rodella",
+   "no": "141",
+   "bottom": 1409,
+   "top": 2395,
+   "minutes": 10.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "DS region season Val di Fassa/Carezza 04/12/26-04/04/27 (no per-lift dates seen; fassa.com area note: open 4 Dec 2026 - 4 Apr 2027)",
+    "odh": {
+     "from": "2026-12-04",
+     "to": "2027-04-04"
+    }
+   },
+   "hours": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "close": "17:00"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "08:30"
+    }
+   ]
+  }
+ ]
+}

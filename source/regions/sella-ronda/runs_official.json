@@ -1,0 +1,1506 @@
+{
+ "_doc": "Official run lengths (metres) from research/runs_official.json (the lift companies' own run lists), keyed by area + official number where the area numbers its runs, else area + name. Built by build_region.py.",
+ "stopWords": [
+  "pista",
+  "variante",
+  "collegamento",
+  "skiweg",
+  "raccordo"
+ ],
+ "runs": [
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Alpha",
+   "len": 1800
+  },
+  {
+   "area": "Alta Badia",
+   "no": 17,
+   "name": "Altin",
+   "len": 3200
+  },
+  {
+   "area": "Alta Badia",
+   "no": 5,
+   "name": "Arlara",
+   "len": 750
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Arlara - Pralongiá  II",
+   "len": 1600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 51,
+   "name": "Baby La Crusc",
+   "len": 450
+  },
+  {
+   "area": "Alta Badia",
+   "no": 51,
+   "name": "Baby La Crusc - La Crusc 1",
+   "len": 450
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Bamby",
+   "len": 1393
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Bamby 2",
+   "len": 906
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Pista dell'Orso",
+   "len": 900
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Monte Fermeda - Stazione a Monte Seceda",
+   "len": 530
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Biancaneve",
+   "len": 430
+  },
+  {
+   "area": "Alta Badia",
+   "no": 13,
+   "name": "Biok",
+   "len": 1300
+  },
+  {
+   "area": "Alta Badia",
+   "no": 7,
+   "name": "Biok - Pralongiá II",
+   "len": 1550
+  },
+  {
+   "area": "Alta Badia",
+   "no": 10,
+   "name": "Biok - Saraghes",
+   "len": 2600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 1,
+   "name": "Boé",
+   "len": 3300
+  },
+  {
+   "area": "Alta Badia",
+   "no": 22,
+   "name": "Boé - Campolongo",
+   "len": 1023
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Boé variante",
+   "len": 1668
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Bordercross La Para",
+   "len": 588
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Braia Fraida",
+   "len": 839
+  },
+  {
+   "area": "Alta Badia",
+   "no": 20,
+   "name": "Braia Fraida intermedia - Roby",
+   "len": 319
+  },
+  {
+   "area": "Alta Badia",
+   "no": 20,
+   "name": "Braia Fraida - Roby",
+   "len": 739
+  },
+  {
+   "area": "Alta Badia",
+   "no": 5,
+   "name": "Braia Fraida - Arlara",
+   "len": 361
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Bravo",
+   "len": 2500
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Cadepunt",
+   "len": 370
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Campo Freina",
+   "len": 400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 8,
+   "name": "Capanna Nera",
+   "len": 971
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Catores",
+   "len": 900
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Catores - Fermeda",
+   "len": 500
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Charly",
+   "len": 3600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 28,
+   "name": "Ciampai",
+   "len": 617
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Ciampinoi 3",
+   "len": 2600
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Ciampinoi 4",
+   "len": 2800
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Ciampinoi 5",
+   "len": 1800
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Ciampinoi 5 - variante",
+   "len": 450
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Ciampinoi 6",
+   "len": 1200
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Ciampinoi - Piza Pranseies",
+   "len": 140
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Cir",
+   "len": 3300
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Cir-Ria",
+   "len": 600
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Skiweg Codes - La Fraina",
+   "len": 350
+  },
+  {
+   "area": "Alta Badia",
+   "no": 4,
+   "name": "Col Alt 4",
+   "len": 2300
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Col Alt 4 1/2",
+   "len": 900
+  },
+  {
+   "area": "Alta Badia",
+   "no": 5,
+   "name": "Col Alt 5",
+   "len": 2071
+  },
+  {
+   "area": "Alta Badia",
+   "no": 46,
+   "name": "Colfosco 1",
+   "len": 1450
+  },
+  {
+   "area": "Alta Badia",
+   "no": 46,
+   "name": "Colfosco 2",
+   "len": 1300
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Armentarola - Piz Sorega",
+   "len": 540
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Sodlisia - Frara",
+   "len": 215
+  },
+  {
+   "area": "Alta Badia",
+   "no": 45,
+   "name": "Col Pradat",
+   "len": 1420
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Colraiser",
+   "len": 3900
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Colraiser - Fermeda",
+   "len": 1000
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Col Raiser - Plan Da Tieja",
+   "len": 1000
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Colz - Doninz",
+   "len": 70
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Comici II",
+   "len": 500
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Comici - Tramans",
+   "len": 600
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Costabella",
+   "len": 500
+  },
+  {
+   "area": "Alta Badia",
+   "no": 8,
+   "name": "Costes da l'Ega",
+   "len": 604
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Costoratta",
+   "len": 886
+  },
+  {
+   "area": "Alta Badia",
+   "no": 2,
+   "name": "Crep De Mont",
+   "len": 1400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Curona",
+   "len": 1400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Dantercepies",
+   "len": 3000
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Dantercepies",
+   "len": 700
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Dantercepies - Risaccia",
+   "len": 500
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Dantercepies-collegamento",
+   "len": 20
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Dantercepies-collegamento",
+   "len": 20
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Dantercepies - Selva",
+   "len": 700
+  },
+  {
+   "area": "Alta Badia",
+   "no": 26,
+   "name": "Doninz",
+   "len": 290
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Falk",
+   "len": 1900
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Fermeda 1",
+   "len": 2600
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Fermeda 2",
+   "len": 700
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Fermeda - S.Cristina",
+   "len": 1500
+  },
+  {
+   "area": "Alta Badia",
+   "no": 50,
+   "name": "Forcelles",
+   "len": 1305
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Frainella",
+   "len": 600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 40,
+   "name": "Frara",
+   "len": 3555
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Frara II",
+   "len": 458
+  },
+  {
+   "area": "Alta Badia",
+   "no": 40,
+   "name": "Frara - Sodlisia",
+   "len": 485
+  },
+  {
+   "area": "Alta Badia",
+   "no": 41,
+   "name": "Frara - Val Setus",
+   "len": 408
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Frara variante dx",
+   "len": 797
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Frea",
+   "len": 1000
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Fungeia - Campo Freina",
+   "len": 400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 41,
+   "name": "Gardena",
+   "len": 627
+  },
+  {
+   "area": "Alta Badia",
+   "no": 26,
+   "name": "Gardenaccia A",
+   "len": 920
+  },
+  {
+   "area": "Alta Badia",
+   "no": 25,
+   "name": "Gardenaccia B",
+   "len": 2040
+  },
+  {
+   "area": "Alta Badia",
+   "no": 25,
+   "name": "Gardenaccia nera",
+   "len": 800
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Gran Paradiso",
+   "len": 1000
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Gran Paradiso - Piz Seteur",
+   "len": 700
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Gran Pela",
+   "len": 520
+  },
+  {
+   "area": "Alta Badia",
+   "no": 17,
+   "name": "Gran Risa",
+   "len": 2193
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Spacca Ossi / Funtanes",
+   "len": 1000
+  },
+  {
+   "area": "Alta Badia",
+   "no": 8,
+   "name": "La Baita - Pralongiá valle",
+   "len": 1400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 14,
+   "name": "La Brancia 14",
+   "len": 850
+  },
+  {
+   "area": "Alta Badia",
+   "no": 6,
+   "name": "La Brancia - Pralongiá  II",
+   "len": 1594
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "La Ciampinoi",
+   "len": 515
+  },
+  {
+   "area": "Alta Badia",
+   "no": 52,
+   "name": "La Crusc 1",
+   "len": 2450
+  },
+  {
+   "area": "Alta Badia",
+   "no": 52,
+   "name": "La Crusc 1 - Baby La Crusc",
+   "len": 100
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "La Crusc 1 variante",
+   "len": 200
+  },
+  {
+   "area": "Alta Badia",
+   "no": 53,
+   "name": "La Crusc 2",
+   "len": 1300
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "La Crusc 2 variante",
+   "len": 400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 23,
+   "name": "La Fraina",
+   "len": 950
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Vallelunga",
+   "len": 1000
+  },
+  {
+   "area": "Alta Badia",
+   "no": 29,
+   "name": "La Para",
+   "len": 550
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Larciunei",
+   "len": 400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "La Ria",
+   "len": 1110
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Mickey Mouse",
+   "len": 50
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Nives",
+   "len": 350
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Panorama",
+   "len": 400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Paprica",
+   "len": 1100
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Parallel 1",
+   "len": 630
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Parallel 2",
+   "len": 630
+  },
+  {
+   "area": "Alta Badia",
+   "no": 37,
+   "name": "Pezzei",
+   "len": 469
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Pista del Lupo",
+   "len": 600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 24,
+   "name": "Pista di collegamento Bamby - Altin",
+   "len": 1897
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Boé - Costoratta",
+   "len": 404
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Pitla Pela",
+   "len": 1300
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Pitla Pela Variante",
+   "len": 300
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Piza Pranseies - Ciampinoi",
+   "len": 150
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Piz Sella 5",
+   "len": 800
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Piz Sella 5",
+   "len": 1500
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Piz Seteur - Comici",
+   "len": 450
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Piz Seteur - Città dei Sassi",
+   "len": 400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 12,
+   "name": "Piz Sorega A",
+   "len": 2109
+  },
+  {
+   "area": "Alta Badia",
+   "no": 11,
+   "name": "Piz Sorega B",
+   "len": 3300
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Piz Sorega - Bioch",
+   "len": 350
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Plan Da Tieja",
+   "len": 300
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Plan de Gralba",
+   "len": 350
+  },
+  {
+   "area": "Alta Badia",
+   "no": 9,
+   "name": "Pralongiá - San Cassiano",
+   "len": 2829
+  },
+  {
+   "area": "Alta Badia",
+   "no": 31,
+   "name": "Pralongiá  I (Rif. Marmotta - Planac)",
+   "len": 811
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Pralongiá  I - Arlara",
+   "len": 308
+  },
+  {
+   "area": "Alta Badia",
+   "no": 8,
+   "name": "Pralongiá  II",
+   "len": 1288
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Pralongiá  - Punta Trieste",
+   "len": 469
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Pudra",
+   "len": 880
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Punta Trieste - La Baita",
+   "len": 736
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Puntea 1",
+   "len": 400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Puntea 2",
+   "len": 400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 2,
+   "name": "Boé - Crep de Mont",
+   "len": 462
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Ciampai - La Fraina",
+   "len": 200
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Ciampai - n. 10",
+   "len": 2200
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Col Alt - Braia Fraida",
+   "len": 246
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "La Brancia - n.15",
+   "len": 311
+  },
+  {
+   "area": "Alta Badia",
+   "no": 9,
+   "name": "Piz Sorega B - Armentarola",
+   "len": 820
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Resciesa - Furnes",
+   "len": 3800
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Risaccia",
+   "len": 600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 19,
+   "name": "Roby",
+   "len": 600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 15,
+   "name": "Roby - Bamby",
+   "len": 1214
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Saslong",
+   "len": 3400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Saslong B",
+   "len": 2300
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Schiappen - Sella",
+   "len": 1000
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Seceda - Fermeda",
+   "len": 600
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Sef",
+   "len": 2800
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Sef",
+   "len": 450
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Seggiovia Pralongiá",
+   "len": 651
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Seggiovia Pralongiá - Pralongiá II",
+   "len": 261
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Variante Costabella",
+   "len": 250
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Skiweg Skilift Nives - La Poza",
+   "len": 1000
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Sochers",
+   "len": 700
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Sochers 2",
+   "len": 740
+  },
+  {
+   "area": "Alta Badia",
+   "no": 36,
+   "name": "Sodlisia",
+   "len": 925
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Sole/Piz Seteur",
+   "len": 700
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Sotsaslong",
+   "len": 1400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 27,
+   "name": "Sponata",
+   "len": 1810
+  },
+  {
+   "area": "Alta Badia",
+   "no": 25,
+   "name": "Sponata - Gardenaccia variante",
+   "len": 400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Città dei Sassi",
+   "len": 1600
+  },
+  {
+   "area": "Alta Badia",
+   "no": 49,
+   "name": "Stella Alpina",
+   "len": 608
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Stella Alpina variante",
+   "len": 458
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Terza Punta",
+   "len": 500
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Tramans",
+   "len": 2000
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Tschucky",
+   "len": 400
+  },
+  {
+   "area": "Alta Badia",
+   "no": 1,
+   "name": "Vallon",
+   "len": 1317
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Val Setus",
+   "len": 400
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Val Setus",
+   "len": 600
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Val Setus - Cir",
+   "len": 300
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Val",
+   "len": 1150
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Variante Col Pradat",
+   "len": 650
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Collegamento Alpha - Bravo",
+   "len": 250
+  },
+  {
+   "area": "Alta Badia",
+   "no": null,
+   "name": "Collegamento - Biok - La Brancia",
+   "len": 150
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Collegamento Gran Paradiso - Città dei Sassi",
+   "len": 1800
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "collegamento - risaccia dantercepies",
+   "len": 200
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Collegamento Saslong - Pista B",
+   "len": 480
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Pista di collegamento Gran Paradiso - Sotsasslong",
+   "len": 200
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 46,
+   "name": "Alpenrose",
+   "len": 1324
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 45,
+   "name": "Arabba",
+   "len": 1764
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 22,
+   "name": "Avoie",
+   "len": 671
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 27,
+   "name": "Le Pale",
+   "len": 1265
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 40,
+   "name": "Belvedere 1",
+   "len": 1536
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 41,
+   "name": "Belvedere 2",
+   "len": 1130
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 21,
+   "name": "Burz",
+   "len": 1052
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 29,
+   "name": "Campolongo",
+   "len": 1245
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 30,
+   "name": "Cherz 1",
+   "len": 1350
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 31,
+   "name": "Cherz 2",
+   "len": 1300
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 3,
+   "name": "Fodoma",
+   "len": 2740
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 33,
+   "name": "Incisa",
+   "len": 2100
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 42,
+   "name": "Maria",
+   "len": 706
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 8,
+   "name": "Mesola",
+   "len": 1203
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 6,
+   "name": "Ornella",
+   "len": 3637
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 35,
+   "name": "Variante Sole",
+   "len": 310
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 34,
+   "name": "Pista del Sole",
+   "len": 2950
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 4,
+   "name": "Pordoi",
+   "len": 2491
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 11,
+   "name": "Portados",
+   "len": 791
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 13,
+   "name": "Variante Ornella",
+   "len": 592
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 39,
+   "name": "Rutort",
+   "len": 955
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 1,
+   "name": "Salere",
+   "len": 1973
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 9,
+   "name": "Sass de la Vegla",
+   "len": 952
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 5,
+   "name": "Sourasass",
+   "len": 2984
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 25,
+   "name": "Plan Boè",
+   "len": 163
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 26,
+   "name": "Rientro",
+   "len": 1294
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 24,
+   "name": "Savinè",
+   "len": 1021
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 32,
+   "name": "La Vizza",
+   "len": 2300
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 28,
+   "name": "Variante Le Pale",
+   "len": 383
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 38,
+   "name": "Rientro",
+   "len": 5218
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 14,
+   "name": "Raccordo Salere - Alpenrose",
+   "len": 500
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 7,
+   "name": "Antercrëp",
+   "len": 1004
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 23,
+   "name": "Variante Avoie",
+   "len": 390
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 50,
+   "name": "Padon",
+   "len": 1895
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 52,
+   "name": "Campo Scuola",
+   "len": 2389
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 53,
+   "name": "Val d'Arei",
+   "len": 888
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 60,
+   "name": "Bellunese",
+   "len": 12000
+  },
+  {
+   "area": "Arabba–Marmolada",
+   "no": 65,
+   "name": "Finau",
+   "len": 1200
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Family Park Canazei",
+   "len": 400
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 1,
+   "name": "Sass Becè",
+   "len": 1657
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Variante Marmotte",
+   "len": 353
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 2,
+   "name": "Vernel",
+   "len": 727
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Variante Il Muro",
+   "len": 292
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 3,
+   "name": "Belvedere",
+   "len": 792
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 4,
+   "name": "Gherdecia",
+   "len": 2292
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Variante Super Red",
+   "len": 327
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 5,
+   "name": "Col dei Rossi",
+   "len": 1673
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 6,
+   "name": "Pian Frataces",
+   "len": 2265
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Variante Gare",
+   "len": 257
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Canazei",
+   "len": 1595
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 7,
+   "name": "Pordoi",
+   "len": 948
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 8,
+   "name": "Gonzaga",
+   "len": 507
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 9,
+   "name": "Diego",
+   "len": 1359
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Avisio Fraina",
+   "len": 220
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 11,
+   "name": "3-Tre",
+   "len": 3303
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 11,
+   "name": "3-Tre var. agonistica",
+   "len": 680
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "3-Tre - Mortic",
+   "len": 978
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 12,
+   "name": "Rodella",
+   "len": 915
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 13,
+   "name": "Cinque Dita",
+   "len": 1166
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 14,
+   "name": "Salei",
+   "len": 737
+  },
+  {
+   "area": "Val di Fassa",
+   "no": 15,
+   "name": "Grohmann",
+   "len": 607
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Gabia",
+   "len": 250
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Campo scuola Col da Faè",
+   "len": 130
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Col de Lin",
+   "len": 300
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Daniela",
+   "len": 400
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Martinelli",
+   "len": 1220
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Sas Betit",
+   "len": 750
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Sasso Levante",
+   "len": 1300
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Passo Sella",
+   "len": 300
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Pradel-Salei-Grohmann",
+   "len": 150
+  },
+  {
+   "area": "Val Gardena",
+   "no": null,
+   "name": "Piz Seteur-Plan de Gralba",
+   "len": 250
+  },
+  {
+   "area": "Val di Fassa",
+   "no": null,
+   "name": "Pian Frataces - Gherdecia - Sass Becè",
+   "len": 200
+  }
+ ]
+}
