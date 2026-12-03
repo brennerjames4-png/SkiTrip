@@ -1,0 +1,353 @@
+// Day Planner core (source/app/dayplan.js): pure-function tests on a small fixture area, with the page's real route()
+// (taken from source/app/template.html), plus the level rule checked against every run of every live area.
+// Run: node --test tests/dayplan/dayplan.test.mjs        (the five-area headless harness is tests/dayplan/areas.test.mjs)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../..');
+const SRC = path.join(ROOT, 'source');
+const DP = createRequire(import.meta.url)(path.join(SRC, 'app/dayplan.js'));
+const TEMPLATE = fs.readFileSync(path.join(SRC, 'app/template.html'), 'utf8');
+const LIVE = ['livigno', 'ski-arlberg', 'campiglio-dolomiti', 'les-3-vallees', 'tignes-val-disere'];
+const H = h => h * 3600;
+
+function fn(src, name) {    // the source of one top-level `function name(...){...}` (brace matched)
+  const i = src.indexOf(`function ${name}(`);
+  assert.ok(i >= 0, `function ${name} found`);
+  let d = 0;
+  for (let j = src.indexOf('{', i); j < src.length; j++) {
+    if (src[j] === '{') d++;
+    else if (src[j] === '}' && --d === 0) return src.slice(i, j + 1);
+  }
+  throw new Error('unbalanced ' + name);
+}
+const ROUTE_SRC = fn(TEMPLATE, 'route');
+
+// ---------- the fixture area ----------
+// One base (v0) with two lifts. Blue Chair -> Easy Street (blue, gentle) back to the base. Red Gondola -> Red Devil (red)
+// and Wild Route (ski route) back to the base. Steep Bit (black) is a short cut from the Blue Chair top onto Easy Street:
+// the link-hop leak test (a beginner or intermediate must never enter it, even through link edges).
+// Huts: Sunny Hut on Easy Street (lunch), Apres Bar at the bottom (après only), Red Hut on Red Devil (beginners can't reach).
+function area(o = {}) {
+  const V = [], adj = [];
+  const vx = (x, y, z, info) => { V.push({ x, y, z, info }); adj.push([]); return V.length - 1; };
+  const ed = (a, b, kind, extra = {}) => { const d = extra.d ?? Math.hypot(V[a].x - V[b].x, V[a].z - V[b].z); adj[a].push(Object.assign({ to: b, kind, d, t: extra.t ?? d / 1.2 }, extra)); };
+  const v0 = vx(0, 1000, 0, { lift: 0, end: 0 });
+  const v1 = vx(0, 1500, 2000, { lift: 0, end: 1 });
+  const v2 = vx(600, 1600, 2000, { lift: 1, end: 1 });
+  const v3 = vx(20, 1450, 1980, { run: 0, k: 'B' }), v4 = vx(40, 1200, 1100, { run: 0, k: 'B' }), v5 = vx(10, 1010, 30, { run: 0, k: 'B' });
+  const v6 = vx(620, 1580, 1980, { run: 1, k: 'R' }), v7 = vx(600, 1050, 300, { run: 1, k: 'R' });
+  const v8 = vx(10, 1490, 1970, { run: 2, k: 'K' }), v9 = vx(35, 1210, 1120, { run: 2, k: 'K' });
+  const v10 = vx(640, 1590, 1990, { run: 3, k: 'U' }), v11 = vx(400, 1040, 200, { run: 3, k: 'U' });
+  ed(v0, v1, 'lift', { ref: 0, t: 600, d: 2060 }); ed(v0, v2, 'lift', { ref: 1, t: 480, d: 2100 });
+  ed(v1, v3, 'link', { t: 5 }); ed(v3, v4, 'run', { ref: 0, k: 'B', d: 900, t: 130 }); ed(v4, v5, 'run', { ref: 0, k: 'B', d: 1100, t: 160 }); ed(v5, v0, 'link', { t: 8 });
+  ed(v2, v6, 'link', { t: 5 }); ed(v6, v7, 'run', { ref: 1, k: 'R', d: 1800, t: 240 }); ed(v7, v0, 'link', { t: 60 });
+  ed(v1, v8, 'link', { t: 3 }); ed(v8, v9, 'run', { ref: 2, k: 'K', d: 900, t: 60 }); ed(v9, v4, 'link', { t: 3 });
+  ed(v2, v10, 'link', { t: 5 }); ed(v10, v11, 'run', { ref: 3, k: 'U', d: 1900, t: 300 }); ed(v11, v0, 'link', { t: 40 });
+  const runs = [{ n: 'Easy Street', no: '1', k: 'B', a: 'Alpha', L: 2000 }, { n: 'Red Devil', no: '2', k: 'R', a: 'Alpha', L: 1800 },
+    { n: 'Steep Bit', no: '3', k: 'K', a: 'Alpha', L: 900 }, { n: 'Wild Route', no: '', k: 'U', a: 'Beta', L: 1900 }];
+  const fact = (p, len, zTop, zBot) => ({ pitch50: p, avg: p * 0.7, max: p + 3, len, zTop, zBot, src: 'test', asp: ['N', 0] });
+  const facts = [fact(15, 2000, 1450, 1010), fact(30, 1800, 1580, 1050), fact(48, 900, 1490, 1210), fact(40, 1900, 1590, 1040)];
+  const lifts = [{ n: 'Blue Chair', t: 'c', zb: 1000, zt: 1500, a: 'Alpha' }, { n: 'Red Gondola', t: 'g', zb: 1000, zt: 1600, a: 'Alpha' }];
+  const liftV = [[v0, v1], [v0, v2]], runV = [[v3, v5], [v6, v7], [v8, v9], [v10, v11]];
+  const huts = [{ n: 'Sunny Hut', hrs: 'Daily 9:00–16:30', ph: '+39 0123 456', e: 1200, x: 45, z: 1100, v: v4, walk: 12 },
+    { n: 'Apres Bar', hrs: 'Après 15:00–19:00', ap: true, e: 1000, x: 5, z: 10, v: v5, walk: 5 },
+    { n: 'Red Hut', hrs: 'Lunch 11:30–15:00', e: 1050, x: 600, z: 300, v: v7, walk: 10 }];
+  // lift hours / closures, shared by the planner (liftState, runOpen) and route() (liftOpen, liftHM, runOpen)
+  const hours = o.hours || [[H(8.5), H(16.5)], [H(8.5), H(16.5)]], closedLift = new Set(o.closedLift || []), closedRun = new Set(o.closedRun || []);
+  const hm = DP.hm;
+  const W = vm.createContext({
+    V, adj, liftObjs: lifts.map((L, i) => ({ L: Object.assign({ _i: i }, L) })), runs: runs.map((r, i) => ({ r, _i: i })),
+    liveLift: () => null, liveRun: () => null,
+    liftOpen: L => !closedLift.has(L._i), liftHM: L => ({ os: hours[L._i][0], cs: hours[L._i][1], c: hm(hours[L._i][1]) }),
+    runOpen: o => !closedRun.has(o._i), Float64Array, Int32Array, Infinity
+  });
+  vm.runInContext(ROUTE_SRC + ';this.route=route', W);
+  const ctx = {
+    V, adj, liftV, runV, lifts, runs, facts: o.noFacts ? null : facts, huts,
+    liftState: li => ({ open: !closedLift.has(li), os: hours[li][0], cs: hours[li][1], last: hm(hours[li][1]) }),
+    runOpen: ri => !closedRun.has(ri), route: W.route, day: 60, date: '2027-01-20', dayStartMs: Date.UTC(2027, 0, 19, 23), now: 0,
+    wx: o.wx === undefined ? (() => ({ t: -4, f: -8, w: 10, g: 20, d: 0, cc: 20, z: 2200, c: 0 })) : o.wx,
+    conditions: o.conditions ?? null, gear: 'GEAR LINE', guide: 'GUIDE LINE', slug: 'test', treeline: 2000
+  };
+  return { ctx, V, W, closedLift, closedRun, hours, v: { v0, v1, v2, v4, v5, v7, v8, v9 } };
+}
+const runsOf = p => p.steps.filter(s => s.kind === 'run').flatMap(s => s.runs);
+const vertsOf = p => p.steps.flatMap(s => s.vs || []);
+const base = (o = {}) => Object.assign({ level: 'intermediate', dayType: 'classic', start: { v: 0 }, startTime: '09:00', finishTime: '16:00', lunch: { type: 'hut', at: '12:30' } }, o);
+
+// ---------- the level rule ----------
+test('levelFit: steepest 50 m and colour; colour only makes a run harder; GLO-30 margin on the beginner limit', () => {
+  const F = (p, src = 'ign-rgealti') => ({ pitch50: p, src });
+  assert.equal(DP.levelFit(F(22), 'B'), 'beginner');
+  assert.equal(DP.levelFit(F(22.1), 'B'), 'intermediate');
+  assert.equal(DP.levelFit(F(10), 'G'), 'beginner');
+  assert.equal(DP.levelFit(F(10), 'S'), 'beginner');
+  assert.equal(DP.levelFit(F(10), 'R'), 'intermediate', 'a gentle red is still intermediate');
+  assert.equal(DP.levelFit(F(10), 'P'), 'intermediate');
+  assert.equal(DP.levelFit(F(10), 'K'), 'advanced', 'a gentle black is still advanced');
+  assert.equal(DP.levelFit(F(35), 'R'), 'intermediate');
+  assert.equal(DP.levelFit(F(35.1), 'B'), 'advanced', 'a steep blue is advanced');
+  assert.equal(DP.levelFit(F(5), 'U'), 'advanced_plus', 'ski routes are Advanced Plus whatever the gradient');
+  assert.equal(DP.levelFit(F(18, 'glo30'), 'B'), 'intermediate', 'GLO-30: beginner limit 22 - 5');
+  assert.equal(DP.levelFit(F(17, 'glo30'), 'B'), 'beginner');
+  assert.equal(DP.levelFit(F(35, 'glo30'), 'R'), 'intermediate', 'no margin on the intermediate limit');
+  assert.equal(DP.levelFit(null, 'B'), 'intermediate', 'no facts: greens/blues on the safe side');
+  assert.equal(DP.levelFit(null, 'R'), 'advanced');
+  assert.equal(DP.levelFit(null, 'U'), 'advanced_plus');
+  assert.equal(DP.lvIdx('expert'), 3);
+});
+
+test('levelFit uses the numbers in run_facts.py and agrees with the fit of every run of every live area', () => {
+  const PY = fs.readFileSync(path.join(SRC, 'pipeline/run_facts.py'), 'utf8');
+  const num = k => +PY.match(new RegExp(`^${k} = ([\\d.]+)`, 'm'))[1];
+  assert.equal(DP.BANDS.beginner_pitch50, num('BEGINNER_PITCH50'));
+  assert.equal(DP.BANDS.intermediate_pitch50, num('INTERMEDIATE_PITCH50'));
+  assert.equal(DP.BANDS.glo30_margin, num('GLO30_MARGIN'));
+  let n = 0;
+  for (const slug of LIVE) {
+    const data = JSON.parse(fs.readFileSync(path.join(SRC, 'regions', slug, 'data.json'), 'utf8'));
+    const rf = JSON.parse(fs.readFileSync(path.join(SRC, 'regions', slug, 'run_facts.json'), 'utf8'));
+    for (const k of ['beginner_pitch50', 'intermediate_pitch50', 'glo30_margin']) assert.equal(rf.method.bands[k], DP.BANDS[k], `${slug} method.bands.${k}`);
+    data.runs.forEach((r, i) => { assert.equal(DP.levelFit(rf.facts[i], r.k), rf.facts[i].fit[0], `${slug} run ${i} ${r.n}`); n++; });
+  }
+  assert.ok(n > 1000, `${n} runs checked`);
+});
+
+// ---------- hut hours ----------
+test('hutHours: never invents hours; après-only, evenings, off-piste and out-of-season huts are not lunch stops', () => {
+  const at = (hrs, extra = {}, date = '2027-01-20', tL = H(12.5), dur = 60) => DP.hutHours(Object.assign({ hrs }, extra), date, tL, dur);
+  assert.deepEqual(at('Daily 9:00–16:30'), { known: true, open: true, why: '' });
+  assert.deepEqual(at(''), { known: false, open: true, why: '' }, 'no hours: open with the lifts as far as we know ("check hours")');
+  assert.equal(at('Après 15:00–19:00', { ap: true }).open, false);
+  assert.equal(at('Après 15:00–19:00', { ap: true }).why, 'après only');
+  assert.equal(at('', { ap: true }).why, 'après bar');
+  assert.equal(at('Not on a piste (by the road)').open, false);
+  assert.equal(at('Evenings only: fondue').why, 'evenings');
+  assert.equal(at('Kitchen 11:30–14:30', {}, '2027-01-20', H(15)).why, 'not open at lunchtime');
+  assert.equal(at('Lunch 11:30–15:00; bar 9:00–17:00').open, true);
+  const season = '4 Dec 2026–18 Apr 2027, daily 9:00–17:00';
+  assert.equal(at(season, {}, '2027-01-20').open, true);
+  assert.deepEqual(at(season, {}, '2027-04-25'), { known: true, open: false, why: 'closed on this date' });
+  assert.equal(at('Restaurant 18:30–23:00').why, 'evenings', 'evening hours only');
+  assert.equal(at('Lunch daily; dinner 19:00–22:00').open, true, 'lunch without times: check hours');
+  assert.equal(DP.hm(H(9.5)), '09:30'); assert.equal(DP.secs('08:45'), H(8.75)); assert.equal(DP.secs(100), 100); assert.equal(DP.secs('x'), null);
+});
+
+// ---------- route(): the one approved change ----------
+test('route(): without opt it is the 826d7cd route() exactly (source and behaviour)', () => {
+  const OLD = fs.readFileSync(path.join(HERE, 'fixtures/route_826d7cd.js'), 'utf8').trim();
+  const stripped = ROUTE_SRC
+    .replace('function route(src,dst,t0,day,modeR,ignoreClose,opt){', 'function route(src,dst,t0,day,modeR,ignoreClose){')
+    .replace('if(opt&&opt.runOk){const rr=V[e.to].info.run;if(rr!=null&&!opt.runOk(rr))continue}', '')
+    .replace(';if(opt&&opt.runW)w*=opt.runW(e.ref)}', '}');
+  // the comment line above route() is the only other addition
+  assert.equal(stripped, fn(OLD, 'route'));
+  const A = area({ hours: [[H(8.5), H(12)], [H(9), H(16.5)]], closedRun: [3] });
+  vm.runInContext(OLD.replace('function route(', 'function routeOld(') + ';this.routeOld=routeOld', A.W);
+  let n = 0;
+  for (let s = 0; s < A.V.length; s++) for (let d = 0; d < A.V.length; d++) for (const t of [H(8), H(11.9), H(15)]) for (const m of [null, 'easy', 'noblack']) for (const ig of [false, true]) {
+    const a = A.W.route(s, d, t, 60, m, ig), b = A.W.routeOld(s, d, t, 60, m, ig), c = A.W.route(s, d, t, 60, m, ig, {});
+    assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), `route ${s}->${d}`);
+    assert.deepEqual(JSON.parse(JSON.stringify(c)), JSON.parse(JSON.stringify(b)));
+    n++;
+  }
+  assert.ok(n > 1000);
+});
+
+test('route() opt.runOk closes the link-hop leak: a rejected run is never entered, not even through link edges', () => {
+  const { ctx, v } = area();
+  const free = ctx.route(v.v1, v.v0, H(10), 60, null, false);
+  assert.ok(free.path.some(s => s.v === v.v8), 'without opt the black short cut is quickest');
+  const safe = ctx.route(v.v1, v.v0, H(10), 60, null, false, { runOk: ri => ri !== 2 });
+  assert.ok(safe && !safe.path.some(s => s.v === v.v8 || s.v === v.v9), 'with opt it is never entered');
+  assert.equal(ctx.route(v.v2, v.v0, H(10), 60, null, false, { runOk: ri => ri === 0 }), null, 'no level-safe way: null');
+  const w = ctx.route(v.v1, v.v0, H(10), 60, null, false, { runW: ri => ri === 2 ? 50 : 1 });
+  assert.ok(!w.path.some(s => s.v === v.v8), 'runW weights run edges');
+});
+
+// ---------- planDay on the fixture ----------
+test('planDay: output shape, ride cards, lunch at an open hut, finish on time, spare before last lifts', () => {
+  const { ctx } = area();
+  const p = DP.planDay(base(), ctx);
+  for (const k of ['steps', 'lunch', 'totals', 'spareMin', 'warnings', 'groupNote', 'meetPoints', 'offPiste']) assert.ok(k in p, k);
+  for (const k of ['km', 'vert', 'lifts', 'skiMin', 'liftMin', 'breakMin']) assert.ok(Number.isFinite(p.totals[k]), k);
+  for (const s of p.steps) for (const k of ['t0', 't1', 'kind', 'name', 'mins']) assert.ok(k in s, `step ${k}`);
+  assert.ok(p.steps.some(s => s.kind === 'lift') && p.steps.some(s => s.kind === 'run'));
+  for (let i = 1; i < p.steps.length; i++) assert.ok(p.steps[i].t0 >= p.steps[i - 1].t1 - 1, 'steps in time order');
+  assert.equal(p.steps.at(-1).kind, 'finish');
+  assert.ok(p.steps.at(-1).t0 <= H(16) + 60, 'finished by the finish time');
+  assert.ok(p.spareMin >= 30, `spare ${p.spareMin}`);
+  for (const s of p.steps.filter(s => s.kind === 'lift')) assert.ok(s.t0 <= ctx.liftState(s.ref).cs - 1800, 'boarded 30+ min before the last ride');
+  assert.ok(p.cards.some(c => /^Take (Blue Chair|Red Gondola), ski .+, \d+ min$/.test(c.text)), p.cards.map(c => c.text).join(' | '));
+  assert.equal(p.lunch.hut, 'Sunny Hut', 'the hut open at lunchtime, not the après bar');
+  assert.equal(p.lunch.phone, '+39 0123 456');
+  assert.equal(p.lunch.checkHours, false);
+  const L = p.steps.find(s => s.kind === 'lunch');
+  assert.ok(L.t0 >= H(12.5) - 1800 && L.t0 <= H(12.5) + 1500, `lunch at ${DP.hm(L.t0)}`);
+  assert.ok(Number.isFinite(p.steps.find(s => s.kind === 'run').tempC), 'temperature per step from ctx.wx');
+  assert.ok(runsOf(p).every(ri => ri === 0 || ri === 1), 'intermediate: no black, no ski route');
+});
+
+test('planDay: a beginner never skis a red, black or ski route, connections included', () => {
+  const { ctx, v } = area();
+  for (const dayType of Object.keys(DP.TYPES)) {
+    const p = DP.planDay(base({ level: 'beginner', dayType }), ctx);
+    assert.ok(runsOf(p).length, dayType);
+    assert.deepEqual([...new Set(runsOf(p))], [0], dayType);
+    assert.ok(!vertsOf(p).some(x => x === v.v8 || x === v.v9 || x === v.v7), 'never enters Steep Bit or Red Devil');
+    if (dayType === 'progress') assert.ok(p.warnings.some(w => /Progress days start at Intermediate/.test(w)));
+  }
+  // no facts: blues are judged intermediate (safe side) and a beginner gets no runs
+  const nf = DP.planDay(base({ level: 'beginner' }), area({ noFacts: true }).ctx);
+  assert.equal(runsOf(nf).length, 0);
+  assert.ok(nf.warnings.some(w => /No gradient data/.test(w)) && nf.warnings.some(w => /No runs at Beginner level|no runs open at Beginner/.test(w)));
+});
+
+test('planDay: only Advanced Plus can get a ski route; advanced never does', () => {
+  const { ctx } = area();
+  for (let i = 0; i < 4; i++) {
+    const adv = DP.planDay(base({ level: 'advanced', dayType: ['classic', 'big', 'explore', 'chill'][i] }), ctx);
+    assert.ok(!runsOf(adv).includes(3));
+  }
+  const ap = DP.planDay(base({ level: 'advanced_plus', dayType: 'explore' }), ctx);
+  assert.ok(runsOf(ap).length);
+});
+
+test('planDay: lift hours and waits are obeyed exactly', () => {
+  // the Blue Chair opens at 08:30 and its last ride is 12:00; the Red Gondola runs to 16:30
+  const { ctx } = area({ hours: [[H(8.5), H(12)], [H(9), H(16.5)]] });
+  const p = DP.planDay(base({ level: 'intermediate', startTime: '08:00' }), ctx);
+  const wait = p.steps[0];
+  assert.equal(wait.kind, 'break'); assert.equal(wait.wait, true); assert.match(wait.name, /^Wait for Blue Chair/);
+  assert.equal(wait.t1, H(8.5));
+  for (const s of p.steps.filter(s => s.kind === 'lift')) {
+    const st = ctx.liftState(s.ref);
+    assert.ok(s.t0 >= st.os && s.t0 <= st.cs - 1800, `${s.name} at ${DP.hm(s.t0)}`);
+  }
+  assert.ok(p.steps.some(s => s.kind === 'lift' && s.ref === 1 && s.t0 > H(12)), 'afternoon on the Red Gondola');
+  // a beginner has only the Blue Chair: the day ends with it, and the plan says so
+  const b = DP.planDay(base({ level: 'beginner', startTime: '08:00' }), ctx);
+  assert.ok(b.steps.filter(s => s.kind === 'lift').every(s => s.ref === 0 && s.t0 <= H(11.5)));
+  assert.ok(b.warnings.some(w => /^Only \d+ min of skiing fits/.test(w)), b.warnings.join(' | '));
+});
+
+test('planDay: live closures are obeyed; no level-safe way says so', () => {
+  const closed = area({ closedLift: [0] });
+  const b = DP.planDay(base({ level: 'beginner' }), closed.ctx);
+  assert.equal(b.steps.filter(s => s.kind === 'lift').length, 0);
+  assert.ok(b.warnings.some(w => /no runs open at Beginner level today|No runs at Beginner level/.test(w)), b.warnings.join(' | '));
+  const run = area({ closedRun: [0] });
+  const i = DP.planDay(base({ level: 'intermediate' }), run.ctx);
+  assert.ok(!runsOf(i).includes(0) && runsOf(i).includes(1));
+  // finish point only reachable through a red: a beginner is told there is no way back on runs at the level
+  const f = DP.planDay(base({ level: 'beginner', start: { v: area().v.v2 }, finishPlace: { v: 0 } }), area().ctx);
+  assert.ok(f.warnings.some(w => /no way to your finish point|No way back|No runs at Beginner/i.test(w)), f.warnings.join(' | '));
+});
+
+test('planDay: lunch choices (packed, skip, quick, no hours known, unreachable hut)', () => {
+  const { ctx } = area();
+  const packed = DP.planDay(base({ lunch: { type: 'packed', at: '12:30' } }), ctx);
+  assert.equal(packed.steps.find(s => s.kind === 'lunch').name, 'Packed lunch'); assert.equal(packed.lunch.hut, null);
+  const skip = DP.planDay(base({ lunch: { type: 'skip' } }), ctx);
+  assert.ok(!skip.steps.some(s => s.kind === 'lunch') && !skip.lunch);
+  // no hours on Sunny Hut: still a lunch stop, but "check hours"; never made-up times
+  const A = area(); A.ctx.huts[0].hrs = '';
+  const ch = DP.planDay(base({ level: 'beginner' }), A.ctx);
+  assert.equal(ch.lunch.hut, 'Sunny Hut'); assert.equal(ch.lunch.checkHours, true);
+  assert.match(ch.steps.find(s => s.kind === 'lunch').note, /check hours/);
+  // the only open hut is beside the red: a beginner can't get there
+  const B = area(); B.ctx.huts[0].hrs = 'Evenings only: fondue';
+  const bl = DP.planDay(base({ level: 'beginner' }), B.ctx);
+  assert.ok(!bl.lunch || bl.lunch.hut !== 'Red Hut');
+  assert.ok(bl.warnings.some(w => /packed lunch|Lunch didn't fit/i.test(w)), bl.warnings.join(' | '));
+  const ir = DP.planDay(base({ level: 'intermediate' }), B.ctx);
+  assert.equal(ir.lunch && ir.lunch.hut, 'Red Hut', 'an intermediate can reach the hut on the red');
+});
+
+test('planDay: group mode plans to the lowest level and lists meeting points', () => {
+  const { ctx } = area();
+  const p = DP.planDay(base({ who: 'group', level: 'advanced', groupLowest: 'beginner' }), ctx);
+  assert.equal(p.level, 'beginner');
+  assert.deepEqual([...new Set(runsOf(p))], [0]);
+  assert.match(p.groupNote, /lowest level \(Beginner\)/);
+  assert.ok(p.meetPoints.some(m => m.kind === 'lift-bottom') && p.meetPoints.some(m => m.kind === 'lunch') && p.meetPoints.some(m => m.kind === 'finish'));
+  assert.ok(p.meetPoints.length <= 10);
+  const me = DP.planDay(base({ level: 'advanced' }), ctx);
+  assert.equal(me.groupNote, ''); assert.equal(me.meetPoints.length, 0);
+});
+
+test('planDay: must-do run above the level is left out with a warning', () => {
+  const { ctx } = area();
+  const p = DP.planDay(base({ level: 'intermediate', likes: { mustDo: { run: 2 } } }), ctx);
+  assert.ok(p.warnings.some(w => /Steep Bit is above the plan's level/.test(w)));
+  assert.ok(!runsOf(p).includes(2));
+});
+
+// ---------- off-piste ideas ----------
+test('off-piste ideas: only Advanced Plus + ticked + allowOffPiste; information only, with the gear and guide lines', () => {
+  const cond = (o = {}) => Object.assign({ allowOffPiste: true, current: true, danger: 2, dangerName: 'moderate', issuers: ['Test Service'], issuedAt: '2027-01-20T07:00:00Z',
+    flagged: [{ aspects: ['NE', 'N'], lower: 2200 }] }, o);
+  const plan = (c, o = {}) => DP.planDay(base(Object.assign({ level: 'advanced_plus', offPiste: true }, o)), area({ conditions: c }).ctx);
+  const ok = plan(cond());
+  const kinds = ok.offPiste.map(x => x.kind);
+  assert.ok(kinds.includes('source') && kinds.includes('flagged') && kinds.includes('note') && kinds.includes('gear') && kinds.includes('guide'), kinds.join());
+  assert.equal(ok.offPiste.find(x => x.kind === 'gear').text, 'GEAR LINE');
+  assert.equal(ok.offPiste.find(x => x.kind === 'guide').text, 'GUIDE LINE');
+  assert.match(ok.offPiste.find(x => x.kind === 'flagged').text, /^The bulletin flags N, NE slopes above 2,200 m: conditions there look unfavourable according to Test Service\.$/);
+  assert.match(ok.offPiste.find(x => x.kind === 'source').text, /^According to Test Service's bulletin issued 2027-01-20 07:00 UTC: danger level 2/);
+  const three = plan(cond({ danger: 3 })).offPiste;
+  assert.equal(three[0].kind, 'warning'); assert.equal(three[1].kind, 'guide');
+  assert.equal(three.filter(x => x.kind === 'guide').length, 1);
+  for (const [why, c, o] of [['danger 4', cond({ danger: 4 }), {}], ['danger 5', cond({ danger: 5 }), {}], ['not allowed', cond({ allowOffPiste: false }), {}],
+    ['stale', cond({ current: false }), {}], ['no suggestions', cond({ noSuggest: true }), {}], ['no bulletin', null, {}], ['unticked', cond(), { offPiste: false }],
+    ['advanced', cond(), { level: 'advanced' }], ['group lowest advanced', cond(), { who: 'group', groupLowest: 'advanced' }], ['truthy, not true', cond({ allowOffPiste: 'yes' }), {}]])
+    assert.deepEqual(plan(c, o).offPiste, [], why);
+  // never routed: the plan's steps are the same with and without the ideas
+  const without = plan(cond(), { offPiste: false });
+  assert.deepEqual(ok.steps.map(s => [s.kind, s.ref, s.t0]), without.steps.map(s => [s.kind, s.ref, s.t0]));
+});
+
+// ---------- determinism, check, replan, liftsFor ----------
+test('planDay is deterministic (fresh context or shared cache)', () => {
+  const a = DP.planDay(base({ dayType: 'explore' }), area().ctx);
+  const b = DP.planDay(base({ dayType: 'explore' }), area().ctx);
+  const A = area(); DP.planDay(base({ level: 'beginner' }), A.ctx); const c = DP.planDay(base({ dayType: 'explore' }), A.ctx);
+  assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)));
+  assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(c)));
+});
+
+test('check() and replan(): a closed lift ahead or 20+ min behind asks for a re-plan; the re-plan starts where the rider is', () => {
+  const A = area();
+  const p = DP.planDay(base({ level: 'advanced' }), A.ctx);
+  const firstLift = p.steps.find(s => s.kind === 'lift');
+  assert.deepEqual(DP.check(p, { t: firstLift.t0 }, A.ctx), { replan: false });
+  const late = DP.check(p, { t: firstLift.t0 + 1500, stepIndex: p.steps.indexOf(firstLift) }, A.ctx);
+  assert.equal(late.replan, true); assert.match(late.reason, /^25 min behind the plan$/);
+  const used = p.steps.filter(s => s.kind === 'lift' && s.t0 > H(13)).map(s => s.ref)[0];
+  A.closedLift.add(used);
+  const c = DP.check(p, { t: H(13) }, A.ctx);
+  assert.deepEqual(c, { replan: true, reason: `${A.ctx.lifts[used].n} has closed` });
+  const r = DP.replan(p, { v: 0, t: H(13), reason: c.reason }, A.ctx);
+  assert.equal(r.replanned.at, H(13)); assert.equal(r.replanned.reason, c.reason);
+  assert.ok(r.steps[0].t0 >= H(13));
+  assert.ok(!r.steps.some(s => s.kind === 'lift' && s.ref === used), 'the closed lift is left out');
+  assert.equal(r.lunch.hut, p.lunch.hut, 'lunch already had: kept, not planned again');
+  assert.ok(!r.steps.some(s => s.kind === 'lunch'));
+  // a closed run ahead
+  const B = area(); const q = DP.planDay(base({ level: 'beginner' }), B.ctx); B.closedRun.add(0);
+  assert.deepEqual(DP.check(q, { t: H(10) }, B.ctx), { replan: true, reason: '1 · Easy Street has closed' });
+});
+
+test('liftsFor: lifts with a way down at the level', () => {
+  const { ctx } = area();
+  assert.deepEqual(DP.liftsFor('beginner', ctx).map(x => x.n), ['Blue Chair']);
+  assert.deepEqual(DP.liftsFor('intermediate', ctx, { loop: true }).map(x => x.n), ['Blue Chair', 'Red Gondola']);
+  assert.deepEqual(DP.liftsFor('beginner', area({ closedLift: [0] }).ctx), []);
+});

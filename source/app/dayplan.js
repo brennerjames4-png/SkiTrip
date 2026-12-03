@@ -89,15 +89,16 @@ const DayPlan=(()=>{
   if(dm&&!/last season|not yet published|\(20\d\d\/\d\d:/.test(low.slice(0,dm.index))&&MON[dm[2]]!=null&&MON[dm[5]]!=null&&date){
    const a=Date.UTC(+dm[3],MON[dm[2]],+dm[1]),b=Date.UTC(+dm[6],MON[dm[5]],+dm[4]),d=Date.parse(date+'T00:00:00Z');
    if(d<a||d>b)return Object.assign(out,{open:false,known:true,why:'closed on this date'})}
-  const R=[];const re=/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g;let m;
+  const R=[];let eve=0;const re=/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/g;let m;
   while((m=re.exec(s))){const a=+m[1]*3600+ +m[2]*60;let b=+m[3]*3600+ +m[4]*60;if(b<=a)b+=86400;const pre=low.slice(Math.max(0,m.index-28),m.index);
-   if(a>=17*3600)continue;   // evenings
+   if(a>=17*3600){eve++;continue}   // evenings
    R.push({a,b,food:/lunch|kitchen|food|hot food/.test(pre),apres:/apr[eè]s|dj|party|music/.test(pre)&&!/lunch|kitchen|food/.test(pre)})}
   const from=/(?:daily|winter|open|kitchen)[^.;]*?from (\d{1,2}):(\d{2})/.exec(low);
   if(!R.length&&from&&+from[1]<17)R.push({a:+from[1]*3600+ +from[2]*60,b:17*3600,food:false});
   const food=R.filter(r=>r.food),day=R.filter(r=>!r.apres&&r.a<14*3600),use=food.length?food:day;
   if(use.length){out.known=true;const ok=use.some(r=>r.a<=tL+600&&r.b>=tL+Math.min(dur,45)*60);if(!ok)Object.assign(out,{open:false,why:'not open at lunchtime'});return out}
   if(R.length)return Object.assign(out,{open:false,known:true,why:'après only'});
+  if(eve&&!/lunch|daily|lift hours|with the lifts|kitchen|food/.test(low))return Object.assign(out,{open:false,known:true,why:'evenings'});
   if(h.ap&&!/lift hours|with the lifts|lunch|food|kitchen|restaurant/.test(low))return Object.assign(out,{open:false,why:'après bar'});
   if(/evenings? (only|from)|fondue/.test(low)&&!/lunch|daily \d/.test(low))return Object.assign(out,{open:false,why:'evenings'});
   return out}   // open with the lifts as far as we know: "check hours"
@@ -213,7 +214,7 @@ const DayPlan=(()=>{
   const src=vertexOf(A.start,ctx)??vertexOf({lift:0},ctx);
   const fin=vertexOf(A.finishPlace,ctx)??src;
   const plan={answers:A,level:A.levelName,dayType:A.dayType,day,date:ctx.date,steps:[],lunch:null,totals:null,spareMin:null,warnings,groupNote:'',meetPoints:[],offPiste:[],cards:[]};
-  if(src==null){warnings.push('No start point.');return finishPlan(plan)}
+  if(src==null){warnings.push('No start point.');return plan}
   const lunchKind=A.lunch.type==='skip'?null:A.lunch.type;
   const lunchMin=lunchKind?(num(A.lunch.mins)?A.lunch.mins:T.lunch[lunchKind==='quick'?'quick':lunchKind==='packed'?'packed':'hut']):0;
   // huts open around lunch, on the network, not après-only; the must-do hut first
@@ -258,7 +259,7 @@ const DayPlan=(()=>{
    // a break now?
    if(st.breaks<breakAt.length&&st.t>=breakAt[st.breaks]&&st.t+T.breakMin*60+(canFin(st.v)?toFin[st.v]:0)<=deadline-900){const s2=clone(st);s2.steps.push(breakStep(st.v,st.t,T.breakMin*60));s2.t+=T.breakMin*60;s2.breaks++;st=s2;continue}
    if(st.active>=targetHi-300)break;
-   const cand=candidates(st);let took=false;if(ctx.debug)(plan.debug||(plan.debug=[])).push({t:hm(st.t),v:st.v,n:cand.length,top:cand.slice(0,6).map(c=>({li:c.li,end:c.end,score:+c.score.toFixed(3),text:c.text}))});
+   const cand=candidates(st);let took=false;
    for(const c of cand){const s2=clone(st);const w=walk(c.path,st.t);if(w.bad.length)continue;
     if(w.t>A.tF)continue;
     // look-ahead: the finish (validated with route() once it gets near) and lunch
@@ -295,7 +296,7 @@ const DayPlan=(()=>{
    const fromHere=candidates(S0).length>0;
    warnings.push(fromHere?`No runs at ${LEVEL_NAME[A.levelName]} level from here lead back to your finish point on runs at that level. Choose a finish at the bottom of the lifts you'll ski, or plan to take a lift down at the end.`:where.size?`No runs at ${LEVEL_NAME[A.levelName]} level can be reached from your start on lifts and runs at that level. Runs at this level are in: ${[...where].join(', ')}.`:`This ski area has no runs open at ${LEVEL_NAME[A.levelName]} level today.`)}
   else if(st.active<targetLo-900&&A.tF-A.t0>4*3600)warnings.push(`Only ${Math.round(st.active/60)} min of skiing fits (a ${A.dayType} day aims for ${T.active[0]}–${T.active[1]} min): lift hours, the finish point or your level limit it.`);
-  return finishPlan(plan);
+  return plan;
 
   // ---- helpers that use the closure ----
   function breakStep(v,t,dur){const p=V[v];let near=null,nd=160;ctx.huts.forEach((h,i)=>{const d=Math.hypot(h.x-p.x,h.z-p.z);if(d<nd&&hutInfo[i].hrs.open){nd=d;near=h}});
@@ -386,7 +387,6 @@ const DayPlan=(()=>{
  }
 
  // totals, temperatures, group notes, off-piste: shared by planDay and replan
- function finishPlan(plan){return plan}
  function decorate(plan,ctx){const A=plan.answers,V=ctx.V;let km=0,vert=0,lifts=0,ski=0,lift=0,br=0,wait=0,lunch=0,walk=0;
   const wxAt=(x,z,alt,t)=>{if(!ctx.wx)return null;try{return ctx.wx(x,z,alt,ctx.dayStartMs+t*1000)}catch(e){return null}};
   for(const s of plan.steps){const d=s.t1-s.t0;
