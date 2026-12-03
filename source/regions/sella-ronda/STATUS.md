@@ -113,3 +113,84 @@ Area Head log, kept per `docs/NEXT_PHASE_FIVE_AREAS.md` section 9 (card AH). Pha
 3. **Blocked dolomitisuperski.com pages:** don't get around the 403 or the refused reads. The Builder takes the 30 placeholder and 3 missing run lengths from the OSM line on the DEM, marked "measured on the map" (as Campiglio does for runs with no official length).
 4. **Daytime freshness check** of the Open Data Hub feed: the Verifier does it during lift hours after 4 Dec.
 5. **valgardena.it fallback terms:** check before any public or paid launch. Fine for the group's own use.
+
+## Builder (Area Builder, card F), 3 Dec 2026
+
+Branch `area/sella-ronda-build`, worktree `.worktrees/build-sella` (from origin/main 6034614). Local only: nothing pushed, no
+PR, Neon untouched, no SQL run. Details, decisions, the pack-s6 cross-check and gaps in `NOTES.md`.
+
+- **Built** `region.json` (hidden; 4 season areas with their 2026/27 dates, 37 sub-areas, weather at Passo Pordoi 2239 m,
+  `live` = Open Data Hub DSS with no adapter yet, 4 trip-finder cards), `build.json` (50 m grid, 215,748 nodes, fastLoad,
+  14 village boxes from the OSM building clusters, 14 town labels), `patches.json` (115 out-of-scope ways removed, 11 OSM
+  spellings named) and `build.py` (area-local wrapper: funiculars, lift numbers repeating across valleys). Research edits by
+  `prep_research.py`, recorded in each file's `builder_edits` with the old values kept.
+- **Result:** 135 of 136 lifts drawn (Codes, a new J-bar, is not in OSM), including the 9 cable cars and 2 funiculars;
+  231 of 270 stations within ±15 m; 1 OSM line reversed (Gherdëina Ronda), turned by its official altitudes. 243 of 310
+  official runs and parks drawn (607 run pieces). Validation: Gran Risa within 5 %; Saslong −10 %, Diego +14.7 %, Sourasass
+  −19.7 % with drops within 1 %; Fodoma, La Longia and Bellunese short because OSM does not tag their whole line. 129 huts
+  (hours on all, phone on 107, 10 après), 114 town spots, 465 links (342 bus, 123 walk), 5,167 OSM buildings.
+- **Data sizes (published):** 2,432,572 bytes in 10 files, largest `osm_towns.json` 952 KB (limits 25 MB / 12 MB).
+- **Checks:** `checks/shots.py` desktop 1280 × 800 and iPhone 375 × 812: all three views, a route with a stop (Selva →
+  Rifugio Emilio Comici 45 min → Corvara, quickest 2 h 29 / easiest 2 h 36), a route over the loop (Canazei → Rifugio Plan Boè
+  → Arabba over Passo Pordoi, quickest 1 h 51, 5 lifts), a ride (Boè gondola), two hut cards, a lift card, 9 villages; no page errors (the only console lines are GPU
+  notices and the harness's blocked weather call). `checks/skiday_lap.mjs` PASS. The `navigator.webdriver` guard is untouched;
+  the ride ran only in Playwright.
+- **Published locally** with `publish.py`: `regions/sella-ronda/` (10 files), `regions/catalogue.json` (`hidden: true`),
+  root `index.html` and `source/app/index.html`, `db/migrations/009_region_catalogue_seed.sql` regenerated (006 unchanged).
+  publish.py warns that the "odhdss" live adapter does not exist yet, as intended.
+
+### Section 2 checklist
+
+Map and terrain
+- [x] 3D terrain, Overview / Walk / Follow (`*-overview`, `*-walk`, `*-follow`, `*-over2`).
+- [x] Runs from OSM checked against the official list: 243 of 310 with official name, number (Alta Badia, Arabba, Fassa) and
+  colour; lengths official where published, else measured on the map (≈, Lead decision 3).
+- [x] Lifts: type, base / top altitude, ride minutes and closing time on all 135; direction by official altitude, checked
+  against the Alta Badia map's vertical table (46 of 48 within 15 m).
+- [x] Run cards, arrows, route focus, poles, trees, cabins: shared code; seen in `*-route`, `*-hut`, `*-ride`.
+- [x] Real local sun: Europe/Rome ("Sun in the south" at 11:30).
+
+Towns
+- [x] OSM buildings and streets for every village in scope: 14 boxes (build report table); shots of 9.
+- [x] Procedural chalets only where OSM has none: none needed inside the boxes.
+- [x] Roads, bus links, walk edges: 82 roads, 342 bus + 123 walk links from the STA / Trentino lines. Bus times between stops are
+  estimates (`first_estimated`).
+
+Places
+- [x] Huts and après: 129 on the map (hours, phone, notes, après flag, elevation).
+- [x] Town spots: 114 in their own layer.
+- [x] Google Maps / Go here / Add as stop / Start here / Save place: shared card code (`*-hut`, `*-lift`).
+
+Routing and live data
+- [x] Quickest / easiest, multi-stop with stay times, lift hours (`*-route`, `*-route-easy`, `*-route-loop`; every lift step
+  shows its last ride). Season dates are set per valley (4 areas, every sub-area in one) and per lift where the research has
+  one (Padon 12 Dec, Sass Pordoi 22 Dec …); the shared router applies them. A pre-season route was not run here.
+- [ ] **Live lift and slope status: not ticked.** No adapter for the Open Data Hub DSS feed in `status.js` (shared change,
+  request 1). Lifts and runs carry the feed ids for when it exists.
+- [x] Weather chip: Passo Pordoi (shows "--°" in shots because the harness blocks Open-Meteo).
+
+Everything else
+- [x] Ski days: `node source/regions/sella-ronda/checks/skiday_lap.mjs` PASS (Col Alto, 40 min at Rifugio Col Alt, Col Alt 4,
+  Abrusé drag, Abrusé: 2 lifts, 2 runs, 1 stop).
+- [x] GPS area box: the area's own grid; nothing out of scope drawn inside it (Alpe di Siusi, Catinaccio, Buffaure and Ciampac
+  pistes removed; their lifts are not official so not drawn).
+- [x] My places, après check, route home: shared code.
+- [ ] **Plans, reservations and pins in the trip DB: not ticked.** The brief keeps me out of `db/` and SQL; no places seed was
+  written or applied.
+- [x] Trip finder: 4 `bookingTowns` cards (Val Gardena, Alta Badia, Arabba–Marmolada, Val di Fassa) with the level split,
+  description and Booking.com / Airbnb links per main town (search links not tested).
+- [x] Offline / remote areas: published to `regions/sella-ronda/`, listed hidden in the catalogue. The phone bundle path
+  (`mobile/`) was not run.
+
+### Requests for the Lead (shared code; not done here)
+
+1. **Open Data Hub DSS adapter in `status.js`** ("odhdss"): `region.json` `live` is set so publish.py warns. Feed ids are on the
+   lifts and runs in data.json.
+2. **Funiculars in the pipeline** (`build_region.py` Overpass query, `regionkit/pistes.py`): fetch `railway=funicular`; the
+   workaround is part 1 of `build.py` (same as Tignes).
+3. **Lift numbers keyed by valley** in `regionkit/pistes.py` `build_lifts` (or a build.json switch to ignore OSM refs): the
+   workaround is part 2 of `build.py`.
+4. **Shared OSM ways for run variants:** `build_runs` gives each OSM way to one official row (`by_osm`), so a run and its
+   variante listing the same way lose one of them. Split by tags here (`prep_research.py` `split_ways`).
+5. **shot.py viewport option** (`VIEW=375x812`): `checks/shot_at.py` patches the size in memory today.
+6. **The shared "unconfirmed" marker** (the Lead's own work): confirm counts are in NOTES.md, Known gaps.
