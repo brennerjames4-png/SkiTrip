@@ -284,6 +284,32 @@ def assign_runs(R, L, log):
     return len(pick)
 
 
+def ride_down(L):
+    """rideDown on lifts whose OSM way says oneway=no (ridden both ways: the valley gondolas, the Chavanette chair, the Châtel
+    village chairs). The app then routes them top -> bottom too, as Livigno's Carosello 3000. Re-runnable: earlier
+    builder-set flags are cleared first; a researcher's own rideDown is left alone."""
+    sys.path.insert(0, str(HERE.parent.parent / 'pipeline')); sys.path.insert(0, str(HERE))
+    import build as W
+    W.setup()
+    from regionkit.fetch import overpass, OSM
+    reg = json.loads((HERE / 'region.json').read_text()); cfg = json.loads((HERE / 'build.json').read_text()); bb = reg['bbox']
+    q = (f'[out:json][timeout:240][bbox:{bb["s"]},{bb["w"]},{bb["n"]},{bb["e"]}];'
+         '(way["piste:type"];relation["piste:type"];way["aerialway"];node["natural"="peak"]["name"];'
+         f'way["highway"~"^({"|".join(cfg.get("roadClasses", ["trunk", "primary", "secondary", "tertiary"]))})$"];);(._;>;);out body qt;')
+    osm = OSM(overpass(q, 'portes-du-soleil-ski')[0])
+    n = []
+    for o in L['lifts']:
+        if str(o.get('rideDown_source', '')).startswith('OpenStreetMap'):
+            for k in ('rideDown', 'rideDown_source', 'rideDown_note'): o.pop(k, None)
+        w = osm.ways.get(o.get('osm_id'))
+        if w and w['tags'].get('oneway') == 'no' and 'rideDown' not in o:
+            o['rideDown'] = True
+            o['rideDown_source'] = f"OpenStreetMap way {w['id']}: oneway=no (ridden both ways)"
+            o['rideDown_note'] = f'Area Builder {DATE} (prep_research.py ride_down): routing may ride it down; not on the official list, confirm on the lift company page.'
+            n.append(o['name'])
+    return n
+
+
 def main():
     L = load('lifts_official.json'); n = dict(rename=0, osm=0, sub=0, type=0)
     for o in L['lifts']:
@@ -298,11 +324,13 @@ def main():
     used = [(o['resort'], o['name']) for o in L['lifts'] if o.get('osm_id')]
     assert len(used) == len(OSM_ID), sorted(set(OSM_ID) - set(used))
     assert len({o['osm_id'] for o in L['lifts'] if o.get('osm_id')}) == len(used), 'an OSM way given to two lifts'
+    rd = ride_down(L)
     names = [o['name'] for o in L['lifts']]
     assert len(names) == len(set(names)), [x for x in names if names.count(x) > 1]
     note(L, f'{DATE}, Area Builder (prep_research.py): osm_id (+ osm_id_source) on {len(OSM_ID)} lifts; names of five rows that '
             'shared a name made unique (name_research keeps the old one); 18 Baby Planachaux type_letter g -> s from OSM '
             '(type_letter_research); Swiss sub_area "Remontees Champery" / "Remontees Morgins" -> the resort names (sub_area_research).')
+    if rd: note(L, f'{DATE}, Area Builder (prep_research.py ride_down): rideDown (+ rideDown_source, rideDown_note) on {len(rd)} lifts whose OSM way is oneway=no: {", ".join(rd)}.')
     save('lifts_official.json', L)
     R = load('runs_official.json'); nr = 0
     for o in R['runs']:
