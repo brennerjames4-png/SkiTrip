@@ -1,0 +1,492 @@
+{
+  "area": "sella-ronda",
+  "checked": "2026-12-03",
+  "liftAreas": {
+    "Val Gardena": [
+      "25",
+      "30",
+      "40",
+      "31",
+      "32",
+      "34",
+      "35",
+      "36",
+      "37",
+      "41",
+      "43",
+      "33",
+      "44",
+      "45",
+      "56",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "55",
+      "17",
+      "18",
+      "19",
+      "38",
+      "39",
+      "29",
+      "22",
+      "15",
+      "23",
+      "24",
+      "26",
+      "27",
+      "28",
+      "2",
+      "3",
+      "8",
+      "81",
+      "14",
+      "12",
+      "11",
+      "16",
+      "4"
+    ],
+    "Alta Badia": [
+      "1",
+      "2",
+      "13",
+      "15",
+      "14",
+      "16",
+      "17",
+      "19",
+      "20",
+      "23",
+      "29",
+      "21",
+      "32",
+      "18",
+      "34",
+      "36",
+      "37",
+      "39",
+      "40",
+      "45",
+      "46",
+      "50",
+      "49",
+      "42",
+      "5",
+      "55",
+      "4",
+      "6",
+      "3",
+      "57",
+      "54",
+      "58",
+      "56",
+      "59",
+      "11",
+      "10",
+      "7",
+      "8",
+      "9",
+      "22",
+      "30",
+      "12",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64"
+    ],
+    "Arabba-Marmolada": [
+      "1",
+      "3",
+      "9",
+      "10",
+      "11",
+      "124",
+      "125",
+      "126",
+      "127",
+      "5",
+      "6",
+      "7",
+      "8",
+      "24",
+      "31",
+      "25",
+      "28",
+      "27",
+      "41",
+      "43",
+      "13",
+      "14",
+      "12"
+    ],
+    "Val di Fassa": [
+      "101",
+      "102",
+      "130",
+      "103",
+      "104",
+      "105",
+      "106",
+      "107",
+      "108",
+      "123",
+      "162",
+      "141",
+      "152",
+      "153",
+      "154",
+      "155",
+      "151",
+      "156",
+      "161"
+    ]
+  },
+  "liftAreas_note": "Distinct numbers per sub_area in lifts_official.json order; Val Gardena 37 (Risaccia 1 and 2) and 40 (Dantercepies II gondola and Mickey Mouse carpet) are used twice, so key by sub_area + number + name there.",
+  "numberedAreas": [
+    "Alta Badia",
+    "Arabba-Marmolada",
+    "Val di Fassa"
+  ],
+  "numberedAreas_note": "Val Gardena gives numbers to almost none of its runs on DSS (names are the key); the piste map numbers only the Legendary 8. Alta Badia numbers repeat inside the valley; key by sub_area + number + name.",
+  "villages": [
+    {
+      "name": "Selva",
+      "box": [
+        46.5468,
+        11.72133,
+        46.56096,
+        11.7715
+      ],
+      "box_source": "GeoNames centre + valley-floor huts (Saltos, Cianel, Muliné, lisas' alm) on Streda La Sëlva, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "Santa Cristina",
+      "box": [
+        46.5538,
+        11.7075,
+        46.56838,
+        11.73999
+      ],
+      "box_source": "GeoNames centre only, padded 600 m each side (computed, no OSM access); widened to include the parish church point 46.5592, 11.7153 (+600 m) after verification",
+      "confirm": true
+    },
+    {
+      "name": "Ortisei",
+      "box": [
+        46.57064,
+        11.652,
+        46.59069,
+        11.70264
+      ],
+      "box_source": "GeoNames centre + huts at the Ortisei end of La Longia, padded 600 m each side (computed, no OSM access); west edge moved to 11.652 to include Bar 181 (spots.json) after verification",
+      "confirm": true
+    },
+    {
+      "name": "Corvara",
+      "box": [
+        46.53731,
+        11.86549,
+        46.55567,
+        11.89644
+      ],
+      "box_source": "GeoNames centre + Boconara hut on Str. Arlara, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "Colfosco",
+      "box": [
+        46.54351,
+        11.82856,
+        46.56899,
+        11.86397
+      ],
+      "box_source": "GeoNames centre + Edelweiss hut and Restaurant Mesoles, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "La Villa",
+      "box": [
+        46.58016,
+        11.88845,
+        46.59178,
+        11.91228
+      ],
+      "box_source": "GeoNames centre + Ütia Florian, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "San Cassiano",
+      "box": [
+        46.56461,
+        11.92827,
+        46.57539,
+        11.94395
+      ],
+      "box_source": "GeoNames centre only, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "Badia",
+      "box": [
+        46.59167,
+        11.87516,
+        46.61472,
+        11.91726
+      ],
+      "box_source": "GeoNames Pedraces (coarse) + Ütia Paraciora and Ütia L'Tamá; San Leonardo has no coordinates yet, padded 600 m each side (computed, no OSM access)",
+      "confirm": true,
+      "note": "Badia village area incl. Pedraces / San Leonardo (same name as spots.json `village`)"
+    },
+    {
+      "name": "Arabba",
+      "box": [
+        46.49218,
+        11.85327,
+        46.50541,
+        11.88268
+      ],
+      "box_source": "GeoNames centre + Rifugio Burz, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "Malga Ciapela",
+      "box": [
+        46.42194,
+        11.90107,
+        46.44243,
+        11.91941
+      ],
+      "box_source": "GeoNames centre + Baita Dovich (Marmolada cable-car base), padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "Canazei",
+      "box": [
+        46.47072,
+        11.76134,
+        46.4815,
+        11.777
+      ],
+      "box_source": "GeoNames centre only, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "Alba",
+      "box": [
+        46.45239,
+        11.7894,
+        46.46317,
+        11.80504
+      ],
+      "box_source": "GeoNames Alba-Penia only, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    },
+    {
+      "name": "Campitello",
+      "box": [
+        46.47044,
+        11.73328,
+        46.48122,
+        11.74894
+      ],
+      "box_source": "GeoNames centre only, padded 600 m each side (computed, no OSM access)",
+      "confirm": true
+    }
+  ],
+  "towns": [
+    {
+      "label": "Selva (Wolkenstein)",
+      "lat": 46.5547,
+      "lon": 11.7603,
+      "elevation": 1567,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Selva+di+Val+Gardena (village entry 'Selva', not the hamlet 'La Selva'; fixed after verification)",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Santa Cristina",
+      "lat": 46.5592,
+      "lon": 11.7153,
+      "elevation": 1428,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) parish church of Santa Cristina, https://www.geonames.org/search.html?q=Santa+Cristina+Valgardena (fixed after verification)",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Ortisei (St. Ulrich)",
+      "lat": 46.57603,
+      "lon": 11.67176,
+      "elevation": 1230,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Ortisei",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Corvara",
+      "lat": 46.55028,
+      "lon": 11.87333,
+      "elevation": 1568,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Corvara+in+Badia (coords); elevation 1568 m from https://it.wikipedia.org/wiki/Corvara_in_Badia",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Colfosco",
+      "lat": 46.5540206,
+      "lon": 11.8561363,
+      "elevation": null,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Colfosco",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "La Villa",
+      "lat": 46.58639,
+      "lon": 11.90444,
+      "elevation": 1483,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=La+Villa+Badia",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "San Cassiano",
+      "lat": 46.57,
+      "lon": 11.93611,
+      "elevation": 1537,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=San+Cassiano",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Badia (Pedraces)",
+      "lat": 46.6086,
+      "lon": 11.8944,
+      "elevation": null,
+      "kind": "town",
+      "source": "altabadia.org map link for Ustaria Posta, Pedraces (as in spots.json); fixed after verification",
+      "confirm": true,
+      "confirm_note": "Elevation not found on an official page (GeoNames gave a rounded point and 1,649 m, not credible for Pedraces).",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Arabba",
+      "lat": 46.497565,
+      "lon": 11.874847,
+      "elevation": 1601,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Arabba",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Malga Ciapela",
+      "lat": 46.427327,
+      "lon": 11.911593,
+      "elevation": 1450,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Malga+Ciapela",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Canazei",
+      "lat": 46.47611,
+      "lon": 11.76917,
+      "elevation": 1465,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Canazei",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Alba di Canazei",
+      "lat": 46.45778,
+      "lon": 11.79722,
+      "elevation": 1500,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Canazei (entry 'Alba-Penia')",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Campitello di Fassa",
+      "lat": 46.47583,
+      "lon": 11.74111,
+      "elevation": 1448,
+      "kind": "town",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Campitello+di+Fassa",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Plan de Gralba",
+      "lat": 46.5261,
+      "lon": 11.7631,
+      "elevation": 1800,
+      "kind": "place",
+      "source": "Position of the Piz Seteur hut at Plan de Gralba (huts.json, https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/piz-seteur/D5AE0187E93711D3A09D006097A8F6AC/); base altitude 1,800 m from lift 45 Piz Seteur 1 in lifts_official.json",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Passo Gardena",
+      "lat": 46.549632,
+      "lon": 11.806541,
+      "elevation": null,
+      "kind": "pass",
+      "source": "Hospiz Passo Gardena position in huts.json",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Passo Campolongo",
+      "lat": 46.519014,
+      "lon": 11.872835,
+      "elevation": 1875,
+      "kind": "pass",
+      "source": "Ütia La Tambra position in huts.json; pass height 1,875 m from https://www.suedtirolerland.it/en/leisure-activities/winter-sports/dolomiti-superski/sellaronda",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Passo Pordoi",
+      "lat": 46.487977,
+      "lon": 11.814485,
+      "elevation": 2239,
+      "kind": "pass",
+      "source": "Snack Bar Giusy in huts.json (https://www.arabba.it/en/facilities-gastronomy/food-drink/snack-bar-giusy/110-6866.html)",
+      "checked": "2026-12-03"
+    },
+    {
+      "label": "Passo Sella",
+      "lat": 46.509216,
+      "lon": 11.756889,
+      "elevation": 2180,
+      "kind": "pass",
+      "source": "Passo Sella Dolomiti Mountain Resort position in huts.json",
+      "checked": "2026-12-03"
+    }
+  ],
+  "bbox": [
+    46.41194,
+    11.64872,
+    46.62472,
+    11.96388
+  ],
+  "bbox_source": "min/max of 93 hut coordinates in huts.json (12 huts have none) plus 0.01 deg (~1.1 km) margin; computed with Python; widened to include all village boxes",
+  "origin": {
+    "lat": 46.487977,
+    "lon": 11.814485,
+    "source": "Passo Pordoi, same point as the weather point (middle of the loop)"
+  },
+  "tz": "Europe/Rome",
+  "difficulty": "it",
+  "defaults": {
+    "walk_run": {
+      "sub_area": "Alta Badia",
+      "no": "17",
+      "name": "Gran Risa"
+    },
+    "from_town": "Corvara",
+    "to_hut": "Ütia La Tambra",
+    "note": "Suggested defaults: Gran Risa is an official, sourced run; Corvara is the start town of the clockwise loop (suedtirol.info); La Tambra sits on the Passo Campolongo slopes."
+  },
+  "bbox_note": "Covers every hut, spot, town, village box and bus stop with coordinates, plus ~1 km margin (recomputed in Session 2 cross-check; was [46.42194, 11.66392, 46.62437, 11.96308])."
+}

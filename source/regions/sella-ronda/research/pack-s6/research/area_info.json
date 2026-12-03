@@ -1,0 +1,413 @@
+{
+  "area": "sella-ronda",
+  "name": "Sella Ronda (Dolomiti Superski)",
+  "checked": "2026-12-03",
+  "country": "Italy",
+  "seasons": [
+    {
+      "sub_area": "Val Gardena",
+      "open": "2026-12-04",
+      "close": "2027-04-04",
+      "notes": "DSS lift tables 3 Dec 2026. Some lifts open earlier (Puntea and Plan da Tieja on 28 Nov; Dantercepies I/II on 2 Dec; a few Selva lifts on 3 Dec). Some lifts close earlier (e.g. Campo Freina 30 Mar, Plan da Tieja and Resciesa 31 Mar, Cisles and Monte Pana chair 28 Mar). Many Selva run rows still show 2025/26 dates on DSS.",
+      "sources": [
+        "https://www.dolomitisuperski.com/en/live-info/lifts/groden-seiser-alm",
+        "https://www.valgardena.it/en/winter-holidays-dolomites/ski-resort-val-gardena/",
+        "https://www.dolomiti.it/en/lifts/val-gardena"
+      ],
+      "conflict": "valgardena.it open-lifts page shows stale 2025/26 dates for some lifts; DSS table (4 Dec 2026-4 Apr 2027) kept; valgardena.it ski-resort page and dolomiti.it agree on 4 Dec 2026-4 Apr 2027.",
+      "checked": "2026-12-03"
+    },
+    {
+      "sub_area": "Alta Badia",
+      "open": "2026-12-04",
+      "close": "2027-04-04",
+      "notes": "DSS lift tables 3 Dec 2026. Early openers: Baby La Crusc and La Crusc 1 (28 Nov). Capanna Nera opens 7 Dec, Pezzei 18 Dec. Several lifts have no DSS dates (Pralongia I/II, Crep de Mont, Pre Ciablun, Pre dai Corf, Col d'Altin, Ciampai, La Para).",
+      "sources": [
+        "https://www.dolomitisuperski.com/en/live-info/lifts/alta-badia"
+      ],
+      "conflict": null,
+      "checked": "2026-12-03"
+    },
+    {
+      "sub_area": "Arabba-Marmolada",
+      "open": "2026-12-04",
+      "close": "2027-04-04",
+      "notes": "Main Arabba lifts 4 Dec. Padon, Mesola, Sass de la Vegla, Antercrep and Campo Scuola (Marmolada) open 12 Dec. Porta Vescovo (1) and Carpazza (9) run to 18 Apr 2027; Lezuo, Fodom, Maria, Alpenrose (124-127) to 11 Apr; the rest to 4 Apr. Marmolada cable cars: the operator (funiviemarmolada.com) says \"December 2026, snow permitting\" to 4 Apr 2027; 4 Dec is the planned start reported by mondoneve.it. Confirm.",
+      "sources": [
+        "https://www.dolomitisuperski.com/en/live-info/lifts/arabba-marmolada",
+        "https://www.funiviemarmolada.com",
+        "https://www.funiviemarmolada.com/cosa-fare-in-inverno/orari-e-prezzi/",
+        "https://news.mondoneve.it/arabba-marmolada-apertura-impianti-4-dicembre-2026_31136.html"
+      ],
+      "conflict": "28 Nov vs 4 Dec for Arabba: settled in NOTES.md as 4 Dec (28 Nov is the DSS-wide start for Plan de Corones etc.). dolomiti.it Arabba page still shows 2025/26 dates (stale). Marmolada start: operator gives only \"December 2026\"; 4 Dec from mondoneve.it (planned).",
+      "checked": "2026-12-03"
+    },
+    {
+      "sub_area": "Val di Fassa",
+      "open": "2026-12-04",
+      "close": "2027-04-04",
+      "notes": "fassa.com gives 4 Dec 2026-4 Apr 2027 for the Sellaronda. Exceptions on DSS: Passo Pordoi-Sass Pordoi (103) from 22 Dec; Col de Lin (161) 20 Dec-1 Mar. Pradel-Salei (155) still shows 2025/26 dates on DSS (stale) and Avisio (162) has no dates.",
+      "sources": [
+        "https://www.dolomitisuperski.com/en/live-info/lifts/val-di-fassa-carezza",
+        "https://www.fassa.com/en/ski-lifts-slopes/ski-tours/sellaronda"
+      ],
+      "conflict": "DSS 155 Pradel-Salei shows 04/12/25-07/04/26 (stale); season assumed 4 Dec-4 Apr like the rest, confirm. dolomiti.it Val di Fassa page shows 2025/26 dates (stale).",
+      "checked": "2026-12-03"
+    }
+  ],
+  "default_lift_hours": {
+    "opens": "08:30",
+    "closes": "16:30",
+    "notes": "Most common DSS values over our 136 lifts: opening 08:30 (68 lifts; others 08:45 31, 09:00 23), closing 16:30 (59 lifts; 16:15 for 48, 16:00 for 8). Range of closing times 15:30 (Marmolada Malga-Serauta) to 17:00. Not published: Plan da Tieja (16), Avisio (162). Col de Lin (161) closes 13:00-14:00 for lunch. No in-season changes published; use per-lift times from lifts_official.json.",
+    "source": "https://www.dolomitisuperski.com/en/live-info/lifts/{groden-seiser-alm,alta-badia,arabba-marmolada,val-di-fassa-carezza} (read 3 Dec 2026; computed from lifts_official.json)"
+  },
+  "weather_point": {
+    "name": "Passo Pordoi (Snack Bar Giusy, Fodom gondola arrival)",
+    "lat": 46.487977,
+    "lon": 11.814485,
+    "elevation_m": 2239,
+    "why": "central mid-station",
+    "source": "https://www.arabba.it/en/facilities-gastronomy/food-drink/snack-bar-giusy/110-6866.html (coordinates and 2,239 m as recorded in huts.json); lies on the Sella Ronda between the four valleys",
+    "confirm": true,
+    "confirm_note": "Point chosen by us as the middle of the loop; the coordinates are the hut's, not an official weather station."
+  },
+  "description": "The Sella Ronda is a ski loop of about 40 km around the Sella massif that links Val Gardena, Alta Badia, Arabba and Val di Fassa over four passes (Gardena, Campolongo, Pordoi, Sella) on one Dolomiti Superski pass. It is rated intermediate and can be skied either way: orange signs clockwise, green anticlockwise. This pack covers the four valleys and the lifts and runs that surround the loop.",
+  "towns": [
+    {
+      "name": "Selva (Wolkenstein)",
+      "sub_area": "Val Gardena",
+      "lat": 46.5547,
+      "lon": 11.7603,
+      "elevation_m": 1567,
+      "booking_query": "Selva di Val Gardena, Italy",
+      "airbnb_query": "Selva di Val Gardena, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Selva+di+Val+Gardena (village entry 'Selva', not the hamlet 'La Selva'; fixed after verification)",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Santa Cristina",
+      "sub_area": "Val Gardena",
+      "lat": 46.5592,
+      "lon": 11.7153,
+      "elevation_m": 1428,
+      "booking_query": "Santa Cristina Val Gardena, Italy",
+      "airbnb_query": "Santa Cristina Val Gardena, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) parish church of Santa Cristina, https://www.geonames.org/search.html?q=Santa+Cristina+Valgardena (fixed after verification)",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Ortisei (St. Ulrich)",
+      "sub_area": "Val Gardena",
+      "lat": 46.57603,
+      "lon": 11.67176,
+      "elevation_m": 1230,
+      "booking_query": "Ortisei, Italy",
+      "airbnb_query": "Ortisei, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Ortisei",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Corvara",
+      "sub_area": "Alta Badia",
+      "lat": 46.55028,
+      "lon": 11.87333,
+      "elevation_m": 1568,
+      "booking_query": "Corvara in Badia, Italy",
+      "airbnb_query": "Corvara in Badia, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Corvara+in+Badia (coords); elevation 1568 m from https://it.wikipedia.org/wiki/Corvara_in_Badia",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Colfosco",
+      "sub_area": "Alta Badia",
+      "lat": 46.5540206,
+      "lon": 11.8561363,
+      "elevation_m": null,
+      "booking_query": "Colfosco, Corvara in Badia, Italy",
+      "airbnb_query": "Colfosco, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Colfosco",
+      "confirm": true,
+      "confirm_note": "elevation not found as one figure (de.wikipedia gives 1,610-1,690 m for the settlement)",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "La Villa",
+      "sub_area": "Alta Badia",
+      "lat": 46.58639,
+      "lon": 11.90444,
+      "elevation_m": 1483,
+      "booking_query": "La Villa, Badia, Italy",
+      "airbnb_query": "La Villa, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=La+Villa+Badia",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "San Cassiano",
+      "sub_area": "Alta Badia",
+      "lat": 46.57,
+      "lon": 11.93611,
+      "elevation_m": 1537,
+      "booking_query": "San Cassiano, Badia, Italy",
+      "airbnb_query": "San Cassiano, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=San+Cassiano",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Badia (Pedraces)",
+      "sub_area": "Alta Badia",
+      "lat": 46.6086,
+      "lon": 11.8944,
+      "elevation_m": null,
+      "booking_query": "Pedraces, Badia, Italy",
+      "airbnb_query": "Pedraces, Trentino-Alto Adige, Italy",
+      "source": "altabadia.org map link for Ustaria Posta, Pedraces (as in spots.json); fixed after verification",
+      "confirm": true,
+      "confirm_note": "Elevation not found on an official page (GeoNames gave a rounded point and 1,649 m, not credible for Pedraces).",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Arabba",
+      "sub_area": "Arabba-Marmolada",
+      "lat": 46.497565,
+      "lon": 11.874847,
+      "elevation_m": 1601,
+      "booking_query": "Arabba, Italy",
+      "airbnb_query": "Arabba, Veneto, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Arabba",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Malga Ciapela",
+      "sub_area": "Arabba-Marmolada",
+      "lat": 46.427327,
+      "lon": 11.911593,
+      "elevation_m": 1450,
+      "booking_query": "Malga Ciapela, Rocca Pietore, Italy",
+      "airbnb_query": "Malga Ciapela, Veneto, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Malga+Ciapela",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Canazei",
+      "sub_area": "Val di Fassa",
+      "lat": 46.47611,
+      "lon": 11.76917,
+      "elevation_m": 1465,
+      "booking_query": "Canazei, Italy",
+      "airbnb_query": "Canazei, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Canazei",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Alba di Canazei",
+      "sub_area": "Val di Fassa",
+      "lat": 46.45778,
+      "lon": 11.79722,
+      "elevation_m": 1500,
+      "booking_query": "Alba di Canazei, Italy",
+      "airbnb_query": "Alba di Canazei, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Canazei (entry 'Alba-Penia')",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Campitello di Fassa",
+      "sub_area": "Val di Fassa",
+      "lat": 46.47583,
+      "lon": 11.74111,
+      "elevation_m": 1448,
+      "booking_query": "Campitello di Fassa, Italy",
+      "airbnb_query": "Campitello di Fassa, Trentino-Alto Adige, Italy",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Campitello+di+Fassa",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Plan de Gralba",
+      "sub_area": "Val Gardena",
+      "lat": 46.5261,
+      "lon": 11.7631,
+      "elevation_m": 1800,
+      "booking_query": "Selva di Val Gardena, Italy",
+      "airbnb_query": "Selva di Val Gardena, Trentino-Alto Adige, Italy",
+      "source": "Position of the Piz Seteur hut at Plan de Gralba (huts.json, https://www.valgardena.it/en/addresses/detail-gastronomy/base/company/selva-di-val-gardena/piz-seteur/D5AE0187E93711D3A09D006097A8F6AC/); base altitude 1,800 m from lift 45 Piz Seteur 1 in lifts_official.json",
+      "confirm": true,
+      "confirm_note": "hut position used as proxy for the place",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Passo Gardena",
+      "sub_area": "Alta Badia",
+      "lat": 46.549632,
+      "lon": 11.806541,
+      "elevation_m": null,
+      "booking_query": "Passo Gardena, Italy",
+      "airbnb_query": "Colfosco, Trentino-Alto Adige, Italy",
+      "source": "Hospiz Passo Gardena position in huts.json",
+      "confirm": true,
+      "confirm_note": "elevation not recorded",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Passo Campolongo",
+      "sub_area": "Arabba-Marmolada",
+      "lat": 46.519014,
+      "lon": 11.872835,
+      "elevation_m": 1875,
+      "booking_query": "Corvara in Badia, Italy",
+      "airbnb_query": "Corvara in Badia, Trentino-Alto Adige, Italy",
+      "source": "Ütia La Tambra position in huts.json; pass height 1,875 m from https://www.suedtirolerland.it/en/leisure-activities/winter-sports/dolomiti-superski/sellaronda",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Passo Pordoi",
+      "sub_area": "Arabba-Marmolada",
+      "lat": 46.487977,
+      "lon": 11.814485,
+      "elevation_m": 2239,
+      "booking_query": "Arabba, Italy",
+      "airbnb_query": "Arabba, Veneto, Italy",
+      "source": "Snack Bar Giusy in huts.json (https://www.arabba.it/en/facilities-gastronomy/food-drink/snack-bar-giusy/110-6866.html)",
+      "confirm": true,
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Passo Sella",
+      "sub_area": "Val di Fassa",
+      "lat": 46.509216,
+      "lon": 11.756889,
+      "elevation_m": 2180,
+      "booking_query": "Passo Sella, Italy",
+      "airbnb_query": "Campitello di Fassa, Trentino-Alto Adige, Italy",
+      "source": "Passo Sella Dolomiti Mountain Resort position in huts.json",
+      "confirm": true,
+      "checked": "2026-12-03"
+    }
+  ],
+  "stats": {
+    "km_total": null,
+    "runs": null,
+    "lifts": null,
+    "by_colour": {
+      "blue": null,
+      "red": null,
+      "black": null
+    },
+    "per_valley": {
+      "Val Gardena": {
+        "km": 108,
+        "blue_km": 28.8,
+        "red_km": 52.6,
+        "black_km": 13.5,
+        "slopes": 128,
+        "lifts": 65,
+        "source": "https://www.dolomiti.it/en/lifts/val-gardena",
+        "note": "dolomiti.it 'Val Gardena' ski area; colour km sum to about 95 km, not 108; likely includes Alpe di Siusi (out of scope). valgardena.it publishes no km by colour."
+      },
+      "Alta Badia": {
+        "km": 125,
+        "blue_km": 63.4,
+        "red_km": 39.8,
+        "black_km": 4.5,
+        "slopes": 133,
+        "lifts": 61,
+        "source": "https://www.dolomiti.it/en/lifts/alta-badia",
+        "note": "Colour km sum to about 108 km. Conflict: altabadia.org says 130 km (74 blue, 47 red, 9 black) and 54 lifts (https://www.altabadia.org/en/ski/slopes-of-the-dolomites). Includes Lagazuoi side (out of scope)."
+      },
+      "Arabba-Marmolada": {
+        "km": 60,
+        "blue_km": 21.7,
+        "red_km": 31.0,
+        "black_km": 7.4,
+        "slopes": 53,
+        "lifts": 26,
+        "source": "https://www.dolomiti.it/en/lifts/arabba-marmolada",
+        "note": "dolomiti.it page shows 2025/26 season dates, so the figures may be last year's; confirm."
+      },
+      "Val di Fassa": {
+        "km": 66,
+        "blue_km": 13.0,
+        "red_km": 44.0,
+        "black_km": 7.3,
+        "slopes": 60,
+        "lifts": 42,
+        "source": "https://www.dolomiti.it/en/lifts/val-di-fassa",
+        "note": "Whole Val di Fassa (includes Ciampac, Buffaure, Catinaccio, out of scope); page shows 2025/26 dates, confirm."
+      }
+    },
+    "sella_ronda_loop_km": 39.6,
+    "sella_ronda_loop_note": "39.6 km per direction, about 26 km on skis, from altabadia.org and the suedtirol.info itinerary. Conflicts: DSS and val-gardena.com say 44 km (23 km skied, 21 km on lifts); fassa.com 'over 40 km'; valgardena.it 44 km; altabadia.org direction pages ~30 km; suedtirol.info (counter-clockwise from Selva) 49.3 km. S6: 39.6 km per direction re-confirmed on altabadia.org; the 'about 26 km on skis' part was not found there or on fassa.com: unconfirmed.",
+    "source": "dolomiti.it valley pages (aggregated from DSS), altabadia.org; dolomitisuperski.com stats pages fail in WebFetch; valgardena.it, arabba.it and fassa.com stats pages failed or gave no numbers",
+    "notes": "No official total for the four in-scope valleys; adding the valley figures would double count passes and include out-of-scope areas, so km_total/runs/lifts/by_colour stay null. Our own files for the in-scope part: lifts_official.json 136 lifts (VG 47, AB 47, AR 23, VF 19); runs_official.json 267 runs (blue 133, red 110, black 23, 1 unclassified) - by valley VG 103 (40/51/12), AB 100 (71/25/4), AR 38 (17/16/5), VF 26 (5/18/2 + 1 unclassified). Run counts include variants and links.",
+    "own_counts": {
+      "lifts": 136,
+      "runs": 267,
+      "by_colour": {
+        "blue": 133,
+        "red": 110,
+        "black": 23,
+        "unclassified": 1
+      },
+      "by_valley_runs": {
+        "Val Gardena": {
+          "total": 103,
+          "blue": 40,
+          "red": 51,
+          "black": 12
+        },
+        "Alta Badia": {
+          "total": 100,
+          "blue": 71,
+          "red": 25,
+          "black": 4
+        },
+        "Arabba-Marmolada": {
+          "total": 38,
+          "blue": 17,
+          "red": 16,
+          "black": 5
+        },
+        "Val di Fassa": {
+          "total": 25,
+          "blue": 5,
+          "red": 18,
+          "black": 2
+        }
+      },
+      "by_valley_lifts": {
+        "Val Gardena": 47,
+        "Alta Badia": 47,
+        "Arabba-Marmolada": 23,
+        "Val di Fassa": 19
+      }
+    },
+    "checked": "2026-12-03"
+  },
+  "flags": [
+    "Village-centre coordinates and elevations come from GeoNames (open gazetteer, gap-filler) except where noted; no official page with coordinates was readable. Confirm.",
+    "Weather point is a hut position, not a station.",
+    "Stats come from dolomiti.it and altabadia.org; they conflict for Alta Badia and some pages still show 2025/26 dates.",
+    "Sella Ronda loop length conflicts across sources (30 / 39.6 / 40 / 44 / 49.3 km); 39.6 km kept (altabadia.org).",
+    "Monte Pana has no sourced coordinates yet (not in towns list)."
+  ],
+  "later_adds": [
+    "Alpe di Siusi",
+    "Lagazuoi / Hidden Valley / Armentarola",
+    "Cortina",
+    "Alba-Ciampac",
+    "Pozza-Buffaure",
+    "Vigo-Catinaccio",
+    "Carezza",
+    "Great War Tour (Grande Guerra): leaves the Sella Ronda scope (DSS_GrandeGuerra_2026-2027_web.pdf)"
+  ]
+}

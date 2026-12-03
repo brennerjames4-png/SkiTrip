@@ -1,0 +1,235 @@
+{
+  "about": "Record of the Session 6 edits to Sella Ronda huts, spots, transport, day_planner and area_info (already applied in this zip). Kept for audit; apply_s6_corrections.py can re-apply them to an older copy of the pack (spots.json entries get a second confirm_note sentence if re-applied). Lifts and runs fixes are merged into lifts_official.json / runs_official.json.",
+  "checked": "2026-12-03",
+  "corrections": [
+    {
+      "file": "research/huts.json",
+      "locate": {
+        "list": "huts",
+        "match": {
+          "name": "Club Moritzino Piz La Ila"
+        }
+      },
+      "set": {
+        "confirm": true,
+        "fixed_s6": "confirm flag added only; hours value left unchanged (not disproven)"
+      },
+      "append_text": {
+        "confirm_note": "S6: the cited altabadia.org page confirms only 'dinner Wed and Sat by reservation'; the season dates and the 08:30-17:00 / 12:00-15:30 times were not on the page when re-read. Hours unconfirmed."
+      }
+    },
+    {
+      "file": "research/huts.json",
+      "locate": {
+        "list": "huts",
+        "match": {
+          "name": "Ciaulonch"
+        }
+      },
+      "set": {
+        "confirm": true,
+        "fixed_s6": "confirm flag added only"
+      },
+      "append_text": {
+        "confirm_note": "S6: valgardena.it shows 09:00-17:00 and 4 Dec 2026-4 Apr 2027 but leaves the weekday columns blank, so 'Daily' is not stated."
+      }
+    },
+    {
+      "file": "research/huts.json",
+      "locate": {
+        "list": "huts",
+        "match": {
+          "name": "Pralongiá hut"
+        }
+      },
+      "set": {
+        "ele_conflict": "altabadia.org detail page says about 2,200 m (rounded); 2157 is the DSS map label (see map_label)"
+      }
+    },
+    {
+      "file": "research/huts.json",
+      "locate": {
+        "list": "huts",
+        "match": {
+          "name": "Ütia La Tambra"
+        }
+      },
+      "append_text": {
+        "confirm_note": "S6: neither the altabadia.org nor the arabba.it page shows an elevation at re-read, so both 1,920 m and 1,820 m are unconfirmed; the phone difference is confirmed."
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "list": "lines",
+        "match": {
+          "id": "ab-466-3"
+        }
+      },
+      "set": {
+        "last": null,
+        "last_s6_candidates": "17:34 (Camping -> Mesules) and 17:42 (Mesules -> Camping) read from the flattened PDF; the earlier value 17:20 was not found",
+        "fixed_s6": "last 17:20 -> null: the PDF shows 17:34 / 17:42, direction matching uncertain (S6 verifier V4c, suedtirolmobil 466.1-3 PDF)",
+        "confirm": true
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "list": "lines",
+        "match": {
+          "id": "fa-trenino-canazei"
+        }
+      },
+      "set": {
+        "frequency": "every 15 min, morning departures 08:15-11:40 and afternoon 14:00-17:30 from Centrale",
+        "fixed_s6": "morning end 11:30 -> 11:40 (S6 verifier V4c, fassa.com trenino PDF)"
+      },
+      "append_text": {
+        "confirm_note": "S6: the 19.12.2026-14.03.2027 season appears only in the PDF file name, not in its readable text."
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "list": "lines",
+        "match": {
+          "id": "fa-4"
+        }
+      },
+      "set": {
+        "season": "Penia Princess 08:17 timetable: low season 03.12-18.12.2026 and 15.03-04.04.2027 (not continuous); high-season timetable 19.12.2026-14.03.2027",
+        "fixed_s6": "season was one range 03.12.2026-04.04.2027; the PDF has two low-season periods plus a high-season timetable (S6 verifier V4c)"
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "list": "lines",
+        "match": {
+          "id": "ab-460"
+        }
+      },
+      "append_text": {
+        "confirm_note": "S6: re-read of the 460 PDF returned 4.45 / 21.05 for Colfosco Mesules, but the table text is jumbled with day-restricted footnote runs; first/last unconfirmed."
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "list": "lines",
+        "match": {
+          "id": "pass-471"
+        }
+      },
+      "append_text": {
+        "confirm_note": "S6 (3 Dec 2026): suedtirol.info describes 471, 472 and B130 as pass services and states no season; they are absent from the suedtirolmobil 2027 timetable list. Use the wording 'not on the 2027 winter list; seasonal status unconfirmed', not 'no winter bus'. A bus 465 (Corvara via Stern / St. Kassian towards Falzarego) is on the 2027 list, 13.12.2026-16.06.2027."
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "list": "lines",
+        "match": {
+          "id": "pass-472"
+        }
+      },
+      "append_text": {
+        "confirm_note": "S6 (3 Dec 2026): suedtirol.info describes 471, 472 and B130 as pass services and states no season; they are absent from the suedtirolmobil 2027 timetable list. Use the wording 'not on the 2027 winter list; seasonal status unconfirmed', not 'no winter bus'. A bus 465 (Corvara via Stern / St. Kassian towards Falzarego) is on the 2027 list, 13.12.2026-16.06.2027."
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "list": "lines",
+        "match": {
+          "id": "pass-473"
+        }
+      },
+      "append_text": {
+        "confirm_note": "S6 (3 Dec 2026): suedtirol.info describes 471, 472 and B130 as pass services and states no season; they are absent from the suedtirolmobil 2027 timetable list. Use the wording 'not on the 2027 winter list; seasonal status unconfirmed', not 'no winter bus'. A bus 465 (Corvara via Stern / St. Kassian towards Falzarego) is on the 2027 list, 13.12.2026-16.06.2027."
+      }
+    },
+    {
+      "file": "research/transport.json",
+      "locate": {
+        "path": [
+          "gaps",
+          0
+        ]
+      },
+      "append_text_self": " S6: this gap is 'not on the 2027 winter list, seasonal status unconfirmed', not proof that no winter bus runs."
+    },
+    {
+      "file": "research/day_planner.json",
+      "locate": {
+        "list": "famous_runs",
+        "match": {
+          "name": "Saslong"
+        }
+      },
+      "set": {
+        "why": "Men's World Cup downhill course at Val Gardena; full slope 3,750 m long with 830 m drop, with the 'Camel Humps'. World Cup race days Fri 18 Dec (Super-G) and Sat 19 Dec 2026 (downhill) per saslong.org; the slope's closure dates around the races were not confirmed.",
+        "fixed_s6": "removed 'Closed 14-19 Dec 2026': only the race days 18-19 Dec are on saslong.org (S6 verifier V4c)",
+        "confirm": true,
+        "confirm_note": "Closure window around the races not published on valgardena.it or saslong.org at re-read."
+      }
+    },
+    {
+      "file": "research/day_planner.json",
+      "locate": {
+        "list": "classic_routes",
+        "match": {
+          "name": "Sella Ronda clockwise (orange)"
+        }
+      },
+      "set": {
+        "km_note": "39.6 km per direction (altabadia.org, confirmed). The 'about 26 km on skis' figure was not found on altabadia.org or fassa.com at re-read: unconfirmed. Other sources: 40, 44 (23 km skied), 30 km.",
+        "hours_note": "altabadia.org gives about 4 h clockwise and 4 h 30 min anticlockwise; fassa.com about 5-6 h. 'About 6 h (altabadia.org)' was not found there.",
+        "fixed_s6": "km_note / hours_note attribution corrected (S6 verifier V4c)"
+      }
+    },
+    {
+      "file": "research/area_info.json",
+      "locate": {
+        "path": [
+          "stats",
+          "sella_ronda_loop_note"
+        ]
+      },
+      "append_text_self": " S6: 39.6 km per direction re-confirmed on altabadia.org; the 'about 26 km on skis' part was not found there or on fassa.com: unconfirmed."
+    },
+    {
+      "file": "research/spots.json",
+      "locate": {
+        "list": "spots",
+        "match": {
+          "name": "Pizzeria Caterina"
+        }
+      },
+      "set": {
+        "confirm": true,
+        "fixed_s6": "confirm_note added only; no value changed"
+      },
+      "append_text": {
+        "confirm_note": "S6: cited altabadia.org bars list is paginated; entry not found again, unconfirmed."
+      }
+    },
+    {
+      "file": "research/spots.json",
+      "locate": {
+        "list": "spots",
+        "match": {
+          "name": "Bar Pizzeria Ariston"
+        }
+      },
+      "set": {
+        "confirm": true,
+        "fixed_s6": "confirm_note added only; no value changed"
+      },
+      "append_text": {
+        "confirm_note": "S6: cited altabadia.org bars list is paginated; entry not found again, unconfirmed."
+      }
+    }
+  ]
+}
