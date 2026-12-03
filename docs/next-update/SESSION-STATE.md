@@ -75,14 +75,15 @@ Session 5 (regression, release prep, handback, migration renumbering above). C s
 B gaps: no snow rule for 5–15 cm new snow in mild air without sun (falls back to "packed"); many table rows read "low confidence"; the table assumes a generic 30° slope without terrain shade; no Météo-France adapter (French briefs have danger + exposed aspects only, no problems).
 
 ## Owner decisions waiting
-2. **Weather accuracy:** accept the gap (inversions; French average error), or approve correcting the forecast with live station readings in the trip API (new work; France needs the Météo-France account).
-3. **Arlberg terrain:** stays "approximate" unless someone downloads the Tirol/Vorarlberg/BEV 1 m tiles by hand.
-4. Spot-check gaps for Arlberg, Campiglio, Tignes: accept, or ask for more published gradients.
-5. **Livigno evening gap:** under the strict "published ≤ 24 h ago" rule Livigno shows "No current avalanche bulletin" every evening 16:00–23:00 UTC (and French areas ~16:00–18:00). Keep, or count from when a bulletin becomes valid?
-6. **Gear line:** "In Italy this is required by law" shows in Austrian and French areas too (PLAN §7 wording). Keep, or per country?
-7. **Migration 015** (Advanced Plus) to apply on Neon at release, before the API that accepts `advanced_plus` is relied on.
-8. **Day Planner (C/STATUS.md "Owner questions" 1–9):** GLO-30 margin on the intermediate limit too? (Arlberg intermediate 27% → 17%); Arlberg beginners: "no beginner day" or Gampen with a lift down?; Progress days intermediates only?; does "Classic ~4–5 h" mean skiing + lifts?; book-ahead guess OK?; saving twice: add or replace?; re-plan offer at 20 min for every day type?; variety caps (6 laps, 60 min walking, 70% beginner lift share) right?; walking also under skiing time?; Classic shorter than Chill → show the Chill plan (now) or Classic's own with a note?
-9. **Short beginner days:** under the steepest-50 m rule one steep stretch knocks out a whole run, so gentle pieces rarely join into loops (Campiglio beginner ~30 min). Keep, or allow blues with one short steeper stretch for beginners with a "steep section" warning?
+(1, level bands, answered 3 Dec: steepest 50 m.)
+1. **Weather accuracy:** accept the gap (inversions; French average error), or approve correcting the forecast with live station readings in the trip API (new work; France needs the Météo-France account).
+2. **Arlberg terrain:** stays "approximate" unless someone downloads the Tirol/Vorarlberg/BEV 1 m tiles by hand.
+3. Spot-check gaps for Arlberg, Campiglio, Tignes: accept, or ask for more published gradients.
+4. **Livigno evening gap:** under the strict "published ≤ 24 h ago" rule Livigno shows "No current avalanche bulletin" every evening 16:00–23:00 UTC (and French areas ~16:00–18:00). Keep, or count from when a bulletin becomes valid?
+5. **Gear line:** "In Italy this is required by law" shows in Austrian and French areas too (PLAN §7 wording). Keep, or per country?
+6. **Migration 015** (Advanced Plus) to apply on Neon at release, before the API that accepts `advanced_plus` is relied on.
+7. **Day Planner (C/STATUS.md "Owner questions" 1–9):** GLO-30 margin on the intermediate limit too? (Arlberg intermediate 27% → 17%); Arlberg beginners: "no beginner day" or Gampen with a lift down?; Progress days intermediates only?; does "Classic ~4–5 h" mean skiing + lifts?; book-ahead guess OK?; saving twice: add or replace?; re-plan offer at 20 min for every day type?; variety caps (6 laps, 60 min walking, 70% beginner lift share) right?; walking also under skiing time?; Classic shorter than Chill → show the Chill plan (now) or Classic's own with a note?
+8. **Short beginner days:** under the steepest-50 m rule one steep stretch knocks out a whole run, so gentle pieces rarely join into loops (Campiglio beginner ~30 min). Keep, or allow blues with one short steeper stretch for beginners with a "steep section" warning?
 Earlier ones still open: Vorarlberg bulletin permission (Advanced Plus shows Vorarlberg facts only until then); the Météo-France API account; the held French fixtures; an Open-Meteo paid plan once the app charges money.
 
 ## Release notes for Session 5 (nothing done yet)
