@@ -47,7 +47,7 @@ function area(o = {}) {
   const v10 = vx(640, 1590, 1990, { run: 3, k: 'U' }), v11 = vx(400, 1040, 200, { run: 3, k: 'U' });
   ed(v0, v1, 'lift', { ref: 0, t: 600, d: 2060 }); ed(v0, v2, 'lift', { ref: 1, t: 480, d: 2100 });
   ed(v1, v3, 'link', { t: 5 }); ed(v3, v4, 'run', { ref: 0, k: 'B', d: 900, t: 130 }); ed(v4, v5, 'run', { ref: 0, k: 'B', d: 1100, t: 160 }); ed(v5, v0, 'link', { t: 8 });
-  ed(v2, v6, 'link', { t: 5 }); ed(v6, v7, 'run', { ref: 1, k: 'R', d: 1800, t: 240 }); ed(v7, v0, 'link', { t: 60 });
+  ed(v2, v6, 'link', { t: 5 }); ed(v6, v7, 'run', { ref: 1, k: 'R', d: 1800, t: 240 }); ed(v7, v0, o.side ? 'walk' : 'link', o.side ? { t: 60, d: 80 } : { t: 60 });
   ed(v1, v8, 'link', { t: 3 }); ed(v8, v9, 'run', { ref: 2, k: 'K', d: 900, t: 60 }); ed(v9, v4, 'link', { t: 3 });
   ed(v2, v10, 'link', { t: 5 }); ed(v10, v11, 'run', { ref: 3, k: 'U', d: 1900, t: 300 }); ed(v11, v0, 'link', { t: 40 });
   const runs = [{ n: 'Easy Street', no: '1', k: 'B', a: 'Alpha', L: 2000 }, { n: 'Red Devil', no: '2', k: 'R', a: 'Alpha', L: 1800 },
@@ -59,8 +59,18 @@ function area(o = {}) {
   const huts = [{ n: 'Sunny Hut', hrs: 'Daily 9:00–16:30', ph: '+39 0123 456', e: 1200, x: 45, z: 1100, v: v4, walk: 12 },
     { n: 'Apres Bar', hrs: 'Après 15:00–19:00', ap: true, e: 1000, x: 5, z: 10, v: v5, walk: 5 },
     { n: 'Red Hut', hrs: 'Lunch 11:30–15:00', e: 1050, x: 600, z: 300, v: v7, walk: 10 }];
+  // o.side (C2): a third lift whose bottom is a 70 s walk (90 m) from the base, with a blue back to a point a 60 s walk (80 m)
+  // from the base, and Red Devil ending in a walk to the base, so one loop can end with a walk and the next start with one (the planner merges neighbouring connections)
+  if (o.side) {
+    const b = vx(300, 1000, -60, { lift: 2, end: 0 }), t = vx(300, 1400, 1500, { lift: 2, end: 1 });
+    const r0 = vx(310, 1390, 1480, { run: 4, k: 'B' }), r1 = vx(320, 1200, 700, { run: 4, k: 'B' }), r2 = vx(260, 1005, 60, { run: 4, k: 'B' });
+    ed(v0, b, 'walk', { t: 70, d: 90 }); ed(b, t, 'lift', { ref: 2, t: 420, d: 1600 }); ed(t, r0, 'link', { t: 4 });
+    ed(r0, r1, 'run', { ref: 4, k: 'B', d: 800, t: 120 }); ed(r1, r2, 'run', { ref: 4, k: 'B', d: 700, t: 110 }); ed(r2, v0, 'walk', { t: 60, d: 80 });
+    runs.push({ n: 'Side Run', no: '5', k: 'B', a: 'Alpha', L: 1500 }); facts.push(fact(14, 1500, 1390, 1005));
+    lifts.push({ n: 'Side Chair', t: 'c', zb: 1000, zt: 1400, a: 'Alpha' }); liftV.push([b, t]); runV.push([r0, r2]);
+  }
   // lift hours / closures, shared by the planner (liftState, runOpen) and route() (liftOpen, liftHM, runOpen)
-  const hours = o.hours || [[H(8.5), H(16.5)], [H(8.5), H(16.5)]], closedLift = new Set(o.closedLift || []), closedRun = new Set(o.closedRun || []);
+  const hours = o.hours || (o.side ? [[H(8.5), H(16.5)], [H(8.5), H(16.5)], [H(8.5), H(16.5)]] : [[H(8.5), H(16.5)], [H(8.5), H(16.5)]]), closedLift = new Set(o.closedLift || []), closedRun = new Set(o.closedRun || []);
   const hm = DP.hm;
   const W = vm.createContext({
     V, adj, liftObjs: lifts.map((L, i) => ({ L: Object.assign({ _i: i }, L) })), runs: runs.map((r, i) => ({ r, _i: i })),
@@ -193,6 +203,25 @@ test('planDay: output shape, ride cards, lunch at an open hut, finish on time, s
   assert.ok(L.t0 >= H(12.5) - 1800 && L.t0 <= H(12.5) + 1500, `lunch at ${DP.hm(L.t0)}`);
   assert.ok(Number.isFinite(p.steps.find(s => s.kind === 'run').tempC), 'temperature per step from ctx.wx');
   assert.ok(runsOf(p).every(ri => ri === 0 || ri === 1), 'intermediate: no black, no ski route');
+});
+
+// (the real areas, where a loop's last walk does get merged with the next loop's first one, are checked the same way in
+// tests/dayplan/areas.test.mjs: before the C2 fix every card after such a merge was one step off)
+test('ride cards point at their own steps: one lift each, in order, starting at their first step (connections under 45 s are folded away)', () => {
+  const { ctx } = area({ side: true });
+  for (const level of ['beginner', 'intermediate', 'advanced']) for (const dayType of ['chill', 'classic', 'big', 'explore']) for (const lunch of [{ type: 'hut', at: '12:30' }, { type: 'skip' }]) {
+    const p = DP.planDay(base({ level, dayType, lunch }), ctx);
+    let prevTo = 0;
+    for (const c of p.cards) {
+      assert.ok(c.from >= prevTo && c.to > c.from && c.to <= p.steps.length, `card ${c.from}-${c.to} in order (${level} ${dayType})`);
+      const S = p.steps.slice(c.from, c.to), L = S.filter(s => s.kind === 'lift');
+      assert.ok(S[0].t0 - c.t0 > -1 && S[0].t0 - c.t0 <= 46, `card starts at its first step (${c.text}: ${DP.hm(c.t0)} vs ${DP.hm(S[0].t0)})`);
+      prevTo = c.to;
+      if (c.transfer) continue;   // "Go to the bottom of ...": no lift of its own
+      assert.equal(L.length, 1, `one lift per ride card: ${c.text} -> ${S.map(s => s.kind).join(',')}`);
+      assert.ok(c.text.startsWith('Take ' + L[0].name), `${c.text} vs ${L[0].name}`);
+    }
+  }
 });
 
 test('planDay: a beginner never skis a red, black or ski route, connections included', () => {

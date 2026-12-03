@@ -285,10 +285,13 @@ const DayPlan=(()=>{
   else if(!F.ok){F.bad.forEach(b=>warnings.push(b));if(F.t>deadline+60)warnings.push(`Getting back takes until ${hm(F.t)}, after your finish time.`)}
   if(lunchKind&&!st.lunch)warnings.push(lunchKind==='packed'?'Packed lunch: no stop planned (eat at a lift station or a picnic spot).':'Lunch didn\'t fit in this plan: no hut at your level is reachable near your lunch time.');
   else if(st.lunch&&st.lunch.failed)st.lunch=null;
-  const steps=[];for(const x of st.steps.concat(F.steps)){const l=steps[steps.length-1];
-   if(l&&x.kind==='link'&&l.kind==='link'&&!!l.bus===!!x.bus&&Math.abs(l.t1-x.t0)<1){l.t1=x.t1;l.d=(l.d||0)+(x.d||0);l.vs=l.vs.concat(x.vs.slice(1));l.mins=Math.max(1,Math.round((l.t1-l.t0)/60));continue}steps.push(x)}
+  // neighbouring connections become one step; `at` maps each old step index to its new one, so the ride cards' from / to
+  // (indexes into st.steps) still point at their own steps (C2 fix: without it every card after a merge was one step off)
+  const steps=[],at=[];for(const x of st.steps.concat(F.steps)){const l=steps[steps.length-1];
+   if(l&&x.kind==='link'&&l.kind==='link'&&!!l.bus===!!x.bus&&Math.abs(l.t1-x.t0)<1){l.t1=x.t1;l.d=(l.d||0)+(x.d||0);l.vs=l.vs.concat(x.vs.slice(1));l.mins=Math.max(1,Math.round((l.t1-l.t0)/60));at.push(steps.length-1);continue}at.push(steps.length);steps.push(x)}
   const end=F.t;steps.push({t0:end,t1:end,kind:'finish',ref:fin,name:'Finish',mins:0,vs:[fin],note:end<deadline-1200?`${Math.round((deadline-end)/60)} min before your finish time`:''});
-  plan.steps=steps;plan.lunch=st.lunch;plan.cards=st.cards||[];
+  plan.steps=steps;plan.lunch=st.lunch;
+  plan.cards=(st.cards||[]).map(c=>{let from=at[c.from]??steps.length-1;if(c.from>0&&at[c.from-1]===from)from++;const to=c.to>0?(at[c.to-1]??steps.length-2)+1:from;return Object.assign({},c,{from,to:Math.max(from,to)})});
   if(must&&(num(must.run)||num(must.lift))&&!st.mustDone&&!S0.mustDone)warnings.push('The must-do didn\'t fit: try an earlier start or a longer day.');
   {let most=0,key='';for(const [k,c] of st.used)if(c>most){most=c;key=k}
    if(most>=6&&most>=st.loops*.5){const L=ctx.lifts[+key.split('>')[0]];warnings.push(`Few runs at ${LEVEL_NAME[A.levelName]} level can be reached from here, so the plan repeats ${L.n} ${most} times. Starting in another part of the area gives more variety.`)}}

@@ -74,7 +74,7 @@ function runPlans({ n, seed, LEVELS, TYPES }) {
       if (s.kind === 'lift' && !LIFTS.has(s.ref)) { const x = c.liftState(s.ref, c.day); LIFTS.set(s.ref, [x.open, x.os, x.cs]) }
       return { k: s.kind, t0: Math.round(s.t0), t1: Math.round(s.t1), ref: s.ref, vs: s.vs, vr: (s.vs || []).map(v => c.V[v].info.run ?? -1), colour: s.colour, stretch: !!s.stretch, name: s.name, tempC: s.tempC, text: s.text }
     });
-    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer })), level: p.level, groupNote: p.groupNote, meetPoints: p.meetPoints };
+    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer, from: x.from, to: x.to, t0: Math.round(x.t0) })), level: p.level, groupNote: p.groupNote, meetPoints: p.meetPoints };
   };
   const out = [], t0 = performance.now();
   const starts = [...towns.slice(0, 2), ...[0, 1, 2].map(() => pick(bottoms))];
@@ -169,6 +169,18 @@ function checkArea(slug, R) {
       });
     }
     const loops = p.cards.filter(c => !c.transfer).length;
+    // ride cards point at their own steps (C2: after neighbouring connections were merged they were one step off)
+    let prevTo = 0;
+    for (const c of p.cards) {
+      if (!(c.from >= prevTo && c.to > c.from && c.to <= p.steps.length)) { fails.push(`${w}: card ${c.from}-${c.to} out of order`); break }
+      prevTo = c.to; const S = p.steps.slice(c.from, c.to);
+      const pv = p.steps[c.from - 1], joined = pv && pv.k === 'link' && pv.t0 <= c.t0 + 1 && pv.t1 >= c.t0 - 1;   // its first walk joined to the walk before
+      if (!joined && (S[0].t0 - c.t0 < -1 || S[0].t0 - c.t0 > 46)) {   // connections under 45 s are folded away
+        fails.push(`${w}: card "${c.text}" starts at ${c.t0}, its first step at ${S[0].t0}`); break }
+      if (c.transfer) continue;
+      const L = S.filter(s => s.k === 'lift');
+      if (L.length !== 1 || !c.text.startsWith('Take ' + L[0].name)) { fails.push(`${w}: card "${c.text}" holds ${S.map(s => s.k + (s.k === 'lift' ? ' ' + s.name : '')).join(', ')}`); break }
+    }
     if (a.dayType === 'progress') { const st = new Set(); p.steps.forEach(s => { if (s.stretch) st.add(s.t0) }); }
     // finish on time, else said
     const fin = p.steps[p.steps.length - 1], tF = +a.finishTime.slice(0, 2) * 3600 + +a.finishTime.slice(3) * 60;
