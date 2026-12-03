@@ -147,7 +147,7 @@ records keep their values.
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 17:16 UTC by `python3 source/pipeline/build_region.py skiwelt` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 03 Dec 2026 17:43 UTC by `python3 source/pipeline/build_region.py skiwelt` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 

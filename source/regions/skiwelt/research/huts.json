@@ -497,7 +497,7 @@
    "lat": 47.4979,
    "lon": 12.1978,
    "ele_m": null,
-   "hours": "7 Dec-27 Mar: daily 11:00-21:00",
+   "hours": "7 Dec-27 Mar: daily 07:30-00:00",
    "phone": "+43 53335544",
    "website": "https://www.hexenalm-soell.at",
    "apres": true,
@@ -508,7 +508,9 @@
    "confirm_note": "ele_m not in the feed; near (lift/run) not in the feed",
    "sources": [
     "https://www.skiwelt.at/en/info/hexenalm-soell/"
-   ]
+   ],
+   "hours_research": "7 Dec-27 Mar: daily 11:00-21:00",
+   "checked": "2026-12-03"
   },
   {
    "name": "Moonlight Bar",
@@ -1511,6 +1513,7 @@
  ],
  "builder_edits": [
   "3 Dec 2026 Area Builder: village Scheffau / Hopfgarten / Going written as the long town names (Scheffau am Wilden Kaiser, Hopfgarten im Brixental, Going am Wilden Kaiser) used by the spots and town labels; old value in village_research",
-  "3 Dec 2026 Area Builder: Koasa Hütt`n placed from OSM (position_source); Das Brixx and Westalp are not in OSM by name and stay off the map (no coordinates anywhere in the pack)"
+  "3 Dec 2026 Area Builder: Koasa Hütt`n placed from OSM (position_source); Das Brixx and Westalp are not in OSM by name and stay off the map (no coordinates anywhere in the pack)",
+  "3 Dec 2026 Fixer: Bar & Restaurant Hexenalm hours 07:30-00:00 daily, 7 Dec-27 Mar (skiwelt.at/en/info/hexenalm-soell/ re-read 3 Dec 2026; the Verifier's fact 18); old value in hours_research"
  ]
 }
