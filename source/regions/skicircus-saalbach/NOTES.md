@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 17:50 UTC by `python3 source/pipeline/build_region.py skicircus-saalbach` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 03 Dec 2026 17:54 UTC by `python3 source/pipeline/build_region.py skicircus-saalbach` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -17,7 +17,7 @@ Generated 03 Dec 2026 17:50 UTC by `python3 source/pipeline/build_region.py skic
 - Grid 438 × 346 = 151,548 nodes at 50 m over bbox s 47.34 w 12.485 n 47.495 e 12.775.
 - Height range 717–2564 m. `hm.txt` is Uint16 of (h − 500) × 10, so it covers 500–7053 m: no clipping.
 - Tree cover by height band (WorldCover): 700: 29%; 800: 42%; 900: 51%; 1000: 66%; 1100: 68%; 1200: 71%; 1300: 68%; 1400: 67%; 1500: 63%; 1600: 56%; 1700: 37%; 1800: 16%; 1900: 4%; 2000: 1%; 2100: 0%; 2200: 0%; 2300: 0%; 2400: 0%.
-- Fast load (`build.json` fastLoad): 16,041 of 37,496 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+- Fast load (`build.json` fastLoad): 16,037 of 37,496 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
 
 ### Lifts: official altitudes vs terrain
 
@@ -146,13 +146,13 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Bergstadl | — | 1489 |
 | Breitfussalm | 1740 | 1679 |
 | Winkler Alm | 1520 | 1520 |
-| Ellmaualm | 1506 | 1047 |
+| Ellmaualm | 1506 | 1500 |
 | Gerstreitalm | — | 1260 |
 | Hintermaisalm | — | 1323 |
 | Lindlingalm | — | 1297 |
 | Ossmannalm | — | 1552 |
 | Pfefferalm | — | 1357 |
-| Wieseralm | 1500 | 1060 |
+| Wieseralm | 1500 | 1476 |
 | Rosswaldhütte | 1600 | 1550 |
 | Die Alm 1350 | 1350 | 1374 |
 | Xandl Stadl | — | 1102 |
@@ -221,12 +221,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Mismatch log
 
-- **hut / altitude** (6)
+- **hut / altitude** (4)
   - Panorama Alm: published 1650 m, terrain 1618 m at its position
   - Westernstadl: published 1400 m, terrain 1447 m at its position
   - Breitfussalm: published 1740 m, terrain 1679 m at its position
-  - Ellmaualm: published 1506 m, terrain 1047 m at its position
-  - Wieseralm: published 1500 m, terrain 1060 m at its position
   - Rosswaldhütte: published 1600 m, terrain 1550 m at its position
 - **hut / not-placed** (2)
   - Hütten-Gaudi: no fixed position (map: false or no lat/lon), left off the map

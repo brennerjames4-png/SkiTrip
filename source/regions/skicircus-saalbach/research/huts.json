@@ -575,8 +575,8 @@
    "name": "Ellmaualm",
    "sub_area": "Hinterglemm",
    "village": null,
-   "lat": 47.378358,
-   "lon": 12.5941687,
+   "lat": 47.3488233,
+   "lon": 12.5789707,
    "ele_m": 1506,
    "hours": "Opens with the lifts; call ahead",
    "phone": "+43 676 30 658 60",
@@ -589,7 +589,10 @@
     "https://www.saalbach.com/en/service/infrastructure/ellmaualm_a_1246",
     "https://www.saalbach.com/en/service/gastronomy/winter-huts",
     "https://www.saalbach.com/en/download__9564856"
-   ]
+   ],
+   "lat_research": 47.378358,
+   "lon_research": 12.5941687,
+   "position_source": "Area Builder 3 Dec 2026: OSM node 544213696 (amenity=restaurant, name Ellmaualm), 60 m from the B5 Zehner 6er bottom station the pack names, terrain 1506 m as the pack's note says; the pack's point (Hinterglemm village, by the Ellmauhof hotel, terrain 1047 m) kept in lat_research / lon_research"
   },
   {
    "name": "Gerstreitalm",
@@ -696,8 +699,8 @@
    "name": "Wieseralm",
    "sub_area": "Hinterglemm",
    "village": null,
-   "lat": 47.3758907,
-   "lon": 12.5868946,
+   "lat": 47.3882047,
+   "lon": 12.5882171,
    "ele_m": 1500,
    "hours": "Opens with the lifts; call ahead",
    "phone": "+43 6541 6939",
@@ -710,7 +713,10 @@
     "https://www.saalbach.com/en/service/infrastructure/wieseralm_a_1350",
     "https://www.saalbach.com/en/service/gastronomy/winter-huts",
     "https://www.saalbach.com/en/download__9564856"
-   ]
+   ],
+   "lat_research": 47.3758907,
+   "lon_research": 12.5868946,
+   "position_source": "Area Builder 3 Dec 2026: OSM way 129229821 (amenity=restaurant, name Wieseralm), centre of the building, 81 m from the D1b Reiterkogel II bottom station the pack names, terrain 1491 m ('about 1,500 m' in the pack's note); the pack's point (Hinterglemm village, by the Wiesergut hotel, terrain 1060 m) kept in lat_research / lon_research"
   },
   {
    "name": "Rosswaldhütte",
@@ -1486,6 +1492,6 @@
   }
  ],
  "builder_edits": [
-  "3 Dec 2026, Area Builder (prep_research.py): lat/lon + position_source from OSM for Limbergalm, Thurneralm, Hochwartalm, Hecherhütte, Hochhörndler Hütte and Forsthofalm (Leogang); Hütten-Gaudi and Schanteihütte have no OSM match and stay without coordinates."
+  "3 Dec 2026, Area Builder (prep_research.py): lat/lon + position_source from OSM for Limbergalm, Thurneralm, Hochwartalm, Hecherhütte, Hochhörndler Hütte and Forsthofalm (Leogang); Hütten-Gaudi and Schanteihütte have no OSM match and stay without coordinates. Ellmaualm and Wieseralm moved from the pack's village points to OSM at the height the pack's notes give (old point in lat_research / lon_research, basis in position_source)."
  ]
 }

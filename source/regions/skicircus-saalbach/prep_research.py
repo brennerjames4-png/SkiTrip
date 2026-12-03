@@ -32,6 +32,11 @@ Edits (3 Dec 2026):
                        match by name inside the map box, near the lift or run the pack names (position_source on each):
                        Limbergalm, Thurneralm, Hochwartalm, Hecherhütte, Hochhörndler Hütte, Forsthofalm (Leogang). Hütten-Gaudi
                        and Schanteihütte are not in OSM by name and stay off the map.
+                       Two huts moved from the pack's point to OSM (old point kept in lat_research / lon_research): Ellmaualm
+                       and Wieseralm. The pack's points are in Hinterglemm village (by the Ellmauhof and Wiesergut hotels), 450 m
+                       below the heights the pack's own notes give (1,506 m; about 1,500 m). OSM's only restaurant of each name is
+                       at that height by the lift the pack names (Ellmaualm 60 m from the B5 Zehner 6er bottom station, terrain
+                       1506 m; Wieseralm 81 m from the D1b Reiterkogel II bottom station, terrain 1491 m).
 """
 import json, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
@@ -102,6 +107,11 @@ HUT_OSM = {
     'Forsthofalm (Leogang)': (47.4362057, 12.7086923, "OSM way 219655004 (tourism=hotel, name 'Holzhotel Forsthofalm'), centre of the building: the pack describes a wooden-style hotel at Hütten 37 on the slopes; the only Forsthofalm in Leogang (OSM's other Forsthofalm, node 552386995, is a hut at the head of the Glemmtal)"),
 }
 
+HUT_MOVE = {
+    'Ellmaualm': (47.3488233, 12.5789707, "OSM node 544213696 (amenity=restaurant, name Ellmaualm), 60 m from the B5 Zehner 6er bottom station the pack names, terrain 1506 m as the pack's note says; the pack's point (Hinterglemm village, by the Ellmauhof hotel, terrain 1047 m) kept in lat_research / lon_research"),
+    'Wieseralm': (47.3882047, 12.5882171, "OSM way 129229821 (amenity=restaurant, name Wieseralm), centre of the building, 81 m from the D1b Reiterkogel II bottom station the pack names, terrain 1491 m ('about 1,500 m' in the pack's note); the pack's point (Hinterglemm village, by the Wiesergut hotel, terrain 1060 m) kept in lat_research / lon_research"),
+}
+
 
 def lifts():
     d = load('lifts_official.json')
@@ -154,9 +164,14 @@ def huts():
         e = HUT_OSM.get(h['name'])
         if e and (h.get('lat') is None or h.get('position_source')):
             h['lat'], h['lon'] = e[0], e[1]; h['position_source'] = f'Area Builder {DATE}: ' + e[2]
+        m = HUT_MOVE.get(h['name'])
+        if m and 'lat_research' not in h:
+            h['lat_research'], h['lon_research'] = h['lat'], h['lon']
+            h['lat'], h['lon'] = m[0], m[1]; h['position_source'] = f'Area Builder {DATE}: ' + m[2]
     note(d, f"{DATE}, Area Builder (prep_research.py): lat/lon + position_source from OSM for Limbergalm, Thurneralm, Hochwartalm, "
             "Hecherhütte, Hochhörndler Hütte and Forsthofalm (Leogang); Hütten-Gaudi and Schanteihütte have no OSM match and stay "
-            "without coordinates.")
+            "without coordinates. Ellmaualm and Wieseralm moved from the pack's village points to OSM at the height the pack's notes give "
+            "(old point in lat_research / lon_research, basis in position_source).")
     save('huts.json', d)
 
 
