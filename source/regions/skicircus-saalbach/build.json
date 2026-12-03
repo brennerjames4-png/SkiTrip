@@ -1,0 +1,209 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run it through build.py (python source/regions/skicircus-saalbach/build.py), which reads a run number written at the start of an OSM name and gives every numbered official run its display name ('Run 162', 'Ski route 103d'; see build.py). step: terrain grid (m). liftAreas: the pack's build_hints (lift code -> sub-area), except A10 Bergfriedlift, A11 Wieshoflift and A12 Mitteregglift, which the pack put in Saalbach (inferred, confirm) and the OSM map places at the east end of Hinterglemm (NOTES, Decisions 4). numberedAreas: all five; the Skicircus codes are unique across the whole area, so numbersUnique is on. villages: boxes [s, w, n, e] for OSM buildings and streets from checks/village_boxes.py (2nd-98th percentile of the OSM buildings round each village + 60 m). towns: labels at the main lift's valley station of each village (routing endpoints). walkLinkM: walk links between lift-access bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "step": 50,
+ "stepNote": "50 m: the box is about 22 x 17 km (Fieberbrunn and the Glemmtal head in the west to Leogang in the east), 440 x 346 = 152k nodes (SkiWelt 178k at 50 m). Each area is downloaded on its own, so the published area should stay at or under about 2.5 MB.",
+ "liftAreas": {
+  "Saalbach": [
+   "A1",
+   "A2",
+   "A5",
+   "A6",
+   "G1",
+   "G2",
+   "G3",
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "H5",
+   "H6",
+   "I1",
+   "I2",
+   "I3",
+   "I4",
+   "I5"
+  ],
+  "Hinterglemm": [
+   "A3",
+   "A4",
+   "A7",
+   "A8",
+   "A9",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "C1",
+   "C2",
+   "C3",
+   "D1",
+   "D1b",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "A10",
+   "A11",
+   "A12"
+  ],
+  "Fieberbrunn": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8"
+  ],
+  "Viehhofen": [
+   "I6"
+  ],
+  "Leogang": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L8",
+   "L9",
+   "L10",
+   "L11",
+   "L12",
+   "L13"
+  ]
+ },
+ "numberedAreas": [
+  "Saalbach",
+  "Hinterglemm",
+  "Leogang",
+  "Fieberbrunn",
+  "Viehhofen"
+ ],
+ "numbersUnique": true,
+ "villages": [
+  {
+   "n": "Saalbach",
+   "box": [
+    47.3881,
+    12.6246,
+    47.3973,
+    12.6482
+   ]
+  },
+  {
+   "n": "Hinterglemm",
+   "box": [
+    47.3678,
+    12.5816,
+    47.3847,
+    12.6074
+   ]
+  },
+  {
+   "n": "Vorderglemm",
+   "box": [
+    47.3752,
+    12.672,
+    47.3833,
+    12.6845
+   ]
+  },
+  {
+   "n": "Viehhofen",
+   "box": [
+    47.3648,
+    12.7259,
+    47.37,
+    12.7434
+   ]
+  },
+  {
+   "n": "Leogang",
+   "box": [
+    47.4302,
+    12.7073,
+    47.448,
+    12.7742
+   ]
+  },
+  {
+   "n": "Fieberbrunn",
+   "box": [
+    47.4669,
+    12.5355,
+    47.4796,
+    12.5608
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Saalbach",
+   "lat": 47.3903,
+   "lon": 12.6353,
+   "k": "town"
+  },
+  {
+   "n": "Hinterglemm",
+   "lat": 47.3754,
+   "lon": 12.5893,
+   "k": "town"
+  },
+  {
+   "n": "Vorderglemm",
+   "lat": 47.3788,
+   "lon": 12.676,
+   "k": "town"
+  },
+  {
+   "n": "Viehhofen",
+   "lat": 47.3663,
+   "lon": 12.7358,
+   "k": "town"
+  },
+  {
+   "n": "Leogang",
+   "lat": 47.4392,
+   "lon": 12.7188,
+   "k": "town"
+  },
+  {
+   "n": "Leogang (Steinbergbahn)",
+   "lat": 47.4395,
+   "lon": 12.7331,
+   "k": "town"
+  },
+  {
+   "n": "Fieberbrunn",
+   "lat": 47.4672,
+   "lon": 12.5511,
+   "k": "town"
+  },
+  {
+   "n": "Leogang village centre",
+   "lat": 47.4386,
+   "lon": 12.7599,
+   "k": "place"
+  }
+ ],
+ "walkLinkM": 1200,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 2000,
+ "townsNote": "Town labels sit at the valley station of each village's main lift (OSM): Saalbach A1 Schattberg X-press I, Hinterglemm B1 12er KOGEL I, Vorderglemm I1 Schönleitenbahn I, Leogang L1 Asitzbahn I (Hütten), Leogang (Steinbergbahn) L3, Fieberbrunn F1 Streuböden I. Viehhofen at its OSM place node (run 168 ends 50 m away; I6 practice lift). Leogang village centre as a place label at its OSM place node (the L12 Schanteilift practice lift is there; the main lifts start 2-3 km west)."
+}
