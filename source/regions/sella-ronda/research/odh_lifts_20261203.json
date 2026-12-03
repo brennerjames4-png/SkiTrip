@@ -1,0 +1,3006 @@
+{
+ "_doc": "Open Data Hub (tourism.opendatahub.com, CC0) DSS lift records, read 3 Dec 2026 by the Area Builder (one GET per lift: https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A<live_id>). Extract: name, LastChange, station altitudes, operation schedules. Used by prep_research.py odh_sources() to replace archive-copy sources (Lead decision, 3 Dec 2026).",
+ "read": "2026-12-03",
+ "lifts": {
+  "3_296": {
+   "id": "urn:odhactivitypoi:dss:lift:3_296",
+   "name": "Col Alto",
+   "last_change": "2026-12-02T18:00:15.8321313+00:00",
+   "alt_low_m": 1560.0,
+   "alt_high_m": 1980.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_297": {
+   "id": "urn:odhactivitypoi:dss:lift:3_297",
+   "name": "Braia Fraida",
+   "last_change": "2026-12-02T18:00:15.8980927+00:00",
+   "alt_low_m": 1905.0,
+   "alt_high_m": 2028.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:45",
+       "17:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_298": {
+   "id": "urn:odhactivitypoi:dss:lift:3_298",
+   "name": "Capanna Nera",
+   "last_change": "2026-12-02T18:00:15.9575477+00:00",
+   "alt_low_m": 1611.0,
+   "alt_high_m": 1726.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-07",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_299": {
+   "id": "urn:odhactivitypoi:dss:lift:3_299",
+   "name": "Pralongiá  I",
+   "last_change": "2026-12-02T18:00:16.0244903+00:00",
+   "alt_low_m": 1730.0,
+   "alt_high_m": 1880.0,
+   "schedule": []
+  },
+  "3_300": {
+   "id": "urn:odhactivitypoi:dss:lift:3_300",
+   "name": "Pralongiá",
+   "last_change": "2026-12-02T18:00:16.1204412+00:00",
+   "alt_low_m": 1714.0,
+   "alt_high_m": 2024.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_301": {
+   "id": "urn:odhactivitypoi:dss:lift:3_301",
+   "name": "Pralongiá  II",
+   "last_change": "2026-12-02T18:00:16.2260771+00:00",
+   "alt_low_m": 1897.0,
+   "alt_high_m": 2130.0,
+   "schedule": []
+  },
+  "3_302": {
+   "id": "urn:odhactivitypoi:dss:lift:3_302",
+   "name": "Crep de Mont",
+   "last_change": "2026-12-02T18:00:16.2905225+00:00",
+   "alt_low_m": 1704.0,
+   "alt_high_m": 1958.0,
+   "schedule": []
+  },
+  "3_303": {
+   "id": "urn:odhactivitypoi:dss:lift:3_303",
+   "name": "Boé",
+   "last_change": "2026-12-02T18:00:16.3481083+00:00",
+   "alt_low_m": 1541.0,
+   "alt_high_m": 2194.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_304": {
+   "id": "urn:odhactivitypoi:dss:lift:3_304",
+   "name": "Vallon",
+   "last_change": "2026-12-02T18:00:16.410247+00:00",
+   "alt_low_m": 2195.0,
+   "alt_high_m": 2525.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:45",
+       "17:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_305": {
+   "id": "urn:odhactivitypoi:dss:lift:3_305",
+   "name": "Arlara",
+   "last_change": "2026-12-02T18:00:16.4707253+00:00",
+   "alt_low_m": 1701.0,
+   "alt_high_m": 2041.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_306": {
+   "id": "urn:odhactivitypoi:dss:lift:3_306",
+   "name": "Costoratta",
+   "last_change": "2026-12-02T18:00:16.5202292+00:00",
+   "alt_low_m": 1844.0,
+   "alt_high_m": 2061.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_307": {
+   "id": "urn:odhactivitypoi:dss:lift:3_307",
+   "name": "Incisa",
+   "last_change": "2026-12-02T18:00:16.5803136+00:00",
+   "alt_low_m": 1871.0,
+   "alt_high_m": 2079.0,
+   "schedule": []
+  },
+  "3_308": {
+   "id": "urn:odhactivitypoi:dss:lift:3_308",
+   "name": "Costes da l'Ega",
+   "last_change": "2026-12-02T18:00:16.6889366+00:00",
+   "alt_low_m": 1544.0,
+   "alt_high_m": 1612.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_313": {
+   "id": "urn:odhactivitypoi:dss:lift:3_313",
+   "name": "Pre Ciablun",
+   "last_change": "2026-12-02T18:00:16.8097732+00:00",
+   "alt_low_m": 2004.0,
+   "alt_high_m": 2021.0,
+   "schedule": []
+  },
+  "3_315": {
+   "id": "urn:odhactivitypoi:dss:lift:3_315",
+   "name": "Abrusé",
+   "last_change": "2026-12-02T18:00:16.8833705+00:00",
+   "alt_low_m": 1532.0,
+   "alt_high_m": 1588.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_316": {
+   "id": "urn:odhactivitypoi:dss:lift:3_316",
+   "name": "Borest",
+   "last_change": "2026-12-02T18:00:16.9640605+00:00",
+   "alt_low_m": 1542.0,
+   "alt_high_m": 1601.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:25"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_317": {
+   "id": "urn:odhactivitypoi:dss:lift:3_317",
+   "name": "Sodlisia",
+   "last_change": "2026-12-02T18:00:17.0284705+00:00",
+   "alt_low_m": 1573.0,
+   "alt_high_m": 1681.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_318": {
+   "id": "urn:odhactivitypoi:dss:lift:3_318",
+   "name": "Pezzei",
+   "last_change": "2026-12-02T18:00:17.0860772+00:00",
+   "alt_low_m": 1613.0,
+   "alt_high_m": 1669.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-18",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_319": {
+   "id": "urn:odhactivitypoi:dss:lift:3_319",
+   "name": "Plans",
+   "last_change": "2026-12-02T18:00:17.1419946+00:00",
+   "alt_low_m": 1663.0,
+   "alt_high_m": 1836.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:35",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_320": {
+   "id": "urn:odhactivitypoi:dss:lift:3_320",
+   "name": "Frara",
+   "last_change": "2026-12-02T18:00:17.2019753+00:00",
+   "alt_low_m": 1836.0,
+   "alt_high_m": 2220.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:35",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_321": {
+   "id": "urn:odhactivitypoi:dss:lift:3_321",
+   "name": "Col Pradat",
+   "last_change": "2026-12-02T18:00:17.2577644+00:00",
+   "alt_low_m": 1720.0,
+   "alt_high_m": 2038.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:35",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_322": {
+   "id": "urn:odhactivitypoi:dss:lift:3_322",
+   "name": "Colfosco",
+   "last_change": "2026-12-02T18:00:17.3159199+00:00",
+   "alt_low_m": 1602.0,
+   "alt_high_m": 1858.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_323": {
+   "id": "urn:odhactivitypoi:dss:lift:3_323",
+   "name": "Forcelles",
+   "last_change": "2026-12-02T18:00:17.3748484+00:00",
+   "alt_low_m": 1819.0,
+   "alt_high_m": 2122.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:35",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_325": {
+   "id": "urn:odhactivitypoi:dss:lift:3_325",
+   "name": "Stella Alpina",
+   "last_change": "2026-12-02T18:00:17.4353203+00:00",
+   "alt_low_m": 1819.0,
+   "alt_high_m": 1948.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:35",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_327": {
+   "id": "urn:odhactivitypoi:dss:lift:3_327",
+   "name": "Roby",
+   "last_change": "2026-12-02T18:00:17.4950634+00:00",
+   "alt_low_m": 1931.0,
+   "alt_high_m": 2047.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_328": {
+   "id": "urn:odhactivitypoi:dss:lift:3_328",
+   "name": "Pre dai Corf",
+   "last_change": "2026-12-02T18:00:17.6093098+00:00",
+   "alt_low_m": 1922.0,
+   "alt_high_m": 2059.0,
+   "schedule": []
+  },
+  "3_329": {
+   "id": "urn:odhactivitypoi:dss:lift:3_329",
+   "name": "Piz La Ila",
+   "last_change": "2026-12-02T18:00:17.6709365+00:00",
+   "alt_low_m": 1437.0,
+   "alt_high_m": 2084.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_330": {
+   "id": "urn:odhactivitypoi:dss:lift:3_330",
+   "name": "Bamby",
+   "last_change": "2026-12-02T18:00:17.7339997+00:00",
+   "alt_low_m": 1788.0,
+   "alt_high_m": 2078.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "08:45",
+       "17:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_331": {
+   "id": "urn:odhactivitypoi:dss:lift:3_331",
+   "name": "Ferata Gran Risa",
+   "last_change": "2026-12-02T18:00:17.7941609+00:00",
+   "alt_low_m": 1390.0,
+   "alt_high_m": 1412.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_332": {
+   "id": "urn:odhactivitypoi:dss:lift:3_332",
+   "name": "Gardenaccia",
+   "last_change": "2026-12-02T18:00:17.9090748+00:00",
+   "alt_low_m": 1432.0,
+   "alt_high_m": 1786.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_333": {
+   "id": "urn:odhactivitypoi:dss:lift:3_333",
+   "name": "La Rüa",
+   "last_change": "2026-12-02T18:00:17.9717655+00:00",
+   "alt_low_m": 1398.0,
+   "alt_high_m": 1429.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-05",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_334": {
+   "id": "urn:odhactivitypoi:dss:lift:3_334",
+   "name": "Doninz",
+   "last_change": "2026-12-02T18:00:18.0346552+00:00",
+   "alt_low_m": 1403.0,
+   "alt_high_m": 1447.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_335": {
+   "id": "urn:odhactivitypoi:dss:lift:3_335",
+   "name": "Col d'Altin",
+   "last_change": "2026-12-02T18:00:18.0998588+00:00",
+   "alt_low_m": 1403.0,
+   "alt_high_m": 1420.0,
+   "schedule": []
+  },
+  "3_336": {
+   "id": "urn:odhactivitypoi:dss:lift:3_336",
+   "name": "Colz",
+   "last_change": "2026-12-02T18:00:18.157635+00:00",
+   "alt_low_m": 1428.0,
+   "alt_high_m": 1454.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_338": {
+   "id": "urn:odhactivitypoi:dss:lift:3_338",
+   "name": "La Brancia",
+   "last_change": "2026-12-02T18:00:18.2160549+00:00",
+   "alt_low_m": 1899.0,
+   "alt_high_m": 2042.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_339": {
+   "id": "urn:odhactivitypoi:dss:lift:3_339",
+   "name": "Biok",
+   "last_change": "2026-12-02T21:01:17.5894551+00:00",
+   "alt_low_m": 1902.0,
+   "alt_high_m": 2075.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_340": {
+   "id": "urn:odhactivitypoi:dss:lift:3_340",
+   "name": "Ciampai",
+   "last_change": "2026-12-02T18:00:18.3419273+00:00",
+   "alt_low_m": 1899.0,
+   "alt_high_m": 2018.0,
+   "schedule": []
+  },
+  "3_341": {
+   "id": "urn:odhactivitypoi:dss:lift:3_341",
+   "name": "Codes",
+   "last_change": "2026-12-02T18:00:18.4020662+00:00",
+   "alt_low_m": 1951.0,
+   "alt_high_m": 2000.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_342": {
+   "id": "urn:odhactivitypoi:dss:lift:3_342",
+   "name": "Piz Sorega",
+   "last_change": "2026-12-02T18:00:18.4601837+00:00",
+   "alt_low_m": 1546.0,
+   "alt_high_m": 2001.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_344": {
+   "id": "urn:odhactivitypoi:dss:lift:3_344",
+   "name": "La Para",
+   "last_change": "2026-12-02T18:00:18.5697366+00:00",
+   "alt_low_m": 1951.0,
+   "alt_high_m": 2050.0,
+   "schedule": []
+  },
+  "3_345": {
+   "id": "urn:odhactivitypoi:dss:lift:3_345",
+   "name": "La Fraina",
+   "last_change": "2026-12-02T18:00:18.6265246+00:00",
+   "alt_low_m": 1791.0,
+   "alt_high_m": 2001.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "08:45",
+       "17:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_347": {
+   "id": "urn:odhactivitypoi:dss:lift:3_347",
+   "name": "Baby La Crusc",
+   "last_change": "2026-12-02T18:00:18.684945+00:00",
+   "alt_low_m": 1330.0,
+   "alt_high_m": 1365.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-11-28",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_348": {
+   "id": "urn:odhactivitypoi:dss:lift:3_348",
+   "name": "La Crusc 1",
+   "last_change": "2026-12-02T18:00:18.7395641+00:00",
+   "alt_low_m": 1339.0,
+   "alt_high_m": 1838.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-11-28",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_349": {
+   "id": "urn:odhactivitypoi:dss:lift:3_349",
+   "name": "La Crusc 2",
+   "last_change": "2026-12-02T18:00:18.7964705+00:00",
+   "alt_low_m": 1838.0,
+   "alt_high_m": 2022.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:45",
+       "17:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_350": {
+   "id": "urn:odhactivitypoi:dss:lift:3_350",
+   "name": "Pradüc",
+   "last_change": "2026-12-02T18:00:18.8561598+00:00",
+   "alt_low_m": 1351.0,
+   "alt_high_m": 1355.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "3_351": {
+   "id": "urn:odhactivitypoi:dss:lift:3_351",
+   "name": "Sponata",
+   "last_change": "2026-12-02T18:00:18.9217161+00:00",
+   "alt_low_m": 1353.0,
+   "alt_high_m": 1713.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_185959": {
+   "id": "urn:odhactivitypoi:dss:lift:4_185959",
+   "name": "Dantercepies II",
+   "last_change": "2026-12-02T18:00:19.0398537+00:00",
+   "alt_low_m": 2170.0,
+   "alt_high_m": 2295.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-02",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-12",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_28366637": {
+   "id": "urn:odhactivitypoi:dss:lift:4_28366637",
+   "name": "Piz Seteur 2",
+   "last_change": "2026-11-18T09:00:08.6379084+00:00",
+   "alt_low_m": 1922.0,
+   "alt_high_m": 1997.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2025-12-04",
+     "stop": "2026-04-07",
+     "times": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_355": {
+   "id": "urn:odhactivitypoi:dss:lift:4_355",
+   "name": "Ortisei-Furnes",
+   "last_change": "2026-12-02T18:00:19.1601868+00:00",
+   "alt_low_m": 1261.0,
+   "alt_high_m": 1730.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_356": {
+   "id": "urn:odhactivitypoi:dss:lift:4_356",
+   "name": "Furnes - Seceda",
+   "last_change": "2026-12-02T18:00:19.2262936+00:00",
+   "alt_low_m": 1730.0,
+   "alt_high_m": 2462.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_357": {
+   "id": "urn:odhactivitypoi:dss:lift:4_357",
+   "name": "Fermeda",
+   "last_change": "2026-12-02T18:00:19.2792582+00:00",
+   "alt_low_m": 2047.0,
+   "alt_high_m": 2519.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_358": {
+   "id": "urn:odhactivitypoi:dss:lift:4_358",
+   "name": "Gherdeina Ronda",
+   "last_change": "2026-12-02T18:00:19.3363714+00:00",
+   "alt_low_m": 1415.0,
+   "alt_high_m": 1552.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_359": {
+   "id": "urn:odhactivitypoi:dss:lift:4_359",
+   "name": "Cisles",
+   "last_change": "2026-12-02T18:00:19.3970984+00:00",
+   "alt_low_m": 1928.0,
+   "alt_high_m": 2102.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-03-28",
+     "times": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_360": {
+   "id": "urn:odhactivitypoi:dss:lift:4_360",
+   "name": "Col Raiser",
+   "last_change": "2026-12-02T18:00:19.4521648+00:00",
+   "alt_low_m": 1550.0,
+   "alt_high_m": 2096.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-05-22",
+     "stop": "2026-11-01",
+     "times": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_361": {
+   "id": "urn:odhactivitypoi:dss:lift:4_361",
+   "name": "Plan da Tieja",
+   "last_change": "2026-12-02T18:00:19.5111856+00:00",
+   "alt_low_m": 1758.0,
+   "alt_high_m": 1784.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-11-28",
+     "stop": "2027-03-31",
+     "times": [
+      [
+       "00:00",
+       "00:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_362": {
+   "id": "urn:odhactivitypoi:dss:lift:4_362",
+   "name": "Catores Martin",
+   "last_change": "2026-12-02T18:00:19.5683803+00:00",
+   "alt_low_m": 2287.0,
+   "alt_high_m": 2469.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_369": {
+   "id": "urn:odhactivitypoi:dss:lift:4_369",
+   "name": "S. Cristina - Monte Pana",
+   "last_change": "2026-12-02T18:00:19.903163+00:00",
+   "alt_low_m": 1393.0,
+   "alt_high_m": 1632.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-03-28",
+     "times": [
+      [
+       "08:30",
+       "16:20"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-06",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "08:30",
+       "16:50"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_371": {
+   "id": "urn:odhactivitypoi:dss:lift:4_371",
+   "name": "Mont de Seura",
+   "last_change": "2026-12-02T18:00:19.9658884+00:00",
+   "alt_low_m": 1629.0,
+   "alt_high_m": 2045.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-01",
+     "stop": "2026-10-11",
+     "times": [
+      [
+       "08:30",
+       "16:50"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_372": {
+   "id": "urn:odhactivitypoi:dss:lift:4_372",
+   "name": "Tschucky",
+   "last_change": "2026-12-02T18:00:20.023845+00:00",
+   "alt_low_m": 1627.0,
+   "alt_high_m": 1664.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-03-29",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_373": {
+   "id": "urn:odhactivitypoi:dss:lift:4_373",
+   "name": "Puntea",
+   "last_change": "2026-12-02T18:00:20.0905466+00:00",
+   "alt_low_m": 1624.0,
+   "alt_high_m": 1677.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-11-28",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_374": {
+   "id": "urn:odhactivitypoi:dss:lift:4_374",
+   "name": "Cendevaves",
+   "last_change": "2026-12-02T18:00:20.1775776+00:00",
+   "alt_low_m": 1637.0,
+   "alt_high_m": 1693.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-01",
+     "times": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_375": {
+   "id": "urn:odhactivitypoi:dss:lift:4_375",
+   "name": "Parallel",
+   "last_change": "2026-12-02T18:00:20.2435082+00:00",
+   "alt_low_m": 1623.0,
+   "alt_high_m": 1693.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-05",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_377": {
+   "id": "urn:odhactivitypoi:dss:lift:4_377",
+   "name": "Val",
+   "last_change": "2026-12-03T12:00:09.2439357+00:00",
+   "alt_low_m": 1615.0,
+   "alt_high_m": 1821.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_378": {
+   "id": "urn:odhactivitypoi:dss:lift:4_378",
+   "name": "Dantercepies I",
+   "last_change": "2026-12-02T18:00:20.3655805+00:00",
+   "alt_low_m": 1651.0,
+   "alt_high_m": 2170.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-02",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-12",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_379": {
+   "id": "urn:odhactivitypoi:dss:lift:4_379",
+   "name": "Costabella",
+   "last_change": "2026-12-02T18:00:20.4264126+00:00",
+   "alt_low_m": 1577.0,
+   "alt_high_m": 1755.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-12",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_380": {
+   "id": "urn:odhactivitypoi:dss:lift:4_380",
+   "name": "Nives",
+   "last_change": "2026-12-02T18:00:20.4872982+00:00",
+   "alt_low_m": 1564.0,
+   "alt_high_m": 1593.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:20"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_381": {
+   "id": "urn:odhactivitypoi:dss:lift:4_381",
+   "name": "Larciunei",
+   "last_change": "2026-12-03T12:00:09.3450066+00:00",
+   "alt_low_m": 1586.0,
+   "alt_high_m": 1625.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-05",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_382": {
+   "id": "urn:odhactivitypoi:dss:lift:4_382",
+   "name": "Cadepunt",
+   "last_change": "2026-12-02T18:00:20.623845+00:00",
+   "alt_low_m": 1586.0,
+   "alt_high_m": 1625.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:15",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_383": {
+   "id": "urn:odhactivitypoi:dss:lift:4_383",
+   "name": "Biancaneve",
+   "last_change": "2026-12-02T18:00:20.6867368+00:00",
+   "alt_low_m": 1593.0,
+   "alt_high_m": 1631.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_384": {
+   "id": "urn:odhactivitypoi:dss:lift:4_384",
+   "name": "Risaccia 1",
+   "last_change": "2026-12-02T18:00:20.7503756+00:00",
+   "alt_low_m": 1704.0,
+   "alt_high_m": 1808.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_385": {
+   "id": "urn:odhactivitypoi:dss:lift:4_385",
+   "name": "Risaccia 2",
+   "last_change": "2026-12-02T18:00:20.8115975+00:00",
+   "alt_low_m": 1704.0,
+   "alt_high_m": 1808.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_386": {
+   "id": "urn:odhactivitypoi:dss:lift:4_386",
+   "name": "Mickey Mouse",
+   "last_change": "2026-12-03T15:00:14.0097147+00:00",
+   "alt_low_m": 1560.0,
+   "alt_high_m": 1570.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-05",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_387": {
+   "id": "urn:odhactivitypoi:dss:lift:4_387",
+   "name": "Cir",
+   "last_change": "2026-12-02T18:00:20.9391085+00:00",
+   "alt_low_m": 2125.0,
+   "alt_high_m": 2299.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_388": {
+   "id": "urn:odhactivitypoi:dss:lift:4_388",
+   "name": "Val Setus",
+   "last_change": "2026-12-02T18:00:21.6530823+00:00",
+   "alt_low_m": 2152.0,
+   "alt_high_m": 2255.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_389": {
+   "id": "urn:odhactivitypoi:dss:lift:4_389",
+   "name": "Panorama",
+   "last_change": "2026-12-02T18:00:21.7113467+00:00",
+   "alt_low_m": 2126.0,
+   "alt_high_m": 2225.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_391": {
+   "id": "urn:odhactivitypoi:dss:lift:4_391",
+   "name": "Saslong",
+   "last_change": "2026-12-02T18:00:21.7696562+00:00",
+   "alt_low_m": 1430.0,
+   "alt_high_m": 1966.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-05",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_392": {
+   "id": "urn:odhactivitypoi:dss:lift:4_392",
+   "name": "Sochers/Ciampinoi",
+   "last_change": "2026-12-02T18:00:21.8250376+00:00",
+   "alt_low_m": 1963.0,
+   "alt_high_m": 2259.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-05",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_393": {
+   "id": "urn:odhactivitypoi:dss:lift:4_393",
+   "name": "Sochers",
+   "last_change": "2026-12-02T18:00:21.8979613+00:00",
+   "alt_low_m": 1949.0,
+   "alt_high_m": 2128.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-22",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_394": {
+   "id": "urn:odhactivitypoi:dss:lift:4_394",
+   "name": "Piza Pranseies",
+   "last_change": "2026-12-02T18:00:21.9586738+00:00",
+   "alt_low_m": 2036.0,
+   "alt_high_m": 2236.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-13",
+     "times": [
+      [
+       "09:00",
+       "17:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_395": {
+   "id": "urn:odhactivitypoi:dss:lift:4_395",
+   "name": "Ciampinoi",
+   "last_change": "2026-12-02T18:00:22.0171952+00:00",
+   "alt_low_m": 1571.0,
+   "alt_high_m": 2252.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-06",
+     "stop": "2026-10-11",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_396": {
+   "id": "urn:odhactivitypoi:dss:lift:4_396",
+   "name": "Campo Freina",
+   "last_change": "2026-12-02T18:00:22.0763204+00:00",
+   "alt_low_m": 1568.0,
+   "alt_high_m": 1678.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-17",
+     "stop": "2027-03-30",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_397": {
+   "id": "urn:odhactivitypoi:dss:lift:4_397",
+   "name": "Terza punta",
+   "last_change": "2026-12-02T18:00:22.131667+00:00",
+   "alt_low_m": 1575.0,
+   "alt_high_m": 1664.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_400": {
+   "id": "urn:odhactivitypoi:dss:lift:4_400",
+   "name": "Fungeia",
+   "last_change": "2026-12-02T18:00:22.1902684+00:00",
+   "alt_low_m": 1587.0,
+   "alt_high_m": 1619.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_401": {
+   "id": "urn:odhactivitypoi:dss:lift:4_401",
+   "name": "Piz Sella",
+   "last_change": "2026-12-02T18:00:22.2485516+00:00",
+   "alt_low_m": 1804.0,
+   "alt_high_m": 2249.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_402": {
+   "id": "urn:odhactivitypoi:dss:lift:4_402",
+   "name": "Piz Seteur 1",
+   "last_change": "2026-12-02T18:00:22.3091099+00:00",
+   "alt_low_m": 1793.0,
+   "alt_high_m": 2002.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-11",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_403": {
+   "id": "urn:odhactivitypoi:dss:lift:4_403",
+   "name": "Pudra",
+   "last_change": "2026-12-02T18:00:22.3683432+00:00",
+   "alt_low_m": 1760.0,
+   "alt_high_m": 1895.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-19",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_404": {
+   "id": "urn:odhactivitypoi:dss:lift:4_404",
+   "name": "Plan de Gralba",
+   "last_change": "2026-12-02T18:00:22.434027+00:00",
+   "alt_low_m": 1786.0,
+   "alt_high_m": 1871.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:15",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_405": {
+   "id": "urn:odhactivitypoi:dss:lift:4_405",
+   "name": "Piz Seteur/Sole",
+   "last_change": "2026-12-02T18:00:22.4987891+00:00",
+   "alt_low_m": 1895.0,
+   "alt_high_m": 2040.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_406": {
+   "id": "urn:odhactivitypoi:dss:lift:4_406",
+   "name": "Città  dei Sassi",
+   "last_change": "2026-12-02T18:00:22.5677971+00:00",
+   "alt_low_m": 2027.0,
+   "alt_high_m": 2251.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_407": {
+   "id": "urn:odhactivitypoi:dss:lift:4_407",
+   "name": "Gran Paradiso",
+   "last_change": "2026-12-02T18:00:22.6365026+00:00",
+   "alt_low_m": 2000.0,
+   "alt_high_m": 2209.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-11",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_408": {
+   "id": "urn:odhactivitypoi:dss:lift:4_408",
+   "name": "Comici 1",
+   "last_change": "2026-12-02T18:00:22.7032645+00:00",
+   "alt_low_m": 2012.0,
+   "alt_high_m": 2164.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_409": {
+   "id": "urn:odhactivitypoi:dss:lift:4_409",
+   "name": "Comici 2",
+   "last_change": "2026-12-02T18:00:22.7622395+00:00",
+   "alt_low_m": 2156.0,
+   "alt_high_m": 2243.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_410": {
+   "id": "urn:odhactivitypoi:dss:lift:4_410",
+   "name": "Sotsaslong",
+   "last_change": "2026-12-02T18:00:22.8609187+00:00",
+   "alt_low_m": 2007.0,
+   "alt_high_m": 2182.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-03",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "4_418": {
+   "id": "urn:odhactivitypoi:dss:lift:4_418",
+   "name": "Sasso Levante",
+   "last_change": "2026-12-02T18:00:22.9279677+00:00",
+   "alt_low_m": 2175.0,
+   "alt_high_m": 2376.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_450": {
+   "id": "urn:odhactivitypoi:dss:lift:5_450",
+   "name": "Canazei - Pecol",
+   "last_change": "2026-12-03T12:00:09.4369548+00:00",
+   "alt_low_m": 1456.0,
+   "alt_high_m": 1937.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_451": {
+   "id": "urn:odhactivitypoi:dss:lift:5_451",
+   "name": "Pecol - Col dei Rossi",
+   "last_change": "2026-12-02T18:00:25.9805617+00:00",
+   "alt_low_m": 1933.0,
+   "alt_high_m": 2382.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:40"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "08:30",
+       "17:20"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_452": {
+   "id": "urn:odhactivitypoi:dss:lift:5_452",
+   "name": "Passo Pordoi - Sass Pordoi",
+   "last_change": "2026-12-02T18:00:26.043566+00:00",
+   "alt_low_m": 2240.0,
+   "alt_high_m": 2945.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-22",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-05-14",
+     "stop": "2026-11-01",
+     "times": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_453": {
+   "id": "urn:odhactivitypoi:dss:lift:5_453",
+   "name": "Pian Frataces - Gherdecia",
+   "last_change": "2026-12-02T18:00:26.1215336+00:00",
+   "alt_low_m": 1726.0,
+   "alt_high_m": 2202.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-27",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_454": {
+   "id": "urn:odhactivitypoi:dss:lift:5_454",
+   "name": "Kristiania",
+   "last_change": "2026-12-02T18:00:26.1744974+00:00",
+   "alt_low_m": 2062.0,
+   "alt_high_m": 2369.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_455": {
+   "id": "urn:odhactivitypoi:dss:lift:5_455",
+   "name": "Sass Becé",
+   "last_change": "2026-12-02T18:00:26.2182448+00:00",
+   "alt_low_m": 2147.0,
+   "alt_high_m": 2422.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:40"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_456": {
+   "id": "urn:odhactivitypoi:dss:lift:5_456",
+   "name": "Belvedere",
+   "last_change": "2026-12-02T18:00:26.2651968+00:00",
+   "alt_low_m": 2150.0,
+   "alt_high_m": 2277.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_457": {
+   "id": "urn:odhactivitypoi:dss:lift:5_457",
+   "name": "Avisio",
+   "last_change": "2026-12-02T18:00:26.3109394+00:00",
+   "alt_low_m": 1436.0,
+   "alt_high_m": 1470.0,
+   "schedule": []
+  },
+  "5_458": {
+   "id": "urn:odhactivitypoi:dss:lift:5_458",
+   "name": "Toè",
+   "last_change": "2026-12-02T18:00:26.3728135+00:00",
+   "alt_low_m": 1935.0,
+   "alt_high_m": 2272.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:40"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_461": {
+   "id": "urn:odhactivitypoi:dss:lift:5_461",
+   "name": "Campitello - Col Rodella",
+   "last_change": "2026-12-02T18:00:26.4399369+00:00",
+   "alt_low_m": 1416.0,
+   "alt_high_m": 2397.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-11",
+     "times": [
+      [
+       "08:30",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_462": {
+   "id": "urn:odhactivitypoi:dss:lift:5_462",
+   "name": "Salei - Rodella",
+   "last_change": "2026-12-02T18:00:26.4915681+00:00",
+   "alt_low_m": 2123.0,
+   "alt_high_m": 2395.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:45"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_463": {
+   "id": "urn:odhactivitypoi:dss:lift:5_463",
+   "name": "Rodella - Des Alpes",
+   "last_change": "2026-12-02T18:00:26.5437325+00:00",
+   "alt_low_m": 2228.0,
+   "alt_high_m": 2401.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:45"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-27",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "09:00",
+       "17:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_464": {
+   "id": "urn:odhactivitypoi:dss:lift:5_464",
+   "name": "Norei - Cinque Dita",
+   "last_change": "2026-12-02T18:00:26.5983158+00:00",
+   "alt_low_m": 2128.0,
+   "alt_high_m": 2382.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_465": {
+   "id": "urn:odhactivitypoi:dss:lift:5_465",
+   "name": "Ciavazes - Grohmann",
+   "last_change": "2026-12-02T18:00:26.6438035+00:00",
+   "alt_low_m": 2211.0,
+   "alt_high_m": 2326.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:40"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_466": {
+   "id": "urn:odhactivitypoi:dss:lift:5_466",
+   "name": "Pradel - Salei",
+   "last_change": "2026-12-02T18:00:26.7015788+00:00",
+   "alt_low_m": 1728.0,
+   "alt_high_m": 2232.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2025-12-04",
+     "stop": "2026-04-07",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-27",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_467": {
+   "id": "urn:odhactivitypoi:dss:lift:5_467",
+   "name": "Gabia",
+   "last_change": "2026-12-02T18:00:26.7539834+00:00",
+   "alt_low_m": 2290.0,
+   "alt_high_m": 2335.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:45"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_468": {
+   "id": "urn:odhactivitypoi:dss:lift:5_468",
+   "name": "Col de Lin",
+   "last_change": "2026-12-02T18:00:26.8042156+00:00",
+   "alt_low_m": 1420.0,
+   "alt_high_m": 1481.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-20",
+     "stop": "2027-03-01",
+     "times": [
+      [
+       "09:00",
+       "13:00"
+      ],
+      [
+       "14:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_615349": {
+   "id": "urn:odhactivitypoi:dss:lift:5_615349",
+   "name": "Gonzaga",
+   "last_change": "2026-12-02T18:00:28.2838599+00:00",
+   "alt_low_m": 2109.0,
+   "alt_high_m": 2191.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "5_6484200": {
+   "id": "urn:odhactivitypoi:dss:lift:5_6484200",
+   "name": "Alba - Col dei Rossi",
+   "last_change": "2026-12-02T18:00:28.336064+00:00",
+   "alt_low_m": 1494.0,
+   "alt_high_m": 2377.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:40"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-13",
+     "times": [
+      [
+       "08:30",
+       "17:20"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_11724639": {
+   "id": "urn:odhactivitypoi:dss:lift:6_11724639",
+   "name": "Portados",
+   "last_change": "2026-12-02T18:00:28.4878891+00:00",
+   "alt_low_m": 1630.0,
+   "alt_high_m": 2122.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_1674918416": {
+   "id": "urn:odhactivitypoi:dss:lift:6_1674918416",
+   "name": "Campolongo",
+   "last_change": "2026-12-02T18:00:28.5308165+00:00",
+   "alt_low_m": 1855.0,
+   "alt_high_m": 2095.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_186022": {
+   "id": "urn:odhactivitypoi:dss:lift:6_186022",
+   "name": "Alpenrose",
+   "last_change": "2026-12-02T18:00:28.5796571+00:00",
+   "alt_low_m": 1854.0,
+   "alt_high_m": 1985.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-11",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_506": {
+   "id": "urn:odhactivitypoi:dss:lift:6_506",
+   "name": "Porta Vescovo",
+   "last_change": "2026-12-02T18:00:28.6227522+00:00",
+   "alt_low_m": 1635.0,
+   "alt_high_m": 2507.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-18",
+     "times": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-10-04",
+     "times": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_509": {
+   "id": "urn:odhactivitypoi:dss:lift:6_509",
+   "name": "Burz",
+   "last_change": "2026-12-02T18:00:28.6676326+00:00",
+   "alt_low_m": 1610.0,
+   "alt_high_m": 1933.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_510": {
+   "id": "urn:odhactivitypoi:dss:lift:6_510",
+   "name": "Le Pale",
+   "last_change": "2026-12-02T18:00:28.712056+00:00",
+   "alt_low_m": 1790.0,
+   "alt_high_m": 2078.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_512": {
+   "id": "urn:odhactivitypoi:dss:lift:6_512",
+   "name": "Sass de la Vegla",
+   "last_change": "2026-12-02T18:00:28.76287+00:00",
+   "alt_low_m": 2154.0,
+   "alt_high_m": 2275.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-12",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_513": {
+   "id": "urn:odhactivitypoi:dss:lift:6_513",
+   "name": "Mesola",
+   "last_change": "2026-12-02T18:00:28.8129894+00:00",
+   "alt_low_m": 2115.0,
+   "alt_high_m": 2266.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-12",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_514": {
+   "id": "urn:odhactivitypoi:dss:lift:6_514",
+   "name": "Antercrëp",
+   "last_change": "2026-12-02T18:00:28.8608395+00:00",
+   "alt_low_m": 2113.0,
+   "alt_high_m": 2370.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-12",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_517": {
+   "id": "urn:odhactivitypoi:dss:lift:6_517",
+   "name": "Cherz 2",
+   "last_change": "2026-12-02T18:00:28.9187504+00:00",
+   "alt_low_m": 1852.0,
+   "alt_high_m": 2087.0,
+   "schedule": []
+  },
+  "6_518": {
+   "id": "urn:odhactivitypoi:dss:lift:6_518",
+   "name": "La Vizza",
+   "last_change": "2026-12-02T18:00:28.9723938+00:00",
+   "alt_low_m": 1765.0,
+   "alt_high_m": 2088.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:40",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_519": {
+   "id": "urn:odhactivitypoi:dss:lift:6_519",
+   "name": "Masarei",
+   "last_change": "2026-12-02T18:00:29.064517+00:00",
+   "alt_low_m": 1762.0,
+   "alt_high_m": 2141.0,
+   "schedule": []
+  },
+  "6_520": {
+   "id": "urn:odhactivitypoi:dss:lift:6_520",
+   "name": "Cherz 1",
+   "last_change": "2026-12-02T18:00:29.1150371+00:00",
+   "alt_low_m": 1840.0,
+   "alt_high_m": 2083.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:10"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_521": {
+   "id": "urn:odhactivitypoi:dss:lift:6_521",
+   "name": "Lezuo",
+   "last_change": "2026-12-02T18:00:29.1602008+00:00",
+   "alt_low_m": 2080.0,
+   "alt_high_m": 2420.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-11",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_522": {
+   "id": "urn:odhactivitypoi:dss:lift:6_522",
+   "name": "Maria",
+   "last_change": "2026-12-02T18:00:29.2119051+00:00",
+   "alt_low_m": 2086.0,
+   "alt_high_m": 2233.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-11",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_523": {
+   "id": "urn:odhactivitypoi:dss:lift:6_523",
+   "name": "Fodom",
+   "last_change": "2026-12-02T18:00:29.2626155+00:00",
+   "alt_low_m": 1855.0,
+   "alt_high_m": 2234.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-11",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-06-13",
+     "stop": "2026-09-20",
+     "times": [
+      [
+       "09:00",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_525": {
+   "id": "urn:odhactivitypoi:dss:lift:6_525",
+   "name": "Carpazza",
+   "last_change": "2026-12-02T18:00:29.3069224+00:00",
+   "alt_low_m": 1934.0,
+   "alt_high_m": 2350.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-18",
+     "times": [
+      [
+       "08:50",
+       "16:15"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_527": {
+   "id": "urn:odhactivitypoi:dss:lift:6_527",
+   "name": "Padon",
+   "last_change": "2026-12-02T18:00:29.3548992+00:00",
+   "alt_low_m": 1658.0,
+   "alt_high_m": 2371.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-12",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:00"
+      ]
+     ]
+    },
+    {
+     "name": "summerseason",
+     "start": "2026-07-11",
+     "stop": "2026-08-30",
+     "times": [
+      [
+       "09:15",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_528": {
+   "id": "urn:odhactivitypoi:dss:lift:6_528",
+   "name": "Campo Scuola",
+   "last_change": "2026-12-02T18:00:29.4014463+00:00",
+   "alt_low_m": 1678.0,
+   "alt_high_m": 1791.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-12",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_530": {
+   "id": "urn:odhactivitypoi:dss:lift:6_530",
+   "name": "Malga - Serauta",
+   "last_change": "2026-12-02T18:00:29.4535071+00:00",
+   "alt_low_m": 1472.0,
+   "alt_high_m": 2942.0,
+   "schedule": [
+    {
+     "name": "summerseason",
+     "start": "2026-06-12",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_532": {
+   "id": "urn:odhactivitypoi:dss:lift:6_532",
+   "name": "Serauta- P.Rocca",
+   "last_change": "2026-12-02T18:00:29.4991561+00:00",
+   "alt_low_m": 2940.0,
+   "alt_high_m": 3264.0,
+   "schedule": [
+    {
+     "name": "summerseason",
+     "start": "2026-06-12",
+     "stop": "2026-09-27",
+     "times": [
+      [
+       "09:15",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  "6_6495742": {
+   "id": "urn:odhactivitypoi:dss:lift:6_6495742",
+   "name": "Arabba Fly",
+   "last_change": "2026-12-02T18:00:29.54539+00:00",
+   "alt_low_m": 1639.0,
+   "alt_high_m": 1670.0,
+   "schedule": [
+    {
+     "name": "winterseason",
+     "start": "2026-12-04",
+     "stop": "2027-04-04",
+     "times": [
+      [
+       "08:45",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

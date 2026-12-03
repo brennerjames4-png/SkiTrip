@@ -29,7 +29,7 @@ Edits (3 Dec 2026):
   pack_s6              the Session 6 corrections from research/pack-s6 that concern records here and differ (see
                        NOTES.md 'Cross-check with pack-s6'): 3 hut edits and the Canazei road-train times.
 """
-import json, math, glob, pathlib, sys
+import json, math, glob, pathlib, sys, re
 HERE = pathlib.Path(__file__).resolve().parent
 RS = HERE / 'research'
 CACHE = HERE.parent.parent / '.cache' / 'osm'
@@ -285,5 +285,137 @@ def pack_s6():
     print(f'pack-s6: {n} corrections applied')
 
 
+# ---------------------------------------------------------------- Fixer round (Lead decisions, 3 Dec 2026, after VERIFY.md)
+ODH_URL = 'https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A{}'
+ARCH = re.compile(r'web\.archive\.org|archive\.(org|ph|today|is)')
+FIX = 'Builder fixer round 3 Dec 2026'
+ARCH_NOTE = 'source was an archive copy of a blocked site (dolomitisuperski.com); no Open Data Hub schedule to check it against'
+SASSOLUNGO = 'https://sassolungo.bz/orari-e-prezzi/'
+# Lead decision 6: Open Data Hub station altitudes for lifts the research said had none. The ODH value replaces ours only where
+# it is nearer the terrain at the drawn line end by more than 5 m (the 50 m grid's noise); terrain = build report, 3 Dec.
+ODH_ALT = {'Piz Setëur 2': (1995, 2098), 'Campo Scuola': (1672, 1785), 'Sass de la Vegla': (2150, 2267),
+           'Alba – Col dei Rossi': (1495, 2361), 'Norei – Cinque Dita': (2121, 2374), 'Gabia': (2292, 2326)}
+
+
+def _urls(v):
+    return re.findall(r'https?://\S+', v) if isinstance(v, str) else []
+
+
+def _arch_only(x):
+    u = [w for v in [x.get('source')] + list(x.get('sources') or []) for w in _urls(v)]
+    return bool(u) and all(ARCH.search(w) for w in u)
+
+
+def _winter(o):
+    """ODH 2026/27 winter schedule: (first ride, last ride, [times], period) or None (none published, or 00:00-00:00)"""
+    for p in (o or {}).get('schedule', []):
+        if p.get('name') == 'winterseason' and p.get('stop', '') >= '2026-12-01' and p.get('times'):
+            t = p['times']
+            if t[0][0] == '00:00' and t[-1][1] == '00:00': return None
+            return t[0][0], t[-1][1], t, p
+    return None
+
+
+def odh_sources():
+    d = load('lifts_official.json')
+    O = load('odh_lifts_20261203.json')['lifts']
+    log = dict(same=[], changed=[], removed=[], kept=[], top=[], capacity=[])
+    for L in d['lifts']:
+        o = O.get(L.get('live_id')); w = _winter(o); url = ODH_URL.format(L.get('live_id'))
+        for kind, field in (('opens', 'time'), ('closes', 'time')):
+            rows = L.get(kind)
+            if not isinstance(rows, list): continue
+            keep = []
+            for x in rows:
+                if not x or not _arch_only(x) or x.get('fixed_builder'):
+                    keep.append(x); continue
+                later = x.get('from') is None and (x.get('to') is not None or 'later' in (x.get('note') or '').lower())
+                if later and w:        # a later-season time from an archive copy; ODH gives one time for the whole season
+                    L.setdefault(kind + '_removed_builder', []).append(dict(x, removed=f'{FIX}: archive-copy source; the Open Data Hub '
+                                 f"2026/27 winter schedule gives one time for {w[3]['start']} to {w[3]['stop']}, used instead"))
+                    log['removed'].append(f"{L['name']} {kind} {x.get('time')} (to {x.get('to')}) -> ODH {w[1] if kind == 'closes' else w[0]} all season")
+                    continue
+                if w:
+                    v = w[1] if kind == 'closes' else w[0]
+                    x['source_was'] = x.get('source'); x['source'] = url; x.pop('sources', None); x['fixed_builder'] = True
+                    if x.get(field) == v:
+                        x['source_note'] = f'{FIX}: the archive-copy source replaced by the Open Data Hub record (same value)'
+                        log['same'].append(f"{L['name']} {kind} {v}")
+                    else:
+                        x['time_before_builder'] = x.get(field); x[field] = v
+                        x['source_note'] = f'{FIX}: Open Data Hub value used (was {x["time_before_builder"]} from an archive copy)'
+                        log['changed'].append(f"{L['name']} {kind} {x['time_before_builder']} -> {v}")
+                        if kind == 'closes' and x.get('odh_check'): x['odh_check_before_builder'] = x.pop('odh_check')
+                else:
+                    x['confirm'] = True; x['fixed_builder'] = True
+                    x['note'] = ((x.get('note') or '') + ('; ' if x.get('note') else '') + ARCH_NOTE)
+                    cf = L.setdefault('confirm_fields', [])
+                    if kind not in cf: cf.append(kind)
+                    L['confirm'] = True
+                    log['kept'].append(f"{L['name']} {kind} {x.get('time')}" + (' (later)' if later else ''))
+                keep.append(x)
+            L[kind] = keep
+        if _urls(L.get('source')) and all(ARCH.search(u) for u in _urls(L.get('source'))) and o:
+            L['source_was'] = L['source']; L['source'] = url
+            L['source_note'] = f'{FIX}: record source switched from an archive copy to the Open Data Hub record'
+            log['top'].append(L['name'])
+        if _urls(L.get('capacity_source')) and all(ARCH.search(u) for u in _urls(L.get('capacity_source'))) and not L.get('capacity_note'):
+            cf = L.setdefault('confirm_fields', [])
+            if 'uphill_capacity_pph' not in cf: cf.append('uphill_capacity_pph')
+            L['confirm'] = True; L['capacity_note'] = ARCH_NOTE.replace('schedule', 'capacity')
+            log['capacity'].append(L['name'])
+    # 'closes' / 'opens' in confirm_fields because of a later-season range that is now removed: drop the flag where no remaining
+    # range of that kind carries confirm
+    for L in d['lifts']:
+        for kind in ('closes', 'opens'):
+            rows = L.get(kind) if isinstance(L.get(kind), list) else []
+            if kind in (L.get('confirm_fields') or []) and L.get(kind + '_removed_builder') and rows and not any(x.get('confirm') for x in rows):
+                L['confirm_fields'].remove(kind); log.setdefault('unflagged', []).append(f"{L['name']} {kind}")
+                if not L['confirm_fields'] and L.get('confirm'): L['confirm'] = False
+    # Lead decision 4 (and the same operator page for its other lifts): the 2026/27 switch date is published
+    for L in d['lifts']:
+        for x in (L.get('closes') if isinstance(L.get('closes'), list) else []):
+            if x.get('source') == SASSOLUNGO and x.get('from') is None and x.get('to') and x.get('time') == '17:00':
+                x['from'] = '2027-01-25'; x.pop('confirm', None)
+                x['note'] = f'{FIX}: operator hours page read 3 Dec 2026: "dal 25 gennaio 2027 dalle 8:30 alle 17:00" (from 25 Jan 2027 to 17:00)'
+                if 'closes' in (L.get('confirm_fields') or []) and not any(y.get('confirm') for y in L['closes']):
+                    L['confirm_fields'].remove('closes')
+                log.setdefault('switch', []).append(L['name'])
+            elif x.get('source') == SASSOLUNGO and x.get('from') is None and x.get('to') is None and 'switch date not yet published' in (x.get('note') or ''):
+                x['note'] = x['note'].replace('the page still shows the 2025/26 switch date (25 Jan 2026); 2026/27 switch date not yet published',
+                                              'the 2026/27 switch is 25 Jan 2027 (page read 3 Dec 2026)')
+    # Lead decision 5: Col de Lin lunch break
+    for L in d['lifts']:
+        if L['name'] == 'Col de Lin' and not L.get('note'):
+            L['note'] = ('Lunch break 13:00–14:00: runs 09:00–13:00 and 14:00–16:30, 20 Dec–1 Mar (fassa.com '
+                         'https://www.fassa.com/it/piste-e-impianti/skiarea/belvedere-col-rodella; Open Data Hub ' + ODH_URL.format(L['live_id']) + ')')
+    # Lead decision 6: Open Data Hub altitudes
+    for L in d['lifts']:
+        if L['name'] in ODH_ALT and 'odh_base_m' not in L:
+            o = O[L['live_id']]; tb, tt = ODH_ALT[L['name']]
+            L['odh_base_m'], L['odh_top_m'] = int(o['alt_low_m']), int(o['alt_high_m'])
+            L['odh_altitude_source'] = ODH_URL.format(L['live_id']) + ' (AltitudeLowestPoint / AltitudeHighestPoint, read 3 Dec 2026)'
+            used = []
+            for end, cur, odh, ter in (('base_m', L['base_m'], L['odh_base_m'], tb), ('top_m', L['top_m'], L['odh_top_m'], tt)):
+                if abs(cur - ter) - abs(odh - ter) > 5:
+                    L[end + '_before_builder'] = cur; L[end] = odh; used.append(end)
+                    if end in (L.get('confirm_fields') or []): L['confirm_fields'].remove(end)
+            L['altitude_source'] = (L.get('altitude_source', '').replace('no official per-lift altitude found', 'the Open Data Hub has official figures (odh_base_m / odh_top_m)')
+                                    .replace('no official station altitude found', 'the Open Data Hub has official figures (odh_base_m / odh_top_m)'))
+            L['altitude_note_builder'] = (f'{FIX}: Open Data Hub {L["odh_base_m"]} / {L["odh_top_m"]} m; terrain at the drawn ends {tb} / {tt} m. '
+                                          + (f'ODH used for {", ".join(used)} (nearer the terrain by more than 5 m); ' if used else '')
+                                          + 'the EU-DEM values kept where they fit the terrain as well or better.')
+            log.setdefault('altitudes', []).append(f"{L['name']}: ODH {L['odh_base_m']}/{L['odh_top_m']}" + (f' used for {used}' if used else ' (kept ours)'))
+    note(d, f'{FIX} (Lead decisions after VERIFY.md): every opening / closing time whose only source was an archive copy of '
+            'dolomitisuperski.com now cites the Open Data Hub record (research/odh_lifts_20261203.json) where it has a 2026/27 winter '
+            'schedule; a different value is replaced (time_before_builder), later-season times from archive copies are removed where ODH gives '
+            'one time for the whole season (opens_removed_builder / closes_removed_builder), and times ODH does not cover are kept with confirm '
+            'and the note "' + ARCH_NOTE + '". Piz Sella operator lifts: 17:00 from 25 Jan 2027. Col de Lin lunch break note. ODH '
+            'altitudes added for 6 lifts (odh_base_m / odh_top_m).')
+    save('lifts_official.json', d)
+    for k, v in log.items(): print(f'odh {k}: {len(v)}')
+    (HERE / 'checks' / 'odh_fix_log.json').write_text(json.dumps(log, ensure_ascii=False, indent=1))
+
+
 if __name__ == '__main__':
-    lifts(); runs(); split_ways(); huts(); transport(); pack_s6()
+    lifts(); runs(); split_ways(); huts(); transport(); pack_s6(); odh_sources()
