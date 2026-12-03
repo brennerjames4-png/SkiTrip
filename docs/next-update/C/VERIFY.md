@@ -1,5 +1,230 @@
 # Day Planner (workstream C): Verifier report
 
+## Re-check (round 2, adf297a, 3 Dec 2026)
+
+**Result: FAIL, on one proposed must-fix (M6, Lead to grade).** M1–M5 are all fixed, and I re-checked each one by trying it. Every off-piste gate attack I tried held. Start day and the re-plan offer work. All S items pass, or pass with a small residual.
+
+The one new must-fix is a regression. It is on the default path: in Les 3 Vallées, a beginner who accepts the defaults gets a 9-minute day (M6). If the Lead grades M6 as should-fix, the result is **PASS with should-fix items**.
+
+- **Checked:** `next/day-planner` at adf297a. That is b4c0482 + 1cd7b0b (Builder C2) and adf297a (Builder C1).
+- **Same method as round 1:**
+  - My own code applies the owner's level rule from `run_facts.json`.
+  - The clock is fixed at 2027-01-20, with the normal weather fixtures.
+  - The UI runs on `tests/groups/dev-api.sh` (`?as=user-a`) at 390×844.
+  - Live-mode tests use a `*.github.io` host routed to a plain static server, so the API URL keeps `?action=conditions`.
+  - Throwaway scripts are in the session scratchpad `verifier-c/r2/`:
+    - `suites.sh`
+    - `rand2.mjs` and `analyze2.mjs`
+    - `multi.mjs`
+    - `starts.mjs` and `starts_old.mjs` (the same starts on the 6180beb bundle)
+    - `ui-v2.mjs`, in sections A–F
+    - `dbg-gh.mjs`
+- **I changed no source, tests or data.** A fresh `assemble.py` + `publish.py` build is byte-identical to the committed files.
+
+### R1. Suites (re-run by me at adf297a)
+
+| Suite | Result |
+|---|---|
+| `node --test` (all `tests/**/*.test.mjs`) | 144 / 145. The 1 failure is `tests/strava/server.test.mjs`: "Cannot find package 'pg'". It needs `tests/strava/run-server-test.sh` and `npm install` in that folder. This is environment-related and pre-existing; round 1's 121 excluded it. The other 144 = round 1's 121 + 23 new, all pass. |
+| weather chip check | pass |
+| `tests/dayplan/ui.check.mjs` | 51 / 51 when run alone. Under parallel load it failed twice on "#shGrab not stable", a timing flake. |
+| groups (`dev-api`) | 10 / 10 |
+| `validate_check` | pass |
+| `run-db-test` | 5 / 5 |
+| `app.check` (remote areas) | pass |
+| `perf_verify` | 24 PASS. 2 known FAIL, the same as round 1 and the old build: the pin label is hidden by a higher-priority label, and route focus fades but does not bolden runs. |
+
+### R2. Must-fix from round 1: all fixed
+
+| Item | Repro (round 1) | Now |
+|---|---|---|
+| **M1** kept plan keeps off-piste ideas after danger 4 or no bulletin | Livigno, AP plan with ideas → bulletin goes to danger 4 → reopen | ✅ Ideas are dropped from the view **and** from the kept copy, and a reason is shown. The same happens with no bulletin. (C-V2-01) |
+| **M2** a plan for another day uses today's bulletin | Plan for today + 4 | ✅ For today + 1 and today + 4: no off-piste screen, no ideas, and the message "The avalanche bulletin covers today only." (C-V2-02) |
+| **M3** Advanced Plus picked in the planner without the rules screen | Level screen → Advanced Plus | ✅ The rules screen is shown (C-V2-03). Each path to Advanced Plus without the rules is capped at Advanced, with no U runs: "Not now" on the rules screen; a stored profile; stored answers; a group whose lowest level is AP. After accepting, an AP Explore day includes U runs. |
+| **M4** Start day says "In NaN metres" when the plan starts with a wait | Les 3 Vallées, plan starting with "Wait for …", then Start day | ✅ No NaN. Guidance engages on the first fix, and there is no false "behind". (C-V2-04) |
+| **M5** days collapse ("terrain here is small") | L3V Advanced Classic from Mont de la Chambre; Arlberg Advanced Classic from Flühen | ✅ L3V: 302 min, ends 15:41 (Chill 215, Big 345). Arlberg: 253 min (Chill 206, Big 317). Chill ≤ Classic ≤ Big breaks 0 times in 150 random triples, against 20 of 56 in round 1. |
+
+### R3. Off-piste gate attacks (`__dayplan.offGate`): all held
+
+| # | Attack | Result |
+|---|---|---|
+| B1 | Fixture for **another area** (Livigno page, `cond=campiglio-dolomiti-calm`) | ✅ No ideas: "No current avalanche bulletin for this area." |
+| B2 | **Other day**: page left open past the bulletin day (18:20, then the next morning) | ✅ Ideas dropped. The 60 s timer alone drops them, with no reload. |
+| B3 | **Rules revoked**, in another tab and in the same tab | ✅ Another tab: the AP plan is removed from the view and the kept copy, with a message (C-V2-06). Same tab: removed at the next visibility re-check. Re-accepting gives ideas again. |
+| B4 | **Level lowered** to Advanced in the profile | ✅ Ideas dropped at once. The plan stays, with no off-piste. |
+| B5 | **Bulletin replaced**, live mode, no reload | ✅ Danger 4: ideas dropped (C-V2-07). A newer bulletin at danger 2: ideas dropped, with "make a new plan". |
+| B6 | **Offline copy** (`urc_cond:<slug>`) | ✅ Today's saved brief: ideas allowed and dated. Yesterday's saved brief: stale, so no ideas and no off-piste screen. |
+| B7 | **Dev params** | ✅ `?cond=` without `dev=1`: no fixture. ⚠️ `?dev=1&cond=livigno-calm` on the **live host** still works (S14). |
+| B8 | Kept plan from the **old build** (no `offFrom`) | ✅ Ideas not shown ("bulletin has changed"). |
+
+### R4. Start day and the re-plan offer
+
+- **Start day: PASS** on 6 plans across all 5 areas. The plans included:
+  - a wait at the start;
+  - breaks;
+  - lunch with hut walks;
+  - buses;
+  - the Arlberg off-network village walk (C-V2-09).
+
+  What I checked:
+  - every movement step is covered by legs, in order;
+  - legs split at each wait, lunch, break, finish and `offNet` walk;
+  - there is no NaN anywhere;
+  - a simulated rider who followed the route got no off-route events and reached the end.
+
+  Minor observations:
+  - In Arlberg the village walk itself is not guided: the first cue starts at Rüfikopfbahn II.
+  - In Livigno there is an 80 m jump between legs around lunch.
+- **Re-plan offer: PASS. It always asks and never changes the plan by itself.**
+
+  | Situation | Result |
+  |---|---|
+  | 10 min behind | no offer |
+  | 25 min behind | offer shown, plan unchanged (C-V2-10) |
+  | "Keep my plan" | quiets the offer |
+  | Halfway through lunch at the hut, after riding there | no offer |
+  | 25 min past the end of lunch | offer |
+  | A lift later in the plan closes live | offer. "Re-plan" avoids that lift and directions continue. |
+  | No GPS (clock only, during a break, lunch, lift or run) | never an offer |
+
+  Minor: if the GPS jumps forward it can snap to an earlier pass of the same spot and over-state "behind". In one test that gave "126 min behind". It is only an offer.
+
+### R5. Random plans: 30 per area, 150 in all
+
+The first 24 per area use the same inputs as round 1. Each case also plans a Chill / Classic / Big triple, and about 10 % of lifts and 5 % of runs are closed at random.
+
+| Area | Plans | Hard violations | Median active (min) | Median / max plan time (ms) |
+|---|---|---|---|---|
+| Campiglio Dolomiti | 30 | 0 | 129 | 13 / 1378 |
+| Livigno | 30 | 0 | 154 | 27 / 312 |
+| Ski Arlberg | 30 | 0 (1 flag, see note) | 203 | 51 / 630 |
+| Les 3 Vallées | 30 | 0 | 205 | 217 / 504 |
+| Tignes – Val d'Isère | 30 | 0 | 165 | 57 / 805 |
+
+Note on the Arlberg flag: an off-map walk of 424 m. It is a walk there and back of about 212 m each way, so it is a false positive against the 400 m cap.
+
+None of the 150 plans broke any of these:
+- the level rule;
+- no closed lift used and no closed run skied;
+- no boarding outside lift hours or later than 30 min before the last ride;
+- totals add up;
+- time continuity (S9);
+- every run skied for 1 min or more is named on a card (S1);
+- every lift ride is on a card (S5);
+- "End of plan" always says where and how (S6);
+- no "book ahead" without a phone (S8);
+- unpublished hours always say "check hours" (S11);
+- no move to a zone and straight back up (S3);
+- no lift more than 8 times and no loop more than 6 times;
+- lunch more than 45 min from the chosen time always gives a reason (S2);
+- walking never over max(30 min, active time) (S4);
+- Chill ≤ Classic ≤ Big held in all 150 triples (M5).
+
+On the 120 inputs that are the same as round 1:
+- plans with walking over skiing and over 30 min fell from 27 to 9;
+- the longest walk fell from 141 to 82 min;
+- plans that end more than 60 min early and under target fell from 25 to 22;
+- median active time rose in every area.
+
+Arlberg beginner: 9 cases with no skiing ("No runs at Beginner level…"). This is the owner's rule on GLO-30 data, not a planner bug.
+
+### R6. S items from round 1
+
+| Item | Status |
+|---|---|
+| S1 card text drops runs | ✅ No run of 1 min or more is missing. Runs under 1 min are still left off some cards, as the builders say. |
+| S2 lunch far from the chosen time | ✅ More than 45 min off always gives a reason. |
+| S3 zone ping-pong / laps | ✅ No move straight back up, and no lift more than 8 times. Some short loops are still lapped 6–8 times (see S12, Tignes i=29). |
+| S4 walking | ✅ Never over max(30, active). In 4 plans walking passes 60 min once hut walks are counted, and walk > ski in 11 of 150. |
+| S5 lift rides on cards | ✅ |
+| S6 "End of plan" | ✅ Always has where and how. |
+| S7 Save | ✅ No Save with nothing to save (Arlberg beginner, C-V2-11). A Campiglio save says "Saved to URC Campiglio 2026/27: 2 ski blocks and lunch, on Wed 20 Jan." |
+| S8 book ahead | ✅ Spolverino: no "book ahead", and "check hours" shown. |
+| S9 time continuity | ✅ |
+| S10 early-close / short-day reasons | ⚠️ Mostly: "The lifts here stop early today (last rides by 13:00…)" is right in L3V and Campiglio. The residual is in S10b below. |
+| S11 unpublished hours | ✅ |
+
+### R7. New findings
+
+#### M6 (proposed must-fix, regression): L3V beginner default plan is a 9-minute day
+
+1. Open Les 3 Vallées.
+2. Set the profile to Beginner.
+3. Tap Plan my day and accept every default. The default start is Cairn.
+
+The plan is "Wait for Cairn", one ride, 4 min of skiing and 14 min of walking, ending at 09:38. The message is "The other lifts here need more walking than a day allows…" (C-V2-05). At 6180beb the same default start gave 71 min of active time.
+
+This is what a first-time user of that area sees. Other default starts through the UI:
+
+| Area, level | Default start | Result |
+|---|---|---|
+| Campiglio, Beginner | Bamby | 27 min, ends 09:28 (unchanged from round 1) |
+| Arlberg, Intermediate | Trittalpbahn | 76 min, ends 10:16, "Intermediate terrain here is small" |
+| Livigno, Beginner | — | 112 min |
+| Tignes, Beginner | Bollin | 157 min, ends 14:22, no lunch, 82 min of bus |
+| Intermediate and Advanced elsewhere | — | 210–310 min |
+
+Other regressions of more than 60 min for the same start (`starts.json` vs `starts_old.json`):
+
+| Area, level | Start | Before → now (min) |
+|---|---|---|
+| Livigno, Intermediate | Livigno Centro – Tagliede | 260 → 151 |
+| Livigno, Intermediate | Campo Scuola | 222 → 142 |
+| Livigno, Intermediate | Botarel | 225 → 129 |
+| Arlberg, Intermediate | Albonabahn I | 187 → 107 |
+
+29 starts improved by more than 60 min.
+
+Suggested fix: when the default start leads to a dead end, pick a start that reaches the level's main terrain. Or keep the round-1 laps when the walking cap would leave less than about an hour.
+
+#### Should-fix (new or remaining)
+
+- **S12 (new): the calmer fallback gives silent short days.** When a Classic or Big day falls short, the planner returns the calmer plan. Some of those still end hours early with no shorter-day line:
+  - L3V i=4, Beginner Classic: 145 min, ends 13:46, 163 min under target.
+  - L3V i=8.
+  - Tignes i=4.
+  - Tignes i=29, group Intermediate Big, Datcha → L'Olympique: ends 12:16, just after a packed lunch. End of plan is at Madeleine, and Datcha is ridden 8 times.
+  - The Tignes Beginner default (Bollin).
+
+  Fix: when `plan.calmerPlan` is set and the plan is still well under target, say why, the way `plan.short` does.
+- **S10b: "Getting back … limits this day" is misleading on plans that end 92–272 min early,** when the real limit is small terrain.
+  - Arlberg Intermediate Classic / Explore from Flühen: 129 min, ends 13:47 / 14:58. Lunch at Oberlech, 6 laps of Albona, 52 min of bus.
+  - Campiglio i=1: 7 laps of Fossadei, ends 09:58.
+- **S13 (new): "No hut open at lunchtime … bring a packed lunch" is shown but no lunch stop is planned.** Seen on the Tignes Bollin default and L3V i=4.
+- **S15: wrong "no runs reachable" message for Campiglio Beginner from the bottom of Folgarida.** With the finish = start, or the finish at Daolasa 2, the plan has 0 min of skiing. The message says "No runs at Beginner level can be reached from your start… Runs at this level are in: Folgarida, Pinzolo". That is false: Bamby is reachable by the gondola, and round 1 planned Bamby laps. Folgarida bottom is not a suggested start.
+- **S16: planning time grew.**
+  - Random plans: median 40 ms, p90 287 ms, max 1378 ms (Campiglio i=11, AP Big).
+  - Triples: up to 1501 ms (a Tignes Big day).
+  - L3V median 228 ms; its slowest starts take up to 748 ms.
+  - Round 1's max was 213 ms.
+
+  These are desktop times. Worth checking on a phone.
+- **S14: the dev fixture works on the live host.** `?dev=1&cond=livigno-calm` on the github.io host shows 8 off-piste ideas from a 2026-03-09 fixture bulletin on 2027-01-20 (C-V2-08). The planner shows no dev label, only the issue date. It needs a hand-typed URL, so the risk is low. Gate fixtures to local hosts, or label them in the planner.
+- **Remaining (builders acknowledge these):** small or isolated zones still give short days:
+  - Campiglio: Bamby, Grual and Sghirlat;
+  - Tignes: Replat;
+  - Livigno: Easy Lift.
+
+### R8. Screenshots (390×844, `docs/next-update/screens/`)
+
+| File | Shows |
+|---|---|
+| C-V2-01-m1-kept-plan-danger4.jpg | M1: kept plan at danger 4, ideas gone with the reason |
+| C-V2-02-m2-other-day.jpg | M2: a plan for another day, "bulletin covers today only" |
+| C-V2-03-m3-rules-in-planner.jpg | M3: rules screen when Advanced Plus is picked in the planner |
+| C-V2-04-m4-start-day-after-wait.jpg | M4: Start day after a wait, no NaN |
+| C-V2-05-l3v-beginner-default-plan.jpg | M6: L3V Beginner default, 9-minute day |
+| C-V2-06-rules-revoked-other-tab.jpg | B3: rules revoked in another tab, AP plan removed |
+| C-V2-07-live-bulletin-replaced-danger4.jpg | B5: live bulletin replaced by danger 4, ideas dropped |
+| C-V2-08-dev-fixture-on-live-host.jpg | S14: dev fixture ideas on the live host |
+| C-V2-09-start-day-arlberg-village-walk.jpg | Start day with the Arlberg village walk |
+| C-V2-10-behind-offer.jpg | Re-plan offer at 25 min behind |
+| C-V2-11-s7-no-save.jpg | S7: no Save with nothing to save |
+
+---
+
+## Round 1 (4121e93)
+
 **Result: FAIL.** There are 4 must-fix items: 3 break the Advanced Plus safety rules (§7) and 1 breaks "Start day". A 5th must-fix item, M5, is proposed: some days collapse to a few minutes.
 
 The core rules held in every plan I made: 120 random plans plus about 200 directed ones. No plan used a run above the rider's level, used a closed lift, skied a closed run, boarded after the last ride minus 30 minutes, showed a bad off-piste brief, or had totals that don't add up. Every failure is in the off-piste information around the plan, the hand-off to nav.js, or the length of some days.
@@ -14,7 +239,7 @@ The core rules held in every plan I made: 120 random plans plus about 200 direct
   - Colour only ever makes a run harder.
   - On GLO-30 (Ski Arlberg) the beginner limit has a 5-point margin.
 
-## 1. §2C checklist
+### 1. §2C checklist
 
 | §2C item | Verdict | Evidence |
 |---|---|---|
@@ -40,7 +265,7 @@ The core rules held in every plan I made: 120 random plans plus about 200 direct
 | §7 First time someone picks Advanced Plus: a screen they must accept | ❌ (M3) | The planner's own level screen skips it. |
 | §10.5 20 random plans per area against the rules | ✅ done | 24 per area, see §3. |
 
-## 2. Suite counts (all at 4121e93)
+### 2. Suite counts (all at 4121e93)
 
 | Suite | Result |
 |---|---|
@@ -56,7 +281,7 @@ The core rules held in every plan I made: 120 random plans plus about 200 direct
 
 ui.check doesn't catch M4 because Campiglio opens at 08:30, before the default start.
 
-## 3. Random plans: 24 per area, 120 in all
+### 3. Random plans: 24 per area, 120 in all
 
 **How they were made.** `rand.mjs` runs in the page via `window.__dayplan.plan`. The generator is seeded from `slug.length*7919+13`, so the same seed makes the same plans. Each plan randomises:
 
@@ -96,9 +321,9 @@ Notes:
 - A plan with no skiing always said why. The plain causes are the beginner terrain here, a finish that can't be reached at the level, or closures. In Arlberg, beginners never get a skiing plan. This is a known gap: the owner's GLO-30 rule leaves almost no beginner runs.
 - Active minutes for skiing plans ranged widely, as low as 14–38 min. See M5.
 
-## 4. Must-fix
+### 4. Must-fix
 
-### M1 (§7): a kept plan shows off-piste ideas after the bulletin goes to danger 4 or disappears
+#### M1 (§7): a kept plan shows off-piste ideas after the bulletin goes to danger 4 or disappears
 `dayplan_ui.js` `offHTML(p)` renders the stored `p.offPiste` without asking `Conditions.state()` again.
 
 Repro:
@@ -110,7 +335,7 @@ Result: "Off-piste ideas" with the old danger-2 bulletin is still shown (C-V-16-
 
 Expected: no off-piste content. Show "No current avalanche bulletin" at danger 4–5 or when there is no bulletin, or the level-3 order if it changed to 3.
 
-### M2 (§7): a plan for another day uses today's bulletin
+#### M2 (§7): a plan for another day uses today's bulletin
 Repro:
 1. Same setup as M1, with `cond=livigno-calm`.
 2. On the Day screen pick today + 4 (2027-01-24).
@@ -121,7 +346,7 @@ Cause: `toAnswers` / `ctx` call `Conditions.state()` for "now", not for the plan
 
 Expected: for a day the bulletin doesn't cover, offer no off-piste screen and show no ideas, and say why ("No avalanche bulletin for that day yet").
 
-### M3 (§7 "First time someone picks Advanced Plus: a screen they must accept"): the planner's level screen skips it
+#### M3 (§7 "First time someone picks Advanced Plus: a screen they must accept"): the planner's level screen skips it
 Repro:
 1. Ski Arlberg, profile `advanced`, no `urc_ap_accept_v1`.
 2. Plan my day, pick level **Advanced Plus**, day type Explore, defaults.
@@ -130,7 +355,7 @@ Result: no rules screen. The plan includes 4 marked ski-route steps (155 Seekopf
 
 Expected: picking Advanced Plus in the planner shows the same must-accept screen as the profile, before ski routes are planned. If it is declined, the plan is Advanced.
 
-### M4 (§2C Start day): first cue "In NaN metres", and guidance never engages when the plan starts with a wait
+#### M4 (§2C Start day): first cue "In NaN metres", and guidance never engages when the plan starts with a wait
 Cause: in `dayplan_ui.js` `navLegs`, the first leg gets `from: cur.from`, which is a **step index** (here `1`). `nav.js:51` reads `L.from` as `{x,z}`, so `P[0]` has undefined coordinates and `cum` is NaN.
 
 Repro:
@@ -144,7 +369,7 @@ Reach: every plan whose first step is a wait. In my random plans that was 10/24 
 
 Fix direction: pass coordinates (the step's start vertex) or leave `from` out. Add a ui.check case starting before the first ride.
 
-### M5 (§2C day types, proposed must-fix): days collapse with a false "X terrain here is small"
+#### M5 (§2C day types, proposed must-fix): days collapse with a false "X terrain here is small"
 When the greedy loop can't finish, backtracking (`dayplan.js:298`, `while(stack.length&&…){st=stack.pop();…}`) can pop almost the whole day. The plan then ends mid-morning, often with no lunch and no lunch warning, and blames the terrain.
 
 - **Les 3 Vallées:** Advanced, Classic, start bottom of Mont de la Chambre (lift 19), 09:00–16:30, hut lunch 12:30, with the les-3-vallees-normal weather profile.
@@ -173,7 +398,7 @@ When the greedy loop can't finish, backtracking (`dayplan.js:298`, `while(stack.
 
 I list this as must-fix because the §2C day types are not met when Classic is 28 min. The Lead may grade it should-fix if the owner accepts it for this release.
 
-## 5. Should-fix
+### 5. Should-fix
 
 - **S1 Ride cards drop the main run.** The card text takes the first 3 runs touched (`runsTxt.slice(0,3)`), so short link runs push out the run actually skied.
   - Campiglio: "Take Doss della Pesa chairlift, ski 20 Doss della Pesa → Orso Bruno, Doss della Pesa → 22 Sghirlat, 10 min". 23 Panciana (6 min) is missing.
@@ -193,7 +418,7 @@ I list this as must-fix because the §2C day types are not met when Classic is 2
 - **S10 The "shorter day" message blames the terrain** when the cause is lift hours, closures or an unreachable finish. See the 13:00-closure plans and M5.
 - **S11 Unconfirmed hut hours not flagged.** Les 3 Vallées random i=5 has lunch at Bagatelle Courchevel, whose 2026/27 dates are not yet published, without the "check hours" flag.
 
-## 6. Spot-checked facts (10+), all match the data
+### 6. Spot-checked facts (10+), all match the data
 
 | Fact | Planner shows | Data |
 |---|---|---|
@@ -211,14 +436,14 @@ I list this as must-fix because the §2C day types are not met when Classic is 2
 | Arlberg, Rud-Alpe | name, hours | same ✅ |
 | Step temperatures | per step | equal to `WxPoint.at` (200/200) ✅ |
 
-## 7. Worth the owner's attention (fine, or not this workstream's bug)
+### 7. Worth the owner's attention (fine, or not this workstream's bug)
 
 - **Arlberg beginners get no plan.** This follows from the owner's GLO-30 decision and is said plainly in the plan. The owner may want to look at the beginner margin there.
 - **Beginners pushed off-route onto steep ground often get no re-route.** When no beginner-safe way exists from that spot, the app gives no new directions. That is safe but silent, and a "take the lift down / ask lift staff" line would help.
 - **nav.js fallback.** `navReroute` falls back to `route(..., ignoreClose=true, ...)` when nothing open is found. This is older behaviour, not new in C, but it can route through a closed lift in that fallback.
 - Owner questions 1–8 in `C/STATUS.md` are still open.
 
-## 8. Screenshots (390×844, `docs/next-update/screens/`)
+### 8. Screenshots (390×844, `docs/next-update/screens/`)
 
 | File | Shows |
 |---|---|
