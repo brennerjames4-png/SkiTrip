@@ -27,8 +27,29 @@ Edits (3 Dec 2026):
       under it share one sub-area (seasons, run numbers).
   runs_official.json
     sub_area of the Swiss runs: "Pistes Champery" / "Pistes Morgins" -> "Champéry / Les Crosets" / "Morgins / Champoussin".
+    osm_ids (+ osm_ids_source) on official rows (assign_runs). The research names runs as the resort's live page does, OSM
+      names them its own way: with or without the article ("Les Barmettes" / "Barmettes"), with the Swiss run number first
+      ("15 Grand Conche"), "Piste A/Abeille" for Abeille, one way "Pré-la-Joux" where the list has Pré la Joux Supérieure,
+      Intermédiaire and Inférieure, "Grand Conche" in three colours. build_region.py matches exact names only, so here each
+      named OSM downhill way (scope.py's removals left out) goes to one official row, of a resort with a drawn lift within
+      1.5 km of the way's top, by
+        1. the Swiss run number at the start of the OSM name or in its ref (Champéry / Les Crosets numbers its runs), else
+        2. the same name once accents, articles (le, la, les, l', de, du, des, d', aux), "piste", "variante" and "jonction",
+           hyphens and spaces are ignored, else
+        3. the same name without the part words (supérieure, intermédiaire, inférieure, partie haute / basse, haut, bas) and
+           colour words (bleue, rouge, noire, verte, black), among rows of the OSM way's colour when there are several, else
+        4. a near name (difflib ratio >= 0.8 on the names of step 3, at least 0.05 ahead of the next row, same colour).
+      In steps 2 and 3 a row named "A - B" also answers to "A" (Tovassière - Morgins); where the rows found differ in colour,
+      the ones of the OSM way's colour win (OSM "Crosets" in red goes to Les Crosets Rouge, not Les Crosets). Text in quotes
+      in an OSM name is ignored.
+      Several rows of the same name in one resort: the rows of the sector of the nearest lift. A name shared by a
+      Supérieure / Intermédiaire / Inférieure (or Haut / Bas) set: the OSM ways of that name are split top-down by the
+      height of their top station (highest to Supérieure); with fewer ways than rows, the upper rows get them and the rest
+      stay unmatched. Sets told apart only by a number or letter (Huski 1 / 2, Corbeau A / B) can't be split this way: their
+      ways keep the OSM name. Every decision is in checks/run_assign.txt. Heights: the build's hm.txt (run build.py once
+      first; assign_runs is skipped without it).
 """
-import json, pathlib
+import json, pathlib, re, sys, math, base64, difflib, unicodedata, collections
 HERE = pathlib.Path(__file__).resolve().parent
 RS = HERE / 'research'
 DATE = '3 Dec 2026'
@@ -131,6 +152,138 @@ def keep_old(o, k, v):
     o.setdefault(f'{k}_research', o.get(k)); o[k] = v; return True
 
 
+ART = {'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'aux', 'au', 'piste', 'variante', 'jonction'}
+PART = {'superieure': 0, 'superieur': 0, 'haut': 0, 'haute': 0, 'intermediaire': 1, 'inferieure': 2, 'inferieur': 2, 'bas': 2, 'basse': 2}
+COLW = {'bleue': 'blue', 'bleu': 'blue', 'rouge': 'red', 'noire': 'black', 'noir': 'black', 'black': 'black', 'verte': 'green', 'vert': 'green'}
+DIFF = {'novice': 'green', 'easy': 'blue', 'intermediate': 'red', 'advanced': 'black', 'expert': 'black', 'extreme': 'black'}
+
+
+def toks(s):
+    s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+    return [t for t in re.split(r"[^a-z0-9]+", s) if t and t not in ART]
+
+
+def parse(name):
+    """-> (full key, base key without part / colour words, part rank or None, colour word or None)"""
+    t = toks(name); full = ''.join(t)
+    part = None
+    if t and t[-1] in PART: part = PART[t[-1]]; t = t[:-1]
+    if t and t[-1] == 'partie': t = t[:-1]
+    col = next((COLW[x] for x in t if x in COLW), None)
+    base = ''.join(x for x in t if x not in COLW)
+    return full, base, part, col
+
+
+def assign_runs(R, L, log):
+    sys.path.insert(0, str(HERE.parent.parent / 'pipeline')); sys.path.insert(0, str(HERE))
+    import build as W
+    W.setup()
+    from regionkit.fetch import overpass, OSM
+    from regionkit.geo import Frame, Terrain, poly_dist
+    import numpy as np
+    reg = json.loads((HERE / 'region.json').read_text()); cfg = json.loads((HERE / 'build.json').read_text())
+    if not (HERE / 'hm.txt').exists() or not (HERE / 'data.json').exists():
+        print('assign_runs: no hm.txt / data.json yet: run build.py first'); return 0
+    data = json.loads((HERE / 'data.json').read_text()); g = data['grid']
+    fr = Frame(reg, cfg['step'])
+    assert (fr.nx, fr.ny) == (g['nx'], g['ny']), 'grid changed since the last build: run build.py first'
+    H = np.frombuffer(base64.b64decode((HERE / 'hm.txt').read_text()), '<u2').reshape(fr.ny, fr.nx) / 10 + reg['hBase']
+    ter = Terrain(fr, H)
+    bb = reg['bbox']
+    q = (f'[out:json][timeout:240][bbox:{bb["s"]},{bb["w"]},{bb["n"]},{bb["e"]}];'
+         '(way["piste:type"];relation["piste:type"];way["aerialway"];node["natural"="peak"]["name"];'
+         f'way["highway"~"^({"|".join(cfg.get("roadClasses", ["trunk", "primary", "secondary", "tertiary"]))})$"];);(._;>;);out body qt;')
+    osm = OSM(overpass(q, 'portes-du-soleil-ski')[0])
+    gone = {r['osm'] for r in json.loads((HERE / 'patches.json').read_text()).get('removeRuns', []) if 'osm' in r}
+    area_of = {s['name']: s['area'] for s in reg['subAreas']}
+    lifts = [(o['resort'], o['sub_area'], [fr.xy(*c) for c in osm.coords(osm.ways[o['osm_id']])]) for o in L['lifts'] if o.get('osm_id') in osm.ways]
+    rows = [r for r in R['runs'] if r.get('status') == 'current']
+    for r in rows:
+        r.pop('osm_ids', None); r.pop('osm_ids_source', None)
+        r['_k'] = parse(r['name']); r['_alt'] = parse(r['name'].split(' - ')[0])[1] if ' - ' in r['name'] else None
+    ways = []
+    for w in osm.ways.values():
+        t = w['tags']
+        if t.get('piste:type') != 'downhill' or w['id'] in gone or t.get('area') == 'yes': continue
+        if t.get('piste:difficulty') == 'freeride' or t.get('piste:grooming') == 'backcountry': continue
+        nm = (t.get('name') or t.get('piste:name') or '').strip()
+        c = [fr.xy(*p) for p in osm.coords(w) if fr.inside(*p, 30)]
+        if len(c) < 2: continue
+        h0, h1 = ter.at_xy(*c[0]), ter.at_xy(*c[-1])
+        top = c[0] if h0 >= h1 else c[-1]
+        m = re.match(r'^\s*(\d{1,2})\b\s*(.*)$', nm)
+        num = m.group(1) if m else (str(t.get('piste:ref') or t.get('ref') or '').strip() or None)
+        if m: nm = m.group(2)
+        if '/' in nm: nm = nm.split('/', 1)[1]          # "Piste A/Abeille"
+        nm = re.sub(r'"[^"]*"', '', nm).strip()          # 'Ombriuex "le lard"'
+        if not nm and not num: continue
+        near = sorted((min(poly_dist(top, P), math.dist(top, P[-1])), res, sec) for res, sec, P in lifts)
+        ress = {res for d, res, sec in near if d <= 1500}
+        ways.append(dict(id=w['id'], n=nm, osm_n=t.get('name'), num=num, col=DIFF.get(t.get('piste:difficulty')), top=max(h0, h1),
+                         res=ress, sec=near[0][2] if near else None, k=parse(nm) if nm else None))
+    pick = {}                                       # way id -> (row, how)
+    groups = collections.defaultdict(list)          # tuple(row ids) -> [way]
+    unmatched = []
+    for w in sorted(ways, key=lambda w: w['id']):
+        cand = [r for r in rows if r['resort'] in w['res']]
+        if w['num'] and 'Champéry / Les Crosets' in w['res']:
+            hit = [r for r in cand if r['resort'] == 'Champéry / Les Crosets' and str(r.get('no') or '') == w['num']]
+            if len(hit) == 1: pick[w['id']] = (hit[0], 'number'); continue
+        if not w['k']: unmatched.append((w, 'number only, no row')); continue
+        full, base, part, col = w['k']
+        A = [r for r in cand if r['_k'][0] == full]
+        B = [r for r in cand if r not in A and (r['_k'][1] == base or r['_alt'] == base) and (col is None or r['_k'][3] in (None, col))]
+        hit, how = A + B, ('name' if A else 'name without part / colour words')
+        oc = w['col']                                # the OSM way's colour (col is a colour word in its name)
+        if oc and len({r['colour'] for r in hit}) > 1 and any(r['colour'] == oc for r in hit):
+            hit = [r for r in hit if r['colour'] == oc]; how = ('name' if hit[0] in A else 'name without part / colour words') + ', OSM colour'
+        if not hit and len(base) >= 4:
+            sc = sorted(((difflib.SequenceMatcher(None, base, r['_k'][1]).ratio(), i) for i, r in enumerate(cand)), reverse=True)
+            if sc and sc[0][0] >= .8:
+                b0 = cand[sc[0][1]]
+                best = [cand[i] for s_, i in sc if s_ >= sc[0][0] - .05]
+                if all(b['_k'][1] == b0['_k'][1] for b in best) and oc and any(b['colour'] == oc for b in best):
+                    hit = [b for b in best if b['colour'] == oc]; how = f'near name ({sc[0][0]:.2f}), same colour'
+        if not hit: unmatched.append((w, 'no row of that name')); continue
+        if len(hit) > 1 and w['col']:
+            same = [r for r in hit if r['colour'] == w['col']]
+            hit = same or hit
+        if len(hit) > 1:
+            fulls = {r['_k'][0] for r in hit}
+            if len(fulls) < len(hit):               # the same name in two sectors: the nearest lift's sector
+                same = [r for r in hit if r['sub_area'] == w['sec']]
+                hit = same or hit
+        if len(hit) == 1: pick[w['id']] = (hit[0], how); continue
+        if all(r['_k'][2] is not None for r in hit) and len({r['_k'][2] for r in hit}) == len(hit):
+            groups[tuple(id(r) for r in hit)].append((w, hit, how)); continue
+        unmatched.append((w, 'rows not told apart: ' + ' / '.join(r['name'] for r in hit)))
+    for key, items in groups.items():
+        hit = sorted(items[0][1], key=lambda r: r['_k'][2])
+        ws = sorted(items, key=lambda x: -x[0]['top'])
+        n, k = len(ws), len(hit)
+        for i, (w, _, how) in enumerate(ws):
+            j = min(k - 1, i * k // n) if n >= k else i
+            pick[w['id']] = (hit[j], how + f'; set of {k} split by height ({n} ways)')
+    for wid, (r, how) in pick.items(): r.setdefault('osm_ids', []).append(wid)
+    for r in rows:
+        r.pop('_k'); r.pop('_alt')
+        if r.get('osm_ids'):
+            r['osm_ids'].sort(); r['osm_ids_source'] = f'Area Builder {DATE}, assign_runs in prep_research.py (checks/run_assign.txt)'
+    byid = {w['id']: w for w in ways}
+    out = [f'assign_runs, {DATE}: {len(ways)} named OSM downhill ways (after scope.py); {len(pick)} given to an official row, '
+           f'{len(unmatched)} keep their OSM name. {sum(1 for r in rows if r.get("osm_ids"))} of {len(rows)} official rows have OSM ways.', '']
+    for wid, (r, how) in sorted(pick.items(), key=lambda x: (x[1][0]['resort'], x[1][0]['name'], x[0])):
+        w = byid[wid]
+        out.append(f"{r['resort']} | {r['name']} ({r['colour']}) <- OSM {wid} '{w['osm_n']}' ({w['col']}, top {w['top']:.0f} m): {how}")
+    out += ['', 'Kept with their OSM name:']
+    for w, why in sorted(unmatched, key=lambda x: (sorted(x[0]['res']), x[0]['osm_n'] or '')):
+        out.append(f"OSM {w['id']} '{w['osm_n']}' ({w['col']}; near {', '.join(sorted(w['res'])) or 'no drawn lift'}): {why}")
+    out += ['', 'Official rows with no OSM way:'] + [f"{r['resort']} | {r['sub_area']} | {r['name']} ({r['colour']})" for r in rows if not r.get('osm_ids')]
+    (HERE / 'checks/run_assign.txt').write_text('\n'.join(out) + '\n')
+    log.append(out[0])
+    return len(pick)
+
+
 def main():
     L = load('lifts_official.json'); n = dict(rename=0, osm=0, sub=0, type=0)
     for o in L['lifts']:
@@ -154,10 +307,13 @@ def main():
     R = load('runs_official.json'); nr = 0
     for o in R['runs']:
         if o['sub_area'] in SWISS and keep_old(o, 'sub_area', SWISS[o['sub_area']]): nr += 1
+    log = []
+    na = assign_runs(R, L, log)
+    if na: note(R, f'{DATE}, Area Builder (prep_research.py): osm_ids (+ osm_ids_source) on official rows from the OSM names (assign_runs; checks/run_assign.txt).')
     note(R, f'{DATE}, Area Builder (prep_research.py): Swiss sub_area "Pistes Champery" / "Pistes Morgins" -> the resort names '
             '"Champéry / Les Crosets" / "Morgins / Champoussin" (sub_area_research keeps the feed heading).')
     save('runs_official.json', R)
-    print('lifts', n, 'of', len(L['lifts']), '| runs sub_area changed', nr)
+    print('lifts', n, 'of', len(L['lifts']), '| runs sub_area changed', nr, '|', *log)
 
 
 main()
