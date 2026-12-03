@@ -1,5 +1,5 @@
 // Run facts (source/regions/<slug>/run_facts.json, made by source/pipeline/run_facts.py).
-// Checks: every named run of every live area has every field with sane values; the level-fit rules hold; the file loads
+// Checks: every named run of every live area has every field with sane values; the level-fit rules hold (steepest 50 m); the file loads
 // through the app's own loader (app/areas.js build()) and is used by the run card's guard (template.html RF) only when it
 // matches data.json; the published catalogue never lists it in "files" (installed app builds drop an entry naming a file
 // they don't know) but under "extra".
@@ -21,7 +21,7 @@ const read = (slug, f) => JSON.parse(fs.readFileSync(path.join(SRC, 'regions', s
 // the band numbers, read from the script so the test follows any tuning
 const PY = fs.readFileSync(path.join(SRC, 'pipeline/run_facts.py'), 'utf8');
 const num = k => +PY.match(new RegExp(`^${k} = ([\\d.]+)`, 'm'))[1];
-const B_MAX = num('BEGINNER_MAX'), B_P50 = num('BEGINNER_PITCH50'), I_MAX = num('INTERMEDIATE_MAX'), MARGIN = num('GLO30_MARGIN');
+const B_P50 = num('BEGINNER_PITCH50'), I_P50 = num('INTERMEDIATE_PITCH50'), MARGIN = num('GLO30_MARGIN');
 
 for (const slug of LIVE) {
   test(`${slug}: run facts for every run, sane values`, () => {
@@ -69,12 +69,18 @@ for (const slug of LIVE) {
       if (r.k === 'R' || r.k === 'K') assert.notEqual(f.fit[0], 'beginner', `${w}: a red or black is never beginner`);
       if (r.k === 'U') assert.equal(f.fit[0], 'advanced_plus', `${w}: marked ski routes are advanced_plus`);
       else assert.notEqual(f.fit[0], 'advanced_plus', `${w}: only marked ski routes are advanced_plus`);
+      // owner decision 3 Dec 2026: bands on the steepest 50 m (pitch50); the GLO-30 margin applies to the beginner limit
       if (f.fit[0] === 'beginner') {
         const m = f.src === 'glo30' ? MARGIN : 0;
-        assert.ok(f.max <= B_MAX - m && f.pitch50 <= B_P50 - m, `${w}: beginner run has max ${f.max} <= ${B_MAX - m} and pitch50 ${f.pitch50} <= ${B_P50 - m}`);
+        assert.ok(f.pitch50 <= B_P50 - m, `${w}: beginner run has pitch50 ${f.pitch50} <= ${B_P50 - m}`);
+        assert.ok('GBS'.includes(r.k), `${w}: only greens, blues and ski paths are beginner (${r.k})`);
       }
-      if (f.fit[0] === 'intermediate' && r.k !== 'R' && r.k !== 'P') assert.ok(f.max <= I_MAX, `${w}: intermediate by terrain has max <= ${I_MAX}`);
-      if (f.max > I_MAX) assert.ok(lv >= 2, `${w}: max ${f.max} over ${I_MAX} is at least advanced`);
+      if (f.fit[0] === 'intermediate') {
+        assert.ok(f.pitch50 <= I_P50, `${w}: intermediate run has pitch50 ${f.pitch50} <= ${I_P50}`);
+        assert.ok(r.k !== 'K' && r.k !== 'U', `${w}: a black or ski route is never intermediate`);
+      }
+      if (f.pitch50 > I_P50) assert.ok(lv >= 2, `${w}: pitch50 ${f.pitch50} over ${I_P50} is at least advanced`);
+      if (r.k !== 'U' && 'GBS'.includes(r.k) && f.pitch50 <= B_P50 - (f.src === 'glo30' ? MARGIN : 0)) assert.equal(f.fit[0], 'beginner', `${w}: a gentle green/blue is beginner`);
     });
   });
 }
