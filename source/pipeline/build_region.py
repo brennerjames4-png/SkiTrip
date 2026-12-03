@@ -2,7 +2,8 @@
 
     python3 source/pipeline/build_region.py <slug> [--refresh-osm]
 
-Reads source/regions/<slug>/: region.json (origin, bbox, hBase, difficulty, areas…), build.json (pipeline settings: grid
+Reads source/regions/<slug>/: region.json (origin, bbox, hBase, difficulty, areas…; showUnconfirmed: true makes the cards tag what the
+research marks `confirm`, see regionkit/unconfirmed.py), build.json (pipeline settings: grid
 step, lift sub-areas, numbered areas, village boxes, towns), patches.json (removeRuns, forceFlipLifts; hut fixes are applied
 by the app) and research/*.json (runs_official, lifts_official, huts, spots, transport).
 
@@ -20,7 +21,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from regionkit import SRC
 from regionkit.geo import Frame, Terrain
-from regionkit import dem as demmod, landcover, pistes, towns as townsmod, places, report
+from regionkit import dem as demmod, landcover, pistes, towns as townsmod, places, report, unconfirmed as unc
 from regionkit.fetch import overpass, OSM
 
 APP_FILES = ['data.json', 'hm.txt', 'osm_towns.json', 'spots.json', 'roads.json', 'patches.json', 'runs_official.json', 'lifts_official.json']
@@ -114,6 +115,19 @@ def main():
     runs, rrep = pistes.build_runs(osm, fr, ter, runs_doc, lifts, cfg, reg.get('difficulty', 'it'), patches, log)
     huts, hrep = places.huts(R('huts.json'), fr, ter, log)
     spots = places.spots(R('spots.json'), log)
+    # region.json showUnconfirmed: cards mark what the research could not confirm (u: card keys, see regionkit/unconfirmed.py).
+    # Off by default, so areas built before it keep byte-identical files.
+    show_unc = bool(reg.get('showUnconfirmed'))
+    if show_unc:
+        for d, h in zip(huts, [h for h in R('huts.json')['huts'] if h.get('map') is not False and h.get('lat') is not None]):
+            if unc.keys(h, 'hut'): d['u'] = unc.keys(h, 'hut')
+        for d, o in zip(spots, [o for o in R('spots.json')['spots'] if o.get('lat') is not None]):
+            if unc.keys(o, 'spot'): d['u'] = unc.keys(o, 'spot')
+    def lift_u(o):
+        """unconfirmed card keys of an official lift; a lift with no published closing time shows the default, so 'hrs'"""
+        u = set(unc.keys(o, 'lift'))
+        if not o.get('closes'): u.add('hrs')
+        return {'u': sorted(u)} if show_unc and u else {}
     towns = places.towns(cfg, fr, ter)
     peaks = places.peaks(osm, fr, ter, cfg)
     roads = places.roads(osm, fr, cfg)
@@ -156,7 +170,8 @@ def main():
                                      'official number where the area numbers its runs, else area + name. Built by build_region.py.',
                                      'stopWords': cfg.get('stopWords', ['campo', 'skiweg', 'variante', 'pista', 'ill']),
                                      'runs': [dict(area=area_of(o['sub_area']), no=int(o['no']) if str(o.get('no') or '').isdigit() else None, name=o['name'], len=o['length_m'])
-                                              for o in runs_doc['runs'] if o.get('length_m') and o.get('status') in (None, 'current')]}, True)
+                                              for o in runs_doc['runs'] if o.get('length_m') and o.get('status') in (None, 'current')
+                                              and not (show_unc and 'len' in unc.keys(o, 'run'))]}, True)
     jdump(D / 'lifts_official.json', {'_doc': 'Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: '
                                       'from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range '
                                       '(hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). '
@@ -165,7 +180,7 @@ def main():
                                                      season=o.get('season'), **({'hours': lift_hours(o)} if len(lift_hours(o)) > 1 else {}),
                                                      **({'minutesEstimated': True} if r['est'] else {}),
                                                      **{k: o[k] for k in ('rideDown', 'note', 'alsoOpenUntil') if o.get(k) not in (None, '', False)},
-                                                     **({'altitudesFromTerrain': True} if r['dem_alt'] else {}))
+                                                     **({'altitudesFromTerrain': True} if r['dem_alt'] else {}), **lift_u(o))
                                                 for L, r in zip(lifts, lrep) for o in [next(x for x in lifts_off['lifts'] if x['name'] == L['n'])]]}, True)
 
     # validation report
