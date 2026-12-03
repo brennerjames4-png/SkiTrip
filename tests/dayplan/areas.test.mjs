@@ -19,6 +19,11 @@
 //    get there (S6); walks off the piste map only where the area has no way out (≤ 400 m, said); Chill ≤ Classic ≤ Big by
 //    active time for the same answers (M5); the two M5 repros plan a full day (Les 3 Vallées Mont de la Chambre, Arlberg
 //    Übungslift Flühen); check() counts a lunch, break or wait as behind only once it should have ended.
+//  - Verifier round 2 re-check (VERIFY.md M6, S12, S13, S15): no recorded start (tests/dayplan/baseline-starts.json) loses more
+//    than 30 min against min(baseline, Classic's low end); the default start with every default is a real day or a shorter
+//    day that names its cause (Les 3 Vallées Beginner: an hour or more; Cairn by hand: short, "need long walks"); a day that
+//    ends 3 h early, well under target, says why (calmer fallbacks too); "bring a packed lunch" comes with a packed-lunch stop;
+//    Campiglio Beginner from the bottom of Folgarida skis Bamby and says it can't get back (never "no runs reachable").
 // Needs: python3 source/pipeline/publish.py (the built index.html + regions/), mobile/node_modules/three and playwright
 // (tests/areas/node_modules). Skipped when playwright can't be loaded.  Run: node --test tests/dayplan/*.test.mjs
 // PLANS=<n> sets the random plans per area (default 48). DP_STATS=1 prints per-area stats.
@@ -50,6 +55,11 @@ const THREE = path.join(ROOT, 'mobile/node_modules/three/build/three.min.js');
 const SKIP = !chromium ? 'playwright not installed (tests/areas/node_modules)' : !fs.existsSync(THREE) ? 'mobile/node_modules/three missing' :
   !fs.existsSync(path.join(ROOT, 'regions/catalogue.json')) ? 'run python3 source/pipeline/publish.py first' : false;
 const read = (slug, f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'source/regions', slug, f), 'utf8'));
+// M6 (Verifier round 2): every suggested start (liftsFor loop) x Beginner / Intermediate / Advanced, Classic 09:00–16:00, hut lunch
+// 12:30, back to the start, with this harness's weather: the best active minutes of 6180beb and adf297a whose plan was valid
+// (walking ≤ max(30, active), no loop over 6 times, no lift over 9). No start may lose more than 30 min against
+// min(baseline, the Classic target's low end), so a start that already reaches a full Classic day may trade minutes for variety.
+const BASELINE = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'baseline-starts.json'), 'utf8')).areas;
 
 function serve(dir) {
   const T = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.txt': 'text/plain', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -70,7 +80,7 @@ function exe() {
 }
 
 // ---- runs inside the page: many plans, returned compactly with what node needs to check them ----
-function runPlans({ n, seed, LEVELS, TYPES, slug }) {
+function runPlans({ n, seed, LEVELS, TYPES, slug, BASE }) {
   const D = window.__dayplan;
   let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
   const c0 = D.ctx({ day: 0, conditions: null });
@@ -87,7 +97,7 @@ function runPlans({ n, seed, LEVELS, TYPES, slug }) {
       return { k: s.kind, t0: Math.round(s.t0), t1: Math.round(s.t1), ref: s.ref, vs: s.vs, vr: (s.vs || []).map(v => c.V[v].info.run ?? -1), colour: s.colour, stretch: !!s.stretch, name: s.name, tempC: s.tempC, text: s.text,
         runs: s.runs, dn: !!s.dn, offNet: !!s.offNet, d: s.d, unreached: !!s.unreached, note: s.note, hutWalk: !!s.hutWalk }
     });
-    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer, zone: !!x.zone, key: x.key, li: x.li, from: x.from, to: x.to, t0: Math.round(x.t0) })), laps: p.laps, level: p.level, groupNote: p.groupNote, meetPoints: p.meetPoints, short: p.short };
+    return { steps: st, lunch: p.lunch, totals: p.totals, spareMin: p.spareMin, warnings: p.warnings, offPiste: p.offPiste, cards: p.cards.map(x => ({ text: x.text, transfer: !!x.transfer, zone: !!x.zone, key: x.key, li: x.li, from: x.from, to: x.to, t0: Math.round(x.t0) })), laps: p.laps, level: p.level, groupNote: p.groupNote, dayType: p.dayType, lo: D.DayPlan.TYPES[p.dayType].active[0], short: p.short || null, calmerPlan: p.calmerPlan || null, meetPoints: p.meetPoints, short: p.short };
   };
   const out = [], t0 = performance.now();
   const starts = [...towns.slice(0, 2), ...[0, 1, 2].map(() => pick(bottoms))];
@@ -119,6 +129,27 @@ function runPlans({ n, seed, LEVELS, TYPES, slug }) {
   if (rep) { const li = LI(rep[0]), v = D.ctx().liftV[li][0];
     for (const dayType of ['chill', 'classic', 'big']) { const p = D.plan({ level: 'advanced', dayType, start: { v }, finishPlace: { v }, startTime: rep[1], finishTime: rep[2], lunch: { type: 'hut', at: '12:30' } }, { day, wx, conditions: null });
       m5.push({ dayType, act: p.totals.activeMin, end: p.steps[p.steps.length - 1].t0, lunch: p.lunch && p.lunch.t0, short: p.short, warnings: p.warnings, offNet: p.steps.filter(s => s.offNet).map(s => s.d) }) } }
+  // M6: the recorded starts (tests/dayplan/baseline-starts.json: Classic 09:00–16:00, hut lunch 12:30, back to the start)
+  const lo = D.DayPlan.TYPES.classic.active[0], C0 = D.ctx(), bl = [];
+  for (const [level, li, name, base] of BASE || []) {
+    if (!C0.lifts[li] || C0.lifts[li].n !== name) { bl.push({ level, li, name, base, missing: true }); continue }
+    const p = D.plan({ level, dayType: 'classic', start: { lift: li }, finishPlace: { lift: li }, startTime: '09:00', finishTime: '16:00', lunch: { type: 'hut', at: '12:30' } }, { day, wx, conditions: null });
+    bl.push({ level, li, name, base, lo, act: p.totals.activeMin, walk: p.totals.walkMin, short: p.short || null, warnings: p.warnings });
+  }
+  // M6: the default start with no GPS ("a lift at your level" near the middle of the map, on the main terrain) and every default
+  const dflt = [], u = userRef();
+  for (const level of ['beginner', 'intermediate', 'advanced']) {
+    let L = D.liftsFor(level, { day, conditions: null }, { loop: true, zone: true }); if (!L.length) L = D.liftsFor(level, { day, conditions: null }, { zone: true });
+    if (!L.length) { dflt.push({ level, none: true }); continue }
+    let b = null, bd = Infinity; for (const x of D.DayPlan.mainLifts(L)) { const v = C0.V[x.v], d = Math.hypot(v.x - u.x, v.z - u.z); if (d < bd) { bd = d; b = x } }
+    const p = D.plan({ level, dayType: 'classic', start: { lift: b.li }, startTime: '09:00', finishTime: '16:00', lunch: { type: 'hut', at: '12:30' } }, { day, wx, conditions: null });
+    dflt.push({ level, start: b.n, act: p.totals.activeMin, walk: p.totals.walkMin, short: p.short || null, warnings: p.warnings });
+  }
+  // S15: Campiglio Beginner from the bottom of Folgarida (not a suggested start): Bamby is reached by the gondola
+  const s15 = [];
+  if (slug === 'campiglio-dolomiti') { const F = C0.lifts.findIndex(L => L.n === 'Folgarida'), Dl = C0.lifts.findIndex(L => L.n === 'Daolasa 2');
+    for (const fin of [undefined, { lift: Dl }]) { const p = D.plan({ level: 'beginner', dayType: 'classic', start: { lift: F }, finishPlace: fin, startTime: '09:00', finishTime: '16:00', lunch: { type: 'hut', at: '12:30' } }, { day, wx, conditions: null });
+      s15.push({ fin: fin ? 'Daolasa 2' : 'start', act: p.totals.activeMin, warnings: p.warnings, runs: p.steps.filter(s => s.kind === 'run').map(s => s.name) }) } }
   // check() on a lunch (or wait / break) step: not behind while it should still be going on, nor without a step number
   let still = null;
   { const o = out.find(o => o.p.steps.some(s => s.k === 'lunch' && s.t1 - s.t0 >= 1800)); if (o) { const p0 = D.plan(o.a, { day, wx, conditions: null }), li = p0.steps.findIndex(s => s.kind === 'lunch'), L = p0.steps[li];
@@ -160,7 +191,7 @@ function runPlans({ n, seed, LEVELS, TYPES, slug }) {
     repl.behind = D.check(p0, { v: prev.vs[prev.vs.length - 1], t: at.t0 + 1300, stepIndex: idx }, { day, wx, conditions: null });
     repl.onTime = D.check(p0, { v: prev.vs[prev.vs.length - 1], t: at.t0 + 300, stepIndex: idx }, { day, wx, conditions: null });
   }
-  return { day, date: ctx().date, out, det: det1 === det2 && det1 === JSON.stringify(out[1].p), ap, repl, order, m5, still, ms: Math.round(performance.now() - t0), hours: [...LIFTS] };
+  return { day, date: ctx().date, out, det: det1 === det2 && det1 === JSON.stringify(out[1].p), ap, repl, order, m5, still, bl, dflt, s15, ms: Math.round(performance.now() - t0), hours: [...LIFTS] };
 }
 
 // ---- checks in node ----
@@ -258,10 +289,17 @@ function checkArea(slug, R) {
     // the finish can't be reached at the level: the plan ends where it really ends and says how to get there (S6)
     if (fin.unreached && !(fin.name === 'End of plan' && fin.note && p.warnings.some(x => /No way back|no way to your finish|no way out|There is no way from your start/i.test(x)))) fails.push(`${w}: ends short of the finish without saying how to get there`);
     if (p.spareMin != null && p.spareMin < 30) fails.push(`${w}: spare ${p.spareMin} min`);
+    // a day that ends 3 h or more early, well under its day type's target, says why (S12: calmer fallbacks too)
+    { const t0 = +a.startTime.slice(0, 2) * 3600 + +a.startTime.slice(3) * 60;
+      if (fin.t0 < tF - 3 * 3600 && tF - t0 > 4 * 3600 && p.totals.activeMin < p.lo - 60 && p.totals.activeMin > 0 && !p.warnings.some(x => /shorter day|No runs at|no runs open|No way back|no way to your finish|There is no way from your start|stop early|closures|after your finish time/i.test(x)))
+        fails.push(`${w}: ${p.totals.activeMin} min${p.calmerPlan ? ' (calmer ' + p.dayType + ')' : ''}, ends ${Math.round((tF - fin.t0) / 60)} min early, no word why (S12)`) }
     // lunch at a hut open at lunch
     const lunchStep = p.steps.find(s => s.k === 'lunch');
     if (['hut', 'quick'].includes(a.lunch.type)) {
-      if (lunchStep) {
+      if (lunchStep && lunchStep.ref == null) {
+        // no hut open at lunch reachable at the level: a packed-lunch stop, said so (S13)
+        if (!(lunchStep.name === 'Packed lunch' && p.lunch && p.lunch.packed && p.lunch.fallback && p.warnings.some(x => /bring a packed lunch \(the plan stops for it at/.test(x)))) fails.push(`${w}: a lunch stop with no hut and no word why`);
+      } else if (lunchStep) {
         const h = data.huts[lunchStep.ref];
         if (!h) fails.push(`${w}: lunch not at a hut`);
         else if (/not on a piste/i.test(h.hrs || '')) fails.push(`${w}: lunch at ${h.n}, not on a piste`);
@@ -272,6 +310,8 @@ function checkArea(slug, R) {
         const tL = +a.lunch.at.slice(0, 2) * 3600 + +a.lunch.at.slice(3) * 60;
         if (Math.abs(lunchStep.t0 - tL) > 2700 && !p.warnings.some(x => /^Lunch is at/.test(x))) fails.push(`${w}: lunch at ${lunchStep.t0}, more than 45 min from ${a.lunch.at}, without a word why (S2)`);
       } else if (!p.warnings.some(x => /lunch|Lunch|No runs at|no runs open|terrain here is small/.test(x))) fails.push(`${w}: no lunch and no word why`);
+      // "bring a packed lunch" only with a lunch stop in the plan (S13)
+      if (p.warnings.some(x => /bring a packed lunch/.test(x)) && !lunchStep) fails.push(`${w}: "bring a packed lunch" with no lunch stop (S13)`);
     }
     if (a.lunch.type === 'skip' && lunchStep) fails.push(`${w}: lunch skipped but planned`);
     // stats
@@ -294,7 +334,7 @@ test('Day Planner on the five live areas (headless page)', { skip: SKIP, timeout
       await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
       await pg.goto(`http://127.0.0.1:${srv.port}/index.html?region=${slug}`);
       await pg.waitForFunction(() => window.__dayplan && window.skimap, null, { timeout: 180000 });
-      results[slug] = await pg.evaluate(runPlans, { n: N, seed: 1234 + k, LEVELS, TYPES, slug });
+      results[slug] = await pg.evaluate(runPlans, { n: N, seed: 1234 + k, LEVELS, TYPES, slug, BASE: BASELINE[slug] || [] });
       results[slug].errs = errs;
       await pg.close();
     }));
@@ -337,6 +377,26 @@ test('Day Planner on the five live areas (headless page)', { skip: SKIP, timeout
       // Übungslift Flühen's bottom has no way out on the piste map: a short walk through the village joins it, said so
       if (slug === 'ski-arlberg') assert.ok(m.offNet.length && m.offNet.every(d => d <= 400) && m.warnings.some(x => /no way out on the piste map/.test(x)), `${slug} M5 ${m.dayType}: the village walk ${JSON.stringify(m.offNet)}`);
     }
+    // M6: recorded starts don't lose more than 30 min (against min(baseline, Classic's low end))
+    const lost = R.bl.filter(x => x.missing || Math.min(x.base, x.lo) - x.act > 30);
+    assert.deepEqual(lost.map(x => x.missing ? `${x.level} ${x.name}: lift ${x.li} not found` : `${x.level} from ${x.name}: ${x.base} -> ${x.act} min (${x.short || ''}) ${x.warnings.filter(w => /shorter day/.test(w)).join(' ')}`), [], `${slug}: recorded starts`);
+    assert.ok(R.bl.length === (BASELINE[slug] || []).length && R.bl.length > 0, `${slug}: ${R.bl.length} recorded starts planned`);
+    // M6: the default start, every default: a real day, or a known gap, or a shorter day that names its cause
+    for (const d of R.dflt) {
+      if (d.none) { assert.ok((KNOWN_GAPS[slug] || []).includes(d.level), `${slug} ${d.level}: a default start`); continue }
+      if ((KNOWN_GAPS[slug] || []).includes(d.level) && d.act === 0) continue;
+      assert.ok(d.walk <= Math.max(30, d.act), `${slug} ${d.level} default from ${d.start}: walking ${d.walk} > active ${d.act}`);
+      assert.ok(d.act >= 60 || (d.short && d.warnings.some(w => /shorter day/.test(w))), `${slug} ${d.level} default from ${d.start}: ${d.act} min, no cause said`);
+    }
+    if (slug === 'les-3-vallees') {
+      const d = R.dflt.find(x => x.level === 'beginner');
+      assert.ok(d.act >= 60, `M6 repro: Les 3 Vallées Beginner, every default (start ${d.start}): ${d.act} min`);
+      // Cairn picked by hand: still a short day (a walk-bound pocket), with its real cause
+      const c = R.bl.find(x => x.level === 'beginner' && x.name === 'Cairn');
+      assert.ok(c && c.short === 'walk' && c.warnings.some(w => /need long walks/.test(w)) && c.walk <= Math.max(30, c.act), `Cairn by hand: ${c && c.act} min, ${c && c.short}`);
+    }
+    for (const x of R.s15) assert.ok(x.act > 0 && !x.warnings.some(w => /No runs at Beginner level can be reached/.test(w)) && x.warnings.some(w => /None of the runs at your level near your start lead back/.test(w)),
+      `S15: Campiglio Beginner from the bottom of Folgarida (finish ${x.fin}): ${x.act} min | ${x.warnings.join(' | ')}`);
     if (R.still) {
       assert.equal(R.still.during.replan, false, `${slug}: still at lunch: not behind`);
       assert.equal(R.still.noIndex.replan, false, `${slug}: no step number: time alone isn't behind`);

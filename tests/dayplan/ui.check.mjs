@@ -194,6 +194,7 @@ try {
     ok(!seen.includes('offpiste') && !(await page.$('#dpOff')), 'off-piste question hidden when allowOffPiste is false');
     const why = await page.textContent('#dpOffNo'); log('reason', why);
     ok(/No current avalanche bulletin/.test(why), 'the reason is said instead');
+    ok(!(await page.$('.dpdev')), 'S14: no TEST BULLETIN label without a dev fixture');
     await shot(page, 'C-30-offpiste-hidden.jpg');
     await ctx.close();
   }
@@ -203,11 +204,15 @@ try {
     await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 });
     await page.addStyleTag({ content: '#wxdevB,#wxdev{display:none!important}' });
     await page.click('#dpChip');
-    const seen = await tapThrough(page, { offpiste: async p => { await p.click('#dpOff'); await shot(p, 'C-31-offpiste-shown.jpg'); } });
+    let devQ = '';
+    const seen = await tapThrough(page, { offpiste: async p => { devQ = await p.textContent('#dpDevQ').catch(() => ''); await p.click('#dpOff'); await shot(p, 'C-31-offpiste-shown.jpg'); } });
+    ok(/TEST BULLETIN \(dev fixture/.test(devQ), 'S14: the off-piste question says TEST BULLETIN (dev fixture)');
     ok(seen.includes('offpiste'), 'off-piste question shown when allowOffPiste is true');
     const O = await planInfo(page); log('offpiste plan', O.off, O.offBox);
     const txt = await page.textContent('#dpOffIdeas');
     ok(O.offBox && /transceiver, shovel and probe/.test(txt) && /not a substitute for a qualified mountain guide/.test(txt) && !/\bsafe\b/i.test(txt), 'off-piste ideas as information with the gear and guide lines');
+    const dev = await page.evaluate(() => ({ plan: (document.getElementById('dpDev') || {}).textContent || '', ideas: (document.querySelector('#dpOffIdeas #dpDevOff') || {}).textContent || '' }));
+    ok(/TEST BULLETIN \(dev fixture "campiglio-dolomiti-calm"\)/.test(dev.plan) && /TEST BULLETIN/.test(dev.ideas), 'S14: the plan and its off-piste ideas say TEST BULLETIN (dev fixture)');
     await page.evaluate(() => document.getElementById('dpOffIdeas').scrollIntoView());
     await shot(page, 'C-32-offpiste-ideas.jpg');
     const offNow = async () => page.evaluate(() => ({ box: !!document.getElementById('dpOffIdeas'), why: (document.getElementById('dpOffNo') || {}).textContent || '',
@@ -279,6 +284,11 @@ try {
   {
     const { ctx, page } = await open('les-3-vallees', { ls: { urc_skill: 'beginner' } });
     await page.click('#dpChip');
+    // M6: all defaults (no GPS: "a lift at your level" near the middle of the map, on the main terrain, not a small pocket)
+    await tapThrough(page);
+    const M6 = await page.evaluate(() => { const P = __dpui.state.plan, s = P.steps.find(x => x.kind === 'lift'); return { act: P.totals.activeMin, walk: P.totals.walkMin, start: s && s.name, short: P.short || null }; }); log('M6 default plan', M6);
+    ok(M6.act >= 60 && M6.walk <= Math.max(30, M6.act), 'M6: Les 3 Vallées Beginner with every default: an hour or more of skiing and lifts, walking never more than that');
+    await page.click('#dpNew');
     await tapThrough(page, { time: p => p.selectOption('#dpT0', '08:00') });
     const W0 = await page.evaluate(() => { const s = __dpui.state.plan.steps[0]; return { kind: s.kind, wait: !!s.wait, name: s.name }; }); log('first step', W0);
     ok(W0.kind === 'break' && W0.wait, 'Les 3 Vallées plan starting at 08:00 begins with a wait for the first lift');

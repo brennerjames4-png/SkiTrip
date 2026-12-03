@@ -318,7 +318,7 @@ test('planDay: lunch choices (packed, skip, quick, no hours known, unreachable h
   const B = area(); B.ctx.huts[0].hrs = 'Evenings only: fondue';
   const bl = DP.planDay(base({ level: 'beginner' }), B.ctx);
   assert.ok(!bl.lunch || bl.lunch.hut !== 'Red Hut');
-  assert.ok(bl.warnings.some(w => /packed lunch|Lunch didn't fit/i.test(w)), bl.warnings.join(' | '));
+  assert.ok(bl.warnings.some(w => /packed lunch|Lunch didn't fit|before your lunch time/i.test(w)), bl.warnings.join(' | '));
   const ir = DP.planDay(base({ level: 'intermediate' }), B.ctx);
   assert.equal(ir.lunch && ir.lunch.hut, 'Red Hut', 'an intermediate can reach the hut on the red');
 });
@@ -509,6 +509,27 @@ test('S10: a shorter day names its cause: lift closures, lift hours, terrain', (
   // the only beginner loop at its cap: terrain, said as such
   const t = DP.planDay(base({ level: 'beginner', lunch: { type: 'skip' } }), area().ctx);
   assert.equal(t.short, 'terrain'); assert.ok(t.warnings.some(x => /^Beginner terrain here is small/.test(x)));
+  // S10b: small terrain is not blamed on the way back
+  assert.ok(!t.warnings.some(x => /Getting back/.test(x)), t.warnings.join(' | '));
+});
+
+test('S13: "bring a packed lunch" comes with a packed-lunch stop in the plan', () => {
+  // the beginner's only lunch hut serves evenings only; the day goes on in the Beta zone, where there is no hut
+  const A = area({ beta: true }); A.ctx.huts[0].hrs = 'Evenings only: fondue';
+  const p = DP.planDay(base({ level: 'beginner' }), A.ctx), L = p.steps.find(s => s.kind === 'lunch');
+  assert.ok(L && L.name === 'Packed lunch' && L.ref == null, p.steps.map(s => s.kind).join(','));
+  assert.ok(p.lunch && p.lunch.packed && p.lunch.fallback && p.lunch.hut == null, JSON.stringify(p.lunch));
+  assert.ok(p.warnings.some(w => new RegExp(`bring a packed lunch \\(the plan stops for it at ${DP.hm(L.t0)}\\)`).test(w)), p.warnings.join(' | '));
+  assert.ok(Math.abs(L.t0 - H(12.5)) <= 2700, 'near the chosen time');
+});
+
+test('S15: runs at the level reached from the start but none back to it: the plan skis them and says so (never "no runs reachable")', () => {
+  // the bottom of Red Devil (finish = start): a beginner can ski Easy Street from the Blue Chair, but nothing at beginner level comes back
+  const A = area(), p = DP.planDay(base({ level: 'beginner', start: { v: A.v.v7 } }), A.ctx);
+  assert.ok(p.totals.activeMin >= 60, `${p.totals.activeMin} min`);
+  assert.ok(!p.warnings.some(w => /No runs at Beginner level can be reached/.test(w)), p.warnings.join(' | '));
+  assert.ok(p.warnings.some(w => /^None of the runs at your level near your start lead back to/.test(w)), p.warnings.join(' | '));
+  const end = p.steps.at(-1); assert.ok(end.unreached && end.name === 'End of plan' && end.note, JSON.stringify(end));
 });
 
 test('S6: a finish out of reach at the level: the plan ends where it really ends and says how to get to the finish', () => {
@@ -534,4 +555,10 @@ test('liftsFor: lifts with a way down at the level', () => {
   assert.deepEqual(DP.liftsFor('beginner', ctx).map(x => x.n), ['Blue Chair']);
   assert.deepEqual(DP.liftsFor('intermediate', ctx, { loop: true }).map(x => x.n), ['Blue Chair', 'Red Gondola']);
   assert.deepEqual(DP.liftsFor('beginner', area({ closedLift: [0] }).ctx), []);
+  // M6: zone = m of runs at the level within an hour; a default start prefers the main terrain (a third of the largest zone or more)
+  const Z = DP.liftsFor('beginner', area({ beta: true }).ctx, { zone: true }), by = Object.fromEntries(Z.map(x => [x.n, x.zone]));
+  assert.ok(by['Beta Chair'] >= 3000 && by['Blue Chair'] >= 2000, JSON.stringify(by));
+  const fake = [{ n: 'Pocket', zone: 900 }, { n: 'Main', zone: 30000 }, { n: 'Side', zone: 11000 }];
+  assert.deepEqual(DP.mainLifts(fake).map(x => x.n), ['Main', 'Side']);
+  assert.deepEqual(DP.mainLifts([{ n: 'A' }, { n: 'B' }]).map(x => x.n), ['A', 'B'], 'no zones: all');
 });

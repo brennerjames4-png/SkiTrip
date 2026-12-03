@@ -43,6 +43,7 @@ const css=document.createElement('style');css.textContent=`
 #listp .dpc.lunch{background:#f6efe8}#listp .dpc.stop{background:#f2f5f8}#listp .dpc a{color:var(--accent);font-weight:700}
 #listp .dpbadge{display:inline-block;font:800 11px Archivo,sans-serif;padding:2px 7px;border-radius:9px;background:#b54708;color:#fff;margin-left:4px;vertical-align:1px}
 #listp .dpmeet{font-size:13px;margin:4px 0 8px;padding-left:18px}
+#listp .dpdev{background:#fff3c4;border:2px dashed #b54708;border-radius:10px;padding:6px 10px;margin:8px 0;font:800 13px Archivo,sans-serif;color:#7a2e0e;letter-spacing:.02em}
 #listp .dpoff{border:2px solid #14202b;border-radius:14px;padding:10px 12px;margin:12px 0;background:#fff}#listp .dpoff h4{margin:0 0 4px;font:800 15px Archivo,sans-serif}
 #listp .dpoff p{margin:6px 0;font-size:13.5px}#listp .dpoff p.w{background:#fde8e6;border-radius:8px;padding:6px 8px;font-weight:700}#listp .dpoff p.g{font-weight:700}
 #listp .dpbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}#listp .dpbar button{min-height:44px;border-radius:22px;padding:0 16px;box-shadow:none;background:var(--tint);color:var(--accent);font:700 14px Archivo,sans-serif}
@@ -82,16 +83,19 @@ const effLevel=q=>q.who==='group'?DPL[Math.min(DPL.indexOf(q.level),DPL.indexOf(
 // (the gate is __dayplan.offGate: Conditions.state() now, this area, the rider's level and rules, and the plan's day = the bulletin's day)
 const dpISO=d=>new Date(SEASON0+d*864e5).toISOString().slice(0,10);
 function offState(q){q=q||DP.q;try{return __dayplan.offGate(dpISO(q.day),effLevel(q))}catch(e){return{ok:false,st:null,why:'No current avalanche bulletin.'}}}
+// S14: with ?dev=1&cond=<fixture> the bulletin is a test file: say so wherever the planner shows conditions or off-piste ideas
+const devFix=()=>{try{return window.Conditions&&typeof Conditions.fixture==='function'?Conditions.fixture():null}catch(e){return null}};
+const devTag=id=>{const f=devFix();return f?`<p class="dpdev" id="${id}" role="note">TEST BULLETIN (dev fixture "${esc(f)}"): not a real avalanche bulletin.</p>`:''};
 // Advanced Plus (ski routes, off-piste ideas) needs the rules screen accepted on this phone; without it, Advanced at most
 const apOK=()=>typeof apAccepted==='function'&&apAccepted()===true;
 const apLv=l=>l==='advanced_plus'&&!apOK()?'advanced':l;
 // lifts to start from: ones with a way down at the level that comes back (cached per level and day)
 const liftCache=new Map();
-function startLifts(lv,day){const k=lv+'|'+day;if(liftCache.has(k))return liftCache.get(k);let L=[];try{L=__dayplan.liftsFor(lv,{day},{loop:true})}catch(e){}
- if(!L.length)try{L=__dayplan.liftsFor(lv,{day})}catch(e){}
+function startLifts(lv,day){const k=lv+'|'+day;if(liftCache.has(k))return liftCache.get(k);let L=[];try{L=__dayplan.liftsFor(lv,{day},{loop:true,zone:true})}catch(e){}
+ if(!L.length)try{L=__dayplan.liftsFor(lv,{day},{zone:true})}catch(e){}
  L=L.slice().sort((a,b)=>a.a.localeCompare(b.a)||a.n.localeCompare(b.n));liftCache.set(k,L);return L}
 addEventListener('live',()=>liftCache.clear());
-const nearLift=L=>{if(!L.length)return null;const u=userRef();let b=L[0],bd=1e12;L.forEach(x=>{const v=V[x.v];if(!v)return;const d=Math.hypot(v.x-u.x,v.z-u.z);if(d<bd){bd=d;b=x}});return b.li};
+const nearLift=L0=>{if(!L0.length)return null;const L=DayPlan.mainLifts(L0),u=userRef();let b=L[0],bd=1e12;L.forEach(x=>{const v=V[x.v];if(!v)return;const d=Math.hypot(v.x-u.x,v.z-u.z);if(d<bd){bd=d;b=x}});return b.li};
 // must-do choices: named runs at the level, huts, lift tops (a peak)
 function mustOpts(lv){const ctx=__dayplan.ctx({day:DP.q.day}),facts=ctx.facts&&ctx.facts.length===runs.length?ctx.facts:null,li=DPL.indexOf(lv),seen=new Set(),rs=[];
  runs.forEach((o,i)=>{const r=o.r;if(!r.n||r.k==='U'&&li<3)return;if(DPL.indexOf(DayPlan.levelFit(facts&&facts[i],r.k))>li)return;const k=runName(o);if(seen.has(k))return;seen.add(k);rs.push([i,k])});
@@ -145,9 +149,9 @@ function askHTML(){DP.offOK=offState().ok;const q=DP.q,S=screens(),k=S[Math.min(
    ${tg('quiet',L.quiet,'Quiet runs','Away from the main way down late in the day')}${tg('long',L.long,'Long runs','')}${tg('views',L.views,'Views','Higher lifts and huts')}
    <label class="dplab" for="dpMust">A must-do</label><select class="dpsel" id="dpMust">${mustOpts(lv)}</select>`}
  else if(k==='breaks'){const o=offState();h=head('Breaks','Coffee or a rest, as well as lunch.')+`<div class="dpopts">${[['auto','As usual for a '+TYPE_TXT[q.dayType][0]+' day'],['none','No breaks'],['some','A couple'],['lots','Plenty']].map(([v,t])=>opt(v,q.breaks===v,t,'')).join('')}</div>`+
-   (lv==='advanced_plus'&&!o.ok?`<p class="dpnote" id="dpOffNo">Off-piste ideas: not available. ${esc(o.why)}</p>`:'')}
+   (lv==='advanced_plus'&&!o.ok?`<p class="dpnote" id="dpOffNo">Off-piste ideas: not available. ${esc(o.why)}</p>${devTag('dpDevB')}`:'')}
  else if(k==='offpiste'){const o=offState(),iss=(o.st.issuers||[]).join(', ')||'the avalanche service';
-  h=head('Include off-piste ideas?',`Information only, from ${esc(iss)}'s avalanche bulletin. Nothing off-piste is put on your route.`)+
+  h=head('Include off-piste ideas?',`Information only, from ${esc(iss)}'s avalanche bulletin. Nothing off-piste is put on your route.`)+devTag('dpDevQ')+
    `<button class="dptog${q.offPiste?' on':''}" id="dpOff" data-t="off"><span>Off-piste ideas<small>Danger level ${o.st.danger}${o.st.danger===3?': considerable. Go with a qualified mountain guide.':''}</small></span><em>${q.offPiste?'Yes':'No'}</em></button>`}
  const last=i===n;
  return `<div class="dph"><h3>Plan my day</h3></div><div class="dpprog" aria-label="Question ${i} of ${n}"><span>${i} of ${n}</span><i><b style="width:${Math.round(i/n*100)}%"></b></i></div>
@@ -219,9 +223,9 @@ function stepHTML(r,p){const s=r.s;if(s.kind==='lunch'){const L=p.lunch||{},ph=S
 function wxLine(p){const has=p.steps.some(s=>s.tempC!=null),P=window.__wx&&__wx.state&&__wx.state.P;
  if(!has)return `<p class="dpnote" id="dpWx">Weather unavailable${P?' for this day':''}: no temperatures shown.</p>`;
  const age=P&&P.at?Date.now()-P.at:0;return `<p class="dpnote" id="dpWx">Temperatures from the live weather profile at each step's height${age>3600e3?`, kept on this phone (${Math.round(age/3600e3)} h old)`:''}.</p>`}
-function offHTML(p){offCheck();if(!p.offPiste||!p.offPiste.length)return p.offWhy?`<p class="dpnote" id="dpOffNo">Off-piste ideas: not shown. ${esc(p.offWhy)}</p>`:'';let st=null;try{st=window.Conditions&&Conditions.state()}catch(e){}
+function offHTML(p){offCheck();if(!p.offPiste||!p.offPiste.length)return p.offWhy?`<p class="dpnote" id="dpOffNo">Off-piste ideas: not shown. ${esc(p.offWhy)}</p>${devTag('dpDevOff')}`:'';let st=null;try{st=window.Conditions&&Conditions.state()}catch(e){}
  const links=st&&st.bulletins?[...new Map(st.bulletins.filter(b=>b.link).map(b=>[b.link,b])).values()]:[];
- return `<div class="dpoff" id="dpOffIdeas"><h4>Off-piste ideas (information only)</h4>${p.offPiste.map(o=>`<p class="${o.kind==='warning'?'w':o.kind==='gear'||o.kind==='guide'?'g':''}">${esc(o.text)}</p>`).join('')}
+ return `<div class="dpoff" id="dpOffIdeas">${devTag('dpDevOff')}<h4>Off-piste ideas (information only)</h4>${p.offPiste.map(o=>`<p class="${o.kind==='warning'?'w':o.kind==='gear'||o.kind==='guide'?'g':''}">${esc(o.text)}</p>`).join('')}
   ${links.length?`<p>${links.map(b=>`<a href="${esc(b.link)}" target="_blank" rel="noopener">Bulletin: ${esc(String(b.iss||'avalanche service').replace(/\s*\(.*\)$/,''))}</a>`).join(' · ')}</p>`:''}</div>`}
 function dayHTML(){const D=DP.day;if(!D)return'';const N=window.__nav&&__nav.nav,m=N&&N.on&&N.man.find(x=>!x.done);
  return `<div class="dpday" id="dpDay"><b>Your day is on</b><p>${m?esc(m.short):N&&N.on?'Arrived':'Directions paused'}${N&&N.on&&!N.engaged?' · waiting for GPS on the plan':''}${D.behind!=null&&D.behind>=5?` · ${D.behind} min behind`:D.behind!=null?' · on time':''}</p>
@@ -235,7 +239,7 @@ function planHTML(){const p=DP.plan,T=p.totals,q=DP.q||{};const lv=DPN[p.level]|
   ${p.steps.length>1?`<div class="dpsum"><div><b>${uLen(T.km*1000)}</b><small>skiing</small></div><div><b>${uAlt(T.vert)}</b><small>down</small></div><div><b>${T.lifts}</b><small>lift ride${T.lifts===1?'':'s'}</small></div></div>
   <p class="dptime">Skiing ${dur(T.skiMin)} · lifts ${dur(T.liftMin)} · breaks ${dur(T.breakMin+T.lunchMin+T.waitMin)}${T.walkMin?` · walking ${dur(T.walkMin)}`:''}${T.busMin?` · ski bus ${dur(T.busMin)}`:''}</p>
   ${p.spareMin!=null?`<p class="dptime" id="dpSpare"><span>Every lift boarded at least ${p.spareMin} min before its last ride.</span></p>`:''}`:''}
-  ${p.warnings.map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
+  ${devTag('dpDev')}${p.warnings.map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
   ${p.groupNote?`<p class="dpgrp" id="dpGroup">${esc(p.groupNote)}</p>${p.meetPoints.length?`<p class="dplab">Meeting points</p><ul class="dpmeet">${p.meetPoints.map(m=>`<li>${dpHM(m.t)} · ${esc(m.name)}</li>`).join('')}</ul>`:''}`:''}
   <div class="dpbar">${DP.day?'':`<button class="pri" id="dpStart">Start day</button>`}${toItems(p).length?`<button id="dpSave"${DP.saved?' disabled':''}>${DP.saved?'Saved to group':'Save to group plan'}</button>`:''}<button id="dpEdit">Change answers</button><button id="dpNew">New plan</button></div>
   ${DP.saveMsg?`<p class="dpnote" id="dpSaveMsg">${esc(DP.saveMsg)}</p>`:'<p class="dpnote" id="dpSaveMsg" hidden></p>'}
