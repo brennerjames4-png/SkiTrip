@@ -372,7 +372,10 @@
     "bottom_m": null,
     "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_216096"
    },
-   "note": "Three official figures; use the tourism 3,750 m / 830 m for the public run and the race figures for the World Cup course."
+   "note": "Three official figures; use the tourism 3,750 m / 830 m for the public run and the race figures for the World Cup course.",
+   "length_m": 3750,
+   "drop_m": 830,
+   "validation_choice": "Builder 3 Dec 2026: the build report checks the public run as OSM draws it, so it uses the valley tourism figure (3,750 m / 830 m, Sochers-Ciampinoi top to Ruacia), not the World Cup course"
   },
   {
    "name": "La Longia",
@@ -413,7 +416,12 @@
     "drop_m": 667,
     "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_215726",
     "note": "Whole public run from Piz La Ila top to La Villa."
-   }
+   },
+   "length_m": 2193,
+   "drop_m": 667,
+   "top_m": 2073,
+   "bottom_m": 1406,
+   "validation_choice": "Builder 3 Dec 2026: the build report checks the public run as OSM draws it, so it uses the DSS figure for the whole public run (Piz La Ila top to La Villa, 2,193 m / 667 m), not the World Cup giant-slalom course"
   },
   {
    "key": "AM-60",
@@ -437,7 +445,9 @@
     "source": "https://www.funiviemarmolada.com/cosa-fare-in-inverno/sciare-in-marmolada/"
    },
    "osm_note": "OSM 'Bellunese' ref 60: 4 ways, ~4359 m only - the glacier top and parts of the descent are not mapped as this run.",
-   "note": "Official length 12 km from both DSS and the operator; drop 1810-1819 m depending on source (Malga Ciapela 1446 vs 1450 m)."
+   "note": "Official length 12 km from both DSS and the operator; drop 1810-1819 m depending on source (Malga Ciapela 1446 vs 1450 m).",
+   "no": "60",
+   "no_note": "Builder 3 Dec 2026: official run 60 Bellunese (runs AM-60), so the build report finds it on the map"
   },
   {
    "key": "AM-3",
@@ -2517,7 +2527,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_215667",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -2572,7 +2582,9 @@
    ],
    "length_osm_diff_pct": 104,
    "length_osm_m": 600,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-alpha",
@@ -3994,7 +4006,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 500,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_216087",
    "top_m": 1700,
    "bottom_m": 1660,
@@ -4039,7 +4051,9 @@
    ],
    "length_osm_diff_pct": -32,
    "length_osm_m": 340,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 500,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-cendevaves-2",
@@ -4051,7 +4065,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 500,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_216088",
    "top_m": 1700,
    "bottom_m": 1660,
@@ -4096,7 +4110,9 @@
    ],
    "length_osm_diff_pct": -32,
    "length_osm_m": 340,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 500,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-charly",
@@ -4358,7 +4374,10 @@
    "osm_colour": [
     "red"
    ],
-   "length_osm_diff_pct": -60
+   "length_osm_diff_pct": -60,
+   "osm_ways_research": [
+    "way/30001896"
+   ]
   },
   {
    "key": "VG-ciampinoi-5-variante",
@@ -4399,9 +4418,7 @@
    "confirm": false,
    "dss_detail_read": true,
    "in_osm": true,
-   "osm_ways": [
-    "way/30001896"
-   ],
+   "osm_ways": [],
    "osm_names": [
     "Ciampinoi 5"
    ],
@@ -4409,7 +4426,10 @@
    "osm_colour": [
     "red"
    ],
-   "length_osm_diff_pct": 60
+   "length_osm_diff_pct": 60,
+   "osm_ways_research": [
+    "way/30001896"
+   ]
   },
   {
    "key": "VG-ciampinoi-6",
@@ -4663,7 +4683,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 500,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_215697",
    "top_m": 1993,
    "bottom_m": 1924,
@@ -4712,7 +4732,9 @@
     "blue"
    ],
    "length_osm_m": 450,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 500,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-4",
@@ -4878,7 +4900,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 250,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_215701",
    "top_m": 1420,
    "bottom_m": 1403,
@@ -4921,7 +4943,9 @@
     "blue"
    ],
    "length_osm_m": 190,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 250,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-x-col-d-altin-2",
@@ -4933,7 +4957,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 250,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_215702",
    "top_m": 1420,
    "bottom_m": 1403,
@@ -4977,7 +5001,9 @@
    ],
    "length_osm_diff_pct": -40,
    "length_osm_m": 150,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 250,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-46-colfosco-1",
@@ -5153,7 +5179,7 @@
    ],
    "kind": "run",
    "colour": "blue",
-   "length_m": 160,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_76362204",
    "top_m": 1453,
    "bottom_m": 1430,
@@ -5201,7 +5227,9 @@
    "osm_colour": [
     "black",
     "blue"
-   ]
+   ],
+   "length_m_dss_placeholder": 160,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-35-collegamento-capanna-nera",
@@ -5213,7 +5241,7 @@
    "aliases": [],
    "kind": "skiweg-connection",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_79387077",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -5259,7 +5287,9 @@
    ],
    "osm_colour": [
     "blue"
-   ]
+   ],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-35-crep-de-munt-boe",
@@ -5273,7 +5303,7 @@
    ],
    "kind": "run",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_1770213131",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -5319,7 +5349,9 @@
    ],
    "osm_colour": [
     "blue"
-   ]
+   ],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-35-crep-de-munt-boe-3_80533626",
@@ -5333,7 +5365,7 @@
    ],
    "kind": "run",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_80533626",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -5379,7 +5411,9 @@
    ],
    "osm_colour": [
     "blue"
-   ]
+   ],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-36A",
@@ -5503,6 +5537,10 @@
    "osm_length_m": 1030,
    "osm_colour": [
     "black"
+   ],
+   "osm_ways_research": [
+    "way/32126700",
+    "way/568761479"
    ]
   },
   {
@@ -5749,7 +5787,8 @@
    ],
    "osm_colour": [
     "blue"
-   ]
+   ],
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): no official length published"
   },
   {
    "key": "VG-comici-ii",
@@ -6169,8 +6208,7 @@
    "dss_detail_read": true,
    "in_osm": true,
    "osm_ways": [
-    "way/32196965",
-    "way/32558799"
+    "way/32196965"
    ],
    "osm_names": [
     "Dantercepies"
@@ -6179,6 +6217,10 @@
    "osm_colour": [
     "blue",
     "red"
+   ],
+   "osm_ways_research": [
+    "way/32196965",
+    "way/32558799"
    ]
   },
   {
@@ -6218,7 +6260,6 @@
    "dss_detail_read": true,
    "in_osm": true,
    "osm_ways": [
-    "way/32196965",
     "way/32558799"
    ],
    "osm_names": [
@@ -6229,7 +6270,11 @@
     "blue",
     "red"
    ],
-   "length_osm_diff_pct": 354
+   "length_osm_diff_pct": 354,
+   "osm_ways_research": [
+    "way/32196965",
+    "way/32558799"
+   ]
   },
   {
    "key": "VG-dantercepies-risaccia",
@@ -6486,7 +6531,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 160,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_215709",
    "top_m": 1453,
    "bottom_m": 1430,
@@ -6537,7 +6582,9 @@
    ],
    "length_osm_diff_pct": 75,
    "length_osm_m": 280,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 160,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-falk",
@@ -6907,7 +6954,7 @@
   {
    "key": "AB-x-frara-ii",
    "valley": "Alta Badia",
-   "sub_area": "Passo Gardena",
+   "sub_area": "Passo Gardena Badia",
    "sector_official": "DSS ski resort 111 – Colfosco (incl. Passo Gardena side)",
    "no": null,
    "name": "Frara II",
@@ -6942,7 +6989,8 @@
    "dss_point_placeholder": true,
    "dss_detail_read": true,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "sub_area_research": "Passo Gardena"
   },
   {
    "key": "AB-40-frara-sodlisia",
@@ -7009,7 +7057,7 @@
   {
    "key": "AB-41-frara-val-setus",
    "valley": "Alta Badia",
-   "sub_area": "Passo Gardena",
+   "sub_area": "Passo Gardena Badia",
    "sector_official": "DSS ski resort 111 – Colfosco (incl. Passo Gardena side)",
    "no": "41",
    "name": "Frara - Val Setus",
@@ -7070,7 +7118,8 @@
    "osm_colour": [
     "red"
    ],
-   "length_osm_diff_pct": 57
+   "length_osm_diff_pct": 57,
+   "sub_area_research": "Passo Gardena"
   },
   {
    "key": "AB-40A",
@@ -7244,7 +7293,7 @@
   {
    "key": "AB-41-gardena",
    "valley": "Alta Badia",
-   "sub_area": "Passo Gardena",
+   "sub_area": "Passo Gardena Badia",
    "sector_official": "DSS ski resort 111 – Colfosco (incl. Passo Gardena side)",
    "no": "41",
    "name": "Gardena",
@@ -7289,7 +7338,8 @@
    "osm_colour": [
     "red"
    ],
-   "length_osm_diff_pct": 162
+   "length_osm_diff_pct": 162,
+   "sub_area_research": "Passo Gardena"
   },
   {
    "key": "AB-26-gardenaccia-a",
@@ -8110,6 +8160,11 @@
    "osm_length_m": 1590,
    "osm_colour": [
     "blue"
+   ],
+   "osm_ways_research": [
+    "way/30075938",
+    "way/32146115",
+    "way/402501558"
    ]
   },
   {
@@ -8150,11 +8205,7 @@
    "dss_point_placeholder": true,
    "dss_detail_read": true,
    "in_osm": true,
-   "osm_ways": [
-    "way/30075938",
-    "way/32146115",
-    "way/402501558"
-   ],
+   "osm_ways": [],
    "osm_names": [
     "La Crusc 2"
    ],
@@ -8162,7 +8213,12 @@
    "osm_colour": [
     "blue"
    ],
-   "length_osm_diff_pct": 298
+   "length_osm_diff_pct": 298,
+   "osm_ways_research": [
+    "way/30075938",
+    "way/32146115",
+    "way/402501558"
+   ]
   },
   {
    "key": "AB-23",
@@ -8226,7 +8282,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "red",
-   "length_m": 5750,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_216204",
    "top_m": 2511,
    "bottom_m": 1700,
@@ -8272,7 +8328,9 @@
    ],
    "length_osm_diff_pct": -42,
    "length_osm_m": 3350,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 5750,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-la-longia-furnes",
@@ -8284,7 +8342,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "red",
-   "length_m": 5750,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_1675162878",
    "top_m": 1700,
    "bottom_m": 1250,
@@ -8327,7 +8385,9 @@
    ],
    "length_osm_diff_pct": -46,
    "length_osm_m": 3130,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 5750,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-vallelunga",
@@ -8737,7 +8797,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "red",
-   "length_m": 1166,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_76408625",
    "top_m": 2372,
    "bottom_m": 2124,
@@ -8775,7 +8835,9 @@
    "season_dss_stale": true,
    "dss_detail_read": true,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 1166,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-parallel-1",
@@ -9118,7 +9180,6 @@
    "dss_detail_read": true,
    "in_osm": true,
    "osm_ways": [
-    "way/29920101",
     "way/30120249"
    ],
    "osm_names": [
@@ -9128,6 +9189,10 @@
    "osm_length_m": 1210,
    "osm_colour": [
     "red"
+   ],
+   "osm_ways_research": [
+    "way/29920101",
+    "way/30120249"
    ]
   },
   {
@@ -9169,8 +9234,7 @@
    "dss_detail_read": true,
    "in_osm": true,
    "osm_ways": [
-    "way/29920101",
-    "way/30120249"
+    "way/29920101"
    ],
    "osm_names": [
     "Pitla Pela",
@@ -9180,7 +9244,11 @@
    "osm_colour": [
     "red"
    ],
-   "length_osm_diff_pct": 303
+   "length_osm_diff_pct": 303,
+   "osm_ways_research": [
+    "way/29920101",
+    "way/30120249"
+   ]
   },
   {
    "key": "VG-piza-pranseies-ciampinoi",
@@ -9257,11 +9325,6 @@
    "dss_detail_read": true,
    "in_osm": true,
    "osm_ways": [
-    "way/1149728471",
-    "way/1489167619",
-    "way/30002730",
-    "way/30002733",
-    "way/331580158",
     "way/688721689"
    ],
    "osm_names": [
@@ -9272,7 +9335,15 @@
     "black",
     "red"
    ],
-   "length_osm_diff_pct": 181
+   "length_osm_diff_pct": 181,
+   "osm_ways_research": [
+    "way/1149728471",
+    "way/1489167619",
+    "way/30002730",
+    "way/30002733",
+    "way/331580158",
+    "way/688721689"
+   ]
   },
   {
    "key": "VG-piz-sella-5-red",
@@ -9320,12 +9391,11 @@
    "dss_detail_read": true,
    "in_osm": true,
    "osm_ways": [
-    "way/1149728471",
-    "way/1489167619",
     "way/30002730",
     "way/30002733",
     "way/331580158",
-    "way/688721689"
+    "way/1149728471",
+    "way/1489167619"
    ],
    "osm_names": [
     "Piz Sella 5"
@@ -9335,7 +9405,15 @@
     "black",
     "red"
    ],
-   "length_osm_diff_pct": 50
+   "length_osm_diff_pct": 50,
+   "osm_ways_research": [
+    "way/1149728471",
+    "way/1489167619",
+    "way/30002730",
+    "way/30002733",
+    "way/331580158",
+    "way/688721689"
+   ]
   },
   {
    "key": "VG-piz-seteur-comici",
@@ -9398,7 +9476,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "red",
-   "length_m": 1200,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_76408941",
    "top_m": 2372,
    "bottom_m": 2124,
@@ -9445,7 +9523,9 @@
    "sella_ronda_source": "research/sella_ronda_loop.json (E6, from the DSS map layers sellarondaClockwise / sellarondaCounterClockwise) ; https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski?skicircuits=SR-ACW",
    "dss_detail_read": true,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 1200,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-piz-seteur-citta-dei-sassi",
@@ -9806,7 +9886,8 @@
    ],
    "osm_colour": [
     "blue"
-   ]
+   ],
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): no official length published"
   },
   {
    "key": "AB-9-pralongia-san-cassiano",
@@ -10062,7 +10143,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 900,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_215749",
    "top_m": 2058,
    "bottom_m": 1919,
@@ -10112,7 +10193,9 @@
    ],
    "length_osm_diff_pct": 30,
    "length_osm_m": 1170,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 900,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-17A",
@@ -10124,7 +10207,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "red",
-   "length_m": 900,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_1764579938",
    "top_m": 2058,
    "bottom_m": 1919,
@@ -10156,7 +10239,9 @@
    "on_live_list": false,
    "dss_detail_read": false,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 900,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-pudra",
@@ -11116,8 +11201,6 @@
    "dss_detail_read": false,
    "in_osm": true,
    "osm_ways": [
-    "way/42439059",
-    "way/690193672",
     "way/690227910"
    ],
    "osm_names": [
@@ -11128,7 +11211,12 @@
     "blue",
     "red"
    ],
-   "length_osm_diff_pct": -36
+   "length_osm_diff_pct": -36,
+   "osm_ways_research": [
+    "way/42439059",
+    "way/690193672",
+    "way/690227910"
+   ]
   },
   {
    "key": "VG-sef-blue",
@@ -11168,8 +11256,7 @@
    "in_osm": true,
    "osm_ways": [
     "way/42439059",
-    "way/690193672",
-    "way/690227910"
+    "way/690193672"
    ],
    "osm_names": [
     "Sef"
@@ -11179,7 +11266,12 @@
     "blue",
     "red"
    ],
-   "length_osm_diff_pct": 296
+   "length_osm_diff_pct": 296,
+   "osm_ways_research": [
+    "way/42439059",
+    "way/690193672",
+    "way/690227910"
+   ]
   },
   {
    "key": "AB-21A",
@@ -11191,7 +11283,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "red",
-   "length_m": 1290,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_64461767",
    "top_m": 1943,
    "bottom_m": 1710,
@@ -11224,7 +11316,6 @@
    "dss_detail_read": false,
    "in_osm": true,
    "osm_ways": [
-    "way/30074452",
     "way/32151006"
    ],
    "osm_ways_by_ref": [
@@ -11241,7 +11332,13 @@
    ],
    "length_osm_diff_pct": 53,
    "length_osm_m": 1980,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 1290,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)",
+   "osm_ways_research": [
+    "way/30074452",
+    "way/32151006"
+   ]
   },
   {
    "key": "AB-21B-seggiovia-pralongia",
@@ -11279,8 +11376,7 @@
    "dss_detail_read": false,
    "in_osm": true,
    "osm_ways": [
-    "way/30074452",
-    "way/32151006"
+    "way/30074452"
    ],
    "osm_ways_by_ref": [
     "way/30074452",
@@ -11295,7 +11391,11 @@
     "blue",
     "red"
    ],
-   "length_osm_diff_pct": 204
+   "length_osm_diff_pct": 204,
+   "osm_ways_research": [
+    "way/30074452",
+    "way/32151006"
+   ]
   },
   {
    "key": "AB-21B-seggiovia-pralongia-p-ta-trieste-rif-marmotta",
@@ -11309,7 +11409,7 @@
    ],
    "kind": "run",
    "colour": "red",
-   "length_m": 1290,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_64461768",
    "top_m": 1943,
    "bottom_m": 1710,
@@ -11341,10 +11441,7 @@
    "on_live_list": true,
    "dss_detail_read": false,
    "in_osm": true,
-   "osm_ways": [
-    "way/30074452",
-    "way/32151006"
-   ],
+   "osm_ways": [],
    "osm_ways_by_ref": [
     "way/30074452",
     "way/95453638"
@@ -11360,7 +11457,13 @@
    ],
    "length_osm_diff_pct": 53,
    "length_osm_m": 1980,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 1290,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)",
+   "osm_ways_research": [
+    "way/30074452",
+    "way/32151006"
+   ]
   },
   {
    "key": "AB-8B",
@@ -11421,7 +11524,7 @@
    "aliases": [],
    "kind": "run",
    "colour": "blue",
-   "length_m": 500,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_1774621196",
    "top_m": 1993,
    "bottom_m": 1924,
@@ -11469,7 +11572,9 @@
     "blue"
    ],
    "length_osm_m": 530,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 500,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-variante-costabella",
@@ -12037,7 +12142,6 @@
    "dss_detail_read": false,
    "in_osm": true,
    "osm_ways": [
-    "way/1104926011",
     "way/30074432"
    ],
    "osm_ways_by_ref": [
@@ -12051,7 +12155,11 @@
    "osm_colour": [
     "blue"
    ],
-   "length_osm_diff_pct": 86
+   "length_osm_diff_pct": 86,
+   "osm_ways_research": [
+    "way/1104926011",
+    "way/30074432"
+   ]
   },
   {
    "key": "AB-49A",
@@ -12092,8 +12200,7 @@
    "dss_detail_read": false,
    "in_osm": true,
    "osm_ways": [
-    "way/1104926011",
-    "way/30074432"
+    "way/1104926011"
    ],
    "osm_ways_by_ref": [
     "way/1104926011"
@@ -12106,7 +12213,11 @@
    "osm_colour": [
     "blue"
    ],
-   "length_osm_diff_pct": 147
+   "length_osm_diff_pct": 147,
+   "osm_ways_research": [
+    "way/1104926011",
+    "way/30074432"
+   ]
   },
   {
    "key": "VG-terza-punta",
@@ -12348,7 +12459,6 @@
    "dss_detail_read": false,
    "in_osm": true,
    "osm_ways": [
-    "way/24310613",
     "way/32548148"
    ],
    "osm_names": [
@@ -12358,7 +12468,11 @@
    "osm_colour": [
     "red"
    ],
-   "length_osm_diff_pct": 152
+   "length_osm_diff_pct": 152,
+   "osm_ways_research": [
+    "way/24310613",
+    "way/32548148"
+   ]
   },
   {
    "key": "VG-val-setus-red-4_216219",
@@ -12397,8 +12511,7 @@
    "dss_detail_read": false,
    "in_osm": true,
    "osm_ways": [
-    "way/24310613",
-    "way/32548148"
+    "way/24310613"
    ],
    "osm_names": [
     "Val Setus"
@@ -12407,7 +12520,11 @@
    "osm_colour": [
     "red"
    ],
-   "length_osm_diff_pct": 68
+   "length_osm_diff_pct": 68,
+   "osm_ways_research": [
+    "way/24310613",
+    "way/32548148"
+   ]
   },
   {
    "key": "VG-val-setus-cir",
@@ -12525,10 +12642,7 @@
    "on_live_list": true,
    "dss_detail_read": false,
    "in_osm": true,
-   "osm_ways": [
-    "way/32126700",
-    "way/568761479"
-   ],
+   "osm_ways": [],
    "osm_ways_by_ref": [
     "way/30074424"
    ],
@@ -12539,7 +12653,11 @@
    "osm_colour": [
     "black"
    ],
-   "length_osm_diff_pct": 58
+   "length_osm_diff_pct": 58,
+   "osm_ways_research": [
+    "way/32126700",
+    "way/568761479"
+   ]
   },
   {
    "key": "VG-collegamento-alpha-bravo",
@@ -12649,7 +12767,7 @@
    ],
    "kind": "run",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_76384898",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -12695,7 +12813,9 @@
    ],
    "osm_colour": [
     "blue"
-   ]
+   ],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-collegamento-ciampinoi-costabella",
@@ -12710,7 +12830,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "red",
-   "length_m": 1166,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_79388405",
    "top_m": 2372,
    "bottom_m": 2124,
@@ -12767,7 +12887,9 @@
    ],
    "length_osm_diff_pct": -46,
    "length_osm_m": 630,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 1166,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-collegamento-freina-costabella",
@@ -12782,7 +12904,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "red",
-   "length_m": 1166,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_82650797",
    "top_m": 2372,
    "bottom_m": 2124,
@@ -12815,7 +12937,9 @@
    "dss_point_placeholder": true,
    "dss_detail_read": false,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 1166,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-collegamento-gran-paradiso-citta-dei-sassi",
@@ -12874,7 +12998,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_80533627",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -12923,7 +13047,9 @@
    ],
    "length_osm_diff_pct": 135,
    "length_osm_m": 690,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-x-collegamento-pralongia-2-pralongia-1",
@@ -12938,7 +13064,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_80533628",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -12972,7 +13098,9 @@
    "dss_point_placeholder": true,
    "dss_detail_read": false,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-collegamento-risaccia-dantercepies",
@@ -13069,7 +13197,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "red",
-   "length_m": 1200,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A4_76385532",
    "top_m": 2372,
    "bottom_m": 2124,
@@ -13102,7 +13230,9 @@
    "dss_point_placeholder": true,
    "dss_detail_read": false,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 1200,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-x-collegamento-boe-vallon",
@@ -13117,7 +13247,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_805336210",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -13164,7 +13294,9 @@
    ],
    "length_osm_diff_pct": -66,
    "length_osm_m": 100,
-   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only."
+   "length_osm_note": "Official length missing or a DSS placeholder; OSM name-matched length given for reference only.",
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-x-collegamento-borest-boe",
@@ -13179,7 +13311,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_80533629",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -13213,7 +13345,9 @@
    "dss_point_placeholder": true,
    "dss_detail_read": false,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-x-collegamento-costoratta-campolongo",
@@ -13228,7 +13362,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_805336211",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -13262,7 +13396,9 @@
    "dss_point_placeholder": true,
    "dss_detail_read": false,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "AB-x-collegamento-costoratta-cherz",
@@ -13277,7 +13413,7 @@
    ],
    "kind": "skiweg-connection",
    "colour": "blue",
-   "length_m": 294,
+   "length_m": null,
    "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Aslope%3A3_805336212",
    "top_m": 1569,
    "bottom_m": 1532,
@@ -13311,7 +13447,9 @@
    "dss_point_placeholder": true,
    "dss_detail_read": false,
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_m_dss_placeholder": 294,
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): the DSS length is a placeholder copy or unconfirmed (kept in length_m_dss_placeholder)"
   },
   {
    "key": "VG-pista-di-collegamento-gran-paradiso-sotsasslong",
@@ -13411,7 +13549,8 @@
     "live_id"
    ],
    "in_osm": false,
-   "osm_ways": []
+   "osm_ways": [],
+   "length_note": "measured on the map (Lead decision 3, 3 Dec 2026): no official length published"
   },
   {
    "key": "VG-park-boardercross-sotsaslong",
@@ -13439,7 +13578,7 @@
   {
    "key": "AB-park-free-ride-cross",
    "valley": "Alta Badia",
-   "sub_area": null,
+   "sub_area": "Alta Badia",
    "no": null,
    "name": "Free Ride Cross",
    "aliases": [],
@@ -13458,7 +13597,8 @@
    "confirm": true,
    "confirm_fields": [
     "sub_area"
-   ]
+   ],
+   "sub_area_note": "Builder 3 Dec 2026: no sub_area in the DSS data; the valley name is used"
   },
   {
    "key": "AB-park-snow-cross-biok",
@@ -13684,7 +13824,7 @@
   {
    "key": "VG-park-joyride-valtoi",
    "valley": "Val Gardena",
-   "sub_area": null,
+   "sub_area": "Val Gardena",
    "no": null,
    "name": "Joyride Valtoi",
    "aliases": [],
@@ -13703,7 +13843,8 @@
    "confirm": true,
    "confirm_fields": [
     "sub_area"
-   ]
+   ],
+   "sub_area_note": "Builder 3 Dec 2026: no sub_area in the DSS data; the valley name is used"
   },
   {
    "key": "VG-park-selftimer-risaccia",
@@ -13758,7 +13899,7 @@
   {
    "key": "VG-park-selftimer-panorma",
    "valley": "Val Gardena",
-   "sub_area": null,
+   "sub_area": "Val Gardena",
    "no": null,
    "name": "Selftimer Panorma",
    "aliases": [
@@ -13779,7 +13920,8 @@
    "confirm": true,
    "confirm_fields": [
     "sub_area"
-   ]
+   ],
+   "sub_area_note": "Builder 3 Dec 2026: no sub_area in the DSS data; the valley name is used"
   },
   {
    "key": "VG-park-selftimer-sochers",
@@ -13809,7 +13951,7 @@
   {
    "key": "VG-park-foxy-kids-park",
    "valley": "Val Gardena",
-   "sub_area": null,
+   "sub_area": "Val Gardena",
    "no": null,
    "name": "Foxy Kids Park",
    "aliases": [
@@ -13830,12 +13972,13 @@
    "confirm": true,
    "confirm_fields": [
     "sub_area"
-   ]
+   ],
+   "sub_area_note": "Builder 3 Dec 2026: no sub_area in the DSS data; the valley name is used"
   },
   {
    "key": "AB-park-kids-fun-line",
    "valley": "Alta Badia",
-   "sub_area": null,
+   "sub_area": "Alta Badia",
    "no": null,
    "name": "Kids Fun Line",
    "aliases": [],
@@ -13854,7 +13997,8 @@
    "confirm": true,
    "confirm_fields": [
     "sub_area"
-   ]
+   ],
+   "sub_area_note": "Builder 3 Dec 2026: no sub_area in the DSS data; the valley name is used"
   },
   {
    "key": "AB-park-funline-sodlisia",
@@ -13957,7 +14101,7 @@
   {
    "key": "AB-park-selftimer-frara",
    "valley": "Alta Badia",
-   "sub_area": "Passo Gardena",
+   "sub_area": "Passo Gardena Badia",
    "no": null,
    "name": "Selftimer Frara",
    "aliases": [
@@ -13977,7 +14121,8 @@
    "confirm": true,
    "confirm_fields": [
     "position"
-   ]
+   ],
+   "sub_area_research": "Passo Gardena"
   },
   {
    "key": "AB-park-movie-slalom-col-alt",
@@ -14057,7 +14202,7 @@
   {
    "key": "VG-park-snowpark-val-gardena",
    "valley": "Val Gardena",
-   "sub_area": null,
+   "sub_area": "Val Gardena",
    "no": null,
    "name": "Snowpark Val Gardena",
    "aliases": [],
@@ -14076,7 +14221,8 @@
    "confirm": true,
    "confirm_fields": [
     "sub_area"
-   ]
+   ],
+   "sub_area_note": "Builder 3 Dec 2026: no sub_area in the DSS data; the valley name is used"
   },
   {
    "key": "AM-46",
@@ -17003,7 +17149,7 @@
   {
    "key": "FA-7",
    "valley": "Val di Fassa",
-   "sub_area": "Passo Pordoi",
+   "sub_area": "Pordoi Fassa",
    "sector_official": "Canazei - Belvedere",
    "no": "7",
    "name": "Pordoi",
@@ -17055,12 +17201,13 @@
    "osm_sellaronda": [],
    "osm_vs_official_pct": 3,
    "live_id_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss (Id urn:odhactivitypoi:dss:slope:5_216048; sample saved as research/live_sample_odh_dss_slopes.json)",
-   "live_id_match": "pid + number + name + length"
+   "live_id_match": "pid + number + name + length",
+   "sub_area_research": "Passo Pordoi"
   },
   {
    "key": "FA-8",
    "valley": "Val di Fassa",
-   "sub_area": "Passo Pordoi",
+   "sub_area": "Pordoi Fassa",
    "sector_official": "Canazei - Belvedere",
    "no": "8",
    "name": "Gonzaga",
@@ -17112,7 +17259,8 @@
    "osm_sellaronda": [],
    "osm_vs_official_pct": 10,
    "live_id_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss (Id urn:odhactivitypoi:dss:slope:5_216013; sample saved as research/live_sample_odh_dss_slopes.json)",
-   "live_id_match": "pid + number + name + length"
+   "live_id_match": "pid + number + name + length",
+   "sub_area_research": "Passo Pordoi"
   },
   {
    "key": "FA-9",
@@ -18336,5 +18484,10 @@
    "clockwise": 19,
    "both": 2
   }
- }
+ },
+ "builder_edits": [
+  "Builder 3 Dec 2026: sub_area renamed where two valleys share a sector name (old value in sub_area_research): Alta Badia 'Campolongo' -> 'Campolongo Badia', Val di Fassa 'Passo Pordoi' -> 'Pordoi Fassa', Alta Badia 'Passo Gardena' -> 'Passo Gardena Badia'. Parks with no sub_area take their valley's name (sub_area_note).",
+  "Builder 3 Dec 2026, Lead decision 3: the 30 Val Gardena / Alta Badia rows with a placeholder or unconfirmed DSS length (length_m in confirm_fields) moved to length_m_dss_placeholder, length_m null: the app shows the length measured on the OSM line on the terrain (≈). The 3 runs with no length (Colz - la Rüa, Pradüc - Sponata, Val Setus - Plans) are measured the same way where OSM has them (length_note on each).",
+  "Builder 3 Dec 2026: OSM ways shared by two official rows of one name split between them by the OSM tags (difficulty, 'Variante' in the name, start point and length); old list in osm_ways_research. 10 groups: Ciampinoi 5, Col Pradat, Dantercepies, La Crusc 2, Pitla Pela, Piz Sella 5, Sef, Seggiovia Pralongiá, Stella Alpina, Val Setus. Validation row 'La Bellunese' given its official number 60."
+ ]
 }

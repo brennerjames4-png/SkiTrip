@@ -1105,8 +1105,10 @@
    ],
    "confirm": true,
    "confirm_fields": [
-    "ele_m"
-   ]
+    "ele_m",
+    "hours"
+   ],
+   "confirm_note_s6": "S6 (research/pack-s6/S6_corrections.json (Session 6, checked 3 Dec 2026)): valgardena.it shows 09:00-17:00 and 4 Dec 2026-4 Apr 2027 but leaves the weekday columns blank, so 'Daily' is not stated."
   },
   {
    "name": "Baita Juac",
@@ -2372,7 +2374,7 @@
     "Ütia Jimmi"
    ],
    "valley": "Alta Badia",
-   "sub_area": "Passo Gardena",
+   "sub_area": "Passo Gardena Badia",
    "lat": 46.5561,
    "lon": 11.8107,
    "coord_source": "altabadia.org pin (OSM way 42108886 agrees)",
@@ -2408,7 +2410,8 @@
    "confirm": true,
    "confirm_fields": [
     "season dates"
-   ]
+   ],
+   "sub_area_research": "Passo Gardena"
   },
   {
    "name": "Ütia Col Pradat",
@@ -2833,7 +2836,8 @@
     "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pralongia-hut",
     "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
     "https://www.openstreetmap.org/way/199512074"
-   ]
+   ],
+   "ele_conflict": "S6 (research/pack-s6/S6_corrections.json (Session 6, checked 3 Dec 2026)): the altabadia.org detail page (https://www.altabadia.org/en/info/restaurants/detail/gastronomy/pralongia-hut) says about 2,200 m (rounded); 2157 is the DSS map label"
   },
   {
    "name": "Ütia Punta Trieste",
@@ -3312,7 +3316,13 @@
     "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/club-moritzino-piz-la-ila-2100-m",
     "https://www.dolomitisuperski.com/dam/jcr:b654909f-8e83-47fb-acc2-a1798bd83d05/03_Alta_Badia_DSS_Karte_fuer_web_2025-2026.pdf",
     "https://www.openstreetmap.org/way/121606209"
-   ]
+   ],
+   "confirm_before_s6": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours"
+   ],
+   "confirm_note_s6": "S6 (research/pack-s6/S6_corrections.json (Session 6, checked 3 Dec 2026)): the cited altabadia.org page confirms only 'dinner Wed and Sat by reservation'; the season dates and the 08:30-17:00 / 12:00-15:30 times were not on the page when re-read. Hours unconfirmed."
   },
   {
    "name": "Ice Bar Piz La Ila",
@@ -3898,7 +3908,9 @@
    "confirm": true,
    "confirm_fields": [
     "near (how skiers reach it)"
-   ]
+   ],
+   "map": false,
+   "map_note": "Builder 3 Dec 2026: at 46.6387 N it lies outside the terrain box (north edge 46.625), and E3a flagged it as far from any lift or run"
   },
   {
    "name": "Rifugio Luigi Gorza",
@@ -5389,7 +5401,7 @@
     "Sass Pordoi hut"
    ],
    "valley": "Val di Fassa",
-   "sub_area": "Passo Pordoi",
+   "sub_area": "Pordoi Fassa",
    "lat": 46.50044,
    "lon": 11.80771,
    "ele_m": 2950,
@@ -5446,7 +5458,8 @@
      }
     ]
    },
-   "no_lift_or_run_nearby": false
+   "no_lift_or_run_nearby": false,
+   "sub_area_research": "Passo Pordoi"
   },
   {
    "name": "Ristorante Hotel Savoia",
@@ -5454,7 +5467,7 @@
     "Hotel Savoia Passo Pordoi"
    ],
    "valley": "Val di Fassa",
-   "sub_area": "Passo Pordoi",
+   "sub_area": "Pordoi Fassa",
    "lat": 46.4873,
    "lon": 11.81316,
    "ele_m": 2239,
@@ -5508,7 +5521,8 @@
      }
     ]
    },
-   "no_lift_or_run_nearby": false
+   "no_lift_or_run_nearby": false,
+   "sub_area_research": "Passo Pordoi"
   },
   {
    "name": "Rifugio Belvedere",
@@ -7143,5 +7157,9 @@
   },
   "confirm_true": 98,
   "apres": 10
- }
+ },
+ "builder_edits": [
+  "Builder 3 Dec 2026: sub_area renames as in lifts/runs (Alta Badia 'Passo Gardena' -> 'Passo Gardena Badia' etc., old value in sub_area_research); Ranch da André map: false (outside the terrain box).",
+  "Builder 3 Dec 2026: 3 Session 6 corrections from the outside pack applied (Club Moritzino hours confirm, Baita Ciaulonch \"Daily\" not stated, Rifugio Pralongià elevation conflict); fields *_s6 / *_before_s6 on each record."
+ ]
 }
