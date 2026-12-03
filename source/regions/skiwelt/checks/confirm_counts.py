@@ -3,8 +3,9 @@
 For each research file: records with confirm set, and what their confirm_note says is missing or unsure (by keyword)."""
 import json, pathlib, collections, re
 RS = pathlib.Path(__file__).resolve().parent.parent / 'research'
-KEYS = [('base/top altitude', r'base_m|top_m|altitude'), ('ride time', r'ride_min'), ('opening hours', r'opening hours|hours'),
-        ('start coordinates', r'start coordinates|coordinates'), ('vertical drop', r'drop'), ('length', r'length'),
+KEYS = [('base/top altitude', r'base_m/top_m not'), ('ride time', r'ride_min not'), ('opening hours', r'no opening hours|hours'),
+        ('coordinates', r'no (start )?coordinates'), ('vertical drop', r'drop not published|drop_m not|drop \d+ m on'),
+        ('length', r'length not'),
         ('elevation', r'ele_m'), ('nearest lift/run', r'near'), ('phone', r'phone'), ('kind/name inferred', r'inferred|kind'),
         ('position', r'position|lat|lon')]
 out = []
