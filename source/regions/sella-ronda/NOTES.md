@@ -93,6 +93,9 @@ Rebuild: `prep_research.py`, then `<venv python> source/regions/sella-ronda/buil
 | La Longia | 10,500 m | 3,309 m | −68.5 % | 1,273 m | 627 m | OSM splits it into "La Longia" (3.3 km) and "La Longia - Furnes" (3.1 km), two official rows; even together they are 6.5 km, so the 10.5 km figure is not reproducible from the line |
 | Bellunese (60) | 12,000 m | 4,422 m | −63.2 % | 1,819 m | 1,185 m | the OSM way stops at 2001 m; the lower part to Malga Ciapela (1446 m) is not tagged Bellunese in OSM |
 
+**Accepted by the Lead, 3 Dec:** OSM covers only part of La Longia, Bellunese and Fodoma, and Saslong, Diego and Sourasass differ
+on length while their drops match; the run cards show the official lengths. Known gap, not fixed by changing numbers.
+
 Only Gran Risa is within ±5 %. Drops match within 1 % on four of the seven where the OSM line covers the whole run. None was
 fixed by moving numbers; the OSM gaps (Fodoma top, Bellunese bottom) would need an OSM edit or a `nameRuns` on ways I could not
 identify with confidence.
@@ -128,11 +131,11 @@ Full table in the build report below.
 | Rifugio Pralongià (hut) | 2157 m | 2157 m kept, `ele_conflict` note | altabadia.org detail page says about 2,200 m (rounded); 2157 is the DSS map label |
 | fa-trenino-canazei (road train) | no times | every 15 min, 08:15–11:40 and 14:00–17:30, first 08:15, last 17:30 | fassa.com trenino PDF (`times_source` on the line) |
 
-**Lift closing times (the two S6 disagreements): kept, flagged here.**
+**Lift closing times (the two S6 disagreements):** Avisio kept; Porta Vescovo changed in the fixer round (below).
 
 | Lift | Here | Pack | Decision |
 |---|---|---|---|
-| Porta Vescovo | 16:15 | 16:00 (DSS lifts page) | kept 16:15: three more recent reads agree (the DSS list on the Wayback Machine 29 Nov, the Open Data Hub 2026/27 schedule, the DSS detail read on 2 Dec in `area_info.json`) |
+| Porta Vescovo | 16:15 | 16:00 (DSS lifts page) | **changed to 16:00 in the fixer round:** the 16:15 rested on an archive copy of dolomitisuperski.com, which the Lead ruled out, and the Open Data Hub record (read 3 Dec) now says 16:00 |
 | Avisio | 17:30 (`confirm`) | not published (DSS shows 00:00–00:00) | kept 17:30: a null would make the pipeline show its 16:30 default as if it were the lift's time |
 
 **Other S6 items not applied:** fa-4 (the in-repo fa-skibus-1-2-4 season already has the same two periods); pass-471/472/473
@@ -163,6 +166,49 @@ the values here are official DSS, and the app does not use lift length.
 Run colours: no difference. Not matched either way: pack lifts Resciesa (VG 4) and Armentarola (AB 12), both out of scope here;
 9 pack runs and 10 pack huts with no counterpart here (lists in the JSON).
 
+## Fixer round (Lead decisions after VERIFY.md, 3 Dec 2026)
+
+`prep_research.py` `odh_sources()`; log in `checks/odh_fix_log.json`; Open Data Hub snapshot (CC0, one GET per lift, read 3 Dec)
+in `research/odh_lifts_20261203.json`. No archive copy was fetched again.
+
+- **Archive copies of dolomitisuperski.com are no longer a source** (Lead decision 2). Every opening or closing time whose only
+  source was one:
+  - **35 times, same value in the Open Data Hub 2026/27 winter schedule:** source switched to the ODH record (old URL in
+    `source_was`). These are the Arabba first-period opening and closing times (Porta Vescovo, Portados, Carpazza, Sass de la Vegla,
+    Mesola, Lezuo, Maria, Fodom, Alpenrose, Burz, Le Pale, Campolongo, Arabba Fly, Cherz 1, La Vizza, Antercrëp, Padon, Campo Scuola).
+  - **1 time changed:** Porta Vescovo last ride 16:15 → 16:00 (ODH).
+  - **86 later-season times removed** (the "2024/25 pattern" spring hours, e.g. Boè 16:45, Saslong 16:45, Canazei –
+    Pecol 17:30): the ODH winter schedule gives one time for the whole season, so the app now uses that all season. Old ranges kept in
+    `closes_removed_builder` / `opens_removed_builder` on each lift.
+  - **27 times kept with `confirm`** and the note "source was an archive copy of a blocked site (dolomitisuperski.com); no Open Data Hub schedule to check it against", because ODH has no 2026/27 winter schedule for the
+    lift: Masarei, Cherz 2 and Incisa (opens and closes), the three Marmolada cable cars (opens, closes, later closes; ODH has only
+    their summer schedule), Avisio, and the later spring closes of Crep de Mont, Pre Ciablun, Col d'Altin, Ciampai, Pre dai Corf,
+    Pralongià I and II, La Para and Pradel – Salei (whose ODH schedule is still 2025/26).
+  - **22 lift record sources** (the `source` field) switched from an archive copy to the ODH record.
+  - `closes` / `opens` taken out of `confirm_fields` on 66 lifts where the flag only covered a removed spring range.
+  - Ranges with another, allowed source beside the archive copy (dolomiti.it) are unchanged: Porta Vescovo, Campo Scuola and Masarei
+    keep a later spring closing time with `confirm`.
+- **Plan da Tieja** (decision 3): ODH has no time (00:00–00:00) and no allowed source publishes one, so research `closes` stays empty
+  with `confirm` and the app shows its default "last ride 16:30". Left for the shared "unconfirmed" marker; not hacked here.
+- **Piz Setëur 1** (decision 4): second range now from 25 Jan 2027 to 17:00, source the operator page sassolungo.bz/orari-e-prezzi/
+  (read 3 Dec: "dal 25 gennaio 2027 dalle 8:30 alle 17:00"). The same page gives the same switch for the operator's other lifts, so it
+  is applied to all 8: Piz Sella, Piz Setëur 1 and 2, Città dei Sassi, Gran Paradiso, Comici 1 and 2, Pudra.
+- **Col de Lin** (decision 5): lift note "Lunch break 13:00–14:00: runs 09:00–13:00 and 14:00–16:30, 20 Dec–1 Mar", sources fassa.com
+  and the ODH record; the card shows it.
+- **ODH station altitudes** (decision 6) added as `odh_base_m` / `odh_top_m` with `odh_altitude_source` on 6 lifts. ODH replaces our
+  value only where it is nearer the terrain at the drawn end by more than 5 m (the 50 m grid's noise):
+
+  | Lift | Ours (EU-DEM) | ODH | Terrain at the drawn ends | Used |
+  |---|---|---|---|---|
+  | Piz Setëur 2 | 1988 / 2092 | 1922 / 1997 | 1995 / 2098 | ours |
+  | Campo Scuola | 1657 / 1784 | 1678 / 1791 | 1672 / 1785 | **ODH base 1678**, our top |
+  | Sass de la Vegla | 2152 / 2259 | 2154 / 2275 | 2150 / 2267 | ours |
+  | Alba – Col dei Rossi | 1492 / 2358 | 1494 / 2377 | 1495 / 2361 | ours (ODH base 2 m nearer) |
+  | Norei – Cinque Dita | 2120 / 2365 | 2128 / 2382 | 2121 / 2374 | ours (ODH top 1 m nearer) |
+  | Gabia | 2293 / 2316 | 2290 / 2335 | 2292 / 2326 | ours (ODH top 1 m nearer) |
+
+- **Not mine (the Lead's shared list):** Ferata Gran Risa not counted by Ski days, Sass Pordoi labelled "Gondola", ride-view speed.
+
 ## Known gaps
 
 - **Lifts:** 135 of 136 drawn; AB-L10 Codes (new J-bar, 2025) is not in OSM. Research errors seen: Val Setus lift DSS
@@ -181,8 +227,9 @@ Run colours: no difference. Not matched either way: pack lifts Resciesa (VG 4) a
   live lift and slope status. Lifts carry the feed id in data.json (135 lifts, 424 run pieces).
 - **Bus times between stops are estimates** (Decision 10); 7 line refs in `lift_access` have no line.
 - **`confirm` flags** (kept in the research, dropped by the pipeline today; the shared "unconfirmed" marker is the Lead's):
-  lifts 120 of 136 (closes 91, length_m 36, base_m 22, top_m 17, season 13, ride_min 11, season.from 7, seats 4,
-  uphill_capacity 4, closes[1] 3, new_2026_27 2, opens 1); runs 90 of 310 (top_m 42, bottom_m 42, length_m 39, position 23,
+  lifts 64 of 136 after the fixer round (length_m 36, closes 24, base_m 21, top_m 17, season 13, ride_min 11, opens 8,
+  season.from 7, seats 4, uphill_capacity_pph 4, closes[1] 3, new_2026_27 2, closes[0] 1, season.to 1; it was 120 before the
+  archive-copy spring times were removed); runs 90 of 310 (top_m 42, bottom_m 42, length_m 39, position 23,
   drop_m 22, sub_area 6, on_live_list 4, live_id 1, glacier 1); huts 99 of 130 (hours 55, ele_m 33, phone 21, ele_m from the DEM
   12, near 6, website 6, season dates 5, daily hours 4, après 3, …); spots 39 of 114 (hours 32, still open 3, winter hours 3,
   phone 2, season 2, …).
@@ -194,7 +241,7 @@ Run colours: no difference. Not matched either way: pack lifts Resciesa (VG 4) a
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 16:09 UTC by `python3 source/pipeline/build_region.py sella-ronda` in 3 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 03 Dec 2026 16:49 UTC by `python3 source/pipeline/build_region.py sella-ronda` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -245,7 +292,7 @@ Generated 03 Dec 2026 16:09 UTC by `python3 source/pipeline/build_region.py sell
 | 13 | Padon | c | 1686 | 1691 (+5) | 2370 | 2401 (+31) | top off > 15 m |
 | 14 | Pralongià I | s | 1730 | 1729 (-1) | 1880 | 1878 (-2) |  |
 | 14 | Col Raiser | g | 1550 | 1564 (+14) | 2096 | 2097 (+1) |  |
-| 14 | Campo Scuola | s | 1657 | 1672 (+15) | 1784 | 1785 (+1) |  |
+| 14 | Campo Scuola | s | 1678 | 1672 (-6) | 1784 | 1785 (+1) |  |
 | 15 | Pralongià | c | 1714 | 1717 (+3) | 2024 | 2018 (-6) |  |
 | 15 | S. Cristina – Monte Pana | c | 1393 | 1394 (+1) | 1632 | 1626 (-6) |  |
 | 16 | Pralongià II | c | 1897 | 1895 (-2) | 2130 | 2124 (-6) |  |
@@ -543,7 +590,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | roads.json | 143,864 |
 | patches.json | 29,717 |
 | runs_official.json | 23,468 |
-| lifts_official.json | 72,203 |
+| lifts_official.json | 60,711 |
 | forest.txt | 287,664 |
 
 ### Mismatch log

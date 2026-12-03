@@ -194,3 +194,19 @@ Everything else
    variante listing the same way lose one of them. Split by tags here (`prep_research.py` `split_ways`).
 5. **shot.py viewport option** (`VIEW=375x812`): `checks/shot_at.py` patches the size in memory today.
 6. **The shared "unconfirmed" marker** (the Lead's own work): confirm counts are in NOTES.md, Known gaps.
+
+### Fixer round (Lead decisions after VERIFY.md, 3 Dec 2026)
+
+- **Validation runs: accepted by the Lead, 3 Dec,** as a known gap: OSM covers only part of La Longia, Bellunese and Fodoma (Saslong,
+  Diego and Sourasass differ on length while drops match); the run cards show the official lengths.
+- **Archive copies of dolomitisuperski.com removed as a source** (`prep_research.py` `odh_sources()`, Open Data Hub snapshot
+  `research/odh_lifts_20261203.json`, log `checks/odh_fix_log.json`): 35 times now cite the Open Data Hub (same value); 1 changed
+  (Porta Vescovo last ride 16:15 → 16:00); 86 later-season spring times removed because ODH gives one time for the whole season;
+  27 times kept with `confirm` and "source was an archive copy of a blocked site" (Masarei, Cherz 2, Incisa, the Marmolada cable
+  cars, Avisio, and 9 spring closes); 22 lift record sources switched to ODH. No archive copy was fetched.
+- **Plan da Tieja:** no allowed source has a time; `closes` stays empty with `confirm`, so the card shows the app default "last
+  ride 16:30". Left for the shared "unconfirmed" marker.
+- **Piz Setëur 1:** 17:00 from 25 Jan 2027 (operator page), applied to the operator's 8 lifts on that page.
+- **Col de Lin:** lunch-break note (13:00–14:00) with sources.
+- **ODH altitudes** added on 6 lifts; Campo Scuola base now 1678 m (ODH, nearer the terrain), the rest keep their EU-DEM values.
+- Rebuilt and republished locally; live areas unchanged.
