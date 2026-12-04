@@ -379,3 +379,187 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **town / gap** (1)
   - Livigno – Teola: only 7 OSM buildings in its box
 <!-- build_region:end -->
+
+## Run facts (Session 2, builder F, 2 Dec 2026)
+**What it is.** `run_facts.json` (made by `python3 source/pipeline/run_facts.py livigno`; the app loads it as an optional
+file) holds, for every run in `data.json` (same order, with the name repeated so the app can tell a stale file):
+`avg`, `max`, `pitch50`, `asp`, `zTop`, `zBot`, `len`, `sun` (share of the run in sun for each hour 08–17 on 15 Jan and
+15 Mar), `fit` (level + reason) and `src`. The run card's "Gradient about X% average, Y% at its steepest" and its drop now
+come from here, with "(approximate)" for GLO-30 runs and "(measured on survey terrain data)" otherwise.
+
+**Method.** Each run line is resampled every 5 m. Heights are the median of 5 points across the line (±10 m), read
+bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Runs drawn uphill are read downhill.
+- **Hollows** the line crosses (a stream bed, a road cut, the far side of a bank) are bridged to the next higher point
+  downhill, the way a groomed piste bridges them; without that a line dipping into a gully reads as an 80–90% pitch. Only
+  hollows up to 10 m deep, or up to 40 m deep and no longer than 150 m, are bridged (`FILL_*` in `run_facts.py`). A
+  deeper or longer one is a real dip (a snowpark, a fun slope, a run that goes down and climbs back out) and stays as it
+  is. Before this rule (Verifier S1), such lines were flattened to about 0%: e.g. a Campiglio snowpark read "0% average,
+  1% at its steepest". The rule changed the numbers of 2–7 runs per area; all other runs are unchanged.
+- `avg` = total descent ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a line that only goes
+  down (nearly every run) that is drop ÷ length. On a 30% run the sine-based figure some resorts publish is about 1.5
+  points lower.
+- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. Both count height change either way, so a line
+  that climbs back out of a dip still shows its slopes. `max` is never below `pitch50`, `pitch50` never below `avg`.
+- `zTop` / `zBot` = highest and lowest point of the line (its start and end unless it climbs on the way).
+- `asp` = direction the slope faces: the downhill fall line of the terrain (cross-slope gradient over ±10 m), as a
+  length-weighted mean of unit vectors; flat bits (under 3%) don't vote.
+- `sun` uses the app's own sun position (`sunPos`) and shade test (`lit`, ported to numpy) on the app's own terrain
+  (`hm.txt`), points every 20 m, 3 m above the snow, mean of hh:00, hh:20 and hh:40. So the file agrees with the map. One
+  difference: the app stops its shade test at a fixed 3,300 m ceiling; here the ceiling is the area's highest point.
+- `fit`: beginner = `max` ≤ 25% and `pitch50` ≤ 22%; intermediate = `max` ≤ 40%; advanced = anything steeper on-piste;
+  advanced_plus = marked ski routes (`k: "U"`) only. Colour can only make a run harder (green/blue/path → at least
+  beginner, red/park → intermediate, black → advanced). On GLO-30 runs both beginner limits are 5 points tighter (GLO-30
+  smooths short pitches). The numbers are constants at the top of `run_facts.py`.
+
+**Terrain source.** Regione Lombardia **DTM 5x5 (ed. 2015)**, 5 m, read through the region's ArcGIS ImageServer
+(`cartografia.servizirl.it/arcgis2/rest/services/BaseMap/DTM5_RL_img/ImageServer/exportImage`, float GeoTIFF, EPSG:32632,
+5 km tiles cached in `source/.cache/lombardia-dtm5/`, 3 tiles, 12 MB). No key, no account; the server has no robots.txt.
+All 172 runs are covered (`src: "lombardia-dtm5"`).
+- **Licence: CC BY 4.0** (settled by the Verifier, 2 Dec 2026). The dataset's official RNDT record (Regione Lombardia's
+  own metadata, harvested by the EU data portal) gives `dct:license` = CC BY 4.0 (legalcode.it) on every distribution,
+  access "noLimitations": https://data.europa.eu/data/datasets/r_lombar-dfc98d60-5f02-4a2b-8113-5ad24cc53a9c . The
+  Geoportale's legal notes (https://www.geoportale.regione.lombardia.it/note-legali) say each product is CC BY 4.0 or
+  CC BY-NC-ND 4.0 as its record says; this one is not NC-ND, so commercial use is fine with attribution, a link to the
+  licence and a note of changes. The ImageServer used is not one of the record's listed distributions (WMS, ZIP, viewer)
+  but serves the same dataset. Attribution in `run_facts.json` and the app's credits line: "DTM 5x5 (ed. 2015): Regione
+  Lombardia – Geoportale della Lombardia, CC BY 4.0 (gradients computed from it)"; the licence link is in
+  `src.lombardia-dtm5.licence_url`.
+- Tried first: a WCS for the DTM 5x5 (none found; the WCS in INSPIRE search results is Emilia-Romagna's) and the
+  Geoportale download service (clip-and-zip, interactive).
+
+**Check of the frame and terrain: lift ends.** The source height at each lift's first and last point against `zb` / `zt` in `data.json` (62 ends): median difference -4.0 m, median absolute 4.0 m, 62 within 15 m. Largest: [(-13.0, 'Trepalle top'), (-11.0, 'Mottolino (HQ Gondola) top'), (-11.0, 'Pian della Volpe top'), (-11.0, 'Yepi Lift top')] (a station drawn a little off its real spot, or a lift altitude from an old list).
+
+**Spot-check result: 32 of 40 runs** within ±5 points on the published average (every Mottolino and Carosello 3000 /
+Sitas run W1 found). The 8 misses are mostly app lines that are not the official run: Paramountains (the app line is an
+82 m piece), Trepalle 2, Sponda and Nera (app pieces don't match the official length), K.L., Magu, Blesaccia II, Zuelli.
+**Max:** the operators' "max slope" is a longer stretch than our 20 m: against Carosello's 20 maxima our steepest 20 m
+reads a median 7 points higher, our steepest 100 m about 2 points higher. So the published max is compared but not used
+for pass/fail (the table shows both). Derived check (official length and drop from `research/runs_official.json`): see
+below.
+
+Runs drawn uphill in `data.json` (read downhill for the facts; the map draws them as they are): none.
+
+### Spot-check against `research/gradients.json`, colour disagreements
+
+Made by `run_facts.py` (columns: what was published, the stretch compared, ours as average / steepest 20 m / steepest 100 m). "Steeper than the colour suggests" lists runs worth a later "steep section" warning; `pitch50` is the better figure for that (a 20 m `max` can be one steep step, or a mapped line clipping a bank).
+
+Spot-check (livigno): **32 of 40** published figures within ±5 points. Judged on the average where one is published (ours as tan or sine, whichever is closer, since sources differ); max-only rows on our 20 m max. Race-course rows are compared over the course's stated altitudes only.
+
+| Run (app sub-area) | Colour | Published avg / max % | Compared over | Ours avg / max 20 m / max 100 m % | Diff avg | Diff max (20 m / 100 m) | Result | Terrain; note |
+|---|---|---|---|---|---|---|---|---|
+| Pemonte 2 2 (Mottolino) | blue | 30 / – | whole app run | 27.1 / 42 / 41 | -2.9 | – / – | pass | lombardia-dtm5 |
+| Mottolino 3 (Mottolino) | red | 29 / – | whole app run | 27.7 / 40 / 38 | -1.3 | – / – | pass | lombardia-dtm5 |
+| Degli Amanti 5 (Mottolino) | blue | 18 / – | whole app run | 16.8 / 38 / 27 | -1.2 | – / – | pass | lombardia-dtm5 |
+| Passo d'Eira 2 – Yepi 7 (Mottolino) | blue | 12 / – | whole app run | 12.0 / 16 / 15 | -0.0 | – / – | pass | lombardia-dtm5 |
+| Ermellini 8 (Mottolino) | blue | 9 / – | whole app run | 13.0 / 29 / 23 | +3.9 | – / – | pass | lombardia-dtm5 |
+| Trepalle 2 10 (Mottolino) | red | 36 / – | whole app run | 28.0 / 43 / 42 | -8.0 | – / – | fail | lombardia-dtm5 |
+| Paramountains 14 (Mottolino) | black | 39 / – | whole app run | 0.0 / 0 / 0 | -39.0 | – / – | fail | lombardia-dtm5 |
+| Sponda 15 (Mottolino) | red | 33 / – | whole app run | 25.3 / 52 / 44 | -7.7 | – / – | fail | lombardia-dtm5 |
+| Sponda FIS 16 (Mottolino) | red | 27 / – | whole app run | 26.7 / 44 / 41 | -0.3 | – / – | pass | lombardia-dtm5 |
+| Marmotta 17 (Mottolino) | red | 22 / – | whole app run | 23.4 / 44 / 42 | +0.8 | – / – | pass | lombardia-dtm5 |
+| Pernice 18 (Mottolino) | red | 21 / – | whole app run | 22.8 / 38 / 36 | +1.2 | – / – | pass | lombardia-dtm5 |
+| Autostrada 19 (Mottolino) | red | 23 / – | whole app run | 21.8 / 41 / 38 | -1.2 | – / – | pass | lombardia-dtm5 |
+| Delle Cime 20 (Mottolino) | blue | 15 / – | whole app run | 12.5 / 27 / 25 | -2.5 | – / – | pass | lombardia-dtm5 |
+| Rondinella 21 (Mottolino) | red | 15 / – | whole app run | 14.9 / 33 / 30 | -0.1 | – / – | pass | lombardia-dtm5 |
+| Nera 22 (Mottolino) | black | 35 / – | whole app run | 26.1 / 48 / 45 | -8.9 | – / – | fail | lombardia-dtm5 |
+| Scoiattolo 23 (Mottolino) | black | 31 / – | whole app run | 29.6 / 50 / 48 | -1.4 | – / – | pass | lombardia-dtm5 |
+| Paradisin 24 (Mottolino) | black | 32 / – | whole app run | 33.9 / 55 / 52 | +0.1 | – / – | pass | lombardia-dtm5 |
+| Planon 25 (Mottolino) | red | 25 / – | whole app run | 28.5 / 35 / 33 | +2.4 | – / – | pass | lombardia-dtm5 |
+| Giorgio Rocca 26 (Mottolino) | black | 34 / – | whole app run | 32.5 / 52 / 46 | -1.5 | – / – | pass | lombardia-dtm5 |
+| Ski Wegg 27 (Mottolino) | blue | 14 / – | whole app run | 11.2 / 22 / 16 | -2.8 | – / – | pass | lombardia-dtm5 |
+| Centrale (Carosello 3000) | red | 23.4 / 39.8 | whole app run | 22.5 / 50 / 46 | -1.0 | +10.6 / +5.8 | pass | lombardia-dtm5 |
+| Polvere (Carosello 3000) | red | 23.9 / 36.6 | whole app run | 21.9 / 43 / 40 | -2.0 | +6.1 / +3.7 | pass | lombardia-dtm5 |
+| Aquila (Carosello 3000) | red | 21.9 / 29.7 | whole app run | 23.0 / 37 / 34 | +0.5 | +7.0 / +4.8 | pass | lombardia-dtm5 |
+| Baby (Carosello 3000) | blue | 12.9 / 29.4 | whole app run | 15.3 / 25 / 21 | +2.1 | -4.3 / -8.1 | pass | lombardia-dtm5 |
+| K.L. (Carosello 3000) | red | 24 / 30.9 | whole app run | 16.6 / 40 / 32 | -7.4 | +9.0 / +1.0 | fail | lombardia-dtm5 |
+| Lac Salin destra (Carosello 3000) | red | 20.6 / 32 | whole app run | 21.0 / 32 / 29 | -0.0 | +0.5 / -2.8 | pass | lombardia-dtm5 |
+| Federia destra (Carosello 3000) | red | 27.3 / 37.5 | whole app run | 27.1 / 46 / 42 | -0.2 | +8.7 / +4.4 | pass | lombardia-dtm5 |
+| Slalom (Carosello 3000) | red | 27.1 / 36.2 | whole app run | 25.3 / 44 / 37 | -1.8 | +8.1 / +0.6 | pass | lombardia-dtm5 |
+| Magu (Carosello 3000) | red | 27.3 / 50 | whole app run | 20.9 / 49 / 46 | -6.4 | -0.8 / -4.0 | fail | lombardia-dtm5 |
+| Gessi (Carosello 3000) | red | 16.6 / 45.6 | whole app run | 19.0 / 65 / 57 | +2.1 | +19.9 / +11.3 | pass | lombardia-dtm5 |
+| Femminile (Carosello 3000) | red | 26.3 / 43.2 | whole app run | 30.8 / 45 / 42 | +3.1 | +1.4 / -1.4 | pass | lombardia-dtm5 |
+| Zuelli (Carosello 3000) | black | 28 / 50.4 | whole app run | 35.5 / 70 / 53 | +5.4 | +19.6 / +2.8 | fail | lombardia-dtm5 |
+| Blesaccia II (Carosello 3000) | red | 36.3 / 42.1 | whole app run | 29.8 / 61 / 50 | -6.4 | +19.2 / +7.9 | fail | lombardia-dtm5 |
+| Natale (Sitas–Tagliede) | red | 34.5 / 41.4 | whole app run | 35.7 / 44 / 40 | -0.8 | +2.9 / -1.3 | pass | lombardia-dtm5 |
+| Bellavista (Sitas–Tagliede) | blue | 14.1 / 41.8 | whole app run | 16.7 / 32 / 28 | +2.3 | -10.2 / -14.2 | pass | lombardia-dtm5 |
+| Cunabella (Sitas–Tagliede) | red | 28.9 / 39.2 | whole app run | 24.7 / 48 / 41 | -4.2 | +9.1 / +1.6 | pass | lombardia-dtm5 |
+| Croce Valandrea (Sitas–Tagliede) | red | 21 / 41.1 | whole app run | 20.1 / 44 / 40 | -0.8 | +2.9 / -1.0 | pass | lombardia-dtm5 |
+| Larice - FIS (Sitas–Tagliede) | black | 36.6 / 50.7 | whole app run | 36.3 / 59 / 53 | -0.4 | +8.5 / +2.3 | pass | lombardia-dtm5 |
+| Zeta (Sitas–Tagliede) | red | 29.6 / 33.8 | whole app run | 28.2 / 49 / 42 | -1.4 | +14.9 / +7.8 | pass | lombardia-dtm5 |
+| Rin (Sitas–Tagliede) | red | 27.8 / 38.7 | whole app run | 27.0 / 44 / 41 | -0.8 | +5.6 / +1.8 | pass | lombardia-dtm5 |
+
+Derived check (livigno): **31 of 37** runs whose official drop ÷ official length is within ±5 points of ours (official figures from research/runs_official.json; not a published gradient, and the official line can be longer or shorter than the app's).
+
+| Run | Colour | Official length, drop | Official avg % | Our length | Our avg % | Diff | Official top–bottom / ours (m) | Result |
+|---|---|---|---|---|---|---|---|---|
+| Pemonte 2 (Mottolino) | blue | 735 m, 225 m | 30.6 | 794 m | 27.1 | -3.6 | 2040–1815 / 2034–1819 | pass |
+| Mottolino (Mottolino) | red | 1950 m, 565 m | 29.0 | 2004 m | 27.7 | -1.3 | 2380–1815 / 2384–1828 | pass |
+| Degli Amanti (Mottolino) | blue | 2315 m, 420 m | 18.1 | 2943 m | 16.8 | -1.3 | 2360–1940 / 2391–1902 | pass |
+| Passo d'Eira 2 – Yepi (Mottolino) | blue | 293 m, 40 m | 13.7 | 271 m | 12.0 | -1.7 | 2250–2210 / 2247–2214 | pass |
+| Ermellini (Mottolino) | blue | 813 m, 75 m | 9.2 | 989 m | 13.0 | +3.6 | 2250–2175 / 2250–2122 | pass |
+| Trepalle 2 (Mottolino) | red | 758 m, 270 m | 35.6 | 1159 m | 28.0 | -7.7 | 2390–2120 / 2412–2122 | fail |
+| Paramountains (Mottolino) | black | 550 m, 215 m | 39.1 | 81 m | 0.0 | -39.1 | 2430–2215 / 2440–2440 | fail |
+| Sponda (Mottolino) | red | 765 m, 250 m | 32.7 | 1294 m | 25.3 | -7.3 | 2440–2190 / 2440–2110 | fail |
+| Sponda FIS (Mottolino) | red | 1650 m, 445 m | 27.0 | 1529 m | 26.7 | -0.3 | 2565–2120 / 2530–2119 | pass |
+| Marmotta (Mottolino) | red | 975 m, 215 m | 22.1 | 1209 m | 23.4 | +0.7 | 2560–2345 / 2563–2281 | pass |
+| Pernice (Mottolino) | red | 630 m, 130 m | 20.6 | 876 m | 22.8 | +1.6 | 2490–2360 / 2564–2364 | pass |
+| Autostrada (Mottolino) | red | 2485 m, 570 m | 22.9 | 2553 m | 21.8 | -1.1 | 2685–2115 / 2705–2209 | pass |
+| Delle Cime (Mottolino) | blue | 2270 m, 335 m | 14.8 | 2514 m | 12.5 | -2.3 | 2730–2395 / 2705–2391 | pass |
+| Rondinella (Mottolino) | red | 815 m, 115 m | 14.1 | 760 m | 14.9 | +0.6 | 2500–2385 / 2506–2392 | pass |
+| Nera (Mottolino) | black | 1025 m, 360 m | 35.1 | 1430 m | 26.1 | -9.0 | 2650–2290 / 2648–2225 | fail |
+| Scoiattolo (Mottolino) | black | 1570 m, 485 m | 30.9 | 1574 m | 29.6 | -1.3 | 2700–2215 / 2692–2223 | pass |
+| Paradisin (Mottolino) | black | 1450 m, 465 m | 32.1 | 1513 m | 33.9 | +0.0 | 2680–2215 / 2679–2240 | pass |
+| Planon (Mottolino) | red | 850 m, 220 m | 25.9 | 349 m | 28.5 | +1.5 | 2530–2310 / 2465–2366 | pass |
+| Giorgio Rocca (Mottolino) | black | 1300 m, 445 m | 34.2 | 1346 m | 32.5 | -1.7 | 2360–1915 / 2351–1912 | pass |
+| Ski Wegg (Mottolino) | blue | 600 m, 85 m | 14.2 | 595 m | 11.2 | -3.0 | 2215–2130 / 2197–2130 | pass |
+| Blesaccia II (Carosello 3000) | red | 617 m, 210 m | 34.0 | 3003 m | 29.8 | -4.2 | – | pass |
+| Polvere (Carosello 3000) | red | 2355 m, 531 m | 22.5 | 2248 m | 21.9 | -0.7 | – | pass |
+| Centrale (Carosello 3000) | red | 3380 m, 771 m | 22.8 | 3424 m | 22.5 | -0.4 | – | pass |
+| K.L. (Carosello 3000) | red | 170 m, 39 m | 22.9 | 291 m | 16.6 | -6.4 | – | fail |
+| Zuelli (Carosello 3000) | black | 2641 m, 865 m | 32.8 | 2572 m | 35.5 | +0.7 | – | pass |
+| Femminile (Carosello 3000) | red | 1535 m, 447 m | 29.1 | 965 m | 30.8 | +0.3 | – | pass |
+| Aquila (Carosello 3000) | red | 488 m, 108 m | 22.1 | 534 m | 23.0 | +0.3 | – | pass |
+| Baby (Carosello 3000) | blue | 325 m, 42 m | 12.9 | 328 m | 15.3 | +2.2 | – | pass |
+| Slalom (Carosello 3000) | red | 601 m, 157 m | 26.1 | 653 m | 25.3 | -0.8 | – | pass |
+| Magu (Carosello 3000) | red | 699 m, 182 m | 26.0 | 795 m | 20.9 | -5.1 | – | fail |
+| Bellavista (Sitas–Tagliede) | blue | 2820 m, 398 m | 14.1 | 1845 m | 16.7 | +2.3 | – | pass |
+| Rin (Sitas–Tagliede) | red | 1192 m, 332 m | 27.9 | 1274 m | 27.0 | -0.8 | – | pass |
+| Zeta (Sitas–Tagliede) | red | 676 m, 200 m | 29.6 | 479 m | 28.2 | -1.4 | – | pass |
+| Larice - FIS (Sitas–Tagliede) | black | 531 m, 164 m | 30.9 | 540 m | 36.3 | +3.2 | – | pass |
+| Natale (Sitas–Tagliede) | red | 297 m, 108 m | 36.4 | 291 m | 35.7 | -0.6 | – | pass |
+| Cunabella (Sitas–Tagliede) | red | 208 m, 60 m | 28.8 | 1783 m | 24.7 | -4.2 | – | pass |
+| Croce Valandrea (Sitas–Tagliede) | red | 841 m, 176 m | 20.9 | 978 m | 20.1 | -0.8 | – | pass |
+
+Steeper than the colour suggests (blue/green/path with max > 30% or pitch50 > 27%; red with max > 45%): 26 named runs
+
+| Run | Colour | Avg % | Max % (20 m) | Pitch 50 m % | Terrain |
+|---|---|---|---|---|---|
+| Gessi (Carosello 3000) | red | 19 | 65 | 62 | lombardia-dtm5 |
+| Blesaccia II (Carosello 3000) | red | 30 | 61 | 55 | lombardia-dtm5 |
+| Mini Lift (Village nursery) | blue | 21 | 53 | 44 | lombardia-dtm5 |
+| Sponda 15 (Mottolino) | red | 25 | 52 | 50 | lombardia-dtm5 |
+| Centrale (Carosello 3000) | red | 22 | 50 | 46 | lombardia-dtm5 |
+| Amerikan Nord (Village nursery) | blue | 25 | 49 | 42 | lombardia-dtm5 |
+| Magu (Carosello 3000) | red | 21 | 49 | 47 | lombardia-dtm5 |
+| Gipeto (Carosello 3000) | red | 24 | 49 | 47 | lombardia-dtm5 |
+| Zeta (Sitas–Tagliede) | red | 28 | 49 | 43 | lombardia-dtm5 |
+| Cunabella (Sitas–Tagliede) | red | 25 | 48 | 46 | lombardia-dtm5 |
+| Valandrea (Sitas–Tagliede) | blue | 25 | 48 | 40 | lombardia-dtm5 |
+| Federia destra (Carosello 3000) | red | 27 | 46 | 45 | lombardia-dtm5 |
+| Pian della Volpe 2 (Village nursery) | blue | 30 | 46 | 41 | lombardia-dtm5 |
+| Pian della Volpe 1 (Village nursery) | blue | 28 | 46 | 45 | lombardia-dtm5 |
+| Cassana (Sitas–Tagliede) | blue | 22 | 44 | 43 | lombardia-dtm5 |
+| Pemonte 2 2 (Mottolino) | blue | 27 | 42 | 42 | lombardia-dtm5 |
+| Amerikan Sud (Village nursery) | blue | 27 | 42 | 40 | lombardia-dtm5 |
+| Valandrea II (Sitas–Tagliede) | blue | 26 | 42 | 35 | lombardia-dtm5 |
+| Doss (Village nursery) | blue | 19 | 38 | 36 | lombardia-dtm5 |
+| Degli Amanti 5 (Mottolino) | blue | 17 | 38 | 31 | lombardia-dtm5 |
+| Ski School Area (Village nursery) | blue | 19 | 36 | 33 | lombardia-dtm5 |
+| Stambecco (Carosello 3000) | blue | 20 | 34 | 33 | lombardia-dtm5 |
+| Palipert (Village nursery) | blue | 24 | 33 | 32 | lombardia-dtm5 |
+| Bellavista (Sitas–Tagliede) | blue | 17 | 32 | 29 | lombardia-dtm5 |
+| Del Sole (Village nursery) | blue | 21 | 30 | 29 | lombardia-dtm5 |
+| Campo Scuola (Village nursery) | blue | 21 | 30 | 29 | lombardia-dtm5 |
+
+Gentler than the colour suggests (black, longer than 200 m, max under 30%): 0
+
