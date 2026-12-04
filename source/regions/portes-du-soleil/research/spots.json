@@ -164,14 +164,17 @@
    "lon": 6.85382,
    "kind": "restaurant",
    "hours": null,
-   "phone": "+33794722679",
+   "phone": "+41794722679",
    "website": null,
    "address": null,
    "note": "",
    "confirm": true,
    "sources": [
+    "https://en.portesdusoleil.com/offers/the-panoramique-restaurant-torgon-vionnaz-en-3863008/",
     "https://en.portesdusoleil.com/ (offers page, JSON-LD geo + telephone; offer id 3863008)"
-   ]
+   ],
+   "phone_research": "+33794722679",
+   "checked": "2026-12-04"
   },
   {
    "name": "La Crêperie de Champéry",
@@ -1890,5 +1893,8 @@
     "https://en.portesdusoleil.com/ (offers page, JSON-LD geo + telephone; offer id 6856833)"
    ]
   }
+ ],
+ "builder_edits": [
+  "4 Dec 2026 Fixer (after VERIFY.md): The Panoramique (Torgon, Switzerland) phone is Swiss: listing prints 079 472 26 79 -> +41 79 472 26 79 (old in phone_research)"
  ]
 }

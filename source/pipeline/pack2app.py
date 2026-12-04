@@ -73,6 +73,8 @@ def lift(o, resort_season=None):
     if flag: out['confirm'] = True
     if note: out['confirm_note'] = note
     if o.get('note') or o.get('notes'): out['note'] = o.get('note') or o.get('notes')
+    for k in ('sub_pack', 'resort'):                 # Portes du Soleil: which sub-pack / resort company (kept for scope calls)
+        if o.get(k): out[k] = o[k]
     out['sources'] = o.get('sources') or ([o['source']] if o.get('source') else [])
     return out
 
@@ -99,6 +101,8 @@ def run(o):
     flag, note = confirm_of(o)
     if flag: out['confirm'] = True
     if note: out['confirm_note'] = note
+    for k in ('sub_pack', 'resort'):                 # Portes du Soleil: which sub-pack / resort company (kept for scope calls)
+        if o.get(k): out[k] = o[k]
     out['sources'] = o.get('sources') or ([o['source']] if o.get('source') else [])
     return out
 
