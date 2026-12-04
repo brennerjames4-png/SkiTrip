@@ -21,11 +21,16 @@ const W = require('../../source/app/wxpoint.js');
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..'), SHOTS = process.env.SHOTS || '';
 const PORT = 8765, BASE = `http://127.0.0.1:${PORT}/`, API = 'https://br-nameless-darkness-bg308duf-tripapi.compute.c-9.eu-central-1.aws.neon.tech/';
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.css': 'text/css', '.txt': 'text/plain', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
+// CHIP_ROUTE=1: another process already has port 8765 (the app only calls the trip API from :8765, so the port must stay):
+// serve the files through Playwright's router on that origin instead of listening.
+const ROUTE = !!process.env.CHIP_ROUTE;
+const fileFor = u => { let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (u.pathname.endsWith('/')) f = path.join(f, 'index.html'); return (u.pathname === '/sw.js' || !f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) ? null : f; };
 const srv = http.createServer((req, res) => {
   const u = new URL(req.url, BASE); let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (u.pathname.endsWith('/')) f = path.join(f, 'index.html');
   if (u.pathname === '/sw.js' || !f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(f).pipe(res);
-}).listen(PORT, '127.0.0.1');
+});
+if (!ROUTE) srv.listen(PORT, '127.0.0.1');
 const log = (...a) => console.log('·', ...a);
 
 // a profile from a fixture day, its hour `hh` (local) moved to now
@@ -41,6 +46,7 @@ let openMeteo = 0, errors = [];
 async function open(P, q = '', { offline = false, keep = null, slug = 'campiglio-dolomiti' } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   await ctx.addInitScript(([k, v]) => { try { localStorage.setItem('urc_units', JSON.stringify({ t: 'c', d: 'm' })); if (v) localStorage.setItem(k, v); } catch (e) {} }, ['urc_wxp:' + slug, keep ? JSON.stringify(keep) : null]);
+  if (ROUTE) await ctx.route(BASE + '**', r => { const f = fileFor(new URL(r.request().url())); return f ? r.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', headers: { 'Cache-Control': 'no-store' }, body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' }); });
   await ctx.route(/open-meteo\.com/, r => { openMeteo++; r.abort(); });
   await ctx.route(API + '**', r => {
     const u = new URL(r.request().url());

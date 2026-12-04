@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..');
 const SHOTS = process.env.SHOTS || '';
-const APP_PORT = 8781, AREA_PORT = 8782, WEB_PORT = 8783;
+const APP_PORT = +process.env.APP_PORT || 8781, AREA_PORT = +process.env.AREA_PORT || 8782, WEB_PORT = +process.env.WEB_PORT || 8783;   // env: when another process has a port
 const APP = `http://127.0.0.1:${APP_PORT}/`, AREAS = `http://127.0.0.1:${AREA_PORT}/regions/`, WEB = `http://127.0.0.1:${WEB_PORT}/`;
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'skitrip-areas-'));
 const errors = [], areaHits = [];
