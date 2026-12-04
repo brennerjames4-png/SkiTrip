@@ -288,17 +288,25 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
 // downloads, and a plain line when offline. Areas marked hidden (the _stub test area) only show with ?dev=1; areas that
 // need a newer app build ask for an update. Picking another area reloads the map there (the app downloads it first).
 function renderAreas(){const A=window.SkiAreas,app=!!(A&&A.NATIVE),dev=/[?&]dev=1\b/.test(location.search)||lsGet('urc_dev')==='1',list=()=>(window.SKI_REGIONS||[]).filter(r=>!r.hidden||dev||r.slug===REG.slug);
+ // countries: region.json `countries` (an area across a border lists each, e.g. Portes du Soleil FR + CH), else `country`
+ const ccOf=r=>[...new Set((Array.isArray(r.countries)&&r.countries.length?r.countries:r.country?[r.country]:[]).map(c=>String(c).toUpperCase()).filter(c=>/^[A-Z]{2}$/.test(c)))];
+ const ccName=c=>{try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c)||c}catch(e){return c}};
  const season=r=>{const a=r.areas||[];return a.length&&a[0].open?'Season '+dayLabel(a.map(x=>x.open).sort()[0])+' – '+dayLabel(a.map(x=>x.close).sort().pop()):''};
  const dl=r=>{if(!app)return'';const s=A.status(r.slug),on=navigator.onLine!==false,size=A.fmtMB(r.bytes||0);
   if(!A.usable(r))return`<div class="adl"><span>Needs a newer SkiTrip. Update the app to open it.</span></div>`;
   if(s.busy){const p=Math.min(100,Math.round(s.busy.got/Math.max(1,s.busy.total)*100));return`<div class="adl"><span>Downloading… ${p}%</span><i class="abar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Downloading ${esc(r.name)}"><b style="width:${p}%"></b></i></div>`}
   if(s.kept)return`<div class="adl"><span class="ok">Downloaded · ${esc(A.fmtMB(s.bytes||r.bytes||0))}${s.v!==r.v?' · update next time it opens':''}</span><button data-rm="${esc(r.slug)}">Remove</button></div>`;
   return on?`<div class="adl"><span>Not downloaded · ${esc(size)}</span><button data-dl="${esc(r.slug)}">Download</button></div>`:`<div class="adl"><span>Not downloaded. You're offline: connect to the internet to download it.</span></div>`};
- const card=r=>{const c=`<button class="card${r.slug===REG.slug?' on':''}" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc((r.areas||[]).map(a=>a.dbName||a.label||a.name).sort().join(' · '))}</small><small>${esc(season(r))}</small></span><span><small>${r.slug===REG.slug?'Open':'Switch'}</small></span></button>`;return app?`<div class="acard">${c}${dl(r)}</div>`:c};
+ const card=r=>{const c=`<button class="card${r.slug===REG.slug?' on':''}" data-area="${esc(r.slug)}"><span class="av">${esc(initials(r.name))}</span><span><b>${esc(r.name.replace(/\s*\(.*\)/,''))}</b><small>${esc((r.areas||[]).map(a=>a.dbName||a.label||a.name).sort().join(' · '))}</small><small>${esc([ccOf(r).map(ccName).join(' & '),season(r)].filter(Boolean).join(' · '))}</small></span><span><small>${r.slug===REG.slug?'Open':'Switch'}</small></span></button>`;return app?`<div class="acard">${c}${dl(r)}</div>`:c};
  pp.innerHTML=`<div class="ph"><h3>Ski areas</h3><span class="phb"><button id="aRef" title="Check for new and updated ski areas"><i class="rfi" aria-hidden="true">↻</i> Refresh</button><button id="pBackG">Back</button></span></div><p class="sub">Every 3D ski map in SkiTrip.${app?' Areas you open are kept on this phone, so they work with no signal.':''} More areas are on the way.</p>
-  <input id="aFind" class="favin" type="search" placeholder="Find a ski area or town" aria-label="Find a ski area or town" autocomplete="off" style="width:100%;margin:2px 0 8px"><div id="aList"></div>`;
+  <input id="aFind" class="favin" type="search" placeholder="Find a ski area or town" aria-label="Find a ski area or town" autocomplete="off" style="width:100%;margin:2px 0 8px"><div id="aCc" class="lfil" role="group" aria-label="Show ski areas in"></div><div id="aList"></div>`;
  const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const draw=()=>{if(!$('aFind'))return;const q=nrm($('aFind').value).trim(),R=list(),L=R.filter(r=>!q||nrm([r.name,r.shortName,r.country,...(r.areas||[]).map(a=>a.label+' '+a.town),...(r.subAreas||[]).map(s=>s.name)].join(' ')).includes(q));
+ const draw=()=>{if(!$('aFind'))return;const q=nrm($('aFind').value).trim(),R=list();
+  // country filter: one button per country with areas in it (an area across a border counts in each); hidden with one country
+  const CC=[...new Set(R.flatMap(ccOf))].sort((a,b)=>ccName(a).localeCompare(ccName(b)));if(!CC.includes(renderAreas.cc))renderAreas.cc='';const cc=renderAreas.cc;
+  $('aCc').hidden=CC.length<2;$('aCc').innerHTML=CC.length<2?'':[['',`All (${R.length})`],...CC.map(c=>[c,`${ccName(c)} (${R.filter(r=>ccOf(r).includes(c)).length})`])].map(([c,t])=>`<button data-cc="${c}" class="${c===cc?'on':''}" aria-pressed="${c===cc}">${esc(t)}</button>`).join('');
+  $('aCc').querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{renderAreas.cc=b.dataset.cc;draw()});
+  const L=R.filter(r=>(!cc||ccOf(r).includes(cc))&&(!q||nrm([r.name,r.shortName,r.country,...ccOf(r).map(ccName),...(r.areas||[]).map(a=>a.label+' '+a.town),...(r.subAreas||[]).map(s=>s.name)].join(' ')).includes(q)));
   $('aList').innerHTML=L.map(card).join('')||'<p class="empty">No ski area matches that.</p>';
   pp.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{const s=b.dataset.area,r=R.find(x=>x.slug===s);
    if(app&&r&&!A.usable(r)){showToast('Update SkiTrip from the App Store to open '+r.name);return}
