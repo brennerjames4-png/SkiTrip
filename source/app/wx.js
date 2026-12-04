@@ -75,7 +75,19 @@ body:not([data-mode="over"]) #chips{display:flex;pointer-events:none}body:not([d
   update(!W.shown);if(devOn)devDraw()}
  update(true);load();setInterval(load,60e3);document.addEventListener('visibilitychange',load);addEventListener('units',()=>{paint();if(devOn)devDraw()});
  window.wxClock=time=>{const c=time.split(' · ')[0];if(c!==W.clock){W.clock=c;paint()}};   // the time; the sun's direction is in the tap toast
- chips.addEventListener('scroll',()=>{const m=chips.scrollLeft>6;ck.classList.toggle('mini',m);chips.classList.toggle('scrolled',m)},{passive:true});
+ // Scrolling the chip row shrinks the weather chip with the finger, pixel for pixel, down to a 40 px circle showing only the
+ // temperature (no jump at the first pixel). Its place in the row keeps the full width (margin), so the next chips follow its
+ // edge and slide under it only once it is a circle; --wxw tells the row's mask where the chip ends.
+ const wxi=ck.querySelector('.wxi'),wxt=ck.querySelector('.wxt'),wxd=ck.querySelector('.wxd');let wxFull=0,wxRaf=0;
+ const wxFit=()=>{wxRaf=0;const s=Math.max(0,chips.scrollLeft);
+  if(!ck.style.maxWidth)wxFull=ck.offsetWidth;   // natural width, measured while not shrunk
+  const on=s>0&&wxFull>40;ck.classList.toggle('mini',s>6);chips.classList.toggle('scrolled',on);
+  if(!on){for(const e of [ck,wxi,wxt,wxd])e.removeAttribute('style');chips.style.removeProperty('--wxw');return}
+  const w=Math.max(40,wxFull-s),k=(wxFull-w)/(wxFull-40),end=Math.max(0,(40-wxt.offsetWidth)/2);
+  Object.assign(ck.style,{maxWidth:w+'px',marginRight:wxFull-w+'px',gap:7*(1-k)+'px',paddingLeft:9+(end-9)*k+'px',paddingRight:12*(1-k)+'px'});
+  Object.assign(wxi.style,{width:20*(1-k)+'px',opacity:1-k,overflow:'hidden',flex:'none'});
+  wxd.style.opacity=Math.max(0,1-2*k);wxt.style.fontSize=16-2*k+'px';chips.style.setProperty('--wxw',w+'px')};
+ chips.addEventListener('scroll',()=>{if(!wxRaf)wxRaf=requestAnimationFrame(wxFit)},{passive:true});addEventListener('resize',wxFit);
  const where=h=>h.src==='area'?`${h.name} (${uAlt(h.alt)})`:h.src==='gps'?`Your position (${uAlt(h.alt)})`:h.src==='ride'?`On the ride (${uAlt(h.alt)})`:`Here (${uAlt(h.alt)})`;
  const invText=v=>`Warmer up high today: ${uTemp(v.tHi)} at ${uAlt(v.hi)}, ${uTemp(v.tLo)} at ${uAlt(v.lo)}.`;
  ck.onclick=()=>{if(ck.classList.contains('mini')){chips.scrollTo({left:0,behavior:'smooth'});return}
