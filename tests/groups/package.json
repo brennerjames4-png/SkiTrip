@@ -1,0 +1,8 @@
+{
+  "name": "skitrip-groups-tests",
+  "private": true,
+  "type": "module",
+  "description": "Groups: delete_trip, leave_trip, can_delete and plan-item party_size through the trip API's fetch handler, on a throwaway local Postgres (never Neon).",
+  "scripts": { "test": "sh run-groups-test.sh" },
+  "devDependencies": { "pg": "8.23.1" }
+}
