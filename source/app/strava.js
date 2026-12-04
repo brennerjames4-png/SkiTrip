@@ -57,7 +57,7 @@ SkiDay.init({xy:LL,inside:inArea,runs:D.runs,lifts:D.lifts,towns:D.towns,clock:s
  venues:[...D.huts.map(h=>({n:h.n,x:h.x,z:h.z,ap:!!h.ap})),...SPOTS.filter(p=>/apres|bar|night|eat/.test(p.c||'')).map(p=>({n:p.n,x:p.x,z:p.z,ap:/apres|bar|night/.test(p.c)}))],
  elev:(x,z)=>x>G.x0&&x<G.x1&&-z>G.y0&&-z<G.y1?hAt(x,z):null});
 SkiDay.setLevel(typeof mySkill==='function'?mySkill():'');
-const skExpert=()=>typeof mySkill==='function'&&mySkill()==='expert';
+const skExpert=()=>typeof mySkill==='function'&&mySkill()==='advanced_plus';   // Advanced Plus (off-piste) riders
 
 // ---------- persistence: recorder state + the day's points in chunks (only the newest chunk is rewritten) ----------
 const skPtsKey=(tid,k)=>'urc_ski_p_'+tid+'_'+k;
@@ -91,7 +91,7 @@ function skiDiscard(){const R=ski.R;if(!R||R.s.mode!=='recording')return;const t
 // ---------- GPS while recording: precise when it matters, coarse (no GPS chip) when it can't change the day ----------
 // 'ski'  : precise. Moving, or just arrived somewhere.
 // 'still': coarse. Stopped long enough: 60 s by a lift's bottom station (the queue: next comes the lift), 6 min anywhere
-//          else (8 for experts), huts included: many top stations have a hut next door, and a pause of a few minutes at
+//          else (8 for Advanced Plus), huts included: many top stations have a hut next door, and a pause of a few minutes at
 //          the top usually means skiing again, while lunch or après lasts much longer. (Stops are named by summarize.)
 // 'lift' : coarse while riding a lift, until 90 s before the top at the lift's own speed or once near its top station, so
 //          the arrival and the run after it are precise.
