@@ -5689,6 +5689,7 @@ function bindDel(){const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
  on('dpDelGroup',()=>{const b=$('dpDelGroup');b.disabled=true;b.textContent='Removing…';deletePlan(DP.delAsk,true)})}
 async function deletePlan(id,fromGroup){const e=getEntry(id);if(!e){DP.delAsk=null;return render()}
  const say=t=>{DP.delAsk=null;if(DP.view==='plan')DP.saveMsg=t;else DP.msg=t;render()};
+ if(DP.saving===id)return say('This plan is still being saved to the group. Try again in a moment.');
  if(fromGroup){const r=await groupRemove(e);if(r)return say(r)}
  if(DP.day&&DP.day.id===id)stopDay(false);dropEntry(id);
  if(DP.cur===id){DP.cur=null;DP.plan=null;DP.focus=null;DP.edit=false}
@@ -5697,6 +5698,7 @@ async function deletePlan(id,fromGroup){const e=getEntry(id);if(!e){DP.delAsk=nu
 async function groupRemove(e){const s=e.saved,ids=groupIds(e);if(!ids)return '';
  if(typeof authed!=='function'||!authed())return 'Not signed in: nothing was deleted. Sign in to take it out of the group plan, or delete it from this phone only.';
  if(!ready()||!plan.data)await planLoad();
+ if(ready()&&plan.data&&plan.data.trip.id===s.trip_id&&!savedByMe(s))return 'Someone else saved this plan to the group: only they can take its items out. You can delete it from this phone only.';
  if(!ready()||!plan.data||plan.data.trip.id!==s.trip_id)return `This phone isn’t showing ${s.trip||'that group'} now: nothing was deleted. Open that group on the Plan panel first, or delete the plan from this phone only.`;
  const left=ids.slice();
  for(const x of ids){try{await api('delete_item',{trip_id:s.trip_id,id:x})}catch(err){if(err.status!==404){const n=getEntry(e.id);if(n&&n.saved){n.saved.ids=left;putEntry(n)}
@@ -5745,9 +5747,12 @@ function readPlans(){let L=dpGet(DPK_PLANS),ch=false;if(!Array.isArray(L))L=[];
  if(old){dpSet(DPK_LAST,null);if(old.plan&&old.date){const t=old.saved&&old.saved.at||old.at||Date.now();L.push({id:newId(),at:old.at||t,upd:t,date:old.date,q:old.q||null,plan:old.plan,saved:old.saved?Object.assign({ids:null},old.saved):null})}ch=true}
  const iso=isoToday(),n=L.length;
  L=L.filter(e=>e&&e.id&&e.plan&&e.date&&e.date>=iso&&(!e.plan.region||e.plan.region===REG.slug));if(L.length!==n)ch=true;
- L=L.filter(e=>{const r=gatePlan(e.plan);if(r==='drop'){ch=true;if(e.id!==DP.cur)DP.msg=AP_GONE;return false}if(r)ch=true;return true});
+ let runGone=false;L=L.filter(e=>{const r=gatePlan(e.plan);if(r==='drop'){ch=true;if(e.id!==DP.cur)DP.msg=AP_GONE;if(DP.day&&DP.day.id===e.id)runGone=true;return false}if(r)ch=true;return true});
  if(L.length>DP_CAP){capPlans(L);ch=true}
- if(ch)dpSet(DPK_PLANS,L);return L}
+ if(ch)dpSet(DPK_PLANS,L);
+ // an Advanced Plus plan whose day is on, dropped by the gate: its day stops and the map clears, even when another plan is open
+ if(runGone){const D=DP.day;setTimeout(()=>{if(DP.day!==D)return;stopDay(false);if(DP.draw&&DP.draw.p===D.plan)clearDraw();if(DP.plan===D.plan){DP.plan=null;DP.cur=null}if(isOpen())render()},0)}
+ return L}
 const getEntry=id=>id?readPlans().find(e=>e.id===id)||null:null;
 function putEntry(e){const L=readPlans().filter(x=>x.id!==e.id);L.push(e);dpSet(DPK_PLANS,capPlans(L))}
 function dropEntry(id){dpSet(DPK_PLANS,readPlans().filter(x=>x.id!==id))}
@@ -5757,6 +5762,8 @@ function keepPlan(extra){if(!DP.plan||!DP.cur)return;const e=getEntry(DP.cur);if
 const hasAns=()=>!!dpGet(DPK_ANS);
 const qOf=e=>Object.assign(freshQ(),e&&e.q||{});
 const groupIds=e=>e&&e.saved&&Array.isArray(e.saved.ids)&&e.saved.ids.length?e.saved.ids:null;
+const meId=()=>typeof plan!=='undefined'&&plan.data&&plan.data.me||null;
+const savedByMe=s=>!!(s&&s.by&&s.by===meId());
 
 // ---------- the plan view ----------
 const KC=s=>s.kind==='run'?COL[s.colour]||COL.B:s.kind==='lift'?'#14202b':s.kind==='lunch'?'#7d5a3c':s.kind==='finish'?'#1d6b3a':'#c9d3dc';
@@ -5891,12 +5898,12 @@ function navLegs(p){const runOk=levelOk(p),legs=[];let cur=null;
  close('the finish',p.steps.length-1);return legs}
 const nowT=()=>Math.round(italyNow().h*3600);
 function startDay(){const p=DP.plan;if(!p||!window.__nav)return;const legs=navLegs(p);if(!legs.length){showToast('Nothing to follow on this plan.');return}
- if(DP.day)stopDay(false);   // one day on at a time: starting this plan stops another plan's day
+ const other=DP.day&&DP.day.id!==DP.cur;if(DP.day)stopDay(false);   // one day on at a time: starting this plan stops another plan's day
  const runOk=levelOk(p);
  __nav.navSetRoute(legs,{day:p.day,mode:'fast',dest:'the finish',auto:false,routeOpt:{runOk},onReroute:()=>{if(DP.draw)drawPlan(DP.draw.p)}});__nav.navStart();
  if(!gps.on)startGps(true);
  DP.day={id:DP.cur,plan:p,legs,dismissed:{},alert:null,alertKey:'',behind:null,timer:setInterval(tick,30e3)};
- if(p.day!==italyNow().day)showToast(`This plan is for ${dpDate(p.day)}: directions are on, re-plan checks run on the day itself.`,5000);else showToast('Your day is on: directions follow the plan.');
+ if(p.day!==italyNow().day)showToast(`This plan is for ${dpDate(p.day)}: directions are on, re-plan checks run on the day itself.`,5000);else showToast(other?'Your other plan’s day is stopped. This plan’s day is on.':'Your day is on: directions follow the plan.');
  render();tick()}
 function stopDay(say){const D=DP.day;if(!D)return;clearInterval(D.timer);DP.day=null;if(window.__nav)__nav.navStop();if(say)showToast('Day stopped. The plan stays here.');if(isOpen())render()}
 // which step the rider is on: from the directions' progress (the vertex last passed on the current leg)
@@ -5949,15 +5956,19 @@ async function saveToGroup(){const p=DP.plan,id=DP.cur;if(!p||!id)return;const m
   if(T.region&&T.region.slug&&T.region.slug!==REG.slug){msg(`Your group ${T.name} is for another ski area: this plan is kept on this phone only.`);return}
   const its=toItems(p);if(!its.length){msg('Nothing to save: this plan has no skiing and no lunch.');return}
   const e0=getEntry(id);if(!e0){msg('This plan was deleted.');return}
-  const old=e0.saved&&e0.saved.trip_id===T.id&&Array.isArray(e0.saved.ids)?e0.saved.ids.slice():[],ids=old.slice();
-  const mark=at=>{const e=getEntry(id);if(!e)return;e.saved={trip_id:T.id,trip:T.name,ids:ids.slice(),at,n:ids.length};putEntry(e)};
+  // saved in another group: its items there would be left behind with nothing pointing at them, so don't move it
+  if(groupIds(e0)&&e0.saved.trip_id!==T.id){msg(`This plan is saved in ${e0.saved.trip||'another group'}. Open that group on the Plan panel to update it, or make a new plan for ${T.name}.`);return}
+  const mine=savedByMe(e0.saved),old=mine&&groupIds(e0)?e0.saved.ids.slice():[],ids=old.slice();
+  const mark=at=>{const e=getEntry(id);if(!e)return;e.saved={trip_id:T.id,trip:T.name,by:meId(),ids:ids.slice(),at,n:ids.length};putEntry(e)};
+  DP.saving=id;
   for(const x of old){try{await api('delete_item',{trip_id:T.id,id:x})}catch(err){if(err.status!==404)throw err}ids.splice(ids.indexOf(x),1);mark(0)}
   for(const it of its){const k=it.place_key;delete it.place_key;if(k){const pl=(plan.data.places||[]).find(x=>x.map_key===k);if(pl)it.place_id=pl.id}
    const r=await api('save_item',{trip_id:T.id,item:it});if(r&&r.item&&r.item.id){ids.push(r.item.id);mark(0)}}
   mark(Math.max(Date.now(),(getEntry(id)||{}).upd||0));await planLoad();
   const nb=its.filter(i=>i.kind==='ski_route').length,what=[nb?`${nb} ski block${nb===1?'':'s'}`:'',its.some(i=>i.kind==='lunch')?'lunch':''].filter(Boolean).join(' and ');
   msg(`${old.length?'Updated in':'Saved to'} ${T.name}: ${what}, on ${dpDate(p.day)}.`)}
- catch(e){msg((e.offline?'You’re offline: ':'Couldn’t save: ')+e.message+' The plan is kept on this phone.')}}
+ catch(e){msg((e.offline?'You’re offline: ':'Couldn’t save: ')+e.message+' The plan is kept on this phone.')}
+ finally{if(DP.saving===id)DP.saving=null}}
 }
 
 }

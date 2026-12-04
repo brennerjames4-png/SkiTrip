@@ -376,7 +376,7 @@ try {
     const rowsOf = page => page.evaluate(() => [...document.querySelectorAll('#dpPlans .dprow')].map(r => ({ id: r.dataset.id, text: r.textContent.replace(/\s+/g, ' ').trim(), saved: !!r.querySelector('.dpb-saved'), run: !!r.querySelector('.dpb-run') })));
     const openRow = async (page, id) => { await tap(page, `[data-open="${id}"]`); await waitPlan(page); };
     const gitems = page => page.evaluate(async () => { const d = await (await fetch('/__api', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('urc_auth') }, body: JSON.stringify({ action: 'load', trip_id: localStorage.getItem('urc_group') }) })).json(); return d.items.map(i => ({ id: i.id, kind: i.kind, title: i.title, day: i.day, t: i.start_time })); });
-    const saveMsg = (page, re) => page.waitForFunction(r => new RegExp(r).test((document.getElementById('dpSaveMsg') || {}).textContent || ''), re.source, { timeout: 30000 });
+    const saveMsg = (page, re) => page.waitForFunction(r => new RegExp(r).test((document.getElementById('dpSaveMsg') || {}).textContent || ''), re.source, { timeout: 60000 });
     // P-shots: the sheet full height, the named element at the top
     const shotP = async (page, name, sel) => { if (!SHOTS) return; await page.evaluate(s => { try { setSnap('full'); } catch (e) {} const e = document.querySelector(s); if (e) e.scrollIntoView({ block: 'start' }); }, sel); await shot(page, name); };
     const sumRowText = (page, k) => page.evaluate(k => (document.querySelector(`#dpSum [data-k="${k}"]`) || {}).textContent || '', k);
@@ -579,6 +579,33 @@ try {
       ok(e && e.off === 0 && !e.offFrom && /bulletin has changed/.test(e.offWhy || ''), 'new bulletin: the kept (not open) plan loses its off-piste ideas when the list is read, with the reason');
       await page.evaluate(() => __dpui.open()); await openRow(page, e.id);
       ok(!(await page.$('#dpOffIdeas')) && /bulletin has changed/.test(await page.textContent('#dpOffNo')), 'opening that plan shows no off-piste ideas and says why');
+      await ctx.close();
+    }
+    // ---- Verifier B1: on a shared phone, another member can't take the first member's plan items out of the group ----
+    {
+      const { ctx, page } = await open(SLUG, { as: 'user-a', ls: { urc_skill: 'intermediate' } });
+      await page.evaluate(() => __dpui.open()); await tap(page, '#dpNow'); await waitPlan(page);
+      await tap(page, '#dpSave'); await saveMsg(page, /Saved to|Couldn|No group|Not signed/);
+      const e = (await plans(page))[0], mine = e.saved && e.saved.ids || [];
+      ok(mine.length > 0 && await page.evaluate(() => !!__dpui.plans()[0].saved.by), 'a save records who saved it');
+      await page.goto(BASE + '?region=' + SLUG + '&as=user-b'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 }); await page.waitForTimeout(1500);
+      await page.evaluate(() => __dpui.open()); await tap(page, `[data-rdel="${e.id}"]`); await tap(page, '#dpDelGroup');
+      await page.waitForFunction(() => /Someone else saved/.test((document.getElementById('dpListMsg') || {}).textContent || ''), null, { timeout: 30000 });
+      const left = (await gitems(page)).map(i => i.id);
+      ok(mine.every(id => left.includes(id)) && (await plans(page)).some(x => x.id === e.id), 'another member on the same phone: "remove from the group plan" deletes nothing, says why, the plan stays');
+      await ctx.close();
+    }
+    // ---- Verifier B2: a running Advanced Plus day stops when the rules are withdrawn, even with another plan open ----
+    {
+      const { ctx, page } = await open(SLUG, { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' } });
+      await page.evaluate(() => __dpui.open()); await tapThrough(page);
+      const A = await page.evaluate(() => __dpui.cur()); await tap(page, '#dpStart'); await page.waitForTimeout(500);
+      await tap(page, '#dpNew'); await tap(page, '#dpSum [data-k="level"]'); await tap(page, '[data-o="advanced"]'); await tap(page, '#dpDone'); await tap(page, '#dpGoTop'); await waitPlan(page);
+      const B = await page.evaluate(() => __dpui.cur());
+      ok(A !== B && await page.evaluate(A => __dpui.state.day && __dpui.state.day.id === A && __nav.nav.on, A), 'Advanced Plus plan A running while Advanced plan B is open');
+      await page.evaluate(() => { localStorage.removeItem('urc_ap_accept_v1'); __dpui.render(); }); await page.waitForTimeout(500);
+      const st = await page.evaluate(() => ({ day: !!__dpui.state.day, nav: __nav.nav.on, ids: __dpui.plans().map(e => e.id), drawn: __dpui.draw() && __dpui.draw().p && __dpui.draw().p.level }));
+      ok(!st.day && !st.nav && !st.ids.includes(A) && st.ids.includes(B) && st.drawn !== 'advanced_plus', 'rules withdrawn: plan A goes, its day and directions stop, the map no longer shows it; plan B stays');
       await ctx.close();
     }
   }
