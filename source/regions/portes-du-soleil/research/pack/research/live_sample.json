@@ -1,0 +1,68 @@
+{
+ "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/chatel-ski-lifts/",
+ "read": "2026-12-03 10:5x Asia/Jerusalem",
+ "status_all_closed_note": "On 3 Dec 2026 all lifts were Closed and slopes \"Coming soon\"; the hours element is empty then.",
+ "markup": {
+  "sector_card": "div.snowflake-sector-single (name in span.sector-name; counters div.valnum.pistes .val and div.valnum.remontees .val as open/total)",
+  "groups_in_card": "div.info-content with div.sector-sub-header span.title = \"Slopes\" | \"Ski lifts\" | \"Liaisons\"; rows are ul.sector-content > li.item",
+  "lift_row": "<li class=\"item\"><span class=\"wicon wicon-woody-icons align-center wicon-016-telesiege \"></span><span class=\"title\">Tsd morclan</span><div class=\"horaires\"></div><span class=\"status closed\">Closed</span></li>",
+  "slope_row": "<li class=\"item\" data-color=\"green\"><span class=\"wicon wicon-woody-icons align-center wicon-009-station-ski-alpin green\"></span><span class=\"show-for-sr\">Piste verte</span><span class=\"title\">Coquelet</span><div class=\"horaires\"></div><span class=\"status prepare\">Coming soon</span></li>",
+  "link_row": "<li class=\"item\"><span class=\"wicon ... wicon-006-station-montagne \"></span><span class=\"title\">Chatel - avoriaz</span><div class=\"horaires\"></div><span class=\"status closed\">Closed</span></li>",
+  "status_classes_seen": [
+   "closed (Closed)",
+   "prepare (Coming soon / en préparation)",
+   "open (Opened/Ouverte, with hours \"08:45 - 17:30\")"
+  ],
+  "icons": {
+   "wicon-000-station-teleski": "gondola / cable car",
+   "wicon-016-telesiege": "chairlift",
+   "wicon-001-station-tire-fesse": "drag lift",
+   "wicon-006-station-montagne": "link",
+   "wicon-009-station-ski-alpin": "slope (colour in data-color: green|blue|red|black)"
+  },
+  "tapis": "carpets use a conveyor icon (class contains tapis-roulant)"
+ },
+ "sample_rows": {
+  "lifts": [
+   [
+    "Tc super-chÂtel",
+    "gondola icon",
+    "Closed"
+   ],
+   [
+    "Tsd morclan",
+    "chair icon",
+    "Closed"
+   ],
+   [
+    "Tk pre de la vieille",
+    "drag icon",
+    "Closed"
+   ]
+  ],
+  "slopes": [
+   [
+    "Coquelet",
+    "green",
+    "Coming soon"
+   ],
+   [
+    "Barbossine",
+    "black",
+    "Coming soon"
+   ]
+  ],
+  "links": [
+   [
+    "Chatel - avoriaz",
+    "Closed"
+   ]
+  ]
+ },
+ "open_day_rows_seen_in_search_snippets": [
+  "Tc super-chÂtel 08:30 - 17:00 Ouverte",
+  "Tk pre de la vieille 09:15 - 16:45 Ouverte",
+  "Piste rouge La combe inferieure Ouverte"
+ ],
+ "warning": "Names carry odd capitals (É, Â) and are not stable identifiers; match on resort + sector + name after lower-casing. The page has no per-lift ids."
+}

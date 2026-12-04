@@ -1,0 +1,37 @@
+{
+  "about": "Trimmed sample of the SkiWelt per-facility feed, read once on 2026-12-03 (about 09:50 Israel time). Only the fields the app needs are kept; text fields are dropped. The feed is a JSON object with keys copyrights, count, entries, items, meta; 'items' is the list of facilities.",
+  "request_lifts": "https://www.skiwelt.at/webapi/micadoweb?api=Micado.Ski.Web/Micado.Ski.Web.IO.Api.FacilityApi/List.api&client=https%3A%2F%2Fsgm.skiwelt.at&lang=en&region=skiwelt&season=winter&typeIDs=1",
+  "request_runs": "same URL with typeIDs=2&pageSize=300",
+  "counts_seen": {"lifts": 83, "runs": 227, "lifts_open_at_0820": 9},
+  "key_notes": {
+    "number": "lift/run number as printed on the piste map (string; letters = variants; many runs have none)",
+    "title": "name",
+    "state": "'opened' | 'closed' (seen); other values possible, not seen",
+    "liftLength": "metres (also used for runs)",
+    "altitude": "VERTICAL DROP in metres, not an altitude",
+    "latitudeStart / longitudeStart": "start point, lifts only",
+    "facilityTypeIdentifier": "e.g. ropeway; runs use easy-piste / difficult-piste2 style values",
+    "operatingTimes[].weekdays": "bitmask Mon=1 Tue=2 Wed=4 Thu=8 Fri=16 Sat=32 Sun=64; 127 = daily; 48 = Fri+Sat",
+    "operatingTimes[].dateFrom/dateTo": "date range the hours apply to; ranges can overlap (evening operation is its own range) and include summer ranges",
+    "fields[]": "extra flags: contiguous (part of the connected area), downhill, skilineID"
+  },
+  "sample_lift": {
+    "number": "80", "title": "10er Gondelbahn Hartkaiserbahn", "location": "Ellmau", "state": "opened",
+    "liftLength": 2300, "altitude": 700, "latitudeStart": 47.4973, "longitudeStart": 12.2806,
+    "facilityTypeIdentifier": "ropeway", "operatesInWinter": true,
+    "operatingTimes": [
+      {"dateFrom": "2026-12-03T08:00:00", "dateTo": "2027-01-29T16:00:00", "timeFrom": "08:00", "timeTo": "16:00", "weekdays": 127},
+      {"dateFrom": "2026-12-04T16:30:00", "dateTo": "2026-12-19T22:00:00", "timeFrom": "16:30", "timeTo": "22:00", "weekdays": 48},
+      {"dateFrom": "2027-01-30T08:00:00", "dateTo": "2027-03-29T16:30:00", "timeFrom": "08:00", "timeTo": "16:30", "weekdays": 127},
+      {"dateFrom": "2027-03-30T08:00:00", "dateTo": "2027-04-04T16:30:00", "timeFrom": "08:00", "timeTo": "16:30", "weekdays": 127}
+    ]
+  },
+  "sample_run": {
+    "number": "1", "title": "Kaslach Downhill", "location": "Brixen im Thale", "state": "closed",
+    "liftLength": 2793, "altitude": 635, "facilityTypeIdentifier": "difficult-piste2", "operatingTimes": []
+  },
+  "other_endpoints_seen": {
+    "typeIDs": "1 lifts, 2 pistes, 3 map entry points, 4 snow status, 5 webcams",
+    "livedata": "https://www.kitzbueheler-alpen.com/webapi/ski/livedata (area totals only: open km, temperature, webcams)"
+  }
+}

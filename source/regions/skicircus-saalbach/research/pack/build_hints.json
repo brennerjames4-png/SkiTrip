@@ -1,0 +1,224 @@
+{
+ "area": "skicircus-saalbach",
+ "checked": "2026-12-03",
+ "liftAreas": {
+  "Saalbach": [
+   "A1",
+   "A2",
+   "A5",
+   "A6",
+   "A10",
+   "A11",
+   "A12",
+   "G1",
+   "G2",
+   "G3",
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "H5",
+   "H6",
+   "I1",
+   "I2",
+   "I3",
+   "I4",
+   "I5"
+  ],
+  "Hinterglemm": [
+   "A3",
+   "A4",
+   "A7",
+   "A8",
+   "A9",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "C1",
+   "C2",
+   "C3",
+   "D1",
+   "D1b",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6"
+  ],
+  "Fieberbrunn": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8"
+  ],
+  "Viehhofen": [
+   "I6"
+  ],
+  "Leogang": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L8",
+   "L9",
+   "L10",
+   "L11",
+   "L12",
+   "L13"
+  ]
+ },
+ "liftAreas_note": "Official lift codes (letter = lift zone) per sub_area as in lifts_official.json. Sub_area per zone is partly inferred (see lifts_official.json sector_codes); codes are unique across the whole area.",
+ "numberedAreas": [
+  "Saalbach",
+  "Hinterglemm",
+  "Leogang",
+  "Fieberbrunn",
+  "Viehhofen"
+ ],
+ "numberedAreas_note": "The whole Skicircus numbers its runs with one code system (138 codes, all unique, e.g. 161a, 212b), so every sub_area is numbered and runs can be matched by code area-wide. Run names are not published as text.",
+ "villages": [
+  {
+   "name": "Saalbach",
+   "box": [
+    47.37453,
+    12.62639,
+    47.39903,
+    12.68524
+   ],
+   "box_source": "GeoNames village centre (area_info.json) + 16 in-village town-spot coordinates from official tourism map data (spots.json; out-of-village venues with a location_note left out), padded 600 m each side; computed, no OSM access. Replace with OSM building extents when building.",
+   "confirm": true
+  },
+  {
+   "name": "Hinterglemm",
+   "box": [
+    47.37011,
+    12.57737,
+    47.38602,
+    12.60577
+   ],
+   "box_source": "GeoNames village centre (area_info.json) + 14 in-village town-spot coordinates from official tourism map data (spots.json; out-of-village venues with a location_note left out), padded 600 m each side; computed, no OSM access. Replace with OSM building extents when building.",
+   "confirm": true
+  },
+  {
+   "name": "Fieberbrunn",
+   "box": [
+    47.46212,
+    12.53485,
+    47.48376,
+    12.55891
+   ],
+   "box_source": "GeoNames village centre (area_info.json) + 9 in-village town-spot coordinates from official tourism map data (spots.json; out-of-village venues with a location_note left out), padded 600 m each side; computed, no OSM access. Replace with OSM building extents when building.",
+   "confirm": true
+  },
+  {
+   "name": "Leogang",
+   "box": [
+    47.42943,
+    12.71119,
+    47.44541,
+    12.76927
+   ],
+   "box_source": "GeoNames village centre (area_info.json) + 8 in-village town-spot coordinates from official tourism map data (spots.json; out-of-village venues with a location_note left out), padded 600 m each side; computed, no OSM access. Replace with OSM building extents when building.",
+   "confirm": true
+  },
+  {
+   "name": "Viehhofen",
+   "box": [
+    47.36131,
+    12.72534,
+    47.37209,
+    12.74126
+   ],
+   "box_source": "GeoNames village centre (area_info.json) + 0 in-village town-spot coordinates from official tourism map data (spots.json; out-of-village venues with a location_note left out), padded 600 m each side; computed, no OSM access. Replace with OSM building extents when building.",
+   "confirm": true
+  }
+ ],
+ "towns": [
+  {
+   "label": "Saalbach",
+   "lat": 47.3914,
+   "lon": 12.6364,
+   "elevation": 1003,
+   "kind": "town",
+   "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Hinterglemm&country=AT",
+   "checked": "2026-12-03",
+   "confirm": true
+  },
+  {
+   "label": "Hinterglemm",
+   "lat": 47.3769,
+   "lon": 12.5958,
+   "elevation": 1063,
+   "kind": "town",
+   "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Hinterglemm&country=AT",
+   "checked": "2026-12-03",
+   "confirm": true
+  },
+  {
+   "label": "Leogang",
+   "lat": 47.4392,
+   "lon": 12.7611,
+   "elevation": 785,
+   "kind": "town",
+   "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Leogang&country=AT",
+   "checked": "2026-12-03",
+   "confirm": true
+  },
+  {
+   "label": "Fieberbrunn",
+   "lat": 47.4764,
+   "lon": 12.5433,
+   "elevation": 777,
+   "kind": "town",
+   "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Fieberbrunn&country=AT",
+   "checked": "2026-12-03",
+   "confirm": true
+  },
+  {
+   "label": "Viehhofen",
+   "lat": 47.3667,
+   "lon": 12.7333,
+   "elevation": 855,
+   "kind": "town",
+   "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Viehhofen&country=AT",
+   "checked": "2026-12-03",
+   "confirm": true
+  }
+ ],
+ "bbox": [
+  47.34632,
+  12.48532,
+  47.50084,
+  12.7713
+ ],
+ "bbox_source": "min/max of every hut, town-spot and town coordinate with lat/lon (huts.json, spots.json, area_info.json), plus 0.01 deg (~1.1 km) margin; recomputed 3 Dec 2026 after verification",
+ "origin": {
+  "lat": 47.3653,
+  "lon": 12.6228,
+  "source": "weather point in area_info.json (Schattberg West / Westgipfel, GeoNames peak, confirm): central between the four villages"
+ },
+ "tz": "Europe/Vienna",
+ "difficulty": "at",
+ "defaults": {
+  "walk_run": null,
+  "from_town": "Saalbach",
+  "to_hut": "Westgipfelhütte",
+  "note": "walk_run left null: no run name is published as text; suggest the Schneekristall World Cup run (Zwölferkogel, validation run in runs_official.json) once its code is read off the piste map. from_town and to_hut are Lead choices (largest village; hut at the top of A4 next to the weather point)."
+ }
+}

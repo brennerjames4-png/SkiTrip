@@ -1,0 +1,2524 @@
+{
+ "area": "skiwelt",
+ "checked": "2026-12-03",
+ "icon_count_on_piste_map": null,
+ "icon_count_note": "Not counted by eye. The official winter hut list (webapi/ski/huts, season=winter) has 74 entries and each carries a map number (1-99). skiwelt.at markets '80 huts'.",
+ "count_total": 74,
+ "source_feed": "https://www.skiwelt.at/webapi/ski/huts?lang=en&view=grid&season=winter (read once, 2026-12-03) plus each hut's detail page for phone/email/website",
+ "huts": [
+  {
+   "name": "SkiWelt Hütte",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "1",
+   "lat": 47.4618,
+   "lon": 12.2303,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 09:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 69917264905",
+   "email": "hello@skiwelt-huette.at",
+   "website": "https://www.skiwelt-huette.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/skiwelt-huette-brixen-im-thale/",
+   "feed_id": 323,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Brantlalm",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "2",
+   "lat": 47.4666,
+   "lon": 12.2337,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: open (no daily hours published)",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "00:00",
+     "close": "00:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 69912372725",
+   "email": "info@brantlalm.at",
+   "website": "https://www.brantlalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/brantlalm-brixen-im-thale/",
+   "feed_id": 324,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "S6: official page https://www.skiwelt.at/en/info/brantlalm-brixen-im-thale/ lists phone +43 5334 8402 (landline) and address Oberer Sonnberg 82; pack phone is a mobile from the feed. Both may be valid; confirm."
+   ]
+  },
+  {
+   "name": "Filzalm",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "3",
+   "lat": 47.463,
+   "lon": 12.2213,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-05>2026-12-23 09:00-17:00 wd127;2026-12-25>2027-03-29 09:00-17:00 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 6606132003",
+   "email": "info@filzalm-brixen.at",
+   "website": "https://www.filzalm-brixen.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/filzalm-brixen-im-thale/",
+   "feed_id": 424,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Holzalm",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "4",
+   "lat": 47.4729,
+   "lon": 12.2429,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-05>2026-12-23 09:00-16:00 wd127;2026-12-25>2027-03-29 09:00-16:00 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 6644303051",
+   "email": "info@holzalm-brixen.at",
+   "website": "https://www.holzalm-brixen.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/holzalm-brixen-im-thale/",
+   "feed_id": 327,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Biwak",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "5",
+   "lat": 47.469,
+   "lon": 12.2507,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 09:30-16:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6649443900",
+   "email": "info@biwak-brixen.com",
+   "website": null,
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/biwak-brixen-im-thale/",
+   "feed_id": 425,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Glühbirnstadl",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "6",
+   "lat": 47.4605,
+   "lon": 12.245,
+   "ele_m": null,
+   "hours": "20 Dec-21 Mar: daily 10:00-19:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-03-21",
+     "open": "10:00",
+     "close": "19:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6649236315",
+   "email": "otten@speed.at",
+   "website": "https://www.ottenhof.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/gluehbirndstadl-brixen/",
+   "feed_id": 426,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Berggasthof Nieding",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "7",
+   "lat": 47.4603,
+   "lon": 12.2456,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 09:00-22:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "22:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53348227",
+   "email": "info@nieding.at",
+   "website": "https://www.nieding.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/nieding-brixen-im-thale/",
+   "feed_id": 328,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Jausenstation Oberkaslach",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "9",
+   "lat": 47.4548,
+   "lon": 12.2311,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 53342665",
+   "email": "oberkaslach@aon.at",
+   "website": "https://www.oberkaslach.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/oberkaslach-brixen-im-thale/",
+   "feed_id": 329,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed"
+   ]
+  },
+  {
+   "name": "Brixner Stadl",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "10",
+   "lat": 47.4499,
+   "lon": 12.2437,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-06>2026-12-08 11:30-23:00 wd67;2026-12-12>2027-03-31 11:00-01:00 wd56;2026-12-12>2027-03-31 11:00-23:00 wd71",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 56641306613",
+   "email": "info@brixner-stadl.at",
+   "website": "https://www.brixner-stadl.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/brixnerstadl-brixen-im-thale/",
+   "feed_id": 330,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Berggasthaus Kandleralm",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "13",
+   "lat": 47.4362,
+   "lon": 12.2527,
+   "ele_m": null,
+   "hours": "21 Dec-28 Mar: daily 08:30-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-21",
+     "to": "2027-03-28",
+     "open": "08:30",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6644113492",
+   "email": "info@kandleralm.at",
+   "website": "https://www.kandleralm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/kandleralm-brixen-im-thale/",
+   "feed_id": 332,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Jausenstation Frankalm",
+   "village": "Brixen im Thale",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "map_no": "14",
+   "lat": 47.4667,
+   "lon": 12.2189,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: Wed-Sun 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "Wed-Sun",
+     "note": null
+    }
+   ],
+   "phone": "+43 6504505514",
+   "email": "l.hirzinger@hotmail.com",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/frankalm-brixen-im-thale/",
+   "feed_id": 325,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "S6: official page gives winter hours only as \"whole winter season\"; Wed-Sun 09:00-17:00 comes from the feed and is unconfirmed. Phone and email match the page."
+   ]
+  },
+  {
+   "name": "Gipfelalm Hohe Salve",
+   "village": "Hopfgarten",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "27",
+   "lat": 47.4652,
+   "lon": 12.2037,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 09:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53352216",
+   "email": "info@hohe-salve.at",
+   "website": "https://www.hohe-salve.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/gipfelalm-hohe-salve-hopfgarten-1/",
+   "feed_id": 538,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Sunnseithütte",
+   "village": "Hopfgarten",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "17",
+   "lat": 47.4503,
+   "lon": 12.1772,
+   "ele_m": null,
+   "hours": "19 Dec-29 Mar: daily 09:00-18:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "18:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6649197709",
+   "email": "huette@sunnseit.com",
+   "website": "https://www.sunnseit.com",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/sunnseithuette-hopfgarten/",
+   "feed_id": 415,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Salvenalm",
+   "village": "Hopfgarten",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "19",
+   "lat": 47.4594,
+   "lon": 12.1889,
+   "ele_m": null,
+   "hours": "11 Dec-29 Mar: daily 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-11",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6644147270",
+   "email": "info@salvenalm.at",
+   "website": "https://www.salvenalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/salvenalm-hopfgarten/",
+   "feed_id": 349,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Stoagrub'n Hütte",
+   "village": "Hopfgarten",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "20",
+   "lat": 47.4603,
+   "lon": 12.2013,
+   "ele_m": null,
+   "hours": "18 Dec-29 Mar: daily 09:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6643578539",
+   "email": "info@hotel-alpenschloessl.com",
+   "website": "https://www.hotel-alpenschloessl.com",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, breakfast next to the slope, cash only, cash machine on site.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/stoagrubn-huette-hopfgarten/",
+   "feed_id": 350,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Alpengasthof Rigi",
+   "village": "Hopfgarten",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "21",
+   "lat": 47.4645,
+   "lon": 12.1913,
+   "ele_m": null,
+   "hours": "5 Dec-28 Mar: daily 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-28",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53352430",
+   "email": "rigi@rigi.at",
+   "website": "https://www.rigi.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/alpengasthof-rigi-hopfgarten/",
+   "feed_id": 351,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "KRAFTalm",
+   "village": "Itter",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "23",
+   "lat": 47.4724,
+   "lon": 12.1843,
+   "ele_m": null,
+   "hours": "12 Dec-29 Mar: daily 08:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 533275152",
+   "email": "hallo@kraftalm.at",
+   "website": "https://www.kraftalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/kRAFTalm/",
+   "feed_id": 355,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Tenner Stadl",
+   "village": "Hopfgarten",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "29",
+   "lat": 47.4567,
+   "lon": 12.1862,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": null,
+   "email": "stadl@tenn.at",
+   "website": "https://www.tenn.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/tenner-stadl-hopfgarten/",
+   "feed_id": 353,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed",
+    "no phone published"
+   ]
+  },
+  {
+   "name": "Das Brixx - Restaurant & Bar",
+   "village": "Hopfgarten",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "map_no": "18",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-05>2026-12-08 11:00-16:00 wd99;2026-12-15>2026-12-19 11:00-22:00 wd127;2026-12-22>2027-01-10 11:00-22:00 wd127;2027-01-11>2027-04-30 11:00-22:00 wd62;2027-01-11>2027-04-30 11:00-17:00 wd64",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 53352420",
+   "email": "welcome@hohesalve.at",
+   "website": "https://www.dasbrixx.at",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/das-brixx-restaurant-bar/",
+   "feed_id": 576,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no coordinates in the feed"
+   ]
+  },
+  {
+   "name": "Gipfelrestaurant Hohe Salve",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "27",
+   "lat": 47.465,
+   "lon": 12.2038,
+   "ele_m": null,
+   "hours": "5 Dec-4 Apr: daily 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53352216",
+   "email": "info@hohe-salve.at",
+   "website": "https://www.hohe-salve.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/gipfelrestaurant-Hohe-Salve/",
+   "feed_id": 378,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Hochsöll",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "46",
+   "lat": 47.4805,
+   "lon": 12.1985,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 08:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 533352604500",
+   "email": "alpengasthofhochsoell@skiwelt.at",
+   "website": "https://www.alpengasthof-hochsoell.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/hochsoell/",
+   "feed_id": 371,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Gründlalm",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "47",
+   "lat": 47.4796,
+   "lon": 12.1977,
+   "ele_m": null,
+   "hours": "19 Dec-21 Mar: daily 08:30-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-21",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53335060",
+   "email": "mail@gruendlalm.at",
+   "website": "https://www.gruendlalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/gruendlalm/",
+   "feed_id": 372,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Stöcklalm",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "48",
+   "lat": 47.48,
+   "lon": 12.1933,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-05>2026-12-24 09:00-17:00 wd127;2026-12-25>2027-03-13 09:00-23:00 wd60;2026-12-25>2027-03-13 09:00-17:00 wd67;2027-03-14>2027-03-29 09:00-17:00 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 53335127",
+   "email": "info@stoecklalm.com",
+   "website": "https://www.stoecklalm.com",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/stoecklalm/",
+   "feed_id": 373,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Salvenmoos",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "50",
+   "lat": 47.4824,
+   "lon": 12.1956,
+   "ele_m": null,
+   "hours": "Monday-Sunday 10:00-16:00, 2026-12-05 to 2027-04-04",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-04",
+     "days": "Mon-Sun",
+     "open": "10:00",
+     "close": "16:00"
+    }
+   ],
+   "phone": null,
+   "email": "info@salvenmoos.at",
+   "website": "www.salvenmoos.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/soell/info/salvenmoos.html",
+   "feed_id": 374,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no phone published",
+    "FOLLOW-UP 3 Dec 2026: official page https://www.skiwelt.at/en/soell/info/salvenmoos.html lists ONE Alpengasthof Salvenmoos at Salvenberg 13/14, 6306 Söll (no phone). Previous email from the feed was info@franzlhof.com; the page gives info@salvenmoos.at. Feed id 374 is the correct record."
+   ],
+   "address": "Salvenberg 13/14, 6306 Söll"
+  },
+  {
+   "name": "Bar & Restaurant Hexenalm",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "51",
+   "lat": 47.4979,
+   "lon": 12.1978,
+   "ele_m": null,
+   "hours": "7 Dec-27 Mar: daily 11:00-21:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-07",
+     "to": "2027-03-27",
+     "open": "11:00",
+     "close": "21:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53335544",
+   "email": "info@hexenalm-soell.at",
+   "website": "https://www.hexenalm-soell.at",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/hexenalm-soell/",
+   "feed_id": 375,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Moonlight Bar",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "53",
+   "lat": 47.4958,
+   "lon": 12.1979,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-11>2027-03-28 15:00-02:00 wd60;2026-12-11>2027-03-28 15:00-21:00 wd67",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 6764228254",
+   "email": "ernst@moonlightbar-soell.com",
+   "website": "https://www.moonlightbar-soell.com",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/moonlight-bar-soell/",
+   "feed_id": 377,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Der Bäck",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "98",
+   "lat": 47.4964,
+   "lon": 12.1978,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-05>2027-01-06 07:15-18:00 wd127;2027-01-07>2027-03-07 07:15-18:30 wd60;2027-01-07>2027-03-07 07:15-18:00 wd67;2027-03-08>2027-04-04 07:15-18:00 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 533352604505",
+   "email": "bergbahnen.soell@skiwelt.at",
+   "website": "https://www.wilderkaiser.info",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/der-baeck/",
+   "feed_id": 535,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Rabennest Söll",
+   "village": "Söll",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "map_no": "99",
+   "lat": 47.4803,
+   "lon": 12.1975,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-12>2027-01-29 09:00-16:00 wd127;2027-01-30>2027-03-29 09:00-16:30 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 533352604444",
+   "email": "marketing@hexenwasser.at",
+   "website": "https://www.hexenwasser.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/rabennest-soell/",
+   "feed_id": 974,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Panorama restaurant Kaiserlounge",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "56",
+   "lat": 47.4934,
+   "lon": 12.2731,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-04>2026-12-05 16:30-22:00 wd48;2026-12-11>2026-12-11 16:30-22:00 wd16;2026-12-14>2027-04-04 10:00-16:30 wd127;2026-12-18>2026-12-19 16:30-22:00 wd48",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 53582320260",
+   "email": "reservierung@bbwk.at",
+   "website": null,
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/panorama-restaurant-Kaiserlounge/",
+   "feed_id": 392,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Treichlhof",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "54",
+   "lat": 47.5016,
+   "lon": 12.312,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 535843369",
+   "email": "herbert@treichlhof-ellmau.at",
+   "website": "https://www.treichlhof-ellmau.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/treichlhof/",
+   "feed_id": 344,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed"
+   ]
+  },
+  {
+   "name": "Inn Hollenauer Kreuz",
+   "village": "Going",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "55",
+   "lat": 47.5069,
+   "lon": 12.3314,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 535671097",
+   "email": null,
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/jausenstation-hollenauer-kreuz/",
+   "feed_id": 453,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed"
+   ]
+  },
+  {
+   "name": "Panorama restaurant Bergkaiser",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "56",
+   "lat": 47.4934,
+   "lon": 12.2731,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-03>2027-01-29 08:00-16:30 wd127;2026-12-04>2026-12-19 16:30-22:00 wd48;2026-12-31>2026-12-31 16:30-02:00 wd8;2027-01-30>2027-04-04 08:00-17:00 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 53582320222",
+   "email": "Reservierung@bbwk.at",
+   "website": "https://www.ellmau-going.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/panorama-restaurant-Bergkaiser/",
+   "feed_id": 338,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Jägerhütte (Hut)",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "57",
+   "lat": 47.497,
+   "lon": 12.2768,
+   "ele_m": null,
+   "hours": "17 Dec-31 Mar: Mon, Wed-Sun 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-17",
+     "to": "2027-03-31",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "Mon, Wed-Sun",
+     "note": null
+    }
+   ],
+   "phone": "+43 6645655512",
+   "email": "info@jaegerhuette.at",
+   "website": "https://www.jaegerhuette.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/jaegerhuette/",
+   "feed_id": 421,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Rübezahl-Alm (Hut)",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "58",
+   "lat": 47.5033,
+   "lon": 12.2769,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-12>2026-12-15 09:00-17:00 wd119;2026-12-18>2026-12-23 09:00-17:00 wd119;2026-12-25>2027-01-13 09:00-17:00 wd127;2027-01-14>2027-04-04 09:00-17:00 wd119",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 53582646",
+   "email": "info@ruebezahlalm.at",
+   "website": "https://www.ruebezahlalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/ruebezahl-alm/",
+   "feed_id": 339,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "S6: official page hours 12-24 Dec Mon-Wed+Fri-Sun, 25 Dec-6 Jan daily, 7 Jan-4 Apr Mon-Wed+Fri-Sun, all 09:00-17:00; the pack ranges (daily to 13 Jan) differ. Confirm hours."
+   ]
+  },
+  {
+   "name": "Tirol Bar & Grill by da Vinci Family",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "59",
+   "lat": 47.5078,
+   "lon": 12.2932,
+   "ele_m": null,
+   "hours": "4 Dec-4 Apr: daily 07:00-23:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "07:00",
+     "close": "23:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 66488861644",
+   "email": "love@davincifamily.com",
+   "website": "https://www.davincifamily.com",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/tirol-bar-grill-by-da-vinci-family/",
+   "feed_id": 340,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Tirol Lodge Lieblingsplatzl",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "61",
+   "lat": 47.5065,
+   "lon": 12.2936,
+   "ele_m": null,
+   "hours": "4 Dec-4 Apr: daily 07:00-22:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "07:00",
+     "close": "22:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 535844666",
+   "email": "info@tirollodge.at",
+   "website": "https://www.tirollodge.tirol",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/tirol-lodge-lieblingsplatzl/",
+   "feed_id": 342,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "jezz Alm Ellmau",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "62",
+   "lat": 47.5011,
+   "lon": 12.3147,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-04>2026-12-23 11:30-23:00 wd124;2026-12-24>2026-12-24 11:30-16:00 wd8;2026-12-25>2026-12-27 11:30-23:00 wd112;2026-12-28>2027-01-10 11:30-23:00 wd120;2026-12-28>2027-01-05 11:30-17:00 wd3;2027-01-11>2027-04-04 11:30-23:00 wd124",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 535843919",
+   "email": "deinezeit@jezz.tirol",
+   "website": null,
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/jezz-alm-ellmau/",
+   "feed_id": 343,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Blattlalm at the Astberg",
+   "village": "Going",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "63",
+   "lat": 47.5005,
+   "lon": 12.323,
+   "ele_m": null,
+   "hours": "15 Dec-21 Mar: daily 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-15",
+     "to": "2027-03-21",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53582713",
+   "email": "hotel@blattlhof.at",
+   "website": "https://www.blattlhof.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/blattlalm-am-astberg/",
+   "feed_id": 346,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Ellmauer Alm",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "64",
+   "lat": 47.5136,
+   "lon": 12.3073,
+   "ele_m": null,
+   "hours": "18 Dec-4 Apr: daily 11:00-01:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-04-04",
+     "open": "11:00",
+     "close": "01:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53583755509",
+   "email": "info@sporthotel-ellmau.com",
+   "website": "https://www.sporthotel-ellmau.com",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/ellmauer-alm/",
+   "feed_id": 345,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Hausleit'n Stub'n",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "86",
+   "lat": 47.504,
+   "lon": 12.2931,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-05>2026-12-08 14:00-19:00 wd99;2026-12-11>2026-12-23 09:00-19:00 wd126;2026-12-24>2026-12-24 09:00-17:00 wd8;2026-12-25>2027-03-31 09:00-19:00 wd126;2026-12-28>2026-12-28 09:00-19:00 wd1;2027-01-04>2027-01-04 09:00-19:00 wd1",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 6645520343",
+   "email": "hausleitnstubn@aon.at",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/hausleitn-stubn/",
+   "feed_id": 334,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Mountain inn Hochschwendt",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "87",
+   "lat": 47.5101,
+   "lon": 12.2655,
+   "ele_m": null,
+   "hours": "26 Dec-4 Apr: Mon, Wed-Sun 09:00-19:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "19:30",
+     "days": "Mon, Wed-Sun",
+     "note": null
+    }
+   ],
+   "phone": "+43 53582932",
+   "email": "hochschwendt@utanet.at",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/berggasthaus-hochschwendt/",
+   "feed_id": 335,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Après Ski Bar Fabels",
+   "village": "Ellmau",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "88",
+   "lat": 47.5075,
+   "lon": 12.294,
+   "ele_m": null,
+   "hours": "18 Dec-28 Mar: Mon, Wed-Sun 12:00-23:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-03-28",
+     "open": "12:00",
+     "close": "23:00",
+     "days": "Mon, Wed-Sun",
+     "note": null
+    }
+   ],
+   "phone": "+43 6763127239",
+   "email": "office@fabels.at",
+   "website": "https://www.fabels.at",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/aprs-ski-bar-fabels/",
+   "feed_id": 336,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Koasa Hütt`n",
+   "village": "Going",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "map_no": "60",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-18>2026-12-25 10:00-19:00 wd60;2026-12-18>2027-03-29 10:00-19:00 wd66;2026-12-25>2027-03-29 10:00-22:45 wd60",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 69918288108",
+   "email": "koasahuttn@gmx.at",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/koasa-huettn/",
+   "feed_id": 563,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no coordinates in the feed"
+   ]
+  },
+  {
+   "name": "Mountain-Restaurant Brandstadl",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "30",
+   "lat": 47.4907,
+   "lon": 12.2489,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 09:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6642788244",
+   "email": "info@bergrestaurant-brandstadl.at",
+   "website": "https://www.bergrestaurant-brandstadl.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/mountain-Restaurant-Brandstadl/",
+   "feed_id": 357,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Tanzbodenalm",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "31",
+   "lat": 47.4887,
+   "lon": 12.2521,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 535843150",
+   "email": "office@tanzbodenalm.at",
+   "website": "https://www.tanzbodenalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/tanzbodenalm/",
+   "feed_id": 358,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Salvenmoos",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "32",
+   "lat": 47.4824,
+   "lon": 12.1956,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": null,
+   "email": null,
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/salvenmoos/",
+   "feed_id": 427,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed",
+    "no phone published",
+    "FOLLOW-UP 3 Dec 2026: probable wrong-village duplicate of feed id 374 (Söll). The official page https://www.skiwelt.at/en/soell/info/salvenmoos.html names only Söll (Salvenberg 13/14, 6306 Söll) and does not mention Scheffau; the source URL this row cites (https://www.skiwelt.at/en/info/salvenmoos/) did not load on 2026-12-03. Row kept so counts stay unchanged: the owner decides to drop it (decision 5). If dropped, count_total 74 becomes 73."
+   ],
+   "duplicate_of_feed_id": 374
+  },
+  {
+   "name": "Kummereralm (Hut)",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "33",
+   "lat": 47.4816,
+   "lon": 12.2607,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-04>2026-12-23 09:00-16:00 wd127;2026-12-24>2026-12-24 09:00-15:00 wd8;2026-12-25>2027-04-04 09:00-16:00 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 6644303590",
+   "email": "info@kummereralm.at",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/kummereralm-(Hut)/",
+   "feed_id": 359,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Skihütte Au Alm",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "34",
+   "lat": 47.4846,
+   "lon": 12.2404,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 6648341500",
+   "email": "info@aualm.at",
+   "website": "https://www.auingers.tirol",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/aualm-scheffau/",
+   "feed_id": 360,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed",
+    "S6: official page phone is truncated and its address says AualmWald 6A, 6306 Söll (pack: Scheffau); village and phone unconfirmed."
+   ]
+  },
+  {
+   "name": "Neualm",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "35",
+   "lat": 47.4974,
+   "lon": 12.2499,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 08:30-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6644408968",
+   "email": "unterkoller@gmx.at",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/neualm/",
+   "feed_id": 420,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Hochlechen",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "36",
+   "lat": 47.5081,
+   "lon": 12.2476,
+   "ele_m": null,
+   "hours": "18 Dec-29 Mar: daily 10:00-18:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-03-29",
+     "open": "10:00",
+     "close": "18:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53588351",
+   "email": "info@hochlechen.at",
+   "website": "https://www.hochlechen.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/hochlechen/",
+   "feed_id": 361,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Berggasthof Bavaria",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "37",
+   "lat": 47.5117,
+   "lon": 12.25,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 53588353",
+   "email": "info@bavaria.at",
+   "website": "https://www.bavaria.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/berggasthof-bavaria-scheffau/",
+   "feed_id": 362,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed"
+   ]
+  },
+  {
+   "name": "Waldhof Alm",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "41",
+   "lat": 47.52,
+   "lon": 12.2523,
+   "ele_m": null,
+   "hours": "16 Dec-14 Mar: daily 10:00-00:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-16",
+     "to": "2027-03-14",
+     "open": "10:00",
+     "close": "00:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53588122",
+   "email": "office@waldhof.info",
+   "website": "https://www.waldhof.info",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/waldhof-alm-scheffau/",
+   "feed_id": 366,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Jochstubn",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "42",
+   "lat": 47.4783,
+   "lon": 12.2505,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 09:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53588555",
+   "email": "info@jochstubn.at",
+   "website": "https://www.jochstubn.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash machine on site.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/jochstubn-scheffau/",
+   "feed_id": 367,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Stallbar",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "44",
+   "lat": 47.5166,
+   "lon": 12.2538,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 12:30-19:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "12:30",
+     "close": "19:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6502499192",
+   "email": "info@georgs-stallbar.at",
+   "website": "https://www.georgs-stallbar.at",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/stallbar-scheffau/",
+   "feed_id": 369,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Schirmhütte am Südhang 66",
+   "village": "Scheffau",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "map_no": "43",
+   "lat": 47.4917,
+   "lon": 12.2419,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": null,
+   "email": null,
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/huts-amp-restaurants-in-the-ski-area.html",
+   "feed_id": 1159,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed",
+    "no phone published"
+   ]
+  },
+  {
+   "name": "Sonnalm",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "66",
+   "lat": 47.4229,
+   "lon": 12.2312,
+   "ele_m": null,
+   "hours": "12 Dec-30 Mar: daily 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-03-30",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6769269455",
+   "email": "berggasthaus.sonnalm@aon.at",
+   "website": "https://www.berggasthaus-sonnalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station, cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/sonnalm/",
+   "feed_id": 380,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Panorama Restaurant Choralpe",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "67",
+   "lat": 47.4196,
+   "lon": 12.2443,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 10:00-16:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "10:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6607288102",
+   "email": "office@panorama-huette-choralpe.com",
+   "website": "https://www.panoramarestaurant-choralpe.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/panorama-restaurant-choralpe/",
+   "feed_id": 381,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Alpenrosenhütte DAV",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "68",
+   "lat": 47.4199,
+   "lon": 12.2376,
+   "ele_m": null,
+   "hours": "5 Dec-29 Mar: daily 08:00-22:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "22:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6607375009",
+   "email": "info@alpenrosenhuette.at",
+   "website": "https://www.alpenrosenhuette.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/alpenrosenhuette-dav/",
+   "feed_id": 390,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Bergrestaurant Talkaser",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "69",
+   "lat": 47.4128,
+   "lon": 12.2468,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-05>2027-01-30 08:30-16:00 wd127;2027-02-01>2027-03-30 08:30-16:30 wd127",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 53342187",
+   "email": "office.talkaser@gmail.com",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/bergrestaurant-talkaser/",
+   "feed_id": 382,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Berggasthaus Stimmlach",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "71",
+   "lat": 47.417,
+   "lon": 12.2257,
+   "ele_m": null,
+   "hours": "12 Dec-16 Apr: daily 10:00-00:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-04-16",
+     "open": "10:00",
+     "close": "00:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 53346485",
+   "email": "info@stimmlach.at",
+   "website": "https://www.stimmlach.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/berggasthaus-stimmlach/",
+   "feed_id": 384,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Jausenstation Fleidingalm",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "72",
+   "lat": 47.3996,
+   "lon": 12.2458,
+   "ele_m": null,
+   "hours": "25 Dec-31 Mar: Tue-Sun 09:30-16:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-03-31",
+     "open": "09:30",
+     "close": "16:00",
+     "days": "Tue-Sun",
+     "note": null
+    }
+   ],
+   "phone": "+43 53346150",
+   "email": "buna.fred@kundl.at",
+   "website": "https://www.fleidingalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/jausenstation-fleidingalm/",
+   "feed_id": 385,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Alpengasthof Brechhornhaus",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "74",
+   "lat": 47.3961,
+   "lon": 12.2657,
+   "ele_m": null,
+   "hours": "19 Dec-29 Mar: daily 09:00-16:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6648158547",
+   "email": "alpengasthof@achleitner.com",
+   "website": "https://www.alpengasthof.co.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: breakfast next to the slope.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/alpengasthof-brechhornhaus/",
+   "feed_id": 386,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Jausenstation Schrandlhof",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "75",
+   "lat": 47.397,
+   "lon": 12.2264,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 53342511",
+   "email": "info@schrandlhof.at",
+   "website": "https://www.schrandlhof.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: cash only.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/jausenstation-schrandlhof/",
+   "feed_id": 422,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed",
+    "S6: official page has no phone or address and shows only 2025 summer hours; phone unconfirmed"
+   ]
+  },
+  {
+   "name": "Berggasthaus Gassnerwirt",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "76",
+   "lat": 47.4109,
+   "lon": 12.2169,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-11>2027-03-29 10:00-20:00 wd121;2026-12-11>2027-03-29 10:00-17:00 wd6",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 6643555555",
+   "email": "servus@gassnerwirt.tirol",
+   "website": "https://www.gassnerwirt.tirol",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/berggasthaus-gassnerwirt/",
+   "feed_id": 387,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Restaurant-Bar Bergtraum",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "79",
+   "lat": 47.4319,
+   "lon": 12.2191,
+   "ele_m": null,
+   "hours": "16 Dec-30 Apr: daily 08:30-22:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-16",
+     "to": "2027-04-30",
+     "open": "08:30",
+     "close": "22:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 533430118",
+   "email": "info@restaurantbergtraum.com",
+   "website": "https://www.restaurantbergtraum.com",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/restaurant-bar-bergtraum/",
+   "feed_id": 393,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Alte Mittel",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "82",
+   "lat": 47.4237,
+   "lon": 12.2269,
+   "ele_m": null,
+   "hours": "5 Dec-30 Mar: daily 10:00-18:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-30",
+     "open": "10:00",
+     "close": "18:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6641950050",
+   "email": "info@altemittel.at",
+   "website": "https://www.altemittel.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/alte-mittel/",
+   "feed_id": 388,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Bruchstall Café Après Ski",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "83",
+   "lat": 47.4287,
+   "lon": 12.2201,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [
+    {
+     "raw": "2026-12-13>2027-03-29 11:00-22:00 wd95;2026-12-13>2027-03-29 14:00-22:00 wd32;2026-12-24>2026-12-24 11:00-15:00 wd8;2026-12-31>2027-01-01 11:00-01:00 wd24",
+     "confirm": true
+    }
+   ],
+   "phone": "+43 6643006445",
+   "email": "info@bruchstall.at",
+   "website": "https://www.bruchstall.at",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/bruchstall-caf-aprs-ski/",
+   "feed_id": 389,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "11er Alm",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "91",
+   "lat": 47.4075,
+   "lon": 12.2275,
+   "ele_m": null,
+   "hours": "17 Dec-29 Mar: daily 09:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-17",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6649122534",
+   "email": null,
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/11er-alm/",
+   "feed_id": 417,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Berggasthaus Osl-Panorama",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "92",
+   "lat": 47.4014,
+   "lon": 12.2383,
+   "ele_m": null,
+   "hours": "12 Dec-29 Mar: daily 09:00-16:30",
+   "hours_ranges": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6641358417",
+   "email": "info@oslpanorama.com",
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/berggasthaus-osl-panorama/",
+   "feed_id": 391,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Almbar & Lounge Skiwiege",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "93",
+   "lat": 47.4087,
+   "lon": 12.2807,
+   "ele_m": null,
+   "hours": "19 Dec-29 Mar: daily 09:00-17:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": "+43 6642411175",
+   "email": "info@skiwiege.at",
+   "website": "https://www.skiwiege.at",
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/almbar-lounge-skiwiege/",
+   "feed_id": 418,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed"
+   ]
+  },
+  {
+   "name": "Skihütte Ki-West",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "94",
+   "lat": 47.4036,
+   "lon": 12.3008,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 6764314772",
+   "email": null,
+   "website": "https://www.schihuette-kiwest.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/skihuette-ki-west/",
+   "feed_id": 419,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed"
+   ]
+  },
+  {
+   "name": "Sunset Bar",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "96",
+   "lat": 47.4275,
+   "lon": 12.2142,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 6767059920",
+   "email": null,
+   "website": null,
+   "apres": true,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/sunset-bar-freerider-schirmbar/",
+   "feed_id": 462,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed"
+   ]
+  },
+  {
+   "name": "WinnaBerg-Alm",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "95",
+   "lat": 47.3985,
+   "lon": 12.256,
+   "ele_m": null,
+   "hours": "Opens with the lifts; call ahead",
+   "hours_ranges": [],
+   "phone": "+43 6643242528",
+   "email": "info@winnabergalm.at",
+   "website": "https://www.winnabergalm.at",
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Listed on the official SkiWelt hut list; no further service flags published.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/winnaberg-alm/",
+   "feed_id": 995,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no opening hours in the feed"
+   ]
+  },
+  {
+   "name": "Westalp",
+   "village": "Westendorf",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "map_no": "73",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "11 Dec-31 Mar: daily 10:00-18:00",
+   "hours_ranges": [
+    {
+     "from": "2026-12-11",
+     "to": "2027-03-31",
+     "open": "10:00",
+     "close": "18:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "phone": null,
+   "email": null,
+   "website": null,
+   "apres": false,
+   "apres_basis": "inferred from the name; confirm",
+   "note": "Per the official hut list: directly at a mountain lift station.",
+   "near": null,
+   "on_official_map": true,
+   "source": "https://www.skiwelt.at/en/info/westalp/",
+   "feed_id": 1160,
+   "checked": "2026-12-03",
+   "confirm": [
+    "ele_m not in the feed",
+    "near (lift/run) not in the feed",
+    "no coordinates in the feed",
+    "no phone published"
+   ]
+  }
+ ],
+ "note_s6": "S6 verifier: icon_count_on_piste_map still null (piste map not read). 74 rows = count_total. 3 huts have no coordinates, ele_m null for all, near null for all. Duplicate map_no 27 (Hohe Salve summit, two huts) and 56 (Kaiserlounge/Bergkaiser) are probably real shared numbers; Salvenmoos is a duplicate (see record). Hut village names (Scheffau, Hopfgarten, Going) differ from build_hints village names (Scheffau am Wilden Kaiser, Hopfgarten im Brixental, Going am Wilden Kaiser).",
+ "note_followup": "3 Dec 2026: Salvenmoos is one hut (Söll, feed id 374); Scheffau row (feed id 427) is a duplicate. Answer for owner decision 5: drop the Scheffau row."
+}

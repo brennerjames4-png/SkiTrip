@@ -1,0 +1,249 @@
+{
+  "area": "skicircus-saalbach",
+  "name": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn",
+  "checked": "2026-12-03",
+  "country": "Austria",
+  "seasons": [
+    {
+      "sub_area": "Saalbach",
+      "open": "2026-11-27",
+      "close": "2027-04-04",
+      "main_lifts_open": "2026-12-04",
+      "notes": "saalbach.com operating-hours page: season 27.11.2026-04.04.2027 for the whole combined area, 'subject to change'. The Fieberbrunn page calls 27 Nov a 'partial ski operation'; the current-lift-operation page says the main lifts and connecting runs open Fri 4 Dec 2026 and discounted day passes run 27 Nov-3 Dec. On 3 Dec 2026 the live list showed 13 of 70 lifts running.",
+      "sources": [
+        "https://www.saalbach.com/en/winter/ski-resort/operating-hours",
+        "https://www.saalbach.com/en/winter/ski-resort/current-lift-operation",
+        "https://www.saalbach.com/en/winter/ski-resort",
+        "https://www.fieberbrunn.com/en/winter/ski-area"
+      ],
+      "conflict": "27 Nov (season start, partial) vs 4 Dec (main lifts and connecting runs). Both kept: open=27 Nov, main_lifts_open=4 Dec.",
+      "checked": "2026-12-03"
+    },
+    {
+      "sub_area": "Hinterglemm",
+      "open": "2026-11-27",
+      "close": "2027-04-04",
+      "main_lifts_open": "2026-12-04",
+      "notes": "Same combined-area dates as Saalbach; the operating-hours page gives no per-company dates. New for 2026/27: D1 Reiterkogel (Hinterglemm) is a new 10-seater cable car with a second section to the summit (replaces the 1997 lift) per saalfelden-leogang.com press text.",
+      "sources": [
+        "https://www.saalbach.com/en/winter/ski-resort/operating-hours",
+        "https://www.saalbach.com/en/winter/ski-resort/current-lift-operation",
+        "https://www.saalfelden-leogang.com/en/service-info/press/winter-in-saalfelden-leogang_presse_474106"
+      ],
+      "conflict": "Same 27 Nov vs 4 Dec point as Saalbach.",
+      "checked": "2026-12-03"
+    },
+    {
+      "sub_area": "Leogang",
+      "open": "2026-11-27",
+      "close": "2027-04-04",
+      "ski_opening_leogang": "2026-11-28",
+      "main_lifts_open": "2026-12-04",
+      "notes": "saalfelden-leogang.com: lifts run 27 Nov 2026-4 Apr 2027, 'subject to change', and 'Leogang's ski opening is 28 Nov 2026'. No Leogang lift is reported to open later in the season. Leogang hours start at 08:00 (L1-L4) and 09:00 for the chairs; mid-March early start 07:30 per schneehoehen.de (secondary).",
+      "sources": [
+        "https://www.saalfelden-leogang.com/en/region-experience/ski-and-snowboard",
+        "https://www.saalbach.com/en/winter/ski-resort/operating-hours",
+        "https://www.schneehoehen.de/artikel/winter-2026-2027-skicircus-saalbach-hinterglemm-leogang-fieberbrunn"
+      ],
+      "conflict": "27 Nov (lift season) vs 28 Nov (Leogang ski opening) vs 4 Dec (main lifts, saalbach.com).",
+      "checked": "2026-12-03"
+    },
+    {
+      "sub_area": "Fieberbrunn",
+      "open": "2026-12-04",
+      "close": "2027-04-04",
+      "area_season_start": "2026-11-27",
+      "notes": "fieberbrunn.com and kitzbueheler-alpen.com: Fieberbrunn ski operation, with the connecting lifts and the valley run, starts 4 Dec 2026 (the area starts 27 Nov). Close date for Fieberbrunn is not stated separately; the combined area closes 4 Apr 2027. Fieberbrunn hours page: F1+F2 and F8 start at 08:00 from 13 Mar 2027 to season end.",
+      "sources": [
+        "https://www.fieberbrunn.com/en/winter/ski-area",
+        "https://www.kitzbueheler-alpen.com/en/pital/wi/ski/skicircus-saalbach-hinterglemm-leogang-fieberbrunn.html",
+        "https://www.fieberbrunn.com/en/winter/ski-area/operating-hours"
+      ],
+      "conflict": "Fieberbrunn 4 Dec vs area 27 Nov: settled as 4 Dec for Fieberbrunn (two Fieberbrunn-side sources agree).",
+      "confirm": true,
+      "confirm_note": "Fieberbrunn closing date not stated separately.",
+      "checked": "2026-12-03"
+    },
+    {
+      "sub_area": "Viehhofen",
+      "open": "2026-11-27",
+      "close": "2027-04-04",
+      "main_lifts_open": "2026-12-04",
+      "notes": "Viehhofen has no separate season page. Its lifts (I1+I2 Schoenleitenbahn gondola, I6 practice lift Viehhofen) sit in zone I on the Saalbach operating-hours page, so the combined-area dates apply. A 7.5 km descent leads to Viehhofen (salzburgerland.com).",
+      "sources": [
+        "https://www.saalbach.com/en/winter/ski-resort/operating-hours",
+        "https://www.salzburgerland.com/en/skiregion-saalbach-hinterglemm-leogang-fieberbrunn/"
+      ],
+      "conflict": null,
+      "confirm": true,
+      "confirm_note": "Dates inferred from the combined-area page; no Viehhofen-specific source.",
+      "checked": "2026-12-03"
+    }
+  ],
+  "default_lift_hours": {
+    "opens": "08:30",
+    "closes": "16:15",
+    "notes": "Core hours from the saalbach.com operating-hours page (read 3 Dec 2026): gondolas and cable cars mostly start 08:30, chair lifts 09:00, Leogang Asitz/Steinberg 08:00; closing mostly 16:15 (16:00 for about a third, E-zone Reckmoos 15:30-15:45, F8 and A7-A12 16:30). Slopes are closed 17:00-08:30. Page says 'core hours; extending single operating hours is possible'. Per-lift times belong in lifts_official.json.",
+    "by_date_range": [
+      {
+        "from": "2026-11-27",
+        "to": "2027-04-04",
+        "hours": "08:30-16:15 core; per-lift times vary",
+        "note": "base table"
+      },
+      {
+        "from": null,
+        "to": "2027-04-04",
+        "hours": "A9 Unterschwarzach night skiing Mon/Wed/Fri until 21:30; D1 Reiterkogel night tobogganing Tue/Thu/Sat to 21:15 (starts 16:45 per saalbach.com, 16:15 per fieberbrunn.com)",
+        "note": "'from the end of December' per both hours pages; exact date not published",
+        "confirm": true,
+        "from_text": "end of December 2026"
+      },
+      {
+        "from": null,
+        "to": "2027-04-04",
+        "hours": "A10, B1+B2, B3, C1, C3, D1/D1b, D2, H1+H2 start 08:00 instead of 08:30/09:00",
+        "note": "'from mid-January' per both hours pages; exact date not published",
+        "confirm": true,
+        "from_text": "mid-January 2027"
+      },
+      {
+        "from": "2027-03-13",
+        "to": "2027-04-04",
+        "hours": "F1+F2 Streuboeden and F8 Maiskopf start 08:00 (F1+F2 otherwise 08:15)",
+        "note": "fieberbrunn.com operating-hours page"
+      }
+    ],
+    "other": "L12 Schantei floodlit skiing Mon/Thu/Sat 19:00-21:30. F1+F2 Streuboeden start 08:15 all season. Fieberbrunn 'First Line' from 07:30 on selected Wednesdays (fieberbrunn.com/en/firstline, dates not read).",
+    "conflicts": "saalbach.com and fieberbrunn.com hours pages disagree on a few lifts: B3 12er Express 08:30 vs 08:15 start; E2 09:00 vs 08:45; F3 Doischberg close 16:30 vs 16:15; F8 start 08:30 vs 08:15; L6 Muldenbahn close 16:00 (saalbach.com table) vs 16:30 (fieberbrunn.com) vs 16:15 (current-lift-operation). saalbach.com kept as primary; log in lifts_official.json.",
+    "source": "https://www.saalbach.com/en/winter/ski-resort/operating-hours ; https://www.fieberbrunn.com/en/winter/ski-area/operating-hours ; https://www.saalbach.com/en/winter/ski-resort/current-lift-operation"
+  },
+  "weather_point": {
+    "name": "Schattberg West / Westgipfel (top of A4 Westgipfelbahn)",
+    "lat": 47.3653,
+    "lon": 12.6228,
+    "elevation_m": 2096,
+    "why": "Highest point of the area (2,096 m per salzburgerland.com and kitzbueheler-alpen.com) and about central between Hinterglemm/Fieberbrunn and Leogang.",
+    "source": "Elevation 2,096 m: https://www.salzburgerland.com/en/skiregion-saalbach-hinterglemm-leogang-fieberbrunn/ and https://www.kitzbueheler-alpen.com/en/pital/wi/ski/skicircus-saalbach-hinterglemm-leogang-fieberbrunn.html. Coordinates: GeoNames peak 'Schattberg-West' 47°21'55\"N 12°37'22\"E, 2096 m (gap-filler) https://www.geonames.org/search.html?q=Hinterglemm&country=AT",
+    "confirm": true,
+    "confirm_note": "Not an official weather station; coordinates are GeoNames' peak point, rounded to the arc-second. A Westgipfelhuette sits next to the A4 top station (saalbach.com)."
+  },
+  "description": "The Skicircus links the villages of Saalbach, Hinterglemm and Leogang with Fieberbrunn in Tyrol into one lift-connected ski area on a single pass, with about 270 km of runs and around 70 lifts and cable cars, most of them gentle blue and red terrain. Skiers can follow marked circuits around the valley sides or tackle The Challenge, a 65 km day-long tour. Fieberbrunn adds steeper terrain and the Wildseeloder freeride face, and the Ski ALPIN CARD extends the area towards Zell am See and Kaprun.",
+  "towns": [
+    {
+      "name": "Saalbach",
+      "sub_area": "Saalbach",
+      "lat": 47.3914,
+      "lon": 12.6364,
+      "elevation_m": 1003,
+      "booking_query": "Saalbach, Austria",
+      "airbnb_query": "Saalbach, Salzburg, Austria",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Hinterglemm&country=AT",
+      "confirm": true,
+      "confirm_note": "No official page with coordinates was readable; GeoNames populated-place point, degrees-minutes-seconds converted to decimal, elevation 'ca.' per GeoNames. Confirm. GeoNames 47°23'29\"N 12°38'11\"E; 1,003 m also given for the municipality by Wikipedia.",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Hinterglemm",
+      "sub_area": "Hinterglemm",
+      "lat": 47.3769,
+      "lon": 12.5958,
+      "elevation_m": 1063,
+      "booking_query": "Hinterglemm, Austria",
+      "airbnb_query": "Hinterglemm, Salzburg, Austria",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Hinterglemm&country=AT",
+      "confirm": true,
+      "confirm_note": "No official page with coordinates was readable; GeoNames populated-place point, degrees-minutes-seconds converted to decimal, elevation 'ca.' per GeoNames. Confirm. GeoNames 47°22'37\"N 12°35'45\"E.",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Leogang",
+      "sub_area": "Leogang",
+      "lat": 47.4392,
+      "lon": 12.7611,
+      "elevation_m": 785,
+      "booking_query": "Leogang, Austria",
+      "airbnb_query": "Leogang, Salzburg, Austria",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Leogang&country=AT",
+      "confirm": true,
+      "confirm_note": "No official page with coordinates was readable; GeoNames populated-place point, degrees-minutes-seconds converted to decimal, elevation 'ca.' per GeoNames. Confirm. GeoNames seat of the municipality 47°26'21\"N 12°45'40\"E (Rosental 780 m is the hamlet near the Asitz base; not used).",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Fieberbrunn",
+      "sub_area": "Fieberbrunn",
+      "lat": 47.4764,
+      "lon": 12.5433,
+      "elevation_m": 777,
+      "booking_query": "Fieberbrunn, Austria",
+      "airbnb_query": "Fieberbrunn, Tyrol, Austria",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Fieberbrunn&country=AT",
+      "confirm": true,
+      "confirm_note": "No official page with coordinates was readable; GeoNames populated-place point, degrees-minutes-seconds converted to decimal, elevation 'ca.' per GeoNames. Confirm. GeoNames 47°28'35\"N 12°32'36\"E.",
+      "checked": "2026-12-03"
+    },
+    {
+      "name": "Viehhofen",
+      "sub_area": "Viehhofen",
+      "lat": 47.3667,
+      "lon": 12.7333,
+      "elevation_m": 855,
+      "booking_query": "Viehhofen, Austria",
+      "airbnb_query": "Viehhofen, Salzburg, Austria",
+      "source": "GeoNames (open gazetteer, gap-filler) https://www.geonames.org/search.html?q=Viehhofen&country=AT",
+      "confirm": true,
+      "confirm_note": "No official page with coordinates was readable; GeoNames populated-place point, degrees-minutes-seconds converted to decimal, elevation 'ca.' per GeoNames. Confirm. GeoNames seat of the municipality 47°22'00\"N 12°44'00\"E (rounded to the minute in GeoNames). Schoenleitenbahn valley station is not at this point.",
+      "checked": "2026-12-03"
+    }
+  ],
+  "stats": {
+    "km_total": 270,
+    "runs": null,
+    "lifts": 70,
+    "by_colour": {
+      "blue": 140,
+      "red": 112,
+      "black": 18
+    },
+    "unit": "km",
+    "runs_note": "saalbach.com publishes no run total in text. Live list (read 3 Dec 2026) shows 138 numbered pistes plus 19 ski routes = 157 codes; its status bar counters read '26/241' slopes, which do not match (probably segments or includes Ski ALPIN CARD areas). Not settled.",
+    "lift_breakdown": "Live list: 30 gondolas/cable cars, 22 chair lifts, 18 T-bars/drag lifts = 70 (type labels as published by saalbach.com).",
+    "altitude_m": {
+      "lowest": 1003,
+      "highest": 2096,
+      "source": "https://www.salzburgerland.com/en/skiregion-saalbach-hinterglemm-leogang-fieberbrunn/",
+      "note": "1,003 m is the valley (Saalbach) reference on salzburgerland.com; Fieberbrunn and Leogang bases are lower (~780 m, GeoNames)."
+    },
+    "huts": "More than 60 (saalbach.com); winter huts page lists 42 names for Saalbach/Hinterglemm/Leogang and fieberbrunn.com lists 14.",
+    "ski_alpin_card": {
+      "km": 408,
+      "lifts": 121,
+      "source": "https://www.saalfelden-leogang.com/en/region-experience/ski-and-snowboard"
+    },
+    "conflicts": "270 km / 70 lifts is the official Skicircus figure (saalbach.com, fieberbrunn.com, saalfelden-leogang.com, kitzbueheler-alpen.com). Other figures seen: 71 open lifts in a garbled Kitzbueheler Alpen snow-report widget; '13 of 69' on salzburgerland.com; 181 km under 'Ski + Snowboard' in a salzburgerland.com table (unlabelled, not used); 408 km / 121 lifts = Skicircus plus Schmittenhoehe plus Kitzsteinhorn with the Ski ALPIN CARD, not the Skicircus alone.",
+    "sources": [
+      "https://www.saalbach.com/en/winter/ski-resort",
+      "https://www.fieberbrunn.com/en/winter/ski-area",
+      "https://www.salzburgerland.com/en/skiregion-saalbach-hinterglemm-leogang-fieberbrunn/",
+      "https://www.saalfelden-leogang.com/en/region-experience/ski-and-snowboard",
+      "https://www.saalbach.com/en/live-info/lifts-and-pistes"
+    ],
+    "checked": "2026-12-03"
+  },
+  "flags": [
+    "Season: 27 Nov 2026 start is partial; main lifts and connecting runs open 4 Dec (Fieberbrunn 4 Dec); Leogang ski opening 28 Nov. Close 4 Apr 2027 (Fieberbrunn close not stated separately).",
+    "Town coordinates are GeoNames gap-fillers, not official; weather point is a peak point, not a station. Confirm.",
+    "Run count is not published as one number; 270 km colour split sums to 270 (140+112+18).",
+    "Lift hours differ slightly between saalbach.com and fieberbrunn.com for 5 lifts (see default_lift_hours.conflicts).",
+    "New for 2026/27: D1 Reiterkogel replaced by a 10-seater cable car with a second section to the summit (Hinterglemm); new blue piste 204 between Almbahn and Riederfeldlift and upgraded piste 203 in Leogang; new Asitz III snowmaking pond (saalfelden-leogang press text, schneehoehen.de).",
+    "Viehhofen is assigned via the I-zone lifts (Schoenleitenbahn I1+I2) which saalbach.com lists as Zone I Schoenleiten; the page names no 'Viehhofen' lift area except I6 practice lift Viehhofen.",
+    "Hochfilzen and Saalfelden are not lift-linked into the circus and are out of scope.",
+    "Fieberbrunn FIS Freeride World Tour stop listed 3-9 Mar 2027 (kitzbueheler-alpen.com); the 2026 FWT stop was cancelled for unstable snow per freerideworldtour.com search result (not read in full)."
+  ],
+  "later_adds": [
+    "Zell am See-Schmittenhoehe (Ski ALPIN CARD; the 7.5 km descent to Viehhofen connects to Schmittenhoehe via the zellamseeXpress per salzburgerland.com)",
+    "Kaprun-Kitzsteinhorn glacier (Ski ALPIN CARD)",
+    "Ski ALPIN CARD total: 408 km, 121 lifts (saalfelden-leogang.com)",
+    "Hinterreit family ski area (named on saalfelden-leogang.com; not on the Skicircus lift list)"
+  ]
+}

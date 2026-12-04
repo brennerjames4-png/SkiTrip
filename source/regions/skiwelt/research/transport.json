@@ -1,0 +1,305 @@
+{
+ "area": "skiwelt",
+ "checked": "2026-12-03",
+ "converted_by": "source/pipeline/pack2app.py from research/pack/ (field names only; values unchanged)",
+ "lines": [
+  {
+   "id": "brixen-z",
+   "name": "Brixen im Thale ski bus (Z line, extra all-day service)",
+   "kind": "bus",
+   "operator": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-13"
+   },
+   "free": null,
+   "first": "08:40",
+   "last": "16:50",
+   "frequency": null,
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Feuring",
+     "lat": null,
+     "lon": null,
+     "first": "08:48"
+    },
+    {
+     "name": "Feuring-Abzweigung",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hubertus Apartments",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Brixenbach",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Brixenbachl / Winkl",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Maria-Luisenbad / Camping",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Grittlmühle/Hof",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Tanzerabfahrt",
+     "lat": null,
+     "lon": null,
+     "first": "08:20"
+    },
+    {
+     "name": "Reitlwirt",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Maria-Luisenbad / Camping",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Salvenpark / RE:MIND",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Brixnerwirt",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Gondelbahnen Brixen",
+     "lat": null,
+     "lon": null,
+     "first": "08:40"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "folder was read through a summariser and some stop rows look misaligned; a 12 Dec 2026 - 29 Mar 2027 Z timetable is also printed and its line is unclear; a Piste Fun bus runs 12 Feb - ~29 Mar 2027",
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
+  },
+  {
+   "id": "woergl-kitzbuehel",
+   "name": "Free ski bus Wörgl - Hopfgarten - Westendorf - Brixen im Thale - Kirchberg - Kitzbühel Bahnhof",
+   "kind": "bus",
+   "operator": null,
+   "season": {
+    "from": "2026-12-19"
+   },
+   "free": true,
+   "first": null,
+   "last": null,
+   "frequency": null,
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Wörgl Bahnhof",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hopfgarten",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Westendorf",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Brixen im Thale",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kirchberg",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Bahnhof",
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "stops, frequency and times are not in what was read; regional lines 860/861 and the train are described on https://www.kitzbueheler-alpen.com/de/bri/aktuelles/bus-bahn.html",
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
+  },
+  {
+   "id": "westendorf",
+   "name": "Westendorf ski bus",
+   "kind": "bus",
+   "operator": null,
+   "season": {
+    "from": "2025-12-20",
+    "to": "2026-04-06"
+   },
+   "free": null,
+   "first": null,
+   "last": "17:00",
+   "frequency": null,
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Bahnhof",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Gasthaus Aschenwald",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Bichling Ost - Zausinger",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Bichlingerhof",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Brixentalerhof / Hotel Austria",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Billa - Zentrum",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hotel Schermer",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Burgweghof",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Windau Lodge",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Holzham - Niedernbichl",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Campingplatz",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Moosen - Heisenhof",
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Gondelbahn Westendorf",
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "2025/26 timetable only; the Westendorf and Kirchberg ski bus lines are not named on the regional bus page for 2026/27",
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfahrplan-westendorf-a3hoch-ansicht-3-1.pdf"
+  },
+  {
+   "id": "wilder-kaiser",
+   "name": "Wilder Kaiser ski bus (Söll - Scheffau - Ellmau - Going)",
+   "kind": "bus",
+   "operator": null,
+   "season": null,
+   "free": null,
+   "first": null,
+   "last": null,
+   "frequency": null,
+   "every_min": null,
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "stops and times NOT collected: the operator's own page bus.skiwelt.at is robots-disallowed and was not read; the leaflet found is the late-season plan",
+   "source": "https://www.ellmau-going.at/fileadmin/user_upload/Skibusplan-Going-Nachsaison__1_.pdf"
+  },
+  {
+   "id": "ki-west-shuttle",
+   "name": "Ki-West lift to Pengelstein I shuttle (to KitzSki)",
+   "kind": "bus",
+   "operator": null,
+   "season": null,
+   "free": null,
+   "first": null,
+   "last": null,
+   "frequency": "free connecting bus every 5 min",
+   "every_min": 5,
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "year and last departure not stated",
+   "source": "https://skiwelt.at/cz/spojeni.html"
+  },
+  {
+   "id": "brixen-evening",
+   "name": "Brixen im Thale extended ski bus (evening runs from Gondelbahnen Brixen)",
+   "kind": "bus",
+   "operator": null,
+   "season": null,
+   "free": null,
+   "first": null,
+   "last": null,
+   "frequency": null,
+   "every_min": 60,
+   "stops": [
+    {
+     "name": "Gondelbahnen Brixen",
+     "lat": null,
+     "lon": null,
+     "first": "17:15",
+     "last": "19:15"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "Only the departure stop is recorded: the intermediate stops of the evening table could not be read reliably. Validity dates and fare are not stated for this table. Per-stop times beyond the departures at Gondelbahnen Brixen not readable.",
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "6er Gondelbahn Hochbrixen",
+   "lift_no": 1,
+   "stop": "Gondelbahnen Brixen",
+   "lines": "brixen-z, brixen-evening",
+   "walk_m": null,
+   "confirm": true,
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
+  },
+  {
+   "lift": "8er- SkiWeltbahn",
+   "lift_no": 11,
+   "stop": "Gondelbahnen Brixen",
+   "lines": "brixen-z, brixen-evening",
+   "walk_m": null,
+   "confirm": true,
+   "source": "https://www.kitzbueheler-alpen.com/media/skibusfolder2026-2027-brixenimthale.pdf"
+  }
+ ]
+}

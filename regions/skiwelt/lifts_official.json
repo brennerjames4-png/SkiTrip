@@ -1,0 +1,2228 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "6er Gondelbahn Alpenrosenbahn I",
+   "no": "110",
+   "bottom": 791,
+   "top": 1311,
+   "minutes": 5.5,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Laubkogel",
+   "no": "115",
+   "bottom": 1725,
+   "top": 1761,
+   "minutes": 1.5,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Fleiding",
+   "no": "117",
+   "bottom": 1267,
+   "top": 1865,
+   "minutes": 7.0,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Windauberg",
+   "no": "118",
+   "bottom": 1574,
+   "top": 1787,
+   "minutes": 4.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Talkaser",
+   "no": "114",
+   "bottom": 1601,
+   "top": 1754,
+   "minutes": 2.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Gampenkogel",
+   "no": "119",
+   "bottom": 1575,
+   "top": 1803,
+   "minutes": 3.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "10er Gondelbahn Hexenwasser",
+   "no": "26",
+   "bottom": 737,
+   "top": 1148,
+   "minutes": 6.6,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-24",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er Gondelbahn Hohe Salve",
+   "no": "42",
+   "bottom": 1150,
+   "top": 1818,
+   "minutes": 6.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "4er Sesselbahn Keat",
+   "no": "43",
+   "bottom": 1141,
+   "top": 1536,
+   "minutes": 5.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Siller-Keat",
+   "no": "51",
+   "bottom": 1188,
+   "top": 1492,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Zinsbergbahn",
+   "no": "3",
+   "bottom": 1283,
+   "top": 1662,
+   "minutes": 6.8,
+   "type": "g",
+   "open": "08:35",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:35",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-06-26",
+     "to": "2027-09-19",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Kälbersalvenbahn",
+   "no": "2",
+   "bottom": 1269,
+   "top": 1636,
+   "minutes": 6.7,
+   "type": "c",
+   "open": "08:35",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Aualm",
+   "no": "71",
+   "bottom": 1383,
+   "top": 1665,
+   "minutes": 4.9,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Muldenbahn",
+   "no": "70",
+   "bottom": 1530,
+   "top": 1669,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Kummereralm-Lift",
+   "no": "69",
+   "bottom": 1382,
+   "top": 1670,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Eiberg",
+   "no": "67",
+   "bottom": 1521,
+   "top": 1666,
+   "minutes": 2.6,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Schneeberg",
+   "no": "126",
+   "bottom": 789,
+   "top": 875,
+   "minutes": 2.7,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "6er Gondelbahn Hochbrixen",
+   "no": "1",
+   "bottom": 795,
+   "top": 1289,
+   "minutes": 6.4,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Stöckl",
+   "no": "44",
+   "bottom": 1102,
+   "top": 1222,
+   "minutes": 2.7,
+   "type": "c",
+   "open": "08:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er Gondelbahn Brandstadl I",
+   "no": "61",
+   "bottom": 683,
+   "top": 1236,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Osthang",
+   "no": "64",
+   "bottom": 1528,
+   "top": 1640,
+   "minutes": 2.7,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Tanzbodenbahn",
+   "no": "99",
+   "bottom": 1424,
+   "top": 1583,
+   "minutes": 3.5,
+   "type": "c",
+   "open": "08:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Köglbahn",
+   "no": "97",
+   "bottom": 1252,
+   "top": 1563,
+   "minutes": 4.6,
+   "type": "c",
+   "open": "08:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Almbahn",
+   "no": "98",
+   "bottom": 1216,
+   "top": 1519,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "08:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hausberg",
+   "no": "90",
+   "bottom": 820,
+   "top": 1088,
+   "minutes": 4.9,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Astbergbahn",
+   "no": "100",
+   "bottom": 805,
+   "top": 1248,
+   "minutes": 6.7,
+   "type": "c",
+   "open": "08:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2026-12-24",
+     "open": "08:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-02-27",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-04-04",
+     "open": "08:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnenlift",
+   "no": "102",
+   "bottom": 1061,
+   "top": 1293,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Jochbahn",
+   "no": "6",
+   "bottom": 1130,
+   "top": 1667,
+   "minutes": 8.9,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:10"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Foischingbahn",
+   "no": "25",
+   "bottom": 1249,
+   "top": 1623,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er Gondelbahn Salvenbahn II",
+   "no": "22",
+   "bottom": 1166,
+   "top": 1815,
+   "minutes": 6.3,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-05-15",
+     "to": "2027-10-26",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hexen6er",
+   "no": "45",
+   "bottom": 1097,
+   "top": 1464,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "08:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-24",
+     "open": "08:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er- SkiWeltbahn",
+   "no": "11",
+   "bottom": 792,
+   "top": 1795,
+   "minutes": 11.8,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er Gondelbahn Choralmbahn",
+   "no": "112",
+   "bottom": 914,
+   "top": 1801,
+   "minutes": 8.3,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Südhang",
+   "no": "66",
+   "bottom": 1393,
+   "top": 1639,
+   "minutes": 3.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnenlift",
+   "no": "12",
+   "bottom": 787,
+   "top": 793,
+   "minutes": 1.7,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Kaiserexpress",
+   "no": "96",
+   "bottom": 1365,
+   "top": 1520,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "08:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Maxilift",
+   "no": "107",
+   "bottom": 790,
+   "top": 871,
+   "minutes": 2.6,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Knolln",
+   "no": "57",
+   "bottom": 708,
+   "top": 757,
+   "minutes": 2.8,
+   "type": "s",
+   "open": "08:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Schernthannbahn",
+   "no": "24",
+   "bottom": 1140,
+   "top": 1542,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hans im Glück",
+   "no": "47",
+   "bottom": 1100,
+   "top": 1209,
+   "minutes": 1.9,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-24",
+     "open": "08:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Rinner",
+   "no": "46",
+   "bottom": 1100,
+   "top": 1248,
+   "minutes": 2.8,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "4EUB Brandstadl",
+   "no": "60",
+   "bottom": 682,
+   "top": 1641,
+   "minutes": 11.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Schmiedalm",
+   "no": "88",
+   "bottom": 954,
+   "top": 1324,
+   "minutes": 8.0,
+   "type": "s",
+   "open": "08:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2027-01-30",
+    "to": "2027-03-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Ellmi's 6er",
+   "no": "91",
+   "bottom": 1225,
+   "top": 1520,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "08:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hohe Salve I",
+   "no": "21",
+   "bottom": 1150,
+   "top": 1527,
+   "minutes": 5.1,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er Gondelbahn Brandstadl II",
+   "no": "62",
+   "bottom": 1236,
+   "top": 1637,
+   "minutes": 4.2,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Ostlift",
+   "no": "65",
+   "bottom": 1556,
+   "top": 1585,
+   "minutes": 2.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Kasbichlbahn",
+   "no": "31",
+   "bottom": 1180,
+   "top": 1523,
+   "minutes": 5.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Rigibahn",
+   "no": "23",
+   "bottom": 1440,
+   "top": 1750,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Kirchbichl",
+   "no": "86",
+   "bottom": 799,
+   "top": 865,
+   "minutes": 2.9,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "6er Gondelbahn Alpenrosenbahn II",
+   "no": "111",
+   "bottom": 1312,
+   "top": 1762,
+   "minutes": 5.9,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Filzbodenbahn",
+   "no": "7",
+   "bottom": 1257,
+   "top": 1661,
+   "minutes": 7.9,
+   "type": "c",
+   "open": "08:35",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er Gondelbahn KiWest",
+   "no": "120",
+   "bottom": 945,
+   "top": 1746,
+   "minutes": 10.5,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Vetterstätt",
+   "no": "84",
+   "bottom": 798,
+   "top": 932,
+   "minutes": 4.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Marcher",
+   "no": "81",
+   "bottom": 802,
+   "top": 943,
+   "minutes": 4.9,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Schusterbühellift",
+   "no": "17",
+   "bottom": 806,
+   "top": 854,
+   "minutes": 1.5,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2027-01-30",
+    "to": "2027-03-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Poldangerlift",
+   "no": "4",
+   "bottom": 1293,
+   "top": 1363,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "08:35",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:35",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "8er Gondelbahn Salvenbahn I",
+   "no": "20",
+   "bottom": 631,
+   "top": 1171,
+   "minutes": 7.5,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-05-15",
+     "to": "2027-10-26",
+     "open": "08:45",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Babylift",
+   "no": "77",
+   "bottom": 1629,
+   "top": 1640,
+   "minutes": 1.1,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "10er Gondelbahn Hartkaiserbahn",
+   "no": "80",
+   "bottom": 818,
+   "top": 1518,
+   "minutes": 8.1,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-30",
+     "to": "2027-04-04",
+     "open": "08:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Sammer",
+   "no": "125",
+   "bottom": 794,
+   "top": 823,
+   "minutes": 1.9,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Skischullift Hochbrixen",
+   "no": "10",
+   "bottom": 1287,
+   "top": 1290,
+   "minutes": 1.1,
+   "type": "s",
+   "open": "08:35",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:35",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Übungslift Hochbrixen",
+   "no": "9",
+   "bottom": 1288,
+   "top": 1302,
+   "minutes": 1.0,
+   "type": "s",
+   "open": "08:35",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Übungslift - Berg",
+   "no": "78",
+   "bottom": 1571,
+   "top": 1583,
+   "minutes": 1.4,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Übungslift - Dorf",
+   "no": "79",
+   "bottom": 721,
+   "top": 738,
+   "minutes": 1.4,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vetterstätt Zauberteppich",
+   "no": "82",
+   "bottom": 801,
+   "top": 811,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Zauberteppich Astberg",
+   "no": "108",
+   "bottom": 790,
+   "top": 800,
+   "minutes": 0.9,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Würstlexpress",
+   "no": "8",
+   "bottom": 1268,
+   "top": 1287,
+   "minutes": 1.6,
+   "type": "s",
+   "open": "08:35",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "10er Gondelbahn Salvistabahn",
+   "no": "30",
+   "bottom": 665,
+   "top": 1558,
+   "minutes": 10.0,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "u": [
+    "min"
+   ]
+  },
+  {
+   "n": "Tellerschlepplift Salvista",
+   "no": "33",
+   "bottom": 670,
+   "top": 775,
+   "minutes": 2.9,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  }
+ ]
+}

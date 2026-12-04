@@ -1,0 +1,276 @@
+{
+ "slug": "portes-du-soleil",
+ "name": "Les Portes du Soleil",
+ "countries": [
+  "FR",
+  "CH"
+ ],
+ "region": "Haute-Savoie (FR) / Valais (CH)",
+ "checked": "2026-12-03",
+ "sub_packs": {
+  "france": "Avoriaz, Montriond / Lindarets, Morzine, Les Gets",
+  "chatel": "Châtel, La Chapelle-d'Abondance (with the Linga, Pré la Joux and Barbossine sectors)",
+  "switzerland": "Champéry, Les Crosets, Champoussin, Morgins, Torgon"
+ },
+ "description": "A huge cross-border ski area where French valleys around Morzine, Avoriaz, Les Gets and Châtel connect to Swiss resorts above Champéry and Morgins. Most days a group can ski from one country to the other, so lift closing times and the cross-border links decide whether everyone gets home. The French and Swiss sides run separate lift companies and passes, so planning across the border needs care.",
+ "stats_official": {
+  "km": 600,
+  "runs": 308,
+  "lifts": 209,
+  "villages": 12,
+  "source": "https://www.avoriaz.com/en/winter/ski-et-snow/ski-area/useful-informations/ski-area-and-maps",
+  "note": "same page meta description says 650 km; skiinfo / travelski quote 196-197 lifts; unsettled; skipass-chatel.com (S6) says Portes du Soleil \"600 km and 200 lifts\" and Espace Liberté (Châtel/La Chapelle/Torgon/Morgins Corbeau) 56 lifts, 69 slopes, 120 km",
+  "confirm": true,
+  "fixed_s6": "added the 200-lift figure from skipass-chatel.com/en/tarifs-hiver as a further conflict"
+ },
+ "stats_feed_partial": {
+  "lifts_listed": 147,
+  "runs_listed": 228,
+  "other_lines_listed": 39,
+  "runs_by_colour": {
+   "blue": 103,
+   "red": 78,
+   "green": 27,
+   "black": 20
+  },
+  "huts": 75,
+  "spots": 111,
+  "note": "Own counts from the live pages for Avoriaz/Montriond, Morzine, Châtel, La Chapelle, Champéry/Les Crosets and Morgins/Champoussin only. Les Gets (partial lift list), Torgon, Abondance and Saint-Jean-d'Aulps are missing or in later_adds.json, so these are well below the marketing totals."
+ },
+ "seasons": [
+  {
+   "sub_area": "Whole Portes du Soleil",
+   "from": "2026-12-19",
+   "to": "2027-04-18",
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "sub_area": "Avoriaz",
+   "partial": "2026-12-05..06",
+   "from": "2026-12-11",
+   "to": "2027-04-18",
+   "basis": "full opening 11 Dec; end date is the area-wide one",
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "sub_area": "Châtel",
+   "partial": "2026-12-05..06 and 2026-12-11..18 (Linga / Pré la Joux and the Avoriaz link)",
+   "from": "2026-12-19",
+   "to": "2027-04-18",
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+   "note": "skiinfo.fr (aggregator) shows 4 Dec - 11 Apr: not used"
+  },
+  {
+   "sub_area": "Champéry / Les Crosets",
+   "partial": "2026-12-05..08 (Croix de Culet cable car, Planachaux, Crosets, Mossettes, Grand Conche chairs); from 2026-12-11 four named lifts",
+   "from": "2026-12-18",
+   "to": "2027-04-11",
+   "source": [
+    "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "https://shop.skipass-pds-ch.ch/en/tarifs"
+   ],
+   "conflict": "Portes du Soleil table says the whole Swiss area opens 18 Dec; the Swiss ticket shop names Saturday 19 Dec as the official opening. Both shown, 18 Dec used for the Swiss side, 19 Dec for the cross-border ski area."
+  },
+  {
+   "sub_area": "Morgins / Champoussin",
+   "from": "2026-12-18",
+   "to": "2027-04-04",
+   "source": [
+    "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+    "https://shop.skipass-pds-ch.ch/en/tarifs"
+   ]
+  },
+  {
+   "sub_area": "Les Gets",
+   "partial": "2026-12-12..13 pre-opening, weather permitting",
+   "from": "2026-12-19",
+   "to": "2027-04-18",
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "sub_area": "Morzine",
+   "from": "2026-12-19",
+   "to": "2027-04-18",
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "sub_area": "La Chapelle-d'Abondance",
+   "from": "2026-12-19",
+   "to": "2027-04-18",
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/"
+  },
+  {
+   "sub_area": "Torgon",
+   "from": "2026-12-19",
+   "to": null,
+   "confirm": true,
+   "source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/",
+   "conflict": "skiinfo.fr (aggregator) says 2 Jan - 29 Mar 2027: unresolved"
+  }
+ ],
+ "season_end_note": "Only the area-wide end date (18 Apr 2027) is official on the PdS page; individual French resorts may close earlier. Dates are subject to snow.",
+ "default_lift_hours": {
+  "value": null,
+  "confirm": true,
+  "note": "Hours appear per lift in the live feed only while a lift is open; all were closed on 3 Dec. The Swiss pass shop shows Champéry cable car 08:00-17:00 (2025/26 leaflet): not used as a 2026/27 default."
+ },
+ "weather_point": {
+  "lat": 46.2107,
+  "lon": 6.7738,
+  "ele_m": null,
+  "basis": "Les Lindarets (La Terrasse des Lindarets), the central crossing of the Avoriaz, Châtel and Swiss sides; elevation not sourced",
+  "confirm": true,
+  "live_points_on_site": [
+   "Châtel station 1100 m / summit 2200 m",
+   "Avoriaz-Montriond summit 2200 m",
+   "Champéry 1050 m / Planachaux 2050 m"
+  ]
+ },
+ "towns": [
+  {
+   "label": "Avoriaz",
+   "country": "FR",
+   "ele_m": 1800,
+   "ele_source": "https://www.avoriaz.com/en/weather-and-snow-reports/ (snow gauge at 1,800 m on the ski area; resort altitude itself not confirmed)",
+   "booking_query": "Avoriaz, France",
+   "airbnb_query": "Avoriaz, France",
+   "lat": 46.1902,
+   "lon": 6.776,
+   "basis": "mean of 26 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Morzine",
+   "country": "FR",
+   "ele_m": null,
+   "ele_source": null,
+   "booking_query": "Morzine, France",
+   "airbnb_query": "Morzine, France",
+   "lat": 46.1776,
+   "lon": 6.7094,
+   "basis": "mean of 17 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Les Gets",
+   "country": "FR",
+   "ele_m": null,
+   "ele_source": null,
+   "booking_query": "Les Gets, France",
+   "airbnb_query": "Les Gets, France",
+   "lat": 46.1559,
+   "lon": 6.6679,
+   "basis": "mean of 7 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Montriond",
+   "country": "FR",
+   "ele_m": null,
+   "ele_source": null,
+   "booking_query": "Montriond, France",
+   "airbnb_query": "Montriond, France",
+   "lat": 46.2058,
+   "lon": 6.7567,
+   "basis": "mean of 13 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Châtel",
+   "country": "FR",
+   "ele_m": 1100,
+   "ele_source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/chatel-ski-lifts/ (live point \"Chatel - station - 1100m\")",
+   "booking_query": "Châtel, France",
+   "airbnb_query": "Châtel, France",
+   "lat": 46.2512,
+   "lon": 6.8254,
+   "basis": "mean of 56 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "La Chapelle-d'Abondance",
+   "country": "FR",
+   "ele_m": null,
+   "ele_source": null,
+   "booking_query": "La Chapelle-d'Abondance, France",
+   "airbnb_query": "La Chapelle-d'Abondance, France",
+   "lat": 46.2953,
+   "lon": 6.7928,
+   "basis": "mean of 16 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Champéry",
+   "country": "CH",
+   "ele_m": 1050,
+   "ele_source": "https://en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/champery-lifts/ (live point \"Champéry - 1050m\")",
+   "booking_query": "Champéry, Switzerland",
+   "airbnb_query": "Champéry, Switzerland",
+   "lat": 46.1708,
+   "lon": 6.8549,
+   "basis": "mean of 22 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Les Crosets",
+   "country": "CH",
+   "ele_m": 1700,
+   "ele_source": "https://www.regiondentsdumidi.ch/files/2026_guidepratique_ete_fr.pdf (1,700 m)",
+   "booking_query": "Val-d'Illiez, Switzerland",
+   "airbnb_query": "Val-d'Illiez, Switzerland",
+   "lat": 46.187,
+   "lon": 6.8267,
+   "basis": "mean of 6 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Champoussin",
+   "country": "CH",
+   "ele_m": null,
+   "ele_source": null,
+   "booking_query": "Champoussin, Switzerland",
+   "airbnb_query": "Champoussin, Switzerland",
+   "lat": 46.2075,
+   "lon": 6.862,
+   "basis": "mean of 3 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Morgins",
+   "country": "CH",
+   "ele_m": 1330,
+   "ele_source": "https://www.regiondentsdumidi.ch/files/2026_guide-saisonniers_fr.pdf",
+   "booking_query": "Morgins, Switzerland",
+   "airbnb_query": "Morgins, Switzerland",
+   "lat": 46.2334,
+   "lon": 6.8573,
+   "basis": "mean of 14 listed places in this village (approximation)",
+   "confirm": true
+  },
+  {
+   "label": "Torgon",
+   "country": "CH",
+   "ele_m": null,
+   "ele_source": null,
+   "booking_query": "Torgon, Switzerland",
+   "airbnb_query": "Torgon, Switzerland",
+   "lat": 46.3042,
+   "lon": 6.8537,
+   "basis": "mean of 5 listed places in this village (approximation)",
+   "confirm": true
+  }
+ ],
+ "flags": {
+  "pass_note": "Two lift companies and pass types: the Swiss 3CM area (Champéry, Les Crosets, Champoussin, Morgins) is sold by Portes du Soleil Suisse; Châtel sells a smaller \"Châtel / La Chapelle / Torgon / Morgins Corbeau\" pass. Cross-border use needs the Portes du Soleil pass.",
+  "passes_source": [
+   "https://skipass-chatel.com/en/tarifs-hiver",
+   "https://shop.skipass-pds-ch.ch/en/tarifs"
+  ],
+  "new_2026_27": "Les Gets Rosta 8-seat chair reported (aggregator): confirm. Not otherwise checked.",
+  "later_adds": [
+   "Abondance",
+   "Saint-Jean-d'Aulps / Roc d'Enfer (lists saved in later_adds.json)",
+   "Val-d'Illiez village, Troistorrents"
+  ]
+ }
+}

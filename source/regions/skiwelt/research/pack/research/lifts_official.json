@@ -1,0 +1,4145 @@
+{
+ "area": "skiwelt",
+ "checked": "2026-12-03",
+ "count_total": 83,
+ "official_marketing": {
+  "lifts": 81,
+  "source": "https://www.skiwelt.at/en/lift-status-winter.html"
+ },
+ "note": "The official feed lists 83 facilities against the marketing figure of 81 lifts. The two extra entries are not identified in the feed (candidates: village practice conveyor Mühlbichl and the Schwoich lifts flagged not-connected); see NOTES.md.",
+ "source_feed": "https://www.skiwelt.at/webapi/micadoweb?api=Micado.Ski.Web/Micado.Ski.Web.IO.Api.FacilityApi/List.api&client=https%3A%2F%2Fsgm.skiwelt.at&lang=en&region=skiwelt&season=winter&typeIDs=1 (read once on 2026-12-03, feed lastUpdate 08:20)",
+ "sector_codes": {
+  "note": "Lift numbers are unique area-wide: 1-18 Brixen, 20-39 Hopfgarten/Itter/Kelchsau, 40-59 Söll, 60-79 Scheffau, 80-108 Ellmau/Going, 110-126 Westendorf. Run numbers follow the lift number (letters = variants)."
+ },
+ "days_key": "hours[].days uses Mon-Sun; ranges can overlap (evening/night operation is a separate range).",
+ "lifts": [
+  {
+   "number": "1",
+   "name": "6er Gondelbahn Hochbrixen",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1800,
+   "drop_m": 499,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4494,
+   "lon_start": 12.2435,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": "Letzte Talfahrt 16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:15",
+     "days": "daily",
+     "note": "Letzte Talfahrt um 16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "355001355101",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/6er-gondelbahn-hochbrixen.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "S6: skimap list page (static) confirms 6er gondola Hochbrixen for 2026/27. A 10-seat replacement is reported (trade press, schneehoehen.de, not an official page) to open Dec 2027 for 2027/28; old gondola last day 29 Mar 2027. Not a 2026/27 change."
+   ]
+  },
+  {
+   "number": "2",
+   "name": "Kälbersalvenbahn",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1470,
+   "drop_m": 371,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4607,
+   "lon_start": 12.2267,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355002355102",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/kaelbersalvenbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "3",
+   "name": "Zinsbergbahn",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "combined lift (gondola + chair)",
+   "type_letter": "g",
+   "feed_type": "combi-railway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1843,
+   "drop_m": 378,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4617,
+   "lon_start": 12.2308,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00",
+     "days": "daily",
+     "note": "Letzte Bergfahrt 16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:35",
+     "close": "16:30",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:30"
+    },
+    {
+     "from": "2027-06-26",
+     "to": "2027-09-19",
+     "open": "09:00",
+     "close": "16:45",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "355003355103",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/zinsbergbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "S6: seats null; the official list gives type only (Zinsbergbahn \"Combi\", Hans im Glück \"Gondola\"); seat count not published on the pages read"
+   ]
+  },
+  {
+   "number": "4",
+   "name": "Poldangerlift",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 300,
+   "drop_m": 72,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4621,
+   "lon_start": 12.2303,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:35",
+     "close": "16:30",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355004355104",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/poldangerlift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "6",
+   "name": "Jochbahn",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "8-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift8",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 2002,
+   "drop_m": 538,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4688,
+   "lon_start": 12.2518,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:10",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:10"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355006355106",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/jochbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "7",
+   "name": "Filzbodenbahn",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1750,
+   "drop_m": 413,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4669,
+   "lon_start": 12.2233,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355007355107",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/filzbodenbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "8",
+   "name": "Würstlexpress",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 160,
+   "drop_m": 23,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4609,
+   "lon_start": 12.2278,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355008355108",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/wuerstlexpress.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "9",
+   "name": "Übungslift Hochbrixen",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 120,
+   "drop_m": 13,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4624,
+   "lon_start": 12.2282,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355009355109",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/uebungslift-hochbrixen.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "10",
+   "name": "Skischullift Hochbrixen",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 100,
+   "drop_m": 10,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4622,
+   "lon_start": 12.2282,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:35",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:35",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355010355110",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/skischullift-hochbrixen.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "11",
+   "name": "8er- SkiWeltbahn",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 3410,
+   "drop_m": 1008,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.449,
+   "lon_start": 12.2438,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:15",
+     "days": "daily",
+     "note": "Letzte Berg- und Talfahrt 16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45",
+     "days": "daily",
+     "note": "letzte Berg- und Talfahrt 16:45"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "open": "07:30",
+     "close": "16:45",
+     "days": "Fri-Sat",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355011355111",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-skiweltbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ],
+   "fixed_s6": "hours range from 2027-02-12 (07:30-16:45) is Fridays and Saturdays only (Early-Bird), not daily, per https://www.skiwelt.at/en/brixen-im-thale/info/skiweltbahn.html (S6 verifier, 2026-12-03)"
+  },
+  {
+   "number": "12",
+   "name": "Sonnenlift",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 205,
+   "drop_m": 5,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4496,
+   "lon_start": 12.2447,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:15",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:45",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:45"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "open": "07:30",
+     "close": "16:30",
+     "days": "Thu",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355012355112",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/sonnenlift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "17",
+   "name": "Schusterbühellift",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 170,
+   "drop_m": 38,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4451,
+   "lon_start": 12.2578,
+   "hours": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": "letzte Bergfahrt 16:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-30",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "355013355113",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/schusterbuehellift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "18",
+   "name": "Sonnenband",
+   "sub_area": "Brixen im Thale",
+   "sub_area_key": "brixen",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 23,
+   "drop_m": 4,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "Mon-Wed, Fri-Sun",
+     "note": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "open": "07:30",
+     "close": "16:30",
+     "days": "Thu",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/sonnenband.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no start coordinates in the feed"
+   ]
+  },
+  {
+   "number": "20",
+   "name": "8er Gondelbahn Salvenbahn I",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 2120,
+   "drop_m": 548,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4468,
+   "lon_start": 12.1622,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-06",
+     "open": "08:00",
+     "close": "18:30",
+     "days": "Sat",
+     "note": "Retro Skitag"
+    },
+    {
+     "from": "2027-05-15",
+     "to": "2027-10-26",
+     "open": "08:45",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "354001354101",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-gondelbahn-salvenbahn-i.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "22",
+   "name": "8er Gondelbahn Salvenbahn II",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1775,
+   "drop_m": 651,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4563,
+   "lon_start": 12.1858,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-05-15",
+     "to": "2027-10-26",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "354003354103",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-gondelbahn-salvenbahn-ii.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "30",
+   "name": "10er Gondelbahn Salvistabahn",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": 665,
+   "top_m": 1558,
+   "length_m": 2781,
+   "drop_m": 896,
+   "seats": 10,
+   "ride_min": null,
+   "lat_start": 47.4857,
+   "lon_start": 12.1627,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "17:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-06",
+     "open": "08:00",
+     "close": "18:30",
+     "days": "Sat",
+     "note": "Retro Skitag"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "354007354107",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/10er-gondelbahn-salvistabahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "21",
+   "name": "Hohe Salve I",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "3-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift3",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1100,
+   "drop_m": 375,
+   "seats": 3,
+   "ride_min": null,
+   "lat_start": 47.4563,
+   "lon_start": 12.1842,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "354002354102",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hohe-salve-i.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "23",
+   "name": "Rigibahn",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 916,
+   "drop_m": 319,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4667,
+   "lon_start": 12.1897,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "354004354104",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/rigibahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "24",
+   "name": "Schernthannbahn",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1272,
+   "drop_m": 387,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4554,
+   "lon_start": 12.1867,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "354005354105",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/schernthannbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "25",
+   "name": "Foischingbahn",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "8-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift8",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1415,
+   "drop_m": 373,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4527,
+   "lon_start": 12.1926,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "354006354106",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/foischingbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "27b",
+   "name": "Zauberteppich Bodenschmied",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 75,
+   "drop_m": 20,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "12:00",
+     "days": "daily",
+     "note": "13:00 - 16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": "Pause: 12-13 Uhr"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/zauberteppich-bodenschmied.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no start coordinates in the feed"
+   ]
+  },
+  {
+   "number": "27a",
+   "name": "Zauberteppich Högerfeld",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 55,
+   "drop_m": 20,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4459,
+   "lon_start": 12.1609,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/zauberteppich-hoegerfeld.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "31",
+   "name": "Kasbichlbahn",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "2-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift2",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1232,
+   "drop_m": 355,
+   "seats": 2,
+   "ride_min": null,
+   "lat_start": 47.4753,
+   "lon_start": 12.1895,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "354008354108",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/kasbichlbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "33",
+   "name": "Tellerschlepplift Salvista",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 438,
+   "drop_m": 89,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4719,
+   "lon_start": 12.1486,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/tellerschlepplift-salvista.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "39",
+   "name": "Pfaringlift",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "baby lift",
+   "type_letter": "s",
+   "feed_type": "babylift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 160,
+   "drop_m": 30,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5007,
+   "lon_start": 12.0336,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": null,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/pfaringlift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "36",
+   "name": "Förderband Kelchsau",
+   "sub_area": "Hopfgarten / Itter / Kelchsau",
+   "sub_area_key": "hopfgarten",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 63,
+   "drop_m": null,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": null,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/foerderband-kelchsau.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet",
+    "no start coordinates in the feed",
+    "drop_m not published"
+   ]
+  },
+  {
+   "number": "26",
+   "name": "10er Gondelbahn Hexenwasser",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1900,
+   "drop_m": 420,
+   "seats": 10,
+   "ride_min": null,
+   "lat_start": 47.4969,
+   "lon_start": 12.1982,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-24",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "Mon-Tue, Sun",
+     "note": "MI-SA Abendbetrieb (18:30-21:30) | Pause 16:30-18:30"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-13",
+     "open": "08:00",
+     "close": "16:45",
+     "days": "Mon-Tue, Sun",
+     "note": "MI-SA Abendbetrieb (18:30-21:30) | Pause 16:30-18:30"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "351001351101",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/cablecar-hexenwasser.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "S6: number 26 is what the official skimap list page shows; the 40 in the other source is unconfirmed (Hohe Salve gondola is 42 on the same page). Keep 26."
+   ]
+  },
+  {
+   "number": "42",
+   "name": "8er Gondelbahn Hohe Salve",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1900,
+   "drop_m": 679,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4801,
+   "lon_start": 12.197,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "351002351102",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-gondelbahn-hohe-salve.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "43",
+   "name": "4er Sesselbahn Keat",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1230,
+   "drop_m": 396,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4802,
+   "lon_start": 12.1993,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351003351103",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/4er-sesselbahn-keat.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "44",
+   "name": "Stöckl",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 525,
+   "drop_m": 129,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4802,
+   "lon_start": 12.1925,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351004351104",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/stoeckl.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "45",
+   "name": "Hexen6er",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1238,
+   "drop_m": 337,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4804,
+   "lon_start": 12.1917,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-24",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-03-13",
+     "open": "08:15",
+     "close": "21:30",
+     "days": "Wed-Sat",
+     "note": "MI-SA Abendbetrieb (18:30 - 21:30) | Pause 16:00-18:30"
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-03-13",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "Mon-Tue, Sun",
+     "note": "MI-SA Abendbetrieb (18:30 - 21:30)"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351005351105",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hexen6er.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "46",
+   "name": "Rinner",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 550,
+   "drop_m": 150,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.48,
+   "lon_start": 12.1915,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351006351106",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/rinner.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "47",
+   "name": "Hans im Glück",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 402,
+   "drop_m": 105,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4802,
+   "lon_start": 12.1923,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-24",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-03-13",
+     "open": "08:15",
+     "close": "21:30",
+     "days": "Wed-Sat",
+     "note": "MI-SA Abendbetrieb (18:30-21:30) | Pause 16:00-18:30"
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-03-13",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "Mon-Tue, Sun",
+     "note": null
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351007351107",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hans-glueck.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "S6: seats null; the official list gives type only (Zinsbergbahn \"Combi\", Hans im Glück \"Gondola\"); seat count not published on the pages read"
+   ]
+  },
+  {
+   "number": "51",
+   "name": "Siller-Keat",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 940,
+   "drop_m": 330,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4738,
+   "lon_start": 12.2186,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351008351108",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/siller-keat.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "57",
+   "name": "Knolln",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 360,
+   "drop_m": 30,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4991,
+   "lon_start": 12.1952,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351009351109",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/knolln.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "58",
+   "name": "Hexenteppich 1",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 120,
+   "drop_m": 20,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4993,
+   "lon_start": 12.196,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-06",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "Sat-Sun",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2026-12-06"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "351010351110",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hexenteppich-1.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "59",
+   "name": "Hexenteppich 2",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 63,
+   "drop_m": 10,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hexenteppich-2.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no start coordinates in the feed"
+   ]
+  },
+  {
+   "number": null,
+   "name": "Mühlbichl (Übungsbereich im Dorf)",
+   "sub_area": "Söll",
+   "sub_area_key": "soell",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 63,
+   "drop_m": null,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": null,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/muehlbichl-uebungsbereich-dorf.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet",
+    "no start coordinates in the feed",
+    "drop_m not published"
+   ]
+  },
+  {
+   "number": "80",
+   "name": "10er Gondelbahn Hartkaiserbahn",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 2300,
+   "drop_m": 700,
+   "seats": 10,
+   "ride_min": null,
+   "lat_start": 47.4973,
+   "lon_start": 12.2806,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": "16:00 Uhr letzte Bergfahrt"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2026-12-19",
+     "open": "16:30",
+     "close": "22:00",
+     "days": "Fri-Sat",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": "Mittelstation geöffnet (11.00 -16.30 Uhr) | 16:30 letzte Bergfahrt"
+    },
+    {
+     "from": "2027-03-30",
+     "to": "2027-04-04",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": "16:30 letzte Bergfahrt"
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "352001352101",
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hartkaiserbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "81",
+   "name": "Marcher",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 800,
+   "drop_m": 110,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5135,
+   "lon_start": 12.31,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352002352102",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/marcher.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "82",
+   "name": "Vetterstätt Zauberteppich",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 120,
+   "drop_m": 30,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5124,
+   "lon_start": 12.3099,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352003352103",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/vetterstaett-zauberteppich.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "84",
+   "name": "Vetterstätt",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 700,
+   "drop_m": 140,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5134,
+   "lon_start": 12.3088,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352005352105",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/vetterstaett.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "86",
+   "name": "Kirchbichl",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 430,
+   "drop_m": 70,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5124,
+   "lon_start": 12.2977,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-01-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352007352107",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/kirchbichl.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "88",
+   "name": "Schmiedalm",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1380,
+   "drop_m": 420,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5113,
+   "lon_start": 12.2673,
+   "hours": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": "bis 06.04.2026"
+    }
+   ],
+   "season": {
+    "from": "2027-01-30",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352009352109",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/schmiedalm.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "feed note says 'bis 06.04.2026' (last season's text); hours before 30 Jan 2027 not published"
+   ]
+  },
+  {
+   "number": "89a",
+   "name": "Ellmi's Zauberteppich I",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 100,
+   "drop_m": 15,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4931,
+   "lon_start": 12.272,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/ellmis-zauberteppich-i.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "89b",
+   "name": "Ellmi's Zauberteppich II",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 54,
+   "drop_m": 10,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4931,
+   "lon_start": 12.272,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/ellmis-zauberteppich-ii.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "90",
+   "name": "Hausberg",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "2-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift2",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1100,
+   "drop_m": 300,
+   "seats": 2,
+   "ride_min": null,
+   "lat_start": 47.5067,
+   "lon_start": 12.2942,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352010352110",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hausberg.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "91",
+   "name": "Ellmi's 6er",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1202,
+   "drop_m": 300,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/ellmis-6er.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no start coordinates in the feed"
+   ]
+  },
+  {
+   "number": "96",
+   "name": "Kaiserexpress",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 600,
+   "drop_m": 160,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4937,
+   "lon_start": 12.2724,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352011352111",
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/kaiserexpress.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "97",
+   "name": "Köglbahn",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1000,
+   "drop_m": 310,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4846,
+   "lon_start": 12.2749,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352012352112",
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/koeglbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "98",
+   "name": "Almbahn",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1100,
+   "drop_m": 300,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.484,
+   "lon_start": 12.278,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352013352113",
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/almbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "99",
+   "name": "Tanzbodenbahn",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 710,
+   "drop_m": 160,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4909,
+   "lon_start": 12.2601,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352014352114",
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/tanzbodenbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "100",
+   "name": "Astbergbahn",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1500,
+   "drop_m": 470,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.5132,
+   "lon_start": 12.3179,
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2026-12-24",
+     "open": "08:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2027-02-27",
+     "open": "18:30",
+     "close": "21:15",
+     "days": "Wed-Sat",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-02-27",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-04-04",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "352015352115",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/astbergbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "102",
+   "name": "Sonnenlift",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 860,
+   "drop_m": 250,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4975,
+   "lon_start": 12.3299,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352016352116",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/sonnenlift-1.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "107",
+   "name": "Maxilift",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 360,
+   "drop_m": 70,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5129,
+   "lon_start": 12.3237,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352017352117",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/maxilift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "108",
+   "name": "Zauberteppich Astberg",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 220,
+   "drop_m": 40,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5127,
+   "lon_start": 12.3222,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "352018352118",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/zauberteppich-astberg.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "89c",
+   "name": "Ellmi´s Zauberteppich III",
+   "sub_area": "Ellmau / Going",
+   "sub_area_key": "ellmau",
+   "type": "conveyor (magic carpet)",
+   "type_letter": "s",
+   "feed_type": "conveyor",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 18,
+   "drop_m": null,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [
+    {
+     "from": "2026-12-03",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": null,
+   "state_at_check": "opened",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/ellmis-zauberteppich-iii.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no start coordinates in the feed",
+    "drop_m not published"
+   ]
+  },
+  {
+   "number": "60",
+   "name": "4EUB Brandstadl",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 3256,
+   "drop_m": 963,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.5198,
+   "lon_start": 12.247,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350001350101",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/4eub-brandstadl.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "61",
+   "name": "8er Gondelbahn Brandstadl I",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 2148,
+   "drop_m": 552,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.5201,
+   "lon_start": 12.2489,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "350002350102",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-gondelbahn-brandstadl-i.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "62",
+   "name": "8er Gondelbahn Brandstadl II",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 986,
+   "drop_m": 409,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.5004,
+   "lon_start": 12.2506,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "350003350103",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-gondelbahn-brandstadl-ii.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "64",
+   "name": "Osthang",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "8-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift8",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 520,
+   "drop_m": 125,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4864,
+   "lon_start": 12.2512,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350004350104",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/osthang.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "65",
+   "name": "Ostlift",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 300,
+   "drop_m": 35,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4891,
+   "lon_start": 12.2528,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350005350105",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/ostlift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "66",
+   "name": "Südhang",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 818,
+   "drop_m": 253,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4864,
+   "lon_start": 12.2389,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350007350107",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/suedhang.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "67",
+   "name": "Eiberg",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "8-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift8",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 476,
+   "drop_m": 149,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4861,
+   "lon_start": 12.2504,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350008350108",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/eiberg.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "69",
+   "name": "Kummereralm-Lift",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "6-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift6",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 873,
+   "drop_m": 292,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.481,
+   "lon_start": 12.2646,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350010350110",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/kummereralm-lift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "70",
+   "name": "Muldenbahn",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 439,
+   "drop_m": 132,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4771,
+   "lon_start": 12.2495,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350011350111",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/muldenbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "71",
+   "name": "Aualm",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "8-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift8",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1047,
+   "drop_m": 281,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4849,
+   "lon_start": 12.2403,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "15:45",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350012350112",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/aualm.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "73",
+   "name": "Hochfeldlift-Schwoich",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 556,
+   "drop_m": 96,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": false,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/hochfeldlift-schwoich.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet",
+    "no start coordinates in the feed"
+   ]
+  },
+  {
+   "number": "74",
+   "name": "Babylift Schwoich",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "baby lift",
+   "type_letter": "s",
+   "feed_type": "babylift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 125,
+   "drop_m": 12,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": false,
+   "skiline_id": null,
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/babylift-schwoich.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet",
+    "no start coordinates in the feed"
+   ]
+  },
+  {
+   "number": "77",
+   "name": "Babylift",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 120,
+   "drop_m": 10,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4924,
+   "lon_start": 12.2439,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350016350116",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/babylift.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "78",
+   "name": "Übungslift - Berg",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 201,
+   "drop_m": 21,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4869,
+   "lon_start": 12.2551,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350006350106",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/uebungslift-berg.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "79",
+   "name": "Übungslift - Dorf",
+   "sub_area": "Scheffau",
+   "sub_area_key": "scheffau",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 210,
+   "drop_m": 24,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.5284,
+   "lon_start": 12.246,
+   "hours": [],
+   "season": null,
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "350014350114",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/uebungslift-dorf.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no opening hours published in the feed yet"
+   ]
+  },
+  {
+   "number": "110",
+   "name": "6er Gondelbahn Alpenrosenbahn I",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1485,
+   "drop_m": 522,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": 47.4222,
+   "lon_start": 12.2309,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "open": "07:30",
+     "close": "16:45",
+     "days": "Fri-Sat",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "356001356101",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/6er-gondelbahn-alpenrosenbahn-i.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "111",
+   "name": "6er Gondelbahn Alpenrosenbahn II",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1618,
+   "drop_m": 452,
+   "seats": 6,
+   "ride_min": null,
+   "lat_start": null,
+   "lon_start": null,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:00",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:00",
+     "close": "16:45",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "open": "07:30",
+     "close": "16:45",
+     "days": "Fri-Sat",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": true,
+   "part_of_connected_area": true,
+   "skiline_id": "356002356102",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/6er-gondelbahn-alpenrosenbahn-ii.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published",
+    "no start coordinates in the feed"
+   ]
+  },
+  {
+   "number": "112",
+   "name": "8er Gondelbahn Choralmbahn",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 2200,
+   "drop_m": 895,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4161,
+   "lon_start": 12.2295,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:45",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "open": "07:30",
+     "close": "16:45",
+     "days": "Fri-Sat",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356003356103",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-gondelbahn-choralmbahn.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "120",
+   "name": "8er Gondelbahn KiWest",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "gondola / cable car (feed type: ropeway)",
+   "type_letter": "g",
+   "feed_type": "ropeway",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 3006,
+   "drop_m": 799,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.4044,
+   "lon_start": 12.3063,
+   "hours": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-01-29",
+     "open": "08:15",
+     "close": "15:45",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:15",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356010356110",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/8er-gondelbahn-kiwest.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "114",
+   "name": "Talkaser",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 503,
+   "drop_m": 161,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4118,
+   "lon_start": 12.2538,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "open": "07:45",
+     "close": "16:30",
+     "days": "Fri-Sat",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356005356105",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/talkaser.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "115",
+   "name": "Laubkogel",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 178,
+   "drop_m": 40,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4113,
+   "lon_start": 12.2477,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356006356106",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/laubkogel.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "117",
+   "name": "Fleiding",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "8-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift8",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 1540,
+   "drop_m": 597,
+   "seats": 8,
+   "ride_min": null,
+   "lat_start": 47.3957,
+   "lon_start": 12.241,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:45",
+     "close": "15:45",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:45",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356007356107",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/fleiding.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "118",
+   "name": "Windauberg",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 850,
+   "drop_m": 224,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.3964,
+   "lon_start": 12.2585,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "15:45",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356008356108",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/windauberg.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "119",
+   "name": "Gampenkogel",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 767,
+   "drop_m": 235,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.3962,
+   "lon_start": 12.2597,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "09:00",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356009356109",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/gampenkogel.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "125",
+   "name": "Sammer",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "drag lift",
+   "type_letter": "s",
+   "feed_type": "draglift",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 286,
+   "drop_m": 35,
+   "seats": null,
+   "ride_min": null,
+   "lat_start": 47.4308,
+   "lon_start": 12.2165,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:00",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:30",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356011356111",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/sammer.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  },
+  {
+   "number": "126",
+   "name": "Schneeberg",
+   "sub_area": "Westendorf (incl. Ki-West)",
+   "sub_area_key": "westendorf",
+   "type": "4-seat chairlift",
+   "type_letter": "c",
+   "feed_type": "chairlift4",
+   "base_m": null,
+   "top_m": null,
+   "length_m": 524,
+   "drop_m": 85,
+   "seats": 4,
+   "ride_min": null,
+   "lat_start": 47.4316,
+   "lon_start": 12.2167,
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:15",
+     "days": "daily",
+     "note": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-29",
+     "open": "08:30",
+     "close": "16:45",
+     "days": "daily",
+     "note": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "operates_summer": false,
+   "part_of_connected_area": true,
+   "skiline_id": "356012356112",
+   "state_at_check": "closed",
+   "new_2026_27": null,
+   "source": "https://skimap.skiwelt.at/en/winter/schneeberg.html",
+   "source_list": "https://www.skiwelt.at/en/lift-status-winter.html",
+   "checked": "2026-12-03",
+   "confirm": [
+    "base_m/top_m not in the official feed (feed gives only vertical drop)",
+    "ride_min not published"
+   ]
+  }
+ ],
+ "note_s6": "S6 verifier: all 83 rows match the static skimap list page https://skimap.skiwelt.at/en/winter/ (per-area counts 13/13/12/19/15/11; sample 10/10 number, name, length, drop, seats). The page itself says 81 lifts (marketing) and shows \"9 of 81\" open; the 2 extra rows are not identified. lifts 3 has a summer hours range (2027-06-26..09-19) although the self-check said summer ranges were dropped; filter by date in the build."
+}
