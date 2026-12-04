@@ -1,0 +1,21 @@
+# SkiTrip changelog
+
+One entry per release, newest first. The number is in `source/app/version.json` and shows at the bottom of the profile
+page (the person button). How to number a release: `docs/RELEASING.md`.
+
+## 2.0 · 4 Dec 2026 · iPhone build 2
+
+The first numbered release. It covers everything live on this date (PRs #23, #25, #26 and before).
+
+- Day Planner: a timed ski day for your level, with lunch. Keep up to 10 plans per area, delete them, change your answers on one summary screen, and re-saving replaces that plan's items in the group plan (#23, #26).
+- Live weather at your position on the mountain, from several model points, so valley inversions show (#23).
+- Run facts: the steepest 50 m of each run, and which runs fit beginner and intermediate days (#23).
+- Advanced Plus replaces Expert: an off-piste conditions brief, avalanche bulletin and slope overlay, with fixed safety rules (#23).
+- Profile hub behind the person button; the chip row is for searching the map only; saved skis or snowboard preselected (#25).
+- Groups: leave a group, delete a group (owner), remove unclaimed names, and a "booked for" warning on lunch, dinner and après (#23).
+- Refresh on Ski areas (#23).
+- Version number and What's new on the profile page.
+
+## Before 2.0
+
+Not numbered. The iPhone app said 1.0 (build 1) throughout. See the merged pull requests on GitHub for that history.
