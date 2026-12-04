@@ -137,7 +137,7 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
  #shBar{padding:0 6px;position:absolute;left:0;right:0;top:14px;pointer-events:none;z-index:2}#shBar button{pointer-events:auto;background:rgba(255,255,255,.9)}
  #sheet #card,#sheet .panel{padding:4px 16px calc(var(--safeB) + 24px)}
  #sheet #card h2,#sheet .rt-head,#sheet #planp .ph:first-child,#sheet #listp .lh{padding:0 36px 0 0}
- #sheet.can-back #card h2,#sheet.can-back #listp .lh{padding-left:36px}
+ #sheet.can-back #card h2,#sheet.can-back #listp .lh,#sheet.can-back #listp .dph{padding-left:36px}
  #sheet:not(.full) #shBody{overflow:hidden}
  body.sheet-open #chips,body.sheet-open #fLayers,body.sheet-open #lyr{left:0}
  body.sheet-open #fLayers{left:12px}body.sheet-open #lyr{left:12px}

@@ -71,6 +71,8 @@ function freshQ(){const s=dpGet(DPK_ANS)||{};const sk=typeof mySkill==='function
  if(!q.start.lift&&q.start.kind==='lift'&&gpsHere())q.start={kind:'gps'};
  if((q.finish.kind==='home'&&!favPL('stay'))||(q.finish.kind==='base'&&!favPL('base'))||(q.finish.kind==='lift'&&!liftObjs[q.finish.lift]))q.finish={kind:'same',lift:null};
  q.offPiste=false;return q}
+// skis or board saved in your profile / on this phone (urc_gear): the gear screen starts from it (freshQ: q.gear=gear.kind)
+const gearSaved=()=>{try{return !!localStorage.getItem('urc_gear')}catch(e){return false}};
 const saveQ=()=>{const q=Object.assign({},DP.q);delete q.day;dpSet(DPK_ANS,q)};
 // the group's lowest level, from the members' profiles (signed in with a group)
 function groupLevels(){const d=typeof plan!=='undefined'&&plan.data;if(!d||!d.members)return null;const me=d.members.find(m=>m.id===d.me);
@@ -130,7 +132,7 @@ function askHTML(){DP.offOK=offState().ok;const q=DP.q,S=screens(),k=S[Math.min(
    (g&&g.lowest?`<p class="dpgrp">From ${esc(g.group)}: ${esc(g.who)} is ${esc(DPN[g.lowest])}, the lowest level set in the group${g.missing?` (${g.missing} ${g.missing===1?'member has':'members have'} no level set)`:''}.</p>`:'<p class="dpgrp">Pick the level of the least experienced rider.</p>')+
    `<div class="dpopts">${DPL.map(l=>opt(l,q.groupLowest===l,DPN[l],LEVEL_TXT[l])).join('')}</div>`}
   else h=head('Your level',typeof mySkill==='function'&&mySkill()?'From your profile. You can change it here for this plan.':'')+`<div class="dpopts">${DPL.map(l=>opt(l,q.level===l,DPN[l],LEVEL_TXT[l])).join('')}</div>`}
- else if(k==='gear')h=head('Skis or snowboard?')+`<div class="dpopts two">${opt('ski',q.gear==='ski','Skis','')}${opt('board',q.gear==='board','Snowboard','Fewer drag lifts and flat runs')}</div>`;
+ else if(k==='gear')h=head('Skis or snowboard?',gearSaved()?'From your profile. You can change it here for this plan.':'')+`<div class="dpopts two">${opt('ski',q.gear==='ski','Skis','')}${opt('board',q.gear==='board','Snowboard','Fewer drag lifts and flat runs')}</div>`;
  else if(k==='type')h=head('What kind of day?')+`<div class="dpopts">${Object.entries(TYPE_TXT).map(([t,[a,b]])=>opt(t,q.dayType===t,a,b)).join('')}</div>`+(q.dayType==='progress'&&lv==='beginner'?'<p class="dpnote">Progress days start at Intermediate: a Beginner plan stays on Beginner runs.</p>':'');
  else if(k==='start'){const L=startLifts(lv,q.day),home=favPL('stay'),base=favPL('base');fixLift(q);
   h=head('Where do you start?')+`<div class="dpopts">${opt('gps',q.start.kind==='gps','Where I am now',gpsHere()?'Your GPS position':'Turn on location on the map first (the locate button)',!gpsHere())}
@@ -267,8 +269,7 @@ addEventListener('units',()=>{if(isOpen())render()});
 // closing the plan clears the map (unless the day is running); a place card opened from the plan keeps it (Back returns)
 new MutationObserver(()=>{setTimeout(()=>{if(DP.day||!DP.draw)return;const viaCard=!card.classList.contains('hide')&&sheet.classList.contains('can-back');if(!isOpen()&&!viaCard)clearDraw()},0)}).observe(listp,{attributes:true,attributeFilter:['class'],childList:true});
 
-// entry points: a chip on the map (second, after the weather) and a card on the Plan panel
-{const b=el('button',{'data-c':'dayplan',id:'dpChip'},`${ic('dayp')}Plan my day`);const w=chips.querySelector('#wx');chips.insertBefore(b,w?w.nextSibling:chips.firstChild)}
+// entry points: the profile hub (the person button, plan.js renderMe) and a card on the Plan panel
 {const pp=$('planp');const add=()=>{if(pp.classList.contains('hide')||$('dpEntry')||typeof plan==='undefined'||plan.edit||!['plan','groups'].includes(plan.view))return;const h=pp.querySelector('.ph');if(!h)return;
   const b=el('button',{class:'card',id:'dpEntry'},`<span class="av">${ic('dayp')}</span><span><b>Plan my day</b><small>A timed ski day for your level, with lunch</small></span><span class="go">›</span>`);
   h.insertAdjacentElement('afterend',b);b.onclick=()=>{closePlan();openDayPlan()}};

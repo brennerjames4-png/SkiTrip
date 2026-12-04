@@ -3,7 +3,9 @@
 // The clock is fixed at 20 Jan 2027 08:50 local (Date only; timers run), the weather profile is W4's saved Campiglio day
 // kept on the phone (urc_wxp), every other outside request is blocked (no live lift status: the season calendar).
 // Checks:
-//  - entry: the "Plan my day" chip on the map and the card on the Plan panel open the questions;
+//  - entry: "Plan my day" in the profile hub (the person button) and the card on the Plan panel open the questions; it is
+//    no longer a chip on the map; the hub shows the profile (name, skis or board, level, units) and the sheet's Back returns
+//    from the planner to the hub; the gear question starts from the saved skis / snowboard (urc_gear);
 //  - tapping Next through every screen with the defaults gives a plan (Campiglio, then Livigno): ride cards, totals, the
 //    map line drawn, temperatures from the profile (Campiglio) or "Weather unavailable" (Livigno, no profile);
 //  - a Beginner plan shows no red, black or ski-route card or step (Campiglio and Livigno);
@@ -63,6 +65,8 @@ async function open(slug, { as = null, ls = {}, q = '' } = {}) {
   return { ctx, page };
 }
 const shot = async (page, name) => { if (!SHOTS) return; fs.mkdirSync(SHOTS, { recursive: true }); await page.waitForTimeout(500); await page.screenshot({ path: path.join(SHOTS, name), type: 'jpeg', quality: 72 }); log('saved', name); };
+// Plan my day lives in the profile hub: the person button, then its "Plan my day" row
+const openDP = async page => { await page.click('#sMe'); await page.waitForSelector('#meDay', { state: 'visible', timeout: 20000 }); await page.click('#meDay'); };
 const scr = page => page.evaluate(() => { const s = document.getElementById('dpScr'); return s ? s.dataset.k : null; });
 // tap Next through every question (optionally answering some on the way); returns the screens seen
 async function tapThrough(page, answers = {}, shots = null) {
@@ -90,8 +94,29 @@ try {
   // ---------------- Campiglio, signed in with the seed group ----------------
   {
     const { ctx, page } = await open('campiglio-dolomiti', { as: 'user-a', ls: { 'urc_skill': 'intermediate', 'urc_wxp:campiglio-dolomiti': JSON.stringify(profile('campiglio-dolomiti', 'normal', 9)) } });
-    ok(await page.isVisible('#dpChip'), 'map: "Plan my day" chip shown');
+    ok(!(await page.$('#dpChip')) && !(await page.$('#chips [data-c="days"],#chips [data-c="plan"],#chips [data-c="dayplan"]')), 'map: no Plan my day / Ski days / Your plan chips (the row is for search)');
     await shot(page, 'C-01-entry-map.jpg');
+    // the profile hub: the person button opens it (not the account form), with the profile at a glance
+    await page.click('#sMe'); await page.waitForSelector('#meDay', { state: 'visible', timeout: 20000 });
+    await page.waitForFunction(() => !document.getElementById('meEdit').disabled, null, { timeout: 20000 });
+    const hub = await page.evaluate(() => ({ name: document.querySelector('#planp .men h3').textContent, prefs: [...document.querySelectorAll('#planp .mep b')].map(e => e.textContent), rows: [...document.querySelectorAll('#planp .merow b')].map(e => e.textContent), form: !!document.getElementById('aName') }));
+    log('hub', hub);
+    ok(!hub.form && hub.rows.join() === 'Plan my day,Plan a trip,Find a stay,Ski days', 'person button: the profile hub with Plan my day, Plan a trip, Find a stay, Ski days (not the account form)');
+    ok(hub.prefs[0] === 'Skis' && hub.prefs[1] === 'Intermediate' && /°C · Metric/.test(hub.prefs[2]), 'hub: skis, level and units shown at a glance');
+    await shot(page, 'C-01b-profile-hub.jpg');
+    await page.click('#meEdit'); await page.waitForSelector('#aName', { timeout: 20000 });
+    ok(true, 'hub: Edit profile opens the account editor');
+    await page.click('#pBackG'); await page.waitForSelector('#meDay', { state: 'visible', timeout: 20000 });
+    ok(true, 'Edit profile: Done goes back to the hub');
+    await page.click('#meDay'); ok(await scr(page) === 'who', 'hub: Plan my day opens the first question');
+    await page.click('#shBack'); await page.waitForSelector('#meDay', { state: 'visible', timeout: 20000 });
+    ok(true, 'sheet Back: from the planner back to the hub');
+    await page.click('#meDays'); await page.waitForSelector('#listp .drec', { timeout: 20000 }); ok(true, 'hub: Ski days opens the ski days list');
+    await page.click('#shBack'); await page.waitForSelector('#meStay', { state: 'visible', timeout: 20000 });
+    await page.click('#meStay'); await page.waitForSelector('#tIn', { timeout: 20000 }); ok(true, 'hub: Find a stay opens the trip finder');
+    await page.click('#shBack'); await page.waitForSelector('#meTrip', { state: 'visible', timeout: 20000 });
+    await page.click('#meTrip'); await page.waitForSelector('#dpEntry', { timeout: 20000 }); ok(true, 'hub: Plan a trip opens the group plan (with its Plan my day card)');
+    await page.evaluate(() => document.querySelector('#shClose').click()); await page.waitForTimeout(300);
     // Plan panel entry
     await page.evaluate(() => openPlan('plan'));
     await page.waitForSelector('#dpEntry', { timeout: 20000 });
@@ -100,7 +125,7 @@ try {
     await page.click('#dpEntry');
     ok(await scr(page) === 'who', 'Plan panel card opens the first question');
     await page.evaluate(() => { closeSugg(); document.querySelector('#listp').classList.add('hide'); });
-    await page.click('#dpChip');
+    await openDP(page);
     ok(await scr(page) === 'who', 'chip opens the first question');
     const prog = await page.textContent('.dpprog span');
     // defaults: tap Next through every screen
@@ -180,7 +205,7 @@ try {
     }
     // kept for the day: a reload shows the plan again
     await page.reload(); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 }); await page.waitForTimeout(800);
-    await page.click('#dpChip');
+    await openDP(page);
     ok(await page.evaluate(() => !!document.getElementById('dpList') && __dpui.state.plan.level === 'advanced'), 'the last plan is kept on the phone for the day');
     await ctx.close();
   }
@@ -189,7 +214,7 @@ try {
     const { ctx, page } = await open('campiglio-dolomiti', { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' } });
     const st = await page.evaluate(() => Conditions.state().allowOffPiste);
     ok(st === false, 'no bulletin: allowOffPiste false');
-    await page.click('#dpChip');
+    await openDP(page);
     const seen = await page.evaluate(async () => { const out = []; for (let i = 0; i < 12; i++) { const k = document.getElementById('dpScr').dataset.k; out.push(k); if (k === 'breaks') break; document.getElementById('dpNext').click(); await new Promise(r => setTimeout(r, 50)); } return out; });
     ok(!seen.includes('offpiste') && !(await page.$('#dpOff')), 'off-piste question hidden when allowOffPiste is false');
     const why = await page.textContent('#dpOffNo'); log('reason', why);
@@ -203,7 +228,7 @@ try {
     const { ctx, page } = await open('campiglio-dolomiti', { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' }, q: '&dev=1&cond=campiglio-dolomiti-calm' });
     await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 });
     await page.addStyleTag({ content: '#wxdevB,#wxdev{display:none!important}' });
-    await page.click('#dpChip');
+    await openDP(page);
     let devQ = '';
     const seen = await tapThrough(page, { offpiste: async p => { devQ = await p.textContent('#dpDevQ').catch(() => ''); await p.click('#dpOff'); await shot(p, 'C-31-offpiste-shown.jpg'); } });
     ok(/TEST BULLETIN \(dev fixture/.test(devQ), 'S14: the off-piste question says TEST BULLETIN (dev fixture)');
@@ -228,12 +253,12 @@ try {
     ok((await offPlan()).off > 0, 'a new plan has ideas again');
     // M1: a newer bulletin (here the danger-3 fixture): the kept ideas came from another bulletin, so they go, with the reason
     await page.goto(BASE + '?region=campiglio-dolomiti&dev=1&cond=campiglio-dolomiti-high'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 });
-    await page.waitForFunction(() => Conditions.state().danger === 3, null, { timeout: 20000 }); await page.click('#dpChip'); await page.waitForTimeout(300);
+    await page.waitForFunction(() => Conditions.state().danger === 3, null, { timeout: 20000 }); await openDP(page); await page.waitForTimeout(300);
     o = await offNow(); log('kept plan, another bulletin', o);
     ok(!o.box && o.kept === 0 && /bulletin has changed/.test(o.why), 'M1: kept plan after a new bulletin: its ideas are dropped, "make a new plan"');
     // M2: a plan for another day doesn't use today's bulletin
     await page.goto(BASE + '?region=campiglio-dolomiti&dev=1&cond=campiglio-dolomiti-calm'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 });
-    await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await page.click('#dpChip');
+    await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await openDP(page);
     await page.click('#dpNew');
     const d0 = await page.evaluate(() => __dpui.state.q.day);
     let why2 = '';
@@ -248,15 +273,15 @@ try {
     const go = async q => { await page.goto(BASE + '?region=livigno' + q); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 }); await page.waitForTimeout(800); };
     const offNow = async () => page.evaluate(() => ({ box: !!document.getElementById('dpOffIdeas'), why: (document.getElementById('dpOffNo') || {}).textContent || '',
       kept: ((JSON.parse(localStorage.getItem('urc_dp_last:livigno') || '{}').plan || {}).offPiste || []).length }));
-    const offPlan = async () => { await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await page.click('#dpChip');
+    const offPlan = async () => { await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await openDP(page);
       if (await page.$('#dpNew')) await page.click('#dpNew'); await tapThrough(page, { offpiste: p => p.click('#dpOff') }); return planInfo(page); };
     ok((await offPlan()).off > 0, 'Livigno danger 2: a plan with off-piste ideas');
-    await go('&dev=1&cond=livigno-high'); await page.waitForFunction(() => Conditions.state().danger === 4, null, { timeout: 20000 }); await page.click('#dpChip'); await page.waitForTimeout(300);
+    await go('&dev=1&cond=livigno-high'); await page.waitForFunction(() => Conditions.state().danger === 4, null, { timeout: 20000 }); await openDP(page); await page.waitForTimeout(300);
     let o = await offNow(); log('livigno kept plan at danger 4', o);
     ok(!o.box && o.kept === 0 && /danger is level 4/.test(o.why), 'M1: kept plan at danger 4: no off-piste ideas, the danger reason shown');
     await shot(page, 'C-33-kept-plan-danger-4.jpg');
     await go('&dev=1&cond=livigno-calm'); ok((await offPlan()).off > 0, 'calm again: a new plan has ideas');
-    await go(''); await page.click('#dpChip'); await page.waitForTimeout(300);
+    await go(''); await openDP(page); await page.waitForTimeout(300);
     o = await offNow(); log('livigno kept plan, no bulletin', o);
     ok(!o.box && o.kept === 0 && /No current avalanche bulletin/.test(o.why), 'M1: kept plan with no bulletin: no off-piste ideas, "No current avalanche bulletin"');
     await ctx.close();
@@ -264,7 +289,7 @@ try {
   // ---------------- M3: Advanced Plus in the planner needs the rules screen (Ski Arlberg, profile Advanced, not accepted) ----------------
   {
     const { ctx, page } = await open('ski-arlberg', { ls: { urc_skill: 'advanced' } });
-    await page.click('#dpChip'); await page.click('#dpNext');
+    await openDP(page); await page.click('#dpNext');
     await page.click('[data-o="advanced_plus"]');
     ok(!!(await page.$('#apYes')) && !!(await page.$('#apNo')), 'M3: picking Advanced Plus in the planner shows the rules screen');
     await shot(page, 'C-35-ap-rules-in-planner.jpg');
@@ -283,7 +308,7 @@ try {
   // ---------------- M4: Start day on a plan that starts with a wait (Les 3 Vallées, Beginner, before the first lift opens) ----------------
   {
     const { ctx, page } = await open('les-3-vallees', { ls: { urc_skill: 'beginner' } });
-    await page.click('#dpChip');
+    await openDP(page);
     // M6: all defaults (no GPS: "a lift at your level" near the middle of the map, on the main terrain, not a small pocket)
     await tapThrough(page);
     const M6 = await page.evaluate(() => { const P = __dpui.state.plan, s = P.steps.find(x => x.kind === 'lift'); return { act: P.totals.activeMin, walk: P.totals.walkMin, start: s && s.name, short: P.short || null }; }); log('M6 default plan', M6);
@@ -307,9 +332,17 @@ try {
   }
   // ---------------- Livigno, not signed in ----------------
   {
-    const { ctx, page } = await open('livigno', { ls: { urc_skill: 'intermediate' } });
-    await page.click('#dpChip');
-    await tapThrough(page);
+    const { ctx, page } = await open('livigno', { ls: { urc_skill: 'intermediate', urc_gear: 'board' } });
+    // signed out: the hub shows the preferences kept on the phone and a sign-in entry
+    await page.click('#sMe'); await page.waitForSelector('#meSignIn', { state: 'visible', timeout: 20000 });
+    const hub2 = await page.evaluate(() => [...document.querySelectorAll('#planp .mep b')].map(e => e.textContent));
+    ok(hub2[0] === 'Snowboard' && hub2[1] === 'Intermediate', 'signed out: the hub shows snowboard and the level kept on this phone, with Sign in');
+    await page.click('#meEdit'); await page.waitForSelector('#planp [data-g="board"].pri', { timeout: 20000 }); ok(true, 'signed out: Edit preferences shows snowboard picked');
+    await page.click('#pBackG'); await page.waitForSelector('#meDay', { state: 'visible' });
+    await page.click('#meDay');
+    const gearQ = await tapThrough(page, { gear: async pg => { const g = await pg.evaluate(() => ({ on: document.querySelector('#dpScr [data-o].on') && document.querySelector('#dpScr [data-o].on').dataset.o, sub: (document.querySelector('#dpScr .dpsub') || {}).textContent || '' }));
+      ok(g.on === 'board' && /From your profile/.test(g.sub), 'gear question: snowboard (saved) preselected, can still be changed'); } });
+    ok(await page.evaluate(() => __dpui.state.plan.answers.gear === 'board'), 'the plan is made for a snowboard');
     const L = await planInfo(page); log('livigno', L);
     ok(L.steps > 5 && L.cards > 2 && L.drawn > 4, 'Livigno: a plan renders and draws');
     ok(L.temps === 0 && /Weather unavailable/.test(L.wx), 'no weather profile: "Weather unavailable", no invented numbers');
