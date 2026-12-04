@@ -62,6 +62,9 @@ Session 5 (this session):
   - Many snow-table rows read "low confidence".
   - The table assumes a generic 30° slope.
   - There is no Météo-France adapter, so French briefs show danger and exposed aspects only.
+- Already on the live site, not new: a signed-in page asks the trip API for `strava_status` and gets 400 "Unknown action"
+  (Strava server parked off main). It shows only in the console, but it would be tidier to silence it in a later update.
+- In `?dev=1` the slope overlay's dev buttons cover the bottom of the brief sheet. This affects dev mode only (they were hidden for the screenshots).
 - Worktrees `run-facts`, `live-weather`, `advanced-plus`, `ap-overlay` and `day-planner` can be removed once you're happy
   (their branches are merged).
 
@@ -98,7 +101,9 @@ Session 5 (this session):
 11. **Go-ahead for the release** (`MIGRATIONS.md`): all at once, or step by step (for example Neon + API first, then the site)?
 
 ## 5. Screenshots (`docs/next-update/screens/`, iPhone size, merged build, 4 Dec)
-- Area refresh, delete/leave group, seat warning: `S5-D1-*`, `S5-D2-*`, `S5-D3-*`
+- Area refresh: `S5-D1-refresh-button.jpg`, then "Up to date" `S5-D1b-refresh-result.jpg`. Seat warning ("Booked for 4, group is 7") with
+  Leave/Delete group: `S5-D3-seat-warning.jpg`. Delete group typed confirmation `S5-D2-delete-group-confirm.jpg`, after
+  deleting `S5-D2b-group-deleted.jpg`, a member's Leave group `S5-D2c-leave-group.jpg`
 - Weather chip during a lift ride, bottom / middle / top: `S5-E-normal-bottom|middle|top.jpg`. Inversion day:
   `S5-E-inversion-bottom|middle|top.jpg`. Lift card: `S5-E-normal-lift-card.jpg`. Offline, 3 h old: `S5-E-offline-3h-old.jpg`
 - Advanced Plus brief (fixtures): calm `S5-B-calm.jpg`, level 3 `S5-B-level3.jpg`, level 4 `S5-B-level4.jpg`, no bulletin `S5-B-stale.jpg`
