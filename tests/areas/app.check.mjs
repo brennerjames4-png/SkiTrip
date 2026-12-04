@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..');
 const SHOTS = process.env.SHOTS || '';
-const APP_PORT = 8781, AREA_PORT = 8782, WEB_PORT = 8783;
+const APP_PORT = +process.env.APP_PORT || 8781, AREA_PORT = +process.env.AREA_PORT || 8782, WEB_PORT = +process.env.WEB_PORT || 8783;   // env: when another process has a port
 const APP = `http://127.0.0.1:${APP_PORT}/`, AREAS = `http://127.0.0.1:${AREA_PORT}/regions/`, WEB = `http://127.0.0.1:${WEB_PORT}/`;
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'skitrip-areas-'));
 const errors = [], areaHits = [];
@@ -164,7 +164,10 @@ try {
     const OLD = { regions: [{ slug: 'campiglio-dolomiti', name: 'Campiglio Dolomiti (Skirama)', country: 'IT', center_lat: 46.2297, center_lon: 10.8262, map_version: 'campiglio-v1', areas: [] }] };
     const cat = path.join(AREA_DIR, 'regions/catalogue.json'), keep = fs.readFileSync(cat);
     CATALOGUE = OLD; fs.rmSync(cat);
-    await page.evaluate(() => localStorage.removeItem('urc_catalogue'));   // step 2 saved one from catalogue.json
+    // step 2 saved one from catalogue.json: wait for that background refresh to finish first, or it can land just after the
+    // removal below (it starts 1.5 s after the area's files are read, so it can still be running when the map shows)
+    await page.waitForFunction(() => localStorage.getItem('urc_catalogue') !== null, null, { timeout: 15000 });
+    await page.evaluate(() => localStorage.removeItem('urc_catalogue'));
     await open(APP); await page.waitForTimeout(3500);   // the refresh runs 1.5 s after the map starts
     assert.ok(await page.evaluate(() => localStorage.getItem('urc_catalogue') === null), 'nothing usable: nothing saved');
     assert.deepEqual(await page.evaluate(() => window.SKI_REGIONS.map(r => r.slug)), BUILT.map(e => e.slug));
@@ -182,9 +185,11 @@ try {
     await page.waitForFunction(() => window.SKI_REGIONS.some(r => r.slug === 'new-test-area'), null, { timeout: 15000 });
     assert.ok(apiCalls.includes('regions'));
     await openPicker();
-    assert.match(await cardText('campiglio-dolomiti'), /Downloaded · 58\d KB Remove/);
-    assert.match(await cardText('livigno'), /Not downloaded · 7\d\d KB Download/);
-    assert.match(await cardText('ski-arlberg'), /Not downloaded · 1\.\d MB Download/);
+    // the kept copy includes run_facts.json (about 60 KB) and slope.json (about 200 KB): downloads ask for them even though the
+    // catalogue lists them under "extra" only
+    assert.match(await cardText('campiglio-dolomiti'), /Downloaded · 8[45]\d KB Remove/);
+    assert.match(await cardText('livigno'), /Not downloaded · 8[5-7]\d KB Download/);   // with run_facts.json (49 KB) and slope.json (53 KB)
+    assert.match(await cardText('ski-arlberg'), /Not downloaded · (1\.9|2\.[01]) MB Download/);   // with slope.json (210 KB)
     assert.match(await cardText('new-test-area'), /Brand New Test Area.*Not downloaded · \d+ KB Download/);
     assert.ok(!(await page.$('[data-area="_stub"]')), 'hidden areas stay hidden');
     await shot('3-picker');

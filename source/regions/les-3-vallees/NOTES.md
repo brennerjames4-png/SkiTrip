@@ -901,3 +901,135 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1441836166 'Bleue' shown as '' (patches.json renameRuns)
   - OSM 1441836167 'Bleue' shown as '' (patches.json renameRuns)
 <!-- build_region:end -->
+
+## Run facts (Session 2, builder F, 2 Dec 2026)
+**What it is.** `run_facts.json` (made by `python3 source/pipeline/run_facts.py les-3-vallees`; the app loads it as an optional
+file) holds, for every run in `data.json` (same order, with the name repeated so the app can tell a stale file):
+`avg`, `max`, `pitch50`, `asp`, `zTop`, `zBot`, `len`, `sun` (share of the run in sun for each hour 08–17 on 15 Jan and
+15 Mar), `fit` (level + reason) and `src`. The run card's "Gradient about X% average, Y% at its steepest" and its drop now
+come from here, with "(approximate)" for GLO-30 runs and "(measured on survey terrain data)" otherwise.
+
+**Method.** Each run line is resampled every 5 m. Heights are the median of 5 points across the line (±10 m), read
+bilinearly from the source, then smoothed along the line (Gaussian, σ 7.5 m). Runs drawn uphill are read downhill.
+- **Hollows** the line crosses (a stream bed, a road cut, the far side of a bank) are bridged to the next higher point
+  downhill, the way a groomed piste bridges them; without that a line dipping into a gully reads as an 80–90% pitch. Only
+  hollows up to 10 m deep, or up to 40 m deep and no longer than 150 m, are bridged (`FILL_*` in `run_facts.py`). A
+  deeper or longer one is a real dip (a snowpark, a fun slope, a run that goes down and climbs back out) and stays as it
+  is. Before this rule (Verifier S1), such lines were flattened to about 0%: e.g. a Campiglio snowpark read "0% average,
+  1% at its steepest". The rule changed the numbers of 2–7 runs per area; all other runs are unchanged.
+- `avg` = total descent ÷ **horizontal** length, i.e. the **tan** of the mean slope (not the sine). On a line that only goes
+  down (nearly every run) that is drop ÷ length. On a 30% run the sine-based figure some resorts publish is about 1.5
+  points lower.
+- `max` = steepest 20 m (horizontal) window; `pitch50` = steepest 50 m. Both count height change either way, so a line
+  that climbs back out of a dip still shows its slopes. `max` is never below `pitch50`, `pitch50` never below `avg`.
+- `zTop` / `zBot` = highest and lowest point of the line (its start and end unless it climbs on the way).
+- `asp` = direction the slope faces: the downhill fall line of the terrain (cross-slope gradient over ±10 m), as a
+  length-weighted mean of unit vectors; flat bits (under 3%) don't vote.
+- `sun` uses the app's own sun position (`sunPos`) and shade test (`lit`, ported to numpy) on the app's own terrain
+  (`hm.txt`), points every 20 m, 3 m above the snow, mean of hh:00, hh:20 and hh:40. So the file agrees with the map. One
+  difference: the app stops its shade test at a fixed 3,300 m ceiling; here the ceiling is the area's highest point.
+- `fit`: beginner = `max` ≤ 25% and `pitch50` ≤ 22%; intermediate = `max` ≤ 40%; advanced = anything steeper on-piste;
+  advanced_plus = marked ski routes (`k: "U"`) only. Colour can only make a run harder (green/blue/path → at least
+  beginner, red/park → intermediate, black → advanced). On GLO-30 runs both beginner limits are 5 points tighter (GLO-30
+  smooths short pitches). The numbers are constants at the top of `run_facts.py`.
+
+**Terrain source.** IGN **RGE ALTI** (1 m DTM; 5 m where 1 m isn't available) through the Géoplateforme WMS-R
+(`data.geopf.fr/wms-r`, layer `ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES`, float GeoTIFF, EPSG:2154), read at 2 m in 2 km
+tiles cached in `source/.cache/ign-rgealti/` (shared with Tignes; about 310 MB for both). No key, no account. All 1,089
+runs are covered (`src: "ign-rgealti"`).
+- **Licence: Licence Ouverte / Open Licence 2.0 (Etalab).** Attribution (in the app's credits line): "Altitudes: IGN –
+  RGE ALTI® (Géoplateforme, read Dec 2026), Licence Ouverte 2.0" (the licence asks for the date of the data used).
+- In high mountains RGE ALTI is partly photogrammetric (not LiDAR); IGN's LiDAR HD will replace it. Figures from
+  les3vallees.com in `research/gradients.json` are check-only (its terms forbid reuse) and were only compared, not used.
+
+**Check of the frame and terrain: lift ends.** The source height at each lift's first and last point against `zb` / `zt` in `data.json` (260 ends): median difference -2.1 m, median absolute 3.4 m, 244 within 15 m. Largest: [(-120.0, 'Inuits top'), (-29.0, 'Inuits base'), (-29.0, 'Roys top'), (-28.0, 'Verdons base')] (a station drawn a little off its real spot, or a lift altitude from an old list).
+
+**Spot-check result: 12 of 18 runs** (13 of 21 published figures; a run counts when one of its published figures
+is within ±5). Race-course rows (Savoie homologation sheets) are
+compared over the course's stated altitudes only. Misses: Adrien Théaux (the sheet's 11.6% average is a known typo),
+Trolles (the app line is 192 m, the course 715 m), Chalets (−5.1), Grand Couloir (the app line runs down the whole
+couloir and run-out, the 65% average is the couloir alone), Ibex (max only), Jockeys (app line 213 m vs 1.5 km).
+
+Runs drawn uphill in `data.json` (read downhill for the facts; the map draws them as they are): [94, 132, Doron, Chamois, Accès UCPA, 612, 616, Col de l'Audzin, Bd Rosaël, 999, 1056] (numbers are unnamed pieces, by `data.json` index).
+
+### Spot-check against `research/gradients.json`, colour disagreements
+
+Made by `run_facts.py` (columns: what was published, the stretch compared, ours as average / steepest 20 m / steepest 100 m). "Steeper than the colour suggests" lists runs worth a later "steep section" warning; `pitch50` is the better figure for that (a 20 m `max` can be one steep step, or a mapped line clipping a bank).
+
+Spot-check (les-3-vallees): **13 of 21** published figures within ±5 points. Judged on the average where one is published (ours as tan or sine, whichever is closer, since sources differ); max-only rows on our 20 m max. Race-course rows are compared over the course's stated altitudes only.
+
+| Run (app sub-area) | Colour | Published avg / max % | Compared over | Ours avg / max 20 m / max 100 m % | Diff avg | Diff max (20 m / 100 m) | Result | Terrain; note |
+|---|---|---|---|---|---|---|---|---|
+| Eclipse (Courchevel) | black | 30 / – | whole app run | 32.0 / 69 / 57 | +0.4 | – / – | pass | ign-rgealti; race course |
+| Eclipse (Courchevel) | black | 30 / 58 | 2235–1290 m (course) | 32.0 / 69 / 57 | +0.4 | +11.3 / -0.7 | pass | ign-rgealti; race course |
+| Roc De Fer (Méribel) | blue | 27 / 60 | 2249–1432 m (course) | 25.8 / 51 / 47 | -1.2 | -8.8 / -12.6 | pass | ign-rgealti; race course |
+| Stade Courchevel 1850 (Courchevel) | black | 36 / 52 | 2175–1801 m (course) | 33.4 / 54 / 51 | -2.6 | +1.6 / -1.0 | pass | ign-rgealti; race course |
+| Rochers (Courchevel) | red | 26.5 / 51 | 2060–1805 m (course) | 25.4 / 50 / 47 | -1.1 | -1.4 / -4.1 | pass | ign-rgealti; race course |
+| Aigle (Méribel) | red | 33.3 / 37 | 1830–1690 m (course) | 30.4 / 44 / 40 | -2.9 | +6.7 / +3.3 | pass | ign-rgealti; race course |
+| Stade Yannick Richard (Val Thorens) | black | 29 / 45 | 2670–2325 m (course) | 28.1 / 46 / 45 | -0.9 | +1.3 / +0.2 | pass | ign-rgealti; race course |
+| Adrien Théaux (Val Thorens) | red | 11.6 / 50 | 3000–2550 m (course) | 23.2 / 44 / 39 | +11.0 | -6.1 / -10.9 | fail | ign-rgealti; race course |
+| Béranger (Val Thorens) | red | 24 / 43 | 2795–2330 m (course) | 23.0 / 47 / 45 | -1.0 | +3.9 / +2.2 | pass | ign-rgealti; race course |
+| Trolles (Val Thorens) | red | 28 / 44 | whole app run | 15.7 / 24 / 18 | -12.3 | -20.0 / -26.1 | fail | ign-rgealti; race course |
+| Chalets (Val Thorens) | blue | 29 / 40 | 2385–2220 m (course) | 23.9 / 35 / 29 | -5.1 | -5.3 / -10.5 | fail | ign-rgealti; race course |
+| 4 Vents (Les Menuires) | red | 30 / 48 | 2842–2242 m (course) | 32.3 / 54 / 48 | +0.8 | +5.6 / -0.3 | pass | ign-rgealti; race course |
+| Combes (Les Menuires) | red | 27 / 35 | 2510–2260 m (course) | 24.2 / 41 / 32 | -2.8 | +5.5 / -2.7 | pass | ign-rgealti; race course |
+| Petits Creux (Les Menuires) | blue | 27 / 47 | 2225–1860 m (course) | 22.7 / 34 / 31 | -4.3 | -12.9 / -16.4 | pass | ign-rgealti; race course |
+| Peyron (Orelle) | blue | 20 / 34 | 2770–2380 m (course) | 20.2 / 37 / 31 | -0.2 | +3.4 / -2.6 | pass | ign-rgealti; race course |
+| Grand Couloir (Courchevel) | black | 64.9 / 81 | whole app run | 43.0 / 76 / 74 | -21.9 | -5.1 / -7.1 | fail | ign-rgealti |
+| Grand Couloir (Courchevel) | black | – / 85 | whole app run | 43.0 / 76 / 74 | – | -9.1 / -11.1 | fail | ign-rgealti |
+| Couloir Tournier Vertical Xperience (Méribel) | black | 57.7 / 75.4 | whole app run | 50.8 / 77 / 75 | -6.9 | +1.9 / -0.0 | fail | ign-rgealti |
+| Couloir Tournier Vertical Xperience (Méribel) | black | – / 75 | whole app run | 50.8 / 77 / 75 | – | +2.3 / +0.4 | pass | ign-rgealti |
+| Ibex (Méribel) | black | – / 64.9 | whole app run | 42.4 / 74 / 71 | – | +9.3 / +6.1 | fail | ign-rgealti |
+| Jockeys (Courchevel) | black | 45 / – | whole app run | 37.7 / 54 / 42 | -7.3 | – / – | fail | ign-rgealti |
+| Masse (Les Menuires) | black | 37.5 / – | whole app run | 37.0 / 56 / 53 | -0.5 | – / – | derived, pass | ign-rgealti; avg derived from official length / drop |
+| Rocher Noir (Les Menuires) | black | 35.7 / – | whole app run | 37.1 / 67 / 54 | -1.0 | – / – | derived, pass | ign-rgealti; avg derived from official length / drop |
+| Combe de Rosaël (Orelle) | black | 25 / – | whole app run | 34.2 / 63 / 54 | +7.3 | – / – | derived, fail | ign-rgealti; avg derived from official length / drop |
+| Combe du Vallon (Méribel) | red | 29.6 / – | whole app run | 31.3 / 50 / 45 | +0.3 | – / – | derived, pass | ign-rgealti; avg derived from official length / drop |
+| Léo Lacroix Haut (Les Menuires) | black | 59.7 / – | whole app run | 30.3 / 63 / 58 | -29.4 | – / – | derived, fail | ign-rgealti; avg derived from official length / drop |
+
+Derived check (les-3-vallees): **4 of 4** runs whose official drop ÷ official length is within ±5 points of ours (official figures from research/runs_official.json; not a published gradient, and the official line can be longer or shorter than the app's).
+
+| Run | Colour | Official length, drop | Official avg % | Our length | Our avg % | Diff | Official top–bottom / ours (m) | Result |
+|---|---|---|---|---|---|---|---|---|
+| Eclipse (Courchevel) | black | 3300 m, 970 m | 29.4 | 2914 m | 32.0 | +1.1 | – | pass |
+| Combe du Vallon (Méribel) | red | 3382 m, 1000 m | 29.6 | 3053 m | 31.3 | +0.3 | 2952–None / 2893–1937 | pass |
+| Masse (Les Menuires) | black | 800 m, 300 m | 37.5 | 689 m | 37.0 | -0.5 | – | pass |
+| Rocher Noir (Les Menuires) | black | 1400 m, 500 m | 35.7 | 1366 m | 37.1 | -1.0 | – | pass |
+
+Steeper than the colour suggests (blue/green/path with max > 30% or pitch50 > 27%; red with max > 45%): 172 named runs, steepest 30 shown (the full list: run_facts.py --check)
+
+| Run | Colour | Avg % | Max % (20 m) | Pitch 50 m % | Terrain |
+|---|---|---|---|---|---|
+| BK Park (Les Menuires) | blue | 20 | 76 | 63 | ign-rgealti |
+| Mauriennaise (Orelle) | red | 27 | 66 | 63 | ign-rgealti |
+| Cime (Val Thorens) | red | 15 | 64 | 50 | ign-rgealti |
+| Jean Pachod (Courchevel) | red | 26 | 62 | 52 | ign-rgealti |
+| Rochers (Les Menuires) | red | 34 | 59 | 54 | ign-rgealti |
+| Jantzen (Courchevel) | red | 35 | 58 | 54 | ign-rgealti |
+| Petit Dou (Courchevel) | red | 37 | 58 | 54 | ign-rgealti |
+| Boix Vives (Courchevel) | red | 27 | 57 | 54 | ign-rgealti |
+| Corniche (Val Thorens) | red | 15 | 57 | 54 | ign-rgealti |
+| Falaise (Val Thorens) | red | 26 | 57 | 52 | ign-rgealti |
+| Renard (Méribel) | red | 32 | 56 | 55 | ign-rgealti |
+| Bouc Blanc (La Tania) | red | 27 | 55 | 53 | ign-rgealti |
+| Dou du Midi (Courchevel) | red | 28 | 55 | 52 | ign-rgealti |
+| Mur Rouge (Les Menuires) | red | 39 | 54 | 52 | ign-rgealti |
+| Chamois - 2 (Méribel) | red | 27 | 54 | 52 | ign-rgealti |
+| Médaille (Val Thorens) | red | 31 | 54 | 52 | ign-rgealti |
+| 4 Vents (Les Menuires) | red | 32 | 54 | 51 | ign-rgealti |
+| Eterlou (Méribel) | red | 29 | 53 | 51 | ign-rgealti |
+| Julie (Méribel) | red | 26 | 53 | 52 | ign-rgealti |
+| Marmottes (Courchevel) | red | 37 | 53 | 51 | ign-rgealti |
+| Mauduit - 3 (Méribel) | red | 30 | 53 | 51 | ign-rgealti |
+| Park City (Courchevel) | red | 20 | 52 | 48 | ign-rgealti |
+| Marmotte (Méribel) | blue | 26 | 52 | 51 | ign-rgealti |
+| David Douillet Haut (Les Menuires) | red | 30 | 52 | 50 | ign-rgealti |
+| Combe Saulire (Courchevel) | red | 27 | 52 | 50 | ign-rgealti |
+| Loze (Courchevel) | red | 29 | 52 | 50 | ign-rgealti |
+| Asters (Val Thorens) | red | 30 | 52 | 49 | ign-rgealti |
+| Little Himalaya (Méribel) | green | 19 | 52 | 44 | ign-rgealti |
+| Marcassin (Méribel) | red | 32 | 51 | 50 | ign-rgealti |
+| Croissant (Val Thorens) | red | 21 | 51 | 45 | ign-rgealti |
+
+Gentler than the colour suggests (black, longer than 200 m, max under 30%): 0
+
