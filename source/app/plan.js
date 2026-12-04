@@ -68,6 +68,26 @@ const css=document.createElement('style');css.textContent=`
 #planp .mem{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#planp .mem button{min-height:0;box-shadow:none;border:0;font:inherit;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08);opacity:.55;font-style:italic;color:inherit;cursor:pointer}#planp .mem button[data-sure]{opacity:1;font-style:normal;background:rgba(200,30,30,.12);color:#b42318}#planp .mem span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:12px;background:rgba(15,76,129,.08)}
 #planp .mem span.ph{opacity:.55;font-style:italic}
 #planp .sep{height:1px;background:rgba(15,76,129,.12);margin:8px 0}
+#planp .mehd{justify-content:flex-start;gap:12px;margin:2px 0 12px}
+#planp .meav{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow,none);color:var(--sub,#5b6773);font:800 19px Archivo,sans-serif}
+#planp .meav.in{background:#7c3aed;color:#fff}#planp .meav .ic{width:28px;height:28px}
+#planp .men{min-width:0}#planp .men h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#planp .men small{display:block;font-size:13px;color:var(--sub,#5b6773);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#planp .meprefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#planp .mep{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow,none);min-width:0}
+#planp .mep small{display:block;font-size:11.5px;font-weight:700;color:var(--sub,#5b6773);text-transform:uppercase;letter-spacing:.04em}
+#planp .mep b{display:block;font:800 15px/1.25 Archivo,sans-serif;margin-top:2px;overflow-wrap:anywhere}#planp .mep b.unset{color:var(--sub,#5b6773);font-weight:700}
+#planp .meedit{width:100%;min-height:44px;margin:10px 0 4px;border-radius:22px;background:rgba(15,76,129,.09);box-shadow:var(--g-soft-shadow,none);color:var(--accent);font:700 15px Archivo,sans-serif}#planp .meedit:disabled{opacity:.6}
+#planp .mesec{font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub,#5b6773);margin:16px 2px 6px}
+#planp .merow{margin:0 0 8px;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow,none)}
+#planp .merow .av{background:var(--g-tint,var(--accent));box-shadow:var(--g-tint-shadow,none)}#planp .merow .av .ic{color:#fff;width:22px;height:22px}#planp #meDay .av{background:#1d6b3a;box-shadow:none}
+#planp .merow .go{font-size:22px;color:var(--sub,#5b6773)}
+#planp .mein{margin:14px 0 4px;padding:12px;border-radius:16px;background:rgba(15,76,129,.06)}#planp .mein p{margin:0 0 8px;font-size:13.5px;line-height:1.35}#planp .mein .pri{width:100%;min-height:46px;border-radius:23px}
+#planp .urow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:14px;font-weight:600}
+#planp .useg{display:flex;flex:none;background:rgba(15,76,129,.08);border-radius:20px;padding:3px;gap:2px}
+#planp .useg button{min-height:34px;padding:0 14px;border-radius:17px;box-shadow:none;background:transparent;font-size:13px;font-weight:700}
+#planp .useg button.on{background:var(--g-tint,var(--accent));color:#fff;box-shadow:var(--g-tint-shadow,none)}
+#planp .who button.pri{background:var(--g-tint,var(--accent));color:#fff}
+
 `;document.head.appendChild(css);
 const pp=document.createElement('div');pp.id='planp';pp.className='pill panel hide';document.body.appendChild(pp);
 
@@ -114,6 +134,8 @@ function apAcceptScreen(host,yes,no){host.innerHTML=`<div class="ph apacc"><h3>A
   <ul class="aprules">${AP_RULES.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   <button class="pri" id="apYes">I understand and accept</button><button class="lnk" id="apNo">Not now</button>`;
  host.querySelector('#apYes').onclick=()=>{lsSet(AP_KEY,'1');yes&&yes()};host.querySelector('#apNo').onclick=()=>{no&&no()}}
+// A phone with no level of its own takes the one on your group profile (Advanced Plus only once its rules are accepted here).
+function skillFromProfile(){const m=me();if(mySkill()||!m||!m.skill)return;let k=m.skill==='expert'?'advanced_plus':m.skill;if(k==='advanced_plus'&&!apAccepted())k='advanced';if(SKILLS.some(s=>s[0]===k))setMySkill(k)}
 function setMySkill(k){lsSet(SKK,k||null);if(typeof SkiDay!=='undefined'&&SkiDay.setLevel)SkiDay.setLevel(k);window.dispatchEvent(new Event('skill'))}
 // ---------- gear (skis / snowboard): profile is the source of truth, cached on the device (urc_gear) ----------
 const GPK='urc_gear_pending';
@@ -123,9 +145,9 @@ async function gearSync(m){const P=m.profile;
  if(P.gear){setGear(P.gear,true);plan.needGear=false}
  else if(plan.askGear||plan.needGear)plan.needGear=true;
  plan.askGear=false}
-function gearChosen(k){if(!authed()||!plan.me)return;lsSet(GPK,k);api('update_me',{gear:k}).then(()=>{lsSet(GPK,null);if(plan.me)plan.me.profile.gear=k;if(plan.view==='account'&&!pp.classList.contains('hide'))renderAccount()}).catch(()=>{})}
+function gearChosen(k){if(!authed()||!plan.me)return;lsSet(GPK,k);api('update_me',{gear:k}).then(()=>{lsSet(GPK,null);if(plan.me)plan.me.profile.gear=k;if(!pp.classList.contains('hide')&&(plan.view==='account'||plan.view==='me'))renderPlan()}).catch(()=>{})}
 function renderGearAsk(){pp.innerHTML=`<div class="ph"><h3>One quick question</h3></div><p class="sub">Skis or snowboard? We'll remember it for next time. You can change it any time in your account.</p>
-  <div class="who"><button id="gaSki">Skis</button><button id="gaBoard">Snowboard</button></div><p class="note" id="pMsg"></p>`;
+  <div class="who"><button id="gaSki"${lsGet('urc_gear')==='ski'?' class="pri"':''}>Skis</button><button id="gaBoard"${lsGet('urc_gear')==='board'?' class="pri"':''}>Snowboard</button></div><p class="note" id="pMsg"></p>`;
  const pick=async k=>{pp.querySelectorAll('button').forEach(b=>b.disabled=true);setGear(k,true);try{await api('update_me',{gear:k});plan.me.profile.gear=k;lsSet(GPK,null)}catch(e){lsSet(GPK,k)}go(activeTrip()?'plan':'groups')};
  $('gaSki').onclick=()=>pick('ski');$('gaBoard').onclick=()=>pick('board')}
 async function planLoad(){plan.err='';
@@ -140,6 +162,7 @@ async function planLoad(){plan.err='';
   if(!activeTrip()&&plan.trips.length)lsSet(GK,plan.trips[0].id);
   if(activeTrip()){const d=await api('load',{trip_id:lsGet(GK)});plan.data=d;lsSet(CK,JSON.stringify(d));syncShare()}else{plan.data=null;syncShare()}}
  catch(e){plan.err=e.message}
+ skillFromProfile();
  if(plan.needGear&&plan.me&&plan.view!=='claim'){plan.needGear=false;plan.view='gear'}
  renderPlan()}
 
@@ -191,7 +214,7 @@ function renderShareCard(){const el=document.getElementById('pShare');if(!el)ret
   <p class="note" style="margin:2px 0">Server: ${S.last_hour||0} points in the last hour (${S.last_hour_bg||0} in background) · last received ${t(S.last_received)}</p>`:''}`;
  $('pShareT').onclick=async()=>{const b=$('pShareT');b.disabled=true;try{await api('set_sharing',{trip_id:plan.data.trip.id,on:!on});m.sharing=!on;if(!on)startShare(plan.data.trip.id);else stopShare();refreshShareStatus()}catch(e){share.lastErr=e.message}b.disabled=false;renderShareCard()}}
 
-function openPlan(view){if(view)plan.view=view;pp.classList.remove('hide');$('bPlan').classList.add('on');$('routep').classList.add('hide');$('bRoute').classList.remove('on');renderPlan();planLoad();
+function openPlan(view){if(view)plan.view=view;else if(plan.view==='me'||plan.view==='prefs')plan.view='plan';pp.classList.remove('hide');$('bPlan').classList.add('on');$('routep').classList.add('hide');$('bRoute').classList.remove('on');renderPlan();planLoad();
  clearInterval(plan.timer);plan.timer=setInterval(()=>{if(!pp.classList.contains('hide')&&plan.view==='plan'&&!plan.edit&&authed())planLoad()},30000)}
 function closePlan(){pp.classList.add('hide');$('bPlan').classList.remove('on');clearInterval(plan.timer)}
 const go=v=>{plan.view=v;plan.edit=null;renderPlan()};
@@ -201,6 +224,8 @@ const errP=()=>plan.err?`<p class="warn">${esc(plan.err)}</p>`:'';
 function renderPlan(){
  if(plan.edit&&typeof plan.edit==='object')return renderForm(plan.edit);
  if(plan.view==='areas')return renderAreas();
+ if(plan.view==='me')return renderMe();
+ if(plan.view==='prefs')return renderPrefs();
  if(!authed())return renderSignIn();
  if(!plan.me){pp.innerHTML=`<div class="ph"><h3>Your group</h3></div><p class="note">${esc(plan.err||'Loading…')}</p>`;return}
  if(plan.view==='gear')return renderGearAsk();
@@ -258,13 +283,13 @@ function renderClaim(){const C=plan.claim;
  pp.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('claim_member',{trip_id:C.trip.id,profile_id:b.dataset.c});plan.claim=null;plan.view='plan';showToast('Welcome, '+b.textContent);await planLoad();if(/^Rider \d|^Jimbo$/.test(b.textContent))go('account')}catch(e){$('pMsg').textContent=e.message;b.disabled=false}});
  $('cNew').onclick=()=>{plan.claim=null;go('plan')}}
 function renderAccount(){const P=plan.me.profile,m=me()||{};
- pp.innerHTML=`<div class="ph"><h3>Account</h3><button id="pBackG">Done</button></div><p class="sub">Signed in as ${esc(plan.me.email)}</p>
+ pp.innerHTML=`<div class="ph"><h3>Edit profile</h3><button id="pBackG">Done</button></div><p class="sub">Signed in as ${esc(plan.me.email)}</p>
   <label for="aName">Your name (what your group sees)</label><input id="aName" maxlength="40" value="${esc(P.name)}">
   <div class="two"><select id="aGear"><option value="">Skis or board?</option><option value="ski">Skis</option><option value="board">Snowboard</option></select>
   <select id="aSkill"><option value="">Level?</option>${SKILLS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
   <p class="note" id="aSkillNote" style="margin:4px 0 0"></p>
   <button class="pri" id="aSave">Save</button><p class="note" id="pMsg"></p>
-  <div id="pStrava" class="card" style="display:block;cursor:default"></div><div class="sep"></div>
+  <div id="pStrava" class="card" style="display:block;cursor:default"></div>${unitsRow()}<div class="sep"></div>
   <button class="lnk" id="aGroups">Your groups</button><button class="lnk" id="aAreas">Ski areas</button><button class="lnk" id="aOut" style="color:#b42318">Sign out</button><button class="lnk" id="aDel" style="color:#b42318;background:transparent">Delete my account</button>`;
  $('aGear').value=P.gear||m.gear||gear.kind;$('aSkill').value=plan.apPick||(m.skill==null||m.skill==='expert'||(m.skill==='advanced'&&mySkill()==='advanced_plus')?mySkill():m.skill);plan.apPick=null;
  const skNote=()=>{$('aSkillNote').textContent=$('aSkill').value==='advanced_plus'?AP_LINE+'. Ski days also count off-piste descents as runs, and the off-piste conditions brief appears on the map.':''};skNote();
@@ -273,15 +298,69 @@ function renderAccount(){const P=plan.me.profile,m=me()||{};
   if(v==='advanced_plus'&&!apAccepted()){const name=$('aName').value,g=$('aGear').value,back=skWas;
    apAcceptScreen(pp,()=>{plan.apPick='advanced_plus';renderAccount();$('aName').value=name;$('aGear').value=g;skNote()},()=>{plan.apPick=back||'';renderAccount();$('aName').value=name;$('aGear').value=g});return}
   skWas=v;skNote()};
- $('pBackG').onclick=()=>go(activeTrip()?'plan':'groups');$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
+ bindUnits();$('pBackG').onclick=()=>{const b=plan.back;plan.back=null;go(b||(activeTrip()?'plan':'groups'))};$('aGroups').onclick=()=>go('groups');$('aAreas').onclick=()=>go('areas');
  $('aSave').onclick=async()=>{const sk=$('aSkill').value||null;setMySkill(sk);
   // until the server knows "advanced_plus" (db/migrations/015), save it on this phone and show the group "advanced"
   const up=k=>api('update_me',{name:$('aName').value,gear:$('aGear').value||null,skill:k});
   try{try{await up(sk)}catch(e){if(sk==='advanced_plus'&&/skill/i.test(e.message))await up('advanced');else throw e}$('pMsg').textContent='Saved.';if($('aGear').value)setGear($('aGear').value,true);await planLoad();if(plan.view==='account')renderAccount()}catch(e){$('pMsg').textContent=e.message}};
  $('aDel').onclick=async()=>{const b=$('aDel');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to permanently delete your account';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete my account'}},5000);return}
-  stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Your account has been deleted')};
+  stopShare();try{await api('delete_account',{confirm:'DELETE'})}catch(e){$('pMsg').textContent=e.message;return}lsSet(AK,null);lsSet(CK,null);lsSet(GK,null);plan.me=plan.trips=plan.data=null;plan.view=plan.back==='me'?'me':'plan';plan.back=null;renderPlan();showToast('Your account has been deleted')};
  renderStravaCard();svRefresh();
- $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view='plan';renderPlan();showToast('Signed out')}}
+ $('aOut').onclick=async()=>{stopShare();try{await api('auth_signout')}catch(e){}lsSet(AK,null);lsSet(CK,null);plan.me=plan.trips=plan.data=null;plan.view=plan.back==='me'?'me':'plan';plan.back=null;renderPlan();showToast('Signed out')}}
+// ---------- profile hub: what the person button (top right of the search bar) opens ----------
+// Who you are, your preferences at a glance (skis or board, level, units), the planning actions (Plan my day, Plan a trip,
+// Find a stay, Ski days) and Edit profile. Signed out it shows the preferences kept on this phone and a way to sign in.
+// The actions that open other panels go through window.__hub (ui.js), so the sheet's Back button returns here.
+const PHONE=()=>NAT||innerWidth<768;
+const skillName=k=>(SKILLS.find(s=>s[0]===k)||[])[1]||'';
+function myLevel(){const m=me(),d=mySkill();if(d)return d;const k=m&&m.skill;return k==='expert'?'advanced_plus':k||''}
+const unitsTxt=()=>(units.t==='f'?'°F':'°C')+' · '+(units.d==='i'?'Imperial':'Metric');
+const hubIc=n=>`<span class="ic" style="--ic:var(--i-${n})"></span>`;
+function renderMe(){const signed=authed(),M=plan.me,P=M&&M.profile,name=P&&P.name,lv=myLevel(),g=(P&&P.gear)||gear.kind,d=plan.data,t=signed&&activeTrip()&&d&&d.trip;
+ const row=(id,icn,b,sm)=>`<button class="card merow" id="${id}"><span class="av">${hubIc(icn)}</span><span><b>${b}</b><small>${sm}</small></span><span class="go" aria-hidden="true">›</span></button>`;
+ pp.innerHTML=`<div class="ph mehd"><span class="meav${name?' in':''}">${name?esc(initials(name)):hubIc('person')}</span><span class="men"><h3>${esc(name||(signed?'Your profile':'You'))}</h3><small>${signed?esc(M?M.email:(lsGet(EK)||'Signed in')):'Not signed in'}</small></span></div>
+  <div class="meprefs" aria-label="Your preferences">
+   <div class="mep"><small>Rides</small><b>${g==='board'?'Snowboard':'Skis'}</b></div>
+   <div class="mep"><small>Level</small><b${lv?'':' class="unset"'}>${esc(skillName(lv)||'Not set')}</b></div>
+   <div class="mep"><small>Units</small><b>${unitsTxt()}</b></div>
+  </div>
+  <button class="meedit" id="meEdit"${signed&&!M?' disabled':''}>${signed?(M?'Edit profile':'Loading…'):'Edit preferences'}</button>
+  <div class="mesec">Plan</div>
+  ${row('meDay','dayp','Plan my day','A timed ski day for your level, with lunch')}
+  ${row('meTrip','cal','Plan a trip',t?esc(t.name)+' · '+esc(dateRange(t.start_date,t.end_date)):signed?'Create a group for your trip, or join one':'Plan with your group: sign in to start')}
+  ${row('meStay','bed','Find a stay','Places to stay on Booking.com and Airbnb')}
+  <div class="mesec">On the mountain</div>
+  ${row('meDays','days','Ski days','Your recorded days, run by run')}
+  ${signed?'':`<div class="mein"><p>Your preferences are kept on this ${PHONE()?'phone':'device'}. Sign in to plan with your group and keep them on your profile.</p><button class="pri" id="meSignIn">Sign in</button></div>`}
+  <div class="sep"></div>${signed?'<button class="lnk" id="meGroups">Your groups</button>':''}<button class="lnk" id="meAreas">Ski areas</button>`;
+ const hub=k=>{if(window.__hub)window.__hub(k)};
+ $('meEdit').onclick=()=>{if(signed){if(!plan.me)return;plan.back='me';go('account')}else go('prefs')};
+ $('meDay').onclick=()=>hub('day');$('meDays').onclick=()=>hub('days');
+ $('meStay').onclick=()=>hub('stay');
+ $('meTrip').onclick=()=>go('plan');
+ if($('meSignIn'))$('meSignIn').onclick=()=>{plan.step='email';go('plan')};
+ if($('meGroups'))$('meGroups').onclick=()=>go('groups');$('meAreas').onclick=()=>go('areas')}
+// Find a stay from the hub: the group's dates and size when its trip is still ahead (like the plan's "Where are you staying?").
+function hubStayPre(){const d=plan.data,t=authed()&&activeTrip()&&d&&d.trip;if(!t||!(!t.start_date||t.start_date>romeToday()))return null;return{in:t.start_date,out:t.end_date,n:d.members.length,name:t.name}}
+// Units, shared by Edit profile and the phone-only preferences (the Map panel has the same switches).
+const unitsRow=()=>`<div class="urow"><span>Temperature</span><div class="useg" data-u="t"><button data-v="c">°C</button><button data-v="f">°F</button></div></div>
+  <div class="urow"><span>Distance &amp; speed</span><div class="useg" data-u="d"><button data-v="m">Metric</button><button data-v="i">Imperial</button></div></div>`;
+function bindUnits(){const sync=()=>pp.querySelectorAll('[data-u]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===units[g.dataset.u])));
+ pp.querySelectorAll('[data-u] button').forEach(b=>b.onclick=()=>{setUnits(b.parentElement.dataset.u,b.dataset.v);sync()});sync()}
+// Signed out: skis or board, level and units, kept on this phone. Every tap saves; Done goes back to the hub.
+function renderPrefs(){const lv=mySkill();
+ pp.innerHTML=`<div class="ph"><h3>Preferences</h3><button id="pBackG">Done</button></div><p class="sub">Kept on this ${PHONE()?'phone':'device'}. Sign in to keep them on your profile too.</p>
+  <label>Skis or snowboard</label><div class="who"><button data-g="ski">Skis</button><button data-g="board">Snowboard</button></div>
+  <label for="aSkill">Your level</label><select id="aSkill"><option value="">Not set</option>${SKILLS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select>
+  <p class="note" id="aSkillNote" style="margin:4px 0 0"></p>${unitsRow()}`;
+ const gsync=()=>pp.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('pri',b.dataset.g===gear.kind));gsync();
+ pp.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{setGear(b.dataset.g);gsync()});
+ $('aSkill').value=plan.apPick||lv;plan.apPick=null;
+ const skNote=()=>{$('aSkillNote').textContent=$('aSkill').value==='advanced_plus'?AP_LINE+'. Ski days also count off-piste descents as runs, and the off-piste conditions brief appears on the map.':''};skNote();
+ $('aSkill').onchange=()=>{const v=$('aSkill').value;
+  if(v==='advanced_plus'&&!apAccepted()){apAcceptScreen(pp,()=>{setMySkill(v);renderPrefs()},()=>renderPrefs());return}
+  setMySkill(v||null);skNote()};
+ bindUnits();$('pBackG').onclick=()=>go('me')}
 // Ski areas (the area picker): every map in SkiTrip. Website: the region index inlined in the page (works offline). App:
 // the area list from areas.js (the catalogue last fetched from the server, else the built-in list), and per area whether
 // it is kept on the phone: "Downloaded" with Remove, or its download size with Download, a progress bar while it

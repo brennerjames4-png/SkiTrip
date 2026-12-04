@@ -36,9 +36,10 @@ const isPhone=()=>innerWidth<768;
 const B=document.body;B.dataset.mode='over';
 
 // ---------- build the shell ----------
-const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Account and groups" title="Account and groups"><span>${ic('person')}</span></button>`);
+const sbox=el('div',{id:'sbox',role:'search'},`${ic('search')}<input id="sq" type="search" placeholder="Search the ski area" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the ski area"><button id="sClr" aria-label="Clear search">${ic('close')}</button><button id="sDir" aria-label="Directions" title="Directions">${ic('dir')}</button><button id="sMe" aria-label="Your profile" title="Your profile"><span>${ic('person')}</span></button>`);
 const sugg=el('div',{id:'sugg',role:'listbox'});
-const CHIPS=[['favs','My places','home'],['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift'],['days','Ski days','days'],['plan','Your plan','cal']];
+// The chip row is for finding things on the map. Plan my day, Plan a trip and Ski days live in the profile hub (the person button).
+const CHIPS=[['favs','My places','home'],['apres','Après','apres'],['huts','Huts','hut'],['spots','Town spots','food'],['runs','Runs','run'],['lifts','Lifts','lift']];
 const chips=el('div',{id:'chips'},CHIPS.map(([k,l,i])=>`<button data-c="${k}">${ic(i)}${l}</button>`).join(''));
 const sheet=el('div',{id:'sheet','aria-label':'Details'},`<div id="shGrab" aria-hidden="true"></div><div id="shBar"><button id="shBack" aria-label="Back">${ic('back')}</button><button id="shClose" aria-label="Close">${ic('close')}</button></div><div id="shBody"></div>`);
 const listp=el('div',{id:'listp',class:'pill panel hide'});
@@ -59,7 +60,7 @@ lyr.appendChild($('legend'));
  lyr.appendChild(set);
  const sync=()=>{set.querySelectorAll('[data-u]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===units[g.dataset.u])));
   $('uNote').textContent=units.d==='i'?'Heights in feet, distances in feet and miles, speeds in mph.':'Heights in metres, distances in metres and km, speeds in km/h.'};
- set.querySelectorAll('[data-u] button').forEach(b=>b.onclick=()=>{setUnits(b.parentElement.dataset.u,b.dataset.v);sync()});sync()}
+ set.querySelectorAll('[data-u] button').forEach(b=>b.onclick=()=>{setUnits(b.parentElement.dataset.u,b.dataset.v);sync()});sync();addEventListener('units',sync)}
 addEventListener('units',()=>{IDX=null});
 addEventListener('live',()=>{if(!listp.classList.contains('hide')&&(curList==='runs'||curList==='lifts'))renderList(curList);if(card.dataset.k==='run'||card.dataset.k==='lift')showCard(card.dataset.k,card.dataset.i)});
 lyr.appendChild(el('p',{class:'note lvleg'},(REG.live?'Faded runs and lifts are closed today (live from the lift company; season dates when there is no live reading).':'Faded runs and lifts are closed today, going by the season dates. There is no live lift status for this area yet.')));lyr.appendChild(el('button',{class:'lnk',id:'lyrAreas'},'All ski areas'));lyr.appendChild(el('button',{class:'lnk',id:'lyrHelp'},'About this map and skis / board'));
@@ -86,7 +87,7 @@ renderer.domElement.addEventListener('pointerdown',()=>{tw=null},true);
 
 // ---------- sheet manager ----------
 const PAGES=[card,$('routep'),$('planp'),listp];
-let active=null,hist=[],snap='half',restoring=false;
+let active=null,hist=[],snap='half',restoring=false,fromHub=false;
 const SNAP=()=>({peek:Math.min(220,Math.round(innerHeight*.3)),half:Math.round(innerHeight*.52),full:sheet.offsetHeight||Math.round(innerHeight*.9)});
 function setSnap(s){if(isPhone())snap=s;const h=isPhone()?SNAP()[snap]:0;R.setProperty('--sheetH',h+'px');sheet.classList.toggle('full',snap==='full'||!isPhone());B.classList.toggle('sheet-tall',isPhone()&&snap!=='peek')}
 function openSheet(s){B.classList.add('sheet-open');setSnap(isPhone()?s:'full')}
@@ -95,7 +96,7 @@ function hidePage(p){if(!p)return;p.classList.add('hide');if(p===card)card.datas
 const defSnap=p=>p===card?'half':p.id==='routep'?'half':'half';
 const sheetObs=new MutationObserver(recs=>{const shown=recs.filter(r=>/\bhide\b/.test(r.oldValue||'')&&!r.target.classList.contains('hide')).map(r=>r.target);
  if(shown.length){const p=shown[shown.length-1],prev=active;
-  if(restoring)restoring=false;else if(prev===listp&&p===card)hist.push(listp);else if(p!==card||prev!==card)hist=[];
+  if(restoring)restoring=false;else if(prev===listp&&p===card)hist.push(listp);else if(fromHub&&p===listp){hist=[prev]}else if(p!==card||prev!==card)hist=[];fromHub=false;
   active=p;PAGES.forEach(q=>{if(q!==p&&!q.classList.contains('hide'))hidePage(q)});
   sheet.classList.toggle('can-back',hist.length>0);setChip(p===listp?curList:p.id==='planp'?'plan':null);
   if(!B.classList.contains('sheet-open'))openSheet(defSnap(p));else if(isPhone()&&snap==='peek'&&p!==prev)setSnap(defSnap(p));
@@ -106,7 +107,7 @@ function fitCard(){if(!isPhone()||snap!=='half')return;requestAnimationFrame(()=
 new MutationObserver(()=>{if(active===card){shBody.scrollTop=0;fitCard()}}).observe(card,{childList:true});
 PAGES.forEach(p=>sheetObs.observe(p,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
 $('shClose').onclick=()=>hidePage(active);
-$('shBack').onclick=()=>{const p=hist.pop();if(!p)return;restoring=true;p.classList.remove('hide')};
+$('shBack').onclick=()=>{const p=hist.pop();if(!p)return;restoring=true;if(p.id==='planp'){openPlan(plan.view);if(isPhone())requestAnimationFrame(()=>setSnap('full'))}else p.classList.remove('hide')};
 // Route results arrive while the sheet may be collapsed: lift it so the steps show.
 new MutationObserver(()=>{if(active&&active.id==='routep'&&isPhone()&&snap==='peek'&&$('rOut').innerHTML)setSnap('half')}).observe($('rOut'),{childList:true});
 
@@ -152,7 +153,7 @@ function search(q){const n=norm(q).trim();
  if(!n){shown=[];const ex=extras();let h='';
   if(hasMe)ex.unshift({t:'You are here',s:'Your saved position',ic:'locate',go:()=>fly(st.pos.x,st.pos.z,1500)});
   ex.forEach(r=>shown.push(r));
-  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:k==='plan'?'The trip\'s day-by-day plan':k==='days'?'Your recorded days, run by run':'Browse the list',ic:i,go:()=>openList(k)}));
+  CHIPS.forEach(([k,l,i])=>shown.push({t:l,s:'Browse the list',ic:i,go:()=>openList(k)}));
   h=(ex.length?'<div class="shead">Yours</div>'+ex.map((r,i)=>rowHTML(r,i)).join(''):'')+'<div class="shead">Browse</div>'+shown.slice(ex.length).map((r,i)=>rowHTML(r,i+ex.length)).join('');
   sugg.innerHTML=h;sugg.classList.add('show');return}
  const words=n.split(/\s+/);
@@ -263,7 +264,11 @@ window.__gps=gps;
 fLayers.onclick=()=>lyr.classList.toggle('show');
 lyr.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$(b.dataset.m).click();lyr.classList.remove('show')});
 $('lyrHelp').onclick=()=>{lyr.classList.remove('show');$('bHelp').click()};$('lyrAreas').onclick=()=>{lyr.classList.remove('show');openPlan('areas')};
-$('sMe').onclick=()=>{closeSugg();openPlan(authed()?(activeTrip()?'account':'groups'):'plan')};
+// The person button opens the profile hub (plan.js renderMe) as a full sheet on a phone; tap again to close it.
+$('sMe').onclick=()=>{closeSugg();const pp=$('planp');if(!pp.classList.contains('hide')&&plan.view==='me'){hidePage(pp);return}openPlan('me');if(isPhone())requestAnimationFrame(()=>setSnap('full'))};
+// The hub's actions: the sheet swaps panel in place and Back returns to the hub.
+window.__hub=k=>{const pp=$('planp');fromHub=!pp.classList.contains('hide')&&plan.view==='me';
+ if(k==='day')openDayPlan();else if(k==='days')openDays();else if(k==='stay')openTrip(hubStayPre());setTimeout(()=>{fromHub=false},0)};   // the sheet watcher reads fromHub first (it runs before timers)
 // Account button shows your initials once signed in.
 (function meBtn(){const b=$('sMe');const n=authed()&&plan.me&&plan.me.profile&&plan.me.profile.name;b.classList.toggle('in',!!n);const h=n?initials(n):ic('person');if(b._h!==h){b._h=h;b.firstChild.innerHTML=h}setTimeout(meBtn,1500)})();
 backMap.onclick=()=>$('bOver').click();
