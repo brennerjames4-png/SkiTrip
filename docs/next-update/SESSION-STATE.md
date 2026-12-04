@@ -3,14 +3,15 @@
 Read this first, then `docs/next-update/PLAN.md` (the plan, sections 1–13).
 
 ## Now
+- **Session 5 finished (4 Dec 2026): waiting for the owner's go-ahead to release.** origin/main 6034614 merged (d8e6bf3), D's migration renumbered to **016**, voice-mute guard re-added (a52ac98), full regression passed (`REGRESSION.md`), iOS test build compiles, screenshots `screens/S5-*.jpg`, migrations and release order in `MIGRATIONS.md`, handback `ski-app-next-update-handback.md` (all decisions waiting). Still nothing pushed, deployed or applied on Neon.
 - **Session 4 finished (3 Dec 2026).** C Day Planner is built for all five live areas, verified (fresh Verifier: FAIL, fixes, FAIL on a regression, fixes, round 3 PASS) and merged into `release/next-update` locally (8041716).
 - Session 3 finished (3 Dec 2026): B Advanced Plus merged (b32af87).
-- Next: **Session 5**: full regression, screenshots, release prep (incl. the migration renumbering below), migrations list, handback; then wait for the owner's go-ahead.
+- Next: the owner's answers to the handback's decisions and the release go-ahead. No session 6 is planned: the release steps are in `MIGRATIONS.md`.
 
 ## Branches (all LOCAL: nothing pushed, nothing deployed, no migration applied)
 | Branch | Worktree | Latest | What |
 |---|---|---|---|
-| `release/next-update` | `.worktrees/next-update` | this commit (on top of 8041716) | the update's release branch, from origin/main 94ba5b4. Holds D, the Session 1 research, A, E, B and C. PRs/merges go here. |
+| `release/next-update` | `.worktrees/next-update` | Session 5 handback commit (on top of 64c4c6d) | the update's release branch, from origin/main 94ba5b4, origin/main 6034614 merged in Session 5. Holds D, the Session 1 research, A, E, B and C. PRs/merges go here. |
 | `next/small-items` | (merged) | 9c415a1 | D: refresh, delete/leave group, seat warnings |
 | `next/run-facts` | `.worktrees/run-facts` | 959fce8 (merged as 6a536cd) | A: run facts |
 | `next/live-weather` | `.worktrees/live-weather` | 05c872a (merged as de3067c) | E: live weather |
@@ -22,7 +23,7 @@ The `run-facts`, `live-weather`, `advanced-plus`, `ap-overlay` and `day-planner`
 
 **Differs from the plan (§3, §9):** as Session 1 said: origin/main is `94ba5b4`, five areas are live (Campiglio, Livigno, Ski Arlberg, Les 3 Vallées, Tignes–Val d'Isère), migrations 005–013 are applied on Neon. D took **014** (not applied). B took **015** `015_advanced_plus.sql` (expert → advanced_plus; idempotent; not applied). **Next free migration on this branch: 016.**
 
-**⚠ Migration number clash (found in Session 3, for Session 5):** `origin/main` moved on to `d58799d` (PR #20 Les 3 Vallées live status, #21 skill update, #22 lift-count fix). #20 added `014_live_reads.sql`, already applied on Neon. This branch's D migration is also `014` (`014_plan_item_party_size.sql`, not applied). When Session 5 merges origin/main into `release/next-update`, renumber D's file to `016_plan_item_party_size.sql` (update `tests/groups/*`, `dev-api.sh`, D docs). 015 is free on main.
+**Migration number clash: DONE in Session 5 (d8e6bf3), D's file is now `016_plan_item_party_size.sql`.** Background: `origin/main` moved on to `d58799d` (PR #20 Les 3 Vallées live status, #21 skill update, #22 lift-count fix). #20 added `014_live_reads.sql`, already applied on Neon. This branch's D migration is also `014` (`014_plan_item_party_size.sql`, not applied). When Session 5 merges origin/main into `release/next-update`, renumber D's file to `016_plan_item_party_size.sql` (update `tests/groups/*`, `dev-api.sh`, D docs). 015 is free on main.
 
 ## Owner answers
 - 2 Dec: **Advanced Plus replaces Expert** (not both).
@@ -71,7 +72,7 @@ The `run-facts`, `live-weather`, `advanced-plus`, `ap-overlay` and `day-planner`
 **Merged checks (de3067c):** runfacts 15, weather 17, live 7, groups 9, areas DB 5, validate_check, app.check, chip check all pass; fresh `publish.py` = committed. `perf_verify.mjs` fails the same 3 checks as before Session 2 (not a regression). Screenshot of the merged run card: `screens/s2-merged-run-card.jpg`.
 
 ## Left
-Session 5 (regression, release prep, handback, migration renumbering above). C should-fix S12 (short days that don't say why) can go in Session 5 if the owner wants it before release.
+The release (owner's go-ahead). C should-fix S12 (short days that don't say why) can go in Session 5 if the owner wants it before release.
 B gaps: no snow rule for 5–15 cm new snow in mild air without sun (falls back to "packed"); many table rows read "low confidence"; the table assumes a generic 30° slope without terrain shade; no Météo-France adapter (French briefs have danger + exposed aspects only, no problems).
 
 ## Owner decisions waiting
@@ -86,7 +87,7 @@ B gaps: no snow rule for 5–15 cm new snow in mild air without sun (falls back 
 8. **Short beginner days:** under the steepest-50 m rule one steep stretch knocks out a whole run, so gentle pieces rarely join into loops (Campiglio beginner ~30 min). Keep, or allow blues with one short steeper stretch for beginners with a "steep section" warning?
 Earlier ones still open: Vorarlberg bulletin permission (Advanced Plus shows Vorarlberg facts only until then); the Météo-France API account; the held French fixtures; an Open-Meteo paid plan once the app charges money.
 
-## Release notes for Session 5 (nothing done yet)
+## Release notes (Session 5 did the merge + renumbering; the rest waits for the owner; order in `MIGRATIONS.md`)
 - Session 4 changed every area's `run_facts.json` (`fit` re-derived): one more re-download per kept area and the 006/009 seeds re-applied with new versions.
 - Order: merge origin/main and renumber D's migration (above) → snapshot → apply D's party-size migration and 015 → re-apply the 006/009 seeds (every area's version changed again in Session 3: region.json `avalanche`, slope.json) → deploy the trip API (it has `weather` and `conditions`) → publish the site / ship the app. The chip says "Weather unavailable" and the brief has no live bulletin until the API is deployed (no phone fallback, by design).
 - Every installed app re-downloads each kept area once more for Session 3 (slope.json adds 53–437 KB).
@@ -108,5 +109,5 @@ None.
 - Local harness: `sh tests/groups/dev-api.sh` (page + API on a throwaway Postgres, `?as=user-a`), main checkout `.claude/launch.json` entry `next-update-dev`, port 8781.
 - `tests/strava` server tests fail on main (Strava actions are parked off main). Not a regression.
 
-## Start prompt for Session 5
+## Start prompt used for Session 5 (kept for reference)
 > Continue the Ski App next update. Work in the existing git worktree `.worktrees/next-update` (branch `release/next-update`), not the main checkout. Read `docs/next-update/PLAN.md` (sections 1–13) and `docs/next-update/SESSION-STATE.md` there. You are Session 5. Confirm the branch state matches SESSION-STATE (`release/next-update` at the Session 4 state commit or later), then do only Session 5's work as planned: full regression (every suite, `perf_verify.mjs`, offline area load, iOS test build), the PLAN §8 screenshot list, release prep (merge origin/main into `release/next-update` and renumber D's migration to 016 as SESSION-STATE says; the release order in "Release notes for Session 5"), the migrations list, and the handback `ski-app-next-update-handback.md` (PLAN §11) with every open owner decision. Nothing is pushed, deployed, published or applied on Neon without the owner's go-ahead; no paid APIs. Finish by waiting for the owner's go-ahead.
