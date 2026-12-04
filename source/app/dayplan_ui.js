@@ -5,10 +5,11 @@
 // italyNow, fmtD, SEASON_N, uTemp, uLen, uAlt, nearestV, LIVE, plan.js's plan/api/ready/planLoad/openPlan/esc/KIND/slugK,
 // nav.js's navSpeak, Conditions, WxPoint). The planning itself is window.__dayplan (pure core, dayplan.js).
 // Shown in the list sheet (like Off-piste and Ski days): curList 'dayplan'.
-// Kept on the phone (per area): the last answers (urc_dp_ans:<slug>) and the last plan until its day has passed
-// (urc_dp_last:<slug>), so the plan works with no signal and survives a reload.
+// Kept on the phone (per area): the last answers (urc_dp_ans:<slug>) and up to 10 plans, each until its day has passed
+// (urc_dp_plans:<slug>, "My plans"), so plans work with no signal and survive a reload. The single kept plan of the first
+// release (urc_dp_last:<slug>) moves into the list once. docs/day-planner-plans/NOTES.md has the shapes.
 {
-const DPK_ANS=RKEY('urc_dp_ans'),DPK_LAST=RKEY('urc_dp_last');
+const DPK_ANS=RKEY('urc_dp_ans'),DPK_LAST=RKEY('urc_dp_last'),DPK_PLANS=RKEY('urc_dp_plans'),DP_CAP=10;
 const DPL=DayPlan.LEVELS,DPN=DayPlan.LEVEL_NAME,dpHM=DayPlan.hm,dpSecs=DayPlan.secs;
 const dpDate=d=>new Date(SEASON0+d*864e5).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});   // (trip.js has its own fmtD in this scope)
 const dpGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},dpSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -48,13 +49,29 @@ const css=document.createElement('style');css.textContent=`
 #listp .dpoff p{margin:6px 0;font-size:13.5px}#listp .dpoff p.w{background:#fde8e6;border-radius:8px;padding:6px 8px;font-weight:700}#listp .dpoff p.g{font-weight:700}
 #listp .dpbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}#listp .dpbar button{min-height:44px;border-radius:22px;padding:0 16px;box-shadow:none;background:var(--tint);color:var(--accent);font:700 14px Archivo,sans-serif}
 #listp .dpbar button.stop{background:#b42318;color:#fff}
+#listp .dpbar button.del{color:#b42318}#listp .dpbar button.del.sure,#listp .dprdel.sure{background:#b42318;color:#fff}
+#listp .dph .dpmine{flex:none;min-height:36px;padding:0 12px;border-radius:18px;background:var(--tint);box-shadow:none;color:var(--accent);font:700 13.5px Archivo,sans-serif}
+#listp .dprows{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+#listp .dprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:var(--tint);border-radius:14px;padding:4px 6px 4px 4px}#listp .dprow.run{box-shadow:inset 0 0 0 2px #1d6b3a}
+#listp .dpopen{flex:1;min-width:0;text-align:left;background:transparent;box-shadow:none;color:var(--ink);padding:8px 10px;min-height:58px;font:800 15px/1.25 Archivo,sans-serif}
+#listp .dpopen small{display:block;font:500 13px/1.3 Archivo,system-ui,sans-serif;color:var(--sub);margin-top:2px}
+#listp .dpopen em{display:inline-block;font:800 11px Archivo,sans-serif;font-style:normal;padding:2px 7px;border-radius:9px;margin:5px 5px 0 0;background:var(--accent);color:#fff}#listp .dpopen em.dpb-run{background:#1d6b3a}
+#listp .dprdel{flex:none;min-height:40px;padding:0 12px;border-radius:20px;background:#fff;box-shadow:none;color:#b42318;font:700 13px Archivo,sans-serif}
+#listp .dpdelbox{flex-basis:100%;background:#fff;border:2px solid #b42318;border-radius:12px;padding:10px 12px;margin:6px 0 4px}#listp .dpdelbox b{display:block;font-size:15px}#listp .dpdelbox p{margin:4px 0 6px;font-size:13.5px;color:var(--sub)}
+#listp .dpdelbox button{display:block;width:100%;min-height:44px;border-radius:22px;box-shadow:none;margin:6px 0 0;font:700 14px Archivo,sans-serif;background:var(--tint);color:var(--accent)}#listp .dpdelbox button.danger{background:#b42318;color:#fff}#listp .dpdelbox button.dpx{background:transparent}
+#listp .dpgo{display:block;width:100%;min-height:50px;border-radius:25px;box-shadow:none;background:var(--accent);color:#fff;font:800 15px Archivo,sans-serif;margin:10px 0}
+#listp .dpsl{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+#listp .dpsrow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;width:100%;text-align:left;min-height:52px;padding:7px 14px;border-radius:14px;background:var(--tint);box-shadow:none;color:var(--ink)}
+#listp .dpsrow small{grid-column:1;font:600 12px Archivo,sans-serif;color:var(--sub)}#listp .dpsrow b{grid-column:1;font:700 15px/1.25 Archivo,sans-serif}#listp .dpsrow .go{grid-column:2;grid-row:1/3;color:var(--accent);font:700 20px Archivo,sans-serif}
 #listp .dpday{background:#e7f4ec;border-radius:14px;padding:10px 12px;margin:8px 0}#listp .dpday b{display:block}#listp .dpday p{margin:4px 0 0;font-size:13.5px}
 #listp .dpleg{font-size:12px;color:var(--sub);margin:4px 0}
 .lb.dpm{background:#14202b;color:#fff;font-size:12.5px}.lb.dpm.lunch{background:#7d5a3c}.lb.dpm.fin{background:#1d6b3a}
 #planp #dpEntry{margin:8px 0}#planp #dpEntry .av{background:#1d6b3a}`;document.head.appendChild(css);
 
 // ---------- the answers (what the screens fill), kept between plans ----------
-const DP={step:0,q:null,plan:null,focus:null,day:null,group:null,busy:false,msg:'',saved:null};
+// view: 'list' (My plans) | 'plan' | 'sum' (answers summary) | 'one' (one question from the summary) | 'ask' (every question)
+// cur: the open plan's id in My plans; edit: the answers are for the open plan (Change answers) rather than a new one
+const DP={step:0,q:null,plan:null,cur:null,view:null,edit:false,one:null,delAsk:null,focus:null,day:null,group:null,busy:false,msg:'',saveMsg:''};
 const today=()=>Math.max(0,Math.min(SEASON_N,italyNow().day));
 const defDay=()=>{const N=italyNow();return Math.max(0,Math.min(SEASON_N,N.day+(N.h>=15?1:0)))};
 const q15=h=>{const m=Math.ceil(h*4)/4;return dpHM(m*3600)};
@@ -125,7 +142,7 @@ const LUNCH_TXT={hut:['Sit-down at a hut','A table at a mountain hut'],quick:['Q
 const timeOpts=(a,b,sel)=>{let o='';for(let t=a;t<=b+1e-6;t+=.25){const v=dpHM(t*3600);o+=`<option value="${v}"${v===sel?' selected':''}>${v}</option>`}return o};
 function screens(){const q=DP.q,lv=effLevel(q),S=['who','level','gear','type','start','time','finish','lunch','likes','breaks'];if(lv==='advanced_plus'&&offState().ok)S.push('offpiste');return S}
 const opt=(id,on,title,sub,dis)=>`<button class="dpo${on?' on':''}" data-o="${esc(id)}" aria-pressed="${!!on}"${dis?' disabled':''}><span>${esc(title)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
-function askHTML(){DP.offOK=offState().ok;const q=DP.q,S=screens(),k=S[Math.min(DP.step,S.length-1)],n=S.length,i=S.indexOf(k)+1,lv=effLevel(q);let h='';
+function askHTML(){DP.offOK=offState().ok;const q=DP.q,S=screens(),one=DP.view==='one',k=one?DP.one:S[Math.min(DP.step,S.length-1)],n=S.length,i=S.indexOf(k)+1,lv=effLevel(q);let h='';
  const head=(t,s)=>`<p class="dpq">${t}</p>${s?`<p class="dpsub">${s}</p>`:''}`;
  if(k==='who'){h=head('Who is skiing?')+`<div class="dpopts">${opt('me',q.who==='me','Just me','Planned for your level')}${opt('group',q.who==='group','Our group','Planned for the lowest level in the group, with meeting points')}</div>`}
  else if(k==='level'){if(q.who==='group'){const g=DP.group;h=head('Lowest level in the group','Everyone can ski every run on the plan.')+
@@ -155,11 +172,14 @@ function askHTML(){DP.offOK=offState().ok;const q=DP.q,S=screens(),k=S[Math.min(
  else if(k==='offpiste'){const o=offState(),iss=(o.st.issuers||[]).join(', ')||'the avalanche service';
   h=head('Include off-piste ideas?',`Information only, from ${esc(iss)}'s avalanche bulletin. Nothing off-piste is put on your route.`)+devTag('dpDevQ')+
    `<button class="dptog${q.offPiste?' on':''}" id="dpOff" data-t="off"><span>Off-piste ideas<small>Danger level ${o.st.danger}${o.st.danger===3?': considerable. Go with a qualified mountain guide.':''}</small></span><em>${q.offPiste?'Yes':'No'}</em></button>`}
+ // one question from the answers summary: Done (or Back) returns to the summary
+ if(one)return `<div class="dph"><h3>${DP.edit?'Change answers':'New plan'}</h3></div><div id="dpScr" data-k="${k}">${h}</div>
+  <div class="dpnav"><button class="bk" id="dpBack">Back</button><button class="pri" id="dpDone">Done</button></div>`;
  const last=i===n;
  return `<div class="dph"><h3>Plan my day</h3></div><div class="dpprog" aria-label="Question ${i} of ${n}"><span>${i} of ${n}</span><i><b style="width:${Math.round(i/n*100)}%"></b></i></div>
   <div id="dpScr" data-k="${k}">${h}</div>
   <div class="dpnav"><button class="bk" id="dpBack"${i===1?' disabled':''}>Back</button><button class="pri" id="dpNext">${last?'Make my plan':'Next'}</button></div>
-  ${last?'':'<button class="dpskip" id="dpNow">Plan now with these answers</button>'}${DP.plan?'<button class="dpskip" id="dpToPlan">Back to my plan</button>':''}${DP.msg?`<p class="dpnote">${esc(DP.msg)}</p>`:''}`}
+  ${last?'':'<button class="dpskip" id="dpNow">Plan now with these answers</button>'}${DP.plan?'<button class="dpskip" id="dpToPlan">Back to my plan</button>':readPlans().length?'<button class="dpskip" id="dpToList">My plans</button>':''}${DP.msg?`<p class="dpnote">${esc(DP.msg)}</p>`:''}`}
 function bindAsk(){const q=DP.q,k=$('dpScr').dataset.k;
  listp.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const v=b.dataset.o;
   if(k==='who'){q.who=v;if(v==='group'&&DP.group&&DP.group.lowest)q.groupLowest=DP.group.lowest}else if(k==='level'){const set=()=>{if(q.who==='group')q.groupLowest=v;else q.level=v};
@@ -171,38 +191,136 @@ function bindAsk(){const q=DP.q,k=$('dpScr').dataset.k;
  if($('dpMust')){$('dpMust').value=q.likes.must||'';$('dpMust').onchange=()=>{q.likes.must=$('dpMust').value}}
  listp.querySelectorAll('[data-sun]').forEach(b=>b.onclick=()=>{q.likes.sun=b.dataset.sun;render()});
  listp.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==='off')q.offPiste=!q.offPiste;else q.likes[t]=!q.likes[t];render()});
+ const liftNow=()=>{if(k==='start'&&q.start.kind==='lift'&&q.start.lift==null)q.start.lift=nearLift(startLifts(effLevel(q),q.day))};
+ if(DP.view==='one'){$('dpBack').onclick=$('dpDone').onclick=()=>{liftNow();go('sum')};return}
  $('dpBack').onclick=()=>{DP.step=Math.max(0,DP.step-1);render()};
- $('dpNext').onclick=()=>{if(k==='start'&&q.start.kind==='lift'&&q.start.lift==null)q.start.lift=nearLift(startLifts(effLevel(q),q.day))
-  if(DP.step>=screens().length-1)makePlan();else{DP.step++;render()}};
- if($('dpNow'))$('dpNow').onclick=makePlan;if($('dpToPlan'))$('dpToPlan').onclick=()=>{DP.view='plan';render()}}
+ $('dpNext').onclick=()=>{liftNow();if(DP.step>=screens().length-1)makePlan();else{DP.step++;render()}};
+ if($('dpNow'))$('dpNow').onclick=makePlan;if($('dpToPlan'))$('dpToPlan').onclick=()=>{DP.edit=false;DP.q=qOf(getEntry(DP.cur));go('plan')};if($('dpToList'))$('dpToList').onclick=()=>go('list')}
+
+// ---------- the answers summary: every answer on one screen; tap one to change just that ----------
+const SUM_T={who:'Who',level:'Level',gear:'Skis or board',type:'Kind of day',start:'Start',time:'Day and start time',finish:'Finish',lunch:'Lunch',likes:'Likes',breaks:'Breaks',offpiste:'Off-piste ideas'};
+function mustName(m){const x=/^([rhl]):(\d+)$/.exec(m||'');if(!x)return'';const i=+x[2];
+ return x[1]==='r'?(runs[i]?runName(runs[i]):''):x[1]==='h'?(huts[i]?huts[i].n:''):liftObjs[i]?'Top of '+liftObjs[i].L.n:''}
+const dayName=d=>{const t=today();return d===t?'Today':d===t+1?'Tomorrow':dpDate(d)};
+function sumVal(k,q){
+ if(k==='who')return q.who==='group'?'Our group':'Just me';
+ if(k==='level')return q.who==='group'?'Lowest in the group: '+DPN[q.groupLowest||q.level]:DPN[q.level];
+ if(k==='gear')return q.gear==='board'?'Snowboard':'Skis';
+ if(k==='type')return(TYPE_TXT[q.dayType]||[q.dayType])[0];
+ if(k==='start')return placeName(q.start,true);
+ if(k==='time')return dayName(q.day)+', '+q.startTime;
+ if(k==='finish')return 'By '+q.finishTime+' · '+placeName(q.finish,false);
+ if(k==='lunch')return(LUNCH_TXT[q.lunch.type]||[q.lunch.type])[0]+(q.lunch.type!=='skip'?', around '+q.lunch.at:'');
+ if(k==='likes'){const L=q.likes,m=mustName(L.must);return [L.sun==='sun'?'Sun':L.sun==='shade'?'Shade':'',L.quiet?'Quiet runs':'',L.long?'Long runs':'',L.views?'Views':'',m?'Must-do: '+m:''].filter(Boolean).join(' · ')||'No preference'}
+ if(k==='breaks')return{auto:'As usual for the day',none:'No breaks',some:'A couple',lots:'Plenty'}[q.breaks]||q.breaks;
+ if(k==='offpiste')return q.offPiste?'Yes':'No';return''}
+function sumHTML(){DP.offOK=offState().ok;const q=DP.q,S=screens(),gt=DP.edit?'Make my plan':'Plan with these answers',back=DP.edit||readPlans().length;
+ return `<div class="dph"><h3>${DP.edit?'Change answers':'New plan'}</h3></div>
+  <p class="dpsub">${DP.edit?'Tap an answer to change just that one.':'Your last answers. Tap one to change it, or plan straight away.'}</p>
+  ${DP.edit?'':`<button class="dpgo" id="dpGoTop">${gt}</button>`}
+  <ul class="dpsl" id="dpSum">${S.map(k=>`<li><button class="dpsrow" data-k="${k}"><small>${SUM_T[k]}</small><b>${esc(sumVal(k,q))}</b><span class="go">›</span></button></li>`).join('')}</ul>
+  <div class="dpnav"><button class="bk" id="dpSumBack"${back?'':' disabled'}>Back</button><button class="pri" id="dpGo">${gt}</button></div>
+  <button class="dpskip" id="dpSteps">Go through every question</button>${DP.msg?`<p class="dpnote">${esc(DP.msg)}</p>`:''}`}
+function bindSum(){listp.querySelectorAll('.dpsrow').forEach(b=>b.onclick=()=>{DP.one=b.dataset.k;go('one')});
+ $('dpGo').onclick=makePlan;if($('dpGoTop'))$('dpGoTop').onclick=makePlan;
+ $('dpSteps').onclick=()=>{DP.step=0;go('ask')};
+ $('dpSumBack').onclick=()=>{if(DP.edit){DP.edit=false;DP.q=qOf(getEntry(DP.cur));go('plan')}else go('list')}}
+
+// ---------- My plans ----------
+function delBox(e){return `<div class="dpdelbox" id="dpDelBox"><b>Delete this plan?</b><p>It is saved in ${esc(e.saved.trip||'your group')}'s plan too.</p>
+  <button id="dpDelPhone">Delete from this phone only</button><button class="danger" id="dpDelGroup">Delete, and remove it from the group plan</button><button class="dpx" id="dpDelX">Cancel</button></div>`}
+function listHTML(){const L=readPlans().slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:b.at-a.at);
+ return `<div class="dph"><h3>My plans</h3></div>
+  <ul class="dprows" id="dpPlans">${L.map(e=>{const p=e.plan,s=p.steps||[],run=DP.day&&DP.day.id===e.id,t=s.length?`${dpHM(s[0].t0)} → ${dpHM(s[s.length-1].t1)}`:'';
+   return `<li class="dprow${run?' run':''}" data-id="${esc(e.id)}"><button class="dpopen" data-open="${esc(e.id)}"><b>${esc(dayName(p.day))} · ${esc((TYPE_TXT[p.dayType]||[p.dayType])[0])}</b>
+    <small>${esc(DPN[p.level]||p.level)}${p.answers&&p.answers.gear==='board'?' · snowboard':''}${t?' · '+t:''}</small>${run?'<em class="dpb-run">Day on</em>':''}${e.saved?'<em class="dpb-saved">Saved to group</em>':''}</button>
+    <button class="dprdel" data-rdel="${esc(e.id)}">Delete</button>${DP.delAsk===e.id&&groupIds(e)?delBox(e):''}</li>`}).join('')}</ul>
+  <button class="dpgo" id="dpNewP">New plan</button>${DP.msg?`<p class="dpnote" id="dpListMsg">${esc(DP.msg)}</p>`:''}
+  <p class="dpnote">Plans stay on this phone until their day has passed (up to ${DP_CAP} per area).</p>`}
+function bindList(){listp.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openEntry(b.dataset.open));
+ listp.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>delTap(b,b.dataset.rdel));
+ $('dpNewP').onclick=startNew;bindDel()}
+function openEntry(id){const e=getEntry(id);if(!e)return render();DP.cur=id;DP.plan=e.plan;DP.upd=e.upd;DP.q=qOf(e);DP.edit=false;DP.focus=null;DP.delAsk=null;DP.saveMsg='';DP.msg='';
+ offCheck();go('plan',true);if(DP.plan)fitPlan()}
+function startNew(){DP.cur=null;DP.plan=null;DP.focus=null;DP.edit=false;DP.delAsk=null;DP.saveMsg='';DP.msg='';DP.q=freshQ();DP.step=0;go(hasAns()?'sum':'ask')}
+// a saved plan asks first (phone only, or the group plan too); one that isn't: "Tap again to delete", as on the Plan panel
+function delTap(b,id){const e=getEntry(id);if(!e)return render();
+ if(groupIds(e)){DP.delAsk=DP.delAsk===id?null:id;render();return}
+ if(!b.dataset.sure){const t=b.textContent;b.dataset.sure=1;b.classList.add('sure');b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent=t}},4000);return}
+ deletePlan(id,false)}
+function bindDel(){const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
+ on('dpDelPhone',()=>deletePlan(DP.delAsk,false));on('dpDelX',()=>{DP.delAsk=null;render()});
+ on('dpDelGroup',()=>{const b=$('dpDelGroup');b.disabled=true;b.textContent='Removing…';deletePlan(DP.delAsk,true)})}
+async function deletePlan(id,fromGroup){const e=getEntry(id);if(!e){DP.delAsk=null;return render()}
+ const say=t=>{DP.delAsk=null;if(DP.view==='plan')DP.saveMsg=t;else DP.msg=t;render()};
+ if(fromGroup){const r=await groupRemove(e);if(r)return say(r)}
+ if(DP.day&&DP.day.id===id)stopDay(false);dropEntry(id);
+ if(DP.cur===id){DP.cur=null;DP.plan=null;DP.focus=null;DP.edit=false}
+ DP.delAsk=null;DP.saveMsg='';goHome();DP.msg=fromGroup?'Plan deleted, and taken out of the group plan.':'Plan deleted.';redraw();render()}
+// take this plan's own items out of the group plan (only the ids its saves created); returns why not, or '' when done
+async function groupRemove(e){const s=e.saved,ids=groupIds(e);if(!ids)return '';
+ if(typeof authed!=='function'||!authed())return 'Not signed in: nothing was deleted. Sign in to take it out of the group plan, or delete it from this phone only.';
+ if(!ready()||!plan.data)await planLoad();
+ if(!ready()||!plan.data||plan.data.trip.id!==s.trip_id)return `This phone isn’t showing ${s.trip||'that group'} now: nothing was deleted. Open that group on the Plan panel first, or delete the plan from this phone only.`;
+ const left=ids.slice();
+ for(const x of ids){try{await api('delete_item',{trip_id:s.trip_id,id:x})}catch(err){if(err.status!==404){const n=getEntry(e.id);if(n&&n.saved){n.saved.ids=left;putEntry(n)}
+   return (err.offline?'You’re offline: ':'Couldn’t take it out of the group plan: '+err.message+' ')+'the plan is still on this phone. Try again, or delete it from this phone only.'}}
+  left.splice(left.indexOf(x),1)}
+ planLoad().catch(()=>{});return ''}
 
 // ---------- planning ----------
 const fixLift=q=>{if(q.start.kind!=='lift')return;const L=startLifts(effLevel(q),q.day);if(q.start.lift==null||(L.length&&!L.some(x=>x.li===q.start.lift)))q.start.lift=nearLift(L)};
 function makePlan(){const q=DP.q;fixLift(q)
  saveQ();DP.busy=true;listp.innerHTML='<div class="dph"><h3>Plan my day</h3></div><p class="dpnote">Planning…</p>';
  setTimeout(()=>{let p=null;try{p=__dayplan.plan(toAnswers(q),{day:q.day})}catch(e){DP.busy=false;DP.msg='Couldn’t make a plan: '+e.message;render();return}
-  DP.busy=false;DP.msg='';DP.view='plan';setPlan(p,{q:Object.assign({},q)});DP.saved=null;DP.saveMsg='';render();if(isPhone())setSnap('half');fitPlan()},30)}
+  // Change answers remakes the same plan (same place in My plans, its group items replaced on the next save); otherwise a new one
+  DP.busy=false;DP.msg='';DP.view='plan';const now=Date.now(),qq=Object.assign({},q),same=DP.edit&&getEntry(DP.cur),wasOn=!!(same&&DP.day&&DP.day.id===DP.cur);
+  if(wasOn)stopDay(false);if(!same)DP.cur=newId();
+  setPlan(p,same?{q:qq,upd:now}:{q:qq,at:now,upd:now,saved:null});DP.edit=false;DP.saveMsg='';if(wasOn)startDay();render();if(isPhone())setSnap('half');fitPlan()},30)}
 function setPlan(p,extra){p.region=REG.slug;const q=DP.q||{};p.offWanted=!!(p.answers&&p.answers.offPiste)||(q.offPiste===true&&apLv(effLevel(q))==='advanced_plus');
  const g=__dayplan.offGate(p.date,p.level);p.offFrom=p.offPiste&&p.offPiste.length&&g.ok?{at:g.st.issuedAt,danger:g.st.danger,day:g.st.bulletinDay}:null;if(!p.offFrom)p.offPiste=[];
- DP.plan=p;DP.focus=null;offCheck();keepPlan(extra);drawPlan()}
+ DP.plan=p;DP.focus=null;keepPlan(extra);offCheck();drawPlan()}
 // Fail closed, every time the plan is shown and whenever the conditions, the level, the rules or the clock move on: a plan
 // keeps its off-piste ideas only while __dayplan.offGate allows them NOW for its day and level, from the same bulletin
 // (issue time and danger) they were made from. Otherwise they are dropped from the view and from the kept copy, and the
 // reason is shown. An Advanced Plus plan (it may hold ski routes) needs the rules accepted on this phone, or it goes.
-function offCheck(){const p=DP.plan;if(!p)return false;let changed=false;
- if(p.region&&p.region!==REG.slug){DP.plan=null;clearDraw();return true}
- if(p.level==='advanced_plus'&&!apOK()){if(DP.day)stopDay(false);DP.plan=null;clearDraw();dpSet(DPK_LAST,null);DP.view='ask';DP.msg='Your Advanced Plus plan was removed: the Advanced Plus rules aren’t accepted on this phone.';return true}
+// gatePlan works on any plan (the open one, and every plan in My plans each time the list is read): 'drop' (Advanced Plus
+// without the rules accepted), true (off-piste ideas taken out or the reason changed: keep the new copy), false (as it was).
+const AP_GONE='Your Advanced Plus plan was removed: the Advanced Plus rules aren’t accepted on this phone.';
+function gatePlan(p){if(p.level==='advanced_plus'&&!apOK())return 'drop';let changed=false;
  const g=__dayplan.offGate(p.date,p.level);
  if(p.offPiste&&p.offPiste.length){const f=p.offFrom;
   const why=!g.ok?g.why:!f||f.at!==g.st.issuedAt||f.danger!==g.st.danger||f.day!==g.st.bulletinDay?'The avalanche bulletin has changed since this plan was made. Make a new plan for current ideas.':null;
   if(why){p.offPiste=[];p.offFrom=null;p.offWhy=why;changed=true}}
  else if(p.level==='advanced_plus'){const why=!g.ok?g.why:p.offWanted?(p.offWhy||'The avalanche bulletin has changed since this plan was made. Make a new plan for current ideas.'):null;if(why!==(p.offWhy||null)){p.offWhy=why;changed=true}}
- if(changed)keepPlan();return changed}
-function keepPlan(extra){if(!DP.plan)return;const k=dpGet(DPK_LAST)||{};dpSet(DPK_LAST,Object.assign({},k,extra||{},{plan:DP.plan,date:DP.plan.date,at:Date.now(),saved:DP.saved||k.saved||null}))}
-// a kept plan counts until its day has passed
-function restore(){const k=dpGet(DPK_LAST);if(!k||!k.plan||!k.date)return false;const iso=new Date(SEASON0+today()*864e5).toISOString().slice(0,10);if(k.date<iso){dpSet(DPK_LAST,null);return false}
- if(k.plan.region&&k.plan.region!==REG.slug)return false;
- DP.plan=k.plan;DP.saved=k.saved||null;if(k.q&&!DP.q)DP.q=Object.assign(freshQ(),k.q);offCheck();return !!DP.plan}
+ return changed}
+function offCheck(){const p=DP.plan;if(!p)return false;
+ if(p.region&&p.region!==REG.slug){DP.plan=null;DP.cur=null;clearDraw();return true}
+ const r=gatePlan(p);
+ if(r==='drop'){const id=DP.cur;DP.plan=null;DP.cur=null;if(DP.day)stopDay(false);clearDraw();if(id)dropEntry(id);DP.view=null;DP.msg=AP_GONE;return true}
+ if(r)keepPlan();return r}
+
+// ---------- My plans: the kept plans of this area (read-modify-write per plan, so two tabs don't wipe each other's) ----------
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const isoToday=()=>dpISO(today());
+function capPlans(L){L.sort((a,b)=>b.at-a.at);const run=DP.day&&DP.day.id;while(L.length>DP_CAP){let i=L.length-1;while(i>0&&L[i].id===run)i--;L.splice(i,1)}return L}
+function readPlans(){let L=dpGet(DPK_PLANS),ch=false;if(!Array.isArray(L))L=[];
+ const old=dpGet(DPK_LAST);   // the first release kept one plan: move it into the list, once
+ if(old){dpSet(DPK_LAST,null);if(old.plan&&old.date){const t=old.saved&&old.saved.at||old.at||Date.now();L.push({id:newId(),at:old.at||t,upd:t,date:old.date,q:old.q||null,plan:old.plan,saved:old.saved?Object.assign({ids:null},old.saved):null})}ch=true}
+ const iso=isoToday(),n=L.length;
+ L=L.filter(e=>e&&e.id&&e.plan&&e.date&&e.date>=iso&&(!e.plan.region||e.plan.region===REG.slug));if(L.length!==n)ch=true;
+ L=L.filter(e=>{const r=gatePlan(e.plan);if(r==='drop'){ch=true;if(e.id!==DP.cur)DP.msg=AP_GONE;return false}if(r)ch=true;return true});
+ if(L.length>DP_CAP){capPlans(L);ch=true}
+ if(ch)dpSet(DPK_PLANS,L);return L}
+const getEntry=id=>id?readPlans().find(e=>e.id===id)||null:null;
+function putEntry(e){const L=readPlans().filter(x=>x.id!==e.id);L.push(e);dpSet(DPK_PLANS,capPlans(L))}
+function dropEntry(id){dpSet(DPK_PLANS,readPlans().filter(x=>x.id!==id))}
+// the open plan into its entry; extra.at (a new plan) creates the entry, otherwise a plan deleted meanwhile stays deleted
+function keepPlan(extra){if(!DP.plan||!DP.cur)return;const e=getEntry(DP.cur);if(!e&&!(extra&&extra.at))return;
+ const n=Object.assign(e||{id:DP.cur,saved:null},extra||{},{plan:DP.plan,date:DP.plan.date});DP.upd=n.upd;putEntry(n)}
+const hasAns=()=>!!dpGet(DPK_ANS);
+const qOf=e=>Object.assign(freshQ(),e&&e.q||{});
+const groupIds=e=>e&&e.saved&&Array.isArray(e.saved.ids)&&e.saved.ids.length?e.saved.ids:null;
 
 // ---------- the plan view ----------
 const KC=s=>s.kind==='run'?COL[s.colour]||COL.B:s.kind==='lift'?'#14202b':s.kind==='lunch'?'#7d5a3c':s.kind==='finish'?'#1d6b3a':'#c9d3dc';
@@ -236,14 +354,16 @@ function dayHTML(){const D=DP.day;if(!D)return'';const N=window.__nav&&__nav.nav
 function planHTML(){const p=DP.plan,T=p.totals,q=DP.q||{};const lv=DPN[p.level]||p.level,dt=(TYPE_TXT[p.dayType]||[p.dayType])[0];
  DP.finishName=p.answers&&p.answers.finishPlace?(q.finish?placeName(q.finish):'your finish point'):placeName(q.start||{kind:'lift'},true);
  const R=rows(p);
- return `<div class="dph"><h3>Your day</h3></div><p class="dpsub">${esc(dt)} · ${esc(lv)}${p.answers&&p.answers.gear==='board'?' · snowboard':''} · ${dpDate(p.day)}${p.replanned?` · re-planned at ${dpHM(p.replanned.at)}`:''}</p>
-  ${dayHTML()}
+ const e=getEntry(DP.cur),sv=e&&e.saved,stale=!!(sv&&e.upd>sv.at),run=!!(DP.day&&DP.day.id===DP.cur);
+ return `<div class="dph"><h3>Your day</h3><button class="dpmine" id="dpMine">‹ My plans</button></div><p class="dpsub">${esc(dt)} · ${esc(lv)}${p.answers&&p.answers.gear==='board'?' · snowboard':''} · ${dpDate(p.day)}${p.replanned?` · re-planned at ${dpHM(p.replanned.at)}`:''}</p>
+  ${run?dayHTML():''}
   ${p.steps.length>1?`<div class="dpsum"><div><b>${uLen(T.km*1000)}</b><small>skiing</small></div><div><b>${uAlt(T.vert)}</b><small>down</small></div><div><b>${T.lifts}</b><small>lift ride${T.lifts===1?'':'s'}</small></div></div>
   <p class="dptime">Skiing ${dur(T.skiMin)} · lifts ${dur(T.liftMin)} · breaks ${dur(T.breakMin+T.lunchMin+T.waitMin)}${T.walkMin?` · walking ${dur(T.walkMin)}`:''}${T.busMin?` · ski bus ${dur(T.busMin)}`:''}</p>
   ${p.spareMin!=null?`<p class="dptime" id="dpSpare"><span>Every lift boarded at least ${p.spareMin} min before its last ride.</span></p>`:''}`:''}
   ${devTag('dpDev')}${p.warnings.map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
   ${p.groupNote?`<p class="dpgrp" id="dpGroup">${esc(p.groupNote)}</p>${p.meetPoints.length?`<p class="dplab">Meeting points</p><ul class="dpmeet">${p.meetPoints.map(m=>`<li>${dpHM(m.t)} · ${esc(m.name)}</li>`).join('')}</ul>`:''}`:''}
-  <div class="dpbar">${DP.day?'':`<button class="pri" id="dpStart">Start day</button>`}${toItems(p).length?`<button id="dpSave"${DP.saved?' disabled':''}>${DP.saved?'Saved to group':'Save to group plan'}</button>`:''}<button id="dpEdit">Change answers</button><button id="dpNew">New plan</button></div>
+  <div class="dpbar">${run?'':`<button class="pri" id="dpStart">Start day</button>`}${toItems(p).length?`<button id="dpSave"${sv&&!stale?' disabled':''}>${sv?(stale?'Update group plan':'Saved to group'):'Save to group plan'}</button>`:''}<button id="dpEdit">Change answers</button><button id="dpNew">New plan</button><button class="del" id="dpDel">Delete plan</button></div>
+  ${DP.delAsk===DP.cur&&groupIds(e)?delBox(e):''}
   ${DP.saveMsg?`<p class="dpnote" id="dpSaveMsg">${esc(DP.saveMsg)}</p>`:'<p class="dpnote" id="dpSaveMsg" hidden></p>'}
   ${wxLine(p)}
   <ol class="dplist" id="dpList">${R.map(r=>r.c?cardHTML(r,p):stepHTML(r,p)).join('')}</ol>
@@ -253,21 +373,30 @@ function planHTML(){const p=DP.plan,T=p.totals,q=DP.q||{};const lv=DPN[p.level]|
 function bindPlan(){listp.querySelectorAll('[data-card]').forEach(b=>b.onclick=e=>{if(e.target.closest('a'))return;const c=+b.dataset.card;DP.focus=DP.focus===c?null:c;drawPlan();render();if(DP.focus!=null)fitPlan(DP.focus)});
  const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
  on('dpStart',startDay);on('dpStop',()=>stopDay(true));on('dpVoice',()=>{const N=__nav.nav;__nav.navSetVoice(!N.voice);render()});
- on('dpSave',saveToGroup);on('dpEdit',()=>{if(!DP.q)DP.q=freshQ();DP.step=0;DP.view='ask';render();if(isPhone())setSnap('full');shBody.scrollTop=0});
- on('dpNew',()=>{if(DP.day)stopDay(false);DP.q=freshQ();DP.step=0;DP.plan=null;DP.saved=null;DP.saveMsg='';dpSet(DPK_LAST,null);clearDraw();DP.view='ask';render();if(isPhone())setSnap('full');shBody.scrollTop=0});
+ on('dpSave',saveToGroup);on('dpEdit',()=>{DP.q=qOf(getEntry(DP.cur));DP.edit=true;DP.step=0;DP.delAsk=null;go('sum')});
+ // New plan never wipes this one: it stays in My plans (and keeps running if its day is on)
+ on('dpNew',startNew);on('dpMine',()=>{DP.delAsk=null;go('list')});on('dpDel',()=>delTap($('dpDel'),DP.cur));bindDel();
  on('dpRe',()=>doReplan());on('dpKeep',()=>{const D=DP.day;if(D){D.dismissed[D.alertKey]=Date.now();D.alert=null}render()})}
 
 // ---------- the sheet ----------
 const isOpen=()=>curList==='dayplan'&&!listp.classList.contains('hide');
-function render(){if(DP.busy)return;offCheck();if(DP.view==='plan'&&!DP.plan)DP.view='ask';if(DP.view==='plan'&&DP.plan){listp.innerHTML=planHTML();bindPlan()}else{if(!DP.q)DP.q=freshQ();listp.innerHTML=askHTML();bindAsk()}}
-function openDayPlan(){closeSugg();card.classList.add('hide');curList='dayplan';
- if(!DP.plan)restore();DP.view=DP.plan?'plan':'ask';if(!DP.plan){DP.q=freshQ();DP.step=0}
- DP.group=groupLevels();if(typeof authed==='function'&&authed()&&!DP.group&&typeof planLoad==='function')planLoad().then(()=>{DP.group=groupLevels();if(isOpen()&&DP.view==='ask')render()}).catch(()=>{});
- render();listp.classList.remove('hide');setChip('dayplan');if(DP.plan)drawPlan();if(isPhone())requestAnimationFrame(()=>setSnap(DP.plan?'half':'full'))}
+function render(){if(DP.busy)return;offCheck();
+ if(DP.view==='plan'&&!DP.plan||DP.view==='list'&&!readPlans().length||!DP.view||DP.view==='one'&&!screens().includes(DP.one))goHome();
+ const v=DP.view;if(v!=='list'&&v!=='plan'&&!DP.q)DP.q=freshQ();
+ if(v==='plan'){listp.innerHTML=planHTML();bindPlan()}else if(v==='list'){listp.innerHTML=listHTML();bindList()}else if(v==='sum'){listp.innerHTML=sumHTML();bindSum()}else{listp.innerHTML=askHTML();bindAsk()}}
+// where the planner starts: My plans if any are kept, else the answers summary (answers saved), else every question
+function goHome(){DP.edit=false;DP.delAsk=null;const v=readPlans().length?'list':hasAns()?'sum':'ask';if(v!=='list'){DP.cur=null;DP.plan=null;DP.q=freshQ();DP.step=0}DP.view=v}
+function go(v,keepScroll){DP.view=v;redraw();render();if(isPhone())setSnap(v==='plan'?'half':'full');if(!keepScroll)shBody.scrollTop=0}
+// the map shows the open plan; with no plan open, the plan whose day is on (if any)
+function redraw(){const p=DP.view==='plan'&&DP.plan?DP.plan:DP.day?DP.day.plan:null;if(!p)return clearDraw();if(!DP.draw||DP.draw.p!==p)drawPlan(p)}
+function openDayPlan(){closeSugg();card.classList.add('hide');curList='dayplan';DP.msg=DP.msg===AP_GONE?DP.msg:'';DP.saveMsg='';DP.delAsk=null;
+ if(DP.day){DP.cur=DP.day.id;DP.plan=DP.day.plan;DP.q=qOf(getEntry(DP.cur));DP.edit=false;DP.view='plan'}else goHome();
+ DP.group=groupLevels();if(typeof authed==='function'&&authed()&&!DP.group&&typeof planLoad==='function')planLoad().then(()=>{DP.group=groupLevels();if(isOpen()&&(DP.view==='ask'||DP.view==='one'))render()}).catch(()=>{});
+ render();listp.classList.remove('hide');setChip('dayplan');redraw();if(isPhone())requestAnimationFrame(()=>setSnap(DP.view==='plan'?'half':'full'))}
 window.openDayPlan=openDayPlan;
 addEventListener('units',()=>{if(isOpen())render()});
 // closing the plan clears the map (unless the day is running); a place card opened from the plan keeps it (Back returns)
-new MutationObserver(()=>{setTimeout(()=>{if(DP.day||!DP.draw)return;const viaCard=!card.classList.contains('hide')&&sheet.classList.contains('can-back');if(!isOpen()&&!viaCard)clearDraw()},0)}).observe(listp,{attributes:true,attributeFilter:['class'],childList:true});
+new MutationObserver(()=>{setTimeout(()=>{if(DP.day){if(!isOpen()&&DP.draw&&DP.draw.p!==DP.day.plan)drawPlan(DP.day.plan);return}if(!DP.draw)return;const viaCard=!card.classList.contains('hide')&&sheet.classList.contains('can-back');if(!isOpen()&&!viaCard)clearDraw()},0)}).observe(listp,{attributes:true,attributeFilter:['class'],childList:true});
 
 // entry points: the profile hub (the person button, plan.js renderMe) and a card on the Plan panel
 {const pp=$('planp');const add=()=>{if(pp.classList.contains('hide')||$('dpEntry')||typeof plan==='undefined'||plan.edit||!['plan','groups'].includes(plan.view))return;const h=pp.querySelector('.ph');if(!h)return;
@@ -279,8 +408,8 @@ new MutationObserver(()=>{setTimeout(()=>{if(DP.day||!DP.draw)return;const viaCa
 function stepPts(s){if(s.kind==='lift'){const P=liftObjs[s.ref].path;return(s.dn?[...P].reverse():P).map(q=>new THREE.Vector3(q.x,q.y-2.4,q.z))}
  return s.vs.filter(v=>V[v]).map(v=>new THREE.Vector3(V[v].x,hAt(V[v].x,V[v].z)+6,V[v].z))}
 function clearDraw(){const d=DP.draw;if(!d)return;scene.remove(d.g);d.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.dispose)o.material.dispose()});d.labels.forEach(dropLabel);DP.draw=null;routeFocus(null);mapInvalidate()}
-function drawPlan(){clearDraw();const p=DP.plan;if(!p)return;const g=new THREE.Group(),fR=new Set(),fL=new Set(),labels=[];
- const inFocus=i=>{if(DP.focus==null)return true;const c=p.cards[DP.focus];return c&&i>=c.from&&i<c.to};
+function drawPlan(p){clearDraw();p=p||DP.plan;if(!p)return;const g=new THREE.Group(),fR=new Set(),fL=new Set(),labels=[],fc=p===DP.plan?DP.focus:null;
+ const inFocus=i=>{if(fc==null)return true;const c=p.cards[fc];return c&&i>=c.from&&i<c.to};
  const rib=(pts,col,sc,ord,a)=>{if(pts.length<2)return;const m=ribbon(pts,col,sc,ord,a);scene.remove(m);m.material.depthTest=false;g.add(m)};
  p.steps.forEach((s,i)=>{const f=inFocus(i),a=f?1:.3;if(s.kind==='run')(s.runs||[]).forEach(r=>{if(f)fR.add(r)});if(s.kind==='lift'&&f)fL.add(s.ref);
   if(s.kind!=='run'&&s.kind!=='lift'&&s.kind!=='link')return;const P=stepPts(s);
@@ -289,14 +418,20 @@ function drawPlan(){clearDraw();const p=DP.plan;if(!p)return;const g=new THREE.G
  const s0=p.steps[0],sF=p.steps[p.steps.length-1];if(s0)mark('',`Start ${dpHM(s0.t0)}`,s0.vs[0]);
  p.steps.forEach(s=>{if(s.kind==='lunch')mark('lunch',`Lunch ${dpHM(s.t0)}<small>${esc(s.ref==null?'packed lunch':s.name)}</small>`,s.vs[0],s.ref!=null?()=>showCard('hut',s.ref):null)});
  if(sF&&sF.kind==='finish')mark('fin',`Finish ${dpHM(sF.t0)}`,sF.vs[0]);
- scene.add(g);DP.draw={g,labels};routeFocus(fR,fL);mapInvalidate()}
+ scene.add(g);DP.draw={g,labels,p};routeFocus(fR,fL);mapInvalidate()}
 function fitPlan(ci){const p=DP.plan;if(!p||mode!=='over')return;const c=ci!=null?p.cards[ci]:null,S=c?p.steps.slice(c.from,c.to):p.steps;const pts=[];S.forEach(s=>stepPts(s).forEach(q=>pts.push(q)));if(!pts.length)return;
  let mx=0,mz=0;pts.forEach(q=>{mx+=q.x;mz+=q.z});mx/=pts.length;mz/=pts.length;let r=0;pts.forEach(q=>r=Math.max(r,Math.hypot(q.x-mx,q.z-mz)));fly(mx,mz,Math.max(1600,Math.min(20000,r*2.6)))}
-window.__dpui={state:DP,open:openDayPlan,render,draw:()=>DP.draw,legs:()=>DP.day&&DP.day.legs,tick:()=>tick(),answers:()=>DP.q&&toAnswers(DP.q),toItems:()=>DP.plan&&toItems(DP.plan)};
+window.__dpui={state:DP,open:openDayPlan,render,draw:()=>DP.draw,legs:()=>DP.day&&DP.day.legs,tick:()=>tick(),answers:()=>DP.q&&toAnswers(DP.q),toItems:()=>DP.plan&&toItems(DP.plan),
+ plans:()=>readPlans(),cur:()=>DP.cur,view:()=>DP.view};
 // re-check whenever something moves: another tab (level, rules, kept bulletin), this tab's level, a conditions refresh, the clock
 function reCheck(){const was=DP.plan,c=offCheck();if(!isOpen())return;
  if(c||was!==DP.plan||(DP.view==='ask'&&DP.q&&offState().ok!==DP.offOK))render()}
-addEventListener('storage',reCheck);addEventListener('skill',reCheck);addEventListener('conditions',reCheck);setInterval(reCheck,60e3);document.addEventListener('visibilitychange',reCheck);
+// another tab changed My plans: the open plan follows it (changed: its new copy; deleted: back to My plans, unless its day is on here)
+function plansChanged(){if(DP.busy||!DP.cur)return reCheck();const e=getEntry(DP.cur),run=DP.day&&DP.day.id===DP.cur;
+ if(!e&&!run){DP.cur=null;DP.plan=null;DP.delAsk=null;if(DP.view==='plan'||DP.edit)goHome();redraw();if(isOpen())render();return}
+ if(e&&e.upd!==DP.upd&&!run){DP.plan=e.plan;DP.upd=e.upd;DP.focus=null;redraw()}
+ if(isOpen()&&(DP.view==='plan'||DP.view==='list'))render();reCheck()}
+addEventListener('storage',e=>{if(e.key===DPK_PLANS)plansChanged();else reCheck()});addEventListener('skill',reCheck);addEventListener('conditions',reCheck);setInterval(reCheck,60e3);document.addEventListener('visibilitychange',reCheck);
 
 // ---------- Start day: the plan as directions (nav.js), leg by leg; re-plan offers, never silent ----------
 // The plan's own vertices become route() paths: each pair of neighbours is an edge of the graph (the core's steps are
@@ -319,20 +454,21 @@ function navLegs(p){const runOk=levelOk(p),legs=[];let cur=null;
  close('the finish',p.steps.length-1);return legs}
 const nowT=()=>Math.round(italyNow().h*3600);
 function startDay(){const p=DP.plan;if(!p||!window.__nav)return;const legs=navLegs(p);if(!legs.length){showToast('Nothing to follow on this plan.');return}
+ if(DP.day)stopDay(false);   // one day on at a time: starting this plan stops another plan's day
  const runOk=levelOk(p);
- __nav.navSetRoute(legs,{day:p.day,mode:'fast',dest:'the finish',auto:false,routeOpt:{runOk},onReroute:()=>{drawPlan()}});__nav.navStart();
+ __nav.navSetRoute(legs,{day:p.day,mode:'fast',dest:'the finish',auto:false,routeOpt:{runOk},onReroute:()=>{if(DP.draw)drawPlan(DP.draw.p)}});__nav.navStart();
  if(!gps.on)startGps(true);
- DP.day={legs,dismissed:{},alert:null,alertKey:'',behind:null,timer:setInterval(tick,30e3)};
+ DP.day={id:DP.cur,plan:p,legs,dismissed:{},alert:null,alertKey:'',behind:null,timer:setInterval(tick,30e3)};
  if(p.day!==italyNow().day)showToast(`This plan is for ${dpDate(p.day)}: directions are on, re-plan checks run on the day itself.`,5000);else showToast('Your day is on: directions follow the plan.');
  render();tick()}
 function stopDay(say){const D=DP.day;if(!D)return;clearInterval(D.timer);DP.day=null;if(window.__nav)__nav.navStop();if(say)showToast('Day stopped. The plan stays here.');if(isOpen())render()}
 // which step the rider is on: from the directions' progress (the vertex last passed on the current leg)
-function curStep(){const N=__nav.nav,D=DP.day,p=DP.plan;if(!N.on||!N.engaged||!N.P.length)return null;let ix=N.cum.findIndex(c=>c>=N.prog);if(ix<0)ix=N.P.length-1;
+function curStep(){const N=__nav.nav,D=DP.day,p=D.plan;if(!N.on||!N.engaged||!N.P.length)return null;let ix=N.cum.findIndex(c=>c>=N.prog);if(ix<0)ix=N.P.length-1;
  let k=ix;while(k>0&&N.P[k].v==null)k--;const pt=N.P[k],L=D.legs[pt.leg];if(!L||pt.v==null)return null;const t=nowT();let pick=null;
  for(let i=L.s0;i<=Math.min(p.steps.length-1,L.s1);i++){const s=p.steps[i];if(s.vs.includes(pt.v)){if(pick==null||s.t0<=t)pick=i}}
  return pick==null?null:{i:pick,v:pt.v}}
 const STILL=s=>s.kind==='lunch'||s.kind==='break'||s.kind==='finish';
-function tick(){const D=DP.day,p=DP.plan;if(!D||!p)return;if(p.day!==italyNow().day){if(isOpen())render();return}
+function tick(){const D=DP.day,p=D&&D.plan;if(!D||!p)return;if(p.day!==italyNow().day){if(isOpen())render();return}
  const c=curStep(),t=nowT();let st={t};
  if(c){const s=p.steps[c.i];// a long stop (lunch, a break): behind only once its planned end has passed
   st={t:STILL(s)?s.t0+Math.max(0,t-s.t1):t,stepIndex:c.i};D.behind=Math.max(0,Math.round((st.t-s.t0)/60))}
@@ -344,9 +480,9 @@ function tick(){const D=DP.day,p=DP.plan;if(!D||!p)return;if(p.day!==italyNow().
  else{D.alert=null;D.alertKey=''}
  if(isOpen()&&DP.view==='plan')render()}
 addEventListener('live',()=>{if(DP.day)tick()});
-function doReplan(){const D=DP.day,p=DP.plan;if(!p)return;const c=D&&curStep();let v=c?c.v:null;if(v==null&&gps.fix)v=nearestV(gps.fix.x,gps.fix.z)[0];if(v==null)v=p.steps[0].vs[0];
+function doReplan(){const D=DP.day,p=D?D.plan:DP.plan;if(!p)return;if(D)DP.cur=D.id;const c=D&&curStep();let v=c?c.v:null;if(v==null&&gps.fix)v=nearestV(gps.fix.x,gps.fix.z)[0];if(v==null)v=p.steps[0].vs[0];
  let np=null;try{np=__dayplan.replan(p,{v,t:nowT(),reason:D&&D.alert||''},{day:p.day})}catch(e){showToast('Couldn’t re-plan: '+e.message);return}
- const wasOn=!!D;if(wasOn)stopDay(false);setPlan(np,{});DP.saved=null;if(wasOn)startDay();render()}
+ const wasOn=!!D;if(wasOn)stopDay(false);setPlan(np,{upd:Date.now()});if(wasOn)startDay();render()}
 
 // ---------- save to the group plan (plan.js save path): ski_route items for the skiing blocks, a lunch item ----------
 const plRef=(v,name)=>({n:name,x:Math.round(V[v].x),z:Math.round(V[v].z)});
@@ -365,15 +501,24 @@ function toItems(p){const iso=p.date,lunch=p.steps.find(s=>s.kind==='lunch'),dt=
   block(li+1,p.steps.length,'Afternoon')}
  else block(0,p.steps.length,'Day');
  return items}
-async function saveToGroup(){const p=DP.plan;if(!p)return;const msg=t=>{DP.saveMsg=t;if(isOpen())render()};keepPlan();
+// Saving again replaces this plan's own items: the ids its last save created are deleted first (one someone already removed
+// is fine), then the new items are added, each id kept as it lands, so a save cut short is replaced on the next try.
+// Other people's items, and this phone's other plans, are never touched.
+async function saveToGroup(){const p=DP.plan,id=DP.cur;if(!p||!id)return;const msg=t=>{DP.saveMsg=t;if(isOpen())render()};keepPlan();
  if(typeof authed!=='function'||!authed()){msg('Not signed in: this plan is kept on this phone only. Sign in and join a group to share it.');return}
  const b=$('dpSave');if(b){b.disabled=true;b.textContent='Saving…'}
  try{if(!ready())await planLoad();if(!ready()||!plan.data){msg('No group yet: this plan is kept on this phone only. Create or join a group to share it.');return}
-  if(plan.data.trip.region&&plan.data.trip.region.slug&&plan.data.trip.region.slug!==REG.slug){msg(`Your group ${plan.data.trip.name} is for another ski area: this plan is kept on this phone only.`);return}
-  const its=toItems(p);if(!its.length){msg('Nothing to save: this plan has no skiing and no lunch.');return}for(const it of its){const k=it.place_key;delete it.place_key;if(k){const pl=(plan.data.places||[]).find(x=>x.map_key===k);if(pl)it.place_id=pl.id}
-   await api('save_item',{trip_id:plan.data.trip.id,item:it})}
-  DP.saved={at:Date.now(),trip:plan.data.trip.name,n:its.length};keepPlan();await planLoad();
+  const T=plan.data.trip;
+  if(T.region&&T.region.slug&&T.region.slug!==REG.slug){msg(`Your group ${T.name} is for another ski area: this plan is kept on this phone only.`);return}
+  const its=toItems(p);if(!its.length){msg('Nothing to save: this plan has no skiing and no lunch.');return}
+  const e0=getEntry(id);if(!e0){msg('This plan was deleted.');return}
+  const old=e0.saved&&e0.saved.trip_id===T.id&&Array.isArray(e0.saved.ids)?e0.saved.ids.slice():[],ids=old.slice();
+  const mark=at=>{const e=getEntry(id);if(!e)return;e.saved={trip_id:T.id,trip:T.name,ids:ids.slice(),at,n:ids.length};putEntry(e)};
+  for(const x of old){try{await api('delete_item',{trip_id:T.id,id:x})}catch(err){if(err.status!==404)throw err}ids.splice(ids.indexOf(x),1);mark(0)}
+  for(const it of its){const k=it.place_key;delete it.place_key;if(k){const pl=(plan.data.places||[]).find(x=>x.map_key===k);if(pl)it.place_id=pl.id}
+   const r=await api('save_item',{trip_id:T.id,item:it});if(r&&r.item&&r.item.id){ids.push(r.item.id);mark(0)}}
+  mark(Math.max(Date.now(),(getEntry(id)||{}).upd||0));await planLoad();
   const nb=its.filter(i=>i.kind==='ski_route').length,what=[nb?`${nb} ski block${nb===1?'':'s'}`:'',its.some(i=>i.kind==='lunch')?'lunch':''].filter(Boolean).join(' and ');
-  msg(`Saved to ${plan.data.trip.name}: ${what}, on ${dpDate(p.day)}.`)}
+  msg(`${old.length?'Updated in':'Saved to'} ${T.name}: ${what}, on ${dpDate(p.day)}.`)}
  catch(e){msg((e.offline?'You’re offline: ':'Couldn’t save: ')+e.message+' The plan is kept on this phone.')}}
 }
