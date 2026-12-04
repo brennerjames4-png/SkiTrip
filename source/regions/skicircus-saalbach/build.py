@@ -88,7 +88,23 @@ def build_runs(osm, fr, ter, runs_doc, *a, **k):
     return runs, rep
 
 
+_links = B.places.links
+
+
+def links(transport, lifts, cfg, log):
+    """build_region's walk/bus links plus build.json extraWalkLinks: village practice lifts the pistes don't reach, joined on
+    foot to the nearest main lift bottom (the research has no bus stop times, so there are no bus links)"""
+    out, sus = _links(transport, lifts, cfg, log)
+    names = {L['n'] for L in lifts}
+    for x in cfg.get('extraWalkLinks', []):
+        if x['a'] in names and x['b'] in names: out.append(dict(a=x['a'], b=x['b'], kind='walk'))
+        else: log.append(('transport', 'lift', f"extraWalkLinks {x['a']} - {x['b']}: lift not on the map"))
+    print(f"  {len(cfg.get('extraWalkLinks', []))} extra walk links (build.json extraWalkLinks)")
+    return out, sus
+
+
 if __name__ == '__main__':
+    B.places.links = links
     B.overpass = overpass
     B.pistes.build_runs = build_runs
     sys.argv = ['build_region.py', SLUG] + [a for a in sys.argv[1:] if a.startswith('--')]

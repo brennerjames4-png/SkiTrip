@@ -157,7 +157,7 @@ official figure. No number was changed. Ulli Maier-Strecke and the Leogang / Fie
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 17:54 UTC by `python3 source/pipeline/build_region.py skicircus-saalbach` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 04 Dec 2026 04:15 UTC by `python3 source/pipeline/build_region.py skicircus-saalbach` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -357,7 +357,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Transport links
 
-0 bus and 1 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+0 bus and 3 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
 
 ### Data sizes
 
@@ -367,7 +367,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | hm.txt | 404,128 |
 | osm_towns.json | 668,788 |
 | spots.json | 15,381 |
-| roads.json | 13,708 |
+| roads.json | 13,875 |
 | patches.json | 6,165 |
 | runs_official.json | 313 |
 | lifts_official.json | 17,675 |
@@ -867,3 +867,17 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **run / renamed** (1)
   - OSM 377212240 '4' shown as '' (patches.json renameRuns)
 <!-- build_region:end -->
+
+## Fixer round (Lead, 4 Dec 2026, after VERIFY.md)
+
+- **GPS box:** the Schmittenhöhe exclude box now reaches 47.3645 N west of 12.735 E, plus a small box for the last bits of the
+  Viehhofen-Abfahrt west of Viehhofen's village box. 0 points of the 93 removed pistes are left inside the area box; no drawn
+  Skicircus lift or run is in an exclude box. The zellamseeXpress valley station stands inside Viehhofen village and stays inside.
+- **Islands, fixed:** two walk links (build.json `extraWalkLinks`, added by build.py): H6 Übungslift Kreuzkapelle to Kohlmaisbahn I
+  (210 m) and L12 Schanteilift to Steinbergbahn I (2.1 km along the village road). Leogang village centre and its town spots
+  snapped onto the Schantei island; Lions Lounge → Westgipfelhütte now routes (walk 1.3 mi, then Steinbergbahn).
+- **Islands, left (shared code / data):** Viehhofen and I6 (4.3 km from the nearest lift: needs the ski-bus times), and places that
+  snap to a valley run end with no lift (Hecherhütte, Spielberghaus, Top of Skiroute Eibing, Dorfalm, Bar Freiraum, Forellenhof,
+  Glemm by AvenidA). The app attaches town spots to the nearest network point, and the router has no walk from a run end to a
+  nearby lift bottom: a shared routing change (walk links without bus stops), listed for the Lead.
+- Not changed: the 8 lift station misses come from skiresort.com heights (aggregator); the operator's verticals fit the terrain.

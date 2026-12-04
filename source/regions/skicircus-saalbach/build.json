@@ -1,5 +1,5 @@
 {
- "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run it through build.py (python source/regions/skicircus-saalbach/build.py), which reads a run number written at the start of an OSM name and gives every numbered official run its display name ('Run 162', 'Ski route 103d'; see build.py). step: terrain grid (m). liftAreas: the pack's build_hints (lift code -> sub-area), except A10 Bergfriedlift, A11 Wieshoflift and A12 Mitteregglift, which the pack put in Saalbach (inferred, confirm) and the OSM map places at the east end of Hinterglemm (NOTES, Decisions 4). numberedAreas: all five; the Skicircus codes are unique across the whole area, so numbersUnique is on. villages: boxes [s, w, n, e] for OSM buildings and streets from checks/village_boxes.py (2nd-98th percentile of the OSM buildings round each village + 60 m). towns: labels at the main lift's valley station of each village (routing endpoints). walkLinkM: walk links between lift-access bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run it through build.py (python source/regions/skicircus-saalbach/build.py), which reads a run number written at the start of an OSM name and gives every numbered official run its display name ('Run 162', 'Ski route 103d'; see build.py). step: terrain grid (m). liftAreas: the pack's build_hints (lift code -> sub-area), except A10 Bergfriedlift, A11 Wieshoflift and A12 Mitteregglift, which the pack put in Saalbach (inferred, confirm) and the OSM map places at the east end of Hinterglemm (NOTES, Decisions 4). numberedAreas: all five; the Skicircus codes are unique across the whole area, so numbersUnique is on. villages: boxes [s, w, n, e] for OSM buildings and streets from checks/village_boxes.py (2nd-98th percentile of the OSM buildings round each village + 60 m). towns: labels at the main lift's valley station of each village (routing endpoints). walkLinkM: walk links between lift-access bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms. extraWalkLinks: walk links build.py adds between lift bottoms beyond walkLinkM or without a lift_access row (each with its reason).",
  "step": 50,
  "stepNote": "50 m: the box is about 22 x 17 km (Fieberbrunn and the Glemmtal head in the west to Leogang in the east), 440 x 346 = 152k nodes (SkiWelt 178k at 50 m). Each area is downloaded on its own, so the published area should stay at or under about 2.5 MB.",
  "liftAreas": {
@@ -205,5 +205,17 @@
  "phantomUnnamedM": 5000,
  "maxPeaks": 18,
  "peakSpacingM": 2000,
- "townsNote": "Town labels sit at the valley station of each village's main lift (OSM): Saalbach A1 Schattberg X-press I, Hinterglemm B1 12er KOGEL I, Vorderglemm I1 Schönleitenbahn I, Leogang L1 Asitzbahn I (Hütten), Leogang (Steinbergbahn) L3, Fieberbrunn F1 Streuböden I. Viehhofen at its OSM place node (run 168 ends 50 m away; I6 practice lift). Leogang village centre as a place label at its OSM place node (the L12 Schanteilift practice lift is there; the main lifts start 2-3 km west)."
+ "townsNote": "Town labels sit at the valley station of each village's main lift (OSM): Saalbach A1 Schattberg X-press I, Hinterglemm B1 12er KOGEL I, Vorderglemm I1 Schönleitenbahn I, Leogang L1 Asitzbahn I (Hütten), Leogang (Steinbergbahn) L3, Fieberbrunn F1 Streuböden I. Viehhofen at its OSM place node (run 168 ends 50 m away; I6 practice lift). Leogang village centre as a place label at its OSM place node (the L12 Schanteilift practice lift is there; the main lifts start 2-3 km west).",
+ "extraWalkLinks": [
+  {
+   "a": "Übungslift Kreuzkapelle",
+   "b": "Kohlmaisbahn I",
+   "why": "H6 is a village practice lift in Saalbach that no piste reaches; 210 m on foot to the Kohlmaisbahn bottom (Verifier, routing islands)"
+  },
+  {
+   "a": "Schanteilift",
+   "b": "Steinbergbahn I",
+   "why": "L12 is a practice lift in Leogang village centre; Leogang's centre label and town spots snap to it. 2.1 km along the village road to the Steinbergbahn bottom, the walk you'd take with no ski-bus times (Verifier, routing islands)"
+  }
+ ]
 }
