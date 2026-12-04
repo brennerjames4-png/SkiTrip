@@ -5868,7 +5868,8 @@ function fitPlan(ci){const p=DP.plan;if(!p||mode!=='over')return;const c=ci!=nul
 window.__dpui={state:DP,open:openDayPlan,render,draw:()=>DP.draw,legs:()=>DP.day&&DP.day.legs,tick:()=>tick(),answers:()=>DP.q&&toAnswers(DP.q),toItems:()=>DP.plan&&toItems(DP.plan),
  plans:()=>readPlans(),cur:()=>DP.cur,view:()=>DP.view};
 // re-check whenever something moves: another tab (level, rules, kept bulletin), this tab's level, a conditions refresh, the clock
-function reCheck(){const was=DP.plan,c=offCheck();if(!isOpen())return;
+function reCheck(){if(DP.day)readPlans();   // the gate on every kept plan: a dropped plan whose day is on stops, even with nothing rendered
+ const was=DP.plan,c=offCheck();if(!isOpen())return;
  if(c||was!==DP.plan||(DP.view==='ask'&&DP.q&&offState().ok!==DP.offOK))render()}
 // another tab changed My plans: the open plan follows it (changed: its new copy; deleted: back to My plans, unless its day is on here)
 function plansChanged(){if(DP.busy||!DP.cur)return reCheck();const e=getEntry(DP.cur),run=DP.day&&DP.day.id===DP.cur;

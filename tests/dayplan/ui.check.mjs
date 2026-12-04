@@ -608,6 +608,17 @@ try {
       ok(!st.day && !st.nav && !st.ids.includes(A) && st.ids.includes(B) && st.drawn !== 'advanced_plus', 'rules withdrawn: plan A goes, its day and directions stop, the map no longer shows it; plan B stays');
       await ctx.close();
     }
+    // ---- Verifier B2 re-check: same, with no plan open (My plans showing) and nothing rendered: the other tab's change alone stops the day ----
+    {
+      const { ctx, page } = await open(SLUG, { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' } });
+      await page.evaluate(() => __dpui.open()); await tapThrough(page);
+      const A = await page.evaluate(() => __dpui.cur()); await tap(page, '#dpStart'); await page.waitForTimeout(500); await tap(page, '#dpMine');
+      ok(await page.evaluate(() => __dpui.view() === 'list' && !!__dpui.state.day && __nav.nav.on), 'Advanced Plus day on, My plans showing');
+      await page.evaluate(() => { localStorage.removeItem('urc_ap_accept_v1'); dispatchEvent(new StorageEvent('storage', { key: 'urc_ap_accept_v1' })); }); await page.waitForTimeout(500);
+      const st = await page.evaluate(() => ({ day: !!__dpui.state.day, nav: __nav.nav.on, ids: __dpui.plans().map(e => e.id), draw: !!__dpui.draw() }));
+      ok(!st.day && !st.nav && !st.ids.includes(A) && !st.draw, 'rules withdrawn in another tab with no plan open: the day and directions stop, the plan and its map drawing go');
+      await ctx.close();
+    }
   }
   ok(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
   console.log(`\nday planner UI check: ${pass} checks passed`);
