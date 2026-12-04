@@ -187,17 +187,14 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 #apresQ button.pri{background:var(--accent);color:#fff}
 #apresQ button.lnk{min-height:44px;background:transparent;color:var(--sub);font-weight:600}
 /* ---------- weather chip (first in the chip row, sticky on the left; shrinks to a temperature circle on scroll) ---------- */
-#chips #wx{position:sticky;left:0;z-index:2;flex:none;display:flex;align-items:center;gap:7px;height:40px;max-width:240px;box-sizing:border-box;padding:0 12px 0 9px;border-radius:20px;background:var(--surf);box-shadow:0 1px 4px rgba(20,32,43,.2);overflow:hidden;white-space:nowrap;cursor:pointer;color:var(--ink);transition:max-width .28s ease,padding .28s ease,border-radius .28s ease}
+#chips #wx{position:sticky;left:0;z-index:2;flex:none;display:flex;align-items:center;gap:7px;height:40px;max-width:240px;box-sizing:border-box;padding:0 12px 0 9px;border-radius:20px;background:var(--surf);box-shadow:0 1px 4px rgba(20,32,43,.2);overflow:hidden;white-space:nowrap;cursor:pointer;color:var(--ink)}
 #chips #wx .wxi .ic{width:20px;height:20px;color:#e3a008}
 #chips #wx .wxt{font:800 16px Archivo,sans-serif;min-width:24px;text-align:center}
 #chips #wx .wxd{display:flex;flex-direction:column;line-height:1.15;transition:opacity .2s}
 #chips #wx .wxd b{font:700 13px Archivo,sans-serif}
 #chips #wx .wxd small{font-size:11px;color:var(--sub)}
-#chips #wx.mini{max-width:40px;width:40px;padding:0;justify-content:center;border-radius:50%}
-#chips #wx.mini .wxi,#chips #wx.mini .wxd{display:none}
-#chips #wx.mini .wxt{font-size:14px}
 /* chips scrolled under the circle must not peek out in the gap to its left */
-#chips.scrolled{--wxm:radial-gradient(circle 20px at calc(var(--wxgap,10px) + 20px) 20px,#000 19.5px,transparent 20px),linear-gradient(to right,transparent calc(var(--wxgap,10px) + 46px),#000 calc(var(--wxgap,10px) + 46px));-webkit-mask-image:var(--wxm);mask-image:var(--wxm)}
+#chips.scrolled{--wxe:calc(var(--wxgap,10px) + var(--wxw,40px));--wxm:radial-gradient(circle 20px at calc(var(--wxgap,10px) + 20px) 20px,#000 19.5px,transparent 20px),radial-gradient(circle 20px at calc(var(--wxe) - 20px) 20px,#000 19.5px,transparent 20px),linear-gradient(to right,transparent calc(var(--wxgap,10px) + 20px),#000 calc(var(--wxgap,10px) + 20px),#000 calc(var(--wxe) - 20px),transparent calc(var(--wxe) - 20px),transparent calc(var(--wxe) + 6px),#000 calc(var(--wxe) + 6px));-webkit-mask-image:var(--wxm);mask-image:var(--wxm)}
 /* ---------- settings (Map panel) ---------- */
 #lyr .set{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 #lyr .set h4{margin-bottom:8px}
@@ -259,7 +256,6 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 /* press: a quick squash and spring back, like iOS */
 #sbox button,#chips button,#chips #wx,.fab,#fLayers,#card .acts button,#card .acts a.gm,#rMode button,#listp .lfil button,#listp .drec button,#lyr .modes button,#lyr .seg button,#lyr .lnk,.row button,#rGo,#shBar button{transition:transform .45s var(--spring),background .2s,box-shadow .2s}
 #sbox button:active,#chips button:active,#chips #wx:active,.fab:active,#fLayers:active,#card .acts button:active,#card .acts a.gm:active,#rMode button:active,#listp .lfil button:active,#listp .drec button:active,#lyr .modes button:active,#lyr .seg button:active,#lyr .lnk:active,.row button:active,#rGo:active,#shBar button:active{transform:scale(.93);transition:transform .12s ease-out}
-#chips #wx.mini{transition:max-width .28s ease,padding .28s ease,border-radius .28s ease,transform .45s var(--spring)}
 /* without blur support (old browsers), fall back to solid white so nothing turns see-through */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#sbox,#chips button:not(.on),#chips #wx,#rotG,#zoomG,#fLocate:not(.follow),#fTilt,#fLayers,#lyr,#sugg,#sheet{background:#fff}}
 #rAdd,#sbox #sClr{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}

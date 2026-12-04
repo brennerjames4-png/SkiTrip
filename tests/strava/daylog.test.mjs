@@ -1,4 +1,4 @@
-// Ski days, run by run: per-run details, off-piste runs for expert skiers, stops named after the hut or bar they were at,
+// Ski days, run by run: per-run details, off-piste runs for Advanced Plus skiers, stops named after the hut or bar they were at,
 // and the lift lookup that lets the recorder ease GPS off during a ride. Pure skiday.js on the real map data.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,12 +27,13 @@ function offPisteLine() {
       if (okAll) return { x, z, dx, dz }; }
   return null;
 }
-test('an off-piste descent counts as a run for experts only', () => {
+test('an off-piste descent counts as a run for Advanced Plus only', () => {
   SkiDay.init(GEO); const L = offPisteLine(); assert.ok(L, 'found an off-piste line on the map');
   const pts = []; for (let i = 0; i <= 120; i++) { const k = i * 10, [la, lo] = ll(L.x + L.dx * k, L.z + L.dz * k); pts.push([T0 + i, +la.toFixed(6), +lo.toFixed(6), 2200 - i * 4, 5, 10]); }
   SkiDay.setLevel('advanced'); assert.equal(SkiDay.summarize(pts).runs, 0, 'not counted for an advanced skier (could be GPS drift)');
-  SkiDay.setLevel('expert'); const s = SkiDay.summarize(pts);
+  SkiDay.setLevel('advanced_plus'); const s = SkiDay.summarize(pts);
   assert.equal(s.runs, 1); assert.equal(s.list[0].off, true); assert.equal(s.list[0].name, 'Off-piste'); assert.ok(s.list[0].drop >= 400);
+  SkiDay.setLevel('expert'); assert.equal(SkiDay.summarize(pts).runs, 1, "a phone still holding the old name 'expert' counts it too");
   SkiDay.setLevel('');
 });
 

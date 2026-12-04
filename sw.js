@@ -10,6 +10,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 // a new version of an area file replaces the old one in the cache
 const dropOld=(c,u)=>c.keys().then(ks=>Promise.all(ks.filter(k=>{const o=new URL(k.url);return o.pathname===u.pathname&&o.search!==u.search}).map(k=>c.delete(k))));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.hostname.endsWith('neon.tech'))return;
+ // the area list check (Map › All ski areas › Refresh) always goes to the network and isn't kept
+ if(/\/regions\/catalogue\.json$/.test(u.pathname))return;
  // only the map itself is cached as the offline page (not e.g. strava-callback.html or privacy.html)
  if(r.mode==='navigate'){const root=/\/(index\.html)?$/.test(u.pathname);e.respondWith(fetch(r).then(res=>{if(root&&res.ok){const c=res.clone();caches.open(CACHE).then(x=>x.put('./',c))}return res}).catch(()=>caches.match('./')));return}
  if(u.origin===location.origin||/cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u.hostname)){
