@@ -50,7 +50,8 @@ _links = places.links
 WALK = [('Du Pleney', 'Super', 'Morzine'),                   # Pleney gondola <-> Super Morzine gondola
         ('Chavannes', 'Mont-Chéry gondola', 'Les Gets'),
         ('Morgins', 'Corbeau', 'Morgins'), ('Morgins', 'Geant', 'Morgins'),
-        ('De Barbossine', 'Petit-Châtel', 'Châtel')]
+        ('Baby Planachaux', 'Marcheuson', None)]             # no village box: same plateau, bottoms within 40 m height
+# De Barbossine - Petit-Châtel removed after VERIFY.md: 727 m and 230 m down beside the chair, no piste (4 Dec 2026)
 CHAIN = {317027129: [704966470, 704966473],   # Dromonts 1
          30685905: [704966471, 704966472]}    # Dromonts 2
 
@@ -96,7 +97,8 @@ def links(transport, lifts, cfg, log):
     for a, b, v in WALK:
         A, B = by.get(a), by.get(b)
         d = math.dist(A['p'][:2], B['p'][:2]) if A and B else None
-        if d is None or not (150 < d <= cfg.get('walkLinkM', 1200)) or not (inbox(A, box[v]) and inbox(B, box[v])):
+        flat = v is None and A and B and abs(A.get('zb', 0) - B.get('zb', 999)) < 40
+        if d is None or not (150 < d <= cfg.get('walkLinkM', 1200)) or not (flat or (v and inbox(A, box[v]) and inbox(B, box[v]))):
             log.append(('transport', 'walk', f'WALK {a} - {b} ({v}): not both drawn, in the village box and 150 m to walkLinkM apart: left out')); continue
         out.append(dict(a=a, b=b, kind='walk'))
         log.append(('transport', 'walk', f'{a} - {b} ({v}, {d:.0f} m): walk link between the bottom stations (build.py WALK)'))

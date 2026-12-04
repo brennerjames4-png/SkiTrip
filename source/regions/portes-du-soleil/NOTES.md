@@ -154,7 +154,7 @@ is the harness blocking other hosts (weather); software-GL "GPU stall" notices o
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 03 Dec 2026 18:25 UTC by `python3 source/pipeline/build_region.py portes-du-soleil` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 04 Dec 2026 05:03 UTC by `python3 source/pipeline/build_region.py portes-du-soleil` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -439,10 +439,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | hm.txt | 538,448 |
 | osm_towns.json | 1,525,163 |
 | spots.json | 20,246 |
-| roads.json | 100,455 |
+| roads.json | 100,454 |
 | patches.json | 4,475 |
 | runs_official.json | 306 |
-| lifts_official.json | 44,620 |
+| lifts_official.json | 44,622 |
 | forest.txt | 269,224 |
 
 ### Mismatch log
@@ -1195,5 +1195,21 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Chavannes - Mont-Chéry gondola (Les Gets, 431 m): walk link between the bottom stations (build.py WALK)
   - Morgins - Corbeau (Morgins, 577 m): walk link between the bottom stations (build.py WALK)
   - Morgins - Geant (Morgins, 543 m): walk link between the bottom stations (build.py WALK)
-  - De Barbossine - Petit-Châtel (Châtel, 727 m): walk link between the bottom stations (build.py WALK)
+  - Baby Planachaux - Marcheuson (None, 652 m): walk link between the bottom stations (build.py WALK)
 <!-- build_region:end -->
+
+## Fixer round (Lead, 4 Dec 2026, after VERIFY.md)
+
+- **Walk links:** De Barbossine – Petit-Châtel removed (727 m and 230 m down beside the chair, no piste). Baby Planachaux –
+  Marcheuson added (652 m on the Planachaux plateau, bottoms 23 m apart in height; build.py WALK accepts a pair with no village
+  box only when the bottoms are within 40 m height). Now 127 of 136 lifts route from Les Prodains and back (`checks/islands.txt`),
+  and Chez Coquoz, MacCoq and La Pointe Plein Ciel route both ways (they snap to Baby Planachaux).
+- **Facts fixed from official sources (old values kept in `*_research`):** Les Gets lifts close 4 Apr 2027 with Morzine (Morzine-Avoriaz
+  winter press kit, en.morzine-avoriaz.com …/dp-hiver-2027-gb-web.pdf), not 11 Apr from seemorzine.com; the same press kit confirms
+  Avoriaz 18 Apr and Morzine 4 Apr. Tour (Avoriaz) is a detachable chair (TSD on the official 2025-26 Avoriaz piste map). Rosta has run
+  since Christmas 2025 (pass.lesgets.com). The Panoramique (Torgon) phone is Swiss, +41 79 472 26 79 (its Portes du Soleil listing).
+- **Not changed:** run #26 Champéry (research Les Cases; the 2025/10 RDDM map says Vautna, and the map is last season's edition: left
+  with its confirm; Les Cases isn't drawn). Islands that need shared routing: off-piste huts 1.1 km+ from a piste (Barmaz, Dents
+  Blanches, Bonavau); 9 Mont-Chéry run tops and the Les Gets snowpark (served by Les Gets lifts the research doesn't list); valley
+  places at run ends with no lift (Cantine Lapisa, Les Clavets, L'Aprèski, La Pive, Le Festival, Les Enfants Terribles);
+  La Chapelle-d'Abondance (shuttle in reality).
