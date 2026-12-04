@@ -24,6 +24,9 @@
 // its files into window.__RG_P: on the website from regions/<slug>/ next to index.html; in the app from the copy kept on
 // the phone, downloading it the first time. The map script starts once they're in.
 window.SKI_REGIONS=/*__REGIONS__*/[];
+// SKI_VERSION: this release (app/version.json, inlined by pipeline/assemble.py): {version, build, date, whatsNew}. Shown at
+// the bottom of the profile hub. build is the iPhone app's build number (publish.py writes both into the Xcode project).
+window.SKI_VERSION=/*__VERSION__*/null;
 /*__AREAS__*/
 </script>
 <style>

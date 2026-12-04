@@ -2,7 +2,7 @@
 Run from anywhere:  python3 source/pipeline/assemble.py
 Placeholders: /*__FX__*/ (app/mapfx.js), /*__PLAN__*/ (app/plan.js), /*__NAV__*/ (app/nav.js), /*__STRAVA__*/ (app/skiday.js + app/strava.js),
 /*__STATUS__*/ (app/live_parsers.js + app/status.js, live status parsers and adapters), /*__SLOPE__*/ (app/slope.js, slope overlay), /*__UI__*/ + /*__UICSS__*/ (app/ui.js with app/favs.js at /*__FAVS__*/, app/days.js at
-/*__DAYS__*/ and app/trip.js at /*__TRIP__*/, ui.css), /*__REGIONS__*/[] (the region index: every source/regions/<slug>/region.json), /*__AREAS__*/ (app/areas.js:
+/*__DAYS__*/ and app/trip.js at /*__TRIP__*/, ui.css), /*__REGIONS__*/[] (the region index: every source/regions/<slug>/region.json), /*__VERSION__*/null (app/version.json, this release), /*__AREAS__*/ (app/areas.js:
 picks the area and loads its files; in the iOS app it downloads them from the website and keeps them on the phone).
 Ski-area data is not inlined: the page fetches regions/<slug>/<file>?v=<version> when an area is opened (publish.py copies
 source/regions/<slug>/ to the repo root regions/). Each index entry is that area's region.json plus
@@ -29,6 +29,18 @@ MAX_FILE = 12 * 1024 * 1024      # one area file
 MAX_AREA = 25 * 1024 * 1024      # all of an area's files together
 MAX_REGION_JSON = 64 * 1024
 SLUG = re.compile(r'^[a-z0-9_][a-z0-9-]{1,62}$')
+
+def version():
+    """This release (app/version.json): version "2.0" (or "2.0.1"), build (the iPhone build number, a whole number >= 1),
+    date (YYYY-MM-DD) and whatsNew (short plain-text lines shown in the profile hub). A bad file stops the build."""
+    v = json.loads((R / 'app/version.json').read_text())
+    def bad(msg): raise SystemExit(f'app/version.json: {msg}')
+    if not (isinstance(v.get('version'), str) and re.fullmatch(r'\d+\.\d+(\.\d+)?', v['version'])): bad('version must look like 2.0 or 2.0.1')
+    if not (isinstance(v.get('build'), int) and v['build'] >= 1): bad('build must be a whole number >= 1')
+    if not (isinstance(v.get('date'), str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', v['date'])): bad('date must be YYYY-MM-DD')
+    w = v.get('whatsNew', [])
+    if not (isinstance(w, list) and all(isinstance(x, str) and x and not re.search(r'[<>]', x) for x in w)): bad('whatsNew must be a list of plain-text lines (no < or >)')
+    return {'version': v['version'], 'build': v['build'], 'date': v['date'], 'whatsNew': w}
 
 def live_adapters():
     m = re.search(r'LIVE_ADAPTERS=\{([^}]*)\}', (R / 'app/status.js').read_text())
@@ -143,5 +155,6 @@ if __name__ == '__main__':
     idx = regions(warnings)
     for w in warnings: print('warning:', w)
     s = s.replace('/*__REGIONS__*/[]', json.dumps(idx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    s = s.replace('/*__VERSION__*/null', json.dumps(version(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     (R / 'app/index.html').write_text(s)
     print('wrote app/index.html', len(s) // 1024, 'KB ·', ', '.join(f"{r['slug']}{' (hidden)' if r.get('hidden') else ''}" for r in idx))

@@ -77,6 +77,10 @@ const css=document.createElement('style');css.textContent=`
 #planp .mep small{display:block;font-size:11.5px;font-weight:700;color:var(--sub,#5b6773);text-transform:uppercase;letter-spacing:.04em}
 #planp .mep b{display:block;font:800 15px/1.25 Archivo,sans-serif;margin-top:2px;overflow-wrap:anywhere}#planp .mep b.unset{color:var(--sub,#5b6773);font-weight:700}
 #planp .meedit{width:100%;min-height:44px;margin:10px 0 4px;border-radius:22px;background:rgba(15,76,129,.09);box-shadow:var(--g-soft-shadow,none);color:var(--accent);font:700 15px Archivo,sans-serif}#planp .meedit:disabled{opacity:.6}
+#planp .mever{margin:14px 2px 2px;font-size:12.5px;color:var(--sub,#5b6773);font-weight:600}
+#planp .mever summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:32px}#planp .mever summary::-webkit-details-marker{display:none}
+#planp .mever .wn{color:var(--accent);font-weight:700}#planp .mever .wn::after{content:' ›'}#planp .mever[open] .wn::after{content:' ⌄'}
+#planp .mever ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.4;color:var(--ink,#1b2733);font-weight:500}#planp .mever li{margin:0 0 6px}
 #planp .mesec{font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub,#5b6773);margin:16px 2px 6px}
 #planp .merow{margin:0 0 8px;background:rgba(255,255,255,.6);box-shadow:var(--g-soft-shadow,none)}
 #planp .merow .av{background:var(--g-tint,var(--accent));box-shadow:var(--g-tint-shadow,none)}#planp .merow .av .ic{color:#fff;width:22px;height:22px}#planp #meDay .av{background:#1d6b3a;box-shadow:none}
@@ -316,6 +320,12 @@ const skillName=k=>(SKILLS.find(s=>s[0]===k)||[])[1]||'';
 function myLevel(){const m=me(),d=mySkill();if(d)return d;const k=m&&m.skill;return k==='expert'?'advanced_plus':k||''}
 const unitsTxt=()=>(units.t==='f'?'°F':'°C')+' · '+(units.d==='i'?'Imperial':'Metric');
 const hubIc=n=>`<span class="ic" style="--ic:var(--i-${n})"></span>`;
+// The release at the bottom of the hub (window.SKI_VERSION from app/version.json): "SkiTrip 2.0 · 4 Dec 2026", plus the
+// build number in the iPhone app, and the What's new list folded underneath.
+function verBlock(){const V=window.SKI_VERSION;if(!V||!V.version)return'';
+ let d=V.date||'';try{d=new Date(V.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}catch(e){}
+ const w=Array.isArray(V.whatsNew)?V.whatsNew:[];const line=`SkiTrip ${esc(V.version)}${NAT&&V.build?' (build '+esc(String(V.build))+')':''}${d?' · '+esc(d):''}`;
+ return w.length?`<details class="mever" id="meVer"><summary>${line}<span class="wn">What's new</span></summary><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:`<div class="mever" id="meVer">${line}</div>`}
 function renderMe(){const signed=authed(),M=plan.me,P=M&&M.profile,name=P&&P.name,lv=myLevel(),g=(P&&P.gear)||gear.kind,d=plan.data,t=signed&&activeTrip()&&d&&d.trip;
  const row=(id,icn,b,sm)=>`<button class="card merow" id="${id}"><span class="av">${hubIc(icn)}</span><span><b>${b}</b><small>${sm}</small></span><span class="go" aria-hidden="true">›</span></button>`;
  pp.innerHTML=`<div class="ph mehd"><span class="meav${name?' in':''}">${name?esc(initials(name)):hubIc('person')}</span><span class="men"><h3>${esc(name||(signed?'Your profile':'You'))}</h3><small>${signed?esc(M?M.email:(lsGet(EK)||'Signed in')):'Not signed in'}</small></span></div>
@@ -332,7 +342,7 @@ function renderMe(){const signed=authed(),M=plan.me,P=M&&M.profile,name=P&&P.nam
   <div class="mesec">On the mountain</div>
   ${row('meDays','days','Ski days','Your recorded days, run by run')}
   ${signed?'':`<div class="mein"><p>Your preferences are kept on this ${PHONE()?'phone':'device'}. Sign in to plan with your group and keep them on your profile.</p><button class="pri" id="meSignIn">Sign in</button></div>`}
-  <div class="sep"></div>${signed?'<button class="lnk" id="meGroups">Your groups</button>':''}<button class="lnk" id="meAreas">Ski areas</button>`;
+  <div class="sep"></div>${signed?'<button class="lnk" id="meGroups">Your groups</button>':''}<button class="lnk" id="meAreas">Ski areas</button>${verBlock()}`;
  const hub=k=>{if(window.__hub)window.__hub(k)};
  $('meEdit').onclick=()=>{if(signed){if(!plan.me)return;plan.back='me';go('account')}else go('prefs')};
  $('meDay').onclick=()=>hub('day');$('meDays').onclick=()=>hub('days');
