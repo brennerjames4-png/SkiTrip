@@ -1,6 +1,9 @@
 # Day Planner plans: Verifier report (V)
 
-**Verdict: FAIL** (2 blockers, 2 should-fix, 7 notes). Everything else I tried held up (section "What held up").
+**Verdict after the re-check (commit 6809b8b): FAIL, one item left (B2, partly fixed; one-line fix). B1, S1 and S2 are fixed and verified.**
+See "Re-check" at the bottom. The first-round report follows unchanged.
+
+**First-round verdict: FAIL** (2 blockers, 2 should-fix, 7 notes). Everything else I tried held up (section "What held up").
 
 Branch `fix/day-planner-plans` @ `8cef47e` (on `origin/main` f33829d). Checked in headless Chromium at 390x844 on the local
 group harness (`DEV_PORT=8795 PG_TEST_PORT=54395 sh tests/groups/dev-api.sh`, `as=user-a` / `as=user-b`), fixed clock 20 Jan 2027 08:50,
@@ -101,3 +104,23 @@ Advanced Plus
 - Gate bodies (`gatePlan` vs main `offCheck`) are identical; the same bulletin comparison (issue time, danger, day) applies to each kept plan whenever the list is read.
 - Plan made on the calm fixture (10 ideas) and a second plan: reload with no bulletin: both lose their ideas, stored copies too, opened plan shows the reason and no ideas, Change answers has no off-piste row and the remade plan has none. A new plan from the summary starts with off-piste off (0 ideas) even after an Advanced Plus plan. ui.check also covers high bulletin, other-tab level change and rules not accepted.
 - Only B2 above is weaker than main.
+
+---
+
+# Re-check (commit 6809b8b, rebuilt page)
+
+Same harness (8795), same repros, plus `DEV_PORT=8796 node tests/dayplan/ui.check.mjs`: **135 checks passed**, no page errors.
+
+| Item | Result |
+|---|---|
+| B1 other account deletes items | **Fixed.** `saved.by` is recorded. user-b on user-a's phone: "Delete, and remove it from the group plan" deletes nothing, says "Someone else saved this plan to the group...", plan kept. user-b's re-save no longer deletes user-a's items (adds its own). user-b can then remove its own items; user-a's stay. Own-phone case (t14) and signed-out refusal still fine. |
+| B2 running Advanced Plus day when rules go | **Partly fixed, still open.** The day now stops and the map clears when the entry is dropped by a *read* of the list: checked with no plan open + `render()` (stopped, map cleared), and with plan B open + `render()` or the 30 s tick (stopped; the map then shows B, which is correct). But the drop only happens when something reads the list. With no plan open (My plans or the summary showing) or the planner closed, and no render, the day **still runs**: after removing `urc_ap_accept_v1` in another tab I waited 1.5 s and 34 s: `day` true, directions on, plan still drawn. On main `reCheck` stopped it at once. Steps: as B2 above, but skip step 4. **Fix:** make `reCheck` (storage / `skill` / `conditions` events, the 60 s timer) call `readPlans()` first, so a drop is noticed even when nothing is rendered. Real-world reach is small (needs another tab or cleared storage), but the brief says the gate must not be weaker than main, so I keep it open. |
+| S1 delete mid-save | **Fixed.** Delete during a (slowed) save is refused with "This plan is still being saved...", the save finishes with 3 items all tracked, and afterwards Delete and remove works with no leftovers. |
+| S2 re-save into another group | **Fixed.** With another group active the save is refused ("This plan is saved in <G1>. Open that group ... or make a new plan for <G2>"), nothing added to G2, G1's items still tracked and present, remove-from-group still refuses; switching back to G1, "Update group plan" works. |
+| Toast on starting B's day | Not re-tested in a browser (the toast text is in the diff; ui.check has no toast check). |
+
+Spot-check of what held up (re-run against the new build): cap/running plan (t1), save and re-save with no duplicates (t4), offline and partial-failure save/delete (t5, 12/12), running A while viewing/changing/deleting B and deleting the running plan (t8), two tabs (t9), reloads at every screen, expiry and migration (t11), answers summary (t12, 28/28), signed-out and own-phone group removal (t14). All pass. The one failing line in my old t13 ("no orphaned items after delete during save") fails only because Delete is now refused and the 3 items are kept and tracked, which is the intended result (see S1).
+
+New notes from the re-check:
+1. After user-b re-saves a plan that user-a saved, the phone's record points at user-b's items; user-a's 3 items stay in the group but are no longer tracked by that plan (nothing is deleted; they can still be removed from the Plan panel).
+2. Everything under "Notes" 1 to 7 in the first round is unchanged (no fix was asked for).
