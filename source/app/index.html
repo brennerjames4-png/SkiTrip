@@ -5814,7 +5814,7 @@ function navSkiTurn(A,B){const P=nav.P,cum=nav.cum;const ia=A.i1,q=P[ia];const o
  return{i:ia,icon,say:verb+onto,short:navCap(verb)+ontoS,nowSay:verb,opts:opts.length,quiet:!opts.length&&icon==='straight'}}
 
 // ---------- voice ----------
-function navSpeak(text){if(!nav.voice||!text)return;text=navCap(text);
+function navSpeak(text){if(!nav.voice||!text||navigator.webdriver)return;text=navCap(text);
  if(NAVP.NavVoice){NAVP.NavVoice.speak({text,rate:0.52}).catch(()=>{});return}
  try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=1.05;if(speechSynthesis.speaking&&speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function navHush(){try{if(NAVP.NavVoice)NAVP.NavVoice.stop().catch(()=>{});else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
@@ -5911,7 +5911,7 @@ function navStart(){if(!nav.legs)return;nav.on=true;nav.engaged=false;navLoad(na
  else if(m&&!m.arrive&&!(nav.segs[0]&&nav.segs[0].kind==='run'&&first===nav.segs[0]))intro+=`. In ${navDistSay(m.at)}, ${m.say}`;
  navCue('start',folded,intro,folded?folded.at:null);navWatchStart();navPushState('');navBar();navStatus()}
 function navStop(keepRoute){const was=nav.on;nav.on=false;navWatchStop();navHush();if(was||nav.lastMsg&&nav.lastMsg.active)navWatch({active:false});nav.arrivedT=0;if(!keepRoute){nav.legs=null;nav.man=[];nav.P=[]}navBar()}
-function navUnlockVoice(){try{if(!NAVP.NavVoice&&window.speechSynthesis&&nav.voice){const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}}catch(e){}}
+function navUnlockVoice(){try{if(!NAVP.NavVoice&&window.speechSynthesis&&nav.voice&&!navigator.webdriver){const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}}catch(e){}}
 function navSetVoice(on){nav.voice=on;try{localStorage.setItem(NAV_VOICE_KEY,on?'on':'off')}catch(e){}if(!on)navHush();navBar()}
 
 // ---------- UI: a small bar under the route summary ----------
