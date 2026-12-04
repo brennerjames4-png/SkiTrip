@@ -26,7 +26,7 @@ and shows correctly. The problems are around the edges:
 
 | Suite | Result |
 |---|---|
-| `sh tests/groups/run-groups-test.sh` | **7/7 pass**. The "column party_size does not exist" stack trace in the output is the expected pre-014 save failure the test asserts. |
+| `sh tests/groups/run-groups-test.sh` | **7/7 pass**. The "column party_size does not exist" stack trace in the output is the expected pre-016 save failure the test asserts. |
 | `node --test tests/live/live.test.mjs` | **7/7 pass** |
 | `tests/areas: python3 -I validate_check.py` | **pass** (6 areas, broken copies rejected) |
 | `tests/areas: sh run-db-test.sh` | **5/5 pass** |
@@ -82,7 +82,7 @@ and shows correctly. The problems are around the edges:
   - If the trip API is down, the fallback `catalogue.json` is used. When the two lists differ (Neon seed vs published file), this re-labels kept areas. That was already true of the background refresh.
 - **N6, `delete_account` (already like this before D).** It deletes a group only when no other member, placeholders included, is left. An owner with only placeholders who deletes their account leaves a group with no signed-in member. Anyone who later joins by code can delete it (the placeholder-owner rule covers this).
 - **N7.** Deleting the same group twice gives 403 "You are not in this group", the same as a non-member. That is fine. `trips.created_by` keeps pointing at a member who left, which nothing reads for permissions.
-- **N8, deploy order.** The deploy order in STATUS.md matters: once the new API is live without 014, every `save_item` fails (500), not just seated kinds, because the insert always names `party_size`. 014 must go first, as written.
+- **N8, deploy order.** The deploy order in STATUS.md matters: once the new API is live without 016, every `save_item` fails (500), not just seated kinds, because the insert always names `party_size`. 016 (was 014) must go first, as written.
 - **N9.** Restaurant `reservations.party_size` and a warning on the map's hut card are not done. The builder says so, and the Lead's brief for D3 lists plan items only.
 
 ## 3. D2 break attempts (local harness, then rows checked in Postgres)

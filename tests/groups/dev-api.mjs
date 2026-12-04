@@ -1,5 +1,5 @@
 // Serves the built page (repo root) and the trip API (db/api/index.mjs) on one local port, for trying group features in a
-// browser without the live API. Started by dev-api.sh (throwaway Postgres with the seed group of six + migration 014).
+// browser without the live API. Started by dev-api.sh (throwaway Postgres with the seed group of six + migrations 016 and 015).
 //  - Open http://127.0.0.1:8781/?as=user-a to be signed in as "user-a" (any id works; sign-in is faked). The page's calls
 //    to the live trip API are sent to /__api here instead (a small script is added to index.html as it is served).
 //  - Seeded: user-a owns the seed group (claimed Jimbo), user-b claimed Rider 2, user-c joined as new; plan items on

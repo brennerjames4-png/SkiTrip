@@ -20,16 +20,16 @@ The Lead built D directly (D touches `areas.js`, `plan.js` and `db/api/index.mjs
 
 ## D3. No set group size + seat warning
 - [x] Nothing caps a group. Group size = the live member list. The trip finder's default without a group is now 2 people, not 6 (`trip.js`); from a group it uses the group's size. The "Rider N"/"Jimbo" check in `plan.js` is only about claiming old placeholder names and caps nothing.
-- [x] `party_size` on plan items of kind lunch / dinner / après: migration **014** (`db/migrations/014_plan_item_party_size.sql`; 010–013 were already used). "Booked for (people)" field in the add/edit form, with a live hint.
+- [x] `party_size` on plan items of kind lunch / dinner / après: migration **016** (renumbered from 014 in Session 5: main took 014_live_reads; `db/migrations/016_plan_item_party_size.sql`; 010–013 were already used). "Booked for (people)" field in the add/edit form, with a live hint.
 - [x] Warning sign next to the item: "⚠ Booked for 4, group is 6" (or "…, 5 people coming" when someone marked themselves out). Recomputed every time the plan loads, so joins, leaves and RSVPs update it.
 - **Decision (differs from plan §1):** the plan said compare with the people marked "going" if anyone is. The API marks whoever adds an item as going, so that rule would almost never warn. The item is for the whole group minus anyone who marked themselves out.
 - **Not done:** restaurant `reservations` have a `party_size` column but no API or app at all yet, so warnings are on lunch/dinner/après plan items only. The warning shows on the plan item card, not on the map's hut card (map cards don't show plan items today).
 
 ## Deploy order (when the owner says release)
-1. Snapshot Neon, apply 014. 2. Deploy the trip API (`db/api/index.mjs`). 3. Publish the site. The new API reads plans without 014 but can't save any plan item until 014 exists.
+1. Snapshot Neon, apply 016 (was 014). 2. Deploy the trip API (`db/api/index.mjs`). 3. Publish the site. The new API reads plans without 016 but can't save any plan item until 016 exists.
 
 ## Tests
-- `tests/groups/run-groups-test.sh` (new): 7 tests, local Postgres, auth mocked: delete/leave rules, cascades, placeholder clean-up, owner hand-over, party_size before/after 014, delete_account location rows. **7/7 pass.**
+- `tests/groups/run-groups-test.sh` (new): 7 tests, local Postgres, auth mocked: delete/leave rules, cascades, placeholder clean-up, owner hand-over, party_size before/after 016, delete_account location rows. **7/7 pass.**
 - Existing: `tests/live` 7/7; `tests/areas` validate_check pass, catalogue DB 5/5, `app.check.mjs` (iOS remote areas incl. refresh/update) all pass.
 - `tests/groups/dev-api.sh`: local harness. The built page + this API on a throwaway Postgres, sign-in faked (`?as=user-a`). Used for the screenshots.
 

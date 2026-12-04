@@ -213,6 +213,14 @@ skiarlberg.intermaps.com (only `detail-info-*`, `tipp-*`, `gallery-*` allowed).
 
 `research/live_sample_intermaps_data.json` (a trimmed copy of the feed) was deleted.
 
+## Live status terms (checked 2 Dec 2026)
+
+Terms (checked 2 Dec 2026): skiarlberg.at live tables (`/en/live-info/table/lifts`, `/table/slopes`). robots.txt
+([skiarlberg.at/robots.txt](https://www.skiarlberg.at/robots.txt)) disallows only `/?focus=`, `/?season=`, `/?id=` and `?_dc`, none
+of which the app uses. The legal notice ([legal notice](https://www.skiarlberg.at/en/legal-notice)), general terms and shop terms
+have no clause on data, databases or scraping. **Verdict: no restriction found**; stays on the 10-minute rule. (The Intermaps feed
+stays banned by owner decision.) Details: `research/terms.md`.
+
 ## Known gaps
 
 - **Run lengths (F8):** no allowed source publishes per-run lengths, so every run card shows the measured OSM length ("≈"),

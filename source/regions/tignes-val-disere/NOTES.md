@@ -228,6 +228,18 @@ First load to "map ready" (the loading cover hidden), iPhone viewport 390 × 844
 installed for node here): **Tignes–Val d'Isère 2246 / 2055 ms**, Campiglio 2590 / 2593 ms, Ski Arlberg 2869 / 2755 ms. Gesture
 and Follow frame rates were not measured (`perf_bench.mjs` needs playwright-core).
 
+## Live status terms (checked 2 Dec 2026)
+
+Terms (checked 2 Dec 2026): **`confirm`, owner to decide.** Nothing changed yet; stays on the 10-minute rule until the owner says.
+- Lumiplay feed (`public.lumiplay.link/…/dynamicPoiData`): no robots.txt (404) and no public terms for the feed (the Lumiplay app's
+  terms need an account). Lumiplan's own site terms ([lumiplan.com/mentions-legales](https://www.lumiplan.com/mentions-legales))
+  limit its information to personal, non-commercial use, but define "the Site" as www.lumiplan.com only.
+- tignes.net fallback (`/wp-admin/admin-ajax.php`): robots.txt ([tignes.net/robots.txt](https://www.tignes.net/robots.txt))
+  disallows `/wp-admin/` but allows `/wp-admin/admin-ajax.php`, so the path is allowed. The legal notice
+  ([tignes.net/mentions-legales](https://www.tignes.net/mentions-legales), section 5) allows only individual, private use of the
+  site's content without written permission; it is a copyright clause with no database or scraping wording.
+- Unclear whether either clause covers bare open/closed facts. Details: `research/terms.md`.
+
 ## Known gaps
 
 - **Run count:** the official map headline says 160 runs (23 green / 67 blue / 41 red / 29 black). Our Lumiplan list has 161 run

@@ -16,7 +16,7 @@ where r.slug = 'campiglio-dolomiti'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('les-3-vallees', 'Les 3 Vallées', 'FR', 'Europe/Paris', 45.329, 6.585, 45.2, 6.49, 45.458, 6.68, 'b24107bdfc36')
+values ('les-3-vallees', 'Les 3 Vallées', 'FR', 'Europe/Paris', 45.329, 6.585, 45.2, 6.49, 45.458, 6.68, 'e9a203fee6f7')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;

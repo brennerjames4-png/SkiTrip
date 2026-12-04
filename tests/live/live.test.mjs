@@ -49,6 +49,50 @@ test('Tignes fallback (tignes.net ajax): names, lift or run, French statuses', (
   assert.ok(r.every(x => x.name), 'every row named'); assert.equal(r[4].name, 'CAIRN');
 });
 
+test('Les 3 Vallées (les3vallees.com live page): lifts and alpine runs, four states, hours, type and colour', () => {
+  const r = P.les3vallees(fx('les3vallees_live.html')), L = r.filter(x => x.kind === 'lifts'), S = r.filter(x => x.kind === 'slopes');
+  assert.equal(L.length, 158); assert.equal(S.length, 383); assert.equal(r.length, 541, 'sledding, pedestrian trails and fun zones are left out');
+  const n = (k, s) => r.filter(x => x.kind === k && x.state === s).length;
+  assert.deepEqual([n('lifts', 'open'), n('lifts', 'forecast'), n('lifts', 'closed'), n('lifts', 'off')], [0, 24, 13, 121]);
+  assert.deepEqual([n('slopes', 'open'), n('slopes', 'forecast'), n('slopes', 'closed'), n('slopes', 'off')], [1, 51, 1, 330]);
+  assert.ok(r.every(x => x.open === (x.state === 'open' || x.state === 'forecast' ? true : x.state === 'closed' ? false : null)), 'Forecast counts as open today; off season = no information');
+  assert.deepEqual(r.find(x => x.state === 'open'), { kind: 'slopes', valley: 'Val Thorens - Orelle', name: 'Adrien Théaux', open: true, state: 'open', hrs: '09:00 - 16:40', diff: 'R' });
+  assert.deepEqual(r[1], { kind: 'lifts', valley: 'Courchevel Valley', name: 'Altiport.', open: null, state: 'off', hrs: '09:00 - 16:40', type: 's' });
+  assert.ok(r.every(x => x.hrs === '' || /^\d\d:\d\d - \d\d:\d\d$/.test(x.hrs))); assert.equal(r.filter(x => x.hrs).length, 443);
+  assert.deepEqual([...new Set(r.map(x => x.valley))], ['Courchevel Valley', 'Meribel Valley', 'Les Menuires - Saint-Martin', 'Val Thorens - Orelle']);
+  assert.ok(L.every(x => 'gcsm'.includes(x.type) && x.type), 'every lift icon known'); assert.equal(L.filter(x => x.type === 'm').length, 26, 'magic carpets');
+  assert.ok(S.every(x => 'GBRK'.includes(x.diff) && x.diff), 'every run colour known');
+  assert.deepEqual(P.les3vallees(''), []); assert.deepEqual(P.les3vallees('<html>maintenance</html>'), []);
+});
+
+test('Les 3 Vallées matching: valley + kind + name, repeats split by type or colour (saved sample)', () => {
+  const R = f => JSON.parse(fs.readFileSync(new URL('../../source/regions/les-3-vallees/' + f, import.meta.url), 'utf8'));
+  const rows = P.les3vallees(fx('les3vallees_live.html')), cfg = R('region.json').live, D = R('data.json');
+  // the official tables (research): every live lift, and every official run, finds its row
+  const LO = R('research/lifts_official.json').lifts, RO = R('research/runs_official.json').runs, col = { green: 'G', blue: 'B', red: 'R', black: 'K' };
+  const o = P.match3v(rows, [...LO.map((l, i) => ({ kind: 'lifts', i, name: l.name, area: l.sub_area, type: l.type_letter })),
+    ...RO.map((x, i) => ({ kind: 'slopes', i, name: x.name, area: x.sub_area, diff: col[x.colour] }))], cfg);
+  const used = k => rows.filter(x => x.kind === k && o.used.has(x)).length;
+  assert.ok(used('lifts') >= 150, 'lift rows matched: ' + used('lifts')); assert.equal(used('lifts'), 158);
+  assert.ok(used('slopes') >= 350, 'run rows matched: ' + used('slopes')); assert.equal(used('slopes'), 364);
+  assert.equal(o.lifts.size, LO.length); assert.equal(o.runs.size, RO.length);
+  // the drawn map: every lift, and every run whose name is on the official list
+  const m = P.match3v(rows, [...D.lifts.map((L, i) => ({ kind: 'lifts', i, name: L.n, area: L.a, type: L.t })),
+    ...D.runs.map((x, i) => ({ kind: 'slopes', i, name: x.n, area: x.a, diff: x.k })).filter(t => t.name)], cfg);
+  assert.equal(m.lifts.size, D.lifts.length);
+  const official = new Set(RO.map(x => x.sub_area + '|' + x.name));
+  const drawn = D.runs.map((x, i) => [x, i]).filter(([x]) => official.has(x.a + '|' + x.n));
+  assert.ok(drawn.length > 600 && drawn.every(([, i]) => m.runs.has(i)), 'every drawn segment of an official run has a status');
+  // repeated names: the right one by valley, lift type or colour
+  const lift = n => m.lifts.get(D.lifts.findIndex(L => L.n === n));
+  assert.equal(lift('Altiport (Courchevel)').valley, 'Courchevel Valley'); assert.equal(lift('Altiport (Méribel)').valley, 'Meribel Valley');
+  assert.equal(lift('3 Vallées (funitel)').type, 'g'); assert.equal(lift('3 Vallées (chairlift)').type, 'c');
+  assert.equal(lift('Olympe 3'), lift('Olympe 2'), 'Olympe 3 takes the live "Olympe 2" row');
+  // two rows that disagree and can't be told apart: no status (season calendar)
+  const two = [{ kind: 'lifts', valley: 'V', name: 'X', state: 'open', open: true, type: '' }, { kind: 'lifts', valley: 'V', name: 'X.', state: 'closed', open: false, type: '' }];
+  assert.equal(P.match3v(two, [{ kind: 'lifts', i: 0, name: 'X', area: 'A' }], { valleys: { V: ['A'] } }).lifts.size, 0);
+});
+
 test('the trip API carries the current copy of live_parsers.js', () => {
   execFileSync(process.execPath, [fileURLToPath(new URL('../../db/sync_live_parsers.mjs', import.meta.url)), '--check']);
 });
@@ -81,4 +125,16 @@ test('lift_status: Tignes falls back to tignes.net; a failed read is not retried
   const n = calls.length; [s] = await call2({ region: 'livigno' }); assert.equal(s, 503); assert.equal(calls.length, n, 'no second read within 10 minutes');
   [s, j] = await call2({ region: 'nowhere' }); assert.equal(s, 404);
   down.clear();
+});
+
+// The once-a-day rule itself is tested against a real Postgres in daily.test.mjs (sh tests/live/run-daily-test.sh).
+test('lift_status: Les 3 Vallées never reads its source when the database is out of reach', async () => {
+  const real = Date.now; Date.now = () => Date.parse('2026-12-15T10:30:00Z');   // 11:30 in Paris
+  try {
+    const n = calls.length, [s] = await call({ region: 'les-3-vallees' });
+    assert.equal(s, 500); assert.ok(calls.slice(n).every(c => !c[0].includes('les3vallees')), 'no request to les3vallees.com');
+    Date.now = () => Date.parse('2026-12-15T08:00:00Z');   // 09:00 in Paris: before 09:45, not even the database
+    const m = calls.length, [s2, j2] = await call({ region: 'les-3-vallees' });
+    assert.equal(s2, 503); assert.equal(j2.error, 'Live status is checked once a day after 09:45'); assert.equal(calls.length, m);
+  } finally { Date.now = real; }
 });

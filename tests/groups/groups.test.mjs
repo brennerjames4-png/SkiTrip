@@ -5,7 +5,7 @@
 //  - delete_trip: owner only (or the first signed-in member while the owner is an unclaimed placeholder), typed
 //    confirmation, cascades, unclaimed placeholders cleaned up,
 //  - leave_trip: membership, "going" marks and shared locations go; an owner hands over; the last signed-in member can't leave,
-//  - party_size on lunch / dinner / après, before and after migration 014; delete_account takes location history too,
+//  - party_size on lunch / dinner / après, before and after migration 016; delete_account takes location history too,
 //  - skill advanced_plus before and after migration 015 (Advanced Plus replaces Expert).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -65,12 +65,12 @@ test('setup: three people join the seed group; A claims Jimbo (owner), B claims 
 });
 
 let lunch;
-test('party_size: read before 014 is null; saved after 014 on lunch/dinner/après only, 1-200', async () => {
-  // before 014 the new API still loads plans (party_size reads as null) but can't save: 014 goes first (its header)
+test('party_size: read before 016 is null; saved after 016 on lunch/dinner/après only, 1-200', async () => {
+  // before 016 the new API still loads plans (party_size reads as null) but can't save: 016 goes first (its header)
   await db.query(`insert into plan_items (trip_id, day, kind, title) values ($1, '2027-01-19', 'lunch', 'Old lunch')`, [seed.id]);
   assert.equal(ok(await A('load', { trip_id: seed.id })).items[0].party_size, null);
   assert.notEqual((await A('save_item', { trip_id: seed.id, item: { day: '2027-01-20', kind: 'ski_route', title: 'Morning loop' } })).status, 200);
-  await db.query(M('014_plan_item_party_size.sql')); await db.query(M('014_plan_item_party_size.sql'));   // re-runnable
+  await db.query(M('016_plan_item_party_size.sql')); await db.query(M('016_plan_item_party_size.sql'));   // re-runnable
   assert.equal(ok(await A('save_item', { trip_id: seed.id, item: { day: '2027-01-20', kind: 'ski_route', title: 'Morning loop' } })).item.party_size, null);
   lunch = ok(await A('save_item', { trip_id: seed.id, item: { day: '2027-01-20', kind: 'lunch', title: 'Lunch at Graffer', party_size: 4 } })).item;
   assert.equal(lunch.party_size, 4);

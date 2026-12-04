@@ -1,4 +1,4 @@
--- 014: how many people a lunch, dinner or après table is booked for (next update, workstream D3). The app shows a warning
+-- 016 (was 014 until Session 5; main has 014_live_reads): how many people a lunch, dinner or après table is booked for (next update, workstream D3). The app shows a warning
 -- next to the item when it is booked for fewer people than it's for (the group, minus anyone who marked themselves out).
 -- Groups have no set size: the number is compared with the live member list, so it updates as people join or leave.
 -- Re-runnable. NOT APPLIED. Run on Neon only when the owner says to release the next update, BEFORE deploying the trip API

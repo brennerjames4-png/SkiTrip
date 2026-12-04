@@ -415,3 +415,274 @@ Campiglio, Livigno and Ski Arlberg `regions/<slug>/*` and `catalogue.json` are b
 - **Easiest from Courchevel to Méribel or Val Thorens uses reds** (Marcassin, Aigle), as the shared ×3 weighting allows. The graph
   isn't reachable from the page, so I couldn't prove whether an all-blue alternative exists via the Col de la Loze.
 - **Perf on a real iPhone** wasn't measured. The 4× throttle stands in for a mid-range phone.
+
+## Live status (Verifier, 2 Dec 2026)
+
+Fresh check of branch `live/les-3-vallees` at 90cf605 (4 commits on `origin/main` 94ba5b4) against the plan
+`les-3-vallees-live-status.md` (Sections 2, 6.1 and 7). **Nothing was fetched from les3vallees.com or the other Les 3 Vallées
+sites, the trip API or Neon.** Everything ran on the saved sample, a throwaway local Postgres, and the static server on
+`localhost:8783` (which never calls the trip API). Every browser request to those hosts was blocked and counted: none was made.
+My scripts are in `checks/`:
+- `daily_break.test.mjs` + `run_daily_break.sh`: 13 attacks on the once-a-day rule.
+- `live_match_dump.mjs` and `sample_rows.py` (an independent read of the sample): matching spot-checks.
+- `live_shots.mjs`: the app at 375 × 812.
+- `other_areas_refresh.mjs`: the four 10-minute areas, this branch vs `origin/main`.
+
+Screenshots and `report.json` are in the session scratch folder (`…/scratchpad/verify/`), not in the repo.
+
+### Summary
+
+| # | Check | Result | Evidence (short) |
+|---|---|---|---|
+| 1 | Tests | **PASS** | `live.test.mjs` 10/10, `run-daily-test.sh` 9/9, `sync_live_parsers.mjs --check` up to date. The `live.test.mjs` diff only adds tests: 0 removed lines |
+| 2 | Break the once-a-day rule | **FAIL** (minor, F2) | 12 of 13 attacks hold. Never a 3rd request in any scenario. But if the good reading can't be written to `live_reads` (db error, or the function dies between the read and the write), the row looks like a failed try. 60 minutes later a second request **that returns data** is made (F2) |
+| 3 | No phone or browser path to les3vallees.com | **PASS** | The adapter only calls `postNative` (trip API) or `api()`. No `CapacitorHttp.get`, no `cfg.source` fetch. Old builds (APP_BUILD 2) have no `les3vallees` adapter, so they make no request. Browser run: 0 requests to banned hosts |
+| 4 | 10-minute areas unchanged | **FAIL** (F1) | `db/api/index.mjs`: unchanged (one added `if (src.every === 'daily')`). `status.js`: **changed for all four areas**. `items.at` is `Array.prototype.at`, so the reading time becomes a function. Result: "Invalid Date" in the list header, and no 10-minute limit on the phone (it refetches every minute) |
+| 5 | Matching spot-check (20 lifts, 20 runs) and counts | **PASS** | 40 of 40 match the sample by valley, name, state, hours and type or colour. Official tables: 158/158 lifts, 364/383 runs. Drawn map: 130/130 lifts (129 page rows), 319/383 page run rows. All 29 + 64 unused rows are listed in NOTES |
+| 6 | App at 375 × 812 | **PASS** | Closed items fade, cards and lists show the right wording, directions avoid a closed lift, the 09:45 message shows. No page errors. No request to les3vallees.com or the trip API |
+| 7 | README, NOTES, region.json, credit | **PASS** | Five NOTES have the owner decision or a "Terms (checked 2 Dec 2026)" line (Tignes is `confirm`, owner to decide). `seasonNote` explains the daily check. The About text has the exact credit |
+| 8 | APP_BUILD and minApp | **PASS** | `areas.js` `APP_BUILD=3`, `assemble.py` `APP_BUILD = 3`. Les 3 Vallées has no `minApp` in `region.json`; the catalogue shows 1, as on main |
+
+**Count: 6 pass, 2 fail.** F1 must be fixed before release because it changes the four live areas. F2 is a small hole in the
+"at most one read that returns data" rule; the Lead decides.
+
+### Findings
+
+**F1 (must fix): the 10-minute areas lose their reading time and their 10-minute limit on the phone.**
+- **Cause:** `source/app/status.js:167` is `const at=items.at||Date.now();`. Only the `les3vallees` adapter sets `items.at`
+  (`status.js:131`). For every other adapter, `items` is a plain array, so `items.at` is the built-in `Array.prototype.at`
+  function and `Date.now()` is never used.
+- **Effects** (Campiglio, Livigno, Ski Arlberg, Tignes; the code is shared):
+  - `LIVE.at` is a function, so the Lifts and Runs header says "Live from the lift company · Invalid Date".
+  - `Date.now()-LIVE.at` is `NaN`, so the 10-minute check in `liveRefresh` never stops a fetch.
+  - The stored reading loses its `at` (`JSON.stringify` drops functions), so the localStorage check fails too.
+  - Result: the app reads the source again on every 60-second timer tick (`status.js:172`) and every return to the app. In the
+    iPhone app that is a direct `CapacitorHttp` request to ski.it, skipasslivigno.com, skiarlberg.at or lumiplay.link each minute,
+    per phone. On the website the trip API's own 10-minute cache still protects the sources.
+- **Reproduce:**
+  1. Run `python3 -m http.server 8783` in the worktree.
+  2. Serve `git archive origin/main index.html regions tests/live/fixtures` the same way on 8784.
+  3. Run `BASES="http://localhost:8783 http://127.0.0.1:8784" node source/regions/les-3-vallees/checks/other_areas_refresh.mjs`.
+
+  The script gives each area's adapter the saved fixture as its fetch, then calls `__live.refresh(true)` and `refresh(false)`
+  twice:
+
+  | | Branch (8783) | origin/main (8784) |
+  |---|---|---|
+  | Livigno, Ski Arlberg, Tignes | `typeof LIVE.at` = `function`; **3 fetches**; stored `at` missing; header "· Invalid Date" | `number`; **1 fetch**; header "· 16:28" |
+
+- **Fix idea:** take the time only from the daily reply, for example
+  `const at=LIVE_DAILY&&typeof items.at==='number'?items.at:Date.now()`. Better still, use a property name that arrays don't
+  already have (`items.readAt`). Then add a test that refreshes a 10-minute area twice.
+
+**F2 (minor, Lead to decide): a second request that returns data is possible after a failed write.**
+- **How the claim works:** `liveDaily` claims the try before reading (`db/api/index.mjs:284`). That part is sound. It then reads
+  the site, and only afterwards writes `ok_at` / `items` (`:297`). A write error is only logged (`:299`).
+- **What goes wrong:** if that write fails (a Neon HTTP error), or the function is killed in the ≤ 20 s between the read and the
+  write, the row is left as `tries 1, ok_at null`. That is the same as a failed read, so any other instance, or the same one after
+  a restart, claims the retry 60 minutes later and reads the site again.
+- **Effect:** two requests that both return data on one Paris day. That breaks 6.1 "at most one that returns data". The ceiling of
+  2 requests still holds.
+- **Shown by:** `checks/daily_break.test.mjs`, test "BREAK: write of the good reading fails". Result: reads 2, goods 2, and no
+  third request.
+- **Fix idea:** allow the retry only after a try that was *recorded* as failed. For example, the claim holder writes a failure
+  mark on a bad read, and the retry condition requires it. An unknown outcome (crash, lost write) then means no retry that day.
+  This fails safe. A retry loop on the `ok_at` write alone would make the hole smaller but not close it.
+
+### 1. Tests
+
+| Command | Result |
+|---|---|
+| `node --test tests/live/live.test.mjs` | 10 pass, 0 fail. Includes the L3V parser (158 lifts, 383 runs, four states, hours, type and colour), the matcher, and "never reads its source when the database is out of reach" |
+| `sh tests/live/run-daily-test.sh` (PATH with `/opt/homebrew/bin`) | 9 pass, 0 fail: 014 re-runnable, winter day, midnight Paris, 10 at once, failed read → retry at 60:00 (not 59:59), two failures → none until tomorrow, summer 07:45Z, db down, CHECK refuses a 3rd try |
+| `node db/sync_live_parsers.mjs --check` | "live_parsers.js copy is up to date", exit 0 |
+| `git diff origin/main -- tests/live/live.test.mjs` | Only `+` lines (2 hunks: two L3V tests and one `lift_status` test). The four existing areas' tests are untouched |
+
+### 2. The once-a-day rule, attacked (`sh source/regions/les-3-vallees/checks/run_daily_break.sh`, 13/13 run as expected)
+
+| Attack | Result |
+|---|---|
+| `Intl` helpers at midnight and on the change days | `00:00`, never `24:00`; 09:45 is right on 28 Mar 2027 (07:45Z) and 25 Oct 2026 (08:45Z) |
+| 09:45 to the millisecond: winter, spring-forward Sunday, fall-back Sunday | 08:44:59.999Z → 503, no row; 08:45:00.000Z → 1 read (07:44:59.999Z / 07:45Z in summer time) |
+| Midnight Paris in summer time | A reading taken at 21:59:59.999Z is served; at 22:00:00Z it is refused, even from memory; nothing until 07:45Z |
+| 10 instances at once, exactly 60 min after a failed try | 1 retry (reads 2), then 5 more instances that evening make no read; row `tries 2, ok` |
+| Failed read, then 20 restarts every 40 min through the day | 2 requests, 1 good |
+| Claim statement fails (db error) | 500, **no read**, no row |
+| Claim committed but its answer lost | 500, no read; the try counts, so the retry comes only at +60 min: 1 request that day |
+| Fallback select fails | 500, no read |
+| **Good read, then the write of the reading fails** | **2 requests, both return data (F2)** |
+| A read held open past 60 min (fake) | A retry would be claimed meanwhile. In the real API it can't happen: `getText(…, {signal: AbortSignal.timeout(20000)})` (`index.mjs:266`) also stops a body that never ends (a local server that sends headers and then stalls is aborted at the timeout) |
+| Clock edge: an instance 61 min fast | Claims the retry early (still ≤ 2 requests). The rule uses the function's `Date.now()`, not the database's `now()`; only a badly wrong server clock does this. Using `now()` in the SQL would remove the dependence |
+| Clock edge: a try stamped in the future by a fast instance | A correct-clock instance waits 60 min from that stamp (no early retry) |
+
+The 2-try CHECK constraint (`014_live_reads.sql`) is a hard ceiling under all of this.
+
+### 3. No phone or browser path to les3vallees.com
+
+- `source/app/status.js:130–132` (`les3vallees.fetch`):
+  - Native app: `postNative({action:'lift_status',region})`, which is `CapacitorHttp.request` to `TRIP_API` (`plan.js:129–131`).
+  - Website: `api('lift_status')`, only on github.io or :8765.
+  - Otherwise it throws. There is no direct `H.get`, and nothing reads `cfg.source`. The other adapters read `cfg.urls` only, and
+    this region.json has none.
+- `source/app/live_parsers.js`: parsing only, no network.
+- `git grep les3vallees.com` outside `research/`:
+  - The only fetch is in `db/api/index.mjs:266` (the trip API).
+  - Everything else is text: comments, NOTES, region.json `live.source` (metadata, never fetched), data and seed strings, tests,
+    and the fixture header.
+  - The built `index.html` and `source/app/index.html` hold the URL only inside the embedded region.json.
+- Old builds (APP_BUILD 2) get the new region.json from the catalogue, but their `LIVE_ADAPTERS` has no `les3vallees`. So
+  `LIVE_AD` is null and they make no request (`status.js` `LIVE_AD` line, unchanged from main).
+- Browser runs (`live_shots.mjs`, 4 page loads): `banned: []`. The hosts requested were `localhost`, cdnjs, Google Fonts and
+  open-meteo (weather, which the harness blocked).
+
+### 4. The 10-minute sources
+
+- **Trip API: PASS.**
+  - In `db/api/index.mjs` the Campiglio, Livigno, Ski Arlberg and Tignes entries of `LIVE_SOURCES`, `LIVE_EVERY` and the
+    `lift_status` 10-minute branch are byte-for-byte as on main. The only change is one added line that routes `every: 'daily'`
+    to `liveDaily`.
+  - The existing `lift_status` tests pass unchanged.
+- **App: FAIL**, see F1. Every other `status.js` change is gated on `LIVE_DAILY` or is cosmetic:
+  - `liveHm` gains `hourCycle:'h23'`.
+  - The header text is the same for non-daily areas.
+  - `lsSet` now stores `[...items]`.
+
+### 5. Matching spot-check
+
+Rows from the app's parser were checked against an independent read of the sample (`checks/sample_rows.py`). The full 1.2 MB
+research page and the trimmed fixture give identical rows (541). All 158 lift types agree with the research table
+`live_sample_ids.json` (0 differences).
+
+**Lifts (20):**
+
+| Map lift | Live row (valley, name, state, hours, type) |
+|---|---|
+| Altiport (Méribel) | Meribel, "Altiport", off season, 09:00–16:30, chair |
+| Altiport (Courchevel) | Courchevel, "Altiport.", off season, 09:00–16:40, drag |
+| Granges (Les Menuires) | Les Menuires, "GRANGES", Closed, 09:15–16:25, chair |
+| Granges (Moriond) | Courchevel, "Granges.", off season, 09:00–16:40, drag |
+| Doron (Les Menuires) | Les Menuires, "DORON", Closed, 09:00–16:40, chair. The Méribel "Doron.." is a carpet, not drawn |
+| Stade (Les Menuires) | Les Menuires, "STADE", off season, 09:00–16:40, drag |
+| Stade (Méribel) | Meribel, "Stade", off season, 09:05–16:30, drag |
+| Stade Tania | Courchevel, "Stade Tania.", off season, 09:05–16:30, drag |
+| 3 Vallées (funitel) | Val Thorens, "3 Vallées", off season, 09:15–16:30. Research table says funitel → g ✓ |
+| 3 Vallées (chairlift) | Val Thorens, "3 Vallées.", off season, 09:15–16:30. Research says detachable chair → c ✓ |
+| Olympe 1 | Meribel, "Olympe 1", off season, 07:45–17:30, g |
+| Olympe 2 | Meribel, "Olympe 2", off season, 07:55–17:30, g |
+| Olympe 3 | Uses the "Olympe 2" row (alias; one live row for both OSM sections) |
+| Reberty | Les Menuires, "REBERTY" (chair, c), off season, 09:00–16:40. The second REBERTY row is the carpet (m), left unused |
+| Preyerand | Les Menuires, "PREYERAND" cable car (g), Closed, 08:00–18:00. The second PREYERAND row is the carpet, off season 09:00–16:45 |
+| Cime Caron | Val Thorens, Forecast, 09:30–15:45, g |
+| Caron | Val Thorens, Forecast, 09:15–15:50, g |
+| Orelle Caron | Val Thorens - Orelle, Forecast, 09:30–15:45, g |
+| Saulire (Courchevel) | Courchevel, "Saulire", off season, 09:10–16:30, g. Saulire 1 and 2 go to Méribel rows 09:00–16:20 and 09:05–16:25 |
+| Mont de la Chambre | Les Menuires, Closed, 09:10–16:25, c |
+
+**Runs (20):**
+
+| Map run | Live row (valley, state, hours, colour) |
+|---|---|
+| Altiport (Courchevel, B) | Courchevel, off season, 09:00–16:45, #00A0FF |
+| Granges (Courchevel, B) | Courchevel, 09:00–16:45, blue |
+| Doron (Méribel, B) | Meribel, off season, no hours, blue |
+| Bd Doron (Les Menuires, G) | 09:00–16:40, green |
+| Stade de Slalom (Méribel, R) | Meribel, no hours, red |
+| Stade Yannick Richard (VT, K) | "STADE Yannick Richard", 09:00–16:40, black |
+| Preyerand Haut (LM, B) | 09:00–16:50, blue |
+| Combe Saulire (Courchevel, R) | 09:10–16:45, red |
+| Cime (VT, R) | Forecast, 09:30–15:55, red |
+| Combe de Caron (VT, K) | off season, 09:30–15:55, black |
+| Combe de Rosaël (Orelle, K) | Forecast, 09:30–15:55, black |
+| 2 Combes (VT, G) | Forecast, 09:00–16:40, green |
+| Grandes Combes (LM, R) | Les Menuires, red, 09:00–16:40 |
+| Grandes Combes (Courchevel, B) | Courchevel, blue, 09:00–16:45. The repeated name is split by valley ✓ |
+| Loze (Courchevel, R) | 09:00–16:45, red |
+| Loze Est (Courchevel, G) | 09:00–16:45, green |
+| Col de la Loze (Courchevel, B) | 09:10–16:45, blue |
+| Chenus (Courchevel, R) | 09:00–16:45, red |
+| Bouquetin (LM, B) | 09:05–16:15, blue. The Méribel "Bouquetin" is a lift; split by kind ✓ |
+| Adrien Théaux (VT, R) | Opened (the only open run), 09:00–16:40, red |
+
+**Counts.** The plan's "≥ 150 of 158 lifts, ≥ 350 of 383 runs" is met against the official tables, and the test asserts it:
+158/158 live lift rows and 364/383 live run rows find an official row. Against what is actually drawn, the honest figures are:
+- **Lifts:** all **130 of 130 drawn lifts** get a status. They use **129 of 158** page lift rows (Olympe 2 and 3 share one).
+- **Runs:** **319 of 383** page run rows reach the map, on 629 of the 683 named run segments.
+- **Map runs with no live row:** 41 names (43 counting colour). They are OSM-only lines, such as parks, boulevards and connectors.
+
+A script compared the 29 unused lift rows and 64 unused run rows with NOTES *Live status*: **all 93 are listed** (0 missing).
+
+Side note (harmless today): `live.alias` applies to every item with that name, of any kind and in any valley. The Les Menuires
+*run* "Combes" is therefore looked up as "Combes 1". There is no such live run, so nothing changes. Scoping aliases to lifts would
+be safer.
+
+### 6. App at 375 × 812
+
+`live_shots.mjs` was run on `localhost:8783/?region=les-3-vallees`. The saved sample was applied with
+`__live.apply(items, 2026-12-02T08:46Z)`. Deux Lacs (the first lift of the quickest Val Thorens → Orelle route), Caron, and the
+runs 2 Combes and Cime were set to Closed.
+
+| Shot | What it shows |
+|---|---|
+| `01-loaded.png` | Before any reading: the other resorts are faded by the season calendar; Val Thorens and Orelle are bright |
+| `10-fade-before.png` / `10-fade-after.png` | Val Thorens close-up. After the reading, the Deux Lacs and Caron gondola lines are faded to grey; everything else is unchanged |
+| `03-card-lift-closed.png` | Deux Lacs: "**Closed today** · 09:00 - 16:30 · live status checked today at 09:46" |
+| `04-card-lift-open.png` | Orelle Caron: "Open today · 09:30 - 15:45 · live status checked today at 09:46" |
+| `05-card-run-closed.png` / `06-card-run-open.png` | Cime: "Red · intermediate · Val Thorens · **Run closed**"; Adrien Théaux: "… · Run open" |
+| `07-list-lifts.png` | "18 of 20 lifts open today / Live status checked today at 09:46 · read once a day", with All / Open / Closed; rows say "Open today" |
+| `07-list-runs.png` | "48 of 51 slopes open today / Live status checked today at 09:46 · read once a day" |
+| `02-applied-map.png`, `08-route-after.png` | Val Thorens → Orelle, leave 10:00. Before: 45 min via **Deux Lacs**, Cime Caron, Télécabine d'Orelle. After: 57 min via Péclet, Portette, Thorens, Télécabine d'Orelle, so Deux Lacs and the Cime run are avoided |
+| `09-before-0945-lifts.png` | `Date.now` faked to 08:00 Paris, no stored reading, `refresh(true)`: "Live status is checked once a day, after 09:45; until then the season calendar." |
+
+- **10:00 with no reading:** "Today's live status isn't in yet (it is checked once a day, after 09:45); showing the season
+  calendar."
+- **Errors:** no page errors. The only console errors are 4 × `net::ERR_FAILED`, the weather requests my harness blocked.
+- **Network:** no request to les3vallees.com or the trip API.
+- **Unmatched rows:** the app reports 93 (29 + 64), as in NOTES.
+
+### 7. Notes and credit
+
+- **README:** the once-a-day rule, `every` / `after` / `valleys` / `alias`, `les3vallees` in the adapter list, and APP_BUILD 3.
+- **Les 3 Vallées NOTES:**
+  - "Owner decision, 2 Dec 2026", with the rule, the source, the states, matching, the unmatched rows, the tests, and what's not
+    done yet (migration 014, deploy, a live check).
+  - "No live status" is gone from Known gaps.
+- **"Terms (checked 2 Dec 2026)" lines:**
+  - Campiglio (ski.it): no restriction.
+  - Livigno: no restriction.
+  - Ski Arlberg: no restriction.
+  - Tignes–Val d'Isère: **`confirm`, owner to decide** (Lumiplan's site terms are personal and non-commercial but cover only
+    lumiplan.com). It stays on 10 minutes. The Lead must put this to the owner.
+- **`region.json`:** `seasonNote` ends with "Live lift and run status is checked once a day, after 09:45 …". `dataNotes`
+  doesn't repeat the credit; the app adds it once.
+- **About text:** the rendered page contains "Live lift and slope status: Les 3 Vallées (les3vallees.com)" (`template.html:235–236`,
+  `LIVE_CREDIT`).
+- **Published copy:** `regions/les-3-vallees/region.json` is identical to the source copy.
+
+### 8. APP_BUILD
+
+- `source/app/areas.js:13` has `APP_BUILD=3`, and `source/pipeline/assemble.py:20` has `APP_BUILD = 3`.
+- `region.json` has no `minApp` key.
+- The catalogue lists Les 3 Vallées with `minApp` 1, as on main. Only its `v` and region.json size changed (also in seeds 006 and
+  009).
+
+### Not checked
+
+- The real trip API and Neon (migration 014 is not applied).
+- A live read after 09:45, and the real iPhone app. Both come after the owner's go-ahead.
+- Campiglio (ski.it) in the F1 browser run: no ski.it fixture in `tests/live/fixtures`. It runs the same `liveRefresh` line, so it
+  is affected the same way.
+
+### Fixes by the Lead (2 Dec 2026, after this check)
+
+- **F1 fixed:** the reading time now travels as `items.readAt` (`source/app/status.js`, adapter `les3vallees` and `liveRefresh`);
+  nothing reads `items.at` any more. Re-run of `checks/other_areas_refresh.mjs` against this branch and `origin/main`: Livigno,
+  Ski Arlberg and Tignes–Val d'Isère each make 1 read, store a number, and show "Live from the lift company · 16:35" on both,
+  with no page errors. Les 3 Vallées: three refreshes in a row make 1 request, and the stored and shown time is the API's
+  reading time (09:46).
+- **F2 fixed:** a retry now needs the earlier try **recorded as failed** (`live_reads.failed`, migration 014; the claim in
+  `db/api/index.mjs` `liveDaily` requires `failed = cardinality(tried_at)`). A try whose outcome is unknown (the function stopped
+  mid-read, a good reading that couldn't be saved, a lost claim reply) allows no retry that day. New test in
+  `tests/live/daily.test.mjs` ("a good read that could not be saved"), 10/10. In `checks/daily_break.test.mjs` the three attacks
+  that showed the old behaviour now assert the stricter one ("FIXED (was BREAK)", lost claim reply, read held open past
+  60 min): 13/13 pass.
+- **Minor:** `alias` now applies to lift names only (`LiveParsers.match3v`). Matching counts unchanged (`live.test.mjs` 10/10).

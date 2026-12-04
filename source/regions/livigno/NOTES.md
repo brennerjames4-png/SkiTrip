@@ -131,6 +131,13 @@ Lift stations: all 62 within ±15 m.
 - **2 Planon, top:** was −16 m (OSM top node on a narrow ridge the 30 m grid smooths). `extendLift` (at most 60 m) moves it to
   the nearest point closest to the official 2572 m: now 2566 m (−6).
 
+## Live status terms (checked 2 Dec 2026)
+
+Terms (checked 2 Dec 2026): skipasslivigno.com, `/en/lifts-and-slopes/`. robots.txt
+([skipasslivigno.com/robots.txt](https://www.skipasslivigno.com/robots.txt)) disallows only `/wp/wp-admin/`. The site publishes no
+terms of use (footer and sitemap checked). **Verdict: no restriction found**; stays on the 10-minute rule. Details:
+`research/terms.md`.
+
 ## Known gaps
 
 - **Lift 26 Olympic Park:** not in OSM (built 2025; nothing tagged, not even `construction`); not drawn. The live feed's row for it is ignored.
