@@ -8,7 +8,7 @@
  "placesText": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn: Saalbach, Hinterglemm, Leogang, Fieberbrunn and Viehhofen",
  "country": "AT",
  "mapVersion": "skicircus-saalbach-v1",
- "hidden": true,
+ "hidden": false,
  "tz": "Europe/Vienna",
  "origin": {
   "lat": 47.4175,
@@ -31,7 +31,80 @@
   "lat": 47.3648,
   "lon": 12.6225,
   "elev": 2091,
-  "name": "Schattberg West (Westgipfel)"
+  "name": "Schattberg West (Westgipfel)",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Leogang (Steinbergbahn I base)",
+    "role": "valley, Leogang (east)",
+    "lat": 47.43954,
+    "lon": 12.7331,
+    "elev": 822
+   },
+   {
+    "name": "Asitzkogel (chair top)",
+    "role": "top, Leogang side",
+    "lat": 47.40208,
+    "lon": 12.70254,
+    "elev": 1911
+   },
+   {
+    "name": "Fieberbrunn (Streuböden I base)",
+    "role": "valley, Fieberbrunn (north-west)",
+    "lat": 47.46724,
+    "lon": 12.55113,
+    "elev": 839
+   },
+   {
+    "name": "Hochhörndl (chair top)",
+    "role": "top, Fieberbrunn side",
+    "lat": 47.42746,
+    "lon": 12.54448,
+    "elev": 2020
+   },
+   {
+    "name": "Saalbach (Schattberg X-press base)",
+    "role": "village base, Saalbach centre",
+    "lat": 47.3903,
+    "lon": 12.63528,
+    "elev": 997
+   },
+   {
+    "name": "Schattberg (Schattberg Sprinter top)",
+    "role": "highest top, south side",
+    "lat": 47.36455,
+    "lon": 12.62328,
+    "elev": 2096
+   },
+   {
+    "name": "Kohlmaiskopf (gondola top)",
+    "role": "top, north side of Saalbach",
+    "lat": 47.40996,
+    "lon": 12.65341,
+    "elev": 1794
+   },
+   {
+    "name": "Hinterglemm (Zwölferkogel base)",
+    "role": "village base, Hinterglemm",
+    "lat": 47.37544,
+    "lon": 12.58927,
+    "elev": 1060
+   },
+   {
+    "name": "Zwölferkogel (gondola top)",
+    "role": "top, Hinterglemm south side",
+    "lat": 47.36012,
+    "lon": 12.56946,
+    "elev": 1984
+   },
+   {
+    "name": "Hochalm (chair top)",
+    "role": "top, head of the valley (west)",
+    "lat": 47.39705,
+    "lon": 12.55045,
+    "elev": 1920
+   }
+  ]
  },
  "gmSuffix": "Salzburg, Austria",
  "camera": {

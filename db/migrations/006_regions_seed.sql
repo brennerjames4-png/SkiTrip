@@ -48,6 +48,37 @@ where r.slug = 'livigno'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('portes-du-soleil', 'Les Portes du Soleil', 'FR', 'Europe/Paris', 46.2275, 6.7625, 46.12, 6.615, 46.335, 6.91, '1329e4515a65')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Avoriaz / Montriond', '2026-12-11', '2027-04-18', 'Avoriaz opens fully on 11 Dec (a first weekend 5–6 Dec). The closing date, 18 Apr, is confirmed by the official Morzine-Avoriaz winter press kit (first read on seemorzine.com). Montriond''s Ardent and Les Lindarets lifts are part of this resort.'),
+  ('Morzine', '2026-12-19', '2027-04-04', 'Pleney, Nyon and Chamossière. The closing date, 4 Apr, is confirmed by the official Morzine-Avoriaz winter press kit (first read on seemorzine.com).'),
+  ('Les Gets', '2026-12-19', '2027-04-04', 'Pre-opening weekend 12–13 Dec if the weather allows. Closes 4 Apr with Morzine (official Morzine-Avoriaz press kit, ''Morzine-Les Gets ski area''). Only 9 Les Gets lifts are on the research list, so most Les Gets lifts are not on the map.'),
+  ('Châtel', '2026-12-19', '2027-04-18', 'The Portes du Soleil page gives Châtel only partial openings (5–6 Dec with the Avoriaz link; Linga and Pré la Joux 11–18 Dec) and no full season, so the map uses the whole Portes du Soleil season, 19 Dec – 18 Apr.'),
+  ('La Chapelle-d''Abondance', '2026-12-19', '2027-04-18', 'Opens 19 Dec; no closing date is published for La Chapelle, so the map uses the end of the Portes du Soleil season, 18 Apr.'),
+  ('Champéry / Les Crosets', '2026-12-18', '2027-04-11', 'The whole Swiss side opens 18 Dec (the Swiss ticket shop names Sat 19 Dec as the official opening); a few Champéry lifts run from 5–8 Dec and 11 Dec. Closes 11 Apr.'),
+  ('Morgins / Champoussin', '2026-12-18', '2027-04-04', 'Opens 18 Dec (a first weekend 12–13 Dec) and closes 4 Apr.')) a(name, o, c, notes)
+where r.slug = 'portes-du-soleil'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('sella-ronda', 'Sella Ronda', 'IT', 'Europe/Rome', 46.52, 11.795, 46.415, 11.645, 46.625, 11.945, 'a3e6610d764b')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Val Gardena', '2026-12-04', '2027-04-04', 'Ortisei, Santa Cristina, Selva and Plan de Gralba: Seceda, Col Raiser, Monte Pana, Ciampinoi, Dantercepies, Piz Sella and Passo Gardena. A few lifts start on 2-3 Dec (Dantercepies, Cir, Piz Sella, Sotsaslong, Piz Seteur, Gran Paradiso); the valley and the loop open on 4 Dec.'),
+  ('Alta Badia', '2026-12-04', '2027-04-04', 'Colfosco, Corvara, La Villa, San Cassiano and Badia: Boè, Col Alt, Piz La Ila, Piz Sorega, Pralongià, La Crusc and Passo Gardena (Frara).'),
+  ('Arabba–Marmolada', '2026-12-04', '2027-04-18', 'Arabba, Passo Campolongo, Porta Vescovo, Padon (from 12 Dec) and the Marmolada glacier above Malga Ciapela. Closes in stages: most Arabba lifts 4 Apr, Fodom, Lezuo and Alpenrose 11 Apr, the Porta Vescovo cable car and Carpazza 18 Apr. The Marmolada cable cars open in December, snow permitting (no fixed date published), to 4 Apr.'),
+  ('Val di Fassa', '2026-12-04', '2027-04-04', 'The Sella Ronda core of Val di Fassa: Canazei and Alba (Belvedere, Pecol, Col dei Rossi), Campitello (Col Rodella), Passo Pordoi (Sass Pordoi cable car from 22 Dec) and Passo Sella.')) a(name, o, c, notes)
+where r.slug = 'sella-ronda'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
 values ('ski-arlberg', 'Ski Arlberg', 'AT', 'Europe/Vienna', 47.187, 10.187, 47.088, 10.062, 47.276, 10.312, '153a6acb5063')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
@@ -58,6 +89,37 @@ select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
   ('Lech – Oberlech – Zürs', '2026-12-02', '2027-04-18', 'Includes Zug. The Bergbahn Lech–Oberlech runs from 25 Nov.'),
   ('Warth–Schröcken', '2026-12-04', '2027-04-11', 'Linked to Lech by the Auenfeldjet, which runs only while Warth–Schröcken is open.')) a(name, o, c, notes)
 where r.slug = 'ski-arlberg'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('skicircus-saalbach', 'Skicircus Saalbach Hinterglemm Leogang Fieberbrunn', 'AT', 'Europe/Vienna', 47.4175, 12.63, 47.34, 12.485, 47.495, 12.775, '06b845b3a720')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Saalbach', '2026-11-27', '2027-04-04', 'Season 27 Nov 2026 to 4 Apr 2027 for the whole Skicircus; the main lifts and connecting runs open on 4 Dec. Schattberg, Bernkogel, Kohlmais and Schönleiten, with the long run 168 down to Viehhofen.'),
+  ('Hinterglemm', '2026-11-27', '2027-04-04', 'Zwölferkogel, Hochalm, Reiterkogel and the Westgipfel side of the Schattberg. New for 2026/27: the 10-seat Reiterkogel gondola (D1) with a second section to the top (D1b). Evening skiing on the Unterschwarzach (A9) from late December.'),
+  ('Leogang', '2026-11-27', '2027-04-04', 'Asitz, reached by the Asitzbahn from Hütten or the Steinbergbahn. Leogang''s ski opening is 28 Nov; the Asitz and Steinberg gondolas start at 08:00. Floodlit skiing on the Schanteilift (L12) in the village.'),
+  ('Fieberbrunn', '2026-12-04', '2027-04-04', 'Streuböden, Lärchfilzkogel and Reckmoos, linked to Hinterglemm by the TirolS gondola. Ski operation starts on 4 Dec; the closing date is the Skicircus''s (Fieberbrunn gives none of its own).'),
+  ('Viehhofen', '2026-11-27', '2027-04-04', 'The practice lift (I6) in the village and the end of run 168 from the Schönleiten. Dates are the Skicircus''s; Viehhofen has no season page of its own.')) a(name, o, c, notes)
+where r.slug = 'skicircus-saalbach'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('skiwelt', 'SkiWelt Wilder Kaiser – Brixental', 'AT', 'Europe/Vienna', 47.455, 12.23, 47.345, 12.095, 47.545, 12.36, '8bd95b81f5de')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Brixen im Thale', '2026-12-05', '2027-03-29', 'Hochbrixen, the SkiWeltbahn to the Choralpe and the long Kandleralm run down to Brixen.'),
+  ('Hopfgarten / Itter / Kelchsau', '2026-12-05', '2027-03-29', 'The west side of the Hohe Salve: Hopfgarten''s Salvenbahn gondolas and Itter''s Salvistabahn. Kelchsau''s practice lift (36) is listed but not on the map.'),
+  ('Söll', '2026-12-05', '2027-03-29', 'Hohe Salve from Söll; evening skiing on the Hexenwasser side Wed–Sat from 25 Dec.'),
+  ('Ellmau / Going', '2026-12-03', '2027-04-04', 'The lift list has Ellmau and Going running from 3 Dec and Ellmau until 4 Apr; the SkiWelt homepage gives 5 Dec as the start (earlier if snow allows).'),
+  ('Scheffau', '2026-12-05', '2027-03-29', 'The Brandstadl gondolas and the runs down to Scheffau.'),
+  ('Westendorf (incl. Ki-West)', '2026-12-05', '2027-03-29', 'Westendorf''s Choralpe side and the Ki-West lift from Kirchberg''s Spertental.')) a(name, o, c, notes)
+where r.slug = 'skiwelt'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)

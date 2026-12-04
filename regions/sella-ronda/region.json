@@ -8,7 +8,7 @@
  "placesText": "The Sella Ronda: Val Gardena (Ortisei, Santa Cristina, Selva and Plan de Gralba, with Seceda, Col Raiser, Ciampinoi and Dantercepies), Alta Badia (Colfosco, Corvara, La Villa, San Cassiano and Badia), Arabba–Marmolada (Arabba, Porta Vescovo, Padon and Malga Ciapela under the Marmolada glacier) and the Val di Fassa core (Canazei, Alba, Campitello, Belvedere, Col Rodella, Passo Pordoi and Passo Sella), linked over the Gardena, Campolongo, Pordoi and Sella passes",
  "country": "IT",
  "mapVersion": "sella-ronda-v1",
- "hidden": true,
+ "hidden": false,
  "tz": "Europe/Rome",
  "origin": {
   "lat": 46.52,
@@ -31,7 +31,80 @@
   "lat": 46.48787,
   "lon": 11.81442,
   "elev": 2239,
-  "name": "Passo Pordoi"
+  "name": "Passo Pordoi",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Ortisei (Ortisei–Furnes base)",
+    "role": "valley floor, Val Gardena (west)",
+    "lat": 46.57642,
+    "lon": 11.67508,
+    "elev": 1261
+   },
+   {
+    "name": "Seceda (Fermeda top)",
+    "role": "top, Val Gardena north side",
+    "lat": 46.60054,
+    "lon": 11.72723,
+    "elev": 2519
+   },
+   {
+    "name": "Ciampinoi (Sochers–Ciampinoi top)",
+    "role": "top, Selva / Santa Cristina",
+    "lat": 46.53874,
+    "lon": 11.75243,
+    "elev": 2259
+   },
+   {
+    "name": "Corvara (Boè gondola base)",
+    "role": "village base, Alta Badia",
+    "lat": 46.54874,
+    "lon": 11.87151,
+    "elev": 1541
+   },
+   {
+    "name": "Piz La Ila (gondola top)",
+    "role": "top, Alta Badia (east)",
+    "lat": 46.56549,
+    "lon": 11.90607,
+    "elev": 2084
+   },
+   {
+    "name": "Arabba (Porta Vescovo base)",
+    "role": "village base, Arabba (south-east)",
+    "lat": 46.49542,
+    "lon": 11.87444,
+    "elev": 1616
+   },
+   {
+    "name": "Porta Vescovo (cable car top)",
+    "role": "top, Arabba side",
+    "lat": 46.47312,
+    "lon": 11.8671,
+    "elev": 2478
+   },
+   {
+    "name": "Canazei (Canazei–Pecol base)",
+    "role": "village base, Val di Fassa (south-west)",
+    "lat": 46.47437,
+    "lon": 11.77479,
+    "elev": 1446
+   },
+   {
+    "name": "Sass Pordoi (cable car top)",
+    "role": "high top, Sella massif",
+    "lat": 46.50029,
+    "lon": 11.80775,
+    "elev": 2950
+   },
+   {
+    "name": "Punta Rocca (Marmolada top)",
+    "role": "highest top, Marmolada (south)",
+    "lat": 46.43365,
+    "lon": 11.86238,
+    "elev": 3265
+   }
+  ]
  },
  "gmSuffix": "Dolomites, Italy",
  "camera": {

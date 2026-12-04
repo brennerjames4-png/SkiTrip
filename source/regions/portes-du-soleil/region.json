@@ -8,7 +8,7 @@
  "placesText": "Les Portes du Soleil: Avoriaz, Montriond (Ardent and Les Lindarets), Morzine, Les Gets, Châtel, La Chapelle-d'Abondance, Champéry, Les Crosets, Champoussin, Morgins and Torgon, across the French–Swiss border",
  "country": "FR",
  "mapVersion": "portes-du-soleil-v1",
- "hidden": true,
+ "hidden": false,
  "tz": "Europe/Paris",
  "origin": {
   "lat": 46.2275,
@@ -46,7 +46,80 @@
   "lat": 46.2107,
   "lon": 6.7738,
   "elev": 1470,
-  "name": "Les Lindarets"
+  "name": "Les Lindarets",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Morzine (Super-Morzine base)",
+    "role": "valley, Morzine (west)",
+    "lat": 46.18355,
+    "lon": 6.70353,
+    "elev": 966
+   },
+   {
+    "name": "Les Gets (Chavannes Express base)",
+    "role": "village base, Les Gets (south-west)",
+    "lat": 46.15678,
+    "lon": 6.66828,
+    "elev": 1168
+   },
+   {
+    "name": "Pointe de Nyon (chair top)",
+    "role": "top, Morzine side (south)",
+    "lat": 46.14768,
+    "lon": 6.72254,
+    "elev": 1944
+   },
+   {
+    "name": "Avoriaz (Tour chair top)",
+    "role": "resort, Avoriaz",
+    "lat": 46.19424,
+    "lon": 6.77661,
+    "elev": 1903
+   },
+   {
+    "name": "Les Mossettes (chair top)",
+    "role": "highest top, French–Swiss border",
+    "lat": 46.1916,
+    "lon": 6.81515,
+    "elev": 2245
+   },
+   {
+    "name": "Les Lindarets (Ardent gondola base)",
+    "role": "valley base, Lindarets / Montriond",
+    "lat": 46.21378,
+    "lon": 6.76098,
+    "elev": 1213
+   },
+   {
+    "name": "Châtel (Super-Châtel gondola base)",
+    "role": "village base, Châtel (north)",
+    "lat": 46.26669,
+    "lon": 6.8424,
+    "elev": 1209
+   },
+   {
+    "name": "Morgins (gondola base)",
+    "role": "village base, Morgins (Swiss, north-east)",
+    "lat": 46.23669,
+    "lon": 6.85812,
+    "elev": 1315
+   },
+   {
+    "name": "Champéry (Croix de Culet base)",
+    "role": "valley, Champéry (Swiss, east)",
+    "lat": 46.17498,
+    "lon": 6.87121,
+    "elev": 1034
+   },
+   {
+    "name": "Pointe de l'Au (chair top)",
+    "role": "top, Champoussin (Swiss side)",
+    "lat": 46.19932,
+    "lon": 6.84102,
+    "elev": 2134
+   }
+  ]
  },
  "gmSuffix": "Portes du Soleil",
  "camera": {

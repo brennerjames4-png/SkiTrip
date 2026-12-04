@@ -8,7 +8,7 @@
  "placesText": "SkiWelt Wilder Kaiser – Brixental: Söll, Scheffau, Ellmau, Going, Itter, Hopfgarten (with Kelchsau), Brixen im Thale, Westendorf and the Ki-West lift from Kirchberg",
  "country": "AT",
  "mapVersion": "skiwelt-v1",
- "hidden": true,
+ "hidden": false,
  "tz": "Europe/Vienna",
  "origin": {
   "lat": 47.455,
@@ -31,7 +31,80 @@
   "lat": 47.4650179,
   "lon": 12.2041746,
   "elev": 1829,
-  "name": "Hohe Salve"
+  "name": "Hohe Salve",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Hopfgarten (Salvenbahn I base)",
+    "role": "valley floor, Hopfgarten (west)",
+    "lat": 47.44688,
+    "lon": 12.16252,
+    "elev": 631
+   },
+   {
+    "name": "Hohe Salve (gondola top)",
+    "role": "top, centre",
+    "lat": 47.46532,
+    "lon": 12.20409,
+    "elev": 1818
+   },
+   {
+    "name": "Söll (Knolln base)",
+    "role": "valley, Söll (north-west)",
+    "lat": 47.4991,
+    "lon": 12.19523,
+    "elev": 708
+   },
+   {
+    "name": "Scheffau (Brandstadl base)",
+    "role": "valley, Scheffau (north)",
+    "lat": 47.51965,
+    "lon": 12.24689,
+    "elev": 682
+   },
+   {
+    "name": "Ellmau (Maxilift base)",
+    "role": "valley, Ellmau (north-east)",
+    "lat": 47.51292,
+    "lon": 12.32318,
+    "elev": 790
+   },
+   {
+    "name": "Tanzboden (chair top)",
+    "role": "top, Ellmau / Going side",
+    "lat": 47.48529,
+    "lon": 12.25616,
+    "elev": 1583
+   },
+   {
+    "name": "Brixen im Thale (Sonnenlift base)",
+    "role": "valley, Brixental (south-east)",
+    "lat": 47.4485,
+    "lon": 12.24711,
+    "elev": 787
+   },
+   {
+    "name": "Hochbrixen ridge (SkiWeltbahn top)",
+    "role": "top, Brixen side",
+    "lat": 47.41987,
+    "lon": 12.24444,
+    "elev": 1795
+   },
+   {
+    "name": "Westendorf (Schneeberg base)",
+    "role": "valley, Westendorf (south)",
+    "lat": 47.43164,
+    "lon": 12.21673,
+    "elev": 789
+   },
+   {
+    "name": "Fleiding (chair top)",
+    "role": "highest top, Westendorf side",
+    "lat": 47.40282,
+    "lon": 12.24987,
+    "elev": 1865
+   }
+  ]
  },
  "gmSuffix": "Tyrol, Austria",
  "camera": {
