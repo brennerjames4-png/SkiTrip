@@ -5817,7 +5817,8 @@ function bindPlan(){listp.querySelectorAll('[data-card]').forEach(b=>b.onclick=e
 // ---------- the sheet ----------
 const isOpen=()=>curList==='dayplan'&&!listp.classList.contains('hide');
 function render(){if(DP.busy)return;offCheck();
- if(DP.view==='plan'&&!DP.plan||DP.view==='list'&&!readPlans().length||!DP.view||DP.view==='one'&&!screens().includes(DP.one))goHome();
+ if(DP.view==='one'&&DP.q&&!screens().includes(DP.one))DP.view='sum';   // that question went (e.g. off-piste no longer allowed)
+ if(DP.view==='plan'&&!DP.plan||DP.view==='list'&&!readPlans().length||!DP.view)goHome();
  const v=DP.view;if(v!=='list'&&v!=='plan'&&!DP.q)DP.q=freshQ();
  if(v==='plan'){listp.innerHTML=planHTML();bindPlan()}else if(v==='list'){listp.innerHTML=listHTML();bindList()}else if(v==='sum'){listp.innerHTML=sumHTML();bindSum()}else{listp.innerHTML=askHTML();bindAsk()}}
 // where the planner starts: My plans if any are kept, else the answers summary (answers saved), else every question
