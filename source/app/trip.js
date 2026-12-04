@@ -20,9 +20,10 @@ TRIP_TOWNS.forEach(t=>t.mix=tripMix(t.areas));
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return isoDay(d)};
 const nightsOf=q=>Math.round((new Date(q.out+'T12:00:00')-new Date(q.in+'T12:00:00'))/864e5);
-// Default: the next Saturday to Saturday week, €100 ± €30 a night each, 6 people, both sites.
+// Default: the next Saturday to Saturday week, €100 ± €30 a night each, 2 people, both sites. From a group's plan it
+// takes the group's size instead (openTrip pre.n).
 function tripDefaults(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));const i=isoDay(d);
- return{in:i,out:addDays(i,7),price:100,pm:30,per:'pp',n:6,site:'both'}}
+ return{in:i,out:addDays(i,7),price:100,pm:30,per:'pp',n:2,site:'both'}}
 const tripQ=(()=>{const def=tripDefaults();let q=null;try{q=JSON.parse(localStorage.getItem(TRIP_KEY)||'null')}catch(e){}
  q=Object.assign(def,q||{});if(!(q.in>isoDay(new Date())))Object.assign(q,{in:def.in,out:def.out});return q})();   // old dates roll forward
 const tripSave=()=>{try{localStorage.setItem(TRIP_KEY,JSON.stringify(tripQ))}catch(e){}};

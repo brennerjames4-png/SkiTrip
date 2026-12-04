@@ -1,0 +1,117 @@
+{
+ "bulletins": [
+  {
+   "publicationTime": "2026-03-09T16:00:00Z",
+   "validTime": {
+    "startTime": "2026-03-09T23:00:00Z",
+    "endTime": "2026-03-10T23:00:00Z"
+   },
+   "unscheduled": false,
+   "weatherForecast": {},
+   "avalancheActivity": {
+    "highlights": "Weak layers in the old snowpack necessitate defensive route selection. Shady slopes where weaknesses exist in the old snowpack are especially precarious. <br/> As a consequence of warming during the day, the likelihood of moist avalanches being released will increase on south facing slopes below approximately 2600 m.",
+    "comment": "Weak layers in the old snowpack can still be released in some places by individual winter sport participants in particular above approximately 2400 m. This applies in particular in shady places that are protected from the wind. Avalanches can penetrate down to the ground and reach large size in isolated cases. <br/> As a consequence of warming during the day, the likelihood of moist and wet avalanches being released will increase on south facing slopes below approximately 2600 m. <br/> Avalanches can occur in particular in starting zones where no previous releases have taken place."
+   },
+   "snowpackStructure": {
+    "comment": "Towards its surface, the snowpack is hard and its surface has a crust that is strong in many cases. <br/> Towards its base, the snowpack is faceted and weak. Avalanches can be released in deeper layers also. <br/> In addition the fresh wind slabs adjacent to ridgelines and in gullies and bowls are easily triggered. <br/> The surface of the snowpack has frozen to form a strong crust and will soften quickly. This applies in particular on sunny slopes below approximately 2600 m."
+   },
+   "travelAdvisory": {},
+   "tendency": [
+    {
+     "highlights": "As a consequence of warming during the day the prevalence of the avalanche prone locations will increase as the day progresses.",
+     "tendencyType": "steady",
+     "validTime": {
+      "startTime": "2026-03-10T23:00:00Z",
+      "endTime": "2026-03-11T23:00:00Z"
+     }
+    }
+   ],
+   "customData": {
+    "ALBINA": {
+     "mainDate": "2026-03-10"
+    },
+    "LWD_Tyrol": {
+     "dangerPatterns": [
+      "DP1",
+      "DP10"
+     ]
+    }
+   },
+   "avalancheProblems": [
+    {
+     "problemType": "persistent_weak_layers",
+     "elevation": {
+      "lowerBound": "2400"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "some",
+     "avalancheSize": 3,
+     "aspects": [
+      "S",
+      "SW",
+      "E",
+      "N",
+      "NW",
+      "NE",
+      "W",
+      "SE"
+     ]
+    },
+    {
+     "problemType": "wet_snow",
+     "elevation": {
+      "upperBound": "2400"
+     },
+     "validTimePeriod": "all_day",
+     "snowpackStability": "fair",
+     "frequency": "few",
+     "avalancheSize": 2,
+     "aspects": [
+      "S",
+      "SW",
+      "E",
+      "W",
+      "SE"
+     ]
+    }
+   ],
+   "bulletinID": "8a617027-b147-4e8a-82a1-ee8e80f49c30",
+   "dangerRatings": [
+    {
+     "mainValue": "low",
+     "elevation": {
+      "upperBound": "2400"
+     },
+     "validTimePeriod": "all_day"
+    },
+    {
+     "mainValue": "moderate",
+     "elevation": {
+      "lowerBound": "2400"
+     },
+     "validTimePeriod": "all_day"
+    }
+   ],
+   "lang": "en",
+   "regions": [
+    {
+     "name": "RETICHE ORIENTALI",
+     "regionID": "IT-25-SO-03"
+    },
+    {
+     "name": "RETICHE OCCIDENTALI",
+     "regionID": "IT-25-SO-01"
+    },
+    {
+     "name": "RETICHE CENTRALI",
+     "regionID": "IT-25-SO-02"
+    },
+    {
+     "name": "ADAMELLO",
+     "regionID": "IT-25-BS-01"
+    }
+   ]
+  }
+ ]
+}

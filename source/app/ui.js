@@ -49,29 +49,8 @@ const backMap=el('button',{id:'backMap'},`${ic('back')}Back to map`);
 const toast=el('div',{id:'toast',role:'status'});
 [sheet,sbox,sugg,chips,fabs,fLayers,lyr,backMap,toast].forEach(e=>B.appendChild(e));
 lyr.appendChild($('legend'));
-// ---------- weather chip: first in the chip row, sticky on the left ----------
-// Temperature now at the area's weather point (region.json weather; Open-Meteo: free, no key; only those coordinates are sent), the local
-// time and where the sun is. Scrolling the chip row shrinks it to a circle with just the temperature; tap it to scroll back.
-{const W={c:null,code:null,day:1,t:0,at:0},ck=$('clock');ck.id='wx';ck.className='';ck.setAttribute('role','button');ck.setAttribute('aria-label','Weather and time in '+REG.shortName);const WXP=Object.assign({lat:ORG.lat,lon:ORG.lon,name:REG.shortName},REG.weather||{}),WXK=RKEY('urc_wx');
- ck.innerHTML='<span class="wxi"></span><b class="wxt">--°</b><span class="wxd"><b></b><small></small></span>';chips.prepend(ck);
- const I={sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z',
-  moon:'M14.5 2A9.5 9.5 0 1 0 22 15.3 8 8 0 0 1 14.5 2z',cloud:'M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.7 9a5 5 0 0 1-.2 10z',
-  snow:'M11 2h2v7.3l5.2-3 1 1.7L14 11l5.2 3-1 1.7-5.2-3V20h-2v-7.3l-5.2 3-1-1.7L10 11 4.8 8l1-1.7 5.2 3z',
-  rain:'M6.5 15a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.7 5a5 5 0 0 1-.2 10zM8 17h2l-1 4H7zm5 0h2l-1 4h-2z'};
- Object.entries(I).forEach(([k,d])=>R.setProperty('--i-wx'+k,svgURL(d)));
- const kind=c=>c==null?(W.day?'sun':'moon'):c<=1?(W.day?'sun':'moon'):c<=48?'cloud':(c>=71&&c<=77)||c===85||c===86?'snow':'rain';
- const say={sun:'clear',moon:'clear',cloud:'cloudy',snow:'snowing',rain:'rain'};
- const render=()=>{ck.querySelector('.wxt').textContent=W.c==null?'--°':uTemp(W.c);ck.querySelector('.wxi').innerHTML=ic('wx'+kind(W.code))};
- window.wxClock=(time,sub)=>{ck.querySelector('.wxd b').textContent=time;ck.querySelector('.wxd small').textContent=sub};
- try{const o=JSON.parse(localStorage.getItem(WXK)||'null');if(o&&Date.now()-o.at<3*3600e3)Object.assign(W,o,{t:0})}catch(e){}   // last reading, for a quick start
- async function load(){if(document.hidden||Date.now()-W.t<20*60e3)return;W.t=Date.now();
-  try{const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WXP.lat}&longitude=${WXP.lon}${WXP.elev!=null?'&elevation='+WXP.elev:''}&current=temperature_2m,weather_code,is_day&timezone=${encodeURIComponent(REG.tz)}`)).json();
-   const c=j.current;if(c&&isFinite(c.temperature_2m)){Object.assign(W,{c:c.temperature_2m,code:c.weather_code,day:c.is_day,at:Date.now()});render();try{localStorage.setItem(WXK,JSON.stringify({c:W.c,code:W.code,day:W.day,at:W.at}))}catch(e){}}}
-  catch(e){W.t=Date.now()-15*60e3}}   // offline: try again in about 5 minutes
- render();load();setInterval(load,5*60e3);document.addEventListener('visibilitychange',load);addEventListener('units',render);
- chips.addEventListener('scroll',()=>{const m=chips.scrollLeft>6;ck.classList.toggle('mini',m);chips.classList.toggle('scrolled',m)},{passive:true});
- ck.onclick=()=>{if(ck.classList.contains('mini')){chips.scrollTo({left:0,behavior:'smooth'});return}
-  showToast(W.c==null?'Weather unavailable right now.':`${WXP.name}: ${uTemp(W.c)}, ${say[kind(W.code)]}. Updated ${new Date(W.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.`)};}
+// ---------- weather chip: first in the chip row, sticky on the left (wxpoint.js + wx.js) ----------
+/*__WX__*/
 // ---------- settings (in the Map panel): units ----------
 {const set=el('div',{class:'set'},`<h4>Settings</h4>
   <div class="setrow"><span>Temperature</span><div class="seg" data-u="t"><button data-v="c">°C</button><button data-v="f">°F</button></div></div>
@@ -196,7 +175,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbox,#sugg'))
 // ---------- category lists ----------
 let listKind=null,listArea='All',curList=null,liveShow='all';
 function setChip(k){listKind=k;chips.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===k))}
-function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='favs'){openFavs();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
+function openList(k){closeSugg();if(k==='plan'){openPlan();return}if(k==='favs'){openFavs();return}if(k==='days'){openDays();return}if(k==='stays'){openTrip();return}if(k==='cond'){openCond();return}if(k==='dayplan'){openDayPlan();return}listArea='All';curList=k;renderList(k);listp.classList.remove('hide');setChip(k)}
 // Where the user is, for "nearest first" lists: GPS when inside the ski area (outside = viewing, so the map centre);
 // without GPS, the saved "You are here", else your Home, else your base camp, else the map centre.
 function userRef(){if(gps.inside&&gps.fix)return{x:gps.fix.x,z:gps.fix.z,what:'your location'};if(gps.fix&&!gps.inside)return{x:st.orb.tx,z:st.orb.tz,what:'the middle of the map'};
@@ -318,4 +297,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeSugg();lyr.classList.re
 /*__FAVS__*/
 /*__DAYS__*/
 /*__TRIP__*/
+/*__COND__*/
+/*__DAYPLAN__*/
 }
