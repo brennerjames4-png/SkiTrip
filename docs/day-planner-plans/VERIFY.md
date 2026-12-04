@@ -1,6 +1,8 @@
 # Day Planner plans: Verifier report (V)
 
-**Verdict after the re-check (commit 6809b8b): FAIL, one item left (B2, partly fixed; one-line fix). B1, S1 and S2 are fixed and verified.**
+**Verdict after Re-check 2 (commit 2a3446d): PASS.** All blockers and should-fix items from round one are fixed and verified (see "Re-check 2" at the bottom). Earlier verdicts, kept for the record:
+
+**Verdict after the first re-check (commit 6809b8b): FAIL, one item left (B2, partly fixed; one-line fix). B1, S1 and S2 are fixed and verified.**
 See "Re-check" at the bottom. The first-round report follows unchanged.
 
 **First-round verdict: FAIL** (2 blockers, 2 should-fix, 7 notes). Everything else I tried held up (section "What held up").
@@ -124,3 +126,23 @@ Spot-check of what held up (re-run against the new build): cap/running plan (t1)
 New notes from the re-check:
 1. After user-b re-saves a plan that user-a saved, the phone's record points at user-b's items; user-a's 3 items stay in the group but are no longer tracked by that plan (nothing is deleted; they can still be removed from the Plan panel).
 2. Everything under "Notes" 1 to 7 in the first round is unchanged (no fix was asked for).
+
+---
+
+# Re-check 2 (commit 2a3446d, rebuilt page)
+
+**B2: fixed.** `reCheck` now reads My plans first while a day is on. Repro, each time with plan A (Advanced Plus, dev bulletin `calm`) running and `urc_ap_accept_v1` removed by a real second tab, then waiting 2.5 s with no render and no 30 s tick:
+
+| Where the rider is | Result after 2.5 s |
+|---|---|
+| My plans showing | day stopped, directions off, map cleared |
+| Answers summary showing (New plan) | day stopped, directions off, map cleared |
+| Planner closed (sheet closed) | day stopped, directions off, map cleared |
+| Another plan (B, Intermediate) open | day stopped, directions off; the map shows B (the open plan), as it should |
+| Plan B just deleted (no plan open) | day stopped, directions off, map cleared; the dropped plan is gone from storage |
+
+**Toast on starting B's day while A runs:** "Your other plan's day is stopped. This plan's day is on." and B is the running day. A plain start (nothing else running) still says "Your day is on: directions follow the plan." (Both are followed in headless Chromium by the location-off toast, unrelated.)
+
+**Smoke:** running A while viewing/changing/deleting B and deleting the running plan (t8): 8 of 8 pass, no page errors. I did not re-run the full `ui.check` (the Lead's run: 137 pass; my last full run on 6809b8b: 135 pass).
+
+Open items: none from round one. The notes in the first round (1 to 7) and the re-check note (user-b re-saving leaves user-a's items untracked) remain as notes, no change requested.
