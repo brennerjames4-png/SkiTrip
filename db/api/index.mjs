@@ -438,7 +438,7 @@ const WX_AREAS = {"campiglio-dolomiti":{"slug":"campiglio-dolomiti","model":"met
 // then, and while it fails, the last profile is served for up to 3 hours.
 const WX_EVERY = 15 * 60e3, WX_RETRY = 60e3, WX_STALE = 3 * 3600e3, wxCache = new Map();
 async function wxProfile(region) {
-  const A = Object.hasOwn(WX_AREAS, region) ? WX_AREAS[region] : null;
+  const A = Object.hasOwn(WX_AREAS, region) ? WX_AREAS[region] : wxFromDb(region, await dbArea(region));
   if (!A) throw new Bad('No weather for this area', 404);
   const c = wxCache.get(region) || { at: 0, body: null, tried: 0, p: null };
   wxCache.set(region, c);
@@ -973,8 +973,47 @@ async function feed(url) {
     feedCache.set(url, { at: Date.now(), json }); return json;
   } catch (e) { feedCache.set(url, { at: Date.now(), err: e.message }); throw e; }
 }
+// Areas added through the database (a `regions` row, no redeploy): their region.json (regions.region_json) carries the
+// weather sample points and the avalanche regions. The copies above (WX_AREAS, COND_AREAS, from region.json at deploy time)
+// stay first for the areas they list, so those answer exactly as before. Rows are read at most every 10 minutes per area;
+// if the database can't be read, the last row read is used (none: the area has no weather / conditions, 404).
+const DB_AREA_EVERY = 10 * 60e3, DB_SLUG = /^[a-z0-9_][a-z0-9-]{1,62}$/, dbAreaCache = new Map();
+async function dbArea(region) {
+  if (!DB_SLUG.test(region)) return null;
+  const c = dbAreaCache.get(region);
+  if (c && Date.now() - c.at < DB_AREA_EVERY) return c.row;
+  try {
+    const row = await one(`select r.region_json as region, r.timezone as tz from regions r where r.slug = $1`, [region]);
+    dbAreaCache.set(region, { at: Date.now(), row });
+    return row;
+  } catch (e) { console.error('area row', region, e.message); return c ? c.row : null; }
+}
+const inRange = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
+function dbPoints(w) {
+  const P = w && Array.isArray(w.points) ? w.points : null;
+  if (!P || P.length < 2 || P.length > 12) return null;
+  if (!P.every(p => p && inRange(p.lat, -90, 90) && inRange(p.lon, -180, 180) && inRange(p.elev, -500, 9000))) return null;
+  return P.map(p => ({ name: String(p.name || '').slice(0, 120), role: String(p.role || '').slice(0, 120), lat: p.lat, lon: p.lon, elev: Math.round(p.elev) }));
+}
+const dbModel = w => (w && typeof w.model === 'string' && Object.hasOwn(WxPoint.CHAIN, w.model)) ? w.model : 'best_match';
+function wxFromDb(slug, row) {
+  const w = row && row.region && row.region.weather, points = dbPoints(w);
+  if (!points) return null;
+  return { slug, model: dbModel(w), ...(inRange(w.band, 0, 5000) ? { band: w.band } : {}), ...(inRange(w.vz, 0, 5000) ? { vz: w.vz } : {}), points };
+}
+function condFromDb(slug, row) {
+  const r = row && row.region, av = r && r.avalanche, points = r && dbPoints(r.weather);
+  if (!points || !av || !Array.isArray(av.regionIds) || !av.regionIds.length || av.regionIds.length > 20) return null;
+  if (!av.regionIds.every(id => typeof id === 'string' && /^[A-Z]{2}(-[A-Za-z0-9]{1,8}){0,4}$/.test(id))) return null;
+  const src = Avalanche.srcList(av.source);
+  if (!src.length || !src.every(k => typeof k === 'string' && Object.hasOwn(Avalanche.SOURCES, k))) return null;
+  const tz = (typeof r.tz === 'string' && r.tz) || row.tz, o = r.origin || {};
+  if (!tz || !inRange(o.lat, -90, 90) || !inRange(o.lon, -180, 180)) return null;
+  return { slug, tz, lat: o.lat, lon: o.lon, avalanche: { source: av.source, regionIds: av.regionIds }, model: dbModel(r.weather),
+    points: points.map(p => ({ lat: p.lat, lon: p.lon, elev: p.elev })), treeline: SnowRules.TREELINE[slug] || 2000 };
+}
 async function condBrief(region) {
-  const A = Object.hasOwn(COND_AREAS, region) ? COND_AREAS[region] : null;
+  const A = Object.hasOwn(COND_AREAS, region) ? COND_AREAS[region] : condFromDb(region, await dbArea(region));
   if (!A) throw new Bad('No conditions for this area', 404);
   const c = condCache.get(region) || { at: 0, body: null, tried: 0, p: null };
   condCache.set(region, c);
