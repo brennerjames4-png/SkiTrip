@@ -57,6 +57,8 @@ async function open(slug, { as = null, ls = {}, q = '' } = {}) {
   await ctx.addInitScript(kv => { try { for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); } catch (e) {} }, { urc_units: JSON.stringify({ t: 'c', d: 'm' }), ...ls });
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => /three(\.min)?\.js/.test(r.request().url()) ? r.fulfill({ contentType: 'application/javascript', body: THREE }) : r.abort());
   const page = await ctx.newPage();
+  // DOM clicks instead of Playwright's: its actionability wait ('element is not stable' while the sheet or map moves) timed out on a loaded machine; every handler here is a plain onclick
+  page.click = sel => page.evaluate(s => { const e = document.querySelector(s); if (!e) throw new Error('no element ' + s); e.click(); }, sel);
   await page.clock.setFixedTime(FIXED);
   page.on('pageerror', e => errors.push(slug + ': ' + e));
   await page.goto(BASE + '?region=' + slug + (as ? '&as=' + as : '') + q);
@@ -64,7 +66,7 @@ async function open(slug, { as = null, ls = {}, q = '' } = {}) {
   await page.waitForTimeout(1500);
   return { ctx, page };
 }
-const shot = async (page, name) => { if (!SHOTS) return; fs.mkdirSync(SHOTS, { recursive: true }); await page.waitForTimeout(500); await page.screenshot({ path: path.join(SHOTS, name), type: 'jpeg', quality: 72 }); log('saved', name); };
+const shot = async (page, name) => { if (!SHOTS) return; fs.mkdirSync(SHOTS, { recursive: true }); await page.waitForTimeout(500); for (let i = 0; i < 3; i++) { try { await page.screenshot({ path: path.join(SHOTS, name), type: 'jpeg', quality: 72, timeout: 60000 }); log('saved', name); return; } catch (e) { log('screenshot retry', name, e.message.split('\n')[0]); } } };   // retried: a slow machine can time out waiting for fonts
 // Plan my day lives in the profile hub: the person button, then its "Plan my day" row
 const openDP = async page => { await page.click('#sMe'); await page.waitForSelector('#meDay', { state: 'visible', timeout: 20000 }); await page.click('#meDay'); };
 const scr = page => page.evaluate(() => { const s = document.getElementById('dpScr'); return s ? s.dataset.k : null; });
@@ -76,19 +78,22 @@ async function tapThrough(page, answers = {}, shots = null) {
     if (answers[k]) await answers[k](page);
     if (shots) await shot(page, `C-q${String(seen.length).padStart(2, '0')}-${k}.jpg`);
     const last = await page.evaluate(() => document.getElementById('dpNext').textContent);
-    await page.click('#dpNext');
+    await dom(page, '#dpNext');
     if (last === 'Make my plan') break;
   }
   await page.waitForFunction(() => document.getElementById('dpList'), null, { timeout: 30000 });
   return seen;
 }
-const pick = v => page => page.click(`[data-o="${v}"]`);
+// (the clock is frozen, so plans made in one run tie on `at`: the newest plan is the last row of its day)
+const dom = (page, sel) => page.evaluate(s => document.querySelector(s).click(), sel);   // a DOM click: not held up by the sheet moving
+const pick = v => page => dom(page, `[data-o="${v}"]`);
 const planInfo = page => page.evaluate(() => { const P = __dpui.state.plan, d = __dpui.draw();
   return { steps: P.steps.length, cards: P.cards.length, level: P.level, km: P.totals.km, lifts: P.totals.lifts, lunch: P.lunch && P.lunch.hut, temps: P.steps.filter(s => s.tempC != null).length,
     colours: [...new Set(P.steps.filter(s => s.kind === 'run').map(s => s.colour))], uiColours: [...document.querySelectorAll('#dpList [data-colour]')].map(e => e.dataset.colour).join(''),
     rows: document.querySelectorAll('#dpList > li').length, drawn: d ? d.g.children.length : 0, labels: d ? d.labels.length : 0, wx: (document.getElementById('dpWx') || {}).textContent, warnings: P.warnings,
     off: P.offPiste.length, offBox: !!document.getElementById('dpOffIdeas') }; });
-const grab = async (page, n = 1) => { for (let i = 0; i < n; i++) { await page.click('#shGrab'); await page.waitForTimeout(350); } };
+const grab = async (page, n = 1) => { for (let i = 0; i < n; i++) { await page.evaluate(() => document.getElementById('shGrab').click()); await page.waitForTimeout(350);   // DOM click (detail 0 cycles the snap): Playwright's click timed out scrolling it into view under load
+    } };
 
 try {
   // ---------------- Campiglio, signed in with the seed group ----------------
@@ -194,7 +199,8 @@ try {
     // Beginner and Advanced plans (Change answers)
     for (const lv of ['beginner', 'advanced']) {
       await page.evaluate(() => openDayPlan());
-      await page.click('#dpEdit');
+      await dom(page, '[data-open]');   // plans kept: My plans first (tap the row), then Change answers -> summary -> every question
+      await page.click('#dpEdit'); await dom(page, '#dpSteps');
       await tapThrough(page, { level: pick(lv) });
       const B = await planInfo(page); log(lv, B);
       if (lv === 'beginner') {
@@ -205,7 +211,7 @@ try {
     }
     // kept for the day: a reload shows the plan again
     await page.reload(); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 }); await page.waitForTimeout(800);
-    await openDP(page);
+    await openDP(page); await dom(page, '[data-open]');   // a reload shows My plans: tap the plan
     ok(await page.evaluate(() => !!document.getElementById('dpList') && __dpui.state.plan.level === 'advanced'), 'the last plan is kept on the phone for the day');
     await ctx.close();
   }
@@ -241,8 +247,8 @@ try {
     await page.evaluate(() => document.getElementById('dpOffIdeas').scrollIntoView());
     await shot(page, 'C-32-offpiste-ideas.jpg');
     const offNow = async () => page.evaluate(() => ({ box: !!document.getElementById('dpOffIdeas'), why: (document.getElementById('dpOffNo') || {}).textContent || '',
-      kept: ((JSON.parse(localStorage.getItem('urc_dp_last:campiglio-dolomiti') || '{}').plan || {}).offPiste || []).length }));
-    const offPlan = async () => { await page.click('#dpNew'); await tapThrough(page, { offpiste: p => p.click('#dpOff') }); return planInfo(page); };
+      kept: JSON.parse(localStorage.getItem('urc_dp_plans:campiglio-dolomiti') || '[]').reduce((n, e) => n + ((e.plan || {}).offPiste || []).length, 0) }));
+    const offPlan = async () => { await page.click('#dpNew'); await dom(page, '#dpSteps'); await tapThrough(page, { offpiste: p => p.click('#dpOff') }); return planInfo(page); };
     // M1: a level change in another tab drops the ideas at once (view and kept copy), with the reason
     const tab2 = await ctx.newPage(); await tab2.goto(BASE + 'regions/catalogue.json');
     await tab2.evaluate(() => localStorage.setItem('urc_skill', 'advanced'));
@@ -253,13 +259,13 @@ try {
     ok((await offPlan()).off > 0, 'a new plan has ideas again');
     // M1: a newer bulletin (here the danger-3 fixture): the kept ideas came from another bulletin, so they go, with the reason
     await page.goto(BASE + '?region=campiglio-dolomiti&dev=1&cond=campiglio-dolomiti-high'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 });
-    await page.waitForFunction(() => Conditions.state().danger === 3, null, { timeout: 20000 }); await openDP(page); await page.waitForTimeout(300);
+    await page.waitForFunction(() => Conditions.state().danger === 3, null, { timeout: 20000 }); await openDP(page); await dom(page, '#dpPlans li:last-child [data-open]'); await page.waitForTimeout(300);
     o = await offNow(); log('kept plan, another bulletin', o);
     ok(!o.box && o.kept === 0 && /bulletin has changed/.test(o.why), 'M1: kept plan after a new bulletin: its ideas are dropped, "make a new plan"');
     // M2: a plan for another day doesn't use today's bulletin
     await page.goto(BASE + '?region=campiglio-dolomiti&dev=1&cond=campiglio-dolomiti-calm'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 });
     await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await openDP(page);
-    await page.click('#dpNew');
+    await dom(page, '#dpNewP'); await dom(page, '#dpSteps');
     const d0 = await page.evaluate(() => __dpui.state.q.day);
     let why2 = '';
     const seen2 = await tapThrough(page, { time: p => p.selectOption('#dpDay', String(d0 + 1)), breaks: async p => { why2 = await p.textContent('#dpOffNo').catch(() => ''); await shot(p, 'C-34-offpiste-other-day.jpg'); } });
@@ -272,16 +278,16 @@ try {
     const { ctx, page } = await open('livigno', { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' }, q: '&dev=1&cond=livigno-calm' });
     const go = async q => { await page.goto(BASE + '?region=livigno' + q); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 }); await page.waitForTimeout(800); };
     const offNow = async () => page.evaluate(() => ({ box: !!document.getElementById('dpOffIdeas'), why: (document.getElementById('dpOffNo') || {}).textContent || '',
-      kept: ((JSON.parse(localStorage.getItem('urc_dp_last:livigno') || '{}').plan || {}).offPiste || []).length }));
+      kept: JSON.parse(localStorage.getItem('urc_dp_plans:livigno') || '[]').reduce((n, e) => n + ((e.plan || {}).offPiste || []).length, 0) }));
     const offPlan = async () => { await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 }); await openDP(page);
-      if (await page.$('#dpNew')) await page.click('#dpNew'); await tapThrough(page, { offpiste: p => p.click('#dpOff') }); return planInfo(page); };
+      if (await page.$('#dpNewP')) { await dom(page, '#dpNewP'); await dom(page, '#dpSteps'); } await tapThrough(page, { offpiste: p => p.click('#dpOff') }); return planInfo(page); };
     ok((await offPlan()).off > 0, 'Livigno danger 2: a plan with off-piste ideas');
-    await go('&dev=1&cond=livigno-high'); await page.waitForFunction(() => Conditions.state().danger === 4, null, { timeout: 20000 }); await openDP(page); await page.waitForTimeout(300);
+    await go('&dev=1&cond=livigno-high'); await page.waitForFunction(() => Conditions.state().danger === 4, null, { timeout: 20000 }); await openDP(page); await dom(page, '#dpPlans li:last-child [data-open]'); await page.waitForTimeout(300);
     let o = await offNow(); log('livigno kept plan at danger 4', o);
     ok(!o.box && o.kept === 0 && /danger is level 4/.test(o.why), 'M1: kept plan at danger 4: no off-piste ideas, the danger reason shown');
     await shot(page, 'C-33-kept-plan-danger-4.jpg');
     await go('&dev=1&cond=livigno-calm'); ok((await offPlan()).off > 0, 'calm again: a new plan has ideas');
-    await go(''); await openDP(page); await page.waitForTimeout(300);
+    await go(''); await openDP(page); await dom(page, '#dpPlans li:last-child [data-open]'); await page.waitForTimeout(300);
     o = await offNow(); log('livigno kept plan, no bulletin', o);
     ok(!o.box && o.kept === 0 && /No current avalanche bulletin/.test(o.why), 'M1: kept plan with no bulletin: no off-piste ideas, "No current avalanche bulletin"');
     await ctx.close();
@@ -301,7 +307,7 @@ try {
     await tapThrough(page, { type: pick('explore') });
     const A = await planInfo(page); log('arlberg explore, not accepted', A.level, A.colours);
     ok(A.level === 'advanced' && !A.colours.includes('U'), 'M3: no ski route on the plan without the rules');
-    await page.click('#dpEdit'); await page.click('#dpNext'); await page.click('[data-o="advanced_plus"]'); await page.click('#apYes');
+    await page.click('#dpEdit'); await dom(page, '#dpSteps'); await page.click('#dpNext'); await page.click('[data-o="advanced_plus"]'); await page.click('#apYes');
     ok(await page.evaluate(() => __dpui.state.q.level === 'advanced_plus' && localStorage.getItem('urc_ap_accept_v1') === '1'), 'M3: accepting sets the planner level to Advanced Plus');
     await ctx.close();
   }
@@ -313,7 +319,7 @@ try {
     await tapThrough(page);
     const M6 = await page.evaluate(() => { const P = __dpui.state.plan, s = P.steps.find(x => x.kind === 'lift'); return { act: P.totals.activeMin, walk: P.totals.walkMin, start: s && s.name, short: P.short || null }; }); log('M6 default plan', M6);
     ok(M6.act >= 60 && M6.walk <= Math.max(30, M6.act), 'M6: Les 3 Vallées Beginner with every default: an hour or more of skiing and lifts, walking never more than that');
-    await page.click('#dpNew');
+    await page.click('#dpNew'); await dom(page, '#dpSteps');
     await tapThrough(page, { time: p => p.selectOption('#dpT0', '08:00') });
     const W0 = await page.evaluate(() => { const s = __dpui.state.plan.steps[0]; return { kind: s.kind, wait: !!s.wait, name: s.name }; }); log('first step', W0);
     ok(W0.kind === 'break' && W0.wait, 'Les 3 Vallées plan starting at 08:00 begins with a wait for the first lift');
@@ -349,14 +355,270 @@ try {
     await page.click('#dpSave'); await page.waitForTimeout(300);
     ok(/kept on this phone only/.test(await page.textContent('#dpSaveMsg')), 'not signed in: kept on this phone, said so');
     await shot(page, 'C-40-livigno-plan.jpg');
-    await page.click('#dpEdit');
+    await page.click('#dpEdit'); await dom(page, '#dpSteps');
     await tapThrough(page, { level: pick('beginner') });
     const B = await planInfo(page); log('livigno beginner', B);
     ok(B.level === 'beginner' && !B.colours.some(c => 'RKUP'.includes(c)) && !/[RKUP]/.test(B.uiColours), 'Livigno beginner plan: no red, black or ski-route card');
-    await page.click('#dpNew');
+    await page.click('#dpNew'); await dom(page, '#dpSteps');
     ok(await scr(page) === 'who' && await page.evaluate(() => !__dpui.draw()), 'New plan: back to the questions, map cleared');
     await page.evaluate(() => document.querySelector('#shClose').click());
     await ctx.close();
+  }
+  // ======================= Plans and flow (docs/day-planner-plans/PLAN.md section 2) =======================
+  // My plans (several per area), Delete (with "remove from the group plan"), re-save replaces, the answers summary, expiry / cap /
+  // migration, and the Advanced Plus gate per kept plan. The planner is opened with __dpui.open() (no chip); clicks are DOM clicks.
+  {
+    const SLUG = 'campiglio-dolomiti', KP = 'urc_dp_plans:' + SLUG;
+    const tap = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); if (!e) throw new Error('no element ' + s); e.click(); }, sel);
+    const waitPlan = page => page.waitForFunction(() => __dpui.view() === 'plan' && document.getElementById('dpList'), null, { timeout: 60000 });
+    const view = page => page.evaluate(() => __dpui.view());
+    const plans = page => page.evaluate(() => __dpui.plans().map(e => ({ id: e.id, date: e.date, at: e.at, type: e.plan.dayType, level: e.plan.level, saved: e.saved && { n: e.saved.n, ids: e.saved.ids, trip_id: e.saved.trip_id }, off: (e.plan.offPiste || []).length, offWhy: e.plan.offWhy || null, offFrom: e.plan.offFrom || null })));
+    const rowsOf = page => page.evaluate(() => [...document.querySelectorAll('#dpPlans .dprow')].map(r => ({ id: r.dataset.id, text: r.textContent.replace(/\s+/g, ' ').trim(), saved: !!r.querySelector('.dpb-saved'), run: !!r.querySelector('.dpb-run') })));
+    const openRow = async (page, id) => { await tap(page, `[data-open="${id}"]`); await waitPlan(page); };
+    const gitems = page => page.evaluate(async () => { const d = await (await fetch('/__api', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('urc_auth') }, body: JSON.stringify({ action: 'load', trip_id: localStorage.getItem('urc_group') }) })).json(); return d.items.map(i => ({ id: i.id, kind: i.kind, title: i.title, day: i.day, t: i.start_time })); });
+    const saveMsg = (page, re) => page.waitForFunction(r => new RegExp(r).test((document.getElementById('dpSaveMsg') || {}).textContent || ''), re.source, { timeout: 60000 });
+    // P-shots: the sheet full height, the named element at the top
+    const shotP = async (page, name, sel) => { if (!SHOTS) return; await page.evaluate(s => { try { setSnap('full'); } catch (e) {} const e = document.querySelector(s); if (e) e.scrollIntoView({ block: 'start' }); }, sel); await shot(page, name); };
+    const sumRowText = (page, k) => page.evaluate(k => (document.querySelector(`#dpSum [data-k="${k}"]`) || {}).textContent || '', k);
+    const sumKeys = page => page.evaluate(() => [...document.querySelectorAll('#dpSum .dpsrow')].map(b => b.dataset.k));
+    let planJSON = null, qJSON = null, d0 = 0;
+
+    // ---- first-timer, then three plans ----
+    const { ctx, page } = await open(SLUG, { as: 'user-a', ls: { urc_skill: 'intermediate' } });
+    await page.evaluate(() => __dpui.open());
+    ok(await scr(page) === 'who' && /^1 of 10$/.test(await page.textContent('.dpprog span')), 'first-timer (no saved answers): one question per screen with progress "1 of 10"');
+    ok(await page.isDisabled('#dpBack'), 'first-timer: Back is disabled on the first question');
+    await tap(page, '#dpNext'); const k2 = await scr(page); await tap(page, '#dpBack');
+    ok(k2 === 'level' && await scr(page) === 'who' && !!(await page.$('#dpNow')), 'first-timer: Next, Back, and "Plan now" (#dpNow) all there');
+    await tap(page, '#dpNow'); await waitPlan(page);
+    let L = await plans(page); const P1 = L[0];
+    ok(L.length === 1 && P1.type === 'classic' && await page.evaluate(id => __dpui.cur() === id, P1.id), 'Plan now makes plan 1 (Classic, today) and opens it');
+    planJSON = await page.evaluate(() => JSON.parse(JSON.stringify(__dpui.state.plan))); qJSON = await page.evaluate(() => JSON.parse(JSON.stringify(__dpui.state.q))); d0 = qJSON.day;
+    ok(!!(await page.$('#dpMine')) && !!(await page.$('#dpDel')) && !!(await page.$('#dpEdit')) && !!(await page.$('#dpNew')) && !!(await page.$('#dpStart')), 'plan view bar: My plans, Start day, Change answers, New plan, Delete plan');
+    await shotP(page, 'P-07-plan-view-bar.jpg', '#dpMine');
+
+    // New plan from a plan view: the old plan stays, the answers summary shows
+    await tap(page, '#dpNew');
+    ok(await view(page) === 'sum' && (await plans(page)).length === 1 && !!(await page.$('#dpSum')), 'New plan from a plan view: the answers summary, and the old plan is still kept');
+    const keys = await sumKeys(page);
+    ok(keys.join() === 'who,level,gear,type,start,time,finish,lunch,likes,breaks', 'the summary has one row per question (10 rows)');
+    await tap(page, '#dpSum [data-k="type"]');
+    ok(await scr(page) === 'type' && !!(await page.$('#dpDone')), 'tapping a row opens just that question (#dpScr data-k = "type") with Done');
+    await tap(page, '[data-o="big"]'); await tap(page, '#dpDone');
+    ok(await view(page) === 'sum' && /Big day/.test(await sumRowText(page, 'type')), 'Done: back to the summary with the new answer shown (Big day)');
+    await tap(page, '#dpSum [data-k="time"]'); await page.selectOption('#dpDay', String(d0 + 1)); await tap(page, '#dpDone');
+    ok(/Tomorrow/.test(await sumRowText(page, 'time')), 'the day changed to Tomorrow on the summary');
+    await tap(page, '#dpGoTop'); await waitPlan(page);
+    L = await plans(page); const P2 = L.find(e => e.id !== P1.id);
+    ok(L.length === 2 && P2.type === 'big' && P2.date > P1.date, '"Plan with these answers" (#dpGoTop) is one tap: plan 2 (tomorrow, Big day), plan 1 kept');
+    // a third: pre-filled with the last answers (Big day), changed to Chill, again for today
+    await tap(page, '#dpNew');
+    ok(/Big day/.test(await sumRowText(page, 'type')) && /Today/.test(await sumRowText(page, 'time')), 'a new plan pre-fills the last answers (Big day) and today');
+    await tap(page, '#dpSum [data-k="type"]'); await tap(page, '[data-o="chill"]'); await tap(page, '#dpDone');
+    await tap(page, '#dpGoTop'); await waitPlan(page);
+    L = await plans(page); const P3 = L.find(e => e.id !== P1.id && e.id !== P2.id);
+    ok(L.length === 3 && P3.type === 'chill' && P3.date === P1.date, 'plan 3: a second plan for today (Chill)');
+    await tap(page, '#dpMine');
+    let R = await rowsOf(page);
+    ok(await view(page) === 'list' && R.length === 3, 'My plans: 3 rows (.dprow)');
+    const rt = id => (R.find(r => r.id === id) || {}).text || '';   // by id: the frozen test clock ties the created times
+    ok(/Today/.test(rt(P3.id)) && /Chill/.test(rt(P3.id)) && /Today/.test(rt(P1.id)) && /Classic/.test(rt(P1.id)) && /Tomorrow/.test(rt(P2.id)) && /Big day/.test(rt(P2.id)) && R[2].id === P2.id, 'rows show day (Today / Tomorrow) and type, tomorrow last: ' + R.map(r => r.text.slice(0, 40)).join(' | '));
+    ok(R.every(r => /Intermediate/.test(r.text) && /\d\d:\d\d → \d\d:\d\d/.test(r.text)), 'each row shows the level and start → finish');
+    ok(R.every(r => !r.saved && !r.run), 'nothing saved and no day on: no badges');
+    await shotP(page, 'P-01-my-plans-3.jpg', '#dpPlans');
+    // reload keeps the list; the planner opens on My plans, not the plan
+    const ids0 = L.map(e => e.id).sort();
+    await page.reload(); await page.waitForFunction(() => window.__dpui && window.skimap && window.__dayplan, null, { timeout: 180000 }); await page.waitForTimeout(800);
+    ok(JSON.stringify((await plans(page)).map(e => e.id).sort()) === JSON.stringify(ids0), 'reload keeps the list of plans');
+    await page.evaluate(() => __dpui.open());
+    ok(await view(page) === 'list' && (await rowsOf(page)).length === 3, 'after a reload the planner opens My plans (3 rows), not the plan');
+
+    // ---- delete an unsaved plan: tap again ----
+    await tap(page, `[data-rdel="${P3.id}"]`);
+    const t1 = await page.evaluate(id => document.querySelector(`[data-rdel="${id}"]`).textContent, P3.id);
+    ok(/Tap again to delete/.test(t1) && (await plans(page)).length === 3 && !(await page.$('#dpDelBox')), 'row Delete, first tap: "Tap again to delete", nothing deleted');
+    await shotP(page, 'P-02-delete-confirm.jpg', '#dpPlans');
+    await tap(page, `[data-rdel="${P3.id}"]`);
+    await page.waitForFunction(() => document.querySelectorAll('#dpPlans .dprow').length === 2, null, { timeout: 10000 });
+    ok((await plans(page)).length === 2 && !(await plans(page)).some(e => e.id === P3.id), 'row Delete, second tap: the plan is deleted');
+    await openRow(page, P2.id);
+    await tap(page, '#dpDel');
+    const t2 = await page.textContent('#dpDel');
+    ok(/Tap again to delete/.test(t2) && (await plans(page)).length === 2 && await view(page) === 'plan' && !(await page.$('#dpDelBox')), 'plan view Delete (#dpDel), first tap: "Tap again to delete", nothing deleted');
+    await tap(page, '#dpDel');
+    ok(await view(page) === 'list' && (await plans(page)).map(e => e.id).join() === P1.id, 'plan view Delete, second tap: deleted, back to My plans with plan 1 left');
+
+    // ---- save plan 1 to the group ----
+    await openRow(page, P1.id);
+    await tap(page, '#dpSave'); await saveMsg(page, /Saved to|Couldn|No group|Not signed/);
+    ok(/^Saved to /.test(await page.textContent('#dpSaveMsg')), 'plan 1 saved to the group plan');
+    ok(await page.evaluate(() => document.getElementById('dpSave').disabled && /Saved to group/.test(document.getElementById('dpSave').textContent)), 'after saving, the button reads "Saved to group" (disabled)');
+    const ids1 = (await plans(page))[0].saved.ids, G1 = await gitems(page), others1 = G1.filter(i => !ids1.includes(i.id));
+    ok(ids1.length >= 2 && ids1.every(id => G1.some(i => i.id === id)), `the group holds the plan's own items (${ids1.length}), their ids remembered on the phone`);
+    ok(['Lunch at Rifugio Graffer', 'Dinner in Madonna'].every(t => others1.some(i => i.title === t)), 'the harness items (Lunch at Rifugio Graffer, Dinner in Madonna) are other people\'s items');
+    await tap(page, '#dpMine');
+    R = await rowsOf(page);
+    ok(R.length === 1 && R[0].saved, 'after save, the row has the "Saved to group" badge (.dpb-saved)');
+
+    // ---- re-save replaces: Change answers (summary) -> Make my plan -> Update group plan ----
+    await page.clock.setFixedTime(FIXED + 120e3);   // the test clock is frozen: a minute later, so the change is newer than the save (as in real use)
+    await openRow(page, P1.id);
+    await tap(page, '#dpEdit');
+    ok(await view(page) === 'sum' && (await sumKeys(page)).length === 10 && !(await page.$('#dpGoTop')), 'Change answers (#dpEdit): the summary with one row per question, "Make my plan" at the bottom');
+    await shotP(page, 'P-04-answers-summary.jpg', '.dph');
+    await tap(page, '#dpSum [data-k="type"]');
+    ok(await scr(page) === 'type', 'Change answers: tapping a row opens just that question');
+    await shotP(page, 'P-05-change-one-answer.jpg', '.dph');
+    await tap(page, '[data-o="big"]'); await tap(page, '#dpDone');
+    ok(await view(page) === 'sum' && /Big day/.test(await sumRowText(page, 'type')), 'Change answers: Done returns to the summary with Big day shown');
+    await tap(page, '#dpGo'); await waitPlan(page);
+    L = await plans(page);
+    ok(L.length === 1 && L[0].id === P1.id && await page.evaluate(id => __dpui.cur() === id, P1.id) && L[0].type === 'big', 'Make my plan (#dpGo) remakes the SAME plan: same id, list length unchanged, now Big day');
+    ok(L[0].saved && L[0].saved.ids.join() === ids1.join(), 'the remade plan still remembers its saved group items');
+    ok(await page.evaluate(() => { const b = document.getElementById('dpSave'); return !b.disabled && /Update group plan/.test(b.textContent); }), 'after the change the button reads "Update group plan"');
+    await tap(page, '#dpSave'); await saveMsg(page, /Updated in|Saved to|Couldn|No group|Not signed/);
+    const um = await page.textContent('#dpSaveMsg'); ok(/^Updated in /.test(um), 'updating the group plan says "Updated in ...": ' + um);
+    const ids2 = (await plans(page))[0].saved.ids, G2 = await gitems(page), own2 = G2.filter(i => ids2.includes(i.id)), others2 = G2.filter(i => !ids2.includes(i.id));
+    const itemsNow = await page.evaluate(() => __dpui.toItems().length);
+    log('P-06 items read back from the group plan:', JSON.stringify(G2.map(i => `${i.day} ${i.t || ''} ${i.kind}: ${i.title}${ids2.includes(i.id) ? '  [this plan]' : ''}`)));
+    ok(own2.length === ids2.length && own2.length === itemsNow, `the group holds exactly one set of this plan's items (${own2.length} = the plan's ${itemsNow})`);
+    ok(!G2.some(i => ids1.includes(i.id)), 'the old items from the first save are gone (replaced, not added to)');
+    ok(new Set(own2.map(i => i.kind + '|' + i.title + '|' + i.t)).size === own2.length, 'no duplicate items among the plan\'s own');
+    ok(others2.map(i => i.id).sort().join() === others1.map(i => i.id).sort().join(), 'other items untouched (same ids as before the update)');
+    await shotP(page, 'P-06-resave-no-duplicates.jpg', '#dpSaveMsg');
+
+    // ---- the running day: row badge, and delete stops it ----
+    await tap(page, '#dpNew'); await tap(page, '#dpGoTop'); await waitPlan(page);
+    const P4 = (await plans(page)).find(e => e.id !== P1.id);
+    await tap(page, '#dpStart');
+    ok(await page.evaluate(() => __nav.nav.on && !!__dpui.draw()), 'plan 4: Start day starts directions, the plan is drawn');
+    await tap(page, '#dpMine'); R = await rowsOf(page);
+    ok(R.length === 2 && R.filter(r => r.run).length === 1 && R.find(r => r.id === P4.id).run && !R.find(r => r.id === P1.id).run && R.find(r => r.id === P1.id).saved, 'while a day is on, only its row has the "Day on" badge (.dpb-run); plan 1 keeps "Saved to group"');
+    await openRow(page, P4.id);
+    await tap(page, '#dpDel');
+    ok(/Tap again to delete/.test(await page.textContent('#dpDel')) && await page.evaluate(() => __nav.nav.on) && (await plans(page)).length === 2, 'deleting the running plan: first tap only asks, directions still on');
+    await tap(page, '#dpDel');
+    const af = await page.evaluate(() => ({ on: __nav.nav.on, draw: __dpui.draw(), day: !!__dpui.state.day, v: __dpui.view() }));
+    ok(!af.on && af.draw === null && !af.day && af.v === 'list' && (await plans(page)).length === 1, 'second tap: the day stops (directions off), the map drawing is cleared, plan deleted');
+
+    // ---- delete a saved plan: phone only (from a row), then from the group too (from the plan view) ----
+    await tap(page, '#dpNewP'); await tap(page, '#dpGoTop'); await waitPlan(page);
+    const P5 = (await plans(page)).find(e => e.id !== P1.id);
+    await tap(page, '#dpSave'); await saveMsg(page, /Saved to|Couldn|No group|Not signed/);
+    const ids5 = (await plans(page)).find(e => e.id === P5.id).saved.ids;
+    ok(ids5.length >= 2 && (await gitems(page)).filter(i => ids5.includes(i.id)).length === ids5.length, 'plan 5 saved to the group too (a second saved plan)');
+    await tap(page, '#dpMine');
+    await tap(page, `[data-rdel="${P5.id}"]`);
+    ok(!!(await page.$('#dpDelBox #dpDelPhone')) && !!(await page.$('#dpDelGroup')) && (await plans(page)).length === 2, 'a saved plan\'s row Delete opens #dpDelBox (phone only / group too), nothing deleted yet');
+    await tap(page, '#dpDelPhone');
+    const G5 = await gitems(page);
+    ok((await plans(page)).map(e => e.id).join() === P1.id && ids5.every(id => G5.some(i => i.id === id)), '"Delete from this phone only" (#dpDelPhone): the plan is gone from the phone, its group items stay');
+    await openRow(page, P1.id);
+    await tap(page, '#dpDel');
+    ok(!!(await page.$('#dpDelBox')) && (await plans(page)).length === 1 && await view(page) === 'plan', 'plan view Delete on a saved plan opens #dpDelBox, nothing deleted yet');
+    await shotP(page, 'P-03-remove-from-group.jpg', '#dpDelBox');
+    await tap(page, '#dpDelGroup');
+    await page.waitForFunction(() => __dpui.plans().length === 0, null, { timeout: 30000 });
+    const G6 = await gitems(page);
+    ok(!G6.some(i => ids2.includes(i.id)), '#dpDelGroup: the plan and its own items are removed from the group plan');
+    ok(ids5.every(id => G6.some(i => i.id === id)) && others1.every(o => G6.some(i => i.id === o.id)) && ['Lunch at Rifugio Graffer', 'Dinner in Madonna'].every(t => G6.some(i => i.title === t)), 'other items stay (plan 5\'s kept in the group, the harness\'s lunch and dinner too)');
+    ok(/taken out of the group plan/.test(await page.evaluate(() => __dpui.state.msg)), 'it says the plan was taken out of the group plan');
+    await ctx.close();
+
+    // ---- expiry and cap ----
+    {
+      const mk = (id, at, date, day, extra = {}) => ({ id, at, upd: at, date, q: qJSON, plan: Object.assign({}, planJSON, { date, day }, extra), saved: null });
+      const arr = [mk('old1', FIXED, '2027-01-19', d0 - 1)];
+      for (let i = 0; i < 12; i++) arr.push(i === 11 ? mk('e11', FIXED - 1e6 + i * 1000, '2027-01-23', d0 + 3) : mk('e' + i, FIXED - 1e6 + i * 1000, '2027-01-20', d0));
+      const { ctx, page } = await open(SLUG, { ls: { urc_skill: 'intermediate', [KP]: JSON.stringify(arr) } });
+      const ids = (await plans(page)).map(e => e.id);
+      ok(!ids.includes('old1'), 'expiry: a plan dated yesterday is dropped (even the newest one)');
+      ok(ids.length === 10 && !ids.includes('e0') && !ids.includes('e1') && ['e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9', 'e10', 'e11'].every(x => ids.includes(x)), 'cap: 12 plans in, 10 kept, the two oldest (by created time) dropped');
+      ok(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).length === 10, KP), 'the cap is written back to the phone');
+      await page.evaluate(() => __dpui.open()); R = await rowsOf(page);
+      ok(R.length === 10 && R.filter(r => /^Today/.test(r.text)).length === 9 && /(Sat|Sat,) 23 Jan/.test(R.find(r => r.id === 'e11').text), 'My plans shows 10 rows; a later day is shown as a date');
+      await ctx.close();
+    }
+    // ---- migration of the first release's single plan ----
+    {
+      const old = { plan: planJSON, date: planJSON.date, at: FIXED - 5000, q: qJSON, saved: { trip_id: 't1', trip: 'Old group', at: FIXED - 4000, n: 3 } };
+      const { ctx, page } = await open(SLUG, { ls: { urc_skill: 'intermediate', ['urc_dp_last:' + SLUG]: JSON.stringify(old) } });
+      const m = await plans(page);
+      ok(m.length === 1 && m[0].date === planJSON.date && m[0].saved && m[0].saved.ids === null && m[0].saved.trip_id === 't1', 'migration: the old urc_dp_last plan becomes one entry (legacy save kept, no item ids)');
+      ok(await page.evaluate(k => localStorage.getItem(k) === null, 'urc_dp_last:' + SLUG), 'migration: the old urc_dp_last key is removed');
+      await page.evaluate(() => __dpui.open()); R = await rowsOf(page);
+      ok(R.length === 1 && R[0].saved, 'migration: the entry shows in My plans with its "Saved to group" badge');
+      await ctx.close();
+    }
+    // ---- Advanced Plus: a kept Advanced Plus plan is dropped when the rules are not accepted on the phone ----
+    {
+      const mk = (id, at, level) => ({ id, at, upd: at, date: planJSON.date, q: qJSON, plan: Object.assign({}, planJSON, { level }), saved: null });
+      const seed = JSON.stringify([mk('ap1', FIXED - 1000, 'advanced_plus'), mk('ok1', FIXED - 2000, 'intermediate')]);
+      let c = await open(SLUG, { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1', [KP]: seed } });
+      ok((await plans(c.page)).map(e => e.id).sort().join() === 'ap1,ok1', 'Advanced Plus rules accepted: the kept Advanced Plus plan stays (control)');
+      await c.ctx.close();
+      c = await open(SLUG, { ls: { urc_skill: 'advanced_plus', [KP]: seed } });
+      ok((await plans(c.page)).map(e => e.id).join() === 'ok1', 'rules NOT accepted on this phone: the Advanced Plus plan is dropped from My plans, the other plan stays');
+      await c.page.evaluate(() => __dpui.open());
+      ok(await c.page.evaluate(k => JSON.parse(localStorage.getItem(k)).map(e => e.id).join() === 'ok1', KP) && /Advanced Plus plan was removed/.test(await c.page.textContent('#dpListMsg').catch(() => '')), 'the drop is written back, and My plans says why');
+      await c.ctx.close();
+    }
+    // ---- Advanced Plus: off-piste ideas are stripped from a kept plan (not open) when the bulletin changes ----
+    {
+      const { ctx, page } = await open(SLUG, { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' }, q: '&dev=1&cond=campiglio-dolomiti-calm' });
+      await page.waitForFunction(() => Conditions.state().allowOffPiste === true, null, { timeout: 20000 });
+      await page.addStyleTag({ content: '#wxdevB,#wxdev{display:none!important}' });
+      await page.evaluate(() => __dpui.open());
+      await tapThrough(page, { offpiste: p => p.click('#dpOff') });
+      let e = (await plans(page))[0];
+      ok(e && e.off > 0 && e.offFrom && e.offFrom.danger <= 2, `an Advanced Plus plan made on the calm bulletin keeps its off-piste ideas (${e && e.off})`);
+      await tap(page, '#dpMine');   // the plan is kept, not open
+      await page.goto(BASE + '?region=' + SLUG + '&dev=1&cond=campiglio-dolomiti-high'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 });
+      await page.waitForFunction(() => Conditions.state().danger === 3, null, { timeout: 20000 });
+      e = (await plans(page))[0];
+      ok(e && e.off === 0 && !e.offFrom && /bulletin has changed/.test(e.offWhy || ''), 'new bulletin: the kept (not open) plan loses its off-piste ideas when the list is read, with the reason');
+      await page.evaluate(() => __dpui.open()); await openRow(page, e.id);
+      ok(!(await page.$('#dpOffIdeas')) && /bulletin has changed/.test(await page.textContent('#dpOffNo')), 'opening that plan shows no off-piste ideas and says why');
+      await ctx.close();
+    }
+    // ---- Verifier B1: on a shared phone, another member can't take the first member's plan items out of the group ----
+    {
+      const { ctx, page } = await open(SLUG, { as: 'user-a', ls: { urc_skill: 'intermediate' } });
+      await page.evaluate(() => __dpui.open()); await tap(page, '#dpNow'); await waitPlan(page);
+      await tap(page, '#dpSave'); await saveMsg(page, /Saved to|Couldn|No group|Not signed/);
+      const e = (await plans(page))[0], mine = e.saved && e.saved.ids || [];
+      ok(mine.length > 0 && await page.evaluate(() => !!__dpui.plans()[0].saved.by), 'a save records who saved it');
+      await page.goto(BASE + '?region=' + SLUG + '&as=user-b'); await page.waitForFunction(() => window.__dpui && window.skimap, null, { timeout: 180000 }); await page.waitForTimeout(1500);
+      await page.evaluate(() => __dpui.open()); await tap(page, `[data-rdel="${e.id}"]`); await tap(page, '#dpDelGroup');
+      await page.waitForFunction(() => /Someone else saved/.test((document.getElementById('dpListMsg') || {}).textContent || ''), null, { timeout: 30000 });
+      const left = (await gitems(page)).map(i => i.id);
+      ok(mine.every(id => left.includes(id)) && (await plans(page)).some(x => x.id === e.id), 'another member on the same phone: "remove from the group plan" deletes nothing, says why, the plan stays');
+      await ctx.close();
+    }
+    // ---- Verifier B2: a running Advanced Plus day stops when the rules are withdrawn, even with another plan open ----
+    {
+      const { ctx, page } = await open(SLUG, { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' } });
+      await page.evaluate(() => __dpui.open()); await tapThrough(page);
+      const A = await page.evaluate(() => __dpui.cur()); await tap(page, '#dpStart'); await page.waitForTimeout(500);
+      await tap(page, '#dpNew'); await tap(page, '#dpSum [data-k="level"]'); await tap(page, '[data-o="advanced"]'); await tap(page, '#dpDone'); await tap(page, '#dpGoTop'); await waitPlan(page);
+      const B = await page.evaluate(() => __dpui.cur());
+      ok(A !== B && await page.evaluate(A => __dpui.state.day && __dpui.state.day.id === A && __nav.nav.on, A), 'Advanced Plus plan A running while Advanced plan B is open');
+      await page.evaluate(() => { localStorage.removeItem('urc_ap_accept_v1'); __dpui.render(); }); await page.waitForTimeout(500);
+      const st = await page.evaluate(() => ({ day: !!__dpui.state.day, nav: __nav.nav.on, ids: __dpui.plans().map(e => e.id), drawn: __dpui.draw() && __dpui.draw().p && __dpui.draw().p.level }));
+      ok(!st.day && !st.nav && !st.ids.includes(A) && st.ids.includes(B) && st.drawn !== 'advanced_plus', 'rules withdrawn: plan A goes, its day and directions stop, the map no longer shows it; plan B stays');
+      await ctx.close();
+    }
+    // ---- Verifier B2 re-check: same, with no plan open (My plans showing) and nothing rendered: the other tab's change alone stops the day ----
+    {
+      const { ctx, page } = await open(SLUG, { ls: { urc_skill: 'advanced_plus', urc_ap_accept_v1: '1' } });
+      await page.evaluate(() => __dpui.open()); await tapThrough(page);
+      const A = await page.evaluate(() => __dpui.cur()); await tap(page, '#dpStart'); await page.waitForTimeout(500); await tap(page, '#dpMine');
+      ok(await page.evaluate(() => __dpui.view() === 'list' && !!__dpui.state.day && __nav.nav.on), 'Advanced Plus day on, My plans showing');
+      await page.evaluate(() => { localStorage.removeItem('urc_ap_accept_v1'); dispatchEvent(new StorageEvent('storage', { key: 'urc_ap_accept_v1' })); }); await page.waitForTimeout(500);
+      const st = await page.evaluate(() => ({ day: !!__dpui.state.day, nav: __nav.nav.on, ids: __dpui.plans().map(e => e.id), draw: !!__dpui.draw() }));
+      ok(!st.day && !st.nav && !st.ids.includes(A) && !st.draw, 'rules withdrawn in another tab with no plan open: the day and directions stop, the plan and its map drawing go');
+      await ctx.close();
+    }
   }
   ok(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
   console.log(`\nday planner UI check: ${pass} checks passed`);
