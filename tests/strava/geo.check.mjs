@@ -6,7 +6,9 @@
 //   3. coarse (no-GPS) fixes are only used when nothing needs precision: far from the ski area, or sharing / waiting for
 //      skiing with the map closed;
 //   4. a real ski day on the map data, with the recorder waiting on coarse fixes until you move, records the same runs,
-//      vertical and distance as the old always-precise watcher.
+//      vertical and distance as the old always-precise watcher;
+//   5. stopped mid-day (GPS resting on rough fixes), precise GPS comes back as soon as you move: from the motion chip
+//      (faked here through window.__ski.mwOnAct), a rough fix that has certainly moved, or a fix at skiing speed.
 // Run (from tests/strava, after `python3 source/pipeline/publish.py` at the repo root):  node geo.check.mjs
 // It serves the repo root itself on a free port. Needs playwright (npm install in tests/strava).
 import { chromium } from 'playwright';
@@ -143,5 +145,44 @@ try {
     assert.ok(Math.abs(r.dist - o.dist) <= Math.max(20, o.dist * .01), `run ${i + 1} distance ${r.dist} vs ${o.dist}`); assert.ok(Math.abs(r.top - o.top) <= .5, `run ${i + 1} top ${r.top} vs ${o.top}`); });
   ok('Every run has the same piste, distance and top speed as before', newDay.list.map((r, i) => `run ${i + 1}: ${r.name}, ${r.dist} m, top ${(r.top * 3.6).toFixed(0)} km/h`).join(' · '));
   ok('Same day recorded as before', `old: ${oldDay.runs} runs, ${oldDay.vertical} m down, ${(oldDay.distance / 1000).toFixed(2)} km · new: ${newDay.runs} runs, ${newDay.vertical} m down, ${(newDay.distance / 1000).toFixed(2)} km`);
+  // ---------- 5: stopped mid-day (lunch): waking precise GPS again ----------
+  {
+    const { ctx, page, errors } = await open(browser, CONNECTED);
+    await page.evaluate(() => window.__hide(true)); await settle(page);
+    let at = null;
+    for (const [t, lat, lon, alt] of track) {
+      await page.clock.setFixedTime(new Date(t * 1000)); await push(page, { lat, lon, acc: 5, alt, t: t * 1000 }); await settle(page);
+      if (await page.evaluate(() => window.__ski.ski.R.s.mode === 'recording')) { at = { t, lat, lon }; break; }
+    }
+    assert.ok(at, 'recording started');
+    let now = at.t;
+    const still = async () => { now += 60; await page.clock.setFixedTime(new Date(now * 1000));
+      await page.evaluate(([lat, lon]) => window.__ski.phSet('still', { a: window.__ski.xy(lat, lon) }), [at.lat, at.lon]); await settle(page);
+      assert.equal(await mode(page), 'coarse'); };
+    const ph = () => page.evaluate(() => window.__ski.ski.ph.k);
+    const act = a => page.evaluate(a => window.__ski.mwOnAct(a), a);
+    const moveBy = (m, deg) => ({ lat: at.lat + m * Math.cos(deg) / 111190, lon: at.lon + m * Math.sin(deg) / 77030 });
+    const base = { stationary: false, walking: false, running: false, cycling: false, automotive: false, unknown: false };
+    // rough fixes wandering inside their own error don't wake it
+    await still();
+    for (let i = 0; i < 12; i++) { now += 20; await page.clock.setFixedTime(new Date(now * 1000)); await push(page, { ...moveBy(55, i), acc: 100, t: now * 1000 }); await settle(page); }
+    assert.equal(await ph(), 'still'); ok('Lunch: rough fixes jumping around within their error keep the GPS resting');
+    // motion chip: sitting, walking and one medium jolt don't wake it
+    await act({ ...base, stationary: true, confidence: 2 }); await act({ ...base, walking: true, confidence: 2 }); await act({ ...base, unknown: true, confidence: 0 });
+    await act({ ...base, automotive: true, confidence: 1 }); now += 45; await page.clock.setFixedTime(new Date(now * 1000)); await act({ ...base, automotive: true, confidence: 1 });
+    assert.equal(await ph(), 'still'); ok('Motion chip: sitting, walking round the hut and single jolts don\'t wake the GPS');
+    // two medium readings close together, or one high-confidence one, wake it at once
+    now += 5; await page.clock.setFixedTime(new Date(now * 1000)); await act({ ...base, automotive: true, confidence: 1 }); await settle(page);
+    assert.equal(await ph(), 'ski'); assert.equal(await mode(page), 'precise');
+    await still(); await act({ ...base, unknown: true, confidence: 2 }); await settle(page);
+    assert.equal(await ph(), 'ski'); assert.equal(await mode(page), 'precise'); ok('Motion chip: setting off wakes precise GPS straight away');
+    // no motion chip (website, permission off): a rough fix that has certainly moved wakes it sooner than before (150 m)
+    await still(); now += 20; await page.clock.setFixedTime(new Date(now * 1000)); await push(page, { ...moveBy(110, 2.2), acc: 65, t: now * 1000 }); await settle(page);
+    assert.notEqual(await ph(), 'still'); ok('No motion chip: a rough fix 110 m away (error 65 m) wakes it', 'needed 150 m before');
+    // a GPS fix that reports skiing speed wakes it even before it has gone far
+    await still(); now += 20; await page.clock.setFixedTime(new Date(now * 1000)); await push(page, { ...moveBy(15, 1), acc: 8, speed: 6, t: now * 1000 }); await settle(page);
+    assert.equal(await ph(), 'ski'); assert.equal(await mode(page), 'precise'); ok('A fix moving at skiing speed wakes it at once');
+    assert.deepEqual(errors, []); await ctx.close();
+  }
   console.log(`\ngeo.check: all ${results.length} checks passed`);
 } finally { await browser.close(); server.close(); }

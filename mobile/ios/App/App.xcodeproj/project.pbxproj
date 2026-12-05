@@ -22,6 +22,7 @@
 		7A11C0DE0000000000000008 /* SkiTripWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000006 /* SkiTripWatchApp.swift */; };
 		7A11C0DE0000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000007 /* Assets.xcassets */; };
 		7A11C0DE000000000000000A /* SkiTripWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000005 /* SkiTripWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7A11C0DE0000000000000039 /* MotionWake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000038 /* MotionWake.swift */; };
 		7A11C0DE0000000000000021 /* NavLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000020 /* NavLive.swift */; };
 		7A11C0DE0000000000000023 /* SiriIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000022 /* SiriIntents.swift */; };
 		7A11C0DE0000000000000025 /* NavActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11C0DE0000000000000024 /* NavActivity.swift */; };
@@ -90,6 +91,7 @@
 		7A11C0DE0000000000000005 /* SkiTripWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SkiTripWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A11C0DE0000000000000006 /* SkiTripWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkiTripWatchApp.swift; sourceTree = "<group>"; };
 		7A11C0DE0000000000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7A11C0DE0000000000000038 /* MotionWake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionWake.swift; sourceTree = "<group>"; };
 		7A11C0DE0000000000000020 /* NavLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavLive.swift; sourceTree = "<group>"; };
 		7A11C0DE0000000000000022 /* SiriIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriIntents.swift; sourceTree = "<group>"; };
 		7A11C0DE0000000000000024 /* NavActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavActivity.swift; sourceTree = "<group>"; };
@@ -155,6 +157,7 @@
 				7A11C0DE0000000000000003 /* MainViewController.swift */,
 				7A11C0DE0000000000000001 /* NavPlugins.swift */,
 				7A11C0DE0000000000000020 /* NavLive.swift */,
+				7A11C0DE0000000000000038 /* MotionWake.swift */,
 				7A11C0DE0000000000000022 /* SiriIntents.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
@@ -343,6 +346,7 @@
 				7A11C0DE0000000000000004 /* MainViewController.swift in Sources */,
 				7A11C0DE0000000000000002 /* NavPlugins.swift in Sources */,
 				7A11C0DE0000000000000021 /* NavLive.swift in Sources */,
+				7A11C0DE0000000000000039 /* MotionWake.swift in Sources */,
 				7A11C0DE0000000000000023 /* SiriIntents.swift in Sources */,
 				7A11C0DE0000000000000025 /* NavActivity.swift in Sources */,
 			);
