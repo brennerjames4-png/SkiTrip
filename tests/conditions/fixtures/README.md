@@ -63,3 +63,4 @@ Météo-France API account, take fresh BRA fixtures through the API instead. The
 | `test-at-ch.region.json` | the two-country fixture area (not a real area; `countries: ["AT","CH"]`, `avalanche.source: ["euregio","slf"]`) | | | | |
 
 Changes: SLF: of the 133 bulletins only those for the regions listed were kept, each unchanged. Euregio: only the bulletin covering AT-07-12/13 kept, unchanged. IT-23: unchanged file.
+| `ischgl-samnaun-calm.json` | same bulletins as `test-at-ch-calm.json` (a copy so the area can be opened with `?dev=1&cond=ischgl-samnaun-calm`) | 2026-12-06T16:00Z (both) | 2 | AT-07-12 "Silvretta East", AT-07-13 "Samnaun Mountains" (Euregio), CH-7121 "Samnaun" (SLF) | same as `test-at-ch-calm.json` |

@@ -1,2417 +1,2519 @@
 {
- "area": "ischgl-samnaun",
- "checked": "2026-12-06",
- "timezone": "Europe/Vienna (Samnaun: Europe/Zurich, same offset)",
- "method": "Lift list, altitudes, lengths, ride time, year built: ischgl.com Silvretta Arena 'open facilities' page (official). Operating hours and season dates 2026/27: ischgl.com operating-times page (Silvrettaseilbahn AG and Bergbahnen Samnaun AG tables), read 6 Dec 2026; the page text is currently the 2026/27 table. Seats and drag types: German Wikipedia 'Silvretta Arena' lift table (aggregator), 6-chair/8-chair codes; update for lifts renewed since checked against ischgl.com news. Lifts missing from the official page text that could be read (M1, M2, N5, P1-P3, Alp Trida conveyor) have length/year from Wikipedia and skiresort.com, altitudes null. closes[] entries carry their own 'opens' time, 'time' = closing of the lift, 'last_up' = last uphill ride where published.",
- "count": {
-  "rows": 46,
-  "official_total": 46,
-  "note": "official total 46; the official page text read lists 39 of them, Wikipedia 45 rows, skiresort.com 45; this file has 46 incl. 5 conveyor belts (not drawn)",
-  "by_type": {
-   "gondola": 4,
-   "chair": 25,
-   "drag": 9,
-   "magic carpet": 5,
-   "cable car": 3
+  "area": "ischgl-samnaun",
+  "checked": "2026-12-06",
+  "timezone": "Europe/Vienna (Samnaun: Europe/Zurich, same offset)",
+  "method": "Lift list, altitudes, lengths, ride time, year built: ischgl.com Silvretta Arena 'open facilities' page (official). Operating hours and season dates 2026/27: ischgl.com operating-times page (Silvrettaseilbahn AG and Bergbahnen Samnaun AG tables), read 6 Dec 2026; the page text is currently the 2026/27 table. Seats and drag types: German Wikipedia 'Silvretta Arena' lift table (aggregator), 6-chair/8-chair codes; update for lifts renewed since checked against ischgl.com news. Lifts missing from the official page text that could be read (M1, M2, N5, P1-P3, Alp Trida conveyor) have length/year from Wikipedia and skiresort.com, altitudes null. closes[] entries carry their own 'opens' time, 'time' = closing of the lift, 'last_up' = last uphill ride where published.",
+  "count": {
+    "rows": 46,
+    "official_total": 46,
+    "note": "official total 46; the official page text read lists 39 of them, Wikipedia 45 rows, skiresort.com 45; this file has 46 incl. 5 conveyor belts (not drawn)",
+    "by_type": {
+      "gondola": 4,
+      "chair": 25,
+      "drag": 9,
+      "magic carpet": 5,
+      "cable car": 3
+    },
+    "by_region": {
+      "Ischgl (Silvrettaseilbahn AG, AT)": 29,
+      "Samnaun (Bergbahnen Samnaun AG, CH side)": 17
+    },
+    "with_altitudes": 39,
+    "confirm": 15
   },
-  "by_region": {
-   "Ischgl (Silvrettaseilbahn AG, AT)": 29,
-   "Samnaun (Bergbahnen Samnaun AG, CH side)": 17
-  },
-  "with_altitudes": 39,
-  "confirm": 15
- },
- "lifts": [
-  {
-   "num": "A1",
-   "name": "Silvrettabahn",
-   "sub_area": "Ischgl valley",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "gondola",
-   "type_letter": "g",
-   "official_type": "24-seat funitel",
-   "base_m": 1360,
-   "top_m": 2321,
-   "length_m": 3938,
-   "seats": 24,
-   "ride_min": 11,
-   "built": 1998,
-   "opens": "08:30",
-   "closes": [
+  "lifts": [
     {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "08:30",
-     "time": "17:00",
-     "last_up": "16:00"
+      "num": "A1",
+      "name": "Silvrettabahn",
+      "sub_area": "Ischgl valley",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "gondola",
+      "type_letter": "g",
+      "official_type": "24-seat funitel",
+      "base_m": 1360,
+      "top_m": 2321,
+      "length_m": 3938,
+      "seats": 24,
+      "ride_min": 11,
+      "built": 1998,
+      "opens": "08:30",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "08:30",
+          "time": "17:00",
+          "last_up": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "08:30",
+          "time": "17:30",
+          "last_up": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "Toboggan evening Mon and Thu 19:00-22:00, last ascent 20:30 (weather/snow permitting)"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32800_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "08:30",
-     "time": "17:30",
-     "last_up": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "Toboggan evening Mon and Thu 19:00-22:00, last ascent 20:30 (weather/snow permitting)"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "A2",
-   "name": "Pardatschgratbahn",
-   "sub_area": "Ischgl valley",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "gondola",
-   "type_letter": "g",
-   "official_type": "28-seat 3S tricable gondola",
-   "base_m": 1365,
-   "top_m": 2616,
-   "length_m": 3424,
-   "seats": 28,
-   "ride_min": 9.4,
-   "built": 2014,
-   "opens": "08:30",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "08:30",
-     "time": "17:00",
-     "last_up": "16:00"
+      "num": "A2",
+      "name": "Pardatschgratbahn",
+      "sub_area": "Ischgl valley",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "gondola",
+      "type_letter": "g",
+      "official_type": "28-seat 3S tricable gondola",
+      "base_m": 1365,
+      "top_m": 2616,
+      "length_m": 3424,
+      "seats": 28,
+      "ride_min": 9.4,
+      "built": 2014,
+      "opens": "08:30",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "08:30",
+          "time": "17:00",
+          "last_up": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "08:30",
+          "time": "17:30",
+          "last_up": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32801_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "08:30",
-     "time": "17:30",
-     "last_up": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "A3",
-   "name": "Fimbabahn",
-   "sub_area": "Ischgl valley",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "gondola",
-   "type_letter": "g",
-   "official_type": "8-seat gondola",
-   "base_m": 1371,
-   "top_m": 2321,
-   "length_m": 3847,
-   "seats": 8,
-   "ride_min": 15.1,
-   "built": 2007,
-   "opens": "08:30",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "08:30",
-     "time": "17:00",
-     "last_up": "16:00"
+      "num": "A3",
+      "name": "Fimbabahn",
+      "sub_area": "Ischgl valley",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "gondola",
+      "type_letter": "g",
+      "official_type": "8-seat gondola",
+      "base_m": 1371,
+      "top_m": 2321,
+      "length_m": 3847,
+      "seats": 8,
+      "ride_min": 15.1,
+      "built": 2007,
+      "opens": "08:30",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "08:30",
+          "time": "17:00",
+          "last_up": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "08:30",
+          "time": "17:30",
+          "last_up": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32802_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "08:30",
-     "time": "17:30",
-     "last_up": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B1",
-   "name": "Velillbahn",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2321,
-   "top_m": 2602,
-   "length_m": 1464,
-   "seats": 6,
-   "ride_min": 4.9,
-   "built": 1995,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B1",
+      "name": "Velillbahn",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2321,
+      "top_m": 2602,
+      "length_m": 1464,
+      "seats": 6,
+      "ride_min": 4.9,
+      "built": 1995,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32805_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B2",
-   "name": "Flimjochbahn",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "8-chair lift",
-   "base_m": 2298,
-   "top_m": 2752,
-   "length_m": 1797,
-   "seats": 8,
-   "ride_min": 6.5,
-   "built": 2016,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B2",
+      "name": "Flimjochbahn",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "8-chair lift",
+      "base_m": 2298,
+      "top_m": 2752,
+      "length_m": 1797,
+      "seats": 8,
+      "ride_min": 6.5,
+      "built": 2016,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32807_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B3",
-   "name": "Idjochbahn",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "8-chair lift",
-   "base_m": 2302,
-   "top_m": 2763,
-   "length_m": 1797,
-   "seats": 8,
-   "ride_min": 6,
-   "built": 2001,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B3",
+      "name": "Idjochbahn",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "8-chair lift",
+      "base_m": 2302,
+      "top_m": 2763,
+      "length_m": 1797,
+      "seats": 8,
+      "ride_min": 6,
+      "built": 2001,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32808_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B4",
-   "name": "Greitspitzlift",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "T-bar",
-   "base_m": 2753,
-   "top_m": 2874,
-   "length_m": 548,
-   "seats": 2,
-   "ride_min": 3.5,
-   "built": 1980,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B4",
+      "name": "Greitspitzlift",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "T-bar",
+      "base_m": 2753,
+      "top_m": 2874,
+      "length_m": 548,
+      "seats": 2,
+      "ride_min": 3.5,
+      "built": 1980,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32809_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B5",
-   "name": "Sonnenbahn",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2306,
-   "top_m": 2434,
-   "length_m": 646,
-   "seats": 6,
-   "ride_min": 2.8,
-   "built": 2011,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B5",
+      "name": "Sonnenbahn",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2306,
+      "top_m": 2434,
+      "length_m": 646,
+      "seats": 6,
+      "ride_min": 2.8,
+      "built": 2011,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32810_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B6",
-   "name": "Übungslift Velill",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "practice lift",
-   "base_m": 2320,
-   "top_m": 2371,
-   "length_m": 375,
-   "seats": 1,
-   "ride_min": 2.5,
-   "built": 1995,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B6",
+      "name": "Übungslift Velill",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "practice lift",
+      "base_m": 2320,
+      "top_m": 2371,
+      "length_m": 375,
+      "seats": 1,
+      "ride_min": 2.5,
+      "built": 1995,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32811_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B7",
-   "name": "Übungslift Viderböden",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "practice lift",
-   "base_m": 2316,
-   "top_m": 2348,
-   "length_m": 200,
-   "seats": 1,
-   "ride_min": 1.3,
-   "built": 1996,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B7",
+      "name": "Übungslift Viderböden",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "practice lift",
+      "base_m": 2316,
+      "top_m": 2348,
+      "length_m": 200,
+      "seats": 1,
+      "ride_min": 1.3,
+      "built": 1996,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32812_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B8",
-   "name": "Gratbahn",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2307,
-   "top_m": 2625,
-   "length_m": 970,
-   "seats": 6,
-   "ride_min": 3.2,
-   "built": 2002,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B8",
+      "name": "Gratbahn",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2307,
+      "top_m": 2625,
+      "length_m": 970,
+      "seats": 6,
+      "ride_min": 3.2,
+      "built": 2002,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32813_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B9",
-   "name": "Förderband Übungsareal",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "magic carpet",
-   "type_letter": "s",
-   "official_type": "conveyor belt",
-   "base_m": 2324,
-   "top_m": 2331,
-   "length_m": 80,
-   "seats": null,
-   "ride_min": 1.5,
-   "built": 2011,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B9",
+      "name": "Förderband Übungsareal",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "magic carpet",
+      "type_letter": "s",
+      "official_type": "conveyor belt",
+      "base_m": 2324,
+      "top_m": 2331,
+      "length_m": 80,
+      "seats": null,
+      "ride_min": 1.5,
+      "built": 2011,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "conveyor belt: not drawn as a lift"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32814_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "conveyor belt: not drawn as a lift"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "B10",
-   "name": "Förderband Viderböden",
-   "sub_area": "Idalp",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "magic carpet",
-   "type_letter": "s",
-   "official_type": "conveyor belt",
-   "base_m": 2314,
-   "top_m": 2323,
-   "length_m": 80,
-   "seats": null,
-   "ride_min": 1.5,
-   "built": 2011,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "B10",
+      "name": "Förderband Viderböden",
+      "sub_area": "Idalp",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "magic carpet",
+      "type_letter": "s",
+      "official_type": "conveyor belt",
+      "base_m": 2314,
+      "top_m": 2323,
+      "length_m": 80,
+      "seats": null,
+      "ride_min": 1.5,
+      "built": 2011,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "conveyor belt: not drawn as a lift"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32806_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "conveyor belt: not drawn as a lift"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "C1",
-   "name": "Höllbodenbahn",
-   "sub_area": "Höllboden",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "8-chair lift",
-   "base_m": 2141,
-   "top_m": 2379,
-   "length_m": 1265,
-   "seats": 8,
-   "ride_min": 4,
-   "built": 2025,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:30"
+      "num": "C1",
+      "name": "Höllbodenbahn",
+      "sub_area": "Höllboden",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "8-chair lift",
+      "base_m": 2141,
+      "top_m": 2379,
+      "length_m": 1265,
+      "seats": 8,
+      "ride_min": 4,
+      "built": 2025,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:30"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "17:00"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "new in 2025/26 (replacement); not new this winter"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32816_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "17:00"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "new in 2025/26 (replacement); not new this winter"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "C2",
-   "name": "Höllkarbahn",
-   "sub_area": "Höllboden",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "8-chair lift",
-   "base_m": 2141,
-   "top_m": 2468,
-   "length_m": 1650,
-   "seats": 8,
-   "ride_min": 5.1,
-   "built": 2026,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "C2",
+      "name": "Höllkarbahn",
+      "sub_area": "Höllboden",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "8-chair lift",
+      "base_m": 2141,
+      "top_m": 2468,
+      "length_m": 1650,
+      "seats": 8,
+      "ride_min": 5.1,
+      "built": 2026,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": true,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "new for 2026/27; runs without weather bubbles at first, heated seats; bubbles expected from 2027/28 (official)"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32817_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": true,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "new for 2026/27; runs without weather bubbles at first, heated seats; bubbles expected from 2027/28 (official)"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "C3",
-   "name": "Sassgalunbahn",
-   "sub_area": "Höllboden",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "8-chair lift",
-   "base_m": 2141,
-   "top_m": 2280,
-   "length_m": 348,
-   "seats": 8,
-   "ride_min": 1.7,
-   "built": 2025,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "C3",
+      "name": "Sassgalunbahn",
+      "sub_area": "Höllboden",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "8-chair lift",
+      "base_m": 2141,
+      "top_m": 2280,
+      "length_m": 348,
+      "seats": 8,
+      "ride_min": 1.7,
+      "built": 2025,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "new in 2025/26 (replacement); not new this winter"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32818_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "new in 2025/26 (replacement); not new this winter"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "C4",
-   "name": "Nachtweidebahn",
-   "sub_area": "Höllboden",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2089,
-   "top_m": 2446,
-   "length_m": 1645,
-   "seats": 6,
-   "ride_min": 6.1,
-   "built": 2004,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "C4",
+      "name": "Nachtweidebahn",
+      "sub_area": "Höllboden",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2089,
+      "top_m": 2446,
+      "length_m": 1645,
+      "seats": 6,
+      "ride_min": 6.1,
+      "built": 2004,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32819_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "C5",
-   "name": "Lange Wandbahn",
-   "sub_area": "Höllboden",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2221,
-   "top_m": 2853,
-   "length_m": 1545,
-   "seats": 6,
-   "ride_min": 5.6,
-   "built": 2010,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "C5",
+      "name": "Lange Wandbahn",
+      "sub_area": "Höllboden",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2221,
+      "top_m": 2853,
+      "length_m": 1545,
+      "seats": 6,
+      "ride_min": 5.6,
+      "built": 2010,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32820_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "D1",
-   "name": "Palinkopfbahn",
-   "sub_area": "Palinkopf",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2413,
-   "top_m": 2853,
-   "length_m": 1577,
-   "seats": 6,
-   "ride_min": 5.8,
-   "built": 2017,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "D1",
+      "name": "Palinkopfbahn",
+      "sub_area": "Palinkopf",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2413,
+      "top_m": 2853,
+      "length_m": 1577,
+      "seats": 6,
+      "ride_min": 5.8,
+      "built": 2017,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32822_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "D2",
-   "name": "Zeblasbahn",
-   "sub_area": "Palinkopf",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2416,
-   "top_m": 2791,
-   "length_m": 1481,
-   "seats": 6,
-   "ride_min": 4.9,
-   "built": 2000,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "D2",
+      "name": "Zeblasbahn",
+      "sub_area": "Palinkopf",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2416,
+      "top_m": 2791,
+      "length_m": 1481,
+      "seats": 6,
+      "ride_min": 4.9,
+      "built": 2000,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32823_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "E1",
-   "name": "Paznauner Thayabahn",
-   "sub_area": "Paznauner Thaya",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 1973,
-   "top_m": 2272,
-   "length_m": 1256,
-   "seats": 6,
-   "ride_min": 4.2,
-   "built": 2003,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "E1",
+      "name": "Paznauner Thayabahn",
+      "sub_area": "Paznauner Thaya",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 1973,
+      "top_m": 2272,
+      "length_m": 1256,
+      "seats": 6,
+      "ride_min": 4.2,
+      "built": 2003,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32826_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "E2",
-   "name": "Höllspitzbahn",
-   "sub_area": "Paznauner Thaya",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-chair lift",
-   "base_m": 1994,
-   "top_m": 2639,
-   "length_m": 1792,
-   "seats": 4,
-   "ride_min": 6,
-   "built": 1994,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "E2",
+      "name": "Höllspitzbahn",
+      "sub_area": "Paznauner Thaya",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-chair lift",
+      "base_m": 1994,
+      "top_m": 2639,
+      "length_m": 1792,
+      "seats": 4,
+      "ride_min": 6,
+      "built": 1994,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32827_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "E3",
-   "name": "Bodenalpbahn",
-   "sub_area": "Paznauner Thaya",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-chair fixed-grip lift",
-   "base_m": 1834,
-   "top_m": 2150,
-   "length_m": 726,
-   "seats": 4,
-   "ride_min": 5,
-   "built": 2000,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:15"
+      "num": "E3",
+      "name": "Bodenalpbahn",
+      "sub_area": "Paznauner Thaya",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-chair fixed-grip lift",
+      "base_m": 1834,
+      "top_m": 2150,
+      "length_m": 726,
+      "seats": 4,
+      "ride_min": 5,
+      "built": 2000,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:15"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:45"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32828_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:45"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "E4",
-   "name": "Gampenbahn",
-   "sub_area": "Gampen",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 1924,
-   "top_m": 2848,
-   "length_m": 2416,
-   "seats": 6,
-   "ride_min": 7.87,
-   "built": 2018,
-   "opens": "09:30",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:30",
-     "time": "16:00"
+      "num": "E4",
+      "name": "Gampenbahn",
+      "sub_area": "Gampen",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 1924,
+      "top_m": 2848,
+      "length_m": 2416,
+      "seats": 6,
+      "ride_min": 7.87,
+      "built": 2018,
+      "opens": "09:30",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:30",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:30",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32829_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:30",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "E5",
-   "name": "Piz Val Grondabahn",
-   "sub_area": "Gampen",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "cable car",
-   "type_letter": "g",
-   "official_type": "aerial tramway (150 persons)",
-   "base_m": 2295,
-   "top_m": 2811.5,
-   "length_m": 2452,
-   "seats": 150,
-   "ride_min": 5.4,
-   "built": 2013,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "15:30"
+      "num": "E5",
+      "name": "Piz Val Grondabahn",
+      "sub_area": "Gampen",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "cable car",
+      "type_letter": "g",
+      "official_type": "aerial tramway (150 persons)",
+      "base_m": 2295,
+      "top_m": 2811.5,
+      "length_m": 2452,
+      "seats": 150,
+      "ride_min": 5.4,
+      "built": 2013,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "15:30"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32830_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "F1",
-   "name": "Velilleckbahn",
-   "sub_area": "Velill",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2048,
-   "top_m": 2620,
-   "length_m": 1948,
-   "seats": 6,
-   "ride_min": 5.9,
-   "built": 2019,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "F1",
+      "name": "Velilleckbahn",
+      "sub_area": "Velill",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2048,
+      "top_m": 2620,
+      "length_m": 1948,
+      "seats": 6,
+      "ride_min": 5.9,
+      "built": 2019,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32836_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "F2",
-   "name": "Pardoramabahn",
-   "sub_area": "Velill",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "gondola",
-   "type_letter": "g",
-   "official_type": "4-seat gondola",
-   "base_m": 1889,
-   "top_m": 2624,
-   "length_m": 1600,
-   "seats": 4,
-   "ride_min": 5.4,
-   "built": 1990,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "F2",
+      "name": "Pardoramabahn",
+      "sub_area": "Velill",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "gondola",
+      "type_letter": "g",
+      "official_type": "4-seat gondola",
+      "base_m": 1889,
+      "top_m": 2624,
+      "length_m": 1600,
+      "seats": 4,
+      "ride_min": 5.4,
+      "built": 1990,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32837_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "G1",
-   "name": "Übungslift Mathon",
-   "sub_area": "Ischgl valley",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "practice lift",
-   "base_m": 1463,
-   "top_m": 1558,
-   "length_m": 449,
-   "seats": 1,
-   "ride_min": 2.7,
-   "built": 2009,
-   "opens": "10:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "10:00",
-     "time": "16:00"
+      "num": "G1",
+      "name": "Übungslift Mathon",
+      "sub_area": "Ischgl valley",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "practice lift",
+      "base_m": 1463,
+      "top_m": 1558,
+      "length_m": 449,
+      "seats": 1,
+      "ride_min": 2.7,
+      "built": 2009,
+      "opens": "10:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "10:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "10:00",
+          "time": "16:00"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32846_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "10:00",
-     "time": "16:00"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "G2",
-   "name": "Schwarzwasserlift",
-   "sub_area": "Ischgl valley",
-   "region": "Ischgl (Silvrettaseilbahn AG, AT)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "J-bar",
-   "base_m": 1697,
-   "top_m": 1687,
-   "length_m": 681,
-   "seats": 1,
-   "ride_min": 4.5,
-   "built": 1999,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:30"
+      "num": "G2",
+      "name": "Schwarzwasserlift",
+      "sub_area": "Ischgl valley",
+      "region": "Ischgl (Silvrettaseilbahn AG, AT)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "J-bar",
+      "base_m": 1697,
+      "top_m": 1687,
+      "length_m": 681,
+      "seats": 1,
+      "ride_min": 4.5,
+      "built": 1999,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:30"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "17:00"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "official page lists top 1687 m below base 1697 m: apparent data error, confirm",
+      "intermaps_id": "L_32847_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "17:00"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "official page lists top 1687 m below base 1697 m: apparent data error, confirm"
-  },
-  {
-   "num": "L1",
-   "name": "Twinliner (Pendelbahn Samnaun-Ravaisch)",
-   "sub_area": "Samnaun / Ravaisch",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": "CH",
-   "type": "cable car",
-   "type_letter": "g",
-   "official_type": "double-decker aerial tramway",
-   "base_m": 1789,
-   "top_m": 2511,
-   "length_m": 2269,
-   "seats": 180,
-   "ride_min": 5.7,
-   "built": 1995,
-   "opens": "08:15",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "08:15",
-     "time": "17:00",
-     "last_up": "16:00"
+      "num": "L1",
+      "name": "Twinliner (Pendelbahn Samnaun-Ravaisch)",
+      "sub_area": "Samnaun / Ravaisch",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": "CH",
+      "type": "cable car",
+      "type_letter": "g",
+      "official_type": "double-decker aerial tramway",
+      "base_m": 1789,
+      "top_m": 2511,
+      "length_m": 2269,
+      "seats": 180,
+      "ride_min": 5.7,
+      "built": 1995,
+      "opens": "08:15",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "08:15",
+          "time": "17:00",
+          "last_up": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "08:15",
+          "time": "17:00",
+          "last_up": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": true,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "cabins, controls and platform doors renewed summer 2026; reopening scheduled for start of 2026/27 (official)",
+        "guests coming from Ischgl must be at the Samnaun valley station by 15:45 (winter) / 16:10 (spring, Pendelbahn L1)"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_34464_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "08:15",
-     "time": "17:00",
-     "last_up": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": true,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "cabins, controls and platform doors renewed summer 2026; reopening scheduled for start of 2026/27 (official)",
-    "guests coming from Ischgl must be at the Samnaun valley station by 15:45 (winter) / 16:10 (spring, Pendelbahn L1)"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "L2",
-   "name": "Luftseilbahn Samnaun-Ravaisch",
-   "sub_area": "Samnaun / Ravaisch",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": "CH",
-   "type": "cable car",
-   "type_letter": "g",
-   "official_type": "aerial tramway",
-   "base_m": 1790,
-   "top_m": 2510,
-   "length_m": 2297,
-   "seats": 80,
-   "ride_min": 6,
-   "built": 1978,
-   "opens": "08:15",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "08:15",
-     "time": "17:00",
-     "last_up": "16:00"
+      "num": "L2",
+      "name": "Luftseilbahn Samnaun-Ravaisch",
+      "sub_area": "Samnaun / Ravaisch",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": "CH",
+      "type": "cable car",
+      "type_letter": "g",
+      "official_type": "aerial tramway",
+      "base_m": 1790,
+      "top_m": 2510,
+      "length_m": 2297,
+      "seats": 80,
+      "ride_min": 6,
+      "built": 1978,
+      "opens": "08:15",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "08:15",
+          "time": "17:00",
+          "last_up": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "08:15",
+          "time": "17:00",
+          "last_up": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "guests coming from Ischgl must be at the Samnaun valley station by 15:45 (winter) / 16:10 (spring, Pendelbahn L1)"
+      ],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_34464_group#L2",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "08:15",
-     "time": "17:00",
-     "last_up": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "guests coming from Ischgl must be at the Samnaun valley station by 15:45 (winter) / 16:10 (spring, Pendelbahn L1)"
-   ],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "M1",
-   "name": "Grivaleabahn",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": "CH",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-chair lift",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 1532,
-   "seats": 4,
-   "ride_min": null,
-   "built": 1996,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "M1",
+      "name": "Grivaleabahn",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": "CH",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-chair lift",
+      "base_m": 2314,
+      "top_m": 2657,
+      "length_m": 1532,
+      "seats": 4,
+      "ride_min": 5.3,
+      "built": 1996,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:15"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "vertical drop 343 m (Wikipedia, aggregator); station altitudes unknown"
+      ],
+      "confirm": true,
+      "confirm_note": "altitudes and ride minutes from the official lift tab on 6 Dec 2026 (they replace terrain/estimated figures); length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32861_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code",
+      "altitude_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (official lift tab: altitudes and ride time; checked 2026-12-06, Verifier D1)",
+      "ride_min_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (checked 2026-12-06)"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:15"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "vertical drop 343 m (Wikipedia, aggregator); station altitudes unknown"
-   ],
-   "confirm": true,
-   "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "M2",
-   "name": "Mullerbahn",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 792,
-   "seats": 6,
-   "ride_min": null,
-   "built": 2010,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "M2",
+      "name": "Mullerbahn",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2306,
+      "top_m": 2509,
+      "length_m": 792,
+      "seats": 6,
+      "ride_min": 3.0,
+      "built": 2010,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "vertical drop 203 m (Wikipedia, aggregator); station altitudes unknown"
+      ],
+      "confirm": true,
+      "confirm_note": "altitudes and ride minutes from the official lift tab on 6 Dec 2026 (they replace terrain/estimated figures); length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32862_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code",
+      "altitude_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (official lift tab: altitudes and ride time; checked 2026-12-06, Verifier D1)",
+      "ride_min_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (checked 2026-12-06)"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "vertical drop 203 m (Wikipedia, aggregator); station altitudes unknown"
-   ],
-   "confirm": true,
-   "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "N1",
-   "name": "Flimsattelbahn",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": "CH",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-chair lift",
-   "base_m": 2265,
-   "top_m": 2754,
-   "length_m": 2695,
-   "seats": 4,
-   "ride_min": 9,
-   "built": 1994,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "N1",
+      "name": "Flimsattelbahn",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": "CH",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-chair lift",
+      "base_m": 2265,
+      "top_m": 2754,
+      "length_m": 2695,
+      "seats": 4,
+      "ride_min": 9,
+      "built": 1994,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32864_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "N2",
-   "name": "Visnitzbahn",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": "CH",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "8-chair lift",
-   "base_m": 2261,
-   "top_m": 2633,
-   "length_m": 1208,
-   "seats": 8,
-   "ride_min": 4.5,
-   "built": 2019,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "N2",
+      "name": "Visnitzbahn",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": "CH",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "8-chair lift",
+      "base_m": 2261,
+      "top_m": 2633,
+      "length_m": 1208,
+      "seats": 8,
+      "ride_min": 4.5,
+      "built": 2019,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:15"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32865_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:15"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "N3",
-   "name": "Milolift",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "practice lift",
-   "base_m": 2264,
-   "top_m": 2289,
-   "length_m": 282,
-   "seats": 1,
-   "ride_min": 1.8,
-   "built": 1985,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "N3",
+      "name": "Milolift",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "practice lift",
+      "base_m": 2264,
+      "top_m": 2289,
+      "length_m": 282,
+      "seats": 1,
+      "ride_min": 1.8,
+      "built": 1985,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32866_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "N4",
-   "name": "Viderjochbahn I",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": "CH",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2266,
-   "top_m": 2609,
-   "length_m": 1549,
-   "seats": 6,
-   "ride_min": 5.2,
-   "built": 2003,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "N4",
+      "name": "Viderjochbahn I",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": "CH",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2266,
+      "top_m": 2609,
+      "length_m": 1549,
+      "seats": 6,
+      "ride_min": 5.2,
+      "built": 2003,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:15"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32867_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:15"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "N5",
-   "name": "Alp Trider Ecklift",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "T-bar",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 580,
-   "seats": 2,
-   "ride_min": null,
-   "built": 1991,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "N5",
+      "name": "Alp Trider Ecklift",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "T-bar",
+      "base_m": 2377,
+      "top_m": 2510,
+      "length_m": 580,
+      "seats": 2,
+      "ride_min": 3.9,
+      "built": 1991,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:15"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "vertical drop 133 m (Wikipedia, aggregator); station altitudes unknown"
+      ],
+      "confirm": true,
+      "confirm_note": "altitudes and ride minutes from the official lift tab on 6 Dec 2026 (they replace terrain/estimated figures); length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32868_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code",
+      "altitude_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (official lift tab: altitudes and ride time; checked 2026-12-06, Verifier D1)",
+      "ride_min_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (checked 2026-12-06)"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:15"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "vertical drop 133 m (Wikipedia, aggregator); station altitudes unknown"
-   ],
-   "confirm": true,
-   "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "N6",
-   "name": "Alp Trider Sattelbahn",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": "CH",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2276,
-   "top_m": 2505,
-   "length_m": 1024,
-   "seats": 6,
-   "ride_min": 3.4,
-   "built": 2000,
-   "opens": "08:30",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "08:30",
-     "time": "16:00"
+      "num": "N6",
+      "name": "Alp Trider Sattelbahn",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": "CH",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2276,
+      "top_m": 2505,
+      "length_m": 1024,
+      "seats": 6,
+      "ride_min": 3.4,
+      "built": 2000,
+      "opens": "08:30",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "08:30",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "08:30",
+          "time": "16:00"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": false,
+      "confirm_note": null,
+      "intermaps_id": "L_32869_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "08:30",
-     "time": "16:00"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": false,
-   "confirm_note": null
-  },
-  {
-   "num": "O1",
-   "name": "Greitspitzbahn",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2458,
-   "top_m": 2872,
-   "length_m": 1407,
-   "seats": 6,
-   "ride_min": 4.7,
-   "built": 1998,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "O1",
+      "name": "Greitspitzbahn",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2458,
+      "top_m": 2872,
+      "length_m": 1407,
+      "seats": 6,
+      "ride_min": 4.7,
+      "built": 1998,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:15"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32873_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:15"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "O2",
-   "name": "Blais Grondalift",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "T-bar",
-   "base_m": 2456,
-   "top_m": 2598,
-   "length_m": 775,
-   "seats": 2,
-   "ride_min": 3.6,
-   "built": 1980,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "O2",
+      "name": "Blais Grondalift",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "T-bar",
+      "base_m": 2456,
+      "top_m": 2598,
+      "length_m": 775,
+      "seats": 2,
+      "ride_min": 3.6,
+      "built": 1980,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32874_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "O4",
-   "name": "Viderjochbahn II",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-chair lift",
-   "base_m": 2462,
-   "top_m": 2756,
-   "length_m": 1299,
-   "seats": 6,
-   "ride_min": 4.3,
-   "built": 2004,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "O4",
+      "name": "Viderjochbahn II",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-chair lift",
+      "base_m": 2462,
+      "top_m": 2756,
+      "length_m": 1299,
+      "seats": 6,
+      "ride_min": 4.3,
+      "built": 2004,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [],
+      "confirm": true,
+      "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32875_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [],
-   "confirm": true,
-   "confirm_note": "Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "P1",
-   "name": "Musellalift",
-   "sub_area": "Musella (Samnaun)",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "J-bar",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 400,
-   "seats": 1,
-   "ride_min": null,
-   "built": 1984,
-   "opens": "09:30",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:30",
-     "time": "16:00"
+      "num": "P1",
+      "name": "Musellalift",
+      "sub_area": "Musella (Samnaun)",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "J-bar",
+      "base_m": 1840,
+      "top_m": 1920,
+      "length_m": 400,
+      "seats": 1,
+      "ride_min": 2.6,
+      "built": 1984,
+      "opens": "09:30",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:30",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:30",
+          "time": "16:00"
+        }
+      ],
+      "lunch_break": "12:00-13:00",
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "vertical drop 80 m (Wikipedia, aggregator); station altitudes unknown"
+      ],
+      "confirm": true,
+      "confirm_note": "altitudes and ride minutes from the official lift tab on 6 Dec 2026 (they replace terrain/estimated figures); length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32878_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code",
+      "altitude_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (official lift tab: altitudes and ride time; checked 2026-12-06, Verifier D1)",
+      "ride_min_source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (checked 2026-12-06)",
+      "note": "Closed for lunch 12:00-13:00 (operator table: 09:30-12:00 and 13:00-16:00). The app shows one range, 09:30-16:00.",
+      "hours_source": "https://www.ischgl.com/en/winter/operating-times-prices (checked 2026-12-06, Verifier D2)"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:30",
-     "time": "16:00"
-    }
-   ],
-   "lunch_break": "12:00-13:00",
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "vertical drop 80 m (Wikipedia, aggregator); station altitudes unknown"
-   ],
-   "confirm": true,
-   "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "P2",
-   "name": "Förderband Musella I",
-   "sub_area": "Musella (Samnaun)",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "magic carpet",
-   "type_letter": "s",
-   "official_type": "conveyor belt",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 57,
-   "seats": null,
-   "ride_min": null,
-   "built": 2012,
-   "opens": "09:30",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:30",
-     "time": "16:00"
+      "num": "P2",
+      "name": "Förderband Musella I",
+      "sub_area": "Musella (Samnaun)",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "magic carpet",
+      "type_letter": "s",
+      "official_type": "conveyor belt",
+      "base_m": null,
+      "top_m": null,
+      "length_m": 57,
+      "seats": null,
+      "ride_min": null,
+      "built": 2012,
+      "opens": "09:30",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:30",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:30",
+          "time": "16:00"
+        }
+      ],
+      "lunch_break": "12:00-13:00",
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "conveyor belt: not drawn as a lift",
+        "vertical drop 13 m (Wikipedia, aggregator); station altitudes unknown"
+      ],
+      "confirm": true,
+      "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32879_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code",
+      "note": "Closed for lunch 12:00-13:00 (operator table: 09:30-12:00 and 13:00-16:00). The app shows one range, 09:30-16:00.",
+      "hours_source": "https://www.ischgl.com/en/winter/operating-times-prices (checked 2026-12-06, Verifier D2)"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:30",
-     "time": "16:00"
-    }
-   ],
-   "lunch_break": "12:00-13:00",
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "conveyor belt: not drawn as a lift",
-    "vertical drop 13 m (Wikipedia, aggregator); station altitudes unknown"
-   ],
-   "confirm": true,
-   "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "P3",
-   "name": "Förderband Musella II",
-   "sub_area": "Musella (Samnaun)",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "magic carpet",
-   "type_letter": "s",
-   "official_type": "conveyor belt",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 39,
-   "seats": null,
-   "ride_min": null,
-   "built": 2012,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "conveyor belt: not drawn as a lift",
-    "vertical drop 7 m (Wikipedia, aggregator); station altitudes unknown"
-   ],
-   "confirm": true,
-   "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun spring hours not listed on source for this lift: confirm; Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  },
-  {
-   "num": "Q1",
-   "name": "Alp Trida Förderband",
-   "sub_area": "Alp Trida",
-   "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
-   "side": null,
-   "type": "magic carpet",
-   "type_letter": "s",
-   "official_type": "conveyor belt",
-   "base_m": null,
-   "top_m": null,
-   "length_m": 24,
-   "seats": null,
-   "ride_min": null,
-   "built": 2023,
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-26",
-     "to": "2027-03-27",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "P3",
+      "name": "Förderband Musella II",
+      "sub_area": "Musella (Samnaun)",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "magic carpet",
+      "type_letter": "s",
+      "official_type": "conveyor belt",
+      "base_m": null,
+      "top_m": null,
+      "length_m": 39,
+      "seats": null,
+      "ride_min": null,
+      "built": 2012,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://de.wikipedia.org/wiki/Silvretta_Arena",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "conveyor belt: not drawn as a lift",
+        "vertical drop 7 m (Wikipedia, aggregator); station altitudes unknown"
+      ],
+      "confirm": true,
+      "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun spring hours not listed on source for this lift: confirm; Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch",
+      "intermaps_id": "L_32880_group",
+      "id_source": "research/live_sample_ischgl_open_facilities.json (ischgl.com open-facilities page, 6 Dec 2026); builder matched by lift code"
     },
     {
-     "from": "2027-03-28",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
+      "num": "Q1",
+      "name": "Alp Trida Förderband",
+      "sub_area": "Alp Trida",
+      "region": "Samnaun (Bergbahnen Samnaun AG, CH side)",
+      "side": null,
+      "type": "magic carpet",
+      "type_letter": "s",
+      "official_type": "conveyor belt",
+      "base_m": null,
+      "top_m": null,
+      "length_m": 24,
+      "seats": null,
+      "ride_min": null,
+      "built": 2023,
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-26",
+          "to": "2027-03-27",
+          "opens": "09:00",
+          "time": "16:00"
+        },
+        {
+          "from": "2027-03-28",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "lunch_break": null,
+      "season": {
+        "from": "2026-11-26",
+        "to": "2027-05-02",
+        "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+      },
+      "new_2026_27": false,
+      "renewed_2026_27": false,
+      "source": "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+      "sources": [
+        "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+        "https://de.wikipedia.org/wiki/Silvretta_Arena",
+        "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
+      ],
+      "notes": [
+        "conveyor belt: not drawn as a lift"
+      ],
+      "confirm": true,
+      "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
     }
-   ],
-   "lunch_break": null,
-   "season": {
-    "from": "2026-11-26",
-    "to": "2027-05-02",
-    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
-   },
-   "new_2026_27": false,
-   "renewed_2026_27": false,
-   "source": "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
-   "sources": [
-    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-    "https://www.ischgl.com/en/winter/operating-times-prices",
-    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-    "https://de.wikipedia.org/wiki/Silvretta_Arena",
-    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/"
-   ],
-   "notes": [
-    "conveyor belt: not drawn as a lift"
-   ],
-   "confirm": true,
-   "confirm_note": "base/top altitude not on the official page text read: confirm; not in the official lift table text that was readable; length/built from Wikipedia/skiresort (aggregators); Samnaun table layout ambiguous per lift (winter vs spring columns): confirm per lift on samnaun.ch"
-  }
- ],
- "flags": {
-  "new_or_removed_2026_27": [
-   {
-    "finding": "Only ONE new 8-seat chairlift opens for 2026/27: Höllkarbahn C2 (new in summer 2026, 1650 m, 4200 p/h, no weather bubbles at first, heated seats). The 'three new 8-seaters' programme is C1 Höllbodenbahn and C3 Sassgalunbahn (built summer 2025, in use 2025/26) plus C2. Another source counts a 'sixth 8-seater' for the area: 8-seaters in this file are B2, B3, N2, C1, C2, C3.",
-    "sources": [
-     "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
-     "https://www.samnaun.ch/en/news/three-new-8-seater-chairlifts-for-the-silvretta-arena-greater-comfort-technology-and"
-    ],
-    "confirm": false
-   },
-   {
-    "finding": "Twinliner L1 (Samnaun-Ravaisch double-decker) renewed in summer 2026: both cabins, controls and platform doors; reopening scheduled for the start of the season. No firm date found.",
-    "sources": [
-     "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
-    ],
-    "confirm": true
-   },
-   {
-    "finding": "Höllkarbahn C2: sources differ on length (official table 1650 m; skiresort.com 1850 m). Official used.",
-    "confirm": true
-   },
-   {
-    "finding": "Silvrettabahn replacement is announced for 2027 (skiresort.com 'planned'): not this winter.",
-    "confirm": true
-   }
   ],
-  "evening_ops": "Silvrettabahn A1 toboggan evening Mon and Thu 19:00-22:00, last ascent 20:30, weather and snow permitting (both periods).",
-  "links_with_own_last_ride": [
-   "Twinliner L1 / Luftseilbahn L2 Samnaun-Ravaisch: last up 16:00 winter, 16:30 spring; Ischgl guests at Samnaun valley station by 15:45 (winter) / 16:10 (spring)",
-   "Ischgl main lifts A1/A2/A3: last up 16:00 winter, 16:30 spring (closing 17:00 / 17:30)"
+  "flags": {
+    "new_or_removed_2026_27": [
+      {
+        "finding": "Only ONE new 8-seat chairlift opens for 2026/27: Höllkarbahn C2 (new in summer 2026, 1650 m, 4200 p/h, no weather bubbles at first, heated seats). The 'three new 8-seaters' programme is C1 Höllbodenbahn and C3 Sassgalunbahn (built summer 2025, in use 2025/26) plus C2. Another source counts a 'sixth 8-seater' for the area: 8-seaters in this file are B2, B3, N2, C1, C2, C3.",
+        "sources": [
+          "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+          "https://www.samnaun.ch/en/news/three-new-8-seater-chairlifts-for-the-silvretta-arena-greater-comfort-technology-and"
+        ],
+        "confirm": false
+      },
+      {
+        "finding": "Twinliner L1 (Samnaun-Ravaisch double-decker) renewed in summer 2026: both cabins, controls and platform doors; reopening scheduled for the start of the season. No firm date found.",
+        "sources": [
+          "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+        ],
+        "confirm": true
+      },
+      {
+        "finding": "Höllkarbahn C2: sources differ on length (official table 1650 m; skiresort.com 1850 m). Official used.",
+        "confirm": true
+      },
+      {
+        "finding": "Silvrettabahn replacement is announced for 2027 (skiresort.com 'planned'): not this winter.",
+        "confirm": true
+      }
+    ],
+    "evening_ops": "Silvrettabahn A1 toboggan evening Mon and Thu 19:00-22:00, last ascent 20:30, weather and snow permitting (both periods).",
+    "links_with_own_last_ride": [
+      "Twinliner L1 / Luftseilbahn L2 Samnaun-Ravaisch: last up 16:00 winter, 16:30 spring; Ischgl guests at Samnaun valley station by 15:45 (winter) / 16:10 (spring)",
+      "Ischgl main lifts A1/A2/A3: last up 16:00 winter, 16:30 spring (closing 17:00 / 17:30)"
+    ],
+    "swiss_side": "Bergbahnen Samnaun AG operates L1, L2, M1, M2, N1-N6, O1, O2, O4, P1-P3 and the Alp Trida conveyor. 'side: CH' marks lifts Wikipedia's text puts on the Swiss side; the others on Samnaun's network sit on the border ridge or are not stated (confirm).",
+    "galtuer_out": "Galtür (Silvapark) and Kappl are not included."
+  },
+  "gaps": [
+    "Altitudes missing for M1, M2, N5, P1, P2, P3, Q1 (null).",
+    "Samnaun hours: the source table puts some lifts in only one season column; winter set to the 'remaining lifts 09:00-16:00' row and spring only where listed (confirm).",
+    "Per-lift Ischgl/Samnaun operating times are tables only; live open/closed status is another job (E5).",
+    "G2 Schwarzwasserlift altitudes contradictory on official page.",
+    "Seat counts for drags are as on Wikipedia; B4, N5, O2 listed as 2-seat T-bars.",
+    "Season dates (26 Nov 2026 - 2 May 2027) are the operator's plan; actual opening depends on snow."
   ],
-  "swiss_side": "Bergbahnen Samnaun AG operates L1, L2, M1, M2, N1-N6, O1, O2, O4, P1-P3 and the Alp Trida conveyor. 'side: CH' marks lifts Wikipedia's text puts on the Swiss side; the others on Samnaun's network sit on the border ridge or are not stated (confirm).",
-  "galtuer_out": "Galtür (Silvapark) and Kappl are not included."
- },
- "gaps": [
-  "Altitudes missing for M1, M2, N5, P1, P2, P3, Q1 (null).",
-  "Samnaun hours: the source table puts some lifts in only one season column; winter set to the 'remaining lifts 09:00-16:00' row and spring only where listed (confirm).",
-  "Per-lift Ischgl/Samnaun operating times are tables only; live open/closed status is another job (E5).",
-  "G2 Schwarzwasserlift altitudes contradictory on official page.",
-  "Seat counts for drags are as on Wikipedia; B4, N5, O2 listed as 2-seat T-bars.",
-  "Season dates (26 Nov 2026 - 2 May 2027) are the operator's plan; actual opening depends on snow."
- ],
- "sources": [
-  "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-  "https://www.ischgl.com/en/winter/operating-times-prices",
-  "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
-  "https://de.wikipedia.org/wiki/Silvretta_Arena",
-  "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
-  "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
- ],
- "aggregators_used": [
-  "German Wikipedia Silvretta Arena (seats, types, lengths for 7 lifts)",
-  "skiresort.com (length of 7 lifts, 8-seater check)"
- ]
+  "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+    "https://www.ischgl.com/en/winter/operating-times-prices",
+    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+    "https://de.wikipedia.org/wiki/Silvretta_Arena",
+    "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/ski-lifts/",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+  ],
+  "aggregators_used": [
+    "German Wikipedia Silvretta Arena (seats, types, lengths for 7 lifts)",
+    "skiresort.com (length of 7 lifts, 8-seater check)"
+  ]
 }

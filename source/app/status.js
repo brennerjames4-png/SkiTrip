@@ -106,6 +106,15 @@ const skiarlberg={parse:h=>LiveParsers.skiarlberg(h),urls:['https://www.skiarlbe
    return[...LiveParsers.skiarlberg(liveText(p[0]),'lifts'),...LiveParsers.skiarlberg(liveText(p[1]),'slopes')]},min)},
  match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
 
+// ---------- ischgl.com (Silvretta Arena Ischgl/Samnaun: the operator's "Open facilities" pages, 46 lifts and 88 runs) ----------
+// Lifts page every 10 minutes, runs page every 20 (the trip API keeps the runs reading for 20 minutes); matched by the map id (data.json id,
+// lifts_official intermaps_id). Credit: region.json live.credit. Not winter.intermaps.com (robots).
+const ischgl={parse:h=>LiveParsers.ischgl(h),urls:['https://www.ischgl.com/en/winter/silvretta-arena/open-facilities','https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=slope'],minItems:100,
+ fetch(cfg){const u=cfg.urls||ischgl.urls,min=cfg.minItems||ischgl.minItems;
+  return liveVia(async H=>{const p=await Promise.all(u.map(url=>H.get({url,headers:{'Accept-Language':'en'}})));
+   return[...LiveParsers.ischgl(liveText(p[0]),'lifts'),...LiveParsers.ischgl(liveText(p[1]),'slopes')]},min)},
+ match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
+
 // ---------- Lumiplan (Tignes–Val d'Isère: the lift companies' Lumiplay feed; tignes.net as the fallback) ----------
 // Matched by Lumiplan id (data.json id / lifts_official lumiplan_id); tignes.net rows (no ids) by name.
 const lumiplan={parse:j=>LiveParsers.lumiplay(j),urls:['https://public.lumiplay.link/interactive-map/v1/map/2c0c9c6c-8f92-47e1-9840-c150288250ff/dynamicPoiData?lang=en'],minItems:100,
@@ -144,7 +153,7 @@ const les3vallees={parse:h=>LiveParsers.les3vallees(h),
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)).map(x=>x.valley+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan,les3vallees};
+const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
