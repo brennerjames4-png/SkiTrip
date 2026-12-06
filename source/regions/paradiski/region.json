@@ -1,0 +1,289 @@
+{
+ "slug": "paradiski",
+ "name": "Paradiski",
+ "shortName": "Paradiski",
+ "resortName": "Paradiski",
+ "headline": "La Plagne · Les Arcs · Peisey-Vallandry",
+ "headlineShort": "Paradiski",
+ "placesText": "Paradiski: La Plagne (Plagne Centre, Aime 2000, Plagne Bellecôte with Belle Plagne, Plagne 1800, Plagne Villages and Plagne Soleil, Montchavin–Les Coches, Montalbert and Champagny-en-Vanoise), Les Arcs (Arc 1600, 1800, 1950 and 2000, Peisey-Vallandry and Villaroger), linked by the Vanoise Express, and Bourg-Saint-Maurice by the Arc-en-Ciel funicular",
+ "country": "FR",
+ "countries": [
+  "FR"
+ ],
+ "mapVersion": "paradiski-v1",
+ "tz": "Europe/Paris",
+ "origin": {
+  "lat": 45.535,
+  "lon": 6.775
+ },
+ "bbox": {
+  "s": 45.44,
+  "w": 6.615,
+  "n": 45.625,
+  "e": 6.935
+ },
+ "hBase": 500,
+ "difficulty": "fr",
+ "currency": "EUR",
+ "liftOpenDefault": "09:00",
+ "season": {
+  "start": "2026-12-12",
+  "end": "2027-04-24"
+ },
+ "avalanche": {
+  "source": "meteofrance",
+  "regionIds": [
+   "FR-06",
+   "FR-10"
+  ]
+ },
+ "avalancheNote": "FR-06 Haute-Tarentaise and FR-10 Vanoise (Météo-France BRA). Peisey-Nancroix, Montchavin-Les Coches and Montalbert may fall in FR-05 (Beaufortain): no official commune list was found (confirm).",
+ "hidden": true,
+ "showUnconfirmed": true,
+ "weather": {
+  "lat": 45.57209,
+  "lon": 6.83186,
+  "elev": 2127,
+  "name": "Arc 2000",
+  "model": "best_match",
+  "confirm": true,
+  "points": []
+ },
+ "gmSuffix": "Savoie, France",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 26000,
+  "rPhone": 36000,
+  "th": -0.5,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2200,
+  "amp": 800,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Mont Blanc",
+  "from": "Plagne Centre",
+  "to": "Arc 2000"
+ },
+ "areas": [
+  {
+   "name": "Plagne Centre",
+   "label": "Plagne Centre",
+   "town": "Plagne Centre",
+   "dbName": "Plagne Centre",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "Main La Plagne hub (1,970 m): shops, bars and restaurants."
+  },
+  {
+   "name": "Aime 2000",
+   "label": "Aime 2000",
+   "town": "Aime 2000",
+   "dbName": "Aime 2000",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "Highest and most purpose-built of the La Plagne villages."
+  },
+  {
+   "name": "Plagne Bellecôte",
+   "label": "Plagne Bellecôte",
+   "town": "Plagne Bellecôte",
+   "dbName": "Plagne Bellecôte",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "Includes Belle Plagne, Plagne 1800, Plagne Villages and Plagne Soleil."
+  },
+  {
+   "name": "Glacier / Live 3000",
+   "label": "Glacier / Live 3000",
+   "town": "Plagne Bellecôte",
+   "dbName": "Glacier / Live 3000",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "The Bellecôte glacier lifts and runs above La Plagne, to 3,250 m."
+  },
+  {
+   "name": "Montchavin – Les Coches",
+   "label": "Montchavin",
+   "town": "Montchavin",
+   "dbName": "Montchavin – Les Coches",
+   "open": "2026-12-12",
+   "close": "2027-04-17",
+   "notes": "Season listed to 17 Apr 2027 by La Plagne; the lifts' own dates are used where they differ."
+  },
+  {
+   "name": "Montalbert",
+   "label": "Montalbert",
+   "town": "Montalbert",
+   "dbName": "Montalbert",
+   "open": "2026-12-12",
+   "close": "2027-04-17",
+   "notes": "Season listed to 17 Apr 2027 by La Plagne."
+  },
+  {
+   "name": "Champagny-en-Vanoise",
+   "label": "Champagny",
+   "town": "Champagny-en-Vanoise",
+   "dbName": "Champagny-en-Vanoise",
+   "open": "2026-12-12",
+   "close": "2027-04-17",
+   "notes": "Season listed to 17 Apr 2027 by La Plagne."
+  },
+  {
+   "name": "Arc 1600",
+   "label": "Arc 1600",
+   "town": "Arc 1600",
+   "dbName": "Arc 1600",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "Reached from Bourg-Saint-Maurice by the Arc-en-Ciel funicular."
+  },
+  {
+   "name": "Arc 1800",
+   "label": "Arc 1800",
+   "town": "Arc 1800",
+   "dbName": "Arc 1800",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "The middle Arc village; the Folie Douce sits here."
+  },
+  {
+   "name": "Arc 2000",
+   "label": "Arc 2000",
+   "town": "Arc 2000",
+   "dbName": "Arc 2000",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "Includes Arc 1950; the highest Arc village and the Aiguille Rouge side."
+  },
+  {
+   "name": "Peisey-Vallandry",
+   "label": "Peisey-Vallandry",
+   "town": "Peisey-Vallandry",
+   "dbName": "Peisey-Vallandry",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "No dates of its own are published; the Les Arcs dates are used (confirm)."
+  },
+  {
+   "name": "Villaroger",
+   "label": "Villaroger",
+   "town": "Villaroger",
+   "dbName": "Villaroger",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "No dates of its own are published; the Les Arcs dates are used (confirm). New 10-seat gondola from Dec 2025."
+  },
+  {
+   "name": "Vanoise Express",
+   "label": "Vanoise Express",
+   "town": "Peisey-Vallandry",
+   "dbName": "Vanoise Express",
+   "open": "2026-12-12",
+   "close": "2027-04-17",
+   "notes": "The link between the two halves runs only 12 Dec 2026 to 17 Apr 2027; after that each half skis on its own until 24 Apr. Daily hours for 2026/27 are not published yet."
+  },
+  {
+   "name": "Bourg-Saint-Maurice",
+   "label": "Bourg-Saint-Maurice",
+   "town": "Bourg-Saint-Maurice",
+   "dbName": "Bourg-Saint-Maurice",
+   "open": "2026-12-12",
+   "close": "2027-04-24",
+   "notes": "No pistes: the Arc-en-Ciel funicular takes you up to Arc 1600 (7 min). Its dates and hours for 2026/27 are not published yet (confirm)."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Plagne Centre",
+   "area": "Plagne Centre",
+   "town": "Plagne Centre",
+   "resort": "La Plagne"
+  },
+  {
+   "name": "Aime 2000",
+   "area": "Aime 2000",
+   "town": "Aime 2000",
+   "resort": "La Plagne"
+  },
+  {
+   "name": "Plagne Bellecôte",
+   "area": "Plagne Bellecôte",
+   "town": "Plagne Bellecôte",
+   "resort": "La Plagne"
+  },
+  {
+   "name": "Glacier / Live 3000",
+   "area": "Glacier / Live 3000",
+   "town": "Plagne Bellecôte",
+   "resort": "La Plagne"
+  },
+  {
+   "name": "Montchavin – Les Coches",
+   "area": "Montchavin – Les Coches",
+   "town": "Montchavin",
+   "resort": "La Plagne"
+  },
+  {
+   "name": "Montalbert",
+   "area": "Montalbert",
+   "town": "Montalbert",
+   "resort": "La Plagne"
+  },
+  {
+   "name": "Champagny-en-Vanoise",
+   "area": "Champagny-en-Vanoise",
+   "town": "Champagny-en-Vanoise",
+   "resort": "La Plagne"
+  },
+  {
+   "name": "Arc 1600",
+   "area": "Arc 1600",
+   "town": "Arc 1600",
+   "resort": "Les Arcs"
+  },
+  {
+   "name": "Arc 1800",
+   "area": "Arc 1800",
+   "town": "Arc 1800",
+   "resort": "Les Arcs"
+  },
+  {
+   "name": "Arc 2000",
+   "area": "Arc 2000",
+   "town": "Arc 2000",
+   "resort": "Les Arcs"
+  },
+  {
+   "name": "Peisey-Vallandry",
+   "area": "Peisey-Vallandry",
+   "town": "Peisey-Vallandry",
+   "resort": "Les Arcs"
+  },
+  {
+   "name": "Villaroger",
+   "area": "Villaroger",
+   "town": "Villaroger",
+   "resort": "Les Arcs"
+  },
+  {
+   "name": "Vanoise Express",
+   "area": "Vanoise Express",
+   "town": "Peisey-Vallandry",
+   "resort": "Paradiski",
+   "liftsOnly": true
+  },
+  {
+   "name": "Bourg-Saint-Maurice",
+   "area": "Bourg-Saint-Maurice",
+   "town": "Bourg-Saint-Maurice",
+   "resort": "Les Arcs",
+   "liftsOnly": true
+  }
+ ],
+ "seasonNote": "Season 12 Dec 2026 to 24 Apr 2027 in both halves. The Vanoise Express link between La Plagne and Les Arcs runs only 12 Dec to 17 Apr 2027, and Montchavin–Les Coches, Montalbert and Champagny are listed to 17 Apr; after that each half skis on its own. Opening is staged (about 70% of La Plagne is open by mid-December), so not every lift runs on day one. Daily lift hours for 2026/27 and the Vanoise Express and funicular timetables are not published before the season: the map shows what is marked unconfirmed.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run names and colours follow the official La Plagne run list (ouvertures.la-plagne.com) and the Les Arcs run list (lesarcs.com); lift altitudes and lengths come from the La Plagne opening-page data file, the Les Arcs lifts from the Les Arcs lift list, and seats from skiresort.com. Buses and links from the official 2026/27 timetables. Terrain is the IGN RGE ALTI elevation model (IGN, Géoplateforme, Licence Ouverte 2.0) for run gradients and Copernicus GLO-30 for the map surface (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Avalanche bulletins: Météo-France, Licence Ouverte 2.0. Many huts open with the lifts, so call ahead."
+}

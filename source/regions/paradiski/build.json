@@ -1,0 +1,125 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). step: terrain grid (m). liftAreas: empty (the official lists do not number lifts; lifts keep their research sub_area). numberedAreas: none (runs are not numbered; they match by OSM id, then name inside the sub-area). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints). walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "step": 50,
+ "liftAreas": {},
+ "numberedAreas": [],
+ "liftCloseDefault": "16:30",
+ "villages": [],
+ "towns": [
+  {
+   "n": "Plagne Centre",
+   "lat": 45.50588,
+   "lon": 6.67436,
+   "k": "town"
+  },
+  {
+   "n": "Aime 2000",
+   "lat": 45.50711,
+   "lon": 6.66829,
+   "k": "town"
+  },
+  {
+   "n": "Plagne Bellecôte",
+   "lat": 45.51373,
+   "lon": 6.69759,
+   "k": "town"
+  },
+  {
+   "n": "Belle Plagne",
+   "lat": 45.5098,
+   "lon": 6.70235,
+   "k": "town"
+  },
+  {
+   "n": "Plagne 1800",
+   "lat": 45.51254,
+   "lon": 6.67768,
+   "k": "town"
+  },
+  {
+   "n": "Plagne Villages",
+   "lat": 45.50804,
+   "lon": 6.68711,
+   "k": "town"
+  },
+  {
+   "n": "Montchavin",
+   "lat": 45.55989,
+   "lon": 6.73656,
+   "k": "town"
+  },
+  {
+   "n": "Les Coches",
+   "lat": 45.55403,
+   "lon": 6.73239,
+   "k": "town"
+  },
+  {
+   "n": "Montalbert",
+   "lat": 45.53491,
+   "lon": 6.635,
+   "k": "town"
+  },
+  {
+   "n": "Champagny-en-Vanoise",
+   "lat": 45.45162,
+   "lon": 6.76936,
+   "k": "town"
+  },
+  {
+   "n": "Arc 1600",
+   "lat": 45.59413,
+   "lon": 6.79462,
+   "k": "town"
+  },
+  {
+   "n": "Arc 1800",
+   "lat": 45.5734,
+   "lon": 6.77879,
+   "k": "town"
+  },
+  {
+   "n": "Arc 1950",
+   "lat": 45.57244,
+   "lon": 6.82761,
+   "k": "town"
+  },
+  {
+   "n": "Arc 2000",
+   "lat": 45.57209,
+   "lon": 6.83186,
+   "k": "town"
+  },
+  {
+   "n": "Peisey-Vallandry",
+   "lat": 45.55642,
+   "lon": 6.76217,
+   "k": "town"
+  },
+  {
+   "n": "Villaroger",
+   "lat": 45.59142,
+   "lon": 6.87444,
+   "k": "town"
+  },
+  {
+   "n": "Bourg-Saint-Maurice",
+   "lat": 45.61861,
+   "lon": 6.76953,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1000,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 22,
+ "peakSpacingM": 2000,
+ "stopWords": [
+  "piste",
+  "liaison",
+  "retour",
+  "variante"
+ ]
+}
