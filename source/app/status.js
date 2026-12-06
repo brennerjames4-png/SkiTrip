@@ -144,7 +144,30 @@ const les3vallees={parse:h=>LiveParsers.les3vallees(h),
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)).map(x=>x.valley+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan,les3vallees};
+// ---------- Paradiski (La Plagne: the Lumiplay map feed; Les Arcs: the lesarcs.com page) ----------
+// Read ONCE A DAY, after 09:45 Paris time, by the trip API only (plan section 7: both tourist offices' terms restrict reuse;
+// region.json live.every = "daily"). Never fetched from the phone. La Plagne lifts and runs are matched by the Lumiplay id
+// (data.json "id" = lifts_official lumiplan_id), Les Arcs ones by sector + name (LiveParsers.match3v, cfg.valleys maps a page
+// sector to the map's sub-areas; only Les Arcs things go through it, so an Arcs row never lands on a La Plagne lift of the same name,
+// e.g. "Arpette"). The Vanoise Express has no source: it keeps the season calendar. Off season and Closed while the calendar says
+// closed keep the calendar, as in Les 3 Vallées.
+const paradiski={parse:h=>LiveParsers.paradiskiArcs(h),
+ async fetch(){const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative({action:'lift_status',region:REG.slug}):LIVE_SERVER?await api('lift_status',{region:REG.slug}):null;
+  if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.readAt=r.at;return items},
+ match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),byId=new Map(),arcsAreas=new Set(Object.values(cfg.valleys||{}).flat());
+  items.forEach(x=>{if(x.src==='lumi')byId.set(x.kind+':'+x.id,x)});
+  liftObjs.forEach((o,i)=>{const id=liftLiveId(o.L),x=id&&byId.get('lifts:'+id);if(x&&x.open!=null&&(x.open||liftOpen(o.L,day)))lifts.set(i,liveV(x))});
+  runs.forEach(o=>{const id=runLiveId(o.r),x=id&&byId.get('slopes:'+id);if(x&&x.open!=null&&(x.open||runOpen(o,day)))rs.set(o.i,{open:x.open,via:'run'})});
+  const arcs=items.filter(x=>x.src==='arcs'),m=LiveParsers.match3v(arcs,[...liftObjs.filter(o=>arcsAreas.has(o.L.a)).map(o=>({kind:'lifts',i:liftObjs.indexOf(o),name:o.L.n,area:o.L.a,type:o.L.t})),
+   ...runs.filter(o=>o.r.n&&arcsAreas.has(o.r.a)).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
+  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x))});
+  m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'})});
+  liftObjs.forEach((o,i)=>{const v=lifts.get(i);c.lifts[1]++;if(v?v.open:liftOpen(o.L,day))c.lifts[0]++});
+  const rep=new Map();runs.forEach(o=>{if(!o.r.n||(typeof isShared==='function'&&isShared(o.r)))return;const k=runKey(o.r),p=rep.get(k);if(!p||o.r.L>p.r.L)rep.set(k,o)});
+  rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
+  c.unmatched=arcs.filter(x=>!m.used.has(x)).map(x=>x.valley+': '+x.name);
+  return{lifts,runs:rs,counts:c}}};
+const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,lumiplan,les3vallees,paradiski};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];

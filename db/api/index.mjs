@@ -253,7 +253,28 @@ function match3v(rows,things,cfg){cfg=cfg||{};const valleyOf=new Map(),idx=new M
   (t.kind==='lifts'?out.lifts:out.runs).set(t.i,c[0]);c.forEach(x=>out.used.add(x))});
  return out}
 
-return{skipasslivigno,skiarlberg,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un}})();
+// Paradiski (La Plagne + Les Arcs): two sources, read once a day by the trip API only (plan section 7: both tourist offices' terms
+// restrict reuse). (1) La Plagne: the Lumiplay map feed .../map/<id>/dynamicPoiData, {poi:[{id, lifts:[{id, openingStatus, openings}],
+// trails:[...]}]}: rows {src:'lumi', kind, id} matched by the Lumiplay id (lifts_official lumiplan_id). The Les Arcs lifts are not in
+// that reply. (2) Les Arcs: the lesarcs.com page (server-rendered; per sector an accordion of li.LiveSkiLiftItem, data-item-type lift /
+// trail, name, opening times, LiveSkiLiftItem-status data-status): rows {src:'arcs', kind, valley: sector, name, type|diff}, matched by
+// sector + name (match3v). data-is-open is true on every trail even when closed: only data-status counts ("closed"; the value for an
+// open item was not seen yet, 6 Dec 2026, pre-season: "open" is read as open, anything else as no information).
+function paradiskiLumi(body){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ const out=[];((j&&j.poi)||[]).forEach(s=>[['lifts','lifts'],['trails','slopes']].forEach(([k,kind])=>(s[k]||[]).forEach(it=>{
+  const t=(it.openings||[])[0];out.push({src:'lumi',kind,id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:typeof t==='string'?t:''})})));
+ return out}
+const PD_ICON=[[/funicular|gondola|cabin|cable/,'g'],[/chairlift|chair/,'c'],[/carpet|tapis/,'m'],[/tow|drag|button|platter|surface|ski-?lift/,'s']];
+function paradiskiArcs(html){const h=String(html||''),out=[],marks=[...h.matchAll(/LiveSkiLiftsSector-name[^>]*>([^<]*)<|<li class="LiveSkiLiftItem"/g)];let sector='';
+ marks.forEach((m,k)=>{if(m[1]!==undefined){sector=un(m[1]).trim();return}
+  const seg=h.slice(m.index,k+1<marks.length?marks[k+1].index:h.length),ty=(seg.match(/data-item-type="(\w+)"/)||[])[1],nm=seg.match(/LiveSkiLiftItem-name">([^<]*)</);if(!nm||!sector)return;
+  const tm=[...seg.matchAll(/<time datetime="(\d{1,2}):(\d\d)"/g)],hrs=tm.length>=2?`${tm[0][1].padStart(2,'0')}:${tm[0][2]} - ${tm[1][1].padStart(2,'0')}:${tm[1][2]}`:'';
+  const st=(seg.match(/LiveSkiLiftItem-status"\s+data-status="([^"]*)"/)||[])[1]||'',open=st==='closed'?false:st==='open'?true:null;
+  if(ty==='lift'){const ic=(seg.match(/#([a-z-]+?)(?:-fill)?"/)||[])[1]||'',t=(PD_ICON.find(([re])=>re.test(ic))||[])[1]||'';out.push({src:'arcs',kind:'lifts',valley:sector,name:un(nm[1]).trim(),open,state:st,hrs,type:t})}
+  else if(ty==='trail'&&/DOWNHILL_SKIING/.test(seg)){const c=(seg.match(/data-trail-color="(\w+)"/)||[])[1]||'';out.push({src:'arcs',kind:'slopes',valley:sector,name:un(nm[1]).trim(),open,state:st,hrs,diff:{green:'G',blue:'B',red:'R',black:'K'}[c]||''})}});
+ return out}
+
+return{skipasslivigno,skiarlberg,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
 // ---- end live_parsers.js ----
 const UA = { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' };
 const getText = (u, o = {}) => fetch(u, { ...o, headers: { ...UA, ...(o.headers || {}) } }).then(r => r.ok ? r.text() : '');
@@ -286,6 +307,16 @@ const LIVE_SOURCES = {
   'les-3-vallees': { every: 'daily', after: '09:45', tz: 'Europe/Paris', tries: 2, retryMin: 60,
     ok: rows => rows.filter(x => x.kind === 'lifts').length >= 140 && rows.filter(x => x.kind === 'slopes').length >= 340,
     read: async () => LiveParsers.les3vallees(await getText('https://www.les3vallees.com/en/live/lifts-and-trails-opening', { signal: AbortSignal.timeout(20000) })) },
+  // Paradiski: La Plagne from Lumiplan's Lumiplay map feed (public JSON), Les Arcs / Peisey-Vallandry from the lesarcs.com live page.
+  // Both tourist offices' terms restrict reuse, so (like Les 3 Vallées) it is read at most ONCE A DAY, after 09:45 Paris time, with
+  // one retry an hour after a failed try (liveDaily). Lumiplay 77 lifts + Arcs 52 lifts and 115 runs (6 Dec 2026, pre-season).
+  paradiski: { every: 'daily', after: '09:45', tz: 'Europe/Paris', tries: 2, retryMin: 60,
+    ok: rows => rows.filter(x => x.src === 'lumi' && x.kind === 'lifts').length >= 60 && rows.filter(x => x.src === 'arcs' && x.kind === 'lifts').length >= 40,
+    read: async () => {
+      const sig = () => ({ signal: AbortSignal.timeout(20000) });
+      const [l, a] = await Promise.all([getText(LUMI + 'e6302a83-ce5b-4717-bab8-4f282b1083d7/dynamicPoiData?lang=en', sig()), getText('https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts', sig())]);
+      return [...LiveParsers.paradiskiLumi(l), ...LiveParsers.paradiskiArcs(a)];
+    } },
 };
 // ---- wxpoint.js (copy of source/app/wxpoint.js + region.json weather: edit those, then run `node db/sync_wx.mjs`) ----
 // ---------- weather at your point: the area's weather profile (pure functions, no DOM) ----------

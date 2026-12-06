@@ -581,5 +581,37 @@
    6.95
   ]
  ],
- "gpsExcludeNote": "Tignes (south-east corner) and the foot of La Rosière (north-east) lie inside the terrain box; their pistes are not drawn and GPS there does not count as inside Paradiski."
+ "gpsExcludeNote": "Tignes (south-east corner) and the foot of La Rosière (north-east) lie inside the terrain box; their pistes are not drawn and GPS there does not count as inside Paradiski.",
+ "live": {
+  "adapter": "paradiski",
+  "source": "https://public.lumiplay.link/interactive-map/v1/map/e6302a83-ce5b-4717-bab8-4f282b1083d7/dynamicPoiData (La Plagne) and https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts (Les Arcs, Peisey-Vallandry, Villaroger)",
+  "credit": "La Plagne (Lumiplan / Lumiplay map feed) and Les Arcs (lesarcs.com)",
+  "every": "daily",
+  "after": "09:45",
+  "minItems": 400,
+  "valleys": {
+   "ARC 1600": [
+    "Arc 1600",
+    "Bourg-Saint-Maurice"
+   ],
+   "ARC 1800": [
+    "Arc 1800"
+   ],
+   "ARC 2000": [
+    "Arc 2000"
+   ],
+   "PEISEY-VALLANDRY": [
+    "Peisey-Vallandry"
+   ],
+   "VILLAROGER": [
+    "Villaroger"
+   ]
+  },
+  "alias": {
+   "Funiculaire Arc-en-Ciel (Les Arcs Express)": "Funiculaire",
+   "Saint-Jacques": "St Jacques",
+   "Pré-Saint-Esprit": "Pre St Esprit"
+  },
+  "note": "La Plagne lifts and runs are matched by the Lumiplay id (data.json id); the Les Arcs page has no ids, so its items are matched by sector and name. The Vanoise Express has no live source and keeps its season calendar."
+ }
 }

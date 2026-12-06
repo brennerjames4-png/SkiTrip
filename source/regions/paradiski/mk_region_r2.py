@@ -50,6 +50,11 @@ T = [("la-plagne", "La Plagne", ["Plagne Centre", "Aime 2000", "Plagne Bellecôt
 reg['bookingTowns'] = [dict(key=k, title=t, subAreas=sa, mapTown=mt, levels=dict(mix(sa), how=HOW), desc=d, stays=[dict(name=n, booking=b, airbnb=a) for n, b, a in stays]) for k, t, sa, mt, d, stays in T]
 reg['gpsExclude'] = [[45.40, 6.865, 45.51, 6.95], [45.60, 6.835, 45.70, 6.95]]
 reg['gpsExcludeNote'] = "Tignes (south-east corner) and the foot of La Rosière (north-east) lie inside the terrain box; their pistes are not drawn and GPS there does not count as inside Paradiski."
+reg['live'] = {"adapter": "paradiski", "source": "https://public.lumiplay.link/interactive-map/v1/map/e6302a83-ce5b-4717-bab8-4f282b1083d7/dynamicPoiData (La Plagne) and https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts (Les Arcs, Peisey-Vallandry, Villaroger)",
+  "credit": "La Plagne (Lumiplan / Lumiplay map feed) and Les Arcs (lesarcs.com)", "every": "daily", "after": "09:45", "minItems": 400,
+  "valleys": {"ARC 1600": ["Arc 1600", "Bourg-Saint-Maurice"], "ARC 1800": ["Arc 1800"], "ARC 2000": ["Arc 2000"], "PEISEY-VALLANDRY": ["Peisey-Vallandry"], "VILLAROGER": ["Villaroger"]},
+  "alias": {"Funiculaire Arc-en-Ciel (Les Arcs Express)": "Funiculaire", "Saint-Jacques": "St Jacques", "Pr\u00e9-Saint-Esprit": "Pre St Esprit"},
+  "note": "La Plagne lifts and runs are matched by the Lumiplay id (data.json id); the Les Arcs page has no ids, so its items are matched by sector and name. The Vanoise Express has no live source and keeps its season calendar."}
 json.dump(reg, open(H / 'region.json', 'w'), ensure_ascii=False, indent=1)
 for b in reg['bookingTowns']: print(b['key'], b['levels'])
 print(reg['camera'])

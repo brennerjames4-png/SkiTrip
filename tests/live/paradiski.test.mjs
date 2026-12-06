@@ -1,0 +1,77 @@
+// Paradiski live status: the two parsers on real feed samples (6 Dec 2026, pre-season), the ids and names against the built area, and
+// the trip API's once-a-day rule (no request to either source when the database is out of reach or before 09:45 Paris time).
+// node --test tests/live/paradiski.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const P = require('../../source/app/live_parsers.js');
+const fx = n => fs.readFileSync(new URL('./fixtures/' + n, import.meta.url), 'utf8');
+const R = n => JSON.parse(fs.readFileSync(new URL('../../source/regions/paradiski/' + n, import.meta.url), 'utf8'));
+const D = R('data.json'), cfg = R('region.json').live;
+const lumi = P.paradiskiLumi(fx('paradiski_lumiplay_dynamic.json')), arcs = P.paradiskiArcs(fx('paradiski_lesarcs_live.html'));
+
+test('Lumiplay feed (La Plagne): 297 rows, 77 lifts, 220 runs, ids as text, states kept', () => {
+  assert.equal(lumi.length, 297); assert.equal(lumi.filter(x => x.kind === 'lifts').length, 77); assert.equal(lumi.filter(x => x.kind === 'slopes').length, 220);
+  assert.ok(lumi.every(x => x.src === 'lumi' && /^\d+$/.test(x.id) && typeof x.open === 'boolean' || x.open === null));
+  assert.equal(lumi.filter(x => x.kind === 'lifts' && x.open).length, 7); assert.equal(lumi.filter(x => x.kind === 'slopes' && x.open).length, 21);
+  assert.equal(lumi.filter(x => x.state === 'OUT_OF_PERIOD').length, 268); assert.equal(lumi.filter(x => x.state === 'CLOSED' && x.open === false).length, 1);
+  assert.deepEqual(P.paradiskiLumi(''), []); assert.deepEqual(P.paradiskiLumi('{"poi":[]}'), []); assert.deepEqual(P.paradiskiLumi('not json'), []);
+});
+
+test('lesarcs.com page: 52 lifts and 115 runs in 5 sectors, closed before the season, opening times, lift type letters where the icon names one', () => {
+  assert.equal(arcs.length, 167); assert.equal(arcs.filter(x => x.kind === 'lifts').length, 52); assert.equal(arcs.filter(x => x.kind === 'slopes').length, 115);
+  assert.deepEqual([...new Set(arcs.map(x => x.valley))].sort(), ['ARC 1600', 'ARC 1800', 'ARC 2000', 'PEISEY-VALLANDRY', 'VILLAROGER']);
+  assert.deepEqual(arcs[0], { src: 'arcs', kind: 'lifts', valley: 'ARC 1600', name: 'Funiculaire', open: false, state: 'closed', hrs: '07:30 - 21:00', type: 'g' });
+  assert.ok(arcs.filter(x => x.kind === 'lifts' && x.type).every(x => /^[gcsm]$/.test(x.type)));
+  assert.deepEqual(arcs.filter(x => x.kind === 'lifts' && !x.type).map(x => x.name), ['Dahu', 'Aiguille Rouge'], 'icons the page does not name a type for');
+  assert.ok(arcs.every(x => x.open === false), 'before the season every item says closed');
+  assert.deepEqual(P.paradiskiArcs(''), []); assert.deepEqual(P.paradiskiArcs('<html>maintenance</html>'), []);
+});
+
+test('the built area: every La Plagne lift and run id is on the Lumiplay feed', () => {
+  const lid = new Set(lumi.filter(x => x.kind === 'lifts').map(x => x.id)), rid = new Set(lumi.filter(x => x.kind === 'slopes').map(x => x.id));
+  const wl = D.lifts.filter(l => l.id), wr = D.runs.filter(r => r.id);
+  assert.equal(wl.length, 69); assert.ok(wl.every(l => lid.has(l.id)), 'lift ids not on the feed: ' + wl.filter(l => !lid.has(l.id)).map(l => l.n));
+  assert.ok(wr.length >= 200); assert.ok(wr.every(r => rid.has(r.id)), 'run ids not on the feed');
+  assert.equal(new Set(wl.map(l => l.id)).size, 69, 'one map lift per id');
+});
+
+test('the built area: Les Arcs, Peisey-Vallandry and Villaroger lifts match the page by sector and name; nothing leaks onto La Plagne', () => {
+  const A = new Set(Object.values(cfg.valleys).flat());
+  const things = [...D.lifts.map((L, i) => ({ kind: 'lifts', i, name: L.n, area: L.a, type: L.t })).filter(t => A.has(t.area)),
+    ...D.runs.map((r, i) => ({ kind: 'slopes', i, name: r.n, area: r.a, diff: r.k })).filter(t => t.name && A.has(t.area))];
+  const m = P.match3v(arcs, things, cfg), nl = things.filter(t => t.kind === 'lifts').length;
+  assert.equal(nl, 47); assert.equal(m.lifts.size, 47, 'unmatched: ' + things.filter(t => t.kind === 'lifts' && !m.lifts.has(t.i)).map(t => t.name));
+  assert.ok(m.runs.size >= 340, 'runs matched: ' + m.runs.size);
+  assert.ok([...m.lifts.keys()].every(i => A.has(D.lifts[i].a)) && [...m.runs.keys()].every(i => A.has(D.runs[i].a)));
+  // the funicular is called "Funiculaire" on the page: the alias in region.json live
+  const f = things.find(t => /^Funiculaire/.test(t.name)); assert.equal(m.lifts.get(f.i).name, 'Funiculaire');
+  // both Arpettes: the page's Arc 1600 one goes to the Arc 1600 lift, never to La Plagne's
+  const ar = D.lifts.map((L, i) => [L, i]).filter(([L]) => L.n === 'Arpette');
+  assert.equal(ar.length, 2); ar.forEach(([L, i]) => assert.equal(m.lifts.has(i), L.a === 'Arc 1600'));
+});
+
+test('region.json live block: daily, after 09:45, the sectors map onto sub-areas that exist', () => {
+  assert.equal(cfg.adapter, 'paradiski'); assert.equal(cfg.every, 'daily'); assert.equal(cfg.after, '09:45');
+  const areas = new Set(D.lifts.map(l => l.a)); Object.values(cfg.valleys).flat().forEach(a => assert.ok(areas.has(a), a));
+});
+
+// ---- the trip API: the once-a-day rule (the daily read itself runs against Postgres in daily.test.mjs) ----
+let calls = [];
+globalThis.fetch = async (u, o = {}) => { u = String(u); calls.push(u); return new Response('', { status: 503 }); };
+process.env.DATABASE_URL = 'postgresql://u:p@fake.test/db';
+const api = (await import('../../db/api/index.mjs')).default;
+const call = async body => { const r = await api.fetch(new Request('https://fn.test/', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'capacitor://localhost' }, body: JSON.stringify({ action: 'lift_status', ...body }) })); return [r.status, await r.json()]; };
+
+test('lift_status for paradiski: never reads lumiplay or lesarcs.com when the database is out of reach, nor before 09:45', async () => {
+  const real = Date.now; Date.now = () => Date.parse('2026-12-15T10:30:00Z');   // 11:30 in Paris
+  try {
+    const n = calls.length, [s] = await call({ region: 'paradiski' });
+    assert.equal(s, 500); assert.ok(calls.slice(n).every(c => !/lumiplay|lesarcs/.test(c)), 'no request to either source');
+    Date.now = () => Date.parse('2026-12-15T08:00:00Z');   // 09:00 in Paris
+    const m = calls.length, [s2, j2] = await call({ region: 'paradiski' });
+    assert.equal(s2, 503); assert.equal(j2.error, 'Live status is checked once a day after 09:45'); assert.equal(calls.length, m);
+  } finally { Date.now = real; }
+});
