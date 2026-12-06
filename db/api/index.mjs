@@ -785,8 +785,10 @@ const SnowRules=(()=>{
 // Loaded in the page (inlined by pipeline/assemble.py after snowrules.js, before cond.js), by node for tests/conditions, and
 // copied into the trip API by `node db/sync_conditions.mjs` (the API fetches and parses; the phone re-checks).
 //
-//  - SOURCES: one entry per bulletin feed (Euregio, AINEVA, LWD Vorarlberg, Météo-France via the EAWS aggregate): URLs for a
+//  - SOURCES: one entry per bulletin feed (Euregio, AINEVA, LWD Vorarlberg, Météo-France via the EAWS aggregate, SLF): URLs for a
 //    given time, issuer and licence per region, and whether its prose may be shown (Vorarlberg: no licence found, so facts only).
+//    `ids` is the pattern of the EAWS region IDs the feed owns: sourceFor() routes each of an area's region IDs to the one listed
+//    source that owns it, and an ID no listed source owns gets no bulletin (fail closed). SLF: docs/five-more-areas/SLF.md.
 //  - parse(json, source, regionIds): CAAMLv6 -> compact bulletins, only the ones naming one of the area's regions, regions
 //    cut down to the area's. Elevation bounds are kept as given ("2000", "treeline", or none).
 //  - brief(...): the compact JSON the trip API's `conditions` action returns (and the dev fixture mode builds on the phone).
@@ -809,25 +811,31 @@ const Avalanche=(()=>{
  const GEAR='Off-piste: carry an avalanche transceiver, shovel and probe and know how to use them. In Italy this is required by law in avalanche terrain.';
  const GUIDE='This is not a substitute for a qualified mountain guide.';
  const NONE='No current avalanche bulletin';
- // local calendar date (YYYY-MM-DD) of ms in time zone tz
- const ymd=(ms,tz)=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:tz||'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms))}catch(e){return new Date(ms).toISOString().slice(0,10)}};
- const localHour=(ms,tz)=>{try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz||'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms)).split(':');return +p[0]+p[1]/60}catch(e){return new Date(ms).getUTCHours()+1}};
+ // local calendar date (YYYY-MM-DD) of ms in time zone tz. No time zone is an error, never a silent default (an area without
+ // `tz` would be dated in the wrong country): assess() fails closed for such an area, callers that mean UTC pass 'UTC'
+ const NOTZ=tz=>{if(!tz)throw new Error('no time zone')};
+ const ymd=(ms,tz)=>{NOTZ(tz);try{return new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms))}catch(e){return new Date(ms).toISOString().slice(0,10)}};
+ const localHour=(ms,tz)=>{NOTZ(tz);try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms)).split(':');return +p[0]+p[1]/60}catch(e){return new Date(ms).getUTCHours()+1}};
  const addDay=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10);
  // ---- sources (sources.md) ----
  const EUREGIO_LIC={name:'CC BY 4.0',url:'https://avalanche.report/more/open-data'};
  const SOURCES={
-  euregio:{name:'Euregio avalanche report',prose:true,
+  euregio:{name:'Euregio avalanche report',prose:true,ids:/^(AT-07|IT-32)(-|$)/,
    urls:()=>['https://avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json'],
    issuer:id=>/^IT-32-TN/.test(id)?'Avalanche Warning Service of the Autonomous Province of Trento':/^IT-32-BZ/.test(id)?'Avalanche Warning Service of South Tyrol':'Avalanche Warning Service of the Province of Tyrol',
    link:d=>`https://avalanche.report/simple/${d}/EUREGIO_en.html`,lic:EUREGIO_LIC,
    credit:'Avalanche bulletin: Euregio avalanche report (Avalanche Warning Services of Tyrol and of the Autonomous Province of Trento), CC BY 4.0, shown unchanged; not endorsed by them.'},
-  aineva:{name:'AINEVA',prose:true,
-   // "latest" turns to tomorrow's bulletin at 17:00 although it is valid from midnight: today's dated file too
-   urls:(now,tz)=>['https://bollettini.aineva.it/albina_files/latest/IT-25_en_CAAMLv6.json',`https://bollettini.aineva.it/albina_files/${ymd(now,tz)}/${ymd(now,tz)}_IT-25_en_CAAMLv6.json`],
-   issuer:()=>'Centro Nivometeorologico of ARPA Lombardia (via AINEVA)',link:()=>'https://bollettini.aineva.it/bulletin/latest',
+  // AINEVA's albina feed, one file per EAWS region group: IT-25 Lombardia (Livigno), IT-23 Valle d'Aosta (Cervinia, Valtournenche)
+  aineva:{name:'AINEVA',prose:true,ids:/^IT-(23|25)(-|$)/,
+   // "latest" turns to tomorrow's bulletin at 17:00 although it is valid from midnight: today's dated file too. One pair of
+   // files per region group the area's IDs name (IT-25 when called without IDs, as before)
+   urls:(now,tz,ids)=>{const g=[...new Set((ids||[]).map(id=>(/^IT-(23|25)(-|$)/.exec(id)||[])[0]).filter(Boolean).map(x=>x.replace(/-$/,'')))],d=ymd(now,tz);
+    return(g.length?g:['IT-25']).flatMap(x=>[`https://bollettini.aineva.it/albina_files/latest/${x}_en_CAAMLv6.json`,`https://bollettini.aineva.it/albina_files/${d}/${d}_${x}_en_CAAMLv6.json`])},
+   issuer:id=>/^IT-23/.test(id||'')?"Ufficio neve e valanghe of the Autonomous Region of Valle d'Aosta (via AINEVA)":'Centro Nivometeorologico of ARPA Lombardia (via AINEVA)',link:()=>'https://bollettini.aineva.it/bulletin/latest',
+   credits:[[/^IT-23/,"Avalanche bulletin: Ufficio neve e valanghe of the Autonomous Region of Valle d'Aosta via AINEVA, CC BY 4.0, shown unchanged; not endorsed by them."]],
    lic:{name:'CC BY 4.0',url:'https://bollettini.aineva.it/content/more/open-data/en.html'},
    credit:'Avalanche bulletin: Centro Nivometeorologico of ARPA Lombardia via AINEVA, CC BY 4.0, shown unchanged; not endorsed by them.'},
-  'at-08':{name:'LWD Vorarlberg',prose:false,   // no reuse licence found (sources.md §3): structured facts only, link to its portal
+  'at-08':{name:'LWD Vorarlberg',prose:false,ids:/^AT-08(-|$)/,   // no reuse licence found (sources.md §3): structured facts only, link to its portal
    urls:()=>['https://static.at-08.lawinen-warnung.eu/bulletins/latest/AT-08_en_CAAMLv6.json'],
    issuer:()=>'Avalanche Warning Service of Vorarlberg (LWD, Landeswarnzentrale Vorarlberg)',link:()=>'https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_en.html',
    lic:{name:'facts only; read the full report on its site',url:'https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_en.html'},
@@ -837,16 +845,29 @@ const Avalanche=(()=>{
   // tendency). Never files.data.gouv.fr (robots.txt disallows it). A Météo-France API adapter would plug in here: a source
   // 'meteofrance-api' with urls() for DonneesPubliquesBRA (key from the Neon Function's environment) and a parse step from the
   // BRA XML (CARTOUCHERISQUE/RISQUE, PENTE, SitAvalTyp) into the same compact bulletin shape as parse() below.
-  meteofrance:{name:'Météo-France (BRA)',prose:false,
+  meteofrance:{name:'Météo-France (BRA)',prose:false,ids:/^FR-/,
    urls:(now,tz)=>{const d=ymd(now,tz);return[`https://static.avalanche.report/eaws_bulletins/${d}/${d}-FR.json`,`https://static.avalanche.report/eaws_bulletins/${addDay(d,1)}/${addDay(d,1)}-FR.json`]},
    issuer:()=>'Météo-France',link:()=>'https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche',
    lic:{name:'Licence Ouverte 2.0, Source: Météo-France',url:'https://www.data.gouv.fr/datasets/archive-des-bulletins-avalanches'},
-   credit:'Avalanche danger for the French areas: Source: Météo-France (BRA), Licence Ouverte 2.0, via the EAWS aggregate on avalanche.report; only the ratings and most exposed aspects are shown.'}};
+   credit:'Avalanche danger for the French areas: Source: Météo-France (BRA), Licence Ouverte 2.0, via the EAWS aggregate on avalanche.report; only the ratings and most exposed aspects are shown.'},
+  // SLF, Switzerland: open CAAMLv6 API, no key, CC BY 4.0 (docs/five-more-areas/SLF.md). One bulletin per micro-region (CH-4222).
+  // Its own shape: no highlights or avalancheActivity; the danger description is each problem's comment and the tendency is
+  // comment-only (slfText). Issued 17:00 local, valid to 17:00 the next day; an 08:00 update only on some days.
+  slf:{name:'SLF avalanche bulletin',prose:true,slfText:true,ids:/^CH-/,
+   urls:()=>['https://aws.slf.ch/api/bulletin/caaml/v5/en/json'],
+   issuer:()=>'WSL Institute for Snow and Avalanche Research SLF',link:()=>'https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/',
+   lic:{name:'CC BY 4.0',url:'https://www.slf.ch/en/services-and-products/slf-data-service/'},
+   credit:'Avalanche bulletin: WSL Institute for Snow and Avalanche Research SLF (www.slf.ch), CC BY 4.0, shown unchanged; not endorsed by them.'}};
  // names for regions a feed gives without one (the EAWS aggregate's French massifs)
  const RNAME={'FR-06':'Haute-Tarentaise','FR-09':'Maurienne','FR-10':'Vanoise','FR-11':'Haute-Maurienne'};
  const srcList=s=>Array.isArray(s)?s:s?[s]:[];
- // which feed covers a region (Arlberg uses two)
- const sourceFor=(av,id)=>{const L=srcList(av.source);if(L.length===1)return L[0];if(/^AT-08/.test(id)&&L.includes('at-08'))return'at-08';return L.find(s=>s!=='at-08')||L[0]};
+ // which of the area's listed feeds covers a region ID (Arlberg uses two, Ischgl–Samnaun euregio + slf): the one whose `ids`
+ // own it, else null = no bulletin for that region (fail closed: the area shows "No current avalanche bulletin")
+ const sourceFor=(av,id)=>{const L=srcList(av&&av.source);return L.find(s=>Object.prototype.hasOwnProperty.call(SOURCES,s)&&typeof id==='string'&&SOURCES[s].ids.test(id))||null};
+ const idsFor=(av,s)=>((av&&av.regionIds)||[]).filter(id=>sourceFor(av,id)===s);
+ // the attribution lines for an area: per source, the line of the region group its IDs are in (AINEVA: Lombardia or Valle d'Aosta)
+ const credits=av=>[...new Set(srcList(av&&av.source).flatMap(s=>{const S=SOURCES[s];if(!S)return[];
+   return idsFor(av,s).map(id=>((S.credits||[]).find(c=>c[0].test(id))||[0,S.credit])[1])}).filter(Boolean))];
 
  // ---- parsing ----
  const bound=v=>v==null||v===''?null:/^\d+$/.test(String(v))?+v:String(v);   // metres, or "treeline"
@@ -866,6 +887,8 @@ const Avalanche=(()=>{
    // official prose, unchanged (line breaks kept, markup removed), only where its licence allows showing it
    if(S.prose){const t={hl:text(b.highlights),actHl:text(b.avalancheActivity&&b.avalancheActivity.highlights),act:text(b.avalancheActivity&&b.avalancheActivity.comment),
      snow:text(b.snowpackStructure&&b.snowpackStructure.comment),tendHl:(Array.isArray(b.tendency)?b.tendency:[]).map(x=>text(x&&x.highlights)).filter(Boolean).join('\n')||null};
+    if(S.slfText){const pc=(b.avalancheProblems||[]).map(p=>text(p&&p.comment)).filter(Boolean);if(!t.act&&pc.length)t.act=[...new Set(pc)].join('\n\n');
+     if(!t.tendHl)t.tendHl=(Array.isArray(b.tendency)?b.tendency:[]).map(x=>text(x&&x.comment)).filter(Boolean).join('\n')||null}
     for(const k in t)if(t[k]==null)delete t[k];if(Object.keys(t).length)d.text=t}
    if(!d.id||d.pub==null||d.from==null||d.to==null)continue;   // without times a bulletin can never count as current
    out.push(d)}
@@ -887,7 +910,9 @@ const Avalanche=(()=>{
  // area: {slug, tz, avalanche:{source, regionIds}, treeline}
  function assess(brief,now,area){const av=(area&&area.avalanche)||(brief&&brief.avalanche)||{},ids=av.regionIds||[],tl=(area&&area.treeline)||(brief&&brief.treeline)||2000;
   const st={current:false,partial:false,reason:'none',danger:null,dangerName:'',allowOffPiste:false,warn:false,noSuggest:false,flagged:[],snowTable:null,
-   issuedAt:null,validUntil:null,bulletins:[],missing:[],unrated:[],rated:false,bulletinDay:null,split:[],issuers:[],skiDay:skiDay(now,(area&&area.tz)||(brief&&brief.tz)),at:brief&&brief.at||null,stale:[]};
+   issuedAt:null,validUntil:null,bulletins:[],missing:[],unrated:[],rated:false,bulletinDay:null,split:[],issuers:[],skiDay:null,at:brief&&brief.at||null,stale:[]};
+  const tz=(area&&area.tz)||(brief&&brief.tz);if(!tz){st.missing=ids.slice();st.reason='no-tz';return st}   // no time zone: never dated by a guess
+  st.skiDay=skiDay(now,tz);
   if(!brief||!Array.isArray(brief.bulletins)||!ids.length){st.missing=ids.slice();return st}
   const per=ids.map(id=>{const c=brief.bulletins.filter(b=>b.regions.some(r=>r.id===id)&&isCurrent(b,now)).sort((a,b)=>b.pub-a.pub);return{id,b:c[0]||null}});
   st.missing=per.filter(p=>!p.b).map(p=>p.id);
@@ -938,7 +963,7 @@ const Avalanche=(()=>{
  // sources: [{key, ok, error?, at}]; now: ms. Tables are built for today and tomorrow, and only for a day whose bulletins cover
  // every region at danger 1–3 (the phone checks again with its own clock).
  function brief(area,bulletins,H,sources,now,SR){const SRx=SR||(typeof SnowRules!=='undefined'?SnowRules:null);
-  const out={v:1,region:area.slug,at:now,tz:area.tz,treeline:area.treeline,avalanche:area.avalanche,sources,bulletins,wx:null,tables:{},credit:[...new Set(srcList(area.avalanche.source).map(s=>SOURCES[s]&&SOURCES[s].credit).filter(Boolean))]};
+  const out={v:1,region:area.slug,at:now,tz:area.tz,treeline:area.treeline,avalanche:area.avalanche,sources,bulletins,wx:null,tables:{},credit:credits(area.avalanche)};
   if(H&&SRx){const today=ymd(now,area.tz);try{out.wx={facts:SRx.facts(H,now),hourly:SRx.hourly(H,today,48),src:'Weather data by Open-Meteo.com'}}catch(e){out.wx=null}
    for(const d of [today,addDay(today,1)]){const noon=Date.parse(d+'T11:00:00Z');   // ~noon local: a bulletin valid for that day's skiing
     const cover=area.avalanche.regionIds.map(id=>bulletins.filter(b=>b.regions.some(r=>r.id===id)&&noon>=b.from&&noon<b.to).sort((a,b)=>b.pub-a.pub)[0]);
@@ -949,7 +974,7 @@ const Avalanche=(()=>{
  // Dev fixture mode only (?dev=1&cond=<fixture>): the fixture's ski day at 08:00 UTC (09:00 in the Alps) counts as "now", so a
  // past bulletin can be shown. The ski day is the day its validity ends (Euregio/Vorarlberg 17:00, AINEVA midnight, Météo-France 18:00).
  const devNow=bulletins=>{const t=Math.max(...bulletins.map(b=>b.to).filter(x=>x!=null));return isFinite(t)?Date.parse(new Date(t).toISOString().slice(0,10)+'T08:00:00Z'):null};
- return{devNow,levelOf,rated,maxLv,riderGate,overlayGuard,LEVEL,LEVEL_NAME,PROBLEM,TEND,ASPECTS,SOURCES,UA,GEAR,GUIDE,NONE,MAX_AGE,parse,merge,assess,isCurrent,brief,sourceFor,srcList,rowFlagged,skiDay,ymd,localHour,addDay,bound}})();
+ return{devNow,levelOf,rated,maxLv,riderGate,overlayGuard,LEVEL,LEVEL_NAME,PROBLEM,TEND,ASPECTS,SOURCES,UA,GEAR,GUIDE,NONE,MAX_AGE,parse,merge,assess,isCurrent,brief,sourceFor,idsFor,credits,srcList,rowFlagged,skiDay,ymd,localHour,addDay,bound}})();
 // conditions per area (region.json avalanche + weather points; tree line from SnowRules.TREELINE)
 const COND_AREAS = {"campiglio-dolomiti":{"slug":"campiglio-dolomiti","tz":"Europe/Rome","lat":46.2297,"lon":10.8262,"avalanche":{"source":"euregio","regionIds":["IT-32-TN-04","IT-32-TN-19","IT-32-TN-05"]},"model":"meteoswiss_icon_ch1","points":[{"lat":46.16352,"lon":10.7657,"elev":787},{"lat":46.16736,"lon":10.8063,"elev":2100},{"lat":46.22841,"lon":10.82942,"elev":1510},{"lat":46.22324,"lon":10.84778,"elev":2098},{"lat":46.21511,"lon":10.90089,"elev":2444},{"lat":46.24724,"lon":10.81298,"elev":2110},{"lat":46.27554,"lon":10.82774,"elev":2167},{"lat":46.30331,"lon":10.8589,"elev":1302},{"lat":46.30195,"lon":10.8121,"elev":1445},{"lat":46.31918,"lon":10.8362,"elev":814}]},"les-3-vallees":{"slug":"les-3-vallees","tz":"Europe/Paris","lat":45.329,"lon":6.585,"avalanche":{"source":"meteofrance","regionIds":["FR-10","FR-09"]},"model":"best_match","points":[{"lat":45.43164,"lon":6.61924,"elev":1261},{"lat":45.41479,"lon":6.63308,"elev":1784},{"lat":45.38343,"lon":6.6105,"elev":2698},{"lat":45.39142,"lon":6.56711,"elev":1445},{"lat":45.37213,"lon":6.58009,"elev":1689},{"lat":45.3767,"lon":6.50456,"elev":1427},{"lat":45.31938,"lon":6.5349,"elev":1710},{"lat":45.29546,"lon":6.57589,"elev":2241},{"lat":45.26387,"lon":6.56029,"elev":3186},{"lat":45.45049,"lon":6.56572,"elev":612}]},"livigno":{"slug":"livigno","tz":"Europe/Rome","lat":46.53817,"lon":10.13599,"avalanche":{"source":"aineva","regionIds":["IT-25-SO-03"]},"model":"best_match","points":[{"lat":46.54343,"lon":10.1366,"elev":1817},{"lat":46.5207,"lon":10.12246,"elev":1880},{"lat":46.51946,"lon":10.11009,"elev":2234},{"lat":46.51691,"lon":10.08796,"elev":2750},{"lat":46.51203,"lon":10.07281,"elev":2461},{"lat":46.54305,"lon":10.11756,"elev":2358},{"lat":46.52985,"lon":10.09398,"elev":2699},{"lat":46.52807,"lon":10.16272,"elev":2402},{"lat":46.51035,"lon":10.15182,"elev":2708},{"lat":46.52883,"lon":10.17316,"elev":2123}]},"ski-arlberg":{"slug":"ski-arlberg","tz":"Europe/Vienna","lat":47.187,"lon":10.187,"avalanche":{"source":["euregio","at-08"],"regionIds":["AT-07-07","AT-07-10","AT-08-03-01","AT-08-03-02","AT-08-04","AT-08-02"]},"model":"best_match","points":[{"lat":47.12814,"lon":10.26298,"elev":1320},{"lat":47.13083,"lon":10.23075,"elev":2086},{"lat":47.15757,"lon":10.21301,"elev":2811},{"lat":47.10501,"lon":10.26775,"elev":2031},{"lat":47.13774,"lon":10.15998,"elev":1405},{"lat":47.1681,"lon":10.16456,"elev":1724},{"lat":47.16178,"lon":10.18494,"elev":2420},{"lat":47.20798,"lon":10.14243,"elev":1460},{"lat":47.20237,"lon":10.16633,"elev":2350},{"lat":47.26002,"lon":10.1757,"elev":1518}]},"tignes-val-disere":{"slug":"tignes-val-disere","tz":"Europe/Paris","lat":45.4595,"lon":6.9635,"avalanche":{"source":"meteofrance","regionIds":["FR-06","FR-10","FR-11"]},"model":"best_match","points":[{"lat":45.50624,"lon":6.92115,"elev":1560},{"lat":45.46823,"lon":6.90723,"elev":2088},{"lat":45.45196,"lon":6.8989,"elev":2111},{"lat":45.4239,"lon":6.89186,"elev":3032},{"lat":45.48451,"lon":6.88872,"elev":2728},{"lat":45.44672,"lon":6.97622,"elev":1835},{"lat":45.44298,"lon":6.95149,"elev":2689},{"lat":45.43214,"lon":6.99383,"elev":2551},{"lat":45.45036,"lon":7.01157,"elev":1944},{"lat":45.42204,"lon":7.06031,"elev":3121}]}};
 for (const a of Object.values(COND_AREAS)) a.treeline = SnowRules.TREELINE[a.slug] || 2000;
@@ -1007,6 +1032,7 @@ function condFromDb(slug, row) {
   if (!av.regionIds.every(id => typeof id === 'string' && /^[A-Z]{2}(-[A-Za-z0-9]{1,8}){0,4}$/.test(id))) return null;
   const src = Avalanche.srcList(av.source);
   if (!src.length || !src.every(k => typeof k === 'string' && Object.hasOwn(Avalanche.SOURCES, k))) return null;
+  if (!av.regionIds.every(id => Avalanche.sourceFor(av, id))) return null;   // every region ID owned by one of the listed sources
   const tz = (typeof r.tz === 'string' && r.tz) || row.tz, o = r.origin || {};
   if (!tz || !inRange(o.lat, -90, 90) || !inRange(o.lon, -180, 180)) return null;
   return { slug, tz, lat: o.lat, lon: o.lon, avalanche: { source: av.source, regionIds: av.regionIds }, model: dbModel(r.weather),
@@ -1023,9 +1049,10 @@ async function condBrief(region) {
     c.p = (async () => {
       const now = Date.now(), ids = A.avalanche.regionIds, sources = [], lists = [];
       await Promise.all(Avalanche.srcList(A.avalanche.source).map(async key => {
-        const urls = Avalanche.SOURCES[key].urls(now, A.tz), got = await Promise.allSettled(urls.map(feed));
+        // only the region IDs this source owns (an ID no listed source owns gets no bulletin: fail closed)
+        const own = Avalanche.idsFor(A.avalanche, key), urls = Avalanche.SOURCES[key].urls(now, A.tz, own), got = await Promise.allSettled(urls.map(feed));
         const okd = got.filter(g => g.status === 'fulfilled');
-        for (const g of okd) { try { lists.push(Avalanche.parse(g.value, key, ids)); } catch (e) { /* malformed file: as if missing */ } }
+        for (const g of okd) { try { lists.push(Avalanche.parse(g.value, key, own)); } catch (e) { /* malformed file: as if missing */ } }
         sources.push(okd.length ? { key, ok: true, at: now } : { key, ok: false, at: now, error: String((got[0] && got[0].reason && got[0].reason.message) || 'unavailable').slice(0, 120) });
       }));
       let H = null;
