@@ -20,7 +20,7 @@ const all = JSON.parse(fs.readFileSync(CAT, 'utf8')).regions.filter(e => !e.slug
 const regionRow = (e, extra = []) => {
   const r = e.region, b = r.bbox;
   return `insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version${extra.map(x => ', ' + x[0]).join('')})
-values (${[e.slug, r.name, r.country || '', r.tz].map(q).join(', ')}, ${r.origin.lat}, ${r.origin.lon}, ${[b.s, b.w, b.n, b.e].join(', ')}, ${q(e.v)}${extra.map(x => ', ' + x[1]).join('')})
+values (${[e.slug, r.name, r.country || (r.countries || [])[0] || '', r.tz].map(q).join(', ')}, ${r.origin.lat}, ${r.origin.lon}, ${[b.s, b.w, b.n, b.e].join(', ')}, ${q(e.v)}${extra.map(x => ', ' + x[1]).join('')})
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version${extra.map(x => `, ${x[0]} = excluded.${x[0]}`).join('')};`;

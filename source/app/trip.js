@@ -20,23 +20,31 @@ TRIP_TOWNS.forEach(t=>t.mix=tripMix(t.areas));
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return isoDay(d)};
 const nightsOf=q=>Math.round((new Date(q.out+'T12:00:00')-new Date(q.in+'T12:00:00'))/864e5);
-// Default: the next Saturday to Saturday week, €100 ± €30 a night each, 2 people, both sites. From a group's plan it
-// takes the group's size instead (openTrip pre.n).
-function tripDefaults(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));const i=isoDay(d);
- return{in:i,out:addDays(i,7),price:100,pm:30,per:'pp',n:2,site:'both'}}
+// The area's currency (region.json `currency`, ISO 4217, default EUR: Zermatt CHF, Gudauri GEL): prices, the input prefixes and
+// both sites' currency parameters. region.json `tripPrice: {price, pm}` sets the default in that currency (else 100 ± 30).
+const TRIP_CUR=(()=>{const c=typeof REG.currency==='string'&&/^[A-Z]{3}$/.test(REG.currency)?REG.currency:'EUR';
+ try{new Intl.NumberFormat('en',{style:'currency',currency:c});return c}catch(e){return'EUR'}})();
+const tripFmt=new Intl.NumberFormat('en',{style:'currency',currency:TRIP_CUR,currencyDisplay:'narrowSymbol',minimumFractionDigits:0,maximumFractionDigits:0});
+const TRIP_SYM=(tripFmt.formatToParts(0).find(p=>p.type==='currency')||{value:TRIP_CUR}).value;   // € / CHF / ₾
+// Default: the next Saturday to Saturday week, €100 ± €30 a night each (in the area's currency), 2 people, both sites. From a
+// group's plan it takes the group's size instead (openTrip pre.n).
+function tripDefaults(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));const i=isoDay(d),tp=REG.tripPrice||{};
+ return{in:i,out:addDays(i,7),price:tp.price>0?tp.price:100,pm:tp.pm>=0?tp.pm:30,per:'pp',n:2,site:'both',cur:TRIP_CUR}}
 const tripQ=(()=>{const def=tripDefaults();let q=null;try{q=JSON.parse(localStorage.getItem(TRIP_KEY)||'null')}catch(e){}
+ // a price saved in another currency (another area) is not this area's price: back to the default (old saves are euros)
+ if(q&&(q.cur||'EUR')!==TRIP_CUR){delete q.price;delete q.pm}if(q)q.cur=TRIP_CUR;
  q=Object.assign(def,q||{});if(!(q.in>isoDay(new Date())))Object.assign(q,{in:def.in,out:def.out});return q})();   // old dates roll forward
 const tripSave=()=>{try{localStorage.setItem(TRIP_KEY,JSON.stringify(tripQ))}catch(e){}};
 
-// Nightly price range for the whole booking, in whole euros.
+// Nightly price range for the whole booking, in whole units of the area's currency.
 function tripBand(q){const k=q.per==='pp'?q.n:1,lo=Math.max(0,Math.round((q.price-q.pm)*k)),hi=Math.max(lo+10,Math.round((q.price+q.pm)*k));return{lo,hi}}
-function bookingURL(s,q){const{lo,hi}=tripBand(q),u=new URLSearchParams({ss:s.b,checkin:q.in,checkout:q.out,group_adults:q.n,group_children:0,no_rooms:1,selected_currency:'EUR',nflt:`price=EUR-${lo}-${hi}-1`});
+function bookingURL(s,q){const{lo,hi}=tripBand(q),u=new URLSearchParams({ss:s.b,checkin:q.in,checkout:q.out,group_adults:q.n,group_children:0,no_rooms:1,selected_currency:TRIP_CUR,nflt:`price=${TRIP_CUR}-${lo}-${hi}-1`});
  return'https://www.booking.com/searchresults.html?'+u}
-function airbnbURL(s,q){const{lo,hi}=tripBand(q),u=new URLSearchParams({checkin:q.in,checkout:q.out,adults:q.n,price_min:lo,price_max:hi,currency:'EUR'});
+function airbnbURL(s,q){const{lo,hi}=tripBand(q),u=new URLSearchParams({checkin:q.in,checkout:q.out,adults:q.n,price_min:lo,price_max:hi,currency:TRIP_CUR});
  return`https://www.airbnb.com/s/${s.ab}/homes?`+u}
 
 const tripProblem=q=>!q.in||!q.out?'Pick both dates.':nightsOf(q)<1?'Check-out has to be after check-in.':nightsOf(q)>30?'That\'s more than 30 nights. Pick a shorter stay.':!(q.price>0)?'Enter a price per night.':null;
-const eur=n=>'€'+Math.round(n).toLocaleString('en');
+const eur=n=>tripFmt.format(Math.round(n));   // the area's currency (the name is from when it was euros only)
 const fmtD=s=>new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 
 function tripCard(t,q,bad){const m=t.mix,seg=(k,c)=>m[k]?`<i style="width:${m[k]}%;background:${c}"></i>`:'';
@@ -68,8 +76,8 @@ function openTrip(pre){closeSugg();card.classList.add('hide');curList='stays';co
   <div class="tform">
    <label class="tf"><span>Check in</span><input class="favin" type="date" id="tIn" value="${q.in}" min="${isoDay(new Date())}"></label>
    <label class="tf"><span>Check out</span><input class="favin" type="date" id="tOut" value="${q.out}" min="${addDays(q.in,1)}"></label>
-   <label class="tf"><span>Price a night</span><span class="tin"><em>€</em><input class="favin" type="number" inputmode="numeric" min="0" step="10" id="tPrice" value="${q.price}"></span></label>
-   <label class="tf"><span>Give or take</span><span class="tin"><em>± €</em><input class="favin" type="number" inputmode="numeric" min="0" step="10" id="tPm" value="${q.pm}"></span></label>
+   <label class="tf"><span>Price a night</span><span class="tin"><em>${esc(TRIP_SYM)}</em><input class="favin" type="number" inputmode="numeric" min="0" step="10" id="tPrice" value="${q.price}"></span></label>
+   <label class="tf"><span>Give or take</span><span class="tin"><em>± ${esc(TRIP_SYM)}</em><input class="favin" type="number" inputmode="numeric" min="0" step="10" id="tPm" value="${q.pm}"></span></label>
    <div class="tf full">${seg('per',q.per,[['pp','Per person'],['group','For the whole group']])}</div>
    <div class="trow"><div class="tf"><span>People</span><div class="tstep"><button data-tn="-1" aria-label="One fewer">${ic('minus')}</button><b id="tN">${q.n}</b><button data-tn="1" aria-label="One more">${ic('plus')}</button></div></div>
    <div class="tf"><span>Look on</span>${seg('site',q.site,[['both','Both'],['b','Booking'],['a','Airbnb']])}</div></div>
