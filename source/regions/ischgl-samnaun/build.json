@@ -1,0 +1,60 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this).",
+ "step": 40,
+ "liftAreas": {},
+ "numbersUnique": true,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [
+  "Ischgl (AT side)",
+  "Samnaun / Alp Trida (CH side)"
+ ],
+ "villages": [
+  {
+   "n": "Ischgl",
+   "box": [
+    47.0,
+    10.274,
+    47.022,
+    10.31
+   ]
+  },
+  {
+   "n": "Samnaun Dorf and Ravaisch",
+   "box": [
+    46.936,
+    10.345,
+    46.956,
+    10.385
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Ischgl",
+   "lat": 47.0115,
+   "lon": 10.2915,
+   "e": 1377,
+   "k": "town"
+  },
+  {
+   "n": "Samnaun",
+   "lat": 46.9447,
+   "lon": 10.3615,
+   "e": 1846,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": [
+  "skiweg",
+  "skiroute",
+  "variante",
+  "piste",
+  "abfahrt",
+  "talabfahrt"
+ ],
+ "stepNote": "40 m: the box is about 14 x 14 km, about 122k nodes (Campiglio 91k at 60 m, Livigno 103k at 30 m)."
+}
