@@ -1,6 +1,6 @@
 # Ischgl-Samnaun: builder handback (card F, 7 Dec 2026)
 
-Slug `ischgl-samnaun`, branch `area/ischgl-samnaun`. Stopped at the tool-call limit with the data build, live status and seed done; verification of the app (screenshots, route, ski-day check) not done.
+Slug `ischgl-samnaun`, branch `area/ischgl-samnaun`. Round 1: data build, live status and seed. Round 2: app checks (below).
 
 ## Built (committed)
 - region.json (hidden, showUnconfirmed), build.json, patches.json (14 nameRuns), `build.py`, `prep_research.py`, all pipeline output files, `run_facts.json` (310 runs), `slope.json`, `db/seed_ischgl_samnaun.sql` (not applied), NOTES.md (decisions and checklist).
@@ -15,11 +15,15 @@ Slug `ischgl-samnaun`, branch `area/ischgl-samnaun`. Stopped at the tool-call li
 3. wxpoint / weather areas copy out of date: run `node db/sync_wx.mjs`.
 I did not run the syncs: five builders edit the same marked blocks; the Lead runs them once after merging.
 
-## Not done (honest list)
-- **No screenshots** (overview, run card, hut card, Day Planner, Advanced Plus brief): Playwright is not importable in `venv313` and installing it is a download. Run `shot.py` with `?region=ischgl-samnaun` (needs `assemble.py` for the page).
-- **Cross-sub-area route Ischgl - Samnaun not proven** (needs the page in a browser). Data basis: Ravaisch L1/L2 gondolas, Alp Trida lifts and runs 60-81 to the village, Idalp - Alp Trida runs 63/64/72a, all matched. Check for islands in the routing graph (Musella lift P1 has no link: bus time missing, 1.5 km from Ravaisch).
-- `checks/skiday_lap.mjs` not written. 2 runs drawn uphill by OSM (run_facts: indexes 79, 127). Advanced Plus brief, Day Planner, offline, Booking/Airbnb links (not tested) not viewed.
-- Avalanche ids not checked against polygons. Compatsch, Laret, Mathon: no village boxes or labels. 12 spots without a position. Run 41 black row and 62b missing from OSM.
+## Round 2 (7 Dec 2026): done
+Screenshots (overview, run card with sun window, hut card, route, Walk, Follow, Day Planner, Advanced Plus brief) in `source/shots/ischgl-samnaun/` (git-ignored), three kept in `docs/five-more-areas/screens/ischgl-samnaun/`. Camera fixed (area was small and off centre). Routing proven both ways across the border (Ischgl -> Samnaun 50 min, Samnaun -> Ischgl 48 min; NOTES.md). Musella is not an island. `checks/skiday_lap.mjs` written, PASS. Uphill runs are two tiny connector pieces (harmless). Advanced Plus brief reads Euregio "Silvretta East, Samnaun Mountains" and SLF "Samnaun" from the new fixture `tests/conditions/fixtures/ischgl-samnaun-calm.json` (README row added).
+
+## Not done / not verified
+- **Mathon practice lift is an island** (hamlet 3 km west; the bus stop that serves it is not in the research; no link guessed).
+- Avalanche polygons not checked (the bulletins carry no geometry); the ids themselves are confirmed by name in the real bulletins.
+- Compatsch, Laret, Mathon: no village boxes or labels (no coordinates; one Overpass place query would give them).
+- "No blacks" / "Easiest" routing modes, My places, plans and pins, offline and the iOS bundle not exercised. Weather chip unseen with data (harness offline). Live status not run from the page against the real site (parser tested on the saved pages).
+- 12 spots without a position; run 41 black row, 62b and the run 42 ski-route row missing from OSM.
 
 ## Shared-code requests
 1. `pistes.py`: (a) join OSM way chains for multi-section lifts (area-local `build.py` CHAIN does it now); (b) let `nameRuns` tell two official rows with the same name and number apart (run 41); (c) prefer an official `osm_id` over a name match (as Portes du Soleil asked).

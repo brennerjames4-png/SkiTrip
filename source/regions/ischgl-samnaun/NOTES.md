@@ -424,14 +424,29 @@ Build: `python source/regions/ischgl-samnaun/build.py` (area-local wrapper of `b
 - **Buildings:** 804 OSM buildings in two village boxes (Ischgl, Samnaun Dorf + Ravaisch). Compatsch, Laret and Mathon have no box yet (gap).
 - **Seed SQL:** `db/seed_ischgl_samnaun.sql` (region, 2 areas, 42 places), re-runnable, **not applied**. `region.json hidden: true`.
 
+### Round 2 checks (7 Dec 2026)
+Screenshots at iPhone size (390 x 844) through `source/pipeline/shot.py` on the assembled page (`?region=ischgl-samnaun`, clock faked to Fri 15 Jan 2027 11:30 Vienna, seeded): `source/shots/ischgl-samnaun/` (git-ignored: overview, run, hut, route, walk, follow, hub, dayplanner, advplus); three kept in `docs/five-more-areas/screens/ischgl-samnaun/` (overview, route, run). Console: no page errors; the only message besides the GL performance notes is one 404 for a harness resource that Ski Arlberg's page also reports. Weather shows "unavailable" because the harness blocks outside requests. Distances show in feet/miles in the headless browser (its locale).
+- **Camera:** the first overview showed the area small and off centre; `camera` set to tx -250, r 16000, rPhone 25500 (needs `assemble.py` to reach the page: the region index carries it). Looked at again: both villages and the whole lift network are in view.
+- **Run card** (2 Idalp - Höllboden): Blue, easy, 0.8 mi, 745 ft drop, gradient 15% average / 39% steepest "(approximate)" (GLO-30 read, as TERRAIN.md says), sun window "sunny today about 10:30-16:30". **Hut card** (Pardorama): hours, note, phone, actions. **Walk** and **Follow** (on run 12 Idjoch - Höllboden): render, labels and skier fine. **Day Planner**: question 1 of 10, then "Plan now with these answers" gives a plan (11 mi, 9,662 ft down, 15 lift rides, 15 Jan, start at Vider Alp area).
+- **Advanced Plus brief** (`?dev=1&cond=ischgl-samnaun-calm&condopen=1`, fixture `tests/conditions/fixtures/ischgl-samnaun-calm.json` = the real 6 Dec 2026 bulletins): after "I understand and accept" the brief reads danger 2 from **both services**: Tyrol (Euregio) "Silvretta East, Samnaun Mountains" and SLF "Samnaun", both credits (CC BY 4.0). So AT-07-12, AT-07-13 and CH-7121 exist and are the regions the Euregio and SLF bulletins publish under those names. **Polygons not checked:** the bulletins carry names, not geometry, so which micro-region holds which Ischgl lift is still unverified (both are listed, as the research advised).
+- **Routing (the page's router, quickest, 11:30 Fri 15 Jan, lifts by their schedule):** Ischgl -> Samnaun, 50 min: Fimbabahn, run 2, Höllkarbahn, connecting run, Zeblasbahn, run 22 -> 81 -> 80 -> 80a to the Ravaisch valley station, walk to Samnaun. Samnaun -> Ischgl, 48 min: Musellalift, runs 80a -> 80b to Ravaisch, Twinliner, 69b -> 62, Flimsattelbahn (crosses the border), 10 -> 8 -> 2 -> 1 -> 1a down to Ischgl, walk to Ischgl. Both directions work (`phone-route.png` shows the first). Island test: from Ischgl and from Samnaun to every town, hut, lift bottom and lift top, **the only places with no way found are the Mathon practice lift (top and bottom)**.
+- **Musella P1 is not an island:** it is joined to the Ravaisch gondola by runs 80a/80b (the route above starts with it). **Mathon practice lift (G1, hamlet Mathon, 3 km west of Ischgl) is an island:** nothing but the Ischgl Weiler bus (stops "Mathon Ost" / "Mathon West") reaches it, and which stop serves the lift is not in the research. I did not guess: no link, left as an island for the router (a beginner lift in another hamlet; the lift and its slope are still drawn and open on the map). Needs the stop confirmed.
+- **Ski-day check:** `checks/skiday_lap.mjs` (pattern of Ski Arlberg's): ride Flimjochbahn, ski 10, 39 min at Alpenhaus, ride Idjochbahn, ski 11. Result PASS: 2 lifts, 2 runs ("Flimjoch - Idalp (10)", "Idjoch - Idalp (11)"), the stop at Alpenhaus.
+- **Uphill runs (run_facts indexes 79, 127):** two unnamed blue connector pieces of 79 m and 25 m on flat ground (2617 -> 2613 m and 2457 -> 2454 m, i.e. 3 to 4 m of terrain noise against OSM's direction). `run_facts.py` reads them downhill; harmless, left as is.
+- **Compatsch, Laret, Mathon:** no village boxes or town labels. I have no coordinate for them in the research or from OSM (the place query returned names without positions) and will not guess one. Gap for a later pass (one more Overpass query for place nodes, then boxes in build.json).
+
 ### Section 2 checklist (evidence)
-- [x] Terrain, grid 40 m, 122k nodes (`hm.txt`, `forest.txt`); Overview / Walk / Follow **not looked at** (no screenshot tool).
-- [x] Runs from OSM checked against the official list: 85 of 88 official rows drawn; missing: 62b, 41 (black row), 42 (ski-route row). Colour, number, name official.
-- [x] Lifts: type, altitudes, ride minutes, closing time per lift, direction checked against altitudes (0 reversed).
-- [ ] Run cards' sun windows: `run_facts.json` made (sunByHour); cards not viewed.
-- [x] Villages: OSM buildings for Ischgl and Samnaun; procedural chalets elsewhere.
-- [x] Huts and après (17), town spots (23), separate layers.
-- [x] Routing data and live status adapter + test. [ ] Cross-sub-area route Ischgl - Samnaun **not proven** (see STATUS).
-- [ ] Ski day check (`checks/skiday_lap.mjs`) **not written**.
-- [x] Weather points, avalanche settings, catalogue/seed. [ ] Advanced Plus brief and Day Planner **not viewed**.
-- [ ] iPhone screenshots: **none** (Playwright is not installed in the available Python; installing it is a download, not done).
+- [x] 3D terrain, Overview / Walk / Follow working (screenshots above).
+- [x] Runs from OSM against the official list: 85 of 88 official rows drawn (missing: 62b, black row of 41, ski-route row of 42); official colour, number, name.
+- [x] Lifts: type, altitudes, ride minutes, closing time per lift, direction checked (0 reversed).
+- [x] Run cards: number, colour, length (measured, the operator publishes none), drop, gradient, sun window (viewed). Gradients are GLO-30 on the Austrian side ("approximate").
+- [x] Direction arrows, route focus, poles, trees, skiers, cabins: seen in the overview, run card and route shots (not individually tested).
+- [x] Villages: OSM buildings and streets for Ischgl and Samnaun (804 buildings). [ ] Compatsch, Laret, Mathon not covered.
+- [x] Huts and après (17), town spots (23), separate layers; hut card viewed.
+- [x] Routing graph: quickest route both ways across the border; island test; lift hours. [ ] "No blacks" and "Easiest" not run.
+- [x] Live status: adapter, parser, trip API source, tests (not run against the live site from the page: the harness blocks outside requests; the parser ran on the real pages).
+- [x] Weather points and model set; the chip shows "unavailable" in the offline harness (not seen with data).
+- [x] Advanced Plus brief with both services (fixture); Day Planner plan.
+- [x] Ski day check PASS. GPS "inside the mapped area" uses `bbox`.
+- [ ] My places / après check / route home, Plans and pins in the trip DB, offline (`sw.js`) and the iOS bundle: not exercised.
+- [x] Catalogue entry via `assemble.py` (area listed, hidden) and seed SQL (not applied).
