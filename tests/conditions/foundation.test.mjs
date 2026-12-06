@@ -17,7 +17,9 @@ const AP = { skill: 'advanced_plus', accepted: true };
 // the routing before Phase 0 (avalanche.js:67 at f5be63d), to prove the live areas resolve the same
 const legacySourceFor = (av, id) => { const L = A.srcList(av.source); if (L.length === 1) return L[0]; if (/^AT-08/.test(id) && L.includes('at-08')) return 'at-08'; return L.find(s => s !== 'at-08') || L[0]; };
 const legacyCredit = av => [...new Set(A.srcList(av.source).map(s => A.SOURCES[s] && A.SOURCES[s].credit).filter(Boolean))];
-const live = fs.readdirSync(REGS).filter(s => fs.existsSync(new URL(s + '/region.json', REGS))).map(s => [s, JSON.parse(fs.readFileSync(new URL(s + '/region.json', REGS), 'utf8'))]).filter(([, r]) => r.avalanche);
+// the five areas of the five-more-areas phase use two-source configs on purpose: the legacy routing below only describes the nine that were live before
+const FIVE_NEW = ['ischgl-samnaun', 'paradiski', 'zermatt-cervinia', 'mayrhofen', 'gudauri'];
+const live = fs.readdirSync(REGS).filter(s => fs.existsSync(new URL(s + '/region.json', REGS))).map(s => [s, JSON.parse(fs.readFileSync(new URL(s + '/region.json', REGS), 'utf8'))]).filter(([s, r]) => r.avalanche && !FIVE_NEW.includes(s));
 const fxArea = () => { const r = raw('test-at-ch.region'); return { slug: r.slug, name: r.name, tz: r.tz, lat: r.origin.lat, lon: r.origin.lon, avalanche: r.avalanche, treeline: 2000 }; };
 const parseArea = (ar, json) => A.merge(A.srcList(ar.avalanche.source).map(s => A.parse(json, s, A.idsFor(ar.avalanche, s))));
 
