@@ -1,0 +1,301 @@
+{
+ "_note": "Samples of https://www.matterhornparadise.ch/en/facility-tab?tab=<id>&date= (JSON {html,success}, an HTML fragment). One request per tab, 5 tabs, 2026-12-06 ~18:10 Europe/Zurich (pre-season: all closed). 'rows' is the parsed result: facility id (the number in accordion-liftsHeading<id>), name, state class (is-closed / open), state text, hours today, icon id (type). The 'slopes' section is absent from every tab before the season opens. Raw HTML of the Sunnegga tab is under raw_tab_3000415 (trimmed to the first 6000 chars).",
+ "tabs": {
+  "3000412": {
+   "name": "Gornergrat (rail segments + Gifthittli, Gant-Hohtälli)",
+   "rows": [
+    {
+     "section": "lifts",
+     "id": "3000463",
+     "name": "Zermatt - Riffelalp",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:24 - 17:46",
+     "icon": "57"
+    },
+    {
+     "section": "lifts",
+     "id": "3000464",
+     "name": "Riffelalp - Riffelberg",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:39 - 17:36",
+     "icon": "57"
+    },
+    {
+     "section": "lifts",
+     "id": "3000465",
+     "name": "Riffelberg - Rotenboden",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:47 - 17:29",
+     "icon": "57"
+    },
+    {
+     "section": "lifts",
+     "id": "3000466",
+     "name": "Rotenboden - Gornergrat",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:52 - 17:24",
+     "icon": "57"
+    },
+    {
+     "section": "lifts",
+     "id": "3000467",
+     "name": "Gifthittli",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:50 - 15:40",
+     "icon": "3"
+    },
+    {
+     "section": "lifts",
+     "id": "3000468",
+     "name": "Gant - Hohtälli",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:10 - 15:20",
+     "icon": "10"
+    }
+   ]
+  },
+  "3000413": {
+   "name": "Valtournenche",
+   "rows": [
+    {
+     "section": "lifts",
+     "id": "3000490",
+     "name": "Gran Sometta",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:30 - 16:00",
+     "icon": "9"
+    }
+   ]
+  },
+  "3000414": {
+   "name": "Breuil-Cervinia",
+   "rows": [
+    {
+     "section": "lifts",
+     "id": "3000509",
+     "name": "Plan Maison",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:10 - 15:40",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000508",
+     "name": "Breuil-Cervinia - Plan Maison",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:30 - 16:50",
+     "icon": "10"
+    },
+    {
+     "section": "lifts",
+     "id": "3000511",
+     "name": "Plan Maison - Cime Bianche Laghi",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 16:20",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000512",
+     "name": "Cime Bianche Laghi  - Plateau Rosa",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 16:10",
+     "icon": "10"
+    },
+    {
+     "section": "lifts",
+     "id": "3000513",
+     "name": "Fornet",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:15 - 15:50",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000514",
+     "name": "Bontadini",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:20 - 15:50",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000515",
+     "name": "Cretaz",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 16:00",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000516",
+     "name": "Pancheron",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 15:50",
+     "icon": "9"
+    }
+   ]
+  },
+  "3000415": {
+   "name": "Sunnegga - Rothorn",
+   "rows": [
+    {
+     "section": "lifts",
+     "id": "3000547",
+     "name": "Zermatt - Sunnegga",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:30 - 15:40",
+     "icon": "8"
+    },
+    {
+     "section": "lifts",
+     "id": "3000548",
+     "name": "Sunnegga - Blauherd",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:40 - 15:50",
+     "icon": "122"
+    },
+    {
+     "section": "lifts",
+     "id": "3000549",
+     "name": "Blauherd - Rothorn",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:50 - 15:40",
+     "icon": "10"
+    },
+    {
+     "section": "lifts",
+     "id": "3000550",
+     "name": "Hublot-Express: Gant - Blauherd",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:10 - 15:45",
+     "icon": "3"
+    },
+    {
+     "section": "lifts",
+     "id": "3000552",
+     "name": "Eja - Sunnegga",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 16:00",
+     "icon": "3"
+    },
+    {
+     "section": "lifts",
+     "id": "3000553",
+     "name": "Eja - Breitenboden",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 15:20",
+     "icon": "3"
+    },
+    {
+     "section": "lifts",
+     "id": "3000557",
+     "name": "Leisee-Shuttle",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 16:00",
+     "icon": "51"
+    }
+   ]
+  },
+  "3000416": {
+   "name": "Matterhorn Glacier Paradise - Schwarzsee",
+   "rows": [
+    {
+     "section": "lifts",
+     "id": "3000576",
+     "name": "Zermatt - Furi (Matterhorn-Express)",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:30 - 16:50",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000577",
+     "name": "Furi - Schwarzsee",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:40 - 16:20",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000578",
+     "name": "Schwarzsee - Furgg",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:50 - 16:15",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000579",
+     "name": "Furgg - Trockener Steg",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:50 - 16:15",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000580",
+     "name": "Furi - Riffelberg",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "08:40 - 15:45",
+     "icon": "9"
+    },
+    {
+     "section": "lifts",
+     "id": "3000582",
+     "name": "Matterhorn Glacier Ride I",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 15:30",
+     "icon": "281"
+    },
+    {
+     "section": "lifts",
+     "id": "3000974",
+     "name": "Matterhorn Glacier Ride II",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:10 - 15:30",
+     "icon": "281"
+    },
+    {
+     "section": "lifts",
+     "id": "3000585",
+     "name": "Furggsattel",
+     "state_class": "is-closed",
+     "state_text": "Closed",
+     "hours": "09:00 - 15:20",
+     "icon": "3"
+    }
+   ]
+  }
+ },
+ "raw_tab_3000415": "\n<section class=\" js-affix__container\">\n    <div class=\"container js-smoothscroll\">\n                <ul class=\"list-unstyled scroll-links pt-32 mb-64 mb-md-80\">\n                            <li class=\"scroll-link__item\">\n                    <a class=\"js-smoothscroll__link scroll-link__link\" href=\"#lifts\">\n                        <span class=\"icon icon-arrow-down scroll-link__icon\" aria-hidden=\"true\"></span>\n                        Open lifts\n                    </a>\n                </li>\n                                        <li class=\"scroll-link__item\">\n                    <a class=\"js-smoothscroll__link scroll-link__link\" href=\"#slopes\">\n                        <span class=\"icon icon-arrow-down scroll-link__icon\" aria-hidden=\"true\"></span>\n                        Open slopes\n                    </a>\n                </li>\n                                        <li class=\"scroll-link__item\">\n                    <a class=\"js-smoothscroll__link scroll-link__link\" href=\"#misc\">\n                        <span class=\"icon icon-arrow-down scroll-link__icon\" aria-hidden=\"true\"></span>\n                        Other\n                    </a>\n                </li>\n                                        <li class=\"scroll-link__item\">\n                    <a class=\"js-smoothscroll__link scroll-link__link\" href=\"#salesPoints\">\n                        <span class=\"icon icon-arrow-down scroll-link__icon\" aria-hidden=\"true\"></span>\n                        Sales Points\n                    </a>\n                </li>\n                    </ul>\n\n        <div class=\"row\">\n            <div class=\"col-12 col-md-8\">\n                                     \n<section id=\"lifts\">\n    <div class=\"facilities-collapse__heading\">\n        \n\n    <div class=\"title-block js-fade-in  \">\n        \n                    <h2 class=\"title-block__title js-toc__title mb-0\" tabindex=\"-1\">\n                Open lifts\n            </h2>\n            </div>\n\n        <div class=\"d-flex align-items-center mt-3 mt-md-0\">\n            <span class=\"icon icon-clock me-2\"></span>\n            <span class=\"fz12\">\n                Last update:<br/>\n                <time datetime=\"26-12-06\">\n                    06.12.2026 - 18:10 h\n                </time>\n            </span>\n        </div>\n        <div class=\"font-default-bold text-primary d-none d-md-block\">\n            Operating hours\n        </div>\n    </div>\n\n    <div id=\"accordion-facilities\" class=\"accordion\">\n                                    <div class=\"accordion-item facilities-collapse-item\">\n    <div class=\"accordion-header\" id=\"accordion-liftsHeading3000547\">\n        <button class=\"collapsed accordion-button accordion-button--no-grid\n                                pe-md-none\n                 \"\n                            aria-disabled=\"true\"\n                            type=\"button\"\n                data-bs-toggle=\"collapse\" data-bs-target=\"#accordion-liftsCollapse3000547\"\n                aria-expanded=\"false\" aria-controls=\"accordion-liftsCollapse3000547\"\n                aria-label=\"Open\" title=\"Open\"\n        >\n                        <div class=\"facilities-collapse-item__header d-none d-md-grid\">\n                <span\n                    class=\"icon icon-chevron-down accordion-icon  invisible \"\n                    aria-hidden=\"true\"\n                ></span>\n                <span class=\"d-flex align-items-center\">\n                <span\n                    class=\"icon icon-facilities-8 facilities-collapse-item__icon\"></span>\n                <span class=\"facilities-collapse-item__name\">Zermatt - Sunnegga</span>\n            </span>\n                <span class=\"d-none d-md-flex align-items-center\">\n                                    <span class=\"facilities-collapse-item__dot is-closed\"></span>\n                    <span class=\"facilities-collapse-item__text\">Closed</span>\n                            </span>\n\n                                    <span class=\"d-none d-md-flex flex-column\">\n                                            <span>08:30 - 15:40</span>\n                                    </span>\n                            </div>\n                        <div class=\"facilities-collapse-item__header--compact d-md-none\">\n                 <span class=\"d-flex align-items-center\">\n                    <span class=\"icon icon-facilities-8 facilities-collapse-item__icon\"></span>\n                    <span class=\"facilities-collapse-item__name\">Zermatt - Sunnegga</span>\n                     <span class=\"ms-auto me-2 facilities-collapse-item__dot is-closed\"></span>\n                </span>\n                                <div class=\"d-flex align-items-center mt-2\">\n                    <span class=\"icon icon-chevron-down accordion-icon  d-none  \" aria-hidden=\"true\"></span>\n                                        <div class=\"d-flex flex-column\">\n                        <div class=\"ms-2\">\n                            <span class=\"font-default-bold text-primary\">Operating hours:</span>\n                                                            <span class=\"ms-2\">08:30 - 15:40</span>\n                                                    </div>\n                    </div>\n                                    </div>\n                            </div>\n        </button>\n    </div>\n\n</div>\n\n                            <div class=\"accordion-item facilities-collapse-item\">\n    <div class=\"accordion-header\" id=\"accordion-liftsHeading3000548\">\n        <button class=\"collapsed accordion-button accordion-button--no-grid\n                                pe-md-none\n                 \"\n                            aria-disabled=\"true\"\n                            type=\"button\"\n                data-bs-toggle=\"collapse\" data-bs-target=\"#accordion-liftsCollapse3000548\"\n                aria-expanded=\"false\" aria-controls=\"accordion-liftsCollapse3000548\"\n                aria-label=\"Open\" title=\"Open\"\n        >\n                        <div class=\"facilities-collapse-item__header d-none d-md-grid\">\n                <span\n                "
+}
