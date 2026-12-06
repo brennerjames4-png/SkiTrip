@@ -41,6 +41,16 @@ Escalated models: none.
 - Research shapes follow `source/regions/ski-arlberg/research/` (researched in-repo, closest match), not the converted Portes du Soleil packs.
 - Agents never commit in the shared release worktree; the Lead commits their files.
 
+## Owner questions found by research (for the Check; each with a recommendation)
+| # | Question | Recommendation |
+|---|---|---|
+| Q1 | Paradiski live status: the Lumiplay feed (same system as Les 3 Vallées) and lesarcs.com; both tourist offices' terms restrict reuse without written permission | Once a day, as Les 3 Vallées, or ask La Plagne / Les Arcs tourist offices for permission |
+| Q2 | Zermatt live status: matterhornparadise.ch terms forbid public/commercial use without consent; cervinia.it (no restriction found) also lists the Zermatt lifts | Cervinia side every 10 min from cervinia.it; Zermatt lifts once a day from Zermatt's own page, or ask Zermatt Bergbahnen. Don't use the cervinia.it copy of Zermatt to get around Zermatt's terms |
+| Q3 | Mayrhofen live status: the lift data comes from `/graphql`, which robots.txt disallows | No live status; timetable hours + link. Ask Mayrhofner Bergbahnen for a feed if wanted |
+| Q4 | Gudauri avalanche: Avalanche Georgia (NGO, avalanche.ge) publishes a rated daily CAAMLv6 bulletin for Gudauri, "free to use", but asks to be contacted before use in a product; endpoint and region id not published | Owner emails them; until then Gudauri is "not rated", no off-piste content |
+| Q5 | Mayrhofen scope: the Rastkogel/Eggalm bases (Lanersbach, Vorderlanersbach on the Tux side): add their town spots? | Yes for the lift bases only; Hintertux glacier stays out |
+| Q6 | Facts only the operators can settle: Vanoise Express 2026/27 hours, Arc-en-Ciel funicular season, Samnaun winter buses, Mayrhofen per-lift hours (~50 lifts), Cervinia shuttle timetable, Gudauri lift list (15 vs 21), Zermatt e-bus fare | Leave marked unconfirmed; re-read operator pages after opening day |
+
 ## Go-live list (owner confirms once, at the Check)
 - (none yet)
 

@@ -1,0 +1,60 @@
+{
+  "area": "gudauri",
+  "checked": "2026-12-06",
+  "method": "Thin data. OSM (overpass-api.de) was tried but the server refused the connection after one 406 on the first try, so no OSM sweep was done. Web search plus two aggregator pages only. No operator (M.T.A.) hut list or official piste map with hut icons was found. Nothing here is verified against an official source.",
+  "huts": [
+    {
+      "name": "Khada Hut (Khizhina)",
+      "sub_area": "Gudauri",
+      "lat": 42.486148,
+      "lon": 44.502356,
+      "ele_m": null,
+      "hours": "11:00-17:00 daily (aggregator listing, not the venue)",
+      "phone": null,
+      "website": null,
+      "apres": false,
+      "note": "Mid-mountain lunch stop; listing says take the Soliko lift, then 5 min on foot or ski. Menu has vegetarian options.",
+      "near": "Soliko lift top",
+      "on_official_map": null,
+      "source": "https://wanderlog.com/place/details/2882172/khada-hut-khizhina",
+      "confirm": true,
+      "confirm_note": "Aggregator only; coordinates from a map link on the page; hours, season and altitude unconfirmed; check it is on the slopes and open this winter."
+    },
+    {
+      "name": "Cafe Gondola",
+      "sub_area": "Gudauri",
+      "lat": null,
+      "lon": null,
+      "ele_m": null,
+      "hours": null,
+      "phone": null,
+      "website": null,
+      "apres": false,
+      "note": "Takeaway pastries and snacks in the Recreation Zone near the lifts and snow parks.",
+      "near": "gondola base, Recreation Zone",
+      "on_official_map": null,
+      "source": "https://wander-lush.org/visit-gudauri-travel-tips/",
+      "confirm": true,
+      "confirm_note": "Travel blog only; no position or hours; may be a base-area place rather than on the slopes."
+    }
+  ],
+  "village_base_handoff": [
+    {"name": "Black Dog Bar", "why": "Apres bar in New Gudauri at the bottom of the apartment blocks (village base).", "lat": null, "lon": null, "hours": null, "phone": null, "apres": true, "near": "New Gudauri", "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/"]},
+    {"name": "Drunk Cherry", "why": "Popular post-ski drinks and food spot at the base of the slopes in New Gudauri.", "lat": null, "lon": null, "hours": null, "phone": null, "apres": true, "near": "New Gudauri", "sources": ["https://inyourpocket.com/Gudauri/Gudauri-Restaurants"]},
+    {"name": "Pasanauri", "why": "Georgian restaurant chain branch in Old Gudauri (village).", "lat": null, "lon": null, "hours": null, "phone": null, "apres": false, "near": "Old Gudauri", "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/"]},
+    {"name": "Cafe Vitamin", "why": "Cafe, location not stated.", "lat": null, "lon": null, "hours": null, "phone": null, "apres": false, "near": null, "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/"]}
+  ],
+  "gaps": [
+    "OSM sweep not done (Overpass refused connection). Re-run bbox 42.40-42.62 N, 44.35-44.65 E for amenity restaurant/bar/cafe, tourism alpine_hut.",
+    "Gudauri Hut (brief's starting name) is a hotel about 300 m from the lift, not a mountain restaurant: moved out of huts, not listed.",
+    "Bagzi: no source found at all; unconfirmed, not listed.",
+    "Kobi: no restaurant or hut found; only a roadside Kobi Station on the pass is mentioned without detail.",
+    "Guides say there are several on-mountain restaurants and bars, mainly at the top of the first chairlift, but none are named by an official source.",
+    "No operator hut list, hours or piste map with hut icons found."
+  ],
+  "sources": [
+    "https://wanderlog.com/place/details/2882172/khada-hut-khizhina",
+    "https://wander-lush.org/visit-gudauri-travel-tips/",
+    "https://inyourpocket.com/Gudauri/Gudauri-Restaurants"
+  ]
+}

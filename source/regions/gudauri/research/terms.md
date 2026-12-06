@@ -1,0 +1,8 @@
+# Terms read, gudauri (6 Dec 2026)
+
+| Source | Terms found | Decision |
+|---|---|---|
+| mta.ski (operator M.T.A. Mountain Trails Agency) | robots.txt: "User-agent: *  Allow: /". Site says it is in test mode. Terms page (/ka/legal#terms) only showed "Loading..." to our reader: NOT read. No public API/feed URL found. | Live status: NOT used. Not in a readable state; revisit when the site leaves test mode, and read terms then. |
+| gudauri.com (Gudauri.com, independent guide, footer only: "(c) 2026 Gudauri.com"; names mta.ski as official administration) | robots.txt: Disallow /go/, /inner.php/, rss/atom feeds only. Terms link exists, text not read. Its "Lifts today" page says lift status is published by MTA and has no per-lift status. | Not a source of live data. |
+| gudauri.travel (Gudauri Travel LLC, a rental/transfer reseller, NOT the lift operator) | robots.txt allows; ~100 named scraper bots blocked, generic agents allowed. No terms-of-use link found. No live status. | Reseller prices/transfers only. Never treat as operator. |
+| avalanche.ge (Avalanche Georgia / Zvavi Saqartvelo, volunteer NGO) | ToS v1, 15 Nov 2026: free, "as is", liability disclaimed, silent on reuse/bots. robots.txt allows all except admin/auth. Open Data page: CAAML v6; "Free to use, no key needed"; no licence; endpoint URLs not published, "access is arranged by email" (zvavisaqartvelo@gmail.com). Conditions: credit + link; do not alter ratings or text; show validity period; contact the team before using in a product. | Needs the owner to email them (we must not). Use only with credit, unaltered, with validity period. |

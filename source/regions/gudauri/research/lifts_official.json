@@ -1,0 +1,854 @@
+{
+ "area": "gudauri",
+ "checked": "2026-12-06",
+ "timezone": "Asia/Tbilisi",
+ "method": "Lift list, altitudes, lengths and seats from the resort info page gudauri.com/winter/ski-lifts.html (names M.T.A. as operator on the sister page lifts-today; altitudes 'checked November 2026'). Cross-checked against the M.T.A. site's Gudauri-Kobi resort page (mta.ski, in test mode, every lift marked unconfirmed), en.wikipedia 'Gudauri' (15-lift table, few numbers) and skiresort.com (aggregator: year, builder, a few differing lengths). No OSM pass: overpass-api.de refused/timed out (HTTP 406 with curl, then 502 and connection refused from Python) over 8+ tries, stopped. Cableway ride times not published anywhere found. Thin data: no per-lift hours, no numbers on the lifts.",
+ "count": {
+  "lifts_in_file": 15,
+  "by_type": {
+   "chair": 6,
+   "gondola": 4,
+   "drag": 5
+  },
+  "operator_lift_page_total": "15 rows (6 chair, 4 gondola, 4 drag, 1 carpet) on gudauri.com",
+  "mta_resort_page_total": "21 rows (8 chair, 5 gondola, 4 bigel/T-bar, 4 moving carpet), all unconfirmed, test mode; MTA card says 21 lifts, 41 trails",
+  "note": "15 vs 21 does not match: MTA page repeats Kobi twice, lists Sadzele (not running), a second Goodaura, 3 more carpets and 'No Name' T-bar. Wikipedia says 15. Not resolved: confirm with M.T.A."
+ },
+ "lifts": [
+  {
+   "num": null,
+   "name": "Pirveli",
+   "name_ascii": "Pirveli",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat open chairlift",
+   "base_m": 1989,
+   "top_m": 2147,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 928,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 6,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "skiresort.com lists 946 m, Pirvelli (aggregator)"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Soliko",
+   "name_ascii": "Soliko",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat closed (bubble) chairlift",
+   "base_m": 2146,
+   "top_m": 2689,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 2231,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 6,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "Slope snowmaking planned for 2026/27 (madloba.info, quoting M.T.A.)",
+    "skiresort.com lists 2303 m (aggregator)"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Shino",
+   "name_ascii": "Shino",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat open chairlift",
+   "base_m": 2187,
+   "top_m": 2724,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 2352,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 6,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "skiresort.com lists 2400 m (aggregator)"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "New Goodaura",
+   "name_ascii": "New Goodaura",
+   "sub_area": "New Gudauri",
+   "region": "Gudauri",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat closed (bubble) chairlift",
+   "base_m": 2192,
+   "top_m": 2560,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 1300,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 6,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "built 2023/24 (skiresort.com, aggregator); gudauri.info says the 2023 pair runs New Gudauri to Chrdili to Kobi"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Kikilo",
+   "name_ascii": "Kikilo",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat closed (bubble) chairlift",
+   "base_m": 2500,
+   "top_m": 2750,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 1400,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 6,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "built 2023/24 (skiresort.com, aggregator)",
+    "Snowmaking planned for the Kikilo slope in 2026/27 (madloba.info, quoting M.T.A.)"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Kudebi",
+   "name_ascii": "Kudebi",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat closed chairlift (operator page)",
+   "base_m": 2665,
+   "top_m": 2993,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 1230,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 6,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "CONFLICT: skiresort.com lists a fixed-grip 3-seat Kudebi of 565 m (1986) AND a 6-seat Kudebi 2 of 1279 m (2018). Operator lists one Kudebi (6-seat). Treat operator as truth, confirm which is running"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Goodaura",
+   "name_ascii": "Goodaura",
+   "sub_area": "New Gudauri",
+   "region": "Gudauri",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "10-seat gondola from New Gudauri",
+   "base_m": 2157,
+   "top_m": 2710,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 2360,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 10,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "spelled Gudaura by Wikipedia/skiresort.com, Good Aura by gudauri.com"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Firni (Kobi Pass)",
+   "name_ascii": "Firni (Kobi Pass)",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "10-seat gondola, Gudauri side to Kobi Pass (Kobi-Gudauri 1)",
+   "base_m": 2710,
+   "top_m": 2963,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 1992,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 10,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Kobi",
+   "name_ascii": "Kobi",
+   "sub_area": "Kobi (Kazbegi side)",
+   "region": "Gudauri",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "10-seat gondola, middle station to Kobi Pass (Kobi-Gudauri 2)",
+   "base_m": 2519,
+   "top_m": 2963,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 2271,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 10,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Truso",
+   "name_ascii": "Truso",
+   "sub_area": "Kobi (Kazbegi side)",
+   "region": "Gudauri",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "10-seat gondola, Kobi valley to middle station (Kobi-Gudauri 3)",
+   "base_m": 2000,
+   "top_m": 2519,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 2837,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": 10,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "Kobi valley end is on the Kazbegi side, outside the Gudauri lift-linked skiing; its bottom is a valley station"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Snow Park",
+   "name_ascii": "Snow Park",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "drag",
+   "type_letter": "d",
+   "official_type": "drag lift (replaced a 3-seat chairlift)",
+   "base_m": 2720,
+   "top_m": 2850,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 620,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": null,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "skiresort.com lists a fixed-grip 3-seat chair of 772 m: out of date vs operator"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Zuma",
+   "name_ascii": "Zuma",
+   "sub_area": "New Gudauri",
+   "region": "Gudauri",
+   "type": "drag",
+   "type_letter": "d",
+   "official_type": "training drag lift, beginners area",
+   "base_m": 2150,
+   "top_m": 2210,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 317,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": null,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "MTA page labels it a chairlift; operator lift page says drag lift"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Alpina",
+   "name_ascii": "Alpina",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "drag",
+   "type_letter": "d",
+   "official_type": "drag lift at Alpina hotel",
+   "base_m": 2252,
+   "top_m": 2298,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 220,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": null,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Bombora",
+   "name_ascii": "Bombora",
+   "sub_area": "Gudauri",
+   "region": "Gudauri",
+   "type": "drag",
+   "type_letter": "d",
+   "official_type": "beginners drag lift near Snow Park",
+   "base_m": 2700,
+   "top_m": 2800,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 257,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": null,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable)."
+  },
+  {
+   "num": null,
+   "name": "Juvenile magic carpet",
+   "name_ascii": "Juvenile magic carpet",
+   "sub_area": "New Gudauri",
+   "region": "Gudauri",
+   "type": "drag",
+   "type_letter": "d",
+   "official_type": "magic carpet, beginners (not a skiable lift)",
+   "base_m": 2200,
+   "top_m": null,
+   "altitude_source": "https://gudauri.com/winter/ski-lifts.html (checked Nov 2026 per page; read 2026-12-06)",
+   "length_m": 150,
+   "length_source": "https://gudauri.com/winter/ski-lifts.html",
+   "seats": null,
+   "capacity_pph": null,
+   "ride_min": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-20",
+     "to": "2027-04-18",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "daily winter hours on the operator pages (gudauri.com lifts-today and mta.ski resort page); the 2026/27 schedule itself is not published yet"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-18",
+    "expected": true,
+    "note": "opening 20 Dec announced by M.T.A. 28 Oct 2026 (madloba.info); end 18 Apr is skiresort.com only"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "osm_id": null,
+   "source": "https://gudauri.com/winter/ski-lifts.html",
+   "sources": [
+    "https://gudauri.com/winter/ski-lifts.html",
+    "https://gudauri.com/winter/lifts-today.html",
+    "https://mta.ski/ka/resorts/gudauri-kobi",
+    "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+   ],
+   "notes": [
+    "Moving carpet: build may skip it; top_m not published (vertical 25 m, so about 2225 is arithmetic only, not used)"
+   ],
+   "confirm": true,
+   "confirm_note": "No lift hours per lift: one resort-wide 10:00-17:00. 2026/27 schedule not published. Altitudes are the operator-page values; OSM cross-check not done (Overpass unavailable). Carpet: top_m null."
+  }
+ ],
+ "flags": {
+  "new_or_removed_2026_27": [
+   {
+    "finding": "Two new T-bar lifts, a 200 m moving carpet, two new slopes and snowmaking on the Soliko and Kikilo slopes announced for 2026/27. Names, positions, base/top and length of the new T-bars are NOT published anywhere found. Not in the lift rows (no data to build them).",
+    "sources": [
+     "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/"
+    ],
+    "confirm": true,
+    "confirm_note": "Single source (madloba.info, quoting M.T.A. announcement 28 Oct 2026). Not on gudauri.com or the mta.ski page (neither lists new lifts for 2026/27). Ask M.T.A. or check lift list on opening day 20 Dec. The user's 'Kikilo/Soliko T-bars' is read as: the two T-bars are on those slopes (inferred, not stated)."
+   },
+   {
+    "lift": "Kikilo (6-seat chair) and New Goodaura",
+    "change": "Existing since 2023/24 (not new this winter). Kikilo itself is a chair; do not confuse with the new T-bars.",
+    "sources": [
+     "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+    ]
+   },
+   {
+    "lift": "Sadzele",
+    "change": "Not running for several seasons, not expected to reopen (operator lift page). Left out of the rows. Wikipedia and MTA page still list it.",
+    "sources": [
+     "https://gudauri.com/winter/ski-lifts.html",
+     "https://mta.ski/ka/resorts/gudauri-kobi"
+    ]
+   },
+   {
+    "lift": "Khada chairlift",
+    "change": "No longer on the operator list (gudauri.com).",
+    "sources": [
+     "https://gudauri.com/winter/ski-lifts.html"
+    ]
+   }
+  ],
+  "partial_days": [
+   {
+    "finding": "Night skiing Fridays and Saturdays 20:00-22:00 per gudauri.com; which lifts/runs serve it is not stated; the page says the 2026/27 schedule is not published yet.",
+    "source": "https://gudauri.com/winter/ski-lifts.html",
+    "confirm": true
+   }
+  ],
+  "links": [
+   {
+    "finding": "Kobi-Gudauri gondola chain: Firni (Gudauri side to Kobi Pass), then Kobi (Kobi Pass down to the middle station), then Truso (middle station to Kobi valley, Kazbegi side). Gudauri to Kobi valley is one continuous chain; no own last-ride times published. Wind often closes the upper lifts (Kudebi, Kobi chain) for hours or a day, per gudauri.com.",
+    "source": "https://gudauri.com/winter/ski-lifts.html",
+    "confirm": true,
+    "confirm_note": "Return-ride cutoff from Kobi valley unknown; check on site."
+   },
+   {
+    "finding": "Goodaura gondola links New Gudauri (2157 m) up to 2710 m, which is the Firni lower station altitude: assumed same hub, not confirmed.",
+    "confirm": true
+   }
+  ],
+  "hours": {
+   "operator": "10:00-17:00 daily in season (gudauri.com lifts-today: 'In season, Gudauri lifts run daily from 10:00 to 17:00'; mta.ski resort page winter hours 10:00-17:00).",
+   "wikipedia": "10:00-16:00, 09:00-17:00 in the 'warmer season' (en.wikipedia Gudauri): not matched by any operator page.",
+   "aggregators": "peakvisor 10:00-17:00; georgiantravelguide 10:00-16:30",
+   "used": "10:00-17:00 for all lifts",
+   "confirm": true,
+   "confirm_note": "Two operator pages agree on 10:00-17:00, but they are the same operator, one in test mode, and give no season split. Opening times in practice are loose per powderhounds ('Georgian Maybe Time'); no 09:00 start or 16:00 close found on any operator page."
+  },
+  "season": {
+   "opens": "2026-12-20",
+   "source": "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/ (M.T.A. announcement 28 Oct 2026; opening event 20 Dec from 15:00)",
+   "closes": "2027-04-18",
+   "closes_source": "https://www.skiresort.com/en/ski-resort/gudauri/ (aggregator, also 2026-12-19 start)",
+   "confirm": true,
+   "confirm_note": "Operator closing date not found; plan notes say about 18 Apr."
+  }
+ },
+ "gaps": [
+  "No OSM pass: Overpass would not answer (406/502/connection refused, 8+ tries). osm_id left null on all rows; direction/altitude cross-check not done. Retry later; use bbox lat 42.40-42.60, lon 44.40-44.65 (Gudauri is at 42.5 N; an earlier 41.6 N bbox in this session was a mistake and returned nothing relevant).",
+  "New 2026/27 T-bars and moving carpet: no names, coordinates or sizes anywhere.",
+  "No ride times, no capacity for the 4 drags/carpet, capacity_pph left null (gudauri.com gives pph only for chairs, e.g. 1800/2800/2400, and 2800 per gondola in skiresort.com: not copied because values differ by source).",
+  "Kudebi / Snow Park / Pirveli: operator and aggregator differ (see notes). Open vs closed (bubble) chair is operator-stated for Pirveli (open) and Shino (open); skiresort.com says Shino, Pirveli high-speed, Kudebi 2 bubble.",
+  "No per-lift opening or closing times; one resort-wide window. No lunch breaks.",
+  "mta.ski 21-vs-15 lift count not reconciled; mta.ski lift page is in test mode and every lift is 'unconfirmed'.",
+  "gudauri.travel is a Russian-language travel agency (not the operator) with no lift data; skipped. M.T.A.'s own site is mta.ski; gudauri.com carries the lift and hours text (robots.txt allows normal pages)."
+ ],
+ "sources": [
+  "https://gudauri.com/winter/ski-lifts.html",
+  "https://gudauri.com/winter/lifts-today.html",
+  "https://mta.ski/ka/resorts/gudauri-kobi",
+  "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/",
+  "https://en.wikipedia.org/wiki/Gudauri",
+  "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+  "https://www.gudauri.info/blog/gudauri_two_new_cable_lifts_2024"
+ ],
+ "aggregators_used": [
+  "skiresort.com (year, builder, differing lengths, season end date)",
+  "peakvisor / georgiantravelguide (hours, only as a cross-check)"
+ ]
+}
