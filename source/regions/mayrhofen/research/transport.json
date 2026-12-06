@@ -1,0 +1,1108 @@
+{
+ "area": "mayrhofen",
+ "checked": "2026-12-06",
+ "by": "E5 Live & Transport",
+ "summary": "Mayrhofen village ski buses (Mayrhofner Bergbahnen network, lines A-F) joining Penkenbahn, Ahornbahn and Horbergbahn with Bahnhof Mayrhofen. Times come from the 2025/26 sheet (valid 21 Dec 2025 - 6 Apr 2026) because the 2026/27 sheet could not be found; every line is marked confirm. Stop coordinates are null (not collected). Lines C and D have printed per-stop times (first/last = first/last printed run). Lines A, B, E, F print times only at the origin stop.",
+ "free_rule": {
+  "text": "The Mayrhofner Bergbahnen page calls the ski buses free. zillertal.at says free with a valid Zillertaler Superskipass (also Zillertal buses and trains, not the steam train); Red Line 4104 and lines 4100/4102 are free with ski equipment. Ski buses run only while the lifts run. Per-line rules: confirm.",
+  "source": [
+   "https://www.mayrhofen.at/en/stories/skibus-mayrhofner-bergbahnen",
+   "https://www.zillertal.at/en/information/holiday-info/mobile-in-the-zillertal/skibus-plans"
+  ]
+ },
+ "lines": [
+  {
+   "id": "C-ahorn-horberg",
+   "name": "Linie C Ahornbahn - Bahnhof - Horbergbahn",
+   "ref": "C",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": 20,
+   "every_note": "about every 20 min, 08:08 to 17:08 from Ahornbahn (printed times; gaps around 11:08 and 12:28)",
+   "stops": [
+    {
+     "name": "AHORNBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:08",
+     "last": "17:08",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Jägerhof",
+     "lat": null,
+     "lon": null,
+     "first": "08:09",
+     "last": "17:09",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Grünbergblick",
+     "lat": null,
+     "lon": null,
+     "first": "08:10",
+     "last": "17:10",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Café Corso",
+     "lat": null,
+     "lon": null,
+     "first": "08:11",
+     "last": "17:11",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Mayrhofen MPREIS",
+     "lat": null,
+     "lon": null,
+     "first": "08:11",
+     "last": "17:11",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Mayrhofen Umfahrungsstraße Spar",
+     "lat": null,
+     "lon": null,
+     "first": "08:13",
+     "last": "17:13",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "BAHNHOF Mayrhofen",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Schmiedwiese",
+     "lat": null,
+     "lon": null,
+     "first": "08:17",
+     "last": "17:17",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Gh Zillertal",
+     "lat": null,
+     "lon": null,
+     "first": "08:18",
+     "last": "17:18",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Schrofenblick",
+     "lat": null,
+     "lon": null,
+     "first": "08:19",
+     "last": "17:19",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Feuerwehr",
+     "lat": null,
+     "lon": null,
+     "first": "08:20",
+     "last": "17:20",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Neuburgstall",
+     "lat": null,
+     "lon": null,
+     "first": "08:21",
+     "last": "17:21",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Gasthof Sidan",
+     "lat": null,
+     "lon": null,
+     "first": "08:22",
+     "last": "17:22",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "HORBERGBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:23",
+     "last": "17:23",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check).",
+   "departures_from_first_stop": [
+    "08:08",
+    "08:28",
+    "08:48",
+    "09:08",
+    "09:28",
+    "09:48",
+    "10:08",
+    "10:28",
+    "10:48",
+    "11:28",
+    "12:08",
+    "12:48",
+    "13:28",
+    "14:08",
+    "14:28",
+    "14:48",
+    "15:08",
+    "15:28",
+    "15:48",
+    "16:08",
+    "16:28",
+    "16:48",
+    "17:08"
+   ]
+  },
+  {
+   "id": "C-horberg-ahorn",
+   "name": "Linie C Horbergbahn - Bahnhof - Penkenbahn Hauptstrasse - Ahornbahn",
+   "ref": "C",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": 20,
+   "every_note": "about every 20 min, 08:35 to 17:35 from Horbergbahn; last two runs skip Ahornbahn (17:15/17:35: Penken only)",
+   "stops": [
+    {
+     "name": "HORBERGBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:35",
+     "last": "17:35",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Gasthof Sidan",
+     "lat": null,
+     "lon": null,
+     "first": "08:36",
+     "last": "17:36",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Neuburgstall",
+     "lat": null,
+     "lon": null,
+     "first": "08:37",
+     "last": "17:37",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Feuerwehr",
+     "lat": null,
+     "lon": null,
+     "first": "08:38",
+     "last": "17:38",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Schrofenblick",
+     "lat": null,
+     "lon": null,
+     "first": "08:39",
+     "last": "17:39",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Burgstall Gh Zillertal",
+     "lat": null,
+     "lon": null,
+     "first": "08:40",
+     "last": "17:40",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Schmiedwiese",
+     "lat": null,
+     "lon": null,
+     "first": "08:41",
+     "last": "17:41",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "PENKENBAHN Hauptstraße",
+     "lat": null,
+     "lon": null,
+     "first": "08:45",
+     "last": "17:44",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "AHORNBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:47",
+     "last": "17:27",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check).",
+   "departures_from_first_stop": [
+    "08:35",
+    "08:55",
+    "09:15",
+    "09:35",
+    "09:55",
+    "10:15",
+    "10:35",
+    "10:55",
+    "11:15",
+    "11:55",
+    "12:35",
+    "13:15",
+    "13:55",
+    "14:35",
+    "14:55",
+    "15:15",
+    "15:35",
+    "15:55",
+    "16:15",
+    "16:35",
+    "16:55",
+    "17:15",
+    "17:35"
+   ],
+   "link_note": "This is the Ahorn-Penken link: Penkenbahn Hauptstrasse and Ahornbahn are consecutive stops, about 2 min apart. The run finishing at Ahornbahn is the Horberg-bound leg. Line D also joins Penken and Ahorn."
+  },
+  {
+   "id": "D-penken-horberg",
+   "name": "Linie D Penkenbahn Hauptstrasse - Ahornbahn - Bahnhof - Horbergbahn",
+   "ref": "D",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": 25,
+   "every_note": "about every 25 min, 07:57 to 17:12 from Penkenbahn Hauptstrasse (printed times, irregular around 11:00-13:00)",
+   "stops": [
+    {
+     "name": "PENKENBAHN Hauptstraße",
+     "lat": null,
+     "lon": null,
+     "first": "07:57",
+     "last": "17:12",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "AHORNBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:00",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "BAHNHOF Mayrhofen",
+     "lat": null,
+     "lon": null,
+     "first": "08:05",
+     "last": "17:20",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "IQ Tankstelle",
+     "lat": null,
+     "lon": null,
+     "first": "08:07",
+     "last": "17:22",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "St. Joseph",
+     "lat": null,
+     "lon": null,
+     "first": "08:09",
+     "last": "17:24",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Mayrhofen Laubichl Camping",
+     "lat": null,
+     "lon": null,
+     "first": "08:10",
+     "last": "17:25",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "ErlebnisSennerei",
+     "lat": null,
+     "lon": null,
+     "first": "08:11",
+     "last": "17:26",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Hollenzen Bruggerstube",
+     "lat": null,
+     "lon": null,
+     "first": "08:12",
+     "last": "17:27",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Hollenzen Dorfbrunnen",
+     "lat": null,
+     "lon": null,
+     "first": "08:13",
+     "last": "17:28",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Larcherhof",
+     "lat": null,
+     "lon": null,
+     "first": "08:14",
+     "last": "17:29",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Eckartau",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "17:30",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Taxi Eberharter",
+     "lat": null,
+     "lon": null,
+     "first": "08:16",
+     "last": "17:31",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Bichl AL-KO",
+     "lat": null,
+     "lon": null,
+     "first": "08:17",
+     "last": "17:32",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "HORBERGBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:20",
+     "last": "17:35",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check).",
+   "departures_from_first_stop": [
+    "07:57",
+    "08:22",
+    "08:47",
+    "09:12",
+    "09:37",
+    "10:02",
+    "10:27",
+    "10:52",
+    "11:42",
+    "12:12",
+    "13:02",
+    "13:52",
+    "14:17",
+    "14:42",
+    "15:07",
+    "15:32",
+    "15:57",
+    "16:22",
+    "16:47",
+    "17:12"
+   ],
+   "link_note": "First stops are Penkenbahn Hauptstrasse then Ahornbahn (3 min): the shortest Penken to Ahorn link by bus."
+  },
+  {
+   "id": "D-horberg-penken",
+   "name": "Linie D Horbergbahn - Bahnhof - Penkenbahn Hauptstrasse - Ahornbahn",
+   "ref": "D",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": 25,
+   "every_note": "about every 25 min, 08:25 to 17:15 from Horbergbahn",
+   "stops": [
+    {
+     "name": "HORBERGBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:25",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Bichl AL-KO",
+     "lat": null,
+     "lon": null,
+     "first": "08:28",
+     "last": "17:18",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Taxi Eberharter",
+     "lat": null,
+     "lon": null,
+     "first": "08:29",
+     "last": "17:19",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Eckartau",
+     "lat": null,
+     "lon": null,
+     "first": "08:30",
+     "last": "17:20",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Larcherhof",
+     "lat": null,
+     "lon": null,
+     "first": "08:31",
+     "last": "17:21",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Hollenzen Dorfbrunnen",
+     "lat": null,
+     "lon": null,
+     "first": "08:33",
+     "last": "17:23",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Hollenzen Bruggerstube",
+     "lat": null,
+     "lon": null,
+     "first": "08:34",
+     "last": "17:24",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "ErlebnisSennerei",
+     "lat": null,
+     "lon": null,
+     "first": "08:35",
+     "last": "17:25",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Mayrhofen Laubichl Camping",
+     "lat": null,
+     "lon": null,
+     "first": "08:37",
+     "last": "17:27",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "St. Joseph",
+     "lat": null,
+     "lon": null,
+     "first": "08:38",
+     "last": "17:28",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "IQ Tankstelle",
+     "lat": null,
+     "lon": null,
+     "first": "08:39",
+     "last": "17:29",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "BAHNHOF Mayrhofen",
+     "lat": null,
+     "lon": null,
+     "first": "08:42",
+     "last": "17:32",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "PENKENBAHN Hauptstraße",
+     "lat": null,
+     "lon": null,
+     "first": "08:47",
+     "last": "17:12",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "AHORNBAHN",
+     "lat": null,
+     "lon": null,
+     "first": "08:50",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check).",
+   "departures_from_first_stop": [
+    "08:25",
+    "08:50",
+    "09:15",
+    "09:40",
+    "10:05",
+    "10:30",
+    "10:55",
+    "11:20",
+    "11:50",
+    "12:10",
+    "12:40",
+    "13:30",
+    "14:20",
+    "14:45",
+    "15:10",
+    "15:35",
+    "16:00",
+    "16:25",
+    "16:50",
+    "17:15"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "Linie A Penkenbahn Hotel Strass - Ahornbahn - village loop",
+   "ref": "A",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": 15,
+   "every_note": "every 15 min 08:00-12:00 and 13:45-17:15 from Penkenbahn Hotel Strass (departure times at later stops not printed)",
+   "stops": [
+    {
+     "name": "Penkenbahn Hotel Strass",
+     "lat": null,
+     "lon": null,
+     "first": "08:00",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Ahornbahn",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Strasserfeldstrasse",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Fischerstrasse",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Waldcafe-Schwimmbad",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Karg Haus",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Marienbrunnen",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Europahaus",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Durst",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Sportplatzstrasse",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Musikpavillon",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Apotheke",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check)."
+  },
+  {
+   "id": "B",
+   "name": "Linie B Penkenbahn Dornaustrasse - Bahnhof Mayrhofen",
+   "ref": "B",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": 15,
+   "every_note": "every 15 min 08:10-11:55 and 14:00-17:15 from Penkenbahn Dornaustrasse",
+   "stops": [
+    {
+     "name": "Penkenbahn Dornaustrasse",
+     "lat": null,
+     "lon": null,
+     "first": "08:10",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Einfahrt Mitte/Hotel Elisabeth",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Karg Haus",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Marienbrunnen",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Sternplatz",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "IQ Tankstelle",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Bahnhof Mayrhofen",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check)."
+  },
+  {
+   "id": "E",
+   "name": "Linie E Penkenbahn Hauptstrasse - Ahornbahn - village loop",
+   "ref": "E",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": 15,
+   "every_note": "every 15 min 08:15-12:00 and 14:30-17:15; every 30 min 13:00-14:00; from Penkenbahn Hauptstrasse",
+   "stops": [
+    {
+     "name": "Penkenbahn Hauptstrasse",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Ahornbahn",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Jaegerhof",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Gruenbergblick",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Cafe Corso",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Mayrhofen MPREIS",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Edenlehen",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Mayrhofen Umfahrungsstrasse Spar",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Einfahrt Mitte/Hotel Elisabeth",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Apotheke",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check).",
+   "link_note": "Penkenbahn Hauptstrasse and Ahornbahn are the first two stops: also an Ahorn-Penken link."
+  },
+  {
+   "id": "F-hochstegen",
+   "name": "Linie F Hochstegen - Penkenbahn Hotel Strass - Ahornbahn",
+   "ref": "F",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": null,
+   "every_note": "3 morning runs (08:36, 09:36, 10:36 from Hochstegen) and 3 afternoon runs (15:38, 16:18, 16:58) in this direction; the afternoon column times at Penken/Ahorn are for the return from the lifts (15:30, 16:10, 16:50)",
+   "stops": [
+    {
+     "name": "Hochstegen",
+     "lat": null,
+     "lon": null,
+     "first": "08:36",
+     "last": "16:58",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Penkenbahn Hotel Strass",
+     "lat": null,
+     "lon": null,
+     "first": "08:42",
+     "last": "16:50",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Ahornbahn",
+     "lat": null,
+     "lon": null,
+     "first": "08:44",
+     "last": "16:52",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check)."
+  },
+  {
+   "id": "F-zillergrund",
+   "name": "Linie F Zillergrund - Penkenbahn Hotel Strass - Ahornbahn",
+   "ref": "F",
+   "kind": "bus",
+   "operator": "Mayrhofner Bergbahnen / Verkehrsbetriebe Zillertal (to confirm)",
+   "free": true,
+   "free_note": "Mayrhofen ski buses are free; page says 'kostenlosen Skibusse'. zillertal.at: free with a valid Zillertaler Superskipass; some lines also free with ski equipment. Exact rule per line: confirm.",
+   "season": {
+    "from": "2025-12-21",
+    "to": "2026-04-06",
+    "label": "2025/26 timetable (previous season; 2026/27 not published at check)"
+   },
+   "every_min": null,
+   "every_note": "3 morning runs (08:15, 09:15, 10:15) and 3 afternoon runs from Zillergrund",
+   "stops": [
+    {
+     "name": "Zillergrund",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "17:15",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Penkenbahn Hotel Strass",
+     "lat": null,
+     "lon": null,
+     "first": "08:28",
+     "last": "16:50",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    },
+    {
+     "name": "Ahornbahn",
+     "lat": null,
+     "lon": null,
+     "first": "08:30",
+     "last": "16:52",
+     "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+    }
+   ],
+   "timetable_url": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+   "confirm": true,
+   "confirm_note": "Times copied from the 2025/26 sheet hosted on a Dutch lodging site (zillertal.at/mayrhofen.at 2026/27 sheet not found). Re-check against the official 2026/27 timetable before release. Stop coordinates not collected (OSM Overpass unavailable at check)."
+  },
+  {
+   "id": "green-line",
+   "name": "Green Line Mayrhofen - Hintertux",
+   "kind": "bus",
+   "free": true,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-11"
+   },
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "Hintertux is out of scope; listed only because it leaves from Mayrhofen. Stops and times not collected.",
+   "source": "https://www.zillertal.at/en/information/holiday-info/mobile-in-the-zillertal/skibus-plans"
+  },
+  {
+   "id": "red-line-4104",
+   "name": "Red Line 4104 Mayrhofen - Eggalm Bahnen",
+   "kind": "bus",
+   "free": true,
+   "free_note": "free with ski/snowboard equipment even without a ski pass (zillertal.at)",
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "Serves the Eggalm / Finkenberg side. Stops, times and season not collected.",
+   "source": "https://www.zillertal.at/en/information/holiday-info/mobile-in-the-zillertal/skibus-plans"
+  },
+  {
+   "id": "tux-finkenberg-shuttle",
+   "name": "Tux-Finkenberg Shuttle and Tuxer Sportbus",
+   "kind": "bus",
+   "free": null,
+   "free_note": "covered by the Tux-Finkenberg Ticket during stay (zillertal.at)",
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "Finkenberg-side link. Stops and times not collected.",
+   "source": "https://www.zillertal.at/en/information/holiday-info/mobile-in-the-zillertal/skibus-plans"
+  },
+  {
+   "id": "zillertalbahn",
+   "name": "Zillertalbahn Jenbach - Mayrhofen",
+   "kind": "train",
+   "operator": "Zillertaler Verkehrsbetriebe",
+   "free": true,
+   "free_note": "free with Zillertaler Superskipass, steam train excluded",
+   "every_min": 30,
+   "every_note": "half-hourly Jenbach-Mayrhofen (zillertal.at); first/last train not collected",
+   "stops": [
+    {
+     "name": "Mayrhofen Bahnhof",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "Terminus is Mayrhofen Bahnhof, a walk from the Penken and Ahorn gondolas (distance not measured), so it does not serve a lift base directly: the ski buses (lines B, C, D) connect Bahnhof Mayrhofen with Penkenbahn, Ahornbahn and Horbergbahn.",
+   "source": "https://www.zillertal.at/en/information/holiday-info/mobile-in-the-zillertal/skibus-plans"
+  }
+ ],
+ "gondola_links": [
+  {
+   "name": "Ahorn - Penken",
+   "note": "No lift link. Walk through the village (distance not measured) or ski bus: lines C, D and E list Penkenbahn Hauptstrasse and Ahornbahn as neighbouring stops (2-3 min).",
+   "confirm": true
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "Penkenbahn",
+   "stop": "Penkenbahn Hauptstrasse",
+   "lines": "C, D, E",
+   "also_near": {
+    "stop": "Penkenbahn Hotel Strass",
+    "lines": "A, F"
+   },
+   "walk_m_approx": null,
+   "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+  },
+  {
+   "lift": "Ahornbahn",
+   "stop": "Ahornbahn",
+   "lines": "A, C, D, E, F",
+   "walk_m_approx": null,
+   "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+  },
+  {
+   "lift": "Horbergbahn",
+   "stop": "Horbergbahn",
+   "lines": "C, D",
+   "walk_m_approx": null,
+   "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+  },
+  {
+   "lift": "Moeslbahn",
+   "stop": null,
+   "lines": null,
+   "confirm": true,
+   "confirm_note": "Brief page says the ski buses serve the Moeslbahn but no stop name found in the 2025/26 sheet. Confirm with the 2026/27 timetable.",
+   "walk_m_approx": null,
+   "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+  },
+  {
+   "lift": "Eggalmbahn (Finkenberg)",
+   "stop": null,
+   "lines": "Red Line 4104 (to confirm)",
+   "confirm": true,
+   "confirm_note": "Not in the Mayrhofen timetable sheet.",
+   "walk_m_approx": null,
+   "source": "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf"
+  }
+ ],
+ "not_in_scope_v1": [
+  "Hintertux Green Line stops",
+  "Zillergrund and Ginzling Christophorus buses"
+ ],
+ "sources": [
+  "https://mayrhofen-zillertal.nl/files/skibus-mayrhofen-2025-2026.pdf",
+  "https://www.mayrhofen.at/en/stories/skibus-mayrhofner-bergbahnen",
+  "https://www.zillertal.at/en/information/holiday-info/mobile-in-the-zillertal/skibus-plans"
+ ]
+}
