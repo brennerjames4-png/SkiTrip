@@ -112,7 +112,13 @@ def main():
     if cfg.get('runSubAreaLevel') == 'area': sub = {s['name']: s['area'] for s in reg.get('subAreas', []) if s.get('area')}
     sub.update(cfg.get('runSubAreaOf', {}))
     cfg['_runSubAreaOf'] = sub
-    runs, rrep = pistes.build_runs(osm, fr, ter, runs_doc, lifts, cfg, reg.get('difficulty', 'it'), patches, log)
+    # piste colour scheme: an unknown name fails here, loudly (it used to become "it" without a word)
+    scheme = reg.get('difficulty', 'it')
+    bad = [f"difficulty {scheme!r}"] if scheme not in pistes.SCHEMES else []
+    bad += [f"subAreas '{s.get('name')}' difficulty {s['difficulty']!r}" for s in reg.get('subAreas', []) if 'difficulty' in s and s['difficulty'] not in pistes.SCHEMES]
+    if bad: sys.exit(f"{slug}: region.json has an unknown piste colour scheme: {'; '.join(bad)} (allowed: {', '.join(sorted(pistes.SCHEMES))})")
+    cfg['_subAreaDifficulty'] = {s['name']: s['difficulty'] for s in reg.get('subAreas', []) if s.get('difficulty')}
+    runs, rrep = pistes.build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log)
     huts, hrep = places.huts(R('huts.json'), fr, ter, log)
     spots = places.spots(R('spots.json'), log)
     # region.json showUnconfirmed: cards mark what the research could not confirm (u: card keys, see regionkit/unconfirmed.py).

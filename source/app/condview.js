@@ -14,7 +14,8 @@ const CondView=(()=>{
  const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const A=typeof Avalanche!=='undefined'?Avalanche:require('./avalanche.js');
  const SR=typeof SnowRules!=='undefined'?SnowRules:require('./snowrules.js');
- const when=(ms,tz,o={})=>ms==null?'':new Date(ms).toLocaleString('en-GB',Object.assign({timeZone:tz||'Europe/Rome',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'},o));
+ // no time zone: UTC, said so (never a silent guess of the area's country)
+ const when=(ms,tz,o={})=>ms==null?'':new Date(ms).toLocaleString('en-GB',Object.assign({timeZone:tz||'UTC',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'},o))+(tz?'':' UTC');
  const dayName=(d,tz)=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
  const lvTxt=lv=>lv?`${lv} (${A.LEVEL_NAME[lv].toLowerCase()})`:'not rated';
  const COLOR=['#9aa4ad','#ccff66','#ffff00','#ff9900','#ff0000','#a60000'];   // EAWS danger colours (no icons)

@@ -14,6 +14,11 @@ for (const slug of fs.readdirSync(regs).sort()) {
   if (!fs.existsSync(f)) continue;
   const r = JSON.parse(fs.readFileSync(f, 'utf8'));
   if (!r.avalanche || !Array.isArray(r.avalanche.regionIds) || !r.avalanche.regionIds.length || !r.weather || !Array.isArray(r.weather.points)) continue;
+  // checks (fail the sync, never a silently broken area): a time zone, known source keys, every region ID owned by a listed source
+  const Av = (await import('../source/app/avalanche.js')).default, src = Av.srcList(r.avalanche.source);
+  if (!r.tz) throw new Error(`${slug}: region.json has no tz`);
+  for (const k of src) if (!Object.hasOwn(Av.SOURCES, k)) throw new Error(`${slug}: unknown avalanche source ${k}`);
+  for (const id of r.avalanche.regionIds) if (!Av.sourceFor(r.avalanche, id)) throw new Error(`${slug}: region ${id} is owned by none of ${src.join(', ')}`);
   areas[slug] = { slug, tz: r.tz, lat: r.origin.lat, lon: r.origin.lon, avalanche: { source: r.avalanche.source, regionIds: r.avalanche.regionIds },
     model: r.weather.model || 'best_match', points: r.weather.points.map(p => ({ lat: p.lat, lon: p.lon, elev: p.elev })) };
 }
