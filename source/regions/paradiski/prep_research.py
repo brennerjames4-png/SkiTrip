@@ -182,6 +182,8 @@ def main():
     L = load('lifts_official.json')
     n1 = edit(L, L['lifts'], 'sub_area', LIFT_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')
     n1 += assign_osm(L)
+    for o in L['lifts']:      # Lumiplay id of the La Plagne feed (operator_id) as lumiplan_id: build_region writes it to data.json "id"
+        if o.get('operator_id') and o.get('lumiplan_id') != str(o['operator_id']): o['lumiplan_id'] = str(o['operator_id']); n1 += 1
     for o in L['lifts']:
         if o['name'] in RIDE_DOWN and not o.get('rideDown'):
             o['rideDown'] = True; o['rideDown_source'] = RIDE_DOWN[o['name']]; n1 += 1
@@ -190,6 +192,8 @@ def main():
     n2 = edit(R, R['runs'] + R['parks'] + R['validation_runs'], 'sub_area', RUN_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')
     m = {'Montchavin – Les Coches': 'Montchavin – Les Coches'}
     n2 += edit(R, R['validation_runs'], 'sub_area', {'Arc 2000 / Villaroger': 'Arc 2000'}, lambda r: r['sub_area'], 'validation run sub_area')
+    for o in R['runs']:
+        if o.get('official_id') and o.get('lumiplan_id') != str(o['official_id']): o['lumiplan_id'] = str(o['official_id']); n2 += 1
     reg = json.loads((HERE / 'region.json').read_text()); cfg = json.loads((HERE / 'build.json').read_text())
     if (HERE / 'data.json').exists():
         n2b, gone = assign_runs(R, reg, cfg)

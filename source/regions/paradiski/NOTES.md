@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 06 Dec 2026 19:26 UTC by `python3 source/pipeline/build_region.py paradiski` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 06 Dec 2026 19:32 UTC by `python3 source/pipeline/build_region.py paradiski` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -240,7 +240,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 377,957 |
+| data.json | 381,770 |
 | hm.txt | 549,336 |
 | osm_towns.json | 843,592 |
 | spots.json | 13,176 |
