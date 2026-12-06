@@ -10,7 +10,13 @@ LIFT_T = {'gondola': 'g', 'cable_car': 'g', 'mixed_lift': 'g', 'funicular': 'g',
           'drag_lift': 's', 't-bar': 's', 'j-bar': 's', 'platter': 's', 'rope_tow': 's'}
 LIFT_SKIP = {'magic_carpet', 'goods', 'zip_line', 'station', 'pylon', 'yes', 'canopy'}
 SPEED = {'g': 5.0, 'c': 4.0, 's': 3.0}          # m/s, only for lifts with no published ride time
-COLOUR_K = {'green': 'G', 'blue': 'B', 'red': 'R', 'black': 'K', 'ski route': 'U', 'skiroute': 'U', 'ski-route': 'U', 'freeride': 'U', 'park': 'P'}
+COLOUR_K = {'green': 'G', 'blue': 'B', 'red': 'R', 'black': 'K', 'ski route': 'U', 'skiroute': 'U', 'ski-route': 'U', 'freeride': 'U', 'park': 'P',
+            'yellow': 'U'}   # Swiss yellow: marked, unprepared descent ("Abfahrt", SKUS guidelines 2025) = ski route
+# region.json `difficulty`: the piste colour scheme of the country (OSM piste:difficulty -> app kind G/B/R/K/U/P). Only the
+# novice grade differs: green where the country has green runs. it/at/ch: blue/red/black (+ Swiss yellow descents, OSM
+# freeride/backcountry -> U); fr/ge: green/blue/red/black (Georgia, Gudauri: mta.ski legend, georgia.travel). An unknown scheme
+# is an error (build_region.py checks it first), never silently Italian. subAreas[].difficulty overrides it per sub-area.
+SCHEMES = {'it': 'B', 'at': 'B', 'ch': 'B', 'fr': 'G', 'ge': 'G'}
 # the live source's id in the official tables (data.json "id", as text; status.js matches on it):
 # Ski Arlberg intermaps_id L_… / map_id R_…, Tignes lumiplan_id, Sella Ronda and Les 3 Vallées live_id
 LIFT_ID_KEYS = ('id', 'live_id', 'liveId', 'intermaps_id', 'lumiplan_id')
@@ -52,12 +58,13 @@ def norm(s):
 
 
 def osm_kind(t, scheme):
-    """OSM piste tags -> app kind (None = leave out). scheme = region.difficulty (it, at, fr, ch)."""
+    """OSM piste tags -> app kind (None = leave out). scheme = region.difficulty (a key of SCHEMES)."""
+    if scheme not in SCHEMES: raise ValueError(f'unknown difficulty scheme {scheme!r} (allowed: {", ".join(sorted(SCHEMES))})')
     if t.get('piste:type') == 'snow_park': return 'P'
     d = t.get('piste:difficulty'); g = t.get('piste:grooming', '')
     if d == 'freeride' or g == 'backcountry':
         return 'U'                                 # ski route: marked, not groomed (drawn dashed)
-    if d == 'novice': return 'G' if scheme == 'fr' else 'B'
+    if d == 'novice': return SCHEMES[scheme]
     if d == 'easy': return 'B'
     if d == 'intermediate': return 'R'
     if d in ('advanced', 'expert', 'extreme'): return 'K'
@@ -197,6 +204,7 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
         for i in (e['osm'] if isinstance(e['osm'], list) else [e['osm']]): forced[int(i)] = (q[0], e.get('why', ''))
     # route relations give names / refs to member ways that carry none
     segs = []
+    over = cfg.get('_subAreaDifficulty') or {}    # sub-area -> scheme (region.json subAreas[].difficulty), e.g. Cervinia "it" in a "ch" area
     for w in sorted(osm.ways.values(), key=lambda w: w['id']):
         t = dict(w['tags'])
         if t.get('piste:type') not in ('downhill', 'snow_park'): continue
@@ -227,7 +235,7 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
         if w['id'] in renamed:
             log.append(('run', 'renamed', f"OSM {w['id']} '{nm}' shown as '{renamed[w['id']]}' (patches.json renameRuns)")); nm = renamed[w['id']]
         ref = str(t.get('piste:ref') or t.get('ref') or '').strip() or None
-        segs.append(dict(id=w['id'], n=nm, ref=ref, k=k, P=P, osm_n=nm, osm_k=k))
+        segs.append(dict(id=w['id'], n=nm, ref=ref, k=k, P=P, osm_n=nm, osm_k=k, **({'_t': t} if over else {})))
     # sub-area of each segment: the lift whose top station (else line) is nearest the run's top
     lift_xy = [(L, [(L['p'][i], -L['p'][i + 1]) for i in range(0, len(L['p']), 2)]) for L in lifts]
     def near_area(P):
@@ -237,6 +245,9 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
     sub_of = cfg.get('_runSubAreaOf', {})     # nearest lift's sub-area -> the run sub-area to use (build.json runSubAreaLevel / runSubAreaOf)
     for s in segs:
         a = near_area(s['P']); s['a'] = sub_of.get(a, a)
+        t = s.pop('_t', None)
+        if t is not None and over.get(a, over.get(s['a'], scheme)) != scheme:     # that sub-area's own colour scheme
+            s['k'] = s['osm_k'] = osm_kind(t, over.get(a, over.get(s['a'])))
     # match to the official table
     matched = {}
     for s in segs:
