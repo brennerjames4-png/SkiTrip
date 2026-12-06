@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 06 Dec 2026 19:24 UTC by `python3 source/pipeline/build_region.py paradiski` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 06 Dec 2026 19:26 UTC by `python3 source/pipeline/build_region.py paradiski` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -247,7 +247,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | roads.json | 126,076 |
 | patches.json | 32,372 |
 | runs_official.json | 12,300 |
-| lifts_official.json | 45,338 |
+| lifts_official.json | 45,380 |
 | forest.txt | 274,668 |
 
 ### Mismatch log

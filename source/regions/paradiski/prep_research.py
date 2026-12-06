@@ -68,6 +68,13 @@ LIFT_ACCESS = [
 ]
 
 
+# Two-way links: the cabins of the Vanoise Express and the funicular carry passengers both ways, so routing may ride them down
+# (template.html: a lift is ridden down only when its research row says rideDown, or it is a gondola whose bottom is outside the
+# ski area). Without it nobody can get from Les Arcs back to La Plagne.
+RIDE_DOWN = {'Vanoise Express': 'Builder 7 Dec 2026: it is the two-way link between La Plagne (Montchavin-Les Coches) and Les Arcs (Peisey-Vallandry); la-plagne.com landing-montchavin-les-coches/vanoise-express and the Les Arcs Paradiski page',
+             'Funiculaire Arc-en-Ciel (Les Arcs Express)': 'Builder 7 Dec 2026: the funicular runs between Bourg-Saint-Maurice and Arc 1600 in both directions (lesarcs.com funicular page: every 30 min)'}
+
+
 def load(n): return json.loads((RES / n).read_text())
 def save(n, d): (RES / n).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
@@ -175,6 +182,9 @@ def main():
     L = load('lifts_official.json')
     n1 = edit(L, L['lifts'], 'sub_area', LIFT_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')
     n1 += assign_osm(L)
+    for o in L['lifts']:
+        if o['name'] in RIDE_DOWN and not o.get('rideDown'):
+            o['rideDown'] = True; o['rideDown_source'] = RIDE_DOWN[o['name']]; n1 += 1
     save('lifts_official.json', L)
     R = load('runs_official.json')
     n2 = edit(R, R['runs'] + R['parks'] + R['validation_runs'], 'sub_area', RUN_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')
