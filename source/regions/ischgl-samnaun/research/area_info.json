@@ -1,0 +1,360 @@
+{
+  "area": "ischgl-samnaun",
+  "checked": "2026-12-06",
+  "tz": "Europe/Vienna",
+  "tz_note": "Samnaun (CH) uses Europe/Zurich, the same offset as Vienna all year.",
+  "season": {
+    "opens": "2026-11-26",
+    "closes": "2027-05-02",
+    "staged": false,
+    "note": "Operator's winter page: 26 Nov 2026 to 2 May 2027, hours change on 28 Mar 2027. One Graubünden tourism page says 27 Nov 2026 (see conflicts). Which lifts open on day one was not found. Season passes sold on site from 16 Nov 2026.",
+    "source": "https://www.ischgl.com/en/winter/operating-times-prices",
+    "sources": [
+      "https://www.ischgl.com/en/winter/operating-times-prices",
+      "https://www.ischgl.com/en/winter"
+    ],
+    "confirm": true
+  },
+  "seasons": [
+    {
+      "sub_area": "Ischgl (Austria)",
+      "opens": "2026-11-26",
+      "closes": "2027-05-02",
+      "source": "https://www.ischgl.com/en/winter/operating-times-prices",
+      "sources": [
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.ischgl.com/en/winter"
+      ],
+      "note": "Operator page gives two periods: 26 Nov 2026 - 27 Mar 2027 and 28 Mar - 2 May 2027."
+    },
+    {
+      "sub_area": "Samnaun (Switzerland)",
+      "opens": "2026-11-26",
+      "closes": "2027-05-02",
+      "source": "https://www.ischgl.com/en/winter/operating-times-prices",
+      "sources": [
+        "https://www.ischgl.com/en/winter/operating-times-prices",
+        "https://www.samnaun.ch/en/operating-hours-and-seasonal-times"
+      ],
+      "note": "Operator's page treats Samnaun as part of the same Silvretta Arena season. Samnaun's own hours page returned no text when read, and Samnaun's tourist site headlines a 26 Nov 2026 season kickoff.",
+      "confirm": true,
+      "confirm_note": "Samnaun's own operating-times page not readable; same dates assumed from the operator's joint page."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Opening day: 26 or 27 Nov 2026",
+      "values": [
+        {
+          "value": "2026-11-26",
+          "source": "https://www.ischgl.com/en/winter"
+        },
+        {
+          "value": "2026-11-26",
+          "source": "https://www.ischgl.com/en/winter/operating-times-prices"
+        },
+        {
+          "value": "2026-11-26 (event 'season kickoff')",
+          "source": "https://www.samnaun.ch/en/events/winterevents/first-snow-season-kickoff-samnaun"
+        },
+        {
+          "value": "2026-11-27",
+          "source": "https://www.graubuenden.ch/en/activities/winter/skiing/ski-resorts/samnaunischgl"
+        }
+      ],
+      "settled": "2026-11-26",
+      "why": "The operator's two own pages and Samnaun's tourist site agree on 26 Nov; the 27 Nov figure is a regional tourism page and matches last season's date (27 Nov 2025), so it is probably stale."
+    },
+    {
+      "what": "Lift count",
+      "values": [
+        {
+          "value": "46 lifts (36 open at time of reading)",
+          "source": "https://www.graubuenden.ch/en/activities/winter/skiing/ski-resorts/samnaunischgl"
+        },
+        {
+          "value": "45 lifts (2025/26 Samnaun article, via search result)",
+          "source": "https://www.samnaun.ch/en/news/first-ski-day-samnaunischgl-start-winter-season-november-27-2025"
+        },
+        {
+          "value": "not stated",
+          "source": "https://www.ischgl.com/en/winter/operating-times-prices"
+        }
+      ],
+      "settled": "46",
+      "why": "Only Graubünden Tourism gives a figure for 2026/27; the operator pages show only the live count of open facilities. Keep confirm."
+    },
+    {
+      "what": "Number of new 8-seat chairs for 2026/27",
+      "values": [
+        {
+          "value": "three: Höllboden C1 (2025), Sassgalun C3 (2025), Höllkar C2 (2026)",
+          "source": "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+        },
+        {
+          "value": "only Höllkarbahn C2 listed as new",
+          "source": "https://service.ischgl.com/en/press/Paznaun-gears-up-for-a-new-winter-season-in-2026/27_ptd_134327157"
+        }
+      ],
+      "settled": "Three 8-seat chairs, but two were built in 2025; only Höllkar C2 is new this winter.",
+      "why": "The lift company's news page lists all three (heated seats); the press release covers only 2026 news."
+    },
+    {
+      "what": "Höllkar C2 weather bubbles",
+      "values": [
+        {
+          "value": "opens without bubbles; bubbles possibly from 2027/28",
+          "source": "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter"
+        },
+        {
+          "value": "press release says it has weather-protection bubbles",
+          "source": "https://service.ischgl.com/en/press/Paznaun-gears-up-for-a-new-winter-season-in-2026/27_ptd_134327157"
+        }
+      ],
+      "settled": "No bubbles in 2026/27 (lift company's own news page)",
+      "why": "The press release looks older than the news page's update."
+    }
+  ],
+  "lifts_default": {
+    "opens": "08:30",
+    "closes": "17:00",
+    "spring_opens": "08:30",
+    "spring_closes": "17:30",
+    "spring_from": "2027-03-28",
+    "last_ascent": "16:00",
+    "spring_last_ascent": "16:30",
+    "note": "These are the hours of the big Ischgl valley lifts (Silvrettabahn, Fimbabahn, Pardatschgratbahn): 08:30-17:00 (last ascent 16:00) to 27 Mar 2027, then 08:30-17:30 (last ascent 16:30). Most other Ischgl lifts open 09:00-10:00 and close 15:30-17:00 depending on lift and period. Samnaun aerial tramways open 08:15 and close 17:00. Per-lift times belong to the lifts file and override this.",
+    "source": "https://www.ischgl.com/en/winter/operating-times-prices",
+    "sources": [
+      "https://www.ischgl.com/en/winter/operating-times-prices"
+    ],
+    "regions": [
+      {
+        "region": "Ischgl (AT)",
+        "opens": "08:30",
+        "closes": "17:00",
+        "spring_opens": "08:30",
+        "spring_closes": "17:30",
+        "spring_from": "2027-03-28",
+        "source": "https://www.ischgl.com/en/winter/operating-times-prices"
+      },
+      {
+        "region": "Samnaun (CH)",
+        "opens": "08:15",
+        "closes": "17:00",
+        "spring_from": "2027-03-28",
+        "spring_opens": null,
+        "spring_closes": null,
+        "note": "Operator gives last ascent 16:00 or 16:30 depending on period, so the spring close is probably 17:30 but is not stated.",
+        "source": "https://www.ischgl.com/en/winter/operating-times-prices",
+        "confirm": true,
+        "confirm_note": "Spring closing time for Samnaun not stated as a clock time."
+      }
+    ]
+  },
+  "weather_point": {
+    "name": "Idalp (Idjochbahn valley station)",
+    "role": "mid",
+    "lat": 46.9811676,
+    "lon": 10.3163867,
+    "elev_m": 2305,
+    "source": "https://www.openstreetmap.org/node/247908910",
+    "ele_source": "OSM ele tag on the station node",
+    "note": "Hub of the Ischgl side."
+  },
+  "weather_points": [
+    {
+      "name": "Ischgl valley (Silvrettabahn A1 valley station)",
+      "role": "valley",
+      "lat": 47.0101374,
+      "lon": 10.288008,
+      "elev_m": 1360,
+      "source": "https://www.openstreetmap.org/node/247908090",
+      "ele_source": "OSM ele tag on the station node",
+      "note": "Village centre height is about 1,377 m in common sources; not read on an operator page."
+    },
+    {
+      "name": "Fimbabahn valley station (Ischgl)",
+      "role": "valley",
+      "lat": 47.011564,
+      "lon": 10.2937278,
+      "elev_m": 1380,
+      "source": "https://www.openstreetmap.org/node/247908235",
+      "ele_source": "OSM ele tag on the station node"
+    },
+    {
+      "name": "Silvrettabahn mid station",
+      "role": "mid",
+      "lat": 46.9961173,
+      "lon": 10.3022061,
+      "elev_m": 1690,
+      "source": "https://www.openstreetmap.org/node/247908091",
+      "ele_source": "OSM ele tag on the station node"
+    },
+    {
+      "name": "Pardoramabahn valley station",
+      "role": "mid",
+      "lat": 46.9994916,
+      "lon": 10.3090729,
+      "elev_m": 1890,
+      "source": "https://www.openstreetmap.org/node/247910112",
+      "ele_source": "OSM ele tag on the station node"
+    },
+    {
+      "name": "Idalp (Idjochbahn valley station)",
+      "role": "mid",
+      "lat": 46.9811676,
+      "lon": 10.3163867,
+      "elev_m": 2305,
+      "source": "https://www.openstreetmap.org/node/247908910",
+      "ele_source": "OSM ele tag on the station node",
+      "note": "Hub of the Ischgl side."
+    },
+    {
+      "name": "Pardatschgrat (Pardatschgratbahn top)",
+      "role": "top",
+      "lat": 46.9915465,
+      "lon": 10.3241219,
+      "elev_m": 2637,
+      "source": "https://www.openstreetmap.org/node/1560449010",
+      "ele_source": "OSM ele tag on the station node"
+    },
+    {
+      "name": "Palinkopf (Palinkopfbahn top)",
+      "role": "top",
+      "lat": 46.9506973,
+      "lon": 10.309416,
+      "elev_m": 2867,
+      "source": "https://www.openstreetmap.org/node/247908573",
+      "ele_source": "OSM ele tag on the station node"
+    },
+    {
+      "name": "Greitspitz (Greitspitzbahn top)",
+      "role": "top",
+      "lat": 46.9701405,
+      "lon": 10.3342229,
+      "elev_m": 2878,
+      "source": "https://www.openstreetmap.org/node/357432512",
+      "ele_source": "OSM ele tag on the station node",
+      "note": "Official highest point 2,872 m (ischgl.com); OSM station tag differs by 6 m."
+    },
+    {
+      "name": "Alp Trider Sattel (Alp Trida, Swiss side)",
+      "role": "mid",
+      "lat": 46.9699593,
+      "lon": 10.3663011,
+      "elev_m": 2511,
+      "source": "https://www.openstreetmap.org/node/247909407",
+      "ele_source": "OSM ele tag on the station node",
+      "note": "On the Samnaun side of the border."
+    },
+    {
+      "name": "Samnaun-Ravaisch (Bergbahn) valley station",
+      "role": "valley",
+      "lat": 46.9512139,
+      "lon": 10.3752393,
+      "elev_m": 1778,
+      "source": "https://www.openstreetmap.org/node/289054012",
+      "ele_source": "OSM ele tag on the station node",
+      "note": "Samnaun village base. Village height about 1,840 m in common sources: not read on an operator page."
+    }
+  ],
+  "description": "Silvretta Arena links Ischgl in Tyrol with Samnaun across the Swiss border, so you ski from one country to the other and can have lunch in Switzerland. It has about 239 km of pistes and 46 lifts, topping out at 2,872 m, and the season runs from late November to early May. Ischgl is the busy party town, Samnaun a quieter duty-free village, and lifts and runs are more open and sunny than most Austrian areas.",
+  "description_sources": [
+    "https://www.ischgl.com/en/winter",
+    "https://www.graubuenden.ch/en/activities/winter/skiing/ski-resorts/samnaunischgl"
+  ],
+  "towns": [
+    {
+      "name": "Ischgl",
+      "country": "Austria",
+      "booking_query": "Ischgl, Tyrol, Austria",
+      "airbnb_query": "Ischgl--Austria",
+      "lift_base": {
+        "name": "Silvrettabahn A1 valley station",
+        "lat": 47.0101374,
+        "lon": 10.288008,
+        "source": "https://www.openstreetmap.org/node/247908090"
+      },
+      "ele_m": 1377,
+      "note": "Main base. Fimbabahn and Pardatschgratbahn are on the same side of the village. Village height from general sources, not an operator page; OSM station is 1,360 m. Search links not yet tested.",
+      "source": "https://www.ischgl.com/en/winter",
+      "confirm": true
+    },
+    {
+      "name": "Samnaun",
+      "country": "Switzerland",
+      "booking_query": "Samnaun, Graubünden, Switzerland",
+      "airbnb_query": "Samnaun--Switzerland",
+      "lift_base": {
+        "name": "Samnaun-Ravaisch (Bergbahn) valley station",
+        "lat": 46.9512139,
+        "lon": 10.3752393,
+        "source": "https://www.openstreetmap.org/node/289054012"
+      },
+      "ele_m": 1840,
+      "note": "Swiss village, duty-free. The Ravaisch double-decker leaves from the village (station 1,778 m in OSM). Village height from general sources, not an operator page. Search links not yet tested.",
+      "source": "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+      "confirm": true
+    },
+    {
+      "name": "Compatsch (Samnaun)",
+      "country": "Switzerland",
+      "booking_query": "Compatsch, Samnaun, Switzerland",
+      "airbnb_query": "Samnaun--Switzerland",
+      "lift_base": null,
+      "ele_m": null,
+      "note": "Upper part of Samnaun; base lift and height not checked. Optional for the trip finder.",
+      "source": "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+      "confirm": true,
+      "confirm_note": "No lift base or height found; may be dropped."
+    }
+  ],
+  "official_stats": {
+    "km": 239,
+    "runs": null,
+    "lifts": 46,
+    "blue": null,
+    "red": null,
+    "black": null,
+    "colour_unit": "km",
+    "top_m": 2872,
+    "town_m": null,
+    "valley_runs": 4,
+    "source": "https://www.graubuenden.ch/en/activities/winter/skiing/ski-resorts/samnaunischgl",
+    "sources": [
+      "https://www.graubuenden.ch/en/activities/winter/skiing/ski-resorts/samnaunischgl",
+      "https://www.ischgl.com/en/winter"
+    ],
+    "note": "239 km and 46 lifts are on the Graubünden Tourism page; ischgl.com repeats 239 km and gives the top as 2,872 m. The operator's snow-report widget shows only live open counts (186 km, 36 facilities). No official run count, colour split or lowest altitude found on the pages read. Four runs to the valley (Graubünden page). Galtür (Silvapark) is out of scope.",
+    "confirm": true
+  },
+  "pass_notes": [
+    "Operator says Ischgl/Samnaun has been part of the Ikon Pass since 2025/26; the Ikon info page returned 404 when read, so day limits and conditions are not recorded: confirm.",
+    "One Silvretta Arena ski pass covers both Ischgl and Samnaun; Galtür (Silvapark) is a separate area and is not in this build. Not confirmed on the pages read: check pass products on the operator's price page.",
+    "A key card deposit of 5 euros is listed by the operator."
+  ],
+  "currency": "EUR",
+  "currency_source": "https://www.ischgl.com/en/winter/operating-times-prices",
+  "currency_note": "Operator's page shows euros even for the Swiss side; the Swiss village shops and restaurants may price in CHF or EUR.",
+  "flags_for_area_head": [
+    "Opening day 26 vs 27 Nov: settled on 26 Nov (operator), see conflicts.",
+    "The brief says three new 8-seat chairs for 2026/27. The lift company's news page lists Höllboden C1 and Sassgalun C3 (both built 2025) plus Höllkar C2 (2026). Only Höllkar C2 is new this season, and it opens without weather bubbles. Names to use in E2 matching: 'Höllbodenbahn', 'Sassgalunbahn', 'Höllkarbahn' (OSM spellings).",
+    "Twinliner L1 (Samnaun, built 1995): both cabins replaced and controls upgraded, reopening scheduled for the start of the season: confirm it is open. Laret L3 gondola in Samnaun is not before Nov 2027.",
+    "Samnaun's own operating-hours page returned only navigation text; Samnaun hours come from the operator's joint page.",
+    "Closing time of the Samnaun lifts in spring is given only as 'last ascent 16:00 or 16:30'.",
+    "No run count, colour split, lowest altitude or village heights on any operator page read.",
+    "Ischgl opening day needs lifts file: which lifts open day one was not found.",
+    "OSM station node names for the 10 weather points are in the file; ele values are OSM tags, not operator figures."
+  ],
+  "sources": [
+    "https://www.ischgl.com/en/winter/operating-times-prices",
+    "https://www.ischgl.com/en/winter",
+    "https://www.ischgl.com/en/silvrettaseilbahnag/winter/news-winter",
+    "https://service.ischgl.com/en/press/Paznaun-gears-up-for-a-new-winter-season-in-2026/27_ptd_134327157",
+    "https://www.graubuenden.ch/en/activities/winter/skiing/ski-resorts/samnaunischgl",
+    "https://www.samnaun.ch/en/operating-hours-and-seasonal-times",
+    "https://www.samnaun.ch/en/events/winterevents/first-snow-season-kickoff-samnaun",
+    "https://www.ischgl.com/en/winter/operating-times-prices/ikon-pass"
+  ]
+}

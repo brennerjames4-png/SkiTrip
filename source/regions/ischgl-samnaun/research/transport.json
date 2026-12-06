@@ -1,0 +1,549 @@
+{
+ "area": "ischgl-samnaun",
+ "checked": "2026-12-06",
+ "by": "E5 Live & Transport",
+ "summary": "Ischgl hamlet lines (Piel, Ebene, Platt) to the valley lifts from the 2026/27 Ischgl Weiler PDF (as of 1 Oct 2026), line 12 to Galtür as a link only, and the free SamnaunBus 951 in Samnaun valley. The Samnaun 2026/27 winter timetable and the ski bus 952 are not published yet: the Samnaun stops are from the 2023/24 federal timetable and are marked confirm. No open GTFS was downloaded in this pass.",
+ "free_rule": {
+  "text": "Ischgl: local and ski buses free with winter sports equipment plus ski pass or guest card (page wording); Samnaun valley buses free for all with ticket/guest card/lift ticket; Pfunds/Spiss ski bus free only with a valid ski pass (Samnaun lift info 2025/26). Not confirmed for 2026/27 wording.",
+  "source": [
+   "https://www.ischgl.com/en/plan-your-trip/mobility",
+   "https://www.samnaun.ch/en/offers-booking/samnaunbus",
+   "https://www.samnaun.ch/sites/samnaun/files/2025-11/Liftinfos_2025_26.pdf"
+  ]
+ },
+ "lines": [
+  {
+   "id": "ischgl-weiler-piel-ischgl",
+   "name": "Ischgl Weiler: Piel - Mathon - Ischgl (to the lifts)",
+   "ref": null,
+   "kind": "bus",
+   "operator": "not named on the tourism page (Paznaun-Ischgl tourist board publishes the timetable)",
+   "free": true,
+   "free_note": "Page says local and ski buses between Landeck-Zams station and Galtür-Wirl are free with winter sports equipment plus a ski pass or a personalised guest card. Not stated for the hamlet lines on their own: confirm.",
+   "confirm": true,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "label": "timetable validity; some runs only 2026-12-19 to 2027-04-11 (footnote 2) or 11 Apr (footnote 1)"
+   },
+   "timetable_url": "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ],
+   "stops": [
+    {
+     "name": "Piel",
+     "first": "08:15",
+     "last": null
+    },
+    {
+     "name": "Valzur",
+     "first": "08:02",
+     "last": null
+    },
+    {
+     "name": "Wildpark Silvretta",
+     "first": "08:03",
+     "last": null
+    },
+    {
+     "name": "Mathon West",
+     "first": "08:04",
+     "last": null
+    },
+    {
+     "name": "Mathon Ost",
+     "first": "08:05",
+     "last": null
+    },
+    {
+     "name": "Ulrichshof",
+     "first": "08:06",
+     "last": null
+    },
+    {
+     "name": "Weiler Paznaun",
+     "first": "08:07",
+     "last": null
+    },
+    {
+     "name": "Silvrettabahn (A1)",
+     "first": "08:08",
+     "last": null
+    },
+    {
+     "name": "Therme",
+     "first": "08:26",
+     "last": null
+    },
+    {
+     "name": "Tunnel Prenner (A2, A3)",
+     "first": "08:10",
+     "last": "19:59"
+    },
+    {
+     "name": "Florianplatz",
+     "first": "08:31",
+     "last": "20:01"
+    },
+    {
+     "name": "Landeck-Zams Bahnhof",
+     "first": "09:21",
+     "last": "20:51"
+    }
+   ],
+   "every_min": 15,
+   "every_note": "about every 10-15 min through the day on the Valzur-Tunnel Prenner stretch; Piel itself less often (about every 15-30 min); fewer departures before 19 Dec 2026 (footnote 2 runs); Therme, Florianplatz and Landeck-Zams only on some runs",
+   "confirm_note": "first/last read by eye from the printed table; check before relying on exact minutes"
+  },
+  {
+   "id": "ischgl-weiler-ischgl-piel",
+   "name": "Ischgl Weiler: Ischgl - Mathon - Piel (back from the lifts)",
+   "ref": null,
+   "kind": "bus",
+   "operator": "not named on the tourism page (Paznaun-Ischgl tourist board publishes the timetable)",
+   "free": true,
+   "free_note": "Page says local and ski buses between Landeck-Zams station and Galtür-Wirl are free with winter sports equipment plus a ski pass or a personalised guest card. Not stated for the hamlet lines on their own: confirm.",
+   "confirm": true,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "label": "timetable validity; some runs only 2026-12-19 to 2027-04-11 (footnote 2) or 11 Apr (footnote 1)"
+   },
+   "timetable_url": "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ],
+   "stops": [
+    {
+     "name": "Landeck-Zams Bahnhof",
+     "first": "06:25",
+     "last": null
+    },
+    {
+     "name": "Florianparkplatz",
+     "first": "07:44",
+     "last": "20:32"
+    },
+    {
+     "name": "Tunnel Prenner (A2, A3)",
+     "first": "07:06",
+     "last": "20:35"
+    },
+    {
+     "name": "Therme",
+     "first": "07:07",
+     "last": "20:36"
+    },
+    {
+     "name": "Silvrettabahn (A1)",
+     "first": "07:08",
+     "last": "20:37"
+    },
+    {
+     "name": "Weiler Paznaun",
+     "first": "07:09",
+     "last": "20:39"
+    },
+    {
+     "name": "Ulrichshof",
+     "first": "07:10",
+     "last": "20:40"
+    },
+    {
+     "name": "Mathon Ost",
+     "first": "07:12",
+     "last": "20:42"
+    },
+    {
+     "name": "Mathon West",
+     "first": "07:13",
+     "last": "20:44"
+    },
+    {
+     "name": "Wildpark Silvretta",
+     "first": "07:14",
+     "last": "20:45"
+    },
+    {
+     "name": "Valzur",
+     "first": "07:15",
+     "last": "20:46"
+    },
+    {
+     "name": "Piel",
+     "first": "07:16",
+     "last": "20:47"
+    }
+   ],
+   "every_min": 15,
+   "every_note": "about every 15 min from 08:00; every 30 min in the evening; some runs only from 19 Dec 2026",
+   "confirm_note": "first/last read by eye from the printed table"
+  },
+  {
+   "id": "ischgl-weiler-ebene",
+   "name": "Ischgl Weiler: Ebene - Waldhof - Silvrettabahn (and back)",
+   "ref": null,
+   "kind": "bus",
+   "operator": "not named on the tourism page (Paznaun-Ischgl tourist board publishes the timetable)",
+   "free": true,
+   "free_note": "Page says local and ski buses between Landeck-Zams station and Galtür-Wirl are free with winter sports equipment plus a ski pass or a personalised guest card. Not stated for the hamlet lines on their own: confirm.",
+   "confirm": true,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "label": "timetable validity; some runs only 2026-12-19 to 2027-04-11 (footnote 2) or 11 Apr (footnote 1)"
+   },
+   "timetable_url": "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ],
+   "stops": [
+    {
+     "name": "Ebene",
+     "first": "07:02",
+     "last": "19:57"
+    },
+    {
+     "name": "Waldhof",
+     "first": "07:03",
+     "last": "19:58"
+    },
+    {
+     "name": "Abzweigung Versahl",
+     "first": "07:05",
+     "last": "20:00"
+    },
+    {
+     "name": "Florianparkplatz",
+     "first": "07:44",
+     "last": "20:02"
+    },
+    {
+     "name": "Tunnel Prenner (A2, A3)",
+     "first": "07:06",
+     "last": "20:05"
+    },
+    {
+     "name": "Therme",
+     "first": "07:07",
+     "last": "20:06"
+    },
+    {
+     "name": "Silvrettabahn (A1)",
+     "first": "07:08",
+     "last": "20:07"
+    }
+   ],
+   "every_min": 30,
+   "every_note": "every 30 min most of the day; extra runs 07:00-11:00; the return table (Silvrettabahn to Ebene) runs 08:25 to about 19:36, every 15-30 min",
+   "confirm_note": "outbound and return tables merged; return stops are named Abzw Versahl in the PDF"
+  },
+  {
+   "id": "ischgl-weiler-platt",
+   "name": "Ischgl Weiler: Platt - Silvrettabahn - Platt",
+   "ref": null,
+   "kind": "bus",
+   "operator": "not named on the tourism page (Paznaun-Ischgl tourist board publishes the timetable)",
+   "free": true,
+   "free_note": "Page says local and ski buses between Landeck-Zams station and Galtür-Wirl are free with winter sports equipment plus a ski pass or a personalised guest card. Not stated for the hamlet lines on their own: confirm.",
+   "confirm": true,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "label": "timetable validity; some runs only 2026-12-19 to 2027-04-11 (footnote 2) or 11 Apr (footnote 1)"
+   },
+   "timetable_url": "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ],
+   "stops": [
+    {
+     "name": "Ischgl Platt",
+     "first": "08:30",
+     "last": "17:39"
+    },
+    {
+     "name": "Ischgl Gasthof Talblick",
+     "first": "08:32",
+     "last": null
+    },
+    {
+     "name": "Ischgl Vergröss",
+     "first": "08:33",
+     "last": null
+    },
+    {
+     "name": "Ischgl Versahl",
+     "first": "08:35",
+     "last": null
+    },
+    {
+     "name": "Ischgl Marthakapelle",
+     "first": "08:38",
+     "last": null
+    },
+    {
+     "name": "Ischgl Tunnel Prenner (A2, A3)",
+     "first": "08:40",
+     "last": "17:31"
+    },
+    {
+     "name": "Ischgl Silvrettabahn (A1)",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Ischgl Florianparkplatz",
+     "first": null,
+     "last": "17:33"
+    },
+    {
+     "name": "Ischgl Waldhof oben",
+     "first": null,
+     "last": "17:42"
+    }
+   ],
+   "every_min": 30,
+   "every_note": "morning runs to the lifts 08:30, 09:00, 09:30, 10:00, 11:00; afternoon return runs 15:15 to 17:30",
+   "confirm_note": "only a few runs, mostly flagged as from 19 Dec 2026 (footnote 1 on this table)"
+  },
+  {
+   "id": "ischgl-line12-galtuer-link",
+   "name": "Line 12 Ischgl - Galtür (link bus; Galtür itself out of scope)",
+   "ref": "12",
+   "kind": "bus",
+   "operator": "not named on the tourism page",
+   "free": true,
+   "free_note": "Page says local and ski buses between Landeck-Zams station and Galtür-Wirl are free with winter sports equipment plus a ski pass or a personalised guest card. Not stated for the hamlet lines on their own: confirm.",
+   "confirm": true,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "label": "Gültig von 26.11.2026 bis 02.05.2027, daily"
+   },
+   "stops": [
+    {
+     "name": "Tunnel Prenner (A)",
+     "first": "08:05",
+     "last": null
+    },
+    {
+     "name": "Silvrettabahn",
+     "first": "08:07",
+     "last": null
+    },
+    {
+     "name": "Weiler Paznaun",
+     "first": "08:08",
+     "last": null
+    },
+    {
+     "name": "Ulrichshof",
+     "first": "08:09",
+     "last": null
+    },
+    {
+     "name": "Mathon Ost",
+     "first": "08:10",
+     "last": null
+    },
+    {
+     "name": "Mathon West",
+     "first": "08:11",
+     "last": null
+    },
+    {
+     "name": "Wildpark Silvretta",
+     "first": "08:12",
+     "last": null
+    },
+    {
+     "name": "Valzur",
+     "first": "08:13",
+     "last": null
+    },
+    {
+     "name": "Piel",
+     "first": "08:14",
+     "last": null
+    },
+    {
+     "name": "Galtür Außertschafein",
+     "first": "08:15",
+     "last": null
+    }
+   ],
+   "every_min": 30,
+   "every_note": "about every 30 min (hourly later in the day); runs from Florianparkplatz from about 13:18",
+   "confirm_note": "only the first two printed pages read; last departure not read",
+   "timetable_url": "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Galtuer/Linie%2012%20Ischgl-Galt%C3%BCr%2026.11.-%2002.05.%20%284%29.pdf",
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Galtuer/Linie%2012%20Ischgl-Galt%C3%BCr%2026.11.-%2002.05.%20%284%29.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ]
+  },
+  {
+   "id": "samnaunbus-951",
+   "name": "SamnaunBus 951 (Orts-Bus): Samnaun-Dorf - Ravaisch - Laret - Compatsch",
+   "ref": "951",
+   "kind": "bus",
+   "operator": "PostAuto / SamnaunBus (confirm)",
+   "free": true,
+   "free_note": "Samnaun site: all public buses in the Samnaun valley (SamnaunBus, PostBus 921, ski bus 952, local bus 951) are free with a ticket, guest card or lift ticket; the page also says free of charge in the valley",
+   "confirm": true,
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "winter 2026/27 timetable not yet published on samnaun.ch (only 2026 summer PDFs on the page on 6 Dec 2026)"
+   },
+   "stops": [
+    {
+     "name": "Samnaun-Dorf, Musella",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Samnaun-Dorf, Post",
+     "first": "07:43",
+     "last": "22:17"
+    },
+    {
+     "name": "Samnaun-Ravaisch, Sportanlagen",
+     "first": "07:44",
+     "last": "22:18"
+    },
+    {
+     "name": "Samnaun-Ravaisch, Bergbahnen",
+     "first": "07:46",
+     "last": null
+    },
+    {
+     "name": "Samnaun-Ravaisch, Abzweigung",
+     "first": "07:47",
+     "last": "22:19"
+    },
+    {
+     "name": "Samnaun-Ravaisch, Dorf",
+     "first": "07:49",
+     "last": "22:21"
+    },
+    {
+     "name": "Samnaun-Plan, West",
+     "first": "07:50",
+     "last": "22:22"
+    },
+    {
+     "name": "Samnaun-Laret, West",
+     "first": "07:52",
+     "last": "22:24"
+    },
+    {
+     "name": "Samnaun-Laret, Dorf",
+     "first": "07:54",
+     "last": "22:26"
+    },
+    {
+     "name": "Samnaun-Compatsch, beim Kreuz",
+     "first": "07:55",
+     "last": "22:27"
+    },
+    {
+     "name": "Samnaun-Compatsch, Erlebnisbad",
+     "first": "07:56",
+     "last": "22:28"
+    }
+   ],
+   "every_min": 60,
+   "every_note": "hourly in the old (2023/24) winter table, plus evening runs; NOT the 2026/27 table",
+   "confirm_note": "times copied from the federal timetable 2024 (Stand 3 Nov 2023) as a stand-in for the stop order only; replace with the 2026/27 GTFS or PDF when published (opentransportdata.swiss timetable year 2027)",
+   "timetable_url": "https://www.tp-info.ch/sites/default/files/fap/2024/pdf/90.951.pdf",
+   "source": [
+    "https://www.tp-info.ch/sites/default/files/fap/2024/pdf/90.951.pdf",
+    "https://www.samnaun.ch/en/offers-booking/samnaunbus"
+   ]
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "Silvrettabahn (A1)",
+   "stop": "Silvrettabahn (A1)",
+   "lines": "ischgl-weiler-piel-ischgl, ischgl-weiler-ischgl-piel, ischgl-weiler-ebene, ischgl-weiler-platt, ischgl-line12-galtuer-link",
+   "note": null,
+   "confirm": false,
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ]
+  },
+  {
+   "lift": "Pardatschgratbahn (A2)",
+   "stop": "Tunnel Prenner (A2, A3)",
+   "lines": "ischgl-weiler-piel-ischgl, ischgl-weiler-ischgl-piel, ischgl-weiler-ebene, ischgl-weiler-platt, ischgl-line12-galtuer-link",
+   "note": null,
+   "confirm": false,
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ]
+  },
+  {
+   "lift": "Fimbabahn (A3)",
+   "stop": "Tunnel Prenner (A2, A3)",
+   "lines": "same lines as A2",
+   "note": null,
+   "confirm": false,
+   "source": [
+    "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+    "https://www.ischgl.com/en/plan-your-trip/mobility"
+   ]
+  },
+  {
+   "lift": "Double-decker aerial tramway Samnaun-Ravaisch (L1/L2)",
+   "stop": "Samnaun-Ravaisch, Bergbahnen",
+   "lines": "samnaunbus-951",
+   "note": "stop name from 2023/24 table; confirm for 2026/27",
+   "confirm": true,
+   "source": [
+    "https://www.tp-info.ch/sites/default/files/fap/2024/pdf/90.951.pdf",
+    "https://www.samnaun.ch/en/offers-booking/samnaunbus"
+   ]
+  },
+  {
+   "lift": "Musellalift (P1)",
+   "stop": "Samnaun-Dorf, Musella",
+   "lines": "samnaunbus-951",
+   "note": "valley lift in Samnaun Dorf; Musella stop in the old table",
+   "confirm": true,
+   "source": [
+    "https://www.tp-info.ch/sites/default/files/fap/2024/pdf/90.951.pdf"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "name": "Ischgl - Samnaun",
+   "kind": "lift",
+   "note": "villages are joined by ski lifts (Ischgl Idalp - Alp Trida - Samnaun-Ravaisch), not by a bus used for skiing. Ischgl-Samnaun road bus: PostBus 921 and the Landeck connection not read: confirm.",
+   "confirm": true
+  }
+ ],
+ "not_in_scope_v1": [
+  "Galtür and Kappl/See bus lines (lines 9, 10, Kappl and See Weiler)",
+  "Line 260 Galtür-Landeck (year-round bus)",
+  "Ski bus 952 and PostBus 921 timetables (not published for winter 2026/27 on 6 Dec 2026)",
+  "Pfunds/Spiss ski bus (Samnaun lift info)"
+ ],
+ "sources": [
+  "https://www.ischgl.com/en/plan-your-trip/mobility",
+  "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Ischgl/Skibuspl%C3%A4ne%20Ischgl%20Weiler%202026-2027%2C%20Stand%2001.10.2026.pdf",
+  "https://www.see.at/001_TVB/Intern/Sommer-%20%26%20Winterinfos/Busfahrplaene/Winter/Skibus%20Galtuer/Linie%2012%20Ischgl-Galt%C3%BCr%2026.11.-%2002.05.%20%284%29.pdf",
+  "https://www.samnaun.ch/en/offers-booking/samnaunbus",
+  "https://www.tp-info.ch/sites/default/files/fap/2024/pdf/90.951.pdf"
+ ],
+ "licence": "Timetables are the tourist board's and Samnaun's published PDFs; no open licence stated. Open GTFS (Austria: data.gv.at / VVT; Switzerland: opentransportdata.swiss, Open Data licence) not downloaded yet."
+}

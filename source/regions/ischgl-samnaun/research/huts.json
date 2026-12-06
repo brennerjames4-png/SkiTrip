@@ -1,0 +1,507 @@
+{
+ "area": "ischgl-samnaun",
+ "checked": "2026-12-06",
+ "method": "Official open-facilities restaurant list on ischgl.com (16 mountain entries, altitude and one-line text, no hours or phones), then each hut's own ischgl.com / tyrol.com / hut page where one loaded; coordinates and some phones from OpenStreetMap (one Overpass query, bbox 46.88-47.02 N, 10.18-10.42 E). skiresort.com used only for gaps and marked as such. The official piste map was not read in this pass, so on_official_map is null except where noted. Samnaun's own restaurant and hours pages gave no hut data (empty or script-loaded). Galtür (Silvapark) is out.",
+ "sub_area_names": [
+  "Ischgl",
+  "Samnaun"
+ ],
+ "huts": [
+  {
+   "name": "Pardorama",
+   "sub_area": "Ischgl",
+   "lat": 46.99104,
+   "lon": 10.32385,
+   "ele_m": 2624,
+   "hours": "Daily 08:30-16:00, 26 Nov 2026 to 2 May 2027.",
+   "phone": "+43 5444 606831",
+   "website": "https://www.ischgl.com/en/pardorama_infra_100005249",
+   "apres": false,
+   "note": "Top of the Pardatschgrat. Self-service on the ground floor, table service upstairs, big sun terrace.",
+   "near": "Pardatschgratbahn / Pardoramabahn top station",
+   "on_official_map": true,
+   "source": "https://www.ischgl.com/en/pardorama_infra_100005249",
+   "sources": [
+    "https://www.ischgl.com/en/pardorama_infra_100005249",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": false,
+   "ele_source": "official open-facilities list (2,624 m)",
+   "coord_source": "OSM"
+  },
+  {
+   "name": "Paznauner Taja",
+   "sub_area": "Ischgl",
+   "lat": 46.9716,
+   "lon": 10.29237,
+   "ele_m": 2000,
+   "hours": "Daily 09:00-16:00 (kitchen 09:00-15:30), 26 Nov 2026 to 1 May 2027.",
+   "phone": "+43 5444 5559",
+   "website": "https://www.ischgl.com/en/paznauner-taja_infra_100001615",
+   "apres": true,
+   "note": "Ischgl's best-known hut and main afternoon après stop, mid-mountain on the piste. Table service plus self-service pizza.",
+   "near": "Paznauner Thayabahn (E1) valley/mid station, on the way down to Ischgl",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/paznauner-taja_infra_100001615",
+   "sources": [
+    "https://www.ischgl.com/en/paznauner-taja_infra_100001615",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "Page says 'most popular hut'; après programme and hours after 16:00 not published. Season end on the page (1 May) differs from the lift season (2 May). on_official_map not checked (map not read)."
+  },
+  {
+   "name": "Alpenhaus",
+   "sub_area": "Ischgl",
+   "lat": 46.98214,
+   "lon": 10.31598,
+   "ele_m": 2300,
+   "hours": null,
+   "phone": "+43 5444 606844",
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": false,
+   "note": "Idalp. Self-service with charcoal grill, table service upstairs. Online table booking offered.",
+   "near": "Idalp, Silvrettabahn/Fimbabahn top station",
+   "on_official_map": null,
+   "source": "https://www.tyrol.com/activities/food/restaurants/alpenhaus-mountain-restaurant-1",
+   "sources": [
+    "https://www.tyrol.com/activities/food/restaurants/alpenhaus-mountain-restaurant-1",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No 2026/27 hours published on the sources read. Opens with the lifts (lifts 09:00-16:00 typical): call ahead. Email on tyrol.com: alpenhaus@silvretta.at."
+  },
+  {
+   "name": "Idalp Panorama",
+   "sub_area": "Ischgl",
+   "lat": 46.98246,
+   "lon": 10.31741,
+   "ele_m": 2320,
+   "hours": null,
+   "phone": "+43 5444 606813",
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": false,
+   "note": "Idalp. Table-service restaurant with a self-service side, ice bar and a guest kindergarten (age 2+).",
+   "near": "Idalp, next to the Silvrettabahn top station",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No 2026/27 hours published on the sources read. Opens with the lifts (lifts 09:00-16:00 typical): call ahead."
+  },
+  {
+   "name": "Vider Alp",
+   "sub_area": "Ischgl",
+   "lat": 46.98069,
+   "lon": 10.31421,
+   "ele_m": 2250,
+   "hours": null,
+   "phone": null,
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": true,
+   "note": "Rustic lodge a little below the Idalp with a sun terrace and an ice bar. Open in the evenings on night-toboggan days (Mon and Thu 19:00-20:30 per the Silvrettabahn page).",
+   "near": "Below Idalp, Viderböden area",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No phone and no hours found. Altitude 2,250 m (official list) vs 'just under 2,300 m' (skiresort.com). Evening opening not confirmed for 2026/27."
+  },
+  {
+   "name": "Höllboden",
+   "sub_area": "Ischgl",
+   "lat": 46.97489,
+   "lon": 10.31204,
+   "ele_m": 2141,
+   "hours": null,
+   "phone": "+43 5444 606806",
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": false,
+   "note": "Mountain restaurant at the Höllboden valley station of the Höllkarbahn. Self-service and table service; fondue and bacon platters must be ordered ahead.",
+   "near": "Höllbodenbahn (C1) / Höllkarbahn (C2) valley station",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No 2026/27 hours published on the sources read. Opens with the lifts (lifts 09:00-16:00 typical): call ahead. NOT the village bar 'Höllboden' on Ischgl's main street (+43 5444 2011717, 16:00-22:00 on tyrol.com)."
+  },
+  {
+   "name": "Schwarzwand",
+   "sub_area": "Ischgl",
+   "lat": 46.96132,
+   "lon": 10.31892,
+   "ele_m": 2468,
+   "hours": null,
+   "phone": "+43 5444 606817",
+   "website": "https://www.ischgl.com/berghuette-schwarzwand-tirol.de.htm",
+   "apres": false,
+   "note": "Self-service hut near the Palinkopf and Zeblas chairs; known for pizza.",
+   "near": "Palinkopfbahn (D1) / Zeblasbahn (D2)",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No 2026/27 hours published on the sources read. Opens with the lifts (lifts 09:00-16:00 typical): call ahead."
+  },
+  {
+   "name": "Ischgl Slope Food",
+   "sub_area": "Ischgl",
+   "lat": 46.95679,
+   "lon": 10.28154,
+   "ele_m": 1924,
+   "hours": "Daily 09:00-16:00 (kitchen from 10:00) on the 7 days read; no season range shown.",
+   "phone": "+43 5444 606818",
+   "website": "https://tyrol.com/activities/food/restaurants/ischgl-slope-food",
+   "apres": false,
+   "note": "Fast-food self-service next to the Gampenbahn (E4) valley station.",
+   "near": "Gampenbahn (E4) valley station",
+   "on_official_map": null,
+   "source": "https://tyrol.com/activities/food/restaurants/ischgl-slope-food",
+   "sources": [
+    "https://tyrol.com/activities/food/restaurants/ischgl-slope-food",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "Hours are a rolling 7-day view on tyrol.com, not a season table."
+  },
+  {
+   "name": "Gampenalpe",
+   "sub_area": "Ischgl",
+   "lat": 46.9533,
+   "lon": 10.28297,
+   "ele_m": 1990,
+   "hours": "OSM tag: daily 08:30-16:00.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Table-service Tyrolean restaurant directly on the piste above the Gampenbahn valley station; Vogelnest bar (per skiresort.com).",
+   "near": "Piste 40 above the Gampenbahn (E4) valley station",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "Hours are from OSM only. Phone in OSM is cut off (+43 5444 606...); not used. Piste number 40 is from the official list text."
+  },
+  {
+   "name": "Bodenalpe",
+   "sub_area": "Ischgl",
+   "lat": 46.96738,
+   "lon": 10.28509,
+   "ele_m": 1840,
+   "hours": null,
+   "phone": "+43 5444 5285",
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": false,
+   "note": "Mountain hotel and restaurant at the Bodenalpbahn (E3) station, reached by lift. Has a wellness area.",
+   "near": "Bodenalpbahn (E3)",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No 2026/27 hours published on the sources read. Opens with the lifts (lifts 09:00-16:00 typical): call ahead. Altitude: 1,840 m in the list, 1,848 m in its own text. OSM name 'Berghotel Bodenalpe' (phone from OSM)."
+  },
+  {
+   "name": "Alp Bella",
+   "sub_area": "Samnaun",
+   "lat": 46.98598,
+   "lon": 10.38541,
+   "ele_m": 2380,
+   "hours": null,
+   "phone": "+41 81 868 57 83",
+   "website": "https://www.samnaun.ch/en/news-und-tips",
+   "apres": false,
+   "note": "Sunny alp lodge on the Griavela chair. Known for rösti and grilled chicken. Table service and self-service.",
+   "near": "Griavela chair (Swiss side)",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "samnaun.ch says it opens at season start; no hours. Phone is from OSM."
+  },
+  {
+   "name": "Alp Trida (self-service, La Marmotte upstairs)",
+   "sub_area": "Samnaun",
+   "lat": 46.97867,
+   "lon": 10.37304,
+   "ele_m": 2270,
+   "hours": null,
+   "phone": null,
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": false,
+   "note": "Self-service with wood-fired pizza at the Alp Trider Sattelbahn valley station. La Marmotte speciality restaurant upstairs with two small sun terraces; booking advised on sunny days. Pay on the ski pass when leaving (per skiresort.com).",
+   "near": "Alp Trider Sattelbahn (N6) valley station",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "Altitude 2,270 m (official list) vs 2,263 m (skiresort.com). No phone or hours found. La Marmotte and Alp Trida are one building in the official list; kept as one row."
+  },
+  {
+   "name": "Skihaus Alp Trida",
+   "sub_area": "Samnaun",
+   "lat": 46.97855,
+   "lon": 10.3749,
+   "ele_m": 2250,
+   "hours": null,
+   "phone": null,
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": false,
+   "note": "Traditional ski hut serving since 1934, with a Schnitzel-Treff on the lower floor. samnaun.ch names it among restaurants opening at season start.",
+   "near": "Alp Trida, near the Alp Trider Sattelbahn valley station",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No phone or hours found."
+  },
+  {
+   "name": "Panorama Restaurant Sattel",
+   "sub_area": "Samnaun",
+   "lat": 46.96995,
+   "lon": 10.36709,
+   "ele_m": 2500,
+   "hours": null,
+   "phone": null,
+   "website": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+   "apres": false,
+   "note": "At the top of the Samnaun double-decker cable car. Table service, self-service, large sun terrace, VIP lounge with a bar (per skiresort.com).",
+   "near": "Samnaun double-decker (L1) / Luftseilbahn (L2) top station",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "Altitude 2,500 m (list) vs 2,488 m (skiresort.com). No phone or hours found."
+  },
+  {
+   "name": "Salaas",
+   "sub_area": "Samnaun",
+   "lat": 46.97005,
+   "lon": 10.35301,
+   "ele_m": 2456,
+   "hours": null,
+   "phone": "+41 81 861 86 91",
+   "website": "https://www.ischgl.com/skihuette-bergrestaurant-salaas-schweiz.de.htm",
+   "apres": true,
+   "note": "Three floors: self-service, table service with wine lounge, and the Skyline Bar. At the valley station of the Greitspitz and Viderjoch 2 lifts.",
+   "near": "Greitspitzbahn (O1) / Viderjochbahn 2 (O4) valley station",
+   "on_official_map": null,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "No hours found. Name spelled Salaas (official list) and Saalas (skiresort.com). Phone from OSM. Skyline Bar hours unknown."
+  },
+  {
+   "name": "Schmuggler-Alm",
+   "sub_area": "Samnaun",
+   "lat": 46.94166,
+   "lon": 10.35684,
+   "ele_m": null,
+   "hours": null,
+   "phone": "+41 81 861 82 00",
+   "website": "https://www.schmuggleralm.ch/",
+   "apres": true,
+   "note": "Rustic restaurant in Samnaun Dorf at the foot of the Zeblas valley run (Dutyfree run 80/81). Après-Snow bar from the afternoon; famous for cheese fondue.",
+   "near": "End of valley run 80/81, Samnaun Dorf",
+   "on_official_map": null,
+   "source": "https://www.schmuggleralm.ch/",
+   "sources": [
+    "https://www.schmuggleralm.ch/",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "Winter hours not on the page. Phone: footer +41 81 861 82 00 but the header link has +41 81 861 92 00: check. Altitude not published (left null). Sits at village level, so E4 may want it as a spot too."
+  },
+  {
+   "name": "Heidelberger Hütte",
+   "sub_area": "Samnaun",
+   "lat": 46.90971,
+   "lon": 10.2596,
+   "ele_m": 2264,
+   "hours": null,
+   "phone": "+43 664 4253070",
+   "website": "https://www.heidelbergerhuette.at/",
+   "apres": false,
+   "note": "Alpine club lodge at the end of the Fimba valley. A ski-tour and hiking base, not on the lift-linked slopes.",
+   "near": "Fimba valley, off the piste network",
+   "on_official_map": false,
+   "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+   "sources": [
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+    "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant"
+   ],
+   "confirm": true,
+   "confirm_note": "Listed by the official Ischgl page but outside the lift area: build may leave it out. Winter opening not checked."
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "Schatzi Bar",
+   "why": "Ischgl village bar, not on the slopes.",
+   "lat": 47.01304,
+   "lon": 10.29362,
+   "hours": "",
+   "phone": null,
+   "apres": true,
+   "near": "Ischgl centre",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  },
+  {
+   "name": "Niki's Stadl",
+   "why": "Ischgl village bar. OSM hours Mo-Su 15:00+.",
+   "lat": 47.01362,
+   "lon": 10.29523,
+   "hours": "Daily from 15:00 (OSM)",
+   "phone": null,
+   "apres": true,
+   "near": "Ischgl centre",
+   "website": "http://www.nikis-stadl.com/",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  },
+  {
+   "name": "Trofana Alm",
+   "why": "At the Silvretta/Fimba valley base in Ischgl, village base (brief says base).",
+   "lat": 47.0083,
+   "lon": 10.28693,
+   "hours": "",
+   "phone": null,
+   "apres": true,
+   "near": "Silvrettabahn valley station",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  },
+  {
+   "name": "Kuhstall",
+   "why": "Ischgl village après bar.",
+   "lat": 47.00963,
+   "lon": 10.28897,
+   "hours": "",
+   "phone": "+43 5444 5223",
+   "apres": true,
+   "website": "https://www.kuhstall.at/",
+   "near": "Ischgl centre",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  },
+  {
+   "name": "Nikos Hexenküche",
+   "why": "Ischgl village après bar.",
+   "lat": 47.00986,
+   "lon": 10.28873,
+   "hours": "",
+   "phone": null,
+   "apres": true,
+   "website": "http://apresski-ischgl.at",
+   "near": "Ischgl centre",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  },
+  {
+   "name": "Nevada Alm",
+   "why": "Ischgl village bar.",
+   "lat": 47.01449,
+   "lon": 10.29499,
+   "hours": "",
+   "phone": null,
+   "apres": true,
+   "near": "Ischgl centre",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  },
+  {
+   "name": "Camona",
+   "why": "Samnaun Dorf restaurant next to Schmuggler-Alm, village base.",
+   "lat": 46.94215,
+   "lon": 10.358,
+   "hours": "",
+   "phone": null,
+   "apres": null,
+   "website": "https://www.camona.ch/",
+   "near": "Samnaun Dorf",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  },
+  {
+   "name": "Wedl Alm",
+   "why": "Ischgl village bar.",
+   "lat": 47.01294,
+   "lon": 10.2948,
+   "hours": "",
+   "phone": null,
+   "apres": true,
+   "near": "Ischgl centre",
+   "sources": [
+    "Overpass 2026-12-06 (OSM)"
+   ]
+  }
+ ],
+ "gaps": [
+  "Winter 2026/27 hours found for only two huts (Pardorama, Paznauner Taja). Thirteen huts have hours null (two more have only a rolling 7-day or OSM-only time) and confirm: true; all are 'opens with the lifts, call ahead'. Lift hours are mostly 09:00-16:00 (Ischgl open-facilities page).",
+  "Samnaun-side huts (Alp Trida, Skihaus, Sattel, Salaas, Alp Bella) have no phones or hours on any page read; samnaun.ch pages came back empty. Ask Samnaun Tourismus (+41 81 861 88 30) if needed.",
+  "'Astro - Whisky & More' (named in a photo caption on skiresort.com) has no location or details; not added. Idalp ice bar sits inside Idalp Panorama / Vider Alp, not a separate row.",
+  "Skiresort.com also names 'Restaurant Idalp' and 'Ski lodge Alp Trida' separately; treated as the Idalp Panorama / Alpenhaus and Skihaus rows. Bodenalpe, Schwarzwand and Heidelberger Hütte are on the official list but skiresort.com's main list omits them.",
+  "Official map icons not matched: the Ischgl/Samnaun piste map was not read in this pass.",
+  "Piste/lift names in 'near' use the lift IDs from the official open-facilities page (A1..O4); match to E2 numbering.",
+  "Not in scope / left out: Galtür and Kappl huts; Hotel restaurants in Samnaun village (Cresta, Romantica, Edi, Almrausch etc.)."
+ ],
+ "conflicts_summary": [
+  "Official hut page for Paznauner Taja quotes '289 km' of slopes; brief says 239 km. Flag for the area head.",
+  "Ischgl page lists lift season 26 Nov 2026 - 2 May 2027; Paznauner Taja page ends 1 May.",
+  "Two 'Höllboden' venues: mountain restaurant (+43 5444 606806) and village bar (+43 5444 2011717). Only the first is in huts.",
+  "Alp Trida altitude 2,270 vs 2,263 m; Sattel 2,500 vs 2,488 m; Bodenalpe 1,840 vs 1,848 m; Vider Alp 2,250 vs 'just under 2,300' m.",
+  "Schmuggler-Alm site gives two phone numbers (+41 81 861 82 00 and ...92 00)."
+ ],
+ "sources": [
+  "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=restaurant",
+  "https://www.ischgl.com/en/winter/operating-times-prices",
+  "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+  "https://www.ischgl.com/en/pardorama_infra_100005249",
+  "https://www.ischgl.com/en/paznauner-taja_infra_100001615",
+  "https://www.schmuggleralm.ch/",
+  "https://www.tyrol.com/activities/food/restaurants/alpenhaus-mountain-restaurant-1",
+  "https://tyrol.com/activities/food/restaurants/ischgl-slope-food",
+  "https://www.skiresort.com/en/ski-resort/ischgl-samnaun-silvretta-arena/test-result/gastronomy/ (aggregator, gaps only)",
+  "https://overpass-api.de/api/interpreter (OSM, ODbL)"
+ ]
+}
