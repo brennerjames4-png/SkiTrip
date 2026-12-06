@@ -9,6 +9,8 @@ so run_facts.py can fall back to Copernicus GLO-30 (dem.py) run by run.
                 livigno/NOTES.md).
   pat-lidar2009 Trentino: Provincia autonoma di Trento LiDAR 2006/2009 DTM 2 m tiles (siatservices.provincia.tn.it,
                 CC BY 3.0 IT). Fixed tiles: an index of their bounds is built once from the tile headers.
+  swissalti3d   Switzerland (and Liechtenstein): swisstopo swissALTI3D (DTM, 2 m product) as cloud-optimised GeoTIFF 1 km tiles from
+                the official STAC API (data.geo.admin.ch). Open Government Data: free for any use, source line required.
   glo30         Copernicus GLO-30 (30 m surface model), the fallback everywhere.
 
 Nothing is sent but the tile requests themselves."""
@@ -33,6 +35,18 @@ def _get(url, dest, tries=3):
                 if 'xml' in ct or 'html' in ct or 'json' in ct: raise ValueError(f'{ct}: {b[:200]!r}')
                 f.write(b)
             tmp.rename(dest); return dest
+        except Exception as e:
+            err = e; time.sleep(3 * (k + 1))
+    raise RuntimeError(f'{url}: {err}')
+
+
+def _get_json(url, dest):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    err = None
+    for k in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA_HDR), timeout=60) as r: dest.write_bytes(r.read())
+            return dest
         except Exception as e:
             err = e; time.sleep(3 * (k + 1))
     raise RuntimeError(f'{url}: {err}')
@@ -188,6 +202,67 @@ class PatBoth:
         return out
 
 
+class SwissAlti3d:
+    """swisstopo swissALTI3D, 2 m grid in 1 km tiles (LV95, EPSG:2056). The official STAC API (data.geo.admin.ch, collection
+    ch.swisstopo.swissalti3d) lists the tiles that cover the points (one query per sample() call, paged); only the tiles that
+    hold a point are downloaded, once, into source/.cache/swissalti3d/. Points outside Switzerland / Liechtenstein have no tile
+    and come back NaN, so run_facts.py falls back to GLO-30 for runs that leave the country (as on the Austrian or Italian
+    side of Samnaun and Cervinia). Tiles of 2019-2026 flights coexist; the newest per 1 km square is used."""
+    STAC = 'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items'
+    GSD = 2
+
+    def __init__(self):
+        self.id = 'swissalti3d'; self.epsg = 2056; self.dir = CACHE / self.id; self.mem = {}; self.fetched = 0; self.href = {}
+        self.meta = dict(id='swissalti3d', name='swisstopo swissALTI3D (DTM)', res='2 m product (0.5 m exists), 1 km tiles', approx=False,
+                         licence='swisstopo Open Government Data: free use incl. commercial, source line required',
+                         licence_url='https://www.swisstopo.admin.ch/de/nutzungsbedingungen-kostenlose-geodaten-und-geodienste',
+                         attribution='Altitudes: Federal Office of Topography swisstopo, swissALTI3D (©swisstopo)',
+                         via='data.geo.admin.ch STAC API, collection ch.swisstopo.swissalti3d, asset *_2_2056_5728.tif (EPSG:2056)')
+
+    def _resolve(self, lat, lon):
+        """STAC bbox query (WGS84) -> {(e_km, n_km): href} for the 2 m GeoTIFFs, newest flight per square"""
+        url = f'{self.STAC}?bbox={lon.min() - 1e-4:.6f},{lat.min() - 1e-4:.6f},{lon.max() + 1e-4:.6f},{lat.max() + 1e-4:.6f}&limit=100'
+        best = {}
+        while url:
+            p = self.dir / '_stac.json'
+            _get_json(url, p)
+            d = json.loads(p.read_text())
+            for f in d.get('features', []):
+                m = re.match(r'swissalti3d_(\d{4})_(\d+)-(\d+)$', f['id'])
+                if not m: continue
+                href = next((a['href'] for k, a in f['assets'].items() if k.endswith(f'_{self.GSD}_2056_5728.tif')), None)
+                if not href: continue
+                key = (int(m.group(2)), int(m.group(3)))
+                if key not in best or int(m.group(1)) > best[key][0]: best[key] = (int(m.group(1)), href)
+            url = next((l['href'] for l in d.get('links', []) if l.get('rel') == 'next'), None)
+        return {k: v[1] for k, v in best.items()}
+
+    def _tile(self, key):
+        if key not in self.mem:
+            p = self.dir / f'{key[0]}-{key[1]}_{self.GSD}m.tif'
+            if not (p.exists() and p.stat().st_size > 0): _get(self.href[key], p); self.fetched += 1
+            self.mem[key] = _read(p)
+        return self.mem[key]
+
+    def sample(self, lat, lon):
+        lat = np.asarray(lat, float); lon = np.asarray(lon, float)
+        x, y = to_crs(self.epsg, lat, lon)
+        out = np.full(len(x), np.nan)
+        ke = np.floor(x / 1000).astype(int); kn = np.floor(y / 1000).astype(int)
+        need = {k for k in zip(ke.tolist(), kn.tolist()) if k not in self.href and k not in self.mem}
+        if need:                                   # one STAC query for the box of the points that have no tile yet
+            m = np.array([(a, b) in need for a, b in zip(ke.tolist(), kn.tolist())])
+            for k, h in self._resolve(lat[m], lon[m]).items(): self.href.setdefault(k, h)
+            for k in need: self.href.setdefault(k, None)       # no tile (outside the country): remembered
+        for k in set(zip(ke.tolist(), kn.tolist())):
+            if self.href.get(k) is None: continue
+            sel = (ke == k[0]) & (kn == k[1])
+            a, t = self._tile(k)
+            c = (x[sel] - t.c) / t.a - 0.5; r = (y[sel] - t.f) / t.e - 0.5
+            out[sel] = map_coordinates(a, [r, c], order=1, mode='nearest')
+        return out
+
+
 class Glo30:
     def __init__(self, bbox):
         from .dem import DEM, ATTRIBUTION
@@ -200,6 +275,10 @@ class Glo30:
         return self.dem.sample(np.asarray(lat), np.asarray(lon)).astype(np.float64)
 
 
-# best source per area (PLAN §12); areas not listed (or whose source fails) use GLO-30 only
+# best source per area (PLAN §12); areas not listed (or whose source fails) use GLO-30 only.
+# Five-more-areas phase (docs/five-more-areas/TERRAIN.md): paradiski -> RGE ALTI; ischgl-samnaun and zermatt-cervinia -> swissALTI3D
+# (runs on the Austrian / Italian side have no Swiss tile and fall back to GLO-30 run by run); mayrhofen and gudauri -> GLO-30
+# (Tirol's open DGM host did not answer, Georgia has no open national DEM). Add a slug here if the builder names the folder differently.
 BEST = {'les-3-vallees': ign_rgealti, 'tignes-val-disere': ign_rgealti, 'livigno': lombardia_dtm5,
-        'campiglio-dolomiti': PatBoth}
+        'campiglio-dolomiti': PatBoth,
+        'paradiski': ign_rgealti, 'ischgl-samnaun': SwissAlti3d, 'zermatt-cervinia': SwissAlti3d}
