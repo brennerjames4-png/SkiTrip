@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 06 Dec 2026 19:09 UTC by `python3 source/pipeline/build_region.py ischgl-samnaun` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 06 Dec 2026 19:23 UTC by `python3 source/pipeline/build_region.py ischgl-samnaun` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -20,7 +20,7 @@ Generated 06 Dec 2026 19:09 UTC by `python3 source/pipeline/build_region.py isch
 
 ### Lifts: official altitudes vs terrain
 
-41 of 46 official lifts drawn from OSM. 70 of 74 stations are within ±15 m of the official altitude; 4 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 40 m grid at the OSM end point, as the app shows it.
+41 of 46 official lifts drawn from OSM. 76 of 82 stations are within ±15 m of the official altitude; 6 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 40 m grid at the OSM end point, as the app shows it.
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
@@ -53,18 +53,18 @@ Generated 06 Dec 2026 19:09 UTC by `python3 source/pipeline/build_region.py isch
 | G2 | Schwarzwasserlift | s | 1697 | 1704 (+7) | 1687 | 1679 (-8) |  |
 | L1 | Twinliner (Pendelbahn Samnaun-Ravaisch) | g | 1789 | 1776 (-13) | 2511 | 2490 (-21) | top off > 15 m |
 | L2 | Luftseilbahn Samnaun-Ravaisch | g | 1790 | 1786 (-4) | 2510 | 2491 (-19) | top off > 15 m |
-| M1 | Grivaleabahn | c | 2314 | 2314 (-0) | 2649 | 2649 (-0) | ride time estimated, no official altitude: terrain used |
-| M2 | Mullerbahn | c | 2306 | 2306 (+0) | 2503 | 2503 (+0) | ride time estimated, no official altitude: terrain used |
+| M1 | Grivaleabahn | c | 2314 | 2314 (-0) | 2657 | 2649 (-8) |  |
+| M2 | Mullerbahn | c | 2306 | 2306 (+0) | 2509 | 2503 (-6) |  |
 | N1 | Flimsattelbahn | c | 2265 | 2263 (-2) | 2754 | 2748 (-6) |  |
 | N2 | Visnitzbahn | c | 2261 | 2260 (-1) | 2633 | 2627 (-6) |  |
 | N3 | Milolift | s | 2264 | 2263 (-1) | 2289 | 2288 (-1) |  |
 | N4 | Viderjochbahn I | c | 2266 | 2265 (-1) | 2609 | 2599 (-10) |  |
-| N5 | Alp Trider Ecklift | s | 2367 | 2367 (-0) | 2494 | 2494 (+0) | ride time estimated, no official altitude: terrain used |
+| N5 | Alp Trider Ecklift | s | 2377 | 2367 (-10) | 2510 | 2494 (-16) | top off > 15 m |
 | N6 | Alp Trider Sattelbahn | c | 2276 | 2273 (-3) | 2505 | 2495 (-10) |  |
 | O1 | Greitspitzbahn | c | 2458 | 2456 (-2) | 2872 | 2859 (-13) |  |
 | O2 | Blais Grondalift | s | 2456 | 2451 (-5) | 2598 | 2582 (-16) | top off > 15 m |
 | O4 | Viderjochbahn II | c | 2462 | 2457 (-5) | 2756 | 2748 (-8) |  |
-| P1 | Musellalift | s | 1833 | 1833 (+0) | 1951 | 1951 (-0) | ride time estimated, no official altitude: terrain used |
+| P1 | Musellalift | s | 1840 | 1833 (-7) | 1920 | 1951 (+31) | top off > 15 m |
 
 Missing from OSM (not drawn): B9 Förderband Übungsareal, B10 Förderband Viderböden, P2 Förderband Musella I, P3 Förderband Musella II, Q1 Alp Trida Förderband
 
@@ -126,21 +126,16 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | hm.txt | 326,656 |
 | osm_towns.json | 142,654 |
 | spots.json | 6,741 |
-| roads.json | 6,252 |
+| roads.json | 6,345 |
 | patches.json | 4,912 |
 | runs_official.json | 336 |
-| lifts_official.json | 23,080 |
+| lifts_official.json | 23,004 |
 | forest.txt | 163,328 |
 
 ### Mismatch log
 
 - **hut / altitude** (1)
   - Schwarzwand: published 2468 m, terrain 2427 m at its position
-- **lift / altitude-from-terrain** (4)
-  - Mullerbahn: no official base/top altitude, terrain heights used
-  - Grivaleabahn: no official base/top altitude, terrain heights used
-  - Alp Trider Ecklift: no official base/top altitude, terrain heights used
-  - Musellalift: no official base/top altitude, terrain heights used
 - **lift / joined** (2)
   - OSM 22995030 + 1547810965: one lift line (build.py CHAIN)
   - OSM 1547810647 + 22995063: one lift line (build.py CHAIN)
@@ -404,6 +399,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Gourmet Stübli La Miranda
   - Restaurant Alpenflair
 <!-- build_region:end -->
+### Verifier round (8 Dec 2026): D1-D4
+- **D1:** lifts M1 Grivaleabahn (2314-2657 m, 5.3 min), M2 Mullerbahn (2306-2509 m, 3.0 min), N5 Alp Trider Ecklift (2377-2510 m, 3.9 min) and P1 Musellalift (1840-1920 m, 2.6 min) now carry the official lift-tab figures (research/lifts_official.json, source and checked 6 Dec 2026); they no longer use terrain heights or estimated ride times.
+- **D2:** Musellalift P1 and conveyor P2 close for lunch 12:00-13:00 (operating-times page). `lift_hours()` and the app take one range per date span (the app picks the shortest range covering the day, then the first): two ranges on the same dates cannot say "open, closed, open". So the app shows 09:30-16:00 and the lift card carries the note "Closed for lunch 12:00-13:00". Shared-code request in STATUS.md.
+- **D3 (validation block above):** "Piste 5" -30.8% compares the model against 3,812 m, which came from a search-result snippet of the old slope-length page (now 404) and is wrong. The same snippet set gives 2,523 m; the model's 2,551 m plan length agrees within 1.1%, so the run is fine. "Eleven" (11,000 m, 1,472 m drop) and "Lange Wand" (1,800 m, 633 m) are from skiresort.com only (an aggregator, `confirm`), not official, and are "not on the map" because the official list names them differently; they prove nothing about the model. No official per-run length exists.
+- **D4:** the bus link in roads.json is labelled with both Ischgl Weiler timetables (Piel - Mathon - Ischgl and Ischgl - Mathon - Piel, stand 1 Oct 2026), set in `build.py`.
+
 
 ## Builder notes (Area Builder, card F, 6-7 Dec 2026)
 

@@ -26,6 +26,7 @@ Screenshots (overview, run card with sun window, hut card, route, Walk, Follow, 
 - 12 spots without a position; run 41 black row, 62b and the run 42 ski-route row missing from OSM.
 
 ## Shared-code requests
+0. **Lunch break:** `lift_hours()` / the app cannot express "09:30-12:00 and 13:00-16:00" (two ranges on the same dates: the app picks one). Musellalift P1 and P2 show 09:30-16:00 plus a card note. A `breaks: [{from,to}]` field per lift would do it.
 1. `pistes.py`: (a) join OSM way chains for multi-section lifts (area-local `build.py` CHAIN does it now); (b) let `nameRuns` tell two official rows with the same name and number apart (run 41); (c) prefer an official `osm_id` over a name match (as Portes du Soleil asked).
 2. Update the foundation test table (see Tests 1) and run the two syncs after merge.
 3. `db/api/index.mjs` `LIVE_SOURCES['ischgl-samnaun']` (+ `let ischglRuns`) is a hand edit outside the markers: review. API redeploy needed for the live status on the web.
