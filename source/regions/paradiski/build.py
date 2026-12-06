@@ -5,19 +5,59 @@
 1. Overpass endpoints. The shared list tries overpass.osm.ch second. That instance holds Switzerland and its borders only: for
    this box it answered 121 elements (a few border-side ways) and the reply was cached as if complete. Here only full-planet
    instances are used (overpass-api.de, then maps.mail.ru, then overpass.private.coffee).
+2. The Arc-en-Ciel funicular (Bourg-Saint-Maurice to Arc 1600) is an OSM way tagged railway=funicular, not aerialway, so the shared
+   query does not return it. A second, small query fetches that one way (15220104) and its nodes, tagged aerialway=funicular, and
+   merges it into the main reply before the pipeline reads it.
+3. Lift lines. build_lifts takes the first OSM way (lowest id) that matches an official lift by osm_id, ref or name, and a later way is
+   a "duplicate". "Montalbert" is both a gondola (363926740, the official lift's osm_id) and a drag lift (4295887, lower id): the
+   drag lift took the gondola's place. As in Portes du Soleil, an aerialway that is no official lift's own osm_id but carries the
+   name of a lift that has one is hidden from lift matching (logged as name-only).
 Further local changes are added below as they are needed (see NOTES.md, Builder decisions)."""
-import sys, pathlib
+import sys, pathlib, copy
 SLUG = 'paradiski'
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'pipeline'))
-from regionkit import fetch
+from regionkit import fetch, pistes
 
 FULL = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
         'https://overpass.private.coffee/api/interpreter']
 
 
+FUNI = 15220104
+_lifts = pistes.build_lifts
+
+
+def build_lifts(osm, fr, ter, official, cfg, patches, log):
+    own = {i for o in official for i in pistes.osm_ids(o)}
+    named = {pistes.norm(o['name']) for o in official if pistes.osm_ids(o)}
+    view = copy.copy(osm); view.ways = dict(osm.ways)
+    for i, w in list(view.ways.items()):
+        t = w['tags']
+        if t.get('aerialway') and i not in own and pistes.norm(t.get('name')) in named:
+            del view.ways[i]
+            log.append(('lift', 'name-only', f"OSM {i} {t['aerialway']} '{t.get('name')}': same name as an official lift that has its own OSM way: not that lift, left out"))
+    return _lifts(view, fr, ter, official, cfg, patches, log)
+
+
 def setup():
     fetch.OVERPASS[:] = FULL
+    pistes.build_lifts = build_lifts
+    import build_region as B
+    real = B.overpass
+
+    def overpass(q, name, refresh=False):
+        data, meta = real(q, name, refresh)
+        if name.endswith('-ski'):
+            extra, _ = real(f'[out:json][timeout:60];way({FUNI});(._;>;);out body;', 'paradiski-funicular', refresh)
+            have = {(e['type'], e['id']) for e in data['elements']}
+            add = []
+            for e in extra['elements']:
+                if (e['type'], e['id']) in have: continue
+                if e['type'] == 'way' and e['id'] == FUNI: e['tags'] = dict(e.get('tags', {}), aerialway='funicular')
+                add.append(e)
+            data = dict(data, elements=data['elements'] + add)
+        return data, meta
+    B.overpass = overpass
 
 
 if __name__ == '__main__':

@@ -1,0 +1,785 @@
+{
+ "_doc": "Official run lengths (metres) from research/runs_official.json (the lift companies' own run lists), keyed by area + official number where the area numbers its runs, else area + name. Built by build_region.py.",
+ "stopWords": [
+  "piste",
+  "liaison",
+  "retour",
+  "variante"
+ ],
+ "runs": [
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Bergerie",
+   "len": 202
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Bozelet",
+   "len": 4318
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Crepines",
+   "len": 1461
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Eterlou",
+   "len": 563
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Geisha",
+   "len": 3015
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Levasset Bas",
+   "len": 2411
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Liaison Verdons",
+   "len": 289
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Ravine",
+   "len": 290
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Rossa ",
+   "len": 2322
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Serac",
+   "len": 1673
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Tome",
+   "len": 536
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Borseliers",
+   "len": 847
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Hara-kiri",
+   "len": 1929
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Kamikaze",
+   "len": 1371
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Mont de la Guerre",
+   "len": 6895
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Tetras",
+   "len": 456
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Bosses",
+   "len": 931
+  },
+  {
+   "area": "Champagny-en-Vanoise",
+   "no": null,
+   "name": "Les Bois",
+   "len": 2804
+  },
+  {
+   "area": "Glacier / Live 3000",
+   "no": null,
+   "name": "Frete",
+   "len": 389
+  },
+  {
+   "area": "Glacier / Live 3000",
+   "no": null,
+   "name": "Combe",
+   "len": 3662
+  },
+  {
+   "area": "Glacier / Live 3000",
+   "no": null,
+   "name": "Lanche Ronde",
+   "len": 778
+  },
+  {
+   "area": "Glacier / Live 3000",
+   "no": null,
+   "name": "Bellecote",
+   "len": 2392
+  },
+  {
+   "area": "Glacier / Live 3000",
+   "no": null,
+   "name": "Derochoir",
+   "len": 2151
+  },
+  {
+   "area": "Glacier / Live 3000",
+   "no": null,
+   "name": "Rochu",
+   "len": 2508
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Barrieres",
+   "len": 604
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Bauches",
+   "len": 2427
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Bijolin",
+   "len": 290
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Carroley",
+   "len": 1256
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Mont Blanc",
+   "len": 7693
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Mouflon",
+   "len": 650
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Myrtilles",
+   "len": 1075
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Pierres Blanches",
+   "len": 2325
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Plan Bois",
+   "len": 420
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Replat",
+   "len": 795
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Retour Lac Noir",
+   "len": 150
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Route des Bauches",
+   "len": 3372
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Salla",
+   "len": 400
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Teppes",
+   "len": 1195
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Coches",
+   "len": 1805
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Esselet",
+   "len": 1059
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "La Duy",
+   "len": 485
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Marmottes",
+   "len": 908
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Montchavin",
+   "len": 1637
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Crozats",
+   "len": 1753
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Les Murs",
+   "len": 800
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Malatray",
+   "len": 1090
+  },
+  {
+   "area": "Montchavin – Les Coches",
+   "no": null,
+   "name": "Pelees",
+   "len": 841
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Ecole Aime 2000",
+   "len": 224
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Praconduit",
+   "len": 301
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Edmond Blanchoz Bas",
+   "len": 2976
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Golf",
+   "len": 719
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Halles",
+   "len": 215
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Jean Marie",
+   "len": 775
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Loup Garou",
+   "len": 525
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Mont St Sauveur",
+   "len": 1362
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Pavane",
+   "len": 2060
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Reservoir",
+   "len": 551
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Sapins",
+   "len": 628
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Andre Martzolf",
+   "len": 1463
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Emile Allais",
+   "len": 1692
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Gavotte",
+   "len": 1496
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Java",
+   "len": 868
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Les Mines",
+   "len": 395
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Lovatiere",
+   "len": 843
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Samba",
+   "len": 838
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Coqs",
+   "len": 968
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Crete Cote",
+   "len": 487
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Etroits",
+   "len": 1629
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Grande Pente",
+   "len": 971
+  },
+  {
+   "area": "Aime 2000",
+   "no": null,
+   "name": "Palsembleu",
+   "len": 936
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Ourson",
+   "len": 198
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Arolles",
+   "len": 2259
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Arpette",
+   "len": 2621
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Belle Plagne",
+   "len": 2285
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Blanchets",
+   "len": 1355
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Bretelle Trieuse",
+   "len": 486
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Dunes",
+   "len": 871
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Laines",
+   "len": 3270
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Leitchoums",
+   "len": 2017
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Levasset Haut",
+   "len": 2796
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Ours",
+   "len": 2445
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Quillis",
+   "len": 418
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Rhodos",
+   "len": 1090
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Roc du Diable",
+   "len": 765
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Trieuse Bas",
+   "len": 740
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Tunnel",
+   "len": 3013
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Inversens",
+   "len": 1561
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Lognan",
+   "len": 1071
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Sources",
+   "len": 2417
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Mio",
+   "len": 1018
+  },
+  {
+   "area": "Plagne Bellecôte",
+   "no": null,
+   "name": "Pentue",
+   "len": 250
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Biquet",
+   "len": 95
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Indiens",
+   "len": 122
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Boulevard",
+   "len": 590
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Bridge",
+   "len": 571
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Capella",
+   "len": 1519
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Chevrette",
+   "len": 256
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Dou du Praz",
+   "len": 1029
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Ecartee",
+   "len": 1580
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Les Croes",
+   "len": 222
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Marie Chantal",
+   "len": 936
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Mira Bas",
+   "len": 2086
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Petite Rochette",
+   "len": 1194
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Puy du Fou",
+   "len": 1402
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Ramy",
+   "len": 1931
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Soleil",
+   "len": 240
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Trieuse Haut",
+   "len": 1346
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Vega",
+   "len": 523
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Verdons",
+   "len": 2327
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Banzaï",
+   "len": 103
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Carina",
+   "len": 764
+  },
+  {
+   "area": "Plagne Centre",
+   "no": null,
+   "name": "Frisbee",
+   "len": 1364
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Ecole Montalbert",
+   "len": 296
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Prajourdan",
+   "len": 250
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Adrets",
+   "len": 1747
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Gentil",
+   "len": 1757
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Jarsey",
+   "len": 159
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Lutins",
+   "len": 310
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Montalbert Haut",
+   "len": 3029
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Plantes",
+   "len": 775
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Pralioud",
+   "len": 1969
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Pravendue",
+   "len": 2718
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Bois Croizelin",
+   "len": 1210
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Bovet",
+   "len": 290
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Fornelet",
+   "len": 2381
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Grenouilles",
+   "len": 1290
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Maignonne",
+   "len": 538
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Mur des Adrets",
+   "len": 260
+  },
+  {
+   "area": "Montalbert",
+   "no": null,
+   "name": "Roclisse",
+   "len": 821
+  }
+ ]
+}
