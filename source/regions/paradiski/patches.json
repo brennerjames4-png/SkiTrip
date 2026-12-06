@@ -2,6 +2,1003 @@
  "_doc": "Corrections. The app applies huts and streetRenames when the map loads. build_region.py applies removeRuns, forceFlipLifts, nameRuns, renameRuns, extendLift.",
  "huts": [],
  "streetRenames": [],
- "removeRuns": [],
- "forceFlipLifts": []
+ "removeRuns": [
+  {
+   "osm": 330663604,
+   "name_osm": "Tracé de l'ancien téléski des Leitchoums",
+   "why": "old lift line / track of a removed lift, not a run"
+  },
+  {
+   "osm": 330663605,
+   "name_osm": "Liaison tracé de l'ancien téléski des Leitchoums",
+   "why": "old lift line / track of a removed lift, not a run"
+  },
+  {
+   "osm": 247846542,
+   "name_osm": "Guerlain Chicherit",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139905,
+   "name_osm": "Génépy",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 94376859,
+   "name_osm": "Double M",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1382225842,
+   "name_osm": "Couloir de petite balme",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1382225843,
+   "name_osm": "couloir de grande balme",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330765567,
+   "name_osm": "Isolée",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330765569,
+   "name_osm": "Prariond",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47377206,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 89475234,
+   "name_osm": "Grattalu",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90440220,
+   "name_osm": "Prémou",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 245659062,
+   "name_osm": "Stade de Lognan-Compétitions",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90410038,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139638,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 210270363,
+   "name_osm": "Carline",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 210270365,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1104054306,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154852961,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139637,
+   "name_osm": "Carline",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 56681483,
+   "name_osm": "Stade de Slalom",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90410040,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 94388674,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 245660040,
+   "name_osm": "Anciens téléskis de Grande Balme",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 247653901,
+   "name_osm": "Carline",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 56681526,
+   "name_osm": "Mur",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 247506390,
+   "name_osm": "Grattalu",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47377047,
+   "name_osm": "Merles",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 221981324,
+   "name_osm": "Lac",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139770,
+   "name_osm": "Saxifrage",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47374115,
+   "name_osm": "Anemone",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47374116,
+   "name_osm": "Combe",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47419359,
+   "name_osm": "Golf",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 221981323,
+   "name_osm": "Lac",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 245657827,
+   "name_osm": "Anémone",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686311056,
+   "name_osm": "Lys",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139702,
+   "name_osm": "Accès Merles",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155416296,
+   "name_osm": "Lys",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155416297,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1418630143,
+   "name_osm": "Lys",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47378133,
+   "name_osm": "Double M",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 220115651,
+   "name_osm": "Bollin",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 247506391,
+   "name_osm": "Cirse",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 252924292,
+   "name_osm": "Asters",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330765573,
+   "name_osm": "Boïu",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 822317309,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90410021,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 149701279,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 149701281,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 210270367,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330589168,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 767659103,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1312931128,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1312931129,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 245659065,
+   "name_osm": "Cafo",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 46658406,
+   "name_osm": "Combe Folle",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47378415,
+   "name_osm": "Campanules",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 52876767,
+   "name_osm": "Envers de Campanules",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 56681479,
+   "name_osm": "Rocs",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 56681511,
+   "name_osm": "Joubarbe",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 89746230,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 210266228,
+   "name_osm": "Crêtes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 210266230,
+   "name_osm": "Creux",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 226698296,
+   "name_osm": "Crocus",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 751028423,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 822317310,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843728,
+   "name_osm": "Crocus",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843731,
+   "name_osm": "Johan Clarey",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843729,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1416847932,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1416847933,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 56681531,
+   "name_osm": "Pâquerettes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330283961,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330486920,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843735,
+   "name_osm": "Henri",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154851034,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 150203852,
+   "name_osm": "Œillet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 245614126,
+   "name_osm": "Johan Clarey",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 245658732,
+   "name_osm": "Gentiane",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 450066148,
+   "name_osm": "Primevères",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 894504236,
+   "name_osm": "Smoothie",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1103904264,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843713,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843715,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843727,
+   "name_osm": "Centre",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154342605,
+   "name_osm": "Joubarbe",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 450066147,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154342600,
+   "name_osm": "Bec Rouge",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154342601,
+   "name_osm": "Combe",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154342602,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843717,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843719,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155416298,
+   "name_osm": "Centre",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843732,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843733,
+   "name_osm": "Crocus",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843734,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90421613,
+   "name_osm": "Digues",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 211984755,
+   "name_osm": "Trolles",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843730,
+   "name_osm": "Johan Clarey",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139706,
+   "name_osm": "Retour Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 32062371,
+   "name_osm": "Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 89758076,
+   "name_osm": "Chemin vers le Lavachet (piste non répertoriée)",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90410069,
+   "name_osm": "Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 211984753,
+   "name_osm": "Rosset",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 226698299,
+   "name_osm": "Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 226698303,
+   "name_osm": "Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 245614125,
+   "name_osm": "Trolles",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 252917307,
+   "name_osm": "Centre",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 461730312,
+   "name_osm": "Chemin vers le Lavachet (piste non répertoriée)",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 906642345,
+   "name_osm": "Centre",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1103904262,
+   "name_osm": "Digues",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843720,
+   "name_osm": "Digues",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843722,
+   "name_osm": "Retour Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843723,
+   "name_osm": "Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843724,
+   "name_osm": "Digues",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843725,
+   "name_osm": "Lavachet",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843726,
+   "name_osm": "Digues",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155900536,
+   "name_osm": "Perce-Neige",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47377207,
+   "name_osm": "Ancolie",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155900538,
+   "name_osm": "Perce-Neige",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139342,
+   "name_osm": "Sache",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 256863936,
+   "name_osm": "Vallons de la Sache",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 30721460,
+   "name_osm": "Perce-Neige",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47377208,
+   "name_osm": "Beau Plan",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139771,
+   "name_osm": "Lys",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686311055,
+   "name_osm": "Perce-Neige",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139772,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 30721437,
+   "name_osm": "Bruyères",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 56681536,
+   "name_osm": "Aiguille Percée",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 89475180,
+   "name_osm": "Cyclamen",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1081391322,
+   "name_osm": "Corniche",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155900539,
+   "name_osm": "Perce-Neige",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1489984675,
+   "name_osm": "Aigle",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47374118,
+   "name_osm": "Almes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 392527956,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 894504235,
+   "name_osm": "Joubarbe",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154342607,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154364278,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154364280,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1154843714,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155611051,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1416956630,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1416956631,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139341,
+   "name_osm": "Poney",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47377057,
+   "name_osm": "Epilobes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 211972399,
+   "name_osm": "Myosotis",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 226698304,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 247848809,
+   "name_osm": "Bleuets",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 508690356,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686244261,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1103904243,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155456078,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1155456079,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 226698306,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 226698309,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 392527965,
+   "name_osm": "Petit Col",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 247848810,
+   "name_osm": "Rhododendron",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 339795003,
+   "name_osm": "Poney",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 339795006,
+   "name_osm": "Silène",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 628969887,
+   "name_osm": "Arcosses",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686242351,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 620140256,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139336,
+   "name_osm": "Chardons",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 46771222,
+   "name_osm": "Mélézes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47478366,
+   "name_osm": "Airelles",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 248017546,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330586538,
+   "name_osm": "Route des Ruines",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686242350,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686242352,
+   "name_osm": "Chardons",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686242354,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686242357,
+   "name_osm": "Arcosses",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1580218801,
+   "name_osm": "Rhododendron",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1418514379,
+   "name_osm": "Arcosses",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 686242349,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1417231632,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1417231633,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1417231634,
+   "name_osm": "Chardons",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1418514381,
+   "name_osm": "Mélèzes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 30708757,
+   "name_osm": "Pavot",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 236569049,
+   "name_osm": "Liaison Myrtilles Pitots",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 236569509,
+   "name_osm": "Pitots",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330481983,
+   "name_osm": "Fresse",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139471,
+   "name_osm": "Borsat",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90427321,
+   "name_osm": "Fresse",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330283967,
+   "name_osm": "Fresse",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90421625,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 23139444,
+   "name_osm": "Moutons",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 30721468,
+   "name_osm": "Les Tines",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 47374117,
+   "name_osm": "Edelweiss",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 90421606,
+   "name_osm": "Grand Stade",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 238067705,
+   "name_osm": "Pylônes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 330486926,
+   "name_osm": "Creux",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 56681448,
+   "name_osm": "Violettes",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 148902804,
+   "name_osm": "Colchique",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 148902805,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 248017547,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 262850178,
+   "name_osm": "",
+   "why": "OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski"
+  },
+  {
+   "osm": 257128546,
+   "name_osm": "Marcassin",
+   "why": "OSM piste in the terrain box but in inside La Rosière / Espace San Bernardo (45.60, 6.83, 45.70, 6.95), not Paradiski"
+  },
+  {
+   "osm": 1223734603,
+   "name_osm": "Marmottes",
+   "why": "OSM piste in the terrain box but in inside La Rosière / Espace San Bernardo (45.60, 6.83, 45.70, 6.95), not Paradiski"
+  }
+ ],
+ "forceFlipLifts": [],
+ "_removeRuns_doc": "written by prep_research.py: OSM pistes of Tignes / La Rosière in the terrain box, and old lift lines"
 }

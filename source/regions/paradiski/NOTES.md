@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 06 Dec 2026 19:20 UTC by `python3 source/pipeline/build_region.py paradiski` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 06 Dec 2026 19:24 UTC by `python3 source/pipeline/build_region.py paradiski` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -17,7 +17,7 @@ Generated 06 Dec 2026 19:20 UTC by `python3 source/pipeline/build_region.py para
 - Grid 500 × 412 = 206,000 nodes at 50 m over bbox s 45.44 w 6.615 n 45.625 e 6.935.
 - Height range 623–3717 m. `hm.txt` is Uint16 of (h − 500) × 10, so it covers 500–7053 m: no clipping.
 - Tree cover by height band (WorldCover): 600: 53%; 700: 58%; 800: 62%; 900: 81%; 1000: 82%; 1100: 73%; 1200: 71%; 1300: 72%; 1400: 69%; 1500: 66%; 1600: 68%; 1700: 64%; 1800: 61%; 1900: 53%; 2000: 33%; 2100: 10%; 2200: 2%; 2300: 1%; 2400: 0%; 2500: 0%; 2600: 0%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%; 3500: 0%.
-- Fast load (`build.json` fastLoad): 24,241 of 51,045 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+- Fast load (`build.json` fastLoad): 26,087 of 51,045 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
 
 ### Lifts: official altitudes vs terrain
 
@@ -146,10 +146,10 @@ Missing from OSM (not drawn): Glaciers 1 - retour Roche de Mio, Petits Loups, Be
 
 ### Runs
 
-- 1386 OSM run ways in the box; 1329 kept as run pieces (57 removed as phantoms or duplicates).
-- 173 of 254 current official runs matched to OSM; 81 missing from OSM: Bergerie (Champagny-en-Vanoise), Crepines (Champagny-en-Vanoise), Levasset Bas (Champagny-en-Vanoise), Ravine (Champagny-en-Vanoise), Rossa  (Champagny-en-Vanoise), Serac (Champagny-en-Vanoise), Tome (Champagny-en-Vanoise), Borseliers (Champagny-en-Vanoise), Roc (Champagny-en-Vanoise), Tetras (Champagny-en-Vanoise), Frete (Glacier / Live 3000), Rochu (Glacier / Live 3000), Barrieres (Montchavin – Les Coches), Bijolin (Montchavin – Les Coches), Mouflon (Montchavin – Les Coches), Retour Lac Noir (Montchavin – Les Coches), Coches (Montchavin – Les Coches), Les Murs (Montchavin – Les Coches), Pelees (Montchavin – Les Coches), Edmond Blanchoz Bas (Aime 2000), Halles (Aime 2000), Mont St Sauveur (Aime 2000), Sapins (Aime 2000), Etroits (Aime 2000), Belle Plagne Debutant (Plagne Bellecôte), Dunes (Plagne Bellecôte), Laines (Plagne Bellecôte), Leitchoums (Plagne Bellecôte), Levasset Haut (Plagne Bellecôte), Inversens (Plagne Bellecôte), Sources (Plagne Bellecôte), Mio (Plagne Bellecôte), Indiens (Plagne Centre), Les Croes (Plagne Centre), Mira Bas (Plagne Centre), Trieuse Haut (Plagne Centre), Carina (Plagne Centre), Adrets (Montalbert), Jarsey (Montalbert), Montalbert Bas (Montalbert), Montalbert Haut (Montalbert), Bois Croizelin (Montalbert), Fornelet Bas (Montalbert), Grenouilles (Montalbert), Piste Des Animaux (Arc 1600), Vezaille (Arc 1600), Arpette 1 (Arc 1600), Belvedere 3 (Arc 1600), Belvedere 4 (Arc 1600), Traversee 1 (Arc 1600), Granges (Arc 1600), 1Ere Glisse 1800 (Arc 1800), 1Ers Virages 1800 (Arc 1800), Piste Des Minis (Arc 1800), Arpette 2 (Arc 1800), Arpette 3 (Arc 1800), Belvedere 2 (Arc 1800), L'alpage (Arc 1800), Reches 1 (Arc 1800), Reches 2 (Arc 1800), 1Ere Glisse 2000 (Arc 2000), 1Ers Virages (Bas Kl) (Arc 2000), St Jacques (Arc 2000), Bosse De La Flamme (Arc 2000), Lac Des Combes (Arc 2000), Piste À Stef (Arc 2000), Vallee De L'arc 4 (Arc 2000), Arandelieres 1 (Arc 2000), Arandelieres 2 (Arc 2000), Dou De Homme (Arc 2000), 1Ere Glisse Vallandry (Peisey-Vallandry), 1Ers Virages Vallandry (Peisey-Vallandry), Cabri (Peisey-Vallandry), Belvedere 1 (Peisey-Vallandry), Foret 1 (Peisey-Vallandry), Foret 2 (Peisey-Vallandry), Parchey (Peisey-Vallandry), Traversee 3 (Peisey-Vallandry), Perdrix (Peisey-Vallandry), 1Ere Glisse Villaroger (Villaroger), Les Lys (Villaroger).
-- Named OSM runs not on the official list (kept with OSM colour): Accès Arc 1600, Accès Arc 2000, Accès Arcabulle, Accès Centre de vacances Jean Franco, Accès Colorado, Accès Merles, Accès Peisey-Vallandry, Accès Plan-Peisey, Accès Stade de Slalom, Accès Transarc, Accès Village des Deux Têtes, Aiglon / Bergerie, Aiguille Percée, Airelles, Allée du Mont Blanc, Almes, Anciens téléskis de Grande Balme, Ancolie, Anemone, Anémone, Apocalypse Park, Arandelières, Arc 1950, Arcosses, Asters, Bas KL, Beau Plan, Bec Rouge, Belvédère, Bleuets, Boarder Cross, Boardercross, Boardercross Plan Leschaux, Bois Crozelin, Bollin, Borsat, Boïu, Bruyères, Cafo, Camp Filleuil, Campanules, Carline, Centre, Chardons, Charmettes, Chemin de Blanche Murée, Chemin de la Maitaz, Chemin du Front de Neige, Chemin du Mont Jovet, Chemin vers le Lavachet (piste non répertoriée), Cirse, Colchique, Combe Folle, Combe des Veaux, Cornegidouille, Corniche, Couloir de petite balme, Creux, Creux de Formeïan, Crocus, Crêt Serru du Bas, Crêt Serru du Haut, Cyclamen, Deux-Têtes, Digues, Dou de l'Homme, Dou de l'homme, Double M, Départ MMV, Easy Border, Eldorador, Envers de Campanules, Epilobes, Espace Cross Champagny, Foglietta, Fresse, Fun Slope, Galopins, Gentiane, Grand Soliet, Grattalu, Guerlain Chicherit, Génépy, Half-Pipe Tignes Val Claret, Henri, Impasse de la Source, Isolée, Johan Clarey, Joubarbe, KL, Kilometre Lance, L'Aiguille, L'Arpettaz, L'Arpette, La Chapelle, La Combe, La Forêt, La Frête, La Jaccotaz, La Mio, La Route Bleue, La Savonnette, La Tome, La Vallée de la Mort, Lavachet, Le Gentil, Le Rochu, Le Serac, Le Toboggan, Le Tunnel, Legend, Les Adrets, Les Arolles, Les Barrieres, Les Borseliers, Les Cabanes, Les Charmettes, Les Coches, Les Combes, Les Crepines, Les Dolines, Les Dunes, Les Granges, Les Grenouilles, Les Halles, Les Inversens, Les Laines, Les Leitchoums, Les Marmottes, Les Ours, Les Pelées, Les Sources, Les Teppes, Les Tines, Les Étroits, Levasset, Liaison Grizzly, Liaison Myrtilles Pitots, Liaison Mélèzes, Liaison Plan des Veaux, Liaison Plan des Violettes, Liaison tracé de l'ancien téléski des Leitchoums, Lys, Marcassin, Marsupilami, Merles, Mont Saint-Sauveur, Montalbert, Moutons, Mur, Murs, Myosotis, Mélèzes, Mélézes, Natur' Découverte Grand Bois, Natur'Renard, Natur’ Crystal Dark, Natur’ Morion, Natur’ Shaper's Paradise, Ninja, Passage Facile des Blanchets, Pavot, Perce-Neige, Petit Col, Piste à Steph, Pitots, Plan des Veaux, Planay, Pramecou, Prariond, Premiers Virages, Primevères, Pré, Prémou, Pylônes, Pâquerettes, Ravines, Retour Bataillettaz, Retour Lagrange Vacances - Aspen, Retour Lavachet, Retour MMV, Retour Plan Peisey, Rhododendron, Rocs, Rossa Bas, Rossa Haut, Rossa bas, Rosset, Route de Courbaton, Route des Chalets de l'Arc, Route des Espagnols, Route des Lanchettes, Route des Lys, Route des Ruines, Route du Rey, Route du Tommelet, Rue de la Piste des Étoiles, Rêches, Sache, Saint-Jacques, Saxifrage, Signal, Silène, Ski de bosses, Ski tranquille, Smoothie, Snow Park, Stade, Stade Slalom Peisey, Stade Vezaille, Stade de Ballet, Stade de Bosses, Stade de Lognan-Compétitions, Stade de Saut, Stade de Slalom, Stade de Slalom de Champagny, Stade de la Buffette, Stade de slalom Jean-Luc Crétier, SuperSlalom, The Big Bosses, Tommelet, Tracé de l'ancien téléski des Leitchoums, Traversée, Trieuse, Trolles, Vallons de la Sache, Vallée Perdue, Vallée de l'Arc, Varet, Variante Emile Allais, Variante Mont de la Guerre - Liaison Les Bois, Vers Arc 1800, Vers Crêtes, Violettes, Woodstock, couloir de grande balme, Œillet.
-- Piste length on the map by kind: B 286.5 km, G 13.8 km, K 62.6 km, P 9.6 km, R 129.7 km, U 26.3 km.
+- 1386 OSM run ways in the box; 1136 kept as run pieces (250 removed as phantoms or duplicates).
+- 208 of 254 current official runs matched to OSM; 46 missing from OSM: Bergerie (Champagny-en-Vanoise), Levasset Bas (Champagny-en-Vanoise), Roc (Champagny-en-Vanoise), Tetras (Champagny-en-Vanoise), Rochu (Glacier / Live 3000), Bijolin (Montchavin – Les Coches), Mouflon (Montchavin – Les Coches), Retour Lac Noir (Montchavin – Les Coches), Edmond Blanchoz Bas (Aime 2000), Sapins (Aime 2000), Coqs (Aime 2000), Belle Plagne Debutant (Plagne Bellecôte), Indiens (Plagne Centre), Les Croes (Plagne Centre), Mira Bas (Plagne Centre), Carina (Plagne Centre), Jarsey (Montalbert), Montalbert Haut (Montalbert), Fornelet Bas (Montalbert), Piste Des Animaux (Arc 1600), Vezaille (Arc 1600), Belvedere 4 (Arc 1600), Traversee 1 (Arc 1600), 1Ere Glisse 1800 (Arc 1800), 1Ers Virages 1800 (Arc 1800), Piste Des Minis (Arc 1800), Arpette 3 (Arc 1800), L'alpage (Arc 1800), Maitaz (Arc 1800), Traversee 2 (Arc 1800), Reches 2 (Arc 1800), 1Ere Glisse 2000 (Arc 2000), 1Ers Virages (Bas Kl) (Arc 2000), Bosse De La Flamme (Arc 2000), Lac Des Combes (Arc 2000), Piste À Stef (Arc 2000), Vallee De L'arc 4 (Arc 2000), Arandelieres 2 (Arc 2000), 1Ere Glisse Vallandry (Peisey-Vallandry), 1Ers Virages Vallandry (Peisey-Vallandry), Cabri (Peisey-Vallandry), Belvedere 1 (Peisey-Vallandry), Foret 2 (Peisey-Vallandry), Parchey (Peisey-Vallandry), Perdrix (Peisey-Vallandry), 1Ere Glisse Villaroger (Villaroger).
+- Named OSM runs not on the official list (kept with OSM colour): Accès Arc 1600, Accès Arc 2000, Accès Arcabulle, Accès Centre de vacances Jean Franco, Accès Colorado, Accès Peisey-Vallandry, Accès Plan-Peisey, Accès Stade de Slalom, Accès Transarc, Accès Village des Deux Têtes, Aiglon / Bergerie, Allée du Mont Blanc, Apocalypse Park, Arc 1950, Bas KL, Belvédère, Boarder Cross, Boardercross, Boardercross Plan Leschaux, Camp Filleuil, Charmettes, Chemin de Blanche Murée, Chemin de la Maitaz, Chemin du Front de Neige, Chemin du Mont Jovet, Combe des Veaux, Cornegidouille, Creux de Formeïan, Crêt Serru du Bas, Crêt Serru du Haut, Deux-Têtes, Dou de l'homme, Départ MMV, Easy Border, Eldorador, Espace Cross Champagny, Foglietta, Fun Slope, Galopins, Grand Soliet, Half-Pipe Tignes Val Claret, Impasse de la Source, KL, Kilometre Lance, L'Aiguille, L'Arpettaz, La Chapelle, La Combe, La Jaccotaz, La Mio, La Route Bleue, La Savonnette, La Vallée de la Mort, Le Rochu, Le Toboggan, Legend, Les Cabanes, Les Charmettes, Les Dolines, Les Laines, Les Pelées, Les Étroits, Liaison Grizzly, Liaison Mélèzes, Liaison Plan des Veaux, Liaison Plan des Violettes, Marsupilami, Natur' Découverte Grand Bois, Natur'Renard, Natur’ Crystal Dark, Natur’ Morion, Natur’ Shaper's Paradise, Ninja, Passage Facile des Blanchets, Pavot, Piste à Steph, Pitots, Plan des Veaux, Planay, Pramecou, Premiers Virages, Pré, Retour Bataillettaz, Retour Lagrange Vacances - Aspen, Retour MMV, Retour Plan Peisey, Route de Courbaton, Route des Chalets de l'Arc, Route des Espagnols, Route des Lanchettes, Route des Lys, Route du Rey, Route du Tommelet, Rue de la Piste des Étoiles, Rêches, Signal, Ski de bosses, Ski tranquille, Snow Park, Stade, Stade Slalom Peisey, Stade Vezaille, Stade de Ballet, Stade de Bosses, Stade de Saut, Stade de Slalom de Champagny, Stade de la Buffette, Stade de slalom Jean-Luc Crétier, SuperSlalom, The Big Bosses, Tommelet, Vallée Perdue, Vallée de l'Arc, Varet, Variante Emile Allais, Variante Mont de la Guerre - Liaison Les Bois, Vers Arc 1800, Vers Crêtes, Violettes, Woodstock.
+- Piste length on the map by kind: B 247.4 km, G 9.6 km, K 53.4 km, P 9.6 km, R 108.0 km, U 15.3 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -159,7 +159,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Mont Blanc | Montchavin – Les Coches | 7693 | 7771 | +1.0% | 8461 | 1125 | 1108 | -1.5% | 2335–1210 | 2329–1220 | within 5% |
 | Mont de la Guerre | Champagny-en-Vanoise | 6895 | 6125 | -11.2% | 5952 | 1010 | 1075 | +6.5% | 2260–1250 | 2322–1247 | outside 5% |
-| Combe | Glacier / Live 3000 | 3662 | 1148 | -68.6% | 774 | 595 | 292 | -51.0% | 3110–2515 | 2400–2108 | outside 5% |
+| Combe | Glacier / Live 3000 | 3662 | 2997 | -18.1% | 2937 | 595 | 533 | -10.5% | 3110–2515 | 3047–2515 | outside 5% |
 | Bozelet | Champagny-en-Vanoise | 4318 | 3504 | -18.9% | 3755 | 650 | 641 | -1.4% | 2475–1825 | 2472–1832 | outside 5% |
 | Aiguille Rouge (summit to Villaroger) | Arc 2000 | 7000 | — | — | — | 2000 | — | — | — | — | not on the map |
 
@@ -240,12 +240,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 438,859 |
+| data.json | 377,957 |
 | hm.txt | 549,336 |
 | osm_towns.json | 843,592 |
 | spots.json | 13,176 |
 | roads.json | 126,076 |
-| patches.json | 249 |
+| patches.json | 32,372 |
 | runs_official.json | 12,300 |
 | lifts_official.json | 45,338 |
 | forest.txt | 274,668 |
@@ -372,9 +372,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1346357315 magic_carpet  (magic carpet: not drawn)
 - **lift / type** (1)
   - Belle Plagne (tapis): OSM gondola, official magic carpet: official kept
-- **run / area** (117)
+- **run / area** (79)
   - OSM 23139341 'Poney' sits by a Arc 2000 lift; official sub-area Peisey-Vallandry used
-  - OSM 42838048 'Bretelle Trieuse' sits by a Plagne Centre lift; official sub-area Plagne Bellecôte used
   - OSM 42838054 'Crozats' sits by a Plagne Bellecôte lift; official sub-area Montchavin – Les Coches used
   - OSM 42838067 'Plan Bois' sits by a Arc 1800 lift; official sub-area Montchavin – Les Coches used
   - OSM 42838076 'Lac' sits by a Arc 1800 lift; official sub-area Arc 2000 used
@@ -382,18 +381,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 47419359 'Golf' sits by a Glacier / Live 3000 lift; official sub-area Aime 2000 used
   - OSM 48230173 'Arpette' sits by a Arc 2000 lift; official sub-area Plagne Bellecôte used
   - OSM 48830855 'Réservoir' sits by a Villaroger lift; official sub-area Aime 2000 used
-  - OSM 49802721 'Muguet' sits by a Arc 1600 lift; official sub-area Arc 2000 used
   - OSM 49802722 'Droset' sits by a Villaroger lift; official sub-area Arc 2000 used
   - OSM 50118203 'Bois de l'Ours' sits by a Arc 1600 lift; official sub-area Arc 2000 used
-  - OSM 51044940 'Banzaï' sits by a Champagny-en-Vanoise lift; official sub-area Plagne Centre used
   - OSM 53224372 'Barmont' sits by a Arc 1800 lift; official sub-area Peisey-Vallandry used
-  - OSM 146368965 'Geisha' sits by a Plagne Bellecôte lift; official sub-area Champagny-en-Vanoise used
   - OSM 156079435 'Réservoir' sits by a Villaroger lift; official sub-area Aime 2000 used
-  - OSM 156096004 'Dents du Peigne' sits by a Arc 1800 lift; official sub-area Arc 2000 used
-  - OSM 156782324 'Coqs' sits by a Peisey-Vallandry lift; official sub-area Aime 2000 used
   - OSM 156813862 'Gollet' sits by a Arc 1800 lift; official sub-area Arc 1600 used
-  - OSM 157010698 'Replat' sits by a Plagne Bellecôte lift; official sub-area Montchavin – Les Coches used
-  - OSM 199571315 'Loup Garou' sits by a Plagne Centre lift; official sub-area Aime 2000 used
   - OSM 218242131 'Verdons' sits by a Champagny-en-Vanoise lift; official sub-area Plagne Centre used
   - OSM 220712920 'Villaroger' sits by a Arc 2000 lift; official sub-area Villaroger used
   - OSM 220721134 'Fond Blanc' sits by a Arc 2000 lift; official sub-area Arc 1600 used
@@ -403,42 +395,21 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 224256812 'Hara Kiri' sits by a Plagne Centre lift; official sub-area Champagny-en-Vanoise used
   - OSM 224982631 'Marmottes' sits by a Villaroger lift; official sub-area Montchavin – Les Coches used
   - OSM 224984290 'Plan Bois' sits by a Villaroger lift; official sub-area Montchavin – Les Coches used
-  - OSM 226837862 'Arpette' sits by a Arc 2000 lift; official sub-area Plagne Bellecôte used
   - OSM 227760148 'Bozelet' sits by a Plagne Centre lift; official sub-area Champagny-en-Vanoise used
   - OSM 262845949 'Bois de Saule' sits by a Bourg-Saint-Maurice lift; official sub-area Arc 1600 used
-  - OSM 270185442 'Les Mines' sits by a Plagne Centre lift; official sub-area Aime 2000 used
-  - OSM 317190849 'Arpette' sits by a Arc 1800 lift; official sub-area Plagne Bellecôte used
   - OSM 339795003 'Poney' sits by a Arc 2000 lift; official sub-area Peisey-Vallandry used
-  - OSM 367871536 'Arpette' sits by a Arc 1800 lift; official sub-area Plagne Bellecôte used
-  - OSM 367871539 'Arpette' sits by a Arc 1800 lift; official sub-area Plagne Bellecôte used
-  - OSM 367871542 'Clair Blanc' sits by a Arc 2000 lift; official sub-area Arc 1600 used
   - OSM 367871543 'Col des Frettes' sits by a Arc 1600 lift; official sub-area Arc 1800 used
-  - OSM 367871546 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
-  - OSM 367871548 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
-  - OSM 367871550 'Plan-Vert' sits by a Arc 1800 lift; official sub-area Arc 2000 used
   - OSM 377283185 'Lac' sits by a Arc 1800 lift; official sub-area Arc 2000 used
   - OSM 399259147 'Gavotte' sits by a Plagne Centre lift; official sub-area Aime 2000 used
   - OSM 399721194 'Les Coqs' sits by a Aime 2000 lift; official sub-area Arc 1800 used
-  - OSM 430912906 'Clair Blanc' sits by a Arc 2000 lift; official sub-area Arc 1600 used
   - OSM 583583811 'Edelweiss' sits by a Arc 1800 lift; official sub-area Arc 2000 used
-  - OSM 668112279 'Marie Chantal' sits by a Aime 2000 lift; official sub-area Plagne Centre used
-  - OSM 668112280 'Loup Garou' sits by a Plagne Centre lift; official sub-area Aime 2000 used
-  - OSM 668112281 'Loup Garou' sits by a Plagne Centre lift; official sub-area Aime 2000 used
   - OSM 676919403 'Bosses' sits by a Plagne Centre lift; official sub-area Champagny-en-Vanoise used
-  - OSM 682829745 'Malgovert' sits by a Arc 2000 lift; official sub-area Arc 1600 used
   - OSM 682829747 'Malgovert' sits by a Arc 2000 lift; official sub-area Arc 1600 used
-  - OSM 770748266 'Dérochoir' sits by a Plagne Bellecôte lift; official sub-area Glacier / Live 3000 used
   - OSM 818116177 'Émile Allais' sits by a Montalbert lift; official sub-area Aime 2000 used
   - OSM 818116178 'Golf' sits by a Montalbert lift; official sub-area Aime 2000 used
   - OSM 819154052 'Malgovert' sits by a Arc 2000 lift; official sub-area Arc 1600 used
   - OSM 819156171 'Barmont' sits by a Arc 1800 lift; official sub-area Peisey-Vallandry used
-  - OSM 819163070 'Arpette' sits by a Arc 1800 lift; official sub-area Plagne Bellecôte used
-  - OSM 819163071 'Arpette' sits by a Arc 1800 lift; official sub-area Plagne Bellecôte used
-  - OSM 819163072 'Arpette' sits by a Arc 1800 lift; official sub-area Plagne Bellecôte used
-  - OSM 819163073 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
   - OSM 819361573 'Gollet' sits by a Arc 1800 lift; official sub-area Arc 1600 used
-  - OSM 819361577 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
-  - OSM 819361579 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
   - OSM 819361581 'Gollet' sits by a Arc 1800 lift; official sub-area Arc 1600 used
   - OSM 819361582 'Gollet' sits by a Arc 1800 lift; official sub-area Arc 1600 used
   - OSM 819371485 'Rhonaz' sits by a Arc 2000 lift; official sub-area Villaroger used
@@ -449,24 +420,16 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 822092038 'Bois de Saule' sits by a Bourg-Saint-Maurice lift; official sub-area Arc 1600 used
   - OSM 822323453 'Edmond Blanchoz' sits by a Montalbert lift; official sub-area Aime 2000 used
   - OSM 822323457 'Edmond Blanchoz' sits by a Montalbert lift; official sub-area Aime 2000 used
-  - OSM 972045647 'Malgovert' sits by a Arc 2000 lift; official sub-area Arc 1600 used
   - OSM 973151498 'Bois de Saule' sits by a Bourg-Saint-Maurice lift; official sub-area Arc 1600 used
   - OSM 1014472473 'Golf' sits by a Montalbert lift; official sub-area Aime 2000 used
   - OSM 1057120201 'Edmond Blanchoz' sits by a Montalbert lift; official sub-area Aime 2000 used
   - OSM 1057120202 'Edmond Blanchoz' sits by a Montalbert lift; official sub-area Aime 2000 used
-  - OSM 1080055018 'Dents du Peigne' sits by a Arc 1800 lift; official sub-area Arc 2000 used
   - OSM 1080055023 'Grand Renard' sits by a Arc 2000 lift; official sub-area Arc 1800 used
-  - OSM 1080302734 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
-  - OSM 1080302735 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
-  - OSM 1080302743 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
-  - OSM 1080304353 'Arpette' sits by a Arc 1800 lift; official sub-area Plagne Bellecôte used
   - OSM 1080304355 'Arpette' sits by a Arc 2000 lift; official sub-area Plagne Bellecôte used
   - OSM 1084242275 'Barmont' sits by a Arc 1800 lift; official sub-area Peisey-Vallandry used
   - OSM 1084242276 'Barmont' sits by a Arc 1800 lift; official sub-area Peisey-Vallandry used
   - OSM 1084242283 'Barmont' sits by a Arc 1800 lift; official sub-area Peisey-Vallandry used
   - OSM 1131286340 'Grand Renard' sits by a Arc 2000 lift; official sub-area Arc 1800 used
-  - OSM 1148322227 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
-  - OSM 1148322230 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
   - OSM 1152667581 'Barmont' sits by a Arc 1800 lift; official sub-area Peisey-Vallandry used
   - OSM 1152667583 'Barmont' sits by a Arc 1800 lift; official sub-area Peisey-Vallandry used
   - OSM 1154342601 'Combe' sits by a Arc 2000 lift; official sub-area Glacier / Live 3000 used
@@ -479,7 +442,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1172594945 'Plan Bois' sits by a Villaroger lift; official sub-area Montchavin – Les Coches used
   - OSM 1188067513 'Route des Bauches' sits by a Vanoise Express lift; official sub-area Montchavin – Les Coches used
   - OSM 1198951429 'Gollet' sits by a Arc 1800 lift; official sub-area Arc 1600 used
-  - OSM 1198951432 'Arpette' sits by a Arc 1600 lift; official sub-area Plagne Bellecôte used
   - OSM 1223734603 'Marmottes' sits by a Villaroger lift; official sub-area Montchavin – Les Coches used
   - OSM 1246822944 'Ours' sits by a Vanoise Express lift; official sub-area Plagne Bellecôte used
   - OSM 1273544395 'Malgovert' sits by a Arc 2000 lift; official sub-area Arc 1600 used
@@ -505,10 +467,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 330486926 'Creux' runs past the terrain box: clipped
   - OSM 330765567 'Isolée' runs past the terrain box: clipped
   - OSM 1223734603 'Marmottes' runs past the terrain box: clipped
-- **run / colour** (53)
+- **run / colour** (61)
   - Java: OSM U, official R (OSM 42654806)
   - Combe: OSM B, official R (OSM 47374116)
   - Golf: OSM U, official B (OSM 47419359)
+  - Pelees: OSM B, official K (OSM 48064235)
   - Aiguille Rouge: OSM R, official K (OSM 48830853)
   - Lanches: OSM U, official K (OSM 48830858)
   - Droset: OSM U, official K (OSM 49802722)
@@ -517,7 +480,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Combes: OSM U, official K (OSM 50118209)
   - Bovet: OSM B, official R (OSM 146202425)
   - Chalets: OSM B, official G (OSM 155877924)
-  - Coqs: OSM B, official K (OSM 156782324)
+  - Les Coqs: OSM B, official R (OSM 156782324)
   - Derochoir: OSM U, official K (OSM 199569715)
   - Morbleu: OSM U, official K (OSM 199571318)
   - Grande Pente: OSM U, official K (OSM 218242113)
@@ -529,6 +492,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Marmottes: OSM G, official R (OSM 224982631)
   - Rouelles: OSM U, official K (OSM 225831772)
   - Tuffes: OSM U, official R (OSM 226708644)
+  - Rossa : OSM R, official B (OSM 227635037)
+  - Combes: OSM B, official K (OSM 227757713)
+  - Combes: OSM B, official K (OSM 230767954)
   - Comborciere: OSM U, official K (OSM 241935033)
   - Robert Blanc: OSM U, official K (OSM 249184743)
   - Malatray: OSM U, official K (OSM 266605337)
@@ -539,19 +505,23 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Frisbee: OSM U, official K (OSM 676919406)
   - Malgovert: OSM U, official K (OSM 682829747)
   - Muguet: OSM U, official R (OSM 710263084)
+  - Rossa : OSM R, official B (OSM 733981342)
   - Aiguille Rouge: OSM K, official R (OSM 803838368)
   - Malgovert: OSM U, official K (OSM 819154052)
+  - Les Lys: OSM R, official B (OSM 819371482)
   - Chalets: OSM B, official G (OSM 819542775)
   - Chalets: OSM B, official G (OSM 819542776)
   - Aiguille Rouge: OSM R, official K (OSM 819545404)
   - Ecureuils: OSM U, official K (OSM 1080295481)
   - Grands Melezes: OSM B, official R (OSM 1080443413)
   - Grands Melezes: OSM B, official R (OSM 1080443414)
+  - Rossa : OSM R, official B (OSM 1128274195)
   - Chalets: OSM B, official G (OSM 1148139756)
   - Combe: OSM B, official R (OSM 1154342601)
   - Malgovert: OSM U, official K (OSM 1158361973)
   - Malgovert: OSM U, official K (OSM 1273544395)
   - Marmottes: OSM G, official R (OSM 1429956450)
+  - Combes: OSM B, official K (OSM 1429956457)
   - Pentue: OSM U, official K (OSM 1487758109)
   - Fond Blanc: OSM B, official K (OSM 1544588709)
   - Ecureuils: OSM U, official K (OSM 1544590173)
@@ -559,96 +529,54 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Gavotte: OSM U, official R (OSM 1544598000)
   - Derochoir: OSM U, official K (OSM 1549150468)
   - Cretes: OSM U, official K (OSM 1557581191)
-- **run / fuzzy** (6)
-  - OSM 223966513 'Bouquetin' matched to 'Bouquetins' by name prefix
-  - OSM 733981343 'Bouquetin' matched to 'Bouquetins' by name prefix
-  - OSM 850577196 'Bouquetin' matched to 'Bouquetins' by name prefix
-  - OSM 850577197 'Bouquetin' matched to 'Bouquetins' by name prefix
-  - OSM 850577200 'Bouquetin' matched to 'Bouquetins' by name prefix
-  - OSM 850577201 'Bouquetin' matched to 'Bouquetins' by name prefix
-- **run / missing-from-osm** (81)
+- **run / missing-from-osm** (46)
   - Champagny-en-Vanoise  Bergerie (green): on the official list, not in OSM
-  - Champagny-en-Vanoise  Crepines (blue): on the official list, not in OSM
   - Champagny-en-Vanoise  Levasset Bas (blue): on the official list, not in OSM
-  - Champagny-en-Vanoise  Ravine (blue): on the official list, not in OSM
-  - Champagny-en-Vanoise  Rossa  (blue): on the official list, not in OSM
-  - Champagny-en-Vanoise  Serac (blue): on the official list, not in OSM
-  - Champagny-en-Vanoise  Tome (blue): on the official list, not in OSM
-  - Champagny-en-Vanoise  Borseliers (red): on the official list, not in OSM
   - Champagny-en-Vanoise  Roc (red): on the official list, not in OSM
   - Champagny-en-Vanoise  Tetras (red): on the official list, not in OSM
-  - Glacier / Live 3000  Frete (blue): on the official list, not in OSM
   - Glacier / Live 3000  Rochu (black): on the official list, not in OSM
-  - Montchavin – Les Coches  Barrieres (blue): on the official list, not in OSM
   - Montchavin – Les Coches  Bijolin (blue): on the official list, not in OSM
   - Montchavin – Les Coches  Mouflon (blue): on the official list, not in OSM
   - Montchavin – Les Coches  Retour Lac Noir (blue): on the official list, not in OSM
-  - Montchavin – Les Coches  Coches (red): on the official list, not in OSM
-  - Montchavin – Les Coches  Les Murs (black): on the official list, not in OSM
-  - Montchavin – Les Coches  Pelees (black): on the official list, not in OSM
   - Aime 2000  Edmond Blanchoz Bas (blue): on the official list, not in OSM
-  - Aime 2000  Halles (blue): on the official list, not in OSM
-  - Aime 2000  Mont St Sauveur (blue): on the official list, not in OSM
   - Aime 2000  Sapins (blue): on the official list, not in OSM
-  - Aime 2000  Etroits (black): on the official list, not in OSM
+  - Aime 2000  Coqs (black): on the official list, not in OSM
   - Plagne Bellecôte  Belle Plagne Debutant (green): on the official list, not in OSM
-  - Plagne Bellecôte  Dunes (blue): on the official list, not in OSM
-  - Plagne Bellecôte  Laines (blue): on the official list, not in OSM
-  - Plagne Bellecôte  Leitchoums (blue): on the official list, not in OSM
-  - Plagne Bellecôte  Levasset Haut (blue): on the official list, not in OSM
-  - Plagne Bellecôte  Inversens (red): on the official list, not in OSM
-  - Plagne Bellecôte  Sources (red): on the official list, not in OSM
-  - Plagne Bellecôte  Mio (black): on the official list, not in OSM
   - Plagne Centre  Indiens (green): on the official list, not in OSM
   - Plagne Centre  Les Croes (blue): on the official list, not in OSM
   - Plagne Centre  Mira Bas (blue): on the official list, not in OSM
-  - Plagne Centre  Trieuse Haut (blue): on the official list, not in OSM
   - Plagne Centre  Carina (red): on the official list, not in OSM
-  - Montalbert  Adrets (blue): on the official list, not in OSM
   - Montalbert  Jarsey (blue): on the official list, not in OSM
-  - Montalbert  Montalbert Bas (blue): on the official list, not in OSM
   - Montalbert  Montalbert Haut (blue): on the official list, not in OSM
-  - Montalbert  Bois Croizelin (red): on the official list, not in OSM
   - Montalbert  Fornelet Bas (red): on the official list, not in OSM
-  - Montalbert  Grenouilles (red): on the official list, not in OSM
   - Arc 1600  Piste Des Animaux (green): on the official list, not in OSM
   - Arc 1600  Vezaille (green): on the official list, not in OSM
-  - Arc 1600  Arpette 1 (blue): on the official list, not in OSM
-  - Arc 1600  Belvedere 3 (blue): on the official list, not in OSM
   - Arc 1600  Belvedere 4 (blue): on the official list, not in OSM
   - Arc 1600  Traversee 1 (blue): on the official list, not in OSM
-  - Arc 1600  Granges (red): on the official list, not in OSM
   - Arc 1800  1Ere Glisse 1800 (green): on the official list, not in OSM
   - Arc 1800  1Ers Virages 1800 (green): on the official list, not in OSM
   - Arc 1800  Piste Des Minis (green): on the official list, not in OSM
-  - Arc 1800  Arpette 2 (blue): on the official list, not in OSM
   - Arc 1800  Arpette 3 (blue): on the official list, not in OSM
-  - Arc 1800  Belvedere 2 (blue): on the official list, not in OSM
   - Arc 1800  L'alpage (blue): on the official list, not in OSM
-  - Arc 1800  Reches 1 (red): on the official list, not in OSM
+  - Arc 1800  Maitaz (blue): on the official list, not in OSM
+  - Arc 1800  Traversee 2 (blue): on the official list, not in OSM
   - Arc 1800  Reches 2 (red): on the official list, not in OSM
   - Arc 2000  1Ere Glisse 2000 (green): on the official list, not in OSM
   - Arc 2000  1Ers Virages (Bas Kl) (green): on the official list, not in OSM
-  - Arc 2000  St Jacques (green): on the official list, not in OSM
   - Arc 2000  Bosse De La Flamme (blue): on the official list, not in OSM
   - Arc 2000  Lac Des Combes (blue): on the official list, not in OSM
   - Arc 2000  Piste À Stef (blue): on the official list, not in OSM
   - Arc 2000  Vallee De L'arc 4 (blue): on the official list, not in OSM
-  - Arc 2000  Arandelieres 1 (red): on the official list, not in OSM
   - Arc 2000  Arandelieres 2 (red): on the official list, not in OSM
-  - Arc 2000  Dou De Homme (black): on the official list, not in OSM
   - Peisey-Vallandry  1Ere Glisse Vallandry (green): on the official list, not in OSM
   - Peisey-Vallandry  1Ers Virages Vallandry (green): on the official list, not in OSM
   - Peisey-Vallandry  Cabri (green): on the official list, not in OSM
   - Peisey-Vallandry  Belvedere 1 (blue): on the official list, not in OSM
-  - Peisey-Vallandry  Foret 1 (blue): on the official list, not in OSM
   - Peisey-Vallandry  Foret 2 (blue): on the official list, not in OSM
   - Peisey-Vallandry  Parchey (blue): on the official list, not in OSM
-  - Peisey-Vallandry  Traversee 3 (blue): on the official list, not in OSM
   - Peisey-Vallandry  Perdrix (red): on the official list, not in OSM
   - Villaroger  1Ere Glisse Villaroger (green): on the official list, not in OSM
-  - Villaroger  Les Lys (blue): on the official list, not in OSM
-- **run / osm-not-official** (525)
+- **run / osm-not-official** (403)
   - OSM 23137947 'La Chapelle' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 23137956 'Crêt Serru du Bas' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 23137972 'Liaison Plan des Veaux' (R, Villaroger) is not on the official list: kept with OSM colour
@@ -664,23 +592,13 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 23139770 'Saxifrage' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 23139771 'Lys' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 23139905 'Génépy' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 23949481 'Le Tunnel' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 23950193 'Fun Slope' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 23950900 'Les Laines' (B, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 23961179 'Les Teppes' (B, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 23961180 'Les Sources' (R, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 24027375 'L'Arpette' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 24027376 'L'Arpette' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 24424212 'Les Grenouilles' (R, Montalbert) is not on the official list: kept with OSM colour
   - OSM 30708757 'Pavot' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 30721437 'Bruyères' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 30721460 'Perce-Neige' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 30721468 'Les Tines' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 32062371 'Lavachet' (G, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 32204935 'Les Marmottes' (R, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 32204936 'Les Barrieres' (B, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 42838050 'Trieuse' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 42838058 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 44645881 'Stade de la Buffette' (R, Montchavin – Les Coches) is not on the official list: kept with OSM colour
   - OSM 46658406 'Combe Folle' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 46771222 'Mélézes' (R, Arc 2000) is not on the official list: kept with OSM colour
@@ -695,19 +613,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 47478366 'Airelles' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 47478625 'Signal' (B, Glacier / Live 3000) is not on the official list: kept with OSM colour
   - OSM 48044862 'Les Pelées' (U, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 48058333 'Les Coches' (R, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 48064235 'Les Pelées' (B, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 48117687 'La Tome' (B, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
-  - OSM 48133052 'Trieuse' (B, Plagne Centre) is not on the official list: kept with OSM colour
   - OSM 50056812 'Retour Plan Peisey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 50056818 'Chemin de la Maitaz' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 50056826 'Accès Arcabulle' (G, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 50837087 'Murs' (K, Montchavin – Les Coches) is not on the official list: kept with OSM colour
   - OSM 51044554 'Les Dolines' (B, Plagne Centre) is not on the official list: kept with OSM colour
-  - OSM 51044673 'Trieuse' (B, Plagne Centre) is not on the official list: kept with OSM colour
   - OSM 51045644 'Les Étroits' (U, Aime 2000) is not on the official list: kept with OSM colour
-  - OSM 52755209 'Les Inversens' (R, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 52755273 'Les Arolles' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 52876767 'Envers de Campanules' (U, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 53224369 'Premiers Virages' (G, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 53224371 'Accès Peisey-Vallandry' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
@@ -723,7 +633,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 77821670 'Chemin de Blanche Murée' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 77821678 'Chemin de Blanche Murée' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 77821680 'Route du Rey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 77825102 'Traversée' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 77833336 'Route des Espagnols' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 89475180 'Cyclamen' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 89475234 'Grattalu' (B, Glacier / Live 3000) is not on the official list: kept with OSM colour
@@ -737,38 +646,23 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 94376859 'Double M' (R, Glacier / Live 3000) is not on the official list: kept with OSM colour
   - OSM 124116473 'Natur'Renard' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 126049346 'Route des Chalets de l'Arc' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 146202424 'Bois Crozelin' (R, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 146225808 'Mont Saint-Sauveur' (B, Aime 2000) is not on the official list: kept with OSM colour
-  - OSM 146351716 'Rossa Haut' (B, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
-  - OSM 146351717 'Le Serac' (B, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
-  - OSM 146351718 'Les Crepines' (B, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
   - OSM 148902804 'Colchique' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 150203852 'Œillet' (U, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 156260477 'Accès Transarc' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 156821267 'Deux-Têtes' (U, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 157005785 'La Jaccotaz' (B, Montchavin – Les Coches) is not on the official list: kept with OSM colour
   - OSM 160407236 'Route des Chalets de l'Arc' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 160450184 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 189016297 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 189016298 'Route des Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 210266230 'Creux' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 210270363 'Carline' (B, Glacier / Live 3000) is not on the official list: kept with OSM colour
   - OSM 211972399 'Myosotis' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 211984753 'Rosset' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 211984755 'Trolles' (K, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 218242116 'Le Tunnel' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 218242117 'Le Tunnel' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 218242118 'Les Dunes' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 218242121 'Mont Saint-Sauveur' (B, Aime 2000) is not on the official list: kept with OSM colour
-  - OSM 218242150 'La Frête' (B, Glacier / Live 3000) is not on the official list: kept with OSM colour
-  - OSM 218243516 'Rêches' (R, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 220115651 'Bollin' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 220721127 'Accès Plan-Peisey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 220758943 'Accès Village des Deux Têtes' (B, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 220758945 'Accès Arc 1600' (B, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 220758947 'Violettes' (R, Arc 1600) is not on the official list: kept with OSM colour
-  - OSM 220758951 'Les Granges' (R, Bourg-Saint-Maurice) is not on the official list: kept with OSM colour
-  - OSM 220863528 'Saint-Jacques' (G, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 220863529 'Accès Arc 2000' (G, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 220869851 'Vers Crêtes' (U, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 220869859 'Kilometre Lance' (K, Arc 2000) is not on the official list: kept with OSM colour
@@ -798,16 +692,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 226698306 'Petit Col' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 226698309 'Petit Col' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 226837864 'Belvédère' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 226839518 'La Mio' (K, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 227295524 'Levasset' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 227321076 'La Combe' (R, Glacier / Live 3000) is not on the official list: kept with OSM colour
-  - OSM 227635035 'Les Borseliers' (R, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
-  - OSM 227635037 'Rossa bas' (R, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
   - OSM 227757711 'L'Arpettaz' (R, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 227757713 'Les Combes' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 227757717 'The Big Bosses' (R, Villaroger) is not on the official list: kept with OSM colour
   - OSM 227971861 'Chemin de Blanche Murée' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 230767954 'Les Combes' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 236569049 'Liaison Myrtilles Pitots' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 236569507 'Pitots' (P, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 236569508 'Pavot' (P, Arc 2000) is not on the official list: kept with OSM colour
@@ -864,20 +751,11 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 330765569 'Prariond' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 330765573 'Boïu' (G, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 339795006 'Silène' (K, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 363926743 'Les Adrets' (B, Montalbert) is not on the official list: kept with OSM colour
   - OSM 363932956 'Les Cabanes' (G, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 366653099 'Le Gentil' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 367871533 'Traversée' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 367871544 'Snow Park' (P, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 367871545 'Apocalypse Park' (P, Arc 1600) is not on the official list: kept with OSM colour
-  - OSM 367872170 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 370345623 'Creux de Formeïan' (R, Villaroger) is not on the official list: kept with OSM colour
   - OSM 377280402 'Accès Centre de vacances Jean Franco' (R, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 377280403 'Montalbert' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 377280407 'Montalbert' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 377280409 'Montalbert' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 383420440 'Montalbert' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 386763141 'Ravines' (B, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
   - OSM 392527956 'Petit Col' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 392527965 'Petit Col' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 399259145 'Chemin du Mont Jovet' (B, Montalbert) is not on the official list: kept with OSM colour
@@ -890,8 +768,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 450066148 'Primevères' (K, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 461730312 'Chemin vers le Lavachet (piste non répertoriée)' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 508690356 'Petit Col' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 508696332 'Les Ours' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 508696811 'Les Laines' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 555704362 'Arc 1950' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 555726068 'Rue de la Piste des Étoiles' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 555726070 'Arc 1950' (B, Arc 2000) is not on the official list: kept with OSM colour
@@ -905,16 +781,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 583583818 'Route des Lanchettes' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 583583821 'Route des Chalets de l'Arc' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 585966794 'Arc 1950' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 626144931 'L'Arpette' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 628969887 'Arcosses' (R, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 654740468 'Les Arolles' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 654740470 'Les Arolles' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 668301881 'La Vallée de la Mort' (U, Plagne Centre) is not on the official list: kept with OSM colour
   - OSM 668715509 'Variante Emile Allais' (B, Aime 2000) is not on the official list: kept with OSM colour
   - OSM 668766671 'Fun Slope' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 668766672 'Fun Slope' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 669187508 'Ski de bosses' (K, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
-  - OSM 676885594 'Les Ours' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 677132965 'Stade de slalom Jean-Luc Crétier' (R, Aime 2000) is not on the official list: kept with OSM colour
   - OSM 682634857 'Pré' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 686242349 'Mélèzes' (R, Arc 2000) is not on the official list: kept with OSM colour
@@ -929,39 +801,22 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 711280803 'Route des Espagnols' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 721242669 'Arc 1950' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 721242670 'Arc 1950' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 733981342 'Rossa Bas' (R, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
   - OSM 751028423 'Henri' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 770408919 'L'Arpette' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 770747421 'Stade Slalom Peisey' (R, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 770748267 'La Combe' (U, Glacier / Live 3000) is not on the official list: kept with OSM colour
-  - OSM 776814139 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 784766551 'SuperSlalom' (B, Aime 2000) is not on the official list: kept with OSM colour
   - OSM 784766553 'Retour MMV' (B, Aime 2000) is not on the official list: kept with OSM colour
   - OSM 784766554 'Départ MMV' (B, Aime 2000) is not on the official list: kept with OSM colour
-  - OSM 803838365 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 805795418 'Retour Lagrange Vacances - Aspen' (B, Plagne Centre) is not on the official list: kept with OSM colour
   - OSM 805795422 'Accès Colorado' (B, Plagne Centre) is not on the official list: kept with OSM colour
   - OSM 805795428 'Stade' (R, Montalbert) is not on the official list: kept with OSM colour
   - OSM 819142767 'Retour Plan Peisey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 819144439 'Route des Espagnols' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 819144440 'Route des Espagnols' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 819144441 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 819144443 'Liaison Grizzly' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 819146854 'Route des Espagnols' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819146855 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819146856 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819146857 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819146858 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819146859 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819146860 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819148800 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819150259 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819155499 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 819156170 'Chemin de Blanche Murée' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819161394 'Traversée' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 819361576 'Vers Arc 1800' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 819371482 'Lys' (R, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 819371488 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 819371490 'Planay' (R, Villaroger) is not on the official list: kept with OSM colour
   - OSM 819371491 'Route des Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 819371492 'Route des Lys' (B, Villaroger) is not on the official list: kept with OSM colour
@@ -980,7 +835,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 819541914 'Allée du Mont Blanc' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 819541915 'Arc 1950' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 819542774 'Piste à Steph' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 819545403 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 820205610 'Marsupilami' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 820205614 'Route du Rey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 820205615 'Route du Rey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
@@ -991,13 +845,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 822092037 'Route de Courbaton' (B, Bourg-Saint-Maurice) is not on the official list: kept with OSM colour
   - OSM 822317309 'Henri' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 822317310 'Henri' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 822323452 'Les Halles' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 822323455 'Les Halles' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 822323456 'Les Adrets' (B, Montalbert) is not on the official list: kept with OSM colour
   - OSM 822323459 'Cornegidouille' (B, Montalbert) is not on the official list: kept with OSM colour
   - OSM 822323460 'Chemin du Mont Jovet' (K, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 822323857 'Les Adrets' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 822323858 'Les Adrets' (B, Montalbert) is not on the official list: kept with OSM colour
   - OSM 837890331 'La Chapelle' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 850577187 'Aiglon / Bergerie' (G, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
   - OSM 850577188 'Stade de Slalom de Champagny' (R, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
@@ -1014,33 +863,16 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 970426796 'Legend' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 970432931 'Les Cabanes' (G, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 970965989 'Route des Espagnols' (B, Arc 1600) is not on the official list: kept with OSM colour
-  - OSM 970965992 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 970974409 'Accès Transarc' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 971113608 'Rêches' (R, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 971113609 'Rêches' (R, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 971113610 'Accès Transarc' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 971113613 'Rêches' (R, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 971113617 'Accès Transarc' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 971761839 'Route des Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 971762773 'Route des Lys' (B, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 971767783 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1030803015 'Retour Plan Peisey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1030803016 'Retour Plan Peisey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1030803018 'Piste à Steph' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1030803019 'Route des Chalets de l'Arc' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1078816460 'Le Gentil' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 1080295478 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 1080295480 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 1080299162 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1080299163 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1080299166 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1080299167 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1080302745 'Belvédère' (B, Arc 1600) is not on the official list: kept with OSM colour
-  - OSM 1080302748 'Belvédère' (B, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 1081323837 'Woodstock' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 1081364952 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 1081364953 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 1081364955 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1081391322 'Corniche' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1084222790 'Ski tranquille' (B, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 1084222791 'Ski tranquille' (B, Arc 1600) is not on the official list: kept with OSM colour
@@ -1053,8 +885,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1084248522 'Pré' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1094443088 'Camp Filleuil' (R, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1103904262 'Digues' (G, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1126200590 'Murs' (K, Montchavin – Les Coches) is not on the official list: kept with OSM colour
-  - OSM 1128274195 'Rossa bas' (R, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
   - OSM 1131149808 'Route des Chalets de l'Arc' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1131153875 'Route de Courbaton' (B, Bourg-Saint-Maurice) is not on the official list: kept with OSM colour
   - OSM 1131153876 'Route de Courbaton' (B, Bourg-Saint-Maurice) is not on the official list: kept with OSM colour
@@ -1066,19 +896,15 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1148133464 'Route du Rey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1148133465 'Route du Rey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1148133466 'Chemin de la Maitaz' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 1148135783 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 1148135787 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1148317812 'Route des Chalets de l'Arc' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1148319655 'Chemin de Blanche Murée' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1149651052 'Route des Espagnols' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 1150161332 'Dou de l'Homme' (K, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1150433857 'Boardercross' (R, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1150437944 'Arc 1950' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1150961556 'Ninja' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1151213289 'Route des Espagnols' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1151213290 'Route des Espagnols' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1151213304 'Chemin du Front de Neige' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 1152667580 'Rêches' (R, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1152667582 'Accès Transarc' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1154342600 'Bec Rouge' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1154342605 'Joubarbe' (B, Arc 2000) is not on the official list: kept with OSM colour
@@ -1109,23 +935,15 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1158480920 'Bas KL' (G, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1158609382 'Espace Cross Champagny' (P, Champagny-en-Vanoise) is not on the official list: kept with OSM colour
   - OSM 1158732257 'Ski tranquille' (B, Arc 1600) is not on the official list: kept with OSM colour
-  - OSM 1160764231 'La Mio' (K, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 1160764232 'La Mio' (U, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 1198951430 'Belvédère' (B, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 1231955829 'Creux de Formeïan' (R, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1252364706 'Eldorador' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1303856670 'La Chapelle' (B, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 1310847179 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1311601659 'Route du Tommelet' (B, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 1311708245 'Piste à Steph' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1311708253 'Route des Espagnols' (B, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 1311711761 'Route des Espagnols' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1311711765 'Route des Espagnols' (B, Arc 1600) is not on the official list: kept with OSM colour
-  - OSM 1312016993 'Rêches' (R, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 1313864618 'Le Gentil' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 1313864619 'Le Gentil' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 1313864620 'Le Gentil' (B, Montalbert) is not on the official list: kept with OSM colour
-  - OSM 1313864621 'Le Gentil' (B, Montalbert) is not on the official list: kept with OSM colour
   - OSM 1313949182 'Route du Rey' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1358091882 'Boardercross' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1382225842 'Couloir de petite balme' (U, Glacier / Live 3000) is not on the official list: kept with OSM colour
@@ -1141,20 +959,15 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1418514381 'Mélèzes' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1418630143 'Lys' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1421785766 'Vers Arc 1800' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 1422097986 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1422097987 'Arandelières' (R, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1424529645 'Accès Transarc' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1424529646 'Accès Transarc' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1425289532 'Grand Soliet' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1429956456 'Creux de Formeïan' (R, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 1429956457 'Les Combes' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1429956458 'L'Aiguille' (R, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1429956459 'Grand Soliet' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1429956460 'La Chapelle' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1429956461 'La Chapelle' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1429956463 'Grand Soliet' (B, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 1460509242 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
-  - OSM 1460509244 'Lys' (B, Villaroger) is not on the official list: kept with OSM colour
   - OSM 1484821621 'Ninja' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1484821622 'Ninja' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1484821623 'Ninja' (B, Arc 2000) is not on the official list: kept with OSM colour
@@ -1162,30 +975,219 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1484821625 'Ninja' (B, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1488184078 'Passage Facile des Blanchets' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 1488184079 'Passage Facile des Blanchets' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
-  - OSM 1488184081 'Les Leitchoums' (B, Plagne Bellecôte) is not on the official list: kept with OSM colour
   - OSM 1512019698 'Natur'Renard' (B, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1540976576 'Les Halles' (B, Montalbert) is not on the official list: kept with OSM colour
   - OSM 1544584162 'KL' (K, Arc 2000) is not on the official list: kept with OSM colour
-  - OSM 1544598002 'Les Étroits' (K, Aime 2000) is not on the official list: kept with OSM colour
-  - OSM 1547517529 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
-  - OSM 1547517530 'Belvédère' (B, Arc 1800) is not on the official list: kept with OSM colour
   - OSM 1550317203 'Violettes' (R, Arc 1600) is not on the official list: kept with OSM colour
-  - OSM 1552041532 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
-  - OSM 1552041534 'La Forêt' (B, Peisey-Vallandry) is not on the official list: kept with OSM colour
   - OSM 1557581190 'Dou de l'homme' (U, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1580218801 'Rhododendron' (B, Arc 2000) is not on the official list: kept with OSM colour
-- **run / removed** (57)
+- **run / removed** (250)
+  - OSM 23139336 'Chardons' 436 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139341 'Poney' 803 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139342 'Sache' 2812 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139444 'Moutons' 155 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139471 'Borsat' 240 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139637 'Carline' 1602 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139638 '' 33 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139702 'Accès Merles' 337 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139706 'Retour Lavachet' 260 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139770 'Saxifrage' 707 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139771 'Lys' 874 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139772 '' 270 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 23139905 'Génépy' 1219 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 30708757 'Pavot' 1206 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 30721437 'Bruyères' 669 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 30721460 'Perce-Neige' 340 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 30721468 'Les Tines' 219 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 32062371 'Lavachet' 310 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 46658406 'Combe Folle' 666 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 46771222 'Mélézes' 1275 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47374115 'Anemone' 2203 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47374116 'Combe' 738 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47374117 'Edelweiss' 845 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47374118 'Almes' 523 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47377047 'Merles' 1074 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47377057 'Epilobes' 465 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47377206 '' 216 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47377207 'Ancolie' 606 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47377208 'Beau Plan' 403 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47378133 'Double M' 417 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47378415 'Campanules' 884 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47419359 'Golf' 1286 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 47478366 'Airelles' 470 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 52876767 'Envers de Campanules' 1138 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 56681448 'Violettes' 468 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 56681479 'Rocs' 354 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 56681483 'Stade de Slalom' 874 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 56681511 'Joubarbe' 572 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 56681526 'Mur' 415 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 56681531 'Pâquerettes' 351 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 56681536 'Aiguille Percée' 891 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 89475180 'Cyclamen' 1187 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 89475234 'Grattalu' 1056 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 89746230 'Henri' 334 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 89758076 'Chemin vers le Lavachet (piste non répertoriée)' 257 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90410021 '' 74 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90410038 '' 680 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90410040 '' 426 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90410069 'Lavachet' 30 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90421613 'Digues' 320 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90421625 '' 48 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90427321 'Fresse' 198 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 90440220 'Prémou' 399 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 94376859 'Double M' 1392 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 94388674 '' 156 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 148902804 'Colchique' 508 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 148902805 '' 24 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 149701279 '' 19 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 149701281 '' 167 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 150203852 'Œillet' 732 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 210266228 'Crêtes' 334 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 210266230 'Creux' 77 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 210270363 'Carline' 150 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 210270365 '' 147 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 210270367 '' 153 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 211972399 'Myosotis' 880 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 211984753 'Rosset' 325 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 211984755 'Trolles' 171 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 220115651 'Bollin' 608 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 221981323 'Lac' 145 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 221981324 'Lac' 1542 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 226698296 'Crocus' 519 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 226698299 'Lavachet' 14 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 226698303 'Lavachet' 87 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 226698304 'Petit Col' 417 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 226698306 'Petit Col' 18 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 226698309 'Petit Col' 35 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 236569049 'Liaison Myrtilles Pitots' 125 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 236569509 'Pitots' 333 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 238067705 'Pylônes' 660 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 245614125 'Trolles' 46 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 245614126 'Johan Clarey' 865 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 245657827 'Anémone' 527 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 245658732 'Gentiane' 213 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 245659062 'Stade de Lognan-Compétitions' 1643 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 245659065 'Cafo' 156 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 245660040 'Anciens téléskis de Grande Balme' 779 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 247506390 'Grattalu' 525 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 247506391 'Cirse' 545 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 247653901 'Carline' 151 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 247846542 'Guerlain Chicherit' 784 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 247848809 'Bleuets' 854 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 247848810 'Rhododendron' 766 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 248017546 'Mélèzes' 315 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 248017547 '' 298 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 252917307 'Centre' 270 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 252924292 'Asters' 659 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 256863936 'Vallons de la Sache' 3871 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 257128546 'Marcassin' 480 m: OSM piste in the terrain box but in inside La Rosière / Espace San Bernardo (45.60, 6.83, 45.70, 6.95), not Paradiski
+  - OSM 262850178 '' 318 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330283961 '' 98 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330283967 'Fresse' 674 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330481983 'Fresse' 20 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330486920 'Henri' 211 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330486926 'Creux' 1108 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330586538 'Route des Ruines' 2684 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330589168 '' 80 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330663604 'Tracé de l'ancien téléski des Leitchoums' 346 m: old lift line / track of a removed lift, not a run
+  - OSM 330663605 'Liaison tracé de l'ancien téléski des Leitchoums' 224 m: old lift line / track of a removed lift, not a run
+  - OSM 330765567 'Isolée' 936 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330765569 'Prariond' 1808 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 330765573 'Boïu' 709 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 339795003 'Poney' 391 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 339795006 'Silène' 1204 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 392527956 'Petit Col' 40 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 392527965 'Petit Col' 18 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 450066147 'Petit Col' 65 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 450066148 'Primevères' 290 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 461730312 'Chemin vers le Lavachet (piste non répertoriée)' 86 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 508690356 'Petit Col' 820 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 620140256 '' 130 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 628969887 'Arcosses' 459 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686242349 'Mélèzes' 97 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686242350 'Mélèzes' 191 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686242351 'Mélèzes' 380 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686242352 'Chardons' 558 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686242354 'Mélèzes' 443 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686242357 'Arcosses' 334 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686244261 'Petit Col' 1130 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686311055 'Perce-Neige' 137 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 686311056 'Lys' 509 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 751028423 'Henri' 60 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 767659103 '' 148 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 822317309 'Henri' 1776 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 822317310 'Henri' 303 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 894504235 'Joubarbe' 34 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 894504236 'Smoothie' 390 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 906642345 'Centre' 16 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1081391322 'Corniche' 604 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1103904243 '' 143 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1103904262 'Digues' 155 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1103904264 '' 100 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1104054306 '' 62 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154342600 'Bec Rouge' 606 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154342601 'Combe' 35 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154342602 '' 45 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154342605 'Joubarbe' 10 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154342607 '' 46 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154364278 'Petit Col' 133 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154364280 'Petit Col' 125 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843713 'Petit Col' 220 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843714 'Petit Col' 28 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843715 'Petit Col' 180 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843717 'Petit Col' 4 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843719 'Petit Col' 180 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843720 'Digues' 6 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843724 'Digues' 18 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843725 'Lavachet' 54 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843726 'Digues' 60 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843727 'Centre' 79 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843728 'Crocus' 310 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843729 '' 184 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843730 'Johan Clarey' 276 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843731 'Johan Clarey' 417 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843732 '' 56 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843733 'Crocus' 63 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843734 '' 111 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154843735 'Henri' 72 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154851034 '' 19 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1154852961 '' 35 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155416296 'Lys' 100 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155416297 '' 17 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155416298 'Centre' 58 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155456078 '' 118 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155456079 '' 9 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155611051 'Petit Col' 38 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155900536 'Perce-Neige' 207 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155900538 'Perce-Neige' 253 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1155900539 'Perce-Neige' 53 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1223734603 'Marmottes' 549 m: OSM piste in the terrain box but in inside La Rosière / Espace San Bernardo (45.60, 6.83, 45.70, 6.95), not Paradiski
+  - OSM 1312931128 '' 13 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1312931129 '' 17 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1382225842 'Couloir de petite balme' 189 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1382225843 'couloir de grande balme' 71 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1416847932 'Henri' 30 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1416847933 'Henri' 54 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1416956630 'Petit Col' 65 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1416956631 'Petit Col' 13 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1417231632 'Mélèzes' 31 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1417231633 'Mélèzes' 100 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1417231634 'Chardons' 99 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1418514379 'Arcosses' 120 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1418514381 'Mélèzes' 36 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1418630143 'Lys' 39 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1489984675 'Aigle' 796 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
+  - OSM 1580218801 'Rhododendron' 260 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
   - OSM 1148133465 'Route du Rey' 10 m: duplicate of OSM 77821680 'Route du Rey'
   - OSM 1311507264 '' 5 m: duplicate of OSM 1247317977 'Villaroger'
   - OSM 819837101 'Droset' 8 m: duplicate of OSM 1227204202 ''
   - OSM 1247201434 '' 16 m: duplicate of OSM 23950900 'Les Laines'
   - OSM 224256815 '' 37 m: duplicate of OSM 52755190 'Mira'
   - OSM 263344680 'Belle Plagne' 7 m: duplicate of OSM 263344679 'Belle Plagne'
-  - OSM 1489192844 '' 20 m: duplicate of OSM 383420440 'Montalbert'
-  - OSM 819146858 'Belvédère' 7 m: duplicate of OSM 819148800 'Belvédère'
+  - OSM 1489192844 '' 20 m: duplicate of OSM 383420440 'Montalbert Bas'
+  - OSM 819146858 'Belvédère' 7 m: duplicate of OSM 819148800 'Belvedere 2'
   - OSM 1421785766 'Vers Arc 1800' 12 m: duplicate of OSM 263347883 'Vers Arc 1800'
   - OSM 668766672 'Fun Slope' 13 m: duplicate of OSM 668766671 'Fun Slope'
-  - OSM 407568054 '' 20 m: duplicate of OSM 366653099 'Le Gentil'
+  - OSM 407568054 '' 20 m: duplicate of OSM 366653099 'Gentil'
   - OSM 972045672 '' 40 m: duplicate of OSM 583583811 'Edelweiss'
   - OSM 625542954 '' 7 m: duplicate of OSM 157010698 'Replat'
   - OSM 1246461324 '' 8 m: duplicate of OSM 367871544 'Snow Park'
@@ -1195,33 +1197,31 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1432306838 'Jean-Marie' 10 m: duplicate of OSM 146183845 'Jean Marie'
   - OSM 668715721 '' 8 m: duplicate of OSM 146225809 'Reservoir'
   - OSM 850577190 'Liaison Verdons' 8 m: duplicate of OSM 644064009 ''
+  - OSM 1128274195 'Rossa bas' 65 m: duplicate of OSM 733981342 'Rossa '
   - OSM 1080055987 'Grand Col' 5 m: duplicate of OSM 1080299170 'Grand Col'
   - OSM 1489192843 '' 14 m: duplicate of OSM 1489192839 'Prajourdan'
-  - OSM 644064010 '' 10 m: duplicate of OSM 386763141 'Ravines'
+  - OSM 644064010 '' 10 m: duplicate of OSM 386763141 'Ravine'
   - OSM 1489192847 '' 11 m: duplicate of OSM 1487756045 'Ourson'
   - OSM 1130904066 '' 10 m: duplicate of OSM 733981343 'Bouquetins'
-  - OSM 1540976576 'Les Halles' 6 m: duplicate of OSM 822323455 'Les Halles'
+  - OSM 1540976576 'Les Halles' 6 m: duplicate of OSM 822323455 'Halles'
   - OSM 805795430 'École Montalbert' 9 m: duplicate of OSM 146188253 'Ecole Montalbert'
   - OSM 819361582 'Gollet' 11 m: duplicate of OSM 819361581 'Gollet'
   - OSM 1544588706 '' 12 m: duplicate of OSM 620138797 ''
   - OSM 1080447632 '' 13 m: duplicate of OSM 1080443416 'Maitaz'
   - OSM 1150711150 '' 25 m: duplicate of OSM 819113268 ''
   - OSM 1549150468 'Dérochoir' 168 m: duplicate of OSM 1549150467 ''
-  - OSM 1547517530 'Belvédère' 9 m: duplicate of OSM 970965992 'Belvédère'
+  - OSM 1547517530 'Belvédère' 9 m: duplicate of OSM 970965992 'Belvedere 2'
   - OSM 1227863874 '' 8 m: duplicate of OSM 1227863873 ''
   - OSM 1081064868 '' 11 m: duplicate of OSM 1081064864 ''
-  - OSM 1155456079 '' 9 m: duplicate of OSM 1103904243 ''
-  - OSM 1247311308 '' 30 m: duplicate of OSM 48064235 'Les Pelées'
+  - OSM 1247311308 '' 30 m: duplicate of OSM 48064235 'Pelees'
   - OSM 438166566 '' 13 m: duplicate of OSM 971777839 ''
   - OSM 1081323847 '' 12 m: duplicate of OSM 126049346 'Route des Chalets de l'Arc'
-  - OSM 819146859 'Belvédère' 10 m: duplicate of OSM 819146855 'Belvédère'
+  - OSM 819146859 'Belvédère' 10 m: duplicate of OSM 819146855 'Belvedere 2'
   - OSM 1252364705 '' 8 m: duplicate of OSM 156076305 ''
-  - OSM 1313864619 'Le Gentil' 11 m: duplicate of OSM 1313864618 'Le Gentil'
+  - OSM 1313864619 'Le Gentil' 11 m: duplicate of OSM 1313864618 'Gentil'
   - OSM 1158635342 '' 8 m: duplicate of OSM 334484749 ''
   - OSM 1347377309 '' 6 m: duplicate of OSM 155877929 ''
-  - OSM 1312931128 '' 13 m: duplicate of OSM 90410021 ''
   - OSM 1347377308 '' 12 m: duplicate of OSM 1347377307 ''
-  - OSM 1154843717 'Petit Col' 4 m: duplicate of OSM 450066147 'Petit Col'
   - OSM 1150437944 'Arc 1950' 8 m: duplicate of OSM 555704362 'Arc 1950'
   - OSM 970432931 'Les Cabanes' 6 m: duplicate of OSM 317821505 'Les Cabanes'
   - OSM 819542777 '' 20 m: duplicate of OSM 819542772 ''
@@ -1229,8 +1229,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1148304584 'Gollet' 8 m: duplicate of OSM 819532442 'Gollet'
   - OSM 156260477 'Accès Transarc' 16 m: duplicate of OSM 1148133457 ''
   - OSM 1084222790 'Ski tranquille' 12 m: duplicate of OSM 1158732257 'Ski tranquille'
-  - OSM 1312931129 '' 17 m: duplicate of OSM 149701279 ''
-  - OSM 1148135787 'Belvédère' 7 m: duplicate of OSM 819146860 'Belvédère'
+  - OSM 1148135787 'Belvédère' 7 m: duplicate of OSM 819146860 'Belvedere 2'
   - OSM 970386253 '' 12 m: duplicate of OSM 970386252 ''
 - **spot / not-placed** (19)
   - Igloo Igloo Bar

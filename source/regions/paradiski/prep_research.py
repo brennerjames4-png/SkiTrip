@@ -12,7 +12,7 @@ Edits (6 Dec 2026):
   lifts: the Vanoise Express (sub-area "Vanoise Express", liftsOnly) and the funicular ("Bourg-Saint-Maurice", liftsOnly) are
     areas of their own so the link's season (to 17 Apr) and the funicular have their own dates in region.json.
 """
-import json, pathlib
+import json, pathlib, re, unicodedata, collections, sys
 HERE = pathlib.Path(__file__).resolve().parent
 RES = HERE / 'research'
 LIFT_AREA = {'Montchavin - Les Coches': 'Montchavin – Les Coches', 'Arc 2000 / Arc 1950': 'Arc 2000', 'Plagne Bellecôte (Belle Plagne)': 'Plagne Bellecôte',
@@ -94,6 +94,83 @@ def assign_osm(L):
     return n
 
 
+# ---- run matching (assign_runs) and ways outside Paradiski ------------------------------------------------------------------
+# The terrain box also holds Tignes (south-east corner) and the foot of La Rosière (north-east): their pistes are not Paradiski's.
+OUTSIDE = [('Tignes', (45.40, 6.865, 45.51, 6.95)), ('La Rosière / Espace San Bernardo', (45.60, 6.835, 45.70, 6.95))]
+NOT_PISTES = re.compile(r"^(anciens? t[ée]l[ée]ski|trac[ée] de l'ancien|liaison trac[ée] de l'ancien)", re.I)
+ARTICLES = {'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'a', 'au', 'aux'}
+
+
+def stem(name):
+    s = unicodedata.normalize('NFKD', str(name or '')).encode('ascii', 'ignore').decode().lower()
+    s = re.sub(r'\bst\b', 'saint', s); s = re.sub(r"[^a-z0-9 ]", ' ', s.replace("'", ' '))
+    t = [x for x in s.split() if x not in ARTICLES]
+    num = next((x for x in reversed(t) if x.isdigit()), None)
+    hb = next((x for x in t if x in ('bas', 'haut')), None)
+    t = [x for x in t if not x.isdigit() and x not in ('bas', 'haut')]
+    return ' '.join(t), num, hb
+
+
+def assign_runs(R, reg, cfg):
+    import glob, math
+    sys.path.insert(0, str(HERE.parent.parent / 'pipeline'))
+    from regionkit.geo import Frame, poly_dist
+    data = json.loads((HERE / 'data.json').read_text())
+    fr = Frame(reg, cfg['step'])
+    d = json.loads(glob.glob(str(HERE.parent.parent / '.cache/osm/paradiski-ski-*.json'))[0 if True else 0] and open(glob.glob(str(HERE.parent.parent / '.cache/osm/paradiski-ski-*.json'))[0]).read())['data']
+    nodes = {e['id']: e for e in d['elements'] if e['type'] == 'node'}
+    lifts = [(L['a'], [(L['p'][i], -L['p'][i + 1]) for i in range(0, len(L['p']), 2)]) for L in data['lifts']]
+    gone = []
+    ways = []
+    for e in d['elements']:
+        t = e.get('tags', {})
+        if e['type'] != 'way' or t.get('piste:type') != 'downhill' or t.get('area') == 'yes': continue
+        c = [(nodes[n]['lat'], nodes[n]['lon']) for n in e['nodes'] if n in nodes]
+        if len(c) < 2: continue
+        nm = (t.get('name') or t.get('piste:name') or '').strip()
+        why = next((f'inside {n} ({"%.2f, %.2f, %.2f, %.2f" % b})' for n, b in OUTSIDE if all(b[0] <= la <= b[2] and b[1] <= lo <= b[3] for la, lo in c[:1] + c[-1:])), None)
+        if why: gone.append(dict(osm=e['id'], name_osm=nm, why='OSM piste in the terrain box but in ' + why + ', not Paradiski')); continue
+        if NOT_PISTES.match(nm): gone.append(dict(osm=e['id'], name_osm=nm, why='old lift line / track of a removed lift, not a run')); continue
+        if t.get('piste:difficulty') == 'freeride' or t.get('piste:grooming') == 'backcountry' or not fr.inside(*c[0], 30): continue
+        P = [fr.xy(*p) for p in c]
+        top = P[0]
+        near = min(lifts, key=lambda lp: min(math.dist(top, lp[1][-1]) * .8, poly_dist(top, lp[1])))
+        ways.append(dict(id=e['id'], n=nm, st=stem(nm), area=near[0], len=sum(math.dist(P[i], P[i + 1]) for i in range(len(P) - 1)),
+                         h=max(0, 0), col=t.get('piste:difficulty')))
+    rows = [r for r in R['runs'] if r.get('status') in (None, 'current')]
+    for r in rows: r.pop('osm_ids', None); r.pop('osm_ids_source', None)
+    got, unm = {}, []
+    for r in rows:
+        s, num, hb = stem(r['name'])
+        cand = [w for w in ways if w['st'][0] == s and w['n']]
+        if not cand:
+            import difflib
+            cand = [w for w in ways if w['n'] and len(s) >= 5 and difflib.SequenceMatcher(None, s, w['st'][0]).ratio() >= .88]
+        same = [w for w in cand if w['area'] == r['sub_area']]
+        cand = same or ([] if len({w['area'] for w in cand}) > 1 and not same else cand)
+        if num: cand = [w for w in cand if w['st'][1] in (num, None)] if any(w['st'][1] == num for w in cand) else cand
+        if not cand: unm.append(r); continue
+        got[id(r)] = (r, cand, s, num, hb)
+    # rows sharing a stem in one sub-area: bas / haut split by height, numbered by number, else the first row takes the ways
+    groups = collections.defaultdict(list)
+    for k, (r, cand, s, num, hb) in got.items(): groups[(r['sub_area'], s)].append((r, cand, num, hb))
+    n = 0
+    for (sa, s), g in groups.items():
+        if len(g) == 1: g[0][0]['osm_ids'] = sorted({w['id'] for w in g[0][1]}); n += 1; continue
+        have = {w['st'][1] for _, c, _, _ in g for w in c}
+        for r, cand, num, hb in g:
+            pick = [w for w in cand if num and w['st'][1] == num]
+            if not pick and hb and all(x[3] for x in g):
+                half = sorted(cand, key=lambda w: w['len'])
+                pick = [] if not cand else cand            # no height split possible without terrain: first row only
+                if hb == 'haut': pick = []
+            if not pick and r is g[0][0] and not any(w['st'][1] for w in cand): pick = cand
+            if pick: r['osm_ids'] = sorted({w['id'] for w in pick}); n += 1
+    for r in rows:
+        if r.get('osm_ids'): r['osm_ids_source'] = 'prep_research.py assign_runs: normalised name (articles, accents, bas/haut/number words dropped) inside the run\'s sub-area (nearest lift to the run top)'
+    return n, gone
+
+
 def main():
     L = load('lifts_official.json')
     n1 = edit(L, L['lifts'], 'sub_area', LIFT_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')
@@ -103,6 +180,14 @@ def main():
     n2 = edit(R, R['runs'] + R['parks'] + R['validation_runs'], 'sub_area', RUN_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')
     m = {'Montchavin – Les Coches': 'Montchavin – Les Coches'}
     n2 += edit(R, R['validation_runs'], 'sub_area', {'Arc 2000 / Villaroger': 'Arc 2000'}, lambda r: r['sub_area'], 'validation run sub_area')
+    reg = json.loads((HERE / 'region.json').read_text()); cfg = json.loads((HERE / 'build.json').read_text())
+    if (HERE / 'data.json').exists():
+        n2b, gone = assign_runs(R, reg, cfg)
+        n2 += n2b
+        P = json.loads((HERE / 'patches.json').read_text())
+        P['removeRuns'] = gone; P['_removeRuns_doc'] = 'written by prep_research.py: OSM pistes of Tignes / La Rosière in the terrain box, and old lift lines'
+        (HERE / 'patches.json').write_text(json.dumps(P, ensure_ascii=False, indent=1) + '\n')
+        print('assign_runs: osm_ids on', n2b, 'official runs;', len(gone), 'OSM ways removed')
     save('runs_official.json', R)
     T = load('transport.json')
     if T.get('lift_access') != LIFT_ACCESS:
