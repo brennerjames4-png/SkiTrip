@@ -1,0 +1,93 @@
+# Session 3 shared code (branch `five/shared-s3`), 7 Dec 2026
+
+Two small, additive shared-code changes for Zermatt–Cervinia and Mayrhofen: lift type **t** (rack railway, Gornergrat Bahn) end to
+end, and lifts with the same official name paired with their own research row (backlog item 2). Nothing pushed, nothing live, no
+area rebuilt, no built file (`index.html`, `regions/`, `version.json`) committed. Commits: `3ecfd52` (pipeline), `2979c59` (app),
+plus the docs/comment commit that adds this file.
+
+## Interface for the area builder (train lifts)
+1. In `research/lifts_official.json`, the row has `"type": "train"` (or `"rack railway"`, or `"type_letter": "t"`). Its `ride_min`,
+   `base_m`/`top_m`, `closes`, `season`, `rideDown` work as for any lift. Zermatt's row already says `type: "train"`; its
+   `type_letter: "g"` is overridden to t, so no research edit is needed.
+2. In `build.json` add
+   `"trainWays": [{"lift": "<official name, or number>", "ways": [<OSM way id>, ...]}]`.
+   The ways are joined end to end (any order, either direction) into one line; give **one track** from the valley station to the
+   top: one side of every passing loop, no sidings, spurs, yards or crossovers. A gap, a fork or a way missing from OSM leaves the
+   train out and logs why (NOTES.md mismatch log, `lift / train`). The direction comes from the official altitudes, as for every lift.
+3. `build_region.py` then runs one extra, cached Overpass query (`<slug>-train-<hash>.json`, plain User-Agent) for just those ways.
+   Without the key there is no query and nothing changes. A train row without `trainWays` is logged `missing-from-osm`, not drawn.
+4. Result: a data.json lift with `t: "t"`, official ride minutes (estimated at 4.5 m/s only if `ride_min` is missing), and a
+   `lifts_official.json` row with `type: "t"`. The app draws it on the ground along the track (gondola purple ribbon, two rails, a
+   station at each end, no towers or cabins), calls it "Rack railway" / "rack railway" on the lift card, route step, search row,
+   voice line and Day Planner cards, and lets it be ridden down: with `rideDown: true` in research, or automatically when its
+   bottom station is off the pistes (like a valley gondola). Day Planner steps carry `lift: 't'`.
+5. OSM tagging found (overpass.osm.ch, 7 Dec): the Gornergrat line is `railway=narrow_gauge` + `railway:rack=abt`, `usage=tourism`
+   (not `railway=rack`), split into ~60 ways between Zermatt (46.02 N) and Gornergrat (45.983 N, 7.78 E), with double-track
+   passing loops (pairs such as 964357995 / 964357997, 964362425 / 964362427) and siding / spur / yard / crossover ways
+   (264761943, 306214993/5, 207858203/4, 964543879/80, 436746713, 207792157, 306649278, 548827363, 306214994). Pick the
+   ways with no `service` tag, one per loop. The MGB yard at Zermatt is close by: check the bottom end.
+
+**App build:** an iPhone app built before this change would draw a t lift as a straight chairlift and call it "Chairlift". Decision
+for the Lead (not done here): set `"minApp"` on Zermatt's region.json above the current build and raise `APP_BUILD`
+(`source/pipeline/assemble.py`) and `SKI_APP_BUILD` (`source/app/areas.js`) together at the release, per `docs/REMOTE_AREAS.md`.
+
+## What changed, per file
+
+| File | Lines | Change |
+|---|---|---|
+| `source/pipeline/regionkit/pistes.py` | 12 | `SPEED['t'] = 4.5` (only for a missing ride time). |
+| | 13–17 | Comment + `TRAIN_TYPES`. |
+| | 58–62 | `official_letter(o)`: t for a train row, else the row's `type_letter`. |
+| | 64–84 | `pick_official(cands, osm, no, sub_area, t, zb, zt, used, either, last)`: one row of several with one name, narrowed by unused, OSM id, number, sub-area, type, nearest altitudes; each step kept only if it leaves a row; then first (or last) row. |
+| | 87–103 | `chain_ways(osm, ids)`: joins ways end to end or says why not. |
+| | 106–126 | `train_lines(osm, entries, official, log)`: trainWays entries -> lines paired with their official rows (name, else number). |
+| | 149–203 | `build_lifts(..., trains=None)`: trains drawn after the aerialways as type t; official type via `official_letter`. Same-name fix: rows whose names are **exactly** equal (not only after `norm`) are paired by `pick_official` (unused row, OSM aerialway type, altitudes, else the last row as before) for a lift matched by name only. OSM id and ref matches and all other names are unchanged. |
+| `source/pipeline/build_region.py` | 7 | Docstring: trainWays. |
+| | 53–59 | `official_row(official, L, r)`: the lifts_official.json writer's row lookup. A unique name: by name as before. Several rows with one name: `pick_official` with the lift's OSM way, number, sub-area, type and altitudes. |
+| | 116–123 | trainWays: one cached Overpass query (only when the key is set), `train_lines`, passed to `build_lifts`. |
+| | 197–199 | `_doc` adds ", t rack railway" only when the area has a train (other areas' files stay byte-identical). |
+| | 207 | The writer uses `official_row` (was `next(x for x in rows if x['name'] == L['n'])`). |
+| `source/app/template.html` | 350–366 | `trainObj(L, li, raw)`: path along the track 4 m above the ground (routing, ribbon, ride view, navigation follow it), rails at 0.4 m, stations at both ends turned along the track, tap targets every ~400 m, no cabins. |
+| | 367 | `if(L.t==='t'&&raw.length>1){liftObjs.push(trainObj(L,li,raw));return}`: g/c/s code below unchanged. |
+| | 525 | `LIFTCOL.t = '#7c3aed'` (gondola purple: the legend's "Gondola" entry covers it, no legend change). |
+| | 738 | Ride down: `(o.L.t==='g'\|\|o.L.t==='t')&&!inSki[b]` (plus `rideDown` as before). |
+| | 814, 881 | Route step and lift card: `...:L.t==='t'?'Rack railway':'Chairlift'`. |
+| `source/app/ui.js` | 144 | Search subtitle: "Rack railway". |
+| `source/app/nav.js` | 41 | Voice line: " rack railway"; `railway` added to the name words that skip the type word (no existing lift name contains it). |
+| `source/app/dayplan.js` | 84–85 | `liftWord('t') = 'rack railway'`; `railway` added to `liftCard`'s name words (no existing name contains it). |
+
+Not changed: `status.js` (it passes `type: o.L.t`; `LiveParsers.match3v` only uses the type to split two same-name candidates, so a
+t lift still matches by area + name), `live_parsers.js` and its db/api copy (no re-sync needed), the legend, `skiday.js` (a train is
+detected as a lift by climb along its line; riding down needs a straight stretch, `straight > .97`, as for gondolas).
+
+## Byte-identical for existing areas
+- No trainWays key in any existing build.json, no train row in any existing research (checked all `lifts_official.json`): no extra
+  query, same `typ`, same `_doc`.
+- Same-name rows in existing areas: exact duplicates only in Paradiski ("Arpette", both matched by OSM id, so `build_lifts` never
+  reaches the name step) and SkiWelt ("Sonnenlift" 12 drag / 102 chair: matched by ref; its build log shows no type mismatch or
+  duplicate, so the type step would pick the same rows). Norm-only collisions (Les 3 Vallées "Altiport (Courchevel/Méribel)",
+  "3 Vallées (funitel/chairlift)", Livigno "San Rocco (chair/drag)", Arlberg "Ski-Schaukel-Falken (…)", Paradiski "Belle Plagne" /
+  "Belle Plagne (tapis)", "Eterlou"/"Éterlou") keep the old lookup on purpose.
+- **Writer, one real change on a future rebuild:** SkiWelt (live) `lifts_official.json` gives Sonnenlift **102** the first ride, hours
+  and season of Sonnenlift **12** today (the old first-row lookup). The next SkiWelt rebuild would give 102 its own row (no published
+  hours: `open`/`season` null, no `hours`, and `hrs` in `u`). Not rebuilt here; tell the owner it is a data fix when it happens.
+- Paradiski: the shared writer now gives both "Arpette" rows what its `build.py` `fix_duplicate_names()` writes (tested from the
+  committed files); the workaround stays and becomes a no-op. Mayrhofen's five duplicated names are paired by type (chair vs drag
+  vs carpet) and altitudes; adding `osm_id` to those research rows is the surest pairing.
+
+## Tests
+
+| Suite | Result |
+|---|---|
+| `node --test tests/**/*.test.mjs` | before (this branch at `c152293`): 177 tests, 172 pass, 4 fail, 1 skipped. After: **182 tests, 177 pass, the same 4 fail** (pg-only: catalogue, groups, live/daily, strava/server), the same 1 skipped. The 5 new ones pass. (BASELINE.md's 169 is older; areas added tests since.) |
+| `tests/foundation/train.test.mjs` (new, 5 tests) | labels for t and unchanged g/c/s (template.html x2, ui.js, nav.js), trainObj/LIFTCOL/ride-down in the template, Day Planner up and down a t lift (`lift: 't'`, "Gornergrat rack railway", no crash), "Gornergrat Bahn" keeps its name only. |
+| `tests/foundation/train_check.py` (new, venv python) | 166 checks pass: official_letter, chain_ways (shuffled, reversed, gap, siding, missing way), train_lines, build_lifts with and without trains (byte-identical without), orientation, estimate, writer row, pick_official, two same-name OSM lifts both drawn, Paradiski Arpette = build.py workaround, SkiWelt Sonnenlift by number. |
+| `tests/foundation/train_app_check.py` (new, venv python + playwright) | 7 checks pass: temp copy of the app + `_stub` with a curved t lift, assembled in the copy; no page error; card and search row say "Rack railway"; chairlift still "Chairlift"; railway places exist; tap targets follow the curve. `THREE_JS=<main checkout>/mobile/node_modules/three/build/three.min.js`, `SHOT=<png>` for a picture (checked by eye: purple ribbon along the bends, trees cleared along the track). |
+| `tests/foundation/pistes_check.py` (venv python) | 66 checks pass (unchanged). |
+
+## Chose not to do
+- No OSM relation support in trainWays (route relations carry platforms and both directions); way ids only.
+- No automatic track finder (shortest path between two stations): way ids are explicit and checked, which is safer for one line.
+- No legend entry or own colour for rack railways (would change every area's page); no train animation.
+- No `minApp` / build number change (decision above). No change to `status.js` `liftNrm` (type words) or `match3v`.
+- Lunch breaks, loop caps, multi-section lift chains (backlog 1, 3, 4, 5): out of scope.

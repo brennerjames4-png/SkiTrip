@@ -81,8 +81,8 @@ const DayPlan=(()=>{
  const secs=x=>typeof x==='number'?x:typeof x==='string'&&/^\d{1,2}:\d{2}$/.test(x)?(+x.split(':')[0])*3600+(+x.split(':')[1])*60:null;
  const runLabel=r=>r&&r.n?(r.no?r.no+' · ':'')+r.n:'connecting run';
  const runCard=r=>r&&r.n?(r.no?r.no+' ':'')+r.n:'a connecting run';
- const liftWord=t=>t==='g'?'gondola':t==='s'?'drag lift':'chairlift';
- const liftCard=L=>/gondola|chair|lift|bahn|cabin|t[ée]l[ée]|sesselbahn/i.test(L.n)?L.n:L.n+' '+liftWord(L.t);
+ const liftWord=t=>t==='g'?'gondola':t==='s'?'drag lift':t==='t'?'rack railway':'chairlift';
+ const liftCard=L=>/gondola|chair|lift|bahn|cabin|t[ée]l[ée]|sesselbahn|railway/i.test(L.n)?L.n:L.n+' '+liftWord(L.t);
 
  // ---- a small binary heap Dijkstra over ctx.adj (or its reverse) ----
  function heap(){const h=[];return{h,push(c,i){h.push([c,i]);let k=h.length-1;while(k>0){const p=(k-1)>>1;if(h[p][0]<h[k][0]||(h[p][0]===h[k][0]&&h[p][1]<=h[k][1]))break;[h[p],h[k]]=[h[k],h[p]];k=p}},
