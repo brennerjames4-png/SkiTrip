@@ -281,3 +281,93 @@ Carry-over, not caused by this merge:
 
 1. **Paradiski gesture fps is still below Les 3 Vallees.** The Merge 3 NOT PASS stands unchanged: 18.7 fps on one run, against 25 fps for Les 3 Vallees. Nothing in this merge changes Paradiski, so this is not re-fixed here and the Merge 3 item is still open.
 2. **Les 3 Vallees map-ready is slower than in Merge 3:** 2973 to 3028 ms over four runs, against 2741 to 2763 ms in Merge 3. Gesture and ski numbers are the same as Merge 3, so this is load-time only. Load was 4 to 7 during these runs, so the machine state may explain part of it, but it is not diagnosed. A bench of the Merge 3 commit (`ed181ca`) on the same machine would settle whether the shared code changed it.
+
+---
+
+## Merge 5: area/mayrhofen
+
+**Date:** 7 Dec 2026
+**HEAD:** `d8b8a38` (`release/five-more-areas`: `area/mayrhofen` merged, on top of Zermatt-Cervinia). Mayrhofen stays hidden (`hidden: true` in `source/regions/mayrhofen/region.json`).
+**Scope:** run and report only. No code changed, nothing committed, pushed, deployed or touched in Neon.
+**Compared against:** the Merge 4 run above (`bbe305a`, 7 Dec) and `screens/after/`.
+
+### Setup notes (no repo files changed)
+
+- Same symlinks as Merge 4: `tests/areas/node_modules` and `tests/groups/node_modules` (from `live-weather`), `mobile/node_modules` (main checkout).
+- Fresh build: `assemble.py` ran in the repo, the output was copied to the scratchpad (`h5/build_index.html`), then `git checkout -- source/app/index.html`. The build lists 14 entries: 9 visible, and `_stub`, `ischgl-samnaun`, `mayrhofen`, `paradiski`, `zermatt-cervinia` hidden.
+- Scratch server on port 8773 serves `h5/perfsrv/` (the fresh build as `index.html`, plus a `regions` symlink to `source/regions`). A `python3 -m http.server` on the repo root served port 8772 for perf_verify.
+- `perf_bench.mjs` took the full page URL as its 3rd argument (`http://127.0.0.1:8773/index.html?region=...`).
+- `source/.venv` was linked to the scratchpad `venv313` for `phase0_shots.py` and removed afterwards.
+- During the run, `docs/five-more-areas/SESSION-STATE.md` showed as modified for a few minutes (another session), then was clean again. This run did not touch it.
+- Load: 5.1 at the start of the run, 4.0 at the first bench run, falling to 1.6 to 2.3 during the Mayrhofen and Paradiski runs. Per-run load is in the bench log.
+- Raw output: `/private/tmp/claude-501/s/500305240911/scratchpad/h5/` (`nodetest.log`, `perfverify.log`, `perf_<run>/`, `bench_<run>.log`, `bench_order.log`, `mcheck/`, `screens/`).
+
+### Tests
+
+| Check | Command | Result | vs Merge 4 |
+|---|---|---|---|
+| Node unit tests | `node --test $(find tests -name '*.test.mjs')` | 200 tests, 196 pass, 4 fail: `tests/areas/catalogue.test.mjs`, `tests/groups/groups.test.mjs`, `tests/live/daily.test.mjs`, `tests/strava/server.test.mjs`. The `pg` package is missing for the last two; the catalogue and groups files need a live Postgres | Same: 200 / 196 / 4, same 4 DB-only fails. No new failure |
+| Groups | `cd tests/groups && sh run-groups-test.sh` | 10 pass, 0 fail | Same |
+| Areas npm test | `cd tests/areas && npm test` | validate_check: all **14** areas pass (was 13; Mayrhofen added), broken copies rejected. run-db-test: 5 pass, 0 fail. app.check: all remote-area checks passed | Same, plus Mayrhofen |
+| Areas checks | `node tests/areas/app.check.mjs` | passed (exit 0) | Same |
+| Chip check | `node tests/weather/chip.check.mjs` | "weather chip checks passed" (exit 0) | Same |
+| Pistes | `venv313/bin/python tests/foundation/pistes_check.py` | **68** checks pass (was 67; +1 for Mayrhofen) | +1 |
+| Train | `venv313/bin/python tests/foundation/train_check.py` | "train / same-name lift checks passed" (166) | Same |
+| Train app | `venv313/bin/python tests/foundation/train_app_check.py` | "train app checks passed" (7) | Same |
+| Currency prefix | `venv313/bin/python tests/foundation/currency_prefix_check.py` | "currency prefix checks passed" (7) | Same |
+| Run facts and slope | `node --test tests/runfacts/runfacts.test.mjs tests/slope/slope.test.mjs` | 28 tests, 28 pass | Same |
+| Conditions sync | `node db/sync_conditions.mjs --check` | "conditions copy is up to date" | Same |
+| Weather sync | `node db/sync_wx.mjs --check` | "wxpoint.js copy is up to date" | Same |
+| Live parsers sync | `node db/sync_live_parsers.mjs --check` | "live_parsers.js copy is up to date" | Same |
+| perf_verify | `PW=<abs>/tests/areas/node_modules/playwright-core/index.mjs OUT=<scratch> node source/pipeline/perf_verify.mjs h5` | 24 PASS, 2 FAIL: "pin label shown" (info only), "route focus fades and boldens runs" (bold 0). No page errors | Same two known FAILs |
+
+### Performance (perf_bench, iPhone 390x844 @3x, 4x CPU throttle, Metal GL)
+
+Three runs each for Les 3 Vallees and Mayrhofen, two for Paradiski, as the brief asked.
+
+| Area | Runs | Map ready (ms) | FCP (ms) | Gesture fps (frames, draw calls, tris K) | Ski ride fps (tris K) | Long tasks | Back to idle (frames) | Load at start |
+|---|---|---|---|---|---|---|---|---|
+| les-3-vallees | 3 | 2608 / 2701 / 2676 (mean 2662) | 104 / 104 / 104 | 25.2 (209, 42, 2966) / 25.3 (212, 42, 2966) / 25.3 (210, 42, 2967) | 60 / 60 / 60 (4984) | 0 in all | 2 in all | 4.0 / 3.0 / 2.8 |
+| mayrhofen (new, hidden) | 3 | 1889 / 1848 / 1852 (mean 1863) | 104 / 100 / 100 | 25.4 (210, 36, 1461) / 25.3 (210, 36, 1461) / 25.4 (210, 36, 1461) | 60 in all (3614) | 0 in all | 2 in all | 2.2 / 1.8 / 1.6 |
+| paradiski | 2 | 2323 / 2440 | 104 / 112 | 21.9 (182, 42, 3114) / 18.7 (160, 46, 3142) | 60 / 59.8 (5335) | 0 in both | 2 in both | 1.9 / 2.3 |
+
+**Les 3 Vallees map-ready (the question from Merge 4):** back near the Merge 3 level. The three runs read 2608 to 2701 ms (mean 2.66 s), against 2973 to 3028 ms in Merge 4 and 2741 to 2763 ms in Merge 3. The Merge 4 slowdown did not reproduce on a quieter machine, so it looks like machine load (4 to 7 then, 1.6 to 4 now), not the code. Not bench-diffed against `ed181ca`, so a code cause is not ruled out, but there is no sign of one.
+
+Mayrhofen against Les 3 Vallees (plan section 8 rule for a new area: no worse than the reference):
+
+- **Load:** faster to map-ready (about 1.86 s against 2.66 s).
+- **Gesture fps:** equal (25.3 to 25.4 against 25.2 to 25.3), with 36 draw calls against 42 and about 51 % fewer triangles (1461K against 2966K).
+- **Ski ride:** equal (60 fps in all runs); Mayrhofen has fewer triangles (3614K against 4984K).
+- **Long tasks, back to idle:** none for either; both take 2 frames back to idle.
+
+Paradiski (2 runs, same code as Merge 3): gesture 21.9 and 18.7 fps, against 25.2 to 25.3 for Les 3 Vallees. Still below, as in Merges 3 and 4. Map-ready 2.3 to 2.4 s. Ski ride 60 fps, equal.
+
+### Screenshots
+
+Taken with `source/test/phase0_shots.py` (`ONLY=overview`, fixed clock, mobile 390x844). Campiglio on the committed page; Les 3 Vallees with `?region=les-3-vallees`. Compared with `screens/after/` through `source/test/pdiff.py`.
+
+| Area | Shot | Differing pixels | Exact match |
+|---|---|---|---|
+| campiglio-dolomiti | `mobile-overview.png` | 0.000% | 100.00% |
+| les-3-vallees | `mobile-overview.png` | 0.000% | 100.00% |
+
+Desktop shots were not retaken (mobile only, as in Merge 4). Images are in the scratchpad (`h5/screens/`), nothing was written to `docs/`.
+
+### Mayrhofen page check (new for this merge)
+
+Script: `h5/mayrhofen_check.mjs`, 390x844 at 3x, touch, with `pageerror`, `console` (error and warning), `requestfailed` and HTTP 4xx/5xx listeners. Results in `h5/mcheck/mayrhofen_check.json`.
+
+- `index.html?region=mayrhofen`: map loads. **Page errors: none. Console errors or warnings: none. Failed requests: none. HTTP errors: none.** The blocked Google Fonts request from earlier runs did not appear in this run. The picker shows "All (10)": the 9 visible areas plus Mayrhofen as the current area. That matches Zermatt in Merge 4 (`renderAreas` keeps `r.slug === REG.slug`), so it is expected.
+- Default visitor (no query): the picker shows "All (9)". No Zermatt, Matterhorn, Cervinia, Mayrhofen, Ischgl or Paradiski text. Passes.
+- Default page only (the first page loaded in the run): four console warnings, `GL Driver Message ... GPU stall due to ReadPixels`. These are WebGL driver performance messages, not app errors. None on the Mayrhofen or Les pages.
+- Lift card: the first lift was opened through the app's own `showCard` (Horbergjoch, chairlift). It reads "Runs 08:30–16:00 unconfirmed · open today (Penken-Horberg season)". **No "live" badge and no "Live from the lift company" text** in the visible text. Passes.
+- Limitation: the live-badge check has no positive control here. Les 3 Vallees, which is live, also showed no live badge in this headless run (live status did not load), so this run only confirms the absence of the badge on Mayrhofen. The phrase is in the app's script on every page; it is not visible text.
+
+### Verdict
+
+**PASS for area/mayrhofen: no regression from this merge.** Every test and check matches Merge 4 except the expected Mayrhofen additions (14 areas in validate_check, +1 pistes check). The same 4 `pg` failures and the same 2 perf_verify FAILs remain. Mayrhofen is hidden, the default visitor sees the 9 live areas, and the Mayrhofen page loads with no errors.
+
+Carry-over, not caused by this merge:
+
+1. **Paradiski gesture fps is still below Les 3 Vallees** (21.9 and 18.7 against 25.2 to 25.3). The Merge 3 NOT PASS item stays open. This merge does not change Paradiski.
+2. **Les 3 Vallees map-ready is back near 2.75 s** (2.61 to 2.70 s on a quieter machine), so the Merge 4 slowdown was load, not a confirmed code change.
