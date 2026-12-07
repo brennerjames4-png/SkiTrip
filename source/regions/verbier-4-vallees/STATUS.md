@@ -1,3 +1,44 @@
+# Verbier 4 Vallées (card F): Builder status, handback 2 (7 Dec 2026)
+
+Branch `area/verbier-4-vallees`. Nothing pushed, merged, applied or deployed. Hidden in region.json. **Overpass is still blocked**: one more attempt through the lock script (the Lead's single retry) answered `502 Bad Gateway` on both tries (7 Dec, after the 2 h block); `build.json` is back to the cut-down 3-village version, so the tree equals the committed state.
+
+## Commits (all on the branch)
+- `a291476`, `0e71bbb` round 1 (area files, handback 1)
+- `565342c` region.json `live` key (adapter verbier4vallees, credit Téléverbier SA)
+- `c1b2954` **live adapter, one separate commit**: `source/app/live_parsers.js` (`v4v`, `matchV4V`), `source/app/status.js` (block `// area: verbier-4-vallees`, `LIVE_ADAPTERS`), `tests/live/fixtures/verbier4vallees_live_information.html`, `tests/live/verbier-4-vallees.test.mjs` (4 tests pass: `node --test tests/live/verbier-4-vallees.test.mjs`). It was made before the transport commit, so it is not the very last commit; it touches no other file. `db/api/index.mjs` is not touched (shared: see requests). `node db/sync_live_parsers.mjs` was NOT run (shared file): the sync is a shared-code request.
+- `7cf688b` transport re-pointed, ride-time fix, SLF CH-4113, NOTES.md builder section
+
+## Done this round
+1. Live adapter: real capture (126 rows = 19 lifts + 107 slopes), matched by name + colour (duplicate Lacs and Chaux told apart), Médran 4 matched via the page's name "Barnes Line".
+2. Transport: 9 `lift_access` rows on drawn lifts and published stops (Le Châble gare for the Verbier and Bruson gondolas, Verbier Médran, Esserts, La Tzoumaz télécabine, Haute-Nendaz télécabine, Veysonnaz, Mayens de l'Ours, Les Collons Trabanta); all `confirm`. roads.json links: Médran 4 - Esserts (shuttle 2, 540 s), Veysonnaz - Mayens de l'Ours (PostBus 364, 1500 s). Fixed a 87300 s ride time: the feed's first-times fall along outward-listed lines and `places.ride` wraps them over 24 h; `prep_research.py` lists those lines the other way round (builder_edits note). No row for Siviez shuttle or Thyon 2000 (no feed line; "Les Collons, Télémixte aval" is not a stop of line 373): confirm.
+3. Avalanche: point-in-polygon on the SLF geojson: CH-4115 (949 points), CH-4122 (94), **CH-4113 needed** (19: La Pasay and Grand-Tsai, west Bruson), **CH-4116 not needed** (0). region.json regionIds = CH-4115, CH-4122, CH-4113; entry in NOTES.md.
+4. Rebuild is one command (below).
+
+## Counts and sizes (cut-down build: Verbier, Le Châble, La Tzoumaz only)
+60 lifts drawn of 68 rows (+3 OSM-only), 461 run pieces, 78 of 107 official runs matched, 20 huts, 21 spots, 3,466 buildings, 2 bus links, 0 shuttle buses (stops are in roads.json, the Verbier shuttle lines are in research). data.json 165 KB, hm.txt 406 KB, roads.json 106 KB, osm_towns.json 475 KB. Paradiski: data.json 383 KB (1,137 pieces / 116 lifts), hm.txt 549 KB, osm_towns 843 KB, roads 126 KB. Expect the 9-village build to grow (villages and ~40% more run pieces): re-measure then. run_facts.json and slope.json not made yet.
+
+## What still needs Overpass
+Remaining Overpass steps: 6 village queries (Bruson, Haute-Nendaz, Siviez, Veysonnaz, Les Collons, Thyon 2000) and 1 POI query (19 huts and 12 spots without coordinates in Nendaz/Veysonnaz/Thyon/Siviez).
+**One-command rebuild when Overpass answers:**
+```
+cd "<worktree>" && cp source/regions/verbier-4-vallees/build.full.json source/regions/verbier-4-vallees/build.json && \
+  scratchpad/build_locked.sh verbier-4-vallees /private/tmp/claude-501/s/344744753937/scratchpad/venv313/bin/python source/regions/verbier-4-vallees/build.py > <log> 2>&1
+```
+(`prep_research.py` is already applied and idempotent; re-run it first only if research changed.) Then in order: `mk_region.py` (weather points, bookingTowns, tripPrice, dataNotes), `run_facts.py`, `slope_grid.py`, `mk_seed.py`, `checks/skiday_lap.mjs` (copy of alpe-dhuez, Médran 4), `checks/islands.py` on port 8702 (16 route proofs: Verbier to Thyon, Nendaz/Siviez, La Tzoumaz, Bruson, Le Châble both ways), screenshots, towns positions from drawn stations, NOTES.md section 2 checklist, re-run the SLF check on the full lift set.
+Not Overpass but not done either: `mk_region.py`, `run_facts.py`, `slope_grid.py`, `mk_seed.py`, `skiday_lap.mjs`, screenshots, checklist (cut-down data would be thrown away by the full rebuild, so held back; the scripts are ready).
+
+## Shared-code requests (new + old)
+- `db/api/index.mjs` `LIVE_SOURCES`: add `verbier4vallees` (same URL as region.json live.source, parser `v4v`), then `node db/sync_live_parsers.mjs` so the trip API carries `v4v` and `matchV4V`.
+- `regionkit/places.py` `ride()`: use the absolute stop-to-stop difference when `first` falls along the list (GTFS "first" is earliest in either direction); my data works around it.
+- `regionkit/pistes.py`: join `osm_id` chains incl. reversed sections and gaps under 60 m (area-local `join` in build.py); magic carpets are never drawn (8 rows).
+- Run cards have no note field: the Verbier/La Tzoumaz vs 4 Vallées pass note for runs needs a shared change (notes are on lift cards).
+
+## Owner questions
+- Téléverbier lift status info@nvrm.ch (NV Remontées Mécaniques); Verbier shuttle free? and season dates (TMR); nightly price CHF 125 +- 25 from one Nendaz hotel and one Verbier property manager (confirm); Savoleyres close 11 Apr vs 25 Apr; hours for Muraz, La Meina, La Combyre (OSM-only); how Siviez and Thyon 2000 are reached by bus (shuttle not in the feed); fare of PostBus lines.
+
+---
+(handback 1 below)
+
 # Verbier 4 Vallées (card F): Builder status, handback 1 (7 Dec 2026)
 
 Worktree `.worktrees/area-verbier-4-vallees`, branch `area/verbier-4-vallees`. Nothing pushed, merged, applied or deployed. Hidden in region.json. Lock: the Overpass lock is not held by this builder (a retry script `scratchpad/verbier_retry.sh` may still be sleeping; it only runs the cached build).
