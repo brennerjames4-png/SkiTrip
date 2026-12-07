@@ -923,10 +923,11 @@ const SnowRules=(()=>{
 // Loaded in the page (inlined by pipeline/assemble.py after snowrules.js, before cond.js), by node for tests/conditions, and
 // copied into the trip API by `node db/sync_conditions.mjs` (the API fetches and parses; the phone re-checks).
 //
-//  - SOURCES: one entry per bulletin feed (Euregio, AINEVA, LWD Vorarlberg, Météo-France via the EAWS aggregate, SLF): URLs for a
+//  - SOURCES: one entry per bulletin feed (Euregio, AINEVA, LWD Vorarlberg, LWD Salzburg, Météo-France via the EAWS aggregate, SLF): URLs for a
 //    given time, issuer and licence per region, and whether its prose may be shown (Vorarlberg: no licence found, so facts only).
 //    `ids` is the pattern of the EAWS region IDs the feed owns: sourceFor() routes each of an area's region IDs to the one listed
 //    source that owns it, and an ID no listed source owns gets no bulletin (fail closed). SLF: docs/five-more-areas/SLF.md.
+//    Salzburg (at-05) and AINEVA Veneto (IT-34): docs/areas-austria-italy/AT05.md.
 //  - parse(json, source, regionIds): CAAMLv6 -> compact bulletins, only the ones naming one of the area's regions, regions
 //    cut down to the area's. Elevation bounds are kept as given ("2000", "treeline", or none).
 //  - brief(...): the compact JSON the trip API's `conditions` action returns (and the dev fixture mode builds on the phone).
@@ -963,14 +964,16 @@ const Avalanche=(()=>{
    issuer:id=>/^IT-32-TN/.test(id)?'Avalanche Warning Service of the Autonomous Province of Trento':/^IT-32-BZ/.test(id)?'Avalanche Warning Service of South Tyrol':'Avalanche Warning Service of the Province of Tyrol',
    link:d=>`https://avalanche.report/simple/${d}/EUREGIO_en.html`,lic:EUREGIO_LIC,
    credit:'Avalanche bulletin: Euregio avalanche report (Avalanche Warning Services of Tyrol and of the Autonomous Province of Trento), CC BY 4.0, shown unchanged; not endorsed by them.'},
-  // AINEVA's albina feed, one file per EAWS region group: IT-25 Lombardia (Livigno), IT-23 Valle d'Aosta (Cervinia, Valtournenche)
-  aineva:{name:'AINEVA',prose:true,ids:/^IT-(23|25)(-|$)/,
+  // AINEVA's albina feed, one file per EAWS region group: IT-25 Lombardia (Livigno), IT-23 Valle d'Aosta (Cervinia, Valtournenche),
+  // IT-34 Veneto (Cortina d'Ampezzo; docs/areas-austria-italy/AT05.md)
+  aineva:{name:'AINEVA',prose:true,ids:/^IT-(23|25|34)(-|$)/,
    // "latest" turns to tomorrow's bulletin at 17:00 although it is valid from midnight: today's dated file too. One pair of
    // files per region group the area's IDs name (IT-25 when called without IDs, as before)
-   urls:(now,tz,ids)=>{const g=[...new Set((ids||[]).map(id=>(/^IT-(23|25)(-|$)/.exec(id)||[])[0]).filter(Boolean).map(x=>x.replace(/-$/,'')))],d=ymd(now,tz);
+   urls:(now,tz,ids)=>{const g=[...new Set((ids||[]).map(id=>(/^IT-(23|25|34)(-|$)/.exec(id)||[])[0]).filter(Boolean).map(x=>x.replace(/-$/,'')))],d=ymd(now,tz);
     return(g.length?g:['IT-25']).flatMap(x=>[`https://bollettini.aineva.it/albina_files/latest/${x}_en_CAAMLv6.json`,`https://bollettini.aineva.it/albina_files/${d}/${d}_${x}_en_CAAMLv6.json`])},
-   issuer:id=>/^IT-23/.test(id||'')?"Ufficio neve e valanghe of the Autonomous Region of Valle d'Aosta (via AINEVA)":'Centro Nivometeorologico of ARPA Lombardia (via AINEVA)',link:()=>'https://bollettini.aineva.it/bulletin/latest',
-   credits:[[/^IT-23/,"Avalanche bulletin: Ufficio neve e valanghe of the Autonomous Region of Valle d'Aosta via AINEVA, CC BY 4.0, shown unchanged; not endorsed by them."]],
+   issuer:id=>/^IT-23/.test(id||'')?"Ufficio neve e valanghe of the Autonomous Region of Valle d'Aosta (via AINEVA)":/^IT-34/.test(id||'')?'ARPAV, the Regional Agency for Environmental Prevention and Protection of Veneto (via AINEVA)':'Centro Nivometeorologico of ARPA Lombardia (via AINEVA)',link:()=>'https://bollettini.aineva.it/bulletin/latest',
+   credits:[[/^IT-23/,"Avalanche bulletin: Ufficio neve e valanghe of the Autonomous Region of Valle d'Aosta via AINEVA, CC BY 4.0, shown unchanged; not endorsed by them."],
+    [/^IT-34/,'Avalanche bulletin: ARPAV (Agenzia Regionale per la Prevenzione e Protezione Ambientale del Veneto) via AINEVA, CC BY 4.0, shown unchanged; not endorsed by them.']],
    lic:{name:'CC BY 4.0',url:'https://bollettini.aineva.it/content/more/open-data/en.html'},
    credit:'Avalanche bulletin: Centro Nivometeorologico of ARPA Lombardia via AINEVA, CC BY 4.0, shown unchanged; not endorsed by them.'},
   'at-08':{name:'LWD Vorarlberg',prose:false,ids:/^AT-08(-|$)/,   // no reuse licence found (sources.md §3): structured facts only, link to its portal
@@ -978,6 +981,14 @@ const Avalanche=(()=>{
    issuer:()=>'Avalanche Warning Service of Vorarlberg (LWD, Landeswarnzentrale Vorarlberg)',link:()=>'https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_en.html',
    lic:{name:'facts only; read the full report on its site',url:'https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_en.html'},
    credit:'Avalanche danger facts for Lech, Zürs, Stuben and Warth: © Landeswarnzentrale Vorarlberg (LWD Vorarlberg); only the ratings are shown, read the full report on its site.'},
+  // LWD Salzburg: CAAMLv6 on its own host (static.lawinen-warnung.eu without the at-05 prefix redirects to at-08's host). Open
+  // licence CC BY 4.0 with a required attribution (imprint of lawine.salzburg.at, docs/areas-austria-italy/AT05.md), so prose is
+  // shown. Issued 17:00 local, valid 17:00 to 17:00 like Euregio and at-08, so the latest file alone always holds the current one
+  'at-05':{name:'Salzburg avalanche report',prose:true,ids:/^AT-05(-|$)/,
+   urls:()=>['https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json'],
+   issuer:()=>'Avalanche Warning Service of Salzburg (Lawinenwarndienst Salzburg)',link:()=>'https://lawine.salzburg.at/en/',
+   lic:{name:'CC BY 4.0',url:'https://lawine.salzburg.at/en/translate-to-english-impressum'},
+   credit:'Avalanche bulletin: State of Salzburg, Salzburg Avalanche Warning Service, CC BY 4.0, shown unchanged; not endorsed by them.'},
   // Météo-France has no keyless API (its DonneesPubliquesBRA API needs an account the owner creates). Until then: the keyless
   // EAWS aggregate, a CAAMLv6 conversion of the BRA (danger by elevation and the most exposed aspects; no problems, no
   // tendency). Never files.data.gouv.fr (robots.txt disallows it). A Météo-France API adapter would plug in here: a source
