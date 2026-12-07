@@ -10,7 +10,7 @@
 //   open; the old copy stays usable until the new one is complete.
 // Only data is downloaded (JSON and base64 text, parsed with JSON.parse / atob), never code. See docs/REMOTE_AREAS.md.
 (()=>{
-const APP_BUILD=3;   // this app build; keep equal to APP_BUILD in pipeline/assemble.py. Areas with a higher minApp ask for an update.
+const APP_BUILD=4;   // this app build; keep equal to APP_BUILD in pipeline/assemble.py. Areas with a higher minApp ask for an update.
 const AREA_BASE='https://brennerjames4-png.github.io/SkiTrip/regions/';   // where the app downloads area files (the website)
 const TRIP_API='https://br-nameless-darkness-bg308duf-tripapi.compute.c-9.eu-central-1.aws.neon.tech/';   // as in plan.js
 const FILES=['region.json','data.json','hm.txt','osm_towns.json','spots.json','roads.json','patches.json','runs_official.json','lifts_official.json','forest.txt'];

@@ -74,7 +74,7 @@
   try{const g=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
    const [json,H,reg]=await Promise.all([g(`tests/conditions/fixtures/${FIX}.json`),g(`tests/conditions/fixtures/wx/${FIX}.json`).catch(()=>null),slug===REG.slug?Promise.resolve(REG):g(`regions/${slug}/region.json`)]);
    const area={slug,name:reg.shortName||reg.name,tz:reg.tz,lat:reg.origin.lat,lon:reg.origin.lon,avalanche:reg.avalanche,treeline:SnowRules.TREELINE[slug]||2000};
-   const lists=Avalanche.srcList(area.avalanche.source).map(s=>Avalanche.parse(json,s,area.avalanche.regionIds.filter(id=>Avalanche.sourceFor(area.avalanche,id)===s)));
+   const lists=Avalanche.srcList(area.avalanche.source).map(s=>Avalanche.parse(json,s,Avalanche.idsFor(area.avalanche,s)));
    const bs=Avalanche.merge(lists),t=DEVQ.get('condnow')?Date.parse(DEVQ.get('condnow')):Avalanche.devNow(bs);
    C.area=area;C.fixNow=t;C.brief=Avalanche.brief(area,bs,H,[{key:'fixture',ok:true}],Avalanche.devNow(bs),SnowRules);
    C.devNote=`Dev fixture "${FIX}"${slug!==REG.slug?` (${reg.shortName||slug})`:''}: ${new Date(t).toISOString().slice(0,16).replace('T',' ')} UTC counts as now, in dev mode only.`}
@@ -109,6 +109,6 @@
  if(mySkill()==='advanced_plus'||FIX)setTimeout(()=>load(),4000);
  // ---- credits (Map panel line and the About text): every bulletin source this area uses ----
  addEventListener('load',()=>{const L=REG.avalanche?Avalanche.srcList(REG.avalanche.source).map(s=>Avalanche.SOURCES[s]).filter(Boolean):[];if(!L.length)return;
-  const s=$('hSmall');if(s&&!/Avalanche bulletin/.test(s.textContent))s.textContent+=' '+L.map(x=>x.credit).join(' ');
+  const s=$('hSmall');if(s&&!/Avalanche bulletin/.test(s.textContent))s.textContent+=' '+Avalanche.credits(REG.avalanche).join(' ');
   const a=document.querySelector('#lyr .attr');if(a&&!/avalanche/i.test(a.innerHTML))a.insertAdjacentHTML('beforeend',' · Avalanche bulletins: '+L.map(x=>`<a href="${esc(x.lic.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', '))});
  window.Conditions={state,area:()=>(C.area||AREA()).slug,fixture:()=>FIX&&C.brief?FIX:null,open:openCond,refresh:()=>load(true),brief:()=>C.brief,check:()=>guard.check(),overlayOn:()=>guard.isOn(),toggleOverlay:()=>{const r=guard.toggle();if(open())render();return r}}}

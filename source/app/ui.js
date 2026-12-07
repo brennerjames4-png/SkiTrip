@@ -141,7 +141,7 @@ function index(){if(IDX)return IDX;IDX=[];
  const seen=new Map();runs.forEach(o=>{if(!o.r.n||isShared(o.r))return;const k=runKey(o.r),c=seen.get(k);if(!c||o.r.L>c.r.L)seen.set(k,o)});
  [...seen.values()].sort((a,b)=>(a.r.no||999)-(b.r.no||999)).forEach(o=>IDX.push({t:runName(o),s:`${DN[o.r.k]} · ${o.r.a}`,e:fmtRunLen(o),dot:COL[o.r.k],kind:'run',area:o.r.a,no:o.r.no,ri:o.i,
   go:()=>{const m=o.sp[o.sp.length>>1];fly(m.x,m.z,2600);showCard('run',o.i)}}));
- liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':'Chairlift'} · ${L.a} · last ride ${liftHM(L,italyNow().day).c}`,ic:'lift',kind:'lift',area:L.a,L,li:i,
+ liftObjs.forEach((o,i)=>{const L=o.L,m=o.path[o.path.length>>1];IDX.push({t:L.n,s:`${L.t==='g'?'Gondola':L.t==='s'?'Drag lift':L.t==='t'?'Rack railway':'Chairlift'} · ${L.a} · last ride ${liftHM(L,italyNow().day).c}`,ic:'lift',kind:'lift',area:L.a,L,li:i,
   go:()=>{fly(m.x,m.z,2600);showCard('lift',i)}})});
  D.towns.forEach(t=>IDX.push({t:t.n,s:`Town · ${fmtM(t.e)}`,ic:'town',kind:'town',go:()=>{hidePage(active);fly(t.x,t.z,3200)}}));
  D.peaks.forEach(p=>IDX.push({t:p.n,s:`Peak · ${fmtM(p.e)}`,ic:'run',kind:'peak',go:()=>{hidePage(active);fly(p.x,p.z,4200)}}));
@@ -188,7 +188,7 @@ function renderList(k){const all=index(),day=italyNow().day;let rows,title,areas
  else if(k==='huts'){title='Mountain huts';rows=all.filter(r=>r.kind==='hut'||r.kind==='apres')}
  else if(k==='spots'){title='Town spots';rows=all.filter(r=>r.kind==='spot')}
  else if(k==='runs'){title='Runs';areas=['All',...RUN_AREAS];rows=all.filter(r=>r.kind==='run'&&(listArea==='All'||r.area===listArea))}
- else{title='Lifts';areas=['All',...REG.areas.map(a=>a.name)];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>{const lv=liveLift(r.li,day);return Object.assign({},r,{e:lv?(lv.open?(LIVE_DAILY?'Open today':'Open now'):lv.later?'Not open yet':'Closed'):liftOpen(r.L,day)?'Open today':'Closed today',shut:lv?!lv.open:!liftOpen(r.L,day)})})}
+ else{title='Lifts';areas=['All',...REG.areas.map(a=>a.name)];rows=all.filter(r=>r.kind==='lift'&&(listArea==='All'||liftArea(r.L)===listArea)).map(r=>{const lv=liveLift(r.li,day);return Object.assign({},r,{e:lv?(lv.open?(LIVE_DAILY||lv.daily?'Open today':'Open now'):lv.later?'Not open yet':'Closed'):liftOpen(r.L,day)?'Open today':'Closed today',shut:lv?!lv.open:!liftOpen(r.L,day)})})}
  if(k==='runs')rows=rows.map(r=>{const lv=liveRun(r.ri,day);return lv?Object.assign({},r,{e:(lv.open?'Open · ':lv.later?'Not open yet · ':'Closed · ')+r.e,shut:!lv.open}):runOpen(runs[r.ri],day)?r:Object.assign({},r,{e:'Closed today · '+r.e,shut:true})});
  // live status: show what's open first, or only open / only closed
  if((k==='runs'||k==='lifts')&&LIVE.ok&&LIVE.day===day){if(liveShow==='open')rows=rows.filter(r=>!r.shut);else if(liveShow==='closed')rows=rows.filter(r=>r.shut);else rows=rows.slice().sort((a,b)=>(a.shut?1:0)-(b.shut?1:0))}

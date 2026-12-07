@@ -1,0 +1,160 @@
+{
+ "_doc": "Corrections. build_region.py applies nameRuns ({osm: [way ids], run: official name, sub_area, no, why}: OSM ways that belong to an official run; used here for the 7 numbers that appear twice on the official list, and 3 judgement calls), removeRuns, forceFlipLifts, extendLift. See ski-arlberg/patches.json for the keys.",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [],
+ "nameRuns": [
+  {
+   "osm": [
+    32346256,
+    32346258,
+    32346259,
+    680975996,
+    681566624,
+    1252993328,
+    1263508977,
+    1382969327,
+    1461331136,
+    1584727874
+   ],
+   "run": "Idalp - middle station Silvrettabahn A1",
+   "sub_area": "Ischgl (AT side)",
+   "no": "1",
+   "why": "duplicate official number 1 (two rows with different map ids): the OSM way's own name says which row it is"
+  },
+  {
+   "osm": [
+    56001410,
+    680766685,
+    680973779,
+    680973780,
+    681236934,
+    748645545,
+    1157589879,
+    1162500298,
+    1162500300,
+    1250058558,
+    1250058559,
+    1263508967,
+    1263508971,
+    1584727875
+   ],
+   "run": "middle station Silvrettabahn A1 - Ischgl",
+   "sub_area": "Ischgl (AT side)",
+   "no": "1",
+   "why": "duplicate official number 1 (two rows with different map ids): the OSM way's own name says which row it is (unnamed ways of ref 1 in Ischgl village go with the village leg)"
+  },
+  {
+   "osm": [
+    31909736,
+    32345064
+   ],
+   "run": "Greitspitze - Idalp",
+   "sub_area": "Ischgl (AT side)",
+   "no": "13",
+   "why": "duplicate official number 13 (two rows): OSM difficulty tells them apart (intermediate = red row, advanced = black 'start piste eleven' row)"
+  },
+  {
+   "osm": [
+    275729068,
+    275729069
+   ],
+   "run": "start piste eleven",
+   "sub_area": "Ischgl (AT side)",
+   "no": "13",
+   "why": "duplicate official number 13 (two rows): OSM difficulty tells them apart (intermediate = red row, advanced = black 'start piste eleven' row)"
+  },
+  {
+   "osm": [
+    32346674
+   ],
+   "run": "Höllspitz - Bodenalpbahn Bergstation",
+   "sub_area": "Ischgl (AT side)",
+   "no": "34",
+   "why": "duplicate official number 34 (two rows): the OSM way's top and bottom heights on the terrain (2491-2148 m = Höllspitz to the Bodenalp top station at 2150 m; 2336-1991 m = Bodenalp top station down to the Paznauner Thaya)"
+  },
+  {
+   "osm": [
+    32346675
+   ],
+   "run": "Bodenalpbahn Bergstation - Paznauner Thaya",
+   "sub_area": "Ischgl (AT side)",
+   "no": "34",
+   "why": "duplicate official number 34 (two rows): the OSM way's top and bottom heights on the terrain (2491-2148 m = Höllspitz to the Bodenalp top station at 2150 m; 2336-1991 m = Bodenalp top station down to the Paznauner Thaya)"
+  },
+  {
+   "osm": [
+    53186179,
+    1250559969
+   ],
+   "run": "Velilleckbahn valley - Pardatschgrat valley",
+   "sub_area": "Ischgl (AT side)",
+   "no": "7a",
+   "why": "duplicate official number 7a: the groomed OSM ways (advanced) are the black row; the backcountry way is the ski route 'Velill valley'"
+  },
+  {
+   "osm": [
+    142608374
+   ],
+   "run": "Velill valley",
+   "sub_area": "Ischgl (AT side)",
+   "no": "7a",
+   "why": "duplicate official number 7a: backcountry OSM way = the ski route row"
+  },
+  {
+   "osm": [
+    31905228
+   ],
+   "run": "Palinkopf - Gampenalp",
+   "sub_area": "Ischgl (AT side)",
+   "no": "40a",
+   "why": "duplicate official number 40a: the groomed (intermediate) OSM way is the red row"
+  },
+  {
+   "osm": [
+    1251985239
+   ],
+   "run": "Gampenalp",
+   "sub_area": "Ischgl (AT side)",
+   "no": "40a",
+   "why": "duplicate official number 40a: the backcountry OSM way is the ski route row"
+  },
+  {
+   "osm": [
+    259193846,
+    681251367
+   ],
+   "run": "Piz Val Gronda Bergstation - Piz Val Gronda Talstation",
+   "sub_area": "Ischgl (AT side)",
+   "no": "42",
+   "why": "duplicate official number 42: both OSM ways are marked intermediate and run top to valley station: the red row. The ski-route row 'Val Gronda mountain- Val Gronda valley' has no separate OSM line (listed missing)"
+  },
+  {
+   "osm": [
+    30962244
+   ],
+   "run": "Idjoch - Alp Trida Eck",
+   "sub_area": "Samnaun / Alp Trida (CH side)",
+   "no": "72a",
+   "why": "OSM ref 72, name '72a': its name is the official 72a (official 72 is 'Greitspitze - 72a', the other OSM way, ref 72 name 72)"
+  },
+  {
+   "osm": [
+    777171491
+   ],
+   "run": "Mathon",
+   "sub_area": "Ischgl (AT side)",
+   "no": null,
+   "why": "unnumbered official run 'Mathon' = the practice slope of the Mathon lift (G1, 46.9863 10.2404 to 46.9901 10.2387); OSM 'Edelweiss' starts at the lift's top station. Builder judgement: confirm"
+  },
+  {
+   "osm": [
+    480236698
+   ],
+   "run": "Musella",
+   "sub_area": "Samnaun / Alp Trida (CH side)",
+   "no": null,
+   "why": "unnumbered official run 'Musella' = the practice slope of the Musella lift (P1); OSM 'Übungspisten Samnaun - Dorf' starts 28 m from the lift's top end. Builder judgement: confirm"
+  }
+ ]
+}

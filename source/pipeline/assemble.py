@@ -24,7 +24,7 @@ EXTRA_FILES = ['run_facts.json', 'slope.json']
 # The newest app build this code is. An area whose region.json says "minApp": N with N above an installed app's build is
 # shown in that app as "update the app" instead of opening. Raise it (here and SKI_APP_BUILD in app/areas.js) when the
 # app learns to draw something old builds can't. See docs/REMOTE_AREAS.md.
-APP_BUILD = 3
+APP_BUILD = 4
 MAX_FILE = 12 * 1024 * 1024      # one area file
 MAX_AREA = 25 * 1024 * 1024      # all of an area's files together
 MAX_REGION_JSON = 64 * 1024
@@ -45,6 +45,51 @@ def version():
 def live_adapters():
     m = re.search(r'LIVE_ADAPTERS=\{([^}]*)\}', (R / 'app/status.js').read_text())
     return {a.strip() for a in m.group(1).split(',')} if m else set()
+
+# region.json checks for multi-country areas (five-more-areas Phase 0). ISO 4217 active codes (2026) for `currency`.
+ISO4217 = set("""AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP
+ CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD
+ IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN
+ MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP
+ STN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XOF XPF YER ZAR ZMW ZWG""".split())
+
+def avalanche_sources():
+    """{source key: compiled region-id pattern} from app/avalanche.js SOURCES (each source's `ids:/.../`)."""
+    t = (R / 'app/avalanche.js').read_text()
+    return {m.group(1): re.compile(m.group(2).replace('\\/', '/')) for m in re.finditer(r"\n\s*'?([a-z0-9-]+)'?:\{name:'[^'\n]*',[^\n]*?\bids:/((?:\\/|[^/\n])+)/", t)}
+
+def piste_schemes():
+    """The scheme names of regionkit/pistes.py SCHEMES (read as text: assemble.py needs no numpy)."""
+    m = re.search(r'^SCHEMES = \{([^}]*)\}', (pathlib.Path(__file__).parent / 'regionkit/pistes.py').read_text(), re.M)
+    return set(re.findall(r"'([a-z]+)':", m.group(1))) if m else set()
+
+def validate_multi(reg, bad):
+    """countries / country codes, piste colour schemes, avalanche sources and region-id ownership, currency."""
+    cc = re.compile(r'^[A-Z]{2}$')
+    if 'country' in reg and not (isinstance(reg['country'], str) and cc.match(reg['country'])): bad('country must be a two-letter ISO code (AT)')
+    if 'countries' in reg:
+        c = reg['countries']
+        if not (isinstance(c, list) and c and all(isinstance(x, str) and cc.match(x) for x in c) and len(set(c)) == len(c)): bad('countries must be a list of distinct two-letter ISO codes (["AT","CH"])')
+        if 'country' in reg and reg['country'] not in c: bad(f'country {reg["country"]} (the main one) must be in countries {c}')
+    sch = piste_schemes()
+    if 'difficulty' in reg and reg['difficulty'] not in sch: bad(f'difficulty {reg["difficulty"]!r} is not a known piste scheme ({", ".join(sorted(sch))})')
+    for s in reg.get('subAreas', []) or []:
+        if isinstance(s, dict) and 'difficulty' in s and s['difficulty'] not in sch: bad(f'subAreas {s.get("name")!r} difficulty {s["difficulty"]!r} is not a known piste scheme')
+    av = reg.get('avalanche')
+    if av is not None:
+        S = avalanche_sources(); src = av.get('source') if isinstance(av, dict) else None
+        src = src if isinstance(src, list) else [src] if src else []
+        if not src: bad('avalanche.source is missing')
+        for k in src:
+            if k not in S: bad(f'avalanche.source {k!r} is not a source in app/avalanche.js ({", ".join(sorted(S))})')
+        ids = av.get('regionIds')
+        if not (isinstance(ids, list) and ids and all(isinstance(i, str) for i in ids)): bad('avalanche.regionIds must be a non-empty list of region IDs')
+        for i in ids:
+            own = [k for k in src if k in S and S[k].search(i)]
+            if len(own) != 1: bad(f'avalanche region {i} must be owned by exactly one listed source (owned by {own or "none"} of {src})')
+    if 'currency' in reg and reg['currency'] not in ISO4217: bad(f'currency {reg["currency"]!r} is not an ISO 4217 code (EUR, CHF, GEL)')
+    tp = reg.get('tripPrice')
+    if tp is not None and not (isinstance(tp, dict) and isinstance(tp.get('price'), (int, float)) and tp['price'] > 0 and isinstance(tp.get('pm', 0), (int, float)) and tp.get('pm', 0) >= 0): bad('tripPrice needs a price > 0 and pm >= 0')
 
 def validate(d, reg, files):
     """Reject a broken area before it is published: required fields and files present, every file parses, the heightmap
@@ -71,6 +116,7 @@ def validate(d, reg, files):
         elif isinstance(v, list):
             for i, x in enumerate(v): walk(x, f'{path}[{i}]')
     walk(reg, 'region')
+    validate_multi(reg, bad)
     total = 0
     for f in ['region.json'] + files:
         sz = (d / f).stat().st_size; total += sz

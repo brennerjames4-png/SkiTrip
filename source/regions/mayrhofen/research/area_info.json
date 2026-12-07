@@ -1,0 +1,512 @@
+{
+  "area": "mayrhofen",
+  "checked": "2026-12-06",
+  "tz": "Europe/Vienna",
+  "currency": "EUR",
+  "currency_source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+  "season": {
+    "opens": "2026-12-04",
+    "closes": "2027-04-11",
+    "staged": true,
+    "note": "Main season 4 Dec 2026 to 11 Apr 2027 (Penkenbahn and Horbergbahn, which carry the Penken, Finkenberg, Rastkogel and Eggalm side). Ahorn is a separate sector: Ahornbahn 12 Dec 2026 to 4 Apr 2027. The operator says dates may change with weather and demand.",
+    "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+    "sources": [
+      "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter",
+      "https://www.mayrhofen.at/en/mountopolis/winter"
+    ]
+  },
+  "seasons": [
+    {
+      "sub_area": "Penken (Penkenbahn, Horbergbahn)",
+      "sub_area_ascii": "Penken (Penkenbahn, Horbergbahn)",
+      "opens": "2026-12-04",
+      "closes": "2027-04-11",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+        "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter"
+      ],
+      "note": "Penkenbahn and Horbergbahn: 4 Dec 2026 to 11 Apr 2027. Both marked open on the page when read. Start of operations may be delayed by weather."
+    },
+    {
+      "sub_area": "Horberg (Horbergbahn, Möslbahn)",
+      "sub_area_ascii": "Horberg (Horbergbahn, Moeslbahn)",
+      "opens": "2026-12-04",
+      "closes": "2027-04-11",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+        "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter"
+      ],
+      "note": "Horbergbahn runs the full season. The Möslbahn (second access to Penken from Hochschwendberg, with the 6-seat Schneekar return lift) has shorter dates: 12 Dec 2026 to 4 Apr 2027. Between 4 Dec and 11 Dec the Horberg slopes are served by the Horbergbahn alone.",
+      "sub_dates": [
+        {
+          "lift": "Möslbahn",
+          "opens": "2026-12-12",
+          "closes": "2027-04-04"
+        }
+      ]
+    },
+    {
+      "sub_area": "Finkenberg (Finkenberger Almbahnen)",
+      "sub_area_ascii": "Finkenberg (Finkenberger Almbahnen)",
+      "opens": "2026-12-04",
+      "closes": "2027-04-11",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+      ],
+      "note": "The page lists the area's sectors (Ahorn, Penken, Finkenberg, Rastkogel, Eggalm) under one season, 4 Dec to 11 Apr, but gives separate dates only for Penkenbahn, Horbergbahn, Möslbahn and Ahornbahn. Finkenberg's own lift dates are not published as a table: taken as the main season.",
+      "confirm": true,
+      "confirm_note": "No per-lift dates for the Finkenberger Almbahnen; check in E2 or the live feed."
+    },
+    {
+      "sub_area": "Rastkogel and Eggalm",
+      "sub_area_ascii": "Rastkogel and Eggalm",
+      "opens": "2026-12-04",
+      "closes": "2027-04-11",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+      ],
+      "note": "Same as Finkenberg: part of the Mayrhofen ski area season, but the opening hours table lists no Rastkogel or Eggalm lift. Dates taken as the main season. Rastkogelbahn valley station is at Vorderlanersbach in the Tux valley.",
+      "confirm": true,
+      "confirm_note": "No per-lift dates published on the price and hours page."
+    },
+    {
+      "sub_area": "Ahorn (Ahornbahn)",
+      "sub_area_ascii": "Ahorn (Ahornbahn)",
+      "opens": "2026-12-12",
+      "closes": "2027-04-04",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+        "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter"
+      ],
+      "note": "Own gondola from the village, not lift-linked to Penken. Opens a week after Penken and closes a week earlier. The text of the page says the season runs to 11 Apr and 'Ahorn from 12 Dec' but the Ahornbahn row itself reads 12.12.2026 to 04.04.2027; the row is the more specific figure and is used."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Ahorn closing day: 11 Apr or 4 Apr 2027",
+      "values": [
+        {
+          "value": "2027-04-11",
+          "source": "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter",
+          "detail": "intro text: season 4 Dec to 11 Apr, Ahorn from 12 Dec (no closing date given for Ahorn)"
+        },
+        {
+          "value": "2027-04-04",
+          "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+          "detail": "Opening Hours table, Ahornbahn row: 12.12.2026 - 04.04.2027"
+        }
+      ],
+      "settled": "2027-04-04",
+      "why": "The hours table gives dates for the Ahornbahn itself; the intro only gives the whole area's span. Both are on the operator's own page. Recheck before release.",
+      "confirm": true
+    },
+    {
+      "what": "Ahornbahn first lift 07:30 vs ski area lifts 08:00/08:30",
+      "values": [
+        {
+          "value": "07:30 (cable car)",
+          "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+        },
+        {
+          "value": "08:00 or 08:30 (lifts on the slopes)",
+          "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+        }
+      ],
+      "settled": "both kept",
+      "why": "Not a conflict: cable cars (Ahornbahn 07:30, Penkenbahn/Horbergbahn/Möslbahn 08:00 or 08:30) open earlier than the lifts on the mountain. The Ahornbahn 07:30 matches skiclub.co.uk (secondary)."
+    },
+    {
+      "what": "Penkenbahn hours in the brief vs the page",
+      "values": [
+        {
+          "value": "08:30-17:00 to 24 Dec, then 08:00-17:00",
+          "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+        }
+      ],
+      "settled": "matches",
+      "why": "Brief figure confirmed on the operator's page. 17:00 is the station closing time; last ascent 16:30."
+    }
+  ],
+  "lifts_default": {
+    "opens": "08:30",
+    "closes": "16:00",
+    "spring_closes": null,
+    "note": "Operator's own line 'Lift opening hours, Mayrhofen ski area': 8:30-16:00 from 4 to 24 Dec 2026, 8:00-16:00 from 25 Dec 2026. These are the lifts on the mountain. The cable cars from the valley run longer: Penkenbahn and Horbergbahn 8:30-17:00 to 24 Dec, then 8:00-17:00, last ascent 16:30; Möslbahn same hours, last ascent 16:00 (also applies to the 6-seat Schneekar return lift); Ahornbahn 7:30-17:00 all season, last ascent 16:30. Slopes are closed outside operating hours for grooming. Return in good time to the cable car you used to enter.",
+    "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+    "sources": [
+      "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter"
+    ],
+    "periods": [
+      {
+        "from": "2026-12-04",
+        "to": "2026-12-24",
+        "opens": "08:30",
+        "closes": "16:00"
+      },
+      {
+        "from": "2026-12-25",
+        "to": "2027-04-11",
+        "opens": "08:00",
+        "closes": "16:00"
+      }
+    ],
+    "regions": [
+      {
+        "region": "Penken, Horberg, Finkenberg, Rastkogel, Eggalm",
+        "opens": "08:30",
+        "closes": "16:00",
+        "periods": [
+          {
+            "from": "2026-12-04",
+            "to": "2026-12-24",
+            "opens": "08:30",
+            "closes": "16:00"
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2027-04-11",
+            "opens": "08:00",
+            "closes": "16:00"
+          }
+        ],
+        "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+      },
+      {
+        "region": "Ahorn",
+        "opens": "07:30",
+        "closes": "17:00",
+        "last_ascent": "16:30",
+        "season": {
+          "from": "2026-12-12",
+          "to": "2027-04-04"
+        },
+        "note": "Ahornbahn cable car: 07:30-17:00 daily. The page's general lift hours (8:00/8:30-16:00) cover the Mayrhofen ski area incl. Ahorn slopes; Ahorn's own mountain lifts not listed separately.",
+        "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+        "confirm": true
+      }
+    ],
+    "cable_cars": [
+      {
+        "name": "Penkenbahn",
+        "periods": [
+          {
+            "from": "2026-12-04",
+            "to": "2026-12-24",
+            "opens": "08:30",
+            "closes": "17:00"
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2027-04-11",
+            "opens": "08:00",
+            "closes": "17:00"
+          }
+        ],
+        "last_ascent": "16:30",
+        "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+      },
+      {
+        "name": "Horbergbahn",
+        "periods": [
+          {
+            "from": "2026-12-04",
+            "to": "2026-12-24",
+            "opens": "08:30",
+            "closes": "17:00"
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2027-04-11",
+            "opens": "08:00",
+            "closes": "17:00"
+          }
+        ],
+        "last_ascent": "16:30",
+        "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+      },
+      {
+        "name": "Möslbahn",
+        "periods": [
+          {
+            "from": "2026-12-12",
+            "to": "2026-12-24",
+            "opens": "08:30",
+            "closes": "17:00"
+          },
+          {
+            "from": "2026-12-25",
+            "to": "2027-04-04",
+            "opens": "08:00",
+            "closes": "17:00"
+          }
+        ],
+        "last_ascent": "16:00",
+        "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+      },
+      {
+        "name": "Ahornbahn",
+        "periods": [
+          {
+            "from": "2026-12-12",
+            "to": "2027-04-04",
+            "opens": "07:30",
+            "closes": "17:00"
+          }
+        ],
+        "last_ascent": "16:30",
+        "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours"
+      }
+    ],
+    "spring_confirm": false
+  },
+  "weather_point": {
+    "name": "Penkenjoch (saddle above the Penken gondola)",
+    "lat": 47.1746981,
+    "lon": 11.7866053,
+    "ele_m": 2017,
+    "source": "https://www.openstreetmap.org/node/7744063591",
+    "sources": [
+      "https://www.openstreetmap.org/node/7744063591",
+      "https://api.open-meteo.com/v1/elevation"
+    ],
+    "note": "Mid-range point of the main (Penken) side. The OSM node has no ele tag; 2017 m is the terrain-model value, about +/-30 m: confirm against an official Penkenbahn top-station altitude. Ahorn is a separate sector: use the Ahornbahn top station (47.1365629, 11.870503, 1968 m) when the group picks Ahorn.",
+    "confirm": true
+  },
+  "weather_points": [
+    {
+      "name": "Penkenbahn valley station (Mayrhofen)",
+      "role": "valley",
+      "lat": 47.1634171,
+      "lon": 11.8606363,
+      "elev": 645,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/node/344469170",
+      "ele_m": 645
+    },
+    {
+      "name": "Finkenberger Almbahn I valley station (Finkenberg)",
+      "role": "valley",
+      "lat": 47.1524988,
+      "lon": 11.8221728,
+      "elev": 878,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/way/29160845",
+      "ele_m": 878
+    },
+    {
+      "name": "Horbergbahn valley station (Schwendau)",
+      "role": "valley",
+      "lat": 47.1905607,
+      "lon": 11.857775,
+      "elev": 625,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/way/156215470",
+      "ele_m": 625
+    },
+    {
+      "name": "Rastkogelbahn valley station (Vorderlanersbach)",
+      "role": "mid",
+      "lat": 47.1636727,
+      "lon": 11.7431126,
+      "elev": 1286,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/node/27337827",
+      "ele_m": 1286
+    },
+    {
+      "name": "Möslbahn valley station (Hochschwendberg, Hippach)",
+      "role": "mid",
+      "lat": 47.2059198,
+      "lon": 11.8189032,
+      "elev": 1394,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/node/6140938072",
+      "ele_m": 1394
+    },
+    {
+      "name": "Horbergbahn top station",
+      "role": "mid",
+      "lat": 47.1826316,
+      "lon": 11.8104845,
+      "elev": 1625,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/way/156215470",
+      "ele_m": 1625
+    },
+    {
+      "name": "Finkenberger Almbahn I top station",
+      "role": "mid",
+      "lat": 47.1621455,
+      "lon": 11.8075705,
+      "elev": 1767,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/way/29160845",
+      "ele_m": 1767
+    },
+    {
+      "name": "Penkenjoch (saddle above the Penken gondola)",
+      "role": "top",
+      "lat": 47.1746981,
+      "lon": 11.7866053,
+      "elev": 2017,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/node/7744063591",
+      "note": "Best single point for the main Penken side. Elevation from the terrain model; the OSM node has no ele tag.",
+      "ele_m": 2017
+    },
+    {
+      "name": "Rastkogelbahn top station",
+      "role": "top",
+      "lat": 47.1830116,
+      "lon": 11.7455485,
+      "elev": 2115,
+      "elev_source": "terrain model, about +/-30 m",
+      "source": "https://www.openstreetmap.org/way/29159902",
+      "ele_m": 2115
+    },
+    {
+      "name": "Ahornbahn top station (Filzenboden)",
+      "role": "top",
+      "lat": 47.1365629,
+      "lon": 11.870503,
+      "elev": 1968,
+      "elev_source": "OSM tag",
+      "source": "https://www.openstreetmap.org/way/31892248",
+      "note": "Separate sector on the other side of the valley, not lift-linked to Penken. Elevation from the OSM node's ele tag.",
+      "ele_m": 1968
+    }
+  ],
+  "description": "Mayrhofen is the main ski area of the Zillertal, with the Penken gondola right at the edge of the village and a second gondola, the Ahornbahn, on the other side of town. Penken links with Horberg, Finkenberg, Rastkogel and Eggalm into one big area of 142 km of slopes and 61 lifts, almost nine tenths of it above 1,700 m. Ahorn is a smaller sector of its own, so a day there means going back down to the village and walking or taking the bus to the other lift.",
+  "description_sources": [
+    "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+    "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter"
+  ],
+  "towns": [
+    {
+      "name": "Mayrhofen",
+      "name_ascii": "Mayrhofen",
+      "country": "Austria",
+      "booking_query": "Mayrhofen, Tyrol, Austria",
+      "airbnb_query": "Mayrhofen--Austria",
+      "lift_base": {
+        "name": "Penkenbahn valley station",
+        "lat": 47.1634171,
+        "lon": 11.8606363,
+        "source": "https://www.openstreetmap.org/node/344469170"
+      },
+      "ele_m": null,
+      "confirm": true,
+      "note": "Main town and bed base. Ahornbahn valley station is a short walk away (OSM node 357164672: 47.1603521, 11.8597265); that is the second lift base. Village altitude not read from an official page yet (terrain model gives about 645 m at the Penkenbahn).",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+        "https://www.openstreetmap.org/node/357164672"
+      ]
+    },
+    {
+      "name": "Finkenberg",
+      "name_ascii": "Finkenberg",
+      "country": "Austria",
+      "booking_query": "Finkenberg, Tyrol, Austria",
+      "airbnb_query": "Finkenberg--Austria",
+      "lift_base": {
+        "name": "Finkenberger Almbahn I valley station",
+        "lat": 47.1524988,
+        "lon": 11.8221728,
+        "source": "https://www.openstreetmap.org/way/29160845"
+      },
+      "ele_m": null,
+      "confirm": true,
+      "note": "Finkenberg is its own entry to the area (Finkenberger Almbahnen, linked to the Penken side). Altitude not read from an official page (terrain model about 878 m at the lift).",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+        "https://www.openstreetmap.org/way/29160845"
+      ]
+    },
+    {
+      "name": "Hippach / Schwendau",
+      "name_ascii": "Hippach / Schwendau",
+      "country": "Austria",
+      "booking_query": "Hippach, Tyrol, Austria",
+      "airbnb_query": "Hippach--Austria",
+      "lift_base": {
+        "name": "Horbergbahn valley station (Schwendau)",
+        "lat": 47.1905607,
+        "lon": 11.857775,
+        "source": "https://www.openstreetmap.org/way/156215470"
+      },
+      "ele_m": null,
+      "confirm": true,
+      "note": "Two neighbouring villages north of Mayrhofen, treated as one town in the picker. Lift bases: Horbergbahn (Schwendau, OSM way 156215470) and Möslbahn (Hochschwendberg above Hippach, valley station OSM node 6140938072: 47.2059198, 11.8189032). Booking search for Hippach alone may return few results; try Schwendau too. Search links not yet tested.",
+      "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "sources": [
+        "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+        "https://www.openstreetmap.org/way/156215470",
+        "https://www.openstreetmap.org/node/6140938072"
+      ]
+    }
+  ],
+  "official_stats": {
+    "km": 142,
+    "runs": null,
+    "lifts": 61,
+    "blue": null,
+    "red": null,
+    "black": null,
+    "colour_unit": null,
+    "top_m": null,
+    "town_m": null,
+    "share_above_1700m_pct": 89,
+    "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+    "sources": [
+      "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+      "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter"
+    ],
+    "note": "142 km of slopes and 61 lifts for 'Penken, Ahorn, Rastkogel and Eggalm' (Mayrhofner Bergbahnen, 2026/27). 89% of the slope area is above 1,700 m. No official run count, colour split, top or bottom altitude found on these pages. Colour split to be computed from the built map. Zillertaler Superskipass total (four areas): 546 km, 180 lifts.",
+    "colour_split_confirm": true,
+    "top_confirm": true
+  },
+  "pass_notes": {
+    "currency": "EUR",
+    "source": "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+    "area_pass": "Mayrhofen day ski pass (1 day, 1.5 days): valid only in the Mayrhofner Bergbahnen area (Ahorn, Penken, Finkenberg, Rastkogel, Eggalm). Adult 1 day EUR 82.00 (valid from 08:00; later starts cheaper, cash desk only: from 11:00 EUR 74.00, from 12:00 EUR 61.50, from 14:00 EUR 41.00). Youth (2008-2011) EUR 65.50, child (2012-2020) EUR 37.00. Children born 2021 or later ride free with an adult.",
+    "multi_day": "From 2 days the Zillertaler Superskipass applies automatically: EUR 163.50 for 2 days, 241.00 for 3, 305.50 for 4, 372.50 for 5, 399.00 for 6 (EUR 66.50 a day), 458.50 for 7. Valid 4 Dec 2026 to 11 Apr 2027 on all four Zillertal ski areas (Mayrhofen, Zillertal Arena, Hochzillertal-Hochfuegen-Spieljoch, Hintertux/Zillertal 3000): 546 km, 180 lifts. Passes up to 1.5 days exist only for the single areas.",
+    "ski_bus": "Ski buses in the Zillertal are free with the ski pass (operator's wording).",
+    "pedestrians": "Foot passengers: Ahornbahn/Penkenbahn return EUR 40.00; separate flexi tickets for walkers.",
+    "season_pass": "Season Pass Mayrhofen EUR 925.00; Zillertaler Superskipass season pass EUR 1,141.00; Snow Card Tirol EUR 1,227.00 (cash desk only).",
+    "pass_for_app": "Mayrhofen-only pass = this area. A group staying 2 or more days gets the Superskipass automatically, which also covers the other three Zillertal areas; the app only maps Mayrhofen.",
+    "epic_pass": "The operator's page has an 'Epic Pass' heading (Skiing in Mayrhofen-Hippach and throughout the Zillertal) but the text behind it was not readable. Not recorded as fact.",
+    "epic_confirm": true,
+    "prices_note": "Prices read 6 Dec 2026 from the operator's page; incl. 10% VAT; chip card deposit EUR 2.00."
+  },
+  "currency_note": "EUR as shown on the operator's price page (incl. 10% VAT).",
+  "flags_for_area_head": [
+    "Ahorn is not lift-linked to Penken: routing must treat it as its own sector, with a walk/bus link back through Mayrhofen. Ahornbahn valley station OSM node 357164672 is roughly 350 m from the Penkenbahn valley station (47.1603521,11.8597265 vs 47.1634171,11.8606363).",
+    "Ahorn season: Ahornbahn 12 Dec 2026 to 4 Apr 2027; the intro text of the page says the whole season runs to 11 Apr. The row figure (4 Apr) is used; confirm before release.",
+    "Möslbahn has shorter dates (12 Dec 2026 to 4 Apr 2027) than the Horbergbahn; between 4 and 11 Dec the Horberg slopes are served by the Horbergbahn alone.",
+    "Mid-mountain lifts: the operator lists lift opening hours as one line for the whole ski area (08:30 or 08:00 to 16:00), so per-lift hours on the slopes come from E2/the live feed; the cable car stations run to 17:00 with last ascent 16:30 (Möslbahn 16:00).",
+    "Epic Pass: a heading on the page only; unconfirmed.",
+    "Town altitudes (ele_m) left null with confirm: no official figure read yet. Weather-point elevations are terrain-model values (about +/-30 m) except the Ahornbahn top (OSM tag).",
+    "Overpass was unavailable on 6 Dec 2026 (overpass-api.de refused connections; one mirror answered with a database error). Coordinates come from Nominatim and the OSM API (way/node reads) instead; nothing was taken from a blocked source."
+  ],
+  "sources": [
+    "https://www.mayrhofen.at/en/mountopolis/winter/ski-pass-prices-opening-hours",
+    "https://www.mayrhofen.at/en/stories/prices-and-opening-hours-winter",
+    "https://www.mayrhofen.at/robots.txt",
+    "https://www.openstreetmap.org/node/344469170",
+    "https://www.openstreetmap.org/way/31892248",
+    "https://www.openstreetmap.org/way/29160845",
+    "https://www.openstreetmap.org/way/156215470",
+    "https://www.openstreetmap.org/way/29159902",
+    "https://www.openstreetmap.org/node/7744063591",
+    "https://api.open-meteo.com/v1/elevation"
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "area": "gudauri",
+  "checked": "2026-12-06",
+  "tz": "Asia/Tbilisi",
+  "method": "Thin data. Web fetch/search only. overpass-api.de refused the connection (curl error 7, port 443) on 6 Dec 2026, so no OSM sweep; no workaround used. No operator (M.T.A.) 2026/27 page was readable: gudauri.ski shows the 2025/26 season, /tickets is 404. Closing date, lift hours and pass terms for 2026/27 are not confirmed from the operator itself.",
+  "season": {
+    "opens": "2026-12-20",
+    "closes": null,
+    "closes_approx": "2027-04-18",
+    "staged": false,
+    "note": "Operator M.T.A. (Mountain Trails Agency) announced 28 Oct 2026 that the 2026/27 season opens 20 Dec 2026 (opening event 15:00 that day), reported by madloba.info (the operator's own page was not read). Madloba gives no closing date, only late April. skiresort.com shows 20 Dec 2026 to 18 Apr 2027. Close of about 18 Apr 2027 therefore comes from an aggregator.",
+    "source": "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/",
+    "sources": [
+      "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/",
+      "https://www.skiresort.com/en/ski-resort/gudauri/"
+    ],
+    "confirm": true,
+    "confirm_note": "Closing date is aggregator-only; read it from M.T.A. when published."
+  },
+  "seasons": [
+    {
+      "sub_area": "Gudauri",
+      "opens": "2026-12-20",
+      "closes": "2027-04-18",
+      "source": "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/",
+      "sources": [
+        "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/",
+        "https://www.skiresort.com/en/ski-resort/gudauri/"
+      ],
+      "note": "Opens 20 Dec per operator announcement (via madloba.info). Closing about 18 Apr is from skiresort.com, not the operator. Kobi gondolas and Kikilo lifts have no separate dates found; assume same season.",
+      "confirm": true,
+      "confirm_note": "Closing date and any staged opening of upper lifts unconfirmed."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Season dates 2026/27",
+      "values": [
+        {
+          "value": "2026-12-20 to late April (no day given)",
+          "source": "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/",
+          "kind": "operator announcement via news/FAQ site"
+        },
+        {
+          "value": "2026-12-20 to 2027-04-18",
+          "source": "https://www.skiresort.com/en/ski-resort/gudauri/",
+          "kind": "aggregator"
+        },
+        {
+          "value": "2027-01-02 to 2027-04-11",
+          "source": "https://www.skiinfo.fr/mtskheta-mtianeti-region/gudauri/forfaits-de-ski.html",
+          "kind": "aggregator, appears to be a placeholder estimate"
+        },
+        {
+          "value": "2026-12-19 and 2026-12-20 on two pages",
+          "source": "https://www.snow-forecast.com/resorts/Gudauri",
+          "kind": "aggregator (from search summary)"
+        }
+      ],
+      "settled": "2026-12-20 opening; closing about 2027-04-18 (confirm)",
+      "why": "The operator M.T.A. is the source for 20 Dec. The 2 Jan to 11 Apr aggregator dates are not trusted."
+    },
+    {
+      "what": "Area size (km of pistes)",
+      "values": [
+        {
+          "value": "34.8 km (4.6 easy / 19.4 intermediate / 10.8 difficult)",
+          "source": "https://www.skiresort.com/en/ski-resort/gudauri/"
+        },
+        {
+          "value": "about 36.8 km marked slopes",
+          "source": "https://peakvisor.com/ski/georgia/mtskheta-mtianeti/gudauri/live"
+        },
+        {
+          "value": "52 km, 26 runs, longest 9 km",
+          "source": "https://www.skiinfo.fr/mtskheta-mtianeti-region/gudauri/station-de-ski"
+        },
+        {
+          "value": "52 km",
+          "source": "https://www.onthesnow.co.uk/mtskheta-mtianeti-region/gudauri/season-passes.html"
+        },
+        {
+          "value": "70 km 'Total Trails' / 'Total Groomed Area', 15 lift systems (2025/26 page)",
+          "source": "https://gudauri.ski/",
+          "kind": "operator-linked site"
+        },
+        {
+          "value": "more than 76 km, 18 lifts in one place and 15 in another",
+          "source": "https://en.wikipedia.org/wiki/Gudauri"
+        }
+      ],
+      "settled": null,
+      "why": "Not picked, by instruction. The build measures it from the map. Published figures run 34.8 to 76 km."
+    },
+    {
+      "what": "Number of lifts",
+      "values": [
+        {
+          "value": "15",
+          "source": "https://gudauri.ski/"
+        },
+        {
+          "value": "15 in table, 18 in text",
+          "source": "https://en.wikipedia.org/wiki/Gudauri"
+        },
+        {
+          "value": "17 (plus 3 moving carpets)",
+          "source": "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/"
+        }
+      ],
+      "settled": null,
+      "why": "Left for E2 / the map."
+    },
+    {
+      "what": "Base and top elevation",
+      "values": [
+        {
+          "value": "1993 m to 3276 m",
+          "source": "https://www.skiresort.com/en/ski-resort/gudauri/"
+        },
+        {
+          "value": "2200 m base, 3276 m top (Sadzele)",
+          "source": "https://gudauri.ski/"
+        },
+        {
+          "value": "lowest station Pirveli 1990 m, top Sadzele 3279 m",
+          "source": "https://en.wikipedia.org/wiki/Gudauri"
+        }
+      ],
+      "settled": null,
+      "why": "Top is about 3276-3279 m everywhere; base differs by whether the village (2200 m) or the Pirveli station (about 1990 m) is meant."
+    },
+    {
+      "what": "Lift hours",
+      "values": [
+        {
+          "value": "10:00-17:00",
+          "source": "https://gudauri.ski/",
+          "kind": "2025/26 page"
+        },
+        {
+          "value": "10:00-16:00, 09:00-17:00 in warmer season",
+          "source": "https://en.wikipedia.org/wiki/Gudauri"
+        }
+      ],
+      "settled": null,
+      "why": "No 2026/27 operator hours found."
+    }
+  ],
+  "lifts_default": {
+    "opens": "10:00",
+    "closes": "17:00",
+    "spring_closes": null,
+    "note": "Only operator-linked figure found: 10:00-17:00 on gudauri.ski (2025/26 page). Wikipedia says 10:00-16:00 normally, 09:00-17:00 in the warmer season. Treat as a default and confirm; per-lift hours not found.",
+    "source": "https://gudauri.ski/",
+    "sources": [
+      "https://gudauri.ski/",
+      "https://en.wikipedia.org/wiki/Gudauri"
+    ],
+    "confirm": true,
+    "confirm_note": "2025/26 figure; no 2026/27 hours published that we could read. Night skiing may run on Pirveli at peak weekends (same page)."
+  },
+  "weather_point": {
+    "name": "Gudauri village (mid-mountain base)",
+    "lat": 42.47583,
+    "lon": 44.47861,
+    "ele_m": 2196,
+    "source": "https://en.wikipedia.org/wiki/Gudauri",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gudauri"
+    ],
+    "note": "Village coordinates and 2196 m from Wikipedia. Another source gives 42.47797, 44.47616. Not a lift station. Prefer a lift station once OSM or the operator gives coordinates (for example the Sadzele or Kobi-Gudauri stations).",
+    "confirm": true
+  },
+  "weather_points": [
+    {
+      "name": "Gudauri village",
+      "role": "mid",
+      "lat": 42.47583,
+      "lon": 44.47861,
+      "elev": 2196,
+      "source": "https://en.wikipedia.org/wiki/Gudauri",
+      "confirm": true
+    },
+    {
+      "name": "Pirveli lift base (lowest station)",
+      "role": "valley",
+      "lat": null,
+      "lon": null,
+      "elev": 1990,
+      "source": "https://en.wikipedia.org/wiki/Gudauri",
+      "confirm": true,
+      "confirm_note": "Elevation only; no coordinates found."
+    },
+    {
+      "name": "Sadzele chairlift base",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": 2795,
+      "source": "https://skiresort.info/ski-resort/gudauri/ski-lifts/l96789",
+      "confirm": true,
+      "confirm_note": "Elevation from skiresort.info lift page (via search summary); no coordinates."
+    },
+    {
+      "name": "Sadzele top station",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "elev": 3276,
+      "source": "https://www.skiresort.com/en/ski-resort/gudauri/",
+      "confirm": true,
+      "confirm_note": "3276 m skiresort.com, 3279 m Wikipedia; no coordinates."
+    },
+    {
+      "name": "Khada Hut area (Soliko lift top)",
+      "role": "mid",
+      "lat": 42.486148,
+      "lon": 44.502356,
+      "elev": null,
+      "source": "https://wanderlog.com/place/details/2882172/khada-hut-khizhina",
+      "confirm": true,
+      "confirm_note": "Coordinates from an aggregator map link, see huts.json."
+    },
+    {
+      "name": "Kobi Pass (top of Kobi-Gudauri 2)",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "elev": 2900,
+      "source": "https://wander-lush.org/kobi-gudauri-cable-car/",
+      "confirm": true,
+      "confirm_note": "Elevation from a search summary; no coordinates."
+    },
+    {
+      "name": "Kobi Valley gondola station",
+      "role": "valley",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "source": "https://www.poma.net/en/work/gudauri-kobi-valley-lift-georgia/",
+      "confirm": true,
+      "confirm_note": "Nothing numeric found."
+    },
+    {
+      "name": "Kudebi lift area",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "source": "https://gudauri.ski/",
+      "confirm": true,
+      "confirm_note": "Named on operator-linked page; nothing numeric."
+    },
+    {
+      "name": "New Gudauri (Kikilo / New Gudaura side)",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "source": "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+      "confirm": true,
+      "confirm_note": "Nothing numeric."
+    },
+    {
+      "name": "Gudaura gondola station",
+      "role": "valley",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "source": "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+      "confirm": true,
+      "confirm_note": "Nothing numeric."
+    }
+  ],
+  "weather_points_note": "Only 2 of 10 have coordinates; the rest need an OSM pass (overpass-api.de was refused) or operator data. Do not use unfilled rows. Open-Meteo best_match outside the regional high-res models uses 'global models only' (ICON, GFS, ECMWF IFS) per the Open-Meteo docs (https://open-meteo.com/en/docs); Georgia/Caucasus is not named there, so expect global models (coarse, about 9-25 km), which matters on a steep mountain site.",
+  "description": "Gudauri is Georgia's main ski resort, high in the Greater Caucasus along the Georgian Military Road, about two hours north of Tbilisi. The slopes sit mostly above the tree line, from the village at about 2200 m up to the Sadzele top near 3280 m, with gondolas that link over to the Kobi side. Season runs from late December to April, and the area is thin on published data compared with the Alps.",
+  "description_sources": [
+    "https://en.wikipedia.org/wiki/Gudauri",
+    "https://gudauri.ski/",
+    "https://www.skiresort.com/en/ski-resort/gudauri/"
+  ],
+  "towns": [
+    {
+      "name": "Gudauri",
+      "name_ascii": "Gudauri",
+      "country": "Georgia",
+      "booking_query": "Gudauri, Georgia",
+      "airbnb_query": "Gudauri--Georgia",
+      "lift_base": {
+        "name": "Gudaura gondola / Pirveli area",
+        "lat": null,
+        "lon": null,
+        "source": null
+      },
+      "ele_m": 2196,
+      "note": "Main resort village. ele_m from Wikipedia. Lift base coordinates not found (no OSM).",
+      "source": "https://en.wikipedia.org/wiki/Gudauri",
+      "confirm": true
+    },
+    {
+      "name": "New Gudauri",
+      "name_ascii": "New Gudauri",
+      "country": "Georgia",
+      "booking_query": "New Gudauri, Georgia",
+      "airbnb_query": "New-Gudauri--Georgia",
+      "lift_base": {
+        "name": "New Gudaura / Kikilo lifts",
+        "lat": null,
+        "lon": null,
+        "source": null
+      },
+      "ele_m": null,
+      "note": "Newer hotel zone beside the area; named on gudauri.ski. Altitude and booking-search results not tested.",
+      "source": "https://gudauri.ski/",
+      "confirm": true
+    }
+  ],
+  "official_stats": {
+    "km": null,
+    "km_published": [
+      {
+        "km": 34.8,
+        "source": "https://www.skiresort.com/en/ski-resort/gudauri/",
+        "kind": "aggregator"
+      },
+      {
+        "km": 36.8,
+        "source": "https://peakvisor.com/ski/georgia/mtskheta-mtianeti/gudauri/live",
+        "kind": "aggregator"
+      },
+      {
+        "km": 52,
+        "source": "https://www.skiinfo.fr/mtskheta-mtianeti-region/gudauri/station-de-ski",
+        "kind": "aggregator"
+      },
+      {
+        "km": 70,
+        "source": "https://gudauri.ski/",
+        "kind": "operator-linked, 2025/26"
+      },
+      {
+        "km": 76,
+        "source": "https://en.wikipedia.org/wiki/Gudauri",
+        "kind": "Wikipedia, 'more than 76'"
+      }
+    ],
+    "runs": null,
+    "runs_published": [
+      {
+        "runs": 26,
+        "source": "https://www.skiinfo.fr/mtskheta-mtianeti-region/gudauri/station-de-ski"
+      }
+    ],
+    "lifts": null,
+    "lifts_published": [
+      {
+        "lifts": 15,
+        "source": "https://gudauri.ski/"
+      },
+      {
+        "lifts": 15,
+        "source": "https://en.wikipedia.org/wiki/Gudauri",
+        "note": "also says 18"
+      },
+      {
+        "lifts": 17,
+        "source": "https://www.skiresort.com/en/ski-resort/gudauri/ski-lifts/",
+        "note": "plus 3 moving carpets; total length 22.6 km"
+      }
+    ],
+    "top_m": 3276,
+    "bottom_m": null,
+    "source": "https://gudauri.ski/",
+    "confirm": true,
+    "confirm_note": "No figure chosen on purpose; the build measures km from the map."
+  },
+  "pass_notes": {
+    "text": "M.T.A. (Mountain Trails Agency) runs Gudauri, Bakuriani, Goderdzi and Mestia. Reported 2026/27 adult one-day price at Gudauri: 90 GEL for Georgian citizens, 120 GEL for foreigners (70 GEL last season). Reported season pass valid at all Georgian resorts: 1,000 GEL (650 last season). Prices are from a news report, not the operator page. Whether the Kobi gondolas need a separate ticket was not found.",
+    "sources": [
+      "https://sovanews.tv/en/2026/11/18/skiing-in-georgia-set-to-become-more-expensive/",
+      "https://madloba.info/en/faq/ski-and-spa-resorts/when-does-the-ski-season-start-in-georgia/",
+      "https://www.skiresort.com/en/ski-resort/gudauri/"
+    ],
+    "confirm": true,
+    "confirm_note": "Operator price page not read; check the Kobi gondola ticket."
+  },
+  "currency": {
+    "code": "GEL",
+    "source": "https://www.skiresort.com/en/ski-resort/gudauri/",
+    "confirm": true,
+    "confirm_note": "Operator price page was not readable (gudauri.ski/tickets 404). GEL is how skiresort.com and the news report quote the M.T.A. day ticket (aggregator shows 120 GEL main-season adult). Check on the operator page."
+  },
+  "flags_for_area_head": [
+    "Thin data: no operator 2026/27 page read; closing date, hours and prices rest on a news report and aggregators.",
+    "Size disagrees (34.8 / 36.8 / 52 / 70 / 76 km); none chosen, build measures it.",
+    "OSM (overpass-api.de) refused connection; weather point coordinates mostly missing, lift station coordinates need an OSM pass later.",
+    "Season: operator 20 Dec 2026 vs aggregator 2 Jan to 11 Apr; operator trusted.",
+    "Kikilo: skiresort.com lists one Kikilo (2023 chair); Wikipedia says Kikilo 1 and 2 plus New Gudaura. Not confirmed as new for 2026/27.",
+    "Open-Meteo best_match likely global models only here (coarse).",
+    "No avalanche bulletin searched (E5)."
+  ]
+}

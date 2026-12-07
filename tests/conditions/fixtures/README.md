@@ -52,3 +52,16 @@ robots.txt disallows automated access. The plan's rules (section 7) don't allow 
 they are NOT in the repo: they are held outside it in `.worktrees/held-fixtures/conditions-meteofrance-bra/` until the
 owner decides. The content is Licence Ouverte 2.0; the issue is only how it was fetched. Once the owner creates the
 Météo-France API account, take fresh BRA fixtures through the API instead. The French `.json` files (EAWS aggregate) stay.
+
+## Five-more-areas fixtures (6 Dec 2026, agent C)
+
+| Fixture | Valid | Issued | Max danger | Region IDs | Source URL |
+|---|---|---|---|---|---|
+| `slf-caamlv6.json` | 2026-12-06 17:00 – 12-07 17:00 local | 2026-12-06T16:00Z | 2 | CH-4222, CH-4224, CH-7121, CH-7122, CH-1312 | https://aws.slf.ch/api/bulletin/caaml/v5/en/json (SLF, CC BY 4.0) |
+| `it23-caamlv6.json` | 2026-12-07 (00:00–24:00 local) | 2026-12-06T16:00Z | 2 | IT-23-AO-* (whole file) | https://bollettini.aineva.it/albina_files/latest/IT-23_en_CAAMLv6.json (AINEVA, CC BY 4.0) |
+| `test-at-ch-calm.json` | 2026-12-06 17:00 – 12-07 17:00 local | 2026-12-06T16:00Z (both) | 2 | AT-07-12, AT-07-13 (Euregio), CH-7121 (SLF) | https://avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json + the SLF file above |
+| `test-at-ch.region.json` | the two-country fixture area (not a real area; `countries: ["AT","CH"]`, `avalanche.source: ["euregio","slf"]`) | | | | |
+
+Changes: SLF: of the 133 bulletins only those for the regions listed were kept, each unchanged. Euregio: only the bulletin covering AT-07-12/13 kept, unchanged. IT-23: unchanged file.
+| `ischgl-samnaun-calm.json` | same bulletins as `test-at-ch-calm.json` (a copy so the area can be opened with `?dev=1&cond=ischgl-samnaun-calm`) | 2026-12-06T16:00Z (both) | 2 | AT-07-12 "Silvretta East", AT-07-13 "Samnaun Mountains" (Euregio), CH-7121 "Samnaun" (SLF) | same as `test-at-ch-calm.json` |
+| `zermatt-cervinia-calm.json` | the real 6 Dec 2026 bulletins, cut from `slf-caamlv6.json` and `it23-caamlv6.json` (unchanged bulletins) so the area opens with `?dev=1&cond=zermatt-cervinia-calm` | 2026-12-06T16:00Z (SLF), 2026-12-06T23:00Z (AINEVA) | 2 | CH-4222, CH-4224, IT-23-AO-20, IT-23-AO-24 | same sources as those two files |

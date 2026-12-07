@@ -26,6 +26,23 @@ function skiarlberg(body,kind){let html=body;if(/^\s*\{/.test(body)){try{html=JS
   out.push({kind:k,id,no,name:no?name.slice(no.length).trim():name,open:st==='open'?true:st==='closed'?false:null,state:st,hrs:k==='lifts'?hrsOf(cell(b,'uptime')):'',type:cell(b,'type'),diff:k==='slopes'?cell(b,'difficulty'):''})}
  return out}
 
+// Silvretta Arena Ischgl/Samnaun: https://www.ischgl.com/en/winter/silvretta-arena/open-facilities (lifts) and ?type=slope (runs),
+// server-rendered accordion, one .facilities-accordion-item per lift or run: status icon (status-icon--open / --closed), the lift
+// code (A1, L2...) or run number (1, 1a...) as the last plain <span> of the type cell, the name (h5) and the map button's
+// focus=L_32800_group / R_32713_group (kept as written: it is the id in the research). An id that appears twice (L_34464: L1
+// double-decker, L2 Luftseilbahn) gets "#code" after its first row. Operating hours sit in the item's panel ("Operating hours
+// 08:30 - 16:00"); they are kept only while the item is open. A lift's panel also lists the runs it serves: only the item
+// headers are read, so those nested rows never count.
+function ischgl(html,kind){const out=[],seen=new Set();
+ for(const it of String(html||'').split(/<div class="accordion-item facilities-accordion-item">/).slice(1)){
+  const i=it.indexOf('accordion-collapse'),head=i<0?it:it.slice(0,i),body=i<0?'':it.slice(i),nm=head.match(/<h5[^>]*>([\s\S]*?)<\/h5>/);if(!nm)continue;
+  const open=/status-icon--open/.test(head)?true:/status-icon--closed/.test(head)?false:null,typ=head.match(/grid__typ">([\s\S]*?)<\/div>/),
+   sp=typ?[...typ[1].matchAll(/<span>([^<]*)<\/span>/g)].map(m=>un(m[1])).filter(Boolean):[],label=sp.length?sp[sp.length-1]:'';
+  let id=(head.match(/focus=([LR]_\d+(?:_group)?)/)||[])[1]||null;if(id){if(seen.has(id))id+='#'+label;seen.add(id)}
+  const k=kind||(id&&id[0]==='L'?'lifts':'slopes'),hm=body.match(/Operating hours[\s\S]{0,200}?(\d{1,2}[:.]\d\d\s*[-\u2013]\s*\d{1,2}[:.]\d\d)/);
+  out.push({kind:k,id,no:label,name:un(nm[1]),open,state:open===true?'open':open===false?'closed':'',hrs:open&&hm?hrsOf(hm[1]):''})}
+ return out}
+
 // Tignes–Val d'Isère: Lumiplan's Lumiplay JSON (public.lumiplay.link .../dynamicPoiData), both resorts in one call. Items
 // carry the stable Lumiplan id, openingStatus and today's real hours. OPEN* = open; FORECAST* / DELAYED* = planned to
 // open today (open, later); STOPPED*, CLOSED*, OUT_OF_PERIOD* = closed; NONE = no information.
@@ -90,5 +107,89 @@ function match3v(rows,things,cfg){cfg=cfg||{};const valleyOf=new Map(),idx=new M
   (t.kind==='lifts'?out.lifts:out.runs).set(t.i,c[0]);c.forEach(x=>out.used.add(x))});
  return out}
 
-return{skipasslivigno,skiarlberg,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un}})();
+// Paradiski (La Plagne + Les Arcs): two sources, read once a day by the trip API only (plan section 7: both tourist offices' terms
+// restrict reuse). (1) The Lumiplay map feed .../map/<id>/dynamicPoiData (two shapes, see paradiskiLumi): rows {src:'lumi', kind, id} matched by the Lumiplay id
+// (lifts_official lumiplan_id): La Plagne lifts and runs, and (shape B) the Les Arcs lifts too. (2) Les Arcs: the lesarcs.com page (server-rendered; per sector an accordion of li.LiveSkiLiftItem, data-item-type lift /
+// trail, name, opening times, LiveSkiLiftItem-status data-status): rows {src:'arcs', kind, valley: sector, name, type|diff}, matched by
+// sector + name (match3v). data-is-open is true on every trail even when closed: only data-status counts ("closed"; the value for an
+// open item was not seen yet, 6 Dec 2026, pre-season: "open" is read as open, anything else as no information).
+function paradiskiLumi(body){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ const out=[];
+ // shape B (served from 6 Dec 2026 evening): {items:[{id, openingStatus, operating}], totals}: one flat list of every poi of the map, La Plagne and
+ // Les Arcs, lifts and runs together; the kind is not in this reply (ids are unique across the map), so kind is ''. Shape A (earlier the same
+ // day): {poi:[{id, lifts:[...], trails:[...]}]}, La Plagne only, with the kind. The same URL has served both: read either.
+ if(j&&Array.isArray(j.items))j.items.forEach(it=>{if(it&&it.id!=null)out.push({src:'lumi',kind:'',id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:''})});
+ else((j&&j.poi)||[]).forEach(s=>[['lifts','lifts'],['trails','slopes']].forEach(([k,kind])=>(s[k]||[]).forEach(it=>{
+  const t=(it.openings||[])[0];out.push({src:'lumi',kind,id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:typeof t==='string'?t:''})})));
+ return out}
+const PD_ICON=[[/funicular|gondola|cabin|cable/,'g'],[/chairlift|chair/,'c'],[/carpet|tapis/,'m'],[/tow|drag|button|platter|surface|ski-?lift/,'s']];
+function paradiskiArcs(html){const h=String(html||''),out=[],marks=[...h.matchAll(/LiveSkiLiftsSector-name[^>]*>([^<]*)<|<li class="LiveSkiLiftItem"/g)];let sector='';
+ marks.forEach((m,k)=>{if(m[1]!==undefined){sector=un(m[1]).trim();return}
+  const seg=h.slice(m.index,k+1<marks.length?marks[k+1].index:h.length),ty=(seg.match(/data-item-type="(\w+)"/)||[])[1],nm=seg.match(/LiveSkiLiftItem-name">([^<]*)</);if(!nm||!sector)return;
+  const tm=[...seg.matchAll(/<time datetime="(\d{1,2}):(\d\d)"/g)],hrs=tm.length>=2?`${tm[0][1].padStart(2,'0')}:${tm[0][2]} - ${tm[1][1].padStart(2,'0')}:${tm[1][2]}`:'';
+  const st=(seg.match(/LiveSkiLiftItem-status"\s+data-status="([^"]*)"/)||[])[1]||'',open=st==='closed'?false:st==='open'?true:null;
+  if(ty==='lift'){const ic=(seg.match(/#([a-z-]+?)(?:-fill)?"/)||[])[1]||'',t=(PD_ICON.find(([re])=>re.test(ic))||[])[1]||'';out.push({src:'arcs',kind:'lifts',valley:sector,name:un(nm[1]).trim(),open,state:st,hrs,type:t})}
+  else if(ty==='trail'&&/DOWNHILL_SKIING/.test(seg)){const c=(seg.match(/data-trail-color="(\w+)"/)||[])[1]||'';out.push({src:'arcs',kind:'slopes',valley:sector,name:un(nm[1]).trim(),open,state:st,hrs,diff:{green:'G',blue:'B',red:'R',black:'K'}[c]||''})}});
+ return out}
+
+// Zermatt-Cervinia: two sources with two rates (plan section 7, Q2).
+// (1) Cervino S.p.A.: https://www.cervinia.it/en/impianti, a Nuxt page with no data clause or robots file: read every 10 minutes. The page's data is
+// window.__NUXT__=(function(a,b,...){return{...impianti:{SECTEUR:[{"@attributes":{nom:" VALTOURNENCHE"},REMONTEE:[{"@attributes":{nom,etat,type,msg,attente}}],
+// PISTE:[{"@attributes":{nom:"10 Du Col",etat,type,niveau,...}}]}...]}}}("",...)): minified, repeated strings are parameters, so values are looked up in the
+// call's argument list (read as data, never evaluated). Only the Italian sectors are returned (VALTOURNENCHE, CERVINIA IMPIANTI, CERVINIA PISTE): the ZERMATT,
+// Liaison, CHAMOIS and TORGNON sectors are other companies' lifts or links, and the Zermatt copy is deliberately NOT used (matterhornparadise.ch's terms restrict
+// reuse; cervinia.it's copy would get around them). etat "F" = closed; the open code was not seen before the season (6-7 Dec 2026): only a code read as open in
+// CZ_OPEN is open, any other unknown code is no information (null), never open. Runs carry the official number as the name's first word ("10 Du Col", "5A ...").
+const CZ_OPEN=/^(O|OUVERT|A|OPEN)$/i,CZ_SHUT=/^(F|FERME|C|CLOSED)$/i,CZ_SECTORS=/^\s*(VALTOURNENCHE|CERVINIA\s+(IMPIANTI|PISTE))\s*$/i;
+function cervinoImpianti(html){const h=String(html||''),i=h.indexOf('window.__NUXT__=(function(');if(i<0)return[];
+ const e=h.indexOf('</scr'+'ipt>',i),sc=h.slice(i,e<0?h.length:e),pe=sc.indexOf('){return '),k=sc.lastIndexOf('}(');if(pe<0||k<pe)return[];
+ const params=sc.slice(sc.indexOf('(function(')+10,pe).split(',').map(x=>x.trim()),body=sc.slice(pe+8,k),argText=sc.slice(k+2).replace(/\)\)\s*;?\s*$/,'');
+ const args=[];{let d='',q=false,esc=false;for(const ch of argText){if(q){d+=ch;if(esc)esc=false;else if(ch==='\\')esc=true;else if(ch==='"')q=false;continue}
+  if(ch==='"'){q=true;d+=ch}else if(ch===','){args.push(d.trim());d=''}else d+=ch}args.push(d.trim())}
+ const lit=t=>{if(t==null)return'';if(t[0]==='"'){try{return JSON.parse(t)}catch(x){return t.slice(1,-1)}}if(t==='void 0'||t==='null')return'';if(t==='!0')return'true';if(t==='!1')return'false';return t};
+ const env=new Map();params.forEach((n,j)=>env.set(n,lit(args[j])));
+ const V='("(?:[^"\\\\]|\\\\.)*"|[A-Za-z_$][\\w$]*|-?\\d+(?:\\.\\d+)?)',val=t=>t[0]==='"'?lit(t):env.has(t)?env.get(t):t;
+ const at=body.indexOf('impianti:{SECTEUR:');if(at<0)return[];
+ const re=new RegExp('\\{"@attributes":\\{nom:'+V+'\\}(?=,)|\\{"@attributes":\\{nom:'+V+',etat:'+V+',type:'+V+'(?:,niveau:'+V+')?,msg:','g'),out=[];let sector='';
+ re.lastIndex=at;let m;while((m=re.exec(body))){if(m[1]!==undefined){sector=un(val(m[1]));continue}
+  if(!CZ_SECTORS.test(sector))continue;const nom=un(val(m[2])).trim(),st=String(val(m[3])).trim(),ty=String(val(m[4])).trim(),nv=m[5]!==undefined?String(val(m[5])).trim():null;
+  const open=CZ_OPEN.test(st)?true:CZ_SHUT.test(st)?false:null;
+  if(nv===null)out.push({src:'cervino',kind:'lifts',sector:sector.trim(),no:'',name:nom,open,state:st,hrs:'',type:ty});
+  else{const n=nom.match(/^(\d+(?:\.\d+)?[A-Za-z]{0,3})\s+(.*)$/)||nom.match(/^(\d+(?:\.\d+)?[A-Za-z]{0,3})$/);
+   out.push({src:'cervino',kind:'slopes',sector:sector.trim(),no:n?n[1].replace(/\.0+$/,''):'',name:n&&n[2]?n[2].trim():n?'':nom,open,state:st,hrs:'',diff:{B:'B',R:'R',N:'K'}[nv]||''})}}
+ return out}
+// (2) Zermatt Bergbahnen (matterhornparadise.ch): GET /en/facility-tab?tab=<id>&date= answers {"html": fragment, "success": true}; one tab per sector (3000412 Gornergrat,
+// 3000415 Sunnegga-Rothorn, 3000416 Matterhorn Glacier Paradise-Schwarzsee; the Italian tabs 3000413 / 3000414 are not read). Its terms restrict public or
+// commercial reuse without written consent, so this is read ONCE A DAY by the trip API only, with a credit (owner decision on Q2, plan section 7). Each facility is
+// an accordion item with a numeric id (accordion-liftsHeading<id>, slopesHeading<id>), a name, a state dot (is-closed; the open class was not seen before the
+// season: only is-open is open, anything else is no information) and today's hours. Rows {src:'zbag', kind, id, sector, name, open, state, hrs}.
+function matterhornTab(body,sector){let h=String(body||'');if(/^\s*\{/.test(h)){try{h=JSON.parse(h).html||''}catch(x){h=''}}
+ const out=[],parts=h.split(/<div class="accordion-header" id="accordion-(lifts|slopes)Heading(\d+)">/);
+ for(let k=1;k+2<parts.length+0;k+=3){const kind=parts[k],id=parts[k+1],seg=parts[k+2],nm=seg.match(/facilities-collapse-item__name">([^<]*)</);if(!nm)continue;
+  const dot=(seg.match(/facilities-collapse-item__dot is-(\w+)/)||[])[1]||'',txt=un((seg.match(/facilities-collapse-item__text">([^<]*)</)||[])[1]||'').trim(),
+   open=dot==='open'&&/^open/i.test(txt)?true:dot==='closed'?false:null,hr=seg.match(/<span>\s*(\d{1,2}:\d\d\s*-\s*\d{1,2}:\d\d)\s*<\/span>/);
+  const name=un(nm[1]).trim(),no=kind==='slopes'?(name.match(/^(\d+[a-z]?)\s/i)||[])[1]||'':'';
+  out.push({src:'zbag',kind,id,sector:sector||'',no,name:no?name.slice(no.length).trim():name,open,state:dot||txt.toLowerCase(),hrs:open&&hr?hrsOf(hr[1]):''})}
+ return out}
+
+// Matching for Zermatt-Cervinia (pure, so it is testable): items = both sources' rows; lifts = [{i, name}], runs = [{i, name, no, area}] of the map; cfg = region.json live.
+// Lifts by name through cfg.liftAlias (cervinia.it name -> map name) and cfg.zermattAlias (Zermatt facility name -> map name), compared without accents, case or
+// punctuation; cfg.rail [{lift, legs:[facility names]}]: the rack railway is open when every leg is, closed when every leg has an answer and one is closed.
+// Italian runs by sector (cfg.runSectors: map sub-area -> cervinia.it sector) + the official number, and the name where the number is ambiguous; Zermatt runs are
+// not matched (the Zermatt page lists none before the slopes open: the shape of a slope row is not known yet).
+function matchZC(items,lifts,runs,cfg){cfg=cfg||{};const nrm=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),
+ L=new Map(lifts.map(o=>[nrm(o.name),o.i])),out={lifts:new Map(),runs:new Map(),used:new Set()},
+ amap=al=>{const m=new Map();Object.entries(al||{}).forEach(([k,v])=>m.set(nrm(k),nrm(v)));return m},ia=amap(cfg.liftAlias),za=amap(cfg.zermattAlias);
+ items.forEach(x=>{if(x.kind!=='lifts')return;const t=(x.src==='zbag'?za:ia).get(nrm(x.name)),i=t!=null?L.get(t):undefined;if(i==null)return;out.lifts.set(i,x);out.used.add(x)});
+ (cfg.rail||[]).forEach(g=>{const i=L.get(nrm(g.lift));if(i==null)return;const legs=g.legs.map(n=>items.find(x=>x.src==='zbag'&&x.kind==='lifts'&&nrm(x.name)===nrm(n)));
+  if(legs.some(x=>!x||x.open==null))return;legs.forEach(x=>out.used.add(x));const open=legs.every(x=>x.open);
+  out.lifts.set(i,{src:'zbag',kind:'lifts',name:g.lift,open,state:open?'open':'closed',hrs:open?legs[0].hrs||'':''})});
+ const sect=cfg.runSectors||{},nno=n=>String(n==null?'':n).toLowerCase().replace(/\.0+$/,''),cnt=new Map();
+ runs.forEach(r=>{const k=r.area+'|'+nno(r.no);cnt.set(k,(cnt.get(k)||0)+1)});
+ runs.forEach(r=>{const sc=sect[r.area];if(!sc||r.no==null||r.no==='')return;const no=nno(r.no),c=items.filter(x=>x.src==='cervino'&&x.kind==='slopes'&&nrm(x.sector)===nrm(sc)&&nno(x.no)===no);let h=null;
+  if(c.length===1&&cnt.get(r.area+'|'+no)===1)h=c[0];else{const rn=nrm(r.name),m=c.filter(x=>x.name&&rn&&(nrm(x.name)===rn||nrm(x.name).includes(rn)||rn.includes(nrm(x.name))));if(m.length===1)h=m[0]}
+  if(h){out.runs.set(r.i,h);out.used.add(h)}});
+ return out}
+
+return{matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;

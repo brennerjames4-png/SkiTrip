@@ -4,7 +4,7 @@
 
 Reads source/regions/<slug>/: region.json (origin, bbox, hBase, difficulty, areas…; showUnconfirmed: true makes the cards tag what the
 research marks `confirm`, see regionkit/unconfirmed.py), build.json (pipeline settings: grid
-step, lift sub-areas, numbered areas, village boxes, towns), patches.json (removeRuns, forceFlipLifts; hut fixes are applied
+step, lift sub-areas, numbered areas, village boxes, towns, trainWays for rack railways), patches.json (removeRuns, forceFlipLifts; hut fixes are applied
 by the app) and research/*.json (runs_official, lifts_official, huts, spots, transport).
 
 Writes: data.json, hm.txt, forest.txt, osm_towns.json, huts.json, spots.json, roads.json, runs_official.json,
@@ -48,6 +48,15 @@ def first_open(o):
     op = o.get('opens')
     if isinstance(op, str) or op is None: return op
     return next((r['time'] for r in op if r and r.get('time')), None)
+
+
+def official_row(official, L, r):
+    """the research row of a built lift (data.json lift L, its build report row r) for lifts_official.json. A unique name is
+    looked up by name, as always; two rows with one name (Paradiski 'Arpette', Mayrhofen 'Lämmerbichl') are told apart by the
+    OSM way, official number, sub-area, type and altitudes (pistes.pick_official), never the first row for both."""
+    c = [x for x in official if x['name'] == L['n']]
+    if len(c) == 1: return c[0]
+    return pistes.pick_official(c, osm=r.get('osm'), no=L.get('no'), sub_area=L.get('a'), t=L.get('t'), zb=L.get('zb'), zt=L.get('zt'))
 
 
 def sha(p):
@@ -104,7 +113,17 @@ def main():
     print(f"  OSM {ometa['elements']} elements ({ometa['endpoint']}, data as of {ometa['osm_base']})")
 
     lifts_off = R('lifts_official.json')
-    lifts, lrep, lmiss = pistes.build_lifts(osm, fr, ter, lifts_off['lifts'], cfg, patches, log)
+    # research closed [{from, to, why, source}]: mid-season closures (ISO dates), passed to lifts_official.json for the app's liftOpen
+    badc = [o['name'] for o in lifts_off['lifts'] for c in (o.get('closed') or []) if not all(isinstance(c.get(k), str) and len(c[k]) == 10 and c[k][4] == '-' and c[k][7] == '-' for k in ('from', 'to'))]
+    if badc: sys.exit(f"{slug}: research/lifts_official.json closed needs from and to as YYYY-MM-DD: {', '.join(badc)}")
+    # build.json trainWays [{lift, ways: [OSM way ids]}]: rack railways (OSM railway=*, e.g. Gornergrat narrow_gauge + railway:rack=abt; not aerialway, so not in the query above),
+    # fetched in one small cached query and drawn as lifts of type t. No key: no query, nothing changes.
+    trains = []
+    if cfg.get('trainWays'):
+        ids = sorted({int(i) for e in cfg['trainWays'] for i in e.get('ways', [])})
+        tdata, _ = overpass(f'[out:json][timeout:120];way(id:{",".join(map(str, ids))});(._;>;);out body qt;', f'{slug}-train', refresh)
+        trains = pistes.train_lines(OSM(tdata), cfg['trainWays'], lifts_off['lifts'], log)
+    lifts, lrep, lmiss = pistes.build_lifts(osm, fr, ter, lifts_off['lifts'], cfg, patches, log, trains=trains)
     runs_doc = R('runs_official.json')
     # unmatched runs take the nearest lift's sub-area; runSubAreaLevel "area" lifts that to its region.json area (a village
     # lift's runs go under the sector), runSubAreaOf maps names one by one (it wins)
@@ -112,7 +131,13 @@ def main():
     if cfg.get('runSubAreaLevel') == 'area': sub = {s['name']: s['area'] for s in reg.get('subAreas', []) if s.get('area')}
     sub.update(cfg.get('runSubAreaOf', {}))
     cfg['_runSubAreaOf'] = sub
-    runs, rrep = pistes.build_runs(osm, fr, ter, runs_doc, lifts, cfg, reg.get('difficulty', 'it'), patches, log)
+    # piste colour scheme: an unknown name fails here, loudly (it used to become "it" without a word)
+    scheme = reg.get('difficulty', 'it')
+    bad = [f"difficulty {scheme!r}"] if scheme not in pistes.SCHEMES else []
+    bad += [f"subAreas '{s.get('name')}' difficulty {s['difficulty']!r}" for s in reg.get('subAreas', []) if 'difficulty' in s and s['difficulty'] not in pistes.SCHEMES]
+    if bad: sys.exit(f"{slug}: region.json has an unknown piste colour scheme: {'; '.join(bad)} (allowed: {', '.join(sorted(pistes.SCHEMES))})")
+    cfg['_subAreaDifficulty'] = {s['name']: s['difficulty'] for s in reg.get('subAreas', []) if s.get('difficulty')}
+    runs, rrep = pistes.build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log)
     huts, hrep = places.huts(R('huts.json'), fr, ter, log)
     spots = places.spots(R('spots.json'), log)
     # region.json showUnconfirmed: cards mark what the research could not confirm (u: card keys, see regionkit/unconfirmed.py).
@@ -173,15 +198,16 @@ def main():
                                               for o in runs_doc['runs'] if o.get('length_m') and o.get('status') in (None, 'current')
                                               and not (show_unc and 'len' in unc.keys(o, 'run'))]}, True)
     jdump(D / 'lifts_official.json', {'_doc': 'Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: '
-                                      'from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range '
+                                      'from length and a typical speed), type (g gondola, c chairlift, s drag' + (', t rack railway' if any(L['t'] == 't' for L in lifts) else '')
+                                      + '), first and last ride, season, hours by date range '
                                       '(hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). '
                                       'Built by build_region.py.',
                                       'lifts': [dict(n=L['n'], no=L['no'], bottom=L['zb'], top=L['zt'], minutes=L['m'], type=L['t'], open=first_open(o), lastRide=L['cl'],
                                                      season=o.get('season'), **({'hours': lift_hours(o)} if len(lift_hours(o)) > 1 else {}),
                                                      **({'minutesEstimated': True} if r['est'] else {}),
-                                                     **{k: o[k] for k in ('rideDown', 'note', 'alsoOpenUntil') if o.get(k) not in (None, '', False)},
+                                                     **{k: o[k] for k in ('rideDown', 'note', 'alsoOpenUntil', 'closed') if o.get(k) not in (None, '', False)},
                                                      **({'altitudesFromTerrain': True} if r['dem_alt'] else {}), **lift_u(o))
-                                                for L, r in zip(lifts, lrep) for o in [next(x for x in lifts_off['lifts'] if x['name'] == L['n'])]]}, True)
+                                                for L, r in zip(lifts, lrep) for o in [official_row(lifts_off['lifts'], L, r)]]}, True)
 
     # validation report
     rows, bad = [], 0

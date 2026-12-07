@@ -1,0 +1,684 @@
+{
+ "area": "paradiski",
+ "checked": "2026-12-06",
+ "by": "E5 Live & Transport",
+ "summary": "La Plagne free shuttles (3 lines, 2026-27 PDFs read), Les Arcs / Peisey-Vallandry shuttles (from the Les Arcs site tables, line level), Bourg-Saint-Maurice town shuttles, the Arc-en-Ciel funicular, La Plagne village gondolas, Vanoise Express. Times transcribed from official timetables, not from GTFS (see gtfs_note). Stop coordinates not collected (no OSM pass done).",
+ "free_rule": {
+  "text": "La Plagne and Les Arcs inter-resort shuttles are free (no pass check stated). The funicular is paid (EUR 3 / 5 return) except for train travellers. Regional S-lines to La Plagne and Montalbert are paid.",
+  "source": [
+   "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne",
+   "https://www.lesarcs-peiseyvallandry.com/en/the-funicular"
+  ]
+ },
+ "gtfs_note": {
+  "datasets": [
+   {
+    "name": "Navettes Bourg-Saint-Maurice",
+    "url": "https://transport.data.gouv.fr/datasets/navettes-bourg-saint-maurice",
+    "licence": "Licence Ouverte 2.0 (from a search snippet, confirm)",
+    "operator": "Transdev",
+    "issues": "GTFS valid 2026-01-11 to 2026-03-28 only; a July 2025 discussion says the stop file lists Courchevel stops. Do not use until checked."
+   },
+   {
+    "name": "Funiculaire des Arcs",
+    "url": "https://transport.data.gouv.fr/datasets/funiculaire-des-arcs",
+    "licence": "not read",
+    "issues": "summer 2026 timetable"
+   },
+   {
+    "name": "Ligne1 Plagne (Régie de Transport La Plagne Tarentaise)",
+    "url": "https://transport.data.gouv.fr/datasets/ligne1-plagne",
+    "licence": "not found",
+    "issues": "only 2023-24 files, 0% availability"
+   }
+  ],
+  "decision": "no GTFS used; confirm: licences and current files were not downloaded"
+ },
+ "lines": [
+  {
+   "id": "lp-centre-1800-bellecote",
+   "name": "La Plagne: Plagne Centre - Plagne 1800 - Plagne Bellecôte",
+   "operator": "La Plagne Tarentaise (free shuttle)",
+   "kind": "bus",
+   "free": true,
+   "free_note": "free shuttle; no pass check stated",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24",
+    "confirm": true,
+    "confirm_note": "PDF says \"from 12 December 2026\"; no end date printed. Season end taken from the ski-area dates."
+   },
+   "every_min": 15,
+   "every_note": "every 15 min from Plagne Centre; \"saisonniers\" (staff) run 08:05-08:30 first. Stops after Bellecôte (Belle Plagne 08:25 only on the staff run) are not on the public table.",
+   "stops": [
+    {
+     "name": "Plagne Centre",
+     "first": "08:30",
+     "last": "23:15"
+    },
+    {
+     "name": "Plagne 1800",
+     "first": "08:40",
+     "last": "23:25"
+    },
+    {
+     "name": "Plagne Bellecôte",
+     "first": "08:50",
+     "last": "23:35"
+    }
+   ],
+   "staff_run": "Plagne Centre 08:05, Plagne 1800 08:08, Plagne 1800 Haut 08:09, Bellecôte 08:20, Belle Plagne 08:25, Bellecôte 08:30",
+   "return_note": "only one direction table printed; staff run says return to Plagne Centre via Plagne 1800",
+   "confirm": true,
+   "confirm_note": "return times and whether it is a loop not printed",
+   "timetable_url": "https://en.la-plagne.com/sites/default/files/brochures/pdf/PLAGNE%20CENTRE%20%20PLAGNE%201800%20%20PLAGNE%20BELLECOTE%20hiver%202026%202027_0.pdf",
+   "source": "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne"
+  },
+  {
+   "id": "lp-charmettes-aime2000",
+   "name": "La Plagne: Les Charmettes - Plagne Aime 2000 (via Plagne Centre)",
+   "operator": "La Plagne Tarentaise (free shuttle)",
+   "kind": "bus",
+   "free": true,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24",
+    "confirm": true,
+    "confirm_note": "end date not printed"
+   },
+   "every_min": 60,
+   "every_note": "hourly 07:00-20:00 then 22:30 and 23:40 from Les Charmettes; reverse hourly from Aime 2000 07:30 to 00:00 (last at Charmettes 00:30). Extra early run 07:55 (red in the print).",
+   "stops": [
+    {
+     "name": "Les Charmettes",
+     "first": "07:00",
+     "last": "23:40"
+    },
+    {
+     "name": "Piste de Bobsleigh",
+     "first": "07:10",
+     "last": "23:50"
+    },
+    {
+     "name": "Plagne Centre",
+     "first": "07:20",
+     "last": "23:50"
+    },
+    {
+     "name": "Plagne Aime 2000",
+     "first": "07:30",
+     "last": "00:00"
+    }
+   ],
+   "reverse": {
+    "stops": [
+     {
+      "name": "Plagne Aime 2000",
+      "first": "07:30",
+      "last": "00:00"
+     },
+     {
+      "name": "Plagne Centre",
+      "first": "07:40",
+      "last": "00:10"
+     },
+     {
+      "name": "Piste de Bobsleigh",
+      "first": "07:50",
+      "last": "00:20"
+     },
+     {
+      "name": "Les Charmettes",
+      "first": "08:00",
+      "last": "00:30"
+     }
+    ]
+   },
+   "other_stops_named_not_timed": [
+    "Plagne 1800 haut/bas",
+    "Crête Côte",
+    "Plangagnant",
+    "La Roche"
+   ],
+   "staff_connection": "staff run connects at Plagne 1800 Haut 08:09 for Bellecôte 08:20 and Belle Plagne 08:25",
+   "timetable_url": "https://en.la-plagne.com/sites/default/files/brochures/pdf/Les%20Charmettes%20Plagne%20Centre%20Aime%202000%20hiver%202026%202027_0.pdf",
+   "source": "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne"
+  },
+  {
+   "id": "lp-villages-soleil",
+   "name": "La Plagne: Plagne Soleil - Plagne Villages (télébus, sommet)",
+   "operator": "La Plagne Tarentaise (free shuttle)",
+   "kind": "bus",
+   "free": true,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24",
+    "confirm": true,
+    "confirm_note": "end date not printed"
+   },
+   "every_min": 20,
+   "every_note": "about every 20 min, 08:50 to 23:10 from Plagne Soleil",
+   "stops": [
+    {
+     "name": "Plagne Soleil (Granges du Soleil, Le Cervin)",
+     "first": "08:50",
+     "last": "23:10"
+    },
+    {
+     "name": "Plagne Villages télébus",
+     "first": "08:55",
+     "last": "23:15"
+    },
+    {
+     "name": "Plagne Villages sommet",
+     "first": "09:00",
+     "last": "23:20"
+    },
+    {
+     "name": "Plagne Villages télébus (return)",
+     "first": "09:05",
+     "last": "23:25"
+    }
+   ],
+   "other_stops_named_not_timed": [
+    "Caravaneige",
+    "Dou du Praz",
+    "Plagne Villages Haut"
+   ],
+   "staff_run": "Plagne Centre 08:15, Soleil 08:20, Villages télébus 08:25, sommet 08:30, télébus 08:35, Soleil 08:37, Centre 08:45",
+   "timetable_url": "https://en.la-plagne.com/sites/default/files/brochures/pdf/Plagne%20Villages%20-%20Plagne%20Soleil%202026%202027_0.pdf",
+   "source": "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne"
+  },
+  {
+   "id": "lp-montalbert",
+   "name": "La Plagne: Montalbert shuttle",
+   "kind": "bus",
+   "free": true,
+   "free_note": "listed as free on the La Plagne site",
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "a winter 2026-27 Montalbert timetable is listed but was not read (not downloaded; budget). Runs every day except Saturday per a search snippet.",
+   "source": "https://en.la-plagne.com/discover/brochures-guides-plans-and-programs?tags=17"
+  },
+  {
+   "id": "lp-regional-s70-s71-s72-s66",
+   "name": "Regional buses to La Plagne: S70 Aime station-Montalbert, S71 Aime station-La Plagne, S72 Landry-Montchavin, S66 Moûtiers-Champagny",
+   "kind": "bus",
+   "free": false,
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "named on the La Plagne page, no timetable read; paid regional lines, tariff not checked",
+   "source": "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne"
+  },
+  {
+   "id": "arcs-1600-1800",
+   "name": "Les Arcs: Arc 1600 - Arc 1800 (Plan Devin, Le Charvet, La Croisette, Le Roignaix, Chante Mouche, Villards)",
+   "operator": "Les Arcs (free inter-resort shuttle)",
+   "kind": "bus",
+   "free": true,
+   "free_note": "Les Arcs says free inter-resort shuttles run between Arc 1600, 1800, 1950, 2000",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "periods": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "first": "07:45",
+     "last": "22:50",
+     "dir": "up (from Arc 1600 gare routière)"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-27",
+     "first": "07:45",
+     "last": "23:15",
+     "dir": "up (from funicular arrival)",
+     "main_season": true
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-04-24",
+     "first": "07:45",
+     "last": "22:45"
+    },
+    {
+     "from": "2027-04-25",
+     "to": "2027-04-25",
+     "first": "08:15",
+     "last": "17:15"
+    }
+   ],
+   "every_min": 20,
+   "every_note": "about every 15-20 min in the morning, thinner in the evening (about 38-49 runs a day); printed as a table of runs, not an interval",
+   "stops": [
+    {
+     "name": "Arrivée funiculaire / Arc 1600 gare routière",
+     "first": "07:45",
+     "last": "23:15"
+    },
+    {
+     "name": "Plan Devin",
+     "first": "07:50",
+     "last": "23:25"
+    },
+    {
+     "name": "Arc 1800 gare routière Le Charvet",
+     "first": "08:00",
+     "last": "23:27"
+    },
+    {
+     "name": "La Croisette",
+     "first": "08:04",
+     "last": "23:35"
+    },
+    {
+     "name": "Le Roignaix",
+     "first": "08:06",
+     "last": "23:39"
+    },
+    {
+     "name": "Chante Mouche",
+     "first": "08:08",
+     "last": "23:41"
+    },
+    {
+     "name": "Arc 1800 gare routière Les Villards",
+     "first": "08:15",
+     "last": "23:50"
+    }
+   ],
+   "reverse_first_last": {
+    "first": "07:00 (from Villards)",
+    "last": "23:50 (main season, at Arc 1600/funicular)"
+   },
+   "confirm": true,
+   "confirm_note": "last column in the stops row is from the last printed run; per-stop last times for the evening may skip some stops",
+   "source": "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-1600-shuttles"
+  },
+  {
+   "id": "arcs-1950-2000",
+   "name": "Les Arcs: Arc 1600 - Arc 1950 - Arc 2000 (UCPA, Club Med, Le Plateau, Pré St Esprit, Les Oursons, Aiguille Noire, Parking Mont Blanc)",
+   "operator": "Les Arcs (free inter-resort shuttle)",
+   "kind": "bus",
+   "free": true,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "periods": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "last": "23:40"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-27",
+     "last": "23:15 up / 23:55 down"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-04-24",
+     "last": "23:15 up / 23:50 down"
+    },
+    {
+     "from": "2027-04-25",
+     "to": "2027-04-25",
+     "first": "08:15",
+     "last": "17:15 up / 16:50 down"
+    }
+   ],
+   "every_min": 20,
+   "every_note": "runs at :05/:25/:45 style times, about every 20 min; evening runs about hourly",
+   "stops": [
+    {
+     "name": "Arrivée funiculaire / Arc 1600 gare routière",
+     "first": null,
+     "last": "23:15"
+    },
+    {
+     "name": "UCPA",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Club Med",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Le Plateau",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Pré St Esprit",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Les Oursons",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Arc 1950",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "L'Aiguille Noire",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Parking Mont Blanc",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Arc 2000",
+     "first": null,
+     "last": null
+    }
+   ],
+   "reverse_first_last": {
+    "first": "06:55 from Arc 2000 (main season)",
+    "last": "23:55 (main season)"
+   },
+   "confirm": true,
+   "confirm_note": "per-stop first departures not read (flat table, stop times not split); only line first/last read. Arc 2000 first up-run not read.",
+   "source": "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-shuttles-1950-2000"
+  },
+  {
+   "id": "arcs-peisey-vallandry",
+   "name": "Peisey-Vallandry: Arc 1800 Villards - Vallandry - Plan-Peisey",
+   "operator": "Les Arcs (free shuttle)",
+   "kind": "bus",
+   "free": true,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "every_min": null,
+   "every_note": "25 runs up, 26 down; times not split by stop",
+   "stops": [
+    {
+     "name": "Arc 1800 - Gare Les Villards",
+     "first": "08:15",
+     "last": "23:30"
+    },
+    {
+     "name": "Vallandry - Les Chalets de Bellecôte",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Vallandry - Office de Tourisme",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Plan-Peisey - Hôtel La Vanoise",
+     "first": null,
+     "last": null
+    }
+   ],
+   "reverse_first_last": {
+    "last": "23:50 from Plan-Peisey"
+   },
+   "confirm": true,
+   "confirm_note": "first/last at Arc 1800 only; middle stops not read",
+   "source": "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-1800-shuttles"
+  },
+  {
+   "id": "arcs-chantel-courbaton",
+   "name": "Arc 1800 gare routière Le Charvet - Chantel (Balcons du Chantel, Roselend, Cristaux, Edenarc) and Arc 1600 - Courbaton",
+   "kind": "bus",
+   "free": true,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "stops": [],
+   "every_note": "Chantel: 08:00-18:20 (Mon-Fri), Saturdays to 21:30, Sundays 08:00-18:20; return from Chantel 08:10; Courbaton 08:45-18:55 (5 runs)",
+   "confirm": true,
+   "confirm_note": "only line first/last read",
+   "source": "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-1800-shuttles"
+  },
+  {
+   "id": "bsm-town",
+   "name": "Bourg-Saint-Maurice town shuttles (Les Épines / Centre Nautique / Gare SNCF / Funiculaire; Séez; Landry)",
+   "operator": "Bourg-Saint-Maurice Les Arcs (Transdev, per data.gouv dataset)",
+   "kind": "bus",
+   "free": true,
+   "free_note": "shuttles listed on Les Arcs site as free; not stated per line",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "lines_read": [
+    {
+     "stops": "Les Épines, Alpin, Médiathèque, St Michel, La Poste, Gare, Le Stade, Cinéma, Centre Nautique",
+     "first": "06:55",
+     "last": "18:35"
+    },
+    {
+     "stops": "Funiculaire, Arc en Ciel, Gare, Cité Scolaire, Hôpital, Orbassy, Montrigon, Les Glières",
+     "first": "06:50",
+     "last": "18:25"
+    },
+    {
+     "stops": "Funiculaire, Gare SNCF, Stade, Camping, ZA Les Glières, Les Contamines, Séez Centre, École Maternelle",
+     "first": "07:20",
+     "last": "18:20",
+     "period": "not printed",
+     "confirm": true
+    },
+    {
+     "stops": "Funiculaire, Le Savoy, Alpins, Base Kayak, Les Plans, Petit/Grand Gondon, Les Villards, Landry Centre",
+     "first": "08:30",
+     "last": "18:15"
+    }
+   ],
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "autumn timetable (to 12 Dec) differs; winter lines read at line level only",
+   "source": "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/bourg-saint-maurice-shuttles"
+  },
+  {
+   "id": "funi-arc-en-ciel",
+   "name": "Funicular Arc-en-Ciel: Bourg-Saint-Maurice - Arc 1600",
+   "operator": "Domaine de Montagne Les Arcs / Peisey-Vallandry (ADS)",
+   "kind": "funicular",
+   "free": false,
+   "free_note": "adult one way EUR 3 / return EUR 5 (child 5-12: 2.5 / 4), prices valid 12 Dec 2026 - 25 Apr 2027. Free return ticket for people arriving by train (collect at the Bourg-Saint-Maurice sales office with train ticket and ID). Les Arcs page also says a ride is free on presentation of a ticket (which ticket not read: confirm).",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-25"
+   },
+   "ride_min": 7,
+   "climb_m": 800,
+   "every_min": 30,
+   "every_note": "Les Arcs live page: every 30 min",
+   "stops": [
+    {
+     "name": "Bourg-Saint-Maurice (Arc en Ciel)",
+     "first": "07:30",
+     "last": "21:00"
+    },
+    {
+     "name": "Arc 1600",
+     "first": null,
+     "last": null
+    }
+   ],
+   "hours_note": "07:30-21:00 as shown on the Les Arcs ski-lift page; walk 5 min from the train station",
+   "confirm": true,
+   "confirm_note": "last-ride time and winter-late hours to check on the funicular page; GTFS \"Funiculaire des Arcs\" on transport.data.gouv.fr is a summer 2026 timetable",
+   "source": [
+    "https://www.lesarcs-peiseyvallandry.com/en/the-funicular",
+    "https://www.lesarcs.com/en/practical-guide-les-arcs/les-arcs-funicular",
+    "https://transport.data.gouv.fr/datasets/funiculaire-des-arcs"
+   ]
+  },
+  {
+   "id": "lp-gondola-links",
+   "name": "La Plagne village gondolas used as transport: Belle Plagne gondola, Télébus (Plagne Villages), Télémétro",
+   "kind": "lift",
+   "free": true,
+   "free_note": "lifts; ski pass or pedestrian pass not checked",
+   "hours": {
+    "Belle Plagne gondola": "09:00-23:30",
+    "Télébus": "08:45-23:30",
+    "Télémétro": "08:00-01:00"
+   },
+   "note": "bus service replaces them in thunderstorms",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "stops": [],
+   "source": "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne"
+  },
+  {
+   "id": "vanoise-express",
+   "name": "Vanoise Express (Vallandry - Montchavin-Les Coches)",
+   "kind": "cable car",
+   "free": false,
+   "free_note": "ski-lift link; included in a Paradiski pass",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-17",
+    "source_note": "dates from brief / plan; each half to 24 Apr"
+   },
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "winter hours not found; the La Plagne page only had summer hours (09:00-12:45 / 14:00-17:40). E2 owns lift data. Live feed ids: VANOISE EXPRESS MONTCHAVIN, VANOISE EXPRESS PEISEY.",
+   "source": "https://www.skipass-laplagne.com/en/lift-opening-hours"
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "Cachette",
+   "village": "Arc 1600",
+   "stop": "Arrivée funiculaire / Arc 1600 gare routière",
+   "lines": "arcs-1600-1800",
+   "confirm": true,
+   "confirm_note": "the chair at the Arc 1600 bus station next to the funicular arrival; walking distance not measured"
+  },
+  {
+   "lift": "Villards",
+   "village": "Arc 1800",
+   "stop": "Arc 1800 gare routière Les Villards",
+   "lines": "arcs-1600-1800",
+   "confirm": true,
+   "confirm_note": "the Villards gondola, matched to the Les Villards stop by name"
+  },
+  {
+   "lift": "Funiplagne Grande Rochette",
+   "village": "Plagne Centre",
+   "stop": "Plagne Centre",
+   "lines": "lp-centre-1800-bellecote; lp-charmettes-aime2000",
+   "confirm": true,
+   "confirm_note": "the Plagne Centre gondola; the PDF does not say which lift the stop serves"
+  },
+  {
+   "lift": "Plagne 1800",
+   "village": "Plagne 1800",
+   "stop": "Plagne 1800",
+   "lines": "lp-centre-1800-bellecote",
+   "confirm": true,
+   "confirm_note": "the Plagne 1800 chair, by name"
+  },
+  {
+   "lift": "Roche de Mio 1",
+   "village": "Plagne Bellecôte",
+   "stop": "Plagne Bellecôte",
+   "lines": "lp-centre-1800-bellecote",
+   "confirm": true,
+   "confirm_note": "the Bellecôte gondola, bottom station at Plagne Bellecôte"
+  },
+  {
+   "lift": "Télémetro",
+   "village": "Aime 2000",
+   "stop": "Plagne Aime 2000",
+   "lines": "lp-charmettes-aime2000",
+   "confirm": true,
+   "confirm_note": "the Aime 2000 lift, by village"
+  }
+ ],
+ "not_in_scope_v1": [
+  "Regional S70/S71/S72/S66 timetables",
+  "Montalbert shuttle timetable (not read)",
+  "Les Arcs-Bourg town lines per-stop times",
+  "Alpskibus / LYS Express airport shuttles",
+  "Vallée Bus (summer only)"
+ ],
+ "sources": [
+  "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne",
+  "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-1600-shuttles",
+  "https://www.lesarcs-peiseyvallandry.com/en/the-funicular",
+  "https://transport.data.gouv.fr/"
+ ],
+ "lift_access_research": [
+  {
+   "lift": "Funiculaire (Arc-en-Ciel)",
+   "village": "Bourg-Saint-Maurice",
+   "stop": "Bourg-Saint-Maurice (Arc en Ciel)",
+   "lines": "funi-arc-en-ciel; bsm-town",
+   "confirm": false,
+   "source": "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/bourg-saint-maurice-shuttles"
+  },
+  {
+   "lift": "Funiculaire arrival (Arc 1600)",
+   "village": "Arc 1600",
+   "stop": "Arrivée funiculaire / Arc 1600 gare routière",
+   "lines": "arcs-1600-1800; arcs-1950-2000",
+   "source": "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-1600-shuttles"
+  },
+  {
+   "lift": "Villards (Arc 1800)",
+   "village": "Arc 1800",
+   "stop": "Arc 1800 gare routière Les Villards",
+   "lines": "arcs-1600-1800; arcs-peisey-vallandry",
+   "confirm": true,
+   "confirm_note": "matched by stop name, no walking distance measured"
+  },
+  {
+   "lift": "Belle Plagne gondola",
+   "village": "Belle Plagne",
+   "stop": null,
+   "lines": "lp-gondola-links",
+   "confirm": true,
+   "confirm_note": "no shuttle stop named at Belle Plagne in the public timetables (staff run only)"
+  },
+  {
+   "lift": "Télébus (Plagne Villages)",
+   "village": "Plagne Villages",
+   "stop": "Plagne Villages télébus",
+   "lines": "lp-villages-soleil",
+   "source": "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne"
+  },
+  {
+   "lift": "Plagne Centre lifts",
+   "village": "Plagne Centre",
+   "stop": "Plagne Centre",
+   "lines": "lp-centre-1800-bellecote; lp-charmettes-aime2000",
+   "confirm": true,
+   "confirm_note": "which lift not named"
+  },
+  {
+   "lift": "Aime 2000 lifts",
+   "village": "Plagne Aime 2000",
+   "stop": "Plagne Aime 2000",
+   "lines": "lp-charmettes-aime2000",
+   "confirm": true
+  }
+ ],
+ "builder_edits": [
+  "lift_access: real lifts at each stop with printed per-stop times"
+ ]
+}

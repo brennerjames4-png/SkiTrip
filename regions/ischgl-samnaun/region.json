@@ -1,0 +1,382 @@
+{
+ "slug": "ischgl-samnaun",
+ "name": "Silvretta Arena Ischgl–Samnaun",
+ "shortName": "Ischgl",
+ "resortName": "Silvretta Arena",
+ "headline": "Ischgl · Samnaun · Alp Trida",
+ "headlineShort": "Ischgl–Samnaun",
+ "placesText": "Silvretta Arena: Ischgl in Austria, and Samnaun and Alp Trida in Switzerland (through the Samnaun–Ravaisch double-decker and the Alp Trider Sattel side)",
+ "country": "AT",
+ "countries": [
+  "AT",
+  "CH"
+ ],
+ "mapVersion": "ischgl-samnaun-v1",
+ "tz": "Europe/Vienna",
+ "currency": "EUR",
+ "origin": {
+  "lat": 46.975,
+  "lon": 10.33
+ },
+ "bbox": {
+  "s": 46.915,
+  "w": 10.235,
+  "n": 47.04,
+  "e": 10.42
+ },
+ "hBase": 1100,
+ "difficulty": "at",
+ "liftOpenDefault": "08:30",
+ "season": {
+  "start": "2026-11-26",
+  "end": "2027-05-02"
+ },
+ "avalanche": {
+  "source": [
+   "euregio",
+   "slf"
+  ],
+  "regionIds": [
+   "AT-07-13",
+   "AT-07-12",
+   "CH-7121"
+  ]
+ },
+ "weather": {
+  "lat": 46.98117,
+  "lon": 10.31639,
+  "elev": 2305,
+  "name": "Idalp",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Ischgl valley (Silvrettabahn base)",
+    "role": "valley",
+    "lat": 47.01014,
+    "lon": 10.28801,
+    "elev": 1360,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/247908090"
+   },
+   {
+    "name": "Fimbabahn valley station (Ischgl)",
+    "role": "valley",
+    "lat": 47.01156,
+    "lon": 10.29373,
+    "elev": 1380,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/247908235"
+   },
+   {
+    "name": "Silvrettabahn mid station",
+    "role": "mid",
+    "lat": 46.99612,
+    "lon": 10.30221,
+    "elev": 1690,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/247908091"
+   },
+   {
+    "name": "Pardoramabahn valley station",
+    "role": "mid",
+    "lat": 46.99949,
+    "lon": 10.30907,
+    "elev": 1890,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/247910112"
+   },
+   {
+    "name": "Idalp (Idjochbahn valley station)",
+    "role": "mid",
+    "lat": 46.98117,
+    "lon": 10.31639,
+    "elev": 2305,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/247908910"
+   },
+   {
+    "name": "Pardatschgrat (Pardatschgratbahn top)",
+    "role": "top",
+    "lat": 46.99155,
+    "lon": 10.32412,
+    "elev": 2637,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/1560449010"
+   },
+   {
+    "name": "Palinkopf (Palinkopfbahn top)",
+    "role": "top",
+    "lat": 46.9507,
+    "lon": 10.30942,
+    "elev": 2867,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/247908573"
+   },
+   {
+    "name": "Greitspitz (Greitspitzbahn top)",
+    "role": "top",
+    "lat": 46.97014,
+    "lon": 10.33422,
+    "elev": 2878,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/357432512"
+   },
+   {
+    "name": "Alp Trider Sattel (Alp Trida, Swiss side)",
+    "role": "mid",
+    "lat": 46.96996,
+    "lon": 10.3663,
+    "elev": 2511,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/247909407"
+   },
+   {
+    "name": "Samnaun-Ravaisch (Bergbahn) valley station",
+    "role": "valley",
+    "lat": 46.95121,
+    "lon": 10.37524,
+    "elev": 1778,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/289054012"
+   }
+  ]
+ },
+ "gmSuffix": "Ischgl, Austria",
+ "camera": {
+  "tx": -250,
+  "tz": 0,
+  "r": 16000,
+  "rPhone": 25500,
+  "th": -0.45,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2100,
+  "amp": 700,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Idalp - Höllboden",
+  "from": "Ischgl",
+  "to": "Pardorama"
+ },
+ "live": {
+  "adapter": "ischgl",
+  "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+  "credit": "Silvretta Arena Ischgl/Samnaun (ischgl.com)"
+ },
+ "areas": [
+  {
+   "name": "Ischgl (AT side)",
+   "label": "Ischgl (Austria)",
+   "town": "Ischgl",
+   "dbName": "Ischgl (AT side)",
+   "open": "2026-11-26",
+   "close": "2027-05-02",
+   "notes": "Season 26 Nov 2026 to 2 May 2027; lift hours change on 28 Mar. Which lifts open on day one was not published."
+  },
+  {
+   "name": "Samnaun / Alp Trida (CH side)",
+   "label": "Samnaun (Switzerland)",
+   "town": "Samnaun",
+   "dbName": "Samnaun / Alp Trida (CH side)",
+   "open": "2026-11-26",
+   "close": "2027-05-02",
+   "notes": "Samnaun, Alp Trida and the Ravaisch double-decker; same season and one pass as Ischgl. Samnaun's own hours page was not readable, so dates are the operator's joint page (unconfirmed).",
+   "confirm": true
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Ischgl (AT side)",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl"
+  },
+  {
+   "name": "Samnaun / Alp Trida (CH side)",
+   "area": "Samnaun / Alp Trida (CH side)",
+   "town": "Samnaun",
+   "resort": "Samnaun",
+   "difficulty": "ch"
+  },
+  {
+   "name": "Ischgl valley",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true
+  },
+  {
+   "name": "Idalp",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true
+  },
+  {
+   "name": "Höllboden",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true
+  },
+  {
+   "name": "Palinkopf",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true
+  },
+  {
+   "name": "Paznauner Thaya",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true
+  },
+  {
+   "name": "Gampen",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true
+  },
+  {
+   "name": "Velill",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true
+  },
+  {
+   "name": "Samnaun / Ravaisch",
+   "area": "Samnaun / Alp Trida (CH side)",
+   "town": "Samnaun",
+   "resort": "Samnaun",
+   "difficulty": "ch",
+   "liftsOnly": true
+  },
+  {
+   "name": "Alp Trida",
+   "area": "Samnaun / Alp Trida (CH side)",
+   "town": "Samnaun",
+   "resort": "Samnaun",
+   "difficulty": "ch",
+   "liftsOnly": true
+  },
+  {
+   "name": "Musella (Samnaun)",
+   "area": "Samnaun / Alp Trida (CH side)",
+   "town": "Samnaun",
+   "resort": "Samnaun",
+   "difficulty": "ch",
+   "liftsOnly": true
+  },
+  {
+   "name": "Ischgl",
+   "area": "Ischgl (AT side)",
+   "town": "Ischgl",
+   "resort": "Ischgl",
+   "liftsOnly": true,
+   "note": "hut and town-spot spelling"
+  },
+  {
+   "name": "Samnaun",
+   "area": "Samnaun / Alp Trida (CH side)",
+   "town": "Samnaun",
+   "resort": "Samnaun",
+   "difficulty": "ch",
+   "liftsOnly": true,
+   "note": "hut and town-spot spelling"
+  },
+  {
+   "name": "Samnaun Dorf",
+   "area": "Samnaun / Alp Trida (CH side)",
+   "town": "Samnaun",
+   "resort": "Samnaun",
+   "difficulty": "ch",
+   "liftsOnly": true,
+   "note": "hut and town-spot spelling"
+  },
+  {
+   "name": "Samnaun Ravaisch",
+   "area": "Samnaun / Alp Trida (CH side)",
+   "town": "Samnaun",
+   "resort": "Samnaun",
+   "difficulty": "ch",
+   "liftsOnly": true,
+   "note": "hut and town-spot spelling"
+  }
+ ],
+ "showUnconfirmed": true,
+ "hidden": true,
+ "bookingTowns": [
+  {
+   "key": "ischgl",
+   "title": "Ischgl",
+   "subAreas": [
+    "Ischgl (AT side)",
+    "Ischgl valley",
+    "Idalp",
+    "Höllboden",
+    "Palinkopf",
+    "Paznauner Thaya",
+    "Gampen",
+    "Velill",
+    "Ischgl"
+   ],
+   "mapTown": "Ischgl",
+   "levels": {
+    "B": 15,
+    "R": 52,
+    "K": 22,
+    "U": 10,
+    "P": 1,
+    "km": 109.7,
+    "lifts": 27,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Ischgl is the Tyrolean end of the Silvretta Arena and the busy party town: big Silvrettabahn, Fimbabahn and Pardatschgratbahn gondolas straight from the village, mostly open red slopes with a good share of blacks, and the best-known après bars at the lift base. Samnaun and the duty-free shops are a ski away over the border.",
+   "stays": [
+    {
+     "name": "Ischgl",
+     "booking": "Ischgl, Tyrol, Austria",
+     "airbnb": "Ischgl--Austria"
+    }
+   ]
+  },
+  {
+   "key": "samnaun",
+   "title": "Samnaun",
+   "subAreas": [
+    "Samnaun / Alp Trida (CH side)",
+    "Samnaun / Ravaisch",
+    "Alp Trida",
+    "Musella (Samnaun)",
+    "Samnaun",
+    "Samnaun Dorf",
+    "Samnaun Ravaisch"
+   ],
+   "mapTown": "Samnaun",
+   "levels": {
+    "B": 44,
+    "R": 51,
+    "K": 6,
+    "km": 45.9,
+    "lifts": 14,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Samnaun is the quieter Swiss village on the same pass: duty-free, with gentle blue and red slopes around Alp Trida and a double-decker cable car (Samnaun-Ravaisch) up to the ridge, so Ischgl's pistes are one lift ride away. Lift tickets cover both sides; prices on the Swiss side may be in CHF.",
+   "stays": [
+    {
+     "name": "Samnaun",
+     "booking": "Samnaun, Graubünden, Switzerland",
+     "airbnb": "Samnaun--Switzerland"
+    }
+   ]
+  }
+ ],
+ "seasonNote": "Season 26 Nov 2026 to 2 May 2027; lift hours change on 28 Mar. Which lifts open on day one was not published, and the Samnaun-Ravaisch double-decker was renovated this summer: check Open now before relying on it. Samnaun's own hours page was not readable, so the Swiss dates are the operator's joint ones (unconfirmed).",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry; run numbers, colours and ski routes follow the Silvretta Arena's official open-facilities list, lift data and hours the operator's tables (Silvrettaseilbahn AG and Bergbahnen Samnaun AG). Run lengths are measured on the map (≈): the operator publishes none. Runs are named by the operator's start-finish descriptions. Terrain: Samnaun side Federal Office of Topography swisstopo, swissALTI3D (©swisstopo); Austrian side the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Many huts open with the lifts, so call ahead. Galtür (Silvapark) is a separate area and is not included."
+}

@@ -1,0 +1,26 @@
+{
+ "_doc": "Corrections. build_region.py applies nameRuns, removeRuns, forceFlipLifts, extendLift. See ski-arlberg/patches.json for the keys.",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [],
+ "nameRuns": [
+  {
+   "osm": [
+    32137057
+   ],
+   "run": "Gran Sometta",
+   "sub_area": "Valtournenche",
+   "no": "11",
+   "why": "OSM way 32137057 is named 'Gran Sometta' and carries ref 11; official Valtournenche 11 appears twice (Gran Sometta blue, Gran Roc - Pre de Veau red), the number match took the wrong row"
+  },
+  {
+   "osm": [
+    30833441
+   ],
+   "run": "Ventina Gletscher",
+   "sub_area": "Matterhorn Glacier Paradise",
+   "no": "84",
+   "why": "OSM 'Ventina Glacier' is official 84 'Ventina Gletscher' (cervinia.it lists 84 under Zermatt; the piece sits on the Cervinia side)"
+  }
+ ]
+}

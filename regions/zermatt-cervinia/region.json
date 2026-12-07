@@ -1,0 +1,417 @@
+{
+ "slug": "zermatt-cervinia",
+ "minApp": 4,
+ "name": "Matterhorn Ski Paradise (Zermatt–Cervinia)",
+ "shortName": "Zermatt",
+ "resortName": "Matterhorn Ski Paradise",
+ "headline": "Zermatt · Breuil-Cervinia · Valtournenche",
+ "headlineShort": "Zermatt–Cervinia",
+ "placesText": "Matterhorn Ski Paradise: Zermatt in Switzerland, and Breuil-Cervinia and Valtournenche in Italy (over the glacier by the Matterhorn Glacier Ride and Plateau Rosa)",
+ "country": "CH",
+ "countries": [
+  "CH",
+  "IT"
+ ],
+ "mapVersion": "zermatt-cervinia-v1",
+ "tz": "Europe/Zurich",
+ "currency": "CHF",
+ "tripPrice": {"price": 150, "pm": 50, "perPerson": true, "basis": "double room 294 (3-star) to 316 (4-star) CHF a night = about 150 CHF each for two; budget rooms about 148 CHF a room, so 100 to 200 each", "source": "https://www.myswitzerland.com/en-ch/accommodations/hotel-search/-/zermatt/ (sample one-night double-room prices, via search 7 Dec 2026)", "checked": "2026-12-07", "confirm": true},
+ "origin": {
+  "lat": 45.955,
+  "lon": 7.705
+ },
+ "bbox": {
+  "s": 45.85,
+  "w": 7.59,
+  "n": 46.04,
+  "e": 7.82
+ },
+ "hBase": 1100,
+ "difficulty": "ch",
+ "liftOpenDefault": "08:30",
+ "season": {
+  "start": "2026-10-24",
+  "end": "2027-05-02"
+ },
+ "avalanche": {
+  "source": [
+   "slf",
+   "aineva"
+  ],
+  "regionIds": [
+   "CH-4222",
+   "CH-4224",
+   "IT-23-AO-20",
+   "IT-23-AO-24"
+  ]
+ },
+ "weather": {
+  "lat": 45.9716,
+  "lon": 7.7215,
+  "elev": 2939,
+  "name": "Trockener Steg",
+  "model": "best_match",
+  "confirm": true,
+  "points": [
+   {
+    "name": "Zermatt (Matterhorn Express valley station)",
+    "role": "valley",
+    "lat": 46.0146,
+    "lon": 7.7427,
+    "elev": 1620,
+    "confirm": true,
+    "elev_source": "node ele tag of OSM way 903540909",
+    "source": "https://www.openstreetmap.org/way/903540909"
+   },
+   {
+    "name": "Sunnegga (funicular top, Blauherd gondola base)",
+    "role": "mid",
+    "lat": 46.0174,
+    "lon": 7.7699,
+    "elev": 2283,
+    "confirm": true,
+    "elev_source": "terrain at the OSM line start (way 171854366)",
+    "source": "https://www.openstreetmap.org/way/171854366"
+   },
+   {
+    "name": "Rothorn (Rothorn Paradise)",
+    "role": "top",
+    "lat": 46.0215,
+    "lon": 7.7971,
+    "elev": 3103,
+    "confirm": true,
+    "elev_source": "OSM station node ele tag",
+    "source": "https://www.openstreetmap.org/node/217957562"
+   },
+   {
+    "name": "Gornergrat (railway terminus)",
+    "role": "top",
+    "lat": 45.98332,
+    "lon": 7.7822,
+    "elev": 3089,
+    "confirm": true,
+    "elev_source": "operator (research/lifts_official.json)",
+    "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (stop Gornergrat)"
+   },
+   {
+    "name": "Furi (Matterhorn Express)",
+    "role": "mid",
+    "lat": 46.0015,
+    "lon": 7.7321,
+    "elev": 1864,
+    "confirm": true,
+    "elev_source": "node ele tag of OSM way 22338264",
+    "source": "https://www.openstreetmap.org/way/22338264"
+   },
+   {
+    "name": "Schwarzsee paradise",
+    "role": "mid",
+    "lat": 45.9923,
+    "lon": 7.7092,
+    "elev": 2583,
+    "confirm": true,
+    "elev_source": "OSM station node ele tag",
+    "source": "https://www.openstreetmap.org/node/296185310"
+   },
+   {
+    "name": "Trockener Steg",
+    "role": "top",
+    "lat": 45.9716,
+    "lon": 7.7215,
+    "elev": 2939,
+    "confirm": true,
+    "elev_source": "OSM station node ele tag",
+    "source": "https://www.openstreetmap.org/node/295875963"
+   },
+   {
+    "name": "Plateau Rosa / Testa Grigia",
+    "role": "top",
+    "lat": 45.9344,
+    "lon": 7.7075,
+    "elev": 3480,
+    "confirm": true,
+    "elev_source": "OSM station node ele tag",
+    "source": "https://www.openstreetmap.org/node/60356687"
+   },
+   {
+    "name": "Breuil-Cervinia (Plan Maison cable car base)",
+    "role": "valley",
+    "lat": 45.9341,
+    "lon": 7.6336,
+    "elev": 2050,
+    "confirm": true,
+    "elev_source": "node ele tag of OSM way 22341548",
+    "source": "https://www.openstreetmap.org/way/22341548"
+   },
+   {
+    "name": "Valtournenche (Salette gondola base)",
+    "role": "valley",
+    "lat": 45.8882,
+    "lon": 7.624,
+    "elev": 1559,
+    "confirm": true,
+    "elev_source": "terrain at the OSM line start (way 30833737)",
+    "source": "https://www.openstreetmap.org/way/30833737"
+   }
+  ]
+ },
+ "gmSuffix": "Zermatt, Switzerland",
+ "camera": {
+  "tx": 1500,
+  "tz": 800,
+  "r": 27000,
+  "rPhone": 45000,
+  "th": -0.45,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2300,
+  "amp": 900,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Theodulgletscher",
+  "from": "Zermatt",
+  "to": "Breuil-Cervinia"
+ },
+ "areas": [
+  {
+   "name": "Matterhorn Glacier Paradise",
+   "label": "Matterhorn Glacier Paradise (Zermatt, Switzerland)",
+   "town": "Zermatt",
+   "open": "2026-11-01",
+   "close": "2027-05-02",
+   "notes": "Winter timetable 1 Nov 2026 to 2 May 2027 (Zermatt, Furi, Schwarzsee, Trockener Steg, Glacier Paradise). Hirli and Theodul Express open 19 Dec. The Glacier Ride II link to Cervinia is closed 7 Jan to 26 Feb 2027 for maintenance; the last ascent from Zermatt for Cervinia is 14:50 (to 29 Jan) and 15:20 (from 30 Jan).",
+   "dbName": "Matterhorn Glacier Paradise"
+  },
+  {
+   "name": "Sunnegga–Rothorn",
+   "label": "Sunnegga–Rothorn (Zermatt, Switzerland)",
+   "town": "Zermatt",
+   "open": "2026-11-28",
+   "close": "2027-04-11",
+   "notes": "28 Nov 2026 to 11 Apr 2027, snow permitting; Kumme, Eisfluh and Patrullarve from 12 Dec. Closed from 12 Apr for works on the Sunnegga funicular.",
+   "dbName": "Sunnegga–Rothorn"
+  },
+  {
+   "name": "Gornergrat",
+   "label": "Gornergrat (Zermatt, Switzerland)",
+   "town": "Zermatt",
+   "open": "2026-11-28",
+   "close": "2027-04-18",
+   "notes": "Skiing 28 Nov 2026 to 18 Apr 2027; the Gornergrat railway counts as a ski lift only while the slopes are open. Hohtälli–Rote Nase runs depending on snow.",
+   "dbName": "Gornergrat"
+  },
+  {
+   "name": "Breuil-Cervinia",
+   "label": "Breuil-Cervinia (Italy)",
+   "town": "Breuil-Cervinia",
+   "open": "2026-10-24",
+   "close": "2027-05-02",
+   "notes": "Cervinia gives one winter window, 24 Oct 2026 to 2 May 2027; early on only part of the lifts run (glacier side first). Which lifts open on 24 Oct is not published.",
+   "confirm": true,
+   "dbName": "Breuil-Cervinia"
+  },
+  {
+   "name": "Valtournenche",
+   "label": "Valtournenche (Italy)",
+   "town": "Valtournenche",
+   "open": "2026-11-28",
+   "close": "2027-04-25",
+   "notes": "28 Nov 2026 to 25 Apr 2027 (Zermatt timetable footnote; the Cervinia site agrees).",
+   "dbName": "Valtournenche"
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Matterhorn Glacier Paradise",
+   "area": "Matterhorn Glacier Paradise",
+   "town": "Zermatt",
+   "resort": "Zermatt"
+  },
+  {
+   "name": "Sunnegga–Rothorn",
+   "area": "Sunnegga–Rothorn",
+   "town": "Zermatt",
+   "resort": "Zermatt"
+  },
+  {
+   "name": "Gornergrat",
+   "area": "Gornergrat",
+   "town": "Zermatt",
+   "resort": "Zermatt"
+  },
+  {
+   "name": "Breuil-Cervinia",
+   "area": "Breuil-Cervinia",
+   "town": "Breuil-Cervinia",
+   "resort": "Cervinia",
+   "difficulty": "it"
+  },
+  {
+   "name": "Valtournenche",
+   "area": "Valtournenche",
+   "town": "Valtournenche",
+   "resort": "Valtournenche",
+   "difficulty": "it"
+  },
+  {
+   "name": "Zermatt",
+   "area": "Matterhorn Glacier Paradise",
+   "town": "Zermatt",
+   "resort": "Zermatt",
+   "liftsOnly": true,
+   "note": "hut and town-spot spelling"
+  }
+ ],
+ "live": {
+  "adapter": "zermattCervinia",
+  "minItems": 40,
+  "source": "https://www.cervinia.it/en/impianti (Cervinia and Valtournenche, every 10 minutes) and https://www.matterhornparadise.ch/en/information/lifts-and-pistes (Zermatt lifts, once a day by the trip API)",
+  "credit": "Cervino S.p.A. (cervinia.it) for Cervinia and Valtournenche, Zermatt Bergbahnen AG (matterhornparadise.ch) for the Zermatt lifts, checked once a day",
+  "zermattEvery": "daily",
+  "zermattAfter": "09:45",
+  "runSectors": {
+   "Breuil-Cervinia": "CERVINIA PISTE",
+   "Valtournenche": "VALTOURNENCHE"
+  },
+  "liftAlias": {
+   "FU Breuil-Plan Maison": "Breuil-Plan Maison II (cable car)",
+   "TC Breuil-Plan Maison": "Breuil-Plan Maison (gondola)",
+   "Cime Bianche Laghi": "Plan Maison-Laghi Cime Bianche (Cime Bianche Laghi)",
+   "Plateau Rosa": "Laghi Cime Bianche-Plateau Rosa",
+   "Plan Maison": "Plan Maison (chair)",
+   "Fornet": "Fornet",
+   "Bontadini": "Bontadini",
+   "Cretaz": "Cretaz (Campetto-Plan Torrette)",
+   "Pancheron": "Pancheron",
+   "Campetto": "Campetto",
+   "Cielo Alto": "Cieloalto",
+   "Goillet": "Lago Goillet (Goillet)",
+   "Baby La Vieille": "Baby La Vieille",
+   "Salette": "Valtournenche-Salette",
+   "Bec Carre": "Bec Carré",
+   "Gran Sometta": "Gran Sometta",
+   "Becca d Aran": "Becca d'Aran",
+   "Du Col": "Du Col",
+   "Motta": "Motta (Salette-Alpe Motta)"
+  },
+  "zermattAlias": {
+   "Zermatt - Sunnegga": "Zermatt-Sunnegga (SunneggaExpress)",
+   "Sunnegga - Blauherd": "Sunnegga-Blauherd",
+   "Blauherd - Rothorn": "Blauherd-Rothorn",
+   "Hublot-Express: Gant - Blauherd": "Hublot-Express (Gant-Blauherd)",
+   "Eja - Sunnegga": "Findelbahn (Eja-Sunnegga)",
+   "Eja - Breitenboden": "Findelbahn (Eja-Breitenboden)",
+   "Gifthittli": "Gifthittli",
+   "Gant - Hohtälli": "Gant-Hohtälli",
+   "Furi - Riffelberg": "Furi-Riffelberg (Riffelberg Express)",
+   "Zermatt - Furi (Matterhorn-Express)": "Matterhorn Express 1 (Zermatt-Furi)",
+   "Furi - Schwarzsee": "Matterhorn Express 2 (Furi-Schwarzsee)",
+   "Schwarzsee - Furgg": "Matterhorn Express 3.1 (Schwarzsee-Furgg)",
+   "Furgg - Trockener Steg": "Matterhorn Express 3.2 (Furgg-Trockener Steg)",
+   "Matterhorn Glacier Ride I": "Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise)",
+   "Matterhorn Glacier Ride II": "Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise)",
+   "Furggsattel": "Furggsattel"
+  },
+  "rail": [
+   {
+    "lift": "Gornergrat Bahn (rack railway Zermatt-Gornergrat)",
+    "legs": [
+     "Zermatt - Riffelalp",
+     "Riffelalp - Riffelberg",
+     "Riffelberg - Rotenboden",
+     "Rotenboden - Gornergrat"
+    ]
+   }
+  ],
+  "note": "Cervinia and Valtournenche lifts and runs come from cervinia.it every 10 minutes (runs by sector and official number). The Zermatt lifts come from the matterhornparadise.ch tabs, read once a day after 09:45 by the trip API only (its terms restrict reuse); a Zermatt lift read as closed stays closed for the day. The cervinia.it copy of the Zermatt lifts is not used. Open codes were not seen before the season: an unknown state is no information, never open. Zermatt slopes are not matched (none listed before they open)."
+ },
+ "showUnconfirmed": true,
+ "hidden": true,
+ "bookingTowns": [
+  {
+   "key": "zermatt",
+   "title": "Zermatt",
+   "subAreas": [
+    "Matterhorn Glacier Paradise",
+    "Sunnegga–Rothorn",
+    "Gornergrat",
+    "Zermatt"
+   ],
+   "mapTown": "Zermatt",
+   "levels": {
+    "R": 67,
+    "B": 14,
+    "K": 6,
+    "U": 13,
+    "km": 126.0,
+    "lifts": 26,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed); P = snowparks. The Zermatt-side official list has only 25 runs: most Zermatt runs are named from OpenStreetMap."
+   },
+   "desc": "Zermatt is the car-free Swiss village under the Matterhorn, with three separate ski sectors straight from the village: the Sunnegga funicular up to Rothorn, the Gornergrat rack railway, and the Matterhorn Express gondolas to Furi, Schwarzsee and the glacier at Trockener Steg and Klein Matterhorn. Long red runs, a lot of altitude (to 3,883 m) and the link over the glacier to Cervinia in Italy. The Zermatt pass stays on the Swiss side; the International pass adds Italy.",
+   "stays": [
+    {
+     "name": "Zermatt",
+     "booking": "Zermatt, Valais, Switzerland",
+     "airbnb": "Zermatt--Switzerland"
+    }
+   ]
+  },
+  {
+   "key": "breuil-cervinia",
+   "title": "Breuil-Cervinia",
+   "subAreas": [
+    "Breuil-Cervinia",
+    "Breuil-Cervinia"
+   ],
+   "mapTown": "Breuil-Cervinia",
+   "levels": {
+    "R": 67,
+    "B": 21,
+    "K": 9,
+    "P": 1,
+    "U": 1,
+    "km": 80.0,
+    "lifts": 17,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed); P = snowparks. The Zermatt-side official list has only 25 runs: most Zermatt runs are named from OpenStreetMap."
+   },
+   "desc": "Breuil-Cervinia is the high Italian village (2,050 m) at the foot of the Matterhorn: mostly wide blue and red runs from Plan Maison and Cime Bianche up to Plateau Rosa, and the lifts across the glacier to Zermatt. You need the International pass (or the Italian pass) on this side; prices on the Italian-only passes are in euros.",
+   "stays": [
+    {
+     "name": "Breuil-Cervinia",
+     "booking": "Breuil-Cervinia, Aosta Valley, Italy",
+     "airbnb": "Breuil-Cervinia--Italy"
+    }
+   ]
+  },
+  {
+   "key": "valtournenche",
+   "title": "Valtournenche",
+   "subAreas": [
+    "Valtournenche",
+    "Valtournenche"
+   ],
+   "mapTown": "Valtournenche",
+   "levels": {
+    "B": 30,
+    "R": 64,
+    "P": 1,
+    "K": 5,
+    "km": 31.0,
+    "lifts": 6,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed); P = snowparks. The Zermatt-side official list has only 25 runs: most Zermatt runs are named from OpenStreetMap."
+   },
+   "desc": "Valtournenche is the old village lower down the valley (1,524 m), with a gondola to Salette and the Cielo Alto and Gran Sometta lifts up to Cervinia, so you can ski across to Breuil and on to Zermatt. Quieter and cheaper than Cervinia; it opens a few weeks later (28 Nov).",
+   "stays": [
+    {
+     "name": "Valtournenche",
+     "booking": "Valtournenche, Aosta Valley, Italy",
+     "airbnb": "Valtournenche--Italy"
+    }
+   ]
+  }
+ ],
+ "seasonNote": "Staged by sector: Breuil-Cervinia from 24 Oct 2026, Matterhorn Glacier Paradise from 1 Nov, Sunnegga–Rothorn, Gornergrat and Valtournenche from 28 Nov; closing 11 Apr (Sunnegga–Rothorn), 18 Apr (Gornergrat), 25 Apr (Valtournenche) and 2 May 2027 (glacier and Cervinia). The glacier link to Cervinia (Matterhorn Glacier Ride II) is closed 7 Jan to 26 Feb 2027, and the last ascent from Zermatt for Cervinia is 14:50 (to 29 Jan) or 15:20. Which Italian lifts open on 24 Oct was not published.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry; run numbers and colours follow the operators' lists (matterhornparadise.ch for Zermatt, cervinia.it for Cervinia and Valtournenche; the Zermatt list is short, so many Zermatt runs are named from OpenStreetMap), lift data and hours the operators' tables (Zermatt Bergbahnen AG winter timetable 2026/27; Cervino S.p.A. list). Run lengths are measured on the map (≈): neither operator publishes them. Terrain: Swiss side Federal Office of Topography swisstopo, swissALTI3D (©swisstopo); Italian side and runs that cross the border the Copernicus GLO-30 elevation model (approximate; produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Bus data: Swiss open timetable data (opentransportdata.swiss). Many huts open with the lifts, so call ahead."
+}
