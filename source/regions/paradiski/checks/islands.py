@@ -20,12 +20,12 @@ html = html.replace('<head>', '<head><script>Date.now=()=>1799999999000;(()=>{le
 HUB = 'Bottom of Funiplagne Grande Rochette'
 JS = r"""(hub)=>{const c=window.skimap,P=c.PL,$=id=>document.getElementById(id);
  const go=(a,b)=>{$('rFrom').value=String(a);$('rTo').value=String(b);c.findRoute();return !/No way found/.test($('rOut').textContent)};
- const h=P.findIndex(p=>p.n===hub);if(h<0)return {err:'no hub '+hub+' ; '+P.length+' places; '+P.map(p=>p.n).filter(n=>/Rochette|Varet|Cachette/.test(n)).join(' / ')+' ; lifts '+window.__RG.data.lifts.length};
+ const h=P.findIndex(p=>p.n===hub);if(h<0)return {err:'no hub '+hub+' ; lifts '+window.__RG.data.lifts.length};
  const lifts=window.__RG.data.lifts,out=[];
  P.forEach((p,i)=>{if(p.lift!=null){const L=lifts[p.lift],b=P.findIndex(q=>q.liftB===p.lift);out.push({n:L.n,a:L.a,to:go(h,b),back:go(i,h)})}});
  const towns=P.map((p,i)=>[p,i]).filter(([p])=>p.g==='Towns').map(([p,i])=>({n:p.n,to:go(h,i),back:go(i,h)}));
  const say=(a,b)=>{const ia=P.findIndex(p=>p.n===a),ib=P.findIndex(p=>p.n===b);if(ia<0||ib<0)return a+' / '+b+': no such place';$('rFrom').value=String(ia);$('rTo').value=String(ib);c.findRoute();return a+' -> '+b+': '+$('rOut').textContent.replace(/\s+/g,' ').slice(0,420)};
- const proofs=[say('Bottom of Funiplagne Grande Rochette','Bottom of Varet'),say('Bottom of Varet','Bottom of Funiplagne Grande Rochette'),say('Bottom of Arc 1600 funicular','Bottom of Cachette'),say('Bottom of Funiculaire Arc-en-Ciel (Les Arcs Express)','Bottom of Varet')];
+ const proofs=[say('Bottom of Funiplagne Grande Rochette','Bottom of Varet'),say('Bottom of Varet','Bottom of Funiplagne Grande Rochette'),say('Bottom of Funiculaire Arc-en-Ciel (Les Arcs Express)','Bottom of Cachette'),say('Bottom of Funiculaire Arc-en-Ciel (Les Arcs Express)','Bottom of Varet')];
  return {lifts:out,towns,proofs}}"""
 
 

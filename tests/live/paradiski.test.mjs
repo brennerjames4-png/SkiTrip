@@ -89,3 +89,19 @@ test('lift_status for paradiski: never reads lumiplay or lesarcs.com when the da
     assert.equal(s2, 503); assert.equal(j2.error, 'Live status is checked once a day after 09:45'); assert.equal(calls.length, m);
   } finally { Date.now = real; }
 });
+
+// ---- the verifier's data fixes (VERIFY.md D2, D3, D4, D5, D6) ----
+test('built lifts_official: Arc 1600 Arpette has its own altitudes, hours and season; the funicular has its season; Les Arcs altitudes are the operator\'s', () => {
+  const LO = R('lifts_official.json').lifts, ar = LO.filter(l => l.n === 'Arpette');
+  assert.equal(ar.length, 2);
+  const arc = ar.find(l => l.bottom === 2030), lp = ar.find(l => l.bottom === 1935);
+  assert.deepEqual([arc.top, arc.open, arc.lastRide, arc.season.note.slice(0, 8)], [2415, '09:10', '16:20', 'Les Arcs']);
+  assert.ok(lp && lp.top === 2346 && /la-plagne/.test(lp.season.note));
+  const f = LO.find(l => /^Funiculaire/.test(l.n)); assert.deepEqual([f.season.from, f.season.to], ['2026-12-12', '2027-04-25']);
+  const v = LO.find(l => l.n === 'Varet'); assert.deepEqual([v.bottom, v.top], [2120, 2675]);
+  assert.ok(R('region.json').areas.find(a => a.name === 'Bourg-Saint-Maurice').close === '2027-04-25');
+});
+test('huts and region: Plan Bois has its own phone; the avalanche note no longer mentions FR-05', () => {
+  assert.equal(R('huts.json').find(h => h.n.startsWith('Chalet du Plan Bois')).ph, '+33 6 09 34 37 88');
+  const r = R('region.json'); assert.deepEqual(r.avalanche.regionIds, ['FR-06', 'FR-10']); assert.ok(!/FR-05/.test(r.avalancheNote));
+});

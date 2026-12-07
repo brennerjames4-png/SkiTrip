@@ -32,7 +32,8 @@ HUT_VILLAGE = {'Montchavin - Les Coches': 'Montchavin – Les Coches', 'Plagne B
 OSM_ID = {
     ('Arpette', 'Arc 1600'): (48229729, 'research gave 818116187, which is the Plagne Bellecôte Arpette (45.513 N 6.699 E); this one is the Arc 1600 chair (45.575 N 6.796 E)'),
     ('Arpette', 'Plagne Bellecôte'): (818116187, None),
-    ('Glaciers 1 - vers Live 3000', 'Glacier / Live 3000'): (1187199368, 'OSM "Glaciers 1"'),
+    ('Glaciers 1 - retour Roche de Mio', 'Glacier / Live 3000'): (1187199368, 'OSM "Glaciers 1" (1026 m, Roche de Mio station 45.4937 N 6.7358 E to the glacier plateau 45.4909 N 6.7484 E): it is the Roche de Mio leg, not the upper leg (VERIFY.md D8)'),
+    ('Glaciers 1 - vers Live 3000', 'Glacier / Live 3000'): (None, 'the earlier osm_id 1187199368 is the Roche de Mio leg; OSM draws one line from the plateau to Live 3000 ("Glaciers 2", 1187199369) and none for this row, which has the same altitudes as Glaciers 2 (2734 to 3080 m): not drawn'),
     ('Coches', 'Montchavin – Les Coches'): (48058430, 'OSM "Les Coches"'),
     ('Plagne 1800', 'Aime 2000'): (23030189, 'OSM "1800"'),
     ('Dromadaires', 'Aime 2000'): (232448591, 'OSM "Dromadaire"'),
@@ -72,6 +73,7 @@ LIFT_ACCESS = [
 # (template.html: a lift is ridden down only when its research row says rideDown, or it is a gondola whose bottom is outside the
 # ski area). Without it nobody can get from Les Arcs back to La Plagne.
 RIDE_DOWN = {'Vanoise Express': 'Builder 7 Dec 2026: it is the two-way link between La Plagne (Montchavin-Les Coches) and Les Arcs (Peisey-Vallandry); la-plagne.com landing-montchavin-les-coches/vanoise-express and the Les Arcs Paradiski page',
+             'Glaciers 1 - retour Roche de Mio': 'Builder 7 Dec 2026 (confirm): the operator lists the Glaciers 1 gondola as two rows, "vers Live 3000" (12837) and "retour Roche de Mio" (12864), with OSM drawing one line (Roche de Mio station to the glacier plateau, way 1187199368): one gondola ridden in both directions. Without this the glacier plateau cannot be reached from La Plagne (VERIFY.md D8)',
              'Funiculaire Arc-en-Ciel (Les Arcs Express)': 'Builder 7 Dec 2026: the funicular runs between Bourg-Saint-Maurice and Arc 1600 in both directions (lesarcs.com funicular page: every 30 min)'}
 
 
@@ -142,7 +144,7 @@ def assign_runs(R, reg, cfg):
         P = [fr.xy(*p) for p in c]
         top = P[0]
         near = min(lifts, key=lambda lp: min(math.dist(top, lp[1][-1]) * .8, poly_dist(top, lp[1])))
-        ways.append(dict(id=e['id'], n=nm, st=stem(nm), area=near[0], len=sum(math.dist(P[i], P[i + 1]) for i in range(len(P) - 1)),
+        ways.append(dict(id=e['id'], n=nm, nodes=e['nodes'], st=stem(nm), area=near[0], len=sum(math.dist(P[i], P[i + 1]) for i in range(len(P) - 1)),
                          h=max(0, 0), col=t.get('piste:difficulty')))
     rows = [r for r in R['runs'] if r.get('status') in (None, 'current')]
     for r in rows: r.pop('osm_ids', None); r.pop('osm_ids_source', None)
@@ -173,6 +175,36 @@ def assign_runs(R, reg, cfg):
                 if hb == 'haut': pick = []
             if not pick and r is g[0][0] and not any(w['st'][1] for w in cand): pick = cand
             if pick: r['osm_ids'] = sorted({w['id'] for w in pick}); n += 1
+    # D7 (VERIFY.md): a run whose named ways together are more than 5% shorter than the operator's length is continued, where OSM has
+    # no name on the next piece, by the unnamed downhill way that joins its free end (a shared OSM node) when that is the ONLY unnamed,
+    # unowned way at that node and the total stays within +5% of the operator's length. Nothing else is added; each addition is listed.
+    byid = {w['id']: w for w in ways}; owned = {i for r in rows for i in r.get('osm_ids', [])}
+    at = collections.defaultdict(list); atn = collections.defaultdict(list)
+    for w in ways:
+        for nd in (w['nodes'][0], w['nodes'][-1]):
+            (at if not w['n'] else atn)[nd].append(w)
+    added = 0
+    for r in rows:
+        if not r.get('osm_ids') or not r.get('length_m'): continue
+        cur = [byid[i] for i in r['osm_ids'] if i in byid]; dl = sum(w['len'] for w in cur); extra = []
+        for _ in range(6):
+            if dl >= .95 * r['length_m']: break
+            ends = [nd for w in cur + extra for nd in (w['nodes'][0], w['nodes'][-1])]
+            
+            nxt = None
+            st0 = stem(r['name'])[0]
+            for nd in ends:   # first the same name in another area (the way's nearest lift is in a neighbouring area), joined end to end
+                cn = [w for w in atn.get(nd, []) if w['id'] not in owned and w not in extra and w['st'][0] == st0]
+                if cn and dl + cn[0]['len'] <= 1.05 * r['length_m']: nxt = cn[0]; break
+            for nd in ([] if nxt else ends):
+                cn = [w for w in at.get(nd, []) if w['id'] not in owned and w not in extra]
+                if len(cn) == 1 and dl + cn[0]['len'] <= 1.05 * r['length_m']: nxt = cn[0]; break
+            if not nxt: break
+            extra.append(nxt); dl += nxt['len']; owned.add(nxt['id'])
+        if extra:
+            r['osm_ids_research'] = list(r['osm_ids']); r['osm_ids'] = sorted(set(r['osm_ids']) | {w['id'] for w in extra})
+            r['osm_ids_added'] = [dict(osm=w['id'], len_m=round(w['len']), why='way of the same name (another area) or the only unnamed downhill way joining the run end (D7)') for w in extra]; added += len(extra)
+    print('extend_runs: added', added, 'ways to runs shorter than the operator length')
     for r in rows:
         if r.get('osm_ids'): r['osm_ids_source'] = 'prep_research.py assign_runs: normalised name (articles, accents, bas/haut/number words dropped) inside the run\'s sub-area (nearest lift to the run top)'
     return n, gone

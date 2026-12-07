@@ -354,7 +354,7 @@
    "days_note": null,
    "new_2026_27": false,
    "operator_id": "12864",
-   "osm_id": null,
+   "osm_id": 1187199368,
    "source": "https://ouvertures.la-plagne.com/",
    "sources": [
     "https://ouvertures.la-plagne.com/",
@@ -367,7 +367,11 @@
    "confirm": true,
    "confirm_note": "daily lift hours are not published before the season (operator page shows only the 5-6 Dec pre-opening hours); read again from 12 Dec 2026; altitude/length missing in the operator data",
    "sub_area_research": "Plagne Altitude (Live 3000 / Glaciers)",
-   "lumiplan_id": "12864"
+   "lumiplan_id": "12864",
+   "osm_id_research": null,
+   "osm_id_note": "OSM \"Glaciers 1\" (1026 m, Roche de Mio station 45.4937 N 6.7358 E to the glacier plateau 45.4909 N 6.7484 E): it is the Roche de Mio leg, not the upper leg (VERIFY.md D8)",
+   "rideDown": true,
+   "rideDown_source": "Builder 7 Dec 2026 (confirm): the operator lists the Glaciers 1 gondola as two rows, \"vers Live 3000\" (12837) and \"retour Roche de Mio\" (12864), with OSM drawing one line (Roche de Mio station to the glacier plateau, way 1187199368): one gondola ridden in both directions. Without this the glacier plateau cannot be reached from La Plagne (VERIFY.md D8)"
   },
   {
    "num": null,
@@ -397,7 +401,7 @@
    "days_note": null,
    "new_2026_27": false,
    "operator_id": "12837",
-   "osm_id": 1187199368,
+   "osm_id": null,
    "source": "https://ouvertures.la-plagne.com/",
    "sources": [
     "https://ouvertures.la-plagne.com/",
@@ -410,8 +414,8 @@
    "confirm": true,
    "confirm_note": "daily lift hours are not published before the season (operator page shows only the 5-6 Dec pre-opening hours); read again from 12 Dec 2026",
    "sub_area_research": "Plagne Altitude (Live 3000 / Glaciers)",
-   "osm_id_research": null,
-   "osm_id_note": "OSM \"Glaciers 1\"",
+   "osm_id_research": 1187199368,
+   "osm_id_note": "the earlier osm_id 1187199368 is the Roche de Mio leg; OSM draws one line from the plateau to Live 3000 (\"Glaciers 2\", 1187199369) and none for this row, which has the same altitudes as Glaciers 2 (2734 to 3080 m): not drawn",
    "lumiplan_id": "12837"
   },
   {
@@ -5818,6 +5822,7 @@
  ],
  "builder_edits": [
   "sub_area names -> region.json areas: 65 rows",
-  "osm_id set by hand from the cached OSM reply: 17 lifts"
+  "osm_id set by hand from the cached OSM reply: 17 lifts",
+  "osm_id set by hand from the cached OSM reply: 2 lifts"
  ]
 }

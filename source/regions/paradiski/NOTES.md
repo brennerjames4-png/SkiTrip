@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 06 Dec 2026 19:32 UTC by `python3 source/pipeline/build_region.py paradiski` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 03:54 UTC by `python3 source/pipeline/build_region.py paradiski` in 2 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -21,7 +21,7 @@ Generated 06 Dec 2026 19:32 UTC by `python3 source/pipeline/build_region.py para
 
 ### Lifts: official altitudes vs terrain
 
-116 of 128 official lifts drawn from OSM. 176 of 224 stations are within ±15 m of the official altitude; 37 lifts have a station further off. 1 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
+116 of 128 official lifts drawn from OSM. 199 of 228 stations are within ±15 m of the official altitude; 20 lifts have a station further off. 1 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
@@ -34,21 +34,21 @@ Generated 06 Dec 2026 19:32 UTC by `python3 source/pipeline/build_region.py para
 |  | Golf | c | 1990 | 1987 (-3) | 2123 | 2118 (-5) | ride time estimated |
 |  | Stade | s | 2079 | 2082 (+3) | 2120 | 2124 (+4) | ride time estimated |
 |  | Chalet de Bellecôte | c | 2278 | 2282 (+4) | 2565 | 2564 (-1) | ride time estimated |
-|  | Droset | c | 2120 | 2123 (+3) | 2324 | 2343 (+19) | top off > 15 m, ride time estimated |
-|  | Marmottes | c | 2015 | 2025 (+10) | 2188 | 2201 (+13) | ride time estimated |
-|  | Saint-Jacques | c | 2113 | 2119 (+6) | 2218 | 2233 (+15) | ride time estimated |
-|  | Varet | g | 2108 | 2120 (+12) | 2659 | 2671 (+12) | ride time estimated |
-|  | Vagère | c | 1708 | 1713 (+5) | 2270 | 2276 (+6) | ride time estimated |
-|  | Derby | c | 1932 | 1934 (+2) | 2299 | 2320 (+21) | top off > 15 m, ride time estimated |
-|  | Vallandry | g | 1562 | 1566 (+4) | 2112 | 2132 (+20) | top off > 15 m, ride time estimated |
-|  | Peisey | c | 1609 | 1611 (+2) | 2078 | 2083 (+5) | ride time estimated |
-|  | Grand Col | c | 2446 | 2449 (+3) | 2797 | 2827 (+30) | top off > 15 m, ride time estimated |
-|  | Aiguille Rouge | g | 2674 | 2665 (-9) | 3131 | 3190 (+59) | top off > 15 m, ride time estimated |
-|  | Bois de l'Ours | c | 2015 | 2021 (+6) | 2404 | 2405 (+1) | ride time estimated |
-|  | Arcabulle | c | 2187 | 2186 (-1) | 2510 | 2539 (+29) | top off > 15 m, ride time estimated |
+|  | Droset | c | 2120 | 2123 (+3) | 2346 | 2343 (-3) | ride time estimated |
+|  | Marmottes | c | 2020 | 2025 (+5) | 2205 | 2201 (-4) | ride time estimated |
+|  | Saint-Jacques | c | 2120 | 2119 (-1) | 2235 | 2233 (-2) | ride time estimated |
+|  | Varet | g | 2120 | 2120 (+0) | 2675 | 2671 (-4) | ride time estimated |
+|  | Vagère | c | 1713 | 1713 (-0) | 2275 | 2276 (+1) | ride time estimated |
+|  | Derby | c | 1935 | 1934 (-1) | 2330 | 2320 (-10) | ride time estimated |
+|  | Vallandry | g | 1565 | 1566 (+1) | 2140 | 2132 (-8) | ride time estimated |
+|  | Peisey | c | 1610 | 1611 (+1) | 2085 | 2083 (-2) | ride time estimated |
+|  | Grand Col | c | 2450 | 2449 (-1) | 2830 | 2827 (-3) | ride time estimated |
+|  | Aiguille Rouge | g | 2670 | 2665 (-5) | 3210 | 3190 (-20) | top off > 15 m, ride time estimated |
+|  | Bois de l'Ours | c | 2020 | 2021 (+1) | 2410 | 2405 (-5) | ride time estimated |
+|  | Arcabulle | c | 2145 | 2186 (+41) | 2540 | 2539 (-1) | base off > 15 m, ride time estimated |
 |  | Funiculaire Arc-en-Ciel (Les Arcs Express) | g | 809 | 809 (-0) | 1619 | 1619 (+0) | no official altitude: terrain used |
-|  | Mont Blanc | c | 1619 | 1630 (+11) | 2238 | 2264 (+26) | top off > 15 m, ride time estimated |
-|  | Cachette | c | 1609 | 1624 (+15) | 2151 | 2169 (+18) | top off > 15 m, ride time estimated |
+|  | Mont Blanc | c | 1628 | 1630 (+2) | 2272 | 2264 (-8) | ride time estimated |
+|  | Cachette | c | 1622 | 1624 (+2) | 2170 | 2169 (-1) | ride time estimated |
 |  | Dos Rond | c | 2116 | 2118 (+2) | 2341 | 2329 (-12) | ride time estimated |
 |  | Salla | c | 2196 | 2194 (-2) | 2349 | 2340 (-9) | ride time estimated |
 |  | Plagne 1800 | c | 1800 | 1818 (+18) | 2003 | 2015 (+12) | base off > 15 m, ride time estimated |
@@ -58,68 +58,68 @@ Generated 06 Dec 2026 19:32 UTC by `python3 source/pipeline/build_region.py para
 |  | Aollets | s | 2074 | 2069 (-5) | 2292 | 2276 (-16) | top off > 15 m, ride time estimated |
 |  | Chevrette | s | 2055 | 2066 (+11) | 2110 | 2116 (+6) | ride time estimated |
 |  | Verdons Sud | c | 1830 | 1827 (-3) | 2480 | 2473 (-7) | ride time estimated |
-|  | Grizzly | c | 1608 | 1613 (+5) | 2257 | 2271 (+14) | ride time estimated |
+|  | Grizzly | c | 1615 | 1613 (-2) | 2280 | 2271 (-9) | ride time estimated |
 |  | Montchavin | c | 1250 | 1213 (-37) | 1709 | 1664 (-45) | base off > 15 m, top off > 15 m, ride time estimated |
 |  | Pierres Blanches | c | 1660 | 1666 (+6) | 2122 | 2121 (-1) | ride time estimated |
 |  | Plan Bois | c | 1376 | 1374 (-2) | 1881 | 1876 (-5) | ride time estimated |
 |  | Coches | g | 1225 | 1220 (-5) | 1442 | 1435 (-7) | ride time estimated |
 |  | Patinoire | s | 1937 | 1436 (-501) | 1944 | 1448 (-496) | base off > 15 m, top off > 15 m, ride time estimated |
 |  | Vanoise Express | g | 1548 | 1547 (-1) | 1612 | 1606 (-6) |  |
-|  | 2300 | c | 2021 | 2023 (+2) | 2178 | 2189 (+11) | ride time estimated |
+|  | 2300 | c | 2020 | 2023 (+3) | 2195 | 2189 (-6) | ride time estimated |
 |  | Petit Sauget | s | 1430 | 1429 (-1) | 1515 | 1513 (-2) | ride time estimated |
-|  | Plagnettes | c | 2255 | 2249 (-6) | 2518 | 2537 (+19) | top off > 15 m, ride time estimated |
-|  | Arpette | c | 1927 | 2026 (+99) | 2340 | 2400 (+60) | base off > 15 m, top off > 15 m, ride time estimated |
-|  | Comborcière | c | 1835 | 1827 (-8) | 2320 | 2311 (-9) | ride time estimated |
-|  | Lanchettes | c | 2139 | 2140 (+1) | 2474 | 2489 (+15) | top off > 15 m, ride time estimated |
-|  | Cabriolet | g | 2049 | 2055 (+6) | 2099 | 2125 (+26) | top off > 15 m, ride time estimated |
-|  | Cabri | s | 2014 | 2028 (+14) | 2067 | 2077 (+10) | ride time estimated |
-|  | Snowpark | s | 2072 | 2084 (+12) | 2228 | 2231 (+3) | ride time estimated |
-|  | Clocheret | c | 2005 | 2028 (+23) | 2374 | 2370 (-4) | base off > 15 m, ride time estimated |
+|  | Plagnettes | c | 2245 | 2249 (+4) | 2540 | 2537 (-3) | ride time estimated |
+|  | Arpette | c | 2030 | 2026 (-4) | 2415 | 2400 (-15) | top off > 15 m, ride time estimated |
+|  | Comborcière | c | 1829 | 1827 (-2) | 2316 | 2311 (-5) | ride time estimated |
+|  | Lanchettes | c | 2130 | 2140 (+10) | 2495 | 2489 (-6) | ride time estimated |
+|  | Cabriolet | g | 2055 | 2055 (+0) | 2130 | 2125 (-5) | ride time estimated |
+|  | Cabri | s | 2027 | 2028 (+1) | 2080 | 2077 (-3) | ride time estimated |
+|  | Snowpark | s | 2085 | 2084 (-1) | 2230 | 2231 (+1) | ride time estimated |
+|  | Clocheret | c | 2030 | 2028 (-2) | 2375 | 2370 (-5) | ride time estimated |
 |  | Bergerie | c | 1948 | 1951 (+3) | 2184 | 2178 (-6) | ride time estimated |
 |  | Mélèzes | c | 1841 | 1849 (+8) | 1952 | 1951 (-1) | ride time estimated |
 |  | Plateau de Carella | s | 1929 | 2410 (+481) | 1935 | 2412 (+477) | base off > 15 m, top off > 15 m, ride time estimated |
 |  | Solu | s | 2050 | 2052 (+2) | 2060 | 2061 (+1) | ride time estimated |
 |  | Boulevard | c | 1946 | 1954 (+8) | 2000 | 2011 (+11) | ride time estimated |
-|  | 1Er Virages | s | 2126 | 2126 (+0) | 2155 | 2155 (-0) | ride time estimated, no official altitude: terrain used |
+|  | 1Er Virages | s | 2125 | 2126 (+1) | 2150 | 2155 (+5) | ride time estimated |
 |  | Télémetro | g | 1968 | 1979 (+11) | 2100 | 2104 (+4) | ride time estimated |
 |  | Gentil | s | 1539 | 1540 (+1) | 1612 | 1608 (-4) | ride time estimated |
 |  | Borseliers III | s | 1955 | 1956 (+1) | 2100 | 2097 (-3) | ride time estimated |
 |  | Eterlou | s | 1980 | 1972 (-8) | 2065 | 2055 (-10) | ride time estimated |
 |  | Télébus | g | 1960 | 1973 (+13) | 2041 | 2054 (+13) | ride time estimated |
-|  | Rhodos | s | 2119 | 2124 (+5) | 2126 | 2129 (+3) | ride time estimated |
-|  | Éterlou | s | 2185 | 2185 (-0) | 2186 | 2186 (-0) | ride time estimated, no official altitude: terrain used |
-|  | Parchey | c | 1654 | 1656 (+2) | 1756 | 1759 (+3) | ride time estimated |
+|  | Rhodos | s | 2115 | 2124 (+9) | 2135 | 2129 (-6) | ride time estimated |
+|  | Éterlou | s | 2180 | 2185 (+5) | 2190 | 2186 (-4) | ride time estimated |
+|  | Parchey | c | 1665 | 1656 (-9) | 1760 | 1759 (-1) | ride time estimated |
 |  | Praconduit | s | 1823 | 1829 (+6) | 1847 | 1851 (+4) | ride time estimated |
-|  | Télévillage | g | 1309 | 1309 (+0) | 1597 | 1597 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Télévillage | g | 1311 | 1309 (-2) | 1596 | 1597 (+1) | ride time estimated |
 |  | Sucette de Montchavin | s | 1242 | 1200 (-42) | 1248 | 1210 (-38) | base off > 15 m, top off > 15 m, ride time estimated |
 |  | Tyrolien | s | 2097 | 2078 (-19) | 2140 | 2124 (-16) | base off > 15 m, top off > 15 m, ride time estimated |
 |  | Bauches | c | 1791 | 1793 (+2) | 2081 | 2079 (-2) | ride time estimated |
 |  | Biquet | s | 2045 | 2050 (+5) | 2055 | 2060 (+5) | ride time estimated |
-|  | Combettes | c | 1616 | 1623 (+7) | 1738 | 1754 (+16) | top off > 15 m, ride time estimated |
-|  | Tommelet | s | 1610 | 1619 (+9) | 1656 | 1671 (+15) | ride time estimated |
-|  | Rhonaz | s | 1797 | 1807 (+10) | 1806 | 1821 (+15) | top off > 15 m, ride time estimated |
-|  | Vezaille | s | 1725 | 1734 (+9) | 1798 | 1817 (+19) | top off > 15 m, ride time estimated |
-|  | Millerette | s | 1211 | 1222 (+11) | 1252 | 1258 (+6) | ride time estimated |
+|  | Combettes | c | 1613 | 1623 (+10) | 1755 | 1754 (-1) | ride time estimated |
+|  | Tommelet | s | 1615 | 1619 (+4) | 1665 | 1671 (+6) | ride time estimated |
+|  | Rhonaz | s | 1800 | 1807 (+7) | 1850 | 1821 (-29) | top off > 15 m, ride time estimated |
+|  | Vezaille | s | 1740 | 1734 (-6) | 1815 | 1817 (+2) | ride time estimated |
+|  | Millerette | s | 1220 | 1222 (+2) | 1260 | 1258 (-2) | ride time estimated |
 |  | Aiglon | s | 1971 | 1973 (+2) | 1990 | 1998 (+8) | ride time estimated |
 |  | Plan Leschaux | s | 2100 | 2114 (+14) | 2273 | 2282 (+9) | ride time estimated |
 |  | Ecureuils | s | 1825 | 1824 (-1) | 1891 | 1895 (+4) | ride time estimated |
 |  | Quillis | c | 2300 | 2307 (+7) | 2366 | 2361 (-5) | ride time estimated |
-|  | Jardin Alpin | c | 1665 | 1672 (+7) | 1745 | 1768 (+23) | top off > 15 m, ride time estimated |
-|  | Charmettoger | c | 1729 | 1744 (+15) | 2109 | 2120 (+11) | base off > 15 m, ride time estimated |
+|  | Jardin Alpin | c | 1675 | 1672 (-3) | 1770 | 1768 (-2) | ride time estimated |
+|  | Charmettoger | c | 1745 | 1744 (-1) | 2120 | 2120 (+0) | ride time estimated |
 |  | Dromadaires | s | 2018 | 2001 (-17) | 2100 | 2096 (-4) | base off > 15 m, ride time estimated |
 |  | France | s | 1980 | 1995 (+15) | 1995 | 2003 (+8) | ride time estimated |
-|  | 1ers Virages 1800 | s | 1826 | 1826 (-0) | 1826 | 1831 (+5) | ride time estimated |
+|  | 1ers Virages 1800 | s | 1827 | 1826 (-1) | 1832 | 1831 (-1) | ride time estimated |
 |  | Dou du Praz | s | 2065 | 2065 (+0) | 2139 | 2135 (-4) | ride time estimated |
-|  | Villards | g | 1702 | 1709 (+7) | 1817 | 1824 (+7) | ride time estimated |
+|  | Villards | g | 1707 | 1709 (+2) | 1826 | 1824 (-2) | ride time estimated |
 |  | Montalbert | g | 1359 | 1360 (+1) | 1979 | 1973 (-6) | ride time estimated |
-|  | Dahu | g | 1708 | 1714 (+6) | 1802 | 1805 (+3) | ride time estimated |
-|  | Carreley | c | 1789 | 1795 (+6) | 2362 | 2383 (+21) | top off > 15 m, ride time estimated |
-|  | Plan Vert | s | 2290 | 2294 (+4) | 2294 | 2298 (+4) | ride time estimated |
+|  | Dahu | g | 1717 | 1714 (-3) | 1815 | 1805 (-10) | ride time estimated |
+|  | Carreley | c | 1795 | 1795 (-0) | 2389 | 2383 (-6) | ride time estimated |
+|  | Plan Vert | s | 2292 | 2294 (+2) | 2300 | 2298 (-2) | ride time estimated |
 |  | Grangette | s | 1356 | 1358 (+2) | 1615 | 1615 (+0) | ride time estimated |
 |  | Aime-La Plagne | s | 2060 | 2075 (+15) | 2094 | 2106 (+12) | base off > 15 m, ride time estimated |
 |  | Envers | c | 1795 | 1799 (+4) | 2126 | 2121 (-5) | ride time estimated |
-|  | Pré-Saint-Esprit | c | 1831 | 1831 (+0) | 2281 | 2297 (+16) | top off > 15 m, ride time estimated |
-|  | Lac des Combes | s | 2138 | 2128 (-10) | 2151 | 2154 (+3) | ride time estimated |
+|  | Pré-Saint-Esprit | c | 1830 | 1831 (+1) | 2300 | 2297 (-3) | ride time estimated |
+|  | Lac des Combes | s | 2120 | 2128 (+8) | 2155 | 2154 (-1) | ride time estimated |
 |  | Lac Noir | g | 1440 | 1436 (-4) | 1886 | 1883 (-3) | ride time estimated |
 |  | Télébuffette | g | 1376 | 1378 (+2) | 1439 | 1434 (-5) | ride time estimated |
 |  | Bécoin | c | 1990 | 1997 (+7) | 2341 | 2330 (-11) | ride time estimated |
@@ -134,22 +134,22 @@ Generated 06 Dec 2026 19:32 UTC by `python3 source/pipeline/build_region.py para
 |  | Crozats | c | 2066 | 2061 (-5) | 2377 | 2368 (-9) | ride time estimated |
 |  | Bijolin | c | 1818 | 1827 (+9) | 2285 | 2283 (-2) | ride time estimated |
 |  | Lovatière | c | 2124 | 1996 (-128) | 2480 | 2468 (-12) | base off > 15 m, ride time estimated |
-|  | Glaciers 1 - vers Live 3000 | g | 2734 | 2508 (-226) | 3080 | 2715 (-365) | base off > 15 m, top off > 15 m, ride time estimated |
+|  | Glaciers 1 - retour Roche de Mio | g | 2508 | 2508 (+0) | 2715 | 2715 (-0) | ride time estimated, no official altitude: terrain used |
 |  | Glaciers 2 | g | 2734 | 2509 (-225) | 3080 | 3047 (-33) | base off > 15 m, top off > 15 m, ride time estimated |
-|  | Transarc 2 | g | 2095 | 2105 (+10) | 2539 | 2542 (+3) | ride time estimated |
-|  | Transarc 1 | g | 1701 | 1714 (+13) | 2095 | 2105 (+10) | ride time estimated |
-|  | Villaroger | g | 1201 | 1201 (-0) | 2120 | 2116 (-4) | ride time estimated |
+|  | Transarc 2 | g | 2108 | 2105 (-3) | 2540 | 2542 (+2) | ride time estimated |
+|  | Transarc 1 | g | 1707 | 1714 (+7) | 2108 | 2105 (-3) | ride time estimated |
+|  | Villaroger | g | 1200 | 1201 (+1) | 2119 | 2116 (-3) | ride time estimated |
 |  | Roche de Mio 1 | g | 1938 | 1934 (-4) | 2277 | 2270 (-7) | ride time estimated |
 |  | Roche de Mio 2 | g | 2277 | 2275 (-2) | 2719 | 2707 (-12) | ride time estimated |
 
-Missing from OSM (not drawn): Glaciers 1 - retour Roche de Mio, Petits Loups, Belle Plagne, Ange, Ourson, Indiens, Montalbert (surface lift), 1ère Glisse 1800, Eldorador, Flamme Olympique, 1ère Glisse, Azure
+Missing from OSM (not drawn): Glaciers 1 - vers Live 3000, Petits Loups, Belle Plagne, Ange, Ourson, Indiens, Montalbert (surface lift), 1ère Glisse 1800, Eldorador, Flamme Olympique, 1ère Glisse, Azure
 
 ### Runs
 
-- 1386 OSM run ways in the box; 1136 kept as run pieces (250 removed as phantoms or duplicates).
+- 1386 OSM run ways in the box; 1137 kept as run pieces (249 removed as phantoms or duplicates).
 - 208 of 254 current official runs matched to OSM; 46 missing from OSM: Bergerie (Champagny-en-Vanoise), Levasset Bas (Champagny-en-Vanoise), Roc (Champagny-en-Vanoise), Tetras (Champagny-en-Vanoise), Rochu (Glacier / Live 3000), Bijolin (Montchavin – Les Coches), Mouflon (Montchavin – Les Coches), Retour Lac Noir (Montchavin – Les Coches), Edmond Blanchoz Bas (Aime 2000), Sapins (Aime 2000), Coqs (Aime 2000), Belle Plagne Debutant (Plagne Bellecôte), Indiens (Plagne Centre), Les Croes (Plagne Centre), Mira Bas (Plagne Centre), Carina (Plagne Centre), Jarsey (Montalbert), Montalbert Haut (Montalbert), Fornelet Bas (Montalbert), Piste Des Animaux (Arc 1600), Vezaille (Arc 1600), Belvedere 4 (Arc 1600), Traversee 1 (Arc 1600), 1Ere Glisse 1800 (Arc 1800), 1Ers Virages 1800 (Arc 1800), Piste Des Minis (Arc 1800), Arpette 3 (Arc 1800), L'alpage (Arc 1800), Maitaz (Arc 1800), Traversee 2 (Arc 1800), Reches 2 (Arc 1800), 1Ere Glisse 2000 (Arc 2000), 1Ers Virages (Bas Kl) (Arc 2000), Bosse De La Flamme (Arc 2000), Lac Des Combes (Arc 2000), Piste À Stef (Arc 2000), Vallee De L'arc 4 (Arc 2000), Arandelieres 2 (Arc 2000), 1Ere Glisse Vallandry (Peisey-Vallandry), 1Ers Virages Vallandry (Peisey-Vallandry), Cabri (Peisey-Vallandry), Belvedere 1 (Peisey-Vallandry), Foret 2 (Peisey-Vallandry), Parchey (Peisey-Vallandry), Perdrix (Peisey-Vallandry), 1Ere Glisse Villaroger (Villaroger).
 - Named OSM runs not on the official list (kept with OSM colour): Accès Arc 1600, Accès Arc 2000, Accès Arcabulle, Accès Centre de vacances Jean Franco, Accès Colorado, Accès Peisey-Vallandry, Accès Plan-Peisey, Accès Stade de Slalom, Accès Transarc, Accès Village des Deux Têtes, Aiglon / Bergerie, Allée du Mont Blanc, Apocalypse Park, Arc 1950, Bas KL, Belvédère, Boarder Cross, Boardercross, Boardercross Plan Leschaux, Camp Filleuil, Charmettes, Chemin de Blanche Murée, Chemin de la Maitaz, Chemin du Front de Neige, Chemin du Mont Jovet, Combe des Veaux, Cornegidouille, Creux de Formeïan, Crêt Serru du Bas, Crêt Serru du Haut, Deux-Têtes, Dou de l'homme, Départ MMV, Easy Border, Eldorador, Espace Cross Champagny, Foglietta, Fun Slope, Galopins, Grand Soliet, Half-Pipe Tignes Val Claret, Impasse de la Source, KL, Kilometre Lance, L'Aiguille, L'Arpettaz, La Chapelle, La Combe, La Jaccotaz, La Mio, La Route Bleue, La Savonnette, La Vallée de la Mort, Le Rochu, Le Toboggan, Legend, Les Cabanes, Les Charmettes, Les Dolines, Les Laines, Les Pelées, Les Étroits, Liaison Grizzly, Liaison Mélèzes, Liaison Plan des Veaux, Liaison Plan des Violettes, Marsupilami, Natur' Découverte Grand Bois, Natur'Renard, Natur’ Crystal Dark, Natur’ Morion, Natur’ Shaper's Paradise, Ninja, Passage Facile des Blanchets, Pavot, Piste à Steph, Pitots, Plan des Veaux, Planay, Pramecou, Premiers Virages, Pré, Retour Bataillettaz, Retour Lagrange Vacances - Aspen, Retour MMV, Retour Plan Peisey, Route de Courbaton, Route des Chalets de l'Arc, Route des Espagnols, Route des Lanchettes, Route des Lys, Route du Rey, Route du Tommelet, Rue de la Piste des Étoiles, Rêches, Signal, Ski de bosses, Ski tranquille, Snow Park, Stade, Stade Slalom Peisey, Stade Vezaille, Stade de Ballet, Stade de Bosses, Stade de Saut, Stade de Slalom de Champagny, Stade de la Buffette, Stade de slalom Jean-Luc Crétier, SuperSlalom, The Big Bosses, Tommelet, Vallée Perdue, Vallée de l'Arc, Varet, Variante Emile Allais, Variante Mont de la Guerre - Liaison Les Bois, Vers Arc 1800, Vers Crêtes, Violettes, Woodstock.
-- Piste length on the map by kind: B 247.4 km, G 9.6 km, K 53.4 km, P 9.6 km, R 108.0 km, U 15.3 km.
+- Piste length on the map by kind: B 247.3 km, G 9.6 km, K 53.4 km, P 9.6 km, R 108.1 km, U 15.3 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -240,25 +240,23 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 381,770 |
+| data.json | 382,567 |
 | hm.txt | 549,336 |
 | osm_towns.json | 843,592 |
 | spots.json | 13,176 |
 | roads.json | 126,076 |
 | patches.json | 32,372 |
 | runs_official.json | 12,300 |
-| lifts_official.json | 45,380 |
+| lifts_official.json | 44,328 |
 | forest.txt | 274,668 |
 
 ### Mismatch log
 
-- **lift / altitude-from-terrain** (4)
+- **lift / altitude-from-terrain** (2)
   - Funiculaire Arc-en-Ciel (Les Arcs Express): no official base/top altitude, terrain heights used
-  - 1Er Virages: no official base/top altitude, terrain heights used
-  - Éterlou: no official base/top altitude, terrain heights used
-  - Télévillage: no official base/top altitude, terrain heights used
+  - Glaciers 1 - retour Roche de Mio: no official base/top altitude, terrain heights used
 - **lift / missing-from-osm** (12)
-  - official lift Glaciers 1 - retour Roche de Mio has no OSM line: not drawn
+  - official lift Glaciers 1 - vers Live 3000 has no OSM line: not drawn
   - official lift Petits Loups has no OSM line: not drawn
   - official lift Belle Plagne has no OSM line: not drawn
   - official lift Ange has no OSM line: not drawn
@@ -372,9 +370,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1346357315 magic_carpet  (magic carpet: not drawn)
 - **lift / type** (1)
   - Belle Plagne (tapis): OSM gondola, official magic carpet: official kept
-- **run / area** (79)
+- **run / area** (78)
   - OSM 23139341 'Poney' sits by a Arc 2000 lift; official sub-area Peisey-Vallandry used
-  - OSM 42838054 'Crozats' sits by a Plagne Bellecôte lift; official sub-area Montchavin – Les Coches used
   - OSM 42838067 'Plan Bois' sits by a Arc 1800 lift; official sub-area Montchavin – Les Coches used
   - OSM 42838076 'Lac' sits by a Arc 1800 lift; official sub-area Arc 2000 used
   - OSM 47374116 'Combe' sits by a Arc 2000 lift; official sub-area Glacier / Live 3000 used
@@ -467,7 +464,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 330486926 'Creux' runs past the terrain box: clipped
   - OSM 330765567 'Isolée' runs past the terrain box: clipped
   - OSM 1223734603 'Marmottes' runs past the terrain box: clipped
-- **run / colour** (61)
+- **run / colour** (66)
   - Java: OSM U, official R (OSM 42654806)
   - Combe: OSM B, official R (OSM 47374116)
   - Golf: OSM U, official B (OSM 47419359)
@@ -502,10 +499,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Palsembleu: OSM U, official K (OSM 383420441)
   - Les Coqs: OSM U, official R (OSM 399721194)
   - Chalets: OSM B, official G (OSM 583583820)
+  - Les Bois: OSM B, official K (OSM 644064010)
   - Frisbee: OSM U, official K (OSM 676919406)
   - Malgovert: OSM U, official K (OSM 682829747)
   - Muguet: OSM U, official R (OSM 710263084)
   - Rossa : OSM R, official B (OSM 733981342)
+  - Pavane: OSM R, official B (OSM 762726245)
   - Aiguille Rouge: OSM K, official R (OSM 803838368)
   - Malgovert: OSM U, official K (OSM 819154052)
   - Les Lys: OSM R, official B (OSM 819371482)
@@ -515,10 +514,13 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Ecureuils: OSM U, official K (OSM 1080295481)
   - Grands Melezes: OSM B, official R (OSM 1080443413)
   - Grands Melezes: OSM B, official R (OSM 1080443414)
+  - Coches: OSM B, official R (OSM 1097038375)
   - Rossa : OSM R, official B (OSM 1128274195)
+  - Les Bois: OSM B, official K (OSM 1130885264)
   - Chalets: OSM B, official G (OSM 1148139756)
   - Combe: OSM B, official R (OSM 1154342601)
   - Malgovert: OSM U, official K (OSM 1158361973)
+  - Montchavin: OSM B, official R (OSM 1247311308)
   - Malgovert: OSM U, official K (OSM 1273544395)
   - Marmottes: OSM G, official R (OSM 1429956450)
   - Combes: OSM B, official K (OSM 1429956457)
@@ -980,7 +982,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1550317203 'Violettes' (R, Arc 1600) is not on the official list: kept with OSM colour
   - OSM 1557581190 'Dou de l'homme' (U, Arc 2000) is not on the official list: kept with OSM colour
   - OSM 1580218801 'Rhododendron' (B, Arc 2000) is not on the official list: kept with OSM colour
-- **run / removed** (250)
+- **run / removed** (249)
   - OSM 23139336 'Chardons' 436 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
   - OSM 23139341 'Poney' 803 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
   - OSM 23139342 'Sache' 2812 m: OSM piste in the terrain box but in inside Tignes (45.40, 6.87, 45.51, 6.95), not Paradiski
@@ -1200,10 +1202,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1128274195 'Rossa bas' 65 m: duplicate of OSM 733981342 'Rossa '
   - OSM 1080055987 'Grand Col' 5 m: duplicate of OSM 1080299170 'Grand Col'
   - OSM 1489192843 '' 14 m: duplicate of OSM 1489192839 'Prajourdan'
-  - OSM 644064010 '' 10 m: duplicate of OSM 386763141 'Ravine'
   - OSM 1489192847 '' 11 m: duplicate of OSM 1487756045 'Ourson'
   - OSM 1130904066 '' 10 m: duplicate of OSM 733981343 'Bouquetins'
   - OSM 1540976576 'Les Halles' 6 m: duplicate of OSM 822323455 'Halles'
+  - OSM 644064010 '' 10 m: duplicate of OSM 668114816 ''
   - OSM 805795430 'École Montalbert' 9 m: duplicate of OSM 146188253 'Ecole Montalbert'
   - OSM 819361582 'Gollet' 11 m: duplicate of OSM 819361581 'Gollet'
   - OSM 1544588706 '' 12 m: duplicate of OSM 620138797 ''
@@ -1213,7 +1215,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1547517530 'Belvédère' 9 m: duplicate of OSM 970965992 'Belvedere 2'
   - OSM 1227863874 '' 8 m: duplicate of OSM 1227863873 ''
   - OSM 1081064868 '' 11 m: duplicate of OSM 1081064864 ''
-  - OSM 1247311308 '' 30 m: duplicate of OSM 48064235 'Pelees'
   - OSM 438166566 '' 13 m: duplicate of OSM 971777839 ''
   - OSM 1081323847 '' 12 m: duplicate of OSM 126049346 'Route des Chalets de l'Arc'
   - OSM 819146859 'Belvédère' 10 m: duplicate of OSM 819146855 'Belvedere 2'
@@ -1271,9 +1272,9 @@ Everything below is written by hand; the report above is generated by `build_reg
 - GPS: `gpsExclude` boxes for Tignes (SE corner) and the foot of La Rosiere (NE), which lie inside the terrain box but are not drawn.
 
 ### Validation
-- Run lengths vs the official lists: most within 5%; outside 5% are Mont de la Guerre (-11.2%), Combe (-18.1%), Bozelet (-18.9%); "Aiguille Rouge (summit to Villaroger)" is not on the map. Cause not investigated (likely OSM pieces, not whole runs). Runs whose drawn direction is uphill: 9 pieces (Pelees, Pravendue, Route des Lys, Verdons, Plan Bois, Lac and 3 unnamed); `run_facts.py` reads them downhill so the cards are right; the drawn direction arrows on those pieces were not checked or flipped.
-- Routing (checks/islands.py, `checks/islands.txt`): 112 of 116 lifts reachable from the hub (Bottom of Funiplagne Grande Rochette) and back. NOT reachable from the hub: Chalet de Bellecote, Glaciers 1, Glaciers 2 (the Bellecote glacier trio, sub-area "Glacier / Live 3000"). Millerette (Arc 1600) can be reached but not left. All 17 towns reachable both ways. **Les Arcs <-> La Plagne over the Vanoise Express: proven both ways.**
-- Live: `tests/live/paradiski.test.mjs` (6 tests, pass): parsers on real samples (Lumiplay 297 rows, 77 lifts; lesarcs.com 167 rows, 52 lifts and 115 runs in 5 sectors), 69 of 69 lift ids and 238 of 238 run ids are on the feed, 47 of 47 Les Arcs/Peisey/Villaroger lifts and about 350 runs match by sector and name, once-a-day rule holds (no request to either source when the database is out of reach or before 09:45). The Les Arcs page's value for an open item is NOT verified (6 Dec is before the season: all "closed"); "open" is read as open and anything else as no information. Lumiplay shows 7 lifts and 21 runs OPEN already (Glacier side). The Vanoise Express has no live source.
+- **Run lengths vs the operator's lengths (Lumiplay staticPoiData, `research/lumiplay_static.json`; VERIFY.md D7)**: of 114 official runs with a length and drawn pieces, **21 are within 5%** (plan length of the drawn pieces summed by name and sub-area), 43 are more than 5% short and 50 more than 5% long (the long ones mostly carry extra same-name pieces; the operator's length is probably along the slope, a few % more than plan length). The earlier claim 'most within 5%' rested on the 4 validation runs only and was wrong. Cause of the short ones: OSM draws only part of the run under its name (e.g. Laines 25 m of 3270, Leitchoums 781 of 2017, Geisha 2248 of 3015; Combe's line stops about 60 m below the official top) and the rest is unnamed, differently named or not mapped. `prep_research.py` now adds, from the OSM reply, a way of the same name in a neighbouring area or the only unnamed downhill way that joins the run's end, when the total stays within +5% of the operator's length: 8 ways added to 7 runs (Les Bois, Coches, Montchavin, Crozats, Pavane, Capella, Fornelet; listed as `osm_ids_added` in `research/runs_official.json`). Nothing else was added: closing the rest would mean guessing which branch the official run takes. Still outside 5%: Mont de la Guerre, Combe, Bozelet, Geisha, Les Bois, Hara-kiri (see STATUS.md); "Aiguille Rouge (summit to Villaroger)" is not on the map. Runs whose drawn direction is uphill: 9 pieces (Pelees, Pravendue, Route des Lys, Verdons, Plan Bois, Lac and 3 unnamed); `run_facts.py` reads them downhill so the cards are right; the drawn direction arrows on those pieces were not checked or flipped.
+- Routing (checks/islands.py, `checks/islands.txt`, run 7 Dec 2026 after the D8 fixes): **115 of 116 lifts reachable from the hub (Bottom of Funiplagne Grande Rochette) and back** (was 112). The glacier trio is fixed: OSM way 1187199368 (Roche de Mio station to the glacier plateau, 1026 m) is the operator's 'Glaciers 1 - retour Roche de Mio' leg, not the 'vers Live 3000' row (2734 to 3080 m, same altitudes as Glaciers 2), which has no OSM line of its own and is not drawn; the operator lists the gondola as two rows, so it is ridden both ways (`rideDown`, marked confirm). **Millerette (Arc 1600) stays a dead end and that is the real OSM situation**: its way 220758954 ends touch only 'Jardin Millerette' (a green loop back to the same base) and 'Bois de Saule' (ends at the base); the nearest other pistes are Violettes 76 m and Les Granges 63 m away, and OSM has no path or road link there. No link was invented. All 9 town endpoints checked reach both ways. **Les Arcs <-> La Plagne over the Vanoise Express: proven both ways.**
+- Live (D1): the Lumiplay `dynamicPoiData` was served in two shapes on 6 Dec 2026 (`{poi:[...]}` at 17:11 UTC, `{items:[{id,openingStatus,operating}],totals}` from the evening, 556 pois including the 52 Les Arcs lifts). `paradiskiLumi` reads both; Les Arcs lifts now carry the operator's Lumiplay id (`lumiplan_id`, joined by name from `research/lumiplay_static.json`: 51 of 52) and are matched by id, the lesarcs.com page fills what has no id and gives the Les Arcs runs; the API's guard is 250 Lumiplay rows and 40 Les Arcs lifts. Tests use real samples of both shapes. `tests/live/paradiski.test.mjs` (9 tests, pass): parsers on real samples (Lumiplay 297 rows, 77 lifts; lesarcs.com 167 rows, 52 lifts and 115 runs in 5 sectors), 69 of 69 lift ids and 238 of 238 run ids are on the feed, 47 of 47 Les Arcs/Peisey/Villaroger lifts and about 350 runs match by sector and name, once-a-day rule holds (no request to either source when the database is out of reach or before 09:45). The Les Arcs page's value for an open item is NOT verified (6 Dec is before the season: all "closed"); "open" is read as open and anything else as no information. Lumiplay shows 7 lifts and 21 runs OPEN already (Glacier side). The Vanoise Express has no live source.
 - Ski day lap (`checks/skiday_lap.mjs`): PASS (2 lifts, 2 runs, 39 min hut stop).
 - Seed SQL `db/seed_paradiski.sql`: 119 places (42 huts, 60 spots with a position, 17 towns), 14 areas, re-runnable, not applied.
 - Screenshots (iPhone 390 x 844, clock faked to Fri 15 Jan 2027 11:30 Paris, seeded) in `source/shots/paradiski/` (git-ignored); three kept in `docs/five-more-areas/screens/paradiski/` (overview, run card Geisha, hut card Le Chalet des Verdons Sud). Overview camera is centred on the area. The weather chip says "unavailable" (the harness blocks outside requests).
@@ -1281,14 +1282,14 @@ Everything below is written by hand; the report above is generated by `build_reg
 ### Section 2 checklist
 - [x] Build, hm/forest/roads/buildings (4214 buildings), 3D terrain overview (screenshot).
 - [x] Runs from OSM against the official list: 208 of 254 matched. [ ] 46 official runs not matched (the list is in the build report above; the causes were not analysed one by one).
-- [x] Lifts: type, altitudes, direction checked (1 reversed and fixed), 116 of 128. [ ] 12 official lifts missing from OSM.
+- [x] Lifts: type, direction checked (1 reversed and fixed), 116 of 128. Altitudes: La Plagne from the operator's own data; the 51 Les Arcs / Peisey / Villaroger lifts now use the operator's Lumiplay figures too (they were terrain estimates; VERIFY.md D3), except the funicular (station altitudes as researched). The Arc 1600 Arpette (2030 to 2415 m, 09:10 to 16:20) is fixed (D2). [ ] 12 official lifts missing from OSM.
 - [x] Run cards: colour, length, drop, gradient, sun window (Geisha viewed). Gradients from IGN RGE ALTI (`ign-rgealti`).
 - [ ] Direction arrows on the 9 uphill-drawn pieces not checked.
-- [x] Huts (42) and spots (60 with a position); hut card viewed. [ ] 19 research spots without a position (no exact-name OSM match; L'Abreuvoir is ambiguous).
-- [x] Routing graph: islands test, both ways Les Arcs <-> La Plagne. [ ] Bellecote glacier trio unreachable and Millerette dead end (defects, see above). "No blacks" and "Easiest" modes not run.
-- [x] Live status: adapter, parsers, API source, fixtures, tests. [ ] Not run against the live sites from the page; Les Arcs "open" value unverified.
+- [x] Huts (42) and spots (60 with a position); hut card viewed. Phones/hours of 7 huts checked by the verifier; Plan Bois phone corrected (D4). The 18 Les Arcs huts carry no phone (hidden on the pages). [ ] 19 research spots without a position (no exact-name OSM match; L'Abreuvoir is ambiguous).
+- [x] Routing graph: islands test (115 of 116), both ways Les Arcs <-> La Plagne, glacier trio joined. [ ] Millerette is a dead end in OSM (documented, not linked). "No blacks" and "Easiest" modes not run.
+- [x] Live status: adapter, parsers (both Lumiplay shapes), API source, fixtures of the real shapes, tests (tests with real-shape fixtures: shape A, shape B, the lesarcs.com page). [ ] Not run against the live sites from the page; Les Arcs "open" value unverified; the shape of the feed changed within hours on 6 Dec, so it may change again.
 - [x] Weather points (10, on lift stations, `confirm: true`) and camera. [ ] Weather chip with data not seen (offline harness).
 - [ ] Advanced Plus brief and Day Planner screenshots: not taken (budget). 
 - [x] Ski day check PASS. GPS `gpsExclude` set.
 - [ ] My places / apres check / route home, Plans and pins in the trip DB, offline (`sw.js`), iOS bundle, `perf_bench.mjs`: not exercised.
-- [x] Catalogue entry via `assemble.py` (area listed, hidden) and seed SQL (not applied).
+- [ ] Catalogue entry: `source/app/index.html` is NOT committed with the area; the entry comes from `publish.py` / `assemble.py` at the end (by design; running `assemble.py` lists it as hidden). [x] Seed SQL (not applied).
