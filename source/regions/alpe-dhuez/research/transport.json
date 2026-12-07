@@ -881,6 +881,88 @@
  ],
  "lift_access": [
   {
+   "lift": "Huez Express",
+   "village": "Huez",
+   "stop": "Huez Bas",
+   "lines": "ah-deb-fin,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Huez Express bottom station, Huez village (OSM 45.0826 N 6.0563 E); the GTFS stop is 200 m away: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Alpe Express",
+   "village": "Alpe d'Huez",
+   "stop": "Paganon",
+   "lines": "ah-deb-fin,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Alpe Express bottom station (45.0896 N 6.0662 E) is about 60 m from the Paganon stop: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Télécentre",
+   "village": "Alpe d'Huez",
+   "stop": "Place Jean Moulin",
+   "lines": "ah-deb-fin,ah-altiport,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Télécentre line passes Place Jean Moulin (tourist office); its bottom station is 350 m south-west, so the bus link ends at the bottom: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Pic Blanc 1",
+   "village": "Alpe d'Huez",
+   "stop": "Rond-point des Grandes Rousses",
+   "lines": "ah-deb-fin,ah-altiport,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Pic Blanc 1 bottom station (45.0978 N 6.0701 E) is about 100 m from the roundabout stop: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Marmottes 1",
+   "village": "Alpe d'Huez",
+   "stop": "Les Bergers",
+   "lines": "ah-deb-fin,ah-altiport,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Marmottes 1 bottom station (45.0902 N 6.0774 E) is about 140 m from the Les Bergers stop: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  }
+ ],
+ "links_to_other_villages": {
+  "auris": {
+   "found": false,
+   "confirm": true,
+   "note": "no bus or lift link found on fetched official pages; Auris is a ski-in village on the Alpe d'Huez lift system, bus access not read"
+  },
+  "oz": {
+   "found": true,
+   "note": "Eau d'Olle Express gondola Allemont to Oz 3300, 8 min; daily 08:30-18:00, 2026-12-05 to 2027-04-25, subject to weather; 217 free covered parking spaces at Allemont",
+   "source": "https://www.alpes-isere.com/?p=40861",
+   "confirm": false
+  },
+  "vaujany": {
+   "found": false,
+   "confirm": true,
+   "note": "search snippets say the Vaujany-Montfrais cable car gives access to the Alpe d'Huez area and is free for pedestrians (Vaujany tourist office, 2026 notice) - times not found. Valley access to Vaujany by bus not read."
+  },
+  "villard_reculas": {
+   "found": false,
+   "confirm": true,
+   "note": "no link or bus found"
+  }
+ },
+ "not_in_scope_v1": [
+  "Regional buses Grenoble/Bourg d'Oisans to the resorts",
+  "Vaujany, Oz, Auris, Villard-Reculas village shuttles",
+  "Rail"
+ ],
+ "sources": [
+  "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211",
+  "https://skipass.alpedhuez.com/hiver/en/urban-lifts/",
+  "https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort",
+  "https://www.alpes-isere.com/?p=40861",
+  "https://transport.data.gouv.fr/datasets/desserte-des-stations-de-ski-iseroises-transaltitude-38"
+ ],
+ "lift_access_research": [
+  {
    "lift": "Alpe Express",
    "village": "Alpe d'Huez",
    "stop": "Paganon",
@@ -930,39 +1012,7 @@
    "source": "https://www.alpes-isere.com/?p=40861"
   }
  ],
- "links_to_other_villages": {
-  "auris": {
-   "found": false,
-   "confirm": true,
-   "note": "no bus or lift link found on fetched official pages; Auris is a ski-in village on the Alpe d'Huez lift system, bus access not read"
-  },
-  "oz": {
-   "found": true,
-   "note": "Eau d'Olle Express gondola Allemont to Oz 3300, 8 min; daily 08:30-18:00, 2026-12-05 to 2027-04-25, subject to weather; 217 free covered parking spaces at Allemont",
-   "source": "https://www.alpes-isere.com/?p=40861",
-   "confirm": false
-  },
-  "vaujany": {
-   "found": false,
-   "confirm": true,
-   "note": "search snippets say the Vaujany-Montfrais cable car gives access to the Alpe d'Huez area and is free for pedestrians (Vaujany tourist office, 2026 notice) - times not found. Valley access to Vaujany by bus not read."
-  },
-  "villard_reculas": {
-   "found": false,
-   "confirm": true,
-   "note": "no link or bus found"
-  }
- },
- "not_in_scope_v1": [
-  "Regional buses Grenoble/Bourg d'Oisans to the resorts",
-  "Vaujany, Oz, Auris, Villard-Reculas village shuttles",
-  "Rail"
- ],
- "sources": [
-  "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211",
-  "https://skipass.alpedhuez.com/hiver/en/urban-lifts/",
-  "https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort",
-  "https://www.alpes-isere.com/?p=40861",
-  "https://transport.data.gouv.fr/datasets/desserte-des-stations-de-ski-iseroises-transaltitude-38"
+ "builder_edits": [
+  "lift_access: five drawn lifts whose bottom station is at a published Résalp stop (per-stop first times in lines[].stops)"
  ]
 }
