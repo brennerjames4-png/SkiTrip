@@ -4,7 +4,7 @@ Plan: `docs/areas-austria-italy/ski-app-areas-austria-italy.md`. Research brief 
 Sister plan (same Mac, same time): `docs/areas-west/` in `.worktrees/areas-west`, branches `release/areas-west`, `west/shared`. Never touch them.
 
 ## Current session
-**Session 1 finished 7 Dec 2026** (Lead: Opus 5.5, high effort, as section 14). Research for all five areas committed; Scout done; Phase 0 (`at-05` + AINEVA Veneto IT-34) and BEV terrain merged into `release/areas-austria-italy` after H PASS. **Next: Session 2** (Sonnet, high): build Obertauern and Kitzbühel.
+**Session 2 finished 7 Dec 2026** (Lead: Sonnet 5.5, high effort, as section 14): Obertauern and Kitzbühel built, verified (Verifier G: pass with defects, all blocking ones fixed) and merged into `release/areas-austria-italy`, both hidden, nothing live; live adapters merged as code only. QA H after each merge (see `REGRESSION.md`). **Next: Session 3** (Sonnet, high): build Sölden and Zell am See–Kaprun. (Session 1: 7 Dec, Opus.)
 
 ## Real state vs plan section 3 (checked 7 Dec 2026)
 - **origin/main moved to `8cfa4d4`** ("Merge pull request #28 from release/five-more-areas"): main holds the whole five-more-areas run (`1052435`, Release 2.1 build 4, motion-wake merged). So, per sections 3/9, this plan branches from **main**. The joint Check needs no five-more-areas rebase.
@@ -25,6 +25,9 @@ Sister plan (same Mac, same time): `docs/areas-west/` in `.worktrees/areas-west`
 | `release/areas-austria-italy` | `.worktrees/areas-austria-italy` | everything lands here | local only; Phase 0 + terrain merged (`e09ac51`); research for all five committed |
 | `aust/shared` | `.worktrees/aust-shared` | C: Phase 0 (`cac2f67`, `1b97aa3`), D merged in (`0824646`), H report (`641a329`) | merged into release (`e09ac51`) |
 | `aust/terrain` | `.worktrees/aust-terrain` | D: BEV terrain (`69559b8`) | merged via `aust/shared` |
+| `area/obertauern` | `.worktrees/area-obertauern` | F: Obertauern (`b5b219e`), G report `699a7b8` | merged (`8731911`) |
+| `aust/shared` (adapters) | `.worktrees/aust-shared` | live adapters: Obertauern `cb96193`, Kitzbühel `9791542` | both merged into release by commit (`0c0679a`, `9c49c31`); branch otherwise untouched |
+| `area/kitzbuehel` | `.worktrees/area-kitzbuehel` | F: Kitzbühel (`fb963f1`), G report `37d0e52` | merged (`bf4ee78`) |
 
 ## Session 1 results
 - **Scout (B, Haiku):** `SCOUT.md`. New: `sync_conditions.mjs:16` silently drops an area without `weather.points`; AT/IT map OSM `novice` to blue (`pistes.py:24`, `:141`) — check one green run before building; `tests/conditions/foundation.test.mjs` now has an `AUST_IT` list (C added it) so builders don't edit it.
@@ -39,6 +42,15 @@ Sister plan (same Mac, same time): `docs/areas-west/` in `.worktrees/areas-west`
   | Sölden | 58 (oetztal.at list; World Cup slope 1198 m / 370 m) | 31 (matches operator) | 21 (no coordinates) | 39 | soelden.com status page, JSON embedded in HTML, all 31 lifts + 59 slopes with per-lift hours and the operator's sub-areas; every 10 min allowed (page updates daily from 08:00) | line 60 + Dorfbus 52–57 (per-stop times) | `AT-07-20` (all 66 lift endpoints) | 170 ± 60 EUR |
   | Zell am See–Kaprun | 78 (Schmitten 45, Kitzsteinhorn 27, Maiskogel 5, Lechnerberg 1) | 51 (Schmitten 27 incl. Kapellenbahn no. 17; Kitzsteinhorn 18; Maiskogel 4; Lechnerberg 2) | 39 (no coordinates) | 23 (no coordinates) | **none**: both operators' imprints bar database storage/reuse; Kitzsteinhorn status is a winter.intermaps.com iframe (robots) | 660 (Zell ↔ Kaprun ↔ Kitzsteinhorn, 23 min to Kaprun), K, D, 71, Schüttdorf shuttle | `AT-05-10` (Kitzsteinhorn, Kaprun), `AT-05-14` (Schmittenhöhe, Zell): approximate points only | 155 ± 40 EUR |
   | Cortina | 63 (Cortina Marketing ski map; Olimpia delle Tofane 2560 m / 760 m, `confirm`) | 34 (Open Data Hub, **CC0**, skiarea 1, ids `1_xxx`) | 32 | 34 | Open Data Hub DSS (`odhdss`, same as Sella Ronda, CC0): 26 in-scope lifts + slopes, every 10 min server-side, cached | Dolomiti Bus S31–S34, S37, S38 (5 Dec – 29 Mar, free with ski pass); sectors linked by bus only; Lagazuoi→Armentarola return by paid taxi | `IT-34-BL-02` (all in-scope points; Averau/Falzarego 0.03 km from `-01`, Cristallo 0.96 km from `-03`) | 249 ± 60 EUR (Christmas-week sample: overstates) |
+
+## Session 2 results (7 Dec 2026)
+Brief for builders: `BUILDER_BRIEF.md` (this plan's overrides; reuse for Sessions 3–4). Order used: F round 1 (~65–90 calls) → round 2 (screenshots, route checks, tests) → G → round 3 fixes → Lead check → merge → H. Kitzbühel's builder ran in parallel with Obertauern's round 2/verifier (Overpass cache warm: fine). Builders needed 3 rounds each (Obertauern 67+128+20 calls, Kitzbühel 90+179+23).
+| Area | Built | Size / routing | Avalanche (proved with real lift coords) | Live | Verifier G |
+|---|---|---|---|---|---|
+| Obertauern | 26 official lifts (25 drawn; lift 19 magic carpet not drawn), 77 of 78 runs matched ("<lift> piste" labels, official numbers), 20 of 21 huts drawn, 21 of 32 spots, Postbus 280 (36 stops) + Village Shuttle (10 stops) as 24 bus + 7 walk links, seed 41 places | 73.3 km drawn (69.1 named) vs ~100 km claimed; 476/476 routes, no islands; Tauernrunde 80 min clockwise / 119 counter-clockwise (real: Zehnerkar gondola goes up only) | `at-05` `["AT-05-04","AT-05-02"]` (widened: Schaidbergbahn and Gamskarlift ends and 7% of run nodes in -02); `checks/avalanche_proof.*` | adapter `cb96193` (obertauern.com table, 1.gif/0.gif = open/closed, no legend: confirm); `region.json` `live` points at it | PASS with defects; D1 Pernerlift 12:00 fixed; D2/D3/D5/D8 fixed; D4 (PDF not in repo), D6, D7 open/minor |
+| Kitzbühel | 108 official runs (94 matched to OSM, 294 pieces), 57 lifts (47 drawn; belts and carpets not), 44 of 45 huts, 37 of 39 spots, buses 4010/4004 as stop order only (no links: no times), 10 + 2 walk links, seed 85 places | 206 km drawn (201.6 named) vs 233 km operator (incl. Bichlalm and ski routes); 574/591 routes; BEV terrain | `["euregio","at-05"]` `["AT-07-17-02","AT-07-18","AT-05-15"]` (Pass Thurn/Panoramabahn in -15 not -11) | adapter `9791542` (kitzski.at FacilityApi, Bichlalm H11/H12 filtered) | PASS with defects; D1–D3, D5–D10 fixed; D4 documented |
+**Gaps to carry forward:** Obertauern: 6 run colours (2a,2d,3e,4d,10a,14b) disagree with OSM, kept official `confirm`; 11 spots and Schaidberg Stubn have no coordinates; Village Shuttle last run 15:16 but router has no time of day on bus links. Kitzbühel: Streif card shows 2.8 km of the 3.3 km course (stitched model 3361 m / 856 m vs published 3312 m / 860 m; verifier path 3264 m / 850 m; shared ground with the red family run); 5 biggest official run lengths differ from OSM 16–51% (source difference, verified); 17 of 591 routes fail (Reith/Aschau practice lifts, ski-route tops, Eisbar and Kupferstub'n 612 m from a lift base); two unnamed straight `stopgap` connector pieces (Streif end → Hahnenkammbahn base 170 m, west of Kirchberg → Fleckalmbahn base 225 m) in the area's `build.py` CONNECT, to delete once the shared fix lands.
+**Expected test state now (QA Merge 2/3):** 4 DB-only pg failures + 4 copy-sync failures (conditions api/foundation, live live.test, weather api): all pass after the joint Check re-syncs `db/api` (`sync_conditions.mjs`, `sync_wx.mjs`, `sync_live_parsers.mjs`; `--check` exits 1 until then).
 
 ## Notes for the area builders (Session 2+)
 - Brief for card F: `docs/five-more-areas/BUILDER_BRIEF.md` (still valid) with this plan's paths: branch `area/<slug>` from `release/areas-austria-italy`, worktree `.worktrees/area-<slug>` (never nested), local server port **8701** only, no `perf_bench`, no `publish.py`, never commit `index.html`, `source/app/index.html`, `regions/`, `db/migrations/`, `version.json`. Templates: `source/regions/mayrhofen/` (Austrian) and `source/regions/sella-ronda/` (Dolomites, ODH live source `odhdss`).
@@ -64,8 +76,8 @@ Sister plan (same Mac, same time): `docs/areas-west/` in `.worktrees/areas-west`
 Escalated models: none.
 
 ## Done / left / blocked
-- Done: all of Session 1.
-- Left: Sessions 2–4 (builds), then the joint Check.
+- Done: Sessions 1 and 2.
+- Left: Sessions 3–4 (builds), then the joint Check.
 - Blocked: nothing.
 
 ## Decisions (Lead, Session 1)
@@ -75,6 +87,13 @@ Escalated models: none.
 - D worked on its own branch `aust/terrain` (one branch can't be checked out in two worktrees while C used `aust/shared`); merged into `aust/shared` before H.
 - Cortina is rated (AINEVA IT-34), not "not rated".
 - Existing Austrian areas stay on GLO-30 (switching them to BEV would change live areas' files): a later decision.
+
+## Shared-code requests from Session 2 (for the joint Check; none made in area branches)
+1. `db/api/index.mjs`: read/LIVE entries for `obertauern` and `kitzbuehel` (snippets in each area's `STATUS.md`), then `node db/sync_live_parsers.mjs`, `sync_conditions.mjs`, `sync_wx.mjs`.
+2. Router: bus links without a time of day are offered after the last bus (Obertauern shuttle 15:16).
+3. `places`: bind a town spot to the nearest lift base, and prefer a lift in the main network (Kitzbühel bars bind to a valley run end; area-local stopgap CONNECT in `kitzbuehel/build.py`); a `note` field on run cards (Streif).
+4. `pistes.py build_lifts`: an OSM lift way is matched by `ref` before name (Harschbichl II took Hornbahn II; shared refs 21 and 75 gave several runs one name): area-locally worked around; suggested fix in `kitzbuehel/STATUS.md`.
+5. Guards at `places.py:132` and `build_region.py:228-233` were not hit.
 
 ## Requests for files the sister plan owns
 - None. (Note for the joint Check: Scout found AT/IT `novice` → blue in `pistes.py`; that is pipeline code, not the West plan's `difficulty` scheme code, and no change was made.)
@@ -93,6 +112,8 @@ Escalated models: none.
 | A9 | Cortina scope: Passo Giau lifts (Fedare, Croda Negra, runs 90–92), the Cortina valley lifts and Misurina–Col de Varda | Include Passo Giau only if lift-linked in OSM; valley practice lifts yes; Misurina out |
 | A11 | Cortina live status from the Open Data Hub CC0 feed (Dolomiti Superski as licence holder), as Sella Ronda | Yes |
 | A10 | Trip prices are estimates from thin samples (Cortina's is Christmas week) | Accept as `confirm`, or give figures |
+| B1 | Obertauern: list `AT-05-02` next to `AT-05-04` (7% of run nodes, two lift ends); "<lift> piste" labels because the operator publishes numbers only; the five sector names are ours; Village Shuttle's last run is before lift close | Accept all; labels stay |
+| B2 | Kitzbühel: does the 3-S-Bahn also carry skiers downhill (assumed yes, `confirm`)? Does the KitzSki pass cover the Panoramabahn (assumed yes)? Walk only to the Horn (no bus times published); read the Tyrol timetable data later? Streif card note | Confirm with KitzSki when asking about live status (A2); accept walk-only |
 
 ## Go-live list (owner confirms once, at the joint Check)
 1. Trip API redeploy: `at-05` and AINEVA IT-34 in `conditions` (synced by `db/sync_conditions.mjs`); new live adapters for the areas the owner allows (A1–A3, Cortina via ODH if E5 confirms). Existing areas behave the same until then.
@@ -102,5 +123,5 @@ Escalated models: none.
 5. Un-hiding each area (owner's call, by DB row and `hidden`).
 
 ## Next start prompt
-Session 2 (Sonnet, high effort):
-"[Start on Sonnet, high effort.] Continue the Austria–Italy areas plan. Read docs/areas-austria-italy/ski-app-areas-austria-italy.md and docs/areas-austria-italy/SESSION-STATE.md. You are Session 2. Confirm state and that you're on the model in section 14, do only Session 2's work, finish with the session switch."
+Session 3 (Sonnet, high effort):
+"[Start on Sonnet, high effort.] Continue the Austria–Italy areas plan. Read docs/areas-austria-italy/ski-app-areas-austria-italy.md, docs/areas-austria-italy/SESSION-STATE.md and docs/areas-austria-italy/BUILDER_BRIEF.md. You are Session 3. Confirm state and that you're on the model in section 14, do only Session 3's work (build, verify and merge Sölden and Zell am See–Kaprun), finish with the session switch." Work in `.worktrees/areas-austria-italy` (branch `release/areas-austria-italy`), builders in `.worktrees/area-<slug>`, port 8701 only; the sister West plan is independent.
