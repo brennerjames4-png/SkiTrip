@@ -50,5 +50,66 @@ def base():
     RF.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + '\n'); print('base written')
 
 
+def final():
+    reg = json.loads(RF.read_text()); D = json.loads((HERE / 'data.json').read_text()); A = json.loads((HERE / 'research' / 'area_info.json').read_text())
+    O = reg['origin']; KX = 111320 * math.cos(math.radians(O['lat'])); KY = 111190
+    ll = lambda x, z: (O['lat'] - z / KY, O['lon'] + x / KX)
+    L = {l['n']: l for l in D['lifts']}
+
+    def st(name, end):
+        l = L[name]; p = l['p']; x, z = (p[0], p[1]) if end == 'bottom' else (p[-2], p[-1])
+        la, lo = ll(x, z); return round(la, 5), round(lo, 5), l['zb'] if end == 'bottom' else l['zt']
+    W = [("Chamonix (Planpraz gondola base)", "valley, Chamonix town centre", "TC Chamonix-Plan Praz", 'bottom'),
+         ("Les Houches (Prarion gondola base)", "valley, Les Houches (west end)", "TC Les Houches-Prarion", 'bottom'),
+         ("Argentière (Plan Joran gondola base)", "valley, Argentière", "Plan Joran", 'bottom'),
+         ("Le Tour (Charamillon gondola base)", "valley, Le Tour (Balme side, north end)", "Balme–Charamillon gondola (Le Tour)", 'bottom'),
+         ("Brévent (cable car top)", "top, Le Brévent", "TPH Plan Praz-Brévent", 'top'),
+         ("Flégère (gondola top)", "mid, La Flégère", "Flégère", 'top'),
+         ("Lognan (Bochard gondola base)", "mid, Grands Montets, Lognan plateau", "Bochard", 'bottom'),
+         ("Balme (Tête de Balme chair top)", "top, Balme / Col de Balme side", "TSD Tête de Balme", 'top'),
+         ("Aiguille du Midi (top station)", "top, Aiguille du Midi, highest lift", "Aiguille du Midi cable car, section 2 (Plan de l'Aiguille–Aiguille du Midi)", 'top'),
+         ("Prarion (gondola top)", "mid, Les Houches, Prarion", "TC Les Houches-Prarion", 'top')]
+    pts = []
+    for n, role, lift, end in W:
+        la, lo, el = st(lift, end); pts.append(dict(name=n, role=role, lat=la, lon=lo, elev=int(el), confirm=True))
+    reg['weather'].update(lat=pts[0]['lat'], lon=pts[0]['lon'], elev=pts[0]['elev'], name=pts[0]['name'], points=pts, model='best_match')
+
+    def mix(areas):
+        m = dict(G=0, B=0, R=0, K=0, U=0, O=0)
+        for r in D['runs']:
+            if r.get('n') and r['a'] in areas: m[r['k'] if r['k'] in m else 'O'] += r['L']
+        t = sum(m.values()) or 1
+        return {**{k: round(m[k] / t * 100) for k in 'GBRKO'}, 'km': round(t / 1000, 1), 'lifts': sum(1 for l in D['lifts'] if l['a'] in areas)}
+    HOW = ("Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. "
+           "The press kit gives 13% beginner, 36% intermediate, 37% advanced and 14% expert for the whole valley (91 runs) but no per-village table, so there is no official table to compare.")
+    Q = {t['name']: t for t in A['towns']}
+    q = lambda n: (Q[n]['booking_query'], Q[n]['airbnb_query'])
+    T = [("chamonix", "Chamonix", ["Brévent", "Flégère"], "Chamonix",
+          "Chamonix is the valley's town and hub, at 1,035 m: the Brévent lifts start here, the Aiguille du Midi (3,842 m) and the Montenvers train leave from town, and La Flégère is a short bus ride away at Les Praz. Most of the après, shops and nightlife are here, and buses and the Mont-Blanc Express train link the other villages. The four ski areas are not connected by lift.",
+          [("Chamonix", *q("Chamonix")), ("Les Praz", *q("Les Praz"))]),
+         ("les-houches", "Les Houches", ["Les Houches"], "Les Houches",
+          "Les Houches is a family village at the valley mouth, 796 m (the ski area starts at 1,000 m), with the Prarion gondola and Bellevue cable car on its doorstep and the Col de Voza runs above. It has its own lift pass area and is about 20 minutes from Chamonix by train or the SKI1 bus.",
+          [("Les Houches", *q("Les Houches"))]),
+         ("argentiere", "Argentière", ["Grands Montets"], "Argentière",
+          "Argentière is a quieter village at 1,252 m, next to Les Grands Montets, the valley's steepest and highest skiing. This winter the summit cable cars are closed, so the top is Bochard at 2,765 m; the new Argentière-Lognan gondola is scheduled for 19 December. Train and bus run to Chamonix.",
+          [("Argentière", *q("Argentière"))]),
+         ("le-tour-vallorcine", "Le Tour · Vallorcine", ["Balme"], "Le Tour",
+          "Le Tour (1,453 m) and Vallorcine are the quiet end of the valley, with the gentler Balme area up to the Col de Balme (2,270 m), a beginner area at La Vormaine and a gondola from each village. The Mont-Blanc Express stops at Vallorcine; a ski bus serves Le Tour.",
+          [("Le Tour", *q("Le Tour")), ("Vallorcine", *q("Vallorcine"))])]
+    reg['bookingTowns'] = [dict(key=k, title=t, subAreas=sa, mapTown=mt, levels=dict(mix(sa), how=HOW), desc=d, stays=[dict(name=n, booking=b, airbnb=a) for n, b, a in stays]) for k, t, sa, mt, d, stays in T]
+    reg['tripPrice'] = dict(price=110, pm=45, perPerson=True, basis="One travel blog's three hotels for a March weekend (published 19 Nov 2026), per person = half the double-room price: Chamonix about 165 EUR, Les Praz 105, Argentière 101, Les Houches 78 (no price found for Le Tour or Vallorcine). The valley mean of the four, 112, is rounded to 110 with a wide margin. February and holidays cost more per the same source; aggregator pages gave wildly different figures.",
+                           source="https://destinationwellknown.com/where-to-stay-chamonix/ (via research/area_info.json towns[].tripPrice, checked 7 Dec 2026)", checked='2026-12-07', confirm=True)
+    reg['dataNotes'] = ("Lifts and runs are OpenStreetMap geometry. Run names follow the labels of the official piste maps (2026/27); colours are OSM's piste:difficulty (the operator publishes no per-run list before opening). "
+                        "Run lengths and drops are measured from OpenStreetMap lines, so some differ from the operator's figures. The press kit counts 82 lifts, 91 runs and 169 km for the valley including the Saint-Gervais side of the Les Houches area; this map shows the Les Houches lifts and runs only, "
+                        "and leaves out Saint-Gervais' own lifts, Megève, the Vallée Blanche (off-piste) and the Panoramic Mont-Blanc gondola. Lift names, lengths and build years come from skiresort.com and the operator's pages; lift hours are per ski area (the operator prints one timetable per area), not per lift. "
+                        "The Grands Montets summit cable cars stay closed in 2026/27. The Aiguille du Midi cable cars and the Montenvers train are sightseeing lifts with no pistes. "
+                        "Buses: Chamonix Mobilité ski buses, times from the 2025/26 printed guide (the 2026/27 guide is not out); trains: Mont-Blanc Express, SNCF open timetable data (ODbL, credit SNCF). There is no live lift status for this area. "
+                        "Terrain: Altitudes: IGN - RGE ALTI (Géoplateforme), Licence Ouverte 2.0, and Federal Office of Topography swisstopo, swissALTI3D (©swisstopo), for run gradients; the map surface is Copernicus GLO-30 (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). "
+                        "Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors, ODbL. Avalanche bulletins: Météo-France, Licence Ouverte 2.0. Many huts open with the lifts, so call ahead.")
+    RF.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + '\n')
+    for b in reg['bookingTowns']: print(b['key'], b['levels'])
+    print([(p['name'], p['lat'], p['lon'], p['elev']) for p in pts])
+
+
 if __name__ == '__main__':
-    {'base': base}[sys.argv[1]]() if sys.argv[1] == 'base' else None
+    {'base': base, 'final': final}[sys.argv[1]]()
