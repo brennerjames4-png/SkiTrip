@@ -8,7 +8,7 @@ insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox
 values ('paradiski', 'Paradiski', 'FR', 'Europe/Paris', 45.535, 6.775, 45.440, 6.615, 45.625, 6.935, 'paradiski-v1')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
-  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
 
 insert into region_areas (region_id, name, season_open, season_close, notes)
 select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
