@@ -1,29 +1,7 @@
 {
- "_doc": "Corrections. build_region.py applies nameRuns ({osm: [way ids], run: official name, sub_area, no, why}), removeRuns, forceFlipLifts, extendLift. See ski-arlberg/patches.json for the keys.",
+ "_doc": "Corrections. build_region.py applies nameRuns ({osm: [way ids], run: official name, sub_area, no, why}), removeRuns, forceFlipLifts, extendLift. See ski-arlberg/patches.json for the keys. Round 2: the two nameRuns (Kraxler 25, Knorren 33) moved to osm_ids on the research rows (prep_research.py round2).",
  "huts": [],
  "streetRenames": [],
  "removeRuns": [],
- "nameRuns": [
-  {
-   "osm": [
-    390227680,
-    390227682
-   ],
-   "run": "Albert's Penken Tour",
-   "sub_area": "Penken-Horberg",
-   "no": "25",
-   "why": "OSM ref 25 'Penken KarlKraxler Tour' (blue tour) = official 25 'Albert's Penken Tour' (same number; the official list has two rows numbered 25, the other is Penken Gschößalm). Builder judgement: confirm the name change"
-  },
-  {
-   "osm": [
-    97609421,
-    97609436,
-    1135459798
-   ],
-   "run": "Knorren",
-   "sub_area": "Penken-Horberg",
-   "no": "33",
-   "why": "OSM ref 33 intermediate ways = the red row 33 (the official list has two rows numbered 33: red and black 33b)"
-  }
- ]
+ "nameRuns": []
 }

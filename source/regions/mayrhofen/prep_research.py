@@ -15,6 +15,11 @@
    lifts_default, mayrhofen.at "Lift opening hours, Mayrhofen ski area": 4-24 Dec 08:30-16:00, from 25 Dec 08:00-16:00); the
    Ahorn lifts start their first period on 12 Dec (Ahornbahn season). Still marked confirm (per-lift hours are not published).
    "Minilift/Zubringer 150er" is NOT paired: the OSM rope tow at the 150er Tux top is at 2383 m, the list says 1950-1966 m.
+5. Round 2 (verifier defects, 7 Dec 2026), `round2()`:
+   D1 Knorren 33: the two official rows numbered 33 take their own OSM ways through `osm_ids` (red 97609421 + 97609436 + 1135459798, black 29191124 by
+   OSM piste:difficulty); D2 Albert's Penken Tour takes all five ref-25 ways; Harakiri length marked confirm (operator page says 2 km, list 1200 m);
+   D3 Eggalm, Rastkogelbahn and both Finkenberger Almbahnen: hours confirm + card note "hours not published"; D4 Kombibahn: the 16:30 last ascent is
+   the operator's SUMMER line (15 May-10 Oct 2027), removed from winter; D6 Kinderland Horberg: drawn 162 m vs 107 / 85 m noted on the card.
 Idempotent."""
 import sys, json, math, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
@@ -43,8 +48,46 @@ LIFT_IDS = {
 TUX = {'Vorderlanersbach': ('Rastkogelbahn', 47.1637, 11.7431), 'Lanersbach': ('Eggalmbahn', 47.1571, 11.7285)}
 
 
+ROUND2_RUNS = {   # research key -> (osm_ids, extra confirm text or None)
+    'penken-horberg:25': ([390227680, 390227681, 390227682, 1134931279, 1134931280], None),
+    'penken-horberg:33': ([97609421, 97609436, 1135459798], 'Length: the OSM ways with ref 33 add up to about 2.3 km (red about 1.7 km + black 0.6 km) against 700 m + 700 m official: the official lengths are not used for this row.'),
+    'penken-horberg:33b': ([29191124], None),
+}
+HRS_NOT_PUBLISHED = ('Hours not published for this lift: the ski area publishes one general rule only; the times shown are the Hintertux operator group page for '
+                     'Tux-Finkenberg (08:30-16:30) and are not confirmed for this lift.')
+
+
+def round2(apply):
+    n = 0
+    f = HERE / 'research/runs_official.json'; ro = json.loads(f.read_text())
+    for o in ro['runs']:
+        if o['key'] in ROUND2_RUNS and not o.get('osm_ids'):
+            o['osm_ids'], extra = ROUND2_RUNS[o['key']]; n += 1
+            if extra: o['confirm'] = True; o['confirm_note'] = ((o.get('confirm_note') or '') + ' ' + extra).strip()
+        if o['key'] == 'penken-horberg:34' and 'operator page' not in (o.get('confirm_note') or ''):
+            o['confirm'] = True; n += 1
+            o['confirm_note'] = ('Length not settled: mayrhofen.at lifts list 1200 m; the operator Harakiri page (mayrhofen.at/en/mountopolis/winter/harakiri, read 2026-12-07) '
+                                 'says "a 2 km run with a 400 m steep section"; the drawn run measures about 1.1 km. The card shows the measured length.')
+    if apply and n: f.write_text(json.dumps(ro, ensure_ascii=False, indent=1) + '\n')
+    f = HERE / 'research/lifts_official.json'; lo = json.loads(f.read_text()); m = 0
+    for o in lo['lifts']:
+        if o['name'] in ('Eggalm', 'Rastkogelbahn', 'Finkenberger Almbahn 1', 'Finkenberger Almbahn 2') and o.get('note') != HRS_NOT_PUBLISHED:
+            o['confirm'] = True; o['note'] = HRS_NOT_PUBLISHED; m += 1
+            o['confirm_note'] = ((o.get('confirm_note') or '') + ' Hours not published for this lift (no per-lift page).').strip()
+        if o['name'] == 'Kombibahn Penken' and o.get('last_ascent'):
+            o['last_ascent'] = None; m += 1
+            o['notes'] = ['combined installation: 10-seat gondola and 8-seat chair on one rope; the operator line "Kombibahn Penken: 4.30 p.m." (last ascent) belongs to the SUMMER timetable '
+                          '(15 May to 10 Oct 2027, mayrhofen.at ski-pass-prices-opening-hours, read 2026-12-07): no winter figure, so the winter closing is the general 16:00 rule']
+            o['note'] = 'Winter closing 16:00 is the ski area general rule; the 16:30 last ascent on the operator page is the summer timetable.'
+        if o['name'] == 'Kinderland Horberg' and o.get('variant') == 'rope tow' and not o.get('note'):
+            o['note'] = 'Drawn line 162 m (OpenStreetMap); the operator list gives 107 m for the rope tow and 85 m for the moving carpet: which line is which is not published.'; m += 1
+    if apply and m: f.write_text(json.dumps(lo, ensure_ascii=False, indent=2) + '\n')
+    print(f'round2: {n} run rows, {m} lift rows changed')
+
+
 def main():
     apply = '--apply' in sys.argv
+    round2(apply)
     f = HERE / 'research/lifts_official.json'; lo = json.loads(f.read_text()); n = 0
     for o in lo['lifts']:
         k = (o['name'], o['sub_area'], o['type_letter'])

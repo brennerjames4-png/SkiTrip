@@ -9,12 +9,17 @@ Area builder (card F), round 1, 7 Dec 2026. Slug `mayrhofen`, branch `area/mayrh
 - **Duplicate lift names:** Laemmerbichl chair vs drag, Uebungsland Penken 1/2, Kinderland Horberg, Uebungsland Moesl: the shared pairing plus `osm_id` gave each its own row (checked in the built `lifts_official.json`: Laemmerbichl chair 1845-2285 m 5.7 min, drag from terrain 2079-2125 m). Uebungsland Moesl (drag) has no OSM line: not drawn. "Minilift/Zubringer 150er" is NOT drawn: the only OSM rope tow near the 150er is at 2383 m, the list says 1950 m (not the same lift).
 - **Magic carpets:** the 16 official carpets and the 9 OSM `magic_carpet` ways are skipped by the pipeline (not drawn), as in Ischgl-Samnaun.
 - **Moslbahn** is two OSM ways (I + II): `build.py` CHAIN joins them. Two practice drags nothing reaches (Kinderland Horberg, Hinteranger) got a walk link each (`build.py` EXTRA_WALKS, OSM distances 230 m and 450 m to the neighbouring valley station).
-- **Run numbers:** the research gives two rows numbered 25 and two numbered 33 (keys 25b, 33b). nameRuns: OSM "Penken KarlKraxler Tour" (ref 25) = official "Albert's Penken Tour" (judgement: same number, blue tour: confirm). The red Knorren 33 is not matched (same name and number as black 33b: nameRuns cannot tell them apart); the black one is.
+- **Run numbers (round 2):** the research gives two rows numbered 25 and two numbered 33 (keys 25b, 33b). They are split by `osm_ids` on the research rows (prep_research.py `round2`), not by patches.json nameRuns (a nameRun needs exactly one official row with that name and number, so Knorren 33 was silently ignored). Albert's Penken Tour (25) takes all five OSM ways named "Penken KarlKraxler Tour" (judgement: same ref 25; OSM calls it intermediate, the map reading says blue: confirm); Penken Gschoessalm (25b) keeps its two ways. Knorren 33 red = the three intermediate ref-33 ways (97609421, 97609436, 1135459798, 1.7 km), Knorren 33b black = the one advanced way (29191124, 0.6 km). OSM has about 2.3 km on ref 33 against 700 m + 700 m official: both rows say so (`length` confirm). The run model and the app key runs by name and number, so both Knorren 33 rows share one measured length (1045 m); the colours are separate.
 - **Live status: none (owner question Q3).** The operator's lift states come from `https://www.mayrhofen.at/graphql`, which robots.txt disallows (terms.md). No adapter, no workaround. `region.json` has no `live` key, so the page shows no live badge; lift cards show the timetable hours with the "unconfirmed" tag.
-- **Avalanche (Euregio):** point-in-polygon of every built lift station against the EAWS micro-regions (`https://regions.avalanches.org/micro-regions.geojson`, 7 Dec): Penken, Finkenberg, Horberg and Rastkogel lifts are all in **AT-07-16** (Tuxer Alps East), the five Eggalm lifts in **AT-07-15** (Tuxer Alps West), all six Ahorn lifts in **AT-07-23-01** (Zillertal Alps Northeast, NOT -02 as the research guessed). `regionIds`: AT-07-15, AT-07-16, AT-07-23-01; all three are in the 7 Dec Euregio bulletin. The brief renders on the real bulletin (`tests/conditions/fixtures/mayrhofen-calm.json`, `?dev=1&cond=mayrhofen-calm&condopen=1`, danger 2).
+- **Avalanche (Euregio):** point-in-polygon of every built lift station against the EAWS micro-regions (`https://regions.avalanches.org/micro-regions.geojson`, 7 Dec): Penken, Finkenberg, Horberg and Rastkogel lifts are in **AT-07-16** (the verifier found the Penkenbahn valley station inside AT-07-23-01: cosmetic, all three ids are on the page) (Tuxer Alps East), the five Eggalm lifts in **AT-07-15** (Tuxer Alps West), all six Ahorn lifts in **AT-07-23-01** (Zillertal Alps Northeast, NOT -02 as the research guessed). `regionIds`: AT-07-15, AT-07-16, AT-07-23-01; all three are in the 7 Dec Euregio bulletin. The brief renders on the real bulletin (`tests/conditions/fixtures/mayrhofen-calm.json`, `?dev=1&cond=mayrhofen-calm&condopen=1`, danger 2).
 - **Weather:** 10 points on OSM lift stations (research list; the Penkenjoch saddle, not a station, replaced by the Kombibahn Penken top station). Open-Meteo `best_match` answered 24 hourly values for every point on 7 Dec; `weather.model` = best_match as the other Austrian areas.
 - **Booking towns:** Mayrhofen, Finkenberg, Hippach / Schwendau; level split computed from the built map with the trip finder's own mix. Finkenberg and Hippach share the same split (the whole network except Ahorn). Booking.com / Airbnb search wording not tested (Hippach alone may return few places).
-- **Buses:** ski bus lines A-F from the 2025/26 sheet (valid 21 Dec 2025-6 Apr 2026; the 2026/27 sheet was not found): all `confirm`. Built links (roads.json): Penkenbahn-Ahornbahn bus (12 min incl. half the 20-minute interval, line C) and a 350 m walk, Penkenbahn-Horbergbahn bus 20 min, Ahornbahn-Horbergbahn bus 22 min. Per-stop times exist only for lines C and D; lines A, B, E, F print only the first stop. **Unpublished, no link built:** Red Line 4104 (Eggalm), Tux-Finkenberg shuttle, Moslbahn stop, Green Line (Hintertux, out of scope), Zillertalbahn times (it ends at the Bahnhof, not at a lift).
+- **Buses (round 2, per direction):** ski bus lines A-F from the 2025/26 sheet (valid 21 Dec 2025-6 Apr 2026; the 2026/27 sheet was not found): all `confirm`. The lines run differently each way (C: Ahornbahn to Horbergbahn 15 min, back 12 min; D: Penkenbahn to Horbergbahn 23 min one way), so every bus link in roads.json carries `tAB` and `tBA` (seconds: printed ride minutes plus half the gap, best line per direction; computed in build.py `direction_times`, same pattern as the Zermatt builder) and `t` is the LONGER direction. Penkenbahn to Ahornbahn 12 min, **return not in any printed timetable (null)**; Penkenbahn to Horbergbahn 35.5 min, back 20 min; Ahornbahn to Horbergbahn 25 min, back 22 min. The app only reads `t` today (shared-code request in STATUS.md). Per-stop times exist only for lines C and D; lines A, B, E, F print only the first stop. **Unpublished, no link built:** Red Line 4104 (Eggalm), Tux-Finkenberg shuttle, Moslbahn stop, Green Line (Hintertux, out of scope), Zillertalbahn times (it ends at the Bahnhof, not at a lift).
+- **Hours not published (round 2, D3/D4):** Eggalm, Rastkogelbahn and both Finkenberger Almbahnen have no per-lift page; the Hintertux operator-group page times (08:30-16:30) stay as the shown hours, flagged `confirm`, card note "Hours not published ...". Kombibahn Penken: the 16:30 last ascent is the operator's SUMMER line ("Kombibahn Penken: 4.30 p.m.", 15 May to 10 Oct 2027, mayrhofen.at ski-pass-prices-opening-hours, read 7 Dec); removed from winter, the 16:00 general rule stays (confirm), so there is no longer a last descent after the closing time.
+- **Harakiri (D2):** the operator page (mayrhofen.at/en/mountopolis/winter/harakiri, read once 7 Dec) says in its description "a 2 km run with a 400 m steep section, up to 78% gradient"; the lifts list says 1200 m; the drawn run measures 1172 m (model). Not settled: `confirm`, card shows the measured length.
+- **Kinderland Horberg (D6):** the OSM rope tow "Uebungsland Horberg" is 162 m; the operator list gives 107 m (rope tow) and 85 m (moving carpet) for the two Kinderland Horberg lifts and does not say which line is which. Pairing kept (confirm), card note says so; no geometry changed.
+- **Ahorn TalAbfahrt 5 (D7):** built black. OSM way 51519932 is piste:difficulty=advanced (black) and the 2026/27 panorama reading in the research is black; only an aggregator calls it red (about 5.5 km). Colour agrees in both primary sources: kept, `confirm` stays on the row.
+- **Camera (D8):** `tx -1700, rPhone 48000` (was tx -500): at phone size both ends (Vorderlanersbach/Lanersbach side and Ahorn) are inside the screen with margin; desktop checked too (`docs/five-more-areas/screens/mayrhofen/phone-overview.png`).
 - **Q5 (Tux-side spots, flagged `q5: true` in `research/spots.json`, town labels `q5` in `build.json`):** 9 OSM-only spots within 350 m of the valley stations (Vorderlanersbach: Das Lokal, Hexenkessel, Pizzeria Platzl; Lanersbach: Tuxer Grillkuchl, City Cafe Bar, Restaurant Swings, Pizzeria Alpenrose, Dorfbar Ratschkathl, Pizza Zillertal), subAreas Vorderlanersbach and Lanersbach, and two town labels. To drop them if the owner says no: delete the `q5` spots, the two subAreas, the two `build.json` towns and rebuild. (The OSM restaurant "Kasermandl" at the Vorderlanersbach base was left out: the research lists a mountain hut of that name.)
 
 ## Section 2 checklist (evidence)
@@ -32,10 +37,42 @@ Area builder (card F), round 1, 7 Dec 2026. Slug `mayrhofen`, branch `area/mayrh
 - Per-lift hours and dates are the general rule for ~50 lifts (confirm). Finkenberg lift dates as the main season (confirm). 150er Tux hours none.
 - Tirol terrain: GLO-30 only (Q9).
 
+<!-- run_lengths:start -->
+1 matched runs are within 5% of the official length; 23 are not (2 official runs have no drawn run: Rennstrecke Sun-Jet, Ahorn Skiweg).
+
+| Run | Official m | Measured m | Difference | Cause |
+|---|---|---|---|---|
+| Penken Gschößalm (25b, Penken-Horberg) | 3300 | 715 | -78% | OSM has two ways named Gschoessalm (0.98 km); the rest of the run is not mapped under that name |
+| Tappenalm (14, Penken-Horberg) | 3200 | 826 | -74% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Knorren (32, Penken-Horberg) | 3500 | 1386 | -60% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Lärchwald (31, Penken-Horberg) | 2400 | 1154 | -52% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Albert's Penken Tour (25, Penken-Horberg) | 2900 | 1426 | -51% | only the five named ref-25 ways are drawn (1.6 km); the rest of the tour has no OSM way with that name |
+| Ahorn Ebenwald (4, Ahorn) | 2500 | 1248 | -50% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Knorren (33b, Penken-Horberg) | 700 | 1045 | +49% | see row 33: same name and number, the model cannot tell the two apart |
+| Knorren (33, Penken-Horberg) | 700 | 1045 | +49% | OSM has about 1.7 km red + 0.6 km black on ref 33, the list gives 700 m + 700 m; model merges both rows (same name and number) |
+| Unterbergalm (15, Penken-Horberg) | 2700 | 1406 | -48% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Ahorn Nord (2, Ahorn) | 1100 | 637 | -42% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Penken Standard (26, Penken-Horberg) | 1800 | 1052 | -42% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Penken Mittlere (27, Penken-Horberg) | 1400 | 833 | -40% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Ahorn Süd (1, Ahorn) | 1600 | 1017 | -36% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Gerent (10, Penken-Horberg) | 4800 | 3375 | -30% | OSM draws the upper part with unnamed pieces that no name or number ties to the run |
+| Ahorn Filzen (3, Ahorn) | 600 | 437 | -27% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| BlackAttack (16, Penken-Horberg) | 2000 | 1490 | -26% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Familienabfahrt (28, Penken-Horberg) | 2000 | 2382 | +19% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| DevilsRun (12, Penken-Horberg) | 1700 | 1428 | -16% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| AlbertAdler Tour (4a, Ahorn) | 3700 | 3230 | -13% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Gerent (11, Penken-Horberg) | 4900 | 4368 | -11% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Tappental (13, Penken-Horberg) | 1500 | 1351 | -10% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Horberg Baby Tour (29, Penken-Horberg) | 2000 | 1861 | -7% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+| Ahorn TalAbfahrt (5, Ahorn) | 3700 | 3465 | -6% | OSM piece coverage: the run is drawn from fewer or shorter ways than the official line (unnamed or differently named pieces are not tied to it) |
+
+Kept official: Familienabfahrt: the main chain of ten OSM ref-28 ways is 2054 m (+3% on 2000 m official); the model adds three side spurs (31776902 205 m, 390227676 135 m, 97609414 49 m), so the official figure is kept on the card.
+<!-- run_lengths:end -->
+
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 06:43 UTC by `python3 source/pipeline/build_region.py mayrhofen` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 07:04 UTC by `python3 source/pipeline/build_region.py mayrhofen` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -105,9 +142,9 @@ Missing from OSM (not drawn): Minilift/Zubringer 150er, Übungsland Mösl, Horbe
 ### Runs
 
 - 313 OSM run ways in the box; 294 kept as run pieces (19 removed as phantoms or duplicates).
-- 53 of 56 current official runs matched to OSM; 3 missing from OSM: Rennstrecke Sun-Jet (Penken-Horberg), Knorren (Penken-Horberg), Ahorn Skiweg (Ahorn).
+- 54 of 56 current official runs matched to OSM; 2 missing from OSM: Rennstrecke Sun-Jet (Penken-Horberg), Ahorn Skiweg (Ahorn).
 - Named OSM runs not on the official list (kept with OSM colour): 1 Schwarze Pfanne, 1a, 2, 51, 53, 78, Eggalm Bärenroute, Hinteranger, Horberg Baby Tour Penken, Skiweg Filzen, Vans Penken Park, Waldabfahrt (manchmal präpariert), Zauberwald.
-- Piste length on the map by kind: B 50.0 km, K 14.6 km, P 0.5 km, R 66.1 km, U 6.0 km.
+- Piste length on the map by kind: B 51.3 km, K 13.0 km, P 0.5 km, R 66.3 km, U 6.0 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -118,7 +155,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Harakiri (34) | Penken-Horberg | 1200 | 1172 | -2.3% | 1098 | 376 | 368 | -2.2% | — | 2058–1690 | within 5% |
 | Ahorn TalAbfahrt (5) | Ahorn | 3700 | 3465 | -6.4% | 3320 |  | 775 | +nan% | 1965–670 | 1442–667 | outside 5% |
 | Gerent (10) | Penken-Horberg | 4800 | 3375 | -29.7% | 3691 |  | 632 | +nan% | — | 2255–1623 | outside 5% |
-| Penken Gschößalm (25) | Penken-Horberg | 3300 | 1123 | -66.0% | 2350 |  | 286 | +nan% | — | 2000–1714 | outside 5% |
+| Penken Gschößalm (25) | Penken-Horberg | 3300 | 715 | -78.3% | 971 |  | 82 | +nan% | — | 1795–1714 | outside 5% |
 | Unterbergalm (15) | Penken-Horberg | 2700 | 1406 | -47.9% | 1882 |  | 565 | +nan% | — | 2258–1693 | outside 5% |
 
 ### Huts
@@ -175,14 +212,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 116,649 |
+| data.json | 116,655 |
 | hm.txt | 249,420 |
 | osm_towns.json | 469,311 |
 | spots.json | 7,438 |
-| roads.json | 21,921 |
-| patches.json | 906 |
-| runs_official.json | 2,173 |
-| lifts_official.json | 24,713 |
+| roads.json | 22,076 |
+| patches.json | 390 |
+| runs_official.json | 629 |
+| lifts_official.json | 25,939 |
 | forest.txt | 124,712 |
 
 ### Mismatch log
@@ -253,8 +290,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Talabfahrt: OSM B, official R (OSM 97474378)
   - Talabfahrt: OSM B, official R (OSM 97474379)
   - Talabfahrt: OSM B, official R (OSM 97474390)
-  - Knorren: OSM R, official K (OSM 97609421)
-  - Knorren: OSM R, official K (OSM 97609436)
   - Talabfahrt: OSM B, official R (OSM 124774015)
   - Talabfahrt: OSM B, official R (OSM 124775312)
   - Gerent: OSM B, official R (OSM 139080845)
@@ -268,21 +303,22 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Rastkogel run 67: OSM R, official B (OSM 327088916)
   - Talabfahrt: OSM B, official R (OSM 371238522)
   - Albert's Penken Tour: OSM R, official B (OSM 390227680)
+  - Albert's Penken Tour: OSM R, official B (OSM 390227681)
   - Albert's Penken Tour: OSM R, official B (OSM 390227682)
   - Ahorn Ebenwald: OSM B, official R (OSM 475122535)
   - Talabfahrt: OSM B, official R (OSM 700627333)
   - Gerent: OSM B, official R (OSM 768662995)
   - Gerent: OSM B, official R (OSM 768662996)
   - Talabfahrt: OSM B, official R (OSM 977977739)
+  - Albert's Penken Tour: OSM R, official B (OSM 1134931279)
+  - Albert's Penken Tour: OSM R, official B (OSM 1134931280)
   - Penken Gschößalm: OSM B, official R (OSM 1135421703)
-  - Knorren: OSM R, official K (OSM 1135459798)
   - Talabfahrt: OSM B, official R (OSM 1163829757)
   - Harakiri: OSM R, official K (OSM 1577823350)
-- **run / missing-from-osm** (3)
+- **run / missing-from-osm** (2)
   - Penken-Horberg  Rennstrecke Sun-Jet (None): on the official list, not in OSM
-  - Penken-Horberg 33 Knorren (red): on the official list, not in OSM
   - Ahorn  Ahorn Skiweg (None): on the official list, not in OSM
-- **run / name** (139)
+- **run / name** (136)
   - OSM 23309379 ref 28 'Penken Familienabfahrt' is official 28 'Familienabfahrt': official name used
   - OSM 29165286 ref 75 'Verbindung Eggalm' is official 75 'Rastkogel run 75': official name used
   - OSM 29165287 ref 77 'Eggalm Nordabfahrt' is official 77 'Talabfahrt': official name used
@@ -392,7 +428,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 390227667 ref 28 'Penken Familienabfahrt' is official 28 'Familienabfahrt': official name used
   - OSM 390227676 ref 28 'Penken Familienabfahrt' is official 28 'Familienabfahrt': official name used
   - OSM 390227677 ref 28 'Penken Familienabfahrt' is official 28 'Familienabfahrt': official name used
-  - OSM 390227681 ref 25 'Penken KarlKraxler Tour' is official 25 'Penken Gschößalm': official name used
   - OSM 390227704 ref 30 'Skiroute Talabfahrt Schwendau' is official 30 'Skiroute Schwendau': official name used
   - OSM 402477684 ref 1 'Zauberwald' is official 1 'Ahorn Süd': official name used
   - OSM 466626950 ref 45 'Neurautabfahrt' is official 45 'Finkenberg run 45': official name used
@@ -405,8 +440,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1054061902 ref 62 'Rastkogel Niederleger' is official 62 'Rastkogel run 62': official name used
   - OSM 1133481474 ref 45 'Neurautabfahrt' is official 45 'Finkenberg run 45': official name used
   - OSM 1133481476 ref 48 'Penkenabfahrt' is official 48 'Finkenberg run 48': official name used
-  - OSM 1134931279 ref 25 'Penken KarlKraxler Tour' is official 25 'Penken Gschößalm': official name used
-  - OSM 1134931280 ref 25 'Penken KarlKraxler Tour' is official 25 'Penken Gschößalm': official name used
   - OSM 1135459800 ref 66 'Rastkogel Panoramaabfahrt' is official 66 'Rastkogel run 66': official name used
   - OSM 1135459801 ref 66 'Rastkogel Panoramaabfahrt' is official 66 'Rastkogel run 66': official name used
   - OSM 1135475547 ref 4a 'Ahorn AlbertAdler Tour' is official 4a 'AlbertAdler Tour': official name used
@@ -422,9 +455,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1359313670 ref 14 'Penken Tappenalm' is official 14 'Tappenalm': official name used
   - OSM 1362618527 ref 55 'Penken Nordhangabfahrt' is official 55 'Rastkogel run 55': official name used
   - OSM 1577823351 ref 28 'Penken Familienabfahrt' is official 28 'Familienabfahrt': official name used
-- **run / named** (2)
-  - OSM 390227680 'Penken KarlKraxler Tour' is 'Albert's Penken Tour' (patches.json nameRuns: OSM ref 25 'Penken KarlKraxler Tour' (blue tour) = official 25 'Albert's Penken Tour' (sam…)
-  - OSM 390227682 'Penken KarlKraxler Tour' is 'Albert's Penken Tour' (patches.json nameRuns: OSM ref 25 'Penken KarlKraxler Tour' (blue tour) = official 25 'Albert's Penken Tour' (sam…)
 - **run / osm-not-official** (17)
   - OSM 8143546 'Waldabfahrt (manchmal präpariert)' (U, Penken-Horberg) is not on the official list: kept with OSM colour
   - OSM 29190923 'Vans Penken Park' (P, Penken-Horberg) is not on the official list: kept with OSM colour
@@ -443,8 +473,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1577830665 '53' (B, Penken-Horberg) is not on the official list: kept with OSM colour
   - OSM 1577830666 '51' (B, Penken-Horberg) is not on the official list: kept with OSM colour
   - OSM 1577845605 '78' (R, Penken-Horberg) is not on the official list: kept with OSM colour
-- **run / patch** (1)
-  - nameRuns 'Knorren' (Penken-Horberg): 2 official runs fit, ignored
 - **run / removed** (19)
   - OSM 265279758 'Katzenmoosabfahrt' 123 m: duplicate of OSM 331853433 'Finkenberg run 47'
   - OSM 30293123 'Lanersteinabfahrt' 153 m: duplicate of OSM 777536486 'Finkenberg run 49'
@@ -465,6 +493,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 68280585 'Talabfahrt' 10 m: duplicate of OSM 68280577 'Talabfahrt'
   - OSM 371238522 'Talabfahrt' 4 m: duplicate of OSM 68280577 'Talabfahrt'
   - OSM 768662997 '' 11 m: duplicate of OSM 768662995 'Gerent'
+- **transport / direction** (3)
+  - Penkenbahn -> Ahornbahn: 720 s, back None s (null = no printed timetable in that direction); t = longer direction
+  - Penkenbahn -> Horbergbahn: 2130 s, back 1200 s (null = no printed timetable in that direction); t = longer direction
+  - Ahornbahn -> Horbergbahn: 1500 s, back 1320 s (null = no printed timetable in that direction); t = longer direction
 - **transport / walk** (2)
   - Kinderland Horberg: bottom station 249 m from Horbergbahn (OSM), walk link added by build.py EXTRA_WALKS: nothing else reaches it
   - Hinteranger: bottom station 474 m from Eggalm (OSM), walk link added by build.py EXTRA_WALKS: nothing else reaches it
