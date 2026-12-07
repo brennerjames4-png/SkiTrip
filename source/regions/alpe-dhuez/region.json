@@ -1,0 +1,247 @@
+{
+ "slug": "alpe-dhuez",
+ "name": "Alpe d'Huez Grand Domaine",
+ "shortName": "Alpe d'Huez",
+ "resortName": "Alpe d'Huez Grand Domaine",
+ "headline": "Alpe d'Huez · Auris · Oz · Vaujany · Villard-Reculas",
+ "headlineShort": "Alpe d'Huez",
+ "placesText": "Alpe d'Huez Grand Domaine: Alpe d'Huez with Huez village, Auris-en-Oisans, Oz-en-Oisans, Vaujany and Villard-Reculas, up to the Pic Blanc (3,330 m) and the Sarenne run",
+ "country": "FR",
+ "countries": [
+  "FR"
+ ],
+ "mapVersion": "alpe-dhuez-v1",
+ "tz": "Europe/Paris",
+ "origin": {
+  "lat": 45.1,
+  "lon": 6.07
+ },
+ "bbox": {
+  "s": 45.03,
+  "w": 6.0,
+  "n": 45.2,
+  "e": 6.18
+ },
+ "hBase": 500,
+ "difficulty": "fr",
+ "currency": "EUR",
+ "liftOpenDefault": "09:00",
+ "season": {
+  "start": "2026-12-05",
+  "end": "2027-04-25"
+ },
+ "avalanche": {
+  "source": "meteofrance",
+  "regionIds": [
+   "FR-12"
+  ]
+ },
+ "avalancheNote": "FR-12 Grandes-Rousses (Meteo-France BRA). Alpe d'Huez, Auris, Oz, Vaujany and Villard-Reculas lift stations placed by point-in-polygon on the EAWS FR micro-regions.",
+ "hidden": true,
+ "showUnconfirmed": true,
+ "weather": {
+  "lat": 45.092,
+  "lon": 6.069,
+  "elev": 1860,
+  "name": "Alpe d'Huez (resort)",
+  "model": "best_match",
+  "confirm": true,
+  "points": [
+   {
+    "name": "Vaujany (valley)",
+    "role": "valley, Vaujany",
+    "lat": 45.15861,
+    "lon": 6.0775,
+    "elev": 1250,
+    "confirm": true
+   },
+   {
+    "name": "Oz-en-Oisans (valley)",
+    "role": "valley, Oz",
+    "lat": 45.1406,
+    "lon": 6.0511,
+    "elev": 1350,
+    "confirm": true
+   },
+   {
+    "name": "Huez (village)",
+    "role": "valley, Huez",
+    "lat": 45.08333,
+    "lon": 6.06,
+    "elev": 1500,
+    "confirm": true
+   },
+   {
+    "name": "Villard-Reculas (mid)",
+    "role": "mid, Villard-Reculas",
+    "lat": 45.09306,
+    "lon": 6.0325,
+    "elev": 1500,
+    "confirm": true
+   },
+   {
+    "name": "Auris-en-Oisans (mid)",
+    "role": "mid, Auris",
+    "lat": 45.04722,
+    "lon": 6.0875,
+    "elev": 1600,
+    "confirm": true
+   },
+   {
+    "name": "Alpe d'Huez (resort)",
+    "role": "village, Alpe d'Huez",
+    "lat": 45.092,
+    "lon": 6.069,
+    "elev": 1860,
+    "confirm": true
+   },
+   {
+    "name": "Col de Sarenne",
+    "role": "mid-high, Col de Sarenne",
+    "lat": 45.0875,
+    "lon": 6.14917,
+    "elev": 2000,
+    "confirm": true
+   },
+   {
+    "name": "Pic Blanc (top)",
+    "role": "top, Pic Blanc",
+    "lat": 45.12532,
+    "lon": 6.127675,
+    "elev": 3330,
+    "confirm": true
+   },
+   {
+    "name": "Pic Blanc 2 (top station)",
+    "role": "mid-high, Pic Blanc 2 top",
+    "lat": 45.11,
+    "lon": 6.11,
+    "elev": 2609,
+    "confirm": true
+   },
+   {
+    "name": "Oz 3300 (Poutran top)",
+    "role": "high, Oz 3300",
+    "lat": 45.13,
+    "lon": 6.08,
+    "elev": 2300,
+    "confirm": true
+   }
+  ]
+ },
+ "gmSuffix": "Isère, France",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 26000,
+  "rPhone": 38000,
+  "th": -0.5,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2200,
+  "amp": 800,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Sarenne",
+  "from": "Alpe d'Huez",
+  "to": "Vaujany"
+ },
+ "areas": [
+  {
+   "name": "Alpe d'Huez",
+   "label": "Alpe d'Huez",
+   "town": "Alpe d'Huez",
+   "dbName": "Alpe d'Huez",
+   "open": "2026-12-05",
+   "close": "2027-04-25",
+   "notes": "The main resort (1,860 m) and the hub of the domain: Huez Express, Alpe Express and the Marmottes gondolas leave from here."
+  },
+  {
+   "name": "Pic Blanc",
+   "label": "Pic Blanc",
+   "town": "Alpe d'Huez",
+   "dbName": "Pic Blanc",
+   "open": "2026-12-05",
+   "close": "2027-04-25",
+   "notes": "The summit lifts to 3,330 m and the Sarenne run. The cable car is by free booking ('Direct au Pic'), a queue stays open."
+  },
+  {
+   "name": "Oz-en-Oisans",
+   "label": "Oz 3300",
+   "town": "Oz-en-Oisans",
+   "dbName": "Oz-en-Oisans",
+   "open": "2026-12-05",
+   "close": "2027-04-25",
+   "notes": "Oz (1,350 m), reached from the valley by the Eau d'Olle Express gondola; the Poutran and Alpette lifts go up to the domain."
+  },
+  {
+   "name": "Vaujany",
+   "label": "Vaujany",
+   "town": "Vaujany",
+   "dbName": "Vaujany",
+   "open": "2026-12-05",
+   "close": "2027-04-25",
+   "notes": "Vaujany (1,250 m), the lowest village base; cable cars up to the Alpette and on to the Rousses."
+  },
+  {
+   "name": "Auris-en-Oisans",
+   "label": "Auris",
+   "town": "Auris-en-Oisans",
+   "dbName": "Auris-en-Oisans",
+   "open": "2026-12-05",
+   "close": "2027-04-18",
+   "notes": "Quiet village sector linked to Alpe d'Huez by the Alpauris chair. Its lifts stop on 18 Apr 2027, a week before the rest."
+  },
+  {
+   "name": "Villard-Reculas",
+   "label": "Villard-Reculas",
+   "town": "Villard-Reculas",
+   "dbName": "Villard-Reculas",
+   "open": "2026-12-05",
+   "close": "2027-04-18",
+   "notes": "Small sunny village sector, linked by the Le Villarais chair. Its lifts stop on 18 Apr 2027."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Alpe d'Huez",
+   "area": "Alpe d'Huez",
+   "town": "Alpe d'Huez",
+   "resort": "Alpe d'Huez Grand Domaine"
+  },
+  {
+   "name": "Pic Blanc",
+   "area": "Pic Blanc",
+   "town": "Alpe d'Huez",
+   "resort": "Alpe d'Huez Grand Domaine"
+  },
+  {
+   "name": "Oz-en-Oisans",
+   "area": "Oz-en-Oisans",
+   "town": "Oz-en-Oisans",
+   "resort": "Alpe d'Huez Grand Domaine"
+  },
+  {
+   "name": "Vaujany",
+   "area": "Vaujany",
+   "town": "Vaujany",
+   "resort": "Alpe d'Huez Grand Domaine"
+  },
+  {
+   "name": "Auris-en-Oisans",
+   "area": "Auris-en-Oisans",
+   "town": "Auris-en-Oisans",
+   "resort": "Alpe d'Huez Grand Domaine"
+  },
+  {
+   "name": "Villard-Reculas",
+   "area": "Villard-Reculas",
+   "town": "Villard-Reculas",
+   "resort": "Alpe d'Huez Grand Domaine"
+  }
+ ],
+ "seasonNote": "Season 5 Dec 2026 to 25 Apr 2027 (Auris and Villard-Reculas lifts stop 18 Apr). Opening weekend 5-6 Dec is partial (39 lifts and 52 runs on the operator's page); the rest opens as snow allows. There is no live lift status for this area yet.",
+ "dataNotes": ""
+}

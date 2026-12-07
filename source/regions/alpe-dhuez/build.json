@@ -1,0 +1,23 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). step: terrain grid (m). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints). walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "step": 50,
+ "liftAreas": {},
+ "numberedAreas": [],
+ "runSubAreaLevel": "area",
+ "liftCloseDefault": "16:30",
+ "villages": [],
+ "towns": [],
+ "walkLinkM": 1000,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 22,
+ "peakSpacingM": 2000,
+ "stopWords": [
+  "piste",
+  "liaison",
+  "retour",
+  "variante"
+ ]
+}
