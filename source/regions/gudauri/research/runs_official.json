@@ -309,7 +309,7 @@
   },
   {
    "key": "gudauri:sadzele-1",
-   "sub_area": "Gudauri",
+   "sub_area": "Sadzele (idle)",
    "no": null,
    "name": "Sadzele 1",
    "name_ka": "საძელე 1",
@@ -324,11 +324,13 @@
    "osm_names": [],
    "access_lifts_ka": "საძელე",
    "snowmaking": "0%",
-   "source": "https://mta.ski/en/resorts/gudauri-kobi"
+   "source": "https://mta.ski/en/resorts/gudauri-kobi",
+   "confirm": true,
+   "confirm_note": "The Sadzele chairlift has not run for several seasons (operator lift page): no lift reaches this run; it is shown as \"Sadzele (idle)\" and left out of the trip finder cards."
   },
   {
    "key": "gudauri:sadzele-2",
-   "sub_area": "Gudauri",
+   "sub_area": "Sadzele (idle)",
    "no": null,
    "name": "Sadzele 2",
    "name_ka": "საძელე 2",
@@ -343,11 +345,13 @@
    "osm_names": [],
    "access_lifts_ka": "საძელე",
    "snowmaking": "0%",
-   "source": "https://mta.ski/en/resorts/gudauri-kobi"
+   "source": "https://mta.ski/en/resorts/gudauri-kobi",
+   "confirm": true,
+   "confirm_note": "The Sadzele chairlift has not run for several seasons (operator lift page): no lift reaches this run; it is shown as \"Sadzele (idle)\" and left out of the trip finder cards."
   },
   {
    "key": "gudauri:sadzele-3",
-   "sub_area": "Gudauri",
+   "sub_area": "Sadzele (idle)",
    "no": null,
    "name": "Sadzele 3",
    "name_ka": "საძელე 3",
@@ -362,7 +366,9 @@
    "osm_names": [],
    "access_lifts_ka": "საძელე",
    "snowmaking": "0%",
-   "source": "https://mta.ski/en/resorts/gudauri-kobi"
+   "source": "https://mta.ski/en/resorts/gudauri-kobi",
+   "confirm": true,
+   "confirm_note": "The Sadzele chairlift has not run for several seasons (operator lift page): no lift reaches this run; it is shown as \"Sadzele (idle)\" and left out of the trip finder cards."
   },
   {
    "key": "gudauri:kudebi-1",
@@ -801,36 +807,6 @@
    "confirm": true
   }
  ],
- "validation_runs": [
-  {
-   "key": "gudauri:tatra-1",
-   "name": "Tatra 1",
-   "length_m": 3080,
-   "drop_m": null,
-   "source": "https://mta.ski/en/resorts/gudauri-kobi"
-  },
-  {
-   "key": "kobi:kobi-1",
-   "name": "Kobi 1",
-   "length_m": 3208,
-   "drop_m": null,
-   "source": "https://mta.ski/en/resorts/gudauri-kobi"
-  },
-  {
-   "key": "gudauri:goodaura-1",
-   "name": "Goodaura 1",
-   "length_m": 2850,
-   "drop_m": null,
-   "source": "https://mta.ski/en/resorts/gudauri-kobi"
-  },
-  {
-   "key": "gudauri:soliko-1",
-   "name": "Soliko 1",
-   "length_m": 2742,
-   "drop_m": null,
-   "source": "https://mta.ski/en/resorts/gudauri-kobi"
-  }
- ],
  "validation_note": "No official drop is published for any run. The only check is the lift: gondola Good Aura 2182-2728 m (catalog) / 2157-2710 m (gudauri.travel). Run lengths are the operator catalog figures; third-party sources quote a 9 km longest run and 3C as 2 km, not confirmed.",
  "flags": {
   "official_not_in_osm": "NOT CHECKED (Overpass unavailable)",
@@ -901,5 +877,36 @@
    "what": "Private portal; lift table, map images"
   }
  ],
- "builder_note": "Pistes only; no numbers, so key by name. kind from colour via COLOUR_K (green G, blue B, red R, black K). Lengths are operator figures (stated error 50-100 m). drop/top/bottom null. Catalog \"Baby\" and three \"Magic carpet\" rows are teaching carpets, not runs: consider leaving them out. 8 Ski Way connectors are not rows (counts only). Zuma/Bombora are beginner slopes."
+ "builder_note": "Pistes only; no numbers, so key by name. kind from colour via COLOUR_K (green G, blue B, red R, black K). Lengths are operator figures (stated error 50-100 m). drop/top/bottom null. Catalog \"Baby\" and three \"Magic carpet\" rows are teaching carpets, not runs: consider leaving them out. 8 Ski Way connectors are not rows (counts only). Zuma/Bombora are beginner slopes.",
+ "validation_runs_lengths_only": [
+  {
+   "key": "gudauri:tatra-1",
+   "name": "Tatra 1",
+   "length_m": 3080,
+   "drop_m": null,
+   "source": "https://mta.ski/en/resorts/gudauri-kobi"
+  },
+  {
+   "key": "kobi:kobi-1",
+   "name": "Kobi 1",
+   "length_m": 3208,
+   "drop_m": null,
+   "source": "https://mta.ski/en/resorts/gudauri-kobi"
+  },
+  {
+   "key": "gudauri:goodaura-1",
+   "name": "Goodaura 1",
+   "length_m": 2850,
+   "drop_m": null,
+   "source": "https://mta.ski/en/resorts/gudauri-kobi"
+  },
+  {
+   "key": "gudauri:soliko-1",
+   "name": "Soliko 1",
+   "length_m": 2742,
+   "drop_m": null,
+   "source": "https://mta.ski/en/resorts/gudauri-kobi"
+  }
+ ],
+ "validation_runs": []
 }

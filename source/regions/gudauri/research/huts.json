@@ -6,8 +6,8 @@
     {
       "name": "Khada Hut (Khizhina)",
       "sub_area": "Gudauri",
-      "lat": 42.486148,
-      "lon": 44.502356,
+      "lat": 42.488078,
+      "lon": 44.500298,
       "ele_m": null,
       "hours": "11:00-17:00 daily (aggregator listing, not the venue)",
       "phone": null,
@@ -18,7 +18,14 @@
       "on_official_map": null,
       "source": "https://wanderlog.com/place/details/2882172/khada-hut-khizhina",
       "confirm": true,
-      "confirm_note": "Aggregator only; coordinates from a map link on the page; hours, season and altitude unconfirmed; check it is on the slopes and open this winter."
+      "confirm_note": "Aggregator only; coordinates from a map link on the page; hours, season and altitude unconfirmed; check it is on the slopes and open this winter.",
+      "aggregator_lat": 42.486148,
+      "aggregator_lon": 44.502356,
+      "coord_source": "OpenStreetMap way/170364891 (Overpass, data as of 2026-12-07, read 2026-12-07); the aggregator map link gave 42.486148, 44.502356 (about 300 m away)",
+      "sources": [
+        "https://wanderlog.com/place/details/2882172/khada-hut-khizhina",
+        "https://www.openstreetmap.org/way/170364891"
+      ]
     },
     {
       "name": "Cafe Gondola",
@@ -30,19 +37,131 @@
       "phone": null,
       "website": null,
       "apres": false,
-      "note": "Takeaway pastries and snacks in the Recreation Zone near the lifts and snow parks.",
+      "note": "Takeaway pastries and snacks in the Recreation Zone near the lifts and snow parks. (listed as a village spot instead)",
       "near": "gondola base, Recreation Zone",
       "on_official_map": null,
       "source": "https://wander-lush.org/visit-gudauri-travel-tips/",
       "confirm": true,
-      "confirm_note": "Travel blog only; no position or hours; may be a base-area place rather than on the slopes."
+      "confirm_note": "Travel blog only; no position or hours; may be a base-area place rather than on the slopes.",
+      "map": false
+    },
+    {
+      "name": "Vitamin Cafe",
+      "sub_area": "Gudauri",
+      "lat": 42.49028,
+      "lon": 44.498764,
+      "ele_m": null,
+      "hours": null,
+      "phone": null,
+      "website": null,
+      "apres": false,
+      "note": "Mountain cafe by the Kudebi lift area (OSM amenity=cafe).",
+      "near": "mid-mountain, between the Soliko top and Kudebi bottom",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/4685037390",
+      "sources": [
+        "https://www.openstreetmap.org/node/4685037390"
+      ],
+      "coord_source": "OpenStreetMap node/4685037390 (Overpass, data as of 2026-12-07, read 2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an operator page; no hours published; may not be open every day."
+    },
+    {
+      "name": "Kudebi top cafe (Vitamin)",
+      "sub_area": "Gudauri",
+      "lat": 42.496916,
+      "lon": 44.507483,
+      "ele_m": null,
+      "hours": null,
+      "phone": null,
+      "website": null,
+      "apres": false,
+      "note": "Cafe at the Kudebi top (OSM name \"ვიტამინი\", Georgian for Vitamin; a second cafe node \"Kudebi - 2\" stands beside it).",
+      "near": "Kudebi top station",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/11184488656",
+      "sources": [
+        "https://www.openstreetmap.org/node/11184488656"
+      ],
+      "coord_source": "OpenStreetMap node/11184488656 (Overpass, data as of 2026-12-07, read 2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an operator page; no hours published; may not be open every day."
+    },
+    {
+      "name": "2300",
+      "sub_area": "Gudauri",
+      "lat": 42.480913,
+      "lon": 44.506779,
+      "ele_m": null,
+      "hours": null,
+      "phone": null,
+      "website": null,
+      "apres": false,
+      "note": "Mountain cafe named 2300 (OSM amenity=cafe).",
+      "near": "above New Goodaura top",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/13938566461",
+      "sources": [
+        "https://www.openstreetmap.org/node/13938566461"
+      ],
+      "coord_source": "OpenStreetMap node/13938566461 (Overpass, data as of 2026-12-07, read 2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an operator page; no hours published; may not be open every day."
     }
   ],
   "village_base_handoff": [
-    {"name": "Black Dog Bar", "why": "Apres bar in New Gudauri at the bottom of the apartment blocks (village base).", "lat": null, "lon": null, "hours": null, "phone": null, "apres": true, "near": "New Gudauri", "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/"]},
-    {"name": "Drunk Cherry", "why": "Popular post-ski drinks and food spot at the base of the slopes in New Gudauri.", "lat": null, "lon": null, "hours": null, "phone": null, "apres": true, "near": "New Gudauri", "sources": ["https://inyourpocket.com/Gudauri/Gudauri-Restaurants"]},
-    {"name": "Pasanauri", "why": "Georgian restaurant chain branch in Old Gudauri (village).", "lat": null, "lon": null, "hours": null, "phone": null, "apres": false, "near": "Old Gudauri", "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/"]},
-    {"name": "Cafe Vitamin", "why": "Cafe, location not stated.", "lat": null, "lon": null, "hours": null, "phone": null, "apres": false, "near": null, "sources": ["https://wander-lush.org/visit-gudauri-travel-tips/"]}
+    {
+      "name": "Black Dog Bar",
+      "why": "Apres bar in New Gudauri at the bottom of the apartment blocks (village base).",
+      "lat": null,
+      "lon": null,
+      "hours": null,
+      "phone": null,
+      "apres": true,
+      "near": "New Gudauri",
+      "sources": [
+        "https://wander-lush.org/visit-gudauri-travel-tips/"
+      ]
+    },
+    {
+      "name": "Drunk Cherry",
+      "why": "Popular post-ski drinks and food spot at the base of the slopes in New Gudauri.",
+      "lat": null,
+      "lon": null,
+      "hours": null,
+      "phone": null,
+      "apres": true,
+      "near": "New Gudauri",
+      "sources": [
+        "https://inyourpocket.com/Gudauri/Gudauri-Restaurants"
+      ]
+    },
+    {
+      "name": "Pasanauri",
+      "why": "Georgian restaurant chain branch in Old Gudauri (village).",
+      "lat": null,
+      "lon": null,
+      "hours": null,
+      "phone": null,
+      "apres": false,
+      "near": "Old Gudauri",
+      "sources": [
+        "https://wander-lush.org/visit-gudauri-travel-tips/"
+      ]
+    },
+    {
+      "name": "Cafe Vitamin",
+      "why": "Cafe, location not stated.",
+      "lat": null,
+      "lon": null,
+      "hours": null,
+      "phone": null,
+      "apres": false,
+      "near": null,
+      "sources": [
+        "https://wander-lush.org/visit-gudauri-travel-tips/"
+      ]
+    }
   ],
   "gaps": [
     "OSM sweep not done (Overpass refused connection). Re-run bbox 42.40-42.62 N, 44.35-44.65 E for amenity restaurant/bar/cafe, tourism alpine_hut.",

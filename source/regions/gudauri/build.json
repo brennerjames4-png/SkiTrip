@@ -1,0 +1,21 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this).",
+ "step": 40,
+ "liftAreas": {},
+ "numbersUnique": true,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [],
+ "villages": [
+  {"n": "Gudauri", "box": [42.468, 44.468, 42.485, 44.490]},
+  {"n": "New Gudauri", "box": [42.455, 44.478, 42.470, 44.500]}
+ ],
+ "towns": [
+  {"n": "Gudauri", "lat": 42.4758, "lon": 44.4786, "e": 2196, "k": "town"},
+  {"n": "New Gudauri", "lat": 42.4685, "lon": 44.4905, "e": 2150, "k": "town"}
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": ["piste", "run", "trail"]
+}

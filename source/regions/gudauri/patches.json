@@ -1,0 +1,13 @@
+{
+ "_doc": "Corrections. build_region.py applies nameRuns ({osm: [way ids], run: official name, sub_area, why}: OSM ways that belong to an official run), removeRuns, forceFlipLifts, extendLift. The operator numbers its runs by lift (Kobi 1, 2, 3) but OSM names a way by the lift only, so the ways below are paired by position and length (builder judgement, each marked in NOTES.md).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [],
+ "nameRuns": [
+  {"osm": [158744071, 1259783830], "run": "Snow Park 1", "sub_area": "Gudauri", "why": "OSM draws one 'Snow Park' trail (946 m + 241 m) from the Snow Park lift top (operator 958 m, green); the catalog's second trail Snow Park 2 has no separate way"},
+  {"osm": [668794719], "run": "Firni 2", "sub_area": "Gudauri", "why": "OSM 'Frini' (sic): Kobi Pass 2948 m down to the Firni bottom station 2703 m, 2314 m on the map; the operator lists Firni 1 (2079 m) and Firni 2 (2418 m): Firni 2 by length, Firni 1 has no separate way. Judgement."},
+  {"osm": [668794718], "run": "Kobi 2", "sub_area": "Kobi", "why": "OSM 'Kobi' from Kobi Pass 2948 m to the Kobi middle station 2511 m, 2368 m on the map vs 2345 m official for Kobi 2 (1%); Kobi 1 (3208 m) and Kobi 3 (3000 m) have no way in OSM"},
+  {"osm": [158817289], "run": "Khada 1", "sub_area": "Gudauri", "why": "OSM 'Khada' 617 m (2800-2684 m) beside the Khada hut; the operator lists Khada 1 (688 m) and Khada 2 (740 m): Khada 1 by length. The Khada chairlift is off the operator list. Judgement."},
+  {"osm": [1217683225, 1217683224], "run": "New Goodaura 1", "sub_area": "Gudauri", "why": "OSM 371 m (unnamed) + 'New Goodaura' 699 m run from the New Goodaura top (2383 m) down to 2290 m, 1070 m on the map vs 1605 m official (the lower part is not in OSM)"}
+ ]
+}
