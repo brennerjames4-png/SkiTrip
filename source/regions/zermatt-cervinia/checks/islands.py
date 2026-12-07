@@ -24,8 +24,10 @@ JS = r"""(hub)=>{const c=window.skimap,P=c.PL,$=id=>document.getElementById(id);
  const lifts=window.__RG.data.lifts,out=[];
  P.forEach((p,i)=>{if(p.lift!=null){const L=lifts[p.lift],b=P.findIndex(q=>q.liftB===p.lift);out.push({n:L.n,a:L.a,to:go(h,b),back:go(i,h)})}});
  const towns=P.map((p,i)=>[p,i]).filter(([p])=>p.g==='Towns').map(([p,i])=>({n:p.n,to:go(h,i),back:go(i,h)}));
- const say=(a,b)=>{const ia=P.findIndex(p=>p.n===a&&p.g==='Towns'),ib=P.findIndex(p=>p.n===b&&p.g==='Towns');if(ia<0||ib<0)return a+' / '+b+': no such place';$('rFrom').value=String(ia);$('rTo').value=String(ib);c.findRoute();return a+' -> '+b+': '+$('rOut').textContent.replace(/\s+/g,' ').slice(0,420)};
+ const say=(a,b)=>{const ia=P.findIndex(p=>p.n===a&&p.g==='Towns'),ib=P.findIndex(p=>p.n===b&&p.g==='Towns');if(ia<0||ib<0)return a+' / '+b+': no such place';$('rFrom').value=String(ia);$('rTo').value=String(ib);c.findRoute();return a+' -> '+b+': '+$('rOut').textContent.replace(/\s+/g,' ').slice(0,1600)};
  const proofs=[say('Zermatt','Breuil-Cervinia'),say('Breuil-Cervinia','Zermatt'),say('Valtournenche','Breuil-Cervinia'),say('Breuil-Cervinia','Valtournenche'),say('Zermatt','Valtournenche'),say('Valtournenche','Zermatt')];
+ const gi=lifts.findIndex(L=>/Glacier Ride II/.test(L.n)),gt=P.findIndex(q=>q.liftB===gi);
+ if(gi>=0&&gt>=0){$('rFrom').value=String(h);$('rTo').value=String(gt);c.findRoute();proofs.push('Zermatt village -> top of '+lifts[gi].n+' (the closure test): '+$('rOut').textContent.replace(/\s+/g,' ').slice(0,1200)+' || closed flag on lift: '+JSON.stringify(lifts[gi].closed||null))}
  return {lifts:out,towns,proofs}}"""
 
 
@@ -45,10 +47,14 @@ async def main():
         b = await p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
         pg = await b.new_page(viewport={'width': 1280, 'height': 800})
         errs = []
-        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('pageerror', lambda e: errs.append(str(e)+' @ '+str(getattr(e,'stack',''))[:600]))
         await pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
         await pg.goto(base + 'test.html?region=zermatt-cervinia&dev=1')
-        await pg.wait_for_selector('#load.hide', state='attached', timeout=180000)
+        pg.on('console', lambda m: errs.append('console.'+m.type+': '+m.text[:200]) if m.type in ('error','warning') else None)
+        try:
+            await pg.wait_for_selector('#load.hide', state='attached', timeout=int(os.environ.get('LOAD_MS','180000')))
+        except Exception:
+            print('PAGE DID NOT FINISH LOADING; errors:', *errs[:15], sep='\n  '); raise SystemExit(1)
         await pg.wait_for_timeout(2000)
         await pg.evaluate("document.getElementById('rTime').value='9'")
         R = await pg.evaluate(JS, HUB)
