@@ -91,3 +91,34 @@ detected as a lift by climb along its line; riding down needs a straight stretch
 - No legend entry or own colour for rack railways (would change every area's page); no train animation.
 - No `minApp` / build number change (decision above). No change to `status.js` `liftNrm` (type words) or `match3v`.
 - Lunch breaks, loop caps, multi-section lift chains (backlog 1, 3, 4, 5): out of scope.
+
+## Addendum: mid-season lift closures (`closed`), 7 Dec 2026
+For Zermatt's Matterhorn Glacier Ride II (Zermatt–Cervinia link), shut 7 Jan to 26 Feb 2027 for maintenance. Branch merged with
+`release/five-more-areas` (1a70d0f) first.
+
+**Interface for the area builder:** on the lift's row in `research/lifts_official.json` add
+`"closed": [{"from": "2027-01-07", "to": "2027-02-26", "why": "maintenance", "source": "<url>"}]` (ISO dates, both ends included;
+several ranges allowed; `why` is shown to the user, keep it short and lower case). `build_region.py` copies the list unchanged into
+the built `lifts_official.json`. A range without `from`/`to` as YYYY-MM-DD stops the build with the lift's name. An area-local
+`build.py` should set it in the research row (simplest); if it must fix the built file instead, do it after `B.main()` the way
+Paradiski's `fix_duplicate_names()` rewrites `lifts_official.json` (the app reads `closed` from that file only).
+
+| File | Lines | Change |
+|---|---|---|
+| `source/pipeline/build_region.py` | 116–118 | Checks every research `closed` range has ISO `from` and `to` (only rows that have `closed`). |
+| | 208 | `closed` added to the pass-through keys (`rideDown`, `note`, `alsoOpenUntil`, `closed`), same empty-value rule: rows without it write the same bytes. |
+| `source/app/template.html` | 690–691 | Comment. |
+| | 695 | LOFF: `cD` [{a, b (season days, like `sD`), from, to, why}] only on rows with a non-empty `closed` (other rows get no new field). |
+| | 696 | `liftClosure(L, day)`: the closed range covering the day, or null. |
+| | 708 | `liftOpen`: false on a day inside a closed range, checked first (before `alsoOpenUntil` and the season). Routing (`route()`), the Day Planner (`liftState` in dayplan_page.js), the lift lists and counts all use `liftOpen`, so they follow. |
+| | 715 | `liftSeasonTxt(L, day)`: on a closed day "closed 7 Jan–26 Feb: maintenance"; otherwise (or with no day) the old text. |
+| | 832, 884 | The route warning ("isn't running on … (…)") and the lift card ("closed today (…)") pass the day. |
+
+Not changed: live status still wins over the calendar where an area has it (a live "open" on a closed day would show open; Zermatt's
+live source decides that); Day Planner text says "X is not running" as for any closed lift.
+
+Tests: new `tests/foundation/closure.test.mjs` (3 tests, the page's own LOFF / liftOpen / liftSeasonTxt / route() taken from
+template.html): shut on 7 Jan, 1 Feb, 26 Feb, open on 6 Jan and 27 Feb; a closure beats `alsoOpenUntil`; lifts without `closed` give
+the old answers on every day from -20 to 200; card text with and without `why`; route() goes over the link lift on an open day and
+round by the chair on a closed day; the Day Planner never boards it on a closed day. `node --test tests/**/*.test.mjs`: **185 tests,
+180 pass, the same 4 pg-only fail, 1 skipped**. `pistes_check.py` 66, `train_check.py` 166, `train_app_check.py` 7: all pass.
