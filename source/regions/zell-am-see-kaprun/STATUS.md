@@ -45,9 +45,18 @@ Left for the joint Check / owner:
 4. No live status (reason in NOTES). Hidden stays true until the owner decides.
 
 New shared-code requests (one line each):
-- App: a region field for operator links (schmitten.at, kitzsteinhorn.at hours pages) shown on lift cards or the area panel; `seasonNote`/`dataNotes` are not displayed anywhere.
+- App: a region field for operator links (schmitten.at, kitzsteinhorn.at hours pages) shown on lift cards or the area panel; (correction, Round 3: `dataNotes` IS shown in the Help small print, template.html:246; `seasonNote` only in the Day Planner warning).
 - Router: let the planner and router use a marked ski route (X4 Viehhofen-Abfahrt) as the way down to a valley station for Advanced riders, or bind it to Viehhofen; today the zellamseeXpress valley end is unreachable from Zell (10 failed routes).
 - `build_lifts` should read `railway=funicular` (area-local FUNI used here and at Sölden).
 - (round 1 requests stand: `places.py:132` `stop: null`, `build_region.py:228-233` `drop_m`, bind a town spot to the nearest lift bottom, bus time of day, `official_letter`.)
 
 Owner questions: unchanged from round 1 (rideDown on Gletscherjet 1, Panoramabahn, 3K K-onnection, MK Maiskogelbahn: K-ONNECTION and MK are supported by operator-linked pages, Gletscherjet 1 and Panoramabahn have no evidence; Schmitten colours from a hotel blog; BEV wording; trip price; 2026/27 sheets for line 71 and the shuttle; GTFS licence name; optional feed request to the operators).
+
+## Round 3 (7 Dec 2026): fixes after Verifier G
+Done (details in NOTES.md "Round 3"): D1 last ascent in each Kitzsteinhorn lift's note (Gletscherjet 1 15:30, Panoramabahn 15:30, Gletscherjet 2 16:00, Gipfelbahn 15:30, Gletschershuttle 15:15; closing times stay in the router), NOTES figure corrected; D2 source-difference table (14 runs); D3 Trass/Black Mamba wording and the Zell town text (3.7 km on this map); D4 `rideDown` kept, lift notes say "assumed, unconfirmed", evidence is inference only, 6 of 21 key journeys fail without it; D5 `dataNotes` says no live status and that hours are scheduled; D6 notes; D8 avalanche proof re-run (48 lifts, 233 pieces); D9 noted.
+Left / owner and joint Check:
+- Ask Gletscherbahnen Kaprun whether skiers may ride Gletscherjet 1, Panoramabahn, 3K K-onnection and MK Maiskogelbahn downhill (nobody was contacted).
+- Joint Check: re-run `checks/avalanche_proof.py` with the real AT-05 polygons; Beginner, Intermediate and Advanced Day Planner plans from a Gletscherjet 2 start and from Zell.
+- Day Planner plans stay in one sector and never reach the glacier from a valley start: shared planner behaviour (same at Sölden, Kitzbühel, Mayrhofen), owner note, no data change.
+- Eisbär Bar: published 1040 m, terrain 999 m: `confirm` note added; the card shows 1040 m.
+- Shared-code requests (new): a last-ascent field (the router uses the closing time); an operator-link region field (as before); a direction tag on the lift card for `rideDown` lifts; a cable-car lift type (Schmittenhöhebahn, Gipfelbahn drawn as gondolas).

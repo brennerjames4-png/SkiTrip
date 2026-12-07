@@ -66,10 +66,24 @@ def stage1(apply):
         o['confirm'] = True; o['confirm_fields'] = fields
         o['confirm_note'] = ('Dates are marked planned on schmitten.at (4 Dec 2026 season start). ' if sch else 'Hours are the operator\'s current page values (kitzsteinhorn.at, 7 Dec 2026), no season table; the end date 2 May is the pass validity. ') \
             + 'Altitudes, length, seats and ride time are aggregator values (skiresort.com) where given.'
+        # Round 3 (Verifier G D1, D4): the lift card prints `note`. Last ascent is the operator's (kitzsteinhorn.at, 7 Dec 2026); the map's lastRide is the closing time.
+        close = (o.get('closes') or [{}])[0].get('time'); la = o.get('last_ascent'); nt = []
+        if la and close and la != close:
+            nt.append(f"Last ascent {la} (kitzsteinhorn.at, 7 Dec 2026); the lift runs until {close}. The map uses the closing time: not confirmed.")
+        if o['name'] in RIDE_DOWN:
+            nt.append("Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).")
+        o['note'] = ' '.join(nt) if nt else o.pop('note', None) and None
+        if o['note'] is None: o.pop('note', None)
         cd = o.get('closed_days')
         if cd and not any('CLOSED DAYS' in n for n in (o.get('notes') or [])):
             o['notes'] = list(o.get('notes') or []) + [f'CLOSED DAYS: {cd} (schmitten.at; not applied by the app, shown here)']
     if apply: f.write_text(json.dumps(lo, ensure_ascii=False, indent=1) + '\n')
+    f = HERE / 'research/huts.json'; hu = json.loads(f.read_text())
+    for h in hu['huts']:
+        if h['name'] == 'Eisbär Bar' and 'ele_note' not in h:
+            h['ele_note'] = 'Published 1040 m (kitzsteinhorn.at); the position (OSM) is 999 m on the BEV laser model: the card shows the published value. Not confirmed.'
+            h['confirm_fields'] = list(h.get('confirm_fields') or []) + ['altitude']
+    if apply: f.write_text(json.dumps(hu, ensure_ascii=False, indent=1) + '\n')
     f = HERE / 'research/transport.json'; tr = json.loads(f.read_text())
     L660 = next(l for l in tr['lines'] if l['id'] == '660')
     RUN0720 = {'Zell am See Postplatz': '07:20', 'Zell am See Bahnhof': '07:23', 'Schüttdorf Areitbahn': '07:29', 'Kaprun Maiskogelbahn (A / Sigm.-Thun-Str.)': '07:41',

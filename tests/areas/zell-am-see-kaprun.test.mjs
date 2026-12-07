@@ -83,3 +83,13 @@ test('huts, spots, seed: 28 huts and 16 spots placed from OpenStreetMap, the res
   const sql = fs.readFileSync(new URL('db/seed_zell-am-see-kaprun.sql', D), 'utf8');
   assert.equal((sql.match(/on conflict/g) || []).length, 4); assert.match(sql, /NOT APPLIED/);
 });
+
+test('round 3: last ascent and the rideDown assumption are on the lift cards (note), dataNotes says no live status, Zell text agrees with the map', () => {
+  const L = n => J('lifts_official.json').lifts.find(l => l.n === n);
+  assert.match(L('Gletscherjet 1').note, /Last ascent 15:30.*until 16:45/); assert.match(L('Panoramabahn').note, /Last ascent 15:30.*until 16:30/);
+  assert.match(L('Gipfelbahn').note, /Last ascent 15:30/); assert.match(L('Gletschershuttle').note, /Last ascent 15:15/);
+  for (const n of ['Gletscherjet 1', 'Panoramabahn', '3K K-onnection', 'MK Maiskogelbahn']) assert.match(L(n).note, /Riding down is assumed/);
+  assert.equal(L('Gletscherjet 3').note, undefined);
+  assert.match(REG.dataNotes, /no live open or closed status/); assert.match(REG.dataNotes, /scheduled hours/);
+  const zell = REG.bookingTowns.find(b => b.key === 'zell-am-see'); assert.doesNotMatch(zell.desc, /about 4 km/); assert.match(zell.desc, /3\.7 km/);
+});
