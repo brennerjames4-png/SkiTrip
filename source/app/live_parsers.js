@@ -214,5 +214,24 @@ function kitzbuehel(body){const out=[];let j;try{j=typeof body==='string'?JSON.p
    inWin=!!(today&&from&&to&&today>=from&&today<=to);
   out.push({kind:'lifts',id,no:id,name:String(x.title||'').replace(/^[A-H]\d{1,2}\s+/,''),open,state:open===true?'open':open===false?'closed':'',hrs:/^\d{1,2}:\d\d\s*-\s*\d{1,2}:\d\d$/.test(per)&&(open||inWin)?per:''})}
  return out}
-return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,kitzbuehel}})();
+// area: soelden
+// Soelden: the operator's status page, https://www.soelden.com/en/live-information/status (server-rendered; the data is HTML-escaped JSON in the data-data attribute of
+// <section class="live-infos">: items[].detail.type 'lifts' / 'tracks', each with groups = the operator's sub-areas Gaislachkogl, Giggijoch, Glacier). Lifts: title "8EUB Gaislachkogl I"
+// (type code + name, the id), state open/closed, text "Operating time: 08:00 - 16:00<br>Last descent: 16:30". Slopes: title "Piste Nr. 1" / "Skiroute Nr. 60", state, difficulty label.
+// "Piste Nr. 19" is listed twice (two sections with one number): the first of a repeated number takes the OR of both states, the second row is kept under its own name ("Piste 19 (row 2)").
+// The operator updates the page daily from 08:00.
+function soelden(body){const out=[];const m=String(body||'').match(/<section[^>]*\blive-infos\b[^>]*?\bdata-data="([^"]*)"/);if(!m)return out;
+ const unq=s=>s.replace(/&quot;/g,'"').replace(/&#0?39;|&#x27;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+ let j;try{j=JSON.parse(unq(m[1]))}catch(e){return out}
+ const it=Array.isArray(j&&j.items)?j.items:[],groups=ty=>{const x=it.find(y=>y&&y.detail&&y.detail.type===ty),g=x&&x.detail&&x.detail.data&&x.detail.data.groups;return g&&typeof g==='object'?Object.values(g):[]};
+ const gname=g=>String(g&&g.headline||'').replace(/\s+\d+\/\d+$/,'').trim(),st=s=>s==='open'?true:s==='closed'?false:null;
+ for(const g of groups('lifts'))for(const x of g.items||[]){const id=String(x&&x.title||'').trim();if(!id)continue;const open=st(x.state),tx=String(x.text||''),h=tx.match(/Operating time:\s*(\d{1,2}:\d\d)\s*-\s*(\d{1,2}:\d\d)/),d=tx.match(/Last descent:\s*(\d{1,2}:\d\d)/);
+  out.push({kind:'lifts',id,name:id.replace(/^\d+[A-Z]{2,3}\s+|^SL\s+/,''),group:gname(g),open,state:open===true?'open':open===false?'closed':'',hrs:h?h[1]+' - '+h[2]:'',last:d?d[1]:''})}
+ const seen=new Map();
+ for(const g of groups('tracks'))for(const x of g.items||[]){const t=String(x&&x.title||'').trim(),n=t.match(/^(Piste|Skiroute)\s+Nr\.\s*(\w+)$/i);if(!t)continue;const open=st(x.state),diff={Blue:'B',Red:'R',Black:'K','Ski route':'U',Skiroute:'U'}[x.difficulty&&x.difficulty.label]||'';
+  let name=n?n[1][0].toUpperCase()+n[1].slice(1).toLowerCase()+' '+n[2]:t,no=n?n[2]:'';const key=gname(g)+'|'+name,prev=seen.get(key);
+  const row={kind:'slopes',id:gname(g)+'|'+t+'|'+(prev?2:1),name,no,group:gname(g),open,state:open===true?'open':open===false?'closed':'',hrs:'',diff};
+  if(prev){row.name=name+' (row 2)';if(open===true&&prev.open!==true){prev.open=true;prev.state='open'}}else seen.set(key,row);out.push(row)}
+ return out}
+return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,kitzbuehel,soelden}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;

@@ -212,7 +212,16 @@ const kitzbuehel={urls:['https://www.kitzski.at/webapi/micadoweb?api=SkigebieteM
  fetch(cfg){const u=cfg.urls||kitzbuehel.urls,min=cfg.minItems||kitzbuehel.minItems;
   return liveVia(async H=>LiveParsers.kitzbuehel(liveText(await H.get({url:u[0],headers:{'Accept':'application/json'}}))),min)},
  match(items){const c=liveCounts(),lifts=liveMatchLifts(items,c);return{lifts,runs:liveRunsFromLifts(lifts,c),counts:c}}};
-const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel};
+// area: soelden
+// ---------- soelden.com (Soelden: the operator's status page, 31 lifts and 59 slope rows in three sub-areas, hours per lift) ----------
+// Every 10 minutes (owner decision pending at the joint Check; policy: research/terms.md, `open_with_caution`: robots allow it, no clause against it; the operator updates the page daily from 08:00,
+// so 10 minutes between 08:00 and 17:00 is the most that is useful). One GET (about 1 MB HTML) per poll, a plain client. Lifts matched by the page's lift title (lifts_official live_id = data.json id);
+// slopes by name and number ("Piste 1", "Skiroute 60"); runs the page does not list keep the season calendar. Credit: region.json live.credit.
+const soelden={urls:['https://www.soelden.com/en/live-information/status'],minItems:25,parse:h=>LiveParsers.soelden(h),
+ fetch(cfg){const u=cfg.urls||soelden.urls,min=cfg.minItems||soelden.minItems;
+  return liveVia(async H=>LiveParsers.soelden(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
+ match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
+const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,soelden};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
