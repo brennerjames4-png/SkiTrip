@@ -102,8 +102,14 @@ def stem(s):
 
 VILLAGE_XY = {"Alpe d'Huez": (45.0925, 6.0695), 'Huez': (45.0813, 6.0595), 'Vaujany': (45.1572, 6.0788), 'Auris-en-Oisans': (45.0558, 6.0765),
               'Oz-en-Oisans': (45.1275, 6.0720), 'Villard-Reculas': (45.0935, 6.0325)}
-ALIAS = {'sporting alpe huez': 'sporting', 'fufu': None, 'la folie douce la fruitiere': 'folie douce', 'la folie douce la petite cuisine': 'folie douce',
-         'plage neiges': 'plage neiges', 'signal 2108 comptoir': 'signal 2108'}
+ALIAS_NAMES = {   # research name -> the OSM name of the same place (same venue, spelling or word order differs); everything else needs an exact stem match
+    'La Folie Douce La Fruitière': 'La folie douce', 'La Folie Douce La Petite Cuisine': 'La folie douce',
+    'Chantebise 2100': 'Le Chantebise', 'Auberge de la Combe Haute': 'La Combe Haute', 'La Grange': 'La Grange Restaurant',
+    'Plage des Neiges (La)': 'Plage des Neiges', 'Signal 2108 (Le Comptoir)': 'Signal 2108', "Smithy's Tavern": "Smithy's",
+    'Underground Bar': 'Underground Pub', "Eight Bar x Les Caves de l'Alpe": 'Les Caves de l’Alpe', 'Free Ride': 'Pub free ride',
+    'New Sphere Bar': 'Sphere Bar', 'Taverne des Bergers': 'La Taverne', 'Bar Bichette': 'Le Barbichette', "L'Igloo": 'igloo',
+    "Sol & Monta": 'Sol&Monta'}
+ALIAS = {stem(k): stem(v) for k, v in ALIAS_NAMES.items()}
 
 
 def pois():
