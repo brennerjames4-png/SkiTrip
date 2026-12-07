@@ -1,0 +1,64 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this).",
+ "step": 50,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "liftAreas": {},
+ "numbersUnique": true,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [
+  "Gaislachkogl",
+  "Giggijoch",
+  "Glacier"
+ ],
+ "villages": [
+  {
+   "n": "Sölden",
+   "box": [
+    46.955,
+    10.995,
+    46.98,
+    11.03
+   ]
+  },
+  {
+   "n": "Hochsölden",
+   "box": [
+    46.973,
+    10.975,
+    46.981,
+    10.995
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Sölden",
+   "lat": 46.9677,
+   "lon": 11.0071,
+   "e": 1368,
+   "k": "town"
+  },
+  {
+   "n": "Hochsölden",
+   "lat": 46.9774,
+   "lon": 10.984,
+   "e": 2083,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": [
+  "skiweg",
+  "skiroute",
+  "variante",
+  "piste",
+  "abfahrt",
+  "talabfahrt",
+  "run"
+ ]
+}
