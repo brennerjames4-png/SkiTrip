@@ -31,7 +31,7 @@ reg = dict(
     placesText='Grandvalira, Andorra: Encamp (Funicamp), Canillo, El Tarter, Soldeu, Peretol, Grau Roig and Pas de la Casa, the largest ski area in the Pyrenees (about 215 km of pistes on the operator\'s count)',
     liftOpenDefault='09:00',
     gmSuffix='Andorra',
-    camera=dict(tx=0, tz=0, r=19000, rPhone=30000, th=-0.45, ph=0.92),
+    camera=dict(tx=0, tz=0, r=19000, rPhone=40000, th=-0.45, ph=0.92),
     skirt=dict(base=2000, amp=700, bumps=[]),
     defaults={'walkRun': 'Riba I', 'from': 'Soldeu', 'to': 'Llac de Cubil'},
     seasonNote=('Season 4 Dec 2026 to 4 Apr 2027 (operator; weather and snow can change the closing date). The area opens in stages: on 4 Dec only part of Pas de la Casa ran, '
@@ -97,7 +97,7 @@ if (H / 'data.json').exists():
         pts.append(dict(name=nm, role=role, lat=la, lon=lo, elev=ele, confirm=True, source=src))
     reg['weather'] = dict(lat=pts[3]['lat'], lon=pts[3]['lon'], elev=pts[3]['elev'], name=pts[3]['name'], model='best_match', confirm=True, points=pts)
     xs = [l['p'][i] for l in D['lifts'] for i in range(0, len(l['p']), 2)]; zs = [l['p'][i] for l in D['lifts'] for i in range(1, len(l['p']), 2)]
-    reg['camera'] = dict(tx=round((min(xs) + max(xs)) / 2), tz=round((min(zs) + max(zs)) / 2), r=19000, rPhone=30000, th=-0.45, ph=0.92)
+    reg['camera'] = dict(tx=round((min(xs) + max(xs)) / 2), tz=round((min(zs) + max(zs)) / 2), r=19000, rPhone=40000, th=-0.45, ph=0.92)
     def mix(areas):
         m = dict(G=0, B=0, R=0, K=0, U=0, O=0)
         for r in D['runs']:
