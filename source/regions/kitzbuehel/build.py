@@ -42,9 +42,33 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log, **kw):
     return _lifts(view, fr, ter, official, cfg, patches, log, **kw)
 
 
+# --- Round 3 stopgap (Verifier D1): two valley run ends that no lift station is within the router's 110 m of, so the bars beside them could not start a route.
+# Straight connector pieces (unnamed, blue) from the end of the run to the lift base, 170 m and 225 m: measured straight-line distances, not mapped paths.
+# Shared fix requested instead (bind a spot to the nearest lift bottom); remove these when it lands.
+_runs = pistes.build_runs
+CONNECT = [((194, -8246), 'Hahnenkammbahn', 'the Streif finish (Zielhang) to the Hahnenkammbahn base'),
+           ((-3541, -8972), 'Fleckalmbahn', 'the unnamed valley run west of Kirchberg to the Fleckalmbahn base')]
+
+
+def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
+    runs, rep = _runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log)
+    base = {}
+    for l in lifts:
+        if l.get('p'): base[l['n']] = (l['p'][0], l['p'][1])
+    for (ex, ez), lift, why in CONNECT:
+        src = next((r for r in runs if abs(r['p'][-2] - ex) <= 3 and abs(r['p'][-1] - ez) <= 3), None)
+        if not src or lift not in base: log.append(('run', 'patch', f'connector {why}: run end or lift not found, skipped')); continue
+        bx, bz = base[lift]; x0, z0 = src['p'][-2], src['p'][-1]; d = ((bx - x0) ** 2 + (bz - z0) ** 2) ** .5; n = max(2, int(d // 40) + 1)
+        p = [v for k in range(n + 1) for v in (round(x0 + (bx - x0) * k / n), round(z0 + (bz - z0) * k / n))]
+        runs.append(dict(n='', no=None, k='B', a=src['a'], L=round(d), osm=None, p=p, stopgap=why))
+        log.append(('run', 'connector', f'{why}: {d:.0f} m straight line added so the spots beside it can start a route (build.py CONNECT, stopgap)'))
+    return runs, rep
+
+
 def setup():
     fetch.OVERPASS[:] = FULL
     pistes.build_lifts = build_lifts
+    pistes.build_runs = build_runs
 
 
 if __name__ == '__main__':
@@ -52,3 +76,4 @@ if __name__ == '__main__':
     import build_region as B
     sys.argv = ['build_region.py', SLUG] + [a for a in sys.argv[1:] if a.startswith('--')]
     B.main()
+

@@ -112,11 +112,17 @@ def cache_elements():
     return json.loads(open(f).read())['data']['elements']
 
 
+EXTRA_FOREIGN = {1469873290: 'unnamed 34 m piece joined to the Stanglalm Umfahrung (Harschbichl), removed with it (Verifier D3)'}
+
+
 def foreign(t, la, lo):
     """why an OSM piste way is not this area's (None when it is): other ski areas that the area box clips, and Bichlalm (out of scope)"""
     if (la < 47.30 and lo < 12.39) or (la < 47.34 and lo < 12.32) or 'bramberg' in (t.get('name') or '').lower(): return 'Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips'
     if 'harschbichl' in (t.get('name') or '').lower(): return 'Harschbichl (St. Johann in Tirol), a different ski area that the box clips'
     if la > 47.46 and lo < 12.30: return 'SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips'
+    if 'ki-west' in (t.get('name') or '').lower() or 'stanglalm umfahrung' in (t.get('name') or '').lower():
+        return 'Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)'
+    if t.get('_id') in EXTRA_FOREIGN: return EXTRA_FOREIGN[t['_id']]
     if t.get('ref') in BICHL_REFS or 'bichlalm' in (t.get('name') or '').lower() or (t.get('name') or '') in ('Golf', 'Stuckkogel'):
         return 'Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out'
     return None
@@ -161,11 +167,21 @@ def stage1b(apply):
         if e['type'] != 'way' or 'piste:type' not in t or t['piste:type'] in ('nordic', 'skitour', 'hike', 'sled', 'ski_jump'): continue
         pts = [nodes[n] for n in e['nodes'] if n in nodes]
         if not pts: continue
-        why = foreign(t, sum(a for a, b in pts) / len(pts), sum(b for a, b in pts) / len(pts))
+        why = foreign(dict(t, _id=e['id']), sum(a for a, b in pts) / len(pts), sum(b for a, b in pts) / len(pts))
         if why: rem.append({'osm': e['id'], 'name_osm': t.get('name') or '', 'why': why})
     rem.sort(key=lambda r: r['osm'])
     pf = HERE / 'patches.json'; pa = json.loads(pf.read_text()); pa['removeRuns'] = rem
+    pa['nameRuns'] = [{'osm': 1577194171, 'run': 'Hieslegg', 'no': '32', 'why': 'OSM names this red piste way just "32", in the Hieslegg corridor between the Hieslegg lift and run 32a: it is official run 32 Hieslegg (red, 3200 m); Verifier D4'}]
     if apply: pf.write_text(json.dumps(pa, ensure_ascii=False, indent=1) + '\n')
+    fh = HERE / 'research/huts.json'; hd = json.loads(fh.read_text()); rows = hd['huts'] if isinstance(hd, dict) else hd; nh = 0
+    for h in rows:
+        if not h.get('hours'):
+            h['hours'] = 'Opening hours not published; assumed to follow the lifts' + ('; call ahead.' if h.get('phone') else '.')
+            cf = h.setdefault('confirm_fields', []); 
+            if 'hours' not in cf: cf.append('hours')
+            h['confirm'] = True; nh += 1
+    if apply: fh.write_text(json.dumps(hd, ensure_ascii=False, indent=1) + '\n')
+    print(f'stage 1b: {nh} huts with generic hours marked unconfirmed;', end=' ')
     print(f'stage 1b: {len(rem)} foreign OSM piste ways in removeRuns; validation runs kept {len(keep)}')
 
 

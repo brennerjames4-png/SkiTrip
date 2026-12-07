@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 12:48 UTC by `python3 source/pipeline/build_region.py kitzbuehel` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 13:03 UTC by `python3 source/pipeline/build_region.py kitzbuehel` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -17,7 +17,7 @@ Generated 07 Dec 2026 12:48 UTC by `python3 source/pipeline/build_region.py kitz
 - Grid 348 × 524 = 182,352 nodes at 50 m over bbox s 47.25 w 12.27 n 47.485 e 12.5.
 - Height range 699–2337 m. `hm.txt` is Uint16 of (h − 600) × 10, so it covers 600–7153 m: no clipping.
 - Tree cover by height band (WorldCover): 700: 23%; 800: 33%; 900: 55%; 1000: 64%; 1100: 67%; 1200: 72%; 1300: 68%; 1400: 62%; 1500: 53%; 1600: 46%; 1700: 31%; 1800: 11%; 1900: 2%; 2000: 1%; 2100: 1%; 2200: 0%.
-- Fast load (`build.json` fastLoad): 19,765 of 45,153 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+- Fast load (`build.json` fastLoad): 20,450 of 45,153 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
 
 ### Lifts: official altitudes vs terrain
 
@@ -77,10 +77,10 @@ Missing from OSM (not drawn): G3 Sun Kid Resterhöhe, B6 Streiteckmulde, E4 Sun 
 
 ### Runs
 
-- 460 OSM run ways in the box; 296 kept as run pieces (164 removed as phantoms or duplicates).
+- 460 OSM run ways in the box; 292 kept as run pieces (168 removed as phantoms or duplicates).
 - 94 of 108 current official runs matched to OSM; 14 missing from OSM: Gaisberg-Rennstrecke (Gaisberg and valley slopes), Übungswiese Reith I (Gaisberg and valley slopes), Übungswiese Reith II (Gaisberg and valley slopes), Kaser-Krin (Hahnenkamm-Pengelstein), Kälberwald (Hahnenkamm-Pengelstein), Übungswiese Aschau (Hahnenkamm-Pengelstein), Übungswiese Kirchberg (Hahnenkamm-Pengelstein), Verbindung Bärenbadkogel I + II (Jochberg-Resterhöhe), Wurzhöhe-Süd (67a) (Jochberg-Resterhöhe), Verbindung - Hartkaser (Jochberg-Resterhöhe), Verbindung - Resterhöhe (Jochberg-Resterhöhe), Verbindung - Resterkogel (Jochberg-Resterhöhe), Verbindung - Trattenbach (Jochberg-Resterhöhe), Verbindung - Trattalmmulde (Kitzbüheler Horn).
-- Named OSM runs not on the official list (kept with OSM colour): 10 Stanglalm Umfahrung, 32, Alpenhaus, Bärenland, Ganslernhang, Ki-West Abfahrt, Marchenwald, Mini Streif, Rasmusleiten, Schatzer, Skimovie Strecke, Skiroute, Snowpark, Starthaus, Sun Kid Aschau, Sun Kid Resterhöhe, SunKid, Talsenhöhe, Trattalm, Übungswiese.
-- Piste length on the map by kind: B 91.5 km, K 18.9 km, P 1.3 km, R 66.0 km, U 28.4 km.
+- Named OSM runs not on the official list (kept with OSM colour): Alpenhaus, Bärenland, Ganslernhang, Marchenwald, Mini Streif, Rasmusleiten, Schatzer, Skimovie Strecke, Skiroute, Snowpark, Starthaus, Sun Kid Aschau, Sun Kid Resterhöhe, SunKid, Talsenhöhe, Trattalm, Übungswiese.
+- Piste length on the map by kind: B 91.4 km, K 18.5 km, P 1.3 km, R 61.9 km, U 28.4 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -157,12 +157,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 168,641 |
+| data.json | 166,191 |
 | hm.txt | 486,272 |
 | osm_towns.json | 1,572,768 |
 | spots.json | 9,048 |
 | roads.json | 28,181 |
-| patches.json | 38,194 |
+| patches.json | 40,287 |
 | runs_official.json | 8,030 |
 | lifts_official.json | 14,632 |
 | forest.txt | 243,136 |
@@ -340,6 +340,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Giggling: OSM K, official U (OSM 1551211795)
   - Alte Wacht: OSM R, official U (OSM 1551211796)
   - Resterkogel (70c): OSM K, official U (OSM 1551211797)
+- **run / connector** (2)
+  - the Streif finish (Zielhang) to the Hahnenkammbahn base: 170 m straight line added so the spots beside it can start a route (build.py CONNECT, stopgap)
+  - the unnamed valley run west of Kirchberg to the Fleckalmbahn base: 225 m straight line added so the spots beside it can start a route (build.py CONNECT, stopgap)
 - **run / fuzzy** (1)
   - OSM 364619024 'Pass Thurn' matched to 'Pass Thurn Direktabfahrt' by name prefix
 - **run / missing-from-osm** (14)
@@ -428,7 +431,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1551211796 ref 62a 'Skiroute Alte Wacht' is official 62a 'Alte Wacht': official name used
   - OSM 1551211797 ref 70c 'Skiroute Resterkogel' is official 70c 'Resterkogel (70c)': official name used
   - OSM 1564814934 ref 1 '1 Harschbichlabfahrt' is official 1 'Brunellenfeld': official name used
-- **run / osm-not-official** (80)
+- **run / named** (1)
+  - OSM 1577194171 '32' is 'Hieslegg' (patches.json nameRuns: OSM names this red piste way just "32", in the Hieslegg corridor between the Hieslegg lift…)
+- **run / osm-not-official** (79)
   - OSM 30860855 'Ganslernhang' (R, KitzSki) is not on the official list: kept with OSM colour
   - OSM 46267551 'Anfänger Tellerlift' (B, KitzSki) is not on the official list: kept with OSM colour
   - OSM 48051109 'Braunkogel' (R, KitzSki) is not on the official list: kept with OSM colour
@@ -507,9 +512,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1479807780 'Smaragdbahn Berg - Ganzer X-Press' (B, KitzSki) is not on the official list: kept with OSM colour
   - OSM 1479807782 'Pfeifferköpfl ("Autobahn")' (B, KitzSki) is not on the official list: kept with OSM colour
   - OSM 1564905177 '1 Harschbichlabfahrt' (R, Kitzbüheler Horn) is not on the official list: kept with OSM colour
-  - OSM 1577194171 '32' (R, KitzSki) is not on the official list: kept with OSM colour
   - OSM 1577194172 'Skiroute' (U, KitzSki) is not on the official list: kept with OSM colour
-- **run / removed** (164)
+- **run / removed** (168)
   - OSM 30743187 '' 87 m: SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips
   - OSM 39208295 '' 37 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 39217935 'Skiweg und Rodelbahn "Neuhaus"' 2681 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
@@ -561,11 +565,13 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 209825228 'Skiweg und Rodelbahn "Stockenbaum"' 3572 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 299803494 '' 400 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 299803496 '14b-Talabfahrt Bramberg' 122 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
+  - OSM 330857552 'Ki-West Abfahrt' 315 m: Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)
   - OSM 332971324 'Stuckkogel' 1391 m: Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out
   - OSM 349891840 'Bichlalm-Standard' 3204 m: Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out
   - OSM 364620630 'Bichlalm-Standard' 100 m: Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out
   - OSM 364620631 'Bichlalm-Süd' 1024 m: Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out
   - OSM 364620632 'Golf' 2476 m: Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out
+  - OSM 397908879 'Ki-West Abfahrt' 4133 m: Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)
   - OSM 474012914 'Ganzeralm - Pfeifferköpfle' 535 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 474012915 '' 95 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 474012916 'Pfeifferköpfl Berg - Smaragdbahn Berg' 478 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
@@ -607,6 +613,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1102899069 '' 38 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 1102899070 '' 40 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 1102899071 '' 163 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
+  - OSM 1133493823 '10 Stanglalm Umfahrung' 483 m: Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)
   - OSM 1137060111 '' 17 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 1348957610 '14b-Talabfahrt Bramberg' 378 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 1348957611 '14b-Talabfahrt Bramberg' 247 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
@@ -641,6 +648,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1447546276 'Wildkogelbahn Mitte - Neukichen Talabfahrt' 60 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 1447546279 '14b-Talabfahrt Bramberg' 99 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
   - OSM 1447546280 '14b-Talabfahrt Bramberg' 353 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
+  - OSM 1469873290 '' 34 m: unnamed 34 m piece joined to the Stanglalm Umfahrung (Harschbichl), removed with it (Verifier D3)
   - OSM 1469875668 '1 Harschbichlabfahrt' 314 m: Harschbichl (St. Johann in Tirol), a different ski area that the box clips
   - OSM 1469875669 '1 Harschbichlabfahrt' 28 m: Harschbichl (St. Johann in Tirol), a different ski area that the box clips
   - OSM 1471736869 '' 280 m: Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips
@@ -731,3 +739,17 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **Tests:** `tests/areas/kitzbuehel.test.mjs` (9 pass); the area's conditions test (the mixed fixture, inside that test file) and `tests/live/kitzbuehel.test.mjs` run from a scratch copy of the `aust/shared` tree with the area linked in (6 pass, all 47 drawn lifts' codes in the feed). Full suite: 8 fail = the 4 known DB-only (catalogue, groups, daily, strava server) + 4 pending generated copies in `db/api/index.mjs` (two conditions, weather, live parsers): after `node db/sync_conditions.mjs` and `node db/sync_wx.mjs` the conditions and weather tests pass (reverted with `git checkout db`); the live-parsers copy needs `db/sync_live_parsers.mjs` from the Lead. `checks/skiday_lap.mjs` PASS.
 - **Marks (D2 shape):** every lift row now has `confirm_fields` with `base_m`, `top_m`, `ride_min` (altitudes and ride minutes are aggregator values) plus season dates / closing time where the window ends 31 Jan or 28 Feb. Fixed a bug in `prep_research.py` that appended the same `confirm_note` sentence on every run (8 copies): now de-duplicated.
 - **Still open (Round 2):** run facts / slope grid were not re-made (runs unchanged); graph_gaps and route_check need the assembled page.
+
+### Round 3 (7 Dec 2026): fixes after Verifier G (VERIFY.md, D1 to D10)
+- **D1 bars that could not start a route: stopgap built, 11 of 13 fixed.** Cause (unchanged): a spot binds to the nearest graph vertex of any kind; for ten Kitzbühel bars that is the end of the Streif (194, -8246), 139 m from the Rasmusleiten base and 170 m from the Hahnenkammbahn base, beyond the router's 110 m walk join. `roads.json` links only join two lifts, so a run end cannot be linked there; the only area-local way is a **short straight connector piece** (`build.py` CONNECT, unnamed, blue, flagged `stopgap` in `data.json`): Streif end to the Hahnenkammbahn base (170 m) and the unnamed valley run west of Kirchberg to the Fleckalmbahn base (225 m, for Klausenfalle; it reads 15 m uphill in `run_facts`: a skate). They are measured straight-line distances, **not mapped paths: a stopgap**, to be removed when the shared fix lands (bind a spot to the nearest lift bottom, as a town place is). Not fixed: **Eisbar and Kupferstub'n (Kirchberg)**, whose nearest vertex (the OSM "Skiroute" end) is 612 m from the Gaisbergbahn base, over the 450 m limit. `route_check.py --all` after the fix: **574 of 591 routes found, 17 failed** (before: 565 of 597; the totals differ because runs and places were removed).
+- **Still failing (17):** Reith and Aschau practice lifts and their meadows (islands, bus only), the ski-route tops 56 Schwarzkogel, 33 Giggling, 62a Alte Wacht, "Skiroute", the Horn practice pieces Trattalm and SunKid, and the two Kirchberg bars above.
+- **D2 Streif card:** there is no card-note field for runs in the page, and a duplicate card would paint two ribbons on the shared ground (or red as black), so none was built. The honest area-local change: the area's data note (`region.json` `dataNotes`) now says that the Streif-Rennstrecke card measures only the pieces drawn as race course (about 2.8 km) and that the full course is 3.3 km (3312 m, 860 m drop), 1.1 km of it shared with the family run. Verifier's figure for the stitched course to the 805 m finish line: 3264 m (-1.5%) and 850 m drop (-1.1%); builder's 3361 m runs on to the OSM end at 778 m (about 100 m past the finish). Shared-code request: a run `note` on the card.
+- **D3 foreign runs removed:** Ki-West Abfahrt (two pieces, 4133 m red + 315 m black) and 10 Stanglalm Umfahrung (483 m) plus its 34 m joined piece (OSM 1469873290) are in `patches.json` `removeRuns` with reasons (`prep_research.py` `foreign()`). Rebuilt: lifts 47 (unchanged), runs 296 to 294 pieces (-4 removed, +2 connectors), official matched 94 of 108 (unchanged), huts 44, spots 37, links 12. `run_facts.json` (294 runs, BEV, 3 drawn uphill: Asten, Hahnenkamm, the Fleckalmbahn connector) and `slope.json` (474,264 cells) re-made; seed SQL regenerated (85 places, re-runnable, not applied).
+- **D4 runs without an official number:** OSM way 1577194171, named just "32" (624 m, red, in the Hieslegg corridor), is official run 32 Hieslegg: named by `patches.json` `nameRuns` (run 32 now 2925 m of the official 3200). "Skiroute" (634 m, ski route, OSM 1577194172, backcountry, intermediate, Kirchberg Ochsalm valley, no name or ref in OSM): kept as an unnamed marked ski route inside the KitzSki Kirchberg sector, not assignable to an official row (the list has 26b Kaser-Krin and others missing from OSM). The unnamed pieces are untagged OSM connector pistes (no name, ref or note) in the Pengelstein, Ehrenbach, Hahnenkamm and Jochberg interiors, and unnamed black pieces beside the Streif (OSM Streif ways whose name my build did not carry): kept as connecting runs.
+- **D5:** the Panoramabahn text no longer says "on the KitzSki pass": it says it is in KitzSki's own lift list and that whether the pass covers it is not confirmed (ask KitzSki).
+- **D6:** the 19 huts with no published hours (research `hours` null) now say "Opening hours not published; assumed to follow the lifts" (with "; call ahead." only where a phone number exists: 2 of the 19) and carry `confirm_fields: hours`; the hut card shows "unconfirmed".
+- **D7:** the Kitzbühel booking-town text now says getting between the Horn and the Hahnenkamm "is a walk through town (about 20 minutes on the map)" (no bus is modelled).
+- **D8:** the eight lifts 7 to 16 m off the operator drop stay `confirm` (altitudes are aggregator values); Brunelle and Hochsaukaser operator drops are wrong in the feed (terrain supports 387 m and 309 m): as in Round 1.
+- **D9 wording:** `run_facts` `len` and the map's run lengths are **plan (horizontal) length**; slope length on steep runs is about 2 to 5% longer (Griesalm: plan 2198 m, slope about 2299 m). Earlier wording in this file that calls it slope distance is superseded.
+- **D10 source differences (official list against the map, same cause as the five biggest):** 36 Hahnenkamm 2100 m official against 1714 m drawn (-18%), 19 or 23 Griesalm 3450 against 2198 (-36%), besides 34 Pengelstein-Süd -51%, 25 Fleck -28%, 21 Familienabfahrt -28%, 33 Giggling -30%, 20 Asten -16%, 76 Pass Thurn Direktabfahrt +66%. The cards show the list figure; treat these as `confirm`.
+- **Tests:** `tests/areas/kitzbuehel.test.mjs` 10 pass (a Round 3 test added); `skiday_lap.mjs` PASS; full suite 8 failures = 4 DB-only + 4 pending `db/api` copies, as before.

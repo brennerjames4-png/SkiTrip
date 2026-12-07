@@ -47,3 +47,10 @@ Branch `area/kitzbuehel` (from `release/areas-austria-italy` b47d91e), worktree 
 ### Left after Round 2
 1. Owner/Lead: 3-S-Bahn ridden downhill (confirm with KitzSki); the 6 official run lengths 25-50% off OSM (treat as confirm, or ask the operator); whether practice lifts Reith and Aschau and the dead-end valley ski routes need a bus entry (needs times).
 2. `db/sync_live_parsers.mjs`, `sync_conditions.mjs`, `sync_wx.mjs` at the joint Check; the `LIVE` entry for `kitzbuehel` in `db/api/index.mjs`.
+
+## Round 3 (done, 7 Dec 2026): fixes after Verifier G
+- D1: stopgap connectors (`build.py` CONNECT, 170 m Streif end to Hahnenkammbahn base, 225 m Fleck valley end to Fleckalmbahn base; flagged `stopgap`): 11 of 13 bars can start a route; route_check --all 574 of 591 found (17 fail: practice lifts, valley ski-route ends, Eisbar and Kupferstub'n in Kirchberg at 612 m).
+- D2: no card-note field exists; the data note now says the Streif card measures only the race-course pieces (2.8 km vs 3.3 km). D3: Ki-West and Stanglalm runs removed (runs 296 to 294 with 2 connectors; run_facts and slope grid re-made, seed regenerated). D4: "32" named as Hieslegg run 32; "Skiroute" and the unnamed connector pieces documented. D5, D6, D7 text and marks done; D8-D10 wording in NOTES.
+- Tests: kitzbuehel.test.mjs 10 pass; lap check PASS; suite 8 failures (4 DB-only + 4 db/api copies).
+- Shared-code requests (open): bind spots to the nearest lift bottom (then delete CONNECT in `build.py`); a run `note` on the card.
+- Left: owner/Lead items in Round 2; Eisbar and Kupferstub'n; practice lifts at Reith and Aschau need bus times.

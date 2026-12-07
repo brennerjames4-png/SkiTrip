@@ -95,3 +95,17 @@ test('seed SQL is re-runnable (on conflict) and not applied; patches carry reaso
   assert.equal((sql.match(/on conflict/g) || []).length, 4); assert.match(sql, /'kitzbuehel-v1'/);
   for (const r of J('patches.json').removeRuns) assert.ok(r.why && r.why.length > 10);
 });
+
+test('Round 3 (Verifier G): foreign runs removed, run 32 named, connectors flagged, huts and texts marked unconfirmed', () => {
+  const names = new Set(DATA.runs.map(r => r.n));
+  assert.ok(!names.has('Ki-West Abfahrt') && !names.has('10 Stanglalm Umfahrung'), 'D3: runs whose lifts are not on the map are gone');
+  assert.ok(DATA.runs.some(r => r.n === 'Hieslegg' && String(r.no) === '32' && r.L === 624), 'D4: the OSM way named "32" is official run 32 Hieslegg');
+  const con = DATA.runs.filter(r => r.stopgap); assert.deepEqual(con.map(r => r.L).sort((a, b) => a - b), [170, 225], 'D1: two straight stopgap connectors, 170 m and 225 m');
+  assert.ok(con.every(r => r.n === '' && r.k === 'B' && !r.no));
+  const H = J('research/huts.json'); const rows = Array.isArray(H) ? H : H.huts;
+  const generic = rows.filter(h => /^Opening hours not published/.test(h.hours || '')); assert.equal(generic.length, 19, 'D6: the 19 huts without published hours');
+  assert.ok(generic.every(h => h.confirm_fields.includes('hours') && (h.phone ? /call ahead/.test(h.hours) : !/call ahead/.test(h.hours))), 'call ahead only where there is a phone number');
+  assert.ok(!/bus ride or walk/.test(JSON.stringify(REG)), 'D7');
+  assert.match(JSON.stringify(REG), /whether the KitzSki pass covers it is not confirmed/, 'D5');
+  assert.match(REG.dataNotes, /Streif-Rennstrecke measures only the pieces/, 'D2');
+});
