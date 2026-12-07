@@ -1,770 +1,792 @@
 {
- "area": "obertauern",
- "checked": "2026-12-07",
- "method": "Official Obertauern winter list (datenbank/restaurants-huetten-winter, ~56 entries, name+address+phone+web, no hours, no coordinates), own sites for hours where readable, skiresort.com for location descriptions, OSM via nominatim.openstreetmap.org (name search inside the village bbox) for coordinates/ele. Hours only where a hut publishes them; rest null+confirm. No Overpass used. Nominatim started refusing (HTTP 629) after ~35 requests, so a few huts have no coordinates.",
- "piste_map_hut_icons": {
-  "checked": false,
-  "note": "Official piste map not opened in this card; on_official_map is null for every row."
- },
- "huts": [
-  {
-   "name": "Hochalm",
-   "sub_area": "Obertauern centre / Grünwaldkopf",
-   "lat": 47.26233,
-   "lon": 13.54537,
-   "ele_m": 2000,
-   "ele_source": "own site: 'knapp 2.000 Meter'",
-   "hours": "Winter 09:00-18:00 (own site, year not stated); summer 09:00-17:00.",
-   "phone": "+43 6456 7318522",
-   "website": "https://www.hochalm.com/",
-   "apres": true,
-   "note": "Hut and après spot between the valley stations of the Hochalmbahn and Panoramabahn, below the Grünwaldkopf lift.",
-   "near": "between Hochalmbahn and Panoramabahn valley stations",
-   "on_official_map": null,
-   "source": "https://www.hochalm.com/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.hochalm.com/",
-    "https://www.openstreetmap.org/node/605006603",
-    "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/"
-   ],
-   "coord_source": "OSM node/605006603",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "confirm_note": "Hours from own site, not dated for 2026/27; call ahead."
+  "area": "obertauern",
+  "checked": "2026-12-07",
+  "method": "Official Obertauern winter list (datenbank/restaurants-huetten-winter, ~56 entries, name+address+phone+web, no hours, no coordinates), own sites for hours where readable, skiresort.com for location descriptions, OSM via nominatim.openstreetmap.org (name search inside the village bbox) for coordinates/ele. Hours only where a hut publishes them; rest null+confirm. No Overpass used. Nominatim started refusing (HTTP 629) after ~35 requests, so a few huts have no coordinates.",
+  "piste_map_hut_icons": {
+    "checked": false,
+    "note": "Official piste map not opened in this card; on_official_map is null for every row."
   },
-  {
-   "name": "Treff 2000 (Mountain High Life)",
-   "sub_area": "Obertauern centre / Grünwaldkopf",
-   "lat": 47.2594,
-   "lon": 13.54408,
-   "ele_m": 2000,
-   "ele_source": "own site: '2000 Metern Seehöhe'",
-   "hours": null,
-   "phone": "+43 6456 7347",
-   "website": "https://www.treff-2000.at/",
-   "apres": true,
-   "note": "Hut with après right next to the Grünwaldkopfbahn mountain station.",
-   "near": "Grünwaldkopfbahn mountain station",
-   "on_official_map": null,
-   "source": "https://www.treff-2000.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.treff-2000.at/",
-    "https://www.openstreetmap.org/node/350346217"
-   ],
-   "coord_source": "OSM node/350346217",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "confirm_note": "Hours not published on own site."
-  },
-  {
-   "name": "Kringsalm",
-   "sub_area": "Kringsalm / Seekar",
-   "lat": 47.26422,
-   "lon": 13.56401,
-   "ele_m": 1812,
-   "ele_source": "own site shows '1.812 m' (not labelled which building)",
-   "hours": null,
-   "phone": "+43 6456 7318",
-   "website": "https://www.kringsalm.at/",
-   "apres": true,
-   "note": "Hut with après on the Kringsalmbahn side, Seekarstraße 27. Its Sennbar (same phone) is the base bar.",
-   "near": "Kringsalmbahn",
-   "on_official_map": null,
-   "source": "https://www.kringsalm.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.kringsalm.at/",
-    "https://www.openstreetmap.org/node/350346225"
-   ],
-   "coord_source": "OSM node/350346225",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Hours not published on own site; elevation figure reading needs a check."
-  },
-  {
-   "name": "Dikt'n Alm",
-   "sub_area": "Seekar",
-   "lat": 47.26437,
-   "lon": 13.56287,
-   "ele_m": 1816,
-   "ele_source": "own site: 'auf 1.816m'",
-   "hours": "Back daily from 20 Nov (own site banner, assumed 2026); closing time not published.",
-   "phone": "+43 6456 7580",
-   "website": "https://www.diktnalm.at/",
-   "apres": true,
-   "note": "Hut reached straight from piste A21 in the Seekar area.",
-   "near": "piste A21 (Seekar)",
-   "on_official_map": null,
-   "source": "https://www.diktnalm.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.diktnalm.at/",
-    "https://www.openstreetmap.org/node/12198116824"
-   ],
-   "coord_source": "OSM node/12198116824 (a guidepost, so approximate)",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "lat",
-    "lon"
-   ],
-   "confirm_note": "Coordinates are a nearby guidepost, not the hut; banner year not stated."
-  },
-  {
-   "name": "Edelweissalm",
-   "sub_area": "Obertauern centre / Edelweiss",
-   "lat": 47.25307,
-   "lon": 13.57065,
-   "ele_m": 1850,
-   "ele_source": "skiresort.com: '1850 m' (aggregator)",
-   "hours": null,
-   "phone": "+43 6456 20026",
-   "website": "https://www.luerzer.at/",
-   "apres": true,
-   "note": "Après hut at the Edelweissbahn mountain station, run by the Lürzer group.",
-   "near": "Edelweissbahn mountain station",
-   "on_official_map": null,
-   "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
-   "sources": [
+  "huts": [
+    {
+      "name": "Hochalm",
+      "sub_area": "Hochalm-Seekareck",
+      "lat": 47.26233,
+      "lon": 13.54537,
+      "ele_m": 2000,
+      "ele_source": "own site: 'knapp 2.000 Meter'",
+      "hours": "Winter 09:00-18:00 (own site, year not stated); summer 09:00-17:00.",
+      "phone": "+43 6456 7318522",
+      "website": "https://www.hochalm.com/",
+      "apres": true,
+      "note": "Hut and après spot between the valley stations of the Hochalmbahn and Panoramabahn, below the Grünwaldkopf lift.",
+      "near": "between Hochalmbahn and Panoramabahn valley stations",
+      "on_official_map": null,
+      "source": "https://www.hochalm.com/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.hochalm.com/",
+        "https://www.openstreetmap.org/node/605006603",
+        "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/"
+      ],
+      "coord_source": "OSM node/605006603",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "confirm_note": "Hours from own site, not dated for 2026/27; call ahead.",
+      "sub_area_note": "sector of the nearest lift (Hochalm, 42 m), by map position"
+    },
+    {
+      "name": "Treff 2000 (Mountain High Life)",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "lat": 47.2594,
+      "lon": 13.54408,
+      "ele_m": 2000,
+      "ele_source": "own site: '2000 Metern Seehöhe'",
+      "hours": null,
+      "phone": "+43 6456 7347",
+      "website": "https://www.treff-2000.at/",
+      "apres": true,
+      "note": "Hut with après right next to the Grünwaldkopfbahn mountain station.",
+      "near": "Grünwaldkopfbahn mountain station",
+      "on_official_map": null,
+      "source": "https://www.treff-2000.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.treff-2000.at/",
+        "https://www.openstreetmap.org/node/350346217"
+      ],
+      "coord_source": "OSM node/350346217",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "confirm_note": "Hours not published on own site.",
+      "sub_area_note": "sector of the nearest lift (Grünwaldkopf, 51 m), by map position"
+    },
+    {
+      "name": "Kringsalm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "lat": 47.26422,
+      "lon": 13.56401,
+      "ele_m": 1812,
+      "ele_source": "own site shows '1.812 m' (not labelled which building)",
+      "hours": null,
+      "phone": "+43 6456 7318",
+      "website": "https://www.kringsalm.at/",
+      "apres": true,
+      "note": "Hut with après on the Kringsalmbahn side, Seekarstraße 27. Its Sennbar (same phone) is the base bar.",
+      "near": "Kringsalmbahn",
+      "on_official_map": null,
+      "source": "https://www.kringsalm.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.kringsalm.at/",
+        "https://www.openstreetmap.org/node/350346225"
+      ],
+      "coord_source": "OSM node/350346225",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Hours not published on own site; elevation figure reading needs a check.",
+      "sub_area_note": "sector of the nearest lift (Kringsalm, 36 m), by map position"
+    },
+    {
+      "name": "Dikt'n Alm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "lat": 47.26437,
+      "lon": 13.56287,
+      "ele_m": 1816,
+      "ele_source": "own site: 'auf 1.816m'",
+      "hours": "Back daily from 20 Nov (own site banner, assumed 2026); closing time not published.",
+      "phone": "+43 6456 7580",
+      "website": "https://www.diktnalm.at/",
+      "apres": true,
+      "note": "Hut reached straight from piste A21 in the Seekar area.",
+      "near": "piste A21 (Seekar)",
+      "on_official_map": null,
+      "source": "https://www.diktnalm.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.diktnalm.at/",
+        "https://www.openstreetmap.org/node/12198116824"
+      ],
+      "coord_source": "OSM node/12198116824 (a guidepost, so approximate)",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "lat",
+        "lon"
+      ],
+      "confirm_note": "Coordinates are a nearby guidepost, not the hut; banner year not stated.",
+      "sub_area_note": "sector of the nearest lift (Kringsalm, 29 m), by map position"
+    },
+    {
+      "name": "Edelweissalm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "lat": 47.25307,
+      "lon": 13.57065,
+      "ele_m": 1850,
+      "ele_source": "skiresort.com: '1850 m' (aggregator)",
+      "hours": null,
+      "phone": "+43 6456 20026",
+      "website": "https://www.luerzer.at/",
+      "apres": true,
+      "note": "Après hut at the Edelweissbahn mountain station, run by the Lürzer group.",
+      "near": "Edelweissbahn mountain station",
+      "on_official_map": null,
+      "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
+        "https://www.openstreetmap.org/node/350346198"
+      ],
+      "coord_source": "OSM node/350346198 ('Edelweisshütte', matched by name only)",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m",
+        "lat",
+        "lon"
+      ],
+      "confirm_note": "Elevation from an aggregator; coordinates matched by name; hours not published.",
+      "sub_area_note": "sector of the nearest lift (Anger, 53 m), by map position"
+    },
+    {
+      "name": "Gruber Stadl",
+      "sub_area": "Gamsleiten-Zentral",
+      "lat": 47.24816,
+      "lon": 13.5631,
+      "ele_m": 1750,
+      "ele_source": "own site: '1.750 Metern'",
+      "hours": "Daily 12:00-02:00 (own site; kitchen 12:00-18:00, pizza to 24:00, DJ from 16:00).",
+      "phone": "+43 6456 7288607",
+      "website": "https://www.gruberstadl.at/",
+      "apres": true,
+      "note": "Big après spot on piste 18a (Edelweiss run) in the village centre.",
+      "near": "piste 18a, village centre",
+      "on_official_map": null,
+      "source": "https://www.gruberstadl.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.gruberstadl.at/",
+        "https://www.openstreetmap.org/way/104254173",
+        "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/"
+      ],
+      "coord_source": "OSM way/104254173",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "confirm_note": "Own-site hours not dated for 2026/27.",
+      "sub_area_note": "sector of the nearest lift (Gamsleiten 1, 250 m), by map position"
+    },
+    {
+      "name": "Lürzer Alm",
+      "sub_area": "Gamsleiten-Zentral",
+      "lat": 47.24827,
+      "lon": 13.56276,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": "OSM: Su-We 12:00-01:00, Th-Sa 12:00-02:00. Opening club night Fri 27 Nov 2026 from 21:30 (own site).",
+      "phone": "+43 6456 7289",
+      "website": "https://www.luerzer.at/",
+      "apres": true,
+      "note": "Best-known après hut, directly on piste 18a.",
+      "near": "piste 18a, village centre",
+      "on_official_map": null,
+      "source": "https://www.luerzer.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.luerzer.at/",
+        "https://www.openstreetmap.org/node/359592121",
+        "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/"
+      ],
+      "coord_source": "OSM node/359592121",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Hours are an OSM tag only; own site gives no daily hours in what we could read.",
+      "sub_area_note": "sector of the nearest lift (Gamsleiten 1, 241 m), by map position"
+    },
+    {
+      "name": "Latsch'n Alm",
+      "sub_area": "Gamsleiten-Zentral",
+      "lat": 47.24789,
+      "lon": 13.56293,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": "Daily 11:30-01:00; kitchen to 22:00, pizza after; DJ from 21:00 (own site; other blocks on the page say 11:30-22:00 and 12:30-24:00 for restaurant/bar parts).",
+      "phone": "+43 6456 7288",
+      "website": "https://www.latschnalm.at/",
+      "apres": true,
+      "note": "Après hut, restaurant and night spot beside the Lürzer Alm.",
+      "near": "next to piste 18a, village centre",
+      "on_official_map": null,
+      "source": "https://www.latschnalm.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.latschnalm.at/",
+        "https://www.openstreetmap.org/node/880154034"
+      ],
+      "coord_source": "OSM node/880154034",
+      "conflicts": [
+        "Own site lists several different hour blocks (11:30-01:00, 11:30-22:00, 12:30-24:00, 21:00+); read as bar/kitchen/pizza/club, not reconciled."
+      ],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Not dated for 2026/27.",
+      "sub_area_note": "sector of the nearest lift (Gamsleiten 1, 220 m), by map position"
+    },
+    {
+      "name": "Gamsmilchbar (Zehnerkar mountain station)",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "lat": 47.24104,
+      "lon": 13.53379,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": "Daily 10:00-16:00; season Dec 2026 to about early May 2027 (own site). Exact opening day not published.",
+      "phone": "+43 6456 724722",
+      "website": "https://www.gamsmilchbar.at/",
+      "apres": true,
+      "note": "Highest hut in the area, at the Zehnerkarbahn mountain station.",
+      "near": "Zehnerkarbahn mountain station",
+      "on_official_map": null,
+      "source": "https://www.gamsmilchbar.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.gamsmilchbar.at/",
+        "https://www.openstreetmap.org/way/218040933"
+      ],
+      "coord_source": "OSM way/218040933",
+      "conflicts": [
+        "OSM says Dec-May 10:00-16:00 - agrees with own site."
+      ],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Opening day not published.",
+      "sub_area_note": "sector of the nearest lift (Zehnerkar, 67 m), by map position"
+    },
+    {
+      "name": "Hundskogelalm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "lat": 47.2681,
+      "lon": 13.57589,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": null,
+      "phone": "+43 664 1913483",
+      "website": "",
+      "apres": true,
+      "note": "Hut at the Hundskogel side, north-east of the village. No own site found.",
+      "near": "Hundskogelbahn",
+      "on_official_map": null,
+      "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/way/431161429"
+      ],
+      "coord_source": "OSM way/431161429 (tagged pub)",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "website",
+        "ele_m"
+      ],
+      "confirm_note": "No website or hours found; phone from the official list.",
+      "sub_area_note": "sector of the nearest lift (Hundskogel, 84 m), by map position"
+    },
+    {
+      "name": "Bar am Plattenkar (Austria Alpinhotel)",
+      "sub_area": "Plattenkar-Schaidberg",
+      "lat": 47.25221,
+      "lon": 13.57718,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": null,
+      "phone": "+43 6456 7309",
+      "website": "https://www.austria-obertauern.at/",
+      "apres": true,
+      "note": "Après bar on the Plattenkar side, run from the Austria Alpinhotel.",
+      "near": "Plattenkarbahn",
+      "on_official_map": null,
+      "source": "https://www.austria-obertauern.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/way/431160744"
+      ],
+      "coord_source": "OSM way/431160744",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Hours not found; official list has no address for it.",
+      "sub_area_note": "sector of the nearest lift (Plattenkar, 50 m), by map position"
+    },
+    {
+      "name": "Flubachalm (Fluhbachalm)",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "lat": 47.25255,
+      "lon": 13.5408,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": null,
+      "phone": "+43 660 4003399",
+      "website": "https://www.flubachalm.at/",
+      "apres": true,
+      "note": "Hut and restaurant by the Monte-Flu-Bahn valley station.",
+      "near": "Monte-Flu-Bahn valley station",
+      "on_official_map": null,
+      "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/node/2619912450"
+      ],
+      "coord_source": "OSM node/2619912450",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Own site did not load (no response); hours not found.",
+      "sub_area_note": "sector of the nearest lift (Monte Flu, 42 m), by map position"
+    },
+    {
+      "name": "Achenrainhütte",
+      "sub_area": "Gamsleiten-Zentral",
+      "lat": 47.2447,
+      "lon": 13.55946,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": "Reopens late November 2026 (own site); daily hours not published.",
+      "phone": "+43 664 2644586",
+      "website": "https://achenrainhuette.com/",
+      "apres": true,
+      "note": "Après hut by the Achenrainbahn.",
+      "near": "Achenrainbahn",
+      "on_official_map": null,
+      "source": "https://achenrainhuette.com/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://achenrainhuette.com/",
+        "https://www.openstreetmap.org/way/74472620"
+      ],
+      "coord_source": "OSM way/74472620",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Hours not published.",
+      "sub_area_note": "sector of the nearest lift (Gamsleiten 1, 49 m), by map position"
+    },
+    {
+      "name": "Alte Alm",
+      "sub_area": "Plattenkar-Schaidberg",
+      "lat": 47.24118,
+      "lon": 13.57213,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": "Winter Wed-Mon 08:00-17:00, kitchen 10:30-17:00, Tuesday closed except 8 Dec; 9 Dec closed (own site).",
+      "phone": "+43 6456 7479",
+      "website": "https://www.altealm.at/",
+      "apres": true,
+      "note": "Hut on Alpenstraße at the Schaidberg side.",
+      "near": "Schaidbergbahn",
+      "on_official_map": null,
+      "source": "https://www.altealm.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.altealm.at/",
+        "https://www.openstreetmap.org/way/427778442"
+      ],
+      "coord_source": "OSM way/427778442",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "confirm_note": "Own site hours not dated, but the 8/9 Dec note fits 2026.",
+      "sub_area_note": "sector of the nearest lift (Schaidberg, 24 m), by map position"
+    },
+    {
+      "name": "Wismeyerhaus (with Pavillon bar)",
+      "sub_area": "Plattenkar-Schaidberg",
+      "lat": 47.24578,
+      "lon": 13.5674,
+      "ele_m": 1670,
+      "ele_source": "OSM: 1670 (alpine_hut)",
+      "hours": null,
+      "phone": "+43 6456 7220",
+      "website": "https://www.wismeyerhaus.at/",
+      "apres": true,
+      "note": "Hut, restaurant and après; the Pavillon is its bar (same address and phone).",
+      "near": "near Plattenkarbahn valley station",
+      "on_official_map": null,
+      "source": "https://www.wismeyerhaus.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/node/389786536"
+      ],
+      "coord_source": "OSM node/389786536",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "confirm_note": "Hours not found in readable text; 28 Nov 2026 appears as a ski-opening party date.",
+      "sub_area_note": "sector of the nearest lift (Edelweiß, 28 m), by map position"
+    },
+    {
+      "name": "Der Turm",
+      "sub_area": "Gamsleiten-Zentral",
+      "lat": 47.24626,
+      "lon": 13.5615,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": null,
+      "phone": "+43 6456 731433",
+      "website": "",
+      "apres": true,
+      "note": "Après bar at the valley station of the Gamsleiten 1 lift.",
+      "near": "Gamsleitenbahn 1 valley station",
+      "on_official_map": null,
+      "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/way/74660915"
+      ],
+      "coord_source": "OSM way/74660915 (name 'Turm', matched loosely)",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "website",
+        "ele_m"
+      ],
+      "confirm_note": "Website listed as www.schneider.at on the official page (looks wrong); hours not found.",
+      "sub_area_note": "sector of the nearest lift (Gamsleiten 1, 70 m), by map position"
+    },
+    {
+      "name": "Gnadenalm",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "lat": 47.26794,
+      "lon": 13.49667,
+      "ele_m": 1250,
+      "ele_source": "OSM: ele 1250",
+      "hours": "Open summer and winter; daily restaurant hours not found. Toboggan run lit in the evening.",
+      "phone": "+43 6456 7351",
+      "website": "https://www.gnadenalm.com/",
+      "apres": false,
+      "note": "Restaurant and leisure centre on the Untertauern side. Search found no ski lift to it, so it is probably not a lift-served hut.",
+      "near": "Gnadenalm (no lift found)",
+      "on_official_map": null,
+      "source": "https://www.gnadenalm.com/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/way/61959022"
+      ],
+      "coord_source": "OSM way/61959022",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "near"
+      ],
+      "confirm_note": "Is it on a lift? Not found.",
+      "sub_area_note": "sector of the nearest lift (Kehrkopf, 2795 m), by map position",
+      "map": false,
+      "map_note": "not drawn: hut and toboggan area by the Untertauern bus stop, no lift or piste of the Tauernrunde reaches it (route check: unreachable); published 1250 m vs 1626 m terrain at the OSM position"
+    },
+    {
+      "name": "Seekarhaus / Pulverturm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "lat": 47.26408,
+      "lon": 13.56525,
+      "ele_m": 1791,
+      "ele_source": "own site: '1.791 m'",
+      "hours": "Hotel season 20 Nov 2026 to 17 Apr 2027 (own site); restaurant hours not published.",
+      "phone": "+43 6456 20010",
+      "website": "https://www.seekarhaus.at/",
+      "apres": false,
+      "note": "Hotel restaurant (Pulverturm) at the Seekar side; also a night toboggan run by the Edelweiss chairlift Mon and Thu.",
+      "near": "Seekar side, near Edelweiss chairlift",
+      "on_official_map": null,
+      "source": "https://www.seekarhaus.at/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/way/424367389"
+      ],
+      "coord_source": "OSM way/424367389",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "confirm_note": "Hotel dates given, restaurant hours not.",
+      "sub_area_note": "sector of the nearest lift (Schönalm, 77 m), by map position"
+    },
+    {
+      "name": "Mankei Alm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "lat": 47.250532,
+      "lon": 13.57272,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": null,
+      "phone": "+43 6456 72070",
+      "website": "https://www.mankei.at/",
+      "apres": true,
+      "note": "Après hut at Gamsleitenstraße 7. Own site did not respond.",
+      "near": "near Gamsleiten lifts",
+      "on_official_map": null,
+      "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html"
+      ],
+      "coord_source": "OpenStreetMap node/350346208 \"Mankeialm\" (matched by name by the builder 2026-12-07)",
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "lat",
+        "lon",
+        "ele_m"
+      ],
+      "confirm_note": "No coordinates or hours found. Position from OpenStreetMap, matched by name: not an official pin.",
+      "sub_area_note": "sector of the nearest lift (Anger, 109 m), by map position"
+    },
+    {
+      "name": "Schaidberg Stubn",
+      "sub_area": "Schaidberg",
+      "lat": null,
+      "lon": null,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": null,
+      "phone": "+43 664 2422349",
+      "website": "https://www.schaidberg-stubn.at/",
+      "apres": false,
+      "note": "Hut at Alpenstraße 4 near the Schaidberg side.",
+      "near": "Schaidbergbahn",
+      "on_official_map": null,
+      "source": "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html"
+      ],
+      "coord_source": null,
+      "conflicts": [],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "lat",
+        "lon",
+        "ele_m"
+      ],
+      "confirm_note": "Own site loaded but no hours or coordinates found."
+    },
+    {
+      "name": "Heustadl",
+      "sub_area": "Plattenkar-Schaidberg",
+      "lat": 47.24131,
+      "lon": 13.57167,
+      "ele_m": null,
+      "ele_source": null,
+      "hours": null,
+      "phone": "+43 6456 75666",
+      "website": "https://www.heustadl-obertauern.at/",
+      "apres": true,
+      "note": "Après hut and restaurant on Alpenstraße, next to Alte Alm.",
+      "near": "Schaidbergbahn",
+      "on_official_map": null,
+      "source": "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+      "sources": [
+        "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
+        "https://www.openstreetmap.org/way/74472634"
+      ],
+      "coord_source": "OSM way/74472634 (website tag points to breitlehenalm.at)",
+      "conflicts": [
+        "OSM way HeuStadl carries a different website from the official list; match is by name and street."
+      ],
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "lat",
+        "lon",
+        "ele_m"
+      ],
+      "confirm_note": "Own site did not respond.",
+      "sub_area_note": "sector of the nearest lift (Schaidberg, 54 m), by map position"
+    }
+  ],
+  "village_base_handoff": [
+    {
+      "name": "Sennbar (Kringsalm base)",
+      "phone": "+43 6456 7318",
+      "website": "https://www.kringsalm.at/",
+      "note": "Après at Seekarstraße 27, same phone as Kringsalm."
+    },
+    {
+      "name": "Römerbar (nightlife + fondue)",
+      "phone": "+43 6456 7238",
+      "website": "https://www.roemerbar.at/",
+      "lat": 47.25079,
+      "lon": 13.55141,
+      "coord_source": "OSM node/10771767663",
+      "hours": "OSM: 20:00-01:00"
+    },
+    {
+      "name": "Mundwerk",
+      "phone": "+43 6456 7200932",
+      "website": "https://www.luerzer.at/",
+      "note": "nightlife, Ringstraße 74"
+    },
+    {
+      "name": "Taverne",
+      "phone": "+43 6456 7229",
+      "website": "https://www.taverne.at/",
+      "note": "nightlife/pizzeria, Römerstraße 74"
+    },
+    {
+      "name": "GeorgE (bar & lounge)",
+      "phone": "+43 6456 7650",
+      "website": "https://www.st-georg.cc/"
+    },
+    {
+      "name": "Lazy Flamingo Diner",
+      "phone": "+43 6456 7336909",
+      "website": "https://www.lazy-flamingo.at/"
+    },
+    {
+      "name": "LÜ Genuss in der Mitte",
+      "phone": "+43 6456 7662",
+      "lat": 47.24792,
+      "lon": 13.56233,
+      "coord_source": "OSM node/10776515413",
+      "hours": "OSM: 17:00-24:00"
+    },
+    {
+      "name": "Almrausch (Almschlössl)",
+      "phone": "+43 6456 7407",
+      "website": "https://www.almschloessl.com/",
+      "note": "après/restaurant, Schrotteralmstraße 4"
+    },
+    {
+      "name": "Gruber Schirm (Snowwhite)",
+      "phone": "+43 6456 2002015",
+      "website": "https://www.snowwhite-obertauern.at/",
+      "note": "umbrella bar, no coordinates"
+    },
+    {
+      "name": "Sonnhof",
+      "phone": "+43 6456 7225",
+      "website": "https://www.sonnhof.com/",
+      "note": "listed as hut/restaurant, Sonnhofweg 20"
+    },
+    {
+      "name": "Restaurants only (not huts): Freiwild, Rauch & Rebe, Der 12 Ender, Eatery, Fritz & Friedrich, Gerry's Lärchenstüberl, Herzenslust, Istan Bull, Die Talstation, Tauernglöckl, Tiroler Keller, Tauern Stüberl, Steinbock, plus Postgut and Twengerhof in Tweng",
+      "note": "All on the official list with phones; leave to E4."
+    }
+  ],
+  "unplaced_official_entries": [
+    "Austria Alpinhotel (same phone as Bar am Plattenkar)"
+  ],
+  "osm_only_unverified": [
+    {
+      "name": "Lürzer Schirmbar",
+      "lat": 47.24868,
+      "lon": 13.56303,
+      "hours": "OSM 10:00-20:00",
+      "source": "https://www.openstreetmap.org/way/424362493"
+    },
+    {
+      "name": "Black Diamond Schirm",
+      "lat": 47.24825,
+      "lon": 13.56326,
+      "source": "https://www.openstreetmap.org/way/559499782"
+    },
+    {
+      "name": "Weltcup Schirm",
+      "lat": 47.24961,
+      "lon": 13.55464,
+      "hours": "OSM 14:00+",
+      "source": "https://www.openstreetmap.org/node/10771807004"
+    },
+    {
+      "name": "QuBar",
+      "lat": 47.24959,
+      "lon": 13.55476,
+      "hours": "OSM 14:00+",
+      "source": "https://www.openstreetmap.org/node/1143463098"
+    },
+    {
+      "name": "Après Ski-Bar (unnamed)",
+      "lat": 47.25257,
+      "lon": 13.54109,
+      "source": "https://www.openstreetmap.org/node/10782788380"
+    },
+    {
+      "name": "Cabana Alm (chalet)",
+      "lat": 47.25153,
+      "lon": 13.53994,
+      "source": "https://www.openstreetmap.org/node/10782739877"
+    }
+  ],
+  "gaps": [
+    "No winter hut-hours list found on obertauern.com (only a summer 2024 PDF). Hours exist for Hochalm, Gruber Stadl, Latsch'n Alm, Gamsmilchbar, Alte Alm, Dikt'n Alm (banner) only.",
+    "Own sites did not respond: flubachalm.at, mankei.at, heustadl-obertauern.at.",
+    "Mankei Alm, Schaidberg Stubn have no coordinates; Dikt'n Alm and Edelweissalm coordinates are approximate/name-matched.",
+    "Elevations mostly missing; EU-DEM not used.",
+    "Official list says 25 ski huts; this file has 21 mountain rows plus handoff bars - the rest of the 25 cannot be identified from the list (no hut/restaurant flag per slope).",
+    "Monkey Bar, Gamsleckenalm (brief names): not found on the official list or OSM in the area; Gamsleckenalm may be Gamskareck/Gamsleiten area - unverified. Lürzer Alm spot = covered."
+  ],
+  "sources": [
     "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
     "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
-    "https://www.openstreetmap.org/node/350346198"
-   ],
-   "coord_source": "OSM node/350346198 ('Edelweisshütte', matched by name only)",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m",
-    "lat",
-    "lon"
-   ],
-   "confirm_note": "Elevation from an aggregator; coordinates matched by name; hours not published."
-  },
-  {
-   "name": "Gruber Stadl",
-   "sub_area": "Obertauern centre",
-   "lat": 47.24816,
-   "lon": 13.5631,
-   "ele_m": 1750,
-   "ele_source": "own site: '1.750 Metern'",
-   "hours": "Daily 12:00-02:00 (own site; kitchen 12:00-18:00, pizza to 24:00, DJ from 16:00).",
-   "phone": "+43 6456 7288607",
-   "website": "https://www.gruberstadl.at/",
-   "apres": true,
-   "note": "Big après spot on piste 18a (Edelweiss run) in the village centre.",
-   "near": "piste 18a, village centre",
-   "on_official_map": null,
-   "source": "https://www.gruberstadl.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.gruberstadl.at/",
-    "https://www.openstreetmap.org/way/104254173",
-    "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/"
-   ],
-   "coord_source": "OSM way/104254173",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "confirm_note": "Own-site hours not dated for 2026/27."
-  },
-  {
-   "name": "Lürzer Alm",
-   "sub_area": "Obertauern centre",
-   "lat": 47.24827,
-   "lon": 13.56276,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": "OSM: Su-We 12:00-01:00, Th-Sa 12:00-02:00. Opening club night Fri 27 Nov 2026 from 21:30 (own site).",
-   "phone": "+43 6456 7289",
-   "website": "https://www.luerzer.at/",
-   "apres": true,
-   "note": "Best-known après hut, directly on piste 18a.",
-   "near": "piste 18a, village centre",
-   "on_official_map": null,
-   "source": "https://www.luerzer.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.luerzer.at/",
-    "https://www.openstreetmap.org/node/359592121",
-    "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/"
-   ],
-   "coord_source": "OSM node/359592121",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Hours are an OSM tag only; own site gives no daily hours in what we could read."
-  },
-  {
-   "name": "Latsch'n Alm",
-   "sub_area": "Obertauern centre",
-   "lat": 47.24789,
-   "lon": 13.56293,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": "Daily 11:30-01:00; kitchen to 22:00, pizza after; DJ from 21:00 (own site; other blocks on the page say 11:30-22:00 and 12:30-24:00 for restaurant/bar parts).",
-   "phone": "+43 6456 7288",
-   "website": "https://www.latschnalm.at/",
-   "apres": true,
-   "note": "Après hut, restaurant and night spot beside the Lürzer Alm.",
-   "near": "next to piste 18a, village centre",
-   "on_official_map": null,
-   "source": "https://www.latschnalm.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.latschnalm.at/",
-    "https://www.openstreetmap.org/node/880154034"
-   ],
-   "coord_source": "OSM node/880154034",
-   "conflicts": [
-    "Own site lists several different hour blocks (11:30-01:00, 11:30-22:00, 12:30-24:00, 21:00+); read as bar/kitchen/pizza/club, not reconciled."
-   ],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Not dated for 2026/27."
-  },
-  {
-   "name": "Gamsmilchbar (Zehnerkar mountain station)",
-   "sub_area": "Zehnerkar",
-   "lat": 47.24104,
-   "lon": 13.53379,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": "Daily 10:00-16:00; season Dec 2026 to about early May 2027 (own site). Exact opening day not published.",
-   "phone": "+43 6456 724722",
-   "website": "https://www.gamsmilchbar.at/",
-   "apres": true,
-   "note": "Highest hut in the area, at the Zehnerkarbahn mountain station.",
-   "near": "Zehnerkarbahn mountain station",
-   "on_official_map": null,
-   "source": "https://www.gamsmilchbar.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.gamsmilchbar.at/",
-    "https://www.openstreetmap.org/way/218040933"
-   ],
-   "coord_source": "OSM way/218040933",
-   "conflicts": [
-    "OSM says Dec-May 10:00-16:00 - agrees with own site."
-   ],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Opening day not published."
-  },
-  {
-   "name": "Hundskogelalm",
-   "sub_area": "Hundskogel",
-   "lat": 47.2681,
-   "lon": 13.57589,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": null,
-   "phone": "+43 664 1913483",
-   "website": "",
-   "apres": true,
-   "note": "Hut at the Hundskogel side, north-east of the village. No own site found.",
-   "near": "Hundskogelbahn",
-   "on_official_map": null,
-   "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/way/431161429"
-   ],
-   "coord_source": "OSM way/431161429 (tagged pub)",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "website",
-    "ele_m"
-   ],
-   "confirm_note": "No website or hours found; phone from the official list."
-  },
-  {
-   "name": "Bar am Plattenkar (Austria Alpinhotel)",
-   "sub_area": "Plattenkar",
-   "lat": 47.25221,
-   "lon": 13.57718,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": null,
-   "phone": "+43 6456 7309",
-   "website": "https://www.austria-obertauern.at/",
-   "apres": true,
-   "note": "Après bar on the Plattenkar side, run from the Austria Alpinhotel.",
-   "near": "Plattenkarbahn",
-   "on_official_map": null,
-   "source": "https://www.austria-obertauern.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/way/431160744"
-   ],
-   "coord_source": "OSM way/431160744",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Hours not found; official list has no address for it."
-  },
-  {
-   "name": "Flubachalm (Fluhbachalm)",
-   "sub_area": "Monte Flu",
-   "lat": 47.25255,
-   "lon": 13.5408,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": null,
-   "phone": "+43 660 4003399",
-   "website": "https://www.flubachalm.at/",
-   "apres": true,
-   "note": "Hut and restaurant by the Monte-Flu-Bahn valley station.",
-   "near": "Monte-Flu-Bahn valley station",
-   "on_official_map": null,
-   "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/node/2619912450"
-   ],
-   "coord_source": "OSM node/2619912450",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Own site did not load (no response); hours not found."
-  },
-  {
-   "name": "Achenrainhütte",
-   "sub_area": "Gamsleiten / Achenrain",
-   "lat": 47.2447,
-   "lon": 13.55946,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": "Reopens late November 2026 (own site); daily hours not published.",
-   "phone": "+43 664 2644586",
-   "website": "https://achenrainhuette.com/",
-   "apres": true,
-   "note": "Après hut by the Achenrainbahn.",
-   "near": "Achenrainbahn",
-   "on_official_map": null,
-   "source": "https://achenrainhuette.com/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://achenrainhuette.com/",
-    "https://www.openstreetmap.org/way/74472620"
-   ],
-   "coord_source": "OSM way/74472620",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Hours not published."
-  },
-  {
-   "name": "Alte Alm",
-   "sub_area": "Schaidberg",
-   "lat": 47.24118,
-   "lon": 13.57213,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": "Winter Wed-Mon 08:00-17:00, kitchen 10:30-17:00, Tuesday closed except 8 Dec; 9 Dec closed (own site).",
-   "phone": "+43 6456 7479",
-   "website": "https://www.altealm.at/",
-   "apres": true,
-   "note": "Hut on Alpenstraße at the Schaidberg side.",
-   "near": "Schaidbergbahn",
-   "on_official_map": null,
-   "source": "https://www.altealm.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.altealm.at/",
-    "https://www.openstreetmap.org/way/427778442"
-   ],
-   "coord_source": "OSM way/427778442",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "confirm_note": "Own site hours not dated, but the 8/9 Dec note fits 2026."
-  },
-  {
-   "name": "Wismeyerhaus (with Pavillon bar)",
-   "sub_area": "Plattenkar / Gamsleiten",
-   "lat": 47.24578,
-   "lon": 13.5674,
-   "ele_m": 1670,
-   "ele_source": "OSM: 1670 (alpine_hut)",
-   "hours": null,
-   "phone": "+43 6456 7220",
-   "website": "https://www.wismeyerhaus.at/",
-   "apres": true,
-   "note": "Hut, restaurant and après; the Pavillon is its bar (same address and phone).",
-   "near": "near Plattenkarbahn valley station",
-   "on_official_map": null,
-   "source": "https://www.wismeyerhaus.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/node/389786536"
-   ],
-   "coord_source": "OSM node/389786536",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "confirm_note": "Hours not found in readable text; 28 Nov 2026 appears as a ski-opening party date."
-  },
-  {
-   "name": "Der Turm",
-   "sub_area": "Gamsleiten",
-   "lat": 47.24626,
-   "lon": 13.5615,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": null,
-   "phone": "+43 6456 731433",
-   "website": "",
-   "apres": true,
-   "note": "Après bar at the valley station of the Gamsleiten 1 lift.",
-   "near": "Gamsleitenbahn 1 valley station",
-   "on_official_map": null,
-   "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/way/74660915"
-   ],
-   "coord_source": "OSM way/74660915 (name 'Turm', matched loosely)",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "website",
-    "ele_m"
-   ],
-   "confirm_note": "Website listed as www.schneider.at on the official page (looks wrong); hours not found."
-  },
-  {
-   "name": "Gnadenalm",
-   "sub_area": "Gnadenalm / Untertauern",
-   "lat": 47.26794,
-   "lon": 13.49667,
-   "ele_m": 1250,
-   "ele_source": "OSM: ele 1250",
-   "hours": "Open summer and winter; daily restaurant hours not found. Toboggan run lit in the evening.",
-   "phone": "+43 6456 7351",
-   "website": "https://www.gnadenalm.com/",
-   "apres": false,
-   "note": "Restaurant and leisure centre on the Untertauern side. Search found no ski lift to it, so it is probably not a lift-served hut.",
-   "near": "Gnadenalm (no lift found)",
-   "on_official_map": null,
-   "source": "https://www.gnadenalm.com/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/way/61959022"
-   ],
-   "coord_source": "OSM way/61959022",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "near"
-   ],
-   "confirm_note": "Is it on a lift? Not found."
-  },
-  {
-   "name": "Seekarhaus / Pulverturm",
-   "sub_area": "Seekar",
-   "lat": 47.26408,
-   "lon": 13.56525,
-   "ele_m": 1791,
-   "ele_source": "own site: '1.791 m'",
-   "hours": "Hotel season 20 Nov 2026 to 17 Apr 2027 (own site); restaurant hours not published.",
-   "phone": "+43 6456 20010",
-   "website": "https://www.seekarhaus.at/",
-   "apres": false,
-   "note": "Hotel restaurant (Pulverturm) at the Seekar side; also a night toboggan run by the Edelweiss chairlift Mon and Thu.",
-   "near": "Seekar side, near Edelweiss chairlift",
-   "on_official_map": null,
-   "source": "https://www.seekarhaus.at/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/way/424367389"
-   ],
-   "coord_source": "OSM way/424367389",
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "confirm_note": "Hotel dates given, restaurant hours not."
-  },
-  {
-   "name": "Mankei Alm",
-   "sub_area": "Gamsleiten",
-   "lat": null,
-   "lon": null,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": null,
-   "phone": "+43 6456 72070",
-   "website": "https://www.mankei.at/",
-   "apres": true,
-   "note": "Après hut at Gamsleitenstraße 7. Own site did not respond.",
-   "near": "near Gamsleiten lifts",
-   "on_official_map": null,
-   "source": "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html"
-   ],
-   "coord_source": null,
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "lat",
-    "lon",
-    "ele_m"
-   ],
-   "confirm_note": "No coordinates or hours found."
-  },
-  {
-   "name": "Schaidberg Stubn",
-   "sub_area": "Schaidberg",
-   "lat": null,
-   "lon": null,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": null,
-   "phone": "+43 664 2422349",
-   "website": "https://www.schaidberg-stubn.at/",
-   "apres": false,
-   "note": "Hut at Alpenstraße 4 near the Schaidberg side.",
-   "near": "Schaidbergbahn",
-   "on_official_map": null,
-   "source": "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html"
-   ],
-   "coord_source": null,
-   "conflicts": [],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "lat",
-    "lon",
-    "ele_m"
-   ],
-   "confirm_note": "Own site loaded but no hours or coordinates found."
-  },
-  {
-   "name": "Heustadl",
-   "sub_area": "Schaidberg",
-   "lat": 47.24131,
-   "lon": 13.57167,
-   "ele_m": null,
-   "ele_source": null,
-   "hours": null,
-   "phone": "+43 6456 75666",
-   "website": "https://www.heustadl-obertauern.at/",
-   "apres": true,
-   "note": "Après hut and restaurant on Alpenstraße, next to Alte Alm.",
-   "near": "Schaidbergbahn",
-   "on_official_map": null,
-   "source": "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-   "sources": [
-    "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-    "https://www.openstreetmap.org/way/74472634"
-   ],
-   "coord_source": "OSM way/74472634 (website tag points to breitlehenalm.at)",
-   "conflicts": [
-    "OSM way HeuStadl carries a different website from the official list; match is by name and street."
-   ],
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "lat",
-    "lon",
-    "ele_m"
-   ],
-   "confirm_note": "Own site did not respond."
-  }
- ],
- "village_base_handoff": [
-  {
-   "name": "Sennbar (Kringsalm base)",
-   "phone": "+43 6456 7318",
-   "website": "https://www.kringsalm.at/",
-   "note": "Après at Seekarstraße 27, same phone as Kringsalm."
-  },
-  {
-   "name": "Römerbar (nightlife + fondue)",
-   "phone": "+43 6456 7238",
-   "website": "https://www.roemerbar.at/",
-   "lat": 47.25079,
-   "lon": 13.55141,
-   "coord_source": "OSM node/10771767663",
-   "hours": "OSM: 20:00-01:00"
-  },
-  {
-   "name": "Mundwerk",
-   "phone": "+43 6456 7200932",
-   "website": "https://www.luerzer.at/",
-   "note": "nightlife, Ringstraße 74"
-  },
-  {
-   "name": "Taverne",
-   "phone": "+43 6456 7229",
-   "website": "https://www.taverne.at/",
-   "note": "nightlife/pizzeria, Römerstraße 74"
-  },
-  {
-   "name": "GeorgE (bar & lounge)",
-   "phone": "+43 6456 7650",
-   "website": "https://www.st-georg.cc/"
-  },
-  {
-   "name": "Lazy Flamingo Diner",
-   "phone": "+43 6456 7336909",
-   "website": "https://www.lazy-flamingo.at/"
-  },
-  {
-   "name": "LÜ Genuss in der Mitte",
-   "phone": "+43 6456 7662",
-   "lat": 47.24792,
-   "lon": 13.56233,
-   "coord_source": "OSM node/10776515413",
-   "hours": "OSM: 17:00-24:00"
-  },
-  {
-   "name": "Almrausch (Almschlössl)",
-   "phone": "+43 6456 7407",
-   "website": "https://www.almschloessl.com/",
-   "note": "après/restaurant, Schrotteralmstraße 4"
-  },
-  {
-   "name": "Gruber Schirm (Snowwhite)",
-   "phone": "+43 6456 2002015",
-   "website": "https://www.snowwhite-obertauern.at/",
-   "note": "umbrella bar, no coordinates"
-  },
-  {
-   "name": "Sonnhof",
-   "phone": "+43 6456 7225",
-   "website": "https://www.sonnhof.com/",
-   "note": "listed as hut/restaurant, Sonnhofweg 20"
-  },
-  {
-   "name": "Restaurants only (not huts): Freiwild, Rauch & Rebe, Der 12 Ender, Eatery, Fritz & Friedrich, Gerry's Lärchenstüberl, Herzenslust, Istan Bull, Die Talstation, Tauernglöckl, Tiroler Keller, Tauern Stüberl, Steinbock, plus Postgut and Twengerhof in Tweng",
-   "note": "All on the official list with phones; leave to E4."
-  }
- ],
- "unplaced_official_entries": [
-  "Austria Alpinhotel (same phone as Bar am Plattenkar)"
- ],
- "osm_only_unverified": [
-  {
-   "name": "Lürzer Schirmbar",
-   "lat": 47.24868,
-   "lon": 13.56303,
-   "hours": "OSM 10:00-20:00",
-   "source": "https://www.openstreetmap.org/way/424362493"
-  },
-  {
-   "name": "Black Diamond Schirm",
-   "lat": 47.24825,
-   "lon": 13.56326,
-   "source": "https://www.openstreetmap.org/way/559499782"
-  },
-  {
-   "name": "Weltcup Schirm",
-   "lat": 47.24961,
-   "lon": 13.55464,
-   "hours": "OSM 14:00+",
-   "source": "https://www.openstreetmap.org/node/10771807004"
-  },
-  {
-   "name": "QuBar",
-   "lat": 47.24959,
-   "lon": 13.55476,
-   "hours": "OSM 14:00+",
-   "source": "https://www.openstreetmap.org/node/1143463098"
-  },
-  {
-   "name": "Après Ski-Bar (unnamed)",
-   "lat": 47.25257,
-   "lon": 13.54109,
-   "source": "https://www.openstreetmap.org/node/10782788380"
-  },
-  {
-   "name": "Cabana Alm (chalet)",
-   "lat": 47.25153,
-   "lon": 13.53994,
-   "source": "https://www.openstreetmap.org/node/10782739877"
-  }
- ],
- "gaps": [
-  "No winter hut-hours list found on obertauern.com (only a summer 2024 PDF). Hours exist for Hochalm, Gruber Stadl, Latsch'n Alm, Gamsmilchbar, Alte Alm, Dikt'n Alm (banner) only.",
-  "Own sites did not respond: flubachalm.at, mankei.at, heustadl-obertauern.at.",
-  "Mankei Alm, Schaidberg Stubn have no coordinates; Dikt'n Alm and Edelweissalm coordinates are approximate/name-matched.",
-  "Elevations mostly missing; EU-DEM not used.",
-  "Official list says 25 ski huts; this file has 21 mountain rows plus handoff bars - the rest of the 25 cannot be identified from the list (no hut/restaurant flag per slope).",
-  "Monkey Bar, Gamsleckenalm (brief names): not found on the official list or OSM in the area; Gamsleckenalm may be Gamskareck/Gamsleiten area - unverified. Lürzer Alm spot = covered."
- ],
- "sources": [
-  "https://www.obertauern.com/datenbank/restaurants-huetten-winter.html",
-  "https://www.skiresort.com/en/ski-resort/obertauern/test-result/apres-ski/",
-  "https://www.obertauern.com/saisonstart.html",
-  "https://nominatim.openstreetmap.org/"
- ],
- "conflicts_summary": [
-  "Latsch'n Alm own-site hour blocks differ.",
-  "Heustadl OSM website differs from official list."
- ],
- "sub_area_names": [
-  "Obertauern centre / Grünwaldkopf",
-  "Kringsalm / Seekar",
-  "Seekar",
-  "Hundskogel",
-  "Obertauern centre / Edelweiss",
-  "Obertauern centre",
-  "Zehnerkar",
-  "Plattenkar",
-  "Plattenkar / Gamsleiten",
-  "Monte Flu",
-  "Gamsleiten",
-  "Gamsleiten / Achenrain",
-  "Schaidberg",
-  "Gnadenalm / Untertauern"
- ]
+    "https://www.obertauern.com/saisonstart.html",
+    "https://nominatim.openstreetmap.org/"
+  ],
+  "conflicts_summary": [
+    "Latsch'n Alm own-site hour blocks differ.",
+    "Heustadl OSM website differs from official list."
+  ],
+  "sub_area_names": [
+    "Obertauern centre / Grünwaldkopf",
+    "Kringsalm / Seekar",
+    "Seekar",
+    "Hundskogel",
+    "Obertauern centre / Edelweiss",
+    "Obertauern centre",
+    "Zehnerkar",
+    "Plattenkar",
+    "Plattenkar / Gamsleiten",
+    "Monte Flu",
+    "Gamsleiten",
+    "Gamsleiten / Achenrain",
+    "Schaidberg",
+    "Gnadenalm / Untertauern"
+  ]
 }

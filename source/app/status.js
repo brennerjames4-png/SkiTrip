@@ -194,7 +194,16 @@ const zermattCervinia={parse:h=>LiveParsers.cervinoImpianti(h),
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>(x.sector||'')+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia};
+
+// area: obertauern
+// ---------- obertauern.com (Obertauern: the tourist board's lift table, 26 lifts, open or closed per lift; no hours, no runs) ----------
+// Every 10 minutes (owner decision pending at the joint Check; policy: research/terms.md). Matched by the lift number on the page (lifts_official live_id, "01"-"26").
+// No per-run status: runs are open when a lift they are reached from is open (liveRunsFromLifts), as in Livigno. Credit: region.json live.credit.
+const obertauern={urls:['https://www.obertauern.com/en/winter/lift-systems.html'],minItems:20,parse:h=>LiveParsers.obertauern(h),
+ fetch(cfg){const u=cfg.urls||obertauern.urls,min=cfg.minItems||obertauern.minItems;
+  return liveVia(async H=>LiveParsers.obertauern(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
+ match(items){const c=liveCounts(),lifts=liveMatchLifts(items,c);return{lifts,runs:liveRunsFromLifts(lifts,c),counts:c}}};
+const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];

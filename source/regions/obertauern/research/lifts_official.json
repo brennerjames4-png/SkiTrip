@@ -1,1319 +1,1504 @@
 {
- "area": "obertauern",
- "checked": "2026-12-07",
- "timezone": "Europe/Vienna",
- "method": "Lift list, numbers 01-26, types and seat counts: official lift page of the Liftgemeinschaft Obertauern (ski-obertauern.at). Hours: official operating-hours page (general daily rule, two exceptions). Altitudes, lengths, ride times, year, manufacturer: skiresort.com per-lift pages (aggregator, marked). Company names: official cable-car companies page. No sub-area labels exist officially, so all lifts sit in one sub-area 'Obertauern' (grouping left to the builder from map positions). The page lists no lifts at Gnadenalm or Untertauern.",
- "season": {
-  "from": "2026-11-20",
-  "to": "2027-05-02",
-  "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-  "note": "official: lifts operate from 20 Nov 2026; season end 2 May 2027 (bergfex also 20.11.-02.05.). Early season may run only some lifts."
- },
- "count": {
-  "official_lifts": 26,
-  "this_file": 26,
-  "by_type": {
-   "gondola": 1,
-   "chair": 19,
-   "drag": 5,
-   "carpet": 1
-  },
-  "with_per_lift_official_hours": 0,
-  "by_sub_area": {
-   "Obertauern": 26
-  },
-  "official_total_source": "ski-obertauern.at lift list: 26 numbered lifts; skiresort.com also 26"
- },
- "lifts": [
-  {
-   "num": 1,
-   "name": "Zehnerkar",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "gondola",
-   "type_letter": "g",
-   "official_type": "8-seat gondola",
-   "variant": null,
-   "base_m": 1670,
-   "top_m": 2192,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 1707,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 8,
-   "ride_min": 5.17,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89134/",
-   "year_built": 2003,
-   "manufacturer": "Doppelmayr",
-   "operator": "Obertauern Seilbahn GmbH & CoKG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89134/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
-    "Gondola also runs down for pedestrians (Zehnerkar Talfahrt); morning-skiing rides 'Guten Morgen' use this lift"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:01"
-  },
-  {
-   "num": 2,
-   "name": "Schaidberg",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-seat chairlift",
-   "variant": null,
-   "base_m": 1631,
-   "top_m": 1970,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 749,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 6,
-   "ride_min": 2.67,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89137/",
-   "year_built": 1999,
-   "manufacturer": "Doppelmayr",
-   "operator": "Schaidberg Sesselbahn Ges.m.b.H & CoKG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89137/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:02"
-  },
-  {
-   "num": 3,
-   "name": "Plattenkar",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "Combined lift (8-seat chair + 10-seat gondola)",
-   "variant": "combined chair/gondola",
-   "base_m": 1667,
-   "top_m": 2051,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 1067,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 8,
-   "ride_min": 3.83,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l105745/",
-   "year_built": 2018,
-   "manufacturer": "LEITNER",
-   "operator": "Steiner GmbH & CoKG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l105745/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
-    "official page says 'combined lift'; seats = chair, gondola cabins seat 10; pedestrian rides on the gondola cabins"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:03"
-  },
-  {
-   "num": 4,
-   "name": "Hundskogel",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-seat chairlift",
-   "variant": null,
-   "base_m": 1789,
-   "top_m": 2136,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 1284,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 6,
-   "ride_min": 4.67,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89133/",
-   "year_built": 2007,
-   "manufacturer": "LEITNER",
-   "operator": "Schönalmbahn Betriebs GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89133/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:04"
-  },
-  {
-   "num": 5,
-   "name": "Seekarspitz",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "8-seat chairlift",
-   "variant": null,
-   "base_m": 1807,
-   "top_m": 2203,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 1482,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 8,
-   "ride_min": 4.5,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l101511/",
-   "year_built": 2017,
-   "manufacturer": "LEITNER",
-   "operator": "Gebrüder Krings Bergbahnen GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l101511/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:05"
-  },
-  {
-   "num": 6,
-   "name": "Monte Flu",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": "fixed-grip",
-   "base_m": 1730,
-   "top_m": 1839,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 559,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 5.17,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89125/",
-   "year_built": 2005,
-   "manufacturer": "Doppelmayr",
-   "operator": "Kehrkopf Seilbahn GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89125/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:06"
-  },
-  {
-   "num": 7,
-   "name": "Kehrkopf",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": "fixed-grip",
-   "base_m": 1630,
-   "top_m": 1839,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 485,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 4.5,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89139/",
-   "year_built": 1999,
-   "manufacturer": "Girak",
-   "operator": "Kehrkopf Seilbahn GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89139/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:07"
-  },
-  {
-   "num": 8,
-   "name": "Grünwaldkopf",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "Combined lift (8-seat chair + 10-seat gondola)",
-   "variant": "combined chair/gondola",
-   "base_m": 1665,
-   "top_m": 1970,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 997,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 8,
-   "ride_min": 3.67,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l97636/",
-   "year_built": 2012,
-   "manufacturer": "Doppelmayr",
-   "operator": "Tauernlift GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l97636/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
-    "official page says 'combined lift'; seats = chair, gondola cabins seat 10; pedestrian rides on the gondola cabins"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:08"
-  },
-  {
-   "num": 9,
-   "name": "Seekareck",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": "fixed-grip",
-   "base_m": 1946,
-   "top_m": 2160,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 732,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 5.83,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89135/",
-   "year_built": 1991,
-   "manufacturer": "Doppelmayr",
-   "operator": "Tauernlift GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89135/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:09"
-  },
-  {
-   "num": 10,
-   "name": "Panorama",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-seat chairlift",
-   "variant": null,
-   "base_m": 1944,
-   "top_m": 2208,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 955,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 6,
-   "ride_min": 3.5,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89122/",
-   "year_built": 2014,
-   "manufacturer": "LEITNER",
-   "operator": "Gebrüder Krings Bergbahnen GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89122/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:10"
-  },
-  {
-   "num": 11,
-   "name": "Schönalm",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": null,
-   "base_m": 1791,
-   "top_m": 1992,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 650,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 2.33,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89129/",
-   "year_built": 1998,
-   "manufacturer": "LEITNER",
-   "operator": "Schönalmbahn Betriebs GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89129/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
-    "a lift of the same name is planned for 2027 (not in 2026/27 winter)"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:11"
-  },
-  {
-   "num": 12,
-   "name": "Anger",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": null,
-   "base_m": 1789,
-   "top_m": 1907,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 1069,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 4.8,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89143/",
-   "year_built": 1998,
-   "manufacturer": "LEITNER",
-   "operator": "Schönalmbahn Betriebs GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89143/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:12"
-  },
-  {
-   "num": 13,
-   "name": "Achenrain",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": null,
-   "base_m": 1638,
-   "top_m": 1848,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 853,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 3.17,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89136/",
-   "year_built": 2003,
-   "manufacturer": "Doppelmayr",
-   "operator": "Schaidberg Sesselbahnen Ges.m.b.H & Co Verbindungslift KG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89136/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:30 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
-    "'Guten Morgen' early-ride lift (official page)"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:13"
-  },
-  {
-   "num": 14,
-   "name": "Gamsleiten 1",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-seat chairlift",
-   "variant": null,
-   "base_m": 1740,
-   "top_m": 1984,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 650,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 6,
-   "ride_min": 2.33,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89141/",
-   "year_built": 2004,
-   "manufacturer": "Doppelmayr",
-   "operator": "Tauernlift GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89141/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
-    "'Guten Morgen' early-ride lift (official page)"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:14"
-  },
-  {
-   "num": 15,
-   "name": "Sonnenlift 1",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "2-seat chairlift",
-   "variant": "fixed-grip",
-   "base_m": 1669,
-   "top_m": 1907,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 975,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 2,
-   "ride_min": 9.0,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89138/",
-   "year_built": 1996,
-   "manufacturer": "Garaventa",
-   "operator": "Sonnenlifte Obertauern GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89138/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:15"
-  },
-  {
-   "num": 16,
-   "name": "Zentral",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": null,
-   "base_m": 1736,
-   "top_m": 1997,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 1120,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 4.17,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89127/",
-   "year_built": 2001,
-   "manufacturer": "Garaventa",
-   "operator": "Hundsfeldlift GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89127/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:16"
-  },
-  {
-   "num": 17,
-   "name": "Pernerlift",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "Tow lift (J-bar)",
-   "variant": "J-bar",
-   "base_m": 1740,
-   "top_m": 1771,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 119,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": null,
-   "ride_min": 1.17,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89131/",
-   "year_built": null,
-   "manufacturer": "Stemag",
-   "operator": "Alpenhotel Perner GmbH & Co KG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89131/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:17"
-  },
-  {
-   "num": 18,
-   "name": "Edelweiß",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "4-seat chairlift",
-   "variant": null,
-   "base_m": 1670,
-   "top_m": 1874,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 774,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 4,
-   "ride_min": 2.83,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89123/",
-   "year_built": 2000,
-   "manufacturer": "LEITNER",
-   "operator": "Steiner GmbH & CoKG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89123/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:18"
-  },
-  {
-   "num": 19,
-   "name": "Übungslift",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "carpet",
-   "type_letter": "m",
-   "official_type": "Conveyor belt",
-   "variant": null,
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": 200,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": null,
-   "ride_min": 3.0,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l108685/",
-   "year_built": 2019,
-   "manufacturer": "Sunkid",
-   "operator": "Schaidberg Sesselbahn Ges.m.b.H & CoKG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l108685/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": true,
-   "confirm_note": "no altitudes on skiresort.com page; base/top not published",
-   "key": "obertauern:19"
-  },
-  {
-   "num": 20,
-   "name": "Gamskarlift",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "Tow lift (J-bar)",
-   "variant": "J-bar",
-   "base_m": 1935,
-   "top_m": 2030,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 460,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": null,
-   "ride_min": 3.67,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89124/",
-   "year_built": null,
-   "manufacturer": "Wito",
-   "operator": "Schaidberg Sesselbahn Ges.m.b.H & CoKG",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89124/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:20"
-  },
-  {
-   "num": 21,
-   "name": "Kringsalm",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-seat chairlift",
-   "variant": null,
-   "base_m": 1808,
-   "top_m": 2025,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 1050,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 6,
-   "ride_min": 3.83,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89142/",
-   "year_built": 2003,
-   "manufacturer": "LEITNER",
-   "operator": "Gebrüder Krings Bergbahnen GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89142/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
-    "a lift of the same name is planned for 2027 (not in 2026/27 winter)"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:21"
-  },
-  {
-   "num": 22,
-   "name": "Hochalm",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "6-seat chairlift",
-   "variant": null,
-   "base_m": 1944,
-   "top_m": 2033,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 455,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 6,
-   "ride_min": 1.67,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l99942/",
-   "year_built": 2012,
-   "manufacturer": "LEITNER",
-   "operator": "Gebrüder Krings Bergbahnen GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l99942/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:22"
-  },
-  {
-   "num": 23,
-   "name": "Sonnenlift 3",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "Tow lift (J-bar)",
-   "variant": "J-bar",
-   "base_m": 1738,
-   "top_m": 1810,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 326,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": null,
-   "ride_min": 3.0,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89128/",
-   "year_built": 1980,
-   "manufacturer": "Stemag",
-   "operator": "Sonnenlifte Obertauern GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89128/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:23"
-  },
-  {
-   "num": 24,
-   "name": "Schrotteralmlift",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "Tow lift (T-bar)",
-   "variant": "T-bar",
-   "base_m": 1630,
-   "top_m": 1680,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 350,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": null,
-   "ride_min": 3.17,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89126/",
-   "year_built": 2000,
-   "manufacturer": "Doppelmayr",
-   "operator": "Kehrkopf Seilbahn GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89126/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:24"
-  },
-  {
-   "num": 25,
-   "name": "Kirchbühellift",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "drag",
-   "type_letter": "s",
-   "official_type": "Tow lift (T-bar)",
-   "variant": "T-bar",
-   "base_m": 1672,
-   "top_m": 1747,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 380,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": null,
-   "ride_min": 3.5,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89145/",
-   "year_built": 1959,
-   "manufacturer": "Doppelmayr",
-   "operator": "Tauernlift GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:30"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89145/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:30 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:25"
-  },
-  {
-   "num": 26,
-   "name": "Gamsleiten 2",
-   "sub_area": "Obertauern",
-   "region": "Obertauern",
-   "type": "chair",
-   "type_letter": "c",
-   "official_type": "2-seat chairlift",
-   "variant": "fixed-grip",
-   "base_m": 1951,
-   "top_m": 2313,
-   "altitude_source": "aggregator (skiresort.com)",
-   "length_m": 937,
-   "length_source": "aggregator (skiresort.com)",
-   "seats": 2,
-   "ride_min": 8.67,
-   "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89140/",
-   "year_built": 1986,
-   "manufacturer": "Doppelmayr",
-   "operator": "Tauernlift GmbH",
-   "opens": "09:00",
-   "closes": [
-    {
-     "from": "2026-11-20",
-     "to": "2027-05-02",
-     "opens": "09:00",
-     "time": "16:00"
-    }
-   ],
-   "closed": [],
-   "season": null,
-   "new_2026_27": false,
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-   "sources": [
-    "https://www.ski-obertauern.at/en/lifts-pists",
-    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89140/"
-   ],
-   "notes": [
-    "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
-   ],
-   "confirm": false,
-   "confirm_note": null,
-   "key": "obertauern:26"
-  }
- ],
- "flags": {
-  "new_or_removed_2026_27": [
-   {
-    "finding": "No new or removed lift for winter 2026/27 found. skiresort.com shows two planned replacements for 2027 only: Kringsalm (8-seat bubble chair, base 1808 / top 2025 m, replaces Kringsalmbahn) and Schönalm (6-seat bubble chair, base 1791 / top 1992 m, replaces Schönalmbahn). Aggregator-only, not announced on the official pages read: confirm.",
-    "sources": [
-     "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l124476/",
-     "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l124477/"
-    ],
-    "confirm": true
-   }
-  ],
-  "tauernrunde": [
-   {
-    "what": "Small red Tauernrunde, clockwise",
-    "from": "2026-11-27",
-    "to": "2027-04-18",
-    "note": "subject to snow; official"
-   },
-   {
-    "what": "Partial Tauernrunde operation",
-    "from": "2027-04-19",
+  "area": "obertauern",
+  "checked": "2026-12-07",
+  "timezone": "Europe/Vienna",
+  "method": "Lift list, numbers 01-26, types and seat counts: official lift page of the Liftgemeinschaft Obertauern (ski-obertauern.at). Hours: official operating-hours page (general daily rule, two exceptions). Altitudes, lengths, ride times, year, manufacturer: skiresort.com per-lift pages (aggregator, marked). Company names: official cable-car companies page. No sub-area labels exist officially, so all lifts sit in one sub-area 'Obertauern' (grouping left to the builder from map positions). The page lists no lifts at Gnadenalm or Untertauern.",
+  "season": {
+    "from": "2026-11-20",
     "to": "2027-05-02",
-    "note": "official page says affected lifts will be named later: lifts unknown",
     "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-    "confirm": true
-   }
+    "note": "official: lifts operate from 20 Nov 2026; season end 2 May 2027 (bergfex also 20.11.-02.05.). Early season may run only some lifts."
+  },
+  "count": {
+    "official_lifts": 26,
+    "this_file": 26,
+    "by_type": {
+      "gondola": 1,
+      "chair": 19,
+      "drag": 5,
+      "carpet": 1
+    },
+    "with_per_lift_official_hours": 0,
+    "by_sub_area": {
+      "Obertauern": 26
+    },
+    "official_total_source": "ski-obertauern.at lift list: 26 numbered lifts; skiresort.com also 26"
+  },
+  "lifts": [
+    {
+      "num": 1,
+      "name": "Zehnerkar",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "region": "Obertauern",
+      "type": "gondola",
+      "type_letter": "g",
+      "official_type": "8-seat gondola",
+      "variant": null,
+      "base_m": 1670,
+      "top_m": 2192,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 1707,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 8,
+      "ride_min": 5.17,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89134/",
+      "year_built": 2003,
+      "manufacturer": "Doppelmayr",
+      "operator": "Obertauern Seilbahn GmbH & CoKG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89134/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "Gondola also runs down for pedestrians (Zehnerkar Talfahrt); morning-skiing rides 'Guten Morgen' use this lift"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:01",
+      "live_id": "01",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 2,
+      "name": "Schaidberg",
+      "sub_area": "Plattenkar-Schaidberg",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-seat chairlift",
+      "variant": null,
+      "base_m": 1631,
+      "top_m": 1970,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 749,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 6,
+      "ride_min": 2.67,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89137/",
+      "year_built": 1999,
+      "manufacturer": "Doppelmayr",
+      "operator": "Schaidberg Sesselbahn Ges.m.b.H & CoKG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89137/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:02",
+      "live_id": "02",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 3,
+      "name": "Plattenkar",
+      "sub_area": "Plattenkar-Schaidberg",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "Combined lift (8-seat chair + 10-seat gondola)",
+      "variant": "combined chair/gondola",
+      "base_m": 1667,
+      "top_m": 2051,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 1067,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 8,
+      "ride_min": 3.83,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l105745/",
+      "year_built": 2018,
+      "manufacturer": "LEITNER",
+      "operator": "Steiner GmbH & CoKG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l105745/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "official page says 'combined lift'; seats = chair, gondola cabins seat 10; pedestrian rides on the gondola cabins"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:03",
+      "live_id": "03",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 4,
+      "name": "Hundskogel",
+      "sub_area": "Hundskogel-Kringsalm",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-seat chairlift",
+      "variant": null,
+      "base_m": 1789,
+      "top_m": 2136,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 1284,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 6,
+      "ride_min": 4.67,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89133/",
+      "year_built": 2007,
+      "manufacturer": "LEITNER",
+      "operator": "Schönalmbahn Betriebs GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89133/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:04",
+      "live_id": "04",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 5,
+      "name": "Seekarspitz",
+      "sub_area": "Hundskogel-Kringsalm",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "8-seat chairlift",
+      "variant": null,
+      "base_m": 1807,
+      "top_m": 2203,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 1482,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 8,
+      "ride_min": 4.5,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l101511/",
+      "year_built": 2017,
+      "manufacturer": "LEITNER",
+      "operator": "Gebrüder Krings Bergbahnen GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l101511/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:05",
+      "live_id": "05",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 6,
+      "name": "Monte Flu",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": "fixed-grip",
+      "base_m": 1730,
+      "top_m": 1839,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 559,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 5.17,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89125/",
+      "year_built": 2005,
+      "manufacturer": "Doppelmayr",
+      "operator": "Kehrkopf Seilbahn GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89125/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:06",
+      "live_id": "06",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 7,
+      "name": "Kehrkopf",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": "fixed-grip",
+      "base_m": 1630,
+      "top_m": 1839,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 485,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 4.5,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89139/",
+      "year_built": 1999,
+      "manufacturer": "Girak",
+      "operator": "Kehrkopf Seilbahn GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89139/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:07",
+      "live_id": "07",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 8,
+      "name": "Grünwaldkopf",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "Combined lift (8-seat chair + 10-seat gondola)",
+      "variant": "combined chair/gondola",
+      "base_m": 1665,
+      "top_m": 1970,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 997,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 8,
+      "ride_min": 3.67,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l97636/",
+      "year_built": 2012,
+      "manufacturer": "Doppelmayr",
+      "operator": "Tauernlift GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l97636/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "official page says 'combined lift'; seats = chair, gondola cabins seat 10; pedestrian rides on the gondola cabins"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:08",
+      "live_id": "08",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 9,
+      "name": "Seekareck",
+      "sub_area": "Hochalm-Seekareck",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": "fixed-grip",
+      "base_m": 1946,
+      "top_m": 2160,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 732,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 5.83,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89135/",
+      "year_built": 1991,
+      "manufacturer": "Doppelmayr",
+      "operator": "Tauernlift GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89135/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:09",
+      "live_id": "09",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 10,
+      "name": "Panorama",
+      "sub_area": "Hochalm-Seekareck",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-seat chairlift",
+      "variant": null,
+      "base_m": 1944,
+      "top_m": 2208,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 955,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 6,
+      "ride_min": 3.5,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89122/",
+      "year_built": 2014,
+      "manufacturer": "LEITNER",
+      "operator": "Gebrüder Krings Bergbahnen GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89122/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:10",
+      "live_id": "10",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 11,
+      "name": "Schönalm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": null,
+      "base_m": 1791,
+      "top_m": 1992,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 650,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 2.33,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89129/",
+      "year_built": 1998,
+      "manufacturer": "LEITNER",
+      "operator": "Schönalmbahn Betriebs GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89129/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "a lift of the same name is planned for 2027 (not in 2026/27 winter)"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:11",
+      "live_id": "11",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 12,
+      "name": "Anger",
+      "sub_area": "Hundskogel-Kringsalm",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": null,
+      "base_m": 1789,
+      "top_m": 1907,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 1069,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 4.8,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89143/",
+      "year_built": 1998,
+      "manufacturer": "LEITNER",
+      "operator": "Schönalmbahn Betriebs GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89143/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:12",
+      "live_id": "12",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 13,
+      "name": "Achenrain",
+      "sub_area": "Plattenkar-Schaidberg",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": null,
+      "base_m": 1638,
+      "top_m": 1848,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 853,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 3.17,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89136/",
+      "year_built": 2003,
+      "manufacturer": "Doppelmayr",
+      "operator": "Schaidberg Sesselbahnen Ges.m.b.H & Co Verbindungslift KG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89136/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:30 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "'Guten Morgen' early-ride lift (official page)"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:13",
+      "live_id": "13",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 14,
+      "name": "Gamsleiten 1",
+      "sub_area": "Gamsleiten-Zentral",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-seat chairlift",
+      "variant": null,
+      "base_m": 1740,
+      "top_m": 1984,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 650,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 6,
+      "ride_min": 2.33,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89141/",
+      "year_built": 2004,
+      "manufacturer": "Doppelmayr",
+      "operator": "Tauernlift GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89141/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "'Guten Morgen' early-ride lift (official page)"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:14",
+      "live_id": "14",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 15,
+      "name": "Sonnenlift 1",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "2-seat chairlift",
+      "variant": "fixed-grip",
+      "base_m": 1669,
+      "top_m": 1907,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 975,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 2,
+      "ride_min": 9.0,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89138/",
+      "year_built": 1996,
+      "manufacturer": "Garaventa",
+      "operator": "Sonnenlifte Obertauern GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89138/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:15",
+      "live_id": "15",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 16,
+      "name": "Zentral",
+      "sub_area": "Gamsleiten-Zentral",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": null,
+      "base_m": 1736,
+      "top_m": 1997,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 1120,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 4.17,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89127/",
+      "year_built": 2001,
+      "manufacturer": "Garaventa",
+      "operator": "Hundsfeldlift GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89127/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:16",
+      "live_id": "16",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 17,
+      "name": "Pernerlift",
+      "sub_area": "Gamsleiten-Zentral",
+      "region": "Obertauern",
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "Tow lift (J-bar)",
+      "variant": "J-bar",
+      "base_m": 1740,
+      "top_m": 1771,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 119,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": null,
+      "ride_min": 1.17,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89131/",
+      "year_built": null,
+      "manufacturer": "Stemag",
+      "operator": "Alpenhotel Perner GmbH & Co KG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "12:00",
+          "note": "Pernerlift is a feeder lift: open daily until 12:00 (obertauern.com lift page infobox, read 2026-12-07; the operator publishes no per-lift hours)"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89131/",
+        "https://www.obertauern.com/en/winter/lift-systems.html"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "feeder lift: open daily until 12:00 only (obertauern.com lift-systems page, \"Pernerlift taeglich bis 12:00 Uhr als Zubringer geoeffnet\")"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:17",
+      "live_id": "17",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 18,
+      "name": "Edelweiß",
+      "sub_area": "Plattenkar-Schaidberg",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "4-seat chairlift",
+      "variant": null,
+      "base_m": 1670,
+      "top_m": 1874,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 774,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 4,
+      "ride_min": 2.83,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89123/",
+      "year_built": 2000,
+      "manufacturer": "LEITNER",
+      "operator": "Steiner GmbH & CoKG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89123/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:18",
+      "live_id": "18",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 19,
+      "name": "Übungslift",
+      "sub_area": "Gamsleiten-Zentral",
+      "region": "Obertauern",
+      "type": "carpet",
+      "type_letter": "m",
+      "official_type": "Conveyor belt",
+      "variant": null,
+      "base_m": null,
+      "top_m": null,
+      "altitude_source": null,
+      "length_m": 200,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": null,
+      "ride_min": 3.0,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l108685/",
+      "year_built": 2019,
+      "manufacturer": "Sunkid",
+      "operator": "Schaidberg Sesselbahn Ges.m.b.H & CoKG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l108685/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "no altitudes on skiresort.com page; base/top not published Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:19",
+      "live_id": "19",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 20,
+      "name": "Gamskarlift",
+      "sub_area": "Plattenkar-Schaidberg",
+      "region": "Obertauern",
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "Tow lift (J-bar)",
+      "variant": "J-bar",
+      "base_m": 1935,
+      "top_m": 2030,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 460,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": null,
+      "ride_min": 3.67,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89124/",
+      "year_built": null,
+      "manufacturer": "Wito",
+      "operator": "Schaidberg Sesselbahn Ges.m.b.H & CoKG",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89124/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:20",
+      "live_id": "20",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 21,
+      "name": "Kringsalm",
+      "sub_area": "Hundskogel-Kringsalm",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-seat chairlift",
+      "variant": null,
+      "base_m": 1808,
+      "top_m": 2025,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 1050,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 6,
+      "ride_min": 3.83,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89142/",
+      "year_built": 2003,
+      "manufacturer": "LEITNER",
+      "operator": "Gebrüder Krings Bergbahnen GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89142/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com",
+        "a lift of the same name is planned for 2027 (not in 2026/27 winter)"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:21",
+      "live_id": "21",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 22,
+      "name": "Hochalm",
+      "sub_area": "Hochalm-Seekareck",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "6-seat chairlift",
+      "variant": null,
+      "base_m": 1944,
+      "top_m": 2033,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 455,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 6,
+      "ride_min": 1.67,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l99942/",
+      "year_built": 2012,
+      "manufacturer": "LEITNER",
+      "operator": "Gebrüder Krings Bergbahnen GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l99942/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:22",
+      "live_id": "22",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 23,
+      "name": "Sonnenlift 3",
+      "sub_area": "Gamsleiten-Zentral",
+      "region": "Obertauern",
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "Tow lift (J-bar)",
+      "variant": "J-bar",
+      "base_m": 1738,
+      "top_m": 1810,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 326,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": null,
+      "ride_min": 3.0,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89128/",
+      "year_built": 1980,
+      "manufacturer": "Stemag",
+      "operator": "Sonnenlifte Obertauern GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89128/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:23",
+      "live_id": "23",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 24,
+      "name": "Schrotteralmlift",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "region": "Obertauern",
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "Tow lift (T-bar)",
+      "variant": "T-bar",
+      "base_m": 1630,
+      "top_m": 1680,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 350,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": null,
+      "ride_min": 3.17,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89126/",
+      "year_built": 2000,
+      "manufacturer": "Doppelmayr",
+      "operator": "Kehrkopf Seilbahn GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89126/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:24",
+      "live_id": "24",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 25,
+      "name": "Kirchbühellift",
+      "sub_area": "Zehnerkar-Kehrkopf",
+      "region": "Obertauern",
+      "type": "drag",
+      "type_letter": "s",
+      "official_type": "Tow lift (T-bar)",
+      "variant": "T-bar",
+      "base_m": 1672,
+      "top_m": 1747,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 380,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": null,
+      "ride_min": 3.5,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89145/",
+      "year_built": 1959,
+      "manufacturer": "Doppelmayr",
+      "operator": "Tauernlift GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:30"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89145/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:30 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:25",
+      "live_id": "25",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    },
+    {
+      "num": 26,
+      "name": "Gamsleiten 2",
+      "sub_area": "Gamsleiten-Zentral",
+      "region": "Obertauern",
+      "type": "chair",
+      "type_letter": "c",
+      "official_type": "2-seat chairlift",
+      "variant": "fixed-grip",
+      "base_m": 1951,
+      "top_m": 2313,
+      "altitude_source": "aggregator (skiresort.com)",
+      "length_m": 937,
+      "length_source": "aggregator (skiresort.com)",
+      "seats": 2,
+      "ride_min": 8.67,
+      "ride_min_source": "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89140/",
+      "year_built": 1986,
+      "manufacturer": "Doppelmayr",
+      "operator": "Tauernlift GmbH",
+      "opens": "09:00",
+      "closes": [
+        {
+          "from": "2026-11-20",
+          "to": "2027-05-02",
+          "opens": "09:00",
+          "time": "16:00"
+        }
+      ],
+      "closed": [],
+      "season": null,
+      "new_2026_27": false,
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists",
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+        "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l89140/"
+      ],
+      "notes": [
+        "number and type from the official lift list (ski-obertauern.at); hours are the general rule 09:00-16:00 (no per-lift table published); altitudes, length, ride time, year from skiresort.com"
+      ],
+      "confirm": true,
+      "confirm_note": "Altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named): unconfirmed.",
+      "key": "obertauern:26",
+      "live_id": "26",
+      "sub_area_note": "sector by map position (own label; the operator publishes no sub-areas)",
+      "confirm_fields": [
+        "base_m",
+        "top_m",
+        "closes"
+      ]
+    }
   ],
-  "pedestrian_and_extra_rides": [
-   {
-    "what": "Pedestrian rides: Zehnerkar down, Plattenkar and Grünwaldkopf cabins (10-seat), Edelweiß up only",
-    "source": "https://www.ski-obertauern.at/en/lifts-pists"
-   },
-   {
-    "what": "Morning skiing 'Guten Morgen': Achenrain, Gamsleiten, Zehnerkar (times not on the page)",
-    "source": "https://www.ski-obertauern.at/en/lifts-pists",
-    "confirm": true
-   }
-  ],
-  "ski_connections": [
-   {
-    "what": "Official ski-connection list: Zehnerkar-Gamsleiten both ways, Plattenkar-Schaidberg both ways",
-    "source": "https://www.ski-obertauern.at/en/lifts-pists"
-   }
-  ],
-  "later_closing": [
-   {
-    "lifts": [
-     "Kirchbühellift",
-     "Achenrain"
+  "flags": {
+    "new_or_removed_2026_27": [
+      {
+        "finding": "No new or removed lift for winter 2026/27 found. skiresort.com shows two planned replacements for 2027 only: Kringsalm (8-seat bubble chair, base 1808 / top 2025 m, replaces Kringsalmbahn) and Schönalm (6-seat bubble chair, base 1791 / top 1992 m, replaces Schönalmbahn). Aggregator-only, not announced on the official pages read: confirm.",
+        "sources": [
+          "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l124476/",
+          "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/l124477/"
+        ],
+        "confirm": true
+      }
     ],
-    "closes": "16:30",
-    "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure"
-   }
+    "tauernrunde": [
+      {
+        "what": "Small red Tauernrunde, clockwise",
+        "from": "2026-11-27",
+        "to": "2027-04-18",
+        "note": "subject to snow; official"
+      },
+      {
+        "what": "Partial Tauernrunde operation",
+        "from": "2027-04-19",
+        "to": "2027-05-02",
+        "note": "official page says affected lifts will be named later: lifts unknown",
+        "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "confirm": true
+      }
+    ],
+    "pedestrian_and_extra_rides": [
+      {
+        "what": "Pedestrian rides: Zehnerkar down, Plattenkar and Grünwaldkopf cabins (10-seat), Edelweiß up only",
+        "source": "https://www.ski-obertauern.at/en/lifts-pists"
+      },
+      {
+        "what": "Morning skiing 'Guten Morgen': Achenrain, Gamsleiten, Zehnerkar (times not on the page)",
+        "source": "https://www.ski-obertauern.at/en/lifts-pists",
+        "confirm": true
+      }
+    ],
+    "ski_connections": [
+      {
+        "what": "Official ski-connection list: Zehnerkar-Gamsleiten both ways, Plattenkar-Schaidberg both ways",
+        "source": "https://www.ski-obertauern.at/en/lifts-pists"
+      }
+    ],
+    "later_closing": [
+      {
+        "lifts": [
+          "Kirchbühellift",
+          "Achenrain"
+        ],
+        "closes": "16:30",
+        "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure"
+      }
+    ],
+    "slope_closure": {
+      "note": "slopes close 17:00 to 08:00 for grooming (page also shows 18:30 in brackets: unclear)",
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure"
+    }
+  },
+  "gaps": [
+    "No per-lift hours or per-lift season dates: the official page gives one general rule (09:00-16:00; Kirchbühellift and Achenrain 16:30). Final-inspection times are posted at stations only.",
+    "Which lifts run at the 20 Nov opening and which only from 27 Nov is not published as a table (live status page only).",
+    "Which lifts run in the partial period 19 Apr-2 May 2027 is not yet named on the official page.",
+    "No mid-season closures found for any lift (closed arrays empty).",
+    "Gnadenalm / Untertauern: no lift found there on the official lift list or the company list. Gnadenalm is a hut and toboggan area 4 km before Obertauern with a ski-bus stop. Scope item 'Gnadenalm side lifts' therefore has no rows: owner to confirm there is none.",
+    "Übungslift altitudes not published (null, confirm).",
+    "Altitudes, lengths and ride times for all lifts are aggregator values (skiresort.com); the official pages give none. Several pages show an unlabelled second number; read as height difference.",
+    "Pernerlift, Gamskarlift, Sonnenlift 3, Gamsleiten 2: ride times from skiresort.com look long for the length (Gamsleiten 2 8.7 min, Sonnenlift 1 9 min); kept as published."
   ],
-  "slope_closure": {
-   "note": "slopes close 17:00 to 08:00 for grooming (page also shows 18:30 in brackets: unclear)",
-   "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure"
-  }
- },
- "gaps": [
-  "No per-lift hours or per-lift season dates: the official page gives one general rule (09:00-16:00; Kirchbühellift and Achenrain 16:30). Final-inspection times are posted at stations only.",
-  "Which lifts run at the 20 Nov opening and which only from 27 Nov is not published as a table (live status page only).",
-  "Which lifts run in the partial period 19 Apr-2 May 2027 is not yet named on the official page.",
-  "No mid-season closures found for any lift (closed arrays empty).",
-  "Gnadenalm / Untertauern: no lift found there on the official lift list or the company list. Gnadenalm is a hut and toboggan area 4 km before Obertauern with a ski-bus stop. Scope item 'Gnadenalm side lifts' therefore has no rows: owner to confirm there is none.",
-  "Übungslift altitudes not published (null, confirm).",
-  "Altitudes, lengths and ride times for all lifts are aggregator values (skiresort.com); the official pages give none. Several pages show an unlabelled second number; read as height difference.",
-  "Pernerlift, Gamskarlift, Sonnenlift 3, Gamsleiten 2: ride times from skiresort.com look long for the length (Gamsleiten 2 8.7 min, Sonnenlift 1 9 min); kept as published."
- ],
- "sources": [
-  "https://www.ski-obertauern.at/en/lifts-pists",
-  "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
-  "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
-  "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/",
-  "https://www.skiresort.com/en/ski-resort/obertauern/"
- ],
- "aggregators_used": [
-  "skiresort.com (altitudes, length, ride time, year, manufacturer, planned lifts)",
-  "bergfex.com via search snippet (season dates only)"
- ],
- "blocked_sources": [
-  "winter.intermaps.com (skimap, known robots block, not used)",
-  "obertauern.com/en/ski-lifts.html and /winter/lifts-slopes/lifts: 404 or 2025/26 text only"
- ],
- "conflicts": [
-  "austria.info language versions disagree on Obertauern's opening (no date vs partial operation 27 Nov 2026); operator page says lifts from 20 Nov, Tauernrunde from 27 Nov."
- ]
+  "sources": [
+    "https://www.ski-obertauern.at/en/lifts-pists",
+    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+    "https://www.ski-obertauern.at/en/administrative-office-cable-car-companys",
+    "https://www.skiresort.com/en/ski-resort/obertauern/ski-lifts/",
+    "https://www.skiresort.com/en/ski-resort/obertauern/"
+  ],
+  "aggregators_used": [
+    "skiresort.com (altitudes, length, ride time, year, manufacturer, planned lifts)",
+    "bergfex.com via search snippet (season dates only)"
+  ],
+  "blocked_sources": [
+    "winter.intermaps.com (skimap, known robots block, not used)",
+    "obertauern.com/en/ski-lifts.html and /winter/lifts-slopes/lifts: 404 or 2025/26 text only"
+  ],
+  "conflicts": [
+    "austria.info language versions disagree on Obertauern's opening (no date vs partial operation 27 Nov 2026); operator page says lifts from 20 Nov, Tauernrunde from 27 Nov."
+  ]
 }

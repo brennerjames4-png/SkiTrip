@@ -2,7 +2,7 @@
   "area": "obertauern",
   "checked": "2026-12-07",
   "by": "E5 Live, transport & avalanche",
-  "summary": "Two bus services serve Obertauern. (1) Postbus line 280 Radstadt - Untertauern - Obertauern - Tweng - Mauterndorf - Tamsweg (Salzburg Verkehr sheet, Winterfahrplan valid 13 Dec 2026 - 11 Apr 2027, also 27 Nov - 11 Dec 2027): free with a valid ski pass in the Lungau and from Obertauern to Radstadt, 08:00-18:30 (resort page). The stops listed run Radstadt Bahnhof to Tweng Seefeldnerweg; the line goes on to Mauterndorf and Tamsweg (out of scope). (2) Village Shuttle: free in-resort loop of 10 stops on the B99 between Felseralm and Schaidberg Talstation, 19 Dec 2026 - 29 Mar 2027, hourly. Per-stop first/last for line 280 are the earliest and latest printed times of the Monday-Friday table (includes school-day-only runs and runs marked 03 = 19 Dec - 29 Mar only); Saturday starts later (about 07:52 at Radstadt Bahnhof, 08:30 at Passhöhe). Stop coordinates null: no GTFS read, no Overpass (see live_and_transport.md).",
+  "summary": "Two bus services serve Obertauern. (1) Postbus line 280 Radstadt - Untertauern - Obertauern - Tweng - Mauterndorf - Tamsweg (Salzburg Verkehr sheet, Winterfahrplan valid 13 Dec 2026 - 11 Apr 2027, the 2026 pre-season sheet 28 Nov - 12 Dec 2026 is in extra_periods): free with a valid ski pass in the Lungau and from Obertauern to Radstadt, 08:00-18:30 (resort page). The stops listed run Radstadt Bahnhof to Tweng Seefeldnerweg; the line goes on to Mauterndorf and Tamsweg (out of scope). (2) Village Shuttle: free in-resort loop of 10 stops on the B99 between Felseralm and Schaidberg Talstation, 19 Dec 2026 - 29 Mar 2027, hourly. Per-stop first/last for line 280 are the earliest and latest printed times of the Monday-Friday table (includes school-day-only runs and runs marked 03 = 19 Dec - 29 Mar only); Saturday starts later (about 07:52 at Radstadt Bahnhof, 08:30 at Passhöhe). Stop coordinates null: no GTFS read, no Overpass (see live_and_transport.md).",
   "free_rule": {
     "text": "Valid ski pass (not season or points cards) = free throughout Lungau and from Obertauern to Radstadt, during lift hours 08:00-18:30, even without ski gear. Season and points cards: free from home to the lifts and back, only when skiing (ski clothes). First-time skiers without a pass are tolerated. Trips to the hotel are paid (or covered by a Guest Mobility ticket). Groups of 10+ must register. Village Shuttle: free in the whole village, no pass needed.",
     "source": [
@@ -228,83 +228,99 @@
         },
         {
           "name": "Obertauern Felseralm",
-          "lat": null,
-          "lon": null,
+          "lat": 47.252257,
+          "lon": 13.512426,
           "first": "06:22",
           "last": "17:56",
           "first_back": "06:53",
           "last_back": "17:52",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/2599691152 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Felseralm"
         },
         {
           "name": "Obertauern Gottschallalm",
-          "lat": null,
-          "lon": null,
+          "lat": 47.253995,
+          "lon": 13.526607,
           "first": "06:24",
           "last": "17:58",
           "first_back": "06:51",
           "last_back": "17:51",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/868520576 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Gottschallalm"
         },
         {
           "name": "Obertauern Kehrkreuz",
-          "lat": null,
-          "lon": null,
+          "lat": 47.251602,
+          "lon": 13.526165,
           "first": "06:25",
           "last": "17:59",
           "first_back": null,
           "last_back": null,
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/868520503 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Kehrkreuz"
         },
         {
           "name": "Obertauern Weningeralm",
-          "lat": null,
-          "lon": null,
+          "lat": 47.250668,
+          "lon": 13.531015,
           "first": "06:27",
           "last": "18:00",
           "first_back": "06:50",
           "last_back": "17:49",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/6833011429 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Weningeralm"
         },
         {
           "name": "Obertauern Wisenegg",
-          "lat": null,
-          "lon": null,
+          "lat": 47.250098,
+          "lon": 13.538328,
           "first": "06:28",
           "last": "18:01",
           "first_back": "06:49",
           "last_back": "17:48",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/3242664296 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Wisenegg"
         },
         {
           "name": "Obertauern Grünwaldkopfbahn",
-          "lat": null,
-          "lon": null,
+          "lat": 47.251439,
+          "lon": 13.544381,
           "first": "06:29",
           "last": "18:02",
           "first_back": "06:47",
           "last_back": "17:47",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/875567287 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Grünwaldkopfbahn"
         },
         {
           "name": "Obertauern Passhöhe",
-          "lat": null,
-          "lon": null,
+          "lat": 47.248579,
+          "lon": 13.55776,
           "first": "06:30",
           "last": "18:05",
           "first_back": "06:43",
           "last_back": "17:45",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/2040174 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Passhöhe"
         },
         {
           "name": "Obertauern Petersbühel",
-          "lat": null,
-          "lon": null,
+          "lat": 47.246871,
+          "lon": 13.562527,
           "first": "06:36",
           "last": "18:06",
           "first_back": "06:41",
           "last_back": "17:44",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/2610559945 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Petersbühel"
         },
         {
           "name": "Obertauern Plattenkarstraße",
@@ -328,13 +344,15 @@
         },
         {
           "name": "Obertauern Schaidberg Jugendheim",
-          "lat": null,
-          "lon": null,
+          "lat": 47.238145,
+          "lon": 13.573072,
           "first": "06:38",
           "last": "18:10",
           "first_back": "06:39",
           "last_back": "17:40",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf",
+          "coord_source": "OpenStreetMap node/2040197 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Schaidberg Jugendheim"
         },
         {
           "name": "Tweng Lantschfeldbrücke",
@@ -430,90 +448,106 @@
         {
           "name": "Obertauern Felseralm",
           "sheet_label": "Bushaltestelle Felseralm",
-          "lat": null,
-          "lon": null,
+          "lat": 47.252257,
+          "lon": 13.512426,
           "first": "08:52",
           "last": "15:16",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/2599691152 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Felseralm"
         },
         {
           "name": "Obertauern Gottschallalm",
           "sheet_label": "Bushaltestelle Gottschallalm",
-          "lat": null,
-          "lon": null,
+          "lat": 47.253995,
+          "lon": 13.526607,
           "first": "08:53",
           "last": "15:15",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/868520576 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Gottschallalm"
         },
         {
           "name": "Obertauern Kehrkreuz",
           "sheet_label": "Kehrkreuz",
-          "lat": null,
-          "lon": null,
+          "lat": 47.251602,
+          "lon": 13.526165,
           "first": "08:54",
           "last": "15:14",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/868520503 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Kehrkreuz"
         },
         {
           "name": "Obertauern Weningeralm",
           "sheet_label": "Weningeralm",
-          "lat": null,
-          "lon": null,
+          "lat": 47.250668,
+          "lon": 13.531015,
           "first": "08:55",
           "last": "15:13",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/6833011429 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Weningeralm"
         },
         {
           "name": "Obertauern Wisenegg",
           "sheet_label": "Wisenegg",
-          "lat": null,
-          "lon": null,
+          "lat": 47.250098,
+          "lon": 13.538328,
           "first": "08:56",
           "last": "15:12",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/3242664296 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Wisenegg"
         },
         {
           "name": "Obertauern Grünwaldkopfbahn",
           "sheet_label": "Grünwaldkopfbahn",
-          "lat": null,
-          "lon": null,
+          "lat": 47.251439,
+          "lon": 13.544381,
           "first": "08:57",
           "last": "15:11",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/875567287 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Grünwaldkopfbahn"
         },
         {
           "name": "Obertauern Passhöhe",
           "sheet_label": "Passhöhe",
-          "lat": null,
-          "lon": null,
+          "lat": 47.248579,
+          "lon": 13.55776,
           "first": "09:00",
           "last": "15:09",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/2040174 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Passhöhe"
         },
         {
           "name": "Obertauern Petersbühel",
           "sheet_label": "Petersbühel",
-          "lat": null,
-          "lon": null,
+          "lat": 47.246871,
+          "lon": 13.562527,
           "first": "09:01",
           "last": "15:07",
           "first_note": "first run toward Schaidberg Talstation",
           "last_note": "last run toward Felseralm (runs hourly, 6 runs toward Talstation and 7 back)",
-          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf"
+          "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/Village_Shuttle_2026_2027_A3.pdf",
+          "coord_source": "OpenStreetMap node/2610559945 (matched by stop name, 2026-12-07)",
+          "osm_name": "Obertauern Petersbühel"
         },
         {
           "name": "Obertauern Plattenkarstraße",
@@ -557,7 +591,7 @@
   ],
   "lift_access": [
     {
-      "lift": "Schaidberg (02)",
+      "lift": "Schaidberg",
       "stop": "Obertauern Schaidbergbahn Talstation",
       "lines": "280, VS",
       "walk_m_approx": null,
@@ -565,7 +599,7 @@
       "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
     },
     {
-      "lift": "Grünwaldkopf (08)",
+      "lift": "Grünwaldkopf",
       "stop": "Obertauern Grünwaldkopfbahn",
       "lines": "280, VS",
       "walk_m_approx": null,
@@ -573,13 +607,58 @@
       "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
     },
     {
-      "lift": "Plattenkar (03)",
-      "stop": "Obertauern Plattenkarstraße",
+      "lift": "Zehnerkar",
+      "stop": "Obertauern Grünwaldkopfbahn",
       "lines": "280, VS",
-      "walk_m_approx": null,
-      "match": "name only (Plattenkarstrasse); Plattenkar lift base location not checked",
+      "walk_m_approx": 110.0,
+      "match": "nearest OSM bus stop to the lift bottom station (106 m straight line), builder 2026-12-07",
       "confirm": true,
-      "source": "https://www.ski-obertauern.at/fileadmin/user_upload/PDF/VS-NS_2026-27_Maut.-Tweng-Obert.-Radstadt.pdf"
+      "source": "https://www.openstreetmap.org/node/875567287"
+    },
+    {
+      "lift": "Gamsleiten 1",
+      "stop": "Obertauern Petersbühel",
+      "lines": "280, VS",
+      "walk_m_approx": 140.0,
+      "match": "nearest OSM bus stop to the lift bottom station (136 m straight line), builder 2026-12-07",
+      "confirm": true,
+      "source": "https://www.openstreetmap.org/node/6836866334"
+    },
+    {
+      "lift": "Sonnenlift 1",
+      "stop": "Obertauern Grünwaldkopfbahn",
+      "lines": "280, VS",
+      "walk_m_approx": 170.0,
+      "match": "nearest OSM bus stop to the lift bottom station (166 m straight line), builder 2026-12-07",
+      "confirm": true,
+      "source": "https://www.openstreetmap.org/node/875567287"
+    },
+    {
+      "lift": "Kehrkopf",
+      "stop": "Obertauern Gottschallalm",
+      "lines": "280, VS",
+      "walk_m_approx": 50.0,
+      "match": "nearest OSM bus stop to the lift bottom station (49 m straight line), builder 2026-12-07",
+      "confirm": true,
+      "source": "https://www.openstreetmap.org/node/5241570051"
+    },
+    {
+      "lift": "Schrotteralmlift",
+      "stop": "Obertauern Gottschallalm",
+      "lines": "280, VS",
+      "walk_m_approx": 60.0,
+      "match": "nearest OSM bus stop to the lift bottom station (62 m straight line), builder 2026-12-07",
+      "confirm": true,
+      "source": "https://www.openstreetmap.org/node/5241570051"
+    },
+    {
+      "lift": "Pernerlift",
+      "stop": "Obertauern Passhöhe",
+      "lines": "280, VS",
+      "walk_m_approx": 60.0,
+      "match": "nearest OSM bus stop to the lift bottom station (59 m straight line), builder 2026-12-07",
+      "confirm": true,
+      "source": "https://www.openstreetmap.org/node/3242664282"
     }
   ],
   "lift_access_unpublished": [
