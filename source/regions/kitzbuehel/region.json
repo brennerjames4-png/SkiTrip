@@ -1,0 +1,412 @@
+{
+ "slug": "kitzbuehel",
+ "name": "KitzSki Kitzbühel (Hahnenkamm, Fleckalm, Pengelstein, Jochberg, Pass Thurn) and Kitzbüheler Horn",
+ "shortName": "Kitzbühel",
+ "resortName": "KitzSki Kitzbühel",
+ "headline": "Kitzbühel · Hahnenkamm · Streif · Kirchberg · Jochberg · Horn",
+ "headlineShort": "Kitzbühel",
+ "placesText": "KitzSki in Tirol: the Hahnenkamm, Fleckalm, Pengelstein, Ehrenbachhöhe, Jochberg and Pass Thurn / Resterhöhe slopes, one lift-linked area entered from Kitzbühel, Kirchberg and Jochberg (with the Streif race course), the Panoramabahn up from Hollersbach near Mittersill, and the separate Kitzbüheler Horn with its own lifts from Kitzbühel town",
+ "country": "AT",
+ "countries": [
+  "AT"
+ ],
+ "mapVersion": "kitzbuehel-v1",
+ "tz": "Europe/Vienna",
+ "currency": "EUR",
+ "origin": {
+  "lat": 47.37,
+  "lon": 12.385
+ },
+ "bbox": {
+  "s": 47.25,
+  "w": 12.27,
+  "n": 47.485,
+  "e": 12.5
+ },
+ "hBase": 600,
+ "difficulty": "at",
+ "liftOpenDefault": "08:30",
+ "season": {
+  "start": "2026-11-27",
+  "end": "2027-04-04"
+ },
+ "avalanche": {
+  "source": [
+   "euregio",
+   "at-05"
+  ],
+  "regionIds": [
+   "AT-07-17-02",
+   "AT-07-18",
+   "AT-05-15"
+  ]
+ },
+ "weather": {
+  "lat": 47.42681,
+  "lon": 12.37252,
+  "elev": 1660,
+  "name": "Hahnenkamm (top station, middle of the main sector)",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Hahnenkammbahn valley station (Kitzbühel)",
+    "role": "valley",
+    "lat": 47.443231,
+    "lon": 12.389363,
+    "elev": 782,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/156335495 (OSM lift A1 bottom end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Fleckalmbahn valley station (Kirchberg)",
+    "role": "valley",
+    "lat": 47.450375,
+    "lon": 12.335082,
+    "elev": 814,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30854288 (OSM lift B1 bottom end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Wagstättbahn valley station (Jochberg)",
+    "role": "valley",
+    "lat": 47.377607,
+    "lon": 12.418182,
+    "elev": 933,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30854793 (OSM lift F1 bottom end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Hornbahn I valley station (Kitzbühel)",
+    "role": "valley",
+    "lat": 47.45018,
+    "lon": 12.394847,
+    "elev": 770,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30852720 (OSM lift H1 bottom end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Hahnenkammbahn top station",
+    "role": "mid",
+    "lat": 47.42681,
+    "lon": 12.37252,
+    "elev": 1660,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/156335495 (OSM lift A1 top end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Hornbahn I top / Hornbahn II valley station",
+    "role": "mid",
+    "lat": 47.463595,
+    "lon": 12.407765,
+    "elev": 1276,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30852720 (OSM lift H1 top end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Resterhöhe chair valley station (Pass Thurn side)",
+    "role": "mid",
+    "lat": 47.310946,
+    "lon": 12.405144,
+    "elev": 1270,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30857542 (OSM lift G1 bottom end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Zweitausender top station",
+    "role": "top",
+    "lat": 47.32086,
+    "lon": 12.348494,
+    "elev": 1999,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30856221 (OSM lift G7 top end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Horngipfelbahn top station",
+    "role": "top",
+    "lat": 47.475155,
+    "lon": 12.429248,
+    "elev": 1966,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/52029319 (OSM lift H3 top end; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Panoramabahn II top station",
+    "role": "top",
+    "lat": 47.306924,
+    "lon": 12.382755,
+    "elev": 1896,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/40912356 (OSM lift G9 top end; altitude from the lift list at skiresort.com, an aggregator)"
+   }
+  ]
+ },
+ "gmSuffix": "Kitzbühel, Tyrol, Austria",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 30000,
+  "rPhone": 62000,
+  "th": -0.45,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 1500,
+  "amp": 700,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Hahnenkamm",
+  "from": "Kitzbühel",
+  "to": "Hahnenkamm"
+ },
+ "areas": [
+  {
+   "name": "KitzSki",
+   "label": "KitzSki (Hahnenkamm to Pass Thurn, with Panoramabahn)",
+   "town": "Kitzbühel",
+   "dbName": "KitzSki",
+   "open": "2026-11-27",
+   "close": "2027-04-04",
+   "notes": "Hahnenkammbahn from 27 Nov 2026, the other core lifts 28 Nov to 11 Dec (per-lift dates on the lift cards), the whole Hahnenkamm to Resterhöhe link from 11 Dec. The operator shows lift windows only to 31 Jan 2027; 4 Apr 2027 as season end is from aggregators and the Hahnenkammbahn page (unconfirmed), most of the link 29 Mar."
+  },
+  {
+   "name": "Kitzbüheler Horn",
+   "label": "Kitzbüheler Horn",
+   "town": "Kitzbühel",
+   "dbName": "Kitzbüheler Horn",
+   "open": "2026-11-28",
+   "close": "2027-03-21",
+   "notes": "Own lifts from Kitzbühel town (Hornbahn I), not lift-linked to the Hahnenkamm side. Hornbahn I and II and Brunelle from 28 Nov 2026 (window shown to 28 Feb), the other Horn lifts from 5 to 12 Dec to 21 Mar 2027 (operator timetable)."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Hahnenkamm-Pengelstein",
+   "area": "KitzSki",
+   "town": "Kitzbühel",
+   "resort": "KitzSki"
+  },
+  {
+   "name": "Jochberg-Resterhöhe",
+   "area": "KitzSki",
+   "town": "Jochberg",
+   "resort": "KitzSki"
+  },
+  {
+   "name": "Panoramabahn",
+   "area": "KitzSki",
+   "town": "Mittersill",
+   "resort": "KitzSki"
+  },
+  {
+   "name": "Gaisberg and valley slopes",
+   "area": "KitzSki",
+   "town": "Kirchberg in Tirol",
+   "resort": "KitzSki"
+  },
+  {
+   "name": "Kitzbüheler Horn",
+   "area": "Kitzbüheler Horn",
+   "town": "Kitzbühel",
+   "resort": "KitzSki"
+  },
+  {
+   "name": "Kitzbühel",
+   "area": "KitzSki",
+   "town": "Kitzbühel",
+   "resort": "KitzSki",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  },
+  {
+   "name": "Kirchberg in Tirol",
+   "area": "KitzSki",
+   "town": "Kirchberg in Tirol",
+   "resort": "KitzSki",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  },
+  {
+   "name": "Jochberg",
+   "area": "KitzSki",
+   "town": "Jochberg",
+   "resort": "KitzSki",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  },
+  {
+   "name": "Pass Thurn",
+   "area": "KitzSki",
+   "town": "Jochberg",
+   "resort": "KitzSki",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  },
+  {
+   "name": "Mittersill",
+   "area": "KitzSki",
+   "town": "Mittersill",
+   "resort": "KitzSki",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  },
+  {
+   "name": "Hollersbach",
+   "area": "KitzSki",
+   "town": "Mittersill",
+   "resort": "KitzSki",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  }
+ ],
+ "showUnconfirmed": true,
+ "hidden": true,
+ "bookingTowns": [
+  {
+   "key": "kitzbuehel",
+   "title": "Kitzbühel",
+   "subAreas": [
+    "KitzSki",
+    "Hahnenkamm-Pengelstein",
+    "Jochberg-Resterhöhe",
+    "Panoramabahn",
+    "Gaisberg and valley slopes",
+    "Kitzbüheler Horn",
+    "Kitzbühel"
+   ],
+   "mapTown": "Kitzbühel",
+   "levels": {
+    "B": 45,
+    "R": 32,
+    "K": 9,
+    "U": 14,
+    "P": 0,
+    "km": 201.6,
+    "lifts": 47,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Kitzbühel is the famous base and the main one: the old town sits at the foot of the Hahnenkamm, with the Hahnenkammbahn gondola on the edge of town and the Streif race course beside it. From the top, gondolas and chairs link the Hahnenkamm, Fleckalm, Pengelstein and Jochberg slopes to Resterhöhe on Pass Thurn, mostly blue and red with some blacks and many marked ski routes. The Kitzbüheler Horn is a separate mountain with its own gondola from the edge of town: it is not lift-linked to the Hahnenkamm side, so going between them is a short bus ride or walk. Après-ski is in the old town and along the Hahnenkamm base. Hotels are pricey, and prices jump in the Hahnenkamm race week (18 to 24 Jan 2027).",
+   "stays": [
+    {
+     "name": "Kitzbühel",
+     "booking": "Kitzbühel, Tirol, Austria",
+     "airbnb": "Kitzb%C3%BChel--Austria"
+    }
+   ]
+  },
+  {
+   "key": "kirchberg",
+   "title": "Kirchberg in Tirol",
+   "subAreas": [
+    "KitzSki",
+    "Hahnenkamm-Pengelstein",
+    "Jochberg-Resterhöhe",
+    "Panoramabahn",
+    "Gaisberg and valley slopes",
+    "Kirchberg in Tirol"
+   ],
+   "mapTown": "Kirchberg in Tirol",
+   "levels": {
+    "B": 45,
+    "R": 34,
+    "K": 8,
+    "U": 13,
+    "P": 0,
+    "km": 177.6,
+    "lifts": 39,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Kirchberg is a livelier village about 6 km west of Kitzbühel with its own gondola, the Fleckalmbahn, straight up into the same lift-linked area (Fleckalm, Ehrenbachhöhe, Pengelstein and over to Jochberg). Après-ski starts at the valley station. It does not reach the Kitzbüheler Horn on the mountain: that is the Skibus to Kitzbühel and the Hornbahn from there.",
+   "stays": [
+    {
+     "name": "Kirchberg in Tirol",
+     "booking": "Kirchberg in Tirol, Tirol, Austria",
+     "airbnb": "Kirchberg-in-Tirol--Austria"
+    }
+   ]
+  },
+  {
+   "key": "jochberg",
+   "title": "Jochberg",
+   "subAreas": [
+    "KitzSki",
+    "Hahnenkamm-Pengelstein",
+    "Jochberg-Resterhöhe",
+    "Panoramabahn",
+    "Gaisberg and valley slopes",
+    "Jochberg",
+    "Pass Thurn"
+   ],
+   "mapTown": "Jochberg",
+   "levels": {
+    "B": 45,
+    "R": 34,
+    "K": 8,
+    "U": 13,
+    "P": 0,
+    "km": 177.6,
+    "lifts": 39,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Jochberg is the quiet south side of the area: the Wagstättbahn gondola goes up from the village into the link towards Pengelstein and Kirchberg, and the Resterhöhe and Pass Thurn lifts are a Skibus ride up the pass road. A good base for blue and red skiing without the town prices; it is not lift-linked to the Kitzbüheler Horn.",
+   "stays": [
+    {
+     "name": "Jochberg",
+     "booking": "Jochberg, Tirol, Austria",
+     "airbnb": "Jochberg--Austria"
+    }
+   ]
+  },
+  {
+   "key": "mittersill",
+   "title": "Mittersill / Hollersbach",
+   "subAreas": [
+    "KitzSki",
+    "Hahnenkamm-Pengelstein",
+    "Jochberg-Resterhöhe",
+    "Panoramabahn",
+    "Gaisberg and valley slopes",
+    "Mittersill",
+    "Hollersbach"
+   ],
+   "mapTown": "Mittersill",
+   "levels": {
+    "B": 45,
+    "R": 34,
+    "K": 8,
+    "U": 13,
+    "P": 0,
+    "km": 177.6,
+    "lifts": 39,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Mittersill and Hollersbach are on the Salzburg side of the Pass Thurn: the Panoramabahn (two gondola sections, a separate company but on the KitzSki pass) takes you from the valley up to the Resterkogel and into the Jochberg and Hahnenkamm slopes without passing through Kitzbühel. A minor base for this map; the lifts close in bad weather.",
+   "stays": [
+    {
+     "name": "Mittersill",
+     "booking": "Mittersill, Salzburg, Austria",
+     "airbnb": "Mittersill--Austria"
+    }
+   ]
+  }
+ ],
+ "tripPrice": {
+  "price": 150,
+  "pm": 50,
+  "currency": "EUR",
+  "unit": "per person a night, half board, double room",
+  "confirm": true,
+  "source": "https://www.hotel-aurach.at/de/preise/",
+  "read": "2026-12-07",
+  "note": "Estimate from two dated public samples (Hotel Aurach, a few km out of town: EUR 104 per person a day half board in the main season, 125 in Hahnenkamm week; Aktivhotel Schweizerhof in town: about EUR 190 with half board for two, a 'from' price), not a survey; town-centre 4 and 5 star hotels run higher. Owner may replace."
+ },
+ "seasonNote": "The Hahnenkammbahn opens 27 Nov 2026; most of the core lifts open 28 Nov to 11 Dec (dates per lift on the lift cards, from the operator's own lift feed); the Resterkogel lift and the Panoramabahn II 21 Nov; the whole Hahnenkamm to Resterhöhe link from 11 Dec; the Kitzbüheler Horn lifts 28 Nov to 12 Dec and to 21 Mar 2027. The operator publishes lift windows only to 31 Jan 2027 (Horn I and II and Brunelle to 28 Feb): the season end of 4 Apr 2027 is from aggregators and the Hahnenkammbahn page, not from the operator (unconfirmed); Pass Thurn and Sun Kid Resterhöhe run to 29 Mar. Main gondolas 08:30 to 16:00, other lifts 08:45 or 09:00 to 15:45 or 16:15 (per lift on the cards). The Hahnenkammbahn also runs late on Fridays 4 Dec to 26 Mar (to 23:00) and Saturdays 19 Dec to 27 Mar (to 18:00); residents ride up and everyone down to 17:00. Hahnenkamm race week 18 to 24 Jan 2027: the operator has published no closure, so none is applied here. Buses marked Skibus are free with a valid KitzSki ticket and in ski clothing; the 2026/27 per-stop timetables were not found.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run numbers, names and colours (blue, red, black, ski route) are read from KitzSki's run list as shown on the tourist office page kitzbuehel.com (7 Dec 2026); lengths are measured on the map, because the list's lengths are rounded to 50 m and often cover several pieces. Two ski routes (39 Obwiesen, 32a Hieslegg) are red on the list but ski-route diamonds on the 2026/27 map. The Streif race course (3312 m, 860 m drop, hahnenkamm.com) is the OSM line 'Streif-Rennstrecke'; the map line is shorter than the official course (see NOTES). Lift names, codes A1 to H10, types, hours and opening dates are KitzSki's own (kitzski.at lift feed, 7 Dec 2026); altitudes and ride times come from skiresort.com (an aggregator) and a few differ 10 to 30 m from the terrain model; the ten conveyor belts and magic carpets are listed but not drawn. The Bichlalm sector is not part of this map. The named runs add up to about 200 km on the map against the operator's 233 km (which counts the Bichlalm and ski routes) and skiresort.com's 188 km of slopes plus 45 km of ski routes. Sub-areas (Hahnenkamm-Pengelstein, Jochberg-Resterhöhe, Kitzbüheler Horn, Gaisberg and valley slopes, Panoramabahn) follow the operator's slope-status groups; the Panoramabahn is our own label. Buses: lines 4010 and 4004 (stop order from the 2024/25 sheets; 2026/27 per-stop times were not found), so no bus links are drawn: Kitzbühel town is walked between the Hahnenkamm and Horn bases. Terrain on the map is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved), a 30 m surface model. Slope gradients and sun hours are computed from the Austrian national laser elevation model: Altitudes: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DGM 1 m (CC BY 4.0), with the airborne laser scan data of the Austrian federal states (changed: gradients computed; wording to confirm). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors (ODbL). Many huts open with the lifts or later, so call ahead.",
+ "live": {
+  "adapter": "kitzbuehel",
+  "source": "https://www.kitzski.at/en/current-info/kitz-lift-status.html",
+  "credit": "KitzSki (Bergbahn AG Kitzbühel, kitzski.at)",
+  "minItems": 40,
+  "note": "Lifts only (open or closed per lift, hours); runs are open when a lift they are reached from is open. Read every 10 minutes from the operator's own lift feed (the JSON the lift-status page loads; no key, robots allow all, no clause against it: open_with_caution). Adapter on branch aust/shared (commit 9791542); the trip API read entry (db/api/index.mjs) is for the joint Check. Owner decision A2 pending."
+ }
+}
