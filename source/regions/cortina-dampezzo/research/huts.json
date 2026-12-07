@@ -1,0 +1,972 @@
+{
+ "area": "cortina-dampezzo",
+ "checked": "2026-12-07",
+ "method": "Official piste-map list 'Rifugi - Ristoranti - Bar sulle piste' (30 numbered venues) from cortina.dolomiti.org's Cortina ski map PDF (file dated Feb 2025: the 2026/27 list is not checked); each venue's page on cortina.dolomiti.org (phone, website, some altitudes); own sites of Averau, Lagazuoi, Col Gallina, Pomedes, Duca d'Aosta, Faloria (faloriacristallo.it), Capanna Tondi, Son Forca, Mietres, Baita Piè Tofana, Cinque Torri (5torri.it); lagazuoi.it and impianticortina.it for lift dates. Coordinates left null on every row (no OSM API or Nominatim per brief; builder fills from OSM). Hours are given only where a venue publishes them; most do not: null-ish with confirm. dolomitisuperski.com not used (403).",
+ "piste_map_hut_icons": {
+  "checked": true,
+  "note": "Numbers 1-30 are the print order of the official list on the cortina.dolomiti.org ski map (Feb 2025 file). Map icon positions not read, so sub_area comes from each venue's page, not the map. Mietres and Cinque Torri are not on the list."
+ },
+ "huts": [
+  {
+   "name": "Rifugio Averau",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2413,
+   "hours": "Winter season 'early December to Easter' (own site, approximate); no daily hours.",
+   "phone": "+39 0436 4660",
+   "website": "https://www.rifugioaverau.it/",
+   "apres": null,
+   "note": "Hut on the Nuvolau side above Passo Giau, reached from the Cinque Torri/Averau lifts.",
+   "near": "Averau chairlift top",
+   "on_official_map": true,
+   "map_no": 3,
+   "source": "https://www.rifugioaverau.it/en/?p=2019",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-averau-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon",
+    "phone"
+   ],
+   "confirm_note": "Mobile +39 335 6868066 also listed. Exact 2026/27 dates not published.",
+   "ele_source": "cortina.dolomiti.org detail page",
+   "conflicts": [
+    "Tourism page address is Passo Giau, Colle Santa Lucia (BL); may sit on the Veneto boundary: builder to check it is inside the area."
+   ]
+  },
+  {
+   "name": "Rifugio Scoiattoli",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 867939",
+   "website": "http://www.rifugioscoiattoli.it/",
+   "apres": null,
+   "note": "On the slopes at Cinque Torri next to the open-air Great War museum; reachable on foot or by the Cinque Torri chairlift.",
+   "near": "Cinque Torri chairlift",
+   "on_official_map": true,
+   "map_no": 2,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-scoiattoli-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-scoiattoli-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Altitude and hours not published on pages read."
+  },
+  {
+   "name": "Rifugio Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2752,
+   "hours": "Closed until December (own site); lift-side dates: Lagazuoi cable car 23 Dec 2026 to 4 Apr 2027 (lagazuoi.it). No daily hours.",
+   "phone": "+39 0436 867303",
+   "website": "https://www.rifugiolagazuoi.com/",
+   "apres": true,
+   "note": "Highest hut here, at the Lagazuoi cable car top station. Start of the Armentarola run, which leaves the area towards the Sella Ronda.",
+   "near": "Lagazuoi cable car top station",
+   "on_official_map": true,
+   "map_no": 8,
+   "source": "https://www.rifugiolagazuoi.com",
+   "sources": [
+    "https://www.rifugiolagazuoi.com",
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-lagazuoi-en/",
+    "https://www.lagazuoi.it"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Mobile +39 340 7195306 also listed. Cable car opens 23 Dec: check whether the hut opens earlier (own site says 'December').",
+   "ele_source": "own site: 2,752 m"
+  },
+  {
+   "name": "Rifugio Col Gallina",
+   "sub_area": "Col Gallina",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2055,
+   "hours": "Closed 1 Oct to 8 Nov inclusive (own site); winter dates and daily hours not published.",
+   "phone": "+39 0436 2939",
+   "website": "https://rifugiocolgallina.com/",
+   "apres": null,
+   "note": "Hut with a big terrace on the Col Gallina slopes near Passo Falzarego; about 5 minutes on foot from the Cinque Torri chairlift and the Lagazuoi cable car.",
+   "near": "Col Gallina slopes / Passo Falzarego",
+   "on_official_map": true,
+   "map_no": 5,
+   "source": "https://rifugiocolgallina.com/",
+   "sources": [
+    "https://rifugiocolgallina.com/",
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-col-gallina-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Reachable by car from the pass. Own site also lists mobile +39 339 4425105 and other numbers.",
+   "ele_source": "own site title: 2055 m",
+   "conflicts": [
+    "Own site footer and enquiry section list different phone numbers."
+   ]
+  },
+  {
+   "name": "Ristorante Col Drusciè (Col Drusciè 1778)",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1778,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 862372",
+   "website": "http://www.freccianelcielo.com/ristorante-col-druscie-1778/",
+   "apres": null,
+   "note": "Restaurant at the Col Drusciè station of the Freccia nel Cielo cable car, next to a mountain hut and an observatory. Run by the same operator as Capanna Ra Valles.",
+   "near": "Col Drusciè cable car station",
+   "on_official_map": true,
+   "map_no": 13,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/ristorante-col-druscie-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/ristorante-col-druscie-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours and coordinates not published; builder fills coordinates from OSM.",
+   "ele_source": "cortina.dolomiti.org: 1,778 m"
+  },
+  {
+   "name": "Rifugio Duca d'Aosta",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 2780",
+   "website": "http://www.rifugioducadaosta.com/",
+   "apres": null,
+   "note": "Hut in the Tofane group at the foot of the Schuss run.",
+   "near": "Tofana Schuss / Tofane lifts",
+   "on_official_map": true,
+   "map_no": 10,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-duca-daosta-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-duca-daosta-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Altitude: a search snippet quotes 2,098 m from the ski map, not confirmed on the hut's page."
+  },
+  {
+   "name": "Rifugio Pomedes",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2200,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 862061",
+   "website": "https://rifugiopomedescortina.com/",
+   "apres": null,
+   "note": "Hut at the Torrioni di Pomedes, a starting point for several well-known Tofane runs.",
+   "near": "Pomedes lift area",
+   "on_official_map": true,
+   "map_no": 9,
+   "source": "https://rifugiopomedescortina.com/",
+   "sources": [
+    "https://rifugiopomedescortina.com/",
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-pomedes-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Own site says about 2,200 m ('sleep at 2,200 m'); a search snippet quoted 2,303 m from the ski map: conflict.",
+   "ele_source": "own site ~2,200 m",
+   "conflicts": [
+    "Own site ~2,200 m vs 2,303 m seen in a search snippet of the ski map."
+   ]
+  },
+  {
+   "name": "Capanna Ra Valles",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Winter: bar service with quick snacks and sandwiches (tourism page); no hours.",
+   "phone": "+39 0436 862372",
+   "website": "http://www.freccianelcielo.com/",
+   "apres": null,
+   "note": "'Highest pizzeria in the Dolomites' per the tourism page; in winter a snack bar overlooking the Ra Valles slopes.",
+   "near": "Ra Valles / Freccia nel Cielo",
+   "on_official_map": true,
+   "map_no": 11,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-pizzeria-capanna-ra-valles-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-pizzeria-capanna-ra-valles-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours and coordinates not published; builder fills coordinates from OSM."
+  },
+  {
+   "name": "Cima Tofana (summit restaurant)",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": null,
+   "note": "Named on the official map list at the top of the Freccia nel Cielo cable car. Nothing else read in this card.",
+   "near": "Freccia nel Cielo top station",
+   "on_official_map": true,
+   "map_no": 12,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon",
+    "name"
+   ],
+   "confirm_note": "Only the map list names it; confirm operator, hours, altitude."
+  },
+  {
+   "name": "Baita Piè Tofana",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1700,
+   "hours": "Lunch 12:00-14:00, dinner 19:00-21:00, closed Mondays (own site). Season dates not published.",
+   "phone": "+39 0436 4258",
+   "website": "http://www.baitapietofana.it/",
+   "apres": null,
+   "note": "Restaurant at Rumerlo at the foot of the Tofane. Own site warns of fake WhatsApp messages: book via the site.",
+   "near": "Piè Tofana / Rumerlo",
+   "on_official_map": true,
+   "map_no": 15,
+   "source": "http://www.baitapietofana.it/",
+   "sources": [
+    "http://www.baitapietofana.it/",
+    "https://cortina.dolomiti.org/en/dove-mangiare/ristorante-baita-pie-tofana-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Own site hours may be year-round, not ski-season specific.",
+   "ele_source": "own site: 1,700 m"
+  },
+  {
+   "name": "Ristorante El Camineto",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": null,
+   "note": "Restaurant at the foot of the Tofane, on the official map list.",
+   "near": "Tofane foot",
+   "on_official_map": true,
+   "map_no": 16,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "No official page read."
+  },
+  {
+   "name": "Ristorante Col Taron",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": null,
+   "note": "Named on the official map list; no details found.",
+   "near": "Tofane area",
+   "on_official_map": true,
+   "map_no": 17,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Only on the map list."
+  },
+  {
+   "name": "Rifugio Socrepes",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 376 037 3077",
+   "website": "https://www.instagram.com/rifugiosocrepes/",
+   "apres": null,
+   "note": "On the slopes at the top of the Roncato chairlift (Socrepes).",
+   "near": "Roncato chairlift top",
+   "on_official_map": true,
+   "map_no": 18,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-socrepes-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-socrepes-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Only an Instagram page as website."
+  },
+  {
+   "name": "Chalet Ria de Saco",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 334 3454854",
+   "website": "https://www.riadesaco.it/",
+   "apres": null,
+   "note": "Chalet at Lacedel next to the children's slopes; a walk from the Socrepes car park.",
+   "near": "Socrepes children's slope",
+   "on_official_map": true,
+   "map_no": 19,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/chalet-ria-de-saco-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/chalet-ria-de-saco-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours and coordinates not published; builder fills coordinates from OSM."
+  },
+  {
+   "name": "Chalet Tofane",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 863026",
+   "website": "https://chalet-tofane.it/",
+   "apres": null,
+   "note": "Former hut of the old Socrepes lift, at Lacedel; fine dining and pizza per listings.",
+   "near": "Socrepes lift base",
+   "on_official_map": true,
+   "map_no": 20,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/chalet-tofane-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours and coordinates not published; builder fills coordinates from OSM."
+  },
+  {
+   "name": "Rifugio El Sorei",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Winter evenings: dinner on reservation (tourism page); no daily hours.",
+   "phone": "+39 0436 877017",
+   "website": null,
+   "apres": null,
+   "note": "At the start of the Olimpia chairlift at Pocol; reachable on skis or on foot via the Baby slope.",
+   "near": "Olimpia chairlift base (Pocol)",
+   "on_official_map": true,
+   "map_no": 21,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-el-sorei-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-el-sorei-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours and coordinates not published; builder fills coordinates from OSM."
+  },
+  {
+   "name": "Baita Resch",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 3245",
+   "website": "http://baitaresch.it",
+   "apres": null,
+   "note": "On the Tofane slopes at Son dei Prade, about 100 m from the Dolomites road to Falzarego.",
+   "near": "Son dei Prade / Skyline valley station",
+   "on_official_map": true,
+   "map_no": 22,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/baita-resch-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/baita-resch-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Website given without scheme on the tourism page."
+  },
+  {
+   "name": "Baita Il Cervo",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 878033",
+   "website": null,
+   "apres": null,
+   "note": "At Pocol, about 6 km from the village on the Dolomites road; reachable on skis from the Tofane area.",
+   "near": "Pocol",
+   "on_official_map": true,
+   "map_no": 23,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/ristorante-baita-il-cervo-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/ristorante-baita-il-cervo-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours and coordinates not published; builder fills coordinates from OSM."
+  },
+  {
+   "name": "Ciasa Vervei",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": null,
+   "note": "Named on the official map list; no details found.",
+   "near": "Tofane area",
+   "on_official_map": true,
+   "map_no": 24,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Only on the map list."
+  },
+  {
+   "name": "Masi Wine Bar",
+   "sub_area": "Tofane–Socrepes–Pocol",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Wine bar named on the official map list (number 14); location not read.",
+   "near": "Cortina slopes",
+   "on_official_map": true,
+   "map_no": 14,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "sub_area",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Sub-area guessed from list order only: confirm."
+  },
+  {
+   "name": "Rifugio Faloria",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2123,
+   "hours": "Own-site 2025/26 note: daily 15:00-19:00 from 6 Dec 2025 (Super G Faloria Mountain Club). 2026/27 not published.",
+   "phone": "+39 0436 2737",
+   "website": "https://faloriacristallo.it/",
+   "apres": true,
+   "note": "Hut at the top of the Faloria cable car, run as the Super G Faloria Mountain Club with après and a ski bar.",
+   "near": "Faloria cable car top station",
+   "on_official_map": true,
+   "map_no": 25,
+   "source": "https://faloriacristallo.it/",
+   "sources": [
+    "https://faloriacristallo.it/",
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-faloria-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours are last season's. Faloria lifts 2025/26 were 6 Dec to 3 May; 2026/27 dates not found.",
+   "ele_source": "cortina.dolomiti.org: 2,123 m"
+  },
+  {
+   "name": "Rifugio Capanna Tondi",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2300,
+   "hours": "Own site: open December 2026 (no exact date, no daily hours). Dinners by reservation.",
+   "phone": "+39 338 3333585",
+   "website": "http://www.rifugiocapannatondi.it/",
+   "apres": null,
+   "note": "At the top of the Vitelli chairlift on Monte Faloria.",
+   "near": "Vitelli chairlift top",
+   "on_official_map": true,
+   "map_no": 26,
+   "source": "http://www.rifugiocapannatondi.it/",
+   "sources": [
+    "http://www.rifugiocapannatondi.it/",
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-capanna-tondi-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Also +39 0436 5775.",
+   "ele_source": "own site: 2,300 m"
+  },
+  {
+   "name": "Ski Bar Vitelli",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Named on the official map list as a ski bar at Vitelli.",
+   "near": "Vitelli chairlift",
+   "on_official_map": true,
+   "map_no": 27,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Only on the map list."
+  },
+  {
+   "name": "Pista Bar Pian de Ra Bigontina",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Named on the official map list as a piste bar.",
+   "near": "Pian de Ra Bigontina",
+   "on_official_map": true,
+   "map_no": 28,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Only on the map list."
+  },
+  {
+   "name": "Ristorante Rio Gere",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 3434",
+   "website": "http://www.riogere.it/",
+   "apres": null,
+   "note": "Restaurant at Rio Gere by the car park and the Rio Gere – Son Forca chairlift base.",
+   "near": "Rio Gere – Son Forca chairlift",
+   "on_official_map": true,
+   "map_no": 29,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/ristorante-rio-gere-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/ristorante-rio-gere-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Hours and coordinates not published; builder fills coordinates from OSM."
+  },
+  {
+   "name": "Rifugio Son Forca",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2235,
+   "hours": "Own site: 19 Dec 2026 to 31 Mar 2027, weather and snow permitting. No daily hours.",
+   "phone": "+39 393 6993137",
+   "website": "http://www.rifugiosonforca.it/",
+   "apres": null,
+   "note": "At the top of the Rio Gere – Son Forca chairlift (Grava di Stounìes).",
+   "near": "Rio Gere – Son Forca chairlift top",
+   "on_official_map": true,
+   "map_no": 30,
+   "source": "http://www.rifugiosonforca.it/",
+   "sources": [
+    "http://www.rifugiosonforca.it/",
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-son-forca-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Tourism page lists +39 388 1941559: differs from own site.",
+   "ele_source": "own site: 2,235 m",
+   "conflicts": [
+    "Phone differs: tourism page +39 388 1941559 vs own site +39 393 6993137."
+   ]
+  },
+  {
+   "name": "Rifugio Mietres",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1710,
+   "hours": "No dates or hours. Winter access only on foot, ski-touring skis or snowshoes from Guargnè; winter dinners under the stars (dates not given).",
+   "phone": "+39 334 7203154",
+   "website": "https://mietres.it/",
+   "apres": null,
+   "note": "Off-piste hut in the Cristallo area, not on a lift. Not on the official map list.",
+   "near": "Walk/ski-tour from Guargnè",
+   "on_official_map": false,
+   "map_no": null,
+   "source": "https://mietres.it/",
+   "sources": [
+    "https://mietres.it/",
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-mietres-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Not reachable by lift: confirm whether it belongs on a ski map at all. Email rifugio@mietres.it.",
+   "ele_source": "own site: 1,710 m"
+  },
+  {
+   "name": "Baita Bai de Dones",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0436 860688",
+   "website": "http://www.5torri.it/",
+   "apres": null,
+   "note": "At the foot of the Cinque Torri chairlift; also the Cortina Skyline top station is named Bai de Dones.",
+   "near": "Cinque Torri chairlift base / Skyline Bai de Dones",
+   "on_official_map": true,
+   "map_no": 1,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/baita-bai-de-dones-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/baita-bai-de-dones-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Operator site 5torri.it lists chairlift phone +39 0436 4010, office +39 0436 871178 (Impianti Averau). Check whether the baita is at the Skyline station."
+  },
+  {
+   "name": "Ristorante da Strobel (Grill da Strobel)",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": null,
+   "note": "Grill at Passo Falzarego (per a search result from a tourism listing), on the official map list.",
+   "near": "Passo Falzarego",
+   "on_official_map": true,
+   "map_no": 6,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Location from a snippet only."
+  },
+  {
+   "name": "Bar Bazar",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2106,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Bar at Falzarego near the Lagazuoi lifts per one snippet; on the official map list.",
+   "near": "Passo Falzarego",
+   "on_official_map": true,
+   "map_no": 7,
+   "source": "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf",
+   "sources": [
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "lat",
+    "lon",
+    "ele_m"
+   ],
+   "confirm_note": "Altitude from a search snippet, not an official page."
+  },
+  {
+   "name": "Rifugio Fedare",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Not published. Opens with the lifts at most: call ahead.",
+   "phone": "+39 0437 720182",
+   "website": "https://valfiorentinadolomiti.it/it/Rifugio-Fedare-Passo-Giau/",
+   "apres": null,
+   "note": "At Passo Giau (Val Fiorentina side, Belluno). On the official map list; may sit outside the lift-linked area.",
+   "near": "Passo Giau",
+   "on_official_map": true,
+   "map_no": 4,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-fedare-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-fedare-en/",
+    "https://cortina.dolomiti.org/wp-content/uploads/2025/02/Cortina_Skimap_low-1-1.pdf"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon",
+    "in_area"
+   ],
+   "confirm_note": "Passo Giau is off the ski circuit: confirm whether to include."
+  },
+  {
+   "name": "Rifugio Cinque Torri",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Closed in winter (tourism page).",
+   "phone": "+39 0436 2902",
+   "website": "https://cortinadelicious.it",
+   "apres": false,
+   "note": "Hut at Cinque Torri; the tourism page says it is closed in winter. Not on the official map list.",
+   "near": "Cinque Torri",
+   "on_official_map": false,
+   "map_no": null,
+   "source": "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-cinque-torri-en/",
+   "sources": [
+    "https://cortina.dolomiti.org/en/dove-mangiare/rifugio-cinque-torri-en/"
+   ],
+   "coord_source": null,
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Closed in winter per tourism page; leave out of the winter layer unless confirmed."
+  }
+ ],
+ "village_base_handoff": [
+  "LP26 (Cortina village bar)",
+  "Villa Sandi (Cortina village)",
+  "Rifugio Ospitale (road to Dobbiaco, not on slopes)",
+  "Baita Son Zuogo (Passo Tre Croci, road; not on slopes)",
+  "Cortina Dolomiti list also holds Rifugio Dibona, Croda da Lago, Biella, Nuvolau, Vandelli, Giussani, Lago d'Ajal, Spiaggia Verde: hiking huts, off the lift system or summer-only; not read here"
+ ],
+ "not_found": [
+  "El Faral: not found on any page read; cannot confirm it exists or where.",
+  "Cortina Skyline stations (Son dei Prade, Cianzopè, Bai de Dones): no station restaurant confirmed except Baita Bai de Dones and Baita Resch."
+ ],
+ "blocked_sources": [
+  "dolomitisuperski.com (403: not used)"
+ ],
+ "counts": {
+  "huts": 32,
+  "with_phone": 23,
+  "with_ele": 11,
+  "with_dated_hours": 4
+ }
+}
