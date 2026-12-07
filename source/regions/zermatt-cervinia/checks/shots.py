@@ -1,6 +1,6 @@
 """Zermatt-Cervinia screenshot set (Builder check, not an app file). iPhone size (390 x 844), assembled page, clock faked to
 Fri 5 Mar 2027 09:00 Zurich (NOW=<epoch ms> changes it), Math.random seeded, every other host blocked.
-    <python with playwright> source/regions/zermatt-cervinia/checks/shots.py [scene ...]      (scenes: overview run runit hut hutit rail plan trip brief)
+    <python with playwright> source/regions/zermatt-cervinia/checks/shots.py [scene ...]      (scenes: overview run runit hut hutit rail liftz liftit plan trip brief)
 Needs source/app/index.html freshly assembled (assemble.py). Output: source/shots/zermatt-cervinia/phone-<scene>.png (git-ignored).
 The page runs in Playwright, where navigator.webdriver is true, so the app's guard keeps directions silent."""
 import asyncio, functools, http.server, os, pathlib, sys, threading
@@ -35,6 +35,8 @@ SCENES = {
  'hut': ('', HUT % 'Chez Vrony'),
  'hutit': ('', HUT % 'Rocce Nere'),
  'rail': ('', C + "const p=P.find(p=>p.lift!=null&&/Gornergrat Bahn/.test(D.lifts[p.lift].n));c.showCard('lift',p.lift);look(p.x,p.z,5200);"),
+ 'liftz': ('', C + "const L0=window.__live;L0.apply([{src:'zbag',kind:'lifts',id:'1',sector:'Sunnegga-Rothorn',name:'Zermatt - Sunnegga',open:true,state:'open',hrs:'08:30 - 17:30'},{src:'cervino',kind:'lifts',sector:'CERVINIA IMPIANTI',no:'',name:'Cime Bianche Laghi',open:true,state:'O',hrs:'09:00 - 16:20',type:'TPH'}],Date.now());" + "const i=[...L0.LIVE.lifts].find(([k,v])=>v.daily)[0];const p=P.find(p=>p.lift===i);c.showCard('lift',i);look(p.x,p.z,3500);"),
+ 'liftit': ('', C + "const L0=window.__live;L0.apply([{src:'zbag',kind:'lifts',id:'1',sector:'Sunnegga-Rothorn',name:'Zermatt - Sunnegga',open:true,state:'open',hrs:'08:30 - 17:30'},{src:'cervino',kind:'lifts',sector:'CERVINIA IMPIANTI',no:'',name:'Cime Bianche Laghi',open:true,state:'O',hrs:'09:00 - 16:20',type:'TPH'}],Date.now());" + "const i=[...L0.LIVE.lifts].find(([k,v])=>!v.daily)[0];const p=P.find(p=>p.lift===i);c.showCard('lift',i);look(p.x,p.z,3500);"),
  'plan': ('', "window.__dpui.open()"),
  'trip': ('', "window.__trip.openTrip()"),
  'brief': ('&cond=zermatt-cervinia-calm&condopen=1', ''),

@@ -69,3 +69,14 @@ test('app files carry no literal closing script tag (live_parsers.js, status.js)
   for (const f of ['live_parsers.js', 'status.js'])
     assert.ok(!/<\/script/i.test(fs.readFileSync(new URL('../../source/app/' + f, import.meta.url), 'utf8')), f);
 });
+
+// Per-row daily mark (shared live_daily support): only the matterhornparadise.ch (zbag) rows say "checked once a day"; the cervinia.it rows keep the 10-minute text.
+test('Zermatt (zbag) rows carry daily: true, Italian (cervino) rows do not', () => {
+  const src = fs.readFileSync(new URL('../../source/app/status.js', import.meta.url), 'utf8'), a = src.slice(src.indexOf('const zermattCervinia='), src.indexOf('const LIVE_ADAPTERS'));
+  assert.ok(a.includes("liveV(x.src==='zbag'?Object.assign({},x,{daily:true}):x)"));
+  assert.equal((a.match(/daily:true/g) || []).length, 1, 'one place sets it');
+  const liveTo = src.match(/const liveTo=.*\n/), liveV = src.match(/const liveV=x=>\{[^\n]*?\}\};/);
+  const f = new Function((liveTo ? liveTo[0] : 'const liveTo=()=>null;') + liveV[0] + 'return liveV')();
+  assert.equal(f(Object.assign({}, { src: 'zbag', open: true, hrs: '' }, { daily: true })).daily, true);
+  assert.equal('daily' in f({ src: 'cervino', open: true, hrs: '08:30 - 16:50' }), false);
+});

@@ -187,7 +187,7 @@ const zermattCervinia={parse:h=>LiveParsers.cervinoImpianti(h),
   if(!r)throw new Error('no live source on the website yet');return liveRows(r)},
  match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),
   m=LiveParsers.matchZC(items,liftObjs.map((o,i)=>({i,name:o.L.n})),runs.filter(o=>o.r.n).map(o=>({i:o.i,name:o.r.n,no:o.r.no,area:areaOf(o.r.a)})),cfg);
-  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x.src==='zbag'?Object.assign({},x,{hrs:x.hrs?x.hrs+' · checked once a day':''}):x))});
+  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x.src==='zbag'?Object.assign({},x,{daily:true}):x))});
   m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'})});
   liftObjs.forEach((o,i)=>{const v=lifts.get(i);c.lifts[1]++;if(v?v.open:liftOpen(o.L,day))c.lifts[0]++});
   const rep=new Map();runs.forEach(o=>{if(!o.r.n||(typeof isShared==='function'&&isShared(o.r)))return;const k=runKey(o.r),p=rep.get(k);if(!p||o.r.L>p.r.L)rep.set(k,o)});

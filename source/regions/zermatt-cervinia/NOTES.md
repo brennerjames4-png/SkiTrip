@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 04:59 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 06:40 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -160,14 +160,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 210,261 |
+| data.json | 210,237 |
 | hm.txt | 403,648 |
 | osm_towns.json | 368,201 |
 | spots.json | 15,059 |
 | roads.json | 13,337 |
 | patches.json | 803 |
 | runs_official.json | 357 |
-| lifts_official.json | 25,796 |
+| lifts_official.json | 26,831 |
 | forest.txt | 201,824 |
 
 ### Mismatch log
@@ -595,3 +595,15 @@ In `source/shots/zermatt-cervinia/` (git-ignored; phone-overview, -run, -runit, 
 - [x] GPS "inside the mapped area" uses `bbox` (45.85-46.04 N, 7.59-7.82 E). [ ] `gpsExclude` not set: the box takes in no unwanted terrain that was noticed (Italian Valle d'Aosta side below Valtournenche is inside the box and mapped).
 - [ ] My places, apres check, route home, plans and pins in the trip DB, offline (`sw.js`) and the iOS bundle: not exercised.
 - [x] Catalogue entry via `assemble.py` (area listed, hidden) and seed SQL (not applied).
+
+## Builder notes, round 3 (Verifier D1-D7, 7 Dec 2026)
+
+- **D1 Theodul Express (not drawn, reason):** the cached OSM query (every aerialway way in the box) was searched again by name (Theodul, Plateau Rosa, Trockener Steg, Testa Grigia) and by position (all aerialways starting or ending in 45.92-46.00 N, 7.66-7.76 E). No chair lift is mapped on the Theodul glacier except `Furggsattel Gletscherbahn` (way 22341538, already used for Furggsattel). The only unused lines there are t-bars Plateau Rosa 1/2/3 and Testa (name-matched to their Cervinia rows), the platter Plateau Breithorn (X7), carpets, and `Grenzlift (stillgelegt)` (disused). Nothing matches by name or ends, so it stays undrawn: a real 6-chair (timetable 08:50-15:30, from 19 Dec) is missing from the map and the router until OSM draws it (owner/OSM question).
+- **D2 altitudes:** every lift whose station altitudes are read from the terrain model or OSM now carries `confirm` with the note "station altitudes (base_m/top_m) are read from the terrain model or OSM, the operator publishes none" (prep_research.py `ALT_NOTE`), so the card shows `estimate` on the altitudes: 46 of 49 lifts (all 46 with `altitudesFromTerrain`; `u` has `alt`). Swiss rows included. Figures such as Glacier Ride I top 3770 and Ride II 3451/3780 stay estimates; the operators publish none (OSM way 618950310 has node `ele` 3458 to 3883 for Ride II, not used because the research is the source of record: confirm on a map or the operator).
+- **D3 closure exercised** (`checks/closure.py`; output `checks/closure_inside.txt` Fri 15 Jan 2027 and `checks/closure_outside.txt` Fri 5 Mar 2027). Outside the closure the router rides Glacier Ride II in 5 of 5 trips that need it: Zermatt to Testa Grigia 1 h 04, Schwarzsee to Testa Grigia 37 min, Cervinia to Matterhorn Glacier Paradise 40 min, Valtournenche to Glacier Paradise 1 h 02, Testa Grigia to Glacier Paradise 18 min (and back down 18 min). Inside it never rides it and takes the detour: 1 h 18, 51 min, 58 min, 1 h 20, 27 min (Glacier Ride I from Trockener Steg, the Testa drag lift, skiing), with the warning "Matterhorn Glacier Ride II ... isn't running on Fri 15 Jan (closed 7 Jan-26 Feb: maintenance)" on the routes that end at the lift's own stations. The town-to-town trips (Zermatt to Cervinia and back) never use Ride II on either day, so for those the closure changes nothing (1 h 20 / 1 h 08 both days). Island check re-run both days: 49 of 49 reachable, all towns both ways.
+- **D4 Matterhorn Express 3.1:** OSM way 333301451 is drawn Schwarzsee (2583 m) to Furgg (2432 m): downhill in the forward direction, so Furgg to Schwarzsee is the climb and was not rideable. Now `rideDown: true` (both ways). The timetable has one row "Schwarzsee - Trockener Steg" for 3.1 and 3.2, so 3.1 takes 3.2's hours (08:50, last ride 16:15 on 5 Mar; copied by prep_research.py, noted).
+- **D5 huts (own pages, one fetch each, 7 Dec 2026):** Findlerhof (findlerhof.ch): daily 11:45-16:00, kitchen 11:45-15:00, winter 5 Dec 2026 to 10 Apr 2027: fixed, no longer unconfirmed. Chez Vrony (chezvrony.ch): daily 11:30-16:00, two table services, winter 5 Dec 2026 to 11 Apr 2027: fixed. Fluhalp not fetched (redirect not followed): still unconfirmed.
+- **D6 bus 571 return legs:** `fix_links.py` (run after build.py, before mk_region.py) computes both directions from `research/transport.json`: Express 1 to Sunnegga 420 s / back 510 s; Express 1 to Gornergrat 540 s / back 1,110 s (Bahnhof is not on direction 1: Bahnhof to Spiss on direction 0 then Spiss to Talstation on direction 1); Sunnegga to Gornergrat 300 s / back 750 s. The app's bus link has one time for both ways, so `t` is the LONGER of the two (never a quicker bus than the timetable) and `tAB` / `tBA` keep both; links carry `confirm`. Effect: Zermatt to Cervinia 1 h 20 (was 1 h 19), Cervinia to Zermatt 1 h 08 (was 1 h 06). Shared request: per-direction `t` (tBA) in the app.
+- **D7 Breuil-Plan Maison:** hours read on cervinia.it/en/impianti (fetched 7 Dec 2026, the rendered list; the Nuxt payload carries none while the lifts are closed): the page prints two rows both named "Breuil-Plan Maison": 08:30-4:50 (= 16:50) and 08:45-4:00 (= 16:00). Assigned by page order: cable car (FU) 08:30-16:50, gondola (TC) 08:45-16:00 (marked `confirm`, the pairing is by order). Plateau Rosa 1/2/3, Testa, Gobba di Rollin: not on the page's list, no hours (card shows the default, unconfirmed). The page's "Plateau Rosa" 09:00-16:10 and "Cime Bianche Laghi" 09:00-16:20 equal the research rows already built.
+- **Shared fixes merged (release/five-more-areas, 97893ac):** CHF prefix width and the per-row `daily` mark. `status.js` now sets `daily: true` on the matterhornparadise.ch (zbag) rows only (the hours text no longer carries "checked once a day"). Seen on the phone: Zermatt lift card "Open today · 08:30 - 17:30 · live status checked once a day"; Cervinia lift card "Open now · 09:00 - 16:20 · live from the lift company"; trip finder price boxes "CHF 100" / "± CHF 30" without overlap (`checks/shots.py liftz liftit trip`, rows injected through `__live.apply`; the real feeds were not read). Test: `tests/live/zermatt-cervinia.test.mjs` (8 tests).
+

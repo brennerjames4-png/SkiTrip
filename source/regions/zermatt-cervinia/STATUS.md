@@ -1,4 +1,4 @@
-# Zermatt-Cervinia: builder handback (card F, rounds 1 and 2, 7 Dec 2026)
+# Zermatt-Cervinia: builder handback (card F, rounds 1 to 3, 7 Dec 2026)
 
 Slug `zermatt-cervinia`, branch `area/zermatt-cervinia` (release branch merged in: train type and closure support). Hidden, nothing live, nothing applied.
 
@@ -10,6 +10,17 @@ Slug `zermatt-cervinia`, branch `area/zermatt-cervinia` (release branch merged i
 - Tests: 187 pass, 4 fail = the known pg failures. `tests/live/zermatt-cervinia.test.mjs` 7 pass. `db/sync_live_parsers.mjs --check` up to date; `db/sync_wx.mjs` and `db/sync_conditions.mjs` run (db/api/index.mjs carries this area).
 - Skiday check PASS (Zermatt side). Screenshots: `source/shots/zermatt-cervinia/` and `docs/five-more-areas/screens/zermatt-cervinia/`.
 
+## Round 3 (Verifier D1-D7), see NOTES.md "Builder notes, round 3"
+- D1 Theodul Express: no OSM line to match (only Furggsattel Gletscherbahn, already used): stays undrawn, reason in NOTES. Open.
+- D2 done: 46 of 49 lifts show `estimate` on altitudes (terrain/OSM, operator publishes none).
+- D3 done: closure exercised by 5 trips that need Glacier Ride II: rides it 5 of 5 outside the window, never inside (detours +14 to +18 min, warning shown); town-to-town trips do not use it on either day, so the closure changes nothing for them. Outputs `checks/closure_inside.txt`, `closure_outside.txt`.
+- D4 done: Express 3.1 `rideDown`, hours of the combined timetable row.
+- D5 done for Findlerhof and Chez Vrony (own pages). Fluhalp not fetched, still unconfirmed.
+- D6 done as far as the app allows: both directions computed (`fix_links.py`), `t` = the longer; per-direction needs the shared request below.
+- D7 done: Breuil-Plan Maison cable car 08:30-16:50, gondola 08:45-16:00 (pairing by page order, confirm); Plateau Rosa drags/Testa/Gobba di Rollin have no hours on the page.
+- Shared fixes merged (CHF prefix, `daily`); `status.js` marks the Zermatt rows `daily: true`; card, Italian card and CHF box seen on the phone. Test added.
+- Build order now: build.py, fix_links.py, mk_region.py, assemble.py.
+
 ## Gaps
 - Live status not seen with live data on the page (harness blocks outside hosts); no live read of either site was made by the page.
 - 10 official lifts and 9 official runs not in OSM (NOTES.md, no guesses); Tasch shuttle out of scope.
@@ -17,8 +28,9 @@ Slug `zermatt-cervinia`, branch `area/zermatt-cervinia` (release branch merged i
 - Cervinia-side ski-day check splits the Cime Bianche gondola ride in three (3 lifts, expected 2); synthetic track, not investigated.
 
 ## Shared-code requests
-1. **Currency prefix overlap in the trip finder** (`trip.js` / CSS): the prefix in the price inputs is wider than the left padding for CHF, so "CHF" overlaps the first digit. Pad by symbol length.
-2. **Per-row "checked once a day" label** for daily-read lifts: the Zermatt cards still say "live from the lift company"; the once-a-day note is only in the hours text.
+1. (done by the Lead, merged) Currency prefix width.
+2. (done by the Lead, merged) Per-row daily label.
+2b. **Per-direction bus link time** (`template.html` link edges use one `t` for both ways): roads.json links now carry `tAB` / `tBA`; let the app use them (the Gornergrat to Express 1 bus is 1,110 s one way, 540 s the other).
 3. **skiday.js**: a gondola ride beside another lift line (Cime Bianche gondola next to the Plan Maison chair) may be split into several rides (see Gaps); worth a look.
 4. `db/api/index.mjs` `WX_AREAS` / `COND_AREAS` are single generated lines: if the merge conflicts, re-run `node db/sync_wx.mjs && node db/sync_conditions.mjs`.
 5. The `regions` table row holds one country (CH); the catalogue carries CH+IT through `countries`.
