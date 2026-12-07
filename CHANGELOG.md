@@ -3,6 +3,16 @@
 One entry per release, newest first. The number is in `source/app/version.json` and shows at the bottom of the profile
 page (the person button). How to number a release: `docs/RELEASING.md`.
 
+## 2.1 · 7 Dec 2026 · iPhone build 4
+
+Five more ski areas (each switched on by its database row, one at a time), and the shared code they needed.
+
+- New areas: Ischgl–Samnaun, Paradiski, Zermatt–Cervinia, Mayrhofen, Gudauri (Switzerland and Georgia join the country filter).
+- Swiss SLF and Valle d'Aosta avalanche bulletins; Georgia's Gudauri says "not rated" and shows no off-piste content.
+- Lift type "rack railway" (Gornergrat); app feature level 4, so older apps are asked to update for Zermatt–Cervinia only.
+- Lift closures for part of a season, CHF and lari price boxes, live status read once a day where an operator's terms require it.
+- Ski-day GPS wakes on movement after a stop (iPhone).
+
 ## 2.0 · 4 Dec 2026 · iPhone build 2
 
 The first numbered release. It covers everything live on this date (PRs #23, #25, #26 and before).
