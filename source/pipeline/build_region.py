@@ -113,7 +113,7 @@ def main():
     print(f"  OSM {ometa['elements']} elements ({ometa['endpoint']}, data as of {ometa['osm_base']})")
 
     lifts_off = R('lifts_official.json')
-    # build.json trainWays [{lift, ways: [OSM way ids]}]: rack railways (railway=rack, not aerialway, so not in the query above),
+    # build.json trainWays [{lift, ways: [OSM way ids]}]: rack railways (OSM railway=*, e.g. Gornergrat narrow_gauge + railway:rack=abt; not aerialway, so not in the query above),
     # fetched in one small cached query and drawn as lifts of type t. No key: no query, nothing changes.
     trains = []
     if cfg.get('trainWays'):

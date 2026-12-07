@@ -10,7 +10,7 @@ LIFT_T = {'gondola': 'g', 'cable_car': 'g', 'mixed_lift': 'g', 'funicular': 'g',
           'drag_lift': 's', 't-bar': 's', 'j-bar': 's', 'platter': 's', 'rope_tow': 's'}
 LIFT_SKIP = {'magic_carpet', 'goods', 'zip_line', 'station', 'pylon', 'yes', 'canopy'}
 SPEED = {'g': 5.0, 'c': 4.0, 's': 3.0, 't': 4.5}   # m/s, only for lifts with no published ride time (t: Gornergrat 9.3 km in 33 min)
-# Lift type t = rack railway (Gornergrat Bahn, Zermatt). OSM draws it as railway=rack, not aerialway, so the main query does not
+# Lift type t = rack railway (Gornergrat Bahn, Zermatt). OSM draws it as a railway (railway=narrow_gauge + railway:rack=abt), not aerialway, so the main query does not
 # return it: build.json trainWays [{lift: official name or number, ways: [OSM way ids]}] names its ways, build_region.py fetches
 # them in one small cached query and train_lines() joins them into one line. An official row is a train when its research
 # type is one of TRAIN_TYPES (or its type_letter is t); without a trainWays entry it is "missing-from-osm" like any lift.
