@@ -125,12 +125,13 @@ def links(transport, lifts, cfg, log):
         for k in ('id', 'live_id', 'intermaps_id', 'lumiplan_id'):
             if a.get(k) and str(a[k]) in by_id: L = [by_id[str(a[k])]]; break
         if not L:
-            one = find_lift(a['lift'])
-            L = [one] if one else [x for x in (find_lift(t) for t in re.split(r'\s*[/,]\s*', str(a['lift']))) if x]
+            one = find_lift(a.get('lift') or '')
+            L = [one] if one else [x for x in (find_lift(t) for t in re.split(r'\s*[/,]\s*', str(a.get('lift') or ''))) if x]
         names = list(dict.fromkeys(x['n'] for x in L))
-        if not names: log.append(('transport', 'lift', f"lift_access {a['lift']}: no such lift on the map")); continue
-        stops = {norm(x) for x in a['stop'].split(';') if x.strip()}
-        lines = [l.strip() for l in str(a['lines']).split(',') if l.strip()]
+        if not names: log.append(('transport', 'lift', f"lift_access {a.get('lift')}: no such lift on the map")); continue
+        if a.get('stop') is None: log.append(('transport', 'lift', f"lift_access {a.get('lift')}: no stop given"))   # was a crash (None.split)
+        stops = {norm(x) for x in (a.get('stop') or '').split(';') if x.strip()}
+        lines = [l.strip() for l in str(a.get('lines') or '').split(',') if l.strip()]
         groups.append(dict(lifts=names, stops=stops, lines=lines))
     def line_ids(lbl):
         """a label is a line's ref ("760", "Dorfbus") or its id or id prefix ("blu", "trepalle")"""
