@@ -16,6 +16,16 @@ Branch `area/obertauern` (from `release/areas-austria-italy` b47d91e), worktree 
 - Route check: 476 of 476 routes found (home to and from all 180 places, every lift both ends both ways, Tauernrunde both directions 80 / 119 min, bus links at 17:00), no islands. Fixes: Gnadenalm hut not drawn, dead-end village ski route and run 19a removed (`patches.json`).
 - Tests: `tests/areas/obertauern.test.mjs` (8 pass); full suite 204 pass / 7 fail = 4 known DB + 3 pending generated `db/api` copies (pass after `node db/sync_conditions.mjs` and `node db/sync_wx.mjs`, verified and reverted); `skiday_lap.mjs` PASS.
 
+## Round 3 fixes (done, 7 Dec 2026)
+- D1: Pernerlift (lift 17) closes 12:00 (research file, rebuilt `data.json` `cl`); geometry unchanged. 476 of 476 routes at 11:30 Vienna (0 warnings, circuit 80 / 119 unchanged); after 12:00 the 6 Pernerlift-dependent routes show the "no open way" note and Grünwaldkopf is routed by Gamsleiten 1.
+- D2: all 26 lifts `confirm` with `confirm_fields` base_m, top_m, closes (altitudes: aggregator; hours: one general rule); built rows `u: ['alt','hrs']`.
+- D3: "2027" typo in `research/transport.json` fixed (2026 pre-season sheet).
+- D5: bus first/last include school-day-only (S) and 19 Dec-only runs (01, 03); no per-time flags in the file, so documented in NOTES, not filtered.
+- D8: counter-clockwise 119 min is real (one-way lifts: ski down, ride other lifts); documented in NOTES.
+- Colours 2a, 2d, 3e, 4d: PDF not in the repo, stay official + `confirm`.
+- `checks/route_check.py` default clock corrected to a true 11:30 Vienna (Round 2 default was 12:30).
+- Not changed: VERIFY.md (the Verifier owns it); still open: D4 (save the PDF), D6, D7.
+
 ## Left (exact next steps)
 1. Resolve the 6 majority colour disagreements (re-read the panorama PDF at 2a, 2d, 3e, 4d, 10a, 14b or ask the operator).
 2. The one uphill-drawn run ("Gruenwaldkopf piste") in `run_facts.json`: check the OSM way direction.

@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 12:22 UTC by `python3 source/pipeline/build_region.py obertauern` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 12:30 UTC by `python3 source/pipeline/build_region.py obertauern` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -111,7 +111,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | roads.json | 6,761 |
 | patches.json | 968 |
 | runs_official.json | 345 |
-| lifts_official.json | 5,291 |
+| lifts_official.json | 6,216 |
 | forest.txt | 38,232 |
 
 ### Mismatch log
@@ -484,3 +484,13 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **Fixed after the checks:** (1) Gnadenalm hut: not drawn (`map: false`, island on the Untertauern side); (2) an unnamed village ski route (OSM 1356042188, easy, grooming backcountry) ended 137 m short of the Pernerlift base: two spots beside it (Lazy Flamingo Diner, Istan Bull) could not start any route; removed in `patches.json`; (3) run 19a (Uebungslift practice slope, OSM 1019706619 and 31015475): its lift is a magic carpet that is not drawn, so the run top was an island; removed in `patches.json` (official row kept in research; 76 of 78 official runs matched now). Run facts and slope grid re-made (268 runs, BEV).
 - **Tests:** `tests/areas/obertauern.test.mjs` (8 tests, pass). Full suite `node --test $(find tests -name '*.test.mjs')`: 212 tests, 204 pass, 7 fail, 1 skipped. The 4 known DB-only failures (catalogue, groups, daily, strava server) plus 3 that are only the pending generated copies in `db/api/index.mjs` (sync_conditions, sync_wx for this area's avalanche and weather points): verified by running `node db/sync_conditions.mjs` and `node db/sync_wx.mjs` (conditions + weather tests then 66 pass, 0 fail) and reverting `db/api/index.mjs` with `git checkout db`. The joint Check runs both syncs. `checks/skiday_lap.mjs`: PASS (2 lifts, 2 runs, village stop). `assemble.py` accepts the area (validation passes; its only Obertauern warning is the live adapter, which sits on `aust/shared`).
 - **Known limitation (shared code):** bus links carry no time of day: at 17:00 the router offers the Village Shuttle (last run 15:16) as well as Postbus 280.
+
+### Round 3 (7 Dec 2026): fixes after Verifier G (VERIFY.md, D1 to D8)
+- **D1 Pernerlift (lift 17) closes 12:00.** It is a valley feeder; obertauern.com (lift-systems page) gives 12:00. Set in `research/lifts_official.json` (every `closes[].time` of lift 17), rebuilt with `build.py`: `data.json` `cl` 16:00 to 12:00, `lifts_official.json` `lastRide` follows. Runs, huts and geometry identical to the Round 2 build, so `run_facts`/`slope_grid` were not re-run. Router/Day Planner check (`checks/route_check_result.txt`): at 11:30 Vienna 476 of 476 routes, no warnings, circuit 80 / 119 min unchanged; at 12:30 and 14:00 476 of 476 still found, the 6 routes that need Pernerlift carry the "no open way at this date and time" note, and Obertauern to Bottom of Grünwaldkopf is routed by Gamsleiten 1 instead (17 min, was 15). That is the intended effect.
+- **Check-clock correction.** The Round 2 default clock (epoch 1800012600000) was really 12:30 Vienna, not 11:30 (and 1800032400000 was 18:00, not 17:00). No lift hours differed in Round 2, so its numbers stand; `route_check.py` now defaults to 1800009000000 (11:30 Vienna).
+- **D2 Unconfirmed marks.** All 26 lifts now carry `confirm: true` and `confirm_fields: ['base_m','top_m','closes']` (plus a `confirm_note`) in `research/lifts_official.json`, the same shape the pipeline reads for the other areas (`regionkit/unconfirmed.py`). Built `lifts_official.json` rows have `u: ['alt','hrs']`, so the lift card shows both as unconfirmed. Reason: altitudes are aggregator values (skiresort.com, not the operator) and hours are the operator's one general rule (no per-lift table; from 19 Apr only some lifts run, not named).
+- **D3 Typo.** `research/transport.json` summary said "27 Nov - 11 Dec 2027"; now says the 2026 pre-season sheet 28 Nov - 12 Dec 2026 is in `extra_periods`.
+- **D5 Bus first/last times.** The `first`/`last` times in `research/transport.json` (06:03 at Radstadt, 08:33 at Schaidberg Talstation, last 18:48 etc.) include runs that do not go every day: `S` runs are school days only, `01` runs only 19 Dec - 14 Mar, `03` only 19 Dec - 29 Mar (see `every_note`). The sheet rows carry no per-time flags in the research file, so nothing could be filtered. Treat first/last as a hint only; routing uses the interval, and the router has no time of day for bus links.
+- **D8 Tauernrunde counter-clockwise 119 min vs clockwise 80: real, not a defect.** Re-run of the legs (11:30 and 12:30): clockwise every leg is one lift ride to the next summit (Plattenkar 12, Hundskogel 11, Seekarspitz 10, Zehnerkar 14). Counter-clockwise the same pairs are against the one-way lifts, so the router skis down and takes other lifts: Zehnerkar top to Panorama top 20 min = Grünwaldkopf + Panorama (the 14 min Zehnerkar gondola only goes up); Hundskogel to Plattenkar 20 = Anger + Plattenkar; Plattenkar to Gamsleiten 2 27 = Achenrain + Gamsleiten 1 + Gamsleiten 2; Seekarspitz to Hundskogel 19 = Schönalm + Hundskogel. Lift directions and ride order are as drawn; no wrong direction or missing walk found.
+- **Colours 2a, 2d, 3e, 4d (D4).** The verifier could not re-read these four: the panorama PDF is not in the repo (`source/reference/obertauern/` is missing). They stay as the official colour with `confirm`; the OSM majority disagreement remains open.
+

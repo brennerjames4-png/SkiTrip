@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 WT = pathlib.Path(__file__).resolve().parents[4]; R = WT / 'source'
 tj = os.environ.get('THREE_JS') or str(WT.parent.parent / 'mobile/node_modules/three/build/three.min.js')
 html = (R / 'app/index.html').read_text().replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', '<script>' + open(tj).read() + '</script>')
-html = html.replace('<head>', '<head><script>Date.now=()=>'+os.environ.get('CLOCK', '1800012600000')+';</script>', 1)   # default 2027-01-15 11:30 Vienna; CLOCK=<epoch ms> overrides (1800032400000 = 17:00, lifts shut)
+html = html.replace('<head>', '<head><script>Date.now=()=>'+os.environ.get('CLOCK', '1800009000000')+';</script>', 1)   # default 2027-01-15 11:30 Vienna (Pernerlift still open); CLOCK=<epoch ms> overrides (1800012600000 = 12:30, Pernerlift shut; 1800028800000 = 17:00, lifts shut)
 SITE = pathlib.Path(os.environ.get('OUT') or (R / 'shots/obertauern/_route')); SITE.mkdir(parents=True, exist_ok=True); (SITE / 'test.html').write_text(html)
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):

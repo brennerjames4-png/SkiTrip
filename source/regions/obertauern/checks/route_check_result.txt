@@ -1,5 +1,11 @@
-route_check.py, 7 Dec 2026, after the Round 2 fixes (clock Fri 15 Jan 2027 11:30 Vienna unless stated)
+route_check.py, 7 Dec 2026, after the Round 2 fixes (clock Fri 15 Jan 2027 12:30 Vienna in Round 2: the epoch was an hour late, see Round 3 below)
   --all --lifts --circuit --bus: 476 of 476 routes found, 0 failed, page errors none
   circuit clockwise 80 min (21+12+11+10+1+14+11), counter-clockwise 119 min (22+20+1+19+20+27+10)
   CLOCK=1800032400000 (17:00) --bus: 6 of 6 found; Schaidberg<->Kehrkopf 40 min, Schaidberg>Schrotteralmlift 40 min, Gamsleiten 1>Kehrkopf 38 min, all by bus
   before the fixes: 358 of 362 --all routes found (Gnadenalm hut; run 19a top; two village spots as origin)
+
+Round 3 (7 Dec 2026), after Pernerlift (lift 17) was set to close at 12:00 (data.json cl; geometry unchanged: runs and huts identical to the Round 2 build):
+  CLOCK=1800009000000 (Fri 15 Jan 2027 11:30 Vienna, now the default): --all --lifts --circuit --bus: 476 of 476 routes found, 0 failed, page errors none, 0 'no open way' warnings
+  circuit clockwise 80 min (21+12+11+10+1+14+11), counter-clockwise 119 min (22+20+1+19+20+27+10): unchanged
+  CLOCK=1800012600000 (12:30 Vienna) and 1800018000000 (14:00 Vienna): 476 of 476 found, 0 failed; the 6 routes that need Pernerlift carry the 'no open way at this date and time' note (normal-day route shown); every other route is identical; at 12:30 Obertauern > Bottom of Grünwaldkopf goes by Gamsleiten 1 (17 min) instead of Pernerlift + Zentral (15 min)
+  note: the Round 2 labels '11:30 Vienna' (1800012600000) and '17:00' (1800032400000) were really 12:30 and 18:00 Vienna; no lift hours were different then, so the Round 2 numbers stand
