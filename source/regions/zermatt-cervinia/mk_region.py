@@ -85,7 +85,7 @@ reg = {
  'difficulty': 'ch', 'liftOpenDefault': '08:30', 'season': {'start': '2026-10-24', 'end': '2027-05-02'},
  'avalanche': {'source': ['slf', 'aineva'], 'regionIds': ['CH-4222', 'CH-4224', 'IT-23-AO-20', 'IT-23-AO-24']},
  'weather': dict({k: main_pt[k] for k in ('lat', 'lon', 'elev', 'name')}, model='best_match', confirm=True, points=pts),
- 'gmSuffix': 'Zermatt, Switzerland', 'camera': {'tx': 0, 'tz': 900, 'r': 26000, 'rPhone': 40000, 'th': -0.45, 'ph': 0.92},
+ 'gmSuffix': 'Zermatt, Switzerland', 'camera': {'tx': 1500, 'tz': 800, 'r': 27000, 'rPhone': 45000, 'th': -0.45, 'ph': 0.92},
  'skirt': {'base': 2300, 'amp': 900, 'bumps': []}, 'defaults': {'walkRun': 'Theodulgletscher', 'from': 'Zermatt', 'to': 'Breuil-Cervinia'},
  'areas': [dict(a, dbName=a['name']) for a in areas], 'subAreas': subAreas, 'live': LIVE, 'showUnconfirmed': True, 'hidden': True, 'bookingTowns': bt,
  'seasonNote': 'Staged by sector: Breuil-Cervinia from 24 Oct 2026, Matterhorn Glacier Paradise from 1 Nov, Sunnegga–Rothorn, Gornergrat and Valtournenche from 28 Nov; closing 11 Apr (Sunnegga–Rothorn), 18 Apr (Gornergrat), 25 Apr (Valtournenche) and 2 May 2027 (glacier and Cervinia). The glacier link to Cervinia (Matterhorn Glacier Ride II) is closed 7 Jan to 26 Feb 2027, and the last ascent from Zermatt for Cervinia is 14:50 (to 29 Jan) or 15:20. Which Italian lifts open on 24 Oct was not published.',

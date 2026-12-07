@@ -1,29 +1,33 @@
-# Zermatt-Cervinia: builder handback (card F, 7 Dec 2026, round 1)
+# Zermatt-Cervinia: builder handback (card F, rounds 1 and 2, 7 Dec 2026)
 
-Slug `zermatt-cervinia`, branch `area/zermatt-cervinia` (release branch merged in, train lift type included). Hidden, nothing live.
+Slug `zermatt-cervinia`, branch `area/zermatt-cervinia` (release branch merged in: train type and closure support). Hidden, nothing live, nothing applied.
 
 ## Done (committed)
-- region.json (hidden, showUnconfirmed, CH+IT, ch/it schemes, CHF, 5 staged areas, 10 weather points, avalanche SLF+AINEVA, 3 booking towns with level split), build.json (incl. `trainWays`), patches.json (2 nameRuns), build.py (full-planet Overpass list; Kumme chain), prep_research.py (re-runnable research edits), mk_region.py, find_train.py, all pipeline outputs, run_facts.json, slope.json, NOTES.md (build report + builder notes).
-- Counts: runs 74 of 83 official matched (445 pieces); lifts 49 drawn of 59 official rows (incl. Gornergrat rack railway, type t, 9,292 m); huts 46; spots 59 placed; bus links 3 + walk 3 (Elektrobus 571/572); buildings 2,736; 50 m grid, 151k nodes.
-- Routing proven both ways on the page's own router (5 Mar 2027): Zermatt to Cervinia 1 h 19, Cervinia to Zermatt 1 h 06, Valtournenche to/from Cervinia 51/55 min; 49 of 49 lifts reachable and back (`checks/islands.txt`).
-- `assemble.py` validation passes.
+- Round 1: region.json, build.json (incl. `trainWays`), patches.json, build.py, prep_research.py, mk_region.py, find_train.py, all pipeline outputs, run_facts.json, slope.json, NOTES.md.
+- Round 2: live adapter (f9ef1d3, fix 10d90c7); closure check + seed SQL (9cec4c3); skiday_lap check, camera and walk start (7647282); shots script, fixture, screenshots, db/api sync, NOTES/STATUS (last commit).
+- Counts: runs 74 of 83 official matched (445 pieces); lifts 49 drawn of 59 official rows (incl. Gornergrat rack railway, type t); huts 46; spots 59; towns 3; bus links 3 + walk 3; buildings 2,736; seed 108 places.
+- Routing (the page's router): all 49 lifts reachable both ways inside (15 Jan 2027) and outside (5 Mar 2027) the 7 Jan-26 Feb closure; Zermatt to Cervinia 1 h 19, Cervinia to Zermatt 1 h 06 on both days (neither uses Glacier Ride II); Valtournenche to/from Cervinia 51/55 min. Closure test: Zermatt to the Testa Grigia end of Glacier Ride II is 55 min outside (rides it down) and 1 h 09 inside (skis to Plateau Rosa, Testa drag, walk) with the warning "closed 7 Jan-26 Feb: maintenance".
+- Tests: 187 pass, 4 fail = the known pg failures. `tests/live/zermatt-cervinia.test.mjs` 7 pass. `db/sync_live_parsers.mjs --check` up to date; `db/sync_wx.mjs` and `db/sync_conditions.mjs` run (db/api/index.mjs carries this area).
+- Skiday check PASS (Zermatt side). Screenshots: `source/shots/zermatt-cervinia/` and `docs/five-more-areas/screens/zermatt-cervinia/`.
 
-## Left for round 2
-1. Live adapter (separate commit): Italian side cervinia.it every 10 min (`impianti.SECTEUR[]`), Zermatt side matterhornparadise.ch `facility-tab` once a day with credit (Paradiski daily pattern); parsers, fixtures (one fresh GET each), tests, `node db/sync_live_parsers.mjs` and `--check`; `region.json live`.
-2. Seed SQL (`node db/gen_seed.mjs zermatt-cervinia ...`, not applied); `checks/skiday_lap.mjs`.
-3. Screenshots at iPhone size (overview, run card, hut card, Day Planner, Advanced Plus brief); camera values are a first guess (`r 24000`, `rPhone 38000`); `defaults.walkRun` is empty and `from`/`to` are town names: check in the app.
-4. Section 2 checklist evidence in NOTES.md; check weather `best_match` model; Cervinia/Valtournenche hours (12-hour style, undated) and the Zermatt per-lift hours against the page.
-5. Verify the app shows the Gornergrat "Rack railway" card and the three town cards; Täsch not built.
+## Gaps
+- Live status not seen with live data on the page (harness blocks outside hosts); no live read of either site was made by the page.
+- 10 official lifts and 9 official runs not in OSM (NOTES.md, no guesses); Tasch shuttle out of scope.
+- "No blacks" and "Easiest" route modes, My places, apres check, route home, plans and pins, offline `sw.js`, iOS bundle: not exercised.
+- Cervinia-side ski-day check splits the Cime Bianche gondola ride in three (3 lifts, expected 2); synthetic track, not investigated.
 
 ## Shared-code requests
-1. **Mid-season lift closure.** `liftOpen(L, day)` (template.html ~l.700) knows one season window per lift. Glacier Ride II (the Zermatt-Cervinia link) is closed 7 Jan to 26 Feb 2027: the data carries `closed: [{from,to,why,source}]` on the lifts_official row (inert). Request: read `closed` in `liftOpen` (and the card season text), so the router and the Day Planner do not cross the link on those dates; the last ascent from Zermatt for Cervinia (14:50 / 15:20) would need a per-lift last-ride-for-link rule, otherwise it stays a note. Until then a person routed across the link in Jan/Feb gets a plan that cannot be done.
-2. `rideDown` is set by hand on two-way glacier lifts; fine as is.
-3. Backlog items 1 (osm_id chains: Kumme CHAIN in build.py) and 3 (lunch breaks) apply here too.
+1. **Currency prefix overlap in the trip finder** (`trip.js` / CSS): the prefix in the price inputs is wider than the left padding for CHF, so "CHF" overlaps the first digit. Pad by symbol length.
+2. **Per-row "checked once a day" label** for daily-read lifts: the Zermatt cards still say "live from the lift company"; the once-a-day note is only in the hours text.
+3. **skiday.js**: a gondola ride beside another lift line (Cime Bianche gondola next to the Plan Maison chair) may be split into several rides (see Gaps); worth a look.
+4. `db/api/index.mjs` `WX_AREAS` / `COND_AREAS` are single generated lines: if the merge conflicts, re-run `node db/sync_wx.mjs && node db/sync_conditions.mjs`.
+5. The `regions` table row holds one country (CH); the catalogue carries CH+IT through `countries`.
 
 ## Owner questions
-1. Zermatt e-bus fare unconfirmed (municipal site blocks bots): ask Elektrobusbetrieb Zermatt (+41 27 967 45 68).
-2. Cervinia / Valtournenche 2026/27 shuttle timetable and fare: ask Cervino S.p.A. (+39 0166 94 43 11) or Arriva Aosta; no Italian bus link until then.
-3. Zermatt nightly price default: the 100 +/- 30 CHF default is low for Zermatt; no sourced figure, so none set.
-4. Confirm the English name of the Valle d'Aosta avalanche office (SLF.md).
-5. Theodul Express and Skilift Plateau Rosa (Glacier Paradise): which OSM lines they are (not found); the ZBAG timetable's Hirli / Theodul Express columns are read by position.
-6. Pre-season check: which Italian lifts open on 24 Oct, and Hohtälli-Rote Nase (timetable says depends on snow, Wikipedia says closed).
+1. Zermatt nightly price: the 100 +/- 30 CHF default is low for Zermatt; the research has no sourced nightly price, so `tripPrice` is not set.
+2. Zermatt e-bus fare unconfirmed (municipal site blocks bots): Elektrobusbetrieb Zermatt (+41 27 967 45 68).
+3. Cervinia / Valtournenche 2026/27 shuttle timetable and fare: Cervino S.p.A. (+39 0166 94 43 11) or Arriva Aosta; no Italian bus link until then.
+4. Confirm the English name of the Valle d'Aosta avalanche office.
+5. Which OSM line is the Zermatt list's "Skilift Plateau Rosa" (likely one of Plateau Rosa 1/2/3) and where are Theodul Express, Gobba di Rollin (lift) and Desert.
+6. Pre-season: which Italian lifts open on 24 Oct; Hohtalli-Rote Nase (timetable says depends on snow, Wikipedia says closed).
+7. Is the Glacier Ride II closure (7 Jan-26 Feb) still current at the start of the season (source: ZBAG timetable PDF)?

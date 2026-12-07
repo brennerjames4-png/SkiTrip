@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 04:52 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 04:59 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -167,7 +167,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | roads.json | 13,337 |
 | patches.json | 803 |
 | runs_official.json | 357 |
-| lifts_official.json | 25,562 |
+| lifts_official.json | 25,796 |
 | forest.txt | 201,824 |
 
 ### Mismatch log
@@ -530,7 +530,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **Run names/colours:** research rows 5, 5a, 83, 84, 87 had empty name or colour; filled from the saved cervinia.it list sample (confirm). 74 of 83 official runs matched; 445 map pieces (the Zermatt official list has only 25 runs, so most Zermatt runs are OSM-named, kept with OSM colour). Two `nameRuns` in patches.json (Gran Sometta 11, Ventina Gletscher 84). Not in OSM: Testa Grigia 80.1, Rotweng oben, 6a Testa-Bontadini, 5 Plan Maison-Cervinia, 5a, "bassa", Snowpark (Cervinia), two Cervinia "percorso battuto" ski routes, run lengths unpublished by both operators.
 - **Lifts:** 49 drawn of 59 official rows (58 research rows; the Findelbahn row is split into its two OSM chairs, same hours). OSM way id per lift decided by hand (`OSM_ID` in prep_research.py). Kumme is two OSM sections joined by `build.py` CHAIN. Gornergrat Bahn drawn as a rack railway (lift type t) from 39 OSM ways of ONE track (`find_train.py`, `build.json trainWays`; 9,292 m drawn against 9,339 m official). Not drawn (no OSM line): Theodul Express, Leisee-Shuttle, Wollipark carpet, Tappeto Cretaz, Tappeto Plan Maison, Gobba di Rollin, Skilift Plateau Rosa (Glacier Paradise), Snowpark lift (Glacier Paradise), Désert, Snowpark (Valtournenche).
 - **Two-way glacier lifts:** Matterhorn Glacier Ride I and II and Hohtälli–Rote Nase get `rideDown: true` (operator timetable lists a last descent for Ride I; pass pages sell the Glacier Paradise to Testa Grigia descent). Without it the router found no way from Zermatt to Cervinia.
-- **Glacier Ride II closure 7 Jan to 26 Feb 2027:** stored as `closed: [{from,to,why,source}]` on the lift row and in the card text/season note. **The app has no mid-season closure yet** (a lift has one season window, hours ranges only): until a shared change reads `closed`, the router still sends people over the link on those dates (request in STATUS.md). Last ascent from Zermatt for Cervinia (14:50 to 29 Jan, 15:20 from 30 Jan) is in the area notes; it is not a per-lift field.
+- **Glacier Ride II closure 7 Jan to 26 Feb 2027:** stored as `closed: [{from,to,why:'maintenance',source}]` on the lift row (prep_research.py `CLOSURE`; source: ZBAG winter timetable PDF). `build_region.py` copies it to `lifts_official.json`, `liftOpen` honours it (shared closure support, merge ec8cd00); card and route warning read "closed 7 Jan-26 Feb: maintenance". A live feed status still wins over the calendar. Proof in the Routing section.
 - **Weather:** 10 points snapped to OSM stations (`weather_snap.json`; Zermatt, Sunnegga, Rothorn, Gornergrat, Furi, Schwarzsee, Trockener Steg, Plateau Rosa, Breuil-Cervinia, Valtournenche), elevations from OSM station tags or the terrain, model `best_match` (as Ischgl and Paradiski; not checked against Open-Meteo for the Alps).
 - **Avalanche:** `["slf","aineva"]`, `CH-4222`, `CH-4224` (SLF.md: Gornergrat, Trockener Steg and Glacier Paradise are in CH-4224), `IT-23-AO-20` (Cervinia, Plan Maison, Plateau Rosa), `IT-23-AO-24` (Valtournenche). `assemble.py` validates ownership (passes). Polygons not checked beyond SLF.md and the research's name checks.
 - **Terrain:** swissALTI3D for the Swiss side, GLO-30 elsewhere and for runs crossing the border (approximate), per TERRAIN.md (`BEST['zermatt-cervinia']`).
@@ -539,7 +539,59 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Routing (checks/islands.py, the page's own router, Fri 5 Mar 2027 09:00 Zurich, outside the closure)
 All 49 drawn lifts reachable from the Zermatt hub and back; all three towns both ways. Zermatt to Breuil-Cervinia 1 h 19; Breuil-Cervinia to Zermatt 1 h 06; Valtournenche to Breuil-Cervinia 51 min; Breuil-Cervinia to Valtournenche 55 min; Zermatt to Valtournenche 1 h 30; Valtournenche to Zermatt 1 h 28. Output in `checks/islands.txt`.
-**Not yet:** the same check on a day inside 7 Jan to 26 Feb (the router cannot know the closure until shared code reads `closed`).
+**Closure test (round 2, after the merge and a rebuild; `checks/islands_inside_closure.txt` = Fri 15 Jan 2027 09:00, inside; `checks/islands.txt` = Fri 5 Mar 2027, outside):** 49 of 49 lifts reachable both ways on both days; the three towns both ways on both days. The two cross-border trips do not use Glacier Ride II on either day (Zermatt to Cervinia rides Matterhorn Express 1, 2, 3.2 and Glacier Ride I, then skis Gobba di Rollin / Ventina to Cervinia, 1 h 19 both days; Cervinia to Zermatt rides the Plan Maison gondolas to Plateau Rosa and skis run 6 / 71 / 66 to Furi, 1 h 06 both days), so the closure does not change them. The closure test itself: from Zermatt to the Testa Grigia end of Glacier Ride II. Outside the window: 55 min, the route rides Glacier Ride II down from Glacier Paradise. Inside: 1 h 09, the router skis Gobba di Rollin / Kilometro Lanciato to Plateau Rosa, takes the Testa drag lift and walks, and says "Matterhorn Glacier Ride II ... isn't running on Fri 15 Jan (closed 7 Jan-26 Feb: maintenance)". Last-ride times also differ by season date (Matterhorn Express 1 last ride 16:50 inside, 17:30 outside).
 
-### Gaps (round 1)
-Live adapter, seed SQL, `checks/skiday_lap.mjs`, screenshots, day-planner and Advanced Plus checks, section 2 checklist evidence: not done yet (see STATUS.md).
+## Builder notes, round 2 (8 Dec 2026 session of 7 Dec)
+
+### Live status (own commit f9ef1d3, fix 10d90c7)
+- Italian side: cervinia.it `impianti` page every 10 minutes, parsed by `cervinoImpianti` (reads the `window.__NUXT__` payload by mapping function parameters to call arguments, never by evaluating it); only the CERVINIA IMPIANTI, CERVINIA PISTE and VALTOURNENCHE sectors are used (Liaison, Champoluc-type and Torgnon sectors are other companies). Closed code F; unknown codes are no information, never open. Hours are shown as published.
+- Zermatt side: matterhornparadise.ch `facility-tab` pages (3000412 Gornergrat, 3000415 Sunnegga-Rothorn, 3000416 Glacier Paradise) read **once a day by the trip API only** (after 09:45 Zurich, 2 tries, 60 min retry; needs at least 15 lifts), stored under its own `live_reads` key and appended to the 10-minute reading by the API. The page never contacts matterhornparadise.ch. The Zermatt copy on cervinia.it is deliberately not used (the terms restrict reuse). Rack railway: four leg rows (Zermatt-Riffelalp ... Rotenboden-Gornergrat) become one reading for the Gornergrat Bahn.
+- Credits are in `region.json live.credit` (both operators named, "checked once a day" for Zermatt); the app shows them in the help text/status line.
+- Tests: `tests/live/zermatt-cervinia.test.mjs`, 7 tests (parsers on real 7 Dec 2026 captures, matching on the built area, the two rates, no literal closing script tag), fixtures in `tests/live/fixtures/`. `node db/sync_live_parsers.mjs --check`: up to date. `node db/sync_wx.mjs` and `node db/sync_conditions.mjs` run (the trip API copy of the weather points and avalanche settings now includes this area).
+- **A bug found and fixed:** `live_parsers.js` is inlined into `<script type="text/x-skitrip">` by `assemble.py`; a literal closing script tag in a string (my first version) ended the block early and the whole page failed to load. Now written as `'</scr'+'ipt>'`, with a test.
+- Not tested: the live engine against the real sites from the page (the harness blocks outside requests); the cards were not seen with live data.
+
+### Weather
+Open-Meteo `best_match`, one request per point on 7 Dec 2026 (48 hourly values of temperature, snowfall, precipitation, wind, cloud cover, freezing level): all 10 points returned full data (no nulls) and the returned elevation equals the one sent (the app sends `elevation`, so the model is corrected to the station height). Model left at `best_match` (no area-specific model checked). Result is "complete data", not an accuracy test.
+
+### Camera, defaults, price
+- Camera set by looking at overview shots: `tx 1500, tz 800, r 27000, rPhone 45000` (all three villages and the Gornergrat/Rothorn cluster in view on a phone). `defaults.walkRun = "Theodulgletscher"` (walk mode starts on that glacier run, seen in a shot); `from` Zermatt, `to` Breuil-Cervinia.
+- Price: the research (`area_info.json`, trip-finder docs) has no nightly accommodation price in CHF (only lift-pass prices), so `tripPrice` is **not** set: the app default 100 +/- 30 CHF per person stays and is an owner question.
+
+### Unmatched lifts and runs (retry from the cached OSM, no new Overpass query)
+The cached query already returns every `way[aerialway]` and `way[piste:type]` in the box, so a missing line is not tagged in OSM. Names, refs and tags searched again: nothing new matched unambiguously. Theodul Express, Gobba di Rollin (lift), Désert and the Leisee shuttle have no OSM aerialway line. "Skilift Plateau Rosa (Matterhorn Glacier Paradise)" is most likely one of OSM's Plateau Rosa 1/2/3 t-bars (X4, X5, X3) that the Cervinia list already matches; not guessed which. The unmatched official run "Plan Maison - Cervinia" (5) is a duplicate row of "Plan Maison-Cervinia" (also run 5, matched to OSM ways 57871629 etc.). Carpets (Tappeto Cretaz, Tappeto Plan Maison, Wollipark, snowparks) exist in OSM as magic_carpet ways but the pipeline does not draw carpets. Runs 5a, bassa, Rotweng oben (OSM has one Rotweng way, ref 11), Testa-Bontadini 6a, Testa Grigia 80.1, the two Percorso battuto rows and Snowpark have no matching OSM line. Nothing was drawn by guess.
+
+### Tasch shuttle
+Out of scope: Tasch (the rail/car park below Zermatt, 5 km north) is outside the box and has no lift; no `Tasch` town or link was built.
+
+### Seed SQL, ski-day check
+- `db/seed_zermatt_cervinia.sql` (108 places: 46 huts, 59 spots, 3 towns; 5 areas; re-runnable; NOT applied; the regions row holds CH, the first of CH+IT).
+- `checks/skiday_lap.mjs`: **PASS** on the Zermatt side (Sunnegga-Blauherd then Patrullarve; 2 lifts, 2 runs, stop at Buffet Bar Sunnegga; `checks/skiday_lap.txt`). On the Cervinia side (Plan Maison chair then the Cime Bianche gondola) the second ride is split in three by a 59 s stretch classified as "other" and counted as 3 lifts instead of 2 (informational line in the same file). Not investigated: `skiday.js` is shared; the track is synthetic (altitude follows the cable, positions on the lift line, 5 m/s).
+
+### Tests
+`node --test "tests/**/*.test.mjs"`: 187 pass, 4 fail = the known pg failures (catalogue, groups, live/daily, strava/server), same as BASELINE.md.
+
+### Screenshots (iPhone size 390 x 844, assembled page, Fri 5 Mar 2027 09:00 Zurich; `checks/shots.py`)
+In `source/shots/zermatt-cervinia/` (git-ignored; phone-overview, -run, -runit, -hut, -hutit, -rail, -plan, -trip, -brief); three small ones in `docs/five-more-areas/screens/zermatt-cervinia/`. Looked at all nine:
+- Run card, Swiss side (61 Skiweg): Red, intermediate, gradient "measured on survey terrain data". Italian side (7.0 Ventina Goillet): Red, intermediate, gradient "(approximate)": both schemes read correctly; Swiss yellow descents draw as orange dashed ski routes.
+- Hut cards: Chez Vrony (Swiss) and Rocce Nere (Italian) show hours (unconfirmed), description, phone.
+- Gornergrat card: "Rack railway", 5,266 ft to 10,135 ft, 33 min ride, "Runs 08:24-20:03 (unconfirmed) open today (season 15 Nov-29 Mar)".
+- Day Planner: a plan (11 mi, 7,989 ft down, 15 lift rides, lunch at Rifugio Guide del Cervino). Advanced Plus brief (fixture `tests/conditions/fixtures/zermatt-cervinia-calm.json` = the real 6 Dec 2026 SLF bulletins for CH-4222 and CH-4224 and AINEVA IT-23-AO-20 and -24, cut from the existing `slf-caamlv6.json` and `it23-caamlv6.json`): after accepting the rules, danger 2 and "Danger differs across the area: Zermatt 2, Monte Rosa ..." with both SLF and AINEVA credited.
+- Trip finder: the prices read CHF ("CHF 140-CHF 260 a night for the group"). **One visual bug (shared code):** the currency prefix in the two price boxes is wider than the input's left padding, so "CHF" overlaps the first digit ("CH 100" / "+- CHF80"). `trip.js`/CSS pads for a one-character symbol.
+
+## Section 2 checklist (evidence)
+- [x] 3D terrain, Overview / Walk / Follow: overview and walk shots (walk on Theodulgletscher); Follow not shot separately. Swiss side swissALTI3D, rest GLO-30 (approximate).
+- [x] Runs from OSM against the official list: 74 of 83 official rows drawn, 9 not in OSM (listed above); 445 pieces; colours by scheme.
+- [x] Lifts: 49 of 59 official rows drawn (type, altitudes, ride minutes, last ride, direction): 3 reversed in OSM fixed, 5 of 6 stations within 15 m. 10 not drawn (see above). Rack railway type t with 39 track ways.
+- [x] Run cards (number, colour, length, drop, gradient, sun window): Swiss and Italian shots.
+- [x] Direction arrows, route focus, poles, trees, cabins: seen in overview, run, route shots (not tested one by one).
+- [x] Villages: OSM buildings and streets for Zermatt, Breuil-Cervinia, Valtournenche (2,736 buildings).
+- [x] Huts and apres (46), town spots (59), layers separate; hut cards viewed (Swiss and Italian).
+- [x] Routing graph: quickest route both ways between all three villages; island test 49 of 49; lift hours; closure test inside and outside 7 Jan-26 Feb. [ ] "No blacks" and "Easiest" modes not run.
+- [x] Live status: adapter, parsers on real captures, trip API sources, daily rule, tests. [ ] Not seen with live data on the page; Zermatt cards still say "live from the lift company" with the once-a-day note only in the hours text (shared-code request in STATUS.md).
+- [x] Weather points (10) and model checked with Open-Meteo (full data); the chip reads "unavailable" in the offline harness.
+- [x] Advanced Plus brief with both services (fixture); Day Planner plan.
+- [x] Ski day check PASS (Zermatt side); Cervinia-side gondola split noted.
+- [x] GPS "inside the mapped area" uses `bbox` (45.85-46.04 N, 7.59-7.82 E). [ ] `gpsExclude` not set: the box takes in no unwanted terrain that was noticed (Italian Valle d'Aosta side below Valtournenche is inside the box and mapped).
+- [ ] My places, apres check, route home, plans and pins in the trip DB, offline (`sw.js`) and the iOS bundle: not exercised.
+- [x] Catalogue entry via `assemble.py` (area listed, hidden) and seed SQL (not applied).
