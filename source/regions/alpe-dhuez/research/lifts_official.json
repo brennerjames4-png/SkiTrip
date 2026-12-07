@@ -1,0 +1,3198 @@
+{
+ "area": "alpe-dhuez",
+ "checked": "2026-12-07",
+ "timezone": "Europe/Paris",
+ "method": "Operator pages read: skipass.alpedhuez.com blog 'Ouverture du domaine' (season dates per sector, links, first lifts of the day, 39 lifts open on 5 Dec), the Pic Blanc booking page, the official 2025/26 piste map PDF (lift names and the lift-type legend). The operator's live lift-hours page (skipass.alpedhuez.com/horaires-remontees-mecaniques/) is only an iframe of live.aten-altitude.com, whose robots.txt says Disallow: / for everyone, so it was NOT read and not worked around: no regular or per-lift hours from the operator. Lift list, type, length, seats and year come from skiresort.com (aggregator, 68 lifts); altitudes from Peakvisor (aggregator, source of numbers not stated, filtered for impossible slopes); first-week hours from guide-ski.fr (media). Names were checked against the official map. Operator says 67 lifts; this file has 69 rows (68 aggregator rows plus Ecole 2), see count.official_totals_check.",
+ "count": {
+  "lifts_total": 69,
+  "by_type": {
+   "funicular": 3,
+   "cable car": 3,
+   "gondola": 20,
+   "chair": 15,
+   "drag": 18,
+   "magic carpet": 10
+  },
+  "by_sub_area": {
+   "Villard-Reculas": 2,
+   "Alpe d'Huez": 32,
+   "Oz-Vaujany": 21,
+   "Pic Blanc (summit access)": 4,
+   "Auris-en-Oisans": 10
+  },
+  "with_hours": 18,
+  "with_altitudes": 57,
+  "with_length": 61,
+  "with_seats": 36,
+  "with_ride_min": 0,
+  "official_totals_check": "operator figure 67 lifts (guide-ski.fr quoting the operator's count); skiresort.com 68 current rows (this file has Ecole 2 from the official map/Peakvisor, which skiresort lacks, and splits no row); 39 lifts open 5 Dec per operator blog; Peakvisor lists 67 rows with different splits (Pic Blanc 3, Ecole 2, Tapis Olmet)"
+ },
+ "lifts": [
+  {
+   "num": null,
+   "name": "Ascenseur Incliné Villard Reculas",
+   "name_ascii": "Ascenseur Incline Villard Reculas",
+   "sub_area": "Villard-Reculas",
+   "region": "Espace Alpe d'Huez",
+   "type": "funicular",
+   "type_letter": "g",
+   "official_type": "Funicular (inclined lift)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 100,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 20,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Villard-Reculas 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1989,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+   ],
+   "notes": [
+    "no altitudes found on an official page; not listed on Peakvisor"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Liaison Pôle Loisirs",
+   "name_ascii": "Liaison Pole Loisirs",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "funicular",
+   "type_letter": "g",
+   "official_type": "Funicular (inclined lift)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 68,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 18,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2012,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+   ],
+   "notes": [
+    "no altitudes found on an official page; not listed on Peakvisor",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Ascenseur de l'Eau d'Olle Express",
+   "name_ascii": "Ascenseur de l'Eau d'Olle Express",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "funicular",
+   "type_letter": "g",
+   "official_type": "Funicular (inclined lift)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 85,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 15,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2022,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+   ],
+   "notes": [
+    "no altitudes found on an official page; not listed on Peakvisor",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Vaujany-Alpette",
+   "name_ascii": "Vaujany-Alpette",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": "Aerial tramway",
+   "base_m": 1231,
+   "top_m": 2045,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 2464,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 160,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:35",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1990,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Alpette-Rousses",
+   "name_ascii": "Alpette-Rousses",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": "Aerial tramway",
+   "base_m": 2045,
+   "top_m": 2801,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1644,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 160,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:10",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:10",
+     "time": "16:10",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1990,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Pic Blanc",
+   "name_ascii": "Pic Blanc",
+   "sub_area": "Pic Blanc (summit access)",
+   "region": "Espace Alpe d'Huez",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": "Aerial tramway (called Pic Blanc 3 on the official piste map)",
+   "base_m": 2613,
+   "top_m": 3307,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 2130,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 70,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:15",
+     "time": "15:30",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Telepherique du Pic Blanc / Marmottes 3'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2025,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor 2613-3307 m; operator booking page says the cable car leaves from 2,700 m and the summit is 3,330 m: conflict, check",
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Marmottes 3",
+   "name_ascii": "Marmottes 3",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Funitel",
+   "base_m": 2766,
+   "top_m": 3067,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 788,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 33,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:15",
+     "time": "15:30",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Telepherique du Pic Blanc / Marmottes 3'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2004,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Télécentre",
+   "name_ascii": "Telecentre",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Cage lift (aggregator label)",
+   "base_m": 1779,
+   "top_m": 1861,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 795,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 24,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1982,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Pic Blanc 1",
+   "name_ascii": "Pic Blanc 1",
+   "sub_area": "Pic Blanc (summit access)",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Bicable gondola",
+   "base_m": 1862,
+   "top_m": 2102,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1550,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 23,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:30",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Pic Blanc 1 et 2'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2024,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Pic Blanc 2",
+   "name_ascii": "Pic Blanc 2",
+   "sub_area": "Pic Blanc (summit access)",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Bicable gondola",
+   "base_m": 2102,
+   "top_m": 2609,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 2000,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 23,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:30",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Pic Blanc 1 et 2'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2024,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "L'Alpette",
+   "name_ascii": "L'Alpette",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola (map: TC Alpette)",
+   "base_m": 1373,
+   "top_m": 2049,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1950,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 12,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:25",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Poutran / Alpette (Oz)'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1988,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Rif Nel",
+   "name_ascii": "Rif Nel",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola (replaced the Rif Nel Express hybrid lift)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1684,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "08:45",
+     "time": "17:00",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Rif Nel Express'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2025,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor 'Rif Nel 1' 1812-1917 m is too small for a 1684 m gondola; not used",
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Poutran 1",
+   "name_ascii": "Poutran 1",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1520,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:25",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Poutran / Alpette (Oz)'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2025,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor gives 1346-2102 m, which looks like Poutran 1 and 2 merged; not used",
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Poutran 2",
+   "name_ascii": "Poutran 2",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1100,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:25",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr line 'Poutran / Alpette (Oz)'"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2025,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "no altitudes found on an official page; Peakvisor lists none",
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Huez Express",
+   "name_ascii": "Huez Express",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": 1468,
+   "top_m": 1775,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1200,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "08:00",
+     "time": "18:00",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr lists 'Huez Express / Alpe Express' as one 08:00-18:00 line"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2022,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Eau d'Olle Express",
+   "name_ascii": "Eau d'Olle Express",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola (valley access from Allemond to Oz)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2844,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "08:30",
+     "time": "18:00",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2020,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/"
+   ],
+   "notes": [
+    "no altitudes found on an official page; Peakvisor lists none"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Alpe Express",
+   "name_ascii": "Alpe Express",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": 1779,
+   "top_m": 1808,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 878,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "08:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "08:00",
+     "time": "18:00",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. guide-ski.fr lists 'Huez Express / Alpe Express' as one 08:00-18:00 line"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2018,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Vaujany-Enversin",
+   "name_ascii": "Vaujany-Enversin",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": 1125,
+   "top_m": 1234,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 574,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 8,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2017,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Marmottes 2",
+   "name_ascii": "Marmottes 2",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": 2333,
+   "top_m": 2759,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1474,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2000,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Villette-Montfrais",
+   "name_ascii": "Villette-Montfrais",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": 1290,
+   "top_m": 1656,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 883,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1987,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Vaujany-Villette",
+   "name_ascii": "Vaujany-Villette",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Monocable gondola",
+   "base_m": 1230,
+   "top_m": 1290,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 900,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1987,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Le Signal",
+   "name_ascii": "Le Signal",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Combined lift (8-seat chair + 10-seat gondola, telemixte)",
+   "base_m": 1866,
+   "top_m": 2111,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 758,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:45",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "seats_note": "8-seat chairs alternate with 10-seat gondola cabins",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2016,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Les Jeux",
+   "name_ascii": "Les Jeux",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Combined lift (8-seat chair + 10-seat gondola, telemixte)",
+   "base_m": 1864,
+   "top_m": 2093,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1355,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "seats_note": "8-seat chairs alternate with 10-seat gondola cabins",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2013,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Les Sures",
+   "name_ascii": "Les Sures",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Combined lift (6-seat chair + 10-seat gondola, telemixte)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 683,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "seats_note": "6-seat chairs alternate with 10-seat gondola cabins",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2022,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+   ],
+   "notes": [
+    "no altitudes found on an official page; not listed on Peakvisor"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Clos Giraud",
+   "name_ascii": "Clos Giraud",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Combined lift (6-seat chair + 10-seat gondola, telemixte)",
+   "base_m": 1684,
+   "top_m": 2051,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 2450,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "seats_note": "6-seat chairs alternate with 10-seat gondola cabins",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2020,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Marmottes 1",
+   "name_ascii": "Marmottes 1",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Combined lift (6-seat chair + 6-seat gondola, telemixte)",
+   "base_m": 1810,
+   "top_m": 2332,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 2157,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:30",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "seats_note": "6-seat chairs alternate with 6-seat gondola cabins",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2021,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Chalvet Express",
+   "name_ascii": "Chalvet Express",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat detachable chairlift",
+   "base_m": 1590,
+   "top_m": 2217,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1463,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2021,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Fontfroide",
+   "name_ascii": "Fontfroide",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat detachable chairlift",
+   "base_m": 1700,
+   "top_m": 2145,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1291,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2011,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Romains",
+   "name_ascii": "Romains",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat detachable chairlift",
+   "base_m": 1812,
+   "top_m": 2142,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1109,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2005,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Le Villarais",
+   "name_ascii": "Le Villarais",
+   "sub_area": "Villard-Reculas",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chairlift (to become a 10-seat gondola: see flags)",
+   "base_m": 1555,
+   "top_m": 2101,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1890,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:40",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Villard-Reculas 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1997,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Louvets",
+   "name_ascii": "Louvets",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chairlift",
+   "base_m": 1700,
+   "top_m": 1864,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 856,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1992,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Auris Express",
+   "name_ascii": "Auris Express",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chairlift",
+   "base_m": 1601,
+   "top_m": 1861,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1787,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:45",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1991,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Alpauris",
+   "name_ascii": "Alpauris",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chairlift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1437,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "opens": "09:00",
+     "time": "16:20",
+     "note": "provisional first-week hours, programme of 1 Dec 2026 as reported by guide-ski.fr (media, not the operator page); may change. "
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1988,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor gives 1801-1803 m, which does not fit the 1437 m length; not used",
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "La Grande Sûre",
+   "name_ascii": "La Grande Sure",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat fixed-grip chairlift",
+   "base_m": 1768,
+   "top_m": 2113,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 819,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2016,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Lombards",
+   "name_ascii": "Lombards",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat fixed-grip chairlift",
+   "base_m": 1563,
+   "top_m": 1820,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 647,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2010,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Lac Blanc",
+   "name_ascii": "Lac Blanc",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat fixed-grip chairlift",
+   "base_m": 2531,
+   "top_m": 2635,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 245,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2003,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Herpie",
+   "name_ascii": "Herpie",
+   "sub_area": "Pic Blanc (summit access)",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat fixed-grip chairlift",
+   "base_m": 2737,
+   "top_m": 3064,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 993,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2002,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Lièvre Blanc",
+   "name_ascii": "Lievre Blanc",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat fixed-grip chairlift (to be replaced: see flags)",
+   "base_m": 2089,
+   "top_m": 2540,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1520,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1998,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Vallonnet",
+   "name_ascii": "Vallonnet",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat fixed-grip chairlift",
+   "base_m": 1651,
+   "top_m": 2025,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1118,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1989,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Montfrais",
+   "name_ascii": "Montfrais",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat fixed-grip chairlift",
+   "base_m": 1658,
+   "top_m": 1957,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 881,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1987,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Maronne",
+   "name_ascii": "Maronne",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "2-seat fixed-grip chairlift",
+   "base_m": 1434,
+   "top_m": 1772,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 953,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": 2,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1974,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Champ Clotury",
+   "name_ascii": "Champ Clotury",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1839,
+   "top_m": 1875,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 130,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2025,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Montfrais 1",
+   "name_ascii": "Montfrais 1",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 310,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2020,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "no altitudes found on an official page; Peakvisor lists none",
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Olmet",
+   "name_ascii": "Olmet",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1365,
+   "top_m": 1395,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 159,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2005,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Langaret",
+   "name_ascii": "Langaret",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar (to be replaced: see flags)",
+   "base_m": 1561,
+   "top_m": 1719,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 596,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1997,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Sagnes",
+   "name_ascii": "Sagnes",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1880,
+   "top_m": 1892,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 114,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1992,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Clos du Pré",
+   "name_ascii": "Clos du Pre",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1327,
+   "top_m": 1377,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 264,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1989,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "L'Alpette (drag)",
+   "name_ascii": "L'Alpette (drag)",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar (map: TK Alpette)",
+   "base_m": 1930,
+   "top_m": 2048,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 563,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1989,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tortue",
+   "name_ascii": "Tortue",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1560,
+   "top_m": 1597,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 175,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1989,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Cloudit",
+   "name_ascii": "Cloudit",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1483,
+   "top_m": 1560,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 323,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1981,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Lama",
+   "name_ascii": "Lama",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 2028,
+   "top_m": 2045,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 184,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1981,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Ecole 1",
+   "name_ascii": "Ecole 1",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1870,
+   "top_m": 1914,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 320,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1981,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Petit Prince 2",
+   "name_ascii": "Petit Prince 2",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar (map and operator list: Petit Prince; to be replaced: see flags)",
+   "base_m": 1879,
+   "top_m": 2103,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 1150,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1977,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Poutran (drag)",
+   "name_ascii": "Poutran (drag)",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1889,
+   "top_m": 2006,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 790,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1974,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Babars",
+   "name_ascii": "Babars",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1878,
+   "top_m": 1979,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 580,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1974,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Stade",
+   "name_ascii": "Stade",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1858,
+   "top_m": 2057,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 645,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 1970,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Piégut",
+   "name_ascii": "Piegut",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1601,
+   "top_m": 1648,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 350,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Forêt",
+   "name_ascii": "Foret",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar",
+   "base_m": 1694,
+   "top_m": 1768,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 600,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Ecole 2",
+   "name_ascii": "Ecole 2",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar (on the official map and Peakvisor, not on skiresort)",
+   "base_m": 1870,
+   "top_m": 1889,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Rif Nel 1",
+   "name_ascii": "Tapis Rif Nel 1",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover with cover",
+   "base_m": 1811,
+   "top_m": 1843,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 200,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2022,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Rif Nel 2",
+   "name_ascii": "Tapis Rif Nel 2",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover with cover",
+   "base_m": 1811,
+   "top_m": 1837,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 200,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": 2022,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Grenouilles",
+   "name_ascii": "Tapis Grenouilles",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": 1869,
+   "top_m": 1879,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": 130,
+   "length_source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (aggregator)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Bergers",
+   "name_ascii": "Tapis Bergers",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+   ],
+   "notes": [
+    "no altitudes found on an official page; not listed on Peakvisor"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Moutons",
+   "name_ascii": "Tapis Moutons",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+   ],
+   "notes": [
+    "no altitudes found on an official page; not listed on Peakvisor",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes missing, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Bambin",
+   "name_ascii": "Tapis Bambin",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": 1594,
+   "top_m": 1600,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Bauchets",
+   "name_ascii": "Tapis Bauchets",
+   "sub_area": "Auris-en-Oisans",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": 1597,
+   "top_m": 1615,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Escargots",
+   "name_ascii": "Tapis Escargots",
+   "sub_area": "Alpe d'Huez",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": 1476,
+   "top_m": 1481,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Montfrais",
+   "name_ascii": "Tapis Montfrais",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": 1661,
+   "top_m": 1680,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed open"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  },
+  {
+   "num": null,
+   "name": "Tapis Olmet",
+   "name_ascii": "Tapis Olmet",
+   "sub_area": "Oz-Vaujany",
+   "region": "Espace Alpe d'Huez",
+   "type": "magic carpet",
+   "type_letter": "s",
+   "official_type": "People mover",
+   "base_m": 1338,
+   "top_m": 1363,
+   "altitude_source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (aggregator, snapshot 7 Dec 2026, source of its numbers not stated)",
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "year_built": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+    "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live"
+   ],
+   "notes": [
+    "Peakvisor status 7 Dec 2026: listed closed (not running opening week, or not yet loaded)",
+    "sub_area is my best placement from altitudes and the map, not a published sector list: check"
+   ],
+   "confirm": true,
+   "confirm_note": "hours not published for 2026/27: the operator live page (live.aten-altitude.com) is blocked by its robots.txt; altitudes from an aggregator, ride time not found"
+  }
+ ],
+ "flags": {
+  "links": [
+   {
+    "lift": "Alpauris",
+    "note": "chair link Auris-en-Oisans <-> Alpe d'Huez (operator blog). First ride 09:00, last ride week 1 16:20 (provisional). Auris closes 18 Apr 2027 while the domain runs to 25 Apr.",
+    "confirm": true
+   },
+   {
+    "lift": "Le Villarais",
+    "note": "chair link Villard-Reculas <-> Signal sector (operator blog). Provisional 09:00-16:40 in week 1. Villard-Reculas closes 18 Apr 2027. Reported to become a 10-seat gondola after summer 2026: not confirmed for this winter (opening article still says chairlift).",
+    "confirm": true
+   },
+   {
+    "lift": "Poutran 1+2 and L'Alpette",
+    "note": "Oz 3300 access to the domain (operator blog). Provisional 09:00-16:25 week 1.",
+    "confirm": true
+   },
+   {
+    "lift": "Eau d'Olle Express",
+    "note": "valley access Allemond -> Oz, first ride 08:30; no winter last-ride time found. Last ride matters for the return to Allemond.",
+    "confirm": true
+   },
+   {
+    "lift": "Vaujany-Alpette and Alpette-Rousses",
+    "note": "Vaujany access (operator blog calls them Vaujany-Alpette and Alpette-Rousses cable cars). Week 1: 09:00-16:35 and 09:10-16:10. Last-ride times to come back down to Vaujany are not published: confirm before the build treats the link as two-way.",
+    "confirm": true
+   },
+   {
+    "lift": "Clos Giraud",
+    "note": "combined lift on the Oz/Vaujany side; a summer guide describes it as the link between Oz and Vaujany. No winter hours found.",
+    "confirm": true
+   },
+   {
+    "lift": "Pic Blanc 1, Pic Blanc 2, Pic Blanc (cable car, map name Pic Blanc 3)",
+    "note": "chain to the 3,330 m summit: gondolas 09:00-16:30, cable car and Marmottes 3 09:15-15:30 in week 1 (provisional). Operator booking page: cable car leaves from 2,700 m; free 'Direct au Pic' slot booking exists, a no-booking queue stays. The earlier 16:30/15:30 stops are the likely last-ride constraint for Sarenne and Pic Blanc runs; not confirmed for later weeks.",
+    "confirm": true
+   }
+  ],
+  "sector_season": [
+   {
+    "sector": "Oz-Vaujany",
+    "to": "2027-04-25",
+    "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "from": "2026-12-05"
+   },
+   {
+    "sector": "Auris-en-Oisans",
+    "to": "2027-04-18",
+    "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "from": "2026-12-05"
+   },
+   {
+    "sector": "Villard-Reculas",
+    "to": "2027-04-18",
+    "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "from": "2026-12-05"
+   },
+   {
+    "sector": "Alpe d'Huez / whole domain",
+    "to": "2027-04-25",
+    "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "note": "blog: season ends 25 Apr with different closing dates by sector; Alpe d'Huez sector has no stated own date",
+    "from": "2026-12-05"
+   }
+  ],
+  "first_lifts_of_day": [
+   {
+    "sector": "Alpe d'Huez",
+    "time": "08:00",
+    "lifts": "Huez Express, Alpe Express"
+   },
+   {
+    "sector": "Oz 3300",
+    "time": "08:30",
+    "lifts": "Eau d'Olle Express (from Allemond)"
+   },
+   {
+    "sector": "Auris, Vaujany, Villard-Reculas",
+    "time": "09:00",
+    "lifts": "first lifts"
+   },
+   {
+    "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+   }
+  ],
+  "mid_season_closed": [],
+  "new_or_removed_2026_27": [
+   {
+    "finding": "2025: Pic Blanc cable car (2025) and Pic Blanc 1+2 gondolas (2024) renewed, Poutran 1+2 and Rif Nel are new 10-seat gondolas (2025), Champ Clotury J-bar (2025). Glacier chairlift was dismantled (a Jan 2025 article).",
+    "sources": [
+     "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+     "https://www.mon-sejour-en-montagne.com/actualites/technologie-l-alpe-d-huez-modernise-ses-remontees-mecaniques/"
+    ],
+    "confirm": true
+   },
+   {
+    "finding": "Villarais chairlift to be replaced by a 10-seat gondola after summer 2026 (guide-ski.fr and a Jan 2025 article); skiresort.com lists it as planned for 2027 and the operator's 5 Dec article still calls it a chairlift. Not treated as new for 2026/27.",
+    "confirm": true
+   },
+   {
+    "finding": "Lievre Blanc chair to be replaced by a 10-seat lift (2026-27 per guide-ski.fr, 2027 per skiresort.com). Still a 4-seat fixed chair here.",
+    "confirm": true
+   },
+   {
+    "finding": "Sarenne gondola planned 2027 (skiresort.com) or winter 2027-28 (guide-ski.fr): not for this winter. Langaret and Petit Prince J-bars and two tapis also planned for 2027 (skiresort.com).",
+    "confirm": true
+   },
+   {
+    "finding": "Bourg-d'Oisans - Alpe d'Huez tricable ropeway planned 2032 (skiresort.com): not in scope.",
+    "confirm": true
+   }
+  ],
+  "tomorrowland_winter": "20-27 Mar 2027: no published change to lift hours or closures found (only event listings).",
+  "pass_note": "One Espace Alpe d'Huez pass; no per-lift pass split found. Pic Blanc needs the normal pass; 'Direct au Pic' slot is free.",
+  "count_conflicts": [
+   "Lift totals: operator 67, skiresort.com 68, Peakvisor 67 (different splits), older sources 70-84; only 39 open on 5 Dec."
+  ]
+ },
+ "gaps": [
+  "Hours: the operator's live hours page is behind live.aten-altitude.com, robots.txt Disallow: /, not read. Only 18 lift rows have provisional 5-11 Dec hours (guide-ski.fr, media); the 51 others have none. No hours by date range for the rest of the season, no lunch breaks, and no spring or Tomorrowland week hours. Re-read when the operator publishes a static timetable.",
+  "Mid-season closures: none published, so none listed. Peakvisor shows 25 lifts closed on 7 Dec (probably not yet running), not a closure plan.",
+  "Ride times: no official ride time found; skiresort.com has per-lift pages with transit times (one fetch each, not done within the call budget). ride_min is null on every row.",
+  "Altitudes: no official source; Peakvisor numbers kept only where they fit the lift length. Rows with null altitudes need OSM/DEM later (the builder matches OSM).",
+  "Sector (sub_area): no operator lift-by-sector list was readable; rows flagged in notes are my placement. Operator sector dates only exist for Oz-Vaujany, Auris and Villard-Reculas.",
+  "Last-ride times for the links (Vaujany, Oz, Auris, Villard-Reculas, Pic Blanc) in winter: not found, only week-1 provisional stops.",
+  "Peakvisor 'Alpauris' 1801-1803 m, 'Poutran 1' (merged), 'Rif Nel' not used: see row notes."
+ ],
+ "sources": [
+  "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/",
+  "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live",
+  "https://www.alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf",
+  "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+  "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/",
+  "https://skipass.alpedhuez.com/hiver/reservation-pic-blanc/",
+  "https://skipass.alpedhuez.com/hiver/domaine-skiable/",
+  "https://skipass.alpedhuez.com/robots.txt",
+  "https://guide-ski.fr/stations-de-ski-france/alpe-huez-ski/",
+  "https://www.mon-sejour-en-montagne.com/actualites/technologie-l-alpe-d-huez-modernise-ses-remontees-mecaniques/"
+ ],
+ "aggregators_used": [
+  "https://www.skiresort.com/en/ski-resort/alpe-dhuez/ski-lifts/ (type, length, seats, year)",
+  "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live (altitudes, status snapshot)",
+  "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/ (first-week provisional hours)",
+  "https://guide-ski.fr/stations-de-ski-france/alpe-huez-ski/ (67 lifts, planned changes)"
+ ],
+ "blocked_sources": [
+  "https://live.aten-altitude.com/alpehuez/ (operator live iframe): robots.txt Disallow: / ; not fetched"
+ ],
+ "builder_edits": []
+}
