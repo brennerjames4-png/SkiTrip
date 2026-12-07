@@ -371,3 +371,90 @@ Carry-over, not caused by this merge:
 
 1. **Paradiski gesture fps is still below Les 3 Vallees** (21.9 and 18.7 against 25.2 to 25.3). The Merge 3 NOT PASS item stays open. This merge does not change Paradiski.
 2. **Les 3 Vallees map-ready is back near 2.75 s** (2.61 to 2.70 s on a quieter machine), so the Merge 4 slowdown was load, not a confirmed code change.
+
+---
+
+## Merge 6 (Gudauri)
+
+**Date:** 7 Dec 2026
+**HEAD:** `6fa7233` (`release/five-more-areas`: `area/gudauri` merged, on top of Mayrhofen). Gudauri stays hidden (`hidden: true` in `source/regions/gudauri/region.json`).
+**Scope:** run and report only. No code changed, nothing pushed, deployed, published or touched in Neon.
+**Compared against:** the Merge 5 run above (`d8b8a38`, 7 Dec) and `screens/after/`.
+
+### Setup notes (no repo files changed)
+
+- Same symlinks as Merge 5: `tests/areas/node_modules`, `tests/groups/node_modules`, `mobile/node_modules`.
+- `source/.venv` does not exist in this worktree. The five-foundation venv (Python 3.9, numpy, Pillow, playwright) was used by absolute path for pistes, pdiff and phase0_shots. For phase0_shots the script hardcodes `source/.venv`, so a temporary symlink was made and removed afterwards (`git status` clean at the end).
+- Chromium: the correct cached binary is `~/Library/Caches/ms-playwright/chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/chrome-headless-shell`. (A first attempt used a `chrome-mac/headless_shell` path that does not exist; see the dayplan note below.)
+- `assemble.py` writes into `source/app/index.html`. The build was copied to the scratchpad (`h6/perfsrv/index.html`) and the repo file restored with `git checkout`. The build includes Gudauri as a hidden entry. Scratch server on port 8773 (`h6/perfsrv/` with a `regions` symlink); the repo root served on port 8772 for perf_verify.
+- Scratch output: `/private/tmp/claude-501/s/190139178926/scratchpad/h6/` (`perfverify.log`, `bench_*.log`, `perf_*/`, `screens/`, `gcheck/gudauri_check.json`, `perfile.txt`).
+- The first full node run stalled for about 13 minutes at 0% CPU and was stopped. The cause was the wrong CHROME path: `tests/dayplan/areas.test.mjs` called `chromium.launch` with a missing executable, and the pending promise hung the run. With the right path, the file passes (see Tests).
+- Load during the bench runs was 8 to 10 at the start (higher than Merge 5's 1.6 to 5.1), settling to about 2.5 by the last run. The bench numbers below should be read with that in mind.
+
+### Tests
+
+| Check | Command | Result | vs Merge 5 |
+|---|---|---|---|
+| Node unit tests | per-file run of every `tests/**/*.test.mjs` (see note) | **200 tests, 196 pass, 4 fail**: `tests/areas/catalogue.test.mjs`, `tests/groups/groups.test.mjs`, `tests/live/daily.test.mjs`, `tests/strava/server.test.mjs`, all DB-only (`role "postgres" does not exist` or `Cannot find package 'pg'`) | Same: 200 / 196 / 4, same 4 DB-only fails. No new failure. Note: the single combined `node --test $(find ...)` run did not complete (see setup notes), so the counts come from the per-file loop |
+| Groups | `cd tests/groups && sh run-groups-test.sh` | 10 pass, 0 fail | Same |
+| Areas npm test | `cd tests/areas && npm test` | run-db-test and validate steps pass; app.check "all remote-area checks passed"; mobile/www built | Same as Merge 5 (14 areas in validate_check was Merge 5; Gudauri is hidden and the count was not re-read here) |
+| Areas checks | `node tests/areas/app.check.mjs` | passed (exit 0) | Same |
+| Chip check | `node tests/weather/chip.check.mjs` | "weather chip checks passed" (exit 0, with a 240 s timeout; the first attempt sat idle after its last log line, as in Merge 2) | Same |
+| Pistes | `five-foundation venv python tests/foundation/pistes_check.py` | **69** checks pass ("pistes/region checks passed (69)") | Merge 5: 68. +1 for Gudauri |
+| Run facts and slope | `node --test tests/runfacts/runfacts.test.mjs tests/slope/slope.test.mjs` | 28 tests, 28 pass | Same |
+| perf_verify | `node source/pipeline/perf_verify.mjs h6` (repo root, port 8772) | 24 PASS, 2 FAIL: "pin label shown" (info only), "route focus fades and boldens runs" (bold 0). No page errors | Same two known FAILs |
+
+Dayplan note: `tests/dayplan/areas.test.mjs` failed only in the run with the wrong CHROME path (`browserType.launch: Failed to launch chromium because executable doesn't exist`). Run alone with the default browser it passes (exit 0, 0 failures, about 88 s). Not a regression. Fixing the harness so a failed launch fails fast instead of hanging is a carry-over (see below).
+
+### Performance (perf_bench, iPhone 390x844 @3x, 4x CPU throttle, Metal GL)
+
+Two runs each for Gudauri and Les 3 Vallees, same method as Merge 5.
+
+| Area | Runs | Map ready (ms) | FCP (ms) | Gesture fps (frames, draw calls, tris K) | Ski ride fps (tris K) | Long tasks | Back to idle (frames) | Bytes |
+|---|---|---|---|---|---|---|---|---|
+| gudauri (new, hidden) | 2 | 1843 / 1816 | 120 / 108 | 25.5 (211, 30, 599) / 25.4 (211, 30, 599) | 60 / 60 (1220) | 0 in both | 2 in both | 1.51 MB |
+| les-3-vallees | 2 | 2827 / 2735 | 128 / 112 | 25.3 (211, 42, 2967) / 25.5 (210, 42, 2978) | 59.9 / 59.9 (4984) | 0 in both | 2 in both | 4.06 MB |
+
+Plan section 8 rule (a new area is no worse than Les 3 Vallees): **Gudauri passes.** It is faster to map-ready (about 1.83 s against 2.78 s), with the same gesture fps (25.4 to 25.5 against 25.3 to 25.5), fewer draw calls (30 against 42), about 80% fewer triangles on gesture (599K against 2967K) and on ski ride (1220K against 4984K). No long tasks and the same back-to-idle behaviour. Its download is about 2.7 times smaller. Les 3 Vallees numbers are in the same band as Merge 5 (2.66 s mean then; 2.78 s now on a busier machine).
+
+### Screenshots
+
+Taken with `source/test/phase0_shots.py` (`ONLY=overview`, fixed clock). Campiglio on the committed page; Les 3 Vallees on the scratch build with `?region=les-3-vallees`. Compared with `screens/after/` through `source/test/pdiff.py`.
+
+| Area | Shot | Differing pixels | Exact match |
+|---|---|---|---|
+| campiglio-dolomiti | `mobile-overview.png` | 0.000% | 100.00% |
+| campiglio-dolomiti | `desktop-overview.png` | 0.000% | 100.00% |
+| les-3-vallees | `mobile-overview.png` | 0.000% | 100.00% |
+| les-3-vallees | `desktop-overview.png` | 0.000% | 100.00% |
+
+Two earlier Les attempts were wrong and discarded: the first used the committed page, which cannot find `regions/` beside it (404 page); the second passed the query without its leading `?`. Both are shot-invocation errors, not app defects.
+
+### Gudauri page check (new for this merge)
+
+Script: `h6/gudauri_check.mjs` (and `h6/gcheck2.mjs` for the Kobi lookup), iPhone 390x844 @3x, touch, with pageerror, console (error and warning), requestfailed and HTTP 4xx/5xx listeners. Served from the scratch build on port 8773.
+
+- `index.html?region=gudauri`: map loads. **Page errors: none. Console errors or warnings: none recorded. Failed requests: none. HTTP errors: none.** Only the `ERR_FAILED` on a blocked font request appears in the bench logs, as before.
+- **Default visitor** (no query): picker shows "All (9)". No Gudauri, Georgia, Kobi, Sadzele or New Gudauri text. **PASS.**
+- Gudauri as the current area: picker shows "All (10)", with "Georgia (1)" and the Gudauri entry, as Mayrhofen did in Merge 5 (the current area is listed). Expected.
+- **Lift card, Kobi gondola** (`showCard('lift', 8)`): reads "Kobi / Gondola · 8,264 ft → 9,721 ft unconfirmed · about 8 min ride estimate / Runs 10:00–17:00 unconfirmed · closed today (season 20 Dec–18 Apr) / Ride it, Start at bottom, Start at top, Go to top, Look here". No live badge text. **PASS.** The "Firni (Kobi Pass)" card matched a looser search first; it is not the Kobi gondola.
+- **Run card, Sadzele (idle)** (`showCard('run', 10)`, "Sadzele 2"): reads "Red · intermediate · Sadzele (idle) · closed today (season 20 Dec–18 Apr) / about 1.0 mi long · about 1,040 ft drop / Gradient about 20% average, 39% at its steepest (approximate) / In sun right now · sunny today about 09:00–17:30 / Ski it, Start at top, Go to its top, Add stop, Look here". The idle label appears as specified. **PASS.**
+- **Peak names: PARTIAL.** `source/regions/gudauri/data.json` has five English peak names (Sadzele Main, Didi Bidara, Zeda-Soncho, Chrdili, Jvrisa) and one still in Georgian (`ხირგუმა`, Khirguma). Peak labels are not in the DOM, so the rendered label could not be checked. Needs a fix or a check against the on-map label.
+- **Trip finder** (`openTrip()`): opens for Gudauri. Shows "Price a night ₾ / Give or take ± ₾" and "Sat 12 Dec – Sat 19 Dec · 7 night". The ₾ prefix is present. The default value of 130 ± 40 was not read from the input in this run (the field value was not captured; only the prefix and label were). **PASS for the ₾ prefix; the 130 ± 40 default is not confirmed here.**
+
+### Verdict
+
+**PASS for area/gudauri as hidden, with two items to close before the flip:**
+
+1. **Peak name** `ხირგუმა` (Khirguma) is still Georgian in `data.json`. Does not affect the default visitor (hidden), but the English-names claim is only partly met.
+2. **Trip-finder default 130 ± 40** not read back from the field. Needs one read of the input value.
+
+No regression from this merge. The node suite matches Merge 5 (200 / 196 / 4), groups, areas, chip, runfacts and perf_verify match, pistes is +1 as expected, screenshots are pixel-identical, and Gudauri is no worse than Les 3 Vallees on the bench.
+
+Carry-over, not caused by this merge:
+1. **Paradiski gesture fps** still below Les 3 Vallees (Merge 3 NOT PASS item; not re-benched here).
+2. **Dayplan headless test hangs on a bad browser path** (`chromium.launch` promise left pending, 13-minute stall). Harness should fail fast on a missing executable; not a product bug.
+3. **Les 3 Vallees** and Gudauri bench numbers were taken under load (8 to 10 at start), so compare trends, not absolutes.
+4. **Node suite as one command** does not complete in this worktree (a `pg` process-level error in `catalogue.test.mjs` aborts the run). Per-file runs are the reliable way to get counts.
+
+PASS (with the two Gudauri items above open)
