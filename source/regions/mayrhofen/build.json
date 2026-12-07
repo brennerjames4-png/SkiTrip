@@ -1,0 +1,96 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this).",
+ "step": 50,
+ "liftAreas": {},
+ "numbersUnique": true,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [
+  "Penken-Horberg",
+  "Ahorn",
+  "Finkenberg",
+  "Rastkogel",
+  "Eggalm"
+ ],
+ "villages": [
+  {
+   "n": "Mayrhofen",
+   "box": [
+    47.155,
+    11.848,
+    47.176,
+    11.876
+   ]
+  },
+  {
+   "n": "Finkenberg",
+   "box": [
+    47.144,
+    11.812,
+    47.158,
+    11.834
+   ]
+  },
+  {
+   "n": "Hippach and Schwendau",
+   "box": [
+    47.184,
+    11.848,
+    47.212,
+    11.878
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Mayrhofen",
+   "lat": 47.1667,
+   "lon": 11.8667,
+   "e": 633,
+   "k": "town"
+  },
+  {
+   "n": "Finkenberg",
+   "lat": 47.1528,
+   "lon": 11.8221,
+   "e": 868,
+   "k": "town"
+  },
+  {
+   "n": "Hippach",
+   "lat": 47.2044,
+   "lon": 11.8652,
+   "e": 604,
+   "k": "town"
+  },
+  {
+   "n": "Vorderlanersbach",
+   "lat": 47.1622,
+   "lon": 11.7435,
+   "e": 1258,
+   "k": "town",
+   "q5": true
+  },
+  {
+   "n": "Lanersbach",
+   "lat": 47.15,
+   "lon": 11.714,
+   "e": 1280,
+   "k": "town",
+   "q5": true
+  }
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": [
+  "skiweg",
+  "skiroute",
+  "variante",
+  "piste",
+  "abfahrt",
+  "talabfahrt",
+  "run"
+ ],
+ "stepNote": "50 m: the box is about 17 x 13 km, about 93k nodes (Ischgl 40 m 122k, Paradiski 50 m 206k)."
+}

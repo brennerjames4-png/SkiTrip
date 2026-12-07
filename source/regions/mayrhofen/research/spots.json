@@ -1,487 +1,658 @@
 {
- "area": "mayrhofen",
- "checked": "2026-12-06",
- "researcher": "E4 Town Spots",
- "kinds": "bar / après / restaurant / night",
- "scope_note": "Mayrhofen, Finkenberg, Hippach/Schwendau (Horberg base). Rastkogel/Eggalm side (Tux) not covered.",
- "spots": [
-  {
-   "name": "Ice Bar",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße, opposite Penkenbahn valley station (Hotel Strass)",
-   "lat": 47.16342,
-   "lon": 11.86108,
-   "kind": "après",
-   "hours": "Daily 15:30-22:00 per a guide (monsguide); OSM says 14:00-20:00. No 2026/27 hours published. Confirm.",
-   "phone": null,
-   "note": "First stop off the Penken: DJ, beer and shots from mid-afternoon, in the hotel's snow-bar style.",
-   "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-   "sources": [
+  "area": "mayrhofen",
+  "checked": "2026-12-06",
+  "researcher": "E4 Town Spots",
+  "kinds": "bar / après / restaurant / night",
+  "scope_note": "Mayrhofen, Finkenberg, Hippach/Schwendau (Horberg base). Rastkogel/Eggalm side (Tux) not covered.",
+  "spots": [
+    {
+      "name": "Ice Bar",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße, opposite Penkenbahn valley station (Hotel Strass)",
+      "lat": 47.16342,
+      "lon": 11.86108,
+      "kind": "après",
+      "hours": "Daily 15:30-22:00 per a guide (monsguide); OSM says 14:00-20:00. No 2026/27 hours published. Confirm.",
+      "phone": null,
+      "note": "First stop off the Penken: DJ, beer and shots from mid-afternoon, in the hotel's snow-bar style.",
+      "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+      "sources": [
+        "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+        "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+        "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
+        "https://www.openstreetmap.org/node/357592097"
+      ],
+      "coord_source": "OSM node/357592097 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Brück'n Stadl",
+      "village": "Mayrhofen",
+      "part": "Ahornstraße, beside Gasthof Brücke, between Penken and Ahorn lifts",
+      "lat": 47.16141,
+      "lon": 11.86072,
+      "kind": "après",
+      "hours": "Parties from about 15:00 to well after midnight per guides. No 2026/27 hours published. Confirm.",
+      "phone": null,
+      "note": "Barn-style après with live music or DJs most days, runs late.",
+      "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+      "sources": [
+        "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+        "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
+        "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+        "https://www.openstreetmap.org/node/8911921331"
+      ],
+      "coord_source": "OSM node/8911921331 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Harakiri Bar",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße, about 100 m from Penkenbahn",
+      "lat": 47.16491,
+      "lon": 11.86202,
+      "kind": "night",
+      "hours": "Daily from 16:00 (monsguide); OSM 15:00+. Closing time not published.",
+      "phone": null,
+      "note": "Best-known village club/lounge bar with several rooms, pop, rock and DJs into the small hours.",
+      "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+      "sources": [
+        "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+        "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
+        "https://www.openstreetmap.org/node/4753305177"
+      ],
+      "coord_source": "OSM node/4753305177 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Scotland Yard Pub",
+      "village": "Mayrhofen",
+      "part": "Scheulingstraße",
+      "lat": 47.1661,
+      "lon": 11.86455,
+      "kind": "bar",
+      "hours": "Not published.",
+      "phone": null,
+      "note": "British-style pub with darts, pool and sport on TV.",
+      "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+      "sources": [
+        "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+        "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
+        "https://www.openstreetmap.org/way/122563165"
+      ],
+      "coord_source": "OSM way/122563165 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Nachtcafe Apropos",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße",
+      "lat": 47.16796,
+      "lon": 11.86337,
+      "kind": "night",
+      "hours": "Not published.",
+      "phone": "+43 664 3350660",
+      "note": "Cellar bar and club with pool tables.",
+      "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+      "sources": [
+        "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+        "https://www.openstreetmap.org/node/3450054886"
+      ],
+      "coord_source": "OSM node/3450054886 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Mike's Sportsbar",
+      "village": "Mayrhofen",
+      "part": "Durster Straße (Hotel Der Siegeler)",
+      "lat": 47.16872,
+      "lon": 11.86595,
+      "kind": "bar",
+      "hours": "Weekdays from 16:00, weekends from 13:00, to midnight (monsguide).",
+      "phone": null,
+      "note": "Sport on many TVs; simple pub food and drinks.",
+      "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+      "sources": [
+        "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
+        "https://www.openstreetmap.org/node/8928758615"
+      ],
+      "coord_source": "OSM node/8928758615 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours from one guide only."
+    },
+    {
+      "name": "Happy End",
+      "village": "Mayrhofen",
+      "part": "Ahornstraße area, near Penken base",
+      "lat": 47.16318,
+      "lon": 11.86107,
+      "kind": "bar",
+      "hours": "Mo-Su 08:00-23:00 per OSM and mayrhofen.at listing. No 2026/27 hours.",
+      "phone": "+43 676 4677978",
+      "note": "Cafe-bar by the lifts, open from breakfast to evening.",
+      "source": "https://www.mayrhofen.at/en/service-providers/cafe-bar-happy-end",
+      "sources": [
+        "https://www.mayrhofen.at/en/service-providers/cafe-bar-happy-end",
+        "https://www.openstreetmap.org/node/2419736798"
+      ],
+      "coord_source": "OSM node/2419736798 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Listing page returned 404 on 6 Dec; hours from OSM."
+    },
+    {
+      "name": "Piccadilly Pub",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße, Edelweiss area",
+      "lat": 47.16648,
+      "lon": 11.86534,
+      "kind": "bar",
+      "hours": "Not published.",
+      "phone": null,
+      "note": "Village pub, OSM only.",
+      "source": "https://www.openstreetmap.org/node/8900027271",
+      "sources": [
+        "https://www.openstreetmap.org/node/8900027271",
+        "https://www.openstreetmap.org/node/8900027271"
+      ],
+      "coord_source": "OSM node/8900027271 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Edelweiss Lounge",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße",
+      "lat": 47.16654,
+      "lon": 11.86508,
+      "kind": "restaurant",
+      "hours": "Mo-Tu, Th-Su 11:00-23:00 (OSM).",
+      "phone": "+43 5285 62208",
+      "note": "Lounge-restaurant in the village centre.",
+      "source": "https://www.openstreetmap.org/node/8901511225",
+      "sources": [
+        "https://www.openstreetmap.org/node/8901511225",
+        "https://www.openstreetmap.org/node/8901511225"
+      ],
+      "coord_source": "OSM node/8901511225 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Bar Rique",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße",
+      "lat": 47.1655,
+      "lon": 11.86279,
+      "kind": "bar",
+      "hours": "Not published.",
+      "phone": null,
+      "note": "Small village bar, OSM only.",
+      "source": "https://www.openstreetmap.org/node/12022231781",
+      "sources": [
+        "https://www.openstreetmap.org/node/12022231781",
+        "https://www.openstreetmap.org/node/12022231781"
+      ],
+      "coord_source": "OSM node/12022231781 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Ernesto's Lounge-Bar",
+      "village": "Mayrhofen",
+      "part": "Schwendaustraße",
+      "lat": 47.17034,
+      "lon": 11.86291,
+      "kind": "bar",
+      "hours": "Not published.",
+      "phone": "+43 5285 62791",
+      "note": "Lounge bar at the north end of the village, OSM only.",
+      "source": "https://www.openstreetmap.org/node/9916928689",
+      "sources": [
+        "https://www.openstreetmap.org/node/9916928689",
+        "https://www.openstreetmap.org/node/9916928689"
+      ],
+      "coord_source": "OSM node/9916928689 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Mo's",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße",
+      "lat": 47.16696,
+      "lon": 11.86316,
+      "kind": "restaurant",
+      "hours": "Daily 11:30-24:00 (OSM).",
+      "phone": null,
+      "note": "Restaurant-bar on the main street.",
+      "source": "https://www.openstreetmap.org/node/3012908226",
+      "sources": [
+        "https://www.openstreetmap.org/node/3012908226",
+        "https://www.openstreetmap.org/node/3012908226"
+      ],
+      "coord_source": "OSM node/3012908226 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "El Toro",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße, Edelweiss area",
+      "lat": 47.16629,
+      "lon": 11.8653,
+      "kind": "restaurant",
+      "hours": "Mo-Sa 17:00-23:30 (OSM).",
+      "phone": null,
+      "note": "Evening restaurant, OSM only.",
+      "source": "https://www.openstreetmap.org/node/8900027186",
+      "sources": [
+        "https://www.openstreetmap.org/node/8900027186",
+        "https://www.openstreetmap.org/node/8900027186"
+      ],
+      "coord_source": "OSM node/8900027186 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "BrasserieQ",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße",
+      "lat": 47.16454,
+      "lon": 11.86205,
+      "kind": "restaurant",
+      "hours": "Daily 15:00-23:00 (OSM).",
+      "phone": null,
+      "note": "Brasserie-style restaurant near the Penken lift.",
+      "source": "https://www.openstreetmap.org/node/8911921332",
+      "sources": [
+        "https://www.openstreetmap.org/node/8911921332",
+        "https://www.openstreetmap.org/node/8911921332"
+      ],
+      "coord_source": "OSM node/8911921332 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Café Tirol",
+      "village": "Mayrhofen",
+      "part": "Hauptstraße",
+      "lat": 47.16556,
+      "lon": 11.86218,
+      "kind": "restaurant",
+      "hours": "Mo 11:30-17:00, Tu-Sa 10:00-21:30 (OSM).",
+      "phone": "+43 5285 62320",
+      "note": "Traditional cafe-restaurant.",
+      "source": "https://www.openstreetmap.org/node/3635172809",
+      "sources": [
+        "https://www.openstreetmap.org/node/3635172809",
+        "https://www.openstreetmap.org/node/3635172809"
+      ],
+      "coord_source": "OSM node/3635172809 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Zwei Ender",
+      "village": "Mayrhofen",
+      "part": "Village, near Ahornstraße",
+      "lat": 47.16373,
+      "lon": 11.86703,
+      "kind": "restaurant",
+      "hours": "We-Fr 15:00-21:00; Sa-Su and holidays 11:00-21:00 (OSM).",
+      "phone": "+43 5285 63046",
+      "note": "Restaurant, OSM only.",
+      "source": "https://www.openstreetmap.org/way/505249566",
+      "sources": [
+        "https://www.openstreetmap.org/way/505249566",
+        "https://www.openstreetmap.org/way/505249566"
+      ],
+      "coord_source": "OSM way/505249566 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Laterndl Pub",
+      "village": "Finkenberg",
+      "part": "Near Finkenbergbahn valley station",
+      "lat": 47.15223,
+      "lon": 11.82187,
+      "kind": "après",
+      "hours": "Said to stay open into the early hours; no times published. No 2026/27 hours published. Confirm.",
+      "phone": null,
+      "note": "Pub at the Finkenberg valley station, the village's late-night spot.",
+      "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+      "sources": [
+        "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+        "https://www.openstreetmap.org/node/8535885301"
+      ],
+      "coord_source": "OSM node/8535885301 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Gasthof Brunnhaus",
+      "village": "Finkenberg",
+      "part": "Hill above Finkenberg",
+      "lat": 47.14693,
+      "lon": 11.80144,
+      "kind": "restaurant",
+      "hours": "Mo-Su 11:30-19:30, Wed off (OSM).",
+      "phone": "+43 528 562754",
+      "note": "Guesthouse restaurant, OSM only.",
+      "source": "https://www.openstreetmap.org/node/7658868365",
+      "sources": [
+        "https://www.openstreetmap.org/node/7658868365",
+        "https://www.openstreetmap.org/node/7658868365"
+      ],
+      "coord_source": "OSM node/7658868365 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Yeti Bar",
+      "village": "Hippach/Schwendau",
+      "part": "Horbergbahn valley station, Schwendau",
+      "lat": 47.19093,
+      "lon": 11.85816,
+      "kind": "après",
+      "hours": "Daily 14:00-20:00 (OSM). No 2026/27 hours published. Confirm.",
+      "phone": null,
+      "note": "Après at the Horberg valley station, daily in season.",
+      "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+      "sources": [
+        "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+        "https://www.openstreetmap.org/way/128948722"
+      ],
+      "coord_source": "OSM way/128948722 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Hiatamadl Après-Ski-Stadl",
+      "village": "Hippach/Schwendau",
+      "part": "Horbergbahn valley station, Schwendau",
+      "lat": 47.19046,
+      "lon": 11.8583,
+      "kind": "après",
+      "hours": "Not published.",
+      "phone": null,
+      "note": "Barn-style après bar at the Horberg base; named in a guide photo caption only.",
+      "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+      "sources": [
+        "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
+        "https://www.openstreetmap.org/node/12444009101"
+      ],
+      "coord_source": "OSM node/12444009101 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Only a photo caption and OSM node."
+    },
+    {
+      "name": "Schwendach'er Pub",
+      "village": "Hippach/Schwendau",
+      "part": "Schwendau",
+      "lat": 47.19812,
+      "lon": 11.85876,
+      "kind": "bar",
+      "hours": "Not published.",
+      "phone": null,
+      "note": "Village pub, OSM only.",
+      "source": "https://www.openstreetmap.org/node/1421020906",
+      "sources": [
+        "https://www.openstreetmap.org/node/1421020906",
+        "https://www.openstreetmap.org/node/1421020906"
+      ],
+      "coord_source": "OSM node/1421020906 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Hours/identity not on an official page; OSM + guide only."
+    },
+    {
+      "name": "Bar Ramba Zamba",
+      "village": "Hippach/Schwendau",
+      "part": "Ramsau/Hippach",
+      "lat": 47.20345,
+      "lon": 11.86679,
+      "kind": "bar",
+      "hours": "Not published.",
+      "phone": null,
+      "note": "Bar, OSM only; sits in the Ramsau/Hippach strip.",
+      "source": "https://www.openstreetmap.org/node/8922790872",
+      "sources": [
+        "https://www.openstreetmap.org/node/8922790872",
+        "https://www.openstreetmap.org/node/8922790872"
+      ],
+      "coord_source": "OSM node/8922790872 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Village label (Hippach vs Ramsau) uncertain."
+    },
+    {
+      "name": "Fuchslöchl",
+      "village": "Hippach/Schwendau",
+      "part": "Ramsau/Hippach",
+      "lat": 47.20526,
+      "lon": 11.87058,
+      "kind": "night",
+      "hours": "Not published.",
+      "phone": null,
+      "note": "Tagged as a nightclub in OSM; nothing else found.",
+      "source": "https://www.openstreetmap.org/node/8624737817",
+      "sources": [
+        "https://www.openstreetmap.org/node/8624737817",
+        "https://www.openstreetmap.org/node/8624737817"
+      ],
+      "coord_source": "OSM node/8624737817 (no official pin found)",
+      "confirm": true,
+      "confirm_note": "Village label uncertain; possibly closed."
+    },
+    {
+      "name": "Das Lokal - Die Pension",
+      "village": "Vorderlanersbach",
+      "part": "about 50 m from the Rastkogelbahn valley station",
+      "lat": 47.164072,
+      "lon": 11.743499,
+      "kind": "restaurant",
+      "hours": null,
+      "phone": "+43 5287 87538",
+      "note": null,
+      "source": "https://www.openstreetmap.org/way/94126192",
+      "sources": [
+        "https://www.openstreetmap.org/way/94126192"
+      ],
+      "coord_source": "OpenStreetMap way/94126192 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "Hexenkessel",
+      "village": "Vorderlanersbach",
+      "part": "about 140 m from the Rastkogelbahn valley station",
+      "lat": 47.1629,
+      "lon": 11.744555,
+      "kind": "bar",
+      "hours": null,
+      "phone": "+43 5287 8511",
+      "note": null,
+      "source": "https://www.openstreetmap.org/way/94186281",
+      "sources": [
+        "https://www.openstreetmap.org/way/94186281"
+      ],
+      "coord_source": "OpenStreetMap way/94186281 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "Pizzeria Platzl",
+      "village": "Vorderlanersbach",
+      "part": "about 210 m from the Rastkogelbahn valley station",
+      "lat": 47.162416,
+      "lon": 11.745145,
+      "kind": "restaurant",
+      "hours": "Mo-Sa 17:00-21:30",
+      "phone": null,
+      "note": null,
+      "source": "https://www.openstreetmap.org/node/2508515936",
+      "sources": [
+        "https://www.openstreetmap.org/node/2508515936"
+      ],
+      "coord_source": "OpenStreetMap node/2508515936 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "Tuxer Grillkuchl",
+      "village": "Lanersbach",
+      "part": "about 140 m from the Eggalmbahn valley station",
+      "lat": 47.157692,
+      "lon": 11.730181,
+      "kind": "restaurant",
+      "hours": null,
+      "phone": "+43 5287 87640",
+      "note": null,
+      "source": "https://www.openstreetmap.org/node/9749282481",
+      "sources": [
+        "https://www.openstreetmap.org/node/9749282481"
+      ],
+      "coord_source": "OpenStreetMap node/9749282481 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "City Café Bar",
+      "village": "Lanersbach",
+      "part": "about 170 m from the Eggalmbahn valley station",
+      "lat": 47.1557,
+      "lon": 11.727602,
+      "kind": "bar",
+      "hours": "Mo-Su 13:00-23:00",
+      "phone": null,
+      "note": null,
+      "source": "https://www.openstreetmap.org/node/12709701989",
+      "sources": [
+        "https://www.openstreetmap.org/node/12709701989"
+      ],
+      "coord_source": "OpenStreetMap node/12709701989 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "Restaurant Swings",
+      "village": "Lanersbach",
+      "part": "about 180 m from the Eggalmbahn valley station",
+      "lat": 47.158184,
+      "lon": 11.73018,
+      "kind": "restaurant",
+      "hours": null,
+      "phone": null,
+      "note": null,
+      "source": "https://www.openstreetmap.org/node/8536274533",
+      "sources": [
+        "https://www.openstreetmap.org/node/8536274533"
+      ],
+      "coord_source": "OpenStreetMap node/8536274533 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "Pizzeria Alpenrose",
+      "village": "Lanersbach",
+      "part": "about 210 m from the Eggalmbahn valley station",
+      "lat": 47.1553,
+      "lon": 11.727778,
+      "kind": "restaurant",
+      "hours": "Mar 10-Sep 30 Mo,Tu,We 17:00-21:00",
+      "phone": null,
+      "note": null,
+      "source": "https://www.openstreetmap.org/node/12709614930",
+      "sources": [
+        "https://www.openstreetmap.org/node/12709614930"
+      ],
+      "coord_source": "OpenStreetMap node/12709614930 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "Dorfbar Ratschkathl",
+      "village": "Lanersbach",
+      "part": "about 230 m from the Eggalmbahn valley station",
+      "lat": 47.155866,
+      "lon": 11.726048,
+      "kind": "bar",
+      "hours": "Mo,We-Sa 15:00-23:00; Tu 15:00-18:00",
+      "phone": null,
+      "note": null,
+      "source": "https://www.openstreetmap.org/node/8536274539",
+      "sources": [
+        "https://www.openstreetmap.org/node/8536274539"
+      ],
+      "coord_source": "OpenStreetMap node/8536274539 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    },
+    {
+      "name": "Pizza Zillertal Lanersbach",
+      "village": "Lanersbach",
+      "part": "about 270 m from the Eggalmbahn valley station",
+      "lat": 47.155352,
+      "lon": 11.726026,
+      "kind": "restaurant",
+      "hours": "Th-Tu 17:00-21:30",
+      "phone": null,
+      "note": null,
+      "source": "https://www.openstreetmap.org/node/12692692250",
+      "sources": [
+        "https://www.openstreetmap.org/node/12692692250"
+      ],
+      "coord_source": "OpenStreetMap node/12692692250 (2026-12-07)",
+      "confirm": true,
+      "confirm_note": "Only OpenStreetMap: name, kind and position are not confirmed by an official page; no 2026/27 hours. Added for owner question Q5 (Tux-side lift bases).",
+      "q5": true
+    }
+  ],
+  "per_village": {
+    "Mayrhofen": 16,
+    "Finkenberg": 2,
+    "Hippach/Schwendau": 5
+  },
+  "per_village_kind": {
+    "Mayrhofen/après": 2,
+    "Mayrhofen/night": 2,
+    "Mayrhofen/bar": 6,
+    "Mayrhofen/restaurant": 6,
+    "Finkenberg/après": 1,
+    "Finkenberg/restaurant": 1,
+    "Hippach/Schwendau/après": 2,
+    "Hippach/Schwendau/bar": 2,
+    "Hippach/Schwendau/night": 1
+  },
+  "confirm_count": 23,
+  "gaps": [
+    "mayrhofen.at pages (apres-ski, service providers) returned 404 and snowplaza.nl 403 on 6 Dec; no official venue pins or hours, so every row is confirm.",
+    "Arena (Mayrhofen) not found in OSM or any guide read: left out.",
+    "Rastkogel/Eggalm bases (Vorderlanersbach/Lanersbach) not searched; confirm whether they are in scope.",
+    "Finkenberg has only two spots; Hippach/Schwendau thin. Hippach vs Ramsau labels uncertain.",
+    "No 2026/27 closing times for any village bar."
+  ],
+  "left_out": [
+    "Mountain places (Pilzbar, Elchbar, Kasermandl, Granatalm, Penkenjoch huts, WhiteLounge SchneeBar, Ahornhütte, Filzenstadl, Melcherbar): E3 huts.",
+    "Cafes/bakeries/snack kiosks (Kostner, Cadillac, Bacher Brot, Baguette, Smash) and many plain restaurants/Gasthöfe in OSM without après or evening role.",
+    "Ramsau/Hippach hotel restaurants and Tux places."
+  ],
+  "sources": [
     "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
     "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
     "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
-    "https://www.openstreetmap.org/node/357592097"
-   ],
-   "coord_source": "OSM node/357592097 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Brück'n Stadl",
-   "village": "Mayrhofen",
-   "part": "Ahornstraße, beside Gasthof Brücke, between Penken and Ahorn lifts",
-   "lat": 47.16141,
-   "lon": 11.86072,
-   "kind": "après",
-   "hours": "Parties from about 15:00 to well after midnight per guides. No 2026/27 hours published. Confirm.",
-   "phone": null,
-   "note": "Barn-style après with live music or DJs most days, runs late.",
-   "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-   "sources": [
-    "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-    "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
-    "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-    "https://www.openstreetmap.org/node/8911921331"
-   ],
-   "coord_source": "OSM node/8911921331 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Harakiri Bar",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße, about 100 m from Penkenbahn",
-   "lat": 47.16491,
-   "lon": 11.86202,
-   "kind": "night",
-   "hours": "Daily from 16:00 (monsguide); OSM 15:00+. Closing time not published.",
-   "phone": null,
-   "note": "Best-known village club/lounge bar with several rooms, pop, rock and DJs into the small hours.",
-   "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-   "sources": [
-    "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-    "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
-    "https://www.openstreetmap.org/node/4753305177"
-   ],
-   "coord_source": "OSM node/4753305177 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Scotland Yard Pub",
-   "village": "Mayrhofen",
-   "part": "Scheulingstraße",
-   "lat": 47.1661,
-   "lon": 11.86455,
-   "kind": "bar",
-   "hours": "Not published.",
-   "phone": null,
-   "note": "British-style pub with darts, pool and sport on TV.",
-   "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-   "sources": [
-    "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-    "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
-    "https://www.openstreetmap.org/way/122563165"
-   ],
-   "coord_source": "OSM way/122563165 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Nachtcafe Apropos",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße",
-   "lat": 47.16796,
-   "lon": 11.86337,
-   "kind": "night",
-   "hours": "Not published.",
-   "phone": "+43 664 3350660",
-   "note": "Cellar bar and club with pool tables.",
-   "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-   "sources": [
-    "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-    "https://www.openstreetmap.org/node/3450054886"
-   ],
-   "coord_source": "OSM node/3450054886 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Mike's Sportsbar",
-   "village": "Mayrhofen",
-   "part": "Durster Straße (Hotel Der Siegeler)",
-   "lat": 47.16872,
-   "lon": 11.86595,
-   "kind": "bar",
-   "hours": "Weekdays from 16:00, weekends from 13:00, to midnight (monsguide).",
-   "phone": null,
-   "note": "Sport on many TVs; simple pub food and drinks.",
-   "source": "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-   "sources": [
-    "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-    "https://www.openstreetmap.org/node/8928758615"
-   ],
-   "coord_source": "OSM node/8928758615 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours from one guide only."
-  },
-  {
-   "name": "Happy End",
-   "village": "Mayrhofen",
-   "part": "Ahornstraße area, near Penken base",
-   "lat": 47.16318,
-   "lon": 11.86107,
-   "kind": "bar",
-   "hours": "Mo-Su 08:00-23:00 per OSM and mayrhofen.at listing. No 2026/27 hours.",
-   "phone": "+43 676 4677978",
-   "note": "Cafe-bar by the lifts, open from breakfast to evening.",
-   "source": "https://www.mayrhofen.at/en/service-providers/cafe-bar-happy-end",
-   "sources": [
-    "https://www.mayrhofen.at/en/service-providers/cafe-bar-happy-end",
-    "https://www.openstreetmap.org/node/2419736798"
-   ],
-   "coord_source": "OSM node/2419736798 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Listing page returned 404 on 6 Dec; hours from OSM."
-  },
-  {
-   "name": "Piccadilly Pub",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße, Edelweiss area",
-   "lat": 47.16648,
-   "lon": 11.86534,
-   "kind": "bar",
-   "hours": "Not published.",
-   "phone": null,
-   "note": "Village pub, OSM only.",
-   "source": "https://www.openstreetmap.org/node/8900027271",
-   "sources": [
-    "https://www.openstreetmap.org/node/8900027271",
-    "https://www.openstreetmap.org/node/8900027271"
-   ],
-   "coord_source": "OSM node/8900027271 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Edelweiss Lounge",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße",
-   "lat": 47.16654,
-   "lon": 11.86508,
-   "kind": "restaurant",
-   "hours": "Mo-Tu, Th-Su 11:00-23:00 (OSM).",
-   "phone": "+43 5285 62208",
-   "note": "Lounge-restaurant in the village centre.",
-   "source": "https://www.openstreetmap.org/node/8901511225",
-   "sources": [
-    "https://www.openstreetmap.org/node/8901511225",
-    "https://www.openstreetmap.org/node/8901511225"
-   ],
-   "coord_source": "OSM node/8901511225 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Bar Rique",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße",
-   "lat": 47.1655,
-   "lon": 11.86279,
-   "kind": "bar",
-   "hours": "Not published.",
-   "phone": null,
-   "note": "Small village bar, OSM only.",
-   "source": "https://www.openstreetmap.org/node/12022231781",
-   "sources": [
-    "https://www.openstreetmap.org/node/12022231781",
-    "https://www.openstreetmap.org/node/12022231781"
-   ],
-   "coord_source": "OSM node/12022231781 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Ernesto's Lounge-Bar",
-   "village": "Mayrhofen",
-   "part": "Schwendaustraße",
-   "lat": 47.17034,
-   "lon": 11.86291,
-   "kind": "bar",
-   "hours": "Not published.",
-   "phone": "+43 5285 62791",
-   "note": "Lounge bar at the north end of the village, OSM only.",
-   "source": "https://www.openstreetmap.org/node/9916928689",
-   "sources": [
-    "https://www.openstreetmap.org/node/9916928689",
-    "https://www.openstreetmap.org/node/9916928689"
-   ],
-   "coord_source": "OSM node/9916928689 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Mo's",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße",
-   "lat": 47.16696,
-   "lon": 11.86316,
-   "kind": "restaurant",
-   "hours": "Daily 11:30-24:00 (OSM).",
-   "phone": null,
-   "note": "Restaurant-bar on the main street.",
-   "source": "https://www.openstreetmap.org/node/3012908226",
-   "sources": [
-    "https://www.openstreetmap.org/node/3012908226",
-    "https://www.openstreetmap.org/node/3012908226"
-   ],
-   "coord_source": "OSM node/3012908226 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "El Toro",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße, Edelweiss area",
-   "lat": 47.16629,
-   "lon": 11.8653,
-   "kind": "restaurant",
-   "hours": "Mo-Sa 17:00-23:30 (OSM).",
-   "phone": null,
-   "note": "Evening restaurant, OSM only.",
-   "source": "https://www.openstreetmap.org/node/8900027186",
-   "sources": [
-    "https://www.openstreetmap.org/node/8900027186",
-    "https://www.openstreetmap.org/node/8900027186"
-   ],
-   "coord_source": "OSM node/8900027186 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "BrasserieQ",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße",
-   "lat": 47.16454,
-   "lon": 11.86205,
-   "kind": "restaurant",
-   "hours": "Daily 15:00-23:00 (OSM).",
-   "phone": null,
-   "note": "Brasserie-style restaurant near the Penken lift.",
-   "source": "https://www.openstreetmap.org/node/8911921332",
-   "sources": [
-    "https://www.openstreetmap.org/node/8911921332",
-    "https://www.openstreetmap.org/node/8911921332"
-   ],
-   "coord_source": "OSM node/8911921332 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Café Tirol",
-   "village": "Mayrhofen",
-   "part": "Hauptstraße",
-   "lat": 47.16556,
-   "lon": 11.86218,
-   "kind": "restaurant",
-   "hours": "Mo 11:30-17:00, Tu-Sa 10:00-21:30 (OSM).",
-   "phone": "+43 5285 62320",
-   "note": "Traditional cafe-restaurant.",
-   "source": "https://www.openstreetmap.org/node/3635172809",
-   "sources": [
-    "https://www.openstreetmap.org/node/3635172809",
-    "https://www.openstreetmap.org/node/3635172809"
-   ],
-   "coord_source": "OSM node/3635172809 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Zwei Ender",
-   "village": "Mayrhofen",
-   "part": "Village, near Ahornstraße",
-   "lat": 47.16373,
-   "lon": 11.86703,
-   "kind": "restaurant",
-   "hours": "We-Fr 15:00-21:00; Sa-Su and holidays 11:00-21:00 (OSM).",
-   "phone": "+43 5285 63046",
-   "note": "Restaurant, OSM only.",
-   "source": "https://www.openstreetmap.org/way/505249566",
-   "sources": [
-    "https://www.openstreetmap.org/way/505249566",
-    "https://www.openstreetmap.org/way/505249566"
-   ],
-   "coord_source": "OSM way/505249566 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Laterndl Pub",
-   "village": "Finkenberg",
-   "part": "Near Finkenbergbahn valley station",
-   "lat": 47.15223,
-   "lon": 11.82187,
-   "kind": "après",
-   "hours": "Said to stay open into the early hours; no times published. No 2026/27 hours published. Confirm.",
-   "phone": null,
-   "note": "Pub at the Finkenberg valley station, the village's late-night spot.",
-   "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-   "sources": [
-    "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-    "https://www.openstreetmap.org/node/8535885301"
-   ],
-   "coord_source": "OSM node/8535885301 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Gasthof Brunnhaus",
-   "village": "Finkenberg",
-   "part": "Hill above Finkenberg",
-   "lat": 47.14693,
-   "lon": 11.80144,
-   "kind": "restaurant",
-   "hours": "Mo-Su 11:30-19:30, Wed off (OSM).",
-   "phone": "+43 528 562754",
-   "note": "Guesthouse restaurant, OSM only.",
-   "source": "https://www.openstreetmap.org/node/7658868365",
-   "sources": [
-    "https://www.openstreetmap.org/node/7658868365",
-    "https://www.openstreetmap.org/node/7658868365"
-   ],
-   "coord_source": "OSM node/7658868365 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Yeti Bar",
-   "village": "Hippach/Schwendau",
-   "part": "Horbergbahn valley station, Schwendau",
-   "lat": 47.19093,
-   "lon": 11.85816,
-   "kind": "après",
-   "hours": "Daily 14:00-20:00 (OSM). No 2026/27 hours published. Confirm.",
-   "phone": null,
-   "note": "Après at the Horberg valley station, daily in season.",
-   "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-   "sources": [
-    "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-    "https://www.openstreetmap.org/way/128948722"
-   ],
-   "coord_source": "OSM way/128948722 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Hiatamadl Après-Ski-Stadl",
-   "village": "Hippach/Schwendau",
-   "part": "Horbergbahn valley station, Schwendau",
-   "lat": 47.19046,
-   "lon": 11.8583,
-   "kind": "après",
-   "hours": "Not published.",
-   "phone": null,
-   "note": "Barn-style après bar at the Horberg base; named in a guide photo caption only.",
-   "source": "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-   "sources": [
-    "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-    "https://www.openstreetmap.org/node/12444009101"
-   ],
-   "coord_source": "OSM node/12444009101 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Only a photo caption and OSM node."
-  },
-  {
-   "name": "Schwendach'er Pub",
-   "village": "Hippach/Schwendau",
-   "part": "Schwendau",
-   "lat": 47.19812,
-   "lon": 11.85876,
-   "kind": "bar",
-   "hours": "Not published.",
-   "phone": null,
-   "note": "Village pub, OSM only.",
-   "source": "https://www.openstreetmap.org/node/1421020906",
-   "sources": [
-    "https://www.openstreetmap.org/node/1421020906",
-    "https://www.openstreetmap.org/node/1421020906"
-   ],
-   "coord_source": "OSM node/1421020906 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Hours/identity not on an official page; OSM + guide only."
-  },
-  {
-   "name": "Bar Ramba Zamba",
-   "village": "Hippach/Schwendau",
-   "part": "Ramsau/Hippach",
-   "lat": 47.20345,
-   "lon": 11.86679,
-   "kind": "bar",
-   "hours": "Not published.",
-   "phone": null,
-   "note": "Bar, OSM only; sits in the Ramsau/Hippach strip.",
-   "source": "https://www.openstreetmap.org/node/8922790872",
-   "sources": [
-    "https://www.openstreetmap.org/node/8922790872",
-    "https://www.openstreetmap.org/node/8922790872"
-   ],
-   "coord_source": "OSM node/8922790872 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Village label (Hippach vs Ramsau) uncertain."
-  },
-  {
-   "name": "Fuchslöchl",
-   "village": "Hippach/Schwendau",
-   "part": "Ramsau/Hippach",
-   "lat": 47.20526,
-   "lon": 11.87058,
-   "kind": "night",
-   "hours": "Not published.",
-   "phone": null,
-   "note": "Tagged as a nightclub in OSM; nothing else found.",
-   "source": "https://www.openstreetmap.org/node/8624737817",
-   "sources": [
-    "https://www.openstreetmap.org/node/8624737817",
-    "https://www.openstreetmap.org/node/8624737817"
-   ],
-   "coord_source": "OSM node/8624737817 (no official pin found)",
-   "confirm": true,
-   "confirm_note": "Village label uncertain; possibly closed."
-  }
- ],
- "per_village": {
-  "Mayrhofen": 16,
-  "Finkenberg": 2,
-  "Hippach/Schwendau": 5
- },
- "per_village_kind": {
-  "Mayrhofen/après": 2,
-  "Mayrhofen/night": 2,
-  "Mayrhofen/bar": 6,
-  "Mayrhofen/restaurant": 6,
-  "Finkenberg/après": 1,
-  "Finkenberg/restaurant": 1,
-  "Hippach/Schwendau/après": 2,
-  "Hippach/Schwendau/bar": 2,
-  "Hippach/Schwendau/night": 1
- },
- "confirm_count": 23,
- "gaps": [
-  "mayrhofen.at pages (apres-ski, service providers) returned 404 and snowplaza.nl 403 on 6 Dec; no official venue pins or hours, so every row is confirm.",
-  "Arena (Mayrhofen) not found in OSM or any guide read: left out.",
-  "Rastkogel/Eggalm bases (Vorderlanersbach/Lanersbach) not searched; confirm whether they are in scope.",
-  "Finkenberg has only two spots; Hippach/Schwendau thin. Hippach vs Ramsau labels uncertain.",
-  "No 2026/27 closing times for any village bar."
- ],
- "left_out": [
-  "Mountain places (Pilzbar, Elchbar, Kasermandl, Granatalm, Penkenjoch huts, WhiteLounge SchneeBar, Ahornhütte, Filzenstadl, Melcherbar): E3 huts.",
-  "Cafes/bakeries/snack kiosks (Kostner, Cadillac, Bacher Brot, Baguette, Smash) and many plain restaurants/Gasthöfe in OSM without après or evening role.",
-  "Ramsau/Hippach hotel restaurants and Tux places."
- ],
- "sources": [
-  "https://monsguide.com/guides/resort-guides/mayrhofen/bars-apres/",
-  "https://www.skiresort.com/en/ski-resort/mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis/test-result/apres-ski/",
-  "https://www.snowtrex.co.uk/magazine/apres-ski/zillertal/",
-  "OpenStreetMap via Overpass, 6 Dec 2026"
- ]
+    "OpenStreetMap via Overpass, 6 Dec 2026"
+  ]
 }
