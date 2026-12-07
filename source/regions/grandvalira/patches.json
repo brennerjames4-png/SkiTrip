@@ -1,0 +1,186 @@
+{
+ "_doc": "Corrections. The app applies huts (match = regex on the hut name, set = fields to change) and streetRenames when the map loads. build_region.py applies removeRuns ({osm: way id} or {name}, with why), forceFlipLifts (official lift names to flip after the altitude check), nameRuns ({osm: [way ids], run: official name, sub_area, why}) and extendLift ({lift, end, m?}).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 88535172,
+   "name_osm": "La Mine",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  },
+  {
+   "osm": 88535182,
+   "name_osm": "Les Baillettes",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  },
+  {
+   "osm": 1122964910,
+   "name_osm": "La Panoramique",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  },
+  {
+   "osm": 1122964911,
+   "name_osm": "Le Fliper",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  },
+  {
+   "osm": 1122964912,
+   "name_osm": "La Corniche",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  },
+  {
+   "osm": 1122964914,
+   "name_osm": "La Combe",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  },
+  {
+   "osm": 1122964915,
+   "name_osm": "Le CIrque",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  },
+  {
+   "osm": 1122964916,
+   "name_osm": "Martin Bonis",
+   "why": "French side (L'Hospitalet / Porté-Puymorens, east of the Andorra border at Pas de la Casa): not Grandvalira, not on the operator list"
+  }
+ ],
+ "nameRuns": [
+  {
+   "osm": [
+    48979057
+   ],
+   "run": "Concòrdia",
+   "sub_area": "Encamp",
+   "why": "OSM \"La Concordia\""
+  },
+  {
+   "osm": [
+    261570614
+   ],
+   "run": "Forn I",
+   "sub_area": "Canillo",
+   "why": "OSM has two ways named \"Forn\" (this one and 758157007); which is Forn I and which Forn II is not stated: paired by way id order, judgement"
+  },
+  {
+   "osm": [
+    758157007
+   ],
+   "run": "Forn II",
+   "sub_area": "Canillo",
+   "why": "second OSM \"Forn\" way, judgement (see Forn I)"
+  },
+  {
+   "osm": [
+    777540255,
+    1266823268,
+    1291516915,
+    52171946,
+    760570888
+   ],
+   "run": "Pi de Migdia",
+   "sub_area": "El Tarter",
+   "why": "OSM \"Pi di Migdia\" (typo), five ways"
+  },
+  {
+   "osm": [
+    48969499
+   ],
+   "run": "Miquel Baró",
+   "sub_area": "El Tarter",
+   "why": "OSM \"Miquel\""
+  },
+  {
+   "osm": [
+    52163705,
+    777540256
+   ],
+   "run": "Tamarro",
+   "sub_area": "El Tarter",
+   "why": "OSM \"Tamarro (El Tarter)\""
+  },
+  {
+   "osm": [
+    760899858
+   ],
+   "run": "Obac de la Solana",
+   "sub_area": "Soldeu",
+   "why": "OSM \"Obac Solana\""
+  },
+  {
+   "osm": [
+    52163691
+   ],
+   "run": "Pla de les Pedres",
+   "sub_area": "Soldeu",
+   "why": "OSM \"Pla de les Pedres - Andorre\""
+  },
+  {
+   "osm": [
+    758795068
+   ],
+   "run": "Bordes 1",
+   "sub_area": "Peretol",
+   "why": "OSM \"Bordes I\""
+  },
+  {
+   "osm": [
+    758795069
+   ],
+   "run": "Bordes 2",
+   "sub_area": "Peretol",
+   "why": "OSM \"Bordes II\""
+  },
+  {
+   "osm": [
+    759011156,
+    48957250,
+    759901947
+   ],
+   "run": "Camí dels Pessons",
+   "sub_area": "Grau Roig",
+   "why": "OSM \"Cami de Pessons\" / \"Camí de Pessons\", three ways"
+  },
+  {
+   "osm": [
+    759097654,
+    759097655,
+    759551030,
+    759551031,
+    759551032,
+    759551033
+   ],
+   "run": "Jardí de neu",
+   "sub_area": "Grau Roig",
+   "why": "OSM \"Jardi Grau Roig\" (the snow garden at Grau Roig), six short ways"
+  },
+  {
+   "osm": [
+    758768523,
+    758768528,
+    758768525,
+    758768531,
+    758799371
+   ],
+   "run": "Escola",
+   "sub_area": "Pas de la Casa",
+   "why": "OSM \"Pista Escola\", five ways, Pas de la Casa"
+  },
+  {
+   "osm": [
+    758397020,
+    779303231
+   ],
+   "run": "Port",
+   "sub_area": "Pas de la Casa",
+   "why": "OSM \"Pista Port\", two ways"
+  },
+  {
+   "osm": [
+    758397021
+   ],
+   "run": "Estadi Francesc Viladomat",
+   "sub_area": "Pas de la Casa",
+   "why": "OSM \"Estadi Francesc Vialdomat\" (typo)"
+  }
+ ]
+}
