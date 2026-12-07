@@ -3,7 +3,7 @@
 Plan: `docs/five-more-areas/ski-app-five-more-areas.md`. Research brief for E1–E6: `docs/five-more-areas/RESEARCH_BRIEF.md`.
 
 ## Current session
-**Session 1 finished 6 Dec 2026** (Lead: Opus, high effort). **Next: Session 2** (Sonnet, high): build Ischgl–Samnaun and Paradiski.
+**Session 2 finished 7 Dec 2026** (Lead: Sonnet, high effort): Ischgl–Samnaun and Paradiski built, verified and merged into `release/five-more-areas` (both hidden, nothing live). **Next: Session 3** (Sonnet, high): build Zermatt–Cervinia and Mayrhofen. (Session 1: 6 Dec, Opus.)
 
 ## Real state vs plan section 3 (checked 6 Dec 2026)
 - origin/main = `a23c18d`, same as the plan.
@@ -23,6 +23,8 @@ Plan: `docs/five-more-areas/ski-app-five-more-areas.md`. Research brief for E1�
 | `five/foundation` | `.worktrees/five-foundation` | C: Phase 0 (squashed to `e4b7235`, without 35 `_site` page copies the screenshot tool left) | merged |
 | `five/foundation-orig` | – | C's original 4 commits, kept for reference | can be deleted |
 | `five/pipeline` | `.worktrees/five-pipeline` | D: terrain test + swissALTI3D | merged (`a2ee1ec`) |
+| `area/ischgl-samnaun` | `.worktrees/area-ischgl-samnaun` | F: Ischgl–Samnaun (head `a8a17a5`, VERIFY.md `f3154d2`) | merged (`ba097ec`) |
+| `area/paradiski` | `.worktrees/area-paradiski` | F: Paradiski (head `b238e27`, VERIFY.md `0ab2ee6`) | merged (`ed181ca`) |
 
 ## Session 1 results
 - **Research (E1–E6, 30 agents):** all five areas, committed in `source/regions/<slug>/research/`. Counts: Ischgl–Samnaun 88 runs / 46 lifts / 17 huts / 35 spots; Paradiski 254 / 128 / 42 / 79; Zermatt–Cervinia 80 / 58 / 46 / 59; Mayrhofen 56 / 61 / 33 / 23; Gudauri 36 / 15 / 2 / 15.
@@ -31,7 +33,22 @@ Plan: `docs/five-more-areas/ski-app-five-more-areas.md`. Research brief for E1�
 - **Terrain (D):** `TERRAIN.md`. Paradiski IGN RGE ALTI; Ischgl–Samnaun and Zermatt–Cervinia swissALTI3D on the Swiss side, GLO-30 elsewhere (cross-border runs read wholly from GLO-30); Mayrhofen and Gudauri GLO-30 "approximate". Tirol DGM host still times out (Lead retried 6 Dec: no answer). Valle d'Aosta DTM needs SPID registration: not used.
 - **QA (H):** `REGRESSION.md`: PASS. Tests same as baseline (165/169, the 4 DB-only failures); perf_verify 24 + same 2 known fails; screenshots 0.000% diff. perf_bench (iPhone, 4x throttle): Les 3 Vallées map ready 2662 ms, gesture 25.4 fps; Campiglio 2450 ms, 14.9 fps.
 
+## Session 2 results (7 Dec 2026)
+- **Ischgl–Samnaun** (`area/ischgl-samnaun`): 85 of 88 official runs matched (310 pieces), 41 of 46 lifts drawn (5 conveyors are OSM carpets, not drawn), 17 huts, 23 of 35 spots placed (12 not in OSM), 804 buildings, 1 bus link + 2 walk links. Run facts: 143 runs on swissALTI3D, 167 on GLO-30 (approximate). Ischgl↔Samnaun routing proven both ways (about 50 min). Live status from ischgl.com "Open facilities" every 10 min (adapter `ischgl`, API source `LIVE_SOURCES['ischgl-samnaun']`). Verifier (G): no blocking defect; D1 lift altitudes/times and D2 Musella lunch break fixed (the lunch break is a card note, see shared-code backlog). Open: Mathon practice lift G1 island (stop not confirmed), no village boxes for Compatsch, Laret, Mathon, run lengths not verifiable (operator publishes none).
+- **Paradiski** (`area/paradiski`): 208 of 254 official runs matched (1137 pieces), 116 of 128 lifts drawn, 115 reachable both ways, 42 huts, 60 spots placed (19 without a position), 4214 buildings, 4 links. 50 m grid, 206,000 nodes (3V: 202,500), 2.7 MB. Les Arcs ↔ La Plagne over the Vanoise Express proven both ways. IGN RGE ALTI for every run. Live status once a day (after 09:45 Paris) by the trip API only, from the Lumiplay feed (La Plagne and, by id, Les Arcs lifts) and the lesarcs.com page (Les Arcs runs); the feed changed shape within hours on 6 Dec, the parser reads both shapes. Verifier (G): 9 defects, D1 (live parser vs new feed shape), D2–D6, D8 fixed; **D7 partly: only 21 of 114 official run lengths are within 5%** (OSM names only part of many runs: Laines 25 m of 3270 m); Millerette is a true OSM dead end. Open: 46 official runs and 12 lifts not drawn, 19 spots without a position, 9 run pieces drawn uphill, Les Arcs "open" value on lesarcs.com not yet seen.
+- **QA (H):** Merge 2 (Ischgl) PASS; Merge 3 (Paradiski): see `REGRESSION.md`. perf_bench (iPhone, 4x throttle): Ischgl map ready 1925 ms, gesture 18.8 fps (3V 2754 ms, 25.3 fps). Paradiski numbers in REGRESSION.md.
+- **Lead fixes after merging:** `foundation.test.mjs` live-areas test now covers the nine pre-existing areas only (the new ones use two-source configs by design); `node db/sync_conditions.mjs`, `sync_wx.mjs`, `sync_live_parsers.mjs` run after each merge (the two areas' live parsers/adapters combined by hand in `live_parsers.js`, `status.js`, `db/api/index.mjs`).
+- **Builder budget lesson:** an area builder runs out at about 60 tool calls; each area took 2–3 rounds (build → app checks and screenshots → verifier fixes). Resume the same agent with a numbered list; keep the verifier fresh. Paradiski took about 215 tool calls in all.
+
+## Shared-code backlog (decide at the start of Session 3; none done yet, nothing blocks an area)
+1. `pistes.py`: join OSM way chains of multi-section lifts (Ischgl's Silvrettabahn/Fimbabahn, Portes du Soleil's Dromonts: area-local `CHAIN` in each `build.py`); prefer an official `osm_id` over a name match; let `nameRuns` tell two official rows with the same name and number apart (Ischgl run 41); read `piste:type=connection` (`pistes.py:210`).
+2. `build_region.py` (~line 190, `lifts_official.json` writer): look the official row up by name picks the first row for two lifts with one name (Paradiski "Arpette"); pair by osm_id or sub-area. Area-local workaround in Paradiski `build.py`.
+3. `lift_hours()` / the app: no lunch breaks (two ranges on the same dates); a per-lift `breaks: [{from,to}]` would do it (Ischgl Musella P1/P2 show a card note).
+4. `dayplan.js:63, 628–651`: loop cap and repeat penalty let one loop repeat 3–6 times (seen on Montchavin, Paradiski).
+5. Review the hand edit `LIVE_SOURCES['ischgl-samnaun']` (+ `let ischglRuns`) in `db/api/index.mjs`, outside the sync markers.
+
 ## Notes for the area builders (Session 2+)
+- Tooling (Session 2): Python with rasterio + playwright is `/private/tmp/claude-501/s/344744753937/scratchpad/venv313/bin/python` (built with `uv venv --python 3.13`; if the scratchpad was cleared, rebuild: `uv pip install rasterio==1.4.3 numpy scipy playwright==1.59.0`); Chromium is in `~/Library/Caches/ms-playwright`; three.js r128 at the main checkout `mobile/node_modules/three/build/three.min.js`. Overpass answered on 6–7 Dec with a plain User-Agent. `docs/five-more-areas/BUILDER_BRIEF.md` is the shared card F brief. Area branches commit only `source/regions/<slug>/` + tests: `index.html`, `regions/`, `db/migrations/`, `version.json` come from `publish.py` at the end (Session 4).
 - Research gaps the build fills itself: run/lift lengths, drops and altitudes (DEM + OSM), OSM match flags (no researcher finished the OpenSkiMap comparison), spot and hut coordinates that are null (OSM), weather-point positions marked `confirm` (snap to OSM lift stations).
 - **Overpass:** overpass-api.de refused this machine late on 6 Dec after ~30 agents used it (406 without a User-Agent; later 502 / connection refused). Send a plain client User-Agent and `Accept: */*`; retry later. Don't hammer it from parallel agents.
 - Duplicate lift names: Paradiski "Arpette" (Plagne Bellecôte and Arc 1600): key by sub-area.
@@ -48,13 +65,15 @@ Plan: `docs/five-more-areas/ski-app-five-more-areas.md`. Research brief for E1�
 | C Foundation | Opus / high | done |
 | D Pipeline & terrain | Sonnet / high | done |
 | E1–E6 × 5 areas | Sonnet / medium | done |
-| H QA | Haiku / medium | done (after merge 1) |
+| H QA | Haiku / medium | done (after merges 1, 2, 3) |
+| F Ischgl–Samnaun, F Paradiski | Sonnet / high | done (3 rounds each) |
+| G Ischgl–Samnaun, G Paradiski | Sonnet / medium | done (one pass each; fixes checked by the Lead from the data, not a second G pass) |
 
 Escalated models: none.
 
 ## Done / left / blocked
-- Done: Session 1 in full (research for all five, Scout, Phase 0, terrain, merged, H PASS).
-- Left: Sessions 2–4 (builds, verifiers, seeds, rebase), Check.
+- Done: Session 1 in full; Session 2 in full (Ischgl–Samnaun and Paradiski built, verified, merged; H PASS after each merge).
+- Left: Session 3 (Zermatt–Cervinia, Mayrhofen), Session 4 (Gudauri, catalogue/seeds/rebase/`publish.py`), Check.
 - Blocked: nothing.
 
 ## Decisions (Lead, Session 1)
@@ -76,15 +95,18 @@ Escalated models: none.
 | Q7 | Join SLF's API-change mailing list (data@slf.ch) | Yes, owner signs up (it's contacting SLF) |
 | Q8 | Valle d'Aosta terrain: a SPID login could download the regional DTM once for Cervinia | Not worth it now; GLO-30 is fine for the Italian side |
 | Q9 | Tirol DGM (Ischgl, Mayrhofen) never answers from this network | Retry from another network at the Check; else keep GLO-30 "approximate" |
+| Q10 | Ischgl–Samnaun: Samnaun's 2026/27 bus timetable (951, ski bus 952) is unpublished; its own season page unreadable (joint dates used); Twinliner L1 renovation opening 26 Nov; Mathon practice lift stop | Leave unconfirmed, re-read after the winter PDF; owner may phone Samnaun tourist info +41 81 861 88 30 |
+| Q11 | Paradiski: Vanoise Express 2026/27 hours, funicular Fri/Sat late departures, Glaciers 1 gondola ridden both ways | Leave unconfirmed (marked); re-read operator pages after opening day |
+| Q12 | Paradiski: only 21 of 114 official run lengths agree within 5% with OSM (OSM names only part of many runs); cards show the measured OSM length | Accept for the release (cards say approximate length) or add a manual run-length pass after opening; not a blocker |
 
 ## Go-live list (owner confirms once, at the Check)
 1. Merge `release/five-more-areas` into main (after rebase on main incl. `local/motion-wake`, and a fresh `publish.py`), GitHub Pages deploy.
-2. Trip API redeploy (new `slf` source, AINEVA IT-23, `sourceFor` change, synced from `db/sync_conditions.mjs`). The nine live areas behave the same until then.
-3. Neon: seed SQL for the five areas (generated in Session 4 by `db/gen_regions.mjs`), applied by the owner. No schema migration needed for Phase 0.
+2. Trip API redeploy (new `slf` source, AINEVA IT-23, `sourceFor` change, synced from `db/sync_conditions.mjs`; plus, from Session 2, the Ischgl–Samnaun and Paradiski live sources and parsers in `db/api/index.mjs`, and the weather/avalanche copies). The nine live areas behave the same until then.
+3. Neon: seed SQL for the five areas (area seeds `source/regions/<slug>/db/seed_*.sql` exist for Ischgl–Samnaun and Paradiski, not applied; region/catalogue seeds generated by `publish.py` in Session 4), applied by the owner. No schema migration needed for Phase 0.
 4. iPhone build with version bump (currency and credit changes reach phones only with a new build; `docs/RELEASING.md`).
-5. Live-status parsers for the new areas, per Q1–Q3, synced by `db/sync_live_parsers.mjs` (API redeploy).
+5. Live-status parsers for the new areas, per Q1–Q3, synced by `db/sync_live_parsers.mjs` (API redeploy). Built in Session 2: Ischgl–Samnaun (every 10 min), Paradiski (once a day: owner confirms policy Q1). Zermatt–Cervinia, Mayrhofen: Session 3.
 6. Outside contact, owner only: Q4 (Avalanche Georgia), Q7 (SLF list), any operator permissions from Q1–Q3.
 
 ## Next start prompt
-Session 2 (Sonnet, high effort):
-"[Start on Sonnet, high effort.] Continue the five-more-areas plan. Read docs/five-more-areas/ski-app-five-more-areas.md and docs/five-more-areas/SESSION-STATE.md (worktree `.worktrees/five-more-areas`, branch `release/five-more-areas`). You are Session 2. Confirm state and that you're on the model in section 14, do only Session 2's work (build, verify and merge Ischgl–Samnaun, then Paradiski), finish with the session switch."
+Session 3 (Sonnet, high effort):
+"[Start on Sonnet, high effort.] Continue the five-more-areas plan. Work in the worktree `/Users/jamesbrenner/building/skitrip planner/.worktrees/five-more-areas` (branch `release/five-more-areas`). Read docs/five-more-areas/ski-app-five-more-areas.md, docs/five-more-areas/SESSION-STATE.md (incl. 'Shared-code backlog' and 'Notes for the area builders') and docs/five-more-areas/BUILDER_BRIEF.md. You are Session 3. Confirm state and that you're on the model in section 14 (Sonnet, high), then do only Session 3's work: build, verify and merge Zermatt–Cervinia, then Mayrhofen (cards F, G, H; own worktree per area on area/<slug> from the release branch; models and efforts from section 14; resume the same F agent for each round, fresh G). Decide the shared-code backlog first (small, additive fixes the two new areas need; an Opus agent only if shared code must change). Zermatt–Cervinia is two countries with a rack railway (Gornergrat = lift type train), CHF, SLF + AINEVA/Valle d'Aosta avalanche, Cervinia side Italian piste colours, live status per Q2; Mayrhofen no live status per Q3. Nothing live (no push, merge to main, Pages, Neon, API deploy, outside contact): add to the go-live list. Finish with the session switch (commit, update SESSION-STATE, 3–5 line owner update, start Session 4 if the environment allows, else write its start prompt)."
