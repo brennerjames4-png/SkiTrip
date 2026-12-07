@@ -191,5 +191,15 @@ function matchZC(items,lifts,runs,cfg){cfg=cfg||{};const nrm=s=>String(s==null?'
   if(h){out.runs.set(r.i,h);out.used.add(h)}});
  return out}
 
-return{matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
+
+// area: obertauern
+// Obertauern: https://www.obertauern.com/en/winter/lift-systems.html (Tourismusverband Obertauern, server-rendered TYPO3 table "Obertauern Daten", no timestamp, no hours).
+// Section "Lifte" = the 26 official lifts: status icon 1.gif (open) / 0.gif (closed; the page has no legend, so the reading is unconfirmed), two-digit lift number
+// (= the operator's list number = lifts_official live_id), name, type text. The other sections (ski links, valley rides, night skiing, Bibo, "Guten Morgen") are left out.
+function obertauern(html){const out=[],i=String(html||'').search(/od-obertauerndaten-section__title">\s*Lifte\s*</);if(i<0)return out;
+ let seg=html.slice(i);const j=seg.search(/<\/section>/);if(j>0)seg=seg.slice(0,j);
+ for(const m of seg.matchAll(/<tr class="od-obertauerndaten-row">([\s\S]*?)<\/tr>/g)){const r=m[1],st=r.match(/liftstatus[\s\S]*?Images\/([01])\.gif/),id=r.match(/class="liftid">\s*(\d{1,2})\s*</),nm=r.match(/class="liftname">([\s\S]*?)<\/td>/);
+  if(!id||!nm)continue;const no=String(+id[1]);out.push({kind:'lifts',id:id[1].padStart(2,'0'),no,name:un(nm[1]),open:st?st[1]==='1':null,state:st?(st[1]==='1'?'open':'closed'):'',hrs:''})}
+ return out}
+return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;
