@@ -1,0 +1,60 @@
+{
+  "area": "bansko",
+  "checked": "2026-12-07",
+  "by": "E5 Live & Transport",
+  "summary": "No public ski bus, ski shuttle or town bus timetable with a gondola stop was found on banskoski.com, or by search. Access is the town gondola (Bansko to Banderishka Poliana) itself, the ski roads back to town (runs 17 and 18, 'Ski path 1/2'), hotel shuttles (unverified, no timetable) and private/airport shuttles. Lines and lift_access are empty on purpose. No GTFS found for Bansko.",
+  "free_rule": null,
+  "lines": [],
+  "gondola_links": [
+    {
+      "id": "bansko-gondola",
+      "name": "Bansko gondola (Кабина / Гондола), town to Banderishka Poliana",
+      "kind": "gondola",
+      "operator": "Yulen AD (Юлен АД)",
+      "length_m": 6233,
+      "vertical_m": 601,
+      "capacity_per_h": 2000,
+      "hours": "08:30-17:00 (winter, operator lift page)",
+      "free": false,
+      "free_note": "part of the lift pass; single gondola round trip EUR 28 adult, EUR 25 student/retiree to 74, EUR 20 child 7-11, EUR 0.65 kids up to 6 (operator price page, valid for purchase from 3 Dec 2026)",
+      "mid_station": "Chalin Valog (served by the gondola per brief; operator page lists only 'Chalin Valog' chair/drag, mid-station not named on the page: confirm)",
+      "source": [
+        "https://www.banskoski.com/bg/page/lifts-and-ski-slopes",
+        "https://www.banskoski.com/en/page/prices"
+      ],
+      "confirm": true,
+      "confirm_note": "Lower-station street/stop and stops of any town bus not found. Operator price page: winter season 1 Dec 2026 to 11 Apr 2027 inclusive (a French aggregator says ticket sales open 4 Dec: conflict, operator wins)."
+    }
+  ],
+  "ski_road_home": [
+    {
+      "run": "Ski path 1 (Ски път №1), number 17",
+      "run2": "Ski path 2 (Ски път №2), number 18",
+      "note": "the way back to town; operator run table lists 17 and 18 with their own icons (1-road, 2-road). Open/closed shown in the live block like other runs.",
+      "source": "https://www.banskoski.com/bg/page/lifts-and-ski-slopes"
+    }
+  ],
+  "lift_access": [],
+  "other_access": [
+    {
+      "kind": "hotel shuttle (not public transport)",
+      "note": "Guides say many hotels run a morning/afternoon bus to the gondola base. No timetable, not operator-confirmed.",
+      "source": "https://en.wikivoyage.org/wiki/Bansko",
+      "confirm": true
+    },
+    {
+      "kind": "airport / city shuttle (private, access only)",
+      "note": "Traventuria runs 'Everyday Shuttles' Sofia Airport to Bansko (2025/26 said to run again), drop-off at its shop by the gondola station, Bansko bus station or the accommodation. Times not read. Aggregators list Sofia-Bansko buses (Bansko bus station, Pirin Str); FlixBus lists Bansko. No Bansko-Razlog timetable found.",
+      "source": ["https://www.skibansko.bg/transfers-sofia-plovdiv-airports/", "https://flixbus.ca/bus/bansko"],
+      "confirm": true,
+      "confirm_note": "Intercity access only; no timetable stored."
+    },
+    {
+      "kind": "drive",
+      "note": "Sofia 150 km, Thessaloniki 220 km (operator getting-there page). Operator says regular bus lines run to the main Bulgarian cities.",
+      "source": "https://www.banskoski.com/bg/page/getting-there"
+    }
+  ],
+  "confirm": true,
+  "confirm_note": "Absence of a ski bus is 'not found', not an operator statement. Ask the owner / Yulen / Bansko municipality whether a town shuttle to the gondola runs in season."
+}
