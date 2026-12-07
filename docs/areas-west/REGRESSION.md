@@ -42,3 +42,38 @@ None. Every check matches the baseline or FOUNDATION numbers. The only deviation
 ## Verdict
 
 **PASS**
+
+---
+
+## Merge 2: Grandvalira (7 Dec 2026, card H, QA/Regression)
+
+**HEAD:** `b18aad7` (Grandvalira built, hidden, Verifier PASS after fixes, merged into `release/areas-west`)
+**Baseline:** `07b86ce` (before the Grandvalira merge), and the "West areas: regression run" section above (204 tests, same 4 DB-only failures)
+**Scope:** run and report only. No code changed, nothing committed or pushed, `publish.py` not run, no Neon touched, `perf_bench` not run. Tracked files unchanged (`git status --short` clean apart from this file). Git-ignored helpers only: `tests/areas/node_modules` and `mobile/node_modules` symlinks (both removed again), `mobile/www/` rebuilt by `app.check` (build output), port 8702 server (stopped before the shots, which needed the port).
+
+### Results
+
+| # | Check | Command | Result | vs earlier run |
+|---|---|---|---|---|
+| 1 | Node unit tests, per file (29 files) | `node --test <file>` for each `tests/**/*.test.mjs` | 204 tests: 198 pass, 5 fail, 1 skip. The 4 DB-only failures are the known ones (`areas/catalogue`, `groups/groups`, `live/daily`, `strava/server`). The 5th is NEW and expected: `weather/api.test.mjs` "the trip API carries the current copy of wxpoint.js and the areas' weather points" | Was 199 / 4 / 1. Only change: the weather-points test, see item 1a |
+| 1a | Cause of the weather failure | `node db/sync_wx.mjs` (writes `db/api/index.mjs`), rerun that one test, then `git checkout -- db/` | After sync: 6 of 6 pass. Restored; `git status --short` clean. `sync_wx.mjs --check` again reports "out of date" (expected, the Lead's joint Check runs the sync) | New, as predicted |
+| 1b | The 4 DB-only failures, reason | from the logs | All four: `Cannot find package 'pg'` (no `node_modules` linked in this worktree). The earlier run got past that and failed on `role "postgres" does not exist` for two of them. Still DB-only, not code | Same four tests; failure text differs because of the setup (no `pg` here) |
+| 1c | pistes | `venv313/bin/python tests/foundation/pistes_check.py` | 93 region checks pass | Was 92; +1 for Grandvalira |
+| 1d | guards | `venv313/bin/python tests/foundation/guards_check.py` | 5 checks pass | Same |
+| 1e | DB sync (conditions) | `node db/sync_conditions.mjs --check` | copy is up to date | Same |
+| 1f | perf_verify | `PAGE=http://127.0.0.1:8702/index.html PW=<playwright-core> CHROME=<headless shell> node source/pipeline/perf_verify.mjs west-h` (OUT in scratchpad) | 24 PASS, 2 FAIL: "pin label shown" (info only) and "route focus fades and boldens runs" (bold 0). Both are the known FAILs | Same as earlier run and FOUNDATION (24 / 2) |
+| 2 | Merge touched nothing outside Grandvalira | `git diff --stat 07b86ce HEAD -- . ':!source/regions/grandvalira' ':!docs/areas-west'` | empty | Same as West run's byte-identical check, now for the whole tree |
+| 2a | Forbidden files vs `07b86ce` | `git diff --name-only 07b86ce HEAD` filtered to `index.html`, `source/app/index.html`, `regions/`, `db/migrations/`, `version.json` (Grandvalira excepted) | none changed | Same |
+| 3 | Overview screenshots, Campiglio (desktop + iPhone) | `phase0_8702.py campiglio ""` with `ONLY=overview` (copy in scratchpad, pointed at this worktree, port 8702) | desktop-overview 0.000% differing, 100.00% exact; mobile-overview 0.000%, 100.00% exact | Same as the "after" set |
+| 3a | Overview screenshots, Les 3 Vallées (desktop + iPhone) | `phase0_8702.py l3v "" "?region=les-3-vallees"` with `ONLY=overview` | desktop-overview 0.000%, 100.00% exact; mobile-overview 0.000%, 100.00% exact | Same as the "after" set |
+| 4 | Grandvalira hidden in the area list | assembled page (scratch copy, `assemble.py` run there, not in the worktree): `grandvalira` index entry has `hidden: true`; `source/app/areas.js` `shown()` drops hidden areas unless `?dev=1` or `urc_dev=1`; `tests/areas/app.check.mjs` (hidden areas stay hidden, catalogue split) | `app.check.mjs` exit 0, "all remote-area checks passed". Grandvalira is in the index only as hidden | New area, hidden as intended |
+| 4a | Region validation for all areas | `python3 source/pipeline/assemble.py` (in scratch copy; it writes `app/index.html`, which stays out of the worktree) and `tests/areas/validate_check.py` | assemble exit 0, 16 entries (grandvalira `hidden`); validate_check: "all 16 areas pass; broken copies rejected" | Was 15 areas; +1 Grandvalira |
+
+### Regressions
+
+None in the app or the shared code. Everything matches the earlier run or FOUNDATION, except the one expected new failure (1, 1a): the trip API weather-points copy needs `node db/sync_wx.mjs`, which the Lead runs at the joint Check. The earlier run's `source/regions/` byte-identical check was not repeated (the merge changed `source/regions/grandvalira` by design; item 2 covers the rest of the tree).
+
+### Verdict
+
+**PASS**, with one expected failure to clear at the joint Check: run `node db/sync_wx.mjs`, then `tests/weather/api.test.mjs` passes (checked here, then restored).
+
