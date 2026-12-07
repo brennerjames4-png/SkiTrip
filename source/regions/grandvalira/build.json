@@ -1,0 +1,32 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Grandvalira, Andorra: seven sectors linked by lifts and runs; step 40 m (box about 20 x 11 km, about 137k nodes; Paradiski 45 m, Gudauri 40 m).",
+ "step": 40,
+ "liftAreas": {},
+ "numbersUnique": false,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [],
+ "villages": [
+  {"n": "Encamp", "box": [42.527, 1.568, 42.546, 1.600]},
+  {"n": "Canillo", "box": [42.557, 1.588, 42.575, 1.617]},
+  {"n": "El Tarter", "box": [42.570, 1.633, 42.592, 1.662]},
+  {"n": "Soldeu", "box": [42.566, 1.654, 42.586, 1.686]},
+  {"n": "Grau Roig", "box": [42.524, 1.690, 42.540, 1.712]},
+  {"n": "Pas de la Casa", "box": [42.534, 1.716, 42.551, 1.746]}
+ ],
+ "towns": [
+  {"n": "Encamp", "lat": 42.53611, "lon": 1.58278, "e": 1238, "k": "town"},
+  {"n": "Canillo", "lat": 42.565914, "lon": 1.601354, "e": 1526, "k": "town"},
+  {"n": "El Tarter", "lat": 42.583, "lon": 1.65, "e": 1766, "k": "town"},
+  {"n": "Soldeu", "lat": 42.576571, "lon": 1.668275, "e": 1710, "k": "town"},
+  {"n": "Grau Roig", "lat": 42.532427, "lon": 1.700215, "e": 2120, "k": "town"},
+  {"n": "Pas de la Casa", "lat": 42.541256, "lon": 1.73358, "e": 2080, "k": "town"},
+  {"n": "Peretol", "lat": 42.560236, "lon": 1.682608, "k": "place"},
+  {"n": "Bordes d'Envalira", "lat": 42.5372, "lon": 1.6842, "k": "place"},
+  {"n": "Port d'Envalira", "lat": 42.5409, "lon": 1.7183, "k": "pass"}
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": ["pista", "piste", "run", "variant", "enllac"]
+}
