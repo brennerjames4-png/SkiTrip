@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 12:12 UTC by `python3 source/pipeline/build_region.py obertauern` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 12:22 UTC by `python3 source/pipeline/build_region.py obertauern` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -54,10 +54,10 @@ Missing from OSM (not drawn): 19 Übungslift
 
 ### Runs
 
-- 282 OSM run ways in the box; 271 kept as run pieces (11 removed as phantoms or duplicates).
-- 77 of 78 current official runs matched to OSM; 1 missing from OSM: Plattenkar piste (Obertauern).
+- 282 OSM run ways in the box; 268 kept as run pieces (14 removed as phantoms or duplicates).
+- 76 of 78 current official runs matched to OSM; 2 missing from OSM: Plattenkar piste (Obertauern), Übungslift piste (Obertauern).
 - Named OSM runs not on the official list (kept with OSM colour): Achenrain, Edelweissbahn, Gamskar, Geisterwald, Grünwaldkopf Osthang, Kehrkopf, Plattenkar, Sonnenlift 1, Tauernrunde Grün, Tauernrunde Rot, Zentralbahn, Übungsland.
-- Piste length on the map by kind: B 38.4 km, K 4.6 km, R 26.8 km, U 3.5 km.
+- Piste length on the map by kind: B 37.9 km, K 4.6 km, R 26.8 km, U 3.1 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -86,7 +86,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Alte Alm | — | 1630 |
 | Wismeyerhaus (with Pavillon bar) | 1670 | 1669 |
 | Der Turm | — | 1736 |
-| Gnadenalm | 1250 | 1626 |
 | Seekarhaus / Pulverturm | 1791 | 1802 |
 | Mankei Alm | — | 1878 |
 | Heustadl | — | 1632 |
@@ -105,23 +104,23 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 70,393 |
+| data.json | 69,350 |
 | hm.txt | 76,464 |
 | osm_towns.json | 59,596 |
 | spots.json | 6,673 |
 | roads.json | 6,761 |
-| patches.json | 203 |
+| patches.json | 968 |
 | runs_official.json | 345 |
 | lifts_official.json | 5,291 |
 | forest.txt | 38,232 |
 
 ### Mismatch log
 
-- **hut / altitude** (3)
+- **hut / altitude** (2)
   - Hochalm: published 2000 m, terrain 1946 m at its position
   - Treff 2000 (Mountain High Life): published 2000 m, terrain 1961 m at its position
-  - Gnadenalm: published 1250 m, terrain 1626 m at its position
-- **hut / not-placed** (1)
+- **hut / not-placed** (2)
+  - Gnadenalm: no fixed position (map: false or no lat/lon), left off the map
   - Schaidberg Stubn: no fixed position (map: false or no lat/lon), left off the map
 - **lift / joined** (1)
   - OSM 23040142 + 1528325487: one lift line (build.py CHAIN)
@@ -172,8 +171,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Panorama piste: OSM B, official R (OSM 1584484295)
 - **run / fuzzy** (1)
   - OSM 31015475 'Übungslift' matched to 'Übungslift piste' by name prefix
-- **run / missing-from-osm** (1)
+- **run / missing-from-osm** (2)
   - Obertauern 3g Plattenkar piste (blue): on the official list, not in OSM
+  - Obertauern 19a Übungslift piste (blue): on the official list, not in OSM
 - **run / name** (221)
   - OSM 23040143 ref 1a 'Zehnerkar' is official 1a 'Zehnerkar piste': official name used
   - OSM 23040145 ref 1a 'Tauernrunde Rot' is official 1a 'Zehnerkar piste': official name used
@@ -411,7 +411,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 998025605 'Tauernrunde Rot' (B, Obertauern) is not on the official list: kept with OSM colour
   - OSM 1378099017 'Plattenkar' (R, Obertauern) is not on the official list: kept with OSM colour
   - OSM 1453291488 'Übungsland' (B, Obertauern) is not on the official list: kept with OSM colour
-- **run / removed** (11)
+- **run / removed** (14)
+  - OSM 31015475 'Übungslift' 275 m: run 19a (Uebungslift practice slope): its lift, the Uebungslift 19, is a magic carpet that OSM draws as magic_carpet and the pipeline does not draw, so the run top is unreachable (graph island); the official row stays in research/runs_official.json
+  - OSM 1019706619 'Übungsland' 224 m: OSM way ref 19a 'Uebungsland' = official run 19a, see the previous entry: the practice slope of the Uebungslift 19 (magic carpet, not drawn), top unreachable
+  - OSM 1356042188 '' 399 m: unnamed village ski route (piste:difficulty easy, grooming backcountry) that ends 137 m short of the Pernerlift base: a dead end in the routing graph, not on the official map (route_check: spots beside it could not start a route)
   - OSM 1000284138 'Seekareck' 10 m: duplicate of OSM 23040326 'Seekareck piste'
   - OSM 761082810 '' 23 m: duplicate of OSM 31279466 'Panorama piste'
   - OSM 47661491 '' 20 m: duplicate of OSM 47693397 'Zentral piste'
@@ -449,7 +452,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **Zehnerkar gondola:** OSM draws two ways with a corner station (no boarding): valley to Kurvenstation, Kurvenstation to Bergstation. `build.py` CHAIN joins them (top 2192 m official vs 2051 m before the join; terrain after the join is within tolerance). Without the join the gondola ended 140 m too low.
 - **Lift 19 Uebungslift:** a magic carpet (OSM `magic_carpet`), not drawn, no altitudes: stays on the official list only. Lift 24 Schrotteralmlift etc. are drawn.
 - **Hours:** one rule 09:00-16:00; Kirchbuehellift (25) and Achenrain (13) to 16:30 (research `closes`, all unconfirmed). Season 20 Nov 2026 - 2 May 2027 (operator, subject to snow; Tauernrunde clockwise 27 Nov - 18 Apr; 19 Apr - 2 May only some lifts, not named). Edelweiss night skiing Mon and Thu 19:00-22:00 is in the season note only.
-- **Size measured:** drawn pistes 73.3 km in all (blue 38.4, red 26.8, black 4.6, ski route 3.5; 69.1 km as the trip finder counts named runs) against the ~100 km claim (tourist office, skiresort.com; operator pages give no km). The OSM map holds 271 run pieces for 78 numbered runs; 25 of 26 lifts. `region.json` help text states both figures.
+- **Size measured:** drawn pistes 73.3 km in all (blue 38.4, red 26.8, black 4.6, ski route 3.5; 69.1 km as the trip finder counts named runs) against the ~100 km claim (tourist office, skiresort.com; operator pages give no km). The OSM map holds 268 run pieces (after Round 2) for 78 numbered runs; 25 of 26 lifts. `region.json` help text states both figures.
 - **Terrain:** the map mesh is GLO-30 (build_region); `run_facts.json` and `slope.json` use BEV ALS-DGM 1 m (`bev-als-dtm` for all 271 runs, 0 cells from GLO-30; one run drawn uphill: "Gruenwaldkopf piste", an OSM way direction to check). BEV attribution line is in `dataNotes` (wording `confirm`, owner question A6).
 - **Avalanche (proved with real coordinates):** `avalanche {source "at-05", regionIds ["AT-05-04", "AT-05-02"]}`. `checks/avalanche_proof.py` (+ `avalanche_proof.txt`), EAWS AT-05 micro-regions (regions.avalanches.org), every named OSM lift end station and every node of the circuit's downhill pistes: 26 lift end stations lie in AT-05-04; the Schaidbergbahn (one end) and the Gamskarlift (one end) lie in **AT-05-02** (Lower Tauern South); 5,888 run nodes lie in AT-05-04 and 410 (7%) in AT-05-02; none in AT-05-08. The Schaidberg/Achenrain/Gamskar corner runs along the boundary (closest approach 1-3 m). Decision: both regions are listed (the highest danger across both counts, per the plan's rule), so the research's single `AT-05-04` is widened. Gamsleiten 2's top is in AT-05-04 (0.23 km from the boundary).
 - **Live status:** allowed per `research/terms.md` (robots allow all, no clause against automated reading, copyright line about copying content/images; `open_with_caution`). Built: parser `LiveParsers.obertauern`, adapter `obertauern` in `status.js`, real fixture `tests/live/fixtures/obertauern_lift_systems.html` (page fetched once, 7 Dec 2026, 113 KB), test `tests/live/obertauern.test.mjs` (5 pass) on `aust/shared`, commit `cb96193`. `region.json` `live` points at it. Not switched on: needs the owner's yes (A1), the trip API read entry (below) and the joint Check re-sync. The page's status icon (1.gif open / 0.gif closed) has no legend (unconfirmed). The page is German even from `/en/`. Rows: 26 lifts, no hours, no runs: runs are open when a lift they are reached from is open.
@@ -458,18 +461,26 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 ### Section 2 checklist (evidence)
 - [x] map and terrain: `build_region.py` run, 25/26 lifts, 77/78 runs; 40 m grid 177 x 162; build.py CHAIN fix.
 - [x] `run_facts.json` (BEV, 271 runs) and `slope.json` (55,404 cells).
-- [x] Day Planner / weather: 10 weather points with OSM stations and aggregator altitudes (`confirm`), model best_match. Not run in a browser (see STATUS).
+- [x] Day Planner: a plan was made in the browser (Thu 14 Jan, Classic, Intermediate: 18 mi skiing, 14,744 ft down, 21 lift rides, lunch at Gruber Stadl). Weather: 10 points with OSM stations and aggregator altitudes (`confirm`), model best_match (the harness blocks the weather call, so the chip reads unavailable).
 - [x] Avalanche: proved by polygon, `at-05` (Phase 0 source on `aust/shared`).
 - [x] Live: adapter + fixture + test (not switched on).
 - [x] Bus links with per-stop times: roads.json (see above).
 - [x] Booking town "Obertauern" with level split (B 53 / R 38 / K 7 / U 2, 69.1 km, 25 lifts) and Booking.com / Airbnb queries.
-- [x] Seed SQL `db/seed_obertauern.sql` (42 places, re-runnable, not applied). Catalogue entry: the Lead's `publish.py` step.
+- [x] Seed SQL `db/seed_obertauern.sql` (41 places, re-runnable, not applied). Catalogue entry: the Lead's `publish.py` step.
 - [x] `checks/skiday_lap.mjs` PASS (2 lifts, 2 runs, village stop).
-- [ ] iPhone screenshots: not made (the built test page has no catalogue entry for the area; see STATUS).
+- [x] iPhone screenshots: overview, run card, hut card, Day Planner (made plan), Advanced Plus brief (Round 2; `docs/areas-austria-italy/screens/obertauern/`: overview, dayplan, advplus).
 
 ### Gaps
 - Run lengths, drops and names: none official (measured from OSM). 1 official run (3g, blue) not in OSM. Colours by eye (35 disagreements with OSM).
-- 11 of 32 spots and the hut "Schaidberg Stubn" have no coordinates (not in OSM by name; no Nominatim): left off the map. Huts 20 of 21 and spots 21 of 32 are on the map.
+- 11 of 32 spots and the hut "Schaidberg Stubn" have no coordinates (not in OSM by name; no Nominatim): left off the map. Huts 19 of 21 (Schaidberg Stubn: no position; Gnadenalm: not drawn, see Round 2) and spots 21 of 32 are on the map.
 - Hut altitudes: Gnadenalm published 1250 m vs terrain 1626 m (the hut lies on the Gnadenalm toboggan area before the pass; position from OSM).
 - Per-lift hours and per-lift season dates are not published.
 - Lift altitudes are aggregator values (skiresort.com); Gamsleiten 2 base and several tops differ 10-40 m from the terrain.
+
+### Round 2 (7 Dec 2026): screenshots, colour check, tests, route checks
+- **Screenshots** (iPhone 390x844, `source/pipeline/shot.py` on `source/app/index.html` assembled locally with `assemble.py`, then restored with `git checkout`; `QUERY='?region=obertauern&dev=1&cond=obertauern-calm'`, fixture copied into `source/shots/obertauern/_site/tests/conditions/fixtures/`): overview (whole circuit in frame after the camera fix r 7500 / rPhone 15000; first try r 13000/26000 showed a tiny island), run card "1a . Zehnerkar piste" (Blue, 1.7 mi, 1,739 ft drop, gradient 18% avg / 45% steepest on survey terrain data), hut card Hochalm (Hochalm-Seekareck, 6,562 ft, hours marked unconfirmed), Day Planner (a made plan), Advanced Plus brief ("Off-piste conditions", danger 1 low, Salzburg Avalanche Warning Service credit, dev-fixture banner). Kept: `docs/areas-austria-italy/screens/obertauern/{overview,dayplan,advplus}.png`. Fixture `tests/conditions/fixtures/obertauern-calm.json` = the two real LWD Salzburg bulletins of 6/7 Dec 2026 that cover AT-05-02 and AT-05-04 (unchanged; from `at05-caamlv6.json`), both danger low.
+- **Colours / novice:** official green runs: 0 (the map's only "green" is the counter-clockwise Tauernrunde direction colour), so no official green can be drawn blue. OSM downhill ways by `piste:difficulty`: easy 183, intermediate 78, advanced 11, expert 1, novice 1 (the practice-area line "Uebungsland"), none 8. Of the 77 official runs that have OSM ways, 17 have at least one OSM piece of another colour than the map and 6 have a majority of pieces that disagree (2a black vs OSM easy, 2d blue vs advanced, 3e black vs intermediate, 4d ski route vs intermediate, 10a red vs 8 easy + 3 intermediate, 14b red vs easy); 35 pieces in all in the build log. The built map follows the official colour for every numbered piece (test: all numbered runs match their research colour). Unresolved: whether the by-eye reading of the PDF or OSM is right for those 6.
+- **Route checks** (`checks/route_check.py`, the assembled page's own router, clock Fri 15 Jan 2027 11:30): home ("Obertauern" place) to and from every one of the 180 other places (25 lift bottoms, 25 lift tops, run tops, huts, spots): 476 of 476 routes found, 0 failed, 0 page errors, which also shows no island in the graph (lift bottoms, tops, run tops, huts, spots all reachable both ways). Full Tauernrunde as chained legs Obertauern > Gamsleiten 2 > Plattenkar > Hundskogel > Seekarspitz > Panorama > Zehnerkar > Obertauern: clockwise 21+12+11+10+1+14+11 = 80 min, counter-clockwise 22+20+1+19+20+27+10 = 119 min (all legs found). Bus: with lifts shut (17:00) Schaidberg to Kehrkopf, Kehrkopf to Schaidberg, Schaidberg to Schrotteralmlift and Gamsleiten 1 to Kehrkopf take 38-40 min by "Ski bus / transfer" (Postbus 280 / Village Shuttle link); at 11:30 no bus route wins (lifts and walking are quicker than a 31-40 min bus link that includes half the hourly gap).
+- **Fixed after the checks:** (1) Gnadenalm hut: not drawn (`map: false`, island on the Untertauern side); (2) an unnamed village ski route (OSM 1356042188, easy, grooming backcountry) ended 137 m short of the Pernerlift base: two spots beside it (Lazy Flamingo Diner, Istan Bull) could not start any route; removed in `patches.json`; (3) run 19a (Uebungslift practice slope, OSM 1019706619 and 31015475): its lift is a magic carpet that is not drawn, so the run top was an island; removed in `patches.json` (official row kept in research; 76 of 78 official runs matched now). Run facts and slope grid re-made (268 runs, BEV).
+- **Tests:** `tests/areas/obertauern.test.mjs` (8 tests, pass). Full suite `node --test $(find tests -name '*.test.mjs')`: 212 tests, 204 pass, 7 fail, 1 skipped. The 4 known DB-only failures (catalogue, groups, daily, strava server) plus 3 that are only the pending generated copies in `db/api/index.mjs` (sync_conditions, sync_wx for this area's avalanche and weather points): verified by running `node db/sync_conditions.mjs` and `node db/sync_wx.mjs` (conditions + weather tests then 66 pass, 0 fail) and reverting `db/api/index.mjs` with `git checkout db`. The joint Check runs both syncs. `checks/skiday_lap.mjs`: PASS (2 lifts, 2 runs, village stop). `assemble.py` accepts the area (validation passes; its only Obertauern warning is the live adapter, which sits on `aust/shared`).
+- **Known limitation (shared code):** bus links carry no time of day: at 17:00 the router offers the Village Shuttle (last run 15:16) as well as Postbus 280.

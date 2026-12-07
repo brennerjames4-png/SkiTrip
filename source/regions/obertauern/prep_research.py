@@ -92,6 +92,9 @@ def main():
                 else: print(f'  {label} NOT placed: {h["name"]}')
         return n
     hf = HERE / 'research/huts.json'; hu = json.loads(hf.read_text()); n1 = place(hu['huts'], 'hut')
+    for h in hu['huts']:   # route_check: Gnadenalm lies on the Untertauern side of the pass road, joined to no lift or run of the circuit (graph island): not drawn
+        if h['name'] == 'Gnadenalm' and h.get('map') is not False:
+            h['map'] = False; h['map_note'] = 'not drawn: hut and toboggan area by the Untertauern bus stop, no lift or piste of the Tauernrunde reaches it (route check: unreachable); published 1250 m vs 1626 m terrain at the OSM position'
     for h in hu['huts']:
         if h.get('lat') is not None:
             s, ln, dd = nearest_sector(h['lat'], h['lon']); h['sub_area'] = s

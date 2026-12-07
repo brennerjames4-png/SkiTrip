@@ -4,21 +4,29 @@ Branch `area/obertauern` (from `release/areas-austria-italy` b47d91e), worktree 
 
 ## Built
 - `region.json`, `build.json`, `patches.json`, `build.py` (CHAIN for the Zehnerkar gondola, full-planet Overpass list), `prep_research.py` (gap fills), built files (`data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `huts.json`, `spots.json`, `roads.json`, `runs_official.json`, `lifts_official.json`), validation report in `NOTES.md`.
-- Counts: runs 78 official (77 matched; 271 pieces), lifts 26 official (25 drawn; lift 19 is a magic carpet), huts 20 of 21 on the map, spots 21 of 32 on the map, buses 2 lines (280 with 36 stops, VS with 10), 24 bus + 7 walk links, 8 lifts with `lift_access`.
+- Counts (after Round 2): runs 78 official (76 matched; 268 pieces; 19a removed, 3g not in OSM), lifts 26 official (25 drawn; lift 19 is a magic carpet), huts 19 of 21 on the map (Gnadenalm not drawn, Schaidberg Stubn no position), spots 21 of 32 on the map, buses 2 lines (280 with 36 stops, VS with 10), 24 bus + 7 walk links, 8 lifts with `lift_access`.
 - Size measured: 73.3 km of piste drawn (69.1 km named) against the ~100 km claim. Data files about 423 KB (data 70, hm 76, osm_towns 60, forest 38, run_facts 80, slope 63).
-- `run_facts.json` + `slope.json` on BEV ALS-DGM (271 runs, 0 GLO-30 cells). Avalanche proved by polygon: `at-05` `AT-05-04` + `AT-05-02` (`checks/avalanche_proof.py`, `.txt`).
+- `run_facts.json` + `slope.json` on BEV ALS-DGM (268 runs, 0 GLO-30 cells). Avalanche proved by polygon: `at-05` `AT-05-04` + `AT-05-02` (`checks/avalanche_proof.py`, `.txt`).
 - Live adapter (`aust/shared` cb96193): parser, adapter, real fixture, test (5 pass). `region.json` `live` points at it.
-- `db/seed_obertauern.sql` (42 places, re-runnable, not applied). `checks/skiday_lap.mjs` PASS. `NOTES.md` complete (sources, decisions, checklist, gaps).
+- `db/seed_obertauern.sql` (41 places, re-runnable, not applied). `checks/skiday_lap.mjs` PASS. `NOTES.md` complete (sources, decisions, checklist, gaps).
+
+## Round 2 (done, 7 Dec 2026)
+- Screenshots (iPhone size, looked at): overview, run card, hut card, Day Planner with a made plan, Advanced Plus brief with the AT-05 fixture; 3 kept in `docs/areas-austria-italy/screens/obertauern/`. Camera fixed (r 7500, rPhone 15000).
+- Colours: 0 official green runs (no novice-to-blue issue); 17 of 77 official runs have an OSM piece of another colour, 6 mostly (2a, 2d, 3e, 4d, 10a, 14b). Official colour is drawn everywhere.
+- Route check: 476 of 476 routes found (home to and from all 180 places, every lift both ends both ways, Tauernrunde both directions 80 / 119 min, bus links at 17:00), no islands. Fixes: Gnadenalm hut not drawn, dead-end village ski route and run 19a removed (`patches.json`).
+- Tests: `tests/areas/obertauern.test.mjs` (8 pass); full suite 204 pass / 7 fail = 4 known DB + 3 pending generated `db/api` copies (pass after `node db/sync_conditions.mjs` and `node db/sync_wx.mjs`, verified and reverted); `skiday_lap.mjs` PASS.
 
 ## Left (exact next steps)
-1. Screenshots at iPhone size (overview, run card, hut card, Day Planner, Advanced Plus brief): the test page `source/app/index.html` has no catalogue entry for the area, so `?region=obertauern` shows Campiglio. After the Lead adds the catalogue row / re-assembles (outside this branch): `THREE_JS=<mobile/node_modules/three/build/three.min.js> QUERY='?region=obertauern' OUT=source/shots/obertauern SEED=1 FAKE=1799917200000 <venv>/bin/python source/pipeline/shot.py mobile wait:3000 name:overview shot`, then keep 2-3 PNGs under `docs/areas-austria-italy/screens/obertauern/`.
-2. Resolve the 35 colour disagreements (map re-read or operator) and the one uphill-drawn run (Gruenwaldkopf piste).
-3. Re-run after any OSM refresh: `<venv>/bin/python source/regions/obertauern/prep_research.py --apply` then `<venv>/bin/python source/regions/obertauern/build.py`, then `run_facts.py obertauern` and `slope_grid.py obertauern`.
-4. Area tests under `tests/areas`: none written (the Verifier's job per the plan); `tests/conditions/foundation.test.mjs` untouched.
+1. Resolve the 6 majority colour disagreements (re-read the panorama PDF at 2a, 2d, 3e, 4d, 10a, 14b or ask the operator).
+2. The one uphill-drawn run ("Gruenwaldkopf piste") in `run_facts.json`: check the OSM way direction.
+3. Not exercised in the browser: route/walk/follow shots, My places, plans, "No blacks"/"Easiest" modes, iOS/offline (Round 3 or the Verifier).
+4. Re-run after any OSM refresh: `<venv>/bin/python source/regions/obertauern/prep_research.py --apply`, then `build.py`, then `run_facts.py obertauern` and `slope_grid.py obertauern`; to re-shoot: `<venv>/bin/python source/pipeline/assemble.py` (then `git checkout source/app/index.html`), `THREE_JS=<mobile/node_modules/three/build/three.min.js> QUERY='?region=obertauern&dev=1&cond=obertauern-calm' OUT=source/shots/obertauern ... shot.py mobile ...` with the fixture copied into `source/shots/obertauern/_site/tests/conditions/fixtures/`.
 
 ## Shared-code requests (for the Lead; none made in this branch)
 - `db/api/index.mjs`: a `LIVE` read entry for `obertauern`, like the other areas (not part of the adapter commit, per the brief): `'obertauern': { minItems: 20, read: async () => LiveParsers.obertauern(await getText('https://www.obertauern.com/en/winter/lift-systems.html')) }` (same shape as the `ischgl-samnaun` entry), 10-minute cache; then `node db/sync_live_parsers.mjs` (the `tests/live/live.test.mjs` copy-is-current check fails until it runs; the other 9 pass).
+- Bus links carry no time of day (at 17:00 the router offers the Village Shuttle, last run 15:16): a shared-code limitation, not fixed here.
 - `regionkit/places.py:132` and `build_region.py:228-233` guards were not hit.
+- Joint Check: run `node db/sync_conditions.mjs` and `node db/sync_wx.mjs` (3 tests fail until then) as well as `db/sync_live_parsers.mjs`.
 
 ## Owner questions (recommendation first)
 1. A1 live status from obertauern.com every 10 min: yes (no restriction found; optional courtesy mail to the tourist office). Also confirm what the 1.gif / 0.gif icons mean on a day when lifts differ.

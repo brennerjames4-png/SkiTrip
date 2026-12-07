@@ -2,6 +2,19 @@
  "_doc": "Corrections. build_region.py applies nameRuns, removeRuns, forceFlipLifts, extendLift (see ski-arlberg/patches.json).",
  "huts": [],
  "streetRenames": [],
- "removeRuns": [],
+ "removeRuns": [
+  {
+   "osm": 1356042188,
+   "why": "unnamed village ski route (piste:difficulty easy, grooming backcountry) that ends 137 m short of the Pernerlift base: a dead end in the routing graph, not on the official map (route_check: spots beside it could not start a route)"
+  },
+  {
+   "osm": 31015475,
+   "why": "run 19a (Uebungslift practice slope): its lift, the Uebungslift 19, is a magic carpet that OSM draws as magic_carpet and the pipeline does not draw, so the run top is unreachable (graph island); the official row stays in research/runs_official.json"
+  },
+  {
+   "osm": 1019706619,
+   "why": "OSM way ref 19a 'Uebungsland' = official run 19a, see the previous entry: the practice slope of the Uebungslift 19 (magic carpet, not drawn), top unreachable"
+  }
+ ],
  "nameRuns": []
 }
