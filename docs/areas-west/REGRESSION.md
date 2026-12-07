@@ -77,3 +77,45 @@ None in the app or the shared code. Everything matches the earlier run or FOUNDA
 
 **PASS**, with one expected failure to clear at the joint Check: run `node db/sync_wx.mjs`, then `tests/weather/api.test.mjs` passes (checked here, then restored).
 
+
+---
+
+## Merge 3: Alpe d'Huez (7 Dec 2026, card H, QA/Regression)
+
+**HEAD:** `8559c9f` (Alpe d'Huez built, hidden, Verifier PASS after one fix, merged into `release/areas-west`)
+**Baseline:** `07b86ce` (before the Grandvalira merge) and the Merge 2 section above
+**Scope:** run and report only. No code changed, nothing committed or pushed, `publish.py` not run, no Neon touched, `perf_bench` not run. The `db/` sync steps were run in the worktree and restored with `git checkout -- db/`. Everything else (assemble, app.check, pistes, guards, perf_verify) ran in a scratch copy of the worktree, so the worktree gained no build output. Only `docs/areas-west/REGRESSION.md` was edited.
+
+**Setup notes:** no `node_modules` in the worktree. Scratch copy (rsync, no `.git`) in the scratchpad `m3/root`. Its `mobile/node_modules` links to the main checkout's three.js and @fontsource, and its `tests/areas/node_modules` links to a scratchpad copy of `playwright`. `app.check` in the scratch copy was patched to read `CHROME` for its launch (the default browser, chromium-1234, is not installed; the cached 1217 headless shell is used). The `pg` package is not linked, so the four DB-only tests fail on `Cannot find package 'pg'` as in Merge 2. Screenshot harness copies point at this worktree on port 8702, one job at a time, with `THREE_JS` from the worktree's `mobile/www/vendor`. A read-only `http.server` on port 8702 serves the worktree root for perf_verify and was stopped afterwards.
+
+### Results
+
+| # | Check | Command | Result | vs Merge 2 |
+|---|---|---|---|---|
+| 1 | Node unit tests, per file (29 files), as the worktree stands | `node --test <file>` for each `tests/**/*.test.mjs` | 204 tests: 196 pass, 7 fail, 1 skip. Four are the known DB-only failures (`areas/catalogue`, `groups/groups`, `live/daily`, `strava/server`). Three are stale `db/api` copies: `weather/api` ("trip API carries the current wxpoint.js"), `conditions/api` ("db/api carries an up-to-date copy of snowrules.js, avalanche.js ...") and `conditions/foundation` ("trip API copy is in sync") | Was 198 / 5 / 1. Two new failures: the conditions copies are now stale because Alpe d'Huez changed the avalanche inputs |
+| 1a | Weather copy | `node db/sync_wx.mjs`, rerun `tests/weather/api.test.mjs`, `git checkout -- db/` | 6 of 6 pass | As predicted in Merge 2 |
+| 1b | Conditions copy | `node db/sync_conditions.mjs`, rerun the conditions tests, `git checkout -- db/` | `conditions/api` 5/5, `conditions/foundation` 9/9. The other conditions files were already green (`conditions` 12/12, `gates` 10/10, `west` 5/5). The weather sync alone does not clear `conditions/api` | Merge 2 said "copy up to date". That is no longer true on this state |
+| 1c | Both syncs together | both syncs, then the three files, then `git checkout -- db/` | `weather/api` 6/6, `conditions/api` 5/5, `conditions/foundation` 9/9. The `--check` commands report "out of date" again after restore, as expected | Clears all three |
+| 1d | Totals with both syncs | as 1c, plus the unchanged files | 199 pass, 4 fail (the DB-only four), 1 skip | Same as Merge 2 except the 1 skip is still there and 199 = 198 + 1 |
+| 1e | pistes | `tests/foundation/pistes_check.py` (scratch) | 94 region checks pass | Was 93; +1 for Alpe d'Huez |
+| 1f | guards | `tests/foundation/guards_check.py` (scratch) | 5 checks pass | Same |
+| 2 | Merge touched nothing outside Grandvalira and Alpe d'Huez | `git diff --stat 07b86ce HEAD -- . ':!source/regions/grandvalira' ':!source/regions/alpe-dhuez' ':!docs/areas-west'` | empty | Same |
+| 2a | Forbidden files vs `07b86ce` | `git diff --name-only 07b86ce HEAD` filtered to `index.html`, `source/app/index.html`, `regions/`, `db/migrations/`, `version.json` | none changed | Same |
+| 3 | Overview screenshots, Campiglio (desktop + iPhone) | `phase0_w.py campiglio-h3` with `ONLY=overview`, then `pdiff.py` against `docs/areas-west/screens/after/campiglio` | desktop-overview 0.000%, 100.00% exact; mobile-overview 0.000%, 100.00% exact | Same as the "after" set |
+| 3a | Overview screenshots, Les 3 Vallées (desktop + iPhone) | `phase0_w.py l3v-h3 "" "?region=les-3-vallees"` with `ONLY=overview`, `pdiff.py` against `after/les-3-vallees` and `before/les-3-vallees` | 0.000% and 100.00% exact on both, against both sets | Same |
+| 4 | Hidden areas stay out of the normal picker | assembled region index (scratch), `source/app/areas.js` `shown()` drops hidden areas unless `?dev=1`, and `app.check` step 10b | 8 of 17 entries are hidden: `_stub`, `alpe-dhuez`, `grandvalira`, `gudauri`, `ischgl-samnaun`, `mayrhofen`, `paradiski`, `zermatt-cervinia`. `alpe-dhuez` is hidden as intended. No separate picker screenshot was taken | New area, hidden as intended |
+| 4a | Region validation, all areas | `assemble.py` in scratch (exit 0, writes `app/index.html` in scratch only), `tests/areas/validate_check.py` | 17 entries. "all 17 areas pass; broken copies rejected" | Was 16; +1 Alpe d'Huez |
+| 4b | App check | `node tests/areas/app.check.mjs` (scratch) | exit 0, "all remote-area checks passed", including 10b (an area switched off in the database disappears and does not reopen) | Same as Merge 2 |
+| 4c | perf_verify | `PAGE=http://127.0.0.1:8702/index.html PW=<playwright> CHROME=<headless shell> node source/pipeline/perf_verify.mjs west-h` (scratch, OUT in scratchpad) | 24 PASS, 2 FAIL: "pin label shown" (info only) and "route focus fades and boldens runs" (bold 0). The same two known FAILs | Same (24 / 2) |
+
+Other output: `assemble.py` prints a warning that the sella-ronda live source `odhdss` has no adapter in `status.js`. It is not from Alpe d'Huez, and the warning is not a failure. The `validate_check` warning for `brandnew` is the expected one.
+
+### Regressions
+
+None in the app or the shared code. The only new failures are the stale `db/api` copies, which Alpe d'Huez makes visible for the conditions copy as well as the weather copy. They are cleared by the two syncs (1a, 1b). Merge 2's "conditions copy up to date" no longer holds, so the joint Check must run both `node db/sync_conditions.mjs` and `node db/sync_wx.mjs`.
+
+**Not mine, flagged:** during this run `docs/areas-west/SESSION-STATE.md` in the worktree was modified by something else (a session-status edit adding Grandvalira and Alpe d'Huez as built). The modification is not from these checks. I did not revert it. `git status --short` now shows it as the only change besides this file.
+
+### Verdict
+
+**PASS**, with two sync steps for the joint Check: `node db/sync_conditions.mjs` and `node db/sync_wx.mjs`. After both, all of `tests/weather/api`, `tests/conditions/api` and `tests/conditions/foundation` pass. Only the four DB-only tests still fail.
