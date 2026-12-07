@@ -203,7 +203,16 @@ const obertauern={urls:['https://www.obertauern.com/en/winter/lift-systems.html'
  fetch(cfg){const u=cfg.urls||obertauern.urls,min=cfg.minItems||obertauern.minItems;
   return liveVia(async H=>LiveParsers.obertauern(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
  match(items){const c=liveCounts(),lifts=liveMatchLifts(items,c);return{lifts,runs:liveRunsFromLifts(lifts,c),counts:c}}};
-const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia};
+// area: kitzbuehel
+// ---------- kitzski.at (KitzSki Kitzbuehel: the operator's own lift feed, 57 lifts of the area, open or closed per lift with hours; no runs) ----------
+// Every 10 minutes (owner decision pending at the joint Check; policy: research/terms.md, `open_with_caution`: the site's own front-end JSON, robots allow all, no clause against it).
+// One GET per poll, a plain client. Matched by the operator's lift code (A1..H10 = lifts_official live_id = data.json id); the Bichlalm rows H11/H12 are dropped by the parser.
+// No per-run status: runs are open when a lift they are reached from is open (liveRunsFromLifts). Credit: region.json live.credit.
+const kitzbuehel={urls:['https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift'],minItems:40,parse:j=>LiveParsers.kitzbuehel(j),
+ fetch(cfg){const u=cfg.urls||kitzbuehel.urls,min=cfg.minItems||kitzbuehel.minItems;
+  return liveVia(async H=>LiveParsers.kitzbuehel(liveText(await H.get({url:u[0],headers:{'Accept':'application/json'}}))),min)},
+ match(items){const c=liveCounts(),lifts=liveMatchLifts(items,c);return{lifts,runs:liveRunsFromLifts(lifts,c),counts:c}}};
+const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
