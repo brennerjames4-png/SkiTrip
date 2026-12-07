@@ -1,0 +1,819 @@
+{
+ "area": "chamonix",
+ "checked": "2026-12-07",
+ "method": "Operator Maison des Drus winter pages read one by one (12 establishments), Refuge du Montenvers and Charamillon official pages, venue booking pages, Les Houches/Saint-Gervais resort page, vallorcine.info; Chamonix.net, seechamonix, planeteski and Chamonix All Year used as aggregators and marked confirm. No Overpass. No coordinates published anywhere: lat/lon null for every row (builder matches OSM later). Altitude only where a page states it.",
+ "sub_area_names": [
+  "brevent-flegere",
+  "grands-montets",
+  "balme",
+  "les-houches",
+  "excursion-montenvers",
+  "excursion-aiguille-du-midi"
+ ],
+ "huts": [
+  {
+   "name": "La Bergerie de Planpraz",
+   "sub_area": "brevent-flegere",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2000,
+   "hours": "Mid-Dec to mid-Apr, daily, service at 12:00 and 14:00 (operator page, which still shows an opening date for winter 2025: 17 Dec). Times not published: call ahead.",
+   "phone": "+33 4 50 53 05 42 (Planpraz-Brévent line on operator page); general line +33 4 50 53 61 09",
+   "website": "https://www.maisondesdrus.com/en/establishment/bergerie-de-planpraz-winter/",
+   "apres": false,
+   "note": "Table-service restaurant run by Maison des Drus, about 200 m from the Planpraz cable car top station, also reachable on skis. Altitude is the operator's 'about 2,000 m'.",
+   "near": "Planpraz cable car top station (TC Planpraz)",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/bergerie-de-planpraz-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/bergerie-de-planpraz-winter/",
+    "https://www.chamonix.net/english/generic/restaurant-la-bergerie-de-plan-praz-brevent"
+   ],
+   "confirm": true,
+   "confirm_note": "2026/27 dates not published (page quotes winter 2025). Coordinates not published: take from OSM at build. Chamonix.net also gives 2000 m.",
+   "name_ascii": "La Bergerie de Planpraz"
+  },
+  {
+   "name": "Le Panoramic (Brévent)",
+   "sub_area": "brevent-flegere",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Daily 09:00-17:30 per the venue's own booking page; varies with season and cable-car hours.",
+   "phone": "+33 4 50 53 44 11",
+   "website": "https://le-panoramic-restaurant-chamonix-mont-blanc-le-brevent.eatbu.com/?lang=en",
+   "apres": false,
+   "note": "Summit restaurant at the top of the Brévent cable car. Page implies about 2,500 m (only in a Facebook URL), not stated as a figure.",
+   "near": "Brévent cable car top station",
+   "on_official_map": null,
+   "source": "https://le-panoramic-restaurant-chamonix-mont-blanc-le-brevent.eatbu.com/?lang=en",
+   "sources": [
+    "https://le-panoramic-restaurant-chamonix-mont-blanc-le-brevent.eatbu.com/?lang=en"
+   ],
+   "confirm": true,
+   "confirm_note": "Altitude not published on the venue page (about 2,500 m implied). Hours depend on the Brévent lift hours. Coordinates not published.",
+   "name_ascii": "Le Panoramic (Brévent)"
+  },
+  {
+   "name": "Brev'Bar",
+   "sub_area": "brevent-flegere",
+   "kind": "bar",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Mid-Dec to end Apr, depending on lift operation. Daily hours not published: call ahead.",
+   "phone": "+33 4 50 53 61 09 (Maison des Drus general line)",
+   "website": "https://www.maisondesdrus.com/en/establishment/brev-bar-winter/",
+   "apres": true,
+   "note": "Bar on the slopes with a Mont Blanc terrace; drinks and pizza. Page does not say anything about music or après programme, so apres is a reasonable reading of 'bar on the slopes' only.",
+   "near": "About 200 m from the Planpraz cable car top station",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/brev-bar-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/brev-bar-winter/",
+    "https://www.chamonix.net/english/generic/brev-bar-snack-brevent"
+   ],
+   "confirm": true,
+   "confirm_note": "apres flag is our reading of a slope bar, not stated by the operator. Hours and coordinates not published.",
+   "name_ascii": "Brev'Bar"
+  },
+  {
+   "name": "Le Comptoir de Planpraz",
+   "sub_area": "brevent-flegere",
+   "kind": "snack",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Open every day per operator page; no season dates or hours published: call ahead.",
+   "phone": "+33 4 50 53 05 42",
+   "website": "https://www.maisondesdrus.com/en/establishment/le-comptoir-winter/",
+   "apres": false,
+   "note": "Sandwich and snack stop at Planpraz, about 200 m from the cable car top station, reachable on skis.",
+   "near": "Planpraz cable car top station",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/le-comptoir-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/le-comptoir-winter/",
+    "https://www.chamonix.net/english/generic/le-comptoir-de-planpraz-brevent"
+   ],
+   "confirm": true,
+   "confirm_note": "Hours and coordinates not published.",
+   "name_ascii": "Le Comptoir de Planpraz"
+  },
+  {
+   "name": "L'Adret de la Flégère",
+   "sub_area": "brevent-flegere",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Mid-Dec to mid-Apr, daily, service at 12:00 and 14:00 (operator page, which quotes winter 2025 opening of 20 Dec).",
+   "phone": "+33 4 50 55 34 88 (Domaine de la Flégère); general line +33 4 50 53 61 09",
+   "website": "https://www.maisondesdrus.com/en/establishment/adret-de-la-flegere-winter/",
+   "apres": false,
+   "note": "Table-service restaurant at the arrival of the Flégère cable car; skiers can come across from the Brévent link. Altitude not published by the operator.",
+   "near": "Flégère cable car top station",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/adret-de-la-flegere-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/adret-de-la-flegere-winter/",
+    "https://www.chamonix.net/english/generic/l-adret-restaurant-la-flegere-ski-resort"
+   ],
+   "confirm": true,
+   "confirm_note": "2026/27 dates not published. Altitude and coordinates not published. Flégère resort opening 28 Nov 2026 (banner on Chamonix.net listing).",
+   "name_ascii": "L'Adret de la Flégère"
+  },
+  {
+   "name": "Foehn (Flégère)",
+   "sub_area": "brevent-flegere",
+   "kind": "snack",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Mid-Dec to end Apr, every day at gondola times (operator page).",
+   "phone": "+33 4 50 55 34 88",
+   "website": "https://www.maisondesdrus.com/en/establishment/foehn-winter/",
+   "apres": false,
+   "note": "Sandwich shop and bar-style takeaway at the Flégère cable car top station; skiable with the Brévent link.",
+   "near": "Flégère cable car top station",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/foehn-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/foehn-winter/",
+    "https://www.chamonix.net/english/generic/foehn-take-away-at-flegere"
+   ],
+   "confirm": true,
+   "confirm_note": "Fixed hours not published. Altitude and coordinates not published.",
+   "name_ascii": "Foehn (Flégère)"
+  },
+  {
+   "name": "Refuge de la Flégère",
+   "sub_area": "brevent-flegere",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Winter 2026/27 dates and hours not published: call ahead.",
+   "phone": "+33 6 01 43 48 93 or +33 6 03 58 28 14",
+   "website": "https://www.refuge-de-la-flegere.com",
+   "apres": false,
+   "note": "Quiet restaurant a little away from the heart of the Flégère area, view over the Mer de Glace; burgers and fondues. Winter food service per Chamonix All Year; operator is Maison des Drus. The name 'Altitude 2000' from the brief was not found in any source.",
+   "near": "Flégère area, away from the main lift station",
+   "on_official_map": null,
+   "source": "https://www.chamonix.net/english/generic/restaurant-le-refuge-de-la-flegere",
+   "sources": [
+    "https://www.chamonix.net/english/generic/restaurant-le-refuge-de-la-flegere",
+    "https://chamonixallyear.com/fr/blog/restaurants-de-montagne/"
+   ],
+   "confirm": true,
+   "confirm_note": "Aggregator source (Chamonix.net) for the phones. Winter dates, hours, altitude, coordinates not published.",
+   "name_ascii": "Refuge de la Flégère"
+  },
+  {
+   "name": "Plan Joran Food Court",
+   "sub_area": "grands-montets",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Daily service from 11:30 (operator page). Season dates not published; Grands Montets resort opening 5 Dec 2026 (banner on Chamonix.net).",
+   "phone": "+33 4 50 54 05 77 (Domaine des Grands Montets)",
+   "website": "https://www.maisondesdrus.com/en/establishment/plan-joran-food-court-winter/",
+   "apres": false,
+   "note": "Self-service food court at Plan Joran, reachable only on skis via blue or red runs. 'La Table de Plan Joran' on older lists is the earlier name.",
+   "near": "Plan Joran mid-station (Bochard/Plan Joran gondola line)",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/plan-joran-food-court-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/plan-joran-food-court-winter/",
+    "https://www.chamonix.net/english/generic/plan-joran-food-court-grands-montets"
+   ],
+   "confirm": true,
+   "confirm_note": "Closing date, altitude, coordinates not published.",
+   "name_ascii": "Plan Joran Food Court"
+  },
+  {
+   "name": "Chalet Refuge de Lognan",
+   "sub_area": "grands-montets",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "20 Dec to 2 May, daily, lunch; depends on weather (Chamonix.net). Open while Grands Montets is open. Hours of day not published.",
+   "phone": "+33 6 88 56 03 54",
+   "website": null,
+   "apres": false,
+   "note": "Mountain refuge with lunch (the croûte is the house dish). Reached by the black runs from the top of Grands Montets or by a walk from the mid station. Booking recommended in high season.",
+   "near": "Black runs Point de Vue / Pylons-Blanchots; Lognan",
+   "on_official_map": null,
+   "source": "https://www.chamonix.net/english/generic/refuge-lognan/6014",
+   "sources": [
+    "https://www.chamonix.net/english/generic/refuge-lognan/6014",
+    "https://www.facebook.com/refugedelognan.fr/"
+   ],
+   "confirm": true,
+   "confirm_note": "Season dates are from an aggregator (Chamonix.net, may be last winter's). Official site not found. Altitude and coordinates not published.",
+   "name_ascii": "Chalet Refuge de Lognan"
+  },
+  {
+   "name": "Le Spot de Lognan",
+   "sub_area": "grands-montets",
+   "kind": "snack",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Open daily per Chamonix.net; hours not published. Grands Montets opens 5 Dec 2026.",
+   "phone": "+33 4 50 54 27 81",
+   "website": null,
+   "apres": false,
+   "note": "Takeaway at Lognan, below the Bochard gondola next to the drag lift, in a new spot after the old Lognan building was destroyed.",
+   "near": "Below the Bochard gondola at Lognan, next to the ski lift",
+   "on_official_map": null,
+   "source": "https://www.chamonix.net/english/generic/le-spot-lognan-les-grands-montets",
+   "sources": [
+    "https://www.chamonix.net/english/generic/le-spot-lognan-les-grands-montets"
+   ],
+   "confirm": true,
+   "confirm_note": "Aggregator source only. Hours, altitude, coordinates not published. Rebuild works at Lognan were planned: check what is open.",
+   "name_ascii": "Le Spot de Lognan"
+  },
+  {
+   "name": "L'Argentero",
+   "sub_area": "grands-montets",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Every day 08:00-18:30 (venue page); winter lunch 12:00-16:00, snacks all day. Page widget showed 'closed': call to confirm.",
+   "phone": "+33 4 50 54 03 77",
+   "website": "https://argentero-restaurant.eatbu.com/?lang=en",
+   "apres": true,
+   "note": "Restaurant at the foot of the Grands Montets with a south-facing terrace; foot of the Plan Joran gondola. Base, ski-in at the bottom of the area.",
+   "near": "Foot of the Plan Joran/Bochard gondola, 180 chemin de la Glacière, Argentière",
+   "on_official_map": null,
+   "source": "https://argentero-restaurant.eatbu.com/?lang=en",
+   "sources": [
+    "https://argentero-restaurant.eatbu.com/?lang=en",
+    "https://www.seechamonix.com/restaurants/on-piste-mountain"
+   ],
+   "confirm": true,
+   "confirm_note": "Season dates not published. Après use is our reading (terrace, all-day bar service) not stated. Coordinates not published. Base-area place: the Lead may move it to village handoff.",
+   "name_ascii": "L'Argentero"
+  },
+  {
+   "name": "La Crémerie du Glacier",
+   "sub_area": "grands-montets",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Winter hours not found: call ahead.",
+   "phone": null,
+   "website": "https://www.lacremerieduglacier.fr/",
+   "apres": false,
+   "note": "Small traditional restaurant at the foot of the Argentière glacier in the woods; listed with ski-in access in winter by one guide. Website's certificate failed on our fetch, so nothing was read from it.",
+   "near": "Foot of Argentière glacier, near the Grands Montets base",
+   "on_official_map": null,
+   "source": "https://chamonixallyear.com/fr/blog/restaurants-de-montagne/",
+   "sources": [
+    "https://chamonixallyear.com/fr/blog/restaurants-de-montagne/"
+   ],
+   "confirm": true,
+   "confirm_note": "Phone, hours, winter opening, coordinates all unread. Whether it is ski-in is from a guide only.",
+   "name_ascii": "La Crémerie du Glacier"
+  },
+  {
+   "name": "Chalet de Charamillon (Charamillon food court)",
+   "sub_area": "balme",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Open daily mid-Dec to mid-Apr from 11:30 (operator page).",
+   "phone": "+33 4 50 54 04 72",
+   "website": "https://www.maisondesdrus.com/en/establishment/charamillon-winter/",
+   "apres": false,
+   "note": "Self-service restaurant at the top of the Charamillon cable car, view of the valley; about 200 m from the lift, reached by a blue run. Chamonix.net title gives 1,850 m and its address '1900 m top of cablecar'.",
+   "near": "Charamillon cable car top station; blue run",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/charamillon-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/charamillon-winter/",
+    "https://www.chamonix.net/english/generic/chalet-charamillon-restaurant-1850m"
+   ],
+   "confirm": true,
+   "confirm_note": "Altitude conflict: 1,850 m (title) vs 1,900 m (address) on Chamonix.net. Coordinates not published.",
+   "name_ascii": "Chalet de Charamillon (Charamillon food court)"
+  },
+  {
+   "name": "Chara (Charamillon snack)",
+   "sub_area": "balme",
+   "kind": "snack",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Open daily per operator page; no hours: call ahead.",
+   "phone": "+33 4 50 54 04 72",
+   "website": "https://www.maisondesdrus.com/en/establishment/chara-winter/",
+   "apres": false,
+   "note": "Sandwich takeaway at the Charamillon cable car top station, reached by a blue run.",
+   "near": "Charamillon cable car top station",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/chara-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/chara-winter/",
+    "https://www.chamonix.net/english/generic/chara-balme-charamillon"
+   ],
+   "confirm": true,
+   "confirm_note": "Hours and coordinates not published.",
+   "name_ascii": "Chara (Charamillon snack)"
+  },
+  {
+   "name": "Les Ecuries de Charamillon",
+   "sub_area": "balme",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Winter 2025/26 ran 12 Dec to 11 Apr; 2026/27 dates not published. Booking is mandatory (operator page).",
+   "phone": "+33 4 50 54 17 07 (info@charamillon.fr)",
+   "website": "https://charamillon.fr/",
+   "apres": false,
+   "note": "Refuge and restaurant in the Charamillon pastures, about a 10-minute walk from the Charamillon cable car; on the Balme slopes under the Autannes chairlift per one guide. Chamonix All Year gives 1,910 m.",
+   "near": "Under the Autannes chairlift; 10 min walk from the Charamillon cable car",
+   "on_official_map": null,
+   "source": "https://charamillon.fr/",
+   "sources": [
+    "https://charamillon.fr/",
+    "https://chamonixallyear.com/fr/blog/restaurants-de-montagne/",
+    "https://www.seechamonix.com/restaurants/on-piste-mountain"
+   ],
+   "confirm": true,
+   "confirm_note": "Winter 2026/27 dates not published. Altitude 1,910 m is from a guide. Coordinates not published.",
+   "name_ascii": "Les Ecuries de Charamillon"
+  },
+  {
+   "name": "Alpage de Balme",
+   "sub_area": "balme",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": null,
+   "phone": "+33 6 83 33 86 61",
+   "website": null,
+   "apres": false,
+   "note": "Chalet near the Col des Posettes above Le Tour. Sources conflict: one guide says lunch on winter ski days (about 11:00-15:00, closes in storms), another says it is a mid-June to mid-September place. Treat as unverified for winter.",
+   "near": "Col des Posettes, above Le Tour",
+   "on_official_map": null,
+   "source": "https://www.mountaindropoffs.com/guide/alpage-de-balme/",
+   "sources": [
+    "https://www.mountaindropoffs.com/guide/alpage-de-balme/"
+   ],
+   "confirm": true,
+   "confirm_note": "Winter opening unproven. Phone from listings (PagesJaunes shows a different number, +33 9 87 88 49 80). Hours, coordinates not published.",
+   "name_ascii": "Alpage de Balme"
+  },
+  {
+   "name": "Refuge du Col de Balme",
+   "sub_area": "balme",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2190,
+   "hours": "Summer only: mid-June to end of September. No winter room, not open in winter.",
+   "phone": "+33 6 07 06 16 30",
+   "website": null,
+   "apres": false,
+   "note": "Swiss-side refuge at the Col de Balme, which is the top of the Balme ski area in winter. The refuge closes when the lifts open; no winter food found. Listed so the app does not show it as open.",
+   "near": "Col de Balme (2,190 m, top of the Balme–Vallorcine lifts)",
+   "on_official_map": null,
+   "source": "https://www.autourdumontblanc.com/en/accomodations/list-of-accommodation/refuge-du-col-de-balme",
+   "sources": [
+    "https://www.autourdumontblanc.com/en/accomodations/list-of-accommodation/refuge-du-col-de-balme",
+    "https://vallorcine.info/col-de-balme/"
+   ],
+   "confirm": true,
+   "confirm_note": "Brief name 'Chalet de Balme' was not found; this and Alpage de Balme are the nearest. Closed in winter per two sources.",
+   "name_ascii": "Refuge du Col de Balme"
+  },
+  {
+   "name": "Le Café Comptoir (Vallorcine)",
+   "sub_area": "balme",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "1 Jan to 16 May and 20 Jun to 31 Oct (2026 table), closed Tuesdays. Winter 2026/27 not published.",
+   "phone": "+33 4 50 18 72 43 or +33 6 27 84 84 82",
+   "website": "https://www.lecafecomptoir.com/",
+   "apres": false,
+   "note": "Bar-restaurant at the foot of the Forêt Verte run, Le Plan-Envers, 69 route de la Forêt Verte. Not at the gondola.",
+   "near": "Foot of the Forêt Verte piste (Vallorcine)",
+   "on_official_map": null,
+   "source": "https://vallorcine.info/restaurant-ferme-des-3-ours/",
+   "sources": [
+    "https://vallorcine.info/restaurant-ferme-des-3-ours/",
+    "https://chamonixallyear.com/fr/blog/restaurants-de-montagne/"
+   ],
+   "confirm": true,
+   "confirm_note": "Winter 2026/27 dates not published. Coordinates not published.",
+   "name_ascii": "Le Café Comptoir (Vallorcine)"
+  },
+  {
+   "name": "Hôtel-Restaurant du Buet (bar-restaurant de la Poya)",
+   "sub_area": "balme",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Winter 2025/26 hotel season 13 Dec to 30 Apr; restaurant 2026 list shows summer only. Winter 2026/27 not published: call ahead.",
+   "phone": "+33 4 50 54 60 05",
+   "website": null,
+   "apres": false,
+   "note": "At Le Buet, opposite the Buet stop and at the foot of the La Poya slopes (beginner area).",
+   "near": "Foot of the Poya slopes, Le Buet (Vallorcine)",
+   "on_official_map": null,
+   "source": "https://vallorcine.info/restaurant-ferme-des-3-ours/",
+   "sources": [
+    "https://vallorcine.info/restaurant-ferme-des-3-ours/"
+   ],
+   "confirm": true,
+   "confirm_note": "Winter 2026/27 dates not published. Coordinates not published.",
+   "name_ascii": "Hôtel-Restaurant du Buet (bar-restaurant de la Poya)"
+  },
+  {
+   "name": "Le Hors Pistes (Prarion)",
+   "sub_area": "les-houches",
+   "kind": "bar",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Winter only; breakfast and lunch, drinks and snacks all day (seechamonix). Daily hours and dates not published: call ahead.",
+   "phone": "+33 4 50 53 53 53",
+   "website": null,
+   "apres": true,
+   "note": "Après spot with Mont Blanc views and live music at the top of the Maison Neuve chairlift on the Prarion side. Book lunch to avoid a wait; group evening meals 24 h ahead.",
+   "near": "Top of the Maison Neuve chairlift, Prarion",
+   "on_official_map": null,
+   "source": "https://www.seechamonix.com/les-houches/restaurants/on-piste-mountain",
+   "sources": [
+    "https://www.seechamonix.com/les-houches/restaurants/on-piste-mountain",
+    "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants",
+    "https://www.planeteski.com/station/houches/135-restaurants.html"
+   ],
+   "confirm": true,
+   "confirm_note": "Phone from Les Houches/Saint-Gervais resort page and PlaneteSki (aggregator). Season dates, altitude, coordinates not published. Les Houches ski area opening 19 Dec 2026 (resort page, snow permitting).",
+   "name_ascii": "Le Hors Pistes (Prarion)"
+  },
+  {
+   "name": "Hôtel Restaurant Le Prarion",
+   "sub_area": "les-houches",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1860,
+   "hours": "Open for lunch for skiers; also dinner in a panoramic room. Winter dates and hours not published: call ahead.",
+   "phone": "+33 4 50 54 40 07",
+   "website": null,
+   "apres": false,
+   "note": "Hotel-restaurant about 200 m from the top of the Prarion gondola, open to skiers and walkers. 6090 route du Prarion.",
+   "near": "Top of the Prarion gondola (1,860 m)",
+   "on_official_map": null,
+   "source": "https://www.chamonix.net/english/generic/Le-Prarion-Restaurant/6032",
+   "sources": [
+    "https://www.chamonix.net/english/generic/Le-Prarion-Restaurant/6032",
+    "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants"
+   ],
+   "confirm": true,
+   "confirm_note": "Altitude 1,860 m is from the Les Houches/Saint-Gervais resort page. Official page returned 403. Hours, dates, coordinates not published.",
+   "name_ascii": "Hôtel Restaurant Le Prarion"
+  },
+  {
+   "name": "Les Vieilles Luges",
+   "sub_area": "les-houches",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Operator site says the restaurant is now closed. Earlier guide hours (Thu-Sun 11:30-16:30) are not current.",
+   "phone": "+33 6 84 42 37 00 (listing, unverified)",
+   "website": "https://www.vieillesluges.com",
+   "apres": false,
+   "note": "Restored 1750 farmhouse next to the Les Houches slopes, 15-20 min walk from the Maison Neuve car park, or on skis. The operator's site says it is closed and the property is for sale.",
+   "near": "Next to the Les Houches slopes, 890 chemin de la Carbotte",
+   "on_official_map": null,
+   "source": "https://www.vieillesluges.com",
+   "sources": [
+    "https://www.vieillesluges.com"
+   ],
+   "confirm": true,
+   "confirm_note": "Closed per operator's own site: do not show as open. Reopening unknown. Coordinates not published.",
+   "name_ascii": "Les Vieilles Luges"
+  },
+  {
+   "name": "La Fre Mi (La Frémi)",
+   "sub_area": "les-houches",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1600,
+   "hours": "Open 7 days a week in winter, 08:00-17:00 (Chamonix.net); 'summer and winter, evenings by arrangement' (resort page).",
+   "phone": "+33 6 88 22 25 16 (resort page: 06 88 22 25 16)",
+   "website": null,
+   "apres": false,
+   "note": "Mountain restaurant on the Les Houches slopes with a south-facing terrace over the valley. 1731 chemin de la Carbotte.",
+   "near": "Les Houches slopes, near the Carbotte path (lift not named)",
+   "on_official_map": null,
+   "source": "https://www.chamonix.net/english/generic/La-Fre-Mi-Restaurant-Les-Houches/38478",
+   "sources": [
+    "https://www.chamonix.net/english/generic/La-Fre-Mi-Restaurant-Les-Houches/38478",
+    "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants"
+   ],
+   "confirm": true,
+   "confirm_note": "Altitude 1,600 m from resort page only. Lift not named by either source. Coordinates not published.",
+   "name_ascii": "La Fre Mi (La Frémi)"
+  },
+  {
+   "name": "La Cha",
+   "sub_area": "les-houches",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1720,
+   "hours": "Not published: call ahead.",
+   "phone": "+33 4 50 54 30 45",
+   "website": null,
+   "apres": false,
+   "note": "Snack bar in the ski area, on the Prarion road. Altitude from the resort page.",
+   "near": "Prarion road, Les Houches / Saint-Gervais area",
+   "on_official_map": null,
+   "source": "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants",
+   "sources": [
+    "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants"
+   ],
+   "confirm": true,
+   "confirm_note": "Phone from an aggregator (Wanderlog via search). Hours, coordinates not published.",
+   "name_ascii": "La Cha"
+  },
+  {
+   "name": "La Chalette 1800",
+   "sub_area": "les-houches",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1800,
+   "hours": "Not published: call ahead.",
+   "phone": null,
+   "website": null,
+   "apres": false,
+   "note": "Snack bar at the top of the Bellevue cable car (resort page).",
+   "near": "Top of the Bellevue cable car",
+   "on_official_map": null,
+   "source": "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants",
+   "sources": [
+    "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants"
+   ],
+   "confirm": true,
+   "confirm_note": "Only the resort page names it. Phone, hours, coordinates not published.",
+   "name_ascii": "La Chalette 1800"
+  },
+  {
+   "name": "Snack Bar APAS, Col de Voza",
+   "sub_area": "les-houches",
+   "kind": "restaurant",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1650,
+   "hours": "Not published: call ahead.",
+   "phone": "+33 4 50 54 44 65",
+   "website": null,
+   "apres": false,
+   "note": "Snack bar at the Col de Voza (1,650 m), on the Les Houches / Saint-Gervais border; Chamonix.net lists it under on-piste restaurants.",
+   "near": "Col de Voza",
+   "on_official_map": null,
+   "source": "https://www.chamonix.net/english/generic/Snack-Bar-APAS-Col-de-Voza/6033",
+   "sources": [
+    "https://www.chamonix.net/english/generic/Snack-Bar-APAS-Col-de-Voza/6033"
+   ],
+   "confirm": true,
+   "confirm_note": "Whether it is open in winter is not stated. Coordinates not published.",
+   "name_ascii": "Snack Bar APAS, Col de Voza"
+  },
+  {
+   "name": "Montenvers Restaurant (Refuge du Montenvers)",
+   "sub_area": "excursion-montenvers",
+   "kind": "excursion",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1913,
+   "hours": "Lunch daily 12:00-14:00, dinner daily 19:00-21:00 (official page). Winter 2026/27 menus are linked, but dates are not stated. Montenvers train winter 2026/27 per the tourist office: 5 Dec 2026 to 12 Mar 2027, 10:00-16:30.",
+   "phone": "+33 6 20 08 79 68 (restaurant); hotel +33 4 50 53 87 70",
+   "website": "https://en.refugedumontenvers.com/restaurants",
+   "apres": false,
+   "note": "Hotel-restaurant at the Montenvers station, reached by the Montenvers train (lift type train), no pistes. The same page also lists Le Panoramique (pasta bar and drinks) and Bar des Glaciers (coffee and sandwiches, with the train timetable), both open without booking.",
+   "near": "Montenvers train terminus (Mer de Glace)",
+   "on_official_map": null,
+   "source": "https://en.refugedumontenvers.com/restaurants",
+   "sources": [
+    "https://en.refugedumontenvers.com/restaurants",
+    "https://www.chamonix.fr/fiche-touristique/mer-de-glace-et-train-du-montenvers/"
+   ],
+   "confirm": true,
+   "confirm_note": "Page also says the 'Panoramic Mer de Glace' bistro has been closed since Sept 2021 and a regional listing is stale: confirm which place is open. Coordinates not published.",
+   "name_ascii": "Montenvers Restaurant (Refuge du Montenvers)"
+  },
+  {
+   "name": "Le Panoramique (Montenvers)",
+   "sub_area": "excursion-montenvers",
+   "kind": "excursion",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1913,
+   "hours": "Open per the official page; hours not stated.",
+   "phone": null,
+   "website": "https://en.refugedumontenvers.com/restaurants",
+   "apres": false,
+   "note": "Pasta bar, jars, drinks and coffee at the Montenvers, no booking needed.",
+   "near": "Montenvers train terminus",
+   "on_official_map": null,
+   "source": "https://en.refugedumontenvers.com/restaurants",
+   "sources": [
+    "https://en.refugedumontenvers.com/restaurants"
+   ],
+   "confirm": true,
+   "confirm_note": "Do not confuse with Le Panoramic at the Brévent summit. Hours, phone, coordinates not published.",
+   "name_ascii": "Le Panoramique (Montenvers)"
+  },
+  {
+   "name": "Bar des Glaciers (Montenvers)",
+   "sub_area": "excursion-montenvers",
+   "kind": "excursion",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Daily, following the Montenvers train schedule.",
+   "phone": null,
+   "website": "https://en.refugedumontenvers.com/restaurants",
+   "apres": false,
+   "note": "Coffee shop with sandwiches and quiche at the Montenvers.",
+   "near": "Montenvers train terminus",
+   "on_official_map": null,
+   "source": "https://en.refugedumontenvers.com/restaurants",
+   "sources": [
+    "https://en.refugedumontenvers.com/restaurants"
+   ],
+   "confirm": true,
+   "confirm_note": "Phone, coordinates not published. Altitude not given for this venue (site-wide 1,913 m).",
+   "name_ascii": "Bar des Glaciers (Montenvers)"
+  },
+  {
+   "name": "Le 3842 (Aiguille du Midi)",
+   "sub_area": "excursion-aiguille-du-midi",
+   "kind": "excursion",
+   "lat": null,
+   "lon": null,
+   "ele_m": 3842,
+   "hours": "Every day December to end October, service 12:00-14:00 (operator page).",
+   "phone": "+33 4 50 55 82 23 (Aiguille du Midi); general line +33 4 50 53 61 09",
+   "website": "https://www.maisondesdrus.com/en/establishment/le-3842-winter/",
+   "apres": false,
+   "note": "Restaurant at the top of the Aiguille du Midi cable car, 3,842 m; not wheelchair accessible; online booking highly recommended. Excursion place: no pistes, Vallée Blanche is off-piste.",
+   "near": "Aiguille du Midi summit (cable car top)",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/le-3842-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/le-3842-winter/",
+    "https://www.chamonix.net/english/generic/restaurant-le-3842-aiguille-du-midi"
+   ],
+   "confirm": true,
+   "confirm_note": "Operator says closes annually 25 Oct; exact winter 2026/27 dates not stated. Coordinates not published.",
+   "name_ascii": "Le 3842 (Aiguille du Midi)"
+  },
+  {
+   "name": "3842 Summit (sandwich shop)",
+   "sub_area": "excursion-aiguille-du-midi",
+   "kind": "excursion",
+   "lat": null,
+   "lon": null,
+   "ele_m": 3842,
+   "hours": "Every day during cable car opening times; annual closure 1 Nov (operator page).",
+   "phone": "+33 4 50 55 82 23",
+   "website": "https://www.maisondesdrus.com/en/establishment/3842-summit-winter/",
+   "apres": false,
+   "note": "Sandwich shop at the Aiguille du Midi summit.",
+   "near": "Aiguille du Midi summit",
+   "on_official_map": null,
+   "source": "https://www.maisondesdrus.com/en/establishment/3842-summit-winter/",
+   "sources": [
+    "https://www.maisondesdrus.com/en/establishment/3842-summit-winter/",
+    "https://www.chamonix.net/english/generic/summit-3842-snack-bar"
+   ],
+   "confirm": true,
+   "confirm_note": "Coordinates not published.",
+   "name_ascii": "3842 Summit (sandwich shop)"
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "Kitsch Inn",
+   "village": "Les Houches",
+   "sub_area": "les-houches",
+   "lat": null,
+   "lon": null,
+   "why": "Retro bar with live music, 77 place de la Fruitière (village). One guide says near the Bellevue lift base.",
+   "phone": "+33 4 50 34 41 74",
+   "apres": true,
+   "sources": [
+    "https://www.kitschinn.fr/"
+   ]
+  },
+  {
+   "name": "La Chavanne",
+   "village": "Les Houches",
+   "sub_area": "les-houches",
+   "lat": null,
+   "lon": null,
+   "why": "Hotel-restaurant listed in the village; not shown as on the slopes.",
+   "phone": "04 56 12 55 40",
+   "apres": false,
+   "sources": [
+    "https://www.planeteski.com/station/houches/135-restaurants.html"
+   ]
+  },
+  {
+   "name": "La Tanière",
+   "village": "Les Houches",
+   "sub_area": "les-houches",
+   "lat": null,
+   "lon": null,
+   "why": "2540 route du Prarion; lunch and dinner; whether on the slopes is unconfirmed.",
+   "phone": "+33 7 64 82 50 31",
+   "apres": false,
+   "sources": [
+    "https://www.seechamonix.com/restaurants/on-piste-mountain"
+   ]
+  },
+  {
+   "name": "La Ferme des 3 Ours",
+   "village": "Vallorcine",
+   "sub_area": "balme",
+   "lat": null,
+   "lon": null,
+   "why": "Village chalet by the Col des Montets road; winter 2025/26 Mon, Thu, Fri and weekends.",
+   "phone": "04 50 54 63 06",
+   "apres": false,
+   "sources": [
+    "https://vallorcine.info/restaurant-ferme-des-3-ours/"
+   ]
+  },
+  {
+   "name": "Le Stone Bar and Restaurant",
+   "village": "Argentière",
+   "sub_area": "grands-montets",
+   "lat": null,
+   "lon": null,
+   "why": "Village bar-restaurant, E4 decides.",
+   "phone": null,
+   "apres": true,
+   "sources": [
+    "https://www.seechamonix.com/restaurants/on-piste-mountain"
+   ]
+  }
+ ],
+ "not_found_or_out": [
+  "Altitude 2000 (Flégère): no venue of that name found in any source. Refuge de la Flégère and L'Adret are the Flégère places.",
+  "Chalet de la Floria: a hike from Chamonix, not on a piste or lift: left out.",
+  "Chalet de Balme: not found. Nearest are Alpage de Balme and Refuge du Col de Balme (both listed, both doubtful in winter).",
+  "Le Vallorcin: no listing found in Vallorcine.",
+  "La Table de Plan Joran: older name of Plan Joran Food Court.",
+  "Le Repère and Le petit repère are Maison des Drus places in Megève: out of scope.",
+  "Chalet des Pyramides, Chalet du Glacier des Bossons, Cascade du Dard, Cabane du Cerro, Buvette des Mottets, Refuge de Loria: hike or summer places, left out."
+ ],
+ "gaps": [
+  "No coordinates published for any place (no Overpass): all lat/lon null.",
+  "Operator pages quote winter 2025 opening dates: 2026/27 dates not confirmed for any Maison des Drus place. Resort opening dates seen: Flégère 28 Nov 2026, Grands Montets 5 Dec 2026, Montenvers train 5 Dec 2026, Les Houches 19 Dec 2026 (snow permitting).",
+  "Brévent and Planpraz lift opening date not read.",
+  "Les Houches phones come mostly from aggregators."
+ ],
+ "conflicts": [
+  "Les Vieilles Luges: operator site says closed and for sale; guides still list it Thu-Sun.",
+  "Montenvers: Panoramic Mer de Glace bistro shown closed since 2021 while Le Panoramique is open on the same page.",
+  "Charamillon altitude 1,850 m vs 1,900 m.",
+  "Alpage de Balme: winter service vs summer-only."
+ ],
+ "sources": [
+  "https://www.maisondesdrus.com/en/location-winter/",
+  "https://en.refugedumontenvers.com/restaurants",
+  "https://charamillon.fr/",
+  "https://leshouches.montblancnaturalresort.com/en/activities-and-restaurants",
+  "https://www.chamonix.net/english/eat-nightlife/mountain-restaurants",
+  "https://vallorcine.info/restaurant-ferme-des-3-ours/"
+ ],
+ "counts": {
+  "huts": 31,
+  "village_base_handoff": 5
+ }
+}
