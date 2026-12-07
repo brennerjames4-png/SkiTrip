@@ -196,7 +196,7 @@
     "Tricable link Pengelstein to Jochberg/Resterhöhe side; part of the 11 Dec full-link target, not an external transport link. Seat count 30 persons per cabin."
    ],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "transport_link": true,
    "live_id": "D9",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
@@ -208,10 +208,14 @@
     "type": "3s-gondola"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
-   ]
+    "closing time (spring)"
+   ],
+   "rideDown": true,
+   "rideDown_note": "Round 2 route check (7 Dec 2026): the 3-S-Bahn is the tricable link between the Pengelstein and Jochberg/Resterhöhe sides and no marked run joins them from Pengelstein, so the router must ride it downhill too. Both directions are assumed: confirm with KitzSki."
   },
   {
    "num": "B1",
@@ -246,7 +250,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "B1",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -257,9 +261,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -344,7 +350,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "F1",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -355,9 +361,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -393,7 +401,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "B2",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -404,9 +412,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -445,7 +455,7 @@
     "Closed in bad weather (operator listing)."
    ],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "transport_link": true,
    "live_id": "G9",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
@@ -457,9 +467,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -498,7 +510,7 @@
     "Closed in bad weather (operator listing)."
    ],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "transport_link": true,
    "live_id": "G8",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
@@ -510,9 +522,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -548,7 +562,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D1",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -559,9 +573,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -610,7 +626,7 @@
     "HOURS: Fridays 4 Dec to 26 Mar the Hahnenkammbahn runs late to 23:00, Saturdays 19 Dec to 27 Mar to 18:00 (tourism page citing kitzski.at; not on the feed). Uphill for residents and downhill to 17:00 (footnote on the operator timetable)."
    ],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours from tourism-board page (kitzbueheler-alpen.com) that cites kitzski.at; the kitzski.at timetable itself did not render. Confirm Friday/Saturday extensions and the 27 Nov start (Hahnenkamm-Fleckalm daily start also quoted as 28 Nov in the press).",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours from tourism-board page (kitzbueheler-alpen.com) that cites kitzski.at; the kitzski.at timetable itself did not render. Confirm Friday/Saturday extensions and the 27 Nov start (Hahnenkamm-Fleckalm daily start also quoted as 28 Nov in the press).",
    "extended_nights": [
     {
      "what": "Fridays",
@@ -635,9 +651,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -676,7 +694,7 @@
     "Horn side is reached from town by its own lifts; link to the Hahnenkamm side is bus/walk (brief). Horngipfelbahn is the top cable car (1955); Horn gets the same hours as the Hornbahnen group, per-lift split not published."
    ],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours are for the Hornbahnen operator as a whole (tourism page citing kitzski.at), applied to the main Horn lifts; the page stops at 21 Mar 2027 and no end date was found, so season end is null. The Horn is expected daily from 28 Nov (press) to season end (4 Apr per brief): confirm on kitzski.at.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours are for the Hornbahnen operator as a whole (tourism page citing kitzski.at), applied to the main Horn lifts; the page stops at 21 Mar 2027 and no end date was found, so season end is null. The Horn is expected daily from 28 Nov (press) to season end (4 Apr per brief): confirm on kitzski.at.",
    "live_id": "H1",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -687,9 +705,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ],
    "osm_id": 30852720,
    "osm_note": "forced by prep_research.py: the shared name match took Hornbahn I for Hornbahn II (names start alike)"
@@ -730,7 +750,7 @@
     "Horn side is reached from town by its own lifts; link to the Hahnenkamm side is bus/walk (brief). Horngipfelbahn is the top cable car (1955); Horn gets the same hours as the Hornbahnen group, per-lift split not published."
    ],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours are for the Hornbahnen operator as a whole (tourism page citing kitzski.at), applied to the main Horn lifts; the page stops at 21 Mar 2027 and no end date was found, so season end is null. The Horn is expected daily from 28 Nov (press) to season end (4 Apr per brief): confirm on kitzski.at.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours are for the Hornbahnen operator as a whole (tourism page citing kitzski.at), applied to the main Horn lifts; the page stops at 21 Mar 2027 and no end date was found, so season end is null. The Horn is expected daily from 28 Nov (press) to season end (4 Apr per brief): confirm on kitzski.at.",
    "live_id": "H2",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -741,9 +761,11 @@
     "type": "ropeway"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ],
    "osm_id": 347370801,
    "osm_note": "forced by prep_research.py: the shared name match took Hornbahn I for Hornbahn II (names start alike)"
@@ -781,7 +803,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "C2",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -792,9 +814,11 @@
     "type": "chairlift8"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -830,7 +854,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D3",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -841,9 +865,11 @@
     "type": "chairlift8"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -879,7 +905,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "G7",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -890,9 +916,11 @@
     "type": "chairlift8"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -928,7 +956,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "B3",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -939,9 +967,11 @@
     "type": "chairlift8"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -977,7 +1007,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D5",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -988,9 +1018,11 @@
     "type": "chairlift8"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1026,7 +1058,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "C1",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1037,9 +1069,11 @@
     "type": "chairlift8"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1075,7 +1109,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "G6",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1086,9 +1120,11 @@
     "type": "chairlift8"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1124,7 +1160,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "F6",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1135,9 +1171,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1173,7 +1211,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "F7",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1184,9 +1222,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1222,7 +1262,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-02-28: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "H5",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1233,9 +1273,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1271,7 +1313,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "A8",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1282,9 +1324,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1320,7 +1364,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "G1",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1331,9 +1375,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1369,7 +1415,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "B5",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1380,9 +1426,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1418,7 +1466,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "G5",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1429,9 +1477,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1467,7 +1517,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "B4",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1478,9 +1528,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1516,7 +1568,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "F4",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1527,9 +1579,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1565,7 +1619,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "F5",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1576,9 +1630,11 @@
     "type": "chairlift6"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1614,7 +1670,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D2",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1625,9 +1681,11 @@
     "type": "chairlift4"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1761,7 +1819,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "F3",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1772,9 +1830,11 @@
     "type": "chairlift4"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1810,7 +1870,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D6",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1821,9 +1881,11 @@
     "type": "chairlift4"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1862,7 +1924,7 @@
     "Resterkogel snow-farm piste opened 6 Nov 2026 (press): Mon-Fri club training only, public at weekends; this is the lift serving the Resterhöhe-side early opening (lift named by us, press does not name the lift)."
    ],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "G4",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1873,9 +1935,11 @@
     "type": "chairlift4"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1911,7 +1975,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D4",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1922,9 +1986,11 @@
     "type": "chairlift4"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -1960,7 +2026,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D8",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -1971,9 +2037,11 @@
     "type": "chairlift4"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -2107,7 +2175,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "D7",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -2118,9 +2186,11 @@
     "type": "draglift"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -2548,7 +2618,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "B6",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -2559,9 +2629,11 @@
     "type": "conveyor2"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -2646,7 +2718,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "A7",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -2657,9 +2729,11 @@
     "type": "conveyor"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {
@@ -2695,7 +2769,7 @@
    "new_2026_27": false,
    "notes": [],
    "confirm": true,
-   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published. Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
+   "confirm_note": "Hours and season start from the operator's own lift feed (kitzski.at, read 7 Dec 2026). The feed's window ends 2027-01-31: a published window, not the season end, so no end date is set; hours for Feb to Apr are not published.",
    "live_id": "A6",
    "sub_area_note": "own groups (the operator publishes slope-status groups only); the code letter is the operator's lift group",
    "hours_source": "https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift (read 2026-12-07, fields operatingTimePeriod, operatingDateFrom, operatingDateTo)",
@@ -2706,9 +2780,11 @@
     "type": "conveyor"
    },
    "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
     "season dates",
-    "closing time (spring)",
-    "ride_min"
+    "closing time (spring)"
    ]
   },
   {

@@ -73,11 +73,14 @@ def stage1(apply):
         if c == 'H12': pass
         o['notes'] = notes
         if window or (not m):
-            o['confirm'] = True; o['confirm_note'] = txt + ' ' + (o.get('confirm_note') or '').split('Hours/season not on a readable operator page')[0].strip()
-            o['confirm_note'] = o['confirm_note'].strip()
+            prev = (o.get('confirm_note') or '').split('Hours/season not on a readable operator page')[0]
+            while txt.strip() in prev: prev = prev.replace(txt.strip(), '')       # (an earlier run appended the same sentence each time)
+            o['confirm'] = True; o['confirm_note'] = (txt + ' ' + ' '.join(prev.split())).strip()
         else:
             o['confirm'] = True; o['confirm_note'] = txt + ' Altitudes, seats and ride time come from skiresort.com (an aggregator).'
-        o['confirm_fields'] = (['season dates', 'closing time (spring)'] if window else ['base_m', 'top_m']) + ['ride_min']
+        o['confirm_fields'] = ['base_m', 'top_m', 'ride_min'] + (['season dates', 'closing time (spring)'] if window else [])   # altitudes and ride minutes are aggregator values for every lift
+        if c == 'D9':   # Round 2 route check: without it nobody can get from the Kitzbühel side to the Jochberg side (3-S-Bahn bottom is only reached by lift)
+            o['rideDown'] = True; o['rideDown_note'] = 'Round 2 route check (7 Dec 2026): the 3-S-Bahn is the tricable link between the Pengelstein and Jochberg/Resterhöhe sides and no marked run joins them from Pengelstein, so the router must ride it downhill too. Both directions are assumed: confirm with KitzSki.'
         o.pop('confirm_note_old', None)
     if apply: f.write_text(json.dumps(lo, ensure_ascii=False, indent=1) + '\n')
     n1 = len(lo['lifts'])
@@ -91,6 +94,10 @@ def stage1(apply):
     for a in tr['lift_access']:
         m = re.match(r'^([A-H]\d+) ', a['lift'])
         if m: a['live_id'] = m.group(1); n3 += 1
+    have = {a['lift'] for a in tr['lift_access']}   # Round 2 route check: Kirchberg village had no walk link to the main network (its town place binds to the Seewiesen practice lift)
+    for a in ({'lift': 'Gaisberg', 'stop': 'Gaisberg', 'lines': ['4004'], 'confirm': True, 'confirm_note': 'Kirchberg village gondola (Gaisbergbahn); stop name "Gaisberg" on line 4004. Added so the walk link (710 m) to the Maierlbahn exists; lift matched by name.'},
+              {'lift': 'Übungslift Seewiesen Kirchberg (Schatzerlift)', 'stop': '', 'lines': [], 'confirm': True, 'confirm_note': 'No bus stop at this practice lift: listed only so the walk link (580 m) to the Gaisbergbahn exists (the Kirchberg town place binds to its nearest lift bottom, this one).'}):
+        if a['lift'] not in have: tr['lift_access'].append(a)
     if apply: f.write_text(json.dumps(tr, ensure_ascii=False, indent=1) + '\n')
     print(f'stage 1: {n1} lifts coded, {len(ro["runs"])} runs renamed, {n3} lift_access rows with live_id' + ('' if apply else ' (dry run)'))
 

@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 12:30 UTC by `python3 source/pipeline/build_region.py kitzbuehel` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 12:48 UTC by `python3 source/pipeline/build_region.py kitzbuehel` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -151,7 +151,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Transport links
 
-0 bus and 10 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+0 bus and 12 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
 
 ### Data sizes
 
@@ -161,10 +161,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | hm.txt | 486,272 |
 | osm_towns.json | 1,572,768 |
 | spots.json | 9,048 |
-| roads.json | 28,007 |
+| roads.json | 28,181 |
 | patches.json | 38,194 |
 | runs_official.json | 8,030 |
-| lifts_official.json | 14,237 |
+| lifts_official.json | 14,632 |
 | forest.txt | 243,136 |
 
 ### Mismatch log
@@ -702,14 +702,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 ### Section 2 checklist (evidence)
 - [x] Map, terrain, lifts, runs, huts, spots, buildings, roads: `build.py` run, 47 of 57 lifts (10 conveyors not drawn), 94 of 108 official runs, 44 of 45 huts and 37 of 39 spots on the map; routing in town: `checks/skiday_lap.mjs` PASS (2 lifts, 2 runs, town stop).
 - [x] `run_facts.json` (BEV, 296 runs) and `slope.json` (527,901 cells).
-- [~] Day Planner / weather: 10 weather points and a model are set; not run in a browser (the built page has no catalogue entry for the area, as for Obertauern).
+- [x] Day Planner / weather: 10 weather points set; Day Planner run in the assembled page (Round 2, `docs/areas-austria-italy/screens/kitzbuehel/dayplan.png`).
 - [x] Avalanche: proved by polygon (above), `euregio` + `at-05`.
 - [x] Live: adapter, real fixture, test on `aust/shared` `9791542`; not switched on.
 - [~] Bus links with per-stop times: stop order only, no 2026/27 times, no bus links built (explained above); walk links built.
 - [x] Lift hours by date range (the feed's per-lift hours and first days; no mid-season closures published; Hahnenkamm race week not applied).
 - [x] `bookingTowns`: Kitzbühel (B45 R32 K9 U14, 201.6 km, 47 lifts), Kirchberg, Jochberg, Mittersill (B45 R34 K8 U13, 177.6 km, 39 lifts), with Booking.com / Airbnb queries; `tripPrice` EUR with `confirm`.
 - [x] Seed SQL re-runnable, not applied. Catalogue row: the Lead's `publish.py` step.
-- [ ] iPhone screenshots: not made (no catalogue entry in the test page; see STATUS).
+- [x] iPhone screenshots (Round 2): overview, run card (Streif), hut card, Day Planner, Advanced Plus brief; 3 kept in `docs/areas-austria-italy/screens/kitzbuehel/`.
 
 ### Gaps
 - 14 official runs not in OSM; the ten conveyor lifts not drawn (no map objects, so their live status has nowhere to show).
@@ -719,3 +719,15 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - Season end 4 Apr 2027 and spring hours are not published by the operator (windows end 31 Jan); Horn 21 Mar and link 29 Mar are operator dates.
 - Altitudes and ride times are aggregator values (skiresort.com): Brunelle and Hochsaukaser drops differ from the operator's feed by 100-160 m; Hornbahn II top 1664 official vs 1655 terrain, Fleckalmbahn top -25 m.
 - Panoramabahn assumed to be on the KitzSki pass (confirm).
+
+### Round 2 (7 Dec 2026): screenshots, route checks, Streif, tests, fixes
+- **Merge:** `release/areas-austria-italy` (0c0679a, Obertauern) merged into the area branch, no conflicts.
+- **Screenshots** (iPhone 390x844; `assemble.py` for a local catalogue, then `git checkout source/app/index.html`; `shot.py` with `QUERY='?region=kitzbuehel&dev=1&cond=kitzbuehel-calm'`, fixture copied into `source/shots/kitzbuehel/_site/tests/conditions/fixtures/`). Looked at each image: **overview** (after the camera fix, tx/tz -900, rPhone 42000: the whole box fills the screen, Kitzbühel, Jochberg and Panorama Alm labels, purple lifts, black/blue/red runs, orange ski routes, wooded valley sides; the first shot at rPhone 62000 showed a small island); **run card** "21 · Streif-Rennstrecke": ski route, marked, not groomed, Hahnenkamm-Pengelstein, about 1.7 mi (2.8 km) long, about 2,897 ft (883 m) drop, 29% average and 73% steepest on survey terrain data, "in cold shade right now"; **hut card** Kitzbüheler Horn Gipfelhaus (6,447 ft, hours "OSM only: daily 08:30-17:00 (not confirmed)", phone, three "unconfirmed" tags, Add to plan, Directions); **Day Planner** "Your day": Classic / Intermediate, Thu 14 Jan, 28 mi skiing, 20,696 ft down, 20 lift rides, start 10:00, lunch 12:27 at Melkalm, banner "TEST BULLETIN (dev fixture kitzbuehel-calm)"; **Advanced Plus brief** "Off-piste conditions", "Conditions look favourable according to the bulletins of Avalanche Warning Service of the Province of Tyrol and Avalanche Warning Service of Salzburg", danger 1 (low), the Tyrol bulletin ("Kitzbüheler Alps Brixental") and the dev-fixture banner. Fixture `tests/conditions/fixtures/kitzbuehel-calm.json` = the real mixed Euregio + LWD Salzburg bulletins of 6/7 Dec 2026 (copy of `test-at-salzburg-calm.json`, the C agent's fixture: AT-07-17-02 and AT-07-18 from Euregio, AT-05-15 from Salzburg, each in exactly one bulletin). Kept: `docs/areas-austria-italy/screens/kitzbuehel/{overview,dayplan,advplus}.png`.
+- **Route checks** (`checks/route_check.py`, the assembled page's own router; results in `checks/route_check_result.txt`): **first run found a real defect: 159 of 597 town-to-place routes failed**, among them everything on the Jochberg-Resterhöhe side, Mittersill and Hollersbach, and Kirchberg. Causes and fixes: (1) **3-S-Bahn** is the only link from Pengelstein to the Jochberg side (no marked run joins them), but the router rode it uphill only: `rideDown: true` set in `research/lifts_official.json` (row D9, marked `confirm`: both directions assumed, to be confirmed with KitzSki): 159 to 71 failures; (2) the **Kirchberg town place binds to its nearest lift bottom, the Seewiesen practice lift (an island)**, so Kirchberg could not route at all: `lift_access` rows added for the Gaisbergbahn (stop "Gaisberg" on line 4004) and the Seewiesen practice lift (no bus stop, note says so), which builds the walk links Maierlbahn - Gaisberg (710 m) and Gaisberg - Seewiesen (580 m): 71 to 32 failures. Result: **565 of 597 routes found.** Key routes at 11:30: town to Resterhöhe top 1 h 40 (Hahnenkammbahn, Steinbergkogel, Kasereck, 3-S-Bahn, Bärenbadkogel 1 and 2 ...), back 1 h 43; town to Hornbahn II top 31 min by walk link + Hornbahn I + II, back 26 min; town to Mittersill 1 h 57 and back 2 h 01 (Panoramabahn); Kirchberg to Hornbahn II 1 h 25, Kirchberg to Resterhöhe 2 h 06; Jochberg to Hornbahn II 1 h 39: **15 of 15 at 11:30, 08:00 and 17:30**. At 08:00 the first lift waits for the 08:30 opening (Hahnenkammbahn 20 min instead of 10); at 17:30 the Horn and Hahnenkamm routes carry the "no open way at this date and time" note, the Pengelstein-side routes do not (the router warns on the first lift only).
+- **Still failing (32 routes, explained, not fixed):** (a) the practice lifts Übungslift Reith and Aschau (and their run tops "Sun Kid Aschau", "Übungswiese", "Ki-West Abfahrt"): islands far from any lift (3 km+), reached by bus only, and the bus has no times; (b) ski-route tops 56 Schwarzkogel, 33 Giggling, 62a Alte Wacht, 10 Stanglalm Umfahrung, "Skiroute", Trattalm, SunKid: they end in the valley (Giggling 1.8 km from the nearest lift) with no way back; (c) **13 bar and café spots in Kitzbühel and Kirchberg cannot start a route** (they route to them fine): `places` bind a spot to the nearest graph vertex of any kind, and for these spots it is a valley run end (Streif, Asten, Schatzer ...) 139-450 m short of a lift station (the router joins a run end to a lift within 110 m only). Fix belongs in shared code (bind spots like town places, to the nearest lift bottom: `nearestV(x, z, 'lift')`); an area-local fix would mean inventing 140-450 m of run-out. `checks/graph_gaps.py` shows the drawn network is one component (undirected) apart from Gaisberg-side pieces, Reith, Seewiesen and Aschau.
+- **Streif** (OSM geometry checked against `cache`): the OSM race course is **not** missing an upper part: it is split in 11 ways named Streif-Rennstrecke (ref 21, several "nur während Rennen präpariert") and **three stretches are mapped once as Streif-Familienabfahrt / Walde** (the Walde link 66 m, 346 m and 669 m), where the family run and the race course share the ground. Stitched (79 + 219 + 66 + 510 + 346 + 360 + 158 + 668 + 448 + 507 m on BEV) the course is **3361 m, +1.5% against 3312 m**; cut at the finish (805 m) about 3190 m (-3.7%); drop 1661 - 805 = 856 m against 860 m (-0.5%; to the valley end 883 m, +2.7%): **all within 5%**. Tested in `tests/areas/kitzbuehel.test.mjs`. Not changed on the map: the shared pieces keep their family-run name and red colour (moving them would paint 1 km of the red family run as an expert ski route; a duplicate would draw two ribbons on the same ground). The **run card for "Streif-Rennstrecke" therefore shows the black pieces alone, about 2.8 km**: a known limitation, kept; the official 3312 m cannot be shown because OSM ref 21 also stands for the family run and Walde (the page keys official lengths by number).
+- **Five other biggest official lengths against the model** (research `length_m` against the sum of the drawn pieces of that numbered run; OSM has no more ways under these refs: totals by ref match the drawn sums): 34 Pengelstein-Süd 11,400 m vs 5,635 m (-51%), 25 Fleck 8,450 vs 6,105 (-28%), 21 Streif-Familienabfahrt 7,800 vs 5,646 (-28%), 20 Asten 6,350 vs 5,349 (-16%), 33 Giggling 6,000 vs 4,207 (-30%); 76 Pass Thurn Direktabfahrt 5,900 vs 9,794 (+66%: five OSM ways under one ref). **None is within 5%**; of 75 comparable rows 17 are within 5% and 25 within 10%. The cards show the list's figure for numbered runs ("official"), so a rider sees the operator's number while the map draws the OSM line; the differences are source differences (the list probably counts valley run-outs and variants), not a geometry error we can fix. Left as is and listed as an owner/Lead question; the 6 rows over 25% should be treated as `confirm`.
+- **Bus links (checked against the router and Obertauern):** the app adds a bus edge only for links in `roads.json` that carry a time `t`; `places.links` writes a bus link only with per-stop first times (Obertauern had them from printed sheets, 24 bus links). With none there is no edge, so the router never offers a bus: nothing wrong is shown, nothing is invented. Does any sector depend on a bus? No: the Horn is reached from town on foot to Hornbahn I (walk links, 22 min to the top of Hornbahn I, 31 to Hornbahn II), the Panoramabahn from the Pass Thurn side by lift and walk link, Jochberg by Wagstättbahn from the village and by the 3-S-Bahn. Only the practice lifts at Reith and Aschau and the valley ends of ski routes would need a bus. Walk links kept, bus stop order stays in research.
+- **Tests:** `tests/areas/kitzbuehel.test.mjs` (9 pass); the area's conditions test (the mixed fixture, inside that test file) and `tests/live/kitzbuehel.test.mjs` run from a scratch copy of the `aust/shared` tree with the area linked in (6 pass, all 47 drawn lifts' codes in the feed). Full suite: 8 fail = the 4 known DB-only (catalogue, groups, daily, strava server) + 4 pending generated copies in `db/api/index.mjs` (two conditions, weather, live parsers): after `node db/sync_conditions.mjs` and `node db/sync_wx.mjs` the conditions and weather tests pass (reverted with `git checkout db`); the live-parsers copy needs `db/sync_live_parsers.mjs` from the Lead. `checks/skiday_lap.mjs` PASS.
+- **Marks (D2 shape):** every lift row now has `confirm_fields` with `base_m`, `top_m`, `ride_min` (altitudes and ride minutes are aggregator values) plus season dates / closing time where the window ends 31 Jan or 28 Feb. Fixed a bug in `prep_research.py` that appended the same `confirm_note` sentence on every run (8 copies): now de-duplicated.
+- **Still open (Round 2):** run facts / slope grid were not re-made (runs unchanged); graph_gaps and route_check need the assembled page.

@@ -12,11 +12,11 @@ Branch `area/kitzbuehel` (from `release/areas-austria-italy` b47d91e), worktree 
 - `db/seed_kitzbuehel.sql` (85 places, re-runnable, not applied). `checks/skiday_lap.mjs` PASS. `NOTES.md` complete (sources, decisions, checklist, gaps).
 
 ## Left (exact next steps)
-1. Screenshots at iPhone size (overview, run card, hut card, Day Planner, Advanced Plus brief): the test page `source/app/index.html` has no catalogue entry for the area. After the Lead adds the catalogue row / re-assembles (outside this branch): `THREE_JS=<mobile/node_modules/three/build/three.min.js> QUERY='?region=kitzbuehel' OUT=source/shots/kitzbuehel SEED=1 FAKE=1799917200000 <venv>/bin/python source/pipeline/shot.py mobile wait:3000 name:overview shot` (port 8701), then keep 2-3 PNGs under `docs/areas-austria-italy/screens/kitzbuehel/`.
+1. (done in Round 2) Screenshots.
 2. Bus times: read the VVT GTFS for lines 4010 / 4004 (licence text first), fill `first` / `last` / `every_min` in `research/transport.json`, then `<venv>/bin/python source/regions/kitzbuehel/build.py` (bus links appear), `run_facts.py` is not affected.
 3. Camera (`region.json` r 30000 / rPhone 62000) and origin are set from the box size, not tuned in a browser.
 4. Re-run order after any OSM refresh: `<venv>/bin/python -W ignore source/regions/kitzbuehel/prep_research.py --apply`, then `build.py --refresh-osm`, `prep_research.py --apply --places`, `build.py`, `run_facts.py kitzbuehel`, `slope_grid.py kitzbuehel`, `node db/gen_seed.mjs kitzbuehel source/regions/kitzbuehel/db/seed_kitzbuehel.sql` + `python3 source/regions/kitzbuehel/db/make_rerunnable.py`. (`--places` needs a first build for `data.json`; run_facts took about 8 minutes the first time, BEV blocks are cached.)
-5. Area tests under `tests/areas`: none written (the Verifier's job); `tests/conditions/foundation.test.mjs` untouched.
+5. (done in Round 2) `tests/areas/kitzbuehel.test.mjs`; `tests/conditions/foundation.test.mjs` untouched.
 
 ## Shared-code requests (for the Lead; none made in this branch)
 - `db/api/index.mjs`: a `LIVE` read entry for `kitzbuehel`: `'kitzbuehel': { minItems: 40, read: async () => LiveParsers.kitzbuehel(await getText('https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift')) }`, 10-minute cache; then `node db/sync_live_parsers.mjs` (the `tests/live/live.test.mjs` copy-is-current check fails until it runs; the others pass).
@@ -31,3 +31,19 @@ Branch `area/kitzbuehel` (from `release/areas-austria-italy` b47d91e), worktree 
 5. Sub-area names and the Panoramabahn grouping (our own labels): accept.
 6. BEV attribution wording (A6) and trip price 150 +/- 50 EUR (confirm, thin sample).
 7. Panoramabahn covered by the KitzSki pass (assumed): confirm with KitzSki.
+
+## Round 2 (done, 7 Dec 2026)
+- Merged `release/areas-austria-italy` (Obertauern); screenshots at 390x844 looked at (overview, run card Streif, hut card, Day Planner, Advanced Plus mixed Euregio + at-05); 3 kept in `docs/areas-austria-italy/screens/kitzbuehel/`; camera fixed (tx/tz -900, rPhone 42000).
+- Route check found a real defect (159 of 597 routes failed): fixed `rideDown` on the 3-S-Bahn (D9, confirm) and Kirchberg `lift_access` (Gaisbergbahn, Seewiesen) -> **565 of 597**; 15 of 15 key routes at 08:00, 11:30 and 17:30. Remaining 32 explained in NOTES (practice lifts Reith / Aschau, valley ski-route ends, 13 town spots bound to dead-end run ends).
+- Streif: stitched race course (OSM pieces + three pieces shared with the family run) 3361 m (+1.5%), drop 856 m (-0.5%) against 3312 / 860 m: within 5%, tested. The run card still shows the black pieces only (2.8 km). Five other biggest official lengths differ by 16-51% from the OSM sums (source difference): documented, owner/Lead question.
+- Buses: no times, so no bus edge; no sector depends on a bus; walk links kept.
+- Tests: `tests/areas/kitzbuehel.test.mjs` (9 pass); live test (6 pass, scratch copy of aust/shared + area); full suite 8 fail = 4 known DB + 4 pending db/api copies; `skiday_lap.mjs` PASS.
+- Marks: all lifts `confirm_fields` base_m, top_m, ride_min (+ season dates / closing time); repeated confirm_note bug fixed.
+
+### Shared-code requests added in Round 2
+- Bind a town-spot to the nearest lift bottom (`nearestV(p.x, p.z, 'lift')`) like town places, or join a run end to a lift station within about 450 m: 13 bar spots in Kitzbühel and Kirchberg cannot start a route (dead-end valley run end is their nearest vertex).
+- The town place binds to the nearest lift bottom even when that lift is an unconnected practice lift (Kirchberg: Seewiesen): prefer a lift in the main network.
+
+### Left after Round 2
+1. Owner/Lead: 3-S-Bahn ridden downhill (confirm with KitzSki); the 6 official run lengths 25-50% off OSM (treat as confirm, or ask the operator); whether practice lifts Reith and Aschau and the dead-end valley ski routes need a bus entry (needs times).
+2. `db/sync_live_parsers.mjs`, `sync_conditions.mjs`, `sync_wx.mjs` at the joint Check; the `LIVE` entry for `kitzbuehel` in `db/api/index.mjs`.
