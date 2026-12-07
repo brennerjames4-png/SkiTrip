@@ -44,10 +44,10 @@
    "name": "Zentrum Shuttle",
    "name_ascii": "Zentrum Shuttle",
    "variant": null,
-   "sub_area": "Giggijoch",
+   "sub_area": "Gaislachkogl",
    "region": "Sölden",
    "type": "funicular",
-   "type_letter": "f",
+   "type_letter": "g",
    "official_type": "Funicular, 40 persons",
    "base_m": 1350,
    "top_m": 1457,
@@ -59,14 +59,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89247/",
    "year_built": 2010,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:30",
+   "closes": [
+    {
+     "opens": "08:30",
+     "time": "18:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89247/",
@@ -75,10 +81,25 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89247",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:30-18:00, last descent 18:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Zentrum Shuttle"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Zentrum Shuttle",
+   "live_id": "Zentrum Shuttle",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 197790814,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one; Zentrum Shuttle is drawn by build.py from OSM railway=funicular way 197790814 (not an aerialway tag)",
+   "type_letter_research": "f"
   },
   {
    "num": null,
@@ -103,8 +124,6 @@
    "opens": "08:00",
    "closes": [
     {
-     "from": "2026-11-12",
-     "to": "2027-04-18",
      "opens": "08:00",
      "time": "16:00"
     }
@@ -113,7 +132,9 @@
    "season": {
     "from": "2026-11-12",
     "to": "2027-04-18",
-    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405"
+    "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+    "area_level": false,
+    "note": "Gaislachkoglbahn page: from 12 Nov; winter area to 18 Apr"
    },
    "new_2026_27": false,
    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
@@ -124,11 +145,22 @@
    ],
    "skiresort_id": "l89239",
    "notes": [
-    "official lift page (shared by I and II): 08:00-16:00, last descent 16:30; a search snippet showed 08:45-16:45, which the page does not show (read as summer text)"
+    "official lift page (shared by I and II): 08:00-16:00, last descent 16:30; a search snippet showed 08:45-16:45, which the page does not show (read as summer text)",
+    "HOURS (status page): 08:00-16:00, last descent 16:30 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Gaislachkoglbahn I"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Gaislachkoglbahn I",
+   "live_id": "8EUB Gaislachkogl I",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
@@ -150,20 +182,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89240/",
    "year_built": 2010,
    "manufacturer": "Doppelmayr",
-   "opens": "08:00",
+   "opens": "08:15",
    "closes": [
     {
-     "from": "2026-11-12",
-     "to": "2027-04-18",
-     "opens": "08:00",
-     "time": "16:00"
+     "opens": "08:15",
+     "time": "15:30"
     }
    ],
    "closed": [],
    "season": {
     "from": "2026-11-12",
     "to": "2027-04-18",
-    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405"
+    "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+    "area_level": false,
+    "note": "Gaislachkoglbahn page: from 12 Nov; winter area to 18 Apr"
    },
    "new_2026_27": false,
    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
@@ -174,18 +206,29 @@
    ],
    "skiresort_id": "l89240",
    "notes": [
-    "official lift page (shared by I and II): 08:00-16:00, last descent 16:30; a search snippet showed 08:45-16:45, which the page does not show (read as summer text)"
+    "official lift page (shared by I and II): 08:00-16:00, last descent 16:30; a search snippet showed 08:45-16:45, which the page does not show (read as summer text)",
+    "HOURS (status page): 08:15-15:30, last descent 16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Gaislachkoglbahn II"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Gaislachkoglbahn II",
+   "live_id": "3SK Gaislachkogl II",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Rotkoglbahn",
    "name_ascii": "Rotkoglbahn",
    "variant": null,
-   "sub_area": "Hochsölden",
+   "sub_area": "Giggijoch",
    "region": "Sölden",
    "type": "gondola",
    "type_letter": "g",
@@ -200,14 +243,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l105763/",
    "year_built": 2019,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:45",
+   "closes": [
+    {
+     "opens": "08:45",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l105763/",
@@ -216,10 +265,24 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l105763",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:45-16:00, last descent 16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Rotkoglbahn"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Rotkoglbahn",
+   "live_id": "10EUB Hochsölden-Rotkogl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 1547800361,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one"
   },
   {
    "num": null,
@@ -244,8 +307,6 @@
    "opens": "08:00",
    "closes": [
     {
-     "from": "2026-11-06",
-     "to": "2027-04-18",
      "opens": "08:00",
      "time": "16:00"
     }
@@ -254,7 +315,9 @@
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
-    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423"
+    "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423",
@@ -265,18 +328,29 @@
    ],
    "skiresort_id": "l102696",
    "notes": [
-    "official page: 08:00-16:00, last descent 16:30"
+    "official page: 08:00-16:00, last descent 16:30",
+    "HOURS (status page): 08:00-16:00, last descent 16:30 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Giggijochbahn"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Giggijochbahn",
+   "live_id": "10EUB Giggijoch",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Schwarze Schneid Bahn I",
    "name_ascii": "Schwarze Schneid Bahn I",
    "variant": null,
-   "sub_area": "Rettenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "gondola",
    "type_letter": "g",
@@ -294,8 +368,6 @@
    "opens": "09:00",
    "closes": [
     {
-     "from": "2026-10-09",
-     "to": "2027-05-02",
      "opens": "09:00",
      "time": "16:00"
     }
@@ -304,7 +376,9 @@
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
-    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47"
+    "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47",
@@ -315,18 +389,31 @@
    ],
    "skiresort_id": "l89224",
    "notes": [
-    "official page (shared by I and II): 09:00-16:00, last descent 16:00"
+    "official page (shared by I and II): 09:00-16:00, last descent 16:00",
+    "HOURS (status page): 09:00-16:00, last descent 16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Schwarze Schneid Bahn I"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Schwarze Schneid Bahn I",
+   "live_id": "8EUB Schwarze Schneid I",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 28523290,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one"
   },
   {
    "num": null,
    "name": "Schwarze Schneid Bahn II",
    "name_ascii": "Schwarze Schneid Bahn II",
    "variant": null,
-   "sub_area": "Rettenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "gondola",
    "type_letter": "g",
@@ -344,8 +431,6 @@
    "opens": "09:00",
    "closes": [
     {
-     "from": "2026-10-09",
-     "to": "2027-05-02",
      "opens": "09:00",
      "time": "16:00"
     }
@@ -354,7 +439,9 @@
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
-    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47"
+    "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47",
@@ -365,18 +452,31 @@
    ],
    "skiresort_id": "l89225",
    "notes": [
-    "official page (shared by I and II): 09:00-16:00, last descent 16:00"
+    "official page (shared by I and II): 09:00-16:00, last descent 16:00",
+    "HOURS (status page): 09:00-16:00, last descent 16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Schwarze Schneid Bahn II"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Schwarze Schneid Bahn II",
+   "live_id": "8EUB Schwarze Schneid II",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 140592069,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one"
   },
   {
    "num": null,
    "name": "Tiefenbachbahn",
    "name_ascii": "Tiefenbachbahn",
    "variant": null,
-   "sub_area": "Tiefenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "gondola",
    "type_letter": "g",
@@ -391,20 +491,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89233/",
    "year_built": 2000,
    "manufacturer": "Doppelmayr",
-   "opens": "08:00",
+   "opens": "09:00",
    "closes": [
     {
-     "from": "2026-10-05",
-     "to": "2027-05-02",
-     "opens": "08:00",
+     "opens": "09:00",
      "time": "16:00"
     }
    ],
    "closed": [],
    "season": {
-    "from": "2026-10-05",
+    "from": "2026-10-09",
     "to": "2027-05-02",
-    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/tiefenbach-gondola.i-ca9e2769-4c01-45e3-a9c3-e543b8b0538a"
+    "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/tiefenbach-gondola.i-ca9e2769-4c01-45e3-a9c3-e543b8b0538a",
@@ -415,18 +515,29 @@
    ],
    "skiresort_id": "l89233",
    "notes": [
-    "official page (via search snippet, page not opened): 05.10.2026-02.05.2027 08:00-16:00; glacier area opening per news page is 9 Oct"
+    "official page (via search snippet, page not opened): 05.10.2026-02.05.2027 08:00-16:00; glacier area opening per news page is 9 Oct",
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "Tiefenbachbahn page start date 5 Oct differs from 9 Oct glacier-area start on the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Tiefenbachbahn"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Tiefenbachbahn",
+   "live_id": "8EUB Tiefenbach",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Gletscherexpress",
    "name_ascii": "Gletscherexpress",
    "variant": null,
-   "sub_area": "Rettenbach Glacier",
+   "sub_area": "Giggijoch",
    "region": "Sölden",
    "type": "gondola",
    "type_letter": "g",
@@ -441,14 +552,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89230/",
    "year_built": 1998,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:45",
+   "closes": [
+    {
+     "opens": "08:45",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89230/",
@@ -458,11 +575,24 @@
    ],
    "skiresort_id": "l89230",
    "notes": [
-    "also called Golden Gate; connection between winter area and glacier. Aggregator altitudes 2672-2756 m look low for a 1593 m line; top may be wrong"
+    "also called Golden Gate; connection between winter area and glacier. Aggregator altitudes 2672-2756 m look low for a 1593 m line; top may be wrong",
+    "HOURS (status page): 08:45-16:00, last descent 16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; aggregator altitudes doubtful for length; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Gletscherexpress"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Gletscherexpress",
+   "live_id": "8EUB Gletscherexpress",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "rideDown": true,
+   "rideDown_note": "Route check: the Gletscherexpress rises only 84 m (2672 to 2756 m) over about 2 km and its top station sits at the Einzeiger top, so it is the link between the Giggijoch side and the Rettenbach glacier base; no marked run joins them, so the router must ride it downhill too. Both directions are assumed: confirm with Bergbahnen Sölden."
   },
   {
    "num": null,
@@ -484,14 +614,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89237/",
    "year_built": 2008,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:45",
+   "closes": [
+    {
+     "opens": "08:45",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89237/",
@@ -501,18 +637,29 @@
    ],
    "skiresort_id": "l89237",
    "notes": [
-    "live news calls 'SB Panorama Giggijoch' weekend-only (Sat/Sun) until 13 Dec 2026; assumed this chairlift, name match not certain"
+    "live news calls 'SB Panorama Giggijoch' weekend-only (Sat/Sun) until 13 Dec 2026; assumed this chairlift, name match not certain",
+    "HOURS (status page): 08:45-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; weekend-only until 13 Dec applies to 'SB Panorama Giggijoch': confirm it is this lift; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Giggijoch"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Giggijoch",
+   "live_id": "8SK Giggijoch",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Silberbrünnl",
    "name_ascii": "Silberbruennl",
    "variant": null,
-   "sub_area": "Gaislachkogl",
+   "sub_area": "Giggijoch",
    "region": "Sölden",
    "type": "chair",
    "type_letter": "c",
@@ -527,14 +674,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l114292/",
    "year_built": 2025,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:15",
+   "closes": [
+    {
+     "opens": "08:15",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l114292/",
@@ -543,17 +696,29 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l114292",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:15-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Silberbrünnl"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Silberbrünnl",
+   "live_id": "8SK Silberbrünnl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Einzeiger",
    "name_ascii": "Einzeiger",
    "variant": null,
-   "sub_area": "Gaislachkogl",
+   "sub_area": "Giggijoch",
    "region": "Sölden",
    "type": "chair",
    "type_letter": "c",
@@ -568,14 +733,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l114293/",
    "year_built": 2025,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:30",
+   "closes": [
+    {
+     "opens": "08:30",
+     "time": "15:45"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l114293/",
@@ -584,10 +755,22 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l114293",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:30-15:45 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Einzeiger"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Einzeiger",
+   "live_id": "8SK Einzeiger",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
@@ -609,14 +792,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l102695/",
    "year_built": 2026,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": true,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l102695/",
@@ -626,11 +815,22 @@
    ],
    "skiresort_id": "l102695",
    "notes": [
-    "new 6-seat for 2026/27, planned to open mid-November 2026 (official new-features page)"
+    "new 6-seat for 2026/27, planned to open mid-November 2026 (official new-features page)",
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; opening mid-Nov planned; on the 7 Dec live page status not read; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Gratl"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Gratl",
+   "live_id": "6SK Gratl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
@@ -652,14 +852,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l101548/",
    "year_built": 2014,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l101548/",
@@ -668,17 +874,29 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l101548",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Wasserkar"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Wasserkar",
+   "live_id": "6SK Wasserkar",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Stabele",
    "name_ascii": "Stabele",
    "variant": null,
-   "sub_area": "Hochsölden",
+   "sub_area": "Gaislachkogl",
    "region": "Sölden",
    "type": "chair",
    "type_letter": "c",
@@ -693,14 +911,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89227/",
    "year_built": 2005,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89227/",
@@ -709,17 +933,29 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89227",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Stabele"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Stabele",
+   "live_id": "6SK Stabele",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Seiterkarbahn",
    "name_ascii": "Seiterkarbahn",
    "variant": null,
-   "sub_area": "Tiefenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "chair",
    "type_letter": "c",
@@ -734,14 +970,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89226/",
    "year_built": 2004,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89226/",
@@ -750,10 +992,24 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89226",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Seiterkarbahn"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Seiterkarbahn",
+   "live_id": "6SK Seiterkar",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 28523289,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one"
   },
   {
    "num": null,
@@ -775,14 +1031,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89234/",
    "year_built": 2000,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:15",
+   "closes": [
+    {
+     "opens": "08:15",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89234/",
@@ -791,17 +1053,31 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89234",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:15-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Langegg"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Langegg",
+   "live_id": "6SK Langegg",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 24189367,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one"
   },
   {
    "num": null,
    "name": "Heidebahn",
    "name_ascii": "Heidebahn",
    "variant": null,
-   "sub_area": "Hochsölden",
+   "sub_area": "Gaislachkogl",
    "region": "Sölden",
    "type": "chair",
    "type_letter": "c",
@@ -816,14 +1092,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89228/",
    "year_built": 2001,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89228/",
@@ -832,17 +1114,29 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89228",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Heidebahn"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Heidebahn",
+   "live_id": "4SK Heidebahn",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Hainbachkar",
    "name_ascii": "Hainbachkar",
    "variant": null,
-   "sub_area": "Rettenbach Glacier",
+   "sub_area": "Giggijoch",
    "region": "Sölden",
    "type": "chair",
    "type_letter": "c",
@@ -857,14 +1151,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89232/",
    "year_built": 1999,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:45",
+   "closes": [
+    {
+     "opens": "08:45",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89232/",
@@ -873,17 +1173,29 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89232",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:45-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Hainbachkar"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Hainbachkar",
+   "live_id": "4SK Hainbachkar",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Schwarzkogl",
    "name_ascii": "Schwarzkogl",
    "variant": null,
-   "sub_area": "Rettenbach Glacier",
+   "sub_area": "Giggijoch",
    "region": "Sölden",
    "type": "chair",
    "type_letter": "c",
@@ -898,14 +1210,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89235/",
    "year_built": 1999,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:15",
+   "closes": [
+    {
+     "opens": "09:15",
+     "time": "15:45"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89235/",
@@ -914,10 +1232,22 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89235",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:15-15:45 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Schwarzkogl"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Schwarzkogl",
+   "live_id": "4SK Schwarzkogl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
@@ -939,14 +1269,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89250/",
    "year_built": 1991,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "08:45",
+   "closes": [
+    {
+     "opens": "08:45",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89250/",
@@ -955,10 +1291,22 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89250",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:45-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Roßkirplbahn"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Roßkirplbahn",
+   "live_id": "4SK Rosskirpl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
@@ -980,14 +1328,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89236/",
    "year_built": 1998,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89236/",
@@ -996,20 +1350,32 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89236",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Seekogl"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Seekogl",
+   "live_id": "4SB Seekogl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   },
   {
    "num": null,
    "name": "Mutkogl",
    "name_ascii": "Mutkogl",
    "variant": null,
-   "sub_area": "Tiefenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "drag",
-   "type_letter": "d",
+   "type_letter": "s",
    "official_type": "T-bar (renovated, shortened to 859 m for 2026/27)",
    "base_m": 2992,
    "top_m": 3184,
@@ -1021,14 +1387,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l125131/",
    "year_built": 2026,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": true,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l125131/",
@@ -1038,21 +1410,33 @@
    ],
    "skiresort_id": "l125131",
    "notes": [
-    "reopens at start of 2026/27 after rebuild; route shortened to 859 m"
+    "reopens at start of 2026/27 after rebuild; route shortened to 859 m",
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
    ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Mutkogl"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Mutkogl",
+   "live_id": "SL Mutkogl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "type_letter_research": "d"
   },
   {
    "num": null,
    "name": "Karleskogl",
    "name_ascii": "Karleskogl",
    "variant": null,
-   "sub_area": "Tiefenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "drag",
-   "type_letter": "d",
+   "type_letter": "s",
    "official_type": "T-bar",
    "base_m": 2991,
    "top_m": 3248,
@@ -1064,14 +1448,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89254/",
    "year_built": 1990,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89254/",
@@ -1080,10 +1470,23 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89254",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Karleskogl"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Karleskogl",
+   "live_id": "SL Karleskogl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "type_letter_research": "d"
   },
   {
    "num": null,
@@ -1093,7 +1496,7 @@
    "sub_area": "Gaislachkogl",
    "region": "Sölden",
    "type": "drag",
-   "type_letter": "d",
+   "type_letter": "s",
    "official_type": "T-bar",
    "base_m": 2100,
    "top_m": 2269,
@@ -1105,14 +1508,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89238/",
    "year_built": 1979,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89238/",
@@ -1121,20 +1530,33 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89238",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Gaislachalm"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Gaislachalm",
+   "live_id": "SL Gaislachalm",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "type_letter_research": "d"
   },
   {
    "num": null,
    "name": "Seiterjöchl",
    "name_ascii": "Seiterjoechl",
    "variant": null,
-   "sub_area": "Tiefenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "drag",
-   "type_letter": "d",
+   "type_letter": "s",
    "official_type": "T-bar",
    "base_m": 2645,
    "top_m": 3047,
@@ -1146,14 +1568,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89255/",
    "year_built": 1978,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89255/",
@@ -1162,20 +1590,33 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89255",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Seiterjöchl"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Seiterjöchl",
+   "live_id": "SL Seiterjoechl",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "type_letter_research": "d"
   },
   {
    "num": null,
    "name": "Innerwald I",
    "name_ascii": "Innerwald I",
    "variant": null,
-   "sub_area": "Giggijoch",
+   "sub_area": "Gaislachkogl",
    "region": "Sölden",
    "type": "drag",
-   "type_letter": "d",
+   "type_letter": "s",
    "official_type": "T-bar",
    "base_m": 1470,
    "top_m": 1540,
@@ -1187,14 +1628,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89245/",
    "year_built": 1960,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89245/",
@@ -1203,20 +1650,33 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89245",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Innerwald I"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Innerwald I",
+   "live_id": "SL Innerwald I",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "type_letter_research": "d"
   },
   {
    "num": null,
    "name": "Innerwald II",
    "name_ascii": "Innerwald II",
    "variant": null,
-   "sub_area": "Giggijoch",
+   "sub_area": "Gaislachkogl",
    "region": "Sölden",
    "type": "drag",
-   "type_letter": "d",
+   "type_letter": "s",
    "official_type": "T-bar",
    "base_m": 1470,
    "top_m": 1590,
@@ -1228,14 +1688,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89246/",
    "year_built": 1960,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89246/",
@@ -1244,20 +1710,33 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89246",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Innerwald II"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Innerwald II",
+   "live_id": "SL Innerwald II",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "type_letter_research": "d"
   },
   {
    "num": null,
    "name": "Minilift Tiefenbach",
    "name_ascii": "Minilift Tiefenbach",
    "variant": null,
-   "sub_area": "Tiefenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "drag",
-   "type_letter": "d",
+   "type_letter": "s",
    "official_type": "J-bar",
    "base_m": 2783,
    "top_m": 2848,
@@ -1269,14 +1748,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89258/",
    "year_built": 1992,
    "manufacturer": "Doppelmayr",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l89258/",
@@ -1285,10 +1770,25 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l89258",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Minilift Tiefenbach"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Minilift Tiefenbach",
+   "live_id": "Minilift Tiefenbach",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 44044859,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one",
+   "type_letter_research": "d"
   },
   {
    "num": null,
@@ -1310,14 +1810,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l114815/",
    "year_built": 2025,
    "manufacturer": "Sunkid",
-   "opens": null,
-   "closes": [],
+   "opens": "08:45",
+   "closes": [
+    {
+     "opens": "08:45",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-11-06",
     "to": "2027-04-18",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "winter ski area 6 Nov 2026 - 18 Apr 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l114815/",
@@ -1326,17 +1832,31 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l114815",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 08:45-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (whole winter area) from the news page; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Mini Giggijoch"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Mini Giggijoch",
+   "live_id": "Minilift Giggijoch",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ],
+   "osm_id": 197171962,
+   "osm_note": "set by prep_research.py: the OSM name differs from the official one"
   },
   {
    "num": null,
    "name": "Gletscherband",
    "name_ascii": "Gletscherband",
    "variant": null,
-   "sub_area": "Rettenbach Glacier",
+   "sub_area": "Glacier",
    "region": "Sölden",
    "type": "carpet",
    "type_letter": "m",
@@ -1351,14 +1871,20 @@
    "ride_min_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l109916/",
    "year_built": 2021,
    "manufacturer": "Sunkid",
-   "opens": null,
-   "closes": [],
+   "opens": "09:00",
+   "closes": [
+    {
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
    "closed": [],
    "season": {
     "from": "2026-10-09",
     "to": "2027-05-02",
     "source": "https://www.soelden.com/en/live-information/ski-resort-news",
-    "area_level": true
+    "area_level": true,
+    "note": "glacier ski area 9 Oct 2026 - 2 May 2027"
    },
    "new_2026_27": false,
    "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/l109916/",
@@ -1367,10 +1893,22 @@
     "https://www.soelden.com/en/live-information/ski-resort-news"
    ],
    "skiresort_id": "l109916",
-   "notes": [],
+   "notes": [
+    "HOURS (status page): 09:00-16:00 (soelden.com status page, 7 Dec 2026: today's hours, not a season table)."
+   ],
    "confirm": true,
-   "confirm_note": "no per-lift hours or dates found; season is the area-level window (glacier area) from the news page; base/top altitude not published; sub_area is our grouping from altitude/position; official grouping not read as a per-lift list; altitudes, length, seats, ride time are aggregator values (skiresort.com)",
-   "key": "soelden:Gletscherband"
+   "confirm_note": "Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. Altitudes, length, seats and ride time are aggregator values (skiresort.com).",
+   "key": "soelden:Gletscherband",
+   "live_id": "Gletscherband",
+   "sub_area_note": "the operator's own group on soelden.com's status page (Gaislachkogl 10, Giggijoch 12, Glacier 9 lifts), read 7 Dec 2026",
+   "hours_source": "https://www.soelden.com/en/live-information/status (one GET 2026-12-07, \"Operating time\")",
+   "confirm_fields": [
+    "base_m",
+    "top_m",
+    "ride_min",
+    "hours (today's)",
+    "season dates"
+   ]
   }
  ],
  "flags": {

@@ -1,0 +1,298 @@
+{
+ "slug": "soelden",
+ "name": "Sölden (Gaislachkogl, Giggijoch with Hochsölden, Rettenbach and Tiefenbach glaciers)",
+ "shortName": "Sölden",
+ "resortName": "Sölden (Bergbahnen Sölden)",
+ "headline": "Sölden · Gaislachkogl · Giggijoch · Hochsölden · glaciers",
+ "headlineShort": "Sölden",
+ "placesText": "Sölden in the Ötztal, Tirol: the Gaislachkogl and Giggijoch slopes with Hochsölden, and the Rettenbach and Tiefenbach glaciers (with the BIG3 summits), one lift-linked area entered from Sölden village; Obergurgl-Hochgurgl and Vent are separate ski areas and are not on this map",
+ "country": "AT",
+ "countries": [
+  "AT"
+ ],
+ "mapVersion": "soelden-v1",
+ "tz": "Europe/Vienna",
+ "currency": "EUR",
+ "origin": {
+  "lat": 46.945,
+  "lon": 10.97
+ },
+ "bbox": {
+  "s": 46.905,
+  "w": 10.9,
+  "n": 46.995,
+  "e": 11.035
+ },
+ "hBase": 1000,
+ "difficulty": "at",
+ "liftOpenDefault": "08:00",
+ "season": {
+  "start": "2026-10-09",
+  "end": "2027-05-02"
+ },
+ "avalanche": {
+  "source": "euregio",
+  "regionIds": [
+   "AT-07-20"
+  ]
+ },
+ "weather": {
+  "lat": 46.9509576,
+  "lon": 10.9879864,
+  "elev": 2175,
+  "name": "Gaislachkoglbahn I top station (middle of the area)",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Giggijochbahn valley station (Sölden)",
+    "role": "valley",
+    "lat": 46.9725038,
+    "lon": 11.0086824,
+    "elev": 1362,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/29330800 (OSM lift Giggijochbahn bottom end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Gaislachkoglbahn I valley station (Sölden)",
+    "role": "valley",
+    "lat": 46.9599985,
+    "lon": 11.0094183,
+    "elev": 1363,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30816314 (OSM lift Gaislachkoglbahn I bottom end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Innerwald I valley station",
+    "role": "valley",
+    "lat": 46.9635625,
+    "lon": 11.0039828,
+    "elev": 1470,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/348445004 (OSM lift Innerwald I bottom end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Rotkoglbahn valley station (Hochsölden)",
+    "role": "mid",
+    "lat": 46.9749724,
+    "lon": 10.9897889,
+    "elev": 1938,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/1547800361 (OSM lift Rotkoglbahn bottom end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Giggijochbahn top station",
+    "role": "mid",
+    "lat": 46.9752626,
+    "lon": 10.9759819,
+    "elev": 2283,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/29330800 (OSM lift Giggijochbahn top end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Gaislachkoglbahn I top / II valley station",
+    "role": "mid",
+    "lat": 46.9509576,
+    "lon": 10.9879864,
+    "elev": 2175,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30816314 (OSM lift Gaislachkoglbahn I top end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Gletscherexpress valley station (Rettenbach)",
+    "role": "mid",
+    "lat": 46.9552247,
+    "lon": 10.9403944,
+    "elev": 2672,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/30247784 (OSM lift Gletscherexpress bottom end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Gaislachkoglbahn II top station",
+    "role": "top",
+    "lat": 46.9424686,
+    "lon": 10.9671931,
+    "elev": 3040,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/33181584 (OSM lift Gaislachkoglbahn II top end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Schwarze Schneid Bahn II top station",
+    "role": "top",
+    "lat": 46.9258642,
+    "lon": 10.9295067,
+    "elev": 3250,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/140592069 (OSM lift Schwarze Schneid Bahn II top end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Tiefenbachbahn top station",
+    "role": "top",
+    "lat": 46.9205866,
+    "lon": 10.9185388,
+    "elev": 3249,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/28523287 (OSM lift Tiefenbachbahn top end, 7 Dec 2026; altitude from the lift list at skiresort.com, an aggregator)"
+   }
+  ]
+ },
+ "gmSuffix": "Sölden, Tyrol, Austria",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 16000,
+  "rPhone": 30000,
+  "th": -0.45,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2200,
+  "amp": 600,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Piste 1",
+  "from": "Sölden",
+  "to": "Gaislachkogl"
+ },
+ "areas": [
+  {
+   "name": "Sölden",
+   "label": "Sölden (Gaislachkogl, Giggijoch, Hochsölden)",
+   "town": "Sölden",
+   "dbName": "Sölden",
+   "open": "2026-11-06",
+   "close": "2027-04-18",
+   "notes": "Winter ski area 6 Nov 2026 to 18 Apr 2027 (operator news page, 7 Dec 2026); the Gaislachkogl lifts' own page starts 12 Nov. Hours per lift are today's hours from the operator's status page and can change through the season."
+  },
+  {
+   "name": "Sölden glaciers",
+   "label": "Rettenbach and Tiefenbach glaciers",
+   "town": "Sölden",
+   "dbName": "Sölden glaciers",
+   "open": "2026-10-09",
+   "close": "2027-05-02",
+   "notes": "Glacier ski area 9 Oct 2026 to 2 May 2027 (operator news page); the Tiefenbachbahn page says 5 Oct. The glacier lifts open in autumn, before the main area."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Gaislachkogl",
+   "area": "Sölden",
+   "town": "Sölden",
+   "resort": "Sölden"
+  },
+  {
+   "name": "Giggijoch",
+   "area": "Sölden",
+   "town": "Sölden",
+   "resort": "Sölden"
+  },
+  {
+   "name": "Glacier",
+   "area": "Sölden glaciers",
+   "town": "Sölden",
+   "resort": "Sölden"
+  },
+  {
+   "name": "Sölden",
+   "area": "Sölden",
+   "town": "Sölden",
+   "resort": "Sölden",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  },
+  {
+   "name": "Hochsölden",
+   "area": "Sölden",
+   "town": "Hochsölden",
+   "resort": "Sölden",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  }
+ ],
+ "showUnconfirmed": true,
+ "hidden": true,
+ "bookingTowns": [
+  {
+   "key": "soelden",
+   "title": "Sölden",
+   "subAreas": [
+    "Sölden",
+    "Sölden glaciers",
+    "Gaislachkogl",
+    "Giggijoch",
+    "Glacier",
+    "Sölden"
+   ],
+   "mapTown": "Sölden",
+   "levels": {
+    "B": 51,
+    "R": 25,
+    "K": 11,
+    "U": 11,
+    "P": 0,
+    "km": 106.9,
+    "lifts": 30,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Sölden is the main base and a big, lively resort: two gondolas, the Giggijochbahn and the Gaislachkoglbahn I, leave from the village at about 1,370 m, and the Zentrum Shuttle funicular links the centre to the Innerwald lifts. The Gaislachkogl cable car goes up to 3,040 m, and the Rettenbach and Tiefenbach glaciers (to about 3,250 m) open in October and keep snow into early May. Mostly blue and red runs with a few blacks, numbered 1 to 41 on the operator's list. Après-ski is in the village and at the Giggijochbahn valley station (Zum Kuckuck, Schirmbar Sonne). Free skibus line 60 with the Ötztal Guest Card links the two valley stations (about 1.4 km apart) and the hamlets use feeder buses. The Rettenbach and Tiefenbach glacier road is a toll road and closed to public traffic in winter: the glaciers are reached by the Gletscherexpress gondola.",
+   "stays": [
+    {
+     "name": "Sölden",
+     "booking": "Sölden, Tyrol, Austria",
+     "airbnb": "S%C3%B6lden--Austria"
+    }
+   ]
+  },
+  {
+   "key": "hochsoelden",
+   "title": "Hochsölden",
+   "subAreas": [
+    "Sölden",
+    "Sölden glaciers",
+    "Gaislachkogl",
+    "Giggijoch",
+    "Glacier",
+    "Hochsölden"
+   ],
+   "mapTown": "Hochsölden",
+   "levels": {
+    "B": 51,
+    "R": 25,
+    "K": 11,
+    "U": 11,
+    "P": 0,
+    "km": 106.9,
+    "lifts": 30,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Hochsölden is a small hotel village on the mountain at about 2,080 m between Giggijoch and the Gaislachkogl side: you are on the slope, and the Rotkoglbahn, Heidebahn and Stabele lifts start from it. Fewer bars than Sölden village, and the day often ends with a ski or a gondola ride down. Its bus stop is not on the Ötztal bus sheets we read (confirm how you get up by road).",
+   "stays": [
+    {
+     "name": "Hochsölden",
+     "booking": "Hochsölden, Tyrol, Austria",
+     "airbnb": "Hochs%C3%B6lden--Austria"
+    }
+   ]
+  }
+ ],
+ "tripPrice": {
+  "price": 170,
+  "pm": 60,
+  "currency": "EUR",
+  "unit": "per person a night, half board, double room",
+  "confirm": true,
+  "source": "https://www.dertour.de/hotel/das-central-111obn",
+  "read": "2026-12-07",
+  "note": "Estimate from undated or part-dated public samples read through a web-search summary on 7 Dec 2026 (Tyrolerhof half board about EUR 157 per person, Chalet Resort Sölden from EUR 184, a 5-night half-board package at Hotel Erhart about EUR 135 a night, Das Central about EUR 280 a night): not a survey, and Sölden prices spread widely. Owner may replace."
+ },
+ "seasonNote": "The winter ski area runs 6 Nov 2026 to 18 Apr 2027 (operator news page, 7 Dec 2026); the Gaislachkoglbahn I and II start 12 Nov. The Rettenbach and Tiefenbach glacier lifts run 9 Oct 2026 to 2 May 2027 (the Tiefenbachbahn page says 5 Oct), so only the glacier side runs to 2 May. Lift hours are today's from the operator's status page (7 Dec 2026) and can change through the season: the main gondolas 08:00 to 16:00 (last descent 16:30), Gaislachkoglbahn II 08:15 to 15:30 (last descent 16:00), the glacier lifts from 09:00, the Zentrum Shuttle funicular 08:30 to 18:00. The operator updates the status page daily from 08:00. Skibus line 60 runs daily 13 Dec 2026 to 4 Apr 2027 (pre-season sheet 60b 6 Nov to 12 Dec), mostly every 10 minutes; the Dorfbus feeders 52 to 57 run 5 to 11 times a day; the glacier skibus runs when the glacier slopes are open (no winter sheet found). Free with the Ötztal Guest Card from the accommodation (a day ticket alone: not stated). Tickets up to 2 days are valid in the Sölden ski area only; from 3 days the Ötztal Superskipass applies (Obergurgl-Hochgurgl and Vent are not on this map).",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. The operator publishes run numbers, colours (blue, red, black, ski route) and lengths rounded to 100 m but no run names: runs are shown as 'Piste' and 'Skiroute' followed by the number (our labels), and the lengths on the cards are measured on the map. The list's 'Piste 19' appears twice (two sections) and is drawn once. Lift names, types and the three groups (Gaislachkogl 10 lifts, Giggijoch 12, Glacier 9) are the operator's own (soelden.com status page, 7 Dec 2026); altitudes, lengths and ride times come from skiresort.com (an aggregator) and a few differ from the terrain model (Gaislachalm by about 145 m). The Gletscherband magic carpet is listed but not drawn. The Rettenbach World Cup slope (1198 m long, 370 m drop, published by the operator) has no piste number; it is taken to be piste 31 (black), whose line starts at the lift top (2990 m instead of 3040 m) and measures 1.1 to 1.25 km. The two glaciers are linked by a 200 m ski tunnel, drawn as part of piste 38. The measured run length on the map is about 107 km against the operator's 144 to 147 km (the operator counts ski routes and the Gaislachalm routes). Hut and town-spot positions are OpenStreetMap venues matched by name (not official pins); three huts have no position and are not drawn. Bus times are read from the ÖTZTALER timetable PDFs (13 Dec 2026 to 4 Apr 2027) and are unconfirmed; the glacier skibus has no published winter stops or times. Terrain on the map is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved), a 30 m surface model. Slope gradients and sun hours are computed from the Austrian national laser elevation model: Altitudes: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DGM 1 m (CC BY 4.0), with the airborne laser scan data of the Austrian federal states (changed: gradients computed; wording to confirm). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors (ODbL). Many huts open with the lifts or later, so call ahead.",
+ "live": {
+  "adapter": "soelden",
+  "source": "https://www.soelden.com/en/live-information/status",
+  "credit": "Bergbahnen Sölden / Ötztal Tourismus (soelden.com)",
+  "minItems": 25,
+  "note": "Lifts open or closed per lift with today's hours; slope rows (open or closed per numbered piste) where they match. One GET of the operator's status page (the data is escaped JSON in the page, about 1 MB; no key, robots allow it, no clause against it: open_with_caution). The operator updates the page daily from 08:00, so every 10 minutes between 08:00 and 17:00 is the most that is useful. Adapter on branch aust/shared; the trip API read entry (db/api/index.mjs) is for the joint Check. Owner decision A3 pending."
+ }
+}
