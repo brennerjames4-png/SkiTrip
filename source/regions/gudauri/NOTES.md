@@ -34,7 +34,7 @@ Published figures: 34.8 / 36.8 / 52 / 70 / 76 km, lifts 15 / 17 / 18 / 21 (`rese
 - **Season:** 20 Dec 2026 (operator via madloba.info, 28 Oct 2026); closing about 18 Apr 2027 is skiresort.com only: `confirm`.
 - **Transport:** none published; `transport.json` has no lines and the map has 0 bus and 0 walk links. No islands: every drawn lift is reachable from Gudauri village and back (30 of 30 routes, `checks/route_check.py --lifts`, clock Fri 15 Jan 2027 11:30 Tbilisi). Alpina and Bombora are not drawn so are not in the graph. The Gudauri-Kobi road is closed in high avalanche danger (news reports, 1tv.ge via research): not modelled.
 - **Booking towns:** Gudauri and New Gudauri, level split from the built map (blue 61 %, red 22 %, green 11 %, black 7 % of named run length, 37.6 km, 12 lifts), Booking.com `Gudauri, Georgia` / `New Gudauri, Georgia`, Airbnb `Gudauri--Georgia` / `New-Gudauri--Georgia`.
-- **tripPrice: NOT SET (gap).** No dated nightly price in GEL could be found. Read-only searches on 7 Dec 2026: https://www.booking.com/city/ge/gudauri.en-gb.html shows "price from" for one night, two adults, in GBP with no stay dates (hotels GBP 76 to 286; Booking.com's averages "this weekend": 3-star GBP 66, 4-star GBP 106, 5-star GBP 111); search results pages were not readable; other sites gave USD figures with no dates (Momondo about USD 194 a hotel night). An exchange rate into GEL was not sourced and the dates are unknown, so no figure is put in. The app default 100 +/- 30 GEL per person stays (key: `region.json` `tripPrice {price, pm}`, read by `trip.js tripDefaults`, validated by `assemble.py`). Owner question.
+- **tripPrice: 130 ± 40 GEL per person a night (estimate, `confirm`).** Priceline Gudauri hotel list: starting rates about 85 to 122 USD a double room (not winter-dated); National Bank of Georgia rate 2.5902 GEL per USD on 5 Dec 2026 (https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/en/json?currencies=USD) gives about 220 to 316 GEL a room, 110 to 160 each for two. Checked 7 Dec 2026. Replace with a winter-dated price when the owner has one.
 - **Peak labels:** the overview shows peak names in Georgian script (OSM `name`); an English-readable label would need `name:en` in the shared peak code (request in STATUS.md).
 
 ## Section 2 checklist (evidence)
@@ -47,7 +47,7 @@ Published figures: 34.8 / 36.8 / 52 / 70 / 76 km, lifts 15 / 17 / 18 / 21 (`rese
 - [x] Buses: none published.
 - [x] Picker card, country filter (GE), trip finder: `bookingTowns` with level split and links; catalogue entry comes from `publish.py` (Lead).
 - [x] Seed SQL generated, not applied.
-- [ ] `tripPrice` (gap above), hut/spot coverage thin (below), VERIFY.md (Verifier).
+- [x] `tripPrice` (estimate, above); [ ] hut/spot coverage thin (below), VERIFY.md (Verifier).
 - [x] iPhone screenshots: overview, run card (Soliko 1), hut card, Advanced Plus message, Day Planner (all in `source/shots/gudauri/`; overview, run and Advanced Plus kept in `docs/`).
 
 ## Gaps

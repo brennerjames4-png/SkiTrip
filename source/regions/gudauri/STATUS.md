@@ -11,8 +11,8 @@ Everything local on `area/gudauri`; `hidden: true`. VERIFY.md not written (Verif
 - Seed SQL `db/seed_gudauri.sql` (not applied). `checks/route_check.py`, `checks/skiday_lap.mjs` (PASS). Screenshots: `docs/five-more-areas/screens/gudauri/` (3), rest in `source/shots/gudauri/` (git-ignored).
 - Tests: `node --test $(find tests -name '*.test.mjs')`: 195 tests, 5 fail = the 4 known DB failures (catalogue, groups, daily, strava server) + `tests/weather` "trip API carries the current copy of wxpoint.js and the areas' weather points" (needs `node db/sync_wx.mjs` after merge; same as Mayrhofen).
 
-## GAP (loud): `tripPrice` not set
-No dated nightly price in GEL could be sourced (Booking.com city page shows undated GBP "from" prices; no GEL). The app default 100 +/- 30 GEL per person stays and is probably wrong. Set `region.json` `"tripPrice": {"price": ..., "pm": ...}` once the owner gives or approves a sourced figure.
+## `tripPrice` (set by the Lead, 7 Dec 2026): 130 ± 40 GEL per person a night, `confirm: true`
+Estimate, not a winter-dated price: Priceline Gudauri list starting rates about 85 to 122 USD a double room; NBG rate 2.5902 GEL per USD (5 Dec 2026) gives 220 to 316 GEL a room, about 110 to 160 each for two. Sources in `region.json`. The owner can replace it with a dated figure.
 
 ## Left (round 2)
 - Verifier pass (spot checks: lifts, runs, colours, Gudauri to Kobi route, Day Planner).
