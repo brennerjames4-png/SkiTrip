@@ -3,13 +3,13 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 20:25 UTC by `python3 source/pipeline/build_region.py zell-am-see-kaprun` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 21:31 UTC by `python3 source/pipeline/build_region.py zell-am-see-kaprun` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
 - **Terrain:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Tiles: Copernicus_DSM_COG_10_N47_00_E012_00_DEM (AWS open data, `copernicus-dem-30m`). Sampled to the 50 m grid (no profile fitting; gradients are the DEM's). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.
 - **Forests:** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.
-- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass.private.coffee/api/interpreter), fetched 2026-12-07 19:36 UTC, OSM data as of 2026-07-24T11:04:51Z.
+- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass-api.de/api/interpreter), fetched 2026-12-07 20:54 UTC, OSM data as of 2026-12-07T20:53:09Z.
 - **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).
 
 ### Terrain
@@ -17,11 +17,11 @@ Generated 07 Dec 2026 20:25 UTC by `python3 source/pipeline/build_region.py zell
 - Grid 288 × 479 = 137,952 nodes at 50 m over bbox s 47.17 w 12.65 n 47.385 e 12.84.
 - Height range 746–3310 m. `hm.txt` is Uint16 of (h − 600) × 10, so it covers 600–7153 m: no clipping.
 - Tree cover by height band (WorldCover): 700: 10%; 800: 50%; 900: 70%; 1000: 78%; 1100: 83%; 1200: 87%; 1300: 86%; 1400: 84%; 1500: 81%; 1600: 71%; 1700: 60%; 1800: 36%; 1900: 18%; 2000: 9%; 2100: 3%; 2200: 2%; 2300: 3%; 2400: 2%; 2500: 1%; 2600: 1%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%.
-- Fast load (`build.json` fastLoad): 18,352 of 34,177 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+- Fast load (`build.json` fastLoad): 18,328 of 34,177 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
 
 ### Lifts: official altitudes vs terrain
 
-47 of 51 official lifts drawn from OSM. 52 of 52 stations are within ±15 m of the official altitude; 0 lifts have a station further off. 1 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
+48 of 51 official lifts drawn from OSM. 54 of 54 stations are within ±15 m of the official altitude; 0 lifts have a station further off. 1 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ Generated 07 Dec 2026 20:25 UTC by `python3 source/pipeline/build_region.py zell
 |  | Langwiedbahn | c | 1976 | 1973 (-3) | 2453 | 2448 (-5) |  |
 |  | Gletscherjet 1 | g | 911 | 915 (+4) | 1978 | 1977 (-1) |  |
 |  | Gipfelbahn | g | 2452 | 2445 (-7) | 3029 | 3021 (-8) |  |
+|  | Gletschershuttle | g | 2928 | 2913 (-15) | 3029 | 3016 (-13) |  |
 |  | Magnetköpflift | s | 2850 | 2845 (-5) | 2913 | 2922 (+9) |  |
 |  | Sonnenkarbahn 2 | c | 2414 | 2411 (-3) | 2611 | 2600 (-11) |  |
 |  | Lechnerberglift 2 | s | 802 | 802 (+0) | 997 | 997 (+0) | ride time estimated, no official altitude: terrain used |
@@ -73,14 +74,14 @@ Generated 07 Dec 2026 20:25 UTC by `python3 source/pipeline/build_region.py zell
 | 28 | zellamseeXpress II (Winkelstation - Salersbachköpfl) | g | 1120 | 1118 (-2) | 1920 | 1913 (-7) |  |
 | 29 | zellamseeXpress I (Viehhofen - Winkelstation) | g | 865 | 856 (-9) | 1120 | 1118 (-2) |  |
 
-Missing from OSM (not drawn): 23 Bambilift, 24 Schmidolins Zauberteppich, 27 Schmidolins Drachentunnel, Gletschershuttle
+Missing from OSM (not drawn): 23 Bambilift, 24 Schmidolins Zauberteppich, 27 Schmidolins Drachentunnel
 
 ### Runs
 
-- 243 OSM run ways in the box; 226 kept as run pieces (17 removed as phantoms or duplicates).
+- 250 OSM run ways in the box; 233 kept as run pieces (17 removed as phantoms or duplicates).
 - 70 of 78 current official runs matched to OSM; 8 missing from OSM: Hahnkopf-Piste (Schmittenhöhe), Skiweg Kapellen (Schmittenhöhe), Breiteck Route (Schmittenhöhe), Piste Zauberteppich (Schmittenhöhe), Piste Fallegglift (Schmittenhöhe), Piste Enzianlift (Schmittenhöhe), Piste Bambilift (Schmittenhöhe), Lechnerbergpiste (Kitzsteinhorn-Kaprun).
 - Named OSM runs not on the official list (kept with OSM colour): Abfahrt Gipfel, Abfahrt Viehhofen, Funslope XXL, Hecherbergweg, Skimovie Strecke, Snowpark-Areal.
-- Piste length on the map by kind: B 44.8 km, K 15.4 km, P 3.0 km, R 36.2 km, U 16.8 km.
+- Piste length on the map by kind: B 45.3 km, K 15.4 km, P 3.0 km, R 36.3 km, U 16.8 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -89,7 +90,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Trass Abfahrt (14) | Schmittenhöhe | 4000 | 3665 | -8.4% | 3492 | 1000 | 1011 | +1.1% | — | 1953–942 | outside 5% |
-| Black Mamba (14) | Kitzsteinhorn-Kaprun | 1000 | 867 | -13.3% | 808 | 290 | 303 | +4.5% | — | 2276–1973 | outside 5% |
+| Black Mamba (14) | Kitzsteinhorn-Kaprun | 1000 | 867 | -13.3% | 945 | 290 | 303 | +4.5% | — | 2276–1973 | outside 5% |
 
 ### Huts
 
@@ -140,14 +141,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 104,092 |
+| data.json | 105,299 |
 | hm.txt | 367,872 |
 | osm_towns.json | 485,013 |
 | spots.json | 4,992 |
 | roads.json | 28,428 |
 | patches.json | 36,684 |
 | runs_official.json | 356 |
-| lifts_official.json | 20,717 |
+| lifts_official.json | 21,089 |
 | forest.txt | 183,936 |
 
 ### Mismatch log
@@ -166,6 +167,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - AreitLounge: no fixed position (map: false or no lat/lon), left off the map
   - Häferl (Häferl & The Base 939): no fixed position (map: false or no lat/lon), left off the map
   - Eder Hütte: no fixed position (map: false or no lat/lon), left off the map
+- **lift / added** (1)
+  - OSM way 49438343 Gletschershuttle (railway=funicular) drawn as a funicular lift (build.py FUNI)
 - **lift / altitude-from-terrain** (21)
   - Hirschkogel-Express: no official base/top altitude, terrain heights used
   - Hahnkopflift: no official base/top altitude, terrain heights used
@@ -190,11 +193,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Maisilift II: no official base/top altitude, terrain heights used
 - **lift / extended** (1)
   - Kapellenbahn: bottom carried 115 m on (patches.json), terrain 1728 m vs official 1728 m
-- **lift / missing-from-osm** (4)
+- **lift / missing-from-osm** (3)
   - official lift 23 Bambilift has no OSM line: not drawn
   - official lift 24 Schmidolins Zauberteppich has no OSM line: not drawn
   - official lift 27 Schmidolins Drachentunnel has no OSM line: not drawn
-  - official lift Gletschershuttle has no OSM line: not drawn
 - **lift / osm-not-official** (14)
   - OSM 26561944 gondola 'Schönleitenbahn I' not in the official list: left out
   - OSM 113292915 cable_car 'Betriebsseilbahn Heidnische Kirche' not in the official list: left out
@@ -210,19 +212,20 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 462979777 platter 'Lechnerberg 1b' not in the official list: left out
   - OSM 463561188 rope_tow 'Übungslift Fusch' not in the official list: left out
   - OSM 842492075 chair_lift 'Limberg 8er' not in the official list: left out
-- **lift / skipped** (5)
+- **lift / skipped** (6)
   - OSM 29874067 magic_carpet Schmidolins Zauberteppich (magic carpet: not drawn)
   - OSM 319924703 magic_carpet Schidolins Drachentunnel (magic carpet: not drawn)
   - OSM 766070585 magic_carpet  (magic carpet: not drawn)
   - OSM 1355737879 magic_carpet  (magic carpet: not drawn)
   - OSM 1355737880 magic_carpet  (magic carpet: not drawn)
+  - OSM 1558318229 magic_carpet  (magic carpet: not drawn)
 - **lift / type** (1)
   - Gletscherjet 3: OSM mixed_lift, official chair: official kept
 - **run / clipped** (3)
   - OSM 26562571 '' runs past the terrain box: clipped
   - OSM 909085456 '' runs past the terrain box: clipped
   - OSM 1359530026 '' runs past the terrain box: clipped
-- **run / colour** (18)
+- **run / colour** (19)
   - Schmiedhofpiste: OSM B, official R (OSM 102414340)
   - Schmiedhofpiste: OSM B, official R (OSM 102414341)
   - Schmiedhofpiste: OSM B, official R (OSM 102414342)
@@ -241,6 +244,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Trass Abfahrt: OSM B, official K (OSM 750898785)
   - Tannwaldabfahrt: OSM K, official R (OSM 1359529209)
   - Viehhofen-Abfahrt: OSM R, official U (OSM 1456228266)
+  - Rodeo - Buckelpiste: OSM K, official U (OSM 1551921487)
 - **run / missing-from-osm** (8)
   - Schmittenhöhe  Hahnkopf-Piste (None): on the official list, not in OSM
   - Schmittenhöhe 9a Skiweg Kapellen (blue): on the official list, not in OSM
@@ -250,7 +254,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Schmittenhöhe  Piste Enzianlift (None): on the official list, not in OSM
   - Schmittenhöhe  Piste Bambilift (None): on the official list, not in OSM
   - Kitzsteinhorn-Kaprun 40 Lechnerbergpiste (None): on the official list, not in OSM
-- **run / name** (29)
+- **run / name** (30)
   - OSM 30472868 ref 14 'Trassabfahrt' is official 14 'Trass Abfahrt': official name used
   - OSM 30473155 ref 7 'Hahnkopf' is official 7 'Zeller Skiweg': official name used
   - OSM 30473238 ref 20 'Sonnengalerie' is official 20 'Südabfahrt': official name used
@@ -262,6 +266,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 104515850 ref 5 'Skiweg Nord b' is official 5 'Nordabfahrt': official name used
   - OSM 104868819 ref 13 'Standardabfahrt' is official 13 'Standard Abfahrt': official name used
   - OSM 104876238 ref 8 'Sisi Hang' is official 8 'Kapellenpiste': official name used
+  - OSM 104907168 ref 8b '8b' is official 8b 'Sonnenkarpiste 2': official name used
   - OSM 104914015 ref 32 '32' is official 32 'Sauloch - Trainingspiste': official name used
   - OSM 104920220 ref 30 '30' is official 30 'Schermer Steilhang': official name used
   - OSM 115328462 ref 18 'Käferpark' is official 18 'Schmiedhofpiste': official name used
@@ -319,7 +324,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1073421224 '' 1129 m: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them
   - OSM 1073421225 '' 279 m: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them
   - OSM 1073421226 '' 279 m: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them
-  - OSM 1236478589 'The Challenge' 453 m: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them
+  - OSM 1236478589 'The Challenge' 428 m: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them
   - OSM 1359530026 '' 437 m: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them
   - OSM 102419327 '' 10 m: duplicate of OSM 135537677 'Schüttabfahrt'
   - OSM 759922193 '' 526 m: duplicate of OSM 542465919 'Verbindung Pinzgauer Hütte'
@@ -352,7 +357,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - Bbox widened to 47.17,12.65 to 47.385,12.84 so that Viehhofen and the north are not clipped.
 
 ### Build numbers
-- Lifts: 47 drawn of 51 official; 52/52 stations within 15 m of the official stations. Not drawn: Bambilift and Gletschershuttle (not in OSM; the funicular `railway=funicular` was not checked, see gaps).
+- Lifts (round 1): 47 drawn of 51 official; 52/52 stations within 15 m. Round 2: 48 drawn, 54/54 (the Gletschershuttle funicular added, see Round 2). Not drawn: Bambilift (not in OSM).
 - Runs: 70 of 78 official runs matched; 226 pieces; 105.4 km named. Run facts on BEV ALS-DGM 1 m (`bev-als-dtm`), 226 runs; slope grid made on BEV.
 - Huts: 28 of 39 placed from OSM by name; spots: 16 of 23. The rest have `lat: null` in `research/huts.json` and `research/spots.json` and are not drawn.
 - `data.json` 104,092 bytes. `roads.json` 15 links.
@@ -394,7 +399,21 @@ No live adapter and no `live` key. Both operators' imprints bar storing or reusi
 
 ### Gaps
 - OSM data is stale: overpass-api.de refused the large query and the fallback `overpass.private.coffee` served a mirror with data of 24 to 28 Jul 2026. To refresh: re-run `build.py --refresh-osm` when overpass-api.de answers (wait 10 minutes after a 406/429/502; do not switch servers), then `prep_research.py --apply --patches --places`, then rebuild.
-- Gletschershuttle funicular not checked in OSM; `FUNI` in `build.py` is available.
 - 8 official runs unmatched, 11 huts and 7 spots unplaced (see research JSON).
 - Lift hours and season dates `confirm`; trip price rests on one sample (its.de VAYA); GTFS licence name unconfirmed.
 - Camera values in `region.json` are a guess; skirt and hBase are untuned until round 2 screenshots.
+
+## Round 2 (Area Builder F, 7 Dec 2026): fresh OSM, screenshots, route checks, funicular
+- **Merge:** `release/areas-austria-italy` (bd65e6e) was already contained in the branch: nothing to merge.
+- **OSM freshness: refreshed.** overpass-api.de refused the big query in round 1 (and the fallback served a July mirror); on the second try (one caller at a time, under the shared Overpass lock, `OVERPASS_ONLY=1` so the stale mirror could not overwrite it) it answered: OSM base 2026-12-07T20:53Z, 17,766 elements (July mirror: 17,673). Order run: `build.py --refresh-osm` (OVERPASS_ONLY=1), `prep_research.py --apply --patches --places` (no change in research or patches: 70/78 runs, 28 huts, 16 spots, same 154 removeRuns and 13 nameRuns), `build.py`, `run_facts.py`, `slope_grid.py`, `assemble.py`, seed regenerated (byte-identical, 47 places). Effect: 233 run pieces (was 226): OSM editors named four formerly unnamed pieces (Alpincenterpiste, Easy Run, Black Mamba, Schneehasen-Piste, Sonnenkarpiste 2, Gletscherpiste 1, Rodeo ski route): more runs matched by name.
+- **Gletschershuttle: drawn** (area-local `FUNI` in `build.py`, as Sölden's Zentrum Shuttle). OSM has it as `railway=funicular` way 49438343 "Gletscher Shuttle" (bridge, 1990, 30 places), 2 nodes (47.19109, 12.68328) to (47.18913, 12.68478), 245 m against the operator's 257 m; read from Overpass 7 Dec 2026. It joins the Gletscherjet 3/4 top area (Alpincenter side) to the Gipfelwelt 3000 station (2928 m to 3029 m). 48 lifts, 54/54 stations within 15 m. The Lärchwandschrägaufzug (Verbund, tourism) is a funicular in the box but not a ski lift: not drawn.
+- **Camera:** overview was a small island at rPhone 48000. Now `tz 2500`, `rPhone 34000` (desktop `r 26000`, `th -0.45`, `ph 0.92` unchanged): Zell am See, Kaprun and the glacier all fill the phone screen; Schmittenhöhe lifts at the top, glacier lifts at the bottom.
+- **Screenshots** (iPhone 390x844, `shot.py` pinned to port 8701 by a scratchpad `sitecustomize.py`, fixed clock 15 Jan 2027 12:30, `?region=zell-am-see-kaprun&dev=1&cond=zell-am-see-kaprun-calm`; fixture `tests/conditions/fixtures/zell-am-see-kaprun-calm.json` is a copy of the real Salzburg bulletin `at05-caamlv6.json` of 6 Dec 2026: AT-05-10 in one bulletin, AT-05-14 in another). Looked at each: **overview** (both sectors, labels Zell am See / Kaprun, purple lifts, black/blue/red runs, orange ski routes); **run card** "14 Black Mamba": black, difficult, Kitzsteinhorn-Kaprun, about 0.5 mi, 994 ft drop, gradient 34% average and 53% steepest on BEV, sun hours; run card "14 Trass Abfahrt": black, Schmittenhöhe, 2.3 mi, 3,320 ft drop, 29% average; **hut card** Gipfel Restaurant (Gipfelwelt 3000): 9,938 ft, hours "Daily 9:15-15:00 (kitzsteinhorn.at hours page); zellamsee-kaprun.com lists 9:00-15:00", `unconfirmed` tag, Directions / Add to plan; **lift card** Gletscherjet 1: gondola, 2,989 ft to 6,490 ft, 8 min, "Runs 08:15-16:45, open today (season 10 Oct-2 May)", each marked `unconfirmed`; **Day Planner** "Your day" Classic / Intermediate: from the MK Maiskogelbahn 21 mi, 15,381 ft down, 14 lift rides (Familienabfahrt, Schermer Steilhang, Sauloch, Schaufelberg, Maisi, Lechnerberglift laps); from the Areitbahn II 13 mi, 12 rides (Hirschkogelpiste, Glocknerwiese); the dev-fixture banner shows; **Advanced Plus brief** "Off-piste conditions": "Conditions look mostly favourable according to Avalanche Warning Service of Salzburg (Lawinenwarndienst Salzburg)'s bulletin: avalanche danger 2 (moderate)", "Danger differs across the area: Glockner Group North 2, Kitzbühel Alps Glemmtal 1. The highest counts.", both bulletins listed with elevation bands, "CC BY 4.0", the 14 marked ski routes. Console: no page errors in any run (one `404` for a file the harness does not serve: not an app error). Kept: `docs/areas-austria-italy/screens/zell-am-see-kaprun/{overview,dayplan,advplus}.png`.
+- **Day Planner defect found and fixed (data, not code):** the first plan said "No gradient data for this area" because `data.json` (233 pieces) and `run_facts.json` (226) were out of step after the refresh build; after `run_facts.py` they match and the warning is gone. Remember to run `run_facts.py` after every build. Remaining Day Planner remarks (not defects): the default start is the lift nearest the map centre, so a start in Kaprun plans the Maiskogel and Lechnerberg pockets; 'Walk or skate' links between pockets; Lechnerberg practice lift laps are generic "Connecting run" steps.
+- **Route checks** (`checks/route_check.py`, the page's own router; `checks/route_check_result.txt`): **key journeys 21 of 21 at 08:00, 11:30 and 17:30**; full area at 11:30 (`--all --lifts --towns`): **639 of 649 routes found, 10 failed**. Key numbers at 11:30: Zell am See to Schmittenhöhebahn top 20 min; Zell am See to Kaprun by bus 660 26 min; Zell to Gipfelbahn top 1 h 08 (bus 660 to the Gletscherjet 1 valley station, then Gletscherjet 1, 2, Gipfelbahn); Kaprun to Gipfelbahn top 46 min (MK Maiskogelbahn, 3K K-onnection, Gletscherjet 2, Gipfelbahn); Kaprun to 3K K-onnection top 25 min; Kaprun to Maiskogel top 14 min; Gipfelbahn top back to Kaprun 34 min (3K K-onnection) and to Zell 1 h 00; Zell to Lechnerberglift 2 top 43 min; Kaprun to Lechnerberglift 1 top 14 min. At 08:00 the 3K K-onnection (opens 09:00) is not used: Gipfelbahn top to Kaprun 45 min by Gletscherjet 1. At 17:30 the same routes are found with the router's note "no open way at this date and time" on the glacier and Schmitten lifts (all closed by then), the Kaprun-Zell bus carries no such note (known limitation: buses have no time of day). A glacier top to Zell trip by evening is therefore not possible: last Gipfelbahn ascent 15:15, Kitzsteinhorn lifts close 15:40 to 16:45.
+- **The 10 failures (not fixed, explained):** (1) Viehhofen valley end: Zell am See to the bottom and the top of the zellamseeXpress I, to "Top of Abfahrt Viehhofen" and "Top of Hecherbergweg" (the way down to Viehhofen is the marked ski route X4 Viehhofen-Abfahrt, which the router does not use as a piste, and no bus serves Viehhofen in the research); the reverse (Viehhofen to Zell) works. (2) Zell am See to Bergrestaurant Glockneralm. (3) Pinzgauer Hütte to Zell am See. (4) Top of Lechnerberglift 2 to Zell am See (practice lift: connecting run with no way back on piste). `checks/graph_gaps.py`: undirected the drawn network is one component, so these are direction limits (ski routes, one-way links), not islands.
+- **rideDown re-examined.** Experiment (7 Dec 2026): `rideDown` removed from the four valley gondolas and the key journeys re-run at 11:30: **15 of 21 found, 6 fail** (Gipfelbahn top to Zell, to Kaprun, to Maiskogel and to Schmittenhöhebahn; 3K K-onnection top to Kaprun; Gletscherjet 2 top to Zell: the glacier tops cannot get back). The router would also ride a gondola down by itself when its bottom is not on a run (`type g/t` and not in the ski network), which does not help here because the valley stations are joined to runs. Evidence about the real operation: research has no operator sentence saying skiers ride the gondolas down. Search results (7 Dec 2026): the operator-linked destination pages say the K-ONNECTION "enables a valley run from the glacier directly to the centre of Kaprun" (secondary: zellamsee-kaprun.com, arrivalguides), which supports 3K K-onnection and MK Maiskogelbahn used in this direction; nothing found for Gletscherjet 1 and the Panoramabahn (own base 6 km from the village, bus 660 and K serve it). Also in research: a Maiskogel valley run to Kaprun, 7000 m, 962 m drop (skiresort.com, `confirm`), which OSM draws only in pieces. **Unresolved: `rideDown` stays on all four, each `confirm`**; the owner question is kept. Experiment file restored.
+- **Trass and Black Mamba, again.** OSM geometry: Trass = way 750898785 (1309 m, mis-coded ref 1, forced onto the Trass by `nameRuns`) + way 30472868 (2196 m) + a short piece = 3665 m; way 1015714929 (4558 m, `area=yes`, a polygon around the run, ref 14) is an area, not a centreline: not used. Operator "over 4 km": the drawn line is 8.4% short, **cannot be made faithful from OSM**, kept. Drop 1011 m against 1000 m (+1.1%) is within 5%. Black Mamba: OSM way 53621947 (811 m) plus a 139 m steeper start variant (way 1159051697, ref 14, expert): drawn 945 m in two pieces; the validation chain counts 867 m against the operator's 1000 m (-13.3%), the sum of both pieces is -5.5%; drop 303 m against 290 m (+4.5%). Kept, documented, not forced.
+- **Ski routes / uphill:** `run_facts` lists `Skiweg Nord` (229) as drawn uphill (OSM direction): left, it is a blue connector.
+- **Operator links on the page:** scheduled hours show on lift and hut cards (each marked `unconfirmed`, with season), but the app has no field for operator links (`seasonNote` and `dataNotes` are not read by the app; the operators' websites are named only in the text). Shared-code request below.
+- **Tests:** `tests/areas/zell-am-see-kaprun.test.mjs` 8 of 8 (now 48 lifts, Gletschershuttle drawn as a funicular), `checks/skiday_lap.mjs` PASS, full per-file suite: only the 8 known files fail (catalogue, groups, daily, strava server = DB-only `pg`; conditions api, conditions foundation, live, weather api = generated `db/api` copies pending): nothing new.

@@ -48,7 +48,8 @@ async def main():
             KEY = [('Zell am See', 'Top of Schmittenhöhebahn'), ('Top of Schmittenhöhebahn', 'Zell am See'), ('Zell am See', 'Top of Gipfelbahn'), ('Top of Gipfelbahn', 'Zell am See'),
                    ('Zell am See', 'Kaprun'), ('Kaprun', 'Zell am See'), ('Kaprun', 'Top of Gipfelbahn'), ('Top of Gipfelbahn', 'Kaprun'), ('Kaprun', 'Top of 3K K-onnection'),
                    ('Top of 3K K-onnection', 'Kaprun'), ('Kaprun', 'Top of MK Maiskogelbahn'), ('Top of Gipfelbahn', 'Top of MK Maiskogelbahn'), ('Top of Gipfelbahn', 'Top of Schmittenhöhebahn'),
-                   ('Schüttdorf', 'Top of Gipfelbahn'), ('Kaprun', 'Top of Trass'), ('Top of Kapellenbahn', 'Kaprun'), ('Top of Gletscherjet 2', 'Zell am See')]
+                   ('Schüttdorf', 'Top of Gipfelbahn'), ('Kaprun', 'Top of Trass'), ('Top of Kapellenbahn', 'Kaprun'), ('Top of Gletscherjet 2', 'Zell am See'),
+                   ('Zell am See', 'Top of Lechnerberglift 2'), ('Kaprun', 'Top of Lechnerberglift 1'), ('Top of Lechnerberglift 1', 'Zell am See'), ('Zell am See', 'Top of Kristallbahn')]
             for x, y in KEY:
                 if x in ix or any(re.search(x, n) for n in ix): pairs.append((ix.get(x, x), ix.get(y, y)))
             if '--lifts' in args:

@@ -21,7 +21,7 @@ TYPE_LETTER = {'f': 'g', 'd': 's'}   # research letters -> the app's (funicular 
 OSM_IDS = {   # official lift name -> OSM way id: the OSM name differs from the official one (roman numerals, "Kaprun" suffix...), so the shared name match missed them
     'Gletscherjet 1': 15503046, 'Gletscherjet 2': 14498567, '3K K-onnection': 673539309, 'Almbahn': 14804031, 'Sonnenkarbahn 1': 14498555, 'Sonnenkarbahn 2': 104907176,
     'Kitzlift 1': 463028521, 'Kitzlift 2': 463028520, 'Schneehasenlift': 431615939, 'Lechnerberglift 1': 462979776, 'Lechnerberglift 2': 226625461,
-    'zellamseeXpress I (Viehhofen - Winkelstation)': 1255225714, 'zellamseeXpress II (Winkelstation - Salersbachköpfl)': 447200480}
+    'Gletschershuttle': 49438343, 'zellamseeXpress I (Viehhofen - Winkelstation)': 1255225714, 'zellamseeXpress II (Winkelstation - Salersbachköpfl)': 447200480}
 RIDE_DOWN = ['Gletscherjet 1', 'Panoramabahn', '3K K-onnection', 'MK Maiskogelbahn']   # the valley gondolas of the Kaprun side, ridden downhill too (route check 7 Dec 2026)
 KEEP_VALID = {'schmitten:14': ('Schmittenhöhe', '14', 'Trass Abfahrt'), 'kitzsteinhorn:14': ('Kitzsteinhorn-Kaprun', '14', 'Black Mamba')}
 

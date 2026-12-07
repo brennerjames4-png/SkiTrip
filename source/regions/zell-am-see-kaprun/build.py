@@ -17,7 +17,10 @@ FULL = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/too
 _lifts = pistes.build_lifts
 CHAIN = {}      # first OSM way -> [following ways]: one official lift drawn as several OSM ways
 DROP = {}       # OSM way id -> why
-FUNI = None     # (OSM way id, name, [(lat, lon) ...]) of a funicular that OSM draws as railway=funicular
+# Gletschershuttle: OSM draws the funicular (Gletscher Shuttle, way 49438343, bridge, 1990, 30 places) as railway=funicular, which the shared build_lifts
+# does not read (aerialway tags only). The way is added as a funicular lift, joining the Gletscherjet 3/4 top area to the Gipfelwelt 3000 station
+# (operator: 2928 m to 3029 m, 257 m; OSM line 245 m). ODbL, OpenStreetMap contributors, read 7 Dec 2026 (Overpass, overpass-api.de, base 21:01 UTC).
+FUNI = (49438343, 'Gletschershuttle', [(47.1910888, 12.6832794), (47.1891315, 12.6847776)])
 
 
 def join(osm, first, rest):
@@ -50,7 +53,8 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log, **kw):
 
 
 def setup():
-    fetch.OVERPASS[:] = FULL
+    import os
+    fetch.OVERPASS[:] = FULL[:1] if os.environ.get('OVERPASS_ONLY') else FULL   # OVERPASS_ONLY=1: overpass-api.de only, never the stale mirror
     pistes.build_lifts = build_lifts
 
 

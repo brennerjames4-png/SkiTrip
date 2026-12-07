@@ -31,11 +31,12 @@ test('avalanche: at-05 owns both regions', () => {
   assert.equal(A.credits(REG.avalanche).length, 1);
 });
 
-test('lifts: 47 drawn of 51 official; K-ONNECTION axis drawn; valley gondolas ridden both ways; funicular letter mapped', () => {
-  assert.equal(LO.lifts.length, 51); assert.equal(DATA.lifts.length, 47);
+test('lifts: 48 drawn of 51 official; K-ONNECTION axis drawn; valley gondolas ridden both ways; the Gletschershuttle funicular drawn from OSM railway=funicular', () => {
+  assert.equal(LO.lifts.length, 51); assert.equal(DATA.lifts.length, 48);
   const names = DATA.lifts.map(l => l.n);
-  for (const n of ['MK Maiskogelbahn', '3K K-onnection', 'Gletscherjet 1', 'Gletscherjet 2', 'Gletscherjet 3', 'Gletscherjet 4', 'Gipfelbahn', 'Kapellenbahn', 'zellamseeXpress I (Viehhofen - Winkelstation)']) assert.ok(names.includes(n), n);
-  for (const n of ['Bambilift', 'Gletschershuttle']) assert.ok(!names.includes(n), n + ' is not in OpenStreetMap: not drawn');
+  for (const n of ['MK Maiskogelbahn', '3K K-onnection', 'Gletscherjet 1', 'Gletscherjet 2', 'Gletscherjet 3', 'Gletscherjet 4', 'Gipfelbahn', 'Gletschershuttle', 'Kapellenbahn', 'zellamseeXpress I (Viehhofen - Winkelstation)']) assert.ok(names.includes(n), n);
+  assert.ok(!names.includes('Bambilift'), 'Bambilift is not in OpenStreetMap: not drawn');
+  const shuttle = DATA.lifts.find(l => l.n === 'Gletschershuttle'); assert.equal(shuttle.t, 'g'); assert.ok(Math.abs(shuttle.zt - shuttle.zb) > 80 && Math.abs(shuttle.zt - shuttle.zb) < 120, 'funicular 2928 to 3029 m');
   for (const n of ['Gletscherjet 1', 'Panoramabahn', '3K K-onnection', 'MK Maiskogelbahn']) assert.equal(LO.lifts.find(l => l.name === n).rideDown, true, n);
   assert.ok(LO.lifts.every(l => l.confirm_fields.includes('base_m') && l.confirm_fields.includes('top_m') && l.confirm_fields.includes('ride_min')));
   assert.ok(!LO.lifts.some(l => l.type_letter === 'f'), 'the funicular letter f is mapped to g (the app knows g, c, s, m, t)');
