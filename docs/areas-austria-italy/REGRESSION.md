@@ -108,3 +108,43 @@ No other test failed.
 - Port 8701 was used for the perf_verify server, and the shot harness (pinned to 8701 by a `sitecustomize.py` in the scratchpad) ran after that server was stopped. No other port was used.
 - Per-file runs only this time (the combined run was not repeated); the totals are the sums of the per-file `ℹ` summaries.
 - Not run, per the brief: `perf_bench`. Not checked: the iOS app build, and the live areas' DB-side data (`pg` tests need a throwaway Postgres).
+
+## QA (H) Merge 4: Sölden
+
+Checked 7 Dec 2026 by agent H (QA/Regression), worktree `.worktrees/areas-austria-italy`, branch `release/areas-austria-italy`, head `2330dbe` (Sölden and its live adapter merged on top of Kitzbühel, both hidden). Nothing in the code was changed. Scratch copies, logs and screenshots live in the agent's scratchpad (`/private/tmp/claude-501/s/027203786606/scratchpad/h4`), not in the repo. Baseline: the Merge 3 state, `9c49c31` / `10b4e5c` (Kitzbühel merged).
+
+Result: **PASS.** No regressions. The 9 Sölden area tests and 6 Sölden live tests pass. The failing tests are the same 8 known ones (4 `pg`, 4 copy-sync). perf_verify shows the same 24 PASS and 2 known FAIL, and both screenshot diffs for Campiglio and Les 3 Vallées are 0.000%.
+
+| # | Check | Command | Expected | Result | Verdict |
+|---|---|---|---|---|---|
+| 1a | Per-file test run (34 files, `node --test <file>` each, `git archive HEAD` copy), totals from each log's `ℹ` summary lines | loop over `find tests -name '*.test.mjs'` | 248 tests (233 + 15 Sölden); 239 pass; 8 known fails; 1 skipped | 248 tests, 239 pass, 8 fail, 1 skipped | PASS |
+| 1b | New Sölden tests | `tests/areas/soelden.test.mjs`, `tests/live/soelden.test.mjs` | all pass | areas 9/9 pass; live 6/6 pass | PASS |
+| 1c | Delta vs Merge 3 (233 / 224 / 8 / 1) | arithmetic | +15 tests, +15 pass, fail and skip unchanged | 248 = 233 + 15; 239 = 224 + 15; 8 = 8; 1 = 1 | PASS |
+| 1d | Failure list, by name | per-file logs | only the known ones | see below | PASS |
+| 2a | Conditions copy | `node db/sync_conditions.mjs --check` (worktree) | exit 1 until joint Check | exit 1, "db/api/index.mjs: conditions copy is out of date" | EXPECTED |
+| 2b | Wx copy | `node db/sync_wx.mjs --check` (worktree) | exit 1 until joint Check | exit 1, "wxpoint.js / weather areas copy is out of date" | EXPECTED |
+| 2c | Live parsers copy | `node db/sync_live_parsers.mjs --check` (worktree) | exit 1 until joint Check | exit 1, "live_parsers.js copy is out of date" | EXPECTED |
+| 2d | What the sync would change | the three syncs run without `--check` in a scratch `git archive HEAD` copy only (worktree `db/` untouched, `git status` clean), then compared with the committed `db/api/index.mjs` | only Sölden, Kitzbühel and Obertauern additions; no existing entry changed | `WX_AREAS` 14 to 17 keys and `COND_AREAS` 9 to 12 keys, each gaining only `kitzbuehel`, `obertauern`, `soelden` (checked by parsing both maps: nothing removed, no existing entry changed). `live_parsers` return line gains `kitzbuehel` and `soelden` and the `obertauern` registration that the committed copy lacks (the return list is a superset of the committed one, nothing removed); the `soelden()` parser body is added. The synced file passes `node --check` | PASS |
+| 3 | perf_verify on the built page | `git archive HEAD` into a scratch build, `python3 source/pipeline/assemble.py` there (one warning, below), `python3 -m http.server 8701` there, then `PW=<phase0 tests/strava/node_modules/playwright-core/index.mjs> THREE_JS=<main mobile/node_modules three.min.js> PAGE=http://127.0.0.1:8701/index.html node source/pipeline/perf_verify.mjs aust-soelden` (perf_bench not run) | 24 PASS, 2 known FAIL | 24 PASS. 2 FAIL, both known: "pin label shown" (info only) and "route focus fades and boldens runs" (`bold: 0`). "no page errors" PASS. Build lists `soelden` as hidden | PASS |
+| 3b | Assembled build | `assemble.py` output | builds | builds. One warning, same as before: `sella-ronda`, live source `odhdss` has no adapter in `status.js` | PASS (note) |
+| 4a | Campiglio overview, desktop + iPhone, vs `before/campiglio/` | `OUT_DIR=<scratch> PYTHONPATH=<sitecustomize pinning shot server to 8701> ONLY=overview J=1 python3 source/test/phase0_shots.py cg-rerun` (scratch build), then `python3 source/test/pdiff.py <new> docs/areas-austria-italy/screens/before/campiglio` | 0.000% | desktop-overview 0.000%, exact-equal 100.00%, max 0. mobile-overview 0.000%, exact-equal 100.00%, max 0 | PASS |
+| 4b | Les 3 Vallées overview, desktop + iPhone, vs `before/les-3-vallees/` | same harness with the scratch build's page and `?region=les-3-vallees` | 0.000% | desktop-overview 0.000%, exact-equal 100.00%, max 0. mobile-overview 0.000%, exact-equal 100.00%, max 0 | PASS |
+| 5 | Region data changes since Session 2 end (`bd65e6e`) | `git diff --name-only bd65e6e HEAD -- source/regions` | only `source/regions/soelden/` | 33 files, all under `source/regions/soelden/` (checks, research, db). Zell research folder unchanged | PASS |
+| 5b | Paths that must not change | `git diff --name-only bd65e6e HEAD -- index.html source/app/index.html regions db/migrations version.json` | none | 0 | PASS |
+| 5c | Other changes since `bd65e6e` | `git diff --name-only bd65e6e HEAD` outside `source/regions/` | only the Sölden live adapter in app code, plus tests, fixtures and screens for Sölden | `source/app/live_parsers.js` and `source/app/status.js` (the only app-code files); `tests/areas/soelden.test.mjs`, `tests/live/soelden.test.mjs` and their fixtures; `docs/areas-austria-italy/screens/soelden/` (3 files). No Zell or other-area files | PASS |
+
+### Failures, by name (all 8 are known)
+- `tests/areas/catalogue.test.mjs`, `tests/groups/groups.test.mjs`, `tests/live/daily.test.mjs`, `tests/strava/server.test.mjs`: `Cannot find package 'pg'` (DB-only, known from Merge 1).
+- `tests/conditions/api.test.mjs`: "db/api/index.mjs carries an up-to-date copy of snowrules.js, avalanche.js and the areas' avalanche settings". Expected: copy-sync.
+- `tests/conditions/foundation.test.mjs`: "trip API copy is in sync (slf, per-source IDs)". Expected: copy-sync.
+- `tests/live/live.test.mjs`: "the trip API carries the current copy of live_parsers.js". Expected: copy-sync (Sölden live adapter).
+- `tests/weather/api.test.mjs`: "the trip API carries the current copy of wxpoint.js and the areas' weather points". Expected: copy-sync.
+
+No other test failed.
+
+### Notes
+- The three sync `--check` runs fail until the joint Check re-syncs the generated copies. Nothing was synced in the worktree; `db/api/index.mjs` is unchanged and `git status` is clean.
+- The sync dry-run adds `kitzbuehel` and `obertauern` as well as `soelden`, because the committed copy predates those two areas. Those two were already expected from Merge 3's note; the new one here is `soelden`.
+- Port 8701 was held by another builder's process (Zell, `route_check.py`) when this run started. It was left alone and was free a few seconds later. The perf_verify server and then the shot harness (pinned to 8701 by a `sitecustomize.py` in the scratchpad) ran on it one after the other, never together. No other port was used.
+- Playwright is read from the `phase0` worktree's `tests/strava/node_modules`. The shot harness used the `phase0` worktree's `source/.venv` (symlinked into the scratch build; the main checkout's `.venv` has no playwright). Three.js is the main checkout's `mobile/node_modules`, symlinked into the scratch build. Nothing was copied into the worktree.
+- Not run, per the brief: `perf_bench`. Not checked: the iOS app build, and the live areas' DB-side data (`pg` tests need a throwaway Postgres).
