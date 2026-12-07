@@ -88,6 +88,50 @@ def huts():
     save('huts.json', H); return n
 
 
+# ---- transport: lift_access rows re-pointed at drawn lifts (names as in lifts_official.json) and published stops (names as in lines[].stops) -----------------
+# (lift, stops separated by ';' = alternatives at that lift, line ids, village, why). Per-stop first times are in lines[].stops: places.links() adds a bus link
+# between two rows when one line serves both stops (ride time between the stops + half the interval). Distances are straight lines from the research (confirm).
+ACCESS = [
+    ('Le Châble–Verbier', 'Le Châble VS, gare', 'rail-r81,tmr-251,tmr-252', 'Le Châble', 'the Le Châble TV station is 42 m from the stop "Le Châble VS, gare" (research, straight line); the St-Bernard Express R81 and buses 251, 252 stop there'),
+    ('Châble–Bruson', 'Le Châble VS, gare', 'rail-r81,tmr-252', 'Le Châble', 'the Bruson gondola starts at the same station (OSM station 30 m from the Le Châble-Verbier gondola); bus 252 runs from the station to Bruson'),
+    ('Médran 4', 'Verbier, Médran', 'verbier-1,verbier-2,verbier-3,verbier-4,verbier-6,verbier-7', 'Verbier', 'bus stop at the Médran lift hub, where the Le Châble gondola arrives (research: 40 m)'),
+    ('Esserts–Planards–Savoleyres', 'Verbier, Les Esserts;Verbier, Esserts Bas', 'verbier-2,verbier-5', 'Verbier', 'the new Esserts gondola bottom station (OSM 46.1038 N 7.2399 E) is at the Esserts stops of shuttle lines 2 and 5; walking distance not measured'),
+    ('La Tzoumaz–Savoleyres (La Tzoumaz)', 'La Tzoumaz, télécabine', 'tzoumaz-394,tzoumaz-393,postbus-392', 'La Tzoumaz', 'village stop at the gondola valley station (research: 37 m)'),
+    ('Tracouet', 'Haute-Nendaz, télécabine', 'postbus-362', 'Haute-Nendaz', 'terminus of PostBus 362 at the Tracouet gondola (research: 70 m)'),
+    ('Veysonnaz', 'Veysonnaz, télécabine;Veysonnaz, station', 'veysonnaz-365,postbus-363,postbus-364', 'Veysonnaz', 'local line 365 stops at the gondola (research: 106 m); PostBus 363 and 364 end at Veysonnaz station, about 280 m away'),
+    ("Mayens de l'Ours (L'Ours)", "Mayens-de-l'Ours, télécabine", 'postbus-364', 'Veysonnaz', 'PostBus 364 stops at the Mayens de l\'Ours gondola'),
+    ('Trabanta', 'Les Collons, Trabanta', 'thyon-373,thyon-374', 'Les Collons', 'bus stop at the Trabanta lift (research: 44 m)')]
+# Thyon 2000 and Siviez: no row. "Les Collons, Télémixte aval" is a GTFS station, not a stop on line 373, and no bus line serves Thyon 2000 or Siviez in the feed (confirm).
+
+
+def transport():
+    T = load('transport.json'); L = {o['name'] for o in load('lifts_official.json')['lifts']}
+    lines = {l['id']: {s['name'] for s in l['stops']} for l in T['lines']}
+    rows, bad = [], []
+    for lift, stops, ids, village, why in ACCESS:
+        if lift not in L: bad.append(f'lift {lift}'); continue
+        ok = [s for s in stops.split(';') if any(s in lines[i] for i in ids.split(',') if i in lines)]
+        if not ok: bad.append(f'{lift}: no stop of {stops} on {ids}'); continue
+        rows.append(dict(lift=lift, village=village, stop=';'.join(ok), lines=ids, confirm=True,
+                         confirm_note=why + '; matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.',
+                         source='https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations'))
+    if bad: print('transport: not placed:', bad)
+    # the feed's "first" is the earliest trip at the stop in either direction, so on lines listed outward from the town it falls along the list: the ride
+    # time (places.ride) then wrapped over 24 h (PostBus 364 read 87300 s). Lines whose times mostly fall are listed the other way round (idempotent).
+    hm = lambda t: int(t[:2]) * 60 + int(t[3:5]); flipped = []
+    for l in T['lines']:
+        t = [hm(s['first']) for s in l['stops'] if s.get('first')]
+        if sum(b < a for a, b in zip(t, t[1:])) > sum(b > a for a, b in zip(t, t[1:])): l['stops'].reverse(); flipped.append(l['id'])
+    if flipped:
+        T['builder_edits'] = [e for e in T.get('builder_edits', []) if not e.startswith('stop lists reversed')] + ['stop lists reversed where first-times fall along the list (' + ', '.join(flipped) + '): needed for ride times only']
+        save('transport.json', T)
+    if T.get('lift_access') != rows:
+        T.setdefault('lift_access_research', T.get('lift_access')); T['lift_access'] = rows
+        T['builder_edits'] = [e for e in T.get('builder_edits', []) if not e.startswith('lift_access rows')] + [f'lift_access rows re-pointed at {len(rows)} drawn lifts and published stops (prep_research.py ACCESS); Siviez shuttle and Thyon 2000 have no feed line: no row']
+        save('transport.json', T)
+    return len(rows)
+
+
 # ---- extra lifts: OSM aerialways with an operator tag or a ref that no research list carries (the research lists are the operator PDF for Verbier / La Tzoumaz /
 # Bruson / Mont-Fort and Nendaz's own page plus skiresort for the rest); the runs Muraz and La Meina are on the operator's slope list and need their lift.
 EXTRA_LIFTS = [
@@ -184,7 +228,7 @@ def runs():
 
 
 def main():
-    print('lifts', lifts()); print('extra lifts', extra_lifts()); print('huts', huts()); print('runs', runs())
+    print('lifts', lifts()); print('extra lifts', extra_lifts()); print('huts', huts()); print('runs', runs()); print('transport', transport())
 
 
 if __name__ == '__main__':
