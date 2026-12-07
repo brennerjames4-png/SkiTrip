@@ -191,5 +191,32 @@ function matchZC(items,lifts,runs,cfg){cfg=cfg||{};const nrm=s=>String(s==null?'
   if(h){out.runs.set(r.i,h);out.used.add(h)}});
  return out}
 
-return{matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
+// area: verbier-4-vallees
+// Verbier 4 Vallées: https://verbier4vallees.ch/en/useful-information/live-information-winter (Téléverbier SA, server-rendered, today's view only; the page's
+// date and sector filters are scripts and are not used). Sections "Lifts in <sector>" and "Slopes in <sector>" (sectors Verbier, La Tzoumaz, Bruson, 4 Vallées), then
+// "All activities" (not read). One <section class="facility-item"> per row: icon-<type>, h3 name, subtitle (lifts: type; slopes: Blue / Red / Black / Yellow
+// (freeride route) / Blue/Red / Connection slope), optional times "HH:MM - HH:MM", status text open | closed | in preparation. Facts only. There are no run or lift
+// numbers (a few ids "infoRow--n" exist and are not used): rows are matched by name and, for slopes, colour (duplicate names: Lacs blue/red/black, Chaux blue/red).
+const V4V_DIFF={blue:'B',red:'R',black:'K',yellow:'U','blue/red':'BR','connection slope':'C'};
+function v4v(html){const h=String(html||''),out=[],un2=s=>un(String(s||'').replace(/&eacute;/g,'é').replace(/&egrave;/g,'è').replace(/&ocirc;/g,'ô').replace(/&oelig;/g,'œ').replace(/&acirc;/g,'â').replace(/&ecirc;/g,'ê'));
+ let kind=null,valley='';
+ for(const m of h.matchAll(/<h2[^>]*>\s*(Lifts|Slopes) in\s+([^<]*?)\s*<\/h2>|<h2[^>]*>\s*All activities\s*<\/h2>|<section class="facility-item\b[\s\S]*?<\/section>/g)){
+  if(m[1]){kind=m[1]==='Lifts'?'lifts':'slopes';valley=un2(m[2]);continue}
+  if(!/^<section/.test(m[0])){kind=null;continue}
+  if(!kind)continue;const s=m[0],name=un2((s.match(/facility-item__title">([\s\S]*?)<\/h3>/)||[])[1]),sub=un2((s.match(/facility-item__subtitle">([\s\S]*?)<\/div>/)||[])[1]),
+   times=un2((s.match(/\btimes">([\s\S]*?)<\/div>/)||[])[1]),state=un2((s.match(/facility-item__status-text">([\s\S]*?)<\/span>/)||[])[1]).toLowerCase();
+  if(!name)continue;
+  out.push({src:'v4v',kind,valley,name,sub,diff:kind==='slopes'?V4V_DIFF[sub.toLowerCase()]||'':'',open:state==='open'?true:state==='closed'||state==='in preparation'?false:null,state,hrs:hrsOf(times)})}
+ return out}
+const v4vNm=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(le|la|les|l|the) /,'').trim();
+const V4V_LIFT_ALIAS={'barnes line':'medran 4','chaux express':'chaux express'};
+const v4vOk=(d,k)=>d==='C'||(d==='BR'?k==='B'||k==='R':d===k);
+// lifts: [{i,name}], runs: [{i,name,diff}] (diff = the map's kind letter B R K U). A lift by name (Barnes Line is Médran 4); a slope by name AND colour; a connection row by name only.
+function matchV4V(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),used:new Set()},ls=new Map(),rs=new Map();
+ (items||[]).forEach(x=>{if(x.open==null)return;const k=v4vNm(x.name);if(x.kind==='lifts'){const a=V4V_LIFT_ALIAS[k]||k;if(!ls.has(a))ls.set(a,x)}else if(x.kind==='slopes'){if(!rs.has(k))rs.set(k,[]);rs.get(k).push(x)}});
+ (lifts||[]).forEach(l=>{const x=ls.get(v4vNm(l.name));if(x){out.lifts.set(l.i,x);out.used.add(x)}});
+ (runs||[]).forEach(r=>{const c=(rs.get(v4vNm(r.name))||[]).filter(x=>v4vOk(x.diff,r.diff)),x=c.find(y=>y.diff!=='C')||c[0];if(x){out.runs.set(r.i,x);out.used.add(x)}});
+ return out}
+
+return{matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,v4v,matchV4V}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;
