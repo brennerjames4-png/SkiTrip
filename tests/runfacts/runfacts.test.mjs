@@ -16,7 +16,7 @@ const SRC = path.join(ROOT, 'source');
 const LIVE = ['livigno', 'ski-arlberg', 'campiglio-dolomiti', 'les-3-vallees', 'tignes-val-disere'];
 const LEVELS = ['beginner', 'intermediate', 'advanced', 'advanced_plus'];
 const FLOOR = { G: 'beginner', B: 'beginner', S: 'beginner', R: 'intermediate', P: 'intermediate', K: 'advanced', U: 'advanced_plus' };
-const SOURCES = new Set(['glo30', 'ign-rgealti', 'lombardia-dtm5', 'pat-lidar2009', 'swissalti3d']);
+const SOURCES = new Set(['glo30', 'ign-rgealti', 'lombardia-dtm5', 'pat-lidar2009', 'swissalti3d', 'ideandorra-dtm5', 'ign-swisstopo']);
 const read = (slug, f) => JSON.parse(fs.readFileSync(path.join(SRC, 'regions', slug, f), 'utf8'));
 // the band numbers, read from the script so the test follows any tuning
 const PY = fs.readFileSync(path.join(SRC, 'pipeline/run_facts.py'), 'utf8');
