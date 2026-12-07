@@ -18,10 +18,16 @@ Plan: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md`. Re
 | Branch | Worktree | What | State |
 |---|---|---|---|
 | `release/areas-west` | `.worktrees/areas-west` | everything lands here | from `8cfa4d4` |
+| `west/shared` | `.worktrees/west-shared` | C: Phase 0 (schemes, avalanche, currency/tz) | started |
+| `west/pipeline` | `.worktrees/west-pipeline` | D: terrain test; merged into `west/shared` before it goes to the release branch | started |
 
 ## Agents
 | Agent | Model / effort | State |
 |---|---|---|
+| B Scout | Haiku / medium (Explore) | running |
+| D Pipeline & terrain | Sonnet / high | running |
+| E1, E2, E5 Grandvalira; E1, E2 Alpe d'Huez | Sonnet / medium | running (wave 1) |
+| Research queue, 5 at a time | Sonnet / medium | next: GV E6, AdH E5, AdH E6, GV E3, GV E4, AdH E3, AdH E4; then Verbier, Chamonix, Bansko (E1, E2, E5, E6, E3, E4 each) |
 
 Escalated models: none.
 
@@ -33,6 +39,7 @@ Escalated models: none.
 ## Decisions (Lead, Session 1)
 - Researchers make **no Overpass calls** this run (two plans share the Mac; Overpass refused bursts last time). Builders match OSM, one caller at a time.
 - Agents never commit in the release worktree; the Lead commits their files.
+- D works on its own branch `west/pipeline` (own worktree) so C and D never share a working tree; the Lead merges `west/pipeline` into `west/shared`, then H, then `west/shared` into the release branch.
 
 ## Requests for files the sister plan owns
 - none yet
