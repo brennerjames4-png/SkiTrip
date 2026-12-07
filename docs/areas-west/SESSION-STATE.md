@@ -3,7 +3,8 @@
 Plan: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md`. Research brief for E1–E6: `docs/areas-west/RESEARCH_BRIEF.md`.
 
 ## Current session
-**Session 1 finished 7 Dec 2026** (Lead: Opus 5.5, as plan section 14): research for all five areas (30 cards) committed; Scout; Phase 0 and the terrain test merged into the release branch after QA (H) passed. **Next: Session 2** (Sonnet, high): build Grandvalira and Alpe d'Huez.
+**Session 2 finished 7 Dec 2026** (Lead: Sonnet 5.5, high, as plan section 14): Grandvalira and Alpe d'Huez built (hidden), each verified by a fresh Verifier (PASS after one data fix), fixed, merged into `release/areas-west`, QA (H) after each merge. **Next: Session 3** (Sonnet, high): build Verbier 4 Vallées and Chamonix.
+Session 1 (Opus, 7 Dec 2026): research for all five areas (30 cards) committed; Scout; Phase 0 and the terrain test merged after QA.
 
 ## Real state vs plan section 3 (checked 7 Dec 2026)
 - **origin/main moved:** now `8cfa4d4` = merge of PR #28 (`release/five-more-areas` at `1052435`). The owner already took the five-more-areas work into main (12:01 on 7 Dec). So `release/areas-west` is branched from **origin/main `8cfa4d4`** (plan section 9 step 1), not from the release branch. The joint Check rebases on main only if main moves again.
@@ -21,6 +22,8 @@ Plan: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md`. Re
 | `release/areas-west` | `.worktrees/areas-west` | everything lands here | from `8cfa4d4`; research + `west/shared` merged |
 | `west/shared` | `.worktrees/west-shared` | C: Phase 0 (`1a9651d`, `9464ae7`) + D merged (`4f062d3`) + H report | merged into the release branch |
 | `west/pipeline` | `.worktrees/west-pipeline` | D: terrain (`92d5205`) | merged into `west/shared` |
+| `area/grandvalira` | `.worktrees/area-grandvalira` | F + G fixes (`b7869bc`, VERIFY `fbebb58`) | merged (`b18aad7`) |
+| `area/alpe-dhuez` | `.worktrees/area-alpe-dhuez` | F rounds 1-2 + G fix (`bf672fc`, VERIFY `ff316fc`) | merged (`8559c9f`) |
 
 ## Session 1 results
 - **Research (E1–E6, 30 agents, Sonnet medium):** all in `source/regions/<slug>/research/` (9 files each). Counts (runs / lifts / huts / town spots):
@@ -43,11 +46,15 @@ Plan: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md`. Re
 | E1–E6 × 5 areas | Sonnet / medium | done (30) |
 | H QA after merge 1 | Haiku / medium | done |
 
+| F Grandvalira (2 rounds), F Alpe d'Huez (3 rounds) | Sonnet / high | done |
+| G Grandvalira, G Alpe d'Huez | Sonnet / medium | done (one pass each; fixes checked by the Lead from the data) |
+| H after merge 2 (Grandvalira), merge 3 (Alpe d'Huez) | Haiku / medium | see `REGRESSION.md` |
+
 Escalated models: none.
 
 ## Done / left / blocked
-- Done: Session 1 in full.
-- Left: Sessions 2–4, then the joint Check.
+- Done: Sessions 1 and 2 in full.
+- Left: Sessions 3–4, then the joint Check.
 - Blocked: nothing.
 
 ## Decisions (Lead, Session 1)
@@ -78,6 +85,12 @@ Escalated models: none.
 | chamonix | Compagnie du Mont-Blanc info-live page | not at all until written consent (legal notice) |
 | bansko | banskoski.com status (HTML) | once a day at most (terms silent; app terms personal-use) — recommend not at all until asked |
 
+## Session 2 results
+**Grandvalira** (`source/regions/grandvalira/`, NOTES/STATUS/VERIFY): 274 run pieces (123 of the 142 official runs matched to OSM, 19 not drawn: mostly beginner/carpet-area runs, listed in NOTES), 63 lifts drawn of 74 research rows (11 mostly magic carpets), 17 of 37 huts and 34 of 75 town spots placed, GLO-30 "approximate" terrain, `ad` scheme, not rated, no live status. Buses: national L3 (6 routed links) and the free bus (13 `suspendedLinks`, runs only when connections are closed). Lift names carry the operator code (`TSD6 Soldeu`): the builder paired 70 lifts by hand with OSM way ids. 8 OSM piste ways east of lon 1.7455 (France) removed. All lift hours area-wide 09:00-17:00 marked unconfirmed.
+**Alpe d'Huez** (`source/regions/alpe-dhuez/`): 378 run pieces (92 of 92 official map-label names matched; colours 24/27/25/16 vs the operator's 34/31/30/16: black exact, the rest short because the operator's per-run list isn't readable), 56 lifts drawn of 69 (13 without OSM aerialway: 10 carpets, Villard-Reculas inclined lift, Liaison Pôle Loisirs, Allemont elevator), 17 of 23 huts, 20 of 46 spots, 5 Résalp lines with per-stop times + 5 `lift_access` rows, IGN RGE ALTI (no GLO-30 cells), meteofrance FR-12 (all stations inside FR-12 by polygon), no live status, Les 2 Alpes / Mont-de-Lans pieces removed + `gpsExclude`. All lengths and drops are OSM-measured: Sarenne 8.4 km / 1,638 m vs 16 km / 1,820 m officially, La Fare 2.7 vs 4.7 km; `dataNotes` says so.
+**Verifier findings fixed:** Grandvalira's second Tamarro (Grau Roig, black) was merged with El Tarter's by name: matched by sector now. Alpe d'Huez: `dataNotes` states measured lengths.
+**Lessons for Sessions 3-4:** (1) OSM lift names often carry operator codes: name matching fails, pair by OSM way id and keep names unique by adding the code (the pipeline drops bracketed words). (2) Overpass returned 502 repeatedly: the lock + 10 min wait worked; one builder at a time. (3) Don't force run counts to operator totals. (4) Hut `hrs` as dated free text is how Paradiski does it; the Day Planner then finds no open lunch hut (shared behaviour, not an area bug). (5) `shot.py` picks a random port and a fixed clock `FAKE=1799929800000` is 14 Jan 2027 12:30 UTC: use a scratchpad copy patched to port 8702. (6) After the build, `node db/sync_wx.mjs` is needed for `tests/weather/api.test.mjs` to pass: the joint Check runs it (generated file, not committed).
+
 ## Requests for files the sister plan owns
 - none
 
@@ -95,11 +108,21 @@ Escalated models: none.
 - **Q4 Missing hours:** Grandvalira per-lift last rides (Funicamp, gondolas), Alpe d'Huez lift hours, Bansko gondola last ride down and ski-road closing. Recommend: ship with area-wide hours marked unconfirmed; owner may phone the operators.
 - **Q5 Nightly prices (`tripPrice`):** no sourced nightly prices for Grandvalira, Alpe d'Huez, Verbier, Bansko (Chamonix: one blog range). Recommend: owner picks figures from a hand Booking.com search, or keep the default with the unconfirmed marker.
 - **Q6 Existing French areas near borders:** plain IGN gives coarse foreign data near a border. Paradiski, Tignes–Val d'Isère, Les 3 Vallées runs are all French, so likely no effect. Recommend: no change; note only.
+- **Q8 Grandvalira bus times:** the national L3 has termini times only; the builder borrowed the free bus's example-day stop times (marked `confirm`, 6 links). Do those example days apply this winter? Recommend: keep marked unconfirmed (Encamp base needs them); owner may ask the Govern or Grandvalira for the stop times. If removed, the Encamp base links one way only.
+- **Q9 Sarenne length (Alpe d'Huez):** OSM measures 8.4 km / 1,638 m vs 16 km / 1,820 m officially (the OSM line ends at the Chalvet base). Recommend: ship as measured with the data note; owner may ask SATA for the real route.
 - **Q7 Chamonix Les Houches scope:** Lead decision above (Les Houches side only, Saint-Gervais/Megève out). Recommend: keep; add Saint-Gervais with Megève later if wanted.
+
+## Shared-code requests (for the joint Check, optional, none blocking)
+- `source/app/dayplan.js` ~line 279: every bus link is labelled just "Ski bus / transfer", with no unconfirmed mark (Grandvalira's L3 times are borrowed and `confirm`): add a suffix for `confirm` links if wanted.
+- `regionkit/places.py` `links()`: allow a ride time per stop pair so termini-only timetables can ship bus links (Grandvalira borrowed the free bus's example-day times).
+- Router: walk from a run end to a lift base beyond 110 m (up to about 200 m): Grandvalira's Soldeu town marker is not reachable from the end of Avet; a route to Soldeu goes on to El Tarter and the L3 bus back.
+- `regionkit/pistes.py`: join OSM way chains for multi-way lifts by `osm_id` (Alpe d'Huez used an area-local `CHAIN`, as Ischgl does); `piste:type=connection` is still not read.
+- `shot.py`: fixed port option and fixture folder option.
 
 ## Go-live list (owner confirms once, at the joint Check)
 1. Trip API redeploy carrying the `avalanche.js` copy (`db/api/index.mjs`): adds the FR-03 and FR-12 region names only (cosmetic until the areas go live).
-2. Everything else comes with the joint Check (publish, catalogue seed migration, area seeds, merge to main, Pages, iOS build).
+2. Joint Check runs the generated-file syncs (not committed on this branch, QA confirmed they clear the failures): `node db/sync_wx.mjs` (Grandvalira and Alpe d'Huez weather points) and `node db/sync_conditions.mjs` (stale since Alpe d'Huez), then reruns `tests/weather/api.test.mjs` and `tests/conditions/*`.
+3. Everything else comes with the joint Check (publish, catalogue seed migration, area seeds, merge to main, Pages, iOS build).
 
 ## Next start prompt
-"[Start on Sonnet, high effort.] Continue the West areas plan. Read docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md and docs/areas-west/SESSION-STATE.md. You are Session 2. Confirm state and that you're on the model in section 14, do only Session 2's work (build Grandvalira and Alpe d'Huez), finish with the session switch."
+"[Start on Sonnet, high effort.] Continue the West areas plan. Read docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md and docs/areas-west/SESSION-STATE.md. You are Session 3. Confirm state and that you're on the model in section 14, do only Session 3's work (build Verbier 4 Vallées and Chamonix), finish with the session switch." 
