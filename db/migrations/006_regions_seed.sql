@@ -16,6 +16,29 @@ where r.slug = 'campiglio-dolomiti'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('gudauri', 'Gudauri-Kobi (Gudauri, New Gudauri, Kobi)', 'GE', 'Asia/Tbilisi', 42.51, 44.497, 42.44, 44.43, 42.585, 44.565, '8a7a778deb5c')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Gudauri-Kobi', '2026-12-20', '2027-04-18', 'Opens 20 Dec 2026 (operator M.T.A., announced 28 Oct 2026, reported by madloba.info). The closing date, about 18 Apr 2027, is from skiresort.com only (unconfirmed).')) a(name, o, c, notes)
+where r.slug = 'gudauri'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('ischgl-samnaun', 'Silvretta Arena Ischgl–Samnaun', 'AT', 'Europe/Vienna', 46.975, 10.33, 46.915, 10.235, 47.04, 10.42, 'e7def6b4948f')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Ischgl (AT side)', '2026-11-26', '2027-05-02', 'Season 26 Nov 2026 to 2 May 2027; lift hours change on 28 Mar. Which lifts open on day one was not published.'),
+  ('Samnaun / Alp Trida (CH side)', '2026-11-26', '2027-05-02', 'Samnaun, Alp Trida and the Ravaisch double-decker; same season and one pass as Ischgl. Samnaun''s own hours page was not readable, so dates are the operator''s joint page (unconfirmed).')) a(name, o, c, notes)
+where r.slug = 'ischgl-samnaun'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
 values ('les-3-vallees', 'Les 3 Vallées', 'FR', 'Europe/Paris', 45.329, 6.585, 45.2, 6.49, 45.458, 6.68, 'e9a203fee6f7')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
@@ -57,6 +80,30 @@ select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
   ('Penken-Horberg', '2026-12-04', '2027-04-11', 'Season 4 Dec 2026 to 11 Apr 2027 (Penkenbahn, Horbergbahn; the Mosl gondola 12 Dec to 4 Apr). Finkenberg, Rastkogel and Eggalm lift dates are not published per lift: the main season is used (unconfirmed).'),
   ('Ahorn', '2026-12-12', '2027-04-04', 'Own gondola from the village, not lift-linked to Penken. Ahornbahn 12 Dec 2026 to 4 Apr 2027, first ride 07:30.')) a(name, o, c, notes)
 where r.slug = 'mayrhofen'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('paradiski', 'Paradiski', 'FR', 'Europe/Paris', 45.535, 6.775, 45.44, 6.615, 45.625, 6.935, 'b0f1a1236c00')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Plagne Centre', '2026-12-12', '2027-04-24', 'Main La Plagne hub (1,970 m): shops, bars and restaurants.'),
+  ('Aime 2000', '2026-12-12', '2027-04-24', 'Highest and most purpose-built of the La Plagne villages.'),
+  ('Plagne Bellecôte', '2026-12-12', '2027-04-24', 'Includes Belle Plagne, Plagne 1800, Plagne Villages and Plagne Soleil.'),
+  ('Glacier / Live 3000', '2026-12-12', '2027-04-24', 'The Bellecôte glacier lifts and runs above La Plagne, to 3,250 m.'),
+  ('Montchavin – Les Coches', '2026-12-12', '2027-04-17', 'Season listed to 17 Apr 2027 by La Plagne; the lifts'' own dates are used where they differ.'),
+  ('Montalbert', '2026-12-12', '2027-04-17', 'Season listed to 17 Apr 2027 by La Plagne.'),
+  ('Champagny-en-Vanoise', '2026-12-12', '2027-04-17', 'Season listed to 17 Apr 2027 by La Plagne.'),
+  ('Arc 1600', '2026-12-12', '2027-04-24', 'Reached from Bourg-Saint-Maurice by the Arc-en-Ciel funicular.'),
+  ('Arc 1800', '2026-12-12', '2027-04-24', 'The middle Arc village; the Folie Douce sits here.'),
+  ('Arc 2000', '2026-12-12', '2027-04-24', 'Includes Arc 1950; the highest Arc village and the Aiguille Rouge side.'),
+  ('Peisey-Vallandry', '2026-12-12', '2027-04-24', 'No dates of its own are published; the Les Arcs dates are used (confirm).'),
+  ('Villaroger', '2026-12-12', '2027-04-24', 'No dates of its own are published; the Les Arcs dates are used (confirm). New 10-seat gondola from Dec 2025.'),
+  ('Vanoise Express', '2026-12-12', '2027-04-17', 'The link between the two halves runs only 12 Dec 2026 to 17 Apr 2027; after that each half skis on its own until 24 Apr. Daily hours for 2026/27 are not published yet.'),
+  ('Bourg-Saint-Maurice', '2026-12-12', '2027-04-25', 'No pistes: the Arc-en-Ciel funicular takes you up to Arc 1600 (7 min). Open 12 Dec 2026 to 25 Apr 2027 (funicular page); hours 07:30 to 21:00, departures every 30 min (lesarcs.com).')) a(name, o, c, notes)
+where r.slug = 'paradiski'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
@@ -144,5 +191,20 @@ select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
   ('Tignes', '2026-11-21', '2027-05-02', 'Val Claret, Le Lac, Le Lavachet, Tignes 1800 (with Les Boisses), Les Brévières and the Grande Motte glacier. Lifts open in stages from 21 Nov; the link lifts Tovière, Tommeuses and Fresse from 28 Nov.'),
   ('Val d''Isère', '2026-11-28', '2027-05-02', 'La Daille, the centre, Le Fornet and the Pissaillas glacier. The Tignes – Val d''Isère link opens the same day.')) a(name, o, c, notes)
 where r.slug = 'tignes-val-disere'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('zermatt-cervinia', 'Matterhorn Ski Paradise (Zermatt–Cervinia)', 'CH', 'Europe/Zurich', 45.955, 7.705, 45.85, 7.59, 46.04, 7.82, '507111ec9415')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Matterhorn Glacier Paradise', '2026-11-01', '2027-05-02', 'Winter timetable 1 Nov 2026 to 2 May 2027 (Zermatt, Furi, Schwarzsee, Trockener Steg, Glacier Paradise). Hirli and Theodul Express open 19 Dec. The Glacier Ride II link to Cervinia is closed 7 Jan to 26 Feb 2027 for maintenance; the last ascent from Zermatt for Cervinia is 14:50 (to 29 Jan) and 15:20 (from 30 Jan).'),
+  ('Sunnegga–Rothorn', '2026-11-28', '2027-04-11', '28 Nov 2026 to 11 Apr 2027, snow permitting; Kumme, Eisfluh and Patrullarve from 12 Dec. Closed from 12 Apr for works on the Sunnegga funicular.'),
+  ('Gornergrat', '2026-11-28', '2027-04-18', 'Skiing 28 Nov 2026 to 18 Apr 2027; the Gornergrat railway counts as a ski lift only while the slopes are open. Hohtälli–Rote Nase runs depending on snow.'),
+  ('Breuil-Cervinia', '2026-10-24', '2027-05-02', 'Cervinia gives one winter window, 24 Oct 2026 to 2 May 2027; early on only part of the lifts run (glacier side first). Which lifts open on 24 Oct is not published.'),
+  ('Valtournenche', '2026-11-28', '2027-04-25', '28 Nov 2026 to 25 Apr 2027 (Zermatt timetable footnote; the Cervinia site agrees).')) a(name, o, c, notes)
+where r.slug = 'zermatt-cervinia'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 commit;

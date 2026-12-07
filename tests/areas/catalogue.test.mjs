@@ -62,7 +62,7 @@ test('after 008: catalogue fields, old fields kept, short cache header', async (
     for (const k of OLD) assert.ok(k in x, 'old field ' + k);
     const e = want.find(w => w.slug === x.slug);
     assert.equal(x.v, e.v); assert.equal(x.map_version, e.v); assert.deepEqual(x.files, e.files); assert.equal(x.bytes, e.bytes);
-    assert.deepEqual(x.region, e.region); assert.equal(x.minApp, 1); assert.equal(x.hidden, false);
+    assert.deepEqual(x.region, e.region); assert.equal(x.minApp, e.minApp || 1); assert.equal(x.hidden, false);
   }
   // 009 also seeds the hidden catalogue rows (areas built but not yet switched on); they must sit in `hidden`, never in `regions`
   assert.deepEqual(j.hidden.map(x => x.slug).sort(), CAT.regions.filter(e => !e.slug.startsWith('_') && e.hidden).map(e => e.slug).sort());
