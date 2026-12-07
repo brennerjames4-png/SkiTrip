@@ -1,0 +1,948 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Hornbahn I",
+   "no": "H1",
+   "bottom": 770,
+   "top": 1276,
+   "minutes": 6.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Brunelle",
+   "no": "H5",
+   "bottom": 1581,
+   "top": 1968,
+   "minutes": 3.9,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Eggl",
+   "no": "H8",
+   "bottom": 1557,
+   "top": 1649,
+   "minutes": 4.2,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-21"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Alpenhaus",
+   "no": "H6",
+   "bottom": 1561,
+   "top": 1670,
+   "minutes": 6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-21"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hornköpfl",
+   "no": "H7",
+   "bottom": 1557,
+   "top": 1774,
+   "minutes": 5,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-21"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Raintal",
+   "no": "H4",
+   "bottom": 1461,
+   "top": 1965,
+   "minutes": 3.6,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "15:40",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-21"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Pengelstein I",
+   "no": "D1",
+   "bottom": 934,
+   "top": 1546,
+   "minutes": 8.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Pengelstein II",
+   "no": "D2",
+   "bottom": 1369,
+   "top": 1934,
+   "minutes": 8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hochsaukaser",
+   "no": "D8",
+   "bottom": 1630,
+   "top": 1939,
+   "minutes": 6.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "3-S-Bahn",
+   "no": "D9",
+   "bottom": 1785,
+   "top": 1922,
+   "minutes": 9.5,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "rideDown": true,
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Talsen",
+   "no": "F3",
+   "bottom": 1267,
+   "top": 1800,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Fleckalmbahn",
+   "no": "B1",
+   "bottom": 814,
+   "top": 1801,
+   "minutes": 9.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Wagstättbahn",
+   "no": "F1",
+   "bottom": 933,
+   "top": 1742,
+   "minutes": 7.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Bärenbadkogel 1",
+   "no": "F4",
+   "bottom": 1269,
+   "top": 1611,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Bärenbadkogel 2",
+   "no": "F5",
+   "bottom": 1497,
+   "top": 1872,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Zweitausender",
+   "no": "G7",
+   "bottom": 1516,
+   "top": 1999,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hartkaser",
+   "no": "G6",
+   "bottom": 1714,
+   "top": 1977,
+   "minutes": 3.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hanglalm",
+   "no": "G5",
+   "bottom": 1596,
+   "top": 1944,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Panoramabahn Kitzbüheler Alpen I",
+   "no": "G8",
+   "bottom": 807,
+   "top": 1235,
+   "minutes": 6.5,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Resterhöhe",
+   "no": "G1",
+   "bottom": 1270,
+   "top": 1786,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Resterkogel",
+   "no": "G4",
+   "bottom": 1704,
+   "top": 1897,
+   "minutes": 6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-21",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Steinbergkogel",
+   "no": "C1",
+   "bottom": 1446,
+   "top": 1969,
+   "minutes": 4.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Ehrenbachhöhe",
+   "no": "B5",
+   "bottom": 1436,
+   "top": 1800,
+   "minutes": 3.3,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnenrast",
+   "no": "B4",
+   "bottom": 1667,
+   "top": 1799,
+   "minutes": 3.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Ganslern",
+   "no": "A5",
+   "bottom": 778,
+   "top": 1002,
+   "minutes": 2.7,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Panoramabahn Kitzbüheler Alpen II",
+   "no": "G9",
+   "bottom": 1236,
+   "top": 1896,
+   "minutes": 6.5,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-21",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Horngipfelbahn",
+   "no": "H3",
+   "bottom": 1278,
+   "top": 1966,
+   "minutes": 4,
+   "type": "g",
+   "open": "08:40",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-21"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Übungslift Seewiesen Kirchberg (Schatzerlift)",
+   "no": "E2",
+   "bottom": 821,
+   "top": 872,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hieslegg",
+   "no": "D6",
+   "bottom": 1458,
+   "top": 1935,
+   "minutes": 7.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Maierlbahn",
+   "no": "B2",
+   "bottom": 885,
+   "top": 1565,
+   "minutes": 10,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Walde",
+   "no": "A8",
+   "bottom": 1512,
+   "top": 1706,
+   "minutes": 1.7,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-27",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gaisberg",
+   "no": "E1",
+   "bottom": 834,
+   "top": 1269,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-07"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hahnenkammbahn",
+   "no": "A1",
+   "bottom": 782,
+   "top": 1660,
+   "minutes": 8,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-27",
+    "to": null
+   },
+   "closed": [
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-24",
+     "why": "Hahnenkamm race week (87th Hahnenkamm races, Super-G Fri 22, downhill Sat 23, slalom Sun 24 Jan)",
+     "source": "https://www.tirol.at/aktivitaeten/events/alle-events/hahnenkammrennen-2027",
+     "confirm": true,
+     "confirm_note": "Race dates found; NO source says the lift or runs close. Streif is closed to the public in race week in practice, but no lift closure published. Left as a candidate only: do not apply to lift hours until kitzski.at says so."
+    }
+   ],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Usterkar",
+   "no": "D7",
+   "bottom": 1879,
+   "top": 1925,
+   "minutes": 2.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Kasereck",
+   "no": "D5",
+   "bottom": 1713,
+   "top": 1934,
+   "minutes": 2.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Silberstube",
+   "no": "D4",
+   "bottom": 1717,
+   "top": 1899,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Ochsalmbahn",
+   "no": "B3",
+   "bottom": 1472,
+   "top": 1784,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hausleiten",
+   "no": "F2",
+   "bottom": 912,
+   "top": 1013,
+   "minutes": 4.5,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-14"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Rasmusleiten",
+   "no": "A3",
+   "bottom": 788,
+   "top": 869,
+   "minutes": 3.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-14"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Übungslift Aschau",
+   "no": "D10",
+   "bottom": 1007,
+   "top": 1060,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-01-06"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Hornbahn II",
+   "no": "H2",
+   "bottom": 1276,
+   "top": 1664,
+   "minutes": 6.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Pass Thurn",
+   "no": "G2",
+   "bottom": 1275,
+   "top": 1309,
+   "minutes": 2.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-29"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Brunn",
+   "no": "D3",
+   "bottom": 1464,
+   "top": 1896,
+   "minutes": 4.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Übungslift Reith",
+   "no": "E3",
+   "bottom": 778,
+   "top": 874,
+   "minutes": 3.8,
+   "type": "s",
+   "open": "10:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-14",
+    "to": "2027-03-14"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Jufen",
+   "no": "C2",
+   "bottom": 1664,
+   "top": 1964,
+   "minutes": 2.7,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Trattenbach",
+   "no": "F7",
+   "bottom": 1508,
+   "top": 1816,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gauxjoch",
+   "no": "F6",
+   "bottom": 1740,
+   "top": 1867,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  }
+ ]
+}

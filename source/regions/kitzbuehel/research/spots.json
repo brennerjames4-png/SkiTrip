@@ -1,773 +1,772 @@
 {
-  "area": "kitzbuehel",
-  "checked": "2026-12-07",
-  "researcher": "E4 Town Spots",
-  "kinds": "bar / après / restaurant / night",
-  "scope_note": "Kitzbühel (centre, Hahnenkamm base), Kirchberg in Tirol, Jochberg, Pass Thurn, a few in Mittersill and Hollersbach. Coordinates from OSM map API (Nominatim refused: HTTP 629). Rows with confirm are OSM or guide only.",
-  "spots": [
-    {
-      "name": "The Londoner",
-      "village": "Kitzbühel",
-      "part": "Old town, Franz-Reisch-Straße 4",
-      "lat": 47.4460333,
-      "lon": 12.3891863,
-      "kind": "bar",
-      "hours": "Thu-Sat 19:00-05:00 until 16 Dec; daily 19:00-05:00 17-24 Dec; daily 16:00-05:00 25 Dec 2026-30 Apr 2027 (tourism page)",
-      "phone": null,
-      "note": "Long-running British pub in the centre, DJs and live bands in the evening; 50th year in 2026.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-londoner-pub-kitzbuehel/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-londoner-pub-kitzbuehel/",
-        "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
-        "https://www.openstreetmap.org/node/4777573622"
-      ],
-      "coord_source": "OSM node/4777573622; street from the tourism page"
-    },
-    {
-      "name": "Take Five",
-      "village": "Kitzbühel",
-      "part": "Hinterstadt 22",
-      "lat": 47.4461714,
-      "lon": 12.3902886,
-      "kind": "night",
-      "hours": "Fri and Sat only, 22:00-04:00 (undated cached listing)",
-      "phone": "+43 664 2401762",
-      "note": "Club reopened July 2026 under new operators. Older tourism page still says closed: ignore.",
-      "source": "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/take-five-kitzbuehel",
-      "sources": [
-        "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/take-five-kitzbuehel",
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/take-five-kitzbuehel-kitzbuehel/",
-        "https://www.falstaff.com/en/news/comeback-take-five-gets-a-fresh-start-in-kitzbuehel",
-        "https://www.openstreetmap.org/node/11423375667"
-      ],
-      "coord_source": "OSM node/11423375667 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Club hours not on an official dated page; confirm before relying."
-    },
-    {
-      "name": "Highways Music Bar",
-      "village": "Kitzbühel",
-      "part": "Old town, Hinterstadt side",
-      "lat": 47.4466746,
-      "lon": 12.3903186,
-      "kind": "bar",
-      "hours": "We-Mo 21:00-02:00 per OSM; one guide says open to 04:00",
-      "phone": null,
-      "note": "Music bar with DJs and live acts.",
-      "source": "https://www.openstreetmap.org/node/2175893928",
-      "sources": [
-        "https://www.openstreetmap.org/node/2175893928",
-        "https://www.tripbase.com/destinations/kitzbuhel-austria/nightlife/",
-        "https://www.openstreetmap.org/node/2175893928"
-      ],
-      "coord_source": "OSM node/2175893928 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Not on the official nightlife page; hours conflict (OSM 02:00 vs guide 04:00)."
-    },
-    {
-      "name": "Fünferl",
-      "village": "Kitzbühel",
-      "part": "Franz-Reisch-Straße 1",
-      "lat": 47.4460395,
-      "lon": 12.3899938,
-      "kind": "bar",
-      "hours": "Wed-Sat 17:00-04:00; closed Sun-Tue (tourism page, check holiday notes)",
-      "phone": null,
-      "note": "Bar-pub-Beisel mix in the old town; beers, cocktails, late.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/fuenferl-kitzbuehel/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/fuenferl-kitzbuehel/",
-        "https://www.openstreetmap.org/node/8853104124"
-      ],
-      "coord_source": "OSM node/8853104124 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours shown on tourism page carry an older 2025 holiday note."
-    },
-    {
-      "name": "Jimmy's",
-      "village": "Kitzbühel",
-      "part": "Hinterstadt",
-      "lat": 47.4460883,
-      "lon": 12.3905055,
-      "kind": "bar",
-      "hours": "Mostly 17:00-02:00, Sat 13:00-02:00, valid to 31 Mar 2027 (tourism page); OSM Mo-Su 10:00-03:00",
-      "phone": "+43 664 1302528",
-      "note": "Restaurant-bar and club in the old town, open late at weekends.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/jimmys/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/jimmys/",
-        "https://www.openstreetmap.org/node/276647635"
-      ],
-      "coord_source": "OSM node/276647635 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Official and OSM hours differ."
-    },
-    {
-      "name": "Flannigans Irish Pub",
-      "village": "Kitzbühel",
-      "part": "Near Josef-Pirchl-Straße end of town",
-      "lat": 47.4440892,
-      "lon": 12.3951577,
-      "kind": "bar",
-      "hours": "OSM: Mo-Th, Su 16:00-00:30; Fr-Sa 16:00-01:30",
-      "phone": null,
-      "note": "Irish pub.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/flannigans-irish-pub-kitzbuehel/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/flannigans-irish-pub-kitzbuehel/",
-        "https://www.openstreetmap.org/node/4742900573"
-      ],
-      "coord_source": "OSM node/4742900573 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours from OSM only."
-    },
-    {
-      "name": "The Pub",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4471273,
-      "lon": 12.3908683,
-      "kind": "bar",
-      "hours": "Daily 21:00+ per OSM",
-      "phone": null,
-      "note": "Late pub.",
-      "source": "https://www.openstreetmap.org/node/3385874267",
-      "sources": [
-        "https://www.openstreetmap.org/node/3385874267",
-        "https://www.openstreetmap.org/node/3385874267"
-      ],
-      "coord_source": "OSM node/3385874267 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Lions Bar",
-      "village": "Kitzbühel",
-      "part": "Josef-Pirchl-Straße side",
-      "lat": 47.4449538,
-      "lon": 12.3953512,
-      "kind": "night",
-      "hours": null,
-      "phone": null,
-      "note": "Mapped as a nightclub.",
-      "source": "https://www.openstreetmap.org/node/2785377436",
-      "sources": [
-        "https://www.openstreetmap.org/node/2785377436",
-        "https://www.openstreetmap.org/node/2785377436"
-      ],
-      "coord_source": "OSM node/2785377436 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "El Dorado",
-      "village": "Kitzbühel",
-      "part": "Josef-Pirchl-Straße 5",
-      "lat": 47.4486967,
-      "lon": 12.3901438,
-      "kind": "night",
-      "hours": "22:00-03:00 per OSM; tourism page 22:00-05:00 only valid to 30 Jun 2026",
-      "phone": null,
-      "note": "Night bar/club.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/el-dorado-kitzbuehel/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/el-dorado-kitzbuehel/",
-        "https://www.openstreetmap.org/node/8853084506"
-      ],
-      "coord_source": "OSM node/8853084506 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Official hours were last published for summer 2026; confirm winter hours."
-    },
-    {
-      "name": "Slab Kitz",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4468012,
-      "lon": 12.3916933,
-      "kind": "night",
-      "hours": null,
-      "phone": "+43 664 4880669",
-      "note": "Mapped as a nightclub.",
-      "source": "https://www.openstreetmap.org/node/5351504896",
-      "sources": [
-        "https://www.openstreetmap.org/node/5351504896",
-        "https://www.openstreetmap.org/node/5351504896"
-      ],
-      "coord_source": "OSM node/5351504896 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "Woodys Stadelbar",
-      "village": "Kitzbühel",
-      "part": "Hornplatzl side",
-      "lat": 47.4488004,
-      "lon": 12.3917003,
-      "kind": "bar",
-      "hours": "We-Mo, public holidays 18:00-23:00; closed Tue (OSM)",
-      "phone": null,
-      "note": "Barn-style bar.",
-      "source": "https://www.openstreetmap.org/node/9199244899",
-      "sources": [
-        "https://www.openstreetmap.org/node/9199244899",
-        "https://www.openstreetmap.org/node/9199244899"
-      ],
-      "coord_source": "OSM node/9199244899 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Stamperl",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4456808,
-      "lon": 12.3893595,
-      "kind": "bar",
-      "hours": null,
-      "phone": null,
-      "note": "Small bar in the old town.",
-      "source": "https://www.openstreetmap.org/node/3385875948",
-      "sources": [
-        "https://www.openstreetmap.org/node/3385875948",
-        "https://www.openstreetmap.org/node/3385875948"
-      ],
-      "coord_source": "OSM node/3385875948 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "Leo Hillinger Wineshop & Bar",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4463805,
-      "lon": 12.3905062,
-      "kind": "bar",
-      "hours": "Mo-Fr 12:00-23:00; Sa 10:00-00:00; Su 12:00-23:00 (OSM)",
-      "phone": null,
-      "note": "Wine bar.",
-      "source": "https://www.openstreetmap.org/node/8486268079",
-      "sources": [
-        "https://www.openstreetmap.org/node/8486268079",
-        "https://www.openstreetmap.org/node/8486268079"
-      ],
-      "coord_source": "OSM node/8486268079 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Hahnenkamm Pavillon",
-      "village": "Kitzbühel",
-      "part": "Hahnenkammstraße 2b, opposite the Hahnenkammbahn valley station",
-      "lat": 47.4435749,
-      "lon": 12.3888567,
-      "kind": "après",
-      "hours": "4-6 and 11-13 Dec: Fri-Sun 14:00-22:00; 18 Dec 2026-1 Apr 2027 daily 14:00-22:00",
-      "phone": "+43 664 4026950",
-      "note": "Après bar by the Hahnenkamm base, five minutes from the centre.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/hahnenkamm-pavillon-kitzbuehel/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/hahnenkamm-pavillon-kitzbuehel/",
-        "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
-        "https://www.openstreetmap.org/node/8852133053"
-      ],
-      "coord_source": "OSM node/8852133053 (no official pin found)"
-    },
-    {
-      "name": "Legenden Café",
-      "village": "Kitzbühel",
-      "part": "Hahnenkammstraße 1, at the Streif finish side of the Hahnenkammbahn",
-      "lat": 47.4432956,
-      "lon": 12.3894198,
-      "kind": "après",
-      "hours": "Daily 08:00-22:00 until 4 Apr 2027",
-      "phone": "+43 664 2226797",
-      "note": "Café and snacks beside the cable car, regional food, coffee and cake.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/legenden-cafe-kitzbuehel/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/legenden-cafe-kitzbuehel/",
-        "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
-        "https://www.openstreetmap.org/node/13485446050"
-      ],
-      "coord_source": "OSM node/13485446050 (no official pin found)"
-    },
-    {
-      "name": "Mocking",
-      "village": "Kitzbühel",
-      "part": "Near Hahnenkamm base",
-      "lat": 47.4428202,
-      "lon": 12.3879119,
-      "kind": "restaurant",
-      "hours": "Tu-Th 17:30-24:00; Fr, Sa, PH 12:00-24:00; closed Sun, Mon (OSM)",
-      "phone": null,
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/8852133055",
-      "sources": [
-        "https://www.openstreetmap.org/node/8852133055",
-        "https://www.openstreetmap.org/node/8852133055"
-      ],
-      "coord_source": "OSM node/8852133055 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Eggerwirt",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4482068,
-      "lon": 12.3905278,
-      "kind": "restaurant",
-      "hours": "Th-Tu 12:00-22:00 (OSM)",
-      "phone": null,
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/8853084502",
-      "sources": [
-        "https://www.openstreetmap.org/node/8853084502",
-        "https://www.openstreetmap.org/node/8853084502"
-      ],
-      "coord_source": "OSM node/8853084502 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Zinnkrug",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4449037,
-      "lon": 12.3929264,
-      "kind": "restaurant",
-      "hours": null,
-      "phone": null,
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/8853084494",
-      "sources": [
-        "https://www.openstreetmap.org/node/8853084494",
-        "https://www.openstreetmap.org/node/8853084494"
-      ],
-      "coord_source": "OSM node/8853084494 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "Hutschpferd Palais",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4466479,
-      "lon": 12.3896122,
-      "kind": "restaurant",
-      "hours": null,
-      "phone": "+43 670 2081976",
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/9155945793",
-      "sources": [
-        "https://www.openstreetmap.org/node/9155945793",
-        "https://www.openstreetmap.org/node/9155945793"
-      ],
-      "coord_source": "OSM node/9155945793 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "Löw's Deli",
-      "village": "Kitzbühel",
-      "part": "Old town",
-      "lat": 47.4459228,
-      "lon": 12.3910236,
-      "kind": "restaurant",
-      "hours": "Tu-Sa 09:00-00:00; Su, Mo 09:00-17:00 (OSM)",
-      "phone": null,
-      "note": "Deli and evening restaurant.",
-      "source": "https://www.openstreetmap.org/node/13361628489",
-      "sources": [
-        "https://www.openstreetmap.org/node/13361628489",
-        "https://www.openstreetmap.org/node/13361628489"
-      ],
-      "coord_source": "OSM node/13361628489 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Eisbar",
-      "village": "Kirchberg in Tirol",
-      "part": "Kitzbühlerstraße 6, town centre",
-      "lat": 47.4469492,
-      "lon": 12.3165571,
-      "kind": "après",
-      "hours": "11-23 Dec daily 16:00-00:15; 24 Dec 22:00-03:00; 25 Dec 2026-20 Mar 2027 daily 16:00-00:15",
-      "phone": "+43 660 5626614",
-      "note": "Winter-only ice bar, DJs and wings.",
-      "source": "https://kitzbueheler-alpen.com/en/bri/infra/a-z/eisbar.html",
-      "sources": [
-        "https://kitzbueheler-alpen.com/en/bri/infra/a-z/eisbar.html",
-        "https://www.openstreetmap.org/node/4305620102"
-      ],
-      "coord_source": "OSM node/4305620102 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Tourism page text says close 00:45 but schedule says 00:15."
-    },
-    {
-      "name": "Klausenfalle",
-      "village": "Kirchberg in Tirol",
-      "part": "Klausen 8, beside Sporthotel Klausen",
-      "lat": null,
-      "lon": null,
-      "kind": "après",
-      "hours": "Winter season daily 16:00-02:00 (season dates not given)",
-      "phone": "+43 5357 2128",
-      "note": "Traditional après bar in Klausen, short of the main village.",
-      "source": "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/klausenfalle.html",
-      "sources": [
-        "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/klausenfalle.html"
-      ],
-      "coord_source": "none found",
-      "confirm": true,
-      "confirm_note": "No coordinates found."
-    },
-    {
-      "name": "Gamsstadl",
-      "village": "Kirchberg in Tirol",
-      "part": "Brandseitweg 25, 150 m from the Fleckalmbahn valley station",
-      "lat": null,
-      "lon": null,
-      "kind": "après",
-      "hours": "Daily 10:00-19:00, 6 Dec 2026-11 Apr 2027",
-      "phone": "+43 664 4507085",
-      "note": "Après bar with a helicopter bar; at the Fleckalm lift base.",
-      "source": "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/gamsstadl.html",
-      "sources": [
-        "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/gamsstadl.html",
-        "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
-        "https://gamsstadl.at/"
-      ],
-      "coord_source": "none found",
-      "confirm": true,
-      "confirm_note": "No coordinates found."
-    },
-    {
-      "name": "Kuhstall",
-      "village": "Kirchberg in Tirol",
-      "part": "Town centre",
-      "lat": 47.4475845,
-      "lon": 12.3150936,
-      "kind": "bar",
-      "hours": null,
-      "phone": null,
-      "note": "Bar in the centre.",
-      "source": "https://www.openstreetmap.org/node/6322967576",
-      "sources": [
-        "https://www.openstreetmap.org/node/6322967576",
-        "https://www.openstreetmap.org/node/6322967576"
-      ],
-      "coord_source": "OSM node/6322967576 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "Der Tiroler",
-      "village": "Kirchberg in Tirol",
-      "part": "Main street",
-      "lat": 47.4464961,
-      "lon": 12.3133105,
-      "kind": "night",
-      "hours": "Late night, open to 04:00 per a guide",
-      "phone": null,
-      "note": "Nightclub on the main street; OSM node is named 'Der kleine Tiroler' (same venue assumed).",
-      "source": "https://www.ultimate-ski.com/?p=2221",
-      "sources": [
-        "https://www.ultimate-ski.com/?p=2221",
-        "https://www.openstreetmap.org/node/4305619993"
-      ],
-      "coord_source": "OSM node/4305619993 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Name and pin match is assumed, not checked."
-    },
-    {
-      "name": "Fuchslöchl",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4481794,
-      "lon": 12.3148135,
-      "kind": "night",
-      "hours": "Mo-Su 21:30-24:00+ (OSM)",
-      "phone": null,
-      "note": "Late bar/club.",
-      "source": "https://www.openstreetmap.org/node/4305633594",
-      "sources": [
-        "https://www.openstreetmap.org/node/4305633594",
-        "https://www.openstreetmap.org/node/4305633594"
-      ],
-      "coord_source": "OSM node/4305633594 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Pub 20erl",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4474411,
-      "lon": 12.3139944,
-      "kind": "bar",
-      "hours": null,
-      "phone": null,
-      "note": "Pub.",
-      "source": "https://www.openstreetmap.org/node/4305631591",
-      "sources": [
-        "https://www.openstreetmap.org/node/4305631591",
-        "https://www.openstreetmap.org/node/4305631591"
-      ],
-      "coord_source": "OSM node/4305631591 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "Tony's Sportbar",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4472331,
-      "lon": 12.3157488,
-      "kind": "bar",
-      "hours": "Tu-Fr 17:00-24:00; Sa, Su 15:00-20:00 (OSM)",
-      "phone": null,
-      "note": "Sports bar (the only sports-bar match in the area).",
-      "source": "https://www.openstreetmap.org/node/9670178616",
-      "sources": [
-        "https://www.openstreetmap.org/node/9670178616",
-        "https://www.openstreetmap.org/node/9670178616"
-      ],
-      "coord_source": "OSM node/9670178616 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Heidi & Peter",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4458522,
-      "lon": 12.3123121,
-      "kind": "bar",
-      "hours": null,
-      "phone": null,
-      "note": "Bar.",
-      "source": "https://www.openstreetmap.org/node/4305619894",
-      "sources": [
-        "https://www.openstreetmap.org/node/4305619894",
-        "https://www.openstreetmap.org/node/4305619894"
-      ],
-      "coord_source": "OSM node/4305619894 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
-    },
-    {
-      "name": "Peter's Treff",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4461545,
-      "lon": 12.3129407,
-      "kind": "bar",
-      "hours": "Mo-Su 10:00-24:00 (OSM)",
-      "phone": "+43 650 3105795",
-      "note": "Bar-restaurant.",
-      "source": "https://www.openstreetmap.org/node/4305620198",
-      "sources": [
-        "https://www.openstreetmap.org/node/4305620198",
-        "https://www.openstreetmap.org/node/4305620198"
-      ],
-      "coord_source": "OSM node/4305620198 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Kalswirt",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4483831,
-      "lon": 12.3146828,
-      "kind": "restaurant",
-      "hours": "Mo, We-Fr 10:00-24:00 (OSM)",
-      "phone": "+43 5357 2216",
-      "note": "Inn.",
-      "source": "https://www.openstreetmap.org/node/4627802534",
-      "sources": [
-        "https://www.openstreetmap.org/node/4627802534",
-        "https://www.openstreetmap.org/node/4627802534"
-      ],
-      "coord_source": "OSM node/4627802534 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Pfeffermühle",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4466374,
-      "lon": 12.3133952,
-      "kind": "restaurant",
-      "hours": "Daily 11:00-23:00 (OSM)",
-      "phone": "+43 5357 2222",
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/5522846006",
-      "sources": [
-        "https://www.openstreetmap.org/node/5522846006",
-        "https://www.openstreetmap.org/node/5522846006"
-      ],
-      "coord_source": "OSM node/5522846006 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Kupferstub'n",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4471472,
-      "lon": 12.3178599,
-      "kind": "restaurant",
-      "hours": "Tu-Sa 17:00-22:00 (OSM)",
-      "phone": "+43 664 3333332",
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/4627857211",
-      "sources": [
-        "https://www.openstreetmap.org/node/4627857211",
-        "https://www.openstreetmap.org/node/4627857211"
-      ],
-      "coord_source": "OSM node/4627857211 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Phone digits as in OSM."
-    },
-    {
-      "name": "Restaurant Daxer",
-      "village": "Kirchberg in Tirol",
-      "part": "Centre",
-      "lat": 47.4473942,
-      "lon": 12.3153265,
-      "kind": "restaurant",
-      "hours": "We-Mo 17:00-22:00 (OSM)",
-      "phone": "+43 5357 3612",
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/6042844152",
-      "sources": [
-        "https://www.openstreetmap.org/node/6042844152",
-        "https://www.openstreetmap.org/node/6042844152"
-      ],
-      "coord_source": "OSM node/6042844152 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Hofalm Jochberg",
-      "village": "Jochberg",
-      "part": "Sonnfeldweg 2a, at the Wagstättbahn valley station",
-      "lat": 47.3776074,
-      "lon": 12.4181819,
-      "kind": "après",
-      "hours": "To 11 Dec Fri, Sat 19:00-02:00; 12 Dec 2026-1 Apr 2027 Mon, Tue, Sun 10:00-21:00, Wed, Thu 10:00-00:00, Fri, Sat 10:00-02:00",
-      "phone": "+43 664 2208330",
-      "note": "Restaurant and après bar at the gondola base; après daily to mid-April.",
-      "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-hofalm-jochberg-jochberg/",
-      "sources": [
-        "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-hofalm-jochberg-jochberg/",
-        "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
-        "https://www.hofalm.tirol"
-      ],
-      "coord_source": "OSM lift station (Wagstättbahn, node 47.3776074/12.4181819), approx.",
-      "confirm": true,
-      "confirm_note": "Pin is the OSM Wagstättbahn station, not the venue."
-    },
-    {
-      "name": "Affenstadl",
-      "village": "Pass Thurn",
-      "part": "At the Pass Thurn valley station",
-      "lat": null,
-      "lon": null,
-      "kind": "après",
-      "hours": null,
-      "phone": "+43 664 3306409",
-      "note": "Après venue with DJs; belongs to the Panorama Alm group (group number).",
-      "source": "https://www.panoramaalm.net/aussenstellen/",
-      "sources": [
-        "https://www.panoramaalm.net/aussenstellen/",
-        "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/"
-      ],
-      "coord_source": "none found",
-      "confirm": true,
-      "confirm_note": "Hours not published. No coordinates found."
-    },
-    {
-      "name": "Bräurup",
-      "village": "Mittersill",
-      "part": "Centre",
-      "lat": 47.2800304,
-      "lon": 12.4833605,
-      "kind": "restaurant",
-      "hours": "Daily 11:30-14:00, 17:30-21:30 (OSM)",
-      "phone": "+43 6562 62160",
-      "note": "Restaurant.",
-      "source": "https://www.openstreetmap.org/node/4578092591",
-      "sources": [
-        "https://www.openstreetmap.org/node/4578092591",
-        "https://www.openstreetmap.org/node/4578092591"
-      ],
-      "coord_source": "OSM node/4578092591 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only."
-    },
-    {
-      "name": "Heitzmann Steakhouse & Restaurant",
-      "village": "Mittersill",
-      "part": "Centre",
-      "lat": 47.2814567,
-      "lon": 12.4822604,
-      "kind": "restaurant",
-      "hours": "Mo-Fr 15:00-22:00; Sa-Su 07:00-22:00; closed Tue (OSM, conflicts)",
-      "phone": "+43 6562 6304",
-      "note": "Steakhouse.",
-      "source": "https://www.openstreetmap.org/node/4665454881",
-      "sources": [
-        "https://www.openstreetmap.org/node/4665454881",
-        "https://www.openstreetmap.org/node/4665454881"
-      ],
-      "coord_source": "OSM node/4665454881 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. OSM hours contradict themselves (Tue)."
-    },
-    {
-      "name": "Gasthof Joch'n",
-      "village": "Hollersbach",
-      "part": "Near the Panoramabahn base",
-      "lat": 47.2742344,
-      "lon": 12.4848249,
-      "kind": "restaurant",
-      "hours": null,
-      "phone": null,
-      "note": "Inn near the Hollersbach side.",
-      "source": "https://www.openstreetmap.org/node/8869755011",
-      "sources": [
-        "https://www.openstreetmap.org/node/8869755011",
-        "https://www.openstreetmap.org/node/8869755011"
-      ],
-      "coord_source": "OSM node/8869755011 (no official pin found)",
-      "confirm": true,
-      "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown; Panoramabahn base distance not checked."
-    }
-  ],
-  "per_village": {
-    "Kitzbühel": 20,
-    "Kirchberg in Tirol": 14,
-    "Jochberg": 1,
-    "Pass Thurn": 1,
-    "Mittersill": 2,
-    "Hollersbach": 1
+ "area": "kitzbuehel",
+ "checked": "2026-12-07",
+ "researcher": "E4 Town Spots",
+ "kinds": "bar / après / restaurant / night",
+ "scope_note": "Kitzbühel (centre, Hahnenkamm base), Kirchberg in Tirol, Jochberg, Pass Thurn, a few in Mittersill and Hollersbach. Coordinates from OSM map API (Nominatim refused: HTTP 629). Rows with confirm are OSM or guide only.",
+ "spots": [
+  {
+   "name": "The Londoner",
+   "village": "Kitzbühel",
+   "part": "Old town, Franz-Reisch-Straße 4",
+   "lat": 47.4460333,
+   "lon": 12.3891863,
+   "kind": "bar",
+   "hours": "Thu-Sat 19:00-05:00 until 16 Dec; daily 19:00-05:00 17-24 Dec; daily 16:00-05:00 25 Dec 2026-30 Apr 2027 (tourism page)",
+   "phone": null,
+   "note": "Long-running British pub in the centre, DJs and live bands in the evening; 50th year in 2026.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-londoner-pub-kitzbuehel/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-londoner-pub-kitzbuehel/",
+    "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
+    "https://www.openstreetmap.org/node/4777573622"
+   ],
+   "coord_source": "OSM node/4777573622; street from the tourism page"
   },
-  "gaps": [
-    "No venue named 's Lokal' or 'Kitzbühel Sportsbar' found in Kitzbühel (only Tony's Sportbar in Kirchberg and Michi's Bar in St. Johann, out of area).",
-    "No Kirchberg 'Pavillon' or 'Royal' found; the Pavillon found is the Hahnenkamm Pavillon in Kitzbühel.",
-    "Aschau: no bars or restaurants found at a lift base; none listed.",
-    "Jochberg: only the Hofalm found; Gasthaus Bärenbichl (OSM, mapped as an area) not added. Pass Thurn base: Affenstadl only.",
-    "Coordinates null for Klausenfalle, Gamsstadl, Affenstadl (no OSM node found).",
-    "Few restaurant opening hours are official; most come from OSM."
-  ],
-  "left_out": [
-    "Mountain venues (Panorama Alm top at Hartkaserlift, Sonnenrast, Schilala at Seidlalm, Streifalm): belong to E3 huts.",
-    "Bar Dreieck Kirchberg: OSM says village bar 13:00-21:00, another page says a tented mountain bar; unresolved, left out.",
-    "Cafés, bakeries, McDonald's, Asian shops, caterers, summer-only places, shops.",
-    "Kitzbühel restaurants beyond a sample (Kitzbühel has many; list is not exhaustive)."
-  ]
+  {
+   "name": "Take Five",
+   "village": "Kitzbühel",
+   "part": "Hinterstadt 22",
+   "lat": 47.4461714,
+   "lon": 12.3902886,
+   "kind": "night",
+   "hours": "Fri and Sat only, 22:00-04:00 (undated cached listing)",
+   "phone": "+43 664 2401762",
+   "note": "Club reopened July 2026 under new operators. Older tourism page still says closed: ignore.",
+   "source": "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/take-five-kitzbuehel",
+   "sources": [
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/take-five-kitzbuehel",
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/take-five-kitzbuehel-kitzbuehel/",
+    "https://www.falstaff.com/en/news/comeback-take-five-gets-a-fresh-start-in-kitzbuehel",
+    "https://www.openstreetmap.org/node/11423375667"
+   ],
+   "coord_source": "OSM node/11423375667 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Club hours not on an official dated page; confirm before relying."
+  },
+  {
+   "name": "Highways Music Bar",
+   "village": "Kitzbühel",
+   "part": "Old town, Hinterstadt side",
+   "lat": 47.4466746,
+   "lon": 12.3903186,
+   "kind": "bar",
+   "hours": "We-Mo 21:00-02:00 per OSM; one guide says open to 04:00",
+   "phone": null,
+   "note": "Music bar with DJs and live acts.",
+   "source": "https://www.openstreetmap.org/node/2175893928",
+   "sources": [
+    "https://www.openstreetmap.org/node/2175893928",
+    "https://www.tripbase.com/destinations/kitzbuhel-austria/nightlife/",
+    "https://www.openstreetmap.org/node/2175893928"
+   ],
+   "coord_source": "OSM node/2175893928 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Not on the official nightlife page; hours conflict (OSM 02:00 vs guide 04:00)."
+  },
+  {
+   "name": "Fünferl",
+   "village": "Kitzbühel",
+   "part": "Franz-Reisch-Straße 1",
+   "lat": 47.4460395,
+   "lon": 12.3899938,
+   "kind": "bar",
+   "hours": "Wed-Sat 17:00-04:00; closed Sun-Tue (tourism page, check holiday notes)",
+   "phone": null,
+   "note": "Bar-pub-Beisel mix in the old town; beers, cocktails, late.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/fuenferl-kitzbuehel/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/fuenferl-kitzbuehel/",
+    "https://www.openstreetmap.org/node/8853104124"
+   ],
+   "coord_source": "OSM node/8853104124 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours shown on tourism page carry an older 2025 holiday note."
+  },
+  {
+   "name": "Jimmy's",
+   "village": "Kitzbühel",
+   "part": "Hinterstadt",
+   "lat": 47.4460883,
+   "lon": 12.3905055,
+   "kind": "bar",
+   "hours": "Mostly 17:00-02:00, Sat 13:00-02:00, valid to 31 Mar 2027 (tourism page); OSM Mo-Su 10:00-03:00",
+   "phone": "+43 664 1302528",
+   "note": "Restaurant-bar and club in the old town, open late at weekends.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/jimmys/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/jimmys/",
+    "https://www.openstreetmap.org/node/276647635"
+   ],
+   "coord_source": "OSM node/276647635 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Official and OSM hours differ."
+  },
+  {
+   "name": "Flannigans Irish Pub",
+   "village": "Kitzbühel",
+   "part": "Near Josef-Pirchl-Straße end of town",
+   "lat": 47.4440892,
+   "lon": 12.3951577,
+   "kind": "bar",
+   "hours": "OSM: Mo-Th, Su 16:00-00:30; Fr-Sa 16:00-01:30",
+   "phone": null,
+   "note": "Irish pub.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/flannigans-irish-pub-kitzbuehel/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/flannigans-irish-pub-kitzbuehel/",
+    "https://www.openstreetmap.org/node/4742900573"
+   ],
+   "coord_source": "OSM node/4742900573 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours from OSM only."
+  },
+  {
+   "name": "The Pub",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4471273,
+   "lon": 12.3908683,
+   "kind": "bar",
+   "hours": "Daily 21:00+ per OSM",
+   "phone": null,
+   "note": "Late pub.",
+   "source": "https://www.openstreetmap.org/node/3385874267",
+   "sources": [
+    "https://www.openstreetmap.org/node/3385874267",
+    "https://www.openstreetmap.org/node/3385874267"
+   ],
+   "coord_source": "OSM node/3385874267 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Lions Bar",
+   "village": "Kitzbühel",
+   "part": "Josef-Pirchl-Straße side",
+   "lat": 47.4449538,
+   "lon": 12.3953512,
+   "kind": "night",
+   "hours": null,
+   "phone": null,
+   "note": "Mapped as a nightclub.",
+   "source": "https://www.openstreetmap.org/node/2785377436",
+   "sources": [
+    "https://www.openstreetmap.org/node/2785377436",
+    "https://www.openstreetmap.org/node/2785377436"
+   ],
+   "coord_source": "OSM node/2785377436 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "El Dorado",
+   "village": "Kitzbühel",
+   "part": "Josef-Pirchl-Straße 5",
+   "lat": 47.4486967,
+   "lon": 12.3901438,
+   "kind": "night",
+   "hours": "22:00-03:00 per OSM; tourism page 22:00-05:00 only valid to 30 Jun 2026",
+   "phone": null,
+   "note": "Night bar/club.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/el-dorado-kitzbuehel/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/el-dorado-kitzbuehel/",
+    "https://www.openstreetmap.org/node/8853084506"
+   ],
+   "coord_source": "OSM node/8853084506 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Official hours were last published for summer 2026; confirm winter hours."
+  },
+  {
+   "name": "Slab Kitz",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4468012,
+   "lon": 12.3916933,
+   "kind": "night",
+   "hours": null,
+   "phone": "+43 664 4880669",
+   "note": "Mapped as a nightclub.",
+   "source": "https://www.openstreetmap.org/node/5351504896",
+   "sources": [
+    "https://www.openstreetmap.org/node/5351504896",
+    "https://www.openstreetmap.org/node/5351504896"
+   ],
+   "coord_source": "OSM node/5351504896 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "Woodys Stadelbar",
+   "village": "Kitzbühel",
+   "part": "Hornplatzl side",
+   "lat": 47.4488004,
+   "lon": 12.3917003,
+   "kind": "bar",
+   "hours": "We-Mo, public holidays 18:00-23:00; closed Tue (OSM)",
+   "phone": null,
+   "note": "Barn-style bar.",
+   "source": "https://www.openstreetmap.org/node/9199244899",
+   "sources": [
+    "https://www.openstreetmap.org/node/9199244899",
+    "https://www.openstreetmap.org/node/9199244899"
+   ],
+   "coord_source": "OSM node/9199244899 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Stamperl",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4456808,
+   "lon": 12.3893595,
+   "kind": "bar",
+   "hours": null,
+   "phone": null,
+   "note": "Small bar in the old town.",
+   "source": "https://www.openstreetmap.org/node/3385875948",
+   "sources": [
+    "https://www.openstreetmap.org/node/3385875948",
+    "https://www.openstreetmap.org/node/3385875948"
+   ],
+   "coord_source": "OSM node/3385875948 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "Leo Hillinger Wineshop & Bar",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4463805,
+   "lon": 12.3905062,
+   "kind": "bar",
+   "hours": "Mo-Fr 12:00-23:00; Sa 10:00-00:00; Su 12:00-23:00 (OSM)",
+   "phone": null,
+   "note": "Wine bar.",
+   "source": "https://www.openstreetmap.org/node/8486268079",
+   "sources": [
+    "https://www.openstreetmap.org/node/8486268079",
+    "https://www.openstreetmap.org/node/8486268079"
+   ],
+   "coord_source": "OSM node/8486268079 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Hahnenkamm Pavillon",
+   "village": "Kitzbühel",
+   "part": "Hahnenkammstraße 2b, opposite the Hahnenkammbahn valley station",
+   "lat": 47.4435749,
+   "lon": 12.3888567,
+   "kind": "après",
+   "hours": "4-6 and 11-13 Dec: Fri-Sun 14:00-22:00; 18 Dec 2026-1 Apr 2027 daily 14:00-22:00",
+   "phone": "+43 664 4026950",
+   "note": "Après bar by the Hahnenkamm base, five minutes from the centre.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/hahnenkamm-pavillon-kitzbuehel/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/hahnenkamm-pavillon-kitzbuehel/",
+    "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
+    "https://www.openstreetmap.org/node/8852133053"
+   ],
+   "coord_source": "OSM node/8852133053 (no official pin found)"
+  },
+  {
+   "name": "Legenden Café",
+   "village": "Kitzbühel",
+   "part": "Hahnenkammstraße 1, at the Streif finish side of the Hahnenkammbahn",
+   "lat": 47.4432956,
+   "lon": 12.3894198,
+   "kind": "après",
+   "hours": "Daily 08:00-22:00 until 4 Apr 2027",
+   "phone": "+43 664 2226797",
+   "note": "Café and snacks beside the cable car, regional food, coffee and cake.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/legenden-cafe-kitzbuehel/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/legenden-cafe-kitzbuehel/",
+    "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
+    "https://www.openstreetmap.org/node/13485446050"
+   ],
+   "coord_source": "OSM node/13485446050 (no official pin found)"
+  },
+  {
+   "name": "Mocking",
+   "village": "Kitzbühel",
+   "part": "Near Hahnenkamm base",
+   "lat": 47.4428202,
+   "lon": 12.3879119,
+   "kind": "restaurant",
+   "hours": "Tu-Th 17:30-24:00; Fr, Sa, PH 12:00-24:00; closed Sun, Mon (OSM)",
+   "phone": null,
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/8852133055",
+   "sources": [
+    "https://www.openstreetmap.org/node/8852133055",
+    "https://www.openstreetmap.org/node/8852133055"
+   ],
+   "coord_source": "OSM node/8852133055 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Eggerwirt",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4482068,
+   "lon": 12.3905278,
+   "kind": "restaurant",
+   "hours": "Th-Tu 12:00-22:00 (OSM)",
+   "phone": null,
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/8853084502",
+   "sources": [
+    "https://www.openstreetmap.org/node/8853084502",
+    "https://www.openstreetmap.org/node/8853084502"
+   ],
+   "coord_source": "OSM node/8853084502 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Zinnkrug",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4449037,
+   "lon": 12.3929264,
+   "kind": "restaurant",
+   "hours": null,
+   "phone": null,
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/8853084494",
+   "sources": [
+    "https://www.openstreetmap.org/node/8853084494",
+    "https://www.openstreetmap.org/node/8853084494"
+   ],
+   "coord_source": "OSM node/8853084494 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "Hutschpferd Palais",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4466479,
+   "lon": 12.3896122,
+   "kind": "restaurant",
+   "hours": null,
+   "phone": "+43 670 2081976",
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/9155945793",
+   "sources": [
+    "https://www.openstreetmap.org/node/9155945793",
+    "https://www.openstreetmap.org/node/9155945793"
+   ],
+   "coord_source": "OSM node/9155945793 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "Löw's Deli",
+   "village": "Kitzbühel",
+   "part": "Old town",
+   "lat": 47.4459228,
+   "lon": 12.3910236,
+   "kind": "restaurant",
+   "hours": "Tu-Sa 09:00-00:00; Su, Mo 09:00-17:00 (OSM)",
+   "phone": null,
+   "note": "Deli and evening restaurant.",
+   "source": "https://www.openstreetmap.org/node/13361628489",
+   "sources": [
+    "https://www.openstreetmap.org/node/13361628489",
+    "https://www.openstreetmap.org/node/13361628489"
+   ],
+   "coord_source": "OSM node/13361628489 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Eisbar",
+   "village": "Kirchberg in Tirol",
+   "part": "Kitzbühlerstraße 6, town centre",
+   "lat": 47.4469492,
+   "lon": 12.3165571,
+   "kind": "après",
+   "hours": "11-23 Dec daily 16:00-00:15; 24 Dec 22:00-03:00; 25 Dec 2026-20 Mar 2027 daily 16:00-00:15",
+   "phone": "+43 660 5626614",
+   "note": "Winter-only ice bar, DJs and wings.",
+   "source": "https://kitzbueheler-alpen.com/en/bri/infra/a-z/eisbar.html",
+   "sources": [
+    "https://kitzbueheler-alpen.com/en/bri/infra/a-z/eisbar.html",
+    "https://www.openstreetmap.org/node/4305620102"
+   ],
+   "coord_source": "OSM node/4305620102 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Tourism page text says close 00:45 but schedule says 00:15."
+  },
+  {
+   "name": "Klausenfalle",
+   "village": "Kirchberg in Tirol",
+   "part": "Klausen 8, beside Sporthotel Klausen",
+   "lat": 47.45121,
+   "lon": 12.33791,
+   "kind": "après",
+   "hours": "Winter season daily 16:00-02:00 (season dates not given)",
+   "phone": "+43 5357 2128",
+   "note": "Traditional après bar in Klausen, short of the main village.",
+   "source": "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/klausenfalle.html",
+   "sources": [
+    "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/klausenfalle.html"
+   ],
+   "coord_source": "OpenStreetMap node/1937923864 \"Klausenfalle\" (matched by name by the builder 2026-12-07)",
+   "confirm": true,
+   "confirm_note": "No coordinates found. Position from OpenStreetMap, matched by name: not an official pin."
+  },
+  {
+   "name": "Gamsstadl",
+   "village": "Kirchberg in Tirol",
+   "part": "Brandseitweg 25, 150 m from the Fleckalmbahn valley station",
+   "lat": null,
+   "lon": null,
+   "kind": "après",
+   "hours": "Daily 10:00-19:00, 6 Dec 2026-11 Apr 2027",
+   "phone": "+43 664 4507085",
+   "note": "Après bar with a helicopter bar; at the Fleckalm lift base.",
+   "source": "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/gamsstadl.html",
+   "sources": [
+    "https://www.kitzbueheler-alpen.com/en/bri/infra/a-z/gamsstadl.html",
+    "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
+    "https://gamsstadl.at/"
+   ],
+   "confirm": true,
+   "confirm_note": "No coordinates found."
+  },
+  {
+   "name": "Kuhstall",
+   "village": "Kirchberg in Tirol",
+   "part": "Town centre",
+   "lat": 47.4475845,
+   "lon": 12.3150936,
+   "kind": "bar",
+   "hours": null,
+   "phone": null,
+   "note": "Bar in the centre.",
+   "source": "https://www.openstreetmap.org/node/6322967576",
+   "sources": [
+    "https://www.openstreetmap.org/node/6322967576",
+    "https://www.openstreetmap.org/node/6322967576"
+   ],
+   "coord_source": "OSM node/6322967576 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "Der Tiroler",
+   "village": "Kirchberg in Tirol",
+   "part": "Main street",
+   "lat": 47.4464961,
+   "lon": 12.3133105,
+   "kind": "night",
+   "hours": "Late night, open to 04:00 per a guide",
+   "phone": null,
+   "note": "Nightclub on the main street; OSM node is named 'Der kleine Tiroler' (same venue assumed).",
+   "source": "https://www.ultimate-ski.com/?p=2221",
+   "sources": [
+    "https://www.ultimate-ski.com/?p=2221",
+    "https://www.openstreetmap.org/node/4305619993"
+   ],
+   "coord_source": "OSM node/4305619993 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Name and pin match is assumed, not checked."
+  },
+  {
+   "name": "Fuchslöchl",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4481794,
+   "lon": 12.3148135,
+   "kind": "night",
+   "hours": "Mo-Su 21:30-24:00+ (OSM)",
+   "phone": null,
+   "note": "Late bar/club.",
+   "source": "https://www.openstreetmap.org/node/4305633594",
+   "sources": [
+    "https://www.openstreetmap.org/node/4305633594",
+    "https://www.openstreetmap.org/node/4305633594"
+   ],
+   "coord_source": "OSM node/4305633594 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Pub 20erl",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4474411,
+   "lon": 12.3139944,
+   "kind": "bar",
+   "hours": null,
+   "phone": null,
+   "note": "Pub.",
+   "source": "https://www.openstreetmap.org/node/4305631591",
+   "sources": [
+    "https://www.openstreetmap.org/node/4305631591",
+    "https://www.openstreetmap.org/node/4305631591"
+   ],
+   "coord_source": "OSM node/4305631591 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "Tony's Sportbar",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4472331,
+   "lon": 12.3157488,
+   "kind": "bar",
+   "hours": "Tu-Fr 17:00-24:00; Sa, Su 15:00-20:00 (OSM)",
+   "phone": null,
+   "note": "Sports bar (the only sports-bar match in the area).",
+   "source": "https://www.openstreetmap.org/node/9670178616",
+   "sources": [
+    "https://www.openstreetmap.org/node/9670178616",
+    "https://www.openstreetmap.org/node/9670178616"
+   ],
+   "coord_source": "OSM node/9670178616 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Heidi & Peter",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4458522,
+   "lon": 12.3123121,
+   "kind": "bar",
+   "hours": null,
+   "phone": null,
+   "note": "Bar.",
+   "source": "https://www.openstreetmap.org/node/4305619894",
+   "sources": [
+    "https://www.openstreetmap.org/node/4305619894",
+    "https://www.openstreetmap.org/node/4305619894"
+   ],
+   "coord_source": "OSM node/4305619894 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown."
+  },
+  {
+   "name": "Peter's Treff",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4461545,
+   "lon": 12.3129407,
+   "kind": "bar",
+   "hours": "Mo-Su 10:00-24:00 (OSM)",
+   "phone": "+43 650 3105795",
+   "note": "Bar-restaurant.",
+   "source": "https://www.openstreetmap.org/node/4305620198",
+   "sources": [
+    "https://www.openstreetmap.org/node/4305620198",
+    "https://www.openstreetmap.org/node/4305620198"
+   ],
+   "coord_source": "OSM node/4305620198 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Kalswirt",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4483831,
+   "lon": 12.3146828,
+   "kind": "restaurant",
+   "hours": "Mo, We-Fr 10:00-24:00 (OSM)",
+   "phone": "+43 5357 2216",
+   "note": "Inn.",
+   "source": "https://www.openstreetmap.org/node/4627802534",
+   "sources": [
+    "https://www.openstreetmap.org/node/4627802534",
+    "https://www.openstreetmap.org/node/4627802534"
+   ],
+   "coord_source": "OSM node/4627802534 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Pfeffermühle",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4466374,
+   "lon": 12.3133952,
+   "kind": "restaurant",
+   "hours": "Daily 11:00-23:00 (OSM)",
+   "phone": "+43 5357 2222",
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/5522846006",
+   "sources": [
+    "https://www.openstreetmap.org/node/5522846006",
+    "https://www.openstreetmap.org/node/5522846006"
+   ],
+   "coord_source": "OSM node/5522846006 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Kupferstub'n",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4471472,
+   "lon": 12.3178599,
+   "kind": "restaurant",
+   "hours": "Tu-Sa 17:00-22:00 (OSM)",
+   "phone": "+43 664 3333332",
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/4627857211",
+   "sources": [
+    "https://www.openstreetmap.org/node/4627857211",
+    "https://www.openstreetmap.org/node/4627857211"
+   ],
+   "coord_source": "OSM node/4627857211 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Phone digits as in OSM."
+  },
+  {
+   "name": "Restaurant Daxer",
+   "village": "Kirchberg in Tirol",
+   "part": "Centre",
+   "lat": 47.4473942,
+   "lon": 12.3153265,
+   "kind": "restaurant",
+   "hours": "We-Mo 17:00-22:00 (OSM)",
+   "phone": "+43 5357 3612",
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/6042844152",
+   "sources": [
+    "https://www.openstreetmap.org/node/6042844152",
+    "https://www.openstreetmap.org/node/6042844152"
+   ],
+   "coord_source": "OSM node/6042844152 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Hofalm Jochberg",
+   "village": "Jochberg",
+   "part": "Sonnfeldweg 2a, at the Wagstättbahn valley station",
+   "lat": 47.3776074,
+   "lon": 12.4181819,
+   "kind": "après",
+   "hours": "To 11 Dec Fri, Sat 19:00-02:00; 12 Dec 2026-1 Apr 2027 Mon, Tue, Sun 10:00-21:00, Wed, Thu 10:00-00:00, Fri, Sat 10:00-02:00",
+   "phone": "+43 664 2208330",
+   "note": "Restaurant and après bar at the gondola base; après daily to mid-April.",
+   "source": "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-hofalm-jochberg-jochberg/",
+   "sources": [
+    "https://www.kitzbuehel.com/en/holiday/kitz-a-z/infrastructure/the-hofalm-jochberg-jochberg/",
+    "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/",
+    "https://www.hofalm.tirol"
+   ],
+   "coord_source": "OSM lift station (Wagstättbahn, node 47.3776074/12.4181819), approx.",
+   "confirm": true,
+   "confirm_note": "Pin is the OSM Wagstättbahn station, not the venue."
+  },
+  {
+   "name": "Affenstadl",
+   "village": "Pass Thurn",
+   "part": "At the Pass Thurn valley station",
+   "lat": null,
+   "lon": null,
+   "kind": "après",
+   "hours": null,
+   "phone": "+43 664 3306409",
+   "note": "Après venue with DJs; belongs to the Panorama Alm group (group number).",
+   "source": "https://www.panoramaalm.net/aussenstellen/",
+   "sources": [
+    "https://www.panoramaalm.net/aussenstellen/",
+    "https://www.kitzbuehel.com/en/lifestyle/nightlife/apres-ski/"
+   ],
+   "coord_source": "none found",
+   "confirm": true,
+   "confirm_note": "Hours not published. No coordinates found."
+  },
+  {
+   "name": "Bräurup",
+   "village": "Mittersill",
+   "part": "Centre",
+   "lat": 47.2800304,
+   "lon": 12.4833605,
+   "kind": "restaurant",
+   "hours": "Daily 11:30-14:00, 17:30-21:30 (OSM)",
+   "phone": "+43 6562 62160",
+   "note": "Restaurant.",
+   "source": "https://www.openstreetmap.org/node/4578092591",
+   "sources": [
+    "https://www.openstreetmap.org/node/4578092591",
+    "https://www.openstreetmap.org/node/4578092591"
+   ],
+   "coord_source": "OSM node/4578092591 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only."
+  },
+  {
+   "name": "Heitzmann Steakhouse & Restaurant",
+   "village": "Mittersill",
+   "part": "Centre",
+   "lat": 47.2814567,
+   "lon": 12.4822604,
+   "kind": "restaurant",
+   "hours": "Mo-Fr 15:00-22:00; Sa-Su 07:00-22:00; closed Tue (OSM, conflicts)",
+   "phone": "+43 6562 6304",
+   "note": "Steakhouse.",
+   "source": "https://www.openstreetmap.org/node/4665454881",
+   "sources": [
+    "https://www.openstreetmap.org/node/4665454881",
+    "https://www.openstreetmap.org/node/4665454881"
+   ],
+   "coord_source": "OSM node/4665454881 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. OSM hours contradict themselves (Tue)."
+  },
+  {
+   "name": "Gasthof Joch'n",
+   "village": "Hollersbach",
+   "part": "Near the Panoramabahn base",
+   "lat": 47.2742344,
+   "lon": 12.4848249,
+   "kind": "restaurant",
+   "hours": null,
+   "phone": null,
+   "note": "Inn near the Hollersbach side.",
+   "source": "https://www.openstreetmap.org/node/8869755011",
+   "sources": [
+    "https://www.openstreetmap.org/node/8869755011",
+    "https://www.openstreetmap.org/node/8869755011"
+   ],
+   "coord_source": "OSM node/8869755011 (no official pin found)",
+   "confirm": true,
+   "confirm_note": "Hours/phone not on an official page; OSM data only. Hours unknown; Panoramabahn base distance not checked."
+  }
+ ],
+ "per_village": {
+  "Kitzbühel": 20,
+  "Kirchberg in Tirol": 14,
+  "Jochberg": 1,
+  "Pass Thurn": 1,
+  "Mittersill": 2,
+  "Hollersbach": 1
+ },
+ "gaps": [
+  "No venue named 's Lokal' or 'Kitzbühel Sportsbar' found in Kitzbühel (only Tony's Sportbar in Kirchberg and Michi's Bar in St. Johann, out of area).",
+  "No Kirchberg 'Pavillon' or 'Royal' found; the Pavillon found is the Hahnenkamm Pavillon in Kitzbühel.",
+  "Aschau: no bars or restaurants found at a lift base; none listed.",
+  "Jochberg: only the Hofalm found; Gasthaus Bärenbichl (OSM, mapped as an area) not added. Pass Thurn base: Affenstadl only.",
+  "Coordinates null for Klausenfalle, Gamsstadl, Affenstadl (no OSM node found).",
+  "Few restaurant opening hours are official; most come from OSM."
+ ],
+ "left_out": [
+  "Mountain venues (Panorama Alm top at Hartkaserlift, Sonnenrast, Schilala at Seidlalm, Streifalm): belong to E3 huts.",
+  "Bar Dreieck Kirchberg: OSM says village bar 13:00-21:00, another page says a tented mountain bar; unresolved, left out.",
+  "Cafés, bakeries, McDonald's, Asian shops, caterers, summer-only places, shops.",
+  "Kitzbühel restaurants beyond a sample (Kitzbühel has many; list is not exhaustive)."
+ ]
 }
