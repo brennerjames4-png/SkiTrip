@@ -60,7 +60,22 @@ OSM_ID = {
 SPLIT = {'Findelbahn (Eja-Sunnegga / Eja-Breitenboden)': [('Findelbahn (Eja-Sunnegga)', 171854364), ('Findelbahn (Eja-Breitenboden)', 28541394)]}
 # Pendulum / two-way glacier lifts the app must also ride top to bottom (lifts_official `rideDown`): Glacier Ride I and II (operator timetable
 # gives a 'last descent' for Ride I; the pass pages sell the MGP to Testa Grigia descent on Ride II) and the Hohtälli-Rote Nase cable car.
-RIDE_DOWN = {'Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise)', 'Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise)', 'Hohtälli-Rote Nase'}
+RIDE_DOWN = {'Matterhorn Express 3.1 (Schwarzsee-Furgg)', 'Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise)', 'Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise)', 'Hohtälli-Rote Nase'}
+# Round 3 (Verifier D2, D4, D5, D7). Altitudes: the operators publish none; rows without both base_m and top_m from a source take the
+# terrain model, so the card must say they are unconfirmed (`alt`). Hours below are facts read on 7 Dec 2026 (see the notes).
+ALT_NOTE = 'Builder: station altitudes (base_m/top_m) are read from the terrain model or OSM, the operator publishes none; unconfirmed.'
+CZ_SRC = 'https://cervinia.it/en/impianti'
+CZ_HRS = {  # cervinia.it/en/impianti, fetched 2026-12-07: two rows named only "Breuil-Plan Maison" (08:30 - 4:50 and 08:45 - 4:00, afternoon digit dropped)
+    'Breuil-Plan Maison II (cable car)': ('08:30', '16:50'), 'Breuil-Plan Maison (gondola)': ('08:45', '16:00')}
+CZ_NOTE = ("Builder: hours read on cervinia.it/en/impianti on 7 Dec 2026 ('08:30 - 4:50' = 16:50). The page prints two rows both named 'Breuil-Plan Maison' "
+           "(08:30-16:50 first, 08:45-16:00 second) without FU/TC; given by page order (cable car FU first, gondola TC second). Not dated: confirm hours.")
+HUT_FIX = {  # the huts' own pages, fetched 2026-12-07 (one fetch each)
+    'Findlerhof': {'hours': 'Daily 11:45\u201316:00, hot kitchen 11:45\u201315:00. Winter season Sat 5 Dec 2026 to Sat 10 Apr 2027.', 'source': 'https://www.findlerhof.ch/',
+                   'confirm': False, 'confirm_fields': [], 'confirm_note': None,
+                   'conflict': 'Own page (findlerhof.ch, read 7 Dec 2026): 11:45-16:00 daily, 5 Dec to 10 Apr. zermatt.swiss said 11:30 in its seasonal line.'},
+    'Chez Vrony': {'hours': 'Daily 11:30\u201316:00 (two table services, booking advised). Winter season 5 Dec 2026 to 11 Apr 2027.', 'source': 'https://chezvrony.ch/',
+                   'confirm_fields': ['website'], 'confirm_note': None,
+                   'conflict': 'Own page (chezvrony.ch, read 7 Dec 2026): daily 11:30-16:00, winter 5 Dec 2026 to 11 Apr 2027. Michelin Guide said 11:30-17:00.'}}
 SAMPLE = 'cervinia.it/en/impianti page state, fetched 2026-12-06 (research/live_sample_cervinia_impianti.json)'
 RUN_FIX = {  # key: fields from the live list sample that the research left empty
     'breuil-cervinia:5': {'name': 'Plan Maison-Cervinia'},
@@ -83,6 +98,12 @@ def main():
         p = RES / (f + '.json'); d = json.loads(p.read_text())
         n = rename(d[rows_key], table, d)
         if f == 'runs_official': n += fix_runs(d)
+        if f == 'huts':
+            for h in d['huts']:
+                fx = HUT_FIX.get(h['name'])
+                if fx and h.get('source') != fx['source']:
+                    h['hours_research'] = h.get('hours'); h['source_research'] = h.get('source'); h.update(fx)
+                    h['sources'] = [fx['source']] + [x for x in h.get('sources', []) if x != fx['source']]; n += 1
         if f == 'lifts_official':
             import copy
             for l in list(d['lifts']):
@@ -100,6 +121,20 @@ def main():
                     l['rideDown'] = True; n += 1
                 if l['name'].startswith('Matterhorn Glacier Ride II') and l.get('closed') != [CLOSURE]:
                     l['closed'] = [CLOSURE]; n += 1
+            by = {x['name']: x for x in d['lifts']}
+            e32 = by.get('Matterhorn Express 3.2 (Furgg-Trockener Steg)'); e31 = by.get('Matterhorn Express 3.1 (Schwarzsee-Furgg)')
+            if e32 and e31 and not e31.get('closes') and e32.get('closes'):   # one timetable row 'Schwarzsee - Trockener Steg' covers 3.1 and 3.2
+                import copy
+                e31['opens'] = e32['opens']; e31['closes'] = copy.deepcopy(e32['closes'])
+                e31.setdefault('notes', []).append('Builder: hours are those of the combined timetable row Schwarzsee - Trockener Steg (same as 3.2).'); n += 1
+            for nm, (o, c) in CZ_HRS.items():
+                l = by.get(nm)
+                if l and not l.get('closes'):
+                    l['opens'] = o; l['closes'] = [{'from': l['season']['from'], 'to': l['season']['to'], 'opens': o, 'time': c, 'note': CZ_NOTE}]
+                    l['confirm'] = True; l['confirm_note'] = ((l.get('confirm_note') or '') + ' ' + CZ_NOTE).strip(); n += 1
+            for l in d['lifts']:
+                if (l.get('base_m') is None or l.get('top_m') is None or 'unconfirmed' in str(l.get('altitude_source') or '')) and ALT_NOTE not in str(l.get('confirm_note') or ''):
+                    l['confirm'] = True; l['confirm_note'] = ((l.get('confirm_note') or '') + ' ' + ALT_NOTE).strip(); n += 1
         if n:
             d.setdefault('builder_edits', []).append(f'prep_research.py: {n} edits (sub_area names to region.json areas; Glacier Ride II closure)')
             p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n')

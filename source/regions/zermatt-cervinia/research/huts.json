@@ -9,27 +9,28 @@
       "lat": 46.01094,
       "lon": 7.76435,
       "ele_m": 2052,
-      "hours": "Daily 11:45–16:00 (weekly table); the seasonal line says 11:30–16:00 every day from 28 Nov 2026 to 10 Apr 2027.",
+      "hours": "Daily 11:45–16:00, hot kitchen 11:45–15:00. Winter season Sat 5 Dec 2026 to Sat 10 Apr 2027.",
       "phone": "+41 27 967 25 88",
       "website": "",
       "apres": false,
       "note": "Findeln hamlet restaurant right beside the Findeln ski run, Matterhorn terrace, table booking offered.",
       "near": "Findeln run (Sunnegga to Zermatt)",
       "on_official_map": null,
-      "source": "https://zermatt.swiss/en/p/findlerhof-01tVj000005Dp6iIAC",
+      "source": "https://www.findlerhof.ch/",
       "sources": [
+        "https://www.findlerhof.ch/",
         "https://zermatt.swiss/en/p/findlerhof-01tVj000005Dp6iIAC",
         "https://www.openstreetmap.org/"
       ],
       "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-      "conflict": "Weekly table says 11:45, seasonal line says 11:30 on zermatt.swiss. Switzerland Tourism gives 10:00–17:00 (Tue 09:00).",
-      "confirm": true,
-      "confirm_fields": [
-        "hours"
-      ],
+      "conflict": "Own page (findlerhof.ch, read 7 Dec 2026): 11:45-16:00 daily, 5 Dec to 10 Apr. zermatt.swiss said 11:30 in its seasonal line.",
+      "confirm": false,
+      "confirm_fields": [],
       "name_ascii": "Findlerhof",
-      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
-      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+      "confirm_note": null,
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn",
+      "hours_research": "Daily 11:45–16:00 (weekly table); the seasonal line says 11:30–16:00 every day from 28 Nov 2026 to 10 Apr 2027.",
+      "source_research": "https://zermatt.swiss/en/p/findlerhof-01tVj000005Dp6iIAC"
     },
     {
       "name": "Enzian",
@@ -59,28 +60,30 @@
       "lat": 46.01176,
       "lon": 7.76751,
       "ele_m": 2094,
-      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "hours": "Daily 11:30–16:00 (two table services, booking advised). Winter season 5 Dec 2026 to 11 Apr 2027.",
       "phone": "+41 27 967 25 52",
       "website": "",
       "apres": false,
       "note": "Well-known Findeln restaurant with its own farm products and a Michelin Guide entry. Booking is wise.",
       "near": "Findeln run",
       "on_official_map": null,
-      "source": "https://zermatt.swiss/en/p/chez-vrony-01tVj000005DnTCIA0",
+      "source": "https://chezvrony.ch/",
       "sources": [
+        "https://chezvrony.ch/",
         "https://zermatt.swiss/en/p/chez-vrony-01tVj000005DnTCIA0",
         "https://www.openstreetmap.org/"
       ],
       "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-      "conflict": "Switzerland Tourism says daily 11:30–16:00, Michelin Guide says 11:30–17:00. zermatt.swiss lists no hours.",
+      "conflict": "Own page (chezvrony.ch, read 7 Dec 2026): daily 11:30-16:00, winter 5 Dec 2026 to 11 Apr 2027. Michelin Guide said 11:30-17:00.",
       "confirm": true,
       "confirm_fields": [
-        "hours",
         "website"
       ],
       "name_ascii": "Chez Vrony",
-      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
-      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+      "confirm_note": null,
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn",
+      "hours_research": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "source_research": "https://zermatt.swiss/en/p/chez-vrony-01tVj000005DnTCIA0"
     },
     {
       "name": "Adler Hitta",
@@ -1350,6 +1353,7 @@
   ],
   "ah_decisions": [],
   "builder_edits": [
-    "prep_research.py: 29 edits (sub_area names to region.json areas; Glacier Ride II closure)"
+    "prep_research.py: 29 edits (sub_area names to region.json areas; Glacier Ride II closure)",
+    "prep_research.py: 2 edits (sub_area names to region.json areas; Glacier Ride II closure)"
   ]
 }
