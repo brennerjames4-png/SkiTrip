@@ -65,3 +65,15 @@ Météo-France API account, take fresh BRA fixtures through the API instead. The
 Changes: SLF: of the 133 bulletins only those for the regions listed were kept, each unchanged. Euregio: only the bulletin covering AT-07-12/13 kept, unchanged. IT-23: unchanged file.
 | `ischgl-samnaun-calm.json` | same bulletins as `test-at-ch-calm.json` (a copy so the area can be opened with `?dev=1&cond=ischgl-samnaun-calm`) | 2026-12-06T16:00Z (both) | 2 | AT-07-12 "Silvretta East", AT-07-13 "Samnaun Mountains" (Euregio), CH-7121 "Samnaun" (SLF) | same as `test-at-ch-calm.json` |
 | `zermatt-cervinia-calm.json` | the real 6 Dec 2026 bulletins, cut from `slf-caamlv6.json` and `it23-caamlv6.json` (unchanged bulletins) so the area opens with `?dev=1&cond=zermatt-cervinia-calm` | 2026-12-06T16:00Z (SLF), 2026-12-06T23:00Z (AINEVA) | 2 | CH-4222, CH-4224, IT-23-AO-20, IT-23-AO-24 | same sources as those two files |
+
+## West areas Phase 0 (7 Dec 2026, docs/areas-west/AVALANCHE.md)
+
+| Fixture | Valid (ski day) | Issued | Max danger | Region IDs in file | Source URL |
+|---|---|---|---|---|---|
+| `ad-sma-eaws-2026-02-17.json` | 2026-02-17 (valid 16 Feb 16:00 to 17 Feb 15:59 local) | `publicationTime` 2026-02-16T00:00+01:00 (a date only) | 4 in AD-01, 3 in AD-02/AD-03 | AD-01, AD-02, AD-03 (SMA, Andorra) | https://static.avalanche.report/eaws_bulletins/2026-02-17/2026-02-17-AD.json |
+| `ad-sma-eaws-2026-12-07.json` | 2026-12-07 (pre-season) | 2026-12-06T00:00+01:00 | `no_snow` everywhere (the source XML says idstate 0) | AD-01, AD-02, AD-03 | https://static.avalanche.report/eaws_bulletins/2026-12-07/2026-12-07-AD.json |
+| `fr-west-2026-12-07.json` | 2026-12-07 | 2026-12-06T16:00+01:00 | FR-03 2 (moderate above, low below), FR-12 1 | FR-03 Mont-Blanc (Chamonix), FR-12 Grandes-Rousses (Alpe d'Huez) | https://static.avalanche.report/eaws_bulletins/2026-12-07/2026-12-07-FR.json |
+| `test-ad.region.json`, `test-bg.region.json` | fixture areas for Andorra and Bulgaria, both not rated (no `avalanche` key) | | | | |
+| `test-alpe-fr12.region.json` | fixture area on FR-12 (`meteofrance`) | | | | |
+
+Changes: the two AD files are unchanged. FR: of the 35 bulletins only the two covering FR-03 and FR-12 were kept, each unchanged. The AD files are kept to prove why no Andorra source is wired (the 24 h gate), not as bulletins the app shows.

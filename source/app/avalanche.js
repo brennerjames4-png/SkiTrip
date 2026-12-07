@@ -63,6 +63,8 @@ const Avalanche=(()=>{
   // tendency). Never files.data.gouv.fr (robots.txt disallows it). A Météo-France API adapter would plug in here: a source
   // 'meteofrance-api' with urls() for DonneesPubliquesBRA (key from the Neon Function's environment) and a parse step from the
   // BRA XML (CARTOUCHERISQUE/RISQUE, PENTE, SitAvalTyp) into the same compact bulletin shape as parse() below.
+  // The aggregate carries the French massifs only: no Andorre (massif 71) and no AD- ids, so Andorra is not ours to read here
+  // (Andorra's own EAWS ids AD-01..03 come from SMA, not used: docs/areas-west/AVALANCHE.md).
   meteofrance:{name:'Météo-France (BRA)',prose:false,ids:/^FR-/,
    urls:(now,tz)=>{const d=ymd(now,tz);return[`https://static.avalanche.report/eaws_bulletins/${d}/${d}-FR.json`,`https://static.avalanche.report/eaws_bulletins/${addDay(d,1)}/${addDay(d,1)}-FR.json`]},
    issuer:()=>'Météo-France',link:()=>'https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche',
@@ -76,8 +78,9 @@ const Avalanche=(()=>{
    issuer:()=>'WSL Institute for Snow and Avalanche Research SLF',link:()=>'https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/',
    lic:{name:'CC BY 4.0',url:'https://www.slf.ch/en/services-and-products/slf-data-service/'},
    credit:'Avalanche bulletin: WSL Institute for Snow and Avalanche Research SLF (www.slf.ch), CC BY 4.0, shown unchanged; not endorsed by them.'}};
- // names for regions a feed gives without one (the EAWS aggregate's French massifs)
- const RNAME={'FR-06':'Haute-Tarentaise','FR-09':'Maurienne','FR-10':'Vanoise','FR-11':'Haute-Maurienne'};
+ // names for regions a feed gives without one (the EAWS aggregate's French massifs; names as regions.avalanches.org gives them).
+ // FR-03 Chamonix (all four areas), FR-12 Alpe d'Huez: docs/areas-west/AVALANCHE.md
+ const RNAME={'FR-06':'Haute-Tarentaise','FR-09':'Maurienne','FR-10':'Vanoise','FR-11':'Haute-Maurienne','FR-03':'Mont-Blanc','FR-12':'Grandes-Rousses'};
  const srcList=s=>Array.isArray(s)?s:s?[s]:[];
  // which of the area's listed feeds covers a region ID (Arlberg uses two, Ischgl–Samnaun euregio + slf): the one whose `ids`
  // own it, else null = no bulletin for that region (fail closed: the area shows "No current avalanche bulletin")
