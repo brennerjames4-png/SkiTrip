@@ -28,3 +28,43 @@ Result: **PASS.** No regressions. The 4 known `pg` failures are the only failing
 - Playwright and three.js are read from existing installs (the `five-foundation` worktree's `tests/areas/node_modules` and the main checkout's `mobile/node_modules`). Nothing was copied into this worktree, and nothing was committed.
 - Port 8701 was used for the perf_verify server and for the screenshot server (pinned by a `sitecustomize.py` in the scratchpad, as AT05 did). No other port was used.
 - Not run, per the brief: `perf_bench`. Not checked: the iOS app build, the live areas' DB-side data (`pg` tests need a throwaway Postgres).
+
+## QA (H) Merge 2: Obertauern
+
+Checked 7 Dec 2026 by agent H (QA/Regression), worktree `.worktrees/areas-austria-italy`, branch `release/areas-austria-italy`, head `0c0679a` (Obertauern merged, hidden). Nothing in the code was changed. Scratch copies, logs and scripts live in the agent's scratchpad (`/private/tmp/claude-501/s/794433453381/scratchpad/h2m2`), not in the repo. Baseline: the Merge 1 state, `e09ac51`.
+
+Result: **PASS.** No regressions. The 4 known `pg` failures and 4 expected copy-sync failures are the only failing tests. The 13 new Obertauern tests pass, perf_verify shows the same 24 PASS and 2 known FAIL, and both Merge 1 screenshot diffs are 0.000%.
+
+| # | Check | Command | Expected | Result | Verdict |
+|---|---|---|---|---|---|
+| 1a | Per-file test run (30 files, `node --test <file>` each) | loop over `find tests -name '*.test.mjs'` | 217 tests incl. 13 new Obertauern (8 areas + 5 live); 4 known `pg` fails; the 4 copy-sync fails; 1 skipped | 217 tests, 208 pass, 8 fail, 1 skipped (per-file sums; the 13 new tests all pass) | PASS (see failure list below) |
+| 1b | Combined run, as Merge 1 | `node --test $(find tests -name '*.test.mjs')` | same totals as 1a | 217 tests, 208 pass, 8 fail, 1 skipped. Ran to the end; no early abort | PASS |
+| 1c | New Obertauern tests | `node --test tests/areas/obertauern.test.mjs` and `tests/live/obertauern.test.mjs` | all pass | areas 8/8 pass; live 5/5 pass | PASS |
+| 1d | Delta vs Merge 1 (204 / 199 / 4 / 1) | arithmetic | +13 tests, +13 pass from Obertauern, -4 pass from the copy-sync fails (net +9 pass), +4 fail | 217 = 204 + 13; 208 = 199 + 13 - 4; 8 = 4 + 4; skipped 1 = 1 | PASS |
+| 1e | Failure list, by name | per-file logs | only the known ones | see below | PASS |
+| 2a | Conditions copy | `node db/sync_conditions.mjs --check` | exit 0 | exit 1, "db/api/index.mjs: conditions copy is out of date" | EXPECTED (see note) |
+| 2b | Live parsers copy | `node db/sync_live_parsers.mjs --check` | exit 1 now (Obertauern adapter) | exit 1, "live_parsers.js copy is out of date" | EXPECTED |
+| 2c | Wx copy | `node db/sync_wx.mjs --check` | exit 0 | exit 1, "weather areas copy is out of date" | EXPECTED (see note) |
+| 2d | What the sync would change | run the three syncs in a scratch `git archive` copy only (never in the worktree), diff against the committed copy | only Obertauern additions | `WX_AREAS` and `COND_AREAS` gain only `obertauern` (no existing key changed); `live_parsers` gains the `obertauern()` parser and its registration; 10 `obertauern` tokens added to `db/api/index.mjs` | PASS |
+| 3 | perf_verify on the built page | Scratch copy of `HEAD` (`git archive`), `python3 source/pipeline/assemble.py` there (one warning, below), `python3 -m http.server 8701` there, then `PW=<five-foundation playwright-core/index.mjs> THREE_JS=<main mobile three.min.js> PAGE=http://127.0.0.1:8701/index.html node source/pipeline/perf_verify.mjs aust-obertauern` (perf_bench not run) | 24 PASS, 2 known FAIL | 24 PASS. 2 FAIL, both known: "pin label shown" (info only) and "route focus fades and boldens runs" (`bold: 0`). "no page errors" PASS | PASS |
+| 3b | Assembled build | `assemble.py` output | builds | builds. One warning, same as Merge 1: `sella-ronda`, live source `odhdss` has no adapter in `status.js` | PASS (note) |
+| 4a | Campiglio overview, desktop + iPhone, vs `before/campiglio/` | `OUT_DIR=<scratch> PYTHONPATH=<sitecustomize pinning shot server to 8701> ONLY=overview J=1 python3 source/test/phase0_shots.py cg-rerun` (scratch copy), then `python3 source/test/pdiff.py <new> docs/areas-austria-italy/screens/before/campiglio` | 0.000% (exact-equal 100%) | desktop-overview 0.000%, exact-equal 100.00%, max 0. mobile-overview 0.000%, exact-equal 100.00%, max 0 | PASS |
+| 4b | Les 3 Vallées overview, desktop + iPhone, vs `before/les-3-vallees/` | same harness with `"" "?region=les-3-vallees"` | 0.000% | desktop-overview 0.000%, exact-equal 100.00%, max 0. mobile-overview 0.000%, exact-equal 100.00%, max 0 | PASS |
+| 5 | Data files byte-identical to Merge 1 (`e09ac51`) | `git diff --name-only e09ac51 HEAD -- source/regions` | only `source/regions/obertauern/` and `source/regions/*/research/` | 57 files: 30 under `source/regions/obertauern/`, 9 each under `cortina-dampezzo/research/`, `soelden/research/`, `zell-am-see-kaprun/research/`. Nothing else in `source/regions/` | PASS |
+| 5b | Everything else changed since `e09ac51` | `git diff --name-only e09ac51 HEAD` outside `source/regions/` | named docs, tests and app files only | `source/app/live_parsers.js`, `source/app/status.js` (the Obertauern live adapter); `tests/areas/obertauern.test.mjs`; `tests/live/obertauern.test.mjs`; `tests/conditions/fixtures/obertauern-calm.json`; `tests/live/fixtures/` (Obertauern); `docs/areas-austria-italy/screens/obertauern/` and docs | PASS |
+
+### Failures, by name (all 8 are known)
+- `tests/areas/catalogue.test.mjs`, `tests/groups/groups.test.mjs`, `tests/live/daily.test.mjs`, `tests/strava/server.test.mjs`: `Cannot find package 'pg'` (DB-only, known from Merge 1).
+- `tests/conditions/api.test.mjs`: "db/api/index.mjs carries an up-to-date copy of snowrules.js, avalanche.js and the areas' avalanche settings". Expected: copy-sync.
+- `tests/conditions/foundation.test.mjs`: "trip API copy is in sync (slf, per-source IDs)". Expected: copy-sync.
+- `tests/live/live.test.mjs`: "the trip API carries the current copy of live_parsers.js". Expected: copy-sync (Obertauern live adapter).
+- `tests/weather/api.test.mjs`: "the trip API carries the current copy of wxpoint.js and the areas' weather points". Expected: copy-sync (Obertauern weather point).
+
+No other test failed. Nothing new.
+
+### Notes
+- The three sync `--check` runs are expected to fail until the joint Check re-syncs the generated copies. Merge 1 had all three at exit 0. Now `live_parsers` (Obertauern adapter), `wxpoint`/weather areas and conditions (Obertauern `region.json` avalanche and weather points) are out of date. Nothing was synced: the worktree's `db/api/index.mjs` is unchanged.
+- The combined run does not abort here, as Merge 1 found. Per-file totals are reported too, per the brief.
+- The shot harness and perf_verify both ran from the scratch copy, so the worktree's `source/app/index.html`, `source/shots/` and `git status` were never touched. Playwright is read from the `five-foundation` worktree and three.js from the main checkout's `mobile/node_modules` (symlinked into the scratch copy; nothing copied into the worktree). The scratch copy's `source/.venv` points at the existing `venv313`.
+- Port 8701 was used for the perf_verify server and, pinned by a `sitecustomize.py` in the scratchpad, for the screenshot server. The server was stopped before the screenshot runs. No other port was used.
+- Not run, per the brief: `perf_bench`. Not checked: the iOS app build, the live areas' DB-side data (`pg` tests need a throwaway Postgres).
