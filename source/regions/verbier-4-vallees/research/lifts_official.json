@@ -1,0 +1,3019 @@
+{
+ "area": "verbier-4-vallees",
+ "checked": "2026-12-07",
+ "timezone": "Europe/Zurich",
+ "currency": "CHF",
+ "method": "Verbier, La Tzoumaz, Bruson, Mont-Fort/Gentianes and the Verbier beginner sector: operator's winter 2026/27 opening-hours PDF (verbier4vallees.ch, read 7 Dec 2026 as images, column spans checked by eye). Siviez, Nendaz (Tracouet), Veysonnaz: nendaz.ch winter lifts schedule (NV Remontées Mécaniques, read 7 Dec 2026). Thyon: thyon.ch homepage general hours only (per-lift timetable not found). Lengths and seats: skiresort.com list (aggregator, 65 current lifts; skiresort says 68 in another listing). No official altitude per lift was found anywhere; all base_m/top_m are null except three carpets from the operator live page (builder fills from terrain/OSM). Robots.txt of verbier4vallees.ch, nendaz.ch, thyon.ch, veysonnaz.ch read: nothing relevant disallowed.",
+ "count": {
+  "lifts_in_file": 65,
+  "by_sub_area": {
+   "Le Châble–Verbier (valley access)": 1,
+   "Verbier–Les Ruinettes": 11,
+   "Gentianes–Mont-Fort": 4,
+   "Savoleyres–La Tzoumaz": 7,
+   "Bruson": 4,
+   "Verbier Station (beginner sector)": 6,
+   "Siviez (Nendaz)": 6,
+   "Siviez (Nendaz)–Veysonnaz": 1,
+   "Nendaz (Tracouet)": 7,
+   "Veysonnaz": 7,
+   "Thyon": 11
+  },
+  "by_type": {
+   "gondola": 16,
+   "chair": 16,
+   "cable car": 4,
+   "drag": 29
+  },
+  "official_totals": {
+   "skiresort_current_lifts_listed": 65,
+   "skiresort_summary_other_listing": "68 (per the brief); 74 SnowStash; 82 OnTheSnow; 92 seeverbier: totals disagree",
+   "note": "File rows (65) follow the operators' hour pages, not skiresort rows; a few skiresort rows (Tapis de Siviez, Slow Vallon, Col des Gentianes naming) have no or uncertain match, see gaps. Combined lifts (Greppon Blanc 1&2, Bambino 1&2) are one row each."
+  }
+ },
+ "pass_model": {
+  "verbier_la_tzoumaz_pass": "Verbier + La Tzoumaz–Savoleyres sectors (+ Châble–Verbier gondola). Day CHF 86 adult (operator prices page 2026/27). Season on that page 12 Dec 2026 - 25 Apr 2027 for the pass; lifts start 5 Dec per PDF (start-of-season ticket CHF 69).",
+  "bruson_pass": "Separate Bruson pass CHF 63/day, 12 Dec 2026 - 4 Apr 2027 (operator price page). seeverbier.com says the Verbier–La Tzoumaz pass covers Bruson: conflict; operator page wins, confirm.",
+  "four_vallees_pass": "Whole area incl. Mont-Fort, Nendaz, Siviez, Veysonnaz, Thyon (seeverbier.com; operator page does not list coverage per lift: confirm). Day CHF 94, 12 Dec 2026 - 18 Apr 2027.",
+  "sources": [
+   "https://verbier4vallees.ch/en/useful-information/prices-winter",
+   "https://www.seeverbier.com/ski-passes/"
+  ]
+ },
+ "seasons": {
+  "verbier_la_tzoumaz": "5 Dec 2026 - 25 Apr 2027 (PDF); partial early opening 7 Nov (weekends, Verbier) and 28 Nov (Attelas-Ruinettes) - 'dates to note' page",
+  "four_vallees_incl_mont_fort": "12 Dec 2026 - 18 Apr 2027 (PDF: Gentianes–Mont-Fort and Tortin-Chassoure)",
+  "bruson": "12 Dec 2026 - 4 Apr 2027 (PDF)",
+  "nendaz_siviez_veysonnaz": "first pistes 28-29 Nov 2026 (Siviez Plan du Fou/Tortin gondola, Veysonnaz Ours/Cheminée), daily from 5 Dec, Mont-Fort link 12 Dec, full opening 19 Dec; Nendaz page hours to 11 Apr (Tracouet to 9 Apr, Tortin to 18 Apr)",
+  "thyon": "5 Dec 2026 - 11 Apr 2027 daily (thyon.ch); skiinfo.fr says 4 Dec - 11 Apr: conflict, operator wins",
+  "all_dates_snow_dependent": "PDF: openings may be delayed and closings brought forward",
+  "sources": [
+   "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "https://verbier4vallees.ch/en/useful-information/news/dates-to-note_news_2074437",
+   "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "https://www.thyon.ch"
+  ]
+ },
+ "lifts": [
+  {
+   "num": 100,
+   "name": "Le Châble–Verbier",
+   "sub_area": "Le Châble–Verbier (valley access)",
+   "region": "Le Châble (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Châble-Verbier (operator list says cable car; skiresort says 4-seat gondola)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2336,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "05:10",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-25",
+     "opens": "05:10",
+     "time": "23:55"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Valley access from Le Châble train station. Same hours 05:10-23:55 all season (PDF).",
+    "Closed for maintenance Tue 8 Dec 2026 from 21:15, resumes Wed 9 Dec 05:15; TMR replacement buses meanwhile (operator news)."
+   ],
+   "closed": [
+    {
+     "from": "2026-12-08",
+     "to": "2026-12-09",
+     "note": "Maintenance: closed from 21:15 on 8 Dec, reopens 05:15 on 9 Dec 2026; replacement buses"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "Operator names it 'cable car', skiresort lists a 4-seat gondola (2001): type and seats unconfirmed. Altitudes null."
+  },
+  {
+   "num": 101,
+   "name": "Médran 4",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Médran 4 (not in skiresort list; live page shows 'Barnes Line' with identical hours)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1431,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 10,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Probably the Barnes Line gondola (operator live page lists 'Barnes Line' 08:45-16:15 and not 'Médran 4'); length and seats are Barnes Line's from skiresort."
+   ],
+   "confirm": true,
+   "confirm_note": "Name match Médran 4 = Barnes Line unconfirmed; length/seats are from that guess."
+  },
+  {
+   "num": 102,
+   "name": "Médran 2",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Médran 2",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1650,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Live page 7 Dec 2026: closed (not yet running)."
+   ]
+  },
+  {
+   "num": 104,
+   "name": "Funispace",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Funispace (funitel)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1561,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 30,
+   "ride_min": null,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "08:50",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "opens": "08:50",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Funitel, 30 seats (skiresort)."
+   ]
+  },
+  {
+   "num": 116,
+   "name": "Lac des Vaux 1",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-chair lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 599,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 118,
+   "name": "Lac des Vaux 2",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-chair lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 735,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 6,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-18",
+     "opens": "09:15",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Built 2025 (skiresort)."
+   ]
+  },
+  {
+   "num": 112,
+   "name": "Les Attelas",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-chair lift (live page)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Length/seats not matched to a skiresort row (name 'Attelas' absent there)."
+  },
+  {
+   "num": 107,
+   "name": "Mayentzet",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-chair bubble",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1480,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 6,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Live page 7 Dec 2026: closed."
+   ]
+  },
+  {
+   "num": 113,
+   "name": "Chaux-Express",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Télémixte (gondola/chair)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1826,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 8,
+   "ride_min": null,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "08:50",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "opens": "08:50",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Combined 6-chair/8-cabin per skiresort."
+   ]
+  },
+  {
+   "num": 114,
+   "name": "La Chaux 2",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-chair lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Length not matched (possibly La Chaux–Col Brunet, 1096 m, 6 seats, skiresort)."
+  },
+  {
+   "num": 106,
+   "name": "Mont-Gelé",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": "Cable car",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 871,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 45,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-04-18",
+     "opens": "09:15",
+     "time": "15:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass (confirm)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Pass coverage for Mont-Gelé not stated on the operator page."
+  },
+  {
+   "num": 119,
+   "name": "Tortin–Chassoure",
+   "sub_area": "Verbier–Les Ruinettes",
+   "region": "Verbier (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Tortin-Chassoure (type not stated; skiresort has 'Chassoure' 8-gondola)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2268,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 8,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-04-18",
+     "opens": "09:15",
+     "time": "16:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass (confirm)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Identity with skiresort 'Chassoure' gondola (8 seats, 2268 m) is a guess."
+  },
+  {
+   "num": 1,
+   "name": "Tortin–Gentianes",
+   "sub_area": "Gentianes–Mont-Fort",
+   "region": "Verbier (CH)",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": "Cable car (Nendaz page: Tortin-Gentianes cable car)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 3328,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 115,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "15:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass (Mont-Fort/Gentianes sector; operator price page does not state coverage per sector: confirm)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Last-ride times: 15:30 until 12 Feb, 16:00 from 13 Feb (Nendaz page agrees)."
+   ],
+   "confirm": true,
+   "confirm_note": "Skiresort row 'Col des Gentianes' (115 seats, 3328 m) is a name guess for this lift; 'Jumbo' (150 seats, 2505 m) the other: assignment unconfirmed."
+  },
+  {
+   "num": 3,
+   "name": "Jumbo",
+   "sub_area": "Gentianes–Mont-Fort",
+   "region": "Verbier (CH)",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": "Cable car",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2505,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 150,
+   "ride_min": null,
+   "opens": "09:05",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "09:05",
+     "time": "15:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "opens": "09:05",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass (Mont-Fort/Gentianes sector; operator price page does not state coverage per sector: confirm)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Large cable car (150 seats per skiresort)."
+   ],
+   "confirm": true,
+   "confirm_note": "Skiresort length/seats vs 'Tortin–Gentianes' assignment unconfirmed (see lift 1)."
+  },
+  {
+   "num": 2,
+   "name": "Mont-Fort",
+   "sub_area": "Gentianes–Mont-Fort",
+   "region": "Verbier (CH)",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": "Cable car (to 3,330 m)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1425,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 45,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "09:15",
+     "time": "15:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "opens": "09:15",
+     "time": "15:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass (Mont-Fort/Gentianes sector; operator price page does not state coverage per sector: confirm)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Top of the 4 Vallées at 3,330 m; Mont 4 Zipline starts here (operator).",
+    "Nendaz page: 'No connection to Verbier' text at start of season; sector opens 12 Dec."
+   ]
+  },
+  {
+   "num": 6,
+   "name": "Gentianes",
+   "sub_area": "Gentianes–Mont-Fort",
+   "region": "Verbier (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lift (J-bar)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 412,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "09:15",
+     "time": "15:45"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "opens": "09:15",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass (Mont-Fort/Gentianes sector; operator price page does not state coverage per sector: confirm)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 201,
+   "name": "La Tzoumaz–Savoleyres (La Tzoumaz)",
+   "sub_area": "Savoleyres–La Tzoumaz",
+   "region": "La Tzoumaz (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Cable car (live page: La Tzoumaz-Savoleyres)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2782,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 8,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-04-18",
+     "opens": "08:45",
+     "time": "16:30",
+     "note": "Slopes closed: runs only for the connection (footnote 4)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 208,
+   "name": "Esserts–Planards–Savoleyres",
+   "sub_area": "Savoleyres–La Tzoumaz",
+   "region": "La Tzoumaz (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Esserts-Planard-Savoleyres (new combined lift)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1265,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 10,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "Opening date depends on construction progress (footnote 5)"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-04-18",
+     "opens": "08:45",
+     "time": "16:30",
+     "note": "Slopes closed: runs only for the connection (footnote 4)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": true,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Skiresort lists two new lifts here: Les Esserts-Les Planards (2026, 10 seats, 1265 m) and Les Planards–Savoleyres (2025, 6/10 combined, 1440 m). The PDF has one line, 208."
+   ],
+   "confirm": true,
+   "confirm_note": "New 2026/27: opening date depends on construction; one PDF line vs two skiresort lifts; length is the Esserts-Planards leg only."
+  },
+  {
+   "num": 205,
+   "name": "Le Nord",
+   "sub_area": "Savoleyres–La Tzoumaz",
+   "region": "La Tzoumaz (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-chair lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1122,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 6,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 204,
+   "name": "Taillay",
+   "sub_area": "Savoleyres–La Tzoumaz",
+   "region": "La Tzoumaz (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-chair lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1413,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:15",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:15",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 207,
+   "name": "La Tournelle",
+   "sub_area": "Savoleyres–La Tzoumaz",
+   "region": "La Tzoumaz (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "Chairlift (2 seats per skiresort)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 811,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 2,
+   "ride_min": null,
+   "opens": "09:05",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "09:05",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:05",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 203,
+   "name": "Les Etablons",
+   "sub_area": "Savoleyres–La Tzoumaz",
+   "region": "La Tzoumaz (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "Chairlift (2 seats per skiresort)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1448,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 2,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "Peak periods and weekends only (footnote 2)"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30",
+     "note": "Peak periods and weekends only (footnote 2)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Runs only at peak periods and weekends."
+   ]
+  },
+  {
+   "num": 202,
+   "name": "Tapis Tzoumaz",
+   "sub_area": "Savoleyres–La Tzoumaz",
+   "region": "La Tzoumaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Magic carpet (carpet/conveyor, kind drag)",
+   "base_m": 1647,
+   "top_m": 1665,
+   "altitude_source": "https://verbier4vallees.ch/en/useful-information/live-information-winter",
+   "length_m": 98,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:15",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:15",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Built 2013, 98 m, base 1,647 m / top 1,665 m, 800 per hour (operator live page)."
+   ]
+  },
+  {
+   "num": 500,
+   "name": "Châble–Bruson",
+   "sub_area": "Bruson",
+   "region": "Bruson (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Gondola (Le Châble-Mayens de Bruson per skiresort)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2592,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 8,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Bruson pass (CHF 63 day) or 4 Vallées pass (operator price page; seeverbier says the Verbier–La Tzoumaz pass covers Bruson: conflict, official wins)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Runs from Le Châble station up to Bruson. Bruson sector 12 Dec 2026 - 4 Apr 2027 (PDF and price page)."
+   ],
+   "confirm": true,
+   "confirm_note": "Last descent from Bruson to Le Châble not published separately; assumed the lift's close time: confirm."
+  },
+  {
+   "num": 501,
+   "name": "Moay",
+   "sub_area": "Bruson",
+   "region": "Bruson (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Lift (type not stated)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 483,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Bruson pass (CHF 63 day) or 4 Vallées pass (operator price page; seeverbier says the Verbier–La Tzoumaz pass covers Bruson: conflict, official wins)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Skiresort has Moay J-bar (483 m) and 'Moay Pasay' chair: assignment of Moay vs La Pasay unconfirmed."
+  },
+  {
+   "num": 502,
+   "name": "La Pasay",
+   "sub_area": "Bruson",
+   "region": "Bruson (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "Lift (type not stated)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1485,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 6,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Bruson pass (CHF 63 day) or 4 Vallées pass (operator price page; seeverbier says the Verbier–La Tzoumaz pass covers Bruson: conflict, official wins)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Assumed = skiresort 'Moay Pasay' 6-chair bubble (1485 m): unconfirmed."
+  },
+  {
+   "num": 503,
+   "name": "Grand-Tsai",
+   "sub_area": "Bruson",
+   "region": "Bruson (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Lift (J-bar per skiresort)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 617,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "09:15",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "opens": "09:15",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Bruson pass (CHF 63 day) or 4 Vallées pass (operator price page; seeverbier says the Verbier–La Tzoumaz pass covers Bruson: conflict, official wins)",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 303,
+   "name": "Les Esserts",
+   "sub_area": "Verbier Station (beginner sector)",
+   "region": "Verbier (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Ski lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 393,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Live page 7 Dec 2026: closed. Sector depends on snow (footnote 6)."
+   ]
+  },
+  {
+   "num": 304,
+   "name": "Tapis Les Esserts",
+   "sub_area": "Verbier Station (beginner sector)",
+   "region": "Verbier (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Magic carpet (carpet/conveyor, kind drag)",
+   "base_m": 1613,
+   "top_m": 1629,
+   "altitude_source": "https://verbier4vallees.ch/en/useful-information/live-information-winter",
+   "length_m": 120,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": 2.8,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Built 2024, 120 m, travel 2'50\", 1,300/h (live page)."
+   ]
+  },
+  {
+   "num": 302,
+   "name": "Le Rouge",
+   "sub_area": "Verbier Station (beginner sector)",
+   "region": "Verbier (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Ski lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 700,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": 305,
+   "name": "Tapis du Rouge",
+   "sub_area": "Verbier Station (beginner sector)",
+   "region": "Verbier (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Magic carpet (carpet/conveyor, kind drag)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Length not found."
+  },
+  {
+   "num": 301,
+   "name": "Télécorde Mayentzet",
+   "sub_area": "Verbier Station (beginner sector)",
+   "region": "Verbier (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Rope tow",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Length not found; type from the name."
+  },
+  {
+   "num": 300,
+   "name": "Les Moulins",
+   "sub_area": "Verbier Station (beginner sector)",
+   "region": "Verbier (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Ski lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 318,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30",
+     "note": "Lunch break 12:30-13:15 as printed (confirm)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "Verbier–La Tzoumaz pass or 4 Vallées pass",
+   "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+   "sources": [
+    "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [],
+   "lunch_break": "12:30-13:15 (as printed; confirm)",
+   "confirm": true,
+   "confirm_note": "Printed '12.30 am' is read as 12:30 pm (lunch break); starts 19 Dec 2026 (footnote 3)."
+  },
+  {
+   "num": null,
+   "name": "Siviez–Plan du Fou",
+   "sub_area": "Siviez (Nendaz)",
+   "region": "Siviez (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Gondola (8 seats per skiresort 'Siviez' 2013)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1870,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 8,
+   "ride_min": 6,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Weekends only until 5 Dec; daily from then (Nendaz page). Opens with first pistes 28-29 Nov 2026.",
+    "Last ride for Siviez-Nendaz connection: 16:15.",
+    "Operator verbier4vallees.ch calls 'Siviez - Plan du Fou' the 8-seat gondola built 2019 linking Prarion and Plan du Fou, 6 min: naming conflicts with Nendaz page, which lists Siviez-Plan du Fou and Prarion-Plan du Fou separately."
+   ],
+   "confirm": true,
+   "confirm_note": "Hours before 19 Dec 2026 only as general 09:00-16:00 (page typo '19.12.2027' read as 2026). Naming conflict (see notes)."
+  },
+  {
+   "num": null,
+   "name": "Prarion–Plan du Fou",
+   "sub_area": "Siviez (Nendaz)",
+   "region": "Siviez (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Gondola (8 seats, 2019)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1610,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 8,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Weekends only before the daily period (Nendaz page general text 09:00-16:00)."
+   ],
+   "confirm": true,
+   "confirm_note": "Weekend-only early-season hours not dated."
+  },
+  {
+   "num": null,
+   "name": "Tortin (Siviez–Tortin)",
+   "sub_area": "Siviez (Nendaz)",
+   "region": "Siviez (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-chair lift, bubble (1988, upgraded 2015)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2570,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": 11,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Last ride for the Siviez-Verbier connection: 16:00 (Nendaz page). Verbier live page: 09:00-16:00, 11 min, 1,500/h, intermediate station, first leg of Siviez-Mont-Fort."
+   ],
+   "link_last_ride": {
+    "to_verbier": "16:00",
+    "note": "Nendaz page"
+   },
+   "confirm": true,
+   "confirm_note": "Verbier and Nendaz pages give different general hours (09:00-16:00 vs 08:45-16:30/16:45)."
+  },
+  {
+   "num": null,
+   "name": "Combatseline",
+   "sub_area": "Siviez (Nendaz)",
+   "region": "Siviez (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-chair lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1479,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Last ride on the Siviez-Veysonnaz connection: 16:00."
+   ],
+   "link_last_ride": {
+    "to_veysonnaz": "16:00"
+   }
+  },
+  {
+   "num": null,
+   "name": "Greppon Blanc 1 & 2",
+   "sub_area": "Siviez (Nendaz)",
+   "region": "Siviez (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lifts (two)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1436,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Nendaz lists 1 and 2 as one entry; skiresort rows Greppon Blanc I 1436 m and II 1323 m."
+   ],
+   "confirm": true,
+   "confirm_note": "Two lifts as one row; length is lift I only."
+  },
+  {
+   "num": null,
+   "name": "Les Chottes (new)",
+   "sub_area": "Siviez (Nendaz)–Veysonnaz",
+   "region": "Siviez / Veysonnaz (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-chair bubble, intermediate station; 2,600/h; replaces two drags and a 2-chair",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1630,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 6,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:15",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:15",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": true,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "In service planned 19 Dec 2026 (Nendaz Tourisme press release 26 Nov 2026); improves the Nendaz-Veysonnaz link."
+   ],
+   "confirm": true,
+   "confirm_note": "Service date is planned, not confirmed open."
+  },
+  {
+   "num": null,
+   "name": "Baby-Lift Siviez",
+   "sub_area": "Siviez (Nendaz)",
+   "region": "Siviez (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Baby lift (carpet/conveyor, kind drag)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "length_source": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule"
+   ],
+   "notes": [
+    "Weekends only before 19 Dec."
+   ],
+   "confirm": true,
+   "confirm_note": "Length not found."
+  },
+  {
+   "num": null,
+   "name": "Tracouet",
+   "sub_area": "Nendaz (Tracouet)",
+   "region": "Haute-Nendaz (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Gondola (12 seats, 1992)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2293,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 12,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Last ride for Nendaz-Siviez: 16:00. 10-11 Apr 2027 Tracouet sector only with a Snow Vibes Festival ticket. Replacement planned in a coming year (press release)."
+   ],
+   "link_last_ride": {
+    "nendaz_to_siviez": "16:00"
+   }
+  },
+  {
+   "num": null,
+   "name": "Prarion (télémixte)",
+   "sub_area": "Nendaz (Tracouet)",
+   "region": "Haute-Nendaz (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Telemix (Prarion–Tracouet, opened 2024) (combined chair/gondola)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1443,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 10,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Aviation",
+   "sub_area": "Nendaz (Tracouet)",
+   "region": "Haute-Nendaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 235,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Alpage",
+   "sub_area": "Nendaz (Tracouet)",
+   "region": "Haute-Nendaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1040,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Only in peak season and on weekends."
+   ]
+  },
+  {
+   "num": null,
+   "name": "Dent",
+   "sub_area": "Nendaz (Tracouet)",
+   "region": "Haute-Nendaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 410,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Jean-Pierre",
+   "sub_area": "Nendaz (Tracouet)",
+   "region": "Haute-Nendaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 321,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Tapis du Lac",
+   "sub_area": "Nendaz (Tracouet)",
+   "region": "Haute-Nendaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Magic carpet (carpet/conveyor, kind drag)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 136,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Mayens de l'Ours (L'Ours)",
+   "sub_area": "Veysonnaz",
+   "region": "Veysonnaz (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Gondola to intermediate station",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1988,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 10,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30",
+     "note": "Snow permitting"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Last ride for Veysonnaz-Siviez: 15:30 (Ours gondola)."
+   ],
+   "link_last_ride": {
+    "veysonnaz_to_siviez": "15:30"
+   },
+   "confirm": true,
+   "confirm_note": "Gondola goes to the intermediate station only at season start. Seats/length from skiresort 'Mayens de l'Ours'."
+  },
+  {
+   "num": null,
+   "name": "Cheminée",
+   "sub_area": "Veysonnaz",
+   "region": "Veysonnaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lift/T-bar",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1200,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Weekends only until the daily period. Last ride Veysonnaz-Siviez: 15:45."
+   ],
+   "link_last_ride": {
+    "veysonnaz_to_siviez": "15:45"
+   },
+   "confirm": true,
+   "confirm_note": "Opening 28 Nov (first weekend) per press release; weekdays from 5 Dec."
+  },
+  {
+   "num": null,
+   "name": "Inalpe",
+   "sub_area": "Veysonnaz",
+   "region": "Veysonnaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lift",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 447,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Weekends only before 19 Dec."
+   ]
+  },
+  {
+   "num": null,
+   "name": "Veysonnaz",
+   "sub_area": "Veysonnaz",
+   "region": "Veysonnaz (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Gondola (8 seats, 2005)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2700,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 8,
+   "ride_min": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Bambino 1 & 2",
+   "sub_area": "Veysonnaz",
+   "region": "Veysonnaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Button lifts (two)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 160,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Two lifts as one row."
+  },
+  {
+   "num": null,
+   "name": "Drus",
+   "sub_area": "Veysonnaz",
+   "region": "Veysonnaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "T-bar",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 550,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Tsa",
+   "sub_area": "Veysonnaz",
+   "region": "Veysonnaz (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "T-bar",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 600,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:15",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "opens": "09:15",
+     "time": "16:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "opens": "09:15",
+     "time": "16:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": []
+  },
+  {
+   "num": null,
+   "name": "Tapis Thyon 2000",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Magic carpet (carpet/conveyor, kind drag)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 68,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+   "sources": [
+    "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Listed under Veysonnaz on the Nendaz page."
+   ]
+  },
+  {
+   "num": null,
+   "name": "La Matze",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "Télémixte (6 chair/10 gondola, 2023) (combined chair/gondola)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 876,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 10,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Open at first weekend 28-29 Nov 2026 with the Veysonnaz link; listed 08:30-16:30 on verbier4vallees live page (08:30-16:30 Siviez side too).",
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable."
+   ],
+   "confirm": true,
+   "confirm_note": "Per-lift hours not published on a page we could read: general hours only."
+  },
+  {
+   "num": null,
+   "name": "Trabanta",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "Chairlift (4 seats, 1995)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1483,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable."
+   ],
+   "confirm": true,
+   "confirm_note": "Per-lift hours not published on a page we could read: general hours only."
+  },
+  {
+   "num": null,
+   "name": "Etherolla",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "Chairlift (4 seats, 2008)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1636,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable."
+   ],
+   "confirm": true,
+   "confirm_note": "Per-lift hours not published on a page we could read: general hours only."
+  },
+  {
+   "num": null,
+   "name": "Les Masses",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "Chairlift (4 seats, 2013)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1190,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": 4,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable."
+   ],
+   "confirm": true,
+   "confirm_note": "Per-lift hours not published on a page we could read: general hours only."
+  },
+  {
+   "num": null,
+   "name": "Joc",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "T-bar",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1100,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable.",
+    "Sector (Thyon vs Veysonnaz/Nendaz) assumed; not confirmed on an operator page."
+   ],
+   "confirm": true,
+   "confirm_note": "Per-lift hours not published on a page we could read: general hours only."
+  },
+  {
+   "num": null,
+   "name": "Vallon ski tow (Petit Vallon)",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Ski tow",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 316,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable."
+   ],
+   "confirm": true,
+   "confirm_note": "Identity with skiresort Petit Vallon J-bar is a name guess; hours general only."
+  },
+  {
+   "num": null,
+   "name": "Vallon 1 conveyor",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Conveyor (carpet/conveyor, kind drag)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 46,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable."
+   ],
+   "confirm": true,
+   "confirm_note": "Length matched to skiresort 'Slow Vallon 1'; hours general only."
+  },
+  {
+   "num": null,
+   "name": "Vallon 2 conveyor",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "Conveyor (carpet/conveyor, kind drag)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 42,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable."
+   ],
+   "confirm": true,
+   "confirm_note": "Length matched to skiresort 'Slow Vallon 2'; hours general only. Not named on thyon.ch live list."
+  },
+  {
+   "num": null,
+   "name": "Piccolo",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar (skiresort)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 300,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable.",
+    "Sector (Thyon vs Veysonnaz/Nendaz) assumed; not confirmed on an operator page."
+   ],
+   "confirm": true,
+   "confirm_note": "Per-lift hours not published on a page we could read: general hours only."
+  },
+  {
+   "num": null,
+   "name": "Theytaz 2",
+   "sub_area": "Thyon",
+   "region": "Thyon (CH)",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "J-bar (skiresort)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1000,
+   "length_source": "aggregator (skiresort.com), checked 2026-12-07; matching to the operator's lift name is by name, see notes",
+   "seats": null,
+   "ride_min": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "pass_needed": "4 Vallées pass",
+   "source": "https://www.thyon.ch",
+   "sources": [
+    "https://www.thyon.ch",
+    "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+   ],
+   "notes": [
+    "Hours 08:30-16:30 are the general ski-area hours on thyon.ch, not a per-lift timetable.",
+    "Sector (Thyon vs Veysonnaz/Nendaz) assumed; not confirmed on an operator page."
+   ],
+   "confirm": true,
+   "confirm_note": "Per-lift hours not published on a page we could read: general hours only."
+  }
+ ],
+ "flags": {
+  "new_or_removed_2026_27": [
+   {
+    "finding": "Les Chottes: new 6-chair bubble Nendaz-Veysonnaz, planned in service 19 Dec 2026, replaces two drags and a 2-chair; intermediate station.",
+    "source": "https://www.presseportal.ch/fr/pdf.htx?nr=100943839"
+   },
+   {
+    "finding": "208 Esserts-Planards-Savoleyres: opening date depends on construction (PDF footnote 5); skiresort shows Les Esserts-Les Planards (2026) and Les Planards–Savoleyres (2025) as new.",
+    "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf"
+   },
+   {
+    "finding": "Skiresort also shows Prarion–Tracouet (2024), Lac des Vaux 2 (2025), La Matze (2023): recent, not new for 2026/27."
+   },
+   {
+    "finding": "Planned later: Tracouet gondola replacement, then Tortin chair (Nendaz press release).",
+    "source": "https://www.presseportal.ch/fr/pdf.htx?nr=100943839"
+   }
+  ],
+  "run_only_some_days_or_dates": [
+   "Les Etablons: peak periods and weekends only",
+   "Les Moulins: from 19 Dec 2026, lunch break",
+   "Alpage (Tracouet): peak season and weekends",
+   "Nendaz: Prarion-Plan du Fou, Baby-Lift Siviez, Cheminée, Inalpe weekends only before the daily period",
+   "Verbier early season: 7 Nov weekends; Mayentzet and Esserts closed on 7 Dec 2026 live page"
+  ],
+  "links_with_own_last_ride": [
+   "Siviez to Verbier: Tortin chair last ride 16:00 (Nendaz page)",
+   "Siviez to Nendaz: Siviez-Plan du Fou gondola 16:15",
+   "Nendaz to Siviez: Tracouet gondola 16:00",
+   "Siviez to Veysonnaz: Combatseline 16:00",
+   "Veysonnaz to Siviez: Cheminée 15:45 and Ours gondola 15:30",
+   "Le Châble–Verbier: 05:10-23:55 all season; Le Châble–Bruson 08:45-16:45/17:00 (Bruson sector 12 Dec - 4 Apr)",
+   "Mont-Fort and Tortin–Gentianes: last ride 15:30 until 12 Feb, 15:45/16:00 after; Nendaz page says 'no connection to Verbier' at the start of the season"
+  ],
+  "conflicts": [
+   "Operator live page lists 'Le Châble-Verbier' as cable car, skiresort as a 4-seat gondola (2001).",
+   "A web search snippet said a new Châble–Verbier cable car opens 19 Dec 2026: not confirmed by any operator page (the 19 Dec footnote in the PDF belongs to Les Moulins). Not recorded.",
+   "Bruson pass: official separate pass vs seeverbier 'included in Verbier–La Tzoumaz pass'.",
+   "Verbier pass start 12 Dec on operator price page vs lifts from 5 Dec in the PDF.",
+   "Thyon opening 5 Dec (thyon.ch) vs 4 Dec (skiinfo.fr).",
+   "Nendaz page: 'Siviez-Plan du Fou' vs operator 'Siviez - Plan du Fou = Prarion-Plan du Fou (2019)': two gondolas or one, unresolved.",
+   "Nendaz page header dates (28 Nov, 12 Dec) differ from the dated hour tables (5 Dec, 19 Dec); the dated tables are used."
+  ]
+ },
+ "gaps": [
+  "Altitudes: none official; null (3 carpets from live page excepted).",
+  "Ride times: only Tortin 11 min, Plan du Fou gondola 6 min, Tapis Esserts 2:50 found.",
+  "Thyon per-lift hours: only the general 08:30-16:30 on thyon.ch; thyon.skipass-4vallees.ch is not served and the 2025/26 brochure is the wrong season.",
+  "Lifts of skiresort with no hours row here: Tapis de Siviez (69 m), Col des Gentianes/Jumbo mapping, Joc/Piccolo/Theytaz hours are general only.",
+  "Mid-season closures: none published; Châble–Verbier maintenance 8-9 Dec 2026 only. Oct-Dec snow-dependent states are in the live feed (E5).",
+  "skiresort says 68 lifts (brief) but its list page shows 65: the 3 difference unresolved.",
+  "Last-ride/down-ride times of the Châble–Bruson gondola for the valley run not published."
+ ],
+ "sources": [
+  "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf",
+  "https://verbier4vallees.ch/en/useful-information/live-information-winter",
+  "https://www.nendaz.ch/en/Z13927/winter-lifts-schedule",
+  "https://verbier4vallees.ch/en/useful-information/news/dates-to-note_news_2074437",
+  "https://www.presseportal.ch/fr/pdf.htx?nr=100943839",
+  "https://www.thyon.ch",
+  "https://verbier4vallees.ch/en/useful-information/prices-winter",
+  "https://www.seeverbier.com/ski-passes/",
+  "https://www.skiresort.com/en/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/ski-lifts/"
+ ],
+ "aggregators_used": [
+  "skiresort.com (lift list: lengths, seats, years)",
+  "seeverbier.com (pass coverage, secondary)",
+  "skiinfo.fr (Thyon dates, only to show the conflict)"
+ ]
+}
