@@ -1,0 +1,1352 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Zermatt-Sunnegga (SunneggaExpress)",
+   "no": null,
+   "bottom": 1639,
+   "top": 2286,
+   "minutes": 5.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11",
+    "note": "Closed from 12 Apr 2027 (control system works on the funicular); the whole Sunnegga-Rothorn sector is closed 12-18 Apr 2027"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:20"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:30",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "08:30",
+     "close": "17:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Patrullarve",
+   "no": null,
+   "bottom": 1993,
+   "top": 2615,
+   "minutes": 9.1,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:50",
+     "close": "15:50"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:50",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Hublot-Express (Gant-Blauherd)",
+   "no": null,
+   "bottom": 2223,
+   "top": 2595,
+   "minutes": 4.5,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:10",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:10",
+     "close": "16:35"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "09:10",
+     "close": "16:40"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Blauherd-Rothorn",
+   "no": null,
+   "bottom": 2567,
+   "top": 3103,
+   "minutes": 4.4,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "15:40",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:50",
+     "close": "15:40"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:50",
+     "close": "16:20"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "16:35"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Gant-Hohtälli",
+   "no": null,
+   "bottom": 2223,
+   "top": 3286,
+   "minutes": 9.5,
+   "type": "g",
+   "open": "09:10",
+   "lastRide": "15:20",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:10",
+     "close": "15:20"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:10",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "09:10",
+     "close": "16:20"
+    }
+   ],
+   "minutesEstimated": true
+  },
+  {
+   "n": "Furi-Riffelberg (Riffelberg Express)",
+   "no": null,
+   "bottom": 1856,
+   "top": 2582,
+   "minutes": 7.4,
+   "type": "g",
+   "open": "08:40",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:40",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:40",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "08:40",
+     "close": "16:55"
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-04-18",
+     "open": "08:40",
+     "close": "16:55"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Furi-Trockener Steg (Pendelbahn)",
+   "no": null,
+   "bottom": 1859,
+   "top": 2939,
+   "minutes": 12.3,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-09-28",
+    "to": "2026-11-13"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Zermatt-Furi (Pendelbahn)",
+   "no": null,
+   "bottom": 1639,
+   "top": 1863,
+   "minutes": 6.2,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-09-28",
+    "to": "2026-11-13",
+    "note": "Cable cars Zermatt-Furi-Trockener Steg run 28 Sep-13 Nov 2026, then the Matterhorn Express takes over"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Gifthittli",
+   "no": null,
+   "bottom": 2555,
+   "top": 2935,
+   "minutes": 8.2,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "15:40",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:50",
+     "close": "15:40"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:50",
+     "close": "16:10"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-04-18",
+     "open": "08:50",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Furgg-Sandiger Boden",
+   "no": null,
+   "bottom": 2429,
+   "top": 2787,
+   "minutes": 5.9,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Furggsattel",
+   "no": null,
+   "bottom": 2908,
+   "top": 3330,
+   "minutes": 11.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:20",
+   "season": {
+    "from": "2026-11-01",
+    "to": "2027-05-02",
+    "note": "Footnote 5: operation starts once snow and weather allow, earliest 10 Oct 2026"
+   },
+   "hours": [
+    {
+     "from": "2026-11-01",
+     "to": "2026-11-27",
+     "open": "09:00",
+     "close": "15:20"
+    },
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "15:20"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:00",
+     "close": "15:50"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "15:50"
+    },
+    {
+     "from": "2027-04-19",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "15:50"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Trockener Steg-Matterhorn Glacier Paradise (Pendelbahn)",
+   "no": null,
+   "bottom": 2925,
+   "top": 3722,
+   "minutes": 12.7,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Laghi Cime Bianche-Plateau Rosa",
+   "no": null,
+   "bottom": 2820,
+   "top": 3480,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Plan Maison (chair)",
+   "no": null,
+   "bottom": 2544,
+   "top": 2873,
+   "minutes": 9.9,
+   "type": "c",
+   "open": "09:10",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Fornet",
+   "no": null,
+   "bottom": 2868,
+   "top": 3042,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Bontadini",
+   "no": null,
+   "bottom": 3039,
+   "top": 3321,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "09:20",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Breuil-Plan Maison II (cable car)",
+   "no": null,
+   "bottom": 2029,
+   "top": 2511,
+   "minutes": 6.4,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Cretaz (Campetto-Plan Torrette)",
+   "no": null,
+   "bottom": 2011,
+   "top": 2464,
+   "minutes": 7.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Eisfluh",
+   "no": null,
+   "bottom": 2193,
+   "top": 2255,
+   "minutes": 2.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Findelbahn (Eja-Breitenboden)",
+   "no": null,
+   "bottom": 2039,
+   "top": 2428,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:00",
+     "close": "16:40"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:55"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Campetto",
+   "no": null,
+   "bottom": 2013,
+   "top": 2111,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:40",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Baby La Vieille",
+   "no": null,
+   "bottom": 2541,
+   "top": 2594,
+   "minutes": 3.2,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Plateau Rosa 2",
+   "no": null,
+   "bottom": 3408,
+   "top": 3722,
+   "minutes": 8.8,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Valtournenche-Salette",
+   "no": null,
+   "bottom": 1559,
+   "top": 2275,
+   "minutes": 7.2,
+   "type": "g",
+   "open": "08:40",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-25"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Motta (Salette-Alpe Motta)",
+   "no": null,
+   "bottom": 2265,
+   "top": 2437,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-25"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Bec Carré",
+   "no": null,
+   "bottom": 2421,
+   "top": 2894,
+   "minutes": 9.0,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-25"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Du Col",
+   "no": null,
+   "bottom": 2858,
+   "top": 2895,
+   "minutes": 1.4,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-25"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Gran Sometta",
+   "no": null,
+   "bottom": 2858,
+   "top": 3089,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-25"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Plateau Rosa 3",
+   "no": null,
+   "bottom": 3408,
+   "top": 3505,
+   "minutes": 4.2,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Plateau Rosa 1",
+   "no": null,
+   "bottom": 3406,
+   "top": 3733,
+   "minutes": 8.9,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Matterhorn Express 2 (Furi-Schwarzsee)",
+   "no": null,
+   "bottom": 1861,
+   "top": 2582,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "08:40",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-11-14",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-11-01",
+     "to": "2026-11-27",
+     "open": "08:40",
+     "close": "16:20"
+    },
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:40",
+     "close": "16:20"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:40",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-18",
+     "open": "08:40",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-04-19",
+     "to": "2027-05-02",
+     "open": "08:40",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Pancheron",
+   "no": null,
+   "bottom": 2435,
+   "top": 2937,
+   "minutes": 8.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Cieloalto",
+   "no": null,
+   "bottom": 2118,
+   "top": 2478,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Hohtälli-Rote Nase",
+   "no": null,
+   "bottom": 3230,
+   "top": 3258,
+   "minutes": 2.9,
+   "type": "g",
+   "open": "09:20",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2027-01-30",
+    "to": "2027-04-11",
+    "note": "Only when snow conditions permit (footnote 12)"
+   },
+   "hours": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:20",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "09:20",
+     "close": "15:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Becca d'Aran",
+   "no": null,
+   "bottom": 2227,
+   "top": 2428,
+   "minutes": 4.1,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-25"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Lago Goillet (Goillet)",
+   "no": null,
+   "bottom": 2693,
+   "top": 3080,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Breuil-Plan Maison (gondola)",
+   "no": null,
+   "bottom": 2026,
+   "top": 2529,
+   "minutes": 6.6,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Testa",
+   "no": null,
+   "bottom": 3222,
+   "top": 3444,
+   "minutes": 7.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Findelbahn (Eja-Sunnegga)",
+   "no": null,
+   "bottom": 2039,
+   "top": 2287,
+   "minutes": 3.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:00",
+     "close": "16:40"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:55"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Sunnegga-Blauherd",
+   "no": null,
+   "bottom": 2283,
+   "top": 2558,
+   "minutes": 4.6,
+   "type": "g",
+   "open": "08:40",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:40",
+     "close": "15:50"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:40",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "08:40",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Plan Maison-Laghi Cime Bianche (Cime Bianche Laghi)",
+   "no": null,
+   "bottom": 2538,
+   "top": 2812,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-10-24",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Matterhorn Express 3.2 (Furgg-Trockener Steg)",
+   "no": null,
+   "bottom": 2439,
+   "top": 2939,
+   "minutes": 7.2,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-14",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-11-01",
+     "to": "2026-11-27",
+     "open": "08:50",
+     "close": "16:15"
+    },
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:50",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:50",
+     "close": "16:50"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-18",
+     "open": "08:50",
+     "close": "16:50"
+    },
+    {
+     "from": "2027-04-19",
+     "to": "2027-05-02",
+     "open": "08:50",
+     "close": "16:50"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Matterhorn Express 3.1 (Schwarzsee-Furgg)",
+   "no": null,
+   "bottom": 2583,
+   "top": 2432,
+   "minutes": 2.4,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-14",
+    "to": "2027-05-02"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "*",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Hirli (Joscht-Hirli)",
+   "no": null,
+   "bottom": 2064,
+   "top": 2764,
+   "minutes": 9.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:50",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "15:50"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:00",
+     "close": "16:20"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:20"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise)",
+   "no": null,
+   "bottom": 2939,
+   "top": 3770,
+   "minutes": 13.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-10-31",
+    "to": "2027-04-25",
+    "note": "3S under maintenance 28 Sep-30 Oct 2026 and 26 Apr-21 May 2027; the older cable car runs then"
+   },
+   "hours": [
+    {
+     "from": "2026-11-01",
+     "to": "2026-11-27",
+     "open": "09:00",
+     "close": "15:30"
+    },
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-04-19",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "*"
+   ]
+  },
+  {
+   "n": "Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise)",
+   "no": null,
+   "bottom": 3451,
+   "top": 3780,
+   "minutes": 6.3,
+   "type": "g",
+   "open": "09:10",
+   "lastRide": "15:30",
+   "season": null,
+   "hours": [
+    {
+     "from": "2026-11-01",
+     "to": "2026-11-27",
+     "open": "09:10",
+     "close": "15:30"
+    },
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:10",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:10",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-18",
+     "open": "09:10",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-04-19",
+     "to": "2027-05-02",
+     "open": "09:10",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Kumme",
+   "no": null,
+   "bottom": 2127,
+   "top": 3094,
+   "minutes": 11.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "09:00",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "09:00",
+     "close": "16:10"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:25"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Matterhorn Express 1 (Zermatt-Furi)",
+   "no": null,
+   "bottom": 1637,
+   "top": 1861,
+   "minutes": 6.1,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:50",
+   "season": {
+    "from": "2026-11-14",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-11-01",
+     "to": "2026-11-27",
+     "open": "08:30",
+     "close": "16:50"
+    },
+    {
+     "from": "2026-11-28",
+     "to": "2027-01-29",
+     "open": "08:30",
+     "close": "16:50"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-03-05",
+     "open": "08:30",
+     "close": "17:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-18",
+     "open": "08:30",
+     "close": "17:30"
+    },
+    {
+     "from": "2027-04-19",
+     "to": "2027-05-02",
+     "open": "08:30",
+     "close": "17:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  }
+ ]
+}

@@ -1,0 +1,523 @@
+# Matterhorn Ski Paradise (Zermatt–Cervinia): region notes
+
+<!-- build_region:start -->
+## Build report (build_region.py)
+
+Generated 07 Dec 2026 04:45 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+
+### Sources and attribution
+
+- **Terrain:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Tiles: Copernicus_DSM_COG_10_N45_00_E007_00_DEM, Copernicus_DSM_COG_10_N46_00_E007_00_DEM (AWS open data, `copernicus-dem-30m`). Sampled to the 50 m grid (no profile fitting; gradients are the DEM's). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.
+- **Forests:** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.
+- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://maps.mail.ru/osm/tools/overpass/api/interpreter), fetched 2026-12-07 04:42 UTC, OSM data as of 2026-12-07T04:40:26Z.
+- **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).
+
+### Terrain
+
+- Grid 357 × 424 = 151,368 nodes at 50 m over bbox s 45.85 w 7.59 n 46.04 e 7.82.
+- Height range 1222–4374 m. `hm.txt` is Uint16 of (h − 1100) × 10, so it covers 1100–7653 m: no clipping.
+- Tree cover by height band (WorldCover): 1200: 80%; 1300: 58%; 1400: 77%; 1500: 58%; 1600: 49%; 1700: 66%; 1800: 67%; 1900: 65%; 2000: 55%; 2100: 43%; 2200: 21%; 2300: 3%; 2400: 0%; 2500: 0%; 2600: 0%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%; 3500: 0%; 3600: 0%; 3700: 0%; 3800: 0%; 3900: 0%; 4000: 0%; 4100: 0%; 4200: 0%.
+
+### Lifts: official altitudes vs terrain
+
+48 of 59 official lifts drawn from OSM. 3 of 4 stations are within ±15 m of the official altitude; 1 lifts have a station further off. 3 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
+
+| No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
+|---|---|---|---|---|---|---|---|
+|  | Zermatt-Sunnegga (SunneggaExpress) | g | 1639 | 1639 (+0) | 2286 | 2286 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Patrullarve | c | 1993 | 1993 (+0) | 2615 | 2615 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Hublot-Express (Gant-Blauherd) | c | 2223 | 2226 (+3) | 2595 | 2595 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Blauherd-Rothorn | g | 2567 | 2567 (-0) | 3103 | 3088 (-15) | ride time estimated, no official altitude: terrain used |
+|  | Gant-Hohtälli | g | 2223 | 2213 (-10) | 3286 | 3261 (-25) | top off > 15 m, ride time estimated |
+|  | Furi-Riffelberg (Riffelberg Express) | g | 1856 | 1856 (-0) | 2582 | 2573 (-9) | ride time estimated, no official altitude: terrain used |
+|  | Furi-Trockener Steg (Pendelbahn) | g | 1859 | 1859 (+0) | 2939 | 2920 (-19) | top off > 15 m, ride time estimated, no official altitude: terrain used |
+|  | Zermatt-Furi (Pendelbahn) | g | 1639 | 1639 (+0) | 1863 | 1863 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Gifthittli | c | 2555 | 2555 (+0) | 2935 | 2924 (-11) | ride time estimated, no official altitude: terrain used |
+|  | Furgg-Sandiger Boden | c | 2429 | 2429 (+0) | 2787 | 2787 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Furggsattel | c | 2908 | 2908 (-0) | 3330 | 3330 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Trockener Steg-Matterhorn Glacier Paradise (Pendelbahn) | g | 2925 | 2925 (+0) | 3722 | 3722 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Laghi Cime Bianche-Plateau Rosa | g | 2820 | 2820 (+0) | 3480 | 3445 (-35) | top off > 15 m, ride time estimated, no official altitude: terrain used |
+|  | Plan Maison (chair) | c | 2544 | 2544 (+0) | 2873 | 2873 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Fornet | c | 2868 | 2868 (-0) | 3042 | 3042 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Bontadini | c | 3039 | 3039 (+0) | 3321 | 3321 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Breuil-Plan Maison II (cable car) | g | 2029 | 2029 (-0) | 2511 | 2511 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Cretaz (Campetto-Plan Torrette) | c | 2011 | 2011 (-0) | 2464 | 2464 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Eisfluh | c | 2193 | 2193 (-0) | 2255 | 2255 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Findelbahn (Eja-Breitenboden) | c | 2039 | 2039 (-0) | 2428 | 2428 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Campetto | c | 2013 | 2013 (-0) | 2111 | 2111 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Baby La Vieille | s | 2541 | 2541 (+0) | 2594 | 2594 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Plateau Rosa 2 | s | 3408 | 3408 (+0) | 3722 | 3722 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Valtournenche-Salette | g | 1559 | 1559 (-0) | 2275 | 2275 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Motta (Salette-Alpe Motta) | c | 2265 | 2265 (+0) | 2437 | 2437 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Bec Carré | c | 2421 | 2421 (-0) | 2894 | 2894 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Du Col | c | 2858 | 2858 (-0) | 2895 | 2895 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Gran Sometta | c | 2858 | 2858 (+0) | 3089 | 3089 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Plateau Rosa 3 | s | 3408 | 3408 (-0) | 3505 | 3505 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Plateau Rosa 1 | s | 3406 | 3406 (+0) | 3733 | 3733 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Matterhorn Express 2 (Furi-Schwarzsee) | g | 1861 | 1861 (+0) | 2582 | 2582 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Pancheron | c | 2435 | 2435 (-0) | 2937 | 2937 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Cieloalto | c | 2118 | 2118 (+0) | 2478 | 2478 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Hohtälli-Rote Nase | g | 3230 | 3230 (+0) | 3258 | 3258 (+0) | reversed in OSM, ride time estimated, no official altitude: terrain used |
+|  | Becca d'Aran | c | 2227 | 2227 (+0) | 2428 | 2428 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Lago Goillet (Goillet) | c | 2693 | 2693 (+0) | 3080 | 3080 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Breuil-Plan Maison (gondola) | g | 2026 | 2026 (-0) | 2529 | 2529 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Testa | s | 3222 | 3222 (-0) | 3444 | 3444 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Findelbahn (Eja-Sunnegga) | c | 2039 | 2039 (-0) | 2287 | 2287 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Sunnegga-Blauherd | g | 2283 | 2283 (-0) | 2558 | 2558 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Plan Maison-Laghi Cime Bianche (Cime Bianche Laghi) | g | 2538 | 2538 (-0) | 2812 | 2820 (+8) | ride time estimated, no official altitude: terrain used |
+|  | Matterhorn Express 3.2 (Furgg-Trockener Steg) | g | 2439 | 2439 (-0) | 2939 | 2924 (-15) | top off > 15 m, ride time estimated, no official altitude: terrain used |
+|  | Matterhorn Express 3.1 (Schwarzsee-Furgg) | g | 2583 | 2582 (-1) | 2432 | 2439 (+7) | reversed in OSM, ride time estimated |
+|  | Hirli (Joscht-Hirli) | c | 2064 | 2064 (-0) | 2764 | 2764 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise) | g | 2939 | 2919 (-20) | 3770 | 3770 (-0) | base off > 15 m, reversed in OSM, ride time estimated, no official altitude: terrain used |
+|  | Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise) | g | 3451 | 3451 (-0) | 3780 | 3780 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Kumme | g | 2127 | 2127 (-0) | 3094 | 3094 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Matterhorn Express 1 (Zermatt-Furi) | g | 1637 | 1637 (-0) | 1861 | 1861 (+0) | ride time estimated, no official altitude: terrain used |
+
+Missing from OSM (not drawn): Leisee-Shuttle, Wollipark carpet, Gornergrat Bahn (rack railway Zermatt-Gornergrat), Theodul Express, Skilift Plateau Rosa (Matterhorn Glacier Paradise), Snowpark lift (Matterhorn Glacier Paradise), Tappeto Cretaz, Tappeto Plan Maison, Gobba di Rollin, Désert, Snowpark (Valtournenche)
+
+### Runs
+
+- 461 OSM run ways in the box; 445 kept as run pieces (16 removed as phantoms or duplicates).
+- 72 of 83 current official runs matched to OSM; 11 missing from OSM: Testa Grigia (Matterhorn Glacier Paradise), Rotweng oben (Sunnegga–Rothorn), Testa-Bontadini (Breuil-Cervinia), Plan Maison - Cervinia (Breuil-Cervinia), Gran Sometta (Valtournenche), Run 5A (unnamed on the list) (Breuil-Cervinia), bassa (Breuil-Cervinia), Snowpark (Breuil-Cervinia), Percorso battuto Cime Bianche Laghi (Breuil-Cervinia), Percorso battuto Fornet (Breuil-Cervinia), Ventina Gletscher (Matterhorn Glacier Paradise).
+- Named OSM runs not on the official list (kept with OSM colour): 15a Sigari, Arbzug, Aroleid, Baby Ciarcerio, Balmbrunnen, Bardoney, Becca d'Aran, Berter, Betta 1, Bielti, Blatten, Brunnjeschbord, Canestrini bis, Chamois, Chateau, Cieloalto 2, Contenéry, Crot, Dei Larici, Del Lago, Del Monte, Del colle, Delle Marmotte, Diretta Staffal, Downhill, Easy Run via Paradies, Eisfluh, Fontanafredda, Fun Slope, Furgg - Furi, Garten Buckelpiste, Gifthittli, Gobba di Rollin, Gran Collet, Gran Sometta 3 / Gran Sometta 3, Gran Sometta 3/Gran Sometta 2, Grenzpiste, Grenzpiste (stillgelegt), Grieschumme, Grünsee, Hermetje, Hirli, Hörnli, Kilometro Lanciato, Kuhbodmen, Kumme, Landtunnel, Liason, Libera, Marmotte, Matterhorn, Momatt, Moos, Moosstrasse, Morene del Furggen, Muro Europa, Nera, Obere National, Oberer Tiefbach, Pian de la Sal, Pista Nera del Cervino, Pistone Betta, Ried, Riedweg, Riffelalp, Riffelboden, Riffelhorn, Roisette, Rotenboden, S. Canestrini, Sant Anna, Schneehuhn, Schweigmatten, Skiroute Moos, Stafelalp, Stockhorn, Tiefbach, Trecar, Triftji, Tuftern, Tufternkumme, Tumigu, Untere National, Vallone 5bis, Variante Fontanafredda, Variante Pancheron, Ventina - Colle Cime Bianche, Ventina Glacier, White Hare, Zen Steckenstrasse.
+- Piste length on the map by kind: B 45.8 km, K 16.0 km, P 2.0 km, R 167.4 km, U 27.2 km.
+
+### Validation runs (official length and drop vs the model; target ±5%)
+
+Model length = the app's run length (pieces joined, duplicates not summed, slope distance); plan length = the OSM pieces' map length summed; model drop and top–bottom = the ends of the OSM run on the terrain grid. Where the model's top or bottom differs from the official one, the OSM line does not cover the whole run (compare the lift-station check above, which tests the terrain itself).
+
+| Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Matterhorn Glacier Paradise down to Zermatt | Zermatt | 25000 | — | — | — |  | — | — | — | — | not on the map |
+| Plateau Rosa / Testa Grigia down to Breuil-Cervinia (Ventina route) (7) | Breuil-Cervinia |  | 3171 | +nan% | 3091 |  | 628 | +nan% | 3480–2050 | 3439–2811 | outside 5% |
+| Gornergrat run 36 | Zermatt – Gornergrat |  | — | — | — |  | — | — | — | — | not on the map |
+
+### Huts
+
+| Hut | Published m | Terrain m |
+|---|---|---|
+| Findlerhof | 2052 | 2049 |
+| Enzian | 2070 | 2070 |
+| Chez Vrony | 2094 | 2094 |
+| Adler Hitta | 2139 | 2133 |
+| @Paradise (Paradies) | 2181 | 2179 |
+| Buffet Bar Sunnegga | 2270 | 2283 |
+| Blue Lounge (Blauherd) | 2571 | 2576 |
+| Fluhalp | 2616 | 2615 |
+| Tuftern (Tufternhütte) | 2192 | 2198 |
+| Othmar's Skihütte | 1872 | 1875 |
+| Rothorn Ristorante Pizzeria | 3077 | 3094 |
+| Buffet Bar Riffelberg | 2566 | 2579 |
+| Alphitta (Riffelalp) | 2213 | 2211 |
+| Ristorante Al Bosco (Riffelalp Resort) | 2220 | 2219 |
+| Chämi-Hitta | 2108 | 2117 |
+| 3100 Kulmhotel Gornergrat: Say Cheese Mountain | 3090 | 3104 |
+| Glacier Alpine Kitchen (Gornergrat) | 3090 | 3103 |
+| Tiger Bowl (Gornergrat) | 3090 | 3082 |
+| Sky Lounge (Gornergrat) | 3090 | 3102 |
+| Iglu-Dorf Zermatt | 2737 | 2737 |
+| Zum See | 1760 | 1765 |
+| Restaurant Furi (Furi area) | 1865 | 1865 |
+| Restaurant Schwarzsee | 2570 | 2579 |
+| Stafelalp (Hotel Matthiol) | 2190 | 2199 |
+| Käsestube Furgg | 2423 | 2431 |
+| ICE Buffet Bar & Pizzeria (Trockener Steg) | 2909 | 2930 |
+| ICE Bar (Trockener Steg) | 2910 | 2919 |
+| Gandegghütte | 3011 | 3016 |
+| Restaurant Matterhorn Glacier Paradise | 3802 | 3803 |
+| Chalet Etoile | 2634 | 2637 |
+| Rocce Nere | 2539 | 2543 |
+| Tuk Tu | 2541 | 2540 |
+| The Sky Club Valtur Cervinia | 2537 | 2544 |
+| Love Cervinia | 2464 | 2470 |
+| Super G – Italian Mountain Club | 2445 | 2443 |
+| Bontadini | 3020 | 3026 |
+| Bar Ristorante Cime Bianche Laghi (Tavola calda) | 2810 | 2817 |
+| Rifugio Guide del Cervino | 3415 | 3436 |
+| Rifugio Teodulo | 3294 | 3304 |
+| Baita Cretaz | 2060 | 2063 |
+| Bar Ventina | 3063 | 3068 |
+| Bar Restaurant Pousset | 2701 | 2699 |
+| Lo Baracon Dou Téne | 2404 | 2405 |
+| La Motta | 2441 | 2444 |
+| La Roisette | 2286 | 2287 |
+| Willy Bar | 2270 | 2276 |
+
+### Villages (OSM buildings per box)
+
+| Village box | Buildings | Streets | Areas | Box (s, w, n, e) |
+|---|---|---|---|---|
+| Zermatt | 1482 | 367 | 23 | 46.0125, 7.735, 46.03, 7.76 |
+| Breuil-Cervinia | 285 | 209 | 45 | 45.9265, 7.62, 45.941, 7.648 |
+| Valtournenche | 561 | 162 | 35 | 45.8675, 7.608, 45.88, 7.63 |
+
+### Transport links
+
+1 bus and 1 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+
+### Data sizes
+
+| File | Bytes |
+|---|---|
+| data.json | 202,984 |
+| hm.txt | 403,648 |
+| osm_towns.json | 316,448 |
+| spots.json | 15,059 |
+| roads.json | 12,517 |
+| patches.json | 216 |
+| runs_official.json | 357 |
+| lifts_official.json | 24,512 |
+| forest.txt | 201,824 |
+
+### Mismatch log
+
+- **lift / altitude-from-terrain** (46)
+  - Zermatt-Sunnegga (SunneggaExpress): no official base/top altitude, terrain heights used
+  - Patrullarve: no official base/top altitude, terrain heights used
+  - Hublot-Express (Gant-Blauherd): no official base/top altitude, terrain heights used
+  - Blauherd-Rothorn: no official base/top altitude, terrain heights used
+  - Furi-Riffelberg (Riffelberg Express): no official base/top altitude, terrain heights used
+  - Furi-Trockener Steg (Pendelbahn): no official base/top altitude, terrain heights used
+  - Zermatt-Furi (Pendelbahn): no official base/top altitude, terrain heights used
+  - Gifthittli: no official base/top altitude, terrain heights used
+  - Furgg-Sandiger Boden: no official base/top altitude, terrain heights used
+  - Furggsattel: no official base/top altitude, terrain heights used
+  - Trockener Steg-Matterhorn Glacier Paradise (Pendelbahn): no official base/top altitude, terrain heights used
+  - Laghi Cime Bianche-Plateau Rosa: no official base/top altitude, terrain heights used
+  - Plan Maison (chair): no official base/top altitude, terrain heights used
+  - Fornet: no official base/top altitude, terrain heights used
+  - Bontadini: no official base/top altitude, terrain heights used
+  - Breuil-Plan Maison II (cable car): no official base/top altitude, terrain heights used
+  - Cretaz (Campetto-Plan Torrette): no official base/top altitude, terrain heights used
+  - Eisfluh: no official base/top altitude, terrain heights used
+  - Findelbahn (Eja-Breitenboden): no official base/top altitude, terrain heights used
+  - Campetto: no official base/top altitude, terrain heights used
+  - Baby La Vieille: no official base/top altitude, terrain heights used
+  - Plateau Rosa 2: no official base/top altitude, terrain heights used
+  - Valtournenche-Salette: no official base/top altitude, terrain heights used
+  - Motta (Salette-Alpe Motta): no official base/top altitude, terrain heights used
+  - Bec Carré: no official base/top altitude, terrain heights used
+  - Du Col: no official base/top altitude, terrain heights used
+  - Gran Sometta: no official base/top altitude, terrain heights used
+  - Plateau Rosa 3: no official base/top altitude, terrain heights used
+  - Plateau Rosa 1: no official base/top altitude, terrain heights used
+  - Matterhorn Express 2 (Furi-Schwarzsee): no official base/top altitude, terrain heights used
+  - Pancheron: no official base/top altitude, terrain heights used
+  - Cieloalto: no official base/top altitude, terrain heights used
+  - Hohtälli-Rote Nase: no official base/top altitude, terrain heights used
+  - Becca d'Aran: no official base/top altitude, terrain heights used
+  - Lago Goillet (Goillet): no official base/top altitude, terrain heights used
+  - Breuil-Plan Maison (gondola): no official base/top altitude, terrain heights used
+  - Testa: no official base/top altitude, terrain heights used
+  - Findelbahn (Eja-Sunnegga): no official base/top altitude, terrain heights used
+  - Sunnegga-Blauherd: no official base/top altitude, terrain heights used
+  - Plan Maison-Laghi Cime Bianche (Cime Bianche Laghi): no official base/top altitude, terrain heights used
+  - Matterhorn Express 3.2 (Furgg-Trockener Steg): no official base/top altitude, terrain heights used
+  - Hirli (Joscht-Hirli): no official base/top altitude, terrain heights used
+  - Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise): no official base/top altitude, terrain heights used
+  - Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise): no official base/top altitude, terrain heights used
+  - Kumme: no official base/top altitude, terrain heights used
+  - Matterhorn Express 1 (Zermatt-Furi): no official base/top altitude, terrain heights used
+- **lift / joined** (1)
+  - OSM 660153038 + 903540908: one lift line (build.py CHAIN)
+- **lift / missing-from-osm** (11)
+  - official lift Leisee-Shuttle has no OSM line: not drawn
+  - official lift Wollipark carpet has no OSM line: not drawn
+  - official lift Gornergrat Bahn (rack railway Zermatt-Gornergrat) has no OSM line: not drawn
+  - official lift Theodul Express has no OSM line: not drawn
+  - official lift Skilift Plateau Rosa (Matterhorn Glacier Paradise) has no OSM line: not drawn
+  - official lift Snowpark lift (Matterhorn Glacier Paradise) has no OSM line: not drawn
+  - official lift Tappeto Cretaz has no OSM line: not drawn
+  - official lift Tappeto Plan Maison has no OSM line: not drawn
+  - official lift Gobba di Rollin has no OSM line: not drawn
+  - official lift Désert has no OSM line: not drawn
+  - official lift Snowpark (Valtournenche) has no OSM line: not drawn
+- **lift / osm-not-official** (13)
+  - OSM 33053530 chair_lift 'Lago Ciarcerio - Belvedere' not in the official list: left out
+  - OSM 33119968 chair_lift 'Alpe Mandria' not in the official list: left out
+  - OSM 33120843 cable_car 'Stafal - Sant'Anna' not in the official list: left out
+  - OSM 33120858 chair_lift 'Sant'Anna - Colle Betta' not in the official list: left out
+  - OSM 34131067 gondola 'Stafal - Gabiet' not in the official list: left out
+  - OSM 51988856 chair_lift 'Bettaforca' not in the official list: left out
+  - OSM 54470849 rope_tow 'Baby Salette' not in the official list: left out
+  - OSM 57372030 platter 'Plateau Breithorn' not in the official list: left out
+  - OSM 113803184 chair_lift 'Falinére' not in the official list: left out
+  - OSM 148112999 t-bar 'Triftji (stillgelegt)' not in the official list: left out
+  - OSM 1314725376 chair_lift 'Moos' not in the official list: left out
+  - OSM 1396690336 t-bar 'Grenzlift (stillgelegt)' not in the official list: left out
+  - OSM 1418030825 chair_lift 'Breitboden - Rosenritz' not in the official list: left out
+- **lift / skipped** (14)
+  - OSM 49884628 magic_carpet Cretaz (magic carpet: not drawn)
+  - OSM 53658787 magic_carpet  (magic carpet: not drawn)
+  - OSM 95750716 magic_carpet Snowpark (magic carpet: not drawn)
+  - OSM 95750742 magic_carpet Tappeto (magic carpet: not drawn)
+  - OSM 262427221 magic_carpet  (magic carpet: not drawn)
+  - OSM 296185311 magic_carpet  (magic carpet: not drawn)
+  - OSM 322721709 magic_carpet Baby Ciarcerio (magic carpet: not drawn)
+  - OSM 322784409 magic_carpet Plan Maison (magic carpet: not drawn)
+  - OSM 332911053 magic_carpet Zauberteppich Trockener Steg (magic carpet: not drawn)
+  - OSM 964367292 magic_carpet  (magic carpet: not drawn)
+  - OSM 1094470238 magic_carpet Tapis Roulant Sant'Anna 1 (magic carpet: not drawn)
+  - OSM 1094470361 magic_carpet Tapis Roulant Sant'Anna 2 (magic carpet: not drawn)
+  - OSM 1266342298 magic_carpet  (magic carpet: not drawn)
+  - OSM 1305881378 magic_carpet Testa Grigia (magic carpet: not drawn)
+- **run / clipped** (7)
+  - OSM 33199788 'Contenéry' runs past the terrain box: clipped
+  - OSM 33201608 'Moos' runs past the terrain box: clipped
+  - OSM 54880045 'Stockhorn' runs past the terrain box: clipped
+  - OSM 769095201 'Fontanafredda' runs past the terrain box: clipped
+  - OSM 769095205 'Libera' runs past the terrain box: clipped
+  - OSM 769095208 'Variante Fontanafredda' runs past the terrain box: clipped
+  - OSM 769095209 '' runs past the terrain box: clipped
+- **run / colour** (4)
+  - Gran Roc - Pre de Veau: OSM B, official R (OSM 32137057)
+  - Kelle: OSM K, official R (OSM 53764523)
+  - E. Noussan: OSM B, official R (OSM 95751551)
+  - Gran Roc - Pre de Veau: OSM K, official R (OSM 263293781)
+- **run / fuzzy** (3)
+  - OSM 263293781 'Gran Roc' matched to 'Gran Roc - Pre de Veau' by name prefix
+  - OSM 440764605 'Bontadini' matched to 'Bontadini 2' by name prefix
+  - OSM 440764608 'Bontadini' matched to 'Bontadini 2' by name prefix
+- **run / missing-from-osm** (11)
+  - Matterhorn Glacier Paradise 80.1 Testa Grigia (red): on the official list, not in OSM
+  - Sunnegga–Rothorn 11 Rotweng oben (red): on the official list, not in OSM
+  - Breuil-Cervinia 6a Testa-Bontadini (red): on the official list, not in OSM
+  - Breuil-Cervinia 5 Plan Maison - Cervinia (blue): on the official list, not in OSM
+  - Valtournenche 11 Gran Sometta (blue): on the official list, not in OSM
+  - Breuil-Cervinia 5a Run 5A (unnamed on the list) (blue): on the official list, not in OSM
+  - Breuil-Cervinia  bassa (blue): on the official list, not in OSM
+  - Breuil-Cervinia 70 Snowpark (park): on the official list, not in OSM
+  - Breuil-Cervinia  Percorso battuto Cime Bianche Laghi (ski route): on the official list, not in OSM
+  - Breuil-Cervinia  Percorso battuto Fornet (ski route): on the official list, not in OSM
+  - Matterhorn Glacier Paradise 84 Ventina Gletscher (red): on the official list, not in OSM
+- **run / name** (19)
+  - OSM 22462841 ref 11 'Rotweng' is official 11 'Rotweng unten': official name used
+  - OSM 23400216 ref 65 'Rennstrecke' is official 65 'Rennstrecke/Skimovie': official name used
+  - OSM 30833746 ref 1 'Reine Bianche' is official 1 'Reine Blanche': official name used
+  - OSM 32137057 ref 11 'Gran Sometta' is official 11 'Gran Roc - Pre de Veau': official name used
+  - OSM 32151638 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+  - OSM 32151643 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+  - OSM 32151652 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+  - OSM 32151659 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+  - OSM 44333268 ref 46 'Bontadini' is official 46 'Bontadini 2': official name used
+  - OSM 93486891 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+  - OSM 95750691 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+  - OSM 263293800 ref 1 'Reine Bianche' is official 1 'Reine Blanche': official name used
+  - OSM 440720752 ref 3.0 'Plan Torrette-Pre de Veau' is official 3.0 'Pre de Veau - Pirovano': official name used
+  - OSM 440764607 ref 46 'Bontadini' is official 46 'Bontadini 2': official name used
+  - OSM 1100651988 ref 34 'Raccordo Cieloalto-Bardoney' is official 34 'Raccordo Cielalto-Bardoney': official name used
+  - OSM 1194648013 ref 51 'Weisse Perle Traverse' is official 51 'Weisse Perle': official name used
+  - OSM 1386965072 ref 6 'Plateau Rosa - Bontadini (currently both ways)' is official 6 'Plateau Rosa - Bontadini': official name used
+  - OSM 1590425068 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+  - OSM 1590425069 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
+- **run / osm-not-official** (185)
+  - OSM 22467261 'Kumme' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 22467263 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 22467267 'Untere National' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 22467270 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 22941639 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 22941641 'Gifthittli' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 22941642 'Riffelhorn' (B, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 22941836 'Riffelalp' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 23398084 'Zen Steckenstrasse' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 23398085 'Zen Steckenstrasse' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 23398342 'Furgg - Furi' (K, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 28541223 'Eisfluh' (B, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 28542019 'Landtunnel' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 28542022 'Rotenboden' (B, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 28561183 'Stafelalp' (B, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 28561487 'Hörnli' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 28561488 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 30833002 'Obere National' (K, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 30833424 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 30833425 'Downhill' (K, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 30833426 'Schneehuhn' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 30833432 'Gifthittli' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 30833441 'Ventina Glacier' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 30833743 'Gran Sometta 3 / Gran Sometta 3' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 32120120 'Ventina - Colle Cime Bianche' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 32205512 'Muro Europa' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 32206496 'Gran Sometta 3/Gran Sometta 2' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33053702 'Dei Larici' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33053727 'Del Lago' (B, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33119997 'Del Monte' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33199788 'Contenéry' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33200331 'Del Lago' (B, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33200378 'Pian de la Sal' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33201139 'Pistone Betta' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33201175 'Betta 1' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33201205 'Delle Marmotte' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33201287 'Pistone Betta' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33201608 'Moos' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 33227169 'Diretta Staffal' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 40091613 'Ried' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 42756944 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 44334079 'Gobba di Rollin' (B, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 49884627 'Bardoney' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 50243336 'S. Canestrini' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 50249655 'Cieloalto 2' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 53576840 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 53762668 'Easy Run via Paradies' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 54070470 'Kuhbodmen' (B, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 54070484 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 54880045 'Stockhorn' (U, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 55083670 'Marmotte' (U, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 55083672 'Arbzug' (U, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 55083674 'Chamois' (U, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 56674721 'Moosstrasse' (U, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 57372031 'Matterhorn' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 57372038 'Bardoney' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 59147348 'Grünsee' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 86429067 'Variante Pancheron' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 87656313 'Pian de la Sal' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 87656317 'Pian de la Sal' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 87656321 'Liason' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 87656329 'Sant Anna' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 87656333 'Pistone Betta' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 93487757 'Gran Collet' (B, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 95750699 'Chateau' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 95750739 'Gran Collet' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 95750743 'Crot' (B, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 95750745 'Roisette' (B, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 95750746 'Becca d'Aran' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 101518899 'Bardoney' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 101518906 'Pista Nera del Cervino' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 101836840 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 101836846 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 109770282 'Zen Steckenstrasse' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 109770283 'Blatten' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 132624421 'Blatten' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 132624492 'Blatten' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 148113001 'Berter' (K, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 148114155 'Hirli' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 148114158 'Tumigu' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 155880352 'Riffelboden' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 155880358 'Aroleid' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 174141123 'Grünsee' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 180243320 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 180243321 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 180243322 'Riedweg' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 207858210 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 207858212 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 207858213 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 217319360 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 229166834 'Grünsee' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 229166837 'Grünsee' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 237290006 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 237290009 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 245285065 'Triftji' (U, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 245285066 'Momatt' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 245285067 'Stockhorn' (U, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 245285068 'Tiefbach' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 245285069 'Hermetje' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 263293786 'Vallone 5bis' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 263293794 'Chateau' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 263293821 'Riffelalp' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 263293822 'Moos' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 296199299 'White Hare' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 296199301 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 296326625 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 311774719 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 311774720 'Furgg - Furi' (K, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 366676022 'Morene del Furggen' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 399074832 'Pista Nera del Cervino' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 399076186 'Oberer Tiefbach' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 399076190 'Hörnli' (K, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 399077978 'Ried' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 769095201 'Fontanafredda' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 769095202 'Libera' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 769095205 'Libera' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 769095208 'Variante Fontanafredda' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 803858804 'Gobba di Rollin' (B, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 835160072 'Trecar' (K, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 868337632 'Ried' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905018121 'Kumme' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905018123 'Tufternkumme' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905018124 'Tufternkumme' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905018125 'Tufternkumme' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905024744 'Riffelalp' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 905048248 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905048250 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905056539 'Grünsee' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905056541 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905056543 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905056545 'Grünsee' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905070723 'Rotenboden' (B, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 905730814 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 914671424 'Nera' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671425 'Delle Marmotte' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671429 'Sant Anna' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671430 'Sant Anna' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671431 'Sant Anna' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671432 'Pistone Betta' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671433 'Nera' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671435 'Pistone Betta' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671436 'Fun Slope' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671437 'Betta 1' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671443 'Del colle' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 914671445 'Baby Ciarcerio' (B, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 915000961 'Del Lago' (B, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 972314302 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 972314303 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 991906979 'Untere National' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1037782178 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1044431724 'Untere National' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1044431726 'Untere National' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1044431731 'Riedweg' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1044431732 'Riedweg' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1044431735 'Ried' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1044568266 'Untere National' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1047690111 'Blatten' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1047690112 'Blatten' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1047690132 'Eisfluh' (B, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1053277857 'Pistone Betta' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 1100651987 'Cieloalto 2' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 1132496344 'Landtunnel' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 1132496345 'Skiroute Moos' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 1132496346 'Bielti' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1163384663 'Canestrini bis' (R, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 1194638820 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1305881375 'Grenzpiste (stillgelegt)' (U, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 1390349115 'Moosstrasse' (B, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1390418642 'Landtunnel' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 1390418643 'Schweigmatten' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 1390418644 'Grieschumme' (U, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 1396688412 'Grenzpiste' (B, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 1421556618 'Eisfluh' (B, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1428926032 'Moosstrasse' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1428926033 'Moosstrasse' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1428939561 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1459564618 'Riedweg' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1459564619 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1461645522 '15a Sigari' (K, Valtournenche) is not on the official list: kept with OSM colour
+  - OSM 1461646633 'Kilometro Lanciato' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+  - OSM 1461647517 'Tufternkumme' (K, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 1468744873 'Zen Steckenstrasse' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1487302525 'Garten Buckelpiste' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1537164779 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1551199293 'Pista Nera del Cervino' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
+- **run / park** (3)
+  - OSM 95750733 '' drawn as part of 'Parco giochi'
+  - OSM 95750741 '' drawn as part of 'Parco giochi'
+  - OSM 690681463 'Snow Park IndianPark' drawn as part of 'Snowpark'
+- **run / removed** (16)
+  - OSM 905067861 '' 8 m: duplicate of OSM 28541393 'Easy run'
+  - OSM 109770283 'Blatten' 11 m: duplicate of OSM 132624421 'Blatten'
+  - OSM 54880045 'Stockhorn' 70 m: duplicate of OSM 245285067 'Stockhorn'
+  - OSM 1590425069 'Gran Pista di Valtournenche' 9 m: duplicate of OSM 32151643 'Reine Blanche'
+  - OSM 399058542 '' 48 m: duplicate of OSM 237290006 'Stafelalp'
+  - OSM 440758768 '' 11 m: duplicate of OSM 44333268 'Bontadini 2'
+  - OSM 1145634184 '' 7 m: duplicate of OSM 54372355 'Pirovano - Cervinia'
+  - OSM 1590425068 'Gran Pista di Valtournenche' 11 m: duplicate of OSM 32151659 'Reine Blanche'
+  - OSM 914671434 '' 178 m: duplicate of OSM 1053277857 'Pistone Betta'
+  - OSM 132624492 'Blatten' 47 m: duplicate of OSM 1047690111 'Blatten'
+  - OSM 1047690112 'Blatten' 13 m: duplicate of OSM 1047690111 'Blatten'
+  - OSM 905067862 '' 13 m: duplicate of OSM 905067858 ''
+  - OSM 914671421 '' 19 m: duplicate of OSM 914671420 ''
+  - OSM 1468744873 'Zen Steckenstrasse' 8 m: duplicate of OSM 23398085 'Zen Steckenstrasse'
+  - OSM 1459564619 'Brunnjeschbord' 6 m: duplicate of OSM 217319360 'Brunnjeschbord'
+  - OSM 23400007 '' 11 m: duplicate of OSM 664790632 ''
+- **transport / lift** (2)
+  - lift_access Gornergrat railway (Zermatt GGB station): no such lift on the map
+  - lift_access Cervinia lifts (Breuil-Plan Maison cable car etc.): no such lift on the map
+<!-- build_region:end -->
