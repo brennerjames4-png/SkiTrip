@@ -14,21 +14,25 @@ Everything local on `area/gudauri`; `hidden: true`. VERIFY.md not written (Verif
 ## `tripPrice` (set by the Lead, 7 Dec 2026): 130 ± 40 GEL per person a night, `confirm: true`
 Estimate, not a winter-dated price: Priceline Gudauri list starting rates about 85 to 122 USD a double room; NBG rate 2.5902 GEL per USD (5 Dec 2026) gives 220 to 316 GEL a room, about 110 to 160 each for two. Sources in `region.json`. The owner can replace it with a dated figure.
 
-## Left (round 2)
+## Round 2 (7 Dec 2026): done
+D1 Sadzele runs moved to sub-area "Sadzele (idle)": cards now blue 73 / red 13 / green 13 / black 0, 31.1 km named runs, 12 lifts; about 34 km on running lifts (33.9 km = 31.1 named + 2.8 unnamed links) used in all texts. D2 run-length table in NOTES.md (`checks/run_lengths.py`). D5 caveats (close date, hours, night skiing) in `dataNotes` (Help footer) and `seasonNote`. D6 New Gudauri card has its own text; Black Dog Bar not placed and no longer named; village marker 1.6 km from Pirveli noted. D7 noted + owner question 7. Peaks in English via area-local `build.py` (Khirguma has no `name:en`, stays Georgian). Rebuilt with `source/regions/gudauri/build.py`; run_facts and slope grid not re-run (geometry unchanged: only run sub-area labels and peak names changed). Seed SQL regenerated: unchanged. Checks: route 30/30, ski-day PASS. VERIFY.md untouched.
+
+## Left (round 2, from round 1)
 - Verifier pass (spot checks: lifts, runs, colours, Gudauri to Kobi route, Day Planner).
 - Optional: hut and spot coverage (10 research spots not in OSM), unnamed link ways (2.8 km) could be named, Kobi 1/Kobi 3 and Tatra 2/3 have no OSM way.
 - Re-check live status when mta.ski leaves test mode.
 
 ## Shared-code requests (not done, not mine)
 1. `db/api/index.mjs` weather points copy: Lead runs `node db/sync_wx.mjs` (and `sync_conditions.mjs`) after merging.
-2. Peak labels (`regionkit/places.peaks`): prefer OSM `name:en` (or `int_name`) when present; the overview shows peaks in Georgian script only.
+2. (Done area-locally in round 2, `build.py`; no shared change needed.) Optional for later: `places.peaks` could prefer `name:en` for every area.
 3. The "Flag N/NE/E > 2400 m" slope overlay button shows on an area with no avalanche source (generic; harmless, may confuse).
 4. `build_region.py` validation: a research `validation_runs` row with no `drop_m` crashes the report (`report.pct(..., None)`); area-local workaround in `prep_research.py`.
 
 ## Owner questions
-1. Nightly accommodation price in GEL for Gudauri / New Gudauri (tripPrice), or accept the default.
+1. Nightly accommodation price: the Lead set an estimate (130 +/- 40 GEL, `confirm`); a dated winter price would replace it.
 2. Q4 (open): email Avalanche Georgia (zvavisaqartvelo@gmail.com) for the CAAML endpoint and region id; until then no off-piste content.
 3. Kikilo base and New Goodaura top: operator altitudes (2500 m, 2560 m) are 158 and 177 m off OSM and the terrain; terrain heights used. Which is right?
 4. New 2026/27 T-bars and 200 m carpet (announced by MTA): names and positions unknown, not built.
 5. Closing date (about 18 Apr, aggregator only), per-lift hours, night skiing lifts, whether Kobi gondolas need their own ticket.
-6. Sadzele (idle for seasons) runs are drawn from the operator list but no lift reaches them: keep or hide?
+6. Sadzele (idle for seasons) runs: now drawn as "Sadzele (idle)" and left out of the trip cards (round 2); keep drawn or hide completely?
+7. Does the Truso gondola carry down-riders? The router rides it down to the Kobi valley station because Kobi 3 is not in OSM; the operator does not say. Also the Kobi last-ride time and ticket (Q5).

@@ -6,11 +6,12 @@ Area builder, card F, round 1 (7 Dec 2026). Branch `area/gudauri`. Nothing live:
 | File | What |
 |---|---|
 | `region.json`, `build.json`, `patches.json` | area settings, pipeline settings, run name patches (5 `nameRuns`) |
+| `build.py` | area-local wrapper around `build_region.py` (run it instead): English peak names, `checks/run_model.json`. Shared code untouched |
 | `prep_research.py` | area-local, idempotent: type letters, Kobi-chain `osm_id`s, altitude conflicts, OSM venue/hut coordinates (provenance in each row) |
 | `research/*.json` | E1-E6 research (6 Dec) plus the prep edits |
 | `data.json`, `hm.txt`, `forest.txt`, `osm_towns.json`, `roads.json`, `huts.json`, `spots.json`, `runs_official.json`, `lifts_official.json`, `run_facts.json`, `slope.json` | generated |
 | `db/seed_gudauri.sql` | `node db/gen_seed.mjs gudauri source/regions/gudauri/db/seed_gudauri.sql`: region, 1 area, 18 places. **Not applied.** Same form as Mayrhofen's seed |
-| `checks/route_check.py`, `checks/skiday_lap.mjs` | routing / island check through the assembled page; synthetic ski-day lap (PASS: 3 lifts, 2 runs, hut stop at "2300") |
+| `checks/route_check.py`, `checks/skiday_lap.mjs`, `checks/run_lengths.py` | routing / island check through the assembled page; synthetic ski-day lap (PASS: 3 lifts, 2 runs, hut stop at "2300") |
 
 ## Size, measured (not picked)
 Published figures: 34.8 / 36.8 / 52 / 70 / 76 km, lifts 15 / 17 / 18 / 21 (`research/area_info.json` conflicts).
@@ -33,9 +34,17 @@ Published figures: 34.8 / 36.8 / 52 / 70 / 76 km, lifts 15 / 17 / 18 / 21 (`rese
 - **Lift hours:** one resort-wide window 10:00-17:00 from 20 Dec 2026 to 18 Apr 2027 (operator pages, no per-lift hours; `confirm`). Night skiing Fri/Sat 20:00-22:00 is not shown (no lift list for it).
 - **Season:** 20 Dec 2026 (operator via madloba.info, 28 Oct 2026); closing about 18 Apr 2027 is skiresort.com only: `confirm`.
 - **Transport:** none published; `transport.json` has no lines and the map has 0 bus and 0 walk links. No islands: every drawn lift is reachable from Gudauri village and back (30 of 30 routes, `checks/route_check.py --lifts`, clock Fri 15 Jan 2027 11:30 Tbilisi). Alpina and Bombora are not drawn so are not in the graph. The Gudauri-Kobi road is closed in high avalanche danger (news reports, 1tv.ge via research): not modelled.
-- **Booking towns:** Gudauri and New Gudauri, level split from the built map (blue 61 %, red 22 %, green 11 %, black 7 % of named run length, 37.6 km, 12 lifts), Booking.com `Gudauri, Georgia` / `New Gudauri, Georgia`, Airbnb `Gudauri--Georgia` / `New-Gudauri--Georgia`.
+- **Booking towns:** Gudauri and New Gudauri, level split from the built map (round 2, idle Sadzele runs left out: blue 73 %, red 13 %, green 13 %, black 0 % of named run length, 31.1 km, 12 lifts), Booking.com `Gudauri, Georgia` / `New Gudauri, Georgia`, Airbnb `Gudauri--Georgia` / `New-Gudauri--Georgia`.
 - **tripPrice: 130 ± 40 GEL per person a night (estimate, `confirm`).** Priceline Gudauri hotel list: starting rates about 85 to 122 USD a double room (not winter-dated); National Bank of Georgia rate 2.5902 GEL per USD on 5 Dec 2026 (https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/en/json?currencies=USD) gives about 220 to 316 GEL a room, 110 to 160 each for two. Checked 7 Dec 2026. Replace with a winter-dated price when the owner has one.
-- **Peak labels:** the overview shows peak names in Georgian script (OSM `name`); an English-readable label would need `name:en` in the shared peak code (request in STATUS.md).
+- **Peak labels:** done area-locally in `build.py` (round 2, below).
+
+## Round 2 (7 Dec 2026, after the Verifier)
+- **D1 Sadzele (idle):** the three Sadzele runs (7 OSM pieces, 6.5 km) hang from a chairlift that has not run for several seasons. They are moved to the sub-area **"Sadzele (idle)"** (`prep_research.py sadzele()`, `region.json subAreas`, in no `bookingTowns` list). The data model has no "closed run" flag, so this is the way to keep them on the map and out of the trip finder: `trip.js tripMix` counts by sub-area. The run card reads "Black · difficult · Sadzele (idle)" (checked), the research rows carry a `confirm` note. **Card numbers now:** blue 73 %, red 13 %, green 13 %, black 0 %, **31.1 km of named runs, 12 lifts** (the Verifier's no-Sadzele split, reproduced from `data.json`). **Size used everywhere:** *about 34 km* of piste on the running lifts = 33.9 km on the map (31.1 km named runs, which is what the cards count, plus 2.8 km unnamed link ways); `placesText`, `dataNotes` and the card `how` text say so.
+- **D2 run lengths:** table below (the model's longest-path length against the operator catalogue, `checks/run_lengths.py`). The Verifier's hand sums differ a little (Sportuli 1 -29 % there, -27 % here; Kikilo 1 -17 / -14; Kudebi 2 -33 / -30) because the model takes the longest path, not the sum of pieces. OSM names only part of many runs, so the cards show the measured length ("about"). The operator publishes no drop, so drop is not compared (model drops agree with the lift altitudes for Soliko, Goodaura, Pirveli: Verifier).
+- **D5 caveats in the Help footer:** the footer is `dataNotes` followed by the generated "Seasons:" line, so the caveat sits in `dataNotes`: closing date (about 18 Apr) is skiresort.com only, opening 20 Dec is the operator's announcement via a news site, hours are one resort-wide 10:00-17:00 window, night skiing (Fri/Sat 20:00-22:00) not shown. `seasonNote` (next to the dates in the app) already said the same. The area has no structured `confirm` on its close date (shared code has no such field); text only.
+- **D6 town cards:** New Gudauri's card now has its own text from sourced facts (Goodaura gondola 10 seats 2157-2710 m, New Goodaura chair, Zuma drag, beginner carpet are the lifts of the New Gudauri sub-area; Drunk Cherry, Friends, Haveli, Powder Bar are placed spots there) and lists New Gudauri first in its sub-areas. Level split and lift count are the same because both villages use the same lift-linked slopes (stated on the card); the card header reads "4 ski areas" because it counts the sub-area names. **Black Dog Bar** (in the research, New Gudauri) is not in OSM, not placed, and no longer named in the text. **The village marker** "Gudauri" (Wikipedia coordinates 42.4758 N 44.4786 E) is about 1.6 km from the Pirveli bottom station (42.4621 N 44.4851 E), so routes from "Gudauri" to Pirveli go via Shino (29 min); left as is.
+- **D7 Truso downhill:** the router rides the Truso gondola down to reach the Kobi valley station because the run down (Kobi 3) is not in OSM, and Kobi gondola up to come back. The operator page does not say the gondolas carry down-riders; the app has no per-lift ride-down flag (grep: only the Day Planner's `dn` step marker), so nothing can be marked on the lift. It is said in `dataNotes` and is **owner question 7** (STATUS.md), with the Kobi last-ride and ticket questions.
+- **Peaks in English:** `build.py` replaces a peak's name by OSM `name:en` (else `int_name`) of the same node. Five of six now read Sadzele Main, Didi Bidara, Zeda-Soncho, Chrdili, Jvrisa. **Khirguma (OSM node 9344627752, 3291 m) has only `name`, `name:ka` and `name:ru`, no English: stays in Georgian script (ხირგუმა).** No shared file changed.
 
 ## Section 2 checklist (evidence)
 - [x] Map and terrain: `data.json` (12 lifts, 48 run pieces, 4 huts, 2 towns, 6 peaks, 220 buildings), GLO-30 "approximate". Screenshots in `docs/five-more-areas/screens/gudauri/`.
@@ -50,6 +59,25 @@ Published figures: 34.8 / 36.8 / 52 / 70 / 76 km, lifts 15 / 17 / 18 / 21 (`rese
 - [x] `tripPrice` (estimate, above); [ ] hut/spot coverage thin (below), VERIFY.md (Verifier).
 - [x] iPhone screenshots: overview, run card (Soliko 1), hut card, Advanced Plus message, Day Planner (all in `source/shots/gudauri/`; overview, run and Advanced Plus kept in `docs/`).
 
+## Run lengths: official vs measured (round 2)
+<!-- run_lengths:start -->
+20 matched runs with an official length compared; 9 within 5% (Pirveli -2%, Tatra 1 -3%, Soliko 1 +5%, Zuma 1 -0%, Goodaura 1 -2%, Sadzele 1 -4%, Snow Park 1 -0%, Firni 2 -4%, Kobi 2 +3%); 11 are not.
+
+| Run | Official m | Measured m | Difference | Cause |
+|---|---|---|---|---|
+| Sadzele 3 | 1500 | 2566 | +71% | the OSM ways named Sadzele 3 chain to 2.6 km against 1500 m in the catalogue (catalogue and operator map also disagree on this run's colour); the Sadzele lift is idle |
+| Sportuli 2 | 2749 | 1344 | -51% | OSM names only part of the run (pieces not tied to it by name) |
+| Kikilo 2 | 2100 | 1125 | -46% | OSM names only part of the run (pieces not tied to it by name) |
+| Kudebi 1 | 1366 | 1947 | +43% | several OSM ways named Kudebi 1 (parallel and chained: pieces sum to 2504 m, longest path 1947 m) against 1366 m in the catalogue: not reconcilable |
+| New Goodaura 1 | 1605 | 1046 | -35% | OSM names only part of the run (pieces not tied to it by name) |
+| Kudebi 2 | 1667 | 1159 | -30% | OSM ways named Kudebi 2: 643 m + 470 m; the rest of the catalogue line is not tied to the name |
+| Sportuli 1 | 2692 | 1959 | -27% | OSM names only one way (1912 m) of the run; Sportuli 2 has the same shortfall |
+| Sadzele 2 | 2205 | 1642 | -26% | OSM names only part of the run (pieces not tied to it by name) |
+| Zuma 2 | 450 | 344 | -24% | OSM names only part of the run (pieces not tied to it by name) |
+| Kikilo 1 | 2113 | 1812 | -14% | two OSM ways named Kikilo 1 (1149 m + 609 m); the catalogue line is longer, the rest is not tied to the name |
+| Khada 1 | 688 | 625 | -9% | OSM names only part of the run (pieces not tied to it by name) |
+<!-- run_lengths:end -->
+
 ## Gaps
 - Huts: 4 on the map (Khada Hut, Vitamin Cafe, Kudebi top cafe, "2300"), all `confirm`: positions from OSM, no operator hut list, no hours. Khada Hut moved about 300 m from the aggregator's position to the OSM building.
 - Spots: 12 of 22 research and OSM-added spots placed. Not in OSM, so not placed: Black Dog Bar, Chalet Gudauri, Restaurant Platforma, Posticino, Gudauri Loft Restaurant, Al Khaleej, Sherkhota, Pirveli, Club 2100, Pasanauri. "Drunk Cherry" is matched to the OSM node named "მთვრალი ალუბალი" (Georgian for drunk cherry), "Haveli Restaurant" to "Haveli", "Cafe Gondola" to "Gondola": builder readings, marked.
@@ -60,7 +88,7 @@ Published figures: 34.8 / 36.8 / 52 / 70 / 76 km, lifts 15 / 17 / 18 / 21 (`rese
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 08:04 UTC by `python3 source/pipeline/build_region.py gudauri` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 08:14 UTC by `python3 source/pipeline/build_region.py gudauri` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -134,7 +162,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 26,610 |
+| data.json | 26,571 |
 | hm.txt | 299,500 |
 | osm_towns.json | 38,546 |
 | spots.json | 3,084 |
@@ -171,9 +199,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 158744076 'Pirveli' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 158820418 'Goodaura 2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 158820480 'Sportuli 1' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
-  - OSM 170360734 'Sadzele 2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
-  - OSM 170360737 'Sadzele 2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
-  - OSM 170360768 'Sadzele 3' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
+  - OSM 170360734 'Sadzele 2' sits by a Gudauri-Kobi lift; official sub-area Sadzele (idle) used
+  - OSM 170360737 'Sadzele 2' sits by a Gudauri-Kobi lift; official sub-area Sadzele (idle) used
+  - OSM 170360768 'Sadzele 3' sits by a Gudauri-Kobi lift; official sub-area Sadzele (idle) used
   - OSM 391906884 'Kikilo 2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 472374255 'Tatra 1' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 473280437 'Zuma-2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
@@ -187,10 +215,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1259783833 'Sportuli 2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 1259783834 'Sportuli 2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 1259783840 'Kikilo 1' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
-  - OSM 1478541341 'Sadzele 3' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
-  - OSM 1478541342 'Sadzele 3' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
-  - OSM 1478541348 'Sadzele 1' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
-  - OSM 1478541349 'Sadzele 1' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
+  - OSM 1478541341 'Sadzele 3' sits by a Gudauri-Kobi lift; official sub-area Sadzele (idle) used
+  - OSM 1478541342 'Sadzele 3' sits by a Gudauri-Kobi lift; official sub-area Sadzele (idle) used
+  - OSM 1478541348 'Sadzele 1' sits by a Gudauri-Kobi lift; official sub-area Sadzele (idle) used
+  - OSM 1478541349 'Sadzele 1' sits by a Gudauri-Kobi lift; official sub-area Sadzele (idle) used
   - OSM 1483001620 'Kudebi 2' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 1483001621 'Kudebi 1' sits by a Gudauri-Kobi lift; official sub-area Gudauri used
   - OSM 1483001622 'Kudebi 1' sits by a Gudauri-Kobi lift; official sub-area Gudauri used

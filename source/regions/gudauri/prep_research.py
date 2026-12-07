@@ -127,6 +127,22 @@ def places(apply):
     if apply and m: f.write_text(json.dumps(hu, ensure_ascii=False, indent=2) + '\n')
 
 
+IDLE = 'Sadzele (idle)'
+
+
+def sadzele(apply):
+    """Round 2 (Verifier D1): the three Sadzele runs hang from a chairlift that has not run for several seasons, so no working lift reaches them. They move to the
+    sub-area 'Sadzele (idle)' (region.json subAreas, not in any bookingTowns list): the map still draws them, the run cards say "Sadzele (idle)", and the trip
+    finder's level split and km (trip.js tripMix works by sub-area) no longer count them."""
+    f = HERE / 'research/runs_official.json'; ro = json.loads(f.read_text()); n = 0
+    for o in ro['runs']:
+        if o['key'].startswith('gudauri:sadzele') and o['sub_area'] != IDLE:
+            o['sub_area'] = IDLE; o['confirm'] = True; n += 1
+            o['confirm_note'] = ((o.get('confirm_note') or '') + ' The Sadzele chairlift has not run for several seasons (operator lift page): no lift reaches this run; it is shown as "Sadzele (idle)" and left out of the trip finder cards.').strip()
+    print(f'sadzele: {n} changes')
+    if apply and n: f.write_text(json.dumps(ro, ensure_ascii=False, indent=1) + '\n')
+
+
 def runs(apply):
     """validation_runs need an official drop (the build report compares model length AND drop within 5%); the operator publishes lengths only, so the four rows move to
     `validation_runs_lengths_only` and checks/run_lengths.py compares lengths against the map instead"""
@@ -142,6 +158,7 @@ def main():
     lifts(apply)
     altitudes(apply)
     runs(apply)
+    sadzele(apply)
     places(apply)
 
 
