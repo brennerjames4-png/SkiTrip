@@ -127,12 +127,34 @@ def stage1(apply):
         tr['lift_access'].append(dict(lift=name, stop='', lines='', walk_m_approx=None, match='no bus stop (walk links only)', confirm=True, confirm_note=why, source=SRC))
     tr['lift_access_unpublished'] = [dict(a, stop=a.get('stop') or '') for a in tr.get('lift_access_unpublished', [])]
     if apply: f.write_text(json.dumps(tr, ensure_ascii=False, indent=1) + '\n')
+    hf1 = HERE / 'research/huts.json'; hu1 = json.loads(hf1.read_text()); hut_fix(hu1['huts'])
+    if apply: hf1.write_text(json.dumps(hu1, ensure_ascii=False, indent=1) + '\n')
     print(f'stage 1: {len(lo["lifts"])} lifts, {n2} runs named, {len(tr["lift_access"])} lift_access rows' + ('' if apply else ' (dry run)'))
 
 
 BB = (46.88, 10.90, 47.00, 11.05)
 Q = ('[out:json][timeout:180][bbox:%s,%s,%s,%s];(nwr["name"]["amenity"~"^(bar|pub|restaurant|cafe|nightclub|biergarten|fast_food|ice_cream)$"];'
      'nwr["name"]["tourism"="alpine_hut"];nwr["highway"="bus_stop"];nwr["public_transport"~"platform|stop_position"]["bus"="yes"];);out center tags;') % BB
+
+
+def hut_fix(rows):
+    """Round 3 (Verifier D5), idempotent: label corrections that the nearest-lift rule cannot make."""
+    for h in rows:
+        cf = h.setdefault('confirm_fields', [])
+        if h['name'].startswith('Rettenbach Market Restaurant'):
+            h['sub_area'] = 'Glacier'
+            h['sub_area_note'] = ("the nearest lift is the Gletscherexpress (Giggijoch group, 51 m), but the restaurant stands at the Rettenbach glacier base by the Schwarze Schneid I base "
+                                  "(OSM way 867342307, BEV ground about 2669 m): filed under Glacier by hand in round 3 (Verifier D5)")
+        if h['name'].startswith('Gaislach Alm'):
+            if 'ele_m' not in cf: cf.append('ele_m')
+            add = "Listed altitude 2040 m (soelden.com) against about 1970 m ground at the OSM position (BEV 1971 m): the listed figure is shown, confirm."
+            if add not in (h.get('confirm_note') or ''): h['confirm_note'] = ((h.get('confirm_note') or '') + ' ' + add).strip()
+            h['confirm'] = True
+        if h['name'] == "s'Finale":
+            if 'phone' not in cf: cf.append('phone')
+            add = "No phone number is published on the page read: left empty, not invented."
+            if add not in (h.get('confirm_note') or ''): h['confirm_note'] = ((h.get('confirm_note') or '') + ' ' + add).strip()
+            h['confirm'] = True
 
 
 def keyname(n):
@@ -188,6 +210,7 @@ def stage2(apply):
             cf = h.setdefault('confirm_fields', [])
             if 'hours' not in cf: cf.append('hours')
             h['confirm'] = True
+    hut_fix(hu['huts'])
     print(f'placed {n1} huts, {n2} spots')
     tf = HERE / 'research/transport.json'; tr = json.loads(tf.read_text()); n3 = 0
     byk = {}

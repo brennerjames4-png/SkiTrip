@@ -1,4 +1,4 @@
-# Sölden (Gaislachkogl, Giggijoch with Hochsölden, Rettenbach and Tiefenbach glaciers): status (Area Builder F, round 2, 7 Dec 2026)
+# Sölden (Gaislachkogl, Giggijoch with Hochsölden, Rettenbach and Tiefenbach glaciers): status (Area Builder F, round 3, 7 Dec 2026)
 
 Branch `area/soelden` (from `release/areas-austria-italy` bd65e6e, still current in round 2), worktree `.worktrees/area-soelden`. Area stays `hidden: true`. Live adapter is on `aust/shared`, commit `2ca1317` (on top of Kitzbühel's `9791542`).
 
@@ -17,6 +17,10 @@ Branch `area/soelden` (from `release/areas-austria-italy` bd65e6e, still current
 - **Altitudes:** Gletscherexpress BEV 2669-2751 m vs listed 2672-2756 (real, flat valley link; remark resolved). Six other lifts differ by more than 10 m from BEV and carry notes (Gaislachalm -146 m both ends unresolved).
 - **Tests:** area test 9 pass; live test 6 pass (scratch copy of `aust/shared` + area); `skiday_lap.mjs` PASS; per-file suite 233 pass, 8 failing files = the 4 DB-only + 4 pending `db/api` copies.
 
+### Round 3 (done, after Verifier G: PASS with defects, no blockers)
+- D1: one sentence in `dataNotes` about the 352 m stopgap link (geometry and `stopgap` flag unchanged). D2: source-difference table in `NOTES.md` (8 runs) plus one line in `dataNotes`. D3: `NOTES.md` states both Piste 31 figures (list 2,400 m; World Cup course 1,198 m) and OSM way 317701002 as the whole-slope source (not drawn). D5: Rettenbach Market Restaurant now under Glacier; Gaislach Alm altitude `confirm` with a note; s'Finale phone left null (`confirm`). Seed regenerated (re-runnable, not applied).
+- D6 / D7 / D8 / D9: see the notes below; no data changed for them.
+
 ## Left
 1. Verifier G (then fixes: Kitzbühel and Obertauern needed 3 rounds). Things to look at: the Intermediate Day Planner plan stays on the village side and repeats laps; Sonnblick cannot start a route; Seiterjöchl bottom is reachable only from above; the tunnel is one-way in OSM.
 2. Owner and Lead decisions below (A3 live, WC slope, Gletscherexpress both ways, trip price, BEV wording).
@@ -31,6 +35,9 @@ Branch `area/soelden` (from `release/areas-austria-italy` bd65e6e, still current
 - `regionkit/places.py:132`: a `lift_access` row with `stop: null` crashes (`a['stop'].split`); worked around here with `stop: ""` in `prep_research.py`. `build_region.py:228-233` guard not hit.
 - `pistes.py build_lifts` reads only `aerialway` tags: a funicular drawn as `railway=funicular` (Zentrum Shuttle) is not drawn; added area-locally in `build.py` (FUNI). `official_letter` passes unknown research letters (`d`, `f`) straight to the app; mapped in `prep_research.py`.
 
+- **Day Planner (D6, D7), shared planner behaviour, owner note; no data changed:** Beginner plans are empty at Sölden ("This ski area has no runs open at Beginner level today": 31 beginner-fit run pieces exist, 8.2 km, but none is a whole lift-served descent at that level); Intermediate plans stay on the village side (Gaislachkoglbahn I, Innerwald, Stabele, Zentrum Shuttle) and repeat laps; Intermediate and Advanced never reach the glacier (a 1 h+ lift chain away, the day must return to the start); Advanced reaches Giggijoch and Hochsölden. The same shape shows in Kitzbühel and Mayrhofen. Needs a planner decision (reach and variety rules), not area data.
+- **Avalanche (D8):** no change. The joint Check should re-run `checks/avalanche_proof.py` with the AT-07 micro-region polygons (`<AT-07.geojson>`; the builder's proof file lists 62 lift ends and 5,190 run nodes in AT-07-20, nearest other region 91 m).
+
 ## Owner questions (recommendation first)
 1. A3 live status from soelden.com's page every 10 min between 08:00 and 17:00 (hourly outside): yes (no clause against it; optional mail to info@oetztal.com).
 2. Gletscherexpress ridden downhill too (assumed, `confirm`): confirm with Bergbahnen Sölden. Its altitudes are right (BEV agrees within 5 m; a flat valley link). Also ask whether the Piste 38 ski tunnel can be used in both directions (OSM says one way, Rettenbach to Tiefenbach) and for Gaislachalm's true altitudes (listed 146 m above the ground).
@@ -41,4 +48,4 @@ Branch `area/soelden` (from `release/areas-austria-italy` bd65e6e, still current
 7. Whether a day ticket alone pays the bus (Ötztal Guest Card does): not stated; glacier skibus stops and times unpublished.
 
 ## Handback
-Round 2 done (about 85 tool calls). Open defects: Sonnblick cannot start a route; Seiterjöchl bottom unreachable from the village; WC slope short (documented, `confirm`); size 109 of 144-147 km; Gaislachalm altitudes; Day Planner Intermediate plan only on the village side. Next: Verifier G. Commit SHAs: see the Lead report (area commit on `area/soelden`; adapter `2ca1317` on `aust/shared`).
+Round 3 done. Left: nothing new for the builder. Open: Sonnblick cannot start a route; Seiterjöchl bottom unreachable from the village; World Cup slope short (documented, `confirm`, needs the card note field); size 109 of 144-147 km; Gaislachalm altitudes; Day Planner shape (owner note above); live read entry and `db/sync_*` at the joint Check. Commit SHAs: see the Lead report.

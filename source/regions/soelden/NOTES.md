@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 20:07 UTC by `python3 source/pipeline/build_region.py soelden` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 21:15 UTC by `python3 source/pipeline/build_region.py soelden` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -111,7 +111,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 86,745 |
+| data.json | 86,747 |
 | hm.txt | 110,416 |
 | osm_towns.json | 164,009 |
 | spots.json | 9,805 |
@@ -308,3 +308,25 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **Gletscherexpress altitudes:** BEV ALS-DGM at the drawn line: **2669 m at the base and 2751 m at the top** against the listed 2672 and 2756 m (within 5 m); the line is a long, nearly flat valley link (82 m in 1.6 km, the profile wobbles 2629 to 2751 m), so the low altitudes are real and the research's "top may be wrong" is resolved (note updated in `prep_research.py`, `ALT_BEV`). Length and ride time stay aggregator values and every lift keeps `base_m, top_m, ride_min` in `confirm_fields`. The same BEV check on all 30 lifts: 24 are within 10 m at both ends; **six differ and carry a "BEV CHECK" note and `confirm_note`:** Gaislachalm (-146 m at both ends, the listed 2100-2269 m against ground 1954-2123 m: the list or the line is wrong, unresolved), Mutkogl (+24 / +30 m; the lift was rebuilt for 2026/27), Innerwald II (top -53 m), Innerwald I (top +27 m), Karleskogl (base -20 m), Giggijochbahn (base -16 m).
 - **Tests:** `tests/areas/soelden.test.mjs` 9 pass (a stopgap-connector test added). `tests/live/soelden.test.mjs` runs on `aust/shared` (2ca1317): in a scratch copy of that tree with this area linked in, 6 pass (all 30 drawn lifts' titles in the feed). `checks/skiday_lap.mjs` PASS. Full per-file suite (every `tests/**/*.test.mjs` run on its own): 233 pass, 8 files fail, exactly the expected ones: the 4 DB-only (`catalogue`, `groups`, `daily`, `strava/server`: `pg` not installed) and the 4 pending `db/api` copies (`conditions/api`, `conditions/foundation`, `live/live`, `weather/api`).
 - **Marks and notes:** `region.json` `camera` changed; `research/lifts_official.json` notes (BEV CHECK) and `confirm_note`; `prep_research.py` re-run (idempotent).
+
+## Round 3 (Area Builder F, 7 Dec 2026): fixes after Verifier G (`VERIFY.md`, PASS with defects, no blockers)
+
+- **D1 stopgap visible to users.** `region.json` `dataNotes` now says that one straight, unnamed link of about 352 m in the village joins the end of Piste 21 to the Zentrum Shuttle base, that it is our estimate and not a mapped path, drawn only so village bars can start a route, counted in the blue kilometres, and to be removed when the app binds bars to the nearest lift. Still flagged `stopgap` in `data.json`; geometry unchanged. Remove it (and the `build.py` CONNECT entry) when the shared spot-binding fix lands.
+- **D2 source difference: official list length against the map** (all `confirm`; the list is rounded to 100 m; the cards show the measured map length, as the data note says). "Pieces" = sum of every drawn piece carrying that number (`data.json`, plan length); "OSM ref ways" = the Verifier's sum of OSM ways whose ref is that number only.
+
+| Run | List (official) | Model, pieces | Verifier, OSM ref ways | Likely cause |
+|---|---|---|---|---|
+| Piste 13 (blue) | 10,800 m | 3,055 m (6 pieces) | 2,055 m (-81%) | the list row is a multi-piste valley route (research note: rows 2, 11, 13, 15, 38 "may be multi-piste routes"); OSM maps only part of it under ref 13 |
+| Piste 38 (blue) | 8,400 m | 3,823 m (8 pieces) | about 3,840 m (-54%) | same: a multi-piste route on the list (the glacier link, tunnel included); OSM draws part |
+| Piste 31 (black) | 2,400 m | 1,251 m (2 pieces) | 1,262 m (-47%) | the list counts the whole slope; OSM has a ref-31 line from the lift top only (see D3) |
+| Piste 22 (red) | 3,000 m | 3,107 m (6 pieces, includes 22a and shared stretches) | 1,725 m (-43%) | depends on what is counted: the pieces overshoot because they include the 22a variant and joined stretches; ref-22 ways alone fall short; the true gap lies between -43% and +4% |
+| Piste 25 (black) | 1,600 m | 1,188 m (1 piece) | 1,192 m (-25%) | OSM way 30247789 (2961 to 2563 m) probably misses the upper or lower end |
+| Piste 10 (blue) | 1,600 m | 1,226 m (1 piece) | 1,226 m (-23%) | OSM coverage (run-out or variant not mapped) |
+| Piste 7 (black) | 800 m | 952 m (1 piece) | 952 m (+19%) | list rounding to 100 m and the OSM line drawn longer than the operator's count |
+| Piste 41 (black) | 800 m | 903 m (1 piece) | 905 m (+13%) | same |
+
+  Causes are likely, not proved: the list gives no start or end points. The same one-line explanation is in the app's data note. Colours: 0 differences against the operator's feed.
+- **D3 World Cup slope, both figures.** The official list gives **Piste 31 as 2,400 m** (black, the whole slope); the **1,198 m / 370 m drop / 3040 to 2670 m** figures are the World Cup course (research validation row). The model draws 1,251 m of pieces (1,083 m stitched, 314 m drop): the ref-31 line from the lift top at 2990 m. OSM **way 317701002** (a closed `area=yes` ring of about 2,025 m, ref 31, wikipedia "Rettenbach (ski slope)", wikidata Q21001128) is the area source for the whole slope; it is **deliberately not drawn as a run** (a polygon, not a line to ride) and nothing new was drawn. It is the confirmation that the slope is ref 31. Stays `confirm`; the card note needs the shared run `note` field.
+- **D5 huts.** Rettenbach Market Restaurant (OSM way 867342307, ground about 2669 m, at the glacier base by the Schwarze Schneid I base) now has sub-area **Glacier** instead of Giggijoch (the nearest lift, the Gletscherexpress, belongs to the Giggijoch group; done by hand in `prep_research.py` `hut_fix`, with a note; the rule runs in both stages so a refresh keeps it). Gaislach Alm: listed 2,040 m (soelden.com) against about 1,970 m ground (BEV 1,971 m): the listed figure stays, `ele_m` is now in `confirm_fields` with a note (the card shows it as unconfirmed). s'Finale: no phone published; left empty, `phone` stays in `confirm_fields` with a note that it is not invented. Hut hours were not confirmed on any operator page (the status page showed nearly every hut closed): all stay `confirm`.
+- **D4, D9:** no change (documented unreachable places Seiterjöchl bottom and Sonnblick; live read entry for the trip API is the Lead's at the joint Check).
+- **Rebuilt (cache only, no Overpass):** `prep_research.py --apply`, `build.py` (huts 18, runs 184: only hut labels changed in `data.json`), seed SQL regenerated and made re-runnable (57 places, 4 `on conflict`, one line changed, not applied). `run_facts.json` and `slope.json` not re-made (runs unchanged).
