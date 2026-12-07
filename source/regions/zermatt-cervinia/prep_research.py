@@ -58,6 +58,9 @@ OSM_ID = {
 # Snowpark (Valtournenche) (carpets and tows OSM does not draw as lifts), Gornergrat Bahn (railway, waits for the 'train' lift type).
 # The Findelbahn is one timetable row; OSM draws two chairs from Eja (C1 to Sunnegga, C2 to Breitboden): two lifts, same hours.
 SPLIT = {'Findelbahn (Eja-Sunnegga / Eja-Breitenboden)': [('Findelbahn (Eja-Sunnegga)', 171854364), ('Findelbahn (Eja-Breitenboden)', 28541394)]}
+# Pendulum / two-way glacier lifts the app must also ride top to bottom (lifts_official `rideDown`): Glacier Ride I and II (operator timetable
+# gives a 'last descent' for Ride I; the pass pages sell the MGP to Testa Grigia descent on Ride II) and the Hohtälli-Rote Nase cable car.
+RIDE_DOWN = {'Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise)', 'Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise)', 'Hohtälli-Rote Nase'}
 SAMPLE = 'cervinia.it/en/impianti page state, fetched 2026-12-06 (research/live_sample_cervinia_impianti.json)'
 RUN_FIX = {  # key: fields from the live list sample that the research left empty
     'breuil-cervinia:5': {'name': 'Plan Maison-Cervinia'},

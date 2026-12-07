@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 04:45 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 04:49 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 43 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -78,9 +78,9 @@ Missing from OSM (not drawn): Leisee-Shuttle, Wollipark carpet, Gornergrat Bahn 
 ### Runs
 
 - 461 OSM run ways in the box; 445 kept as run pieces (16 removed as phantoms or duplicates).
-- 72 of 83 current official runs matched to OSM; 11 missing from OSM: Testa Grigia (Matterhorn Glacier Paradise), Rotweng oben (Sunnegga–Rothorn), Testa-Bontadini (Breuil-Cervinia), Plan Maison - Cervinia (Breuil-Cervinia), Gran Sometta (Valtournenche), Run 5A (unnamed on the list) (Breuil-Cervinia), bassa (Breuil-Cervinia), Snowpark (Breuil-Cervinia), Percorso battuto Cime Bianche Laghi (Breuil-Cervinia), Percorso battuto Fornet (Breuil-Cervinia), Ventina Gletscher (Matterhorn Glacier Paradise).
-- Named OSM runs not on the official list (kept with OSM colour): 15a Sigari, Arbzug, Aroleid, Baby Ciarcerio, Balmbrunnen, Bardoney, Becca d'Aran, Berter, Betta 1, Bielti, Blatten, Brunnjeschbord, Canestrini bis, Chamois, Chateau, Cieloalto 2, Contenéry, Crot, Dei Larici, Del Lago, Del Monte, Del colle, Delle Marmotte, Diretta Staffal, Downhill, Easy Run via Paradies, Eisfluh, Fontanafredda, Fun Slope, Furgg - Furi, Garten Buckelpiste, Gifthittli, Gobba di Rollin, Gran Collet, Gran Sometta 3 / Gran Sometta 3, Gran Sometta 3/Gran Sometta 2, Grenzpiste, Grenzpiste (stillgelegt), Grieschumme, Grünsee, Hermetje, Hirli, Hörnli, Kilometro Lanciato, Kuhbodmen, Kumme, Landtunnel, Liason, Libera, Marmotte, Matterhorn, Momatt, Moos, Moosstrasse, Morene del Furggen, Muro Europa, Nera, Obere National, Oberer Tiefbach, Pian de la Sal, Pista Nera del Cervino, Pistone Betta, Ried, Riedweg, Riffelalp, Riffelboden, Riffelhorn, Roisette, Rotenboden, S. Canestrini, Sant Anna, Schneehuhn, Schweigmatten, Skiroute Moos, Stafelalp, Stockhorn, Tiefbach, Trecar, Triftji, Tuftern, Tufternkumme, Tumigu, Untere National, Vallone 5bis, Variante Fontanafredda, Variante Pancheron, Ventina - Colle Cime Bianche, Ventina Glacier, White Hare, Zen Steckenstrasse.
-- Piste length on the map by kind: B 45.8 km, K 16.0 km, P 2.0 km, R 167.4 km, U 27.2 km.
+- 74 of 83 current official runs matched to OSM; 9 missing from OSM: Testa Grigia (Matterhorn Glacier Paradise), Rotweng oben (Sunnegga–Rothorn), Testa-Bontadini (Breuil-Cervinia), Plan Maison - Cervinia (Breuil-Cervinia), Run 5A (unnamed on the list) (Breuil-Cervinia), bassa (Breuil-Cervinia), Snowpark (Breuil-Cervinia), Percorso battuto Cime Bianche Laghi (Breuil-Cervinia), Percorso battuto Fornet (Breuil-Cervinia).
+- Named OSM runs not on the official list (kept with OSM colour): 15a Sigari, Arbzug, Aroleid, Baby Ciarcerio, Balmbrunnen, Bardoney, Becca d'Aran, Berter, Betta 1, Bielti, Blatten, Brunnjeschbord, Canestrini bis, Chamois, Chateau, Cieloalto 2, Contenéry, Crot, Dei Larici, Del Lago, Del Monte, Del colle, Delle Marmotte, Diretta Staffal, Downhill, Easy Run via Paradies, Eisfluh, Fontanafredda, Fun Slope, Furgg - Furi, Garten Buckelpiste, Gifthittli, Gobba di Rollin, Gran Collet, Gran Sometta 3 / Gran Sometta 3, Gran Sometta 3/Gran Sometta 2, Grenzpiste, Grenzpiste (stillgelegt), Grieschumme, Grünsee, Hermetje, Hirli, Hörnli, Kilometro Lanciato, Kuhbodmen, Kumme, Landtunnel, Liason, Libera, Marmotte, Matterhorn, Momatt, Moos, Moosstrasse, Morene del Furggen, Muro Europa, Nera, Obere National, Oberer Tiefbach, Pian de la Sal, Pista Nera del Cervino, Pistone Betta, Ried, Riedweg, Riffelalp, Riffelboden, Riffelhorn, Roisette, Rotenboden, S. Canestrini, Sant Anna, Schneehuhn, Schweigmatten, Skiroute Moos, Stafelalp, Stockhorn, Tiefbach, Trecar, Triftji, Tuftern, Tufternkumme, Tumigu, Untere National, Vallone 5bis, Variante Fontanafredda, Variante Pancheron, Ventina - Colle Cime Bianche, White Hare, Zen Steckenstrasse.
+- Piste length on the map by kind: B 47.3 km, K 16.0 km, P 2.0 km, R 165.9 km, U 27.2 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -149,7 +149,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|---|---|---|
 | Zermatt | 1482 | 367 | 23 | 46.0125, 7.735, 46.03, 7.76 |
 | Breuil-Cervinia | 285 | 209 | 45 | 45.9265, 7.62, 45.941, 7.648 |
-| Valtournenche | 561 | 162 | 35 | 45.8675, 7.608, 45.88, 7.63 |
+| Valtournenche | 969 | 255 | 54 | 45.868, 7.608, 45.894, 7.634 |
 
 ### Transport links
 
@@ -161,10 +161,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 |---|---|
 | data.json | 202,984 |
 | hm.txt | 403,648 |
-| osm_towns.json | 316,448 |
+| osm_towns.json | 368,201 |
 | spots.json | 15,059 |
 | roads.json | 12,517 |
-| patches.json | 216 |
+| patches.json | 803 |
 | runs_official.json | 357 |
 | lifts_official.json | 24,512 |
 | forest.txt | 201,824 |
@@ -269,8 +269,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 769095205 'Libera' runs past the terrain box: clipped
   - OSM 769095208 'Variante Fontanafredda' runs past the terrain box: clipped
   - OSM 769095209 '' runs past the terrain box: clipped
-- **run / colour** (4)
-  - Gran Roc - Pre de Veau: OSM B, official R (OSM 32137057)
+- **run / colour** (3)
   - Kelle: OSM K, official R (OSM 53764523)
   - E. Noussan: OSM B, official R (OSM 95751551)
   - Gran Roc - Pre de Veau: OSM K, official R (OSM 263293781)
@@ -278,23 +277,20 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 263293781 'Gran Roc' matched to 'Gran Roc - Pre de Veau' by name prefix
   - OSM 440764605 'Bontadini' matched to 'Bontadini 2' by name prefix
   - OSM 440764608 'Bontadini' matched to 'Bontadini 2' by name prefix
-- **run / missing-from-osm** (11)
+- **run / missing-from-osm** (9)
   - Matterhorn Glacier Paradise 80.1 Testa Grigia (red): on the official list, not in OSM
   - Sunnegga–Rothorn 11 Rotweng oben (red): on the official list, not in OSM
   - Breuil-Cervinia 6a Testa-Bontadini (red): on the official list, not in OSM
   - Breuil-Cervinia 5 Plan Maison - Cervinia (blue): on the official list, not in OSM
-  - Valtournenche 11 Gran Sometta (blue): on the official list, not in OSM
   - Breuil-Cervinia 5a Run 5A (unnamed on the list) (blue): on the official list, not in OSM
   - Breuil-Cervinia  bassa (blue): on the official list, not in OSM
   - Breuil-Cervinia 70 Snowpark (park): on the official list, not in OSM
   - Breuil-Cervinia  Percorso battuto Cime Bianche Laghi (ski route): on the official list, not in OSM
   - Breuil-Cervinia  Percorso battuto Fornet (ski route): on the official list, not in OSM
-  - Matterhorn Glacier Paradise 84 Ventina Gletscher (red): on the official list, not in OSM
-- **run / name** (19)
+- **run / name** (18)
   - OSM 22462841 ref 11 'Rotweng' is official 11 'Rotweng unten': official name used
   - OSM 23400216 ref 65 'Rennstrecke' is official 65 'Rennstrecke/Skimovie': official name used
   - OSM 30833746 ref 1 'Reine Bianche' is official 1 'Reine Blanche': official name used
-  - OSM 32137057 ref 11 'Gran Sometta' is official 11 'Gran Roc - Pre de Veau': official name used
   - OSM 32151638 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
   - OSM 32151643 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
   - OSM 32151652 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
@@ -310,7 +306,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1386965072 ref 6 'Plateau Rosa - Bontadini (currently both ways)' is official 6 'Plateau Rosa - Bontadini': official name used
   - OSM 1590425068 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
   - OSM 1590425069 ref 1 'Gran Pista di Valtournenche' is official 1 'Reine Blanche': official name used
-- **run / osm-not-official** (185)
+- **run / named** (2)
+  - OSM 30833441 'Ventina Glacier' is 'Ventina Gletscher' (patches.json nameRuns: OSM 'Ventina Glacier' is official 84 'Ventina Gletscher' (cervinia.it lists 84 under Zerma…)
+  - OSM 32137057 'Gran Sometta' is 'Gran Sometta' (patches.json nameRuns: OSM way 32137057 is named 'Gran Sometta' and carries ref 11; official Valtournenche 11 app…)
+- **run / osm-not-official** (184)
   - OSM 22467261 'Kumme' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 22467263 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 22467267 'Untere National' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
@@ -333,7 +332,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 30833425 'Downhill' (K, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 30833426 'Schneehuhn' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 30833432 'Gifthittli' (R, Gornergrat) is not on the official list: kept with OSM colour
-  - OSM 30833441 'Ventina Glacier' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
   - OSM 30833743 'Gran Sometta 3 / Gran Sometta 3' (R, Breuil-Cervinia) is not on the official list: kept with OSM colour
   - OSM 32120120 'Ventina - Colle Cime Bianche' (R, Valtournenche) is not on the official list: kept with OSM colour
   - OSM 32205512 'Muro Europa' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
