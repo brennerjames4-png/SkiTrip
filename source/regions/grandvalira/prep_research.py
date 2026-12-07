@@ -199,6 +199,7 @@ NAME_RUNS = [   # (official run, sub_area, OSM ways, why)
  ('Pi de Migdia', 'El Tarter', [777540255, 1266823268, 1291516915, 52171946, 760570888], 'OSM "Pi di Migdia" (typo), five ways'),
  ('Miquel Baró', 'El Tarter', [48969499], 'OSM "Miquel"'),
  ('Tamarro', 'El Tarter', [52163705, 777540256], 'OSM "Tamarro (El Tarter)"'),
+ ('Tamarro', 'Grau Roig', [143428586], 'OSM "Tamarro" (advanced) at Grau Roig: the operator lists two Tamarro runs, El Tarter (red) and Grau Roig (black); matched by sector, Verifier D1'),
  ('Obac de la Solana', 'Soldeu', [760899858], 'OSM "Obac Solana"'),
  ('Pla de les Pedres', 'Soldeu', [52163691], 'OSM "Pla de les Pedres - Andorre"'),
  ('Bordes 1', 'Peretol', [758795068], 'OSM "Bordes I"'), ('Bordes 2', 'Peretol', [758795069], 'OSM "Bordes II"'),

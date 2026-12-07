@@ -33,13 +33,18 @@ Builder notes (card F, Sonnet, 7 Dec 2026, round 1). Everything outside the buil
 - **Help text / attribution:** OSM/ODbL and Copernicus GLO-30 (existing text) in `dataNotes`; the Andorran DTM line is not added (source not enabled).
 - **Not changed:** shared code (`source/app/*`, `source/pipeline/*`, `db/*`), `index.html`, `regions/`, migrations, `version.json`.
 
+## Verifier round (7 Dec 2026, after VERIFY.md)
+- **Tamarro (Grau Roig, black) fixed (D1).** The operator lists two Tamarro runs (El Tarter red, Grau Roig black); name matching kept only the El Tarter one and the build report's counter (which matches by name) still said 123. A `nameRuns` entry now pairs OSM way 143428586 ("Tamarro", advanced) with the Grau Roig run. Checked by sector + name against `data.json`: **123 of 142 official runs are on the map, 19 are not** (list above); 274 run pieces (unchanged: the 309 m piece changed sector and colour, red -> black, Grau Roig). `run_facts.json`, `slope.json`, `region.json` (level split) and the seed were re-made; the build report's "matched" figure is by name and can overstate when two sectors share a run name, so use the by-sector count.
+- **Gaig (Canillo, black), nothing to chain.** The OSM way (52163698) runs from 42.5521 N 1.6277 E (2447 m) down to 42.5536 N 1.6158 E (2022 m) and meets the two "Forn" ways at its bottom. No piste way touches its top within 90 m (only an unnamed easy way 88 m away), so the 2447 m top is where OSM stops; the aggregator's 1,300 m / about 2487 m top is not reproduced (model 1,148 m, -11.7%; no official figure exists). Left as drawn, marked about.
+- **Soldeu village route (O3), noted, not fixable area-locally.** The Soldeu marker sits 51 m from the Soldeu gondola base, and a route to "Soldeu" ends at that lift vertex. Avet (and Ós, Bosc fosc, Eslàlom) end in OSM about 160 m from the base; an unnamed 128 m blue way joins them to the base, but it is drawn base -> run ends, so skiing it the other way is "uphill" and the page router has no walk edge from a run end to a lift base beyond 110 m. So from the end of Avet the router carries on down Gall de Bosc to El Tarter and takes the borrowed-time L3 bus back to the Soldeu gondola (Pas de la Casa -> Soldeu 1 h 14 on the checked route). Real skiers walk the last 160 m. The honest area-local options (stretching the gondola line 160 m, or moving the marker) would put wrong geometry on the map, so neither was done. Shared-code request for the Lead (optional): let the router walk from a run end to a lift base up to about 200 m, or accept a `walkEnd` hint in patches.json.
+
 ## Gaps and open facts (all marked `confirm` in the data)
 Per-lift and gondola last-ride times (Funicamp, three village gondolas): not published; night skiing (Tubs, Pas de la Casa) no times; opening day per sector; L3 per-stop times; fares; whether the free-bus examples apply this winter; price per night; 19 unmatched runs and 11 undrawn lifts (mostly carpets); 20 unplaced huts and 41 unplaced spots; official run lengths.
 
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 12:18 UTC by `python3 source/pipeline/build_region.py grandvalira` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 12:28 UTC by `python3 source/pipeline/build_region.py grandvalira` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -131,7 +136,7 @@ Missing from OSM (not drawn): Jardí Forn, Tubbing, Escola Riba, Jardí Riba, Es
 - 283 OSM run ways in the box; 274 kept as run pieces (9 removed as phantoms or duplicates).
 - 123 of 142 current official runs matched to OSM; 19 missing from OSM: Cortals I (Encamp), Cortals II (Encamp), Escola (Canillo), Jardí Forn (Canillo), Jardí Riba (El Tarter), Riba I (El Tarter), Riba II (El Tarter), Bassots (Soldeu), Escola I (Soldeu), Escola Soldeu (Soldeu), Espiolets (Soldeu), Estany (Soldeu), Jardí Espiolets (Soldeu), Variant Duc (Soldeu), Pinet (Soldeu), La Cova (Soldeu), Pessons (Grau Roig), Abelletes (Pas de la Casa), Jardí de neu (Pas de la Casa).
 - Named OSM runs not on the official list (kept with OSM colour): Acces PDP, Access Avet, Access Eslalom, Accés Gall de Bosc, Amateur, Boardercross Tubs, Canaro, Canaro 2, Circuit Infantil Bababoom Circus, Fagina, Forest Cross, Forest Pas, Kid's Forest, Mon(t) Magic, Snowpark El Tarter, Snowpark Xavi, Sunset Park Peretol, Union, Variant Ós, Yokai.
-- Piste length on the map by kind: B 77.4 km, G 10.9 km, K 18.9 km, P 4.6 km, R 52.2 km, U 3.9 km.
+- Piste length on the map by kind: B 77.4 km, G 10.9 km, K 19.2 km, P 4.6 km, R 51.9 km, U 3.9 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -191,7 +196,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | osm_towns.json | 397,210 |
 | spots.json | 7,988 |
 | roads.json | 58,603 |
-| patches.json | 4,587 |
+| patches.json | 4,837 |
 | runs_official.json | 312 |
 | lifts_official.json | 29,628 |
 | forest.txt | 183,396 |
@@ -308,7 +313,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 261583307 magic_carpet Tapis Les Abelletes (magic carpet: not drawn)
   - OSM 261583308 magic_carpet Tapis Les Abelletes (magic carpet: not drawn)
   - OSM 816758671 magic_carpet  (magic carpet: not drawn)
-- **run / area** (18)
+- **run / area** (17)
   - OSM 48957254 'Pala Nova' sits by a Pas de la Casa lift; official sub-area Grau Roig used
   - OSM 48969498 'Guineu' sits by a Soldeu lift; official sub-area El Tarter used
   - OSM 52163716 'Oreneta' sits by a Soldeu lift; official sub-area El Tarter used
@@ -319,7 +324,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 52172918 'Cortalets' sits by a Soldeu lift; official sub-area Encamp used
   - OSM 143299086 'Gall de Bosc' sits by a El Tarter lift; official sub-area Soldeu used
   - OSM 143428584 'Riberal' sits by a Pas de la Casa lift; official sub-area Grau Roig used
-  - OSM 143428586 'Tamarro' sits by a Pas de la Casa lift; official sub-area El Tarter used
   - OSM 143736262 'Gavatxa' sits by a Grau Roig lift; official sub-area Pas de la Casa used
   - OSM 261574998 'Falco' sits by a El Tarter lift; official sub-area Soldeu used
   - OSM 386911083 'Isard' sits by a Canillo lift; official sub-area El Tarter used
@@ -332,8 +336,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1122964911 'Le Fliper' runs past the terrain box: clipped
   - OSM 1122964912 'La Corniche' runs past the terrain box: clipped
   - OSM 1122964914 'La Combe' runs past the terrain box: clipped
-- **run / colour** (8)
-  - Tamarro: OSM K, official R (OSM 143428586)
+- **run / colour** (7)
   - FIS: OSM R, official K (OSM 758397024)
   - Jardí de neu: OSM B, official G (OSM 759097654)
   - Jardí de neu: OSM B, official G (OSM 759097655)
@@ -361,13 +364,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Grau Roig  Pessons (green): on the official list, not in OSM
   - Pas de la Casa  Abelletes (green): on the official list, not in OSM
   - Pas de la Casa  Jardí de neu (green): on the official list, not in OSM
-- **run / named** (31)
+- **run / named** (32)
   - OSM 48957250 'Cami de Pessons' is 'Camí dels Pessons' (patches.json nameRuns: OSM "Cami de Pessons" / "Camí de Pessons", three ways)
   - OSM 48969499 'Miquel' is 'Miquel Baró' (patches.json nameRuns: OSM "Miquel")
   - OSM 48979057 'La Concordia' is 'Concòrdia' (patches.json nameRuns: OSM "La Concordia")
   - OSM 52163691 'Pla de les Pedres - Andorre' is 'Pla de les Pedres' (patches.json nameRuns: OSM "Pla de les Pedres - Andorre")
   - OSM 52163705 'Tamarro (El Tarter)' is 'Tamarro' (patches.json nameRuns: OSM "Tamarro (El Tarter)")
   - OSM 52171946 'Pi di Migdia' is 'Pi de Migdia' (patches.json nameRuns: OSM "Pi di Migdia" (typo), five ways)
+  - OSM 143428586 'Tamarro' is 'Tamarro' (patches.json nameRuns: OSM "Tamarro" (advanced) at Grau Roig: the operator lists two Tamarro runs, El Tarter (red…)
   - OSM 261570614 'Forn' is 'Forn I' (patches.json nameRuns: OSM has two ways named "Forn" (this one and 758157007); which is Forn I and which Forn II …)
   - OSM 758157007 'Forn' is 'Forn II' (patches.json nameRuns: second OSM "Forn" way, judgement (see Forn I))
   - OSM 758397020 'Pista Port' is 'Port' (patches.json nameRuns: OSM "Pista Port", two ways)
