@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 16:53 UTC by `python3 source/pipeline/build_region.py soelden` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 20:07 UTC by `python3 source/pipeline/build_region.py soelden` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -63,7 +63,7 @@ Missing from OSM (not drawn): Gletscherband
 - 193 OSM run ways in the box; 183 kept as run pieces (10 removed as phantoms or duplicates).
 - 52 of 57 current official runs matched to OSM; 5 missing from OSM: Piste 5a (Gaislachkogl), Skiroute 60 (Gaislachkogl), Skiroute 63 (Gaislachkogl), Piste 21a (Giggijoch), Piste 22a (Giggijoch).
 - Named OSM runs not on the official list (kept with OSM colour): 35, 6 / 3b, 7b, 8 / 10, AREA 47 Snowpark Sölden, Abfahrt zur Pension Waldesruh, Carvin, Funslope, Mini.
-- Piste length on the map by kind: B 57.6 km, K 11.4 km, P 1.9 km, R 27.6 km, U 10.5 km.
+- Piste length on the map by kind: B 58.0 km, K 11.4 km, P 1.9 km, R 27.6 km, U 10.5 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -111,7 +111,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 86,489 |
+| data.json | 86,745 |
 | hm.txt | 110,416 |
 | osm_towns.json | 164,009 |
 | spots.json | 9,805 |
@@ -188,6 +188,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Piste 9: OSM K, official B (OSM 1042031110)
   - Piste 22: OSM K, official R (OSM 1241398891)
   - Skiroute 61: OSM K, official U (OSM 1315020998)
+- **run / connector** (1)
+  - the end of Piste 21 in the village (Dorfstrasse) to the Zentrum Shuttle base: 352 m straight line added so the spots beside it can start a route (build.py CONNECT, stopgap)
 - **run / missing-from-osm** (5)
   - Gaislachkogl 5a Piste 5a (red): on the official list, not in OSM
   - Gaislachkogl 60 Skiroute 60 (ski route): on the official list, not in OSM
@@ -283,9 +285,26 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Live | adapter `2ca1317` on `aust/shared`; `region.json` `live` points at it; owner A3 |
 | Bus links | line 60 + feeder lines in `transport.json`, 1 bus + 8 walk links in `roads.json` |
 | Trip finder card | two booking towns with desc, level split, Booking.com/Airbnb queries; tripPrice 170 +/- 60 EUR `confirm` |
-| Day Planner, Advanced Plus | not opened in a browser yet (round 2) |
-| Screenshots | round 2 |
-| Tests | `tests/areas/soelden.test.mjs` |
+| Day Planner, Advanced Plus | opened in the assembled page in round 2 (see Round 2) |
+| Screenshots | round 2: `docs/areas-austria-italy/screens/soelden/{overview,runcard,advplus}.png` |
+| Tests | `tests/areas/soelden.test.mjs` (9 pass after round 2) |
 
 ### Gaps
 1. Size 109 km vs 144-147 km (above). 2. Names are our `Piste n` labels. 3. Hours are today's, not a season table. 4. Glacier skibus, valley bus 320 winter, Hochsölden bus: unpublished. 5. 3 huts and 2 spots not drawn (no OSM venue). 6. WC slope identification by position (confirm). 7. 17 town bars and Sonnblick cannot start a route home (shared-code request). 8. Camera, `skirt` and `hBase` set from box size, not tuned in a browser. 9. Gletscherexpress altitudes (the research says the top may be wrong).
+
+## Round 2 (Area Builder F, 7 Dec 2026): screenshots, routes, World Cup slope, altitudes, stopgap, tests
+
+- **Merge:** `release/areas-austria-italy` (bd65e6e) was already in the branch ("Already up to date").
+- **Screenshots** (iPhone 390x844; `assemble.py` for a local catalogue, then `git checkout source/app/index.html`; `shot.py` copied to a scratch file for port 8701; `QUERY='?region=soelden&dev=1&cond=soelden-calm'`, fixture `tests/conditions/fixtures/soelden-calm.json` = a copy of `mayrhofen-calm.json`, the real Euregio bulletins of 6/7 Dec 2026 with AT-07-20 in exactly one bulletin). Looked at each image:
+  - **Overview.** First shot (tx/tz 0, r 16000, rPhone 30000, th -0.45): the box looked small, off centre, and the ski area (a 7 km x 5.6 km strip from Sölden village, north-east, to the Rettenbach and Tiefenbach glaciers, south-west) sat diagonally with empty corners. Fixed in `region.json` `camera`: tx -400, tz 300, r 11500, rPhone 20000, th -0.8 (turns the strip to run up the screen; skirt and hBase left as they were, they looked right). Now the village (Sölden label, orange ski routes, wooded east flank), Gigijoch, Gratl, Schwarzkogel, Äußere and Innere Schwarze Schneide, purple lifts, black / blue / red runs all fill the screen; desktop (1280x800) checked too. Kept: `docs/areas-austria-italy/screens/soelden/overview.png`.
+  - **Run card** "31 · Piste 31": Black · difficult · Glacier, "about 0.7 mi long" (the official 1198 m from the list), "about 1,050 ft drop" (320 m, measured on BEV), 29% average and 64% steepest on survey terrain data, "Part sun right now". Kept: `runcard.png`.
+  - **Hut card** ice Q: "Gaislachkogl · 10,000 ft" (3048 m), the two opening windows and the dinner dates, phone, Directions / Add as stop / Add to plan / Start here / Save place. Not kept as a PNG.
+  - **Day Planner** ("Your day", Classic, Intermediate, Fri 15 Jan, start 09:00): 33 mi skiing, 24,341 ft down, 18 lift rides, skiing 2 h 46, lunch 60 min at s'Finale 12:23, coffee break 15 min at s'Stabele Schirmbar 15:05, finish at the bottom of Gratl 15:31 (29 min before the finish time), every lift boarded at least 40 min before its last ride; steps and times read sensibly (lift ride, ski, walk or skate where a lift base is a short walk away). Observation for the Verifier: the Intermediate plan stays on the village side (Gratl, Gaislachkoglbahn I, Stabele, Innerwald, Zentrum Shuttle) and repeats the same laps; it does not go to Giggijoch, Hochsölden or the glaciers. Dev banner "TEST BULLETIN (dev fixture soelden-calm)". Not kept as a PNG (the cap is 3).
+  - **Advanced Plus brief** ("Off-piste conditions", rider set to Advanced Plus with the rules accepted): "Conditions look mostly favourable according to Avalanche Warning Service of the Province of Tyrol's bulletin: avalanche danger 2 (moderate)", the Euregio bulletin for **Weißkugel Group** (AT-07-20), issued Sun 6 Dec 17:00, danger 2 above 8,530 ft and 1 below, problem "persistent weak layers" N, NE, E, W, NW above 8,530 ft, tendency steady, credit line with the service's name and "CC BY 4.0", the "Slope angle and aspect on the map" switch, the resort's marked ski routes (Skiroute 61, 62, 64, 65, 70, 71, 72, 73, 80, 81 and the Gaislachalm routes), the transceiver / shovel / probe line. Kept: `advplus.png`.
+  - **Console:** no page errors. The only message is a 404 for the dev weather fixture `tests/conditions/fixtures/wx/soelden-calm.json` (none exists for this area, so the map says "Weather unavailable"; not an app error). With the `aust/shared` page (scratch copy, see Tests) the `live` entry is read: adapter `soelden`, the status page URL, credit and `minItems 25` are present, nothing is logged.
+- **Route checks** (`checks/route_check.py`, now on port 8701; results `checks/route_check_result.txt` and `checks/route_check_key_times.txt`). Full area (`--all --lifts --towns`, 11:30): **492 of 496 found** (round 1: 352 of 370). The 4 failures are 3 places: Sölden to the **Bottom of Seiterjöchl** (listed twice by the two flags; the T-bar bottom can only be reached from above, no run or lift ends at it) and **Sonnblick** in Hochsölden (hut and town spot; see below). Key journeys (22) at **08:00, 11:30 and 17:30: 22 of 22 each**, none failing. Times at 11:30 / 08:00: village to the top of Schwarze Schneid II (Rettenbach glacier) 56 min / 1 h 10 (Giggijochbahn, Silberbrünnl, Einzeiger, Gletscherexpress downhill, Schwarze Schneid I, II); village to the top of Tiefenbachbahn 1 h 11 / 1 h 25 (the same, then Pistes 32, 41, 36 and the Tiefenbachbahn); the way back from Tiefenbach 36 min / 1 h 31 (Seiterkarbahn); Hochsölden to the village 18 min / 1 h 03 (Rotkoglbahn: it opens at 08:45, the Giggijochbahn at 08:00; the router waits for the opening); village to Hochsölden 26 min both times (Giggijochbahn and a walk); Gaislachkogl top to Giggijoch top 27 min and back 28 min. At 17:30 every lift is shut and the router finds the way but shows "There is no open way". **Ski tunnel:** it is in the graph (Piste 38, OSM way 41749537 is `piste:oneway=yes`, Rettenbach to Tiefenbach, 192 m); the router's village-to-Tiefenbach route does not need it (Pistes 32, 41, 36 are faster) and the way back from Tiefenbach takes lifts because the tunnel is one-way in OSM (the operator's page does not say; confirm).
+- **Bars (stopgap, `build.py` CONNECT):** the 17 places that could not start a route were 15 bars and restaurants beside the village end of **Piste 21** plus Sonnblick (hut and spot). The cause is the one found for Kitzbühel: a spot binds to the nearest graph vertex, for these 15 a point on Piste 21's last 300 m (a dead-end valley run ending in Dorfstraße at (2889, -2638)), 352 m from the Zentrum Shuttle base (the router joins a run end to a lift within 110 m only). Added one straight unnamed blue connector piece (352 m, flagged `stopgap` in `data.json`) from that run end to the Zentrum Shuttle base (Dorfstraße; the "Sölden" town place binds to the same base; ground 1352 m to 1355 m, so a flat skate). A measured straight line, **not a mapped path**: remove it when the shared fix (bind a spot to the nearest lift bottom) lands. All 15 now route to the village (Katapult to Sölden: 2 min). **Sonnblick (Hochsölden) stays unconnected:** its run pocket (Piste 19 end at (964, -3479)) is 520 m from the nearest station (Giggijochbahn top) and 560 m from the Rotkoglbahn base, so a connector would invent a path; you can route to it but not from it. Rebuilt with the cached OSM (no Overpass call): run pieces 183 to 184, nothing else changed; `run_facts.json` (184 runs, BEV, 2 drawn uphill: Piste 32 and the connector, +3 m), `slope.json`, `db/seed_soelden.sql` (57 places, unchanged) re-made.
+- **World Cup slope (Piste 31):** the card shows the official 1198 m ("about 0.7 mi") and a measured drop of 320 m (official 370 m); the model stitched length is 1083 m (-9.6%), the pieces sum to 1252 m, the model drop 314 m (-15.2%), the top 2986 m against 3040 m. **Why short:** the highest piste way in OSM starts at the top of Schwarze Schneid Bahn I (OSM way 440323830, ref 31, from (-3452, 1174), the lift top at 2990 m, 175 m east) and the race start is about 50 m higher. A search of the cached OSM within 450 m of that point finds no piste way above it (the nearby ways are ref 32 easy, ref 35, the Karleskogl T-bar, the gondola II and one closed ref-31 ring), and the two ref-31 lines have a 138 m gap between them (the end of 440323830 and the start of 317701005). So a faithful extension is **not supported by OSM**; none was drawn. It stays a `confirm` check row; the data note in `region.json` already says in the app that this slope is taken to be piste 31 and measures 1.1 to 1.25 km. Owner question 3 stays open.
+- **Gletscherexpress altitudes:** BEV ALS-DGM at the drawn line: **2669 m at the base and 2751 m at the top** against the listed 2672 and 2756 m (within 5 m); the line is a long, nearly flat valley link (82 m in 1.6 km, the profile wobbles 2629 to 2751 m), so the low altitudes are real and the research's "top may be wrong" is resolved (note updated in `prep_research.py`, `ALT_BEV`). Length and ride time stay aggregator values and every lift keeps `base_m, top_m, ride_min` in `confirm_fields`. The same BEV check on all 30 lifts: 24 are within 10 m at both ends; **six differ and carry a "BEV CHECK" note and `confirm_note`:** Gaislachalm (-146 m at both ends, the listed 2100-2269 m against ground 1954-2123 m: the list or the line is wrong, unresolved), Mutkogl (+24 / +30 m; the lift was rebuilt for 2026/27), Innerwald II (top -53 m), Innerwald I (top +27 m), Karleskogl (base -20 m), Giggijochbahn (base -16 m).
+- **Tests:** `tests/areas/soelden.test.mjs` 9 pass (a stopgap-connector test added). `tests/live/soelden.test.mjs` runs on `aust/shared` (2ca1317): in a scratch copy of that tree with this area linked in, 6 pass (all 30 drawn lifts' titles in the feed). `checks/skiday_lap.mjs` PASS. Full per-file suite (every `tests/**/*.test.mjs` run on its own): 233 pass, 8 files fail, exactly the expected ones: the 4 DB-only (`catalogue`, `groups`, `daily`, `strava/server`: `pg` not installed) and the 4 pending `db/api` copies (`conditions/api`, `conditions/foundation`, `live/live`, `weather/api`).
+- **Marks and notes:** `region.json` `camera` changed; `research/lifts_official.json` notes (BEV CHECK) and `confirm_note`; `prep_research.py` re-run (idempotent).

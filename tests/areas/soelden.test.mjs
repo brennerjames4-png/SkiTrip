@@ -63,6 +63,16 @@ test('runs: official colours kept (Austria has no green; OSM novice is drawn blu
   assert.ok(Math.abs(bot - 2670) <= 10, 'finish ' + bot); assert.ok(top >= 2980 && top < 3040, 'top ' + top);
 });
 
+test('round 2 stopgap: one straight connector (build.py CONNECT) from the end of Piste 21 to the Zentrum Shuttle base, flagged, unnamed, and the lift base is its end', () => {
+  const sg = DATA.runs.filter(r => r.stopgap);
+  assert.equal(sg.length, 1); const c = sg[0];
+  assert.equal(c.n, ''); assert.equal(c.no ?? null, null); assert.equal(c.k, 'B'); assert.ok(!c.osm); assert.ok(c.L > 300 && c.L < 400, 'a 352 m straight line');
+  const zs = DATA.lifts.find(l => l.n === 'Zentrum Shuttle');
+  assert.deepEqual(c.p.slice(-2), [zs.p[0], zs.p[1]]);
+  const p21 = DATA.runs.find(r => r.n === 'Piste 21' && Math.abs(r.p[r.p.length - 2] - c.p[0]) <= 3 && Math.abs(r.p[r.p.length - 1] - c.p[1]) <= 3);
+  assert.ok(p21, 'starts at the end of a Piste 21 piece');
+});
+
 test('run facts and slope grid: one fact per drawn run piece, BEV terrain only', () => {
   assert.equal(RF.runs, DATA.runs.length); assert.deepEqual(Object.keys(RF.src), ['bev-als-dtm']); assert.equal(RF.src['bev-als-dtm'].approx, false);
   assert.equal(RF.facts.length, DATA.runs.length);

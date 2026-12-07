@@ -5,7 +5,8 @@
 Needs source/app/index.html assembled with the area (python3 source/pipeline/assemble.py; restore it with git checkout afterwards).
 Clock: Fri 15 Jan 2027 11:30 Vienna (every lift in season). Default: the town place "Sölden" <-> a few named journeys (see KEY below).
 Flags: --lifts (town <-> every lift bottom and top, both ways), --all (town <-> every one of the places, both ways), --places (list the places),
---towns (every town place <-> every other town place), --key (the named journeys only). CLOCK=<epoch ms> overrides the clock."""
+--towns (every town place <-> every other town place), --key (the named journeys only). CLOCK=<epoch ms> overrides the clock (round 2: 08:00 = 1799996400000,
+11:30 = 1800009000000, 17:30 = 1800030600000). Serves on port 8701 (OUT=<folder> for the site copy). Round 2 full run: --all --lifts --towns, 492 of 496."""
 import sys, os, re, json, asyncio, pathlib, threading, functools, http.server
 from playwright.async_api import async_playwright
 WT = pathlib.Path(__file__).resolve().parents[4]; R = WT / 'source'
@@ -18,7 +19,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         p = path.split('?', 1)[0]
         return str(R / 'regions' / p[len('/regions/'):]) if p.startswith('/regions/') else super().translate_path(path)
     def log_message(self, *a): pass
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(SITE)))
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8701), functools.partial(H, directory=str(SITE)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f'http://127.0.0.1:{srv.server_address[1]}/'
 JS = """(pairs)=>{const c=window.skimap,P=c.PL,out=[];const find=re=>P.findIndex(p=>new RegExp(re,'i').test(p.n));
@@ -47,7 +48,7 @@ async def main():
             lifts = [(n, ix['Bottom of ' + n], i) for n, i in tops.items() if 'Bottom of ' + n in ix]
             KEY = [('Sölden', 'Top of Gaislachkoglbahn II'), ('Top of Gaislachkoglbahn II', 'Sölden'), ('Sölden', 'Top of Giggijochbahn'), ('Top of Giggijochbahn', 'Sölden'),
                    ('Sölden', 'Top of Schwarze Schneid Bahn II'), ('Top of Schwarze Schneid Bahn II', 'Sölden'), ('Sölden', 'Top of Tiefenbachbahn'), ('Top of Tiefenbachbahn', 'Sölden'),
-                   ('Sölden', 'Hochsölden'), ('Hochsölden', 'Sölden'), ('Hochsölden', 'Top of Gaislachkoglbahn II'), ('Top of Gaislachkoglbahn II', 'Top of Giggijochbahn'),
+                   ('Sölden', 'Hochsölden'), ('Hochsölden', 'Sölden'), ('Hochsölden', 'Top of Gaislachkoglbahn II'), ('Top of Gaislachkoglbahn II', 'Top of Giggijochbahn'), ('Top of Giggijochbahn', 'Top of Gaislachkoglbahn II'), ('Sölden', 'Top of Gletscherexpress'), ('Top of Gletscherexpress', 'Sölden'), ('Sölden', 'Top of Seiterkarbahn'), ('Sölden', 'Top of Schwarze Schneid Bahn I'), ('Top of Tiefenbachbahn', 'Top of Schwarze Schneid Bahn II'),
                    ('Top of Tiefenbachbahn', 'Top of Gaislachkoglbahn II'), ('Top of Tiefenbachbahn', 'Sölden'), ('Top of Gletscherexpress', 'Top of Tiefenbachbahn'), ('Top of Schwarze Schneid Bahn II', 'Top of Tiefenbachbahn')]
             for x, y in KEY:
                 if x in ix or any(re.search(x, n) for n in ix): pairs.append((ix.get(x, x), ix.get(y, y)))

@@ -27,6 +27,15 @@ TITLE = {   # our lift name -> title on the status page (live_and_transport.md t
     'Gletscherexpress': '8EUB Gletscherexpress', 'Gletscherband': 'Gletscherband', 'Schwarze Schneid Bahn I': '8EUB Schwarze Schneid I',
     'Schwarze Schneid Bahn II': '8EUB Schwarze Schneid II', 'Karleskogl': 'SL Karleskogl', 'Seiterjöchl': 'SL Seiterjoechl', 'Seiterkarbahn': '6SK Seiterkar',
     'Tiefenbachbahn': '8EUB Tiefenbach', 'Mutkogl': 'SL Mutkogl', 'Minilift Tiefenbach': 'Minilift Tiefenbach'}
+ALT_BEV = {   # round 2 altitude check: lifts whose listed (aggregator) altitudes differ from the BEV ground at the drawn line's ends by more than 10 m; name -> (BEV base, BEV top, text)
+    'Gletscherexpress': (2669, 2751, "The line rises only 82 m over about 1.6 km: BEV agrees with the listed 2672 to 2756 m (within 5 m), so the low altitudes are real (a long, flat valley link); the earlier 'top may be wrong' remark is resolved. Length and ride time stay aggregator values."),
+    'Gaislachalm': (1954, 2123, "Both listed altitudes are 146 m above the ground at the drawn line (the 169 m drop agrees): either the listed altitudes are wrong or the OSM line is elsewhere; unresolved, confirm with Bergbahnen Soelden."),
+    'Mutkogl': (3016, 3214, "Ground is 24 m (base) and 30 m (top) above the listed values; the lift was rebuilt for 2026/27 (route shortened to 859 m), so the OSM line may be the old one; confirm."),
+    'Innerwald II': (1461, 1537, "The top ground is 53 m below the listed 1590 m (the OSM line may run to a different top than the operator's); confirm."),
+    'Innerwald I': (1461, 1567, "The top ground is 27 m above the listed 1540 m; confirm."),
+    'Karleskogl': (2971, 3245, "The base ground is 20 m below the listed 2991 m; confirm."),
+    'Giggijochbahn': (1346, 2274, "The base ground is 16 m below the listed 1362 m (the OSM base is on the valley side of the listed station); confirm."),
+}
 SUB = {'gaislachkogl': 'Gaislachkogl', 'giggijoch': 'Giggijoch', 'glacier': 'Glacier'}
 GLACIER_FROM = '2026-10-09'
 OSM_IDS = {   # official lift -> OSM way (the OSM name differs from the official one, so the shared name match missed them); Rotkoglbahn = first of the two OSM gondola sections (build.py CHAIN)
@@ -66,6 +75,14 @@ def stage1(apply):
         o['confirm'] = True
         o['confirm_note'] = ("Hours are today's (7 Dec 2026) from the operator's status page and can change through the season; season dates from the operator news page. "
                              "Altitudes, length, seats and ride time are aggregator values (skiresort.com).")
+        notes = [n for n in o['notes'] if not n.startswith('BEV CHECK')]
+        if o['name'] in ALT_BEV:
+            b, t, why = ALT_BEV[o['name']]
+            notes.append(f"BEV CHECK (round 2, 7 Dec 2026, BEV ALS-DGM 1 m at the drawn line's ends): ground {b} m at the base and {t} m at the top against the listed {o['base_m']} and {o['top_m']} m. {why}")
+            o['confirm_note'] += ' ' + why
+        else:
+            notes.append('BEV CHECK (round 2, 7 Dec 2026): ground at the drawn line ends is within 10 m of the listed base and top altitudes.')
+        o['notes'] = notes
         if o['name'] in OSM_IDS:
             o['osm_id'] = OSM_IDS[o['name']]; o['osm_note'] = 'set by prep_research.py: the OSM name differs from the official one' + ('; Zentrum Shuttle is drawn by build.py from OSM railway=funicular way 197790814 (not an aerialway tag)' if o['name'] == 'Zentrum Shuttle' else '')
         if o.get('type_letter') in TYPE_LETTER: o['type_letter_research'] = o['type_letter']; o['type_letter'] = TYPE_LETTER[o['type_letter']]
