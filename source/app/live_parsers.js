@@ -201,5 +201,18 @@ function obertauern(html){const out=[],i=String(html||'').search(/od-obertauernd
  for(const m of seg.matchAll(/<tr class="od-obertauerndaten-row">([\s\S]*?)<\/tr>/g)){const r=m[1],st=r.match(/liftstatus[\s\S]*?Images\/([01])\.gif/),id=r.match(/class="liftid">\s*(\d{1,2})\s*</),nm=r.match(/class="liftname">([\s\S]*?)<\/td>/);
   if(!id||!nm)continue;const no=String(+id[1]);out.push({kind:'lifts',id:id[1].padStart(2,'0'),no,name:un(nm[1]),open:st?st[1]==='1':null,state:st?(st[1]==='1'?'open':'closed'):'',hrs:''})}
  return out}
-return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
+
+// area: kitzbuehel
+// Kitzbuehel: KitzSki's own lift feed, https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift
+// (the call the operator's own lift-status page makes; JSON, no key). facilities[]: identifier A1..H12 (= the operator's lift code), status 1 open / 2 closed,
+// operatingTimePeriod "08:30 - 16:00", operatingDateFrom/To (the lift's published window, not the season end). H11 Bichlalm and H12 Schneekatze are the Bichlalm
+// sector, outside the area: left out here. Hours are given for an open lift and for a closed one inside its window (a lift that has not started its season has none).
+function kitzbuehel(body){const out=[];let j;try{j=typeof body==='string'?JSON.parse(body):body}catch(e){return out}
+ const f=j&&Array.isArray(j.facilities)?j.facilities:[],today=String((j&&j.meta&&j.meta.lastUpdate)||'').slice(0,10);
+ for(const x of f){const id=String(x&&x.identifier||'');if(!/^[A-H]\d{1,2}$/.test(id)||id==='H11'||id==='H12')continue;
+  const open=x.status===1?true:x.status===2?false:null,per=String(x.operatingTimePeriod||'').trim(),from=String(x.operatingDateFrom||'').slice(0,10),to=String(x.operatingDateTo||'').slice(0,10),
+   inWin=!!(today&&from&&to&&today>=from&&today<=to);
+  out.push({kind:'lifts',id,no:id,name:String(x.title||'').replace(/^[A-H]\d{1,2}\s+/,''),open,state:open===true?'open':open===false?'closed':'',hrs:/^\d{1,2}:\d\d\s*-\s*\d{1,2}:\d\d$/.test(per)&&(open||inWin)?per:''})}
+ return out}
+return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,kitzbuehel}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;
