@@ -1,1323 +1,1359 @@
 {
- "area": "zermatt-cervinia",
- "checked": "2026-12-06",
- "method": "zermatt.swiss (Zermatt Tourism) mountain-restaurant pages and each venue's product page (hours, phones, seasonal closures, read 6 Dec 2026; robots allows /en/p/, the /bff/ API was not used). Cervinia: cervinia.it 'Ristoranti sulle piste e Rifugi' pages (contacts only, no hours) and LoveVDA database (Bontadini hours). Positions and extra names from OSM (Overpass, bbox 45.88-46.08 N, 7.50-7.85 E, amenity restaurant/bar/cafe/pub and tourism=alpine_hut). Heights: DEM EU-DEM 25 m at the pin unless OSM tags ele.",
- "huts": [
-  {
-   "name": "Findlerhof",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.01094,
-   "lon": 7.76435,
-   "ele_m": 2052,
-   "hours": "Daily 11:45–16:00 (weekly table); the seasonal line says 11:30–16:00 every day from 28 Nov 2026 to 10 Apr 2027.",
-   "phone": "+41 27 967 25 88",
-   "website": "",
-   "apres": false,
-   "note": "Findeln hamlet restaurant right beside the Findeln ski run, Matterhorn terrace, table booking offered.",
-   "near": "Findeln run (Sunnegga to Zermatt)",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/findlerhof-01tVj000005Dp6iIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/findlerhof-01tVj000005Dp6iIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "conflict": "Weekly table says 11:45, seasonal line says 11:30 on zermatt.swiss. Switzerland Tourism gives 10:00–17:00 (Tue 09:00).",
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Findlerhof",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Enzian",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.01127,
-   "lon": 7.76521,
-   "ele_m": 2070,
-   "hours": "11:30–15:30 daily except Wednesday (closed).",
-   "phone": "+41 27 967 64 04",
-   "website": "",
-   "apres": false,
-   "note": "Findeln hamlet. New-look mountain restaurant, regional dishes.",
-   "near": "Findeln run",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/enzian-01tVj000005DnxkIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/enzian-01tVj000005DnxkIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Enzian"
-  },
-  {
-   "name": "Chez Vrony",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.01176,
-   "lon": 7.76751,
-   "ele_m": 2094,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+41 27 967 25 52",
-   "website": "",
-   "apres": false,
-   "note": "Well-known Findeln restaurant with its own farm products and a Michelin Guide entry. Booking is wise.",
-   "near": "Findeln run",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/chez-vrony-01tVj000005DnTCIA0",
-   "sources": [
-    "https://zermatt.swiss/en/p/chez-vrony-01tVj000005DnTCIA0",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "conflict": "Switzerland Tourism says daily 11:30–16:00, Michelin Guide says 11:30–17:00. zermatt.swiss lists no hours.",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "website"
-   ],
-   "name_ascii": "Chez Vrony",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Adler Hitta",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.0128,
-   "lon": 7.76299,
-   "ele_m": 2139,
-   "hours": "09:30–16:00, closed Thursdays (zermatt.swiss weekly table).",
-   "phone": "+41 27 967 10 58",
-   "website": "",
-   "apres": false,
-   "note": "On the Sunnegga–Findeln ski run (the official text says it sits directly on it). Famous for wood-fire chicken.",
-   "near": "Sunnegga–Findeln run",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/adler-hitta-01tVj000005DosFIAS",
-   "sources": [
-    "https://zermatt.swiss/en/p/adler-hitta-01tVj000005DosFIAS",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Adler Hitta"
-  },
-  {
-   "name": "@Paradise (Paradies)",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.01307,
-   "lon": 7.77223,
-   "ele_m": 2181,
-   "hours": "10:00–17:00 daily, kitchen 11:30–16:00; zermatt.swiss shows it closed until Fri 11 Dec 2026.",
-   "phone": "+41 27 967 34 51",
-   "website": "",
-   "apres": false,
-   "note": "Sunny Matterhorn terrace by Sunnegga's lower run.",
-   "near": "Sunnegga run, above Findeln",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/-paradise-01tVj000005DkjhIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/-paradise-01tVj000005DkjhIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "@Paradise (Paradies)"
-  },
-  {
-   "name": "Buffet Bar Sunnegga",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.0171,
-   "lon": 7.76999,
-   "ele_m": 2270,
-   "hours": "09:00–17:00 daily.",
-   "phone": "+41 27 967 30 46",
-   "website": "",
-   "apres": false,
-   "note": "Self-service buffet at the Sunnegga funicular top station.",
-   "near": "Sunnegga top station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/buffet-bar-sunnegga-01tVj000005DoQjIAK",
-   "sources": [
-    "https://zermatt.swiss/en/p/buffet-bar-sunnegga-01tVj000005DoQjIAK",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "osm_name": "Sunnegga",
-   "name_ascii": "Buffet Bar Sunnegga"
-  },
-  {
-   "name": "Blue Lounge (Blauherd)",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.01678,
-   "lon": 7.78691,
-   "ele_m": 2571,
-   "hours": "09:30–16:30 (OSM).",
-   "phone": "+41 27 967 35 24",
-   "website": "https://restaurant-zermatt.ch/en/overview/#blue-lounge",
-   "apres": false,
-   "note": "At Blauherd, mid-station of the Sunnegga–Rothorn line.",
-   "near": "Blauherd gondola station",
-   "on_official_map": "",
-   "source": "https://www.openstreetmap.org/way/217957575",
-   "sources": [
-    "https://www.openstreetmap.org/way/217957575",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Blue Lounge (Blauherd)",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Fluhalp",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.01274,
-   "lon": 7.81092,
-   "ele_m": 2616,
-   "hours": "Weekly table: 07:00–22:00 daily (includes the overnight guests).",
-   "phone": "+41 27 967 25 97",
-   "website": "https://www.fluhalp.swiss/",
-   "apres": false,
-   "note": "Mountain inn with overnight rooms below Rothorn, close to the Fluhalp ski run.",
-   "near": "Rothorn side, Fluhalp run",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/fluhalp-01tVj000005DkjnIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/fluhalp-01tVj000005DkjnIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Fluhalp"
-  },
-  {
-   "name": "Tuftern (Tufternhütte)",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.02975,
-   "lon": 7.77401,
-   "ele_m": 2192,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Small hut on the Tuftern side above Sunnegga. Only OSM names it.",
-   "near": "Tuftern",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/241069443",
-   "sources": [
-    "https://www.openstreetmap.org/node/241069443",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone"
-   ],
-   "name_ascii": "Tuftern (Tufternhtte)",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Othmar's Skihütte",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.0305,
-   "lon": 7.76525,
-   "ele_m": 1872,
-   "hours": "Nov–Mar 10:00–18:00 (OSM).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Ski hut on the Tuftern side of Sunnegga.",
-   "near": "Tuftern",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/482458955",
-   "sources": [
-    "https://www.openstreetmap.org/node/482458955",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone"
-   ],
-   "name_ascii": "Othmar's Skihtte",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Rothorn Ristorante Pizzeria",
-   "sub_area": "Zermatt: Sunnegga–Rothorn",
-   "lat": 46.02101,
-   "lon": 7.79778,
-   "ele_m": 3077,
-   "hours": "10:00–15:30 daily.",
-   "phone": "+41 27 967 26 75",
-   "website": "",
-   "apres": false,
-   "note": "Restaurant at the Rothorn top station.",
-   "near": "Rothorn top station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/rothorn-ristorante-pizzeria-01tVj000005Dka4IAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/rothorn-ristorante-pizzeria-01tVj000005Dka4IAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "ele_note": "DEM gives 3077 m; check against the station height.",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "name_ascii": "Rothorn Ristorante Pizzeria",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Buffet Bar Riffelberg",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 45.99265,
-   "lon": 7.75431,
-   "ele_m": 2566,
-   "hours": "08:30–16:15 daily.",
-   "phone": "+41 27 966 65 09",
-   "website": "",
-   "apres": false,
-   "note": "Self-service at Riffelberg station on the Gornergrat railway.",
-   "near": "Riffelberg station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/buffet-bar-riffelberg-01tVj000005DjnjIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/buffet-bar-riffelberg-01tVj000005DjnjIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Buffet Bar Riffelberg"
-  },
-  {
-   "name": "Alphitta (Riffelalp)",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 46.00148,
-   "lon": 7.74988,
-   "ele_m": 2213,
-   "hours": "09:00–17:00 daily (zermatt.swiss).",
-   "phone": "+41 76 461 94 22",
-   "website": "",
-   "apres": false,
-   "note": "At Riffelalp, next to the Riffelalp tram station.",
-   "near": "Riffelalp station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/alphitta-01tVj000005DfYvIAK",
-   "sources": [
-    "https://zermatt.swiss/en/p/alphitta-01tVj000005DfYvIAK",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Alphitta (Riffelalp)"
-  },
-  {
-   "name": "Ristorante Al Bosco (Riffelalp Resort)",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 46.00195,
-   "lon": 7.75063,
-   "ele_m": 2220,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+41 27 966 05 55",
-   "website": "",
-   "apres": false,
-   "note": "Ski-in ski-out restaurant of the Riffelalp Resort.",
-   "near": "Riffelalp",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/al-bosco-riffelalp-resort-2222-m-ue-m--01tVj000005DmYfIAK",
-   "sources": [
-    "https://zermatt.swiss/en/p/al-bosco-riffelalp-resort-2222-m-ue-m--01tVj000005DmYfIAK",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Ristorante Al Bosco (Riffelalp Resort)",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Chämi-Hitta",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 45.9997,
-   "lon": 7.74708,
-   "ele_m": 2108,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": true,
-   "note": "Ski hut at 2111 m on the lower Riffelalp slope, between the Landtunnel and Riffelalp, directly on the run. Official text calls it a cosy ski hut; apres not confirmed.",
-   "near": "lower Riffelalp run (Riffelalp to Zermatt)",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/chaemi-hitta-01tVj000005Dew4IAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/chaemi-hitta-01tVj000005Dew4IAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "apres"
-   ],
-   "name_ascii": "Chmi-Hitta",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "3100 Kulmhotel Gornergrat: Say Cheese Mountain",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 45.9833,
-   "lon": 7.78372,
-   "ele_m": 3090,
-   "hours": "11:30–15:00 daily.",
-   "phone": "+41 27 966 67 71",
-   "website": "",
-   "apres": false,
-   "note": "Fondue and raclette restaurant at Gornergrat summit station (3100 m).",
-   "near": "Gornergrat top station (railway)",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/3100-kulmhotel-gornergrat-say-cheese-mountain-01tVj000006DtKzIAK",
-   "sources": [
-    "https://zermatt.swiss/en/p/3100-kulmhotel-gornergrat-say-cheese-mountain-01tVj000006DtKzIAK",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "osm_name": "saycheese!",
-   "conflict": "OSM says 11:30–15:30, zermatt.swiss says 11:30–15:00.",
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "3100 Kulmhotel Gornergrat: Say Cheese Mountain",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Glacier Alpine Kitchen (Gornergrat)",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 45.98336,
-   "lon": 7.78352,
-   "ele_m": 3090,
-   "hours": "09:00–15:00 daily (zermatt.swiss); OSM says We–Su 11:30–15:00.",
-   "phone": "+41 27 966 64 00",
-   "website": "",
-   "apres": false,
-   "note": "Matterhorn Group restaurant at Gornergrat Kulm.",
-   "near": "Gornergrat top station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/glacier-alpine-kitchen-01tVj000005DkjjIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/glacier-alpine-kitchen-01tVj000005DkjjIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Glacier Alpine Kitchen (Gornergrat)"
-  },
-  {
-   "name": "Tiger Bowl (Gornergrat)",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 45.98324,
-   "lon": 7.78217,
-   "ele_m": 3090,
-   "hours": "10:00–16:45 daily.",
-   "phone": "+41 27 966 64 00",
-   "website": "",
-   "apres": false,
-   "note": "Self-service at Gornergrat Kulm.",
-   "near": "Gornergrat top station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/tiger-bowl-01tVj000005Dnb8IAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/tiger-bowl-01tVj000005Dnb8IAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Tiger Bowl (Gornergrat)"
-  },
-  {
-   "name": "Sky Lounge (Gornergrat)",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 45.98328,
-   "lon": 7.78356,
-   "ele_m": 3090,
-   "hours": "09:30–19:30 daily; zermatt.swiss shows it closed until 12 Dec 2026.",
-   "phone": "+41 27 966 64 00",
-   "website": "",
-   "apres": false,
-   "note": "Bar and lounge at Gornergrat Kulm.",
-   "near": "Gornergrat top station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/sky-lounge-01tVj000007epHWIAY",
-   "sources": [
-    "https://zermatt.swiss/en/p/sky-lounge-01tVj000007epHWIAY",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Sky Lounge (Gornergrat)"
-  },
-  {
-   "name": "Iglu-Dorf Zermatt",
-   "sub_area": "Zermatt: Gornergrat",
-   "lat": 45.98868,
-   "lon": 7.76359,
-   "ele_m": 2737,
-   "hours": "10:30–16:00 daily; season 19 Dec 2026 – 18 Apr 2027 (zermatt.swiss).",
-   "phone": "+41 41 612 27 28",
-   "website": "",
-   "apres": false,
-   "note": "Igloo village near Gornergrat. A lunch and fondue stop.",
-   "near": "Gornergrat side (Rotenboden area)",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/iglu-dorf-zermatt-01tVj000005DnJVIA0",
-   "sources": [
-    "https://zermatt.swiss/en/p/iglu-dorf-zermatt-01tVj000005DnJVIA0",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "location_note": "Pin from OSM node 342765056; the official page gives no map point.",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "lat",
-    "lon"
-   ],
-   "name_ascii": "Iglu-Dorf Zermatt",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Zum See",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 46.00656,
-   "lon": 7.73191,
-   "ele_m": 1760,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+41 27 967 20 45",
-   "website": "",
-   "apres": false,
-   "note": "Gourmet mountain restaurant in the Zum See hamlet, on the Furi–Zermatt run.",
-   "near": "Furi to Zermatt run",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/zum-see-01tVj000005DkevIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/zum-see-01tVj000005DkevIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "website"
-   ],
-   "name_ascii": "Zum See",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Restaurant Furi (Furi area)",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 46.00147,
-   "lon": 7.73072,
-   "ele_m": 1865,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Restaurant at Furi, mid-station of the Schwarzsee line. Name from OSM only (not the one on zermatt.swiss).",
-   "near": "Furi station",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/708810406",
-   "sources": [
-    "https://www.openstreetmap.org/node/708810406",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "name"
-   ],
-   "name_ascii": "Restaurant Furi (Furi area)",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Restaurant Schwarzsee",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 45.99106,
-   "lon": 7.71028,
-   "ele_m": 2570,
-   "hours": "09:00–15:30 daily; zermatt.swiss shows it closed until Sat 12 Dec 2026.",
-   "phone": "+41 27 967 22 63",
-   "website": "",
-   "apres": false,
-   "note": "Next to the Schwarzsee cable car top station.",
-   "near": "Schwarzsee cable car top station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/restaurant-schwarzsee-01tVj000005DoCKIA0",
-   "sources": [
-    "https://zermatt.swiss/en/p/restaurant-schwarzsee-01tVj000005DoCKIA0",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "Restaurant Schwarzsee"
-  },
-  {
-   "name": "Stafelalp (Hotel Matthiol)",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 46.00432,
-   "lon": 7.68729,
-   "ele_m": 2190,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+41 27 967 30 62",
-   "website": "",
-   "apres": false,
-   "note": "Renovated restaurant at Stafelalp, direct access to the slopes in winter per the official text.",
-   "near": "Stafelalp / Furi–Zermatt side",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/stafelalp-2200m-01tVj000005DqQvIAK",
-   "sources": [
-    "https://zermatt.swiss/en/p/stafelalp-2200m-01tVj000005DqQvIAK",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "website"
-   ],
-   "name_ascii": "Stafelalp (Hotel Matthiol)",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Käsestube Furgg",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 45.98784,
-   "lon": 7.71254,
-   "ele_m": 2423,
-   "hours": "Hot meals 09:00–15:30; zermatt.swiss shows it closed until 23 Jan 2027.",
-   "phone": "+41 27 967 25 53",
-   "website": "",
-   "apres": false,
-   "note": "Furggsattel cheese hut. Position from OSM 'Furgg' (node 253349585).",
-   "near": "Furgg station (Furi–Furgg–Trockener Steg gondola)",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/kaesestube-furgg-01tVj000005Dl1VIAS",
-   "sources": [
-    "https://zermatt.swiss/en/p/kaesestube-furgg-01tVj000005Dl1VIAS",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "lat",
-    "lon"
-   ],
-   "name_ascii": "Ksestube Furgg",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "ICE Buffet Bar & Pizzeria (Trockener Steg)",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 45.97141,
-   "lon": 7.72225,
-   "ele_m": 2909,
-   "hours": "ICE Buffet Bar 08:30–15:00 daily; ICE Pizzeria 08:30–16:00 daily.",
-   "phone": "+41 27 967 18 12",
-   "website": "",
-   "apres": false,
-   "note": "At Trockener Steg, the link to Matterhorn Glacier Paradise.",
-   "near": "Trockener Steg station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/ice-buffet-bar-01tVj000005Dpt6IAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/ice-buffet-bar-01tVj000005Dpt6IAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "name_ascii": "ICE Buffet Bar & Pizzeria (Trockener Steg)"
-  },
-  {
-   "name": "ICE Bar (Trockener Steg)",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 45.97048,
-   "lon": 7.72288,
-   "ele_m": 2910,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": true,
-   "note": "Bar at Trockener Steg per OSM.",
-   "near": "Trockener Steg station",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/12346099090",
-   "sources": [
-    "https://www.openstreetmap.org/node/12346099090",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "apres"
-   ],
-   "name_ascii": "ICE Bar (Trockener Steg)",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Gandegghütte",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 45.96414,
-   "lon": 7.72559,
-   "ele_m": 3011,
-   "hours": "zermatt.swiss gives only a summer line (19 Jun – 13 Sep 2027, 10:00–16:30).",
-   "phone": "+41 79 607 88 68",
-   "website": "https://www.gandegg.ch/",
-   "apres": false,
-   "note": "Hut by the Gandegg ski area below Trockener Steg. Winter opening not confirmed.",
-   "near": "Gandegg slope near Trockener Steg",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/gandegghuette-01tVj000005Dl1WIAS",
-   "sources": [
-    "https://zermatt.swiss/en/p/gandegghuette-01tVj000005Dl1WIAS",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Gandegghtte",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Restaurant Matterhorn Glacier Paradise",
-   "sub_area": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-   "lat": 45.93748,
-   "lon": 7.72929,
-   "ele_m": 3802,
-   "hours": "09:15–15:15 daily.",
-   "phone": "+41 27 966 01 01",
-   "website": "",
-   "apres": false,
-   "note": "Top station restaurant at 3883 m, highest restaurant in Europe by its own words.",
-   "near": "Matterhorn Glacier Paradise top station",
-   "on_official_map": null,
-   "source": "https://zermatt.swiss/en/p/restaurant-matterhorn-glacier-paradise-01tVj000005Dl1aIAC",
-   "sources": [
-    "https://zermatt.swiss/en/p/restaurant-matterhorn-glacier-paradise-01tVj000005Dl1aIAC",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "ele_note": "Station height published as 3883 m; DEM at the OSM pin gives 3802 m.",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "name_ascii": "Restaurant Matterhorn Glacier Paradise",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Chalet Etoile",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94553,
-   "lon": 7.6662,
-   "ele_m": 2634,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+39 0166 940220",
-   "website": "https://www.chaletetoile.it/",
-   "apres": false,
-   "note": "Family-run historic restaurant at Rocce Nere, Plan Maison. Booking advised by third-party guides.",
-   "near": "Plan Maison / Rocce Nere area",
-   "on_official_map": null,
-   "source": "https://www.cervinia.it/en/ospitalita-servizi/chalet-etoile",
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/chalet-etoile",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Chalet Etoile",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Rocce Nere",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94186,
-   "lon": 7.65615,
-   "ele_m": 2539,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+39 333 117 5960",
-   "website": "",
-   "apres": false,
-   "note": "Bar, restaurant and grill, plus a bistro buffet, near Plan Maison cable car arrival.",
-   "near": "Plan Maison",
-   "on_official_map": null,
-   "source": "https://www.cervinia.it/en/ospitalita-servizi/rocce-nere",
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/rocce-nere",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Rocce Nere",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Tuk Tu",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94138,
-   "lon": 7.65674,
-   "ele_m": 2541,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Restaurant at Plan Maison on OSM; not on the cervinia.it list we could open.",
-   "near": "Plan Maison",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/way/689367632",
-   "sources": [
-    "https://www.openstreetmap.org/way/689367632",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone"
-   ],
-   "name_ascii": "Tuk Tu",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "The Sky Club Valtur Cervinia",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94106,
-   "lon": 7.65476,
-   "ele_m": 2537,
-   "hours": "Open from breakfast to après; no hours found.",
-   "phone": "",
-   "website": "",
-   "apres": true,
-   "note": "Daytime and après venue at Plan Maison with DJ terrace. Pin is an unnamed OSM bar at Plan Maison, may be off by a few tens of metres.",
-   "near": "Plan Maison",
-   "on_official_map": null,
-   "source": "https://www.cervinia.it/en/ospitalita-servizi/sky-club-valtur",
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/sky-club-valtur",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "lat",
-    "lon",
-    "phone"
-   ],
-   "name_ascii": "The Sky Club Valtur Cervinia",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Love Cervinia",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94487,
-   "lon": 7.64926,
-   "ele_m": 2464,
-   "hours": "Open 7 days a week during the winter season; times not published.",
-   "phone": "",
-   "website": "https://lovecervinia.com/",
-   "apres": true,
-   "note": "Après-ski place on the slope at Plan Torrette with DJ sets and live music; burger joint and Mediterranean kitchen.",
-   "near": "Plan Torrette (Plantorrette) slope",
-   "on_official_map": null,
-   "source": "https://www.cervinia.it/en/ospitalita-servizi/love-cervinia",
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/love-cervinia",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone"
-   ],
-   "name_ascii": "Love Cervinia",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Super G – Italian Mountain Club",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94781,
-   "lon": 7.65019,
-   "ele_m": 2445,
-   "hours": "Après parties every ski day, 12:00 to 16:30 (official text, hours as published).",
-   "phone": "",
-   "website": "",
-   "apres": true,
-   "note": "High-altitude après at Plan Torrette by the Pancheron chairlift, with a pizza restaurant (Meraviglioso).",
-   "near": "Pancheron chairlift, Plan Torrette",
-   "on_official_map": null,
-   "source": "https://www.cervinia.it/en/ospitalita-servizi/super-g",
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/super-g",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone"
-   ],
-   "name_ascii": "Super G  Italian Mountain Club",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Bontadini",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94793,
-   "lon": 7.69408,
-   "ele_m": 3020,
-   "hours": "Winter 11:30–16:00 (LoveVDA). A Google listing gives Mon 12:00–23:00, so these disagree; call ahead.",
-   "phone": "+39 335 250312",
-   "website": "",
-   "apres": false,
-   "note": "Lunch spot at 3100 m on run 6 at the start of the Bontadini chairlift, table service and self-service; full-moon dinners.",
-   "near": "Run 6 (Plateau Rosà), Bontadini chairlift",
-   "on_official_map": null,
-   "source": "https://www.cervinia.it/en/ospitalita-servizi/bontadini",
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/bontadini",
+  "area": "zermatt-cervinia",
+  "checked": "2026-12-06",
+  "method": "zermatt.swiss (Zermatt Tourism) mountain-restaurant pages and each venue's product page (hours, phones, seasonal closures, read 6 Dec 2026; robots allows /en/p/, the /bff/ API was not used). Cervinia: cervinia.it 'Ristoranti sulle piste e Rifugi' pages (contacts only, no hours) and LoveVDA database (Bontadini hours). Positions and extra names from OSM (Overpass, bbox 45.88-46.08 N, 7.50-7.85 E, amenity restaurant/bar/cafe/pub and tourism=alpine_hut). Heights: DEM EU-DEM 25 m at the pin unless OSM tags ele.",
+  "huts": [
+    {
+      "name": "Findlerhof",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.01094,
+      "lon": 7.76435,
+      "ele_m": 2052,
+      "hours": "Daily 11:45–16:00, hot kitchen 11:45–15:00. Winter season Sat 5 Dec 2026 to Sat 10 Apr 2027.",
+      "phone": "+41 27 967 25 88",
+      "website": "",
+      "apres": false,
+      "note": "Findeln hamlet restaurant right beside the Findeln ski run, Matterhorn terrace, table booking offered.",
+      "near": "Findeln run (Sunnegga to Zermatt)",
+      "on_official_map": null,
+      "source": "https://www.findlerhof.ch/",
+      "sources": [
+        "https://www.findlerhof.ch/",
+        "https://zermatt.swiss/en/p/findlerhof-01tVj000005Dp6iIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "conflict": "Own page (findlerhof.ch, read 7 Dec 2026): 11:45-16:00 daily, 5 Dec to 10 Apr. zermatt.swiss said 11:30 in its seasonal line.",
+      "confirm": false,
+      "confirm_fields": [],
+      "name_ascii": "Findlerhof",
+      "confirm_note": null,
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn",
+      "hours_research": "Daily 11:45–16:00 (weekly table); the seasonal line says 11:30–16:00 every day from 28 Nov 2026 to 10 Apr 2027.",
+      "source_research": "https://zermatt.swiss/en/p/findlerhof-01tVj000005Dp6iIAC"
+    },
+    {
+      "name": "Enzian",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.01127,
+      "lon": 7.76521,
+      "ele_m": 2070,
+      "hours": "11:30–15:30 daily except Wednesday (closed).",
+      "phone": "+41 27 967 64 04",
+      "website": "",
+      "apres": false,
+      "note": "Findeln hamlet. New-look mountain restaurant, regional dishes.",
+      "near": "Findeln run",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/enzian-01tVj000005DnxkIAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/enzian-01tVj000005DnxkIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Enzian",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Chez Vrony",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.01176,
+      "lon": 7.76751,
+      "ele_m": 2094,
+      "hours": "Daily 11:30–16:00 (two table services, booking advised). Winter season 5 Dec 2026 to 11 Apr 2027.",
+      "phone": "+41 27 967 25 52",
+      "website": "",
+      "apres": false,
+      "note": "Well-known Findeln restaurant with its own farm products and a Michelin Guide entry. Booking is wise.",
+      "near": "Findeln run",
+      "on_official_map": null,
+      "source": "https://chezvrony.ch/",
+      "sources": [
+        "https://chezvrony.ch/",
+        "https://zermatt.swiss/en/p/chez-vrony-01tVj000005DnTCIA0",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "conflict": "Own page (chezvrony.ch, read 7 Dec 2026): daily 11:30-16:00, winter 5 Dec 2026 to 11 Apr 2027. Michelin Guide said 11:30-17:00.",
+      "confirm": true,
+      "confirm_fields": [
+        "website"
+      ],
+      "name_ascii": "Chez Vrony",
+      "confirm_note": null,
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn",
+      "hours_research": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "source_research": "https://zermatt.swiss/en/p/chez-vrony-01tVj000005DnTCIA0"
+    },
+    {
+      "name": "Adler Hitta",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.0128,
+      "lon": 7.76299,
+      "ele_m": 2139,
+      "hours": "09:30–16:00, closed Thursdays (zermatt.swiss weekly table).",
+      "phone": "+41 27 967 10 58",
+      "website": "",
+      "apres": false,
+      "note": "On the Sunnegga–Findeln ski run (the official text says it sits directly on it). Famous for wood-fire chicken.",
+      "near": "Sunnegga–Findeln run",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/adler-hitta-01tVj000005DosFIAS",
+      "sources": [
+        "https://zermatt.swiss/en/p/adler-hitta-01tVj000005DosFIAS",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Adler Hitta",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "@Paradise (Paradies)",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.01307,
+      "lon": 7.77223,
+      "ele_m": 2181,
+      "hours": "10:00–17:00 daily, kitchen 11:30–16:00; zermatt.swiss shows it closed until Fri 11 Dec 2026.",
+      "phone": "+41 27 967 34 51",
+      "website": "",
+      "apres": false,
+      "note": "Sunny Matterhorn terrace by Sunnegga's lower run.",
+      "near": "Sunnegga run, above Findeln",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/-paradise-01tVj000005DkjhIAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/-paradise-01tVj000005DkjhIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "@Paradise (Paradies)",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Buffet Bar Sunnegga",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.0171,
+      "lon": 7.76999,
+      "ele_m": 2270,
+      "hours": "09:00–17:00 daily.",
+      "phone": "+41 27 967 30 46",
+      "website": "",
+      "apres": false,
+      "note": "Self-service buffet at the Sunnegga funicular top station.",
+      "near": "Sunnegga top station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/buffet-bar-sunnegga-01tVj000005DoQjIAK",
+      "sources": [
+        "https://zermatt.swiss/en/p/buffet-bar-sunnegga-01tVj000005DoQjIAK",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "osm_name": "Sunnegga",
+      "name_ascii": "Buffet Bar Sunnegga",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Blue Lounge (Blauherd)",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.01678,
+      "lon": 7.78691,
+      "ele_m": 2571,
+      "hours": "09:30–16:30 (OSM).",
+      "phone": "+41 27 967 35 24",
+      "website": "https://restaurant-zermatt.ch/en/overview/#blue-lounge",
+      "apres": false,
+      "note": "At Blauherd, mid-station of the Sunnegga–Rothorn line.",
+      "near": "Blauherd gondola station",
+      "on_official_map": "",
+      "source": "https://www.openstreetmap.org/way/217957575",
+      "sources": [
+        "https://www.openstreetmap.org/way/217957575",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "Blue Lounge (Blauherd)",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Fluhalp",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.01274,
+      "lon": 7.81092,
+      "ele_m": 2616,
+      "hours": "Weekly table: 07:00–22:00 daily (includes the overnight guests).",
+      "phone": "+41 27 967 25 97",
+      "website": "https://www.fluhalp.swiss/",
+      "apres": false,
+      "note": "Mountain inn with overnight rooms below Rothorn, close to the Fluhalp ski run.",
+      "near": "Rothorn side, Fluhalp run",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/fluhalp-01tVj000005DkjnIAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/fluhalp-01tVj000005DkjnIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Fluhalp",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Tuftern (Tufternhütte)",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.02975,
+      "lon": 7.77401,
+      "ele_m": 2192,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Small hut on the Tuftern side above Sunnegga. Only OSM names it.",
+      "near": "Tuftern",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/241069443",
+      "sources": [
+        "https://www.openstreetmap.org/node/241069443",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone"
+      ],
+      "name_ascii": "Tuftern (Tufternhtte)",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Othmar's Skihütte",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.0305,
+      "lon": 7.76525,
+      "ele_m": 1872,
+      "hours": "Nov–Mar 10:00–18:00 (OSM).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Ski hut on the Tuftern side of Sunnegga.",
+      "near": "Tuftern",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/482458955",
+      "sources": [
+        "https://www.openstreetmap.org/node/482458955",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone"
+      ],
+      "name_ascii": "Othmar's Skihtte",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Rothorn Ristorante Pizzeria",
+      "sub_area": "Sunnegga–Rothorn",
+      "lat": 46.02101,
+      "lon": 7.79778,
+      "ele_m": 3077,
+      "hours": "10:00–15:30 daily.",
+      "phone": "+41 27 967 26 75",
+      "website": "",
+      "apres": false,
+      "note": "Restaurant at the Rothorn top station.",
+      "near": "Rothorn top station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/rothorn-ristorante-pizzeria-01tVj000005Dka4IAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/rothorn-ristorante-pizzeria-01tVj000005Dka4IAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "ele_note": "DEM gives 3077 m; check against the station height.",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "name_ascii": "Rothorn Ristorante Pizzeria",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Sunnegga–Rothorn"
+    },
+    {
+      "name": "Buffet Bar Riffelberg",
+      "sub_area": "Gornergrat",
+      "lat": 45.99265,
+      "lon": 7.75431,
+      "ele_m": 2566,
+      "hours": "08:30–16:15 daily.",
+      "phone": "+41 27 966 65 09",
+      "website": "",
+      "apres": false,
+      "note": "Self-service at Riffelberg station on the Gornergrat railway.",
+      "near": "Riffelberg station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/buffet-bar-riffelberg-01tVj000005DjnjIAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/buffet-bar-riffelberg-01tVj000005DjnjIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Buffet Bar Riffelberg",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Alphitta (Riffelalp)",
+      "sub_area": "Gornergrat",
+      "lat": 46.00148,
+      "lon": 7.74988,
+      "ele_m": 2213,
+      "hours": "09:00–17:00 daily (zermatt.swiss).",
+      "phone": "+41 76 461 94 22",
+      "website": "",
+      "apres": false,
+      "note": "At Riffelalp, next to the Riffelalp tram station.",
+      "near": "Riffelalp station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/alphitta-01tVj000005DfYvIAK",
+      "sources": [
+        "https://zermatt.swiss/en/p/alphitta-01tVj000005DfYvIAK",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Alphitta (Riffelalp)",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Ristorante Al Bosco (Riffelalp Resort)",
+      "sub_area": "Gornergrat",
+      "lat": 46.00195,
+      "lon": 7.75063,
+      "ele_m": 2220,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "+41 27 966 05 55",
+      "website": "",
+      "apres": false,
+      "note": "Ski-in ski-out restaurant of the Riffelalp Resort.",
+      "near": "Riffelalp",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/al-bosco-riffelalp-resort-2222-m-ue-m--01tVj000005DmYfIAK",
+      "sources": [
+        "https://zermatt.swiss/en/p/al-bosco-riffelalp-resort-2222-m-ue-m--01tVj000005DmYfIAK",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "Ristorante Al Bosco (Riffelalp Resort)",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Chämi-Hitta",
+      "sub_area": "Gornergrat",
+      "lat": 45.9997,
+      "lon": 7.74708,
+      "ele_m": 2108,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": true,
+      "note": "Ski hut at 2111 m on the lower Riffelalp slope, between the Landtunnel and Riffelalp, directly on the run. Official text calls it a cosy ski hut; apres not confirmed.",
+      "near": "lower Riffelalp run (Riffelalp to Zermatt)",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/chaemi-hitta-01tVj000005Dew4IAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/chaemi-hitta-01tVj000005Dew4IAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "apres"
+      ],
+      "name_ascii": "Chmi-Hitta",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "3100 Kulmhotel Gornergrat: Say Cheese Mountain",
+      "sub_area": "Gornergrat",
+      "lat": 45.9833,
+      "lon": 7.78372,
+      "ele_m": 3090,
+      "hours": "11:30–15:00 daily.",
+      "phone": "+41 27 966 67 71",
+      "website": "",
+      "apres": false,
+      "note": "Fondue and raclette restaurant at Gornergrat summit station (3100 m).",
+      "near": "Gornergrat top station (railway)",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/3100-kulmhotel-gornergrat-say-cheese-mountain-01tVj000006DtKzIAK",
+      "sources": [
+        "https://zermatt.swiss/en/p/3100-kulmhotel-gornergrat-say-cheese-mountain-01tVj000006DtKzIAK",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "osm_name": "saycheese!",
+      "conflict": "OSM says 11:30–15:30, zermatt.swiss says 11:30–15:00.",
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "3100 Kulmhotel Gornergrat: Say Cheese Mountain",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Glacier Alpine Kitchen (Gornergrat)",
+      "sub_area": "Gornergrat",
+      "lat": 45.98336,
+      "lon": 7.78352,
+      "ele_m": 3090,
+      "hours": "09:00–15:00 daily (zermatt.swiss); OSM says We–Su 11:30–15:00.",
+      "phone": "+41 27 966 64 00",
+      "website": "",
+      "apres": false,
+      "note": "Matterhorn Group restaurant at Gornergrat Kulm.",
+      "near": "Gornergrat top station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/glacier-alpine-kitchen-01tVj000005DkjjIAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/glacier-alpine-kitchen-01tVj000005DkjjIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Glacier Alpine Kitchen (Gornergrat)",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Tiger Bowl (Gornergrat)",
+      "sub_area": "Gornergrat",
+      "lat": 45.98324,
+      "lon": 7.78217,
+      "ele_m": 3090,
+      "hours": "10:00–16:45 daily.",
+      "phone": "+41 27 966 64 00",
+      "website": "",
+      "apres": false,
+      "note": "Self-service at Gornergrat Kulm.",
+      "near": "Gornergrat top station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/tiger-bowl-01tVj000005Dnb8IAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/tiger-bowl-01tVj000005Dnb8IAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Tiger Bowl (Gornergrat)",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Sky Lounge (Gornergrat)",
+      "sub_area": "Gornergrat",
+      "lat": 45.98328,
+      "lon": 7.78356,
+      "ele_m": 3090,
+      "hours": "09:30–19:30 daily; zermatt.swiss shows it closed until 12 Dec 2026.",
+      "phone": "+41 27 966 64 00",
+      "website": "",
+      "apres": false,
+      "note": "Bar and lounge at Gornergrat Kulm.",
+      "near": "Gornergrat top station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/sky-lounge-01tVj000007epHWIAY",
+      "sources": [
+        "https://zermatt.swiss/en/p/sky-lounge-01tVj000007epHWIAY",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Sky Lounge (Gornergrat)",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Iglu-Dorf Zermatt",
+      "sub_area": "Gornergrat",
+      "lat": 45.98868,
+      "lon": 7.76359,
+      "ele_m": 2737,
+      "hours": "10:30–16:00 daily; season 19 Dec 2026 – 18 Apr 2027 (zermatt.swiss).",
+      "phone": "+41 41 612 27 28",
+      "website": "",
+      "apres": false,
+      "note": "Igloo village near Gornergrat. A lunch and fondue stop.",
+      "near": "Gornergrat side (Rotenboden area)",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/iglu-dorf-zermatt-01tVj000005DnJVIA0",
+      "sources": [
+        "https://zermatt.swiss/en/p/iglu-dorf-zermatt-01tVj000005DnJVIA0",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "location_note": "Pin from OSM node 342765056; the official page gives no map point.",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "lat",
+        "lon"
+      ],
+      "name_ascii": "Iglu-Dorf Zermatt",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Gornergrat"
+    },
+    {
+      "name": "Zum See",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 46.00656,
+      "lon": 7.73191,
+      "ele_m": 1760,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "+41 27 967 20 45",
+      "website": "",
+      "apres": false,
+      "note": "Gourmet mountain restaurant in the Zum See hamlet, on the Furi–Zermatt run.",
+      "near": "Furi to Zermatt run",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/zum-see-01tVj000005DkevIAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/zum-see-01tVj000005DkevIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "website"
+      ],
+      "name_ascii": "Zum See",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "Restaurant Furi (Furi area)",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 46.00147,
+      "lon": 7.73072,
+      "ele_m": 1865,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Restaurant at Furi, mid-station of the Schwarzsee line. Name from OSM only (not the one on zermatt.swiss).",
+      "near": "Furi station",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/708810406",
+      "sources": [
+        "https://www.openstreetmap.org/node/708810406",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "name"
+      ],
+      "name_ascii": "Restaurant Furi (Furi area)",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "Restaurant Schwarzsee",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 45.99106,
+      "lon": 7.71028,
+      "ele_m": 2570,
+      "hours": "09:00–15:30 daily; zermatt.swiss shows it closed until Sat 12 Dec 2026.",
+      "phone": "+41 27 967 22 63",
+      "website": "",
+      "apres": false,
+      "note": "Next to the Schwarzsee cable car top station.",
+      "near": "Schwarzsee cable car top station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/restaurant-schwarzsee-01tVj000005DoCKIA0",
+      "sources": [
+        "https://zermatt.swiss/en/p/restaurant-schwarzsee-01tVj000005DoCKIA0",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "Restaurant Schwarzsee",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "Stafelalp (Hotel Matthiol)",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 46.00432,
+      "lon": 7.68729,
+      "ele_m": 2190,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "+41 27 967 30 62",
+      "website": "",
+      "apres": false,
+      "note": "Renovated restaurant at Stafelalp, direct access to the slopes in winter per the official text.",
+      "near": "Stafelalp / Furi–Zermatt side",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/stafelalp-2200m-01tVj000005DqQvIAK",
+      "sources": [
+        "https://zermatt.swiss/en/p/stafelalp-2200m-01tVj000005DqQvIAK",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "website"
+      ],
+      "name_ascii": "Stafelalp (Hotel Matthiol)",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "Käsestube Furgg",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 45.98784,
+      "lon": 7.71254,
+      "ele_m": 2423,
+      "hours": "Hot meals 09:00–15:30; zermatt.swiss shows it closed until 23 Jan 2027.",
+      "phone": "+41 27 967 25 53",
+      "website": "",
+      "apres": false,
+      "note": "Furggsattel cheese hut. Position from OSM 'Furgg' (node 253349585).",
+      "near": "Furgg station (Furi–Furgg–Trockener Steg gondola)",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/kaesestube-furgg-01tVj000005Dl1VIAS",
+      "sources": [
+        "https://zermatt.swiss/en/p/kaesestube-furgg-01tVj000005Dl1VIAS",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "lat",
+        "lon"
+      ],
+      "name_ascii": "Ksestube Furgg",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "ICE Buffet Bar & Pizzeria (Trockener Steg)",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 45.97141,
+      "lon": 7.72225,
+      "ele_m": 2909,
+      "hours": "ICE Buffet Bar 08:30–15:00 daily; ICE Pizzeria 08:30–16:00 daily.",
+      "phone": "+41 27 967 18 12",
+      "website": "",
+      "apres": false,
+      "note": "At Trockener Steg, the link to Matterhorn Glacier Paradise.",
+      "near": "Trockener Steg station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/ice-buffet-bar-01tVj000005Dpt6IAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/ice-buffet-bar-01tVj000005Dpt6IAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "name_ascii": "ICE Buffet Bar & Pizzeria (Trockener Steg)",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "ICE Bar (Trockener Steg)",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 45.97048,
+      "lon": 7.72288,
+      "ele_m": 2910,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": true,
+      "note": "Bar at Trockener Steg per OSM.",
+      "near": "Trockener Steg station",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/12346099090",
+      "sources": [
+        "https://www.openstreetmap.org/node/12346099090",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "apres"
+      ],
+      "name_ascii": "ICE Bar (Trockener Steg)",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "Gandegghütte",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 45.96414,
+      "lon": 7.72559,
+      "ele_m": 3011,
+      "hours": "zermatt.swiss gives only a summer line (19 Jun – 13 Sep 2027, 10:00–16:30).",
+      "phone": "+41 79 607 88 68",
+      "website": "https://www.gandegg.ch/",
+      "apres": false,
+      "note": "Hut by the Gandegg ski area below Trockener Steg. Winter opening not confirmed.",
+      "near": "Gandegg slope near Trockener Steg",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/gandegghuette-01tVj000005Dl1WIAS",
+      "sources": [
+        "https://zermatt.swiss/en/p/gandegghuette-01tVj000005Dl1WIAS",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "Gandegghtte",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "Restaurant Matterhorn Glacier Paradise",
+      "sub_area": "Matterhorn Glacier Paradise",
+      "lat": 45.93748,
+      "lon": 7.72929,
+      "ele_m": 3802,
+      "hours": "09:15–15:15 daily.",
+      "phone": "+41 27 966 01 01",
+      "website": "",
+      "apres": false,
+      "note": "Top station restaurant at 3883 m, highest restaurant in Europe by its own words.",
+      "near": "Matterhorn Glacier Paradise top station",
+      "on_official_map": null,
+      "source": "https://zermatt.swiss/en/p/restaurant-matterhorn-glacier-paradise-01tVj000005Dl1aIAC",
+      "sources": [
+        "https://zermatt.swiss/en/p/restaurant-matterhorn-glacier-paradise-01tVj000005Dl1aIAC",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "ele_note": "Station height published as 3883 m; DEM at the OSM pin gives 3802 m.",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "name_ascii": "Restaurant Matterhorn Glacier Paradise",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead.",
+      "sub_area_research": "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise"
+    },
+    {
+      "name": "Chalet Etoile",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94553,
+      "lon": 7.6662,
+      "ele_m": 2634,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "+39 0166 940220",
+      "website": "https://www.chaletetoile.it/",
+      "apres": false,
+      "note": "Family-run historic restaurant at Rocce Nere, Plan Maison. Booking advised by third-party guides.",
+      "near": "Plan Maison / Rocce Nere area",
+      "on_official_map": null,
+      "source": "https://www.cervinia.it/en/ospitalita-servizi/chalet-etoile",
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/chalet-etoile",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "Chalet Etoile",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Rocce Nere",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94186,
+      "lon": 7.65615,
+      "ele_m": 2539,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "+39 333 117 5960",
+      "website": "",
+      "apres": false,
+      "note": "Bar, restaurant and grill, plus a bistro buffet, near Plan Maison cable car arrival.",
+      "near": "Plan Maison",
+      "on_official_map": null,
+      "source": "https://www.cervinia.it/en/ospitalita-servizi/rocce-nere",
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/rocce-nere",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "Rocce Nere",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Tuk Tu",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94138,
+      "lon": 7.65674,
+      "ele_m": 2541,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Restaurant at Plan Maison on OSM; not on the cervinia.it list we could open.",
+      "near": "Plan Maison",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/way/689367632",
+      "sources": [
+        "https://www.openstreetmap.org/way/689367632",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone"
+      ],
+      "name_ascii": "Tuk Tu",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "The Sky Club Valtur Cervinia",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94106,
+      "lon": 7.65476,
+      "ele_m": 2537,
+      "hours": "Open from breakfast to après; no hours found.",
+      "phone": "",
+      "website": "",
+      "apres": true,
+      "note": "Daytime and après venue at Plan Maison with DJ terrace. Pin is an unnamed OSM bar at Plan Maison, may be off by a few tens of metres.",
+      "near": "Plan Maison",
+      "on_official_map": null,
+      "source": "https://www.cervinia.it/en/ospitalita-servizi/sky-club-valtur",
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/sky-club-valtur",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "lat",
+        "lon",
+        "phone"
+      ],
+      "name_ascii": "The Sky Club Valtur Cervinia",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Love Cervinia",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94487,
+      "lon": 7.64926,
+      "ele_m": 2464,
+      "hours": "Open 7 days a week during the winter season; times not published.",
+      "phone": "",
+      "website": "https://lovecervinia.com/",
+      "apres": true,
+      "note": "Après-ski place on the slope at Plan Torrette with DJ sets and live music; burger joint and Mediterranean kitchen.",
+      "near": "Plan Torrette (Plantorrette) slope",
+      "on_official_map": null,
+      "source": "https://www.cervinia.it/en/ospitalita-servizi/love-cervinia",
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/love-cervinia",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone"
+      ],
+      "name_ascii": "Love Cervinia",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Super G – Italian Mountain Club",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94781,
+      "lon": 7.65019,
+      "ele_m": 2445,
+      "hours": "Après parties every ski day, 12:00 to 16:30 (official text, hours as published).",
+      "phone": "",
+      "website": "",
+      "apres": true,
+      "note": "High-altitude après at Plan Torrette by the Pancheron chairlift, with a pizza restaurant (Meraviglioso).",
+      "near": "Pancheron chairlift, Plan Torrette",
+      "on_official_map": null,
+      "source": "https://www.cervinia.it/en/ospitalita-servizi/super-g",
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/super-g",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone"
+      ],
+      "name_ascii": "Super G  Italian Mountain Club",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Bontadini",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94793,
+      "lon": 7.69408,
+      "ele_m": 3020,
+      "hours": "Winter 11:30–16:00 (LoveVDA). A Google listing gives Mon 12:00–23:00, so these disagree; call ahead.",
+      "phone": "+39 335 250312",
+      "website": "",
+      "apres": false,
+      "note": "Lunch spot at 3100 m on run 6 at the start of the Bontadini chairlift, table service and self-service; full-moon dinners.",
+      "near": "Run 6 (Plateau Rosà), Bontadini chairlift",
+      "on_official_map": null,
+      "source": "https://www.cervinia.it/en/ospitalita-servizi/bontadini",
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/bontadini",
+        "https://balteus.lovevda.it/en/database/16/restaurants/breuil-cervinia/bontadini/1645",
+        "https://www.openstreetmap.org/node/361133915"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "conflict": "Official text says 3100 m; DEM at the OSM pin gives 3020 m.",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "ele_m"
+      ],
+      "name_ascii": "Bontadini",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Bar Ristorante Cime Bianche Laghi (Tavola calda)",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.92999,
+      "lon": 7.68008,
+      "ele_m": 2810,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Self-service at the Cime Bianche Laghi lift station, reached by cable car from Plan Maison.",
+      "near": "Cime Bianche Laghi station",
+      "on_official_map": null,
+      "source": "https://balteus.lovevda.it/en/database/16/restaurants/breuil-cervinia/tavola-calda-cime-bianche-laghi/1647",
+      "sources": [
+        "https://balteus.lovevda.it/en/database/16/restaurants/breuil-cervinia/tavola-calda-cime-bianche-laghi/1647",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "ele_m"
+      ],
+      "name_ascii": "Bar Ristorante Cime Bianche Laghi (Tavola calda)",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Rifugio Guide del Cervino",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.93389,
+      "lon": 7.70812,
+      "ele_m": 3415,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "+39 0166 948369",
+      "website": "https://www.rifugioguidedelcervino.com/",
+      "apres": false,
+      "note": "High hut at Plateau Rosà, OSM ele 3480.",
+      "near": "Plateau Rosà",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/way/60356684",
+      "sources": [
+        "https://www.openstreetmap.org/way/60356684",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "ele_m_osm": 3480,
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "Rifugio Guide del Cervino",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Rifugio Teodulo",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.94406,
+      "lon": 7.70851,
+      "ele_m": 3294,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "+39 166 94 94 00",
+      "website": "https://www.cervinia.it/",
+      "apres": false,
+      "note": "Hut at the Theodul pass (OSM ele 3317). Winter hours not confirmed; mostly a summer and ski-touring stop.",
+      "near": "Theodul pass",
+      "on_official_map": null,
+      "source": "https://balteus.lovevda.it/en/database/16/mountain-huts/breuil-cervinia/mountain-hut-restaurant-teodulo/1654",
+      "sources": [
+        "https://balteus.lovevda.it/en/database/16/mountain-huts/breuil-cervinia/mountain-hut-restaurant-teodulo/1654",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "ele_m_osm": 3317,
+      "confirm": true,
+      "confirm_fields": [
+        "hours"
+      ],
+      "name_ascii": "Rifugio Teodulo",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Baita Cretaz",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.93966,
+      "lon": 7.63243,
+      "ele_m": 2060,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Bar-restaurant at the Cretaz field, start of the chairlift to Plan Maison; the lift base side of the slopes.",
+      "near": "Cretaz field / chairlift to Plan Maison",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/1778184935",
+      "sources": [
+        "https://www.openstreetmap.org/node/1778184935",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone"
+      ],
+      "name_ascii": "Baita Cretaz",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Bar Ventina",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.92163,
+      "lon": 7.69263,
+      "ele_m": 3063,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Bar on the Ventina side per OSM; name and place unverified. The official Igloo page names run 7 (Ventina) at 2400 m.",
+      "near": "Ventina run (no. 7)",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/360487279",
+      "sources": [
+        "https://www.openstreetmap.org/node/360487279",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "ele_m"
+      ],
+      "name_ascii": "Bar Ventina",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Bar Restaurant Pousset",
+      "sub_area": "Breuil-Cervinia",
+      "lat": 45.92334,
+      "lon": 7.67423,
+      "ele_m": 2701,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "OSM restaurant-bar on the slopes near Pousset.",
+      "near": "Pousset side",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/361167856",
+      "sources": [
+        "https://www.openstreetmap.org/node/361167856",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone"
+      ],
+      "name_ascii": "Bar Restaurant Pousset",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Lo Baracon Dou Téne",
+      "sub_area": "Valtournenche",
+      "lat": 45.89487,
+      "lon": 7.66152,
+      "ele_m": 2404,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Bar-restaurant on the Valtournenche side per OSM.",
+      "near": "Valtournenche slopes (Salette / Cime Bianche side)",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/360977757",
+      "sources": [
+        "https://www.openstreetmap.org/node/360977757",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "near"
+      ],
+      "name_ascii": "Lo Baracon Dou Tne",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "La Motta",
+      "sub_area": "Valtournenche",
+      "lat": 45.90417,
+      "lon": 7.65496,
+      "ele_m": 2441,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Restaurant on the Valtournenche side per OSM.",
+      "near": "Valtournenche slopes",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/692973196",
+      "sources": [
+        "https://www.openstreetmap.org/node/692973196",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "near"
+      ],
+      "name_ascii": "La Motta",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "La Roisette",
+      "sub_area": "Valtournenche",
+      "lat": 45.89414,
+      "lon": 7.64893,
+      "ele_m": 2286,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Restaurant on the Valtournenche side per OSM.",
+      "near": "Valtournenche slopes",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/1109870379",
+      "sources": [
+        "https://www.openstreetmap.org/node/1109870379",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "near"
+      ],
+      "name_ascii": "La Roisette",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    },
+    {
+      "name": "Willy Bar",
+      "sub_area": "Valtournenche",
+      "lat": 45.89363,
+      "lon": 7.64673,
+      "ele_m": 2270,
+      "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
+      "phone": "",
+      "website": "",
+      "apres": false,
+      "note": "Bar on the Valtournenche side per OSM.",
+      "near": "Valtournenche slopes",
+      "on_official_map": null,
+      "source": "https://www.openstreetmap.org/node/1109870471",
+      "sources": [
+        "https://www.openstreetmap.org/node/1109870471",
+        "https://www.openstreetmap.org/"
+      ],
+      "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
+      "confirm": true,
+      "confirm_fields": [
+        "hours",
+        "phone",
+        "near"
+      ],
+      "name_ascii": "Willy Bar",
+      "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
+    }
+  ],
+  "village_base_handoff": [
+    {
+      "name": "Hennu Stall",
+      "why": "Winkelmatten on the Sunnegga–Zermatt run, close to village.",
+      "lat": 46.00867,
+      "lon": 7.73746,
+      "near": "Sunnegga to Zermatt run",
+      "sources": [
+        "https://www.openstreetmap.org/node/247123040"
+      ]
+    },
+    {
+      "name": "Elsie's Bar",
+      "why": "Zermatt village bar.",
+      "lat": 46.0197,
+      "lon": 7.74603,
+      "sources": [
+        "https://www.openstreetmap.org/node/5480234271"
+      ]
+    },
+    {
+      "name": "Papperla Pub",
+      "why": "Zermatt village.",
+      "lat": 46.01868,
+      "lon": 7.74872,
+      "sources": [
+        "https://www.openstreetmap.org/node/313749334"
+      ]
+    },
+    {
+      "name": "Lo Yeti",
+      "why": "Cervinia village, opposite the Campetto ski field.",
+      "lat": 45.93639,
+      "lon": 7.63058,
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/lo-yeti"
+      ]
+    },
+    {
+      "name": "Lino's Après-Ski",
+      "why": "Cervinia, località Campetto (village base).",
+      "sources": [
+        "https://www.cervinia.it/en/ospitalita-servizi/linos-apres-ski-restaurant"
+      ]
+    },
+    {
+      "name": "La Copa Pan",
+      "why": "Cervinia village centre.",
+      "lat": 45.93658,
+      "lon": 7.62977,
+      "sources": [
+        "https://www.openstreetmap.org/node/3835510258"
+      ]
+    },
+    {
+      "name": "Les Skieurs d'Antan",
+      "why": "Cervinia, lower edge of the slopes at about 2046 m; treated as village-side.",
+      "lat": 45.93516,
+      "lon": 7.63795,
+      "sources": [
+        "https://www.openstreetmap.org/way/166491255"
+      ]
+    },
+    {
+      "name": "Schmugglerhöhle / Bergstube / Klein Matterhorn bar",
+      "why": "Zermatt village.",
+      "sources": [
+        "https://www.openstreetmap.org/"
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "name": "Edelweiss",
+      "why": "Walk-up restaurant above the village, not on the ski area; zermatt.swiss shows it closed, OSM says May–Sep.",
+      "phone": "+41 27 967 22 36"
+    },
+    {
+      "name": "Hermetje",
+      "why": "Summer only (open again from 25 July per its page).",
+      "phone": "+41 79 747 73 37"
+    },
+    {
+      "name": "Restaurant Z'Mutt",
+      "why": "zermatt.swiss closed until 31 May 2027.",
+      "phone": "+41 27 967 27 10"
+    },
+    {
+      "name": "Hörnlihütte, Täschalp, Domhütte, Täschhütte, Rothornhütte",
+      "why": "Climbing or summer huts, not on the ski area."
+    },
+    {
+      "name": "Rifugio Jean-Antoine Carrel",
+      "why": "3829 m, summer / ski-touring hut."
+    },
+    {
+      "name": "Gran Sometta (cervinia.it, 2830 m), Pit Stop (Plan Torrette), Igloo Cervinia (run 7, 2400 m)",
+      "why": "On cervinia.it or other lists but no usable map point found; Igloo: +39 389 194 3622, info@igloocervinia.com."
+    }
+  ],
+  "gaps": [
+    "cervinia.it pages give no opening hours for any venue: all Cervinia hours are 'call ahead' except Bontadini (LoveVDA 11:30–16:00, disagrees with a Google listing).",
+    "Chez Vrony, Zum See, Stafelalp, Al Bosco, Chämi-Hitta, Tuftern: no hours on zermatt.swiss; website field empty where we did not open the venue's own site.",
+    "zermatt.swiss lists 53 mountain restaurants; its list loads 12 per page through the /bff/ API (disallowed by robots.txt) and only 3 per page are in the plain HTML. We therefore covered Zermatt through each venue's own product page, picked from the sitemap, and from OSM. Some of the 53 (huts for climbers, Randa/Täsch side) are deliberately out.",
+    "Valtournenche side: only OSM names (Lo Baracon, La Motta, La Roisette, Willy Bar); no official list opened. Cime Bianche 'Les Rochers' (Euillia) and Gran Sometta not placed.",
+    "No official piste map checked for on_official_map (left null): the Zermatt and Cervino maps were not downloaded for this card.",
+    "Sky Club Valtur pin is an unnamed OSM bar; Igloo Cervinia has no OSM node found."
+  ],
+  "conflicts_summary": [
+    "Findlerhof: weekly table 11:45, seasonal line 11:30 (zermatt.swiss); Switzerland Tourism 10:00–17:00.",
+    "Chez Vrony: 11:30–16:00 (Switzerland Tourism) vs 11:30–17:00 (Michelin).",
+    "Gornergrat Say Cheese: 11:30–15:00 (zermatt.swiss) vs 11:30–15:30 (OSM).",
+    "Bontadini: height 3100 m published vs DEM 3020 m; hours conflict as above.",
+    "Matterhorn Glacier Paradise: published 3883 m vs DEM 3802 m at the OSM pin (the pin is not on the summit)."
+  ],
+  "sources": [
+    "https://zermatt.swiss/en/discover-experience/culinary/mountain-restaurants",
+    "https://zermatt.swiss/robots.txt",
+    "https://www.cervinia.it/en/ospitalita-servizi",
     "https://balteus.lovevda.it/en/database/16/restaurants/breuil-cervinia/bontadini/1645",
-    "https://www.openstreetmap.org/node/361133915"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "conflict": "Official text says 3100 m; DEM at the OSM pin gives 3020 m.",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "ele_m"
-   ],
-   "name_ascii": "Bontadini",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Bar Ristorante Cime Bianche Laghi (Tavola calda)",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.92999,
-   "lon": 7.68008,
-   "ele_m": 2810,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Self-service at the Cime Bianche Laghi lift station, reached by cable car from Plan Maison.",
-   "near": "Cime Bianche Laghi station",
-   "on_official_map": null,
-   "source": "https://balteus.lovevda.it/en/database/16/restaurants/breuil-cervinia/tavola-calda-cime-bianche-laghi/1647",
-   "sources": [
-    "https://balteus.lovevda.it/en/database/16/restaurants/breuil-cervinia/tavola-calda-cime-bianche-laghi/1647",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "ele_m"
-   ],
-   "name_ascii": "Bar Ristorante Cime Bianche Laghi (Tavola calda)",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Rifugio Guide del Cervino",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.93389,
-   "lon": 7.70812,
-   "ele_m": 3415,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+39 0166 948369",
-   "website": "https://www.rifugioguidedelcervino.com/",
-   "apres": false,
-   "note": "High hut at Plateau Rosà, OSM ele 3480.",
-   "near": "Plateau Rosà",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/way/60356684",
-   "sources": [
-    "https://www.openstreetmap.org/way/60356684",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "ele_m_osm": 3480,
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Rifugio Guide del Cervino",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Rifugio Teodulo",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.94406,
-   "lon": 7.70851,
-   "ele_m": 3294,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "+39 166 94 94 00",
-   "website": "https://www.cervinia.it/",
-   "apres": false,
-   "note": "Hut at the Theodul pass (OSM ele 3317). Winter hours not confirmed; mostly a summer and ski-touring stop.",
-   "near": "Theodul pass",
-   "on_official_map": null,
-   "source": "https://balteus.lovevda.it/en/database/16/mountain-huts/breuil-cervinia/mountain-hut-restaurant-teodulo/1654",
-   "sources": [
-    "https://balteus.lovevda.it/en/database/16/mountain-huts/breuil-cervinia/mountain-hut-restaurant-teodulo/1654",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "ele_m_osm": 3317,
-   "confirm": true,
-   "confirm_fields": [
-    "hours"
-   ],
-   "name_ascii": "Rifugio Teodulo",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Baita Cretaz",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.93966,
-   "lon": 7.63243,
-   "ele_m": 2060,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Bar-restaurant at the Cretaz field, start of the chairlift to Plan Maison; the lift base side of the slopes.",
-   "near": "Cretaz field / chairlift to Plan Maison",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/1778184935",
-   "sources": [
-    "https://www.openstreetmap.org/node/1778184935",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone"
-   ],
-   "name_ascii": "Baita Cretaz",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Bar Ventina",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.92163,
-   "lon": 7.69263,
-   "ele_m": 3063,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Bar on the Ventina side per OSM; name and place unverified. The official Igloo page names run 7 (Ventina) at 2400 m.",
-   "near": "Ventina run (no. 7)",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/360487279",
-   "sources": [
-    "https://www.openstreetmap.org/node/360487279",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "ele_m"
-   ],
-   "name_ascii": "Bar Ventina",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Bar Restaurant Pousset",
-   "sub_area": "Breuil-Cervinia",
-   "lat": 45.92334,
-   "lon": 7.67423,
-   "ele_m": 2701,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "OSM restaurant-bar on the slopes near Pousset.",
-   "near": "Pousset side",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/361167856",
-   "sources": [
-    "https://www.openstreetmap.org/node/361167856",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone"
-   ],
-   "name_ascii": "Bar Restaurant Pousset",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Lo Baracon Dou Téne",
-   "sub_area": "Valtournenche",
-   "lat": 45.89487,
-   "lon": 7.66152,
-   "ele_m": 2404,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Bar-restaurant on the Valtournenche side per OSM.",
-   "near": "Valtournenche slopes (Salette / Cime Bianche side)",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/360977757",
-   "sources": [
-    "https://www.openstreetmap.org/node/360977757",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "near"
-   ],
-   "name_ascii": "Lo Baracon Dou Tne",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "La Motta",
-   "sub_area": "Valtournenche",
-   "lat": 45.90417,
-   "lon": 7.65496,
-   "ele_m": 2441,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Restaurant on the Valtournenche side per OSM.",
-   "near": "Valtournenche slopes",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/692973196",
-   "sources": [
-    "https://www.openstreetmap.org/node/692973196",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "near"
-   ],
-   "name_ascii": "La Motta",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "La Roisette",
-   "sub_area": "Valtournenche",
-   "lat": 45.89414,
-   "lon": 7.64893,
-   "ele_m": 2286,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Restaurant on the Valtournenche side per OSM.",
-   "near": "Valtournenche slopes",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/1109870379",
-   "sources": [
-    "https://www.openstreetmap.org/node/1109870379",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "near"
-   ],
-   "name_ascii": "La Roisette",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  },
-  {
-   "name": "Willy Bar",
-   "sub_area": "Valtournenche",
-   "lat": 45.89363,
-   "lon": 7.64673,
-   "ele_m": 2270,
-   "hours": "Opens with the lifts, call ahead (no hours published on a source we could open).",
-   "phone": "",
-   "website": "",
-   "apres": false,
-   "note": "Bar on the Valtournenche side per OSM.",
-   "near": "Valtournenche slopes",
-   "on_official_map": null,
-   "source": "https://www.openstreetmap.org/node/1109870471",
-   "sources": [
-    "https://www.openstreetmap.org/node/1109870471",
-    "https://www.openstreetmap.org/"
-   ],
-   "ele_source": "DEM (EU-DEM 25 m) at the pin via api.opentopodata.org; OSM ele used where tagged",
-   "confirm": true,
-   "confirm_fields": [
-    "hours",
-    "phone",
-    "near"
-   ],
-   "name_ascii": "Willy Bar",
-   "confirm_note": "Hours or position not fully confirmed on the operator's own page; call ahead."
-  }
- ],
- "village_base_handoff": [
-  {
-   "name": "Hennu Stall",
-   "why": "Winkelmatten on the Sunnegga–Zermatt run, close to village.",
-   "lat": 46.00867,
-   "lon": 7.73746,
-   "near": "Sunnegga to Zermatt run",
-   "sources": [
-    "https://www.openstreetmap.org/node/247123040"
-   ]
-  },
-  {
-   "name": "Elsie's Bar",
-   "why": "Zermatt village bar.",
-   "lat": 46.0197,
-   "lon": 7.74603,
-   "sources": [
-    "https://www.openstreetmap.org/node/5480234271"
-   ]
-  },
-  {
-   "name": "Papperla Pub",
-   "why": "Zermatt village.",
-   "lat": 46.01868,
-   "lon": 7.74872,
-   "sources": [
-    "https://www.openstreetmap.org/node/313749334"
-   ]
-  },
-  {
-   "name": "Lo Yeti",
-   "why": "Cervinia village, opposite the Campetto ski field.",
-   "lat": 45.93639,
-   "lon": 7.63058,
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/lo-yeti"
-   ]
-  },
-  {
-   "name": "Lino's Après-Ski",
-   "why": "Cervinia, località Campetto (village base).",
-   "sources": [
-    "https://www.cervinia.it/en/ospitalita-servizi/linos-apres-ski-restaurant"
-   ]
-  },
-  {
-   "name": "La Copa Pan",
-   "why": "Cervinia village centre.",
-   "lat": 45.93658,
-   "lon": 7.62977,
-   "sources": [
-    "https://www.openstreetmap.org/node/3835510258"
-   ]
-  },
-  {
-   "name": "Les Skieurs d'Antan",
-   "why": "Cervinia, lower edge of the slopes at about 2046 m; treated as village-side.",
-   "lat": 45.93516,
-   "lon": 7.63795,
-   "sources": [
-    "https://www.openstreetmap.org/way/166491255"
-   ]
-  },
-  {
-   "name": "Schmugglerhöhle / Bergstube / Klein Matterhorn bar",
-   "why": "Zermatt village.",
-   "sources": [
-    "https://www.openstreetmap.org/"
-   ]
-  }
- ],
- "left_out": [
-  {
-   "name": "Edelweiss",
-   "why": "Walk-up restaurant above the village, not on the ski area; zermatt.swiss shows it closed, OSM says May–Sep.",
-   "phone": "+41 27 967 22 36"
-  },
-  {
-   "name": "Hermetje",
-   "why": "Summer only (open again from 25 July per its page).",
-   "phone": "+41 79 747 73 37"
-  },
-  {
-   "name": "Restaurant Z'Mutt",
-   "why": "zermatt.swiss closed until 31 May 2027.",
-   "phone": "+41 27 967 27 10"
-  },
-  {
-   "name": "Hörnlihütte, Täschalp, Domhütte, Täschhütte, Rothornhütte",
-   "why": "Climbing or summer huts, not on the ski area."
-  },
-  {
-   "name": "Rifugio Jean-Antoine Carrel",
-   "why": "3829 m, summer / ski-touring hut."
-  },
-  {
-   "name": "Gran Sometta (cervinia.it, 2830 m), Pit Stop (Plan Torrette), Igloo Cervinia (run 7, 2400 m)",
-   "why": "On cervinia.it or other lists but no usable map point found; Igloo: +39 389 194 3622, info@igloocervinia.com."
-  }
- ],
- "gaps": [
-  "cervinia.it pages give no opening hours for any venue: all Cervinia hours are 'call ahead' except Bontadini (LoveVDA 11:30–16:00, disagrees with a Google listing).",
-  "Chez Vrony, Zum See, Stafelalp, Al Bosco, Chämi-Hitta, Tuftern: no hours on zermatt.swiss; website field empty where we did not open the venue's own site.",
-  "zermatt.swiss lists 53 mountain restaurants; its list loads 12 per page through the /bff/ API (disallowed by robots.txt) and only 3 per page are in the plain HTML. We therefore covered Zermatt through each venue's own product page, picked from the sitemap, and from OSM. Some of the 53 (huts for climbers, Randa/Täsch side) are deliberately out.",
-  "Valtournenche side: only OSM names (Lo Baracon, La Motta, La Roisette, Willy Bar); no official list opened. Cime Bianche 'Les Rochers' (Euillia) and Gran Sometta not placed.",
-  "No official piste map checked for on_official_map (left null): the Zermatt and Cervino maps were not downloaded for this card.",
-  "Sky Club Valtur pin is an unnamed OSM bar; Igloo Cervinia has no OSM node found."
- ],
- "conflicts_summary": [
-  "Findlerhof: weekly table 11:45, seasonal line 11:30 (zermatt.swiss); Switzerland Tourism 10:00–17:00.",
-  "Chez Vrony: 11:30–16:00 (Switzerland Tourism) vs 11:30–17:00 (Michelin).",
-  "Gornergrat Say Cheese: 11:30–15:00 (zermatt.swiss) vs 11:30–15:30 (OSM).",
-  "Bontadini: height 3100 m published vs DEM 3020 m; hours conflict as above.",
-  "Matterhorn Glacier Paradise: published 3883 m vs DEM 3802 m at the OSM pin (the pin is not on the summit)."
- ],
- "sources": [
-  "https://zermatt.swiss/en/discover-experience/culinary/mountain-restaurants",
-  "https://zermatt.swiss/robots.txt",
-  "https://www.cervinia.it/en/ospitalita-servizi",
-  "https://balteus.lovevda.it/en/database/16/restaurants/breuil-cervinia/bontadini/1645",
-  "https://overpass-api.de/api/interpreter",
-  "https://api.opentopodata.org/v1/eudem25m"
- ],
- "sub_area_names": [
-  "Zermatt: Sunnegga–Rothorn",
-  "Zermatt: Gornergrat",
-  "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
-  "Breuil-Cervinia",
-  "Valtournenche"
- ],
- "ah_decisions": []
+    "https://overpass-api.de/api/interpreter",
+    "https://api.opentopodata.org/v1/eudem25m"
+  ],
+  "sub_area_names": [
+    "Zermatt: Sunnegga–Rothorn",
+    "Zermatt: Gornergrat",
+    "Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise",
+    "Breuil-Cervinia",
+    "Valtournenche"
+  ],
+  "ah_decisions": [],
+  "builder_edits": [
+    "prep_research.py: 29 edits (sub_area names to region.json areas; Glacier Ride II closure)",
+    "prep_research.py: 2 edits (sub_area names to region.json areas; Glacier Ride II closure)"
+  ]
 }

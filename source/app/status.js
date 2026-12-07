@@ -176,7 +176,25 @@ const paradiski={parse:h=>LiveParsers.paradiskiArcs(h),
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=arcs.filter(x=>!m.used.has(x)).map(x=>x.valley+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski};
+// ---------- Zermatt-Cervinia (Cervino S.p.A.: cervinia.it, every 10 minutes; Zermatt Bergbahnen: matterhornparadise.ch, once a day) ----------
+// Always through the trip API (never from the phone: the Zermatt page's terms restrict reuse). The API's reply for this area is the cervinia.it reading (Cervinia and
+// Valtournenche lifts and runs, every 10 minutes) plus, once the API has made its one read of the day (after 09:45 Zurich), the Zermatt lifts of today's
+// matterhornparadise.ch tabs (rows src 'zbag'). Zermatt rows are labelled "checked once a day" in the hours text; a Zermatt lift read as closed stays closed for the
+// day (the safe side), as in Les 3 Vallées. Matching is LiveParsers.matchZC (names through region.json live aliases; the Italian runs by sector + number). A closed reading
+// only applies where the season calendar says open (a Closed on a calendar-closed day changes nothing). The cervinia.it ZERMATT sector is not used.
+const zermattCervinia={parse:h=>LiveParsers.cervinoImpianti(h),
+ async fetch(){const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative({action:'lift_status',region:REG.slug}):LIVE_SERVER?await api('lift_status',{region:REG.slug}):null;
+  if(!r)throw new Error('no live source on the website yet');return liveRows(r)},
+ match(items,cfg){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),
+  m=LiveParsers.matchZC(items,liftObjs.map((o,i)=>({i,name:o.L.n})),runs.filter(o=>o.r.n).map(o=>({i:o.i,name:o.r.n,no:o.r.no,area:areaOf(o.r.a)})),cfg);
+  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x.src==='zbag'?Object.assign({},x,{daily:true}):x))});
+  m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'})});
+  liftObjs.forEach((o,i)=>{const v=lifts.get(i);c.lifts[1]++;if(v?v.open:liftOpen(o.L,day))c.lifts[0]++});
+  const rep=new Map();runs.forEach(o=>{if(!o.r.n||(typeof isShared==='function'&&isShared(o.r)))return;const k=runKey(o.r),p=rep.get(k);if(!p||o.r.L>p.r.L)rep.set(k,o)});
+  rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
+  c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>(x.sector||'')+': '+x.name);
+  return{lifts,runs:rs,counts:c}}};
+const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];

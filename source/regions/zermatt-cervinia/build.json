@@ -1,0 +1,129 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Numbers repeat between the Swiss and the Italian series, so runs match by number inside their sub-area (numberedAreas), never area-wide.",
+ "step": 50,
+ "liftAreas": {},
+ "numbersUnique": false,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [
+  "Matterhorn Glacier Paradise",
+  "Sunnegga–Rothorn",
+  "Gornergrat",
+  "Breuil-Cervinia",
+  "Valtournenche"
+ ],
+ "liftCloseDefault": "16:30",
+ "villages": [
+  {
+   "n": "Zermatt",
+   "box": [
+    46.0125,
+    7.735,
+    46.03,
+    7.76
+   ]
+  },
+  {
+   "n": "Breuil-Cervinia",
+   "box": [
+    45.9265,
+    7.62,
+    45.941,
+    7.648
+   ]
+  },
+  {
+   "n": "Valtournenche",
+   "box": [
+    45.868,
+    7.608,
+    45.894,
+    7.634
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Zermatt",
+   "lat": 46.0207,
+   "lon": 7.7491,
+   "e": 1608,
+   "k": "town"
+  },
+  {
+   "n": "Breuil-Cervinia",
+   "lat": 45.9338,
+   "lon": 7.6314,
+   "e": 2050,
+   "k": "town"
+  },
+  {
+   "n": "Valtournenche",
+   "lat": 45.8865,
+   "lon": 7.6238,
+   "e": 1524,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": [
+  "piste",
+  "pista",
+  "skiweg",
+  "skiroute",
+  "variante",
+  "abfahrt",
+  "route",
+  "itinerary"
+ ],
+ "stepNote": "50 m: the box is about 18 x 21 km, about 150k nodes (Les 3 Vallees 202k at 50 m, Paradiski 206k at 50 m).",
+ "trainWays": [
+  {
+   "lift": "Gornergrat Bahn (rack railway Zermatt-Gornergrat)",
+   "ways": [
+    964918333,
+    1457149063,
+    141532428,
+    54781990,
+    1457149062,
+    1457149064,
+    54781995,
+    207792174,
+    207792176,
+    207792172,
+    903146839,
+    207792173,
+    1111139925,
+    264766347,
+    264766348,
+    207858199,
+    207858198,
+    33279510,
+    33279514,
+    207858205,
+    306214992,
+    903144518,
+    155880338,
+    155880340,
+    28541041,
+    207858197,
+    903144515,
+    964368236,
+    964368237,
+    903146841,
+    964362424,
+    964362425,
+    841046969,
+    905024749,
+    905024748,
+    964357997,
+    964357996,
+    903146842,
+    903146843
+   ],
+   "_doc": "find_train.py: shortest path over the unserviced narrow_gauge ways (one side of each loop), 9292 m against the official 9339 m"
+  }
+ ]
+}

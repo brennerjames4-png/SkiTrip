@@ -1,828 +1,834 @@
 {
- "area": "zermatt-cervinia",
- "checked": "2026-12-06",
- "by": "E5 Live & Transport",
- "summary": "Zermatt side from the open GTFS (opentransportdata.swiss, timetable 2027 = from 13 Dec 2026): Elektrobus Zermatt lines 571 (Bergbahnen) and 572 (Winkelmatten), the Gornergrat Bahn (R48) as a transport link, and the Täsch-Zermatt shuttle train (R40). Stop times are first/last at each stop on a typical Tuesday (9 Feb 2027); direction 0/1 as in the feed. Italian side (Breuil-Cervinia, Valtournenche): only last season's Navetta Cielo Alto timetable found, marked confirm. Lift hours belong to E2.",
- "licence": {
-  "name": "opentransportdata.swiss Open Data Terms of Use (see https://opentransportdata.swiss/en/terms-of-use)",
-  "note": "Name the data source in the app credits. Exact licence wording to be re-read by the Lead before shipping (the dataset page links the terms; the licence title field was not shown).",
-  "source": "https://opentransportdata.swiss/en/terms-of-use"
- },
- "free_rule": {
-  "text": "Zermatt e-bus fare: not confirmed (municipality site blocked bots). Gornergrat Bahn and MGB Täsch shuttle are paid trains. Cervinia shuttle fare: unknown.",
-  "source": [
-   "https://gemeinde.zermatt.ch/e-bus",
-   "https://www.matterhornparadise.ch/en/information/lifts-and-pistes"
+  "area": "zermatt-cervinia",
+  "checked": "2026-12-06",
+  "by": "E5 Live & Transport",
+  "summary": "Zermatt side from the open GTFS (opentransportdata.swiss, timetable 2027 = from 13 Dec 2026): Elektrobus Zermatt lines 571 (Bergbahnen) and 572 (Winkelmatten), the Gornergrat Bahn (R48) as a transport link, and the Täsch-Zermatt shuttle train (R40). Stop times are first/last at each stop on a typical Tuesday (9 Feb 2027); direction 0/1 as in the feed. Italian side (Breuil-Cervinia, Valtournenche): only last season's Navetta Cielo Alto timetable found, marked confirm. Lift hours belong to E2.",
+  "licence": {
+    "name": "opentransportdata.swiss Open Data Terms of Use (see https://opentransportdata.swiss/en/terms-of-use)",
+    "note": "Name the data source in the app credits. Exact licence wording to be re-read by the Lead before shipping (the dataset page links the terms; the licence title field was not shown).",
+    "source": "https://opentransportdata.swiss/en/terms-of-use"
+  },
+  "free_rule": {
+    "text": "Zermatt e-bus fare: not confirmed (municipality site blocked bots). Gornergrat Bahn and MGB Täsch shuttle are paid trains. Cervinia shuttle fare: unknown.",
+    "source": [
+      "https://gemeinde.zermatt.ch/e-bus",
+      "https://www.matterhornparadise.ch/en/information/lifts-and-pistes"
+    ]
+  },
+  "lines": [
+    {
+      "id": "571-d0",
+      "name": "Elektrobus Zermatt Linie Bergbahnen (grüne Linie) (direction 0: Zermatt, Matterhorn Talstation to Zermatt, Spiss)",
+      "ref": "571",
+      "kind": "bus",
+      "operator": "Elektrobus Zermatt (Gemeinde)",
+      "direction_id_in_gtfs": "0",
+      "trips_sampled_day": 97,
+      "first": "07:06",
+      "last": "18:16",
+      "every_min": 6.0,
+      "every_note": "median gap between departures from Zermatt, Matterhorn Talstation, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Zermatt, Matterhorn Talstation",
+          "first": "07:06",
+          "last": "18:16",
+          "lat": 46.01443038,
+          "lon": 7.74234587,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, ZenStecken",
+          "first": "07:06",
+          "last": "18:16",
+          "lat": 46.01532249,
+          "lon": 7.7418518,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Kirchbrücke",
+          "first": "07:08",
+          "last": "18:18",
+          "lat": 46.01862879,
+          "lon": 7.74795136,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Brücke zum Steg",
+          "first": "07:09",
+          "last": "18:19",
+          "lat": 46.02065614,
+          "lon": 7.74927188,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Getwingbrücke",
+          "first": "07:10",
+          "last": "18:20",
+          "lat": 46.02157934,
+          "lon": 7.75095173,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Bahnhof",
+          "first": "07:12",
+          "last": "18:22",
+          "lat": 46.02416797,
+          "lon": 7.74847238,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Untere Matten",
+          "first": "07:13",
+          "last": "18:23",
+          "lat": 46.02568366,
+          "lon": 7.75001748,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Spiss",
+          "first": "07:15",
+          "last": "18:25",
+          "lat": 46.02743008,
+          "lon": 7.75264955,
+          "trips": 97,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": null,
+      "free_note": "Fare for the Zermatt e-bus not confirmed: the municipality page (gemeinde.zermatt.ch/e-bus) answers bots with a Vercel security check (429), so it was not read. Not stated as free with a ski pass anywhere we could read.",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-04-18",
+        "label": "GTFS 2027 timetable year: runs every day of 2026-12-13..2027-12-11"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": true,
+      "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
+    },
+    {
+      "id": "571-d1",
+      "name": "Elektrobus Zermatt Linie Bergbahnen (grüne Linie) (direction 1: Zermatt, Spiss to Zermatt, Matterhorn Talstation)",
+      "ref": "571",
+      "kind": "bus",
+      "operator": "Elektrobus Zermatt (Gemeinde)",
+      "direction_id_in_gtfs": "1",
+      "trips_sampled_day": 96,
+      "first": "07:15",
+      "last": "18:25",
+      "every_min": 5,
+      "every_note": "median gap between departures from Zermatt, Spiss, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Zermatt, Spiss",
+          "first": "07:15",
+          "last": "18:25",
+          "lat": 46.02743008,
+          "lon": 7.75264955,
+          "trips": 96,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Wiestibrücke",
+          "first": "07:17",
+          "last": "18:27",
+          "lat": 46.0243738,
+          "lon": 7.75191293,
+          "trips": 96,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Getwingbrücke",
+          "first": "07:19",
+          "last": "18:29",
+          "lat": 46.02157934,
+          "lon": 7.75095173,
+          "trips": 96,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Vispa",
+          "first": "07:20",
+          "last": "18:30",
+          "lat": 46.02127369,
+          "lon": 7.74980189,
+          "trips": 96,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Kirchbrücke",
+          "first": "07:22",
+          "last": "18:32",
+          "lat": 46.01862879,
+          "lon": 7.74795136,
+          "trips": 96,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, ZenStecken",
+          "first": "07:25",
+          "last": "18:35",
+          "lat": 46.01532249,
+          "lon": 7.7418518,
+          "trips": 96,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Matterhorn Talstation",
+          "first": "07:25",
+          "last": "18:35",
+          "lat": 46.01443038,
+          "lon": 7.74234587,
+          "trips": 96,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": null,
+      "free_note": "Fare for the Zermatt e-bus not confirmed: the municipality page (gemeinde.zermatt.ch/e-bus) answers bots with a Vercel security check (429), so it was not read. Not stated as free with a ski pass anywhere we could read.",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-04-18",
+        "label": "GTFS 2027 timetable year: runs every day of 2026-12-13..2027-12-11"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": true,
+      "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
+    },
+    {
+      "id": "572-d0",
+      "name": "Elektrobus Zermatt Linie Winkelmatten (rote Linie) (direction 0: Zermatt, Bahnhof to Zermatt, Kapelle Winkelmatten)",
+      "ref": "572",
+      "kind": "bus",
+      "operator": "Elektrobus Zermatt (Gemeinde)",
+      "direction_id_in_gtfs": "0",
+      "trips_sampled_day": 56,
+      "first": "18:25",
+      "last": "19:25",
+      "every_min": null,
+      "every_note": "median gap between departures from Zermatt, Bahnhof, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Zermatt, Bahnhof",
+          "first": "18:25",
+          "last": "19:25",
+          "lat": 46.02416797,
+          "lon": 7.74847238,
+          "trips": 6,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Spiss",
+          "first": "18:27",
+          "last": "19:27",
+          "lat": 46.02743008,
+          "lon": 7.75264955,
+          "trips": 6,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Vispa",
+          "first": "07:20",
+          "last": "19:31",
+          "lat": 46.02127369,
+          "lon": 7.74980189,
+          "trips": 56,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Kirchbrücke",
+          "first": "07:23",
+          "last": "19:34",
+          "lat": 46.01862879,
+          "lon": 7.74795136,
+          "trips": 56,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Luchre",
+          "first": "07:26",
+          "last": "19:37",
+          "lat": 46.01584028,
+          "lon": 7.74743034,
+          "trips": 56,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Wiestiboden",
+          "first": "07:28",
+          "last": "19:39",
+          "lat": 46.01430561,
+          "lon": 7.74818492,
+          "trips": 56,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Kapelle Winkelmatten",
+          "first": "07:30",
+          "last": "19:41",
+          "lat": 46.01312026,
+          "lon": 7.74518455,
+          "trips": 56,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": null,
+      "free_note": "Same as 571: fare unconfirmed.",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-04-18",
+        "label": "GTFS: runs on 138 of 364 days of the 2027 timetable year; not on 19 Apr - 28 Apr (spring break) and again after"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": true,
+      "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
+    },
+    {
+      "id": "572-d1",
+      "name": "Elektrobus Zermatt Linie Winkelmatten (rote Linie) (direction 1: Zermatt, Kapelle Winkelmatten to Zermatt, Bahnhof)",
+      "ref": "572",
+      "kind": "bus",
+      "operator": "Elektrobus Zermatt (Gemeinde)",
+      "direction_id_in_gtfs": "1",
+      "trips_sampled_day": 53,
+      "first": "07:30",
+      "last": "19:42",
+      "every_min": 12.0,
+      "every_note": "median gap between departures from Zermatt, Kapelle Winkelmatten, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Zermatt, Kapelle Winkelmatten",
+          "first": "07:30",
+          "last": "19:42",
+          "lat": 46.01312026,
+          "lon": 7.74518455,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Wichje",
+          "first": "07:31",
+          "last": "19:43",
+          "lat": 46.01221563,
+          "lon": 7.7459571,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Schlüematta",
+          "first": "07:32",
+          "last": "19:44",
+          "lat": 46.01322008,
+          "lon": 7.74193265,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Matterhorn Talstation",
+          "first": "07:34",
+          "last": "19:46",
+          "lat": 46.01442414,
+          "lon": 7.74235486,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Kirchbrücke",
+          "first": "07:36",
+          "last": "19:48",
+          "lat": 46.01862879,
+          "lon": 7.74795136,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Brücke zum Steg",
+          "first": "07:39",
+          "last": "19:51",
+          "lat": 46.02065614,
+          "lon": 7.74927188,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Getwingbrücke",
+          "first": "07:40",
+          "last": "19:52",
+          "lat": 46.02157934,
+          "lon": 7.75095173,
+          "trips": 30,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt, Bahnhof",
+          "first": "18:24",
+          "last": "19:54",
+          "lat": 46.02416797,
+          "lon": 7.74847238,
+          "trips": 5,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": null,
+      "free_note": "Same as 571: fare unconfirmed.",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-04-18",
+        "label": "GTFS: runs on 138 of 364 days of the 2027 timetable year; not on 19 Apr - 28 Apr (spring break) and again after"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": true,
+      "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
+    },
+    {
+      "id": "r48-d0",
+      "name": "Gornergrat Bahn (rack railway) Zermatt - Gornergrat (direction 0: Zermatt GGB to Gornergrat)",
+      "ref": "R48",
+      "kind": "train",
+      "operator": "Gornergrat Bahn",
+      "direction_id_in_gtfs": "0",
+      "trips_sampled_day": 30,
+      "first": "08:24",
+      "last": "21:50",
+      "every_min": 24,
+      "every_note": "median gap between departures from Zermatt GGB, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Zermatt GGB",
+          "first": "08:24",
+          "last": "21:50",
+          "lat": 46.02394342,
+          "lon": 7.74867001,
+          "trips": 30,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt Ferienhaus legendär",
+          "first": "08:28",
+          "last": "21:54",
+          "lat": 46.01643293,
+          "lon": 7.75012528,
+          "trips": 13,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Findelbach",
+          "first": "08:30",
+          "last": "21:57",
+          "lat": 46.00967012,
+          "lon": 7.74885866,
+          "trips": 25,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Riffelalp",
+          "first": "08:39",
+          "last": "22:05",
+          "lat": 46.00489698,
+          "lon": 7.75434736,
+          "trips": 25,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Riffelberg",
+          "first": "08:47",
+          "last": "19:53",
+          "lat": 45.99294672,
+          "lon": 7.75509297,
+          "trips": 24,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Rotenboden",
+          "first": "08:52",
+          "last": "19:58",
+          "lat": 45.98447077,
+          "lon": 7.76536969,
+          "trips": 24,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Gornergrat",
+          "first": "08:57",
+          "last": "20:03",
+          "lat": 45.983316,
+          "lon": 7.78219514,
+          "trips": 29,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": false,
+      "free_note": "Rack railway; paid ticket (Gornergrat Bahn). Included in some Zermatt ski passes? NOT confirmed: check the pass page.",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-12-11",
+        "label": "runs 352 of 364 days of the 2027 timetable year"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": false,
+      "confirm_note": "GTFS lists the Gornergrat trains as individual trips with patterns that vary by day; nominal 24-minute interval in the middle of the day. Check gornergratbahn.ch (ZBAG page says the Gornergrat Bahn times are published there). 'Zermatt Ferienhaus legendär' is a request stop used by some trains only."
+    },
+    {
+      "id": "r48-d1",
+      "name": "Gornergrat Bahn (rack railway) Zermatt - Gornergrat (direction 1: Gornergrat to Zermatt GGB)",
+      "ref": "R48",
+      "kind": "train",
+      "operator": "Gornergrat Bahn",
+      "direction_id_in_gtfs": "1",
+      "trips_sampled_day": 26,
+      "first": "07:35",
+      "last": "20:13",
+      "every_min": 24,
+      "every_note": "median gap between departures from Gornergrat, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Gornergrat",
+          "first": "07:35",
+          "last": "20:13",
+          "lat": 45.983316,
+          "lon": 7.78219514,
+          "trips": 25,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Rotenboden",
+          "first": "07:40",
+          "last": "20:18",
+          "lat": 45.98447077,
+          "lon": 7.76536969,
+          "trips": 25,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Riffelberg",
+          "first": "07:46",
+          "last": "20:26",
+          "lat": 45.99294672,
+          "lon": 7.75509297,
+          "trips": 25,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Riffelalp",
+          "first": "07:56",
+          "last": "22:58",
+          "lat": 46.00489698,
+          "lon": 7.75434736,
+          "trips": 26,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Findelbach",
+          "first": "08:06",
+          "last": "23:08",
+          "lat": 46.00967012,
+          "lon": 7.74885866,
+          "trips": 26,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt Ferienhaus legendär",
+          "first": "08:10",
+          "last": "14:10",
+          "lat": 46.01643293,
+          "lon": 7.75012528,
+          "trips": 4,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt GGB",
+          "first": "08:15",
+          "last": "23:15",
+          "lat": 46.02394342,
+          "lon": 7.74867001,
+          "trips": 26,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": false,
+      "free_note": "Rack railway; paid ticket (Gornergrat Bahn). Included in some Zermatt ski passes? NOT confirmed: check the pass page.",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-12-11",
+        "label": "runs 352 of 364 days of the 2027 timetable year"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": false,
+      "confirm_note": "GTFS lists the Gornergrat trains as individual trips with patterns that vary by day; nominal 24-minute interval in the middle of the day. Check gornergratbahn.ch (ZBAG page says the Gornergrat Bahn times are published there). 'Zermatt Ferienhaus legendär' is a request stop used by some trains only."
+    },
+    {
+      "id": "r40-d0",
+      "name": "Matterhorn Gotthard Bahn Täsch - Zermatt shuttle (direction 0: Täsch to Zermatt)",
+      "ref": "R40",
+      "kind": "train",
+      "operator": "Matterhorn Gotthard Bahn",
+      "direction_id_in_gtfs": "0",
+      "trips_sampled_day": 54,
+      "first": "00:00",
+      "last": "23:30",
+      "every_min": 20.0,
+      "every_note": "median gap between departures from Täsch, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Täsch",
+          "first": "00:00",
+          "last": "23:30",
+          "lat": 46.06749533,
+          "lon": 7.77489183,
+          "trips": 54,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Zermatt",
+          "first": "00:12",
+          "last": "23:42",
+          "lat": 46.02428648,
+          "lon": 7.74774475,
+          "trips": 54,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": false,
+      "free_note": "Paid MGB regional train (Swiss tickets, Half Fare / GA valid); it is the only way up to car-free Zermatt (park at Täsch).",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-12-11",
+        "label": "runs every day"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": false
+    },
+    {
+      "id": "r40-d1",
+      "name": "Matterhorn Gotthard Bahn Täsch - Zermatt shuttle (direction 1: Zermatt to Täsch)",
+      "ref": "R40",
+      "kind": "train",
+      "operator": "Matterhorn Gotthard Bahn",
+      "direction_id_in_gtfs": "1",
+      "trips_sampled_day": 53,
+      "first": "00:30",
+      "last": "23:30",
+      "every_min": 20.0,
+      "every_note": "median gap between departures from Zermatt, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
+      "stops": [
+        {
+          "name": "Zermatt",
+          "first": "00:30",
+          "last": "23:30",
+          "lat": 46.02428648,
+          "lon": 7.74774475,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        },
+        {
+          "name": "Täsch",
+          "first": "00:42",
+          "last": "23:42",
+          "lat": 46.06749533,
+          "lon": 7.77489183,
+          "trips": 53,
+          "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+        }
+      ],
+      "free": false,
+      "free_note": "Paid MGB regional train (Swiss tickets, Half Fare / GA valid); it is the only way up to car-free Zermatt (park at Täsch).",
+      "season": {
+        "from": "2026-12-13",
+        "to": "2027-12-11",
+        "label": "runs every day"
+      },
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
+      "confirm": false
+    },
+    {
+      "id": "cervinia-cielo-alto",
+      "name": "Navetta Cielo Alto (Valtournenche - Breuil-Cervinia loop), Arriva Aosta",
+      "ref": "Cielo Alto",
+      "kind": "bus",
+      "operator": "Arriva Aosta (arriva.it)",
+      "free": null,
+      "free_note": "fare not stated on the timetable",
+      "season": {
+        "from": "2025-11-30",
+        "to": "2025-12-21",
+        "label": "LAST SEASON ONLY: the one timetable found is valid 30 Nov - 21 Dec 2025 (Sundays, and daily 6-8 Dec). No 2026/27 timetable found."
+      },
+      "first": "06:35",
+      "last": "20:30",
+      "every_min": null,
+      "every_note": "single loop departures from Breuil Terminal Bus: 6:35 8:15 8:45 9:15 9:45 10:30 11:00 12:00 13:45 14:15 14:45 15:15 16:00 17:00 17:30 18:00 18:45 19:30 20:30 (last season, not 2026/27)",
+      "stops": [
+        {
+          "name": "Breuil Terminal Bus",
+          "first": "06:35",
+          "last": "20:30",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Cervinia Carabinieri",
+          "first": "06:39",
+          "last": "20:34",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Lago Blu",
+          "first": "06:41",
+          "last": "20:36",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Carosello",
+          "first": "06:42",
+          "last": "20:37",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Bivio Cielo Alto",
+          "first": "06:44",
+          "last": "20:39",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Cristallo",
+          "first": "06:47",
+          "last": "20:42",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Club Med",
+          "first": "06:48",
+          "last": "20:43",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Euro Hotel",
+          "first": "06:49",
+          "last": "20:44",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Schuss",
+          "first": "06:50",
+          "last": "20:45",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "2 Torri",
+          "first": "06:54",
+          "last": "20:49",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Funivie Bivio",
+          "first": "07:02",
+          "last": "20:57",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        },
+        {
+          "name": "Breuil Terminal Bus (end)",
+          "first": "07:03",
+          "last": "20:58",
+          "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+        }
+      ],
+      "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf",
+      "confirm": true,
+      "confirm_note": "Previous season (Dec 2025). Whole Italian side of bus data is UNCONFIRMED for 2026/27: no GTFS found for Valle d'Aosta in the time budget; ask Cervino SpA / Arriva Aosta. The stop between Carosello and Bivio Cielo Alto repeats Lago Blu on the printed sheet."
+    }
+  ],
+  "gondola_links": [
+    {
+      "lift": "Matterhorn Alpine Crossing / Plateau Rosa link",
+      "links": "Zermatt Glacier Paradise <-> Plateau Rosa (Cervinia)",
+      "note": "lift link between the two countries; live status on cervinia.it shows it as a Liaison \"Matterhorn Alpine Crossing\" and \"Da Cervinia via Plateau Rosa\"",
+      "source": "https://www.cervinia.it/en/impianti"
+    }
+  ],
+  "lift_access": [
+    {
+      "lift": "Matterhorn Express 1 (Zermatt-Furi)",
+      "stop": "Zermatt, Matterhorn Talstation",
+      "walk_m_approx": 59,
+      "also_near": {
+        "stop": "Zermatt, ZenStecken",
+        "walk_m_approx": 100
+      },
+      "lines": "571, 572",
+      "method": "straight line between GTFS stop coordinates",
+      "note": "ZBAG 3S/gondola; valley station at Matterhorn Talstation; coordinate from GTFS stop 'Zermatt (Matterhorn Talstat.)'",
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "lift_research": "Matterhorn-Express Zermatt - Furi (valley station)"
+    },
+    {
+      "lift": "Zermatt-Sunnegga (SunneggaExpress)",
+      "stop": "Zermatt, Getwingbrücke",
+      "walk_m_approx": 139,
+      "also_near": {
+        "stop": "Zermatt, Wiestibrücke",
+        "walk_m_approx": 218
+      },
+      "lines": "571, 572",
+      "method": "straight line between GTFS stop coordinates",
+      "note": "coordinate from GTFS stop 'Zermatt (Talstation Sunnegga)'",
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "lift_research": "Sunnegga Express (funicular, valley station)"
+    },
+    {
+      "lift": "Gornergrat Bahn (rack railway Zermatt-Gornergrat)",
+      "stop": "Zermatt, Bahnhof",
+      "walk_m_approx": 30,
+      "also_near": {
+        "stop": "Zermatt, Untere Matten",
+        "walk_m_approx": 220
+      },
+      "lines": "571, 572",
+      "method": "straight line between GTFS stop coordinates",
+      "note": "own station next to the main station",
+      "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+      "lift_research": "Gornergrat railway (Zermatt GGB station)"
+    },
+    {
+      "lift": "Cervinia lifts (Breuil-Plan Maison cable car etc.)",
+      "stop": "Funivie Bivio",
+      "lines": "Cielo Alto",
+      "confirm": true,
+      "note": "only from last season timetable",
+      "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+    }
+  ],
+  "not_in_scope_v1": [
+    {
+      "name": "Zermatt lines of the Visp/Täsch region and PostBus Valtournenche-Châtillon-Aosta (regional, paid)",
+      "note": "no timetable read",
+      "source": ""
+    },
+    {
+      "name": "Matterhorn Express / Furi - Riffelberg etc. are lifts, not transport (E2)",
+      "note": "",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+    "https://opentransportdata.swiss/en/terms-of-use",
+    "https://gemeinde.zermatt.ch/e-bus",
+    "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
+  ],
+  "builder_edits": [
+    "lift_access lift names set to the lifts_official names so the pipeline finds them (Area Builder, 7 Dec 2026)"
   ]
- },
- "lines": [
-  {
-   "id": "571-d0",
-   "name": "Elektrobus Zermatt Linie Bergbahnen (grüne Linie) (direction 0: Zermatt, Matterhorn Talstation to Zermatt, Spiss)",
-   "ref": "571",
-   "kind": "bus",
-   "operator": "Elektrobus Zermatt (Gemeinde)",
-   "direction_id_in_gtfs": "0",
-   "trips_sampled_day": 97,
-   "first": "07:06",
-   "last": "18:16",
-   "every_min": 6.0,
-   "every_note": "median gap between departures from Zermatt, Matterhorn Talstation, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Zermatt, Matterhorn Talstation",
-     "first": "07:06",
-     "last": "18:16",
-     "lat": 46.01443038,
-     "lon": 7.74234587,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, ZenStecken",
-     "first": "07:06",
-     "last": "18:16",
-     "lat": 46.01532249,
-     "lon": 7.7418518,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Kirchbrücke",
-     "first": "07:08",
-     "last": "18:18",
-     "lat": 46.01862879,
-     "lon": 7.74795136,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Brücke zum Steg",
-     "first": "07:09",
-     "last": "18:19",
-     "lat": 46.02065614,
-     "lon": 7.74927188,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Getwingbrücke",
-     "first": "07:10",
-     "last": "18:20",
-     "lat": 46.02157934,
-     "lon": 7.75095173,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Bahnhof",
-     "first": "07:12",
-     "last": "18:22",
-     "lat": 46.02416797,
-     "lon": 7.74847238,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Untere Matten",
-     "first": "07:13",
-     "last": "18:23",
-     "lat": 46.02568366,
-     "lon": 7.75001748,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Spiss",
-     "first": "07:15",
-     "last": "18:25",
-     "lat": 46.02743008,
-     "lon": 7.75264955,
-     "trips": 97,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": null,
-   "free_note": "Fare for the Zermatt e-bus not confirmed: the municipality page (gemeinde.zermatt.ch/e-bus) answers bots with a Vercel security check (429), so it was not read. Not stated as free with a ski pass anywhere we could read.",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-04-18",
-    "label": "GTFS 2027 timetable year: runs every day of 2026-12-13..2027-12-11"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": true,
-   "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
-  },
-  {
-   "id": "571-d1",
-   "name": "Elektrobus Zermatt Linie Bergbahnen (grüne Linie) (direction 1: Zermatt, Spiss to Zermatt, Matterhorn Talstation)",
-   "ref": "571",
-   "kind": "bus",
-   "operator": "Elektrobus Zermatt (Gemeinde)",
-   "direction_id_in_gtfs": "1",
-   "trips_sampled_day": 96,
-   "first": "07:15",
-   "last": "18:25",
-   "every_min": 5,
-   "every_note": "median gap between departures from Zermatt, Spiss, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Zermatt, Spiss",
-     "first": "07:15",
-     "last": "18:25",
-     "lat": 46.02743008,
-     "lon": 7.75264955,
-     "trips": 96,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Wiestibrücke",
-     "first": "07:17",
-     "last": "18:27",
-     "lat": 46.0243738,
-     "lon": 7.75191293,
-     "trips": 96,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Getwingbrücke",
-     "first": "07:19",
-     "last": "18:29",
-     "lat": 46.02157934,
-     "lon": 7.75095173,
-     "trips": 96,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Vispa",
-     "first": "07:20",
-     "last": "18:30",
-     "lat": 46.02127369,
-     "lon": 7.74980189,
-     "trips": 96,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Kirchbrücke",
-     "first": "07:22",
-     "last": "18:32",
-     "lat": 46.01862879,
-     "lon": 7.74795136,
-     "trips": 96,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, ZenStecken",
-     "first": "07:25",
-     "last": "18:35",
-     "lat": 46.01532249,
-     "lon": 7.7418518,
-     "trips": 96,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Matterhorn Talstation",
-     "first": "07:25",
-     "last": "18:35",
-     "lat": 46.01443038,
-     "lon": 7.74234587,
-     "trips": 96,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": null,
-   "free_note": "Fare for the Zermatt e-bus not confirmed: the municipality page (gemeinde.zermatt.ch/e-bus) answers bots with a Vercel security check (429), so it was not read. Not stated as free with a ski pass anywhere we could read.",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-04-18",
-    "label": "GTFS 2027 timetable year: runs every day of 2026-12-13..2027-12-11"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": true,
-   "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
-  },
-  {
-   "id": "572-d0",
-   "name": "Elektrobus Zermatt Linie Winkelmatten (rote Linie) (direction 0: Zermatt, Bahnhof to Zermatt, Kapelle Winkelmatten)",
-   "ref": "572",
-   "kind": "bus",
-   "operator": "Elektrobus Zermatt (Gemeinde)",
-   "direction_id_in_gtfs": "0",
-   "trips_sampled_day": 56,
-   "first": "18:25",
-   "last": "19:25",
-   "every_min": null,
-   "every_note": "median gap between departures from Zermatt, Bahnhof, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Zermatt, Bahnhof",
-     "first": "18:25",
-     "last": "19:25",
-     "lat": 46.02416797,
-     "lon": 7.74847238,
-     "trips": 6,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Spiss",
-     "first": "18:27",
-     "last": "19:27",
-     "lat": 46.02743008,
-     "lon": 7.75264955,
-     "trips": 6,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Vispa",
-     "first": "07:20",
-     "last": "19:31",
-     "lat": 46.02127369,
-     "lon": 7.74980189,
-     "trips": 56,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Kirchbrücke",
-     "first": "07:23",
-     "last": "19:34",
-     "lat": 46.01862879,
-     "lon": 7.74795136,
-     "trips": 56,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Luchre",
-     "first": "07:26",
-     "last": "19:37",
-     "lat": 46.01584028,
-     "lon": 7.74743034,
-     "trips": 56,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Wiestiboden",
-     "first": "07:28",
-     "last": "19:39",
-     "lat": 46.01430561,
-     "lon": 7.74818492,
-     "trips": 56,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Kapelle Winkelmatten",
-     "first": "07:30",
-     "last": "19:41",
-     "lat": 46.01312026,
-     "lon": 7.74518455,
-     "trips": 56,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": null,
-   "free_note": "Same as 571: fare unconfirmed.",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-04-18",
-    "label": "GTFS: runs on 138 of 364 days of the 2027 timetable year; not on 19 Apr - 28 Apr (spring break) and again after"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": true,
-   "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
-  },
-  {
-   "id": "572-d1",
-   "name": "Elektrobus Zermatt Linie Winkelmatten (rote Linie) (direction 1: Zermatt, Kapelle Winkelmatten to Zermatt, Bahnhof)",
-   "ref": "572",
-   "kind": "bus",
-   "operator": "Elektrobus Zermatt (Gemeinde)",
-   "direction_id_in_gtfs": "1",
-   "trips_sampled_day": 53,
-   "first": "07:30",
-   "last": "19:42",
-   "every_min": 12.0,
-   "every_note": "median gap between departures from Zermatt, Kapelle Winkelmatten, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Zermatt, Kapelle Winkelmatten",
-     "first": "07:30",
-     "last": "19:42",
-     "lat": 46.01312026,
-     "lon": 7.74518455,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Wichje",
-     "first": "07:31",
-     "last": "19:43",
-     "lat": 46.01221563,
-     "lon": 7.7459571,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Schlüematta",
-     "first": "07:32",
-     "last": "19:44",
-     "lat": 46.01322008,
-     "lon": 7.74193265,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Matterhorn Talstation",
-     "first": "07:34",
-     "last": "19:46",
-     "lat": 46.01442414,
-     "lon": 7.74235486,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Kirchbrücke",
-     "first": "07:36",
-     "last": "19:48",
-     "lat": 46.01862879,
-     "lon": 7.74795136,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Brücke zum Steg",
-     "first": "07:39",
-     "last": "19:51",
-     "lat": 46.02065614,
-     "lon": 7.74927188,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Getwingbrücke",
-     "first": "07:40",
-     "last": "19:52",
-     "lat": 46.02157934,
-     "lon": 7.75095173,
-     "trips": 30,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt, Bahnhof",
-     "first": "18:24",
-     "last": "19:54",
-     "lat": 46.02416797,
-     "lon": 7.74847238,
-     "trips": 5,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": null,
-   "free_note": "Same as 571: fare unconfirmed.",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-04-18",
-    "label": "GTFS: runs on 138 of 364 days of the 2027 timetable year; not on 19 Apr - 28 Apr (spring break) and again after"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": true,
-   "confirm_note": "Times from the 2027 GTFS (valid from 13 Dec 2026). Fare unconfirmed. 'every_min' is the median gap, real gaps are 4-12 min (571) and 8-24 min (572)."
-  },
-  {
-   "id": "r48-d0",
-   "name": "Gornergrat Bahn (rack railway) Zermatt - Gornergrat (direction 0: Zermatt GGB to Gornergrat)",
-   "ref": "R48",
-   "kind": "train",
-   "operator": "Gornergrat Bahn",
-   "direction_id_in_gtfs": "0",
-   "trips_sampled_day": 30,
-   "first": "08:24",
-   "last": "21:50",
-   "every_min": 24,
-   "every_note": "median gap between departures from Zermatt GGB, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Zermatt GGB",
-     "first": "08:24",
-     "last": "21:50",
-     "lat": 46.02394342,
-     "lon": 7.74867001,
-     "trips": 30,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt Ferienhaus legendär",
-     "first": "08:28",
-     "last": "21:54",
-     "lat": 46.01643293,
-     "lon": 7.75012528,
-     "trips": 13,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Findelbach",
-     "first": "08:30",
-     "last": "21:57",
-     "lat": 46.00967012,
-     "lon": 7.74885866,
-     "trips": 25,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Riffelalp",
-     "first": "08:39",
-     "last": "22:05",
-     "lat": 46.00489698,
-     "lon": 7.75434736,
-     "trips": 25,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Riffelberg",
-     "first": "08:47",
-     "last": "19:53",
-     "lat": 45.99294672,
-     "lon": 7.75509297,
-     "trips": 24,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Rotenboden",
-     "first": "08:52",
-     "last": "19:58",
-     "lat": 45.98447077,
-     "lon": 7.76536969,
-     "trips": 24,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Gornergrat",
-     "first": "08:57",
-     "last": "20:03",
-     "lat": 45.983316,
-     "lon": 7.78219514,
-     "trips": 29,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": false,
-   "free_note": "Rack railway; paid ticket (Gornergrat Bahn). Included in some Zermatt ski passes? NOT confirmed: check the pass page.",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-12-11",
-    "label": "runs 352 of 364 days of the 2027 timetable year"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": false,
-   "confirm_note": "GTFS lists the Gornergrat trains as individual trips with patterns that vary by day; nominal 24-minute interval in the middle of the day. Check gornergratbahn.ch (ZBAG page says the Gornergrat Bahn times are published there). 'Zermatt Ferienhaus legendär' is a request stop used by some trains only."
-  },
-  {
-   "id": "r48-d1",
-   "name": "Gornergrat Bahn (rack railway) Zermatt - Gornergrat (direction 1: Gornergrat to Zermatt GGB)",
-   "ref": "R48",
-   "kind": "train",
-   "operator": "Gornergrat Bahn",
-   "direction_id_in_gtfs": "1",
-   "trips_sampled_day": 26,
-   "first": "07:35",
-   "last": "20:13",
-   "every_min": 24,
-   "every_note": "median gap between departures from Gornergrat, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Gornergrat",
-     "first": "07:35",
-     "last": "20:13",
-     "lat": 45.983316,
-     "lon": 7.78219514,
-     "trips": 25,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Rotenboden",
-     "first": "07:40",
-     "last": "20:18",
-     "lat": 45.98447077,
-     "lon": 7.76536969,
-     "trips": 25,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Riffelberg",
-     "first": "07:46",
-     "last": "20:26",
-     "lat": 45.99294672,
-     "lon": 7.75509297,
-     "trips": 25,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Riffelalp",
-     "first": "07:56",
-     "last": "22:58",
-     "lat": 46.00489698,
-     "lon": 7.75434736,
-     "trips": 26,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Findelbach",
-     "first": "08:06",
-     "last": "23:08",
-     "lat": 46.00967012,
-     "lon": 7.74885866,
-     "trips": 26,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt Ferienhaus legendär",
-     "first": "08:10",
-     "last": "14:10",
-     "lat": 46.01643293,
-     "lon": 7.75012528,
-     "trips": 4,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt GGB",
-     "first": "08:15",
-     "last": "23:15",
-     "lat": 46.02394342,
-     "lon": 7.74867001,
-     "trips": 26,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": false,
-   "free_note": "Rack railway; paid ticket (Gornergrat Bahn). Included in some Zermatt ski passes? NOT confirmed: check the pass page.",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-12-11",
-    "label": "runs 352 of 364 days of the 2027 timetable year"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": false,
-   "confirm_note": "GTFS lists the Gornergrat trains as individual trips with patterns that vary by day; nominal 24-minute interval in the middle of the day. Check gornergratbahn.ch (ZBAG page says the Gornergrat Bahn times are published there). 'Zermatt Ferienhaus legendär' is a request stop used by some trains only."
-  },
-  {
-   "id": "r40-d0",
-   "name": "Matterhorn Gotthard Bahn Täsch - Zermatt shuttle (direction 0: Täsch to Zermatt)",
-   "ref": "R40",
-   "kind": "train",
-   "operator": "Matterhorn Gotthard Bahn",
-   "direction_id_in_gtfs": "0",
-   "trips_sampled_day": 54,
-   "first": "00:00",
-   "last": "23:30",
-   "every_min": 20.0,
-   "every_note": "median gap between departures from Täsch, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Täsch",
-     "first": "00:00",
-     "last": "23:30",
-     "lat": 46.06749533,
-     "lon": 7.77489183,
-     "trips": 54,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Zermatt",
-     "first": "00:12",
-     "last": "23:42",
-     "lat": 46.02428648,
-     "lon": 7.74774475,
-     "trips": 54,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": false,
-   "free_note": "Paid MGB regional train (Swiss tickets, Half Fare / GA valid); it is the only way up to car-free Zermatt (park at Täsch).",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-12-11",
-    "label": "runs every day"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": false
-  },
-  {
-   "id": "r40-d1",
-   "name": "Matterhorn Gotthard Bahn Täsch - Zermatt shuttle (direction 1: Zermatt to Täsch)",
-   "ref": "R40",
-   "kind": "train",
-   "operator": "Matterhorn Gotthard Bahn",
-   "direction_id_in_gtfs": "1",
-   "trips_sampled_day": 53,
-   "first": "00:30",
-   "last": "23:30",
-   "every_min": 20.0,
-   "every_note": "median gap between departures from Zermatt, 09:00-16:00, Tue 9 Feb 2027 (GTFS); variants exist, see stops",
-   "stops": [
-    {
-     "name": "Zermatt",
-     "first": "00:30",
-     "last": "23:30",
-     "lat": 46.02428648,
-     "lon": 7.74774475,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    },
-    {
-     "name": "Täsch",
-     "first": "00:42",
-     "last": "23:42",
-     "lat": 46.06749533,
-     "lon": 7.77489183,
-     "trips": 53,
-     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-    }
-   ],
-   "free": false,
-   "free_note": "Paid MGB regional train (Swiss tickets, Half Fare / GA valid); it is the only way up to car-free Zermatt (park at Täsch).",
-   "season": {
-    "from": "2026-12-13",
-    "to": "2027-12-11",
-    "label": "runs every day"
-   },
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-   "timetable_basis": "GTFS fp2027 (feed_version 20261202, valid 2026-12-13 to 2027-12-11), typical Tuesday 2027-02-09",
-   "confirm": false
-  },
-  {
-   "id": "cervinia-cielo-alto",
-   "name": "Navetta Cielo Alto (Valtournenche - Breuil-Cervinia loop), Arriva Aosta",
-   "ref": "Cielo Alto",
-   "kind": "bus",
-   "operator": "Arriva Aosta (arriva.it)",
-   "free": null,
-   "free_note": "fare not stated on the timetable",
-   "season": {
-    "from": "2025-11-30",
-    "to": "2025-12-21",
-    "label": "LAST SEASON ONLY: the one timetable found is valid 30 Nov - 21 Dec 2025 (Sundays, and daily 6-8 Dec). No 2026/27 timetable found."
-   },
-   "first": "06:35",
-   "last": "20:30",
-   "every_min": null,
-   "every_note": "single loop departures from Breuil Terminal Bus: 6:35 8:15 8:45 9:15 9:45 10:30 11:00 12:00 13:45 14:15 14:45 15:15 16:00 17:00 17:30 18:00 18:45 19:30 20:30 (last season, not 2026/27)",
-   "stops": [
-    {
-     "name": "Breuil Terminal Bus",
-     "first": "06:35",
-     "last": "20:30",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Cervinia Carabinieri",
-     "first": "06:39",
-     "last": "20:34",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Lago Blu",
-     "first": "06:41",
-     "last": "20:36",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Carosello",
-     "first": "06:42",
-     "last": "20:37",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Bivio Cielo Alto",
-     "first": "06:44",
-     "last": "20:39",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Cristallo",
-     "first": "06:47",
-     "last": "20:42",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Club Med",
-     "first": "06:48",
-     "last": "20:43",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Euro Hotel",
-     "first": "06:49",
-     "last": "20:44",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Schuss",
-     "first": "06:50",
-     "last": "20:45",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "2 Torri",
-     "first": "06:54",
-     "last": "20:49",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Funivie Bivio",
-     "first": "07:02",
-     "last": "20:57",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    },
-    {
-     "name": "Breuil Terminal Bus (end)",
-     "first": "07:03",
-     "last": "20:58",
-     "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-    }
-   ],
-   "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf",
-   "confirm": true,
-   "confirm_note": "Previous season (Dec 2025). Whole Italian side of bus data is UNCONFIRMED for 2026/27: no GTFS found for Valle d'Aosta in the time budget; ask Cervino SpA / Arriva Aosta. The stop between Carosello and Bivio Cielo Alto repeats Lago Blu on the printed sheet."
-  }
- ],
- "gondola_links": [
-  {
-   "lift": "Matterhorn Alpine Crossing / Plateau Rosa link",
-   "links": "Zermatt Glacier Paradise <-> Plateau Rosa (Cervinia)",
-   "note": "lift link between the two countries; live status on cervinia.it shows it as a Liaison \"Matterhorn Alpine Crossing\" and \"Da Cervinia via Plateau Rosa\"",
-   "source": "https://www.cervinia.it/en/impianti"
-  }
- ],
- "lift_access": [
-  {
-   "lift": "Matterhorn-Express Zermatt - Furi (valley station)",
-   "stop": "Zermatt, Matterhorn Talstation",
-   "walk_m_approx": 59,
-   "also_near": {
-    "stop": "Zermatt, ZenStecken",
-    "walk_m_approx": 100
-   },
-   "lines": "571, 572",
-   "method": "straight line between GTFS stop coordinates",
-   "note": "ZBAG 3S/gondola; valley station at Matterhorn Talstation; coordinate from GTFS stop 'Zermatt (Matterhorn Talstat.)'",
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-  },
-  {
-   "lift": "Sunnegga Express (funicular, valley station)",
-   "stop": "Zermatt, Getwingbrücke",
-   "walk_m_approx": 139,
-   "also_near": {
-    "stop": "Zermatt, Wiestibrücke",
-    "walk_m_approx": 218
-   },
-   "lines": "571, 572",
-   "method": "straight line between GTFS stop coordinates",
-   "note": "coordinate from GTFS stop 'Zermatt (Talstation Sunnegga)'",
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-  },
-  {
-   "lift": "Gornergrat railway (Zermatt GGB station)",
-   "stop": "Zermatt, Bahnhof",
-   "walk_m_approx": 30,
-   "also_near": {
-    "stop": "Zermatt, Untere Matten",
-    "walk_m_approx": 220
-   },
-   "lines": "571, 572",
-   "method": "straight line between GTFS stop coordinates",
-   "note": "own station next to the main station",
-   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
-  },
-  {
-   "lift": "Cervinia lifts (Breuil-Plan Maison cable car etc.)",
-   "stop": "Funivie Bivio",
-   "lines": "Cielo Alto",
-   "confirm": true,
-   "note": "only from last season timetable",
-   "source": "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
-  }
- ],
- "not_in_scope_v1": [
-  {
-   "name": "Zermatt lines of the Visp/Täsch region and PostBus Valtournenche-Châtillon-Aosta (regional, paid)",
-   "note": "no timetable read",
-   "source": ""
-  },
-  {
-   "name": "Matterhorn Express / Furi - Riffelberg etc. are lifts, not transport (E2)",
-   "note": "",
-   "source": ""
-  }
- ],
- "sources": [
-  "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
-  "https://opentransportdata.swiss/en/terms-of-use",
-  "https://gemeinde.zermatt.ch/e-bus",
-  "https://arriva.it/app/uploads/sites/3/2025/11/000504WINTER-Navetta-CieloAlto_dal-30.11-al-21.12-08.12.pdf"
- ]
 }
