@@ -1,0 +1,43 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this).",
+ "step": 40,
+ "liftAreas": {},
+ "numbersUnique": true,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [
+  "Obertauern"
+ ],
+ "villages": [
+  {
+   "n": "Obertauern",
+   "box": [
+    47.24,
+    13.538,
+    47.256,
+    13.578
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Obertauern",
+   "lat": 47.2494,
+   "lon": 13.557,
+   "e": 1650,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": [
+  "skiweg",
+  "skiroute",
+  "variante",
+  "piste",
+  "abfahrt",
+  "talabfahrt",
+  "run"
+ ]
+}

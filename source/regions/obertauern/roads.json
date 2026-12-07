@@ -1,0 +1,427 @@
+{
+ "_doc": "roads: main roads outside the village boxes from OSM (trunk to tertiary), [lat, lon] points. links: walk and bus links between the bottom stations of two named lifts, both ways (t = seconds: bus ride from the timetable plus half the interval; walks are timed by distance). suspendedLinks: shuttles the operator has suspended (not routed; move them to links when they run again). Built by build_region.py from OSM and research/transport.json.",
+ "roads": [
+  {
+   "n": "B99",
+   "p": [
+    [
+     47.25012,
+     13.53868
+    ],
+    [
+     47.25008,
+     13.5356
+    ],
+    [
+     47.2503,
+     13.53285
+    ],
+    [
+     47.25087,
+     13.5301
+    ],
+    [
+     47.25092,
+     13.52812
+    ],
+    [
+     47.2511,
+     13.52723
+    ],
+    [
+     47.25151,
+     13.52628
+    ],
+    [
+     47.25207,
+     13.52588
+    ],
+    [
+     47.2527,
+     13.52598
+    ],
+    [
+     47.25349,
+     13.52672
+    ],
+    [
+     47.25392,
+     13.52666
+    ],
+    [
+     47.25424,
+     13.52626
+    ],
+    [
+     47.25442,
+     13.52542
+    ],
+    [
+     47.25398,
+     13.52196
+    ],
+    [
+     47.25401,
+     13.52092
+    ],
+    [
+     47.25433,
+     13.51979
+    ],
+    [
+     47.25435,
+     13.5193
+    ],
+    [
+     47.25226,
+     13.51243
+    ]
+   ]
+  },
+  {
+   "n": "B99 · Katschberg Straße",
+   "p": [
+    [
+     47.22626,
+     13.58007
+    ],
+    [
+     47.22966,
+     13.57961
+    ],
+    [
+     47.23054,
+     13.57922
+    ],
+    [
+     47.23146,
+     13.57842
+    ],
+    [
+     47.23328,
+     13.57652
+    ],
+    [
+     47.23381,
+     13.57622
+    ],
+    [
+     47.23519,
+     13.57587
+    ],
+    [
+     47.23584,
+     13.57551
+    ],
+    [
+     47.23687,
+     13.57519
+    ],
+    [
+     47.23722,
+     13.57482
+    ],
+    [
+     47.23774,
+     13.57377
+    ]
+   ]
+  },
+  {
+   "n": "B99 · Katschberg Straße",
+   "p": [
+    [
+     47.23988,
+     13.57019
+    ],
+    [
+     47.24058,
+     13.56965
+    ],
+    [
+     47.24224,
+     13.5676
+    ],
+    [
+     47.24373,
+     13.56627
+    ],
+    [
+     47.24451,
+     13.5653
+    ]
+   ]
+  },
+  {
+   "n": "B99 · Römerstraße",
+   "p": [
+    [
+     47.24563,
+     13.56425
+    ],
+    [
+     47.24641,
+     13.56333
+    ],
+    [
+     47.24722,
+     13.56167
+    ],
+    [
+     47.24783,
+     13.55969
+    ],
+    [
+     47.24858,
+     13.55776
+    ],
+    [
+     47.24912,
+     13.55554
+    ],
+    [
+     47.25015,
+     13.55291
+    ],
+    [
+     47.25071,
+     13.54936
+    ],
+    [
+     47.25169,
+     13.54725
+    ],
+    [
+     47.25173,
+     13.54627
+    ],
+    [
+     47.25144,
+     13.54438
+    ],
+    [
+     47.25128,
+     13.54225
+    ],
+    [
+     47.2511,
+     13.54152
+    ],
+    [
+     47.25035,
+     13.53982
+    ],
+    [
+     47.25012,
+     13.53868
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "Schaidberg",
+   "b": "Grünwaldkopf",
+   "kind": "bus",
+   "t": 2160,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Schaidberg",
+   "b": "Zehnerkar",
+   "kind": "bus",
+   "t": 2160,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Schaidberg",
+   "b": "Gamsleiten 1",
+   "kind": "bus",
+   "t": 1920,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Schaidberg",
+   "b": "Gamsleiten 1",
+   "kind": "walk"
+  },
+  {
+   "a": "Schaidberg",
+   "b": "Sonnenlift 1",
+   "kind": "bus",
+   "t": 2160,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Schaidberg",
+   "b": "Kehrkopf",
+   "kind": "bus",
+   "t": 2400,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Schaidberg",
+   "b": "Schrotteralmlift",
+   "kind": "bus",
+   "t": 2400,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Schaidberg",
+   "b": "Pernerlift",
+   "kind": "bus",
+   "t": 1980,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Grünwaldkopf",
+   "b": "Gamsleiten 1",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Grünwaldkopf",
+   "b": "Sonnenlift 1",
+   "kind": "walk"
+  },
+  {
+   "a": "Grünwaldkopf",
+   "b": "Kehrkopf",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Grünwaldkopf",
+   "b": "Schrotteralmlift",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Grünwaldkopf",
+   "b": "Pernerlift",
+   "kind": "bus",
+   "t": 1860,
+   "line": "Linie 280 Radstadt - Untertauern - Obertauern - Tweng (- Mauterndorf - Tamsweg)"
+  },
+  {
+   "a": "Grünwaldkopf",
+   "b": "Pernerlift",
+   "kind": "walk"
+  },
+  {
+   "a": "Zehnerkar",
+   "b": "Gamsleiten 1",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Zehnerkar",
+   "b": "Kehrkopf",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Zehnerkar",
+   "b": "Schrotteralmlift",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Zehnerkar",
+   "b": "Pernerlift",
+   "kind": "bus",
+   "t": 1860,
+   "line": "Linie 280 Radstadt - Untertauern - Obertauern - Tweng (- Mauterndorf - Tamsweg)"
+  },
+  {
+   "a": "Zehnerkar",
+   "b": "Pernerlift",
+   "kind": "walk"
+  },
+  {
+   "a": "Gamsleiten 1",
+   "b": "Sonnenlift 1",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Gamsleiten 1",
+   "b": "Sonnenlift 1",
+   "kind": "walk"
+  },
+  {
+   "a": "Gamsleiten 1",
+   "b": "Kehrkopf",
+   "kind": "bus",
+   "t": 2280,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Gamsleiten 1",
+   "b": "Schrotteralmlift",
+   "kind": "bus",
+   "t": 2280,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Gamsleiten 1",
+   "b": "Pernerlift",
+   "kind": "bus",
+   "t": 1860,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Gamsleiten 1",
+   "b": "Pernerlift",
+   "kind": "walk"
+  },
+  {
+   "a": "Sonnenlift 1",
+   "b": "Kehrkopf",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Sonnenlift 1",
+   "b": "Schrotteralmlift",
+   "kind": "bus",
+   "t": 2040,
+   "line": "Ortsbus Obertauern Village Shuttle"
+  },
+  {
+   "a": "Sonnenlift 1",
+   "b": "Pernerlift",
+   "kind": "bus",
+   "t": 1860,
+   "line": "Linie 280 Radstadt - Untertauern - Obertauern - Tweng (- Mauterndorf - Tamsweg)"
+  },
+  {
+   "a": "Sonnenlift 1",
+   "b": "Pernerlift",
+   "kind": "walk"
+  },
+  {
+   "a": "Kehrkopf",
+   "b": "Pernerlift",
+   "kind": "bus",
+   "t": 2160,
+   "line": "Linie 280 Radstadt - Untertauern - Obertauern - Tweng (- Mauterndorf - Tamsweg)"
+  },
+  {
+   "a": "Schrotteralmlift",
+   "b": "Pernerlift",
+   "kind": "bus",
+   "t": 2160,
+   "line": "Linie 280 Radstadt - Untertauern - Obertauern - Tweng (- Mauterndorf - Tamsweg)"
+  }
+ ],
+ "suspendedLinks": []
+}

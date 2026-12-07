@@ -1,0 +1,438 @@
+# Obertauern (Tauernrunde circuit): region notes
+
+<!-- build_region:start -->
+## Build report (build_region.py)
+
+Generated 07 Dec 2026 12:12 UTC by `python3 source/pipeline/build_region.py obertauern` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+
+### Sources and attribution
+
+- **Terrain:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Tiles: Copernicus_DSM_COG_10_N47_00_E013_00_DEM (AWS open data, `copernicus-dem-30m`). Sampled to the 40 m grid (no profile fitting; gradients are the DEM's). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.
+- **Forests:** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.
+- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass-api.de/api/interpreter), fetched 2026-12-07 12:04 UTC, OSM data as of 2026-12-07T12:03:34Z.
+- **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).
+
+### Terrain
+
+- Grid 177 × 162 = 28,674 nodes at 40 m over bbox s 47.226 w 13.512 n 47.284 e 13.605.
+- Height range 1440–2415 m. `hm.txt` is Uint16 of (h − 1400) × 10, so it covers 1400–7953 m: no clipping.
+- Tree cover by height band (WorldCover): 1400: 77%; 1500: 81%; 1600: 65%; 1700: 54%; 1800: 40%; 1900: 15%; 2000: 3%; 2100: 1%; 2200: 2%; 2300: 3%.
+
+### Lifts: official altitudes vs terrain
+
+25 of 26 official lifts drawn from OSM. 44 of 50 stations are within ±15 m of the official altitude; 5 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 40 m grid at the OSM end point, as the app shows it.
+
+| No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
+|---|---|---|---|---|---|---|---|
+| 1 | Zehnerkar | g | 1670 | 1664 (-6) | 2192 | 2195 (+3) |  |
+| 2 | Schaidberg | c | 1631 | 1629 (-2) | 1970 | 1966 (-4) |  |
+| 3 | Plattenkar | c | 1667 | 1664 (-3) | 2051 | 2046 (-5) |  |
+| 4 | Hundskogel | c | 1789 | 1789 (+0) | 2136 | 2135 (-1) |  |
+| 5 | Seekarspitz | c | 1807 | 1814 (+7) | 2203 | 2192 (-11) |  |
+| 6 | Monte Flu | c | 1730 | 1730 (-0) | 1839 | 1811 (-28) | top off > 15 m |
+| 7 | Kehrkopf | c | 1630 | 1636 (+6) | 1839 | 1823 (-16) | top off > 15 m |
+| 8 | Grünwaldkopf | c | 1665 | 1663 (-2) | 1970 | 1967 (-3) |  |
+| 9 | Seekareck | c | 1946 | 1945 (-1) | 2160 | 2149 (-11) |  |
+| 10 | Panorama | c | 1944 | 1942 (-2) | 2208 | 2198 (-10) |  |
+| 11 | Schönalm | c | 1791 | 1791 (-0) | 1992 | 1995 (+3) |  |
+| 12 | Anger | c | 1789 | 1788 (-1) | 1907 | 1912 (+5) |  |
+| 13 | Achenrain | c | 1638 | 1637 (-1) | 1848 | 1840 (-8) |  |
+| 14 | Gamsleiten 1 | c | 1740 | 1737 (-3) | 1984 | 1979 (-5) |  |
+| 15 | Sonnenlift 1 | c | 1669 | 1667 (-2) | 1907 | 1899 (-8) |  |
+| 16 | Zentral | c | 1736 | 1734 (-2) | 1997 | 1991 (-6) |  |
+| 17 | Pernerlift | s | 1740 | 1746 (+6) | 1771 | 1772 (+1) |  |
+| 18 | Edelweiß | c | 1670 | 1672 (+2) | 1874 | 1869 (-5) |  |
+| 20 | Gamskarlift | s | 1935 | 1925 (-10) | 2030 | 1991 (-39) | top off > 15 m |
+| 21 | Kringsalm | c | 1808 | 1809 (+1) | 2025 | 2023 (-2) |  |
+| 22 | Hochalm | c | 1944 | 1941 (-3) | 2033 | 2027 (-6) |  |
+| 23 | Sonnenlift 3 | s | 1738 | 1750 (+12) | 1810 | 1834 (+24) | top off > 15 m |
+| 24 | Schrotteralmlift | s | 1630 | 1634 (+4) | 1680 | 1685 (+5) |  |
+| 25 | Kirchbühellift | s | 1672 | 1671 (-1) | 1747 | 1746 (-1) |  |
+| 26 | Gamsleiten 2 | c | 1951 | 1934 (-17) | 2313 | 2295 (-18) | base off > 15 m, top off > 15 m |
+
+Missing from OSM (not drawn): 19 Übungslift
+
+### Runs
+
+- 282 OSM run ways in the box; 271 kept as run pieces (11 removed as phantoms or duplicates).
+- 77 of 78 current official runs matched to OSM; 1 missing from OSM: Plattenkar piste (Obertauern).
+- Named OSM runs not on the official list (kept with OSM colour): Achenrain, Edelweissbahn, Gamskar, Geisterwald, Grünwaldkopf Osthang, Kehrkopf, Plattenkar, Sonnenlift 1, Tauernrunde Grün, Tauernrunde Rot, Zentralbahn, Übungsland.
+- Piste length on the map by kind: B 38.4 km, K 4.6 km, R 26.8 km, U 3.5 km.
+
+### Validation runs (official length and drop vs the model; target ±5%)
+
+Model length = the app's run length (pieces joined, duplicates not summed, slope distance); plan length = the OSM pieces' map length summed; model drop and top–bottom = the ends of the OSM run on the terrain grid. Where the model's top or bottom differs from the official one, the OSM line does not cover the whole run (compare the lift-station check above, which tests the terrain itself).
+
+| Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+### Huts
+
+| Hut | Published m | Terrain m |
+|---|---|---|
+| Hochalm | 2000 | 1946 |
+| Treff 2000 (Mountain High Life) | 2000 | 1961 |
+| Kringsalm | 1812 | 1808 |
+| Dikt'n Alm | 1816 | 1813 |
+| Edelweissalm | 1850 | 1854 |
+| Gruber Stadl | 1750 | 1736 |
+| Lürzer Alm | — | 1740 |
+| Latsch'n Alm | — | 1736 |
+| Gamsmilchbar (Zehnerkar mountain station) | — | 2176 |
+| Hundskogelalm | — | 2126 |
+| Bar am Plattenkar (Austria Alpinhotel) | — | 2044 |
+| Flubachalm (Fluhbachalm) | — | 1724 |
+| Achenrainhütte | — | 1816 |
+| Alte Alm | — | 1630 |
+| Wismeyerhaus (with Pavillon bar) | 1670 | 1669 |
+| Der Turm | — | 1736 |
+| Gnadenalm | 1250 | 1626 |
+| Seekarhaus / Pulverturm | 1791 | 1802 |
+| Mankei Alm | — | 1878 |
+| Heustadl | — | 1632 |
+
+### Villages (OSM buildings per box)
+
+| Village box | Buildings | Streets | Areas | Box (s, w, n, e) |
+|---|---|---|---|---|
+| Obertauern | 298 | 120 | 33 | 47.24, 13.538, 47.256, 13.578 |
+
+### Transport links
+
+24 bus and 7 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+
+### Data sizes
+
+| File | Bytes |
+|---|---|
+| data.json | 70,393 |
+| hm.txt | 76,464 |
+| osm_towns.json | 59,596 |
+| spots.json | 6,673 |
+| roads.json | 6,761 |
+| patches.json | 203 |
+| runs_official.json | 345 |
+| lifts_official.json | 5,291 |
+| forest.txt | 38,232 |
+
+### Mismatch log
+
+- **hut / altitude** (3)
+  - Hochalm: published 2000 m, terrain 1946 m at its position
+  - Treff 2000 (Mountain High Life): published 2000 m, terrain 1961 m at its position
+  - Gnadenalm: published 1250 m, terrain 1626 m at its position
+- **hut / not-placed** (1)
+  - Schaidberg Stubn: no fixed position (map: false or no lat/lon), left off the map
+- **lift / joined** (1)
+  - OSM 23040142 + 1528325487: one lift line (build.py CHAIN)
+- **lift / missing-from-osm** (1)
+  - official lift 19 Übungslift has no OSM line: not drawn
+- **lift / osm-not-official** (1)
+  - OSM 31130427 drag_lift 'Skischule Koch' not in the official list: left out
+- **lift / skipped** (1)
+  - OSM 1019706618 magic_carpet Übungslift (magic carpet: not drawn)
+- **lift / type** (2)
+  - Grünwaldkopf: OSM mixed_lift, official chair: official kept
+  - Plattenkar: OSM mixed_lift, official chair: official kept
+- **run / colour** (35)
+  - Plattenkar piste: OSM R, official K (OSM 23112691)
+  - Sonnenlift 1 piste: OSM R, official B (OSM 31422807)
+  - Gamsleiten 1 piste: OSM B, official R (OSM 31422817)
+  - Edelweiß piste: OSM R, official B (OSM 31422826)
+  - Panorama piste: OSM B, official R (OSM 47513649)
+  - Panorama piste: OSM B, official R (OSM 47513650)
+  - Panorama piste: OSM B, official R (OSM 47514976)
+  - Plattenkar piste: OSM B, official R (OSM 47664917)
+  - Zehnerkar piste: OSM B, official R (OSM 47667400)
+  - Seekareck piste: OSM U, official R (OSM 47693394)
+  - Schaidberg piste: OSM U, official B (OSM 57739057)
+  - Hundskogel piste: OSM B, official R (OSM 761082806)
+  - Schaidberg piste: OSM B, official K (OSM 761534972)
+  - Panorama piste: OSM B, official R (OSM 997999295)
+  - Panorama piste: OSM B, official R (OSM 997999296)
+  - Plattenkar piste: OSM B, official R (OSM 997999307)
+  - Plattenkar piste: OSM B, official R (OSM 997999310)
+  - Gamsleiten 1 piste: OSM B, official R (OSM 997999317)
+  - Panorama piste: OSM B, official R (OSM 998025593)
+  - Schaidberg piste: OSM B, official K (OSM 1355471825)
+  - Schaidberg piste: OSM K, official B (OSM 1355471831)
+  - Plattenkar piste: OSM R, official K (OSM 1355471839)
+  - Zentral piste: OSM B, official R (OSM 1355787354)
+  - Zentral piste: OSM B, official R (OSM 1355787355)
+  - Zentral piste: OSM B, official R (OSM 1355787361)
+  - Gamsleiten 1 piste: OSM R, official B (OSM 1355943054)
+  - Zehnerkar piste: OSM B, official R (OSM 1356042165)
+  - Schaidberg piste: OSM B, official K (OSM 1377889209)
+  - Edelweiß piste: OSM R, official B (OSM 1377889214)
+  - Gamsleiten 1 piste: OSM R, official B (OSM 1378099020)
+  - Gamsleiten 1 piste: OSM R, official B (OSM 1378099021)
+  - Schönalm piste: OSM B, official R (OSM 1378109277)
+  - Panorama piste: OSM B, official R (OSM 1484651861)
+  - Gamsleiten 1 piste: OSM B, official R (OSM 1584484294)
+  - Panorama piste: OSM B, official R (OSM 1584484295)
+- **run / fuzzy** (1)
+  - OSM 31015475 'Übungslift' matched to 'Übungslift piste' by name prefix
+- **run / missing-from-osm** (1)
+  - Obertauern 3g Plattenkar piste (blue): on the official list, not in OSM
+- **run / name** (221)
+  - OSM 23040143 ref 1a 'Zehnerkar' is official 1a 'Zehnerkar piste': official name used
+  - OSM 23040145 ref 1a 'Tauernrunde Rot' is official 1a 'Zehnerkar piste': official name used
+  - OSM 23040326 ref 9a 'Seekareck' is official 9a 'Seekareck piste': official name used
+  - OSM 23055173 ref 2b 'Schaidberg' is official 2b 'Schaidberg piste': official name used
+  - OSM 23112690 ref 3a 'Plattenkar' is official 3a 'Plattenkar piste': official name used
+  - OSM 23112691 ref 3e 'Plattenkar' is official 3e 'Plattenkar piste': official name used
+  - OSM 23112693 ref 3c 'Plattenkar' is official 3c 'Plattenkar piste': official name used
+  - OSM 23112695 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 30978614 ref 26a 'Gamsleiten 2' is official 26a 'Gamsleiten 2 piste': official name used
+  - OSM 30978735 ref 7a 'Kehrkopf' is official 7a 'Kehrkopf piste': official name used
+  - OSM 31092862 ref 1a 'Zehnerkar' is official 1a 'Zehnerkar piste': official name used
+  - OSM 31092891 ref 1d 'Zehnerkar' is official 1d 'Zehnerkar piste': official name used
+  - OSM 31092892 ref 1c 'Zehnerkar' is official 1c 'Zehnerkar piste': official name used
+  - OSM 31243120 ref 21a 'Kringsalm' is official 21a 'Kringsalm piste': official name used
+  - OSM 31243122 ref 4d 'Hundskogel' is official 4d 'Hundskogel ski route': official name used
+  - OSM 31243125 ref 5a 'Seekarspitz' is official 5a 'Seekarspitz piste': official name used
+  - OSM 31243557 ref 16a 'Zentralbahn' is official 16a 'Zentral piste': official name used
+  - OSM 31243560 ref 16f 'Zentralbahn' is official 16f 'Zentral piste': official name used
+  - OSM 31243562 ref 3e 'Plattenkar' is official 3e 'Plattenkar piste': official name used
+  - OSM 31243563 ref 3b 'Plattenkar' is official 3b 'Plattenkar piste': official name used
+  - OSM 31243564 ref 10b 'Panorama' is official 10b 'Panorama piste': official name used
+  - OSM 31243565 ref 9d 'Seekareck' is official 9d 'Seekareck piste': official name used
+  - OSM 31243566 ref 9b 'Seekareck' is official 9b 'Seekareck piste': official name used
+  - OSM 31279303 ref 21a 'Kringsalm' is official 21a 'Kringsalm piste': official name used
+  - OSM 31279329 ref 4a 'Hundskogel' is official 4a 'Hundskogel piste': official name used
+  - OSM 31279463 ref 5c 'Schönalmbahn' is official 5c 'Seekarspitz piste': official name used
+  - OSM 31279465 ref 21b 'Kringsalm' is official 21b 'Kringsalm piste': official name used
+  - OSM 31279466 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 31279784 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 31279786 ref 8a 'Tauernrunde Grün' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 31279787 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 31279882 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 31422792 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 31422794 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 31422795 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 31422796 ref 8a 'Tauernrunde Grün' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 31422799 ref 8a 'Tauernrunde Grün' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 31422800 ref 7c 'Kehrkopf' is official 7c 'Kehrkopf piste': official name used
+  - OSM 31422803 ref 6a 'Monte Flu' is official 6a 'Monte Flu piste': official name used
+  - OSM 31422804 ref 1b 'Zehnerkar' is official 1b 'Zehnerkar piste': official name used
+  - OSM 31422805 ref 1e 'Zehnerkar' is official 1e 'Zehnerkar piste': official name used
+  - OSM 31422806 ref 1c 'Zehnerkar' is official 1c 'Zehnerkar piste': official name used
+  - OSM 31422807 ref 15b 'Sonnenlift 1' is official 15b 'Sonnenlift 1 piste': official name used
+  - OSM 31422809 ref 16c 'Zentralbahn' is official 16c 'Zentral piste': official name used
+  - OSM 31422811 ref 11a 'Schönalmbahn' is official 11a 'Schönalm piste': official name used
+  - OSM 31422812 ref 14a 'Gamsleiten 1' is official 14a 'Gamsleiten 1 piste': official name used
+  - OSM 31422813 ref 14a 'Gamsleiten 1' is official 14a 'Gamsleiten 1 piste': official name used
+  - OSM 31422816 ref 14d 'Gamsleiten 1' is official 14d 'Gamsleiten 1 piste': official name used
+  - OSM 31422817 ref 14b 'Gamsleiten 1' is official 14b 'Gamsleiten 1 piste': official name used
+  - OSM 31422818 ref 18d 'Edelweissbahn' is official 18d 'Edelweiß piste': official name used
+  - OSM 31422819 ref 18d 'Tauernrunde Grün' is official 18d 'Edelweiß piste': official name used
+  - OSM 31422820 ref 18d 'Edelweissbahn' is official 18d 'Edelweiß piste': official name used
+  - OSM 31422821 ref 3d 'Plattenkar' is official 3d 'Plattenkar piste': official name used
+  - OSM 31422823 ref 18a 'Edelweissbahn' is official 18a 'Edelweiß piste': official name used
+  - OSM 31422825 ref 2c 'Schaidberg' is official 2c 'Schaidberg piste': official name used
+  - OSM 31422826 ref 18a 'Edelweissbahn' is official 18a 'Edelweiß piste': official name used
+  - OSM 31812014 ref 3a 'Plattenkar' is official 3a 'Plattenkar piste': official name used
+  - OSM 31812015 ref 4e 'Hundskogel' is official 4e 'Hundskogel piste': official name used
+  - OSM 31812038 ref 7b 'Kehrkopf' is official 7b 'Kehrkopf piste': official name used
+  - OSM 32039993 ref 14a 'Tauernrunde Rot' is official 14a 'Gamsleiten 1 piste': official name used
+  - OSM 32207327 ref 24a 'Schrotteralmlift' is official 24a 'Schrotteralmlift piste': official name used
+  - OSM 35082994 ref 16d 'Zentralbahn' is official 16d 'Zentral piste': official name used
+  - OSM 47513649 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 47513650 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 47513651 ref 10d 'Panorama' is official 10d 'Panorama piste': official name used
+  - OSM 47513652 ref 9c 'Seekareck' is official 9c 'Seekareck piste': official name used
+  - OSM 47513653 ref 10d 'Tauernrunde Rot' is official 10d 'Panorama piste': official name used
+  - OSM 47514976 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 47514978 ref 22a 'Hochalmbahn' is official 22a 'Hochalm piste': official name used
+  - OSM 47514979 ref 5b 'Seekarspitz' is official 5b 'Seekarspitz piste': official name used
+  - OSM 47514980 ref 21b 'Kringsalm' is official 21b 'Kringsalm piste': official name used
+  - OSM 47514982 ref 10b 'Panorama' is official 10b 'Panorama piste': official name used
+  - OSM 47515497 ref 4a 'Schönalmbahn' is official 4a 'Hundskogel piste': official name used
+  - OSM 47515498 ref 4b 'Hundskogel' is official 4b 'Hundskogel piste': official name used
+  - OSM 47515499 ref 11b 'Schönalmbahn' is official 11b 'Schönalm piste': official name used
+  - OSM 47661490 ref 16b 'Zentralbahn' is official 16b 'Zentral piste': official name used
+  - OSM 47661492 ref 23a 'Sonnenlift 3' is official 23a 'Sonnenlift 3 piste': official name used
+  - OSM 47661493 ref 23b 'Sonnenlift 3' is official 23b 'Sonnenlift 3 piste': official name used
+  - OSM 47661494 ref 15b 'Sonnenlift 1' is official 15b 'Sonnenlift 1 piste': official name used
+  - OSM 47664910 ref 2a 'Schaidberg' is official 2a 'Schaidberg piste': official name used
+  - OSM 47664912 ref 13a 'Achenrain' is official 13a 'Achenrain piste': official name used
+  - OSM 47664915 ref 3b 'Plattenkar' is official 3b 'Plattenkar piste': official name used
+  - OSM 47664917 ref 3a 'Tauernrunde Grün' is official 3a 'Plattenkar piste': official name used
+  - OSM 47664925 ref 12a 'Angerabfahrt' is official 12a 'Anger piste': official name used
+  - OSM 47667399 ref 1c 'Zehnerkar' is official 1c 'Zehnerkar piste': official name used
+  - OSM 47667400 ref 1c 'Zehnerkar' is official 1c 'Zehnerkar piste': official name used
+  - OSM 47667401 ref 14a 'Tauernrunde Rot' is official 14a 'Gamsleiten 1 piste': official name used
+  - OSM 47682164 ref 2e 'Schaidberg' is official 2e 'Schaidberg piste': official name used
+  - OSM 47693394 ref 9b 'Seekareck' is official 9b 'Seekareck piste': official name used
+  - OSM 47693396 ref 16c 'Zentralbahn' is official 16c 'Zentral piste': official name used
+  - OSM 47693397 ref 16e 'Zentralbahn' is official 16e 'Zentral piste': official name used
+  - OSM 47693401 ref 15c 'Sonnenlift 1' is official 15c 'Sonnenlift 1 piste': official name used
+  - OSM 47693402 ref 8e 'Grünwaldkopf' is official 8e 'Grünwaldkopf piste': official name used
+  - OSM 47701060 ref 8e 'Grünwaldkopf' is official 8e 'Grünwaldkopf piste': official name used
+  - OSM 47701850 ref 18b 'Edelweissbahn' is official 18b 'Edelweiß piste': official name used
+  - OSM 47710027 ref 10c 'Panorama' is official 10c 'Panorama piste': official name used
+  - OSM 57739057 ref 2d 'Schaidberg' is official 2d 'Schaidberg piste': official name used
+  - OSM 201578751 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 201578754 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 252523885 ref 17a 'Pernerlift' is official 17a 'Pernerlift piste': official name used
+  - OSM 256324864 ref 21a 'Kringsalm' is official 21a 'Kringsalm piste': official name used
+  - OSM 256349210 ref 7b 'Kehrkopf' is official 7b 'Kehrkopf piste': official name used
+  - OSM 256351607 ref 6b 'Monte Flu' is official 6b 'Monte Flu piste': official name used
+  - OSM 257351707 ref 21a 'Kringsalm' is official 21a 'Kringsalm piste': official name used
+  - OSM 257351708 ref 21b 'Kringsalm' is official 21b 'Kringsalm piste': official name used
+  - OSM 427775159 ref 5a 'Seekarspitz' is official 5a 'Seekarspitz piste': official name used
+  - OSM 427775653 ref 8b 'Grünwaldkopf' is official 8b 'Grünwaldkopf piste': official name used
+  - OSM 431162559 ref 4a 'Hundskogel' is official 4a 'Hundskogel piste': official name used
+  - OSM 443372687 ref 11c 'Schönalmbahn' is official 11c 'Schönalm piste': official name used
+  - OSM 443525499 ref 15f 'Sonnenlift 1' is official 15f 'Sonnenlift 1 piste': official name used
+  - OSM 473001228 ref 3a 'Plattenkar' is official 3a 'Plattenkar piste': official name used
+  - OSM 473001230 ref 15e 'Sonnenlift 1' is official 15e 'Sonnenlift 1 piste': official name used
+  - OSM 473001236 ref 16e 'Zentralbahn' is official 16e 'Zentral piste': official name used
+  - OSM 473001238 ref 11a 'Schönalmbahn' is official 11a 'Schönalm piste': official name used
+  - OSM 477759251 ref 26b 'Gamsleiten 2' is official 26b 'Gamsleiten 2 piste': official name used
+  - OSM 724271285 ref 26a 'Gamsleiten 2' is official 26a 'Gamsleiten 2 piste': official name used
+  - OSM 724271286 ref 26a 'Gamsleiten 2' is official 26a 'Gamsleiten 2 piste': official name used
+  - OSM 724271287 ref 26a 'Gamsleiten 2' is official 26a 'Gamsleiten 2 piste': official name used
+  - OSM 761082805 ref 24a 'Schrotteralmlift' is official 24a 'Schrotteralmlift piste': official name used
+  - OSM 761082806 ref 4a 'Hundskogel' is official 4a 'Hundskogel piste': official name used
+  - OSM 761082809 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 761082811 ref 16b 'Zentralbahn' is official 16b 'Zentral piste': official name used
+  - OSM 761082813 ref 1a 'Tauernrunde Rot' is official 1a 'Zehnerkar piste': official name used
+  - OSM 997999289 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 997999290 ref 24a 'Schrotteralmlift' is official 24a 'Schrotteralmlift piste': official name used
+  - OSM 997999291 ref 24a 'Schrotteralmlift' is official 24a 'Schrotteralmlift piste': official name used
+  - OSM 997999292 ref 8a 'Tauernrunde Grün' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 997999293 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 997999294 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 997999295 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 997999296 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 997999297 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 997999302 ref 5a 'Seekarspitz' is official 5a 'Seekarspitz piste': official name used
+  - OSM 997999303 ref 4a 'Hundskogel' is official 4a 'Hundskogel piste': official name used
+  - OSM 997999304 ref 12a 'Angerabfahrt' is official 12a 'Anger piste': official name used
+  - OSM 997999305 ref 3a 'Plattenkar' is official 3a 'Plattenkar piste': official name used
+  - OSM 997999306 ref 3a 'Plattenkar' is official 3a 'Plattenkar piste': official name used
+  - OSM 997999307 ref 3a 'Plattenkar' is official 3a 'Plattenkar piste': official name used
+  - OSM 997999309 ref 3c 'Plattenkar' is official 3c 'Plattenkar piste': official name used
+  - OSM 997999310 ref 3a 'Tauernrunde Grün' is official 3a 'Plattenkar piste': official name used
+  - OSM 997999311 ref 3b 'Plattenkar' is official 3b 'Plattenkar piste': official name used
+  - OSM 997999312 ref 2b 'Schaidberg' is official 2b 'Schaidberg piste': official name used
+  - OSM 997999313 ref 13a 'Achenrain' is official 13a 'Achenrain piste': official name used
+  - OSM 997999314 ref 13a 'Edelweissbahn' is official 13a 'Achenrain piste': official name used
+  - OSM 997999317 ref 14b 'Tauernrunde Rot' is official 14b 'Gamsleiten 1 piste': official name used
+  - OSM 997999318 ref 1a 'Zehnerkar' is official 1a 'Zehnerkar piste': official name used
+  - OSM 997999319 ref 1a 'Zehnerkar' is official 1a 'Zehnerkar piste': official name used
+  - OSM 998025581 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 998025583 ref 14a 'Gamsleiten 1' is official 14a 'Gamsleiten 1 piste': official name used
+  - OSM 998025584 ref 18a 'Edelweissbahn' is official 18a 'Edelweiß piste': official name used
+  - OSM 998025585 ref 3c 'Plattenkar' is official 3c 'Plattenkar piste': official name used
+  - OSM 998025586 ref 4a 'Hundskogel' is official 4a 'Hundskogel piste': official name used
+  - OSM 998025587 ref 11a 'Schönalmbahn' is official 11a 'Schönalm piste': official name used
+  - OSM 998025588 ref 11a 'Schönalmbahn' is official 11a 'Schönalm piste': official name used
+  - OSM 998025589 ref 11a 'Schönalmbahn' is official 11a 'Schönalm piste': official name used
+  - OSM 998025590 ref 11a 'Tauernrunde Rot' is official 11a 'Schönalm piste': official name used
+  - OSM 998025591 ref 5a 'Seekarspitz' is official 5a 'Seekarspitz piste': official name used
+  - OSM 998025593 ref 10a 'Tauernrunde Rot' is official 10a 'Panorama piste': official name used
+  - OSM 998025594 ref 9d 'Seekareck' is official 9d 'Seekareck piste': official name used
+  - OSM 998025595 ref 9d 'Seekareck' is official 9d 'Seekareck piste': official name used
+  - OSM 998025596 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 998025597 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 998025598 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 998025599 ref 16b 'Zentralbahn' is official 16b 'Zentral piste': official name used
+  - OSM 998025600 ref 16a 'Zentralbahn' is official 16a 'Zentral piste': official name used
+  - OSM 998025601 ref 21c 'Kringsalm' is official 21c 'Kringsalm piste': official name used
+  - OSM 998025602 ref 16d 'Zentralbahn' is official 16d 'Zentral piste': official name used
+  - OSM 998025603 ref 16a 'Zentralbahn' is official 16a 'Zentral piste': official name used
+  - OSM 998025604 ref 16b 'Zentralbahn' is official 16b 'Zentral piste': official name used
+  - OSM 1000284132 ref 1a 'Zehnerkar' is official 1a 'Zehnerkar piste': official name used
+  - OSM 1000284133 ref 6a 'Monte Flu' is official 6a 'Monte Flu piste': official name used
+  - OSM 1000284134 ref 6a 'Monte Flu' is official 6a 'Monte Flu piste': official name used
+  - OSM 1000284135 ref 7b 'Monte Flu' is official 7b 'Kehrkopf piste': official name used
+  - OSM 1000284136 ref 6a 'Kehrkopf' is official 6a 'Monte Flu piste': official name used
+  - OSM 1000284137 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 1000284138 ref 9a 'Seekareck' is official 9a 'Seekareck piste': official name used
+  - OSM 1000284139 ref 9c 'Seekareck' is official 9c 'Seekareck piste': official name used
+  - OSM 1000284140 ref 21a 'Kringsalm' is official 21a 'Kringsalm piste': official name used
+  - OSM 1018734171 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 1018734177 ref 15a 'Sonnenlift 1' is official 15a 'Sonnenlift 1 piste': official name used
+  - OSM 1018734178 ref 15b 'Sonnenlift 1' is official 15b 'Sonnenlift 1 piste': official name used
+  - OSM 1018734180 ref 18d 'Edelweissbahn' is official 18d 'Edelweiß piste': official name used
+  - OSM 1019706619 ref 19a 'Übungsland' is official 19a 'Übungslift piste': official name used
+  - OSM 1158007773 ref 21c 'Kringsalm' is official 21c 'Kringsalm piste': official name used
+  - OSM 1168920793 ref 1a 'Tauernrunde Rot' is official 1a 'Zehnerkar piste': official name used
+  - OSM 1168920794 ref 1a 'Tauernrunde Rot' is official 1a 'Zehnerkar piste': official name used
+  - OSM 1348045314 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 1355471825 ref 2a 'Schaidberg' is official 2a 'Schaidberg piste': official name used
+  - OSM 1355471831 ref 2d 'Schaidberg' is official 2d 'Schaidberg piste': official name used
+  - OSM 1355471839 ref 3e 'Plattenkar' is official 3e 'Plattenkar piste': official name used
+  - OSM 1355492032 ref 2b 'Schaidberg' is official 2b 'Schaidberg piste': official name used
+  - OSM 1355492034 ref 13a 'Achenrain' is official 13a 'Achenrain piste': official name used
+  - OSM 1355787354 ref 16a 'Zentralbahn' is official 16a 'Zentral piste': official name used
+  - OSM 1355787355 ref 16b 'Tauernrunde Rot' is official 16b 'Zentral piste': official name used
+  - OSM 1355787361 ref 16a 'Zentralbahn' is official 16a 'Zentral piste': official name used
+  - OSM 1355787362 ref 21c 'Kringsalm' is official 21c 'Kringsalm piste': official name used
+  - OSM 1355802470 ref 6a 'Monte Flu' is official 6a 'Monte Flu piste': official name used
+  - OSM 1355802471 ref 6a 'Tauernrunde Grün' is official 6a 'Monte Flu piste': official name used
+  - OSM 1355802478 ref 6b 'Monte Flu' is official 6b 'Monte Flu piste': official name used
+  - OSM 1355809065 ref 7b 'Kehrkopf' is official 7b 'Kehrkopf piste': official name used
+  - OSM 1355809066 ref 7d 'Kehrkopf' is official 7d 'Kehrkopf piste': official name used
+  - OSM 1355943064 ref 14b 'Gamsleiten 1' is official 14b 'Gamsleiten 1 piste': official name used
+  - OSM 1356042165 ref 1c 'Zehnerkar' is official 1c 'Zehnerkar piste': official name used
+  - OSM 1356173709 ref 3c 'Plattenkar' is official 3c 'Plattenkar piste': official name used
+  - OSM 1356182029 ref 10c 'Panorma' is official 10c 'Panorama piste': official name used
+  - OSM 1377889210 ref 13a 'Achenrain' is official 13a 'Achenrain piste': official name used
+  - OSM 1377889214 ref 18a 'Edelweissbahn' is official 18a 'Edelweiß piste': official name used
+  - OSM 1377889215 ref 12a 'Angerabfahrt' is official 12a 'Anger piste': official name used
+  - OSM 1378099019 ref 13a 'Edelweissbahn' is official 13a 'Achenrain piste': official name used
+  - OSM 1378099020 ref 14a 'Gamsleiten 1' is official 14a 'Gamsleiten 1 piste': official name used
+  - OSM 1378099021 ref 14a 'Gamsleiten 1' is official 14a 'Gamsleiten 1 piste': official name used
+  - OSM 1378099023 ref 1b 'Zehnerkar' is official 1b 'Zehnerkar piste': official name used
+  - OSM 1378099024 ref 1e 'Zehnerkar' is official 1e 'Zehnerkar piste': official name used
+  - OSM 1378109273 ref 8a 'Grünwaldkopf' is official 8a 'Grünwaldkopf piste': official name used
+  - OSM 1378109275 ref 15c 'Sonnenlift 1' is official 15c 'Sonnenlift 1 piste': official name used
+  - OSM 1378109277 ref 11a 'Schönalmbahn' is official 11a 'Schönalm piste': official name used
+  - OSM 1378133843 ref 6a 'Monte Flu' is official 6a 'Monte Flu piste': official name used
+  - OSM 1484651861 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 1584484294 ref 14d 'Tauernrunde Rot' is official 14d 'Gamsleiten 1 piste': official name used
+  - OSM 1584484295 ref 10a 'Panorama' is official 10a 'Panorama piste': official name used
+  - OSM 1584487425 ref 7d 'Kehrkopf' is official 7d 'Kehrkopf piste': official name used
+- **run / osm-not-official** (14)
+  - OSM 23112688 'Achenrain' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 31279393 'Tauernrunde Rot' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 31812013 'Gamskar' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 47514984 'Tauernrunde Grün' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 57739049 'Geisterwald' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 256351608 'Kehrkopf' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 427775654 'Grünwaldkopf Osthang' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 473001237 'Zentralbahn' (U, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 750429553 'Sonnenlift 1' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 997999315 'Edelweissbahn' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 997999316 'Edelweissbahn' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 998025605 'Tauernrunde Rot' (B, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 1378099017 'Plattenkar' (R, Obertauern) is not on the official list: kept with OSM colour
+  - OSM 1453291488 'Übungsland' (B, Obertauern) is not on the official list: kept with OSM colour
+- **run / removed** (11)
+  - OSM 1000284138 'Seekareck' 10 m: duplicate of OSM 23040326 'Seekareck piste'
+  - OSM 761082810 '' 23 m: duplicate of OSM 31279466 'Panorama piste'
+  - OSM 47661491 '' 20 m: duplicate of OSM 47693397 'Zentral piste'
+  - OSM 1584487425 'Kehrkopf' 517 m: duplicate of OSM 677855104 'Kehrkopf piste'
+  - OSM 1355802472 '' 12 m: duplicate of OSM 256351607 'Monte Flu piste'
+  - OSM 997999313 'Achenrain' 20 m: duplicate of OSM 1377889210 'Achenrain piste'
+  - OSM 201578751 'Sonnenlift 1' 9 m: duplicate of OSM 1018734171 'Sonnenlift 1 piste'
+  - OSM 31422794 'Sonnenlift 1' 5 m: duplicate of OSM 1018734171 'Sonnenlift 1 piste'
+  - OSM 257351707 'Kringsalm' 17 m: duplicate of OSM 257351708 'Kringsalm piste'
+  - OSM 1018734177 'Sonnenlift 1' 13 m: duplicate of OSM 1018734178 'Sonnenlift 1 piste'
+  - OSM 1355787362 'Kringsalm' 8 m: duplicate of OSM 998025601 'Kringsalm piste'
+- **spot / not-placed** (11)
+  - GeorgE
+  - Monkey's Heaven
+  - People Bar
+  - Snow Fever
+  - Steinbock
+  - Eatery (Carpe Solem Jules)
+  - Fritz & Friedrich
+  - Herzenslust
+  - Tiroler Keller
+  - Tauern Stüberl
+  - Rauch und Rebe
+<!-- build_region:end -->
