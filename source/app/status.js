@@ -57,7 +57,7 @@ const skiit={
 // ---------- helpers for the adapters below (their parsers are in live_parsers.js, shared with the trip API) ----------
 // Every source is read at most once per LIVE_EVERY per area: the trip API caches per area, and the app keeps its last
 // reading (with its time) on the phone and doesn't fetch again before that (liveRefresh).
-const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null,later:!!x.later}};
+const liveV=x=>{const hr=(x.hrs||'').match(/(\d{1,2})[:.](\d\d)\s*-\s*(\d{1,2})[:.](\d\d)/);return{open:x.open,hrs:x.hrs||'',from:hr?(+hr[1]*60+ +hr[2])*60:null,to:hr?liveTo(hr):null,later:!!x.later,...(x.daily?{daily:true}:{})}};   // daily: a row read once a day in a mixed area (Zermatt side)
 // lift names without the type words, so "Teola Pianoni bassi chair lift" or "TSD DES LANCHES" compare with the map's names
 const liftNrm=s=>liveNrm(String(s||'').replace(/\b(chair ?lift|drag ?lift|gondola|cable ?car|ski ?lift|t-bar|funicular|tsd|ts|tc|tk|tph|tp|t[ée]l[ée]si[èe]ge( d[ée]brayable)?|t[ée]l[ée]ski|t[ée]l[ée]cabine|t[ée]l[ée]ph[ée]rique)\b/gi,''));
 // the source's id for a lift or run: data.json "id", else lifts_official.json liveId / intermaps_id / lumiplan_id

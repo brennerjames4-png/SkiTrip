@@ -83,6 +83,9 @@ function openTrip(pre){closeSugg();card.classList.add('hide');curList='stays';co
    <div class="tf"><span>Look on</span>${seg('site',q.site,[['both','Both'],['b','Booking'],['a','Airbnb']])}</div></div>
   </div><div id="tRes"></div>`;
  listp.classList.remove('hide');setChip('stays');
+ // a currency prefix wider than the box's left padding ("CHF", "± CHF", "± ₾"): pad the number past it (8 px, as € has). € / ± € fit
+ // their CSS padding (30 / 46 px), so euro areas are untouched.
+ listp.querySelectorAll('.tin').forEach(s=>{const e=s.querySelector('em'),i=s.querySelector('input'),r=e.offsetLeft+e.offsetWidth;if(r&&r+6>(parseFloat(getComputedStyle(i).paddingLeft)||0))i.style.paddingLeft=Math.ceil(r+8)+'px'});
  requestAnimationFrame(()=>{if(isPhone())setSnap('full')});   // a form and three cards: open the sheet all the way
  const upd=()=>{tripSave();tripResults()};
  $('tIn').onchange=e=>{q.in=e.target.value;if(q.in&&!(q.out>q.in))q.out=addDays(q.in,7),$('tOut').value=q.out;if(q.in)$('tOut').min=addDays(q.in,1);upd()};

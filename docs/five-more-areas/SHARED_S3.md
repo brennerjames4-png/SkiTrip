@@ -122,3 +122,31 @@ template.html): shut on 7 Jan, 1 Feb, 26 Feb, open on 6 Jan and 27 Feb; a closur
 the old answers on every day from -20 to 200; card text with and without `why`; route() goes over the link lift on an open day and
 round by the chair on a closed day; the Day Planner never boards it on a closed day. `node --test tests/**/*.test.mjs`: **185 tests,
 180 pass, the same 4 pg-only fail, 1 skipped**. `pistes_check.py` 66, `train_check.py` 166, `train_app_check.py` 7: all pass.
+
+## Addendum 2: trip finder currency prefix, once-a-day live rows, 7 Dec 2026
+Branch merged with `release/five-more-areas` (32fca36) first. Requests from the Zermatt builder's STATUS.md (shared-code requests 1 and 2).
+
+**1. Currency prefix in the price boxes.** `source/app/trip.js` 86–88 (in `openTrip`, after the panel is shown): each prefix
+(`<em>`) is measured; only if it reaches within 6 px of the input's CSS left padding is the input padded to the prefix's right edge
++ 8 px (the gap € has). € (30 px) and ± € (46 px) fit, so euro areas are untouched: measured paddings 30 / 46 px as before, and the
+EUR screenshot of the price boxes is pixel-identical before and after (2 px of the blurred map behind the panel differ by 1/255).
+CHF becomes 51 / 64 px; ₾ fits like €. No CSS change.
+
+**2. "Checked once a day" per row.** All-daily areas (region.json `live.every: "daily"`: Paradiski, Les 3 Vallées, Sella Ronda)
+already said "live status checked today at HH:MM" through `LIVE_DAILY`; the gap was a mixed area. Interface for an adapter: set
+`daily: true` on a live item read once a day (Zermatt side), before `liveV(x)`, or `lifts.set(i, Object.assign(liveV(x), {daily: true}))`.
+
+| File | Lines | Change |
+|---|---|---|
+| `source/app/status.js` | 60 | `liveV` keeps `daily: true` when the item has it (no new key otherwise). |
+| `source/app/template.html` | 884 | Lift card: "Open today" and "live status checked once a day" for a daily row (all-daily and 10-minute rows: same text). |
+| | 832 | Route warning: "(live status, checked once a day)" for a daily row. |
+| `source/app/ui.js` | 191 | Lift list: "Open today" for a daily row. |
+
+Not changed: run cards (they show no source text), the list header (`liveWhen`), skiday.js gondola splitting (carried to the Check).
+
+Tests: new `tests/foundation/live_daily.test.mjs` (2 tests: liveV keys, the card / list / warning texts for 10-minute, all-daily and
+daily rows) and `tests/foundation/currency_prefix_check.py` (venv python + playwright; a temp copy of the app and `_stub`, assembled
+once each for EUR, CHF, GEL at 390 x 844: the number starts right of the prefix, EUR padding unchanged; `SHOTS=<dir>` saves the
+boxes). `node --test tests/**/*.test.mjs`: **187 tests, 182 pass, the same 4 pg-only fail, 1 skipped**; pistes_check 66,
+train_check 166, train_app_check 7, currency_prefix_check 7: all pass.
