@@ -192,3 +192,92 @@ Paradiski has no "after" set (it is hidden and was not in the overview scope), s
 1. **Paradiski gesture fps is lower than Les 3 Vallees in all three runs** (about 19.6 fps mean against 25.1 fps). This misses the plan section 8 rule that Paradiski be no worse than Les 3 Vallees. Paradiski is equal on ski-ride fps and long tasks, and better on map-ready time.
 
 No functional regressions: every test, check, perf_verify and overview pixel comparison matches the expected result and the Merge 2 baseline. Only the four DB/`pg` node tests fail, as before.
+
+---
+
+## Merge 4: area/zermatt-cervinia
+
+**Date:** 7 Dec 2026
+**HEAD:** `bbe305a` (`release/five-more-areas`: `area/zermatt-cervinia` merged). Zermatt-Cervinia stays hidden (`hidden: true`).
+**Scope:** run and report only. No code changed, nothing committed, pushed, deployed or touched in Neon. `source/app/index.html` is back at the committed copy (git status clean at the end).
+**Compared against:** the Merge 3 run above (`ed181ca`, 7 Dec) and `screens/after/`.
+
+### Setup notes (no repo files changed)
+
+- Same symlinks as Merge 3: `tests/areas/node_modules` and `tests/groups/node_modules` (from `live-weather`), `mobile/node_modules` (main checkout).
+- Fresh build: `assemble.py` ran in the repo (it writes `source/app/index.html`), the output was copied to the scratchpad (`h4/build/index.html`), then `git checkout -- source/app/index.html`. The build lists 13 entries: 9 visible areas, and `_stub`, `ischgl-samnaun`, `paradiski`, `zermatt-cervinia` hidden.
+- The scratch server on port 8773 serves `h4/perfsrv/` (the fresh build as `index.html`, plus a `regions` symlink to `source/regions`). perf_verify ran against the repo root on port 8772.
+- `perf_bench.mjs` took the page URL as its 3rd argument (`?region=les-3-vallees`, `?region=zermatt-cervinia`, `?region=paradiski`); `OUT` pointed at the scratchpad, so nothing was written to `source/shots`.
+- `source/.venv` was linked to the scratchpad `venv313` for `phase0_shots.py` and removed afterwards. The query was passed with its leading `?`. Campiglio ran on the committed page, Les 3 Vallees on the committed page with `?region=les-3-vallees`.
+- `gudauri` and `mayrhofen` exist in `source/regions` as research folders only (no `region.json`), so the build ignores them. Mayrhofen is being built on this machine by another agent right now; load averages were 2.5 to 7 during the timed runs (recorded per run below).
+- Console messages seen in every run: `net::ERR_FAILED` (Google Fonts request, blocked in this environment) and one 404 for `/icons/icon-192.png` (the scratch server does not serve `mobile/www/icons`; harness artifact).
+- Raw output: `/private/tmp/claude-501/s/344744753937/scratchpad/h4/` (`nodetest.log`, `perfverify.log`, `perf_<area>-rN/`, `bench_<area>-rN.log`, `bench_order.log`, `zermatt_check.json`, `zshots/`, `screens/`).
+
+### Tests
+
+| Check | Command | Result | vs Merge 3 |
+|---|---|---|---|
+| Node unit tests | `node --test 'tests/**/*.test.mjs'` | 200 tests, 196 pass, 4 fail: `tests/areas/catalogue.test.mjs`, `tests/groups/groups.test.mjs`, `tests/live/daily.test.mjs`, `tests/strava/server.test.mjs`. The `pg` package is missing for the last two; the catalogue and groups files need a live Postgres (no `PG_TEST_HOST` here) | Merge 3: 182 tests, 178 pass, same 4 DB-only fails. +18 tests, no new failure |
+| Groups | `cd tests/groups && sh run-groups-test.sh` | 10 pass, 0 fail | Same |
+| Areas npm test | `cd tests/areas && npm test` | validate_check: all **13** areas pass (was 12; Zermatt-Cervinia added), broken copies rejected. run-db-test: 5 pass, 0 fail. app.check: all remote-area checks passed | Same, plus Zermatt-Cervinia |
+| Areas checks | `node tests/areas/app.check.mjs` | passed (exit 0) | Same |
+| Chip check | `node tests/weather/chip.check.mjs` | "weather chip checks passed" (exit 0) | Same |
+| Pistes | `venv313/bin/python tests/foundation/pistes_check.py` | **67** checks pass (was 66; +1 for Zermatt-Cervinia) | +1 |
+| Train | `venv313/bin/python tests/foundation/train_check.py` | "train / same-name lift checks passed" (166) | First recorded here |
+| Train app | `venv313/bin/python tests/foundation/train_app_check.py` | "train app checks passed" (7) | First recorded here |
+| Currency prefix | `venv313/bin/python tests/foundation/currency_prefix_check.py` | "currency prefix checks passed" (7) | First recorded here |
+| Run facts and slope | `node --test tests/runfacts/runfacts.test.mjs tests/slope/slope.test.mjs` | 28 tests, 28 pass | Same |
+| Conditions sync | `node db/sync_conditions.mjs --check` | "conditions copy is up to date" | First recorded here |
+| Weather sync | `node db/sync_wx.mjs --check` | "wxpoint.js copy is up to date" | First recorded here |
+| Live parsers sync | `node db/sync_live_parsers.mjs --check` | "live_parsers.js copy is up to date" | First recorded here |
+| perf_verify | `PW=<abs>/tests/areas/node_modules/playwright-core/index.mjs OUT=<scratch> node source/pipeline/perf_verify.mjs h4` | 24 PASS, 2 FAIL: "pin label shown" (info only), "route focus fades and boldens runs" (bold 0). No page errors | Same two known FAILs |
+
+### Performance (perf_bench, iPhone 390x844 @3x, 4x CPU throttle, Metal GL)
+
+Three runs for Les 3 Vallees and Zermatt-Cervinia; one for Paradiski (its Merge 3 gesture figure is the reference); a fourth Les 3 Vallees run was added because its map-ready time looked off (see Verdict).
+
+| Area | Runs | Map ready (ms) | FCP (ms) | Gesture fps (frames, draw calls, tris K) | Ski ride fps (tris K) | Long tasks | Back to idle (frames) | Load at start |
+|---|---|---|---|---|---|---|---|---|
+| les-3-vallees | 4 | 2994 / 2995 / 2973 / 3028 (r4) | 100 / 116 / 104 / 172 (r4) | 25.0 (208, 42, 2966) / 25.1 (211, 42, 2967) / 25.2 (210, 42, 2966) / 25.1 (209, 42, 2966) (r4) | 59.8 / 59.9 / 59.8 / 60.0 (4984) | 0 in all | 2 | 7.0 / 5.3 / 4.3 / 6.2 |
+| zermatt-cervinia (new, hidden) | 3 | 2380 / 2517 / 2488 | 116 / 120 / 116 | 25.1 (209, 32, 1266) / 25.0 (208, 32, 1267) / 25.0 (208, 32, 1267) | 60.0 (2071) in all | 0 in all | 2 / 2 / 3 | 3.3 / 3.1 / 3.2 |
+| paradiski | 1 | 2598 | 120 | 18.7 (160, 46, 3142) | 59.8 (5335) | 0 | 2 | 2.7 |
+
+Zermatt-Cervinia against Les 3 Vallees (plan section 8 rule for a new area: no worse than the reference):
+
+- **Load:** faster to map-ready (2.4 to 2.5 s against 3.0 s).
+- **Gesture fps:** equal (25.0 to 25.1 against 25.0 to 25.2), with 32 draw calls against 42 and about 57 % fewer triangles (1267K against 2966K).
+- **Ski ride:** equal (60 fps against 60 fps); Zermatt has fewer triangles (2071K against 4984K).
+- **Long tasks, back to idle:** none for either; both take 2 to 3 frames back to idle.
+
+Paradiski (one run, same code as Merge 3): 18.7 fps on gesture, inside the Merge 3 range (18.5 to 21.8). Nothing in this merge touches Paradiski.
+
+### Screenshots
+
+Taken with `source/test/phase0_shots.py` (`ONLY=overview`, fixed clock), compared with `screens/after/` through `source/test/pdiff.py`. Images are in the scratchpad (`h4/screens/`), nothing was written to `docs/`.
+
+| Area | Shot | Differing pixels | Exact match |
+|---|---|---|---|
+| campiglio-dolomiti | `mobile-overview.png` | 0.000% | 100.00% |
+| campiglio-dolomiti | `desktop-overview.png` | 0.000% | 100.00% |
+| les-3-vallees | `mobile-overview.png` | 0.000% | 100.00% |
+| les-3-vallees | `desktop-overview.png` | 0.000% | 100.00% |
+
+Zermatt-Cervinia has no "after" set (hidden, not in the overview scope), so it was not pixel-compared. Paradiski has none either.
+
+### Zermatt-Cervinia page check (new for this merge)
+
+Script: `h4/zermatt_check.mjs`, 390x844 at 3x, touch, page `error`, `console` (error and warning) and `requestfailed` listeners. Results in `h4/zermatt_check.json`.
+
+- `index.html?region=zermatt-cervinia`: loads the Zermatt area (map labels Zermatt 5,276 ft, Breuil-Cervinia 6,726 ft, Valtournenche 5,000 ft; screenshot `h4/zshots/zermatt-query.png`). **Page errors: none. Console errors or warnings: none**, apart from the blocked Google Fonts request (`net::ERR_FAILED`), the same environment-level failure as every run here. The `REG` global is not visible from `evaluate`, so the area was confirmed from the screenshot, not from the variable.
+- Default visitor (no query, default build): the area picker (`openPlan('areas')`) shows "All (9)" with Austria 3, France 3, Italy 3, Switzerland 1. It lists the 9 visible areas and no Zermatt, Matterhorn or Cervinia text. `SKI_REGIONS` hidden: `_stub`, `ischgl-samnaun`, `paradiski`, `zermatt-cervinia`. Passes.
+- `index.html?region=les-3-vallees`: no page errors, no warnings beyond the font request.
+- Not browser-tested: a visitor who opens Zermatt by URL will see it in the picker as the current area, because `renderAreas` in `source/app/plan.js` keeps `r.slug === REG.slug`. This matches the Paradiski behaviour. It is read from the code only.
+
+### Verdict
+
+**PASS for area/zermatt-cervinia: no regression from this merge.** Every test and check matches Merge 3 apart from the expected additions (+18 node tests, +1 region in validate_check, +1 pistes check, and the new Zermatt checks). The same 4 `pg` failures and the same 2 perf_verify FAILs remain. Zermatt-Cervinia is hidden for a normal visitor, and it renders pixel-identical to the Phase 0 "after" set for Campiglio and Les 3 Vallees.
+
+Carry-over, not caused by this merge:
+
+1. **Paradiski gesture fps is still below Les 3 Vallees.** The Merge 3 NOT PASS stands unchanged: 18.7 fps on one run, against 25 fps for Les 3 Vallees. Nothing in this merge changes Paradiski, so this is not re-fixed here and the Merge 3 item is still open.
+2. **Les 3 Vallees map-ready is slower than in Merge 3:** 2973 to 3028 ms over four runs, against 2741 to 2763 ms in Merge 3. Gesture and ski numbers are the same as Merge 3, so this is load-time only. Load was 4 to 7 during these runs, so the machine state may explain part of it, but it is not diagnosed. A bench of the Merge 3 commit (`ed181ca`) on the same machine would settle whether the shared code changed it.
