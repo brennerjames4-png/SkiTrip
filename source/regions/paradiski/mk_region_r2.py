@@ -50,6 +50,10 @@ T = [("la-plagne", "La Plagne", ["Plagne Centre", "Aime 2000", "Plagne Bellecôt
 reg['bookingTowns'] = [dict(key=k, title=t, subAreas=sa, mapTown=mt, levels=dict(mix(sa), how=HOW), desc=d, stays=[dict(name=n, booking=b, airbnb=a) for n, b, a in stays]) for k, t, sa, mt, d, stays in T]
 reg['gpsExclude'] = [[45.40, 6.865, 45.51, 6.95], [45.60, 6.835, 45.70, 6.95]]
 reg['gpsExcludeNote'] = "Tignes (south-east corner) and the foot of La Rosière (north-east) lie inside the terrain box; their pistes are not drawn and GPS there does not count as inside Paradiski."
+reg['avalancheNote'] = "FR-06 Haute-Tarentaise (Peisey-Vallandry, Les Arcs, Villaroger) and FR-10 Vanoise (La Plagne, Montalbert, Montchavin - Les Coches, Champagny; Meteo-France BRA). Placed by point-in-polygon on the EAWS FR micro-regions (verifier, 6 Dec 2026)."
+for a in reg['areas']:
+    if a['name'] == 'Bourg-Saint-Maurice':
+        a['close'] = '2027-04-25'; a['notes'] = "No pistes: the Arc-en-Ciel funicular takes you up to Arc 1600 (7 min). Open 12 Dec 2026 to 25 Apr 2027 (funicular page); hours 07:30 to 21:00, departures every 30 min (lesarcs.com)."
 reg['live'] = {"adapter": "paradiski", "source": "https://public.lumiplay.link/interactive-map/v1/map/e6302a83-ce5b-4717-bab8-4f282b1083d7/dynamicPoiData (La Plagne) and https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts (Les Arcs, Peisey-Vallandry, Villaroger)",
   "credit": "La Plagne (Lumiplan / Lumiplay map feed) and Les Arcs (lesarcs.com)", "every": "daily", "after": "09:45", "minItems": 400,
   "valleys": {"ARC 1600": ["Arc 1600", "Bourg-Saint-Maurice"], "ARC 1800": ["Arc 1800"], "ARC 2000": ["Arc 2000"], "PEISEY-VALLANDRY": ["Peisey-Vallandry"], "VILLAROGER": ["Villaroger"]},
