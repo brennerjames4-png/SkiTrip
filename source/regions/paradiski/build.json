@@ -1,0 +1,279 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). step: terrain grid (m). liftAreas: empty (the official lists do not number lifts; lifts keep their research sub_area). numberedAreas: none (runs are not numbered; they match by OSM id, then name inside the sub-area). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints). walkLinkM: walk links between lift bottom stations up to this distance. phantomUnnamedM: unnamed OSM runs longer than this are phantoms.",
+ "step": 50,
+ "liftAreas": {},
+ "numberedAreas": [],
+ "liftCloseDefault": "16:30",
+ "villages": [
+  {
+   "n": "Plagne Centre",
+   "box": [
+    45.502,
+    6.6715,
+    45.5085,
+    6.68
+   ]
+  },
+  {
+   "n": "Aime 2000",
+   "box": [
+    45.505,
+    6.663,
+    45.5095,
+    6.6715
+   ]
+  },
+  {
+   "n": "Plagne 1800",
+   "box": [
+    45.5105,
+    6.6745,
+    45.515,
+    6.682
+   ]
+  },
+  {
+   "n": "Plagne Villages and Soleil",
+   "box": [
+    45.5055,
+    6.683,
+    45.5105,
+    6.692
+   ]
+  },
+  {
+   "n": "Plagne Bellecôte",
+   "box": [
+    45.5115,
+    6.6945,
+    45.516,
+    6.699
+   ]
+  },
+  {
+   "n": "Belle Plagne",
+   "box": [
+    45.5075,
+    6.6995,
+    45.5125,
+    6.707
+   ]
+  },
+  {
+   "n": "Montchavin",
+   "box": [
+    45.5575,
+    6.7335,
+    45.5625,
+    6.74
+   ]
+  },
+  {
+   "n": "Les Coches",
+   "box": [
+    45.5515,
+    6.7295,
+    45.5565,
+    6.735
+   ]
+  },
+  {
+   "n": "Montalbert",
+   "box": [
+    45.532,
+    6.631,
+    45.538,
+    6.64
+   ]
+  },
+  {
+   "n": "Champagny-en-Vanoise",
+   "box": [
+    45.45,
+    6.686,
+    45.462,
+    6.7
+   ]
+  },
+  {
+   "n": "Arc 1600",
+   "box": [
+    45.5915,
+    6.79,
+    45.5965,
+    6.799
+   ]
+  },
+  {
+   "n": "Arc 1800",
+   "box": [
+    45.57,
+    6.77,
+    45.5775,
+    6.784
+   ]
+  },
+  {
+   "n": "Arc 1950 and Arc 2000",
+   "box": [
+    45.569,
+    6.824,
+    45.575,
+    6.835
+   ]
+  },
+  {
+   "n": "Plan Peisey and Vallandry",
+   "box": [
+    45.553,
+    6.757,
+    45.56,
+    6.769
+   ]
+  },
+  {
+   "n": "Peisey-Nancroix",
+   "box": [
+    45.544,
+    6.752,
+    45.549,
+    6.759
+   ]
+  },
+  {
+   "n": "Villaroger",
+   "box": [
+    45.589,
+    6.87,
+    45.594,
+    6.879
+   ]
+  },
+  {
+   "n": "Bourg-Saint-Maurice",
+   "box": [
+    45.615,
+    6.764,
+    45.622,
+    6.777
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Plagne Centre",
+   "lat": 45.50588,
+   "lon": 6.67436,
+   "k": "town"
+  },
+  {
+   "n": "Aime 2000",
+   "lat": 45.50711,
+   "lon": 6.66829,
+   "k": "town"
+  },
+  {
+   "n": "Plagne Bellecôte",
+   "lat": 45.51373,
+   "lon": 6.69759,
+   "k": "town"
+  },
+  {
+   "n": "Belle Plagne",
+   "lat": 45.5098,
+   "lon": 6.70235,
+   "k": "town"
+  },
+  {
+   "n": "Plagne 1800",
+   "lat": 45.51254,
+   "lon": 6.67768,
+   "k": "town"
+  },
+  {
+   "n": "Plagne Villages",
+   "lat": 45.50804,
+   "lon": 6.68711,
+   "k": "town"
+  },
+  {
+   "n": "Montchavin",
+   "lat": 45.55989,
+   "lon": 6.73656,
+   "k": "town"
+  },
+  {
+   "n": "Les Coches",
+   "lat": 45.55403,
+   "lon": 6.73239,
+   "k": "town"
+  },
+  {
+   "n": "Montalbert",
+   "lat": 45.53491,
+   "lon": 6.635,
+   "k": "town"
+  },
+  {
+   "n": "Champagny-en-Vanoise",
+   "lat": 45.456,
+   "lon": 6.693,
+   "k": "town"
+  },
+  {
+   "n": "Arc 1600",
+   "lat": 45.59413,
+   "lon": 6.79462,
+   "k": "town"
+  },
+  {
+   "n": "Arc 1800",
+   "lat": 45.5734,
+   "lon": 6.77879,
+   "k": "town"
+  },
+  {
+   "n": "Arc 1950",
+   "lat": 45.57244,
+   "lon": 6.82761,
+   "k": "town"
+  },
+  {
+   "n": "Arc 2000",
+   "lat": 45.57209,
+   "lon": 6.83186,
+   "k": "town"
+  },
+  {
+   "n": "Peisey-Vallandry",
+   "lat": 45.55642,
+   "lon": 6.76217,
+   "k": "town"
+  },
+  {
+   "n": "Villaroger",
+   "lat": 45.59142,
+   "lon": 6.87444,
+   "k": "town"
+  },
+  {
+   "n": "Bourg-Saint-Maurice",
+   "lat": 45.61861,
+   "lon": 6.76953,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1000,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 22,
+ "peakSpacingM": 2000,
+ "stopWords": [
+  "piste",
+  "liaison",
+  "retour",
+  "variante"
+ ]
+}

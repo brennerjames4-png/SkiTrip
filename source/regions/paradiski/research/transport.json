@@ -562,6 +562,69 @@
  ],
  "lift_access": [
   {
+   "lift": "Cachette",
+   "village": "Arc 1600",
+   "stop": "Arrivée funiculaire / Arc 1600 gare routière",
+   "lines": "arcs-1600-1800",
+   "confirm": true,
+   "confirm_note": "the chair at the Arc 1600 bus station next to the funicular arrival; walking distance not measured"
+  },
+  {
+   "lift": "Villards",
+   "village": "Arc 1800",
+   "stop": "Arc 1800 gare routière Les Villards",
+   "lines": "arcs-1600-1800",
+   "confirm": true,
+   "confirm_note": "the Villards gondola, matched to the Les Villards stop by name"
+  },
+  {
+   "lift": "Funiplagne Grande Rochette",
+   "village": "Plagne Centre",
+   "stop": "Plagne Centre",
+   "lines": "lp-centre-1800-bellecote; lp-charmettes-aime2000",
+   "confirm": true,
+   "confirm_note": "the Plagne Centre gondola; the PDF does not say which lift the stop serves"
+  },
+  {
+   "lift": "Plagne 1800",
+   "village": "Plagne 1800",
+   "stop": "Plagne 1800",
+   "lines": "lp-centre-1800-bellecote",
+   "confirm": true,
+   "confirm_note": "the Plagne 1800 chair, by name"
+  },
+  {
+   "lift": "Roche de Mio 1",
+   "village": "Plagne Bellecôte",
+   "stop": "Plagne Bellecôte",
+   "lines": "lp-centre-1800-bellecote",
+   "confirm": true,
+   "confirm_note": "the Bellecôte gondola, bottom station at Plagne Bellecôte"
+  },
+  {
+   "lift": "Télémetro",
+   "village": "Aime 2000",
+   "stop": "Plagne Aime 2000",
+   "lines": "lp-charmettes-aime2000",
+   "confirm": true,
+   "confirm_note": "the Aime 2000 lift, by village"
+  }
+ ],
+ "not_in_scope_v1": [
+  "Regional S70/S71/S72/S66 timetables",
+  "Montalbert shuttle timetable (not read)",
+  "Les Arcs-Bourg town lines per-stop times",
+  "Alpskibus / LYS Express airport shuttles",
+  "Vallée Bus (summer only)"
+ ],
+ "sources": [
+  "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne",
+  "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-1600-shuttles",
+  "https://www.lesarcs-peiseyvallandry.com/en/the-funicular",
+  "https://transport.data.gouv.fr/"
+ ],
+ "lift_access_research": [
+  {
    "lift": "Funiculaire (Arc-en-Ciel)",
    "village": "Bourg-Saint-Maurice",
    "stop": "Bourg-Saint-Maurice (Arc en Ciel)",
@@ -615,17 +678,7 @@
    "confirm": true
   }
  ],
- "not_in_scope_v1": [
-  "Regional S70/S71/S72/S66 timetables",
-  "Montalbert shuttle timetable (not read)",
-  "Les Arcs-Bourg town lines per-stop times",
-  "Alpskibus / LYS Express airport shuttles",
-  "Vallée Bus (summer only)"
- ],
- "sources": [
-  "https://en.la-plagne.com/discover/practical/shuttle-buses-and-links/free-shuttle-buses-in-la-plagne",
-  "https://www.lesarcs.com/en/practical-guide-les-arcs/getting-around-and-parking/arc-1600-shuttles",
-  "https://www.lesarcs-peiseyvallandry.com/en/the-funicular",
-  "https://transport.data.gouv.fr/"
+ "builder_edits": [
+  "lift_access: real lifts at each stop with printed per-stop times"
  ]
 }
