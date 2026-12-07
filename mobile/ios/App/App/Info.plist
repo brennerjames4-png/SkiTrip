@@ -26,6 +26,8 @@
 	<string>SkiTrip shows where you are on the ski map, sorts huts and bars by distance from you and starts directions from your position. It's only shared with your group if you turn on Share my location, and only sent to Strava if you turn on Auto-record ski days.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>With Share my location on, SkiTrip keeps sharing your position with your group while the app is in the background, so you can find each other on the mountain. With Auto-record ski days on, it records your ski day in the background and posts it to your own Strava when you finish. Turn either off any time in the app.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>With Auto-record ski days on, SkiTrip uses the phone's motion sensor to notice the moment you start skiing again after a break, so the first part of the run is recorded accurately while the GPS rests during stops.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
