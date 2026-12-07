@@ -29,7 +29,7 @@ Plan: `docs/areas-austria-italy/ski-app-areas-austria-italy.md` (sections 1, 6, 
 - Operator / tourist office pages beat aggregators. Aggregators only to fill a gap, marked as such, with `confirm`.
 - Never contact anyone, sign up, pay or accept terms. Questions for the owner go in your report.
 - **Overpass / OpenSkiMap:** avoid Overpass in research (the builders use it). If you must, one query, plain client User-Agent, `Accept: */*`; on 406/429/502 stop and note it.
-- **Coordinates are second priority.** The builder fills null coordinates from OSM. Nominatim refused two agents after ~35–40 lookups on 7 Dec: use it sparingly (max 1 request/second, at most ~20 lookups), stop when it refuses, and spend calls on hours, phones, dates and official lists instead. The plain OSM map API (api.openstreetmap.org `map?bbox=`) also returned 429 later that day: at most ~10 small bbox calls per agent.
+- **Coordinates are second priority.** The builder fills null coordinates from OSM. Nominatim refused two agents after ~35–40 lookups on 7 Dec: use it sparingly (max 1 request/second, at most ~20 lookups), stop when it refuses, and spend calls on hours, phones, dates and official lists instead. The plain OSM map API (api.openstreetmap.org `map?bbox=`) also returned 429 later that day: at most ~10 small bbox calls per agent. **From the Zell am See–Kaprun cards on: no OSM map API and no Nominatim at all** (one agent made ~100 calls; leave coordinates null + confirm). **Don't use the Claude Browser pane** (it is the owner's); use fetch tools only.
 - No secrets in files. Stop at about 60 tool calls; if not done, write what you have plus `research/HANDBACK-E<n>.md` and report.
 
 ## Card changes for this plan (on top of the five-more-areas cards)

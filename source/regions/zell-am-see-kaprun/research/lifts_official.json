@@ -1,0 +1,2589 @@
+{
+ "area": "zell-am-see-kaprun",
+ "checked": "2026-12-07",
+ "timezone": "Europe/Vienna",
+ "method": "Schmittenhöhe: official lift numbers, hours and planned dates from schmitten.at/en/openinghours (plain text table, readable; 27 lifts, numbers 14 and 18 do not exist on it). Kitzsteinhorn/Maiskogel: official hours (first/last ride, last ascent) from kitzsteinhorn.at/en/service/information/hours-of-operation, which gives times but no dates. Lift list, types, seats, length, year, manufacturer, and altitudes/ride times where read: skiresort.com (aggregator, 27 Schmitten + 24 Kitzsteinhorn lifts, matching the operators' 27 and 24). Altitudes are given only for lifts whose skiresort lift page was read. Sub-areas are our grouping. Skicircus out.",
+ "season": {
+  "schmittenhoehe": {
+   "from": "2026-12-04",
+   "to": "2027-04-04",
+   "source": "https://www.schmitten.at/en/openinghours",
+   "note": "operator page: 'start of the winter season 4 December 2026', lift dates marked planned; 4 Apr is the latest dated end on the page, no official season end stated",
+   "confirm": true
+  },
+  "kitzsteinhorn": {
+   "from": "2026-10-10",
+   "to": "2027-05-02",
+   "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing",
+   "note": "start 10 Oct per operator landing page; 2 May is the Ski ALPIN CARD validity (search snippet) and the Glacier Spring Festival 1-2 May (operator press text)",
+   "confirm": true
+  },
+  "maiskogel": {
+   "from": "2026-12-05",
+   "to": null,
+   "skiing_from": "2026-12-12",
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "note": "MK Maiskogelbahn/3K reopen 5 Dec as shuttle; skiing expected from 12 Dec; no end date found",
+   "confirm": true
+  },
+  "lechnerberg": {
+   "from": "2026-12-18",
+   "to": null,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "note": "beginner area in Kaprun; no end date found",
+   "confirm": true
+  }
+ },
+ "count": {
+  "official_lifts": 51,
+  "this_file": 51,
+  "by_sub_area": {
+   "Schmittenhöhe": 27,
+   "Kitzsteinhorn": 18,
+   "Maiskogel": 4,
+   "Lechnerberg": 2
+  },
+  "by_type": {
+   "gondola": 13,
+   "chair": 17,
+   "cable car": 3,
+   "drag": 15,
+   "carpet": 2,
+   "funicular": 1
+  },
+  "official_total_source": "schmitten.at hours page 27 lifts; kitzsteinhorn.at press text '24 cable cars and lifts'; skiresort.com 27 + 24",
+  "with_per_lift_official_hours": 43,
+  "with_altitudes": 27
+ },
+ "k_onnection": {
+  "length_km": 12,
+  "vertical": "768 m Kaprun to 3029 m summit (operator)",
+  "sections": [
+   {
+    "order": 1,
+    "name": "MK Maiskogelbahn",
+    "from": "Kaprun town 768 m (via Stanger 1137 m)",
+    "to": "Maiskogel 1570 m",
+    "type": "10-seat gondola"
+   },
+   {
+    "order": 2,
+    "name": "3K K-onnection",
+    "from": "Maiskogel 1570 m",
+    "to": "Langwied about 1975 m",
+    "type": "tricable gondola, 32 per cabin"
+   },
+   {
+    "order": 3,
+    "name": "Langwied onwards",
+    "note": "skiers continue by Langwiedbahn / Gletscherjet 2 to the Alpincenter (2450 m), then Gletscherjet 3-4 or the Gipfelbahn to the summit (3029 m); Gletscherjet 1 and Panoramabahn are the separate valley access lifts from the Kitzsteinhorn side"
+   }
+  ],
+  "source": [
+   "https://www.kitzsteinhorn.at/en/k-onnection",
+   "https://www.kitzsteinhorn.at/pressetexte/Presseinformation-Basistexte/Basistexte/Englisch/Winter-2026-27_EN.pdf"
+  ],
+  "confirm": true,
+  "confirm_note": "names MK Maiskogelbahn and 3K K-onnection confirmed on operator pages; 'Gletscherjet' is a family of four lifts (1 funitel, 2 gondola, 3 chair/gondola, 4 gondola), not one axis section"
+ },
+ "flags": {
+  "new_or_removed_2026_27": [
+   {
+    "finding": "Kapellenbahn (Schmittenhöhe, operator no. 17): new 8-seat detachable bubble chair, 1728-1964 m, 935 m, ride about 3 min, Doppelmayr, replaces the 4-seat Kapellenbahn of 2001. Operator hours page lists it at 09:00-16:00 with no date or 'new' note; opening date not stated anywhere read (press: December).",
+    "source": [
+     "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l114353/",
+     "https://www.snow-online.com/skimag/schmittenhoehe-upgrades-kapellenbahn-with-new-8-seater-chairlift.htm"
+    ],
+    "confirm": true
+   },
+   {
+    "finding": "Maisilift II (J-bar, 2023) is the newest Maiskogel lift; no other new or removed lift found for 2026/27.",
+    "confirm": true
+   }
+  ],
+  "weekly_closed_lifts": [
+   {
+    "lift": "Bambilift",
+    "closed": "Fri, Sat, Sun"
+   },
+   {
+    "lift": "Enzianlift",
+    "closed": "Fri, Sat"
+   },
+   {
+    "lift": "Ebenbergbahn",
+    "closed": "Sun, Mon"
+   }
+  ],
+  "links_with_own_dates": [
+   "Schmittenhöhebahn only 11 Dec - 29 Mar (planned)",
+   "cityXpress from 10 Dec (planned)",
+   "zellamseeXpress I+II from 11 Dec (planned)",
+   "3K K-onnection and MK Maiskogelbahn: shuttle from 5 Dec; Maiskogel skiing from 12 Dec",
+   "Kitzsteinhorn glacier lifts: operator hours page lists 15 lifts with first/last ride but no dates; season from 10 Oct"
+  ],
+  "zell_kaprun_link": "Zell am See and Kaprun are not lift-linked; bus link (E5). Ski ALPIN CARD covers both plus Skicircus (Skicircus out)."
+ },
+ "conflicts": [
+  "Kitzsteinhorn season end: 2 May 2027 (ALPIN CARD validity, press events) vs an operating-times page snippet reading 3 Oct 2026 - 23 May 2027 (not opened; unverified)",
+  "Schmittenhöhebahn top station 1955 m (skiresort.com); other sources may say 1965: confirm",
+  "Gletscherjet 3 is a combined chair/gondola; typed chair here"
+ ],
+ "gaps": [
+  "kitzsteinhorn.at hours page gives no dates, so hours per lift are the page's current values over the whole season window; lifts missing from it: Schmiedingerbahn, Sonnenkarbahn 2, Maurerlift, Almbahn, Maisilift I/II, Lechnerberglift 1/2.",
+  "Schmitten: season end not stated; hours range end 4 Apr 2027 is assumed from dated lifts. No mid-season closures found on either operator page (closed: [] everywhere).",
+  "Altitudes/ride time missing for Schmitten chairs and T-bars and for Kitzlift 1/2, Schneehasenlift, Maisilift I/II, Lechnerberglifts (skiresort pages not read, call budget).",
+  "No lunch breaks or mid-season closures found.",
+  "Maiskogel and Lechnerberg season ends not found."
+ ],
+ "sources": [
+  "https://www.schmitten.at/en/openinghours",
+  "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+  "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/",
+  "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/",
+  "https://www.kitzsteinhorn.at/en/k-onnection",
+  "https://www.kitzsteinhorn.at/pressetexte/Presseinformation-Basistexte/Basistexte/Englisch/Winter-2026-27_EN.pdf"
+ ],
+ "aggregators_used": [
+  "skiresort.com (list, specs)",
+  "snow-online.com (Kapellenbahn news)"
+ ],
+ "blocked_sources": [
+  "none hit; schmitten.at/en/winter/lifts-and-slopes/lifts and kitzsteinhorn.at lift pages 404 (wrong guess, not blocked)"
+ ],
+ "lifts": [
+  {
+   "num": 1,
+   "name": "areitXpress",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 766,
+   "top_m": 1400,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1813,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 10,
+   "ride_min": 7.2,
+   "year_built": 2017,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "opens": "08:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-01-30",
+     "opens": "08:30",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l103704/"
+   ],
+   "skiresort_id": "l103704",
+   "notes": [
+    "valley lift Zell am See - Areit; dated ranges on schmitten.at (4 Dec marked planned)"
+   ],
+   "confirm": true,
+   "confirm_note": "dates marked planned on schmitten.at",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:areitXpress"
+  },
+  {
+   "num": 2,
+   "name": "Areitbahn II",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1404,
+   "top_m": 1713,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1562,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": 4.8,
+   "year_built": 1996,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": null,
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90337/"
+   ],
+   "skiresort_id": "l90337",
+   "notes": [
+    "'from 4 Dec 2026' on schmitten.at, no end date"
+   ],
+   "confirm": true,
+   "confirm_note": "operator gives no end date; 4 Apr used in hours range from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Areitbahn II"
+  },
+  {
+   "num": 3,
+   "name": "Areitbahn III",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1713,
+   "top_m": 1901,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1442,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": 4.3,
+   "year_built": 1996,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": null,
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90338/"
+   ],
+   "skiresort_id": "l90338",
+   "notes": [
+    "'from 4 Dec 2026' on schmitten.at, no end date"
+   ],
+   "confirm": true,
+   "confirm_note": "operator gives no end date; 4 Apr used in hours range from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Areitbahn III"
+  },
+  {
+   "num": 4,
+   "name": "cityXpress",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 782,
+   "top_m": 1328,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1965,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 4,
+   "ride_min": 6.0,
+   "year_built": 2003,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "opens": "08:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2026-12-10",
+     "to": "2027-01-30",
+     "opens": "08:30",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90339/"
+   ],
+   "skiresort_id": "l90339",
+   "notes": [
+    "town gondola Zell am See; planned from 10 Dec"
+   ],
+   "confirm": true,
+   "confirm_note": "dates marked planned on schmitten.at",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:cityXpress"
+  },
+  {
+   "num": 5,
+   "name": "Hirschkogel-Express",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1641,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 4,
+   "ride_min": null,
+   "year_built": 1998,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "opens": "08:30",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90336/"
+   ],
+   "skiresort_id": "l90336",
+   "notes": [
+    "base range has no dates on the page; season ends assumed from dated lifts"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts; sub_area is our grouping",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Hirschkogel-Express"
+  },
+  {
+   "num": 6,
+   "name": "Breiteckbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1033,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": null,
+   "year_built": 2007,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90341/"
+   ],
+   "skiresort_id": "l90341",
+   "notes": [
+    "no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts; sub_area is our grouping",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Breiteckbahn"
+  },
+  {
+   "num": 7,
+   "name": "Schmittenhöhebahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 945,
+   "top_m": 1955,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 2757,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 45,
+   "ride_min": 5.7,
+   "year_built": 2009,
+   "manufacturer": "Bleichert",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-11",
+     "to": "2027-03-29",
+     "opens": "08:30",
+     "time": "17:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-29",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90350/"
+   ],
+   "skiresort_id": "l90350",
+   "notes": [
+    "own dates, planned 11 Dec - 29 Mar"
+   ],
+   "confirm": true,
+   "confirm_note": "dates marked planned on schmitten.at",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Schmittenhöhebahn"
+  },
+  {
+   "num": 8,
+   "name": "Sonnenalmbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 947,
+   "top_m": 1375,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1136,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 38,
+   "ride_min": 2.0,
+   "year_built": 1978,
+   "manufacturer": "Leitner",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90342/"
+   ],
+   "skiresort_id": "l90342",
+   "notes": [
+    "no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Sonnenalmbahn"
+  },
+  {
+   "num": 9,
+   "name": "Sonnkogelbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1291,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": null,
+   "year_built": 2023,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l109599/"
+   ],
+   "skiresort_id": "l109599",
+   "notes": [
+    "no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts; sub_area is our grouping",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Sonnkogelbahn"
+  },
+  {
+   "num": 10,
+   "name": "Sonnengratbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 758,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 4,
+   "ride_min": null,
+   "year_built": 2012,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l100216/"
+   ],
+   "skiresort_id": "l100216",
+   "notes": [
+    "fixed-grip; no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Sonnengratbahn"
+  },
+  {
+   "num": 11,
+   "name": "Hochzellerbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 376,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 2,
+   "ride_min": null,
+   "year_built": 1992,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90352/"
+   ],
+   "skiresort_id": "l90352",
+   "notes": [
+    "fixed-grip; no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Hochzellerbahn"
+  },
+  {
+   "num": 12,
+   "name": "Kettingbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 962,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": null,
+   "year_built": 2009,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90343/"
+   ],
+   "skiresort_id": "l90343",
+   "notes": [
+    "no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts; sub_area is our grouping",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Kettingbahn"
+  },
+  {
+   "num": 13,
+   "name": "Glocknerbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 945,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 8,
+   "ride_min": null,
+   "year_built": 2013,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "opens": "08:30",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l101088/"
+   ],
+   "skiresort_id": "l101088",
+   "notes": [
+    "8-seat bubble chair; base range has no dates"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts; sub_area is our grouping",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Glocknerbahn"
+  },
+  {
+   "num": 15,
+   "name": "trassXpress",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 943,
+   "top_m": 1901,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 2847,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 8,
+   "ride_min": 8.7,
+   "year_built": 2007,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90340/"
+   ],
+   "skiresort_id": "l90340",
+   "notes": [
+    "valley lift Schüttdorf/Trass; planned 4 Dec - 4 Apr"
+   ],
+   "confirm": true,
+   "confirm_note": "dates marked planned on schmitten.at",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:trassXpress"
+  },
+  {
+   "num": 16,
+   "name": "Hahnkopflift",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 584,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 1972,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90351/"
+   ],
+   "skiresort_id": "l90351",
+   "notes": [
+    "T-bar; no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Hahnkopflift"
+  },
+  {
+   "num": 17,
+   "name": "Kapellenbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1728,
+   "top_m": 1964,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 935,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 8,
+   "ride_min": 3.2,
+   "year_built": 2026,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": true,
+   "replaces": "Kapellenbahn 4-seat chair (2001)",
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l114353/"
+   ],
+   "skiresort_id": "l114353",
+   "notes": [
+    "NEW 2026/27: 8-seat bubble chair with seat heating, replaces the 4-seat Kapellenbahn of 2001. schmitten.at lists it as no. 17 with 09:00-16:00 and no date or 'new' note"
+   ],
+   "confirm": true,
+   "confirm_note": "opening of the new lift not stated by operator; press says December start; sub_area is our grouping",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Kapellenbahn"
+  },
+  {
+   "num": 19,
+   "name": "Fallegglift",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 329,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 2011,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90357/"
+   ],
+   "skiresort_id": "l90357",
+   "notes": [
+    "T-bar; no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Fallegglift"
+  },
+  {
+   "num": 20,
+   "name": "Osthanglift",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 534,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 2019,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l107954/"
+   ],
+   "skiresort_id": "l107954",
+   "notes": [
+    "T-bar; no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Osthanglift"
+  },
+  {
+   "num": 21,
+   "name": "Schmiedhoflift",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 371,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 1982,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90355/"
+   ],
+   "skiresort_id": "l90355",
+   "notes": [
+    "T-bar; no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Schmiedhoflift"
+  },
+  {
+   "num": 22,
+   "name": "Hochmaisbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1188,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": null,
+   "year_built": 2005,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90333/"
+   ],
+   "skiresort_id": "l90333",
+   "notes": [
+    "no dates on the page"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read); hours given without dates on schmitten.at; season window 4 Dec - 4 Apr is the area window, 4 Apr taken from dated lifts",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Hochmaisbahn"
+  },
+  {
+   "num": 23,
+   "name": "Bambilift",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 83,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": null,
+   "manufacturer": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": "Fri, Sat, Sun",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90347/"
+   ],
+   "skiresort_id": "l90347",
+   "notes": [
+    "rope tow for children; closed Fri, Sat, Sun (operator)"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read)",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Bambilift"
+  },
+  {
+   "num": 24,
+   "name": "Schmidolins Zauberteppich",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "carpet",
+   "type_letter": "m",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 120,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 2009,
+   "manufacturer": "Sunkid",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l106041/"
+   ],
+   "skiresort_id": "l106041",
+   "notes": [
+    "covered moving carpet"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read)",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Schmidolins Zauberteppich"
+  },
+  {
+   "num": 25,
+   "name": "Enzianlift",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 100,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": null,
+   "manufacturer": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": "Fri, Sat",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90346/"
+   ],
+   "skiresort_id": "l90346",
+   "notes": [
+    "rope tow for children; closed Fri and Sat (operator)"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read)",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Enzianlift"
+  },
+  {
+   "num": 26,
+   "name": "Ebenbergbahn",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 680,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 2,
+   "ride_min": null,
+   "year_built": 2000,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "closed_days": "Sun, Mon",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l90334/"
+   ],
+   "skiresort_id": "l90334",
+   "notes": [
+    "fixed-grip; closed Sun and Mon (operator)"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read)",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Ebenbergbahn"
+  },
+  {
+   "num": 27,
+   "name": "Schmidolins Drachentunnel",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "carpet",
+   "type_letter": "m",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 69,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 2012,
+   "manufacturer": "Sunkid",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l106042/"
+   ],
+   "skiresort_id": "l106042",
+   "notes": [
+    "covered moving carpet"
+   ],
+   "confirm": true,
+   "confirm_note": "base/top altitude and ride time not found (skiresort.com lift page not read)",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:Schmidolins Drachentunnel"
+  },
+  {
+   "num": 28,
+   "name": "zellamseeXpress II (Winkelstation - Salersbachköpfl)",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1120,
+   "top_m": 1920,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 2883,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 10,
+   "ride_min": 8.8,
+   "year_built": 2016,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-11",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l101510/"
+   ],
+   "skiresort_id": "l101510",
+   "notes": [
+    "Viehhofen-side valley lift, upper section; planned from 11 Dec"
+   ],
+   "confirm": true,
+   "confirm_note": "dates marked planned on schmitten.at",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:zellamseeXpress II (Winkelstation - Salersbachköpfl)"
+  },
+  {
+   "num": 29,
+   "name": "zellamseeXpress I (Viehhofen - Winkelstation)",
+   "sub_area": "Schmittenhöhe",
+   "region": "Zell am See",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 865,
+   "top_m": 1120,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 533,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 10,
+   "ride_min": 2.7,
+   "year_built": 2019,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-11",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "closed_days": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.schmitten.at/en/openinghours",
+   "sources": [
+    "https://www.schmitten.at/en/openinghours",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/ski-lifts/l102536/"
+   ],
+   "skiresort_id": "l102536",
+   "notes": [
+    "Viehhofen-side valley lift, lower section; planned from 11 Dec"
+   ],
+   "confirm": true,
+   "confirm_note": "dates marked planned on schmitten.at",
+   "key": "zell-am-see-kaprun:Schmittenhöhe:zellamseeXpress I (Viehhofen - Winkelstation)"
+  },
+  {
+   "num": null,
+   "name": "Gletschershuttle",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "funicular",
+   "type_letter": "f",
+   "official_type": null,
+   "base_m": 2928,
+   "top_m": 3029,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 257,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 30,
+   "ride_min": 1.0,
+   "year_built": 1990,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": "15:15",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89041/"
+   ],
+   "skiresort_id": "l89041",
+   "notes": [
+    "Funicular at the summit, 2928 - 3029 m"
+   ],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Gletschershuttle"
+  },
+  {
+   "num": null,
+   "name": "Gipfelbahn",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 2452,
+   "top_m": 3029,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 2200,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 60,
+   "ride_min": 8.0,
+   "year_built": 1981,
+   "manufacturer": "Waagner Biro",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "closed": [],
+   "last_ascent": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89042/"
+   ],
+   "skiresort_id": "l89042",
+   "notes": [
+    "Summit cable car to TOP OF SALZBURG 3029 m; sightseeing lift, open year-round"
+   ],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Gipfelbahn"
+  },
+  {
+   "num": null,
+   "name": "3K K-onnection",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1570,
+   "top_m": 1975,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 4310,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 32,
+   "ride_min": 9.1,
+   "year_built": 2019,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "16:15"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "k_onnection_section": 2,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l104485/"
+   ],
+   "skiresort_id": "l104485",
+   "notes": [
+    "K-ONNECTION section 2: tricable gondola Maiskogel top (1570) to Langwied (about 1975), opened 30 Nov 2019. Runs year-round for sightseeing. Operator hours page: 'open again 5 Dec as a shuttle to the Kitzsteinhorn'"
+   ],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; 'reopens 5 Dec' on the operator page; no end date found; skiing on Maiskogel expected from 12 Dec",
+   "key": "zell-am-see-kaprun:K-ONNECTION:3K K-onnection"
+  },
+  {
+   "num": null,
+   "name": "Gletscherjet 1",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 911,
+   "top_m": 1978,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 2508,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 24,
+   "ride_min": 7.5,
+   "year_built": 2001,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:15",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "08:15",
+     "time": "16:45"
+    }
+   ],
+   "closed": [],
+   "last_ascent": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89034/"
+   ],
+   "skiresort_id": "l89034",
+   "notes": [
+    "Funitel from the Kitzsteinhorn valley station (911) to Langwied; also the alternative glacier access (own base 6 km from Kaprun town)"
+   ],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Gletscherjet 1"
+  },
+  {
+   "num": null,
+   "name": "Gletscherjet 2",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1979,
+   "top_m": 2453,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1460,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 15,
+   "ride_min": 4.5,
+   "year_built": 2002,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": "16:00",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89035/"
+   ],
+   "skiresort_id": "l89035",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Gletscherjet 2"
+  },
+  {
+   "num": null,
+   "name": "Gletscherjet 4",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 2628,
+   "top_m": 2926,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1150,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 10,
+   "ride_min": 4.2,
+   "year_built": 2015,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:40"
+    }
+   ],
+   "closed": [],
+   "last_ascent": "15:40",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l101509/"
+   ],
+   "skiresort_id": "l101509",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Gletscherjet 4"
+  },
+  {
+   "num": null,
+   "name": "MK Maiskogelbahn",
+   "sub_area": "Maiskogel",
+   "region": "Kaprun",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 768,
+   "top_m": 1570,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 3813,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 10,
+   "ride_min": 12.0,
+   "year_built": 2018,
+   "manufacturer": "Leitner",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "k_onnection_section": 1,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l99830/"
+   ],
+   "skiresort_id": "l99830",
+   "notes": [
+    "K-ONNECTION section 1: 10-seat gondola Kaprun (768) - Stanger mid station (1137) - Maiskogel (1570), two sections but one lift entry, opened Dec 2018. Operator hours page: reopens 5 Dec as shuttle; skiing expected from 12 Dec"
+   ],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; 'reopens 5 Dec' on the operator page; no end date found; skiing on Maiskogel expected from 12 Dec",
+   "key": "zell-am-see-kaprun:Maiskogel:MK Maiskogelbahn"
+  },
+  {
+   "num": null,
+   "name": "Panoramabahn",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 929,
+   "top_m": 1978,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 2548,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 8,
+   "ride_min": 7.5,
+   "year_built": 1991,
+   "manufacturer": "Doppelmayr",
+   "opens": "08:15",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "08:15",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89039/"
+   ],
+   "skiresort_id": "l89039",
+   "notes": [
+    "Gondola from the Kaprun valley side (929) to Langwied (1978), the older glacier access"
+   ],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Panoramabahn"
+  },
+  {
+   "num": null,
+   "name": "Gletscherjet 3",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2448,
+   "top_m": 2628,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1010,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 8,
+   "ride_min": 3.7,
+   "year_built": 2015,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:40"
+    }
+   ],
+   "closed": [],
+   "last_ascent": "15:40",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l101508/"
+   ],
+   "skiresort_id": "l101508",
+   "notes": [
+    "One installation with alternating 8-seat chairs and 10-seat gondolas (seat heating); typed chair, operator groups it with the Gletscherjet gondolas"
+   ],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Gletscherjet 3"
+  },
+  {
+   "num": null,
+   "name": "Schmiedingerbahn",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2530,
+   "top_m": 2775,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 721,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 8,
+   "ride_min": 2.7,
+   "year_built": 2016,
+   "manufacturer": "Doppelmayr",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l103585/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l103585/"
+   ],
+   "skiresort_id": "l103585",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Schmiedingerbahn"
+  },
+  {
+   "num": null,
+   "name": "Kristallbahn",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2265,
+   "top_m": 2678,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1820,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": 6.7,
+   "year_built": 2007,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89043/"
+   ],
+   "skiresort_id": "l89043",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Kristallbahn"
+  },
+  {
+   "num": null,
+   "name": "Almbahn",
+   "sub_area": "Maiskogel",
+   "region": "Kaprun",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1125,
+   "top_m": 1733,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 2206,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": 7.3,
+   "year_built": 2006,
+   "manufacturer": "Leitner",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89044/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89044/"
+   ],
+   "skiresort_id": "l89044",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; season start 12 Dec inferred from 'skiing expected to start December 12' on the Maiskogelbahn row; no end date found",
+   "key": "zell-am-see-kaprun:Maiskogel:Almbahn"
+  },
+  {
+   "num": null,
+   "name": "Sonnenkarbahn 1",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2414,
+   "top_m": 2673,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 759,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 6,
+   "ride_min": 2.8,
+   "year_built": 1997,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89032/"
+   ],
+   "skiresort_id": "l89032",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Sonnenkarbahn 1"
+  },
+  {
+   "num": null,
+   "name": "Langwiedbahn",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1976,
+   "top_m": 2453,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 1505,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 4,
+   "ride_min": 5.5,
+   "year_built": 1990,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89040/"
+   ],
+   "skiresort_id": "l89040",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Langwiedbahn"
+  },
+  {
+   "num": null,
+   "name": "Sonnenkarbahn 2",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2414,
+   "top_m": 2611,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 780,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": 2,
+   "ride_min": 5.7,
+   "year_built": 1987,
+   "manufacturer": "Doppelmayr",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89033/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89033/"
+   ],
+   "skiresort_id": "l89033",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Sonnenkarbahn 2"
+  },
+  {
+   "num": null,
+   "name": "Magnetköpflift",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": 2850,
+   "top_m": 2913,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 400,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": 2.5,
+   "year_built": 2015,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89030/"
+   ],
+   "skiresort_id": "l89030",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Magnetköpflift"
+  },
+  {
+   "num": null,
+   "name": "Maurerlift",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": 2627,
+   "top_m": 2875,
+   "altitude_source": "aggregator (skiresort.com)",
+   "length_m": 810,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": 4.2,
+   "year_built": 2012,
+   "manufacturer": "Doppelmayr",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89028/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89028/"
+   ],
+   "skiresort_id": "l89028",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Maurerlift"
+  },
+  {
+   "num": null,
+   "name": "Kitzlift 1",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1286,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 1995,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:45"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89024/"
+   ],
+   "skiresort_id": "l89024",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; altitude/ride time not read (skiresort.com lift page not fetched); season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Kitzlift 1"
+  },
+  {
+   "num": null,
+   "name": "Kitzlift 2",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1286,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 1995,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:45"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89025/"
+   ],
+   "skiresort_id": "l89025",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; altitude/ride time not read (skiresort.com lift page not fetched); season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Kitzlift 2"
+  },
+  {
+   "num": null,
+   "name": "Maisilift II",
+   "sub_area": "Maiskogel",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 532,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 2023,
+   "manufacturer": "Leitner",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l113507/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l113507/"
+   ],
+   "skiresort_id": "l113507",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; altitude/ride time not read (skiresort.com lift page not fetched); season start 12 Dec inferred from 'skiing expected to start December 12' on the Maiskogelbahn row; no end date found",
+   "key": "zell-am-see-kaprun:Maiskogel:Maisilift II"
+  },
+  {
+   "num": null,
+   "name": "Schneehasenlift",
+   "sub_area": "Kitzsteinhorn",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 280,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 2015,
+   "manufacturer": "Doppelmayr",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-10-10",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "15:30"
+    }
+   ],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89031/"
+   ],
+   "skiresort_id": "l89031",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "hours page gives times without dates; date range shown is the season window, so times may be current-day (autumn glacier) hours; altitude/ride time not read (skiresort.com lift page not fetched); season 10 Oct 2026 - 2 May 2027 is the Ski ALPIN CARD validity at Kitzsteinhorn (kitzsteinhorn.at/landing-pages/fall-skiing + search snippet), not a per-lift date",
+   "key": "zell-am-see-kaprun:Kitzsteinhorn:Schneehasenlift"
+  },
+  {
+   "num": null,
+   "name": "Maisilift I",
+   "sub_area": "Maiskogel",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 532,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 2009,
+   "manufacturer": "Leitner",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89047/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l89047/"
+   ],
+   "skiresort_id": "l89047",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; altitude/ride time not read (skiresort.com lift page not fetched); season start 12 Dec inferred from 'skiing expected to start December 12' on the Maiskogelbahn row; no end date found",
+   "key": "zell-am-see-kaprun:Maiskogel:Maisilift I"
+  },
+  {
+   "num": null,
+   "name": "Lechnerberglift 1",
+   "sub_area": "Lechnerberg",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 653,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 1994,
+   "manufacturer": "Doppelmayr",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l101017/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l101017/"
+   ],
+   "skiresort_id": "l101017",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; altitude/ride time not read (skiresort.com lift page not fetched); season start 18 Dec from the operator hours page ('skiing at Lechnerberg starts December 18'); no end date; beginner area in Kaprun town",
+   "key": "zell-am-see-kaprun:Lechnerberg:Lechnerberglift 1"
+  },
+  {
+   "num": null,
+   "name": "Lechnerberglift 2",
+   "sub_area": "Lechnerberg",
+   "region": "Kaprun",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 653,
+   "length_source": "aggregator (skiresort.com)",
+   "seats": null,
+   "ride_min": null,
+   "year_built": 1994,
+   "manufacturer": "Doppelmayr",
+   "opens": null,
+   "closes": [],
+   "closed": [],
+   "last_ascent": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "k_onnection_section": null,
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l101018/",
+   "sources": [
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.skiresort.com/en/ski-resort/kitzsteinhorn-maiskogel-kaprun/ski-lifts/l101018/"
+   ],
+   "skiresort_id": "l101018",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "not on the operator hours page: no hours found; altitude/ride time not read (skiresort.com lift page not fetched); season start 18 Dec from the operator hours page ('skiing at Lechnerberg starts December 18'); no end date; beginner area in Kaprun town",
+   "key": "zell-am-see-kaprun:Lechnerberg:Lechnerberglift 2"
+  }
+ ]
+}
