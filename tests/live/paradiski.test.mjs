@@ -20,6 +20,16 @@ test('Lumiplay feed (La Plagne): 297 rows, 77 lifts, 220 runs, ids as text, stat
   assert.deepEqual(P.paradiskiLumi(''), []); assert.deepEqual(P.paradiskiLumi('{"poi":[]}'), []); assert.deepEqual(P.paradiskiLumi('not json'), []);
 });
 
+test('Lumiplay feed, shape B as served from the evening of 6 Dec 2026 ({items, totals}): 556 pois, ids as text, both halves of Paradiski', () => {
+  const b = P.paradiskiLumi(fx('paradiski_lumiplay_dynamic_items.json'));
+  assert.equal(b.length, 556); assert.ok(b.every(x => x.src === 'lumi' && x.kind === '' && /^\d+$/.test(x.id)));
+  assert.equal(new Set(b.map(x => x.id)).size, 556);
+  assert.equal(b.filter(x => x.open === true).length, 28); assert.equal(b.filter(x => x.state === 'CLOSED' && x.open === false).length, 71); assert.equal(b.filter(x => x.state === 'OUT_OF_PERIOD' && x.open === false).length, 457);
+  assert.deepEqual(b[0], { src: 'lumi', kind: '', id: '3638', no: '', name: '', open: false, state: 'OUT_OF_PERIOD', hrs: '' });
+  const ids = new Set(b.map(x => x.id)); assert.ok(lumi.every(x => ids.has(x.id)), 'every id of shape A is also in shape B');
+  assert.deepEqual(P.paradiskiLumi({ items: [] }), []); assert.deepEqual(P.paradiskiLumi({ totals: [] }), []);
+});
+
 test('lesarcs.com page: 52 lifts and 115 runs in 5 sectors, closed before the season, opening times, lift type letters where the icon names one', () => {
   assert.equal(arcs.length, 167); assert.equal(arcs.filter(x => x.kind === 'lifts').length, 52); assert.equal(arcs.filter(x => x.kind === 'slopes').length, 115);
   assert.deepEqual([...new Set(arcs.map(x => x.valley))].sort(), ['ARC 1600', 'ARC 1800', 'ARC 2000', 'PEISEY-VALLANDRY', 'VILLAROGER']);
@@ -30,12 +40,16 @@ test('lesarcs.com page: 52 lifts and 115 runs in 5 sectors, closed before the se
   assert.deepEqual(P.paradiskiArcs(''), []); assert.deepEqual(P.paradiskiArcs('<html>maintenance</html>'), []);
 });
 
-test('the built area: every La Plagne lift and run id is on the Lumiplay feed', () => {
+test('the built area: every lift and run id is on the Lumiplay feed (both shapes for La Plagne, shape B for Les Arcs)', () => {
   const lid = new Set(lumi.filter(x => x.kind === 'lifts').map(x => x.id)), rid = new Set(lumi.filter(x => x.kind === 'slopes').map(x => x.id));
-  const wl = D.lifts.filter(l => l.id), wr = D.runs.filter(r => r.id);
-  assert.equal(wl.length, 69); assert.ok(wl.every(l => lid.has(l.id)), 'lift ids not on the feed: ' + wl.filter(l => !lid.has(l.id)).map(l => l.n));
-  assert.ok(wr.length >= 200); assert.ok(wr.every(r => rid.has(r.id)), 'run ids not on the feed');
-  assert.equal(new Set(wl.map(l => l.id)).size, 69, 'one map lift per id');
+  const all = new Set(P.paradiskiLumi(fx('paradiski_lumiplay_dynamic_items.json')).map(x => x.id));
+  const wl = D.lifts.filter(l => l.id), wr = D.runs.filter(r => r.id), A = new Set(Object.values(cfg.valleys).flat());
+  assert.ok(wl.length >= 100, 'lifts with an id: ' + wl.length);
+  assert.ok(wl.every(l => all.has(l.id)), 'lift ids not on the feed: ' + wl.filter(l => !all.has(l.id)).map(l => l.n));
+  assert.ok(wl.filter(l => !A.has(l.a)).every(l => lid.has(l.id)), 'La Plagne lift ids are on shape A too');
+  assert.ok(wr.length >= 200); assert.ok(wr.every(r => rid.has(r.id) && all.has(r.id)), 'run ids not on the feed');
+  assert.equal(new Set(wl.map(l => l.id)).size, wl.length, 'one map lift per id');
+  assert.ok(D.lifts.filter(l => A.has(l.a)).filter(l => !l.id).length <= 3, 'Les Arcs lifts without an id: ' + D.lifts.filter(l => A.has(l.a) && !l.id).map(l => l.n));
 });
 
 test('the built area: Les Arcs, Peisey-Vallandry and Villaroger lifts match the page by sector and name; nothing leaks onto La Plagne', () => {

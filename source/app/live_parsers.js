@@ -91,14 +91,18 @@ function match3v(rows,things,cfg){cfg=cfg||{};const valleyOf=new Map(),idx=new M
  return out}
 
 // Paradiski (La Plagne + Les Arcs): two sources, read once a day by the trip API only (plan section 7: both tourist offices' terms
-// restrict reuse). (1) La Plagne: the Lumiplay map feed .../map/<id>/dynamicPoiData, {poi:[{id, lifts:[{id, openingStatus, openings}],
-// trails:[...]}]}: rows {src:'lumi', kind, id} matched by the Lumiplay id (lifts_official lumiplan_id). The Les Arcs lifts are not in
-// that reply. (2) Les Arcs: the lesarcs.com page (server-rendered; per sector an accordion of li.LiveSkiLiftItem, data-item-type lift /
+// restrict reuse). (1) The Lumiplay map feed .../map/<id>/dynamicPoiData (two shapes, see paradiskiLumi): rows {src:'lumi', kind, id} matched by the Lumiplay id
+// (lifts_official lumiplan_id): La Plagne lifts and runs, and (shape B) the Les Arcs lifts too. (2) Les Arcs: the lesarcs.com page (server-rendered; per sector an accordion of li.LiveSkiLiftItem, data-item-type lift /
 // trail, name, opening times, LiveSkiLiftItem-status data-status): rows {src:'arcs', kind, valley: sector, name, type|diff}, matched by
 // sector + name (match3v). data-is-open is true on every trail even when closed: only data-status counts ("closed"; the value for an
 // open item was not seen yet, 6 Dec 2026, pre-season: "open" is read as open, anything else as no information).
 function paradiskiLumi(body){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
- const out=[];((j&&j.poi)||[]).forEach(s=>[['lifts','lifts'],['trails','slopes']].forEach(([k,kind])=>(s[k]||[]).forEach(it=>{
+ const out=[];
+ // shape B (served from 6 Dec 2026 evening): {items:[{id, openingStatus, operating}], totals}: one flat list of every poi of the map, La Plagne and
+ // Les Arcs, lifts and runs together; the kind is not in this reply (ids are unique across the map), so kind is ''. Shape A (earlier the same
+ // day): {poi:[{id, lifts:[...], trails:[...]}]}, La Plagne only, with the kind. The same URL has served both: read either.
+ if(j&&Array.isArray(j.items))j.items.forEach(it=>{if(it&&it.id!=null)out.push({src:'lumi',kind:'',id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:''})});
+ else((j&&j.poi)||[]).forEach(s=>[['lifts','lifts'],['trails','slopes']].forEach(([k,kind])=>(s[k]||[]).forEach(it=>{
   const t=(it.openings||[])[0];out.push({src:'lumi',kind,id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:typeof t==='string'?t:''})})));
  return out}
 const PD_ICON=[[/funicular|gondola|cabin|cable/,'g'],[/chairlift|chair/,'c'],[/carpet|tapis/,'m'],[/tow|drag|button|platter|surface|ski-?lift/,'s']];

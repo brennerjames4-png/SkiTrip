@@ -178,15 +178,72 @@ def assign_runs(R, reg, cfg):
     return n, gone
 
 
+ARCS_AREAS = {'Arc 1600', 'Arc 1800', 'Arc 2000', 'Peisey-Vallandry', 'Villaroger', 'Bourg-Saint-Maurice'}
+STATIC_ALIAS = {'Funiculaire Arc-en-Ciel (Les Arcs Express)': 'funiculaire'}
+
+
+def nrm(s):
+    import unicodedata, re
+    s = unicodedata.normalize('NFD', s or '').encode('ascii', 'ignore').decode().lower().replace('saint', 'st')
+    return re.sub(r'[^a-z0-9]+', '', s)
+
+
+def operator_lifts(L):
+    """Les Arcs lifts: the operator's Lumiplay id (lumiplan_id) and its own altitudes from research/lumiplay_static.json (staticPoiData),
+    replacing the terrain estimates; the shared id space of the dynamic feed then gives the live status of the Les Arcs lifts by id."""
+    st = load('lumiplay_static.json'); used = {str(o['operator_id']) for o in L['lifts'] if o.get('operator_id')}
+    n = 0; miss = []
+    for o in L['lifts']:
+        if o['sub_area'] not in ARCS_AREAS or o.get('operator_id'): continue
+        key = nrm(STATIC_ALIAS.get(o['name'], o['name']))
+        c = [x for x in st['lifts'] if nrm(x['name']) == key and str(x['id']) not in used]
+        if len(c) > 1 and o.get('top_m'): c.sort(key=lambda x: abs(x['arrivalAltitude'] - o['top_m']))
+        if not c: miss.append(o['name']); continue
+        x = c[0]; used.add(str(x['id']))
+        o['lumiplan_id'] = str(x['id']); n += 1
+        if o['name'].startswith('Funiculaire'):
+            continue     # the station altitudes of the funicular stay as researched (the feed's 805 / 1615 m are not the lift's own bottom and top on the map)
+        if (o.get('base_m'), o.get('top_m')) != (x['departureAltitude'], x['arrivalAltitude']) or o.get('length_m') != x['length']:
+            o['base_m_research'], o['top_m_research'] = o.get('base_m'), o.get('top_m')
+            o['base_m'], o['top_m'] = int(x['departureAltitude']), int(x['arrivalAltitude'])
+            if x['length']: o['length_m'] = int(x['length'])
+            o['altitude_source'] = f"operator Lumiplay staticPoiData id {x['id']} '{x['name']}' (departure {x['departureAltitude']:.0f}, arrival {x['arrivalAltitude']:.0f}, length {x['length']:.0f} m), checked 2026-12-06"
+            if 'terrain estimates' in (o.get('confirm_note') or ''): o['confirm'] = False; o['confirm_note'] = 'altitudes are the operator\'s own (Lumiplay staticPoiData)'
+    return n, miss
+
+
+FUNI_URL = 'https://www.lesarcs-peiseyvallandry.com/en/the-funicular'
+
+
+def verifier_fixes(L, H):
+    """D4 / D5 of VERIFY.md: the funicular's season (12 Dec 2026 to 25 Apr 2027, funicular page) and the Plan Bois hut's own phone."""
+    n = 0
+    for o in L['lifts']:
+        if o['name'].startswith('Funiculaire') and o['season'].get('to') != '2027-04-25':
+            o['season_research'] = o['season']
+            o['season'] = {'from': '2026-12-12', 'to': '2027-04-25', 'note': f'open from 12 December 2026 to 25 April 2027 ({FUNI_URL}, read 6 Dec 2026)'}
+            for c in o['closes']: c['from'], c['to'] = '2026-12-12', '2027-04-25'
+            if FUNI_URL not in o['sources']: o['sources'].append(FUNI_URL)
+            n += 1
+    for h in H['huts']:
+        if h['name'].startswith('Chalet du Plan Bois') and h.get('phone') != '+33 6 09 34 37 88':
+            h['phone_research'] = h.get('phone'); h['phone'] = '+33 6 09 34 37 88'
+            h['phone_note'] = "the hut's own number (its la-plagne.com page, reservations by phone); the earlier +33 4 79 07 82 82 is the Montchavin - Les Coches tourist office"; n += 1
+    return n
+
+
 def main():
     L = load('lifts_official.json')
     n1 = edit(L, L['lifts'], 'sub_area', LIFT_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')
     n1 += assign_osm(L)
     for o in L['lifts']:      # Lumiplay id of the La Plagne feed (operator_id) as lumiplan_id: build_region writes it to data.json "id"
         if o.get('operator_id') and o.get('lumiplan_id') != str(o['operator_id']): o['lumiplan_id'] = str(o['operator_id']); n1 += 1
+    n1b, miss = operator_lifts(L); n1 += n1b
+    if miss: print('operator_lifts: no Lumiplay lift for', miss)
     for o in L['lifts']:
         if o['name'] in RIDE_DOWN and not o.get('rideDown'):
             o['rideDown'] = True; o['rideDown_source'] = RIDE_DOWN[o['name']]; n1 += 1
+    H0 = load('huts.json'); n1 += verifier_fixes(L, H0); save('huts.json', H0)
     save('lifts_official.json', L)
     R = load('runs_official.json')
     n2 = edit(R, R['runs'] + R['parks'] + R['validation_runs'], 'sub_area', RUN_AREA, lambda r: r['sub_area'], 'sub_area names -> region.json areas')

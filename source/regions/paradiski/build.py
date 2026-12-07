@@ -12,6 +12,10 @@
    a "duplicate". "Montalbert" is both a gondola (363926740, the official lift's osm_id) and a drag lift (4295887, lower id): the
    drag lift took the gondola's place. As in Portes du Soleil, an aerialway that is no official lift's own osm_id but carries the
    name of a lift that has one is hidden from lift matching (logged as name-only).
+4. Two lifts called "Arpette" (Plagne Bellecote and Arc 1600). build_region.py writes lifts_official.json by looking up each built lift's
+   official row by NAME (the first row with that name), so the Arc 1600 Arpette got the La Plagne Arpette's first ride and season note.
+   After the build, rows with a repeated name are paired with the research rows of that name by nearest altitudes and `open` and
+   `season` are taken from the right one (VERIFY.md D2).
 Further local changes are added below as they are needed (see NOTES.md, Builder decisions)."""
 import sys, pathlib, copy
 SLUG = 'paradiski'
@@ -60,8 +64,24 @@ def setup():
     B.overpass = overpass
 
 
+def fix_duplicate_names():
+    import json
+    out = HERE / 'lifts_official.json'; built = json.loads(out.read_text()); res = json.loads((HERE / 'research' / 'lifts_official.json').read_text())['lifts']
+    names = {}
+    for r in built['lifts']: names[r['n']] = names.get(r['n'], 0) + 1
+    fixed = 0
+    for r in built['lifts']:
+        if names[r['n']] < 2: continue
+        c = [o for o in res if o['name'] == r['n'] and o.get('base_m') is not None]
+        o = min(c, key=lambda o: abs(o['base_m'] - r['bottom']) + abs(o['top_m'] - r['top']))
+        op = o.get('opens'); op = op if isinstance(op, str) or op is None else next((x['time'] for x in op if x and x.get('time')), None)
+        if (r['open'], r['season']) != (op, o.get('season')): r['open'], r['season'] = op, o.get('season'); fixed += 1
+    out.write_text(json.dumps(built, ensure_ascii=False, indent=1) + '\n'); print(f'fix_duplicate_names: {fixed} rows')
+
+
 if __name__ == '__main__':
     setup()
     import build_region as B
     sys.argv = ['build_region.py', SLUG] + [a for a in sys.argv[1:] if a.startswith('--')]
     B.main()
+    fix_duplicate_names()

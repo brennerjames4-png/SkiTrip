@@ -254,14 +254,18 @@ function match3v(rows,things,cfg){cfg=cfg||{};const valleyOf=new Map(),idx=new M
  return out}
 
 // Paradiski (La Plagne + Les Arcs): two sources, read once a day by the trip API only (plan section 7: both tourist offices' terms
-// restrict reuse). (1) La Plagne: the Lumiplay map feed .../map/<id>/dynamicPoiData, {poi:[{id, lifts:[{id, openingStatus, openings}],
-// trails:[...]}]}: rows {src:'lumi', kind, id} matched by the Lumiplay id (lifts_official lumiplan_id). The Les Arcs lifts are not in
-// that reply. (2) Les Arcs: the lesarcs.com page (server-rendered; per sector an accordion of li.LiveSkiLiftItem, data-item-type lift /
+// restrict reuse). (1) The Lumiplay map feed .../map/<id>/dynamicPoiData (two shapes, see paradiskiLumi): rows {src:'lumi', kind, id} matched by the Lumiplay id
+// (lifts_official lumiplan_id): La Plagne lifts and runs, and (shape B) the Les Arcs lifts too. (2) Les Arcs: the lesarcs.com page (server-rendered; per sector an accordion of li.LiveSkiLiftItem, data-item-type lift /
 // trail, name, opening times, LiveSkiLiftItem-status data-status): rows {src:'arcs', kind, valley: sector, name, type|diff}, matched by
 // sector + name (match3v). data-is-open is true on every trail even when closed: only data-status counts ("closed"; the value for an
 // open item was not seen yet, 6 Dec 2026, pre-season: "open" is read as open, anything else as no information).
 function paradiskiLumi(body){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
- const out=[];((j&&j.poi)||[]).forEach(s=>[['lifts','lifts'],['trails','slopes']].forEach(([k,kind])=>(s[k]||[]).forEach(it=>{
+ const out=[];
+ // shape B (served from 6 Dec 2026 evening): {items:[{id, openingStatus, operating}], totals}: one flat list of every poi of the map, La Plagne and
+ // Les Arcs, lifts and runs together; the kind is not in this reply (ids are unique across the map), so kind is ''. Shape A (earlier the same
+ // day): {poi:[{id, lifts:[...], trails:[...]}]}, La Plagne only, with the kind. The same URL has served both: read either.
+ if(j&&Array.isArray(j.items))j.items.forEach(it=>{if(it&&it.id!=null)out.push({src:'lumi',kind:'',id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:''})});
+ else((j&&j.poi)||[]).forEach(s=>[['lifts','lifts'],['trails','slopes']].forEach(([k,kind])=>(s[k]||[]).forEach(it=>{
   const t=(it.openings||[])[0];out.push({src:'lumi',kind,id:String(it.id),no:'',name:'',open:lumiOpen(it.openingStatus),state:it.openingStatus||'',hrs:typeof t==='string'?t:''})})));
  return out}
 const PD_ICON=[[/funicular|gondola|cabin|cable/,'g'],[/chairlift|chair/,'c'],[/carpet|tapis/,'m'],[/tow|drag|button|platter|surface|ski-?lift/,'s']];
@@ -309,9 +313,9 @@ const LIVE_SOURCES = {
     read: async () => LiveParsers.les3vallees(await getText('https://www.les3vallees.com/en/live/lifts-and-trails-opening', { signal: AbortSignal.timeout(20000) })) },
   // Paradiski: La Plagne from Lumiplan's Lumiplay map feed (public JSON), Les Arcs / Peisey-Vallandry from the lesarcs.com live page.
   // Both tourist offices' terms restrict reuse, so (like Les 3 Vallées) it is read at most ONCE A DAY, after 09:45 Paris time, with
-  // one retry an hour after a failed try (liveDaily). Lumiplay 77 lifts + Arcs 52 lifts and 115 runs (6 Dec 2026, pre-season).
+  // one retry an hour after a failed try (liveDaily). Lumiplay 556 pois (La Plagne and Les Arcs, lifts and runs) + the Arcs page 52 lifts and 115 runs (6 Dec 2026, pre-season).
   paradiski: { every: 'daily', after: '09:45', tz: 'Europe/Paris', tries: 2, retryMin: 60,
-    ok: rows => rows.filter(x => x.src === 'lumi' && x.kind === 'lifts').length >= 60 && rows.filter(x => x.src === 'arcs' && x.kind === 'lifts').length >= 40,
+    ok: rows => rows.filter(x => x.src === 'lumi').length >= 250 && rows.filter(x => x.src === 'arcs' && x.kind === 'lifts').length >= 40,   // Lumiplay 556 rows (297 in the old shape)
     read: async () => {
       const sig = () => ({ signal: AbortSignal.timeout(20000) });
       const [l, a] = await Promise.all([getText(LUMI + 'e6302a83-ce5b-4717-bab8-4f282b1083d7/dynamicPoiData?lang=en', sig()), getText('https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts', sig())]);

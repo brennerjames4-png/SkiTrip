@@ -3205,8 +3205,8 @@
    "opens": "07:30",
    "closes": [
     {
-     "from": null,
-     "to": null,
+     "from": "2026-12-12",
+     "to": "2027-04-25",
      "opens": "07:30",
      "time": "21:00",
      "note": "single daily range shown on the lesarcs.com live page on 6 Dec 2026 (before opening); no date ranges given"
@@ -3214,9 +3214,9 @@
    ],
    "lunch_break": null,
    "season": {
-    "from": null,
-    "to": null,
-    "note": "funicular page showed \"Closed temporarily\" on 6 Dec 2026; no season dates found"
+    "from": "2026-12-12",
+    "to": "2027-04-25",
+    "note": "open from 12 December 2026 to 25 April 2027 (https://www.lesarcs-peiseyvallandry.com/en/the-funicular, read 6 Dec 2026)"
    },
    "days_note": "Departures every 30 min per lesarcs.com live page; first/last 07:30-21:00",
    "new_2026_27": false,
@@ -3225,7 +3225,8 @@
    "sources": [
     "https://www.lesarcs.com/en/practical-guide-les-arcs/ski-resorts-and-ski-lifts",
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/",
-    "https://www.lesarcs.com/en/funicular"
+    "https://www.lesarcs.com/en/funicular",
+    "https://www.lesarcs-peiseyvallandry.com/en/the-funicular"
    ],
    "notes": [
     "Station altitudes: Bourg-Saint-Maurice station is about 850 m, Arc 1600 about 1600 m (our knowledge, not read on an official page); DEM gave 809 m at the base"
@@ -3237,7 +3238,13 @@
    "ride_min_source": "https://www.lesarcs.com/en/funicular (Arc 1600 \"within 7 mn\")",
    "sub_area_research": "Bourg-Saint-Maurice - Arc 1600",
    "rideDown": true,
-   "rideDown_source": "Builder 7 Dec 2026: the funicular runs between Bourg-Saint-Maurice and Arc 1600 in both directions (lesarcs.com funicular page: every 30 min)"
+   "rideDown_source": "Builder 7 Dec 2026: the funicular runs between Bourg-Saint-Maurice and Arc 1600 in both directions (lesarcs.com funicular page: every 30 min)",
+   "lumiplan_id": "3862",
+   "season_research": {
+    "from": null,
+    "to": null,
+    "note": "funicular page showed \"Closed temporarily\" on 6 Dec 2026; no season dates found"
+   }
   },
   {
    "num": null,
@@ -3248,9 +3255,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1927,
-   "top_m": 2340,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2030,
+   "top_m": 2415,
+   "altitude_source": "operator Lumiplay staticPoiData id 3863 'ARPETTE.' (departure 2030, arrival 2415, length 1303 m), checked 2026-12-06",
    "length_m": 1303,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
@@ -3281,10 +3288,13 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
    "osm_id_research": 818116187,
-   "osm_id_note": "research gave 818116187, which is the Plagne Bellecôte Arpette (45.513 N 6.699 E); this one is the Arc 1600 chair (45.575 N 6.796 E)"
+   "osm_id_note": "research gave 818116187, which is the Plagne Bellecôte Arpette (45.513 N 6.699 E); this one is the Arc 1600 chair (45.575 N 6.796 E)",
+   "lumiplan_id": "3863",
+   "base_m_research": 1927,
+   "top_m_research": 2340
   },
   {
    "num": null,
@@ -3295,9 +3305,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1609,
-   "top_m": 2151,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1622,
+   "top_m": 2170,
+   "altitude_source": "operator Lumiplay staticPoiData id 3864 'CACHETTE.' (departure 1622, arrival 2170, length 1813 m), checked 2026-12-06",
    "length_m": 1813,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -3328,8 +3338,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3864",
+   "base_m_research": 1609,
+   "top_m_research": 2151
   },
   {
    "num": null,
@@ -3340,10 +3353,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1619,
-   "top_m": 2238,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 1547,
+   "base_m": 1628,
+   "top_m": 2272,
+   "altitude_source": "operator Lumiplay staticPoiData id 3865 'MONT BLANC.' (departure 1628, arrival 2272, length 1606 m), checked 2026-12-06",
+   "length_m": 1606,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3373,8 +3386,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3865",
+   "base_m_research": 1619,
+   "top_m_research": 2238
   },
   {
    "num": null,
@@ -3385,10 +3401,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 2005,
-   "top_m": 2374,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 1208,
+   "base_m": 2030,
+   "top_m": 2375,
+   "altitude_source": "operator Lumiplay staticPoiData id 3866 'CLOCHERET.' (departure 2030, arrival 2375, length 1207 m), checked 2026-12-06",
+   "length_m": 1207,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3418,8 +3434,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3866",
+   "base_m_research": 2005,
+   "top_m_research": 2374
   },
   {
    "num": null,
@@ -3430,9 +3449,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 1616,
-   "top_m": 1738,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1613,
+   "top_m": 1755,
+   "altitude_source": "operator Lumiplay staticPoiData id 3867 'COMBETTES.' (departure 1613, arrival 1755, length 500 m), checked 2026-12-06",
    "length_m": 500,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 3,
@@ -3463,8 +3482,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3867",
+   "base_m_research": 1616,
+   "top_m_research": 1738
   },
   {
    "num": null,
@@ -3475,10 +3497,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 1211,
-   "top_m": 1252,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 180,
+   "base_m": 1220,
+   "top_m": 1260,
+   "altitude_source": "operator Lumiplay staticPoiData id 3868 'MILLERETTE' (departure 1220, arrival 1260, length 176 m), checked 2026-12-06",
+   "length_m": 176,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3508,8 +3530,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3868",
+   "base_m_research": 1211,
+   "top_m_research": 1252
   },
   {
    "num": null,
@@ -3520,10 +3545,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 2072,
-   "top_m": 2228,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 720,
+   "base_m": 2085,
+   "top_m": 2230,
+   "altitude_source": "operator Lumiplay staticPoiData id 3869 'SNOWPARK' (departure 2085, arrival 2230, length 729 m), checked 2026-12-06",
+   "length_m": 729,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3553,8 +3578,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3869",
+   "base_m_research": 2072,
+   "top_m_research": 2228
   },
   {
    "num": null,
@@ -3565,10 +3593,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 1610,
-   "top_m": 1656,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 685,
+   "base_m": 1615,
+   "top_m": 1665,
+   "altitude_source": "operator Lumiplay staticPoiData id 3870 'TOMMELET' (departure 1615, arrival 1665, length 220 m), checked 2026-12-06",
+   "length_m": 220,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3598,8 +3626,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3870",
+   "base_m_research": 1610,
+   "top_m_research": 1656
   },
   {
    "num": null,
@@ -3610,10 +3641,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 1725,
-   "top_m": 1798,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 362,
+   "base_m": 1740,
+   "top_m": 1815,
+   "altitude_source": "operator Lumiplay staticPoiData id 3871 'VEZAILLE' (departure 1740, arrival 1815, length 349 m), checked 2026-12-06",
+   "length_m": 349,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3643,8 +3674,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3871",
+   "base_m_research": 1725,
+   "top_m_research": 1798
   },
   {
    "num": null,
@@ -3655,10 +3689,10 @@
    "type": "cable car",
    "type_letter": "g",
    "official_type": "Tram / aerial tramway",
-   "base_m": 1708,
-   "top_m": 1802,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": null,
+   "base_m": 1717,
+   "top_m": 1815,
+   "altitude_source": "operator Lumiplay staticPoiData id 3896 'DAHU' (departure 1717, arrival 1815, length 457 m), checked 2026-12-06",
+   "length_m": 457,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -3690,8 +3724,11 @@
    "notes": [
     "Evening/late hours on the operator page (village lift): closes after the ski lifts"
    ],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official; no length found (aggregator has none)"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3896",
+   "base_m_research": 1708,
+   "top_m_research": 1802
   },
   {
    "num": null,
@@ -3702,10 +3739,10 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Gondola",
-   "base_m": 1701,
-   "top_m": 2095,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 3478,
+   "base_m": 1707,
+   "top_m": 2108,
+   "altitude_source": "operator Lumiplay staticPoiData id 3897 'TRANSARC 1' (departure 1707, arrival 2108, length 1544 m), checked 2026-12-06",
+   "length_m": 1544,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 10,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3735,8 +3772,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3897",
+   "base_m_research": 1701,
+   "top_m_research": 2095
   },
   {
    "num": null,
@@ -3747,10 +3787,10 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Gondola",
-   "base_m": 2095,
-   "top_m": 2539,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 3478,
+   "base_m": 2108,
+   "top_m": 2540,
+   "altitude_source": "operator Lumiplay staticPoiData id 3898 'TRANSARC 2' (departure 2108, arrival 2540, length 1838 m), checked 2026-12-06",
+   "length_m": 1838,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 10,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -3780,8 +3820,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3898",
+   "base_m_research": 2095,
+   "top_m_research": 2539
   },
   {
    "num": null,
@@ -3792,9 +3835,9 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Gondola",
-   "base_m": 1702,
-   "top_m": 1817,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1707,
+   "top_m": 1826,
+   "altitude_source": "operator Lumiplay staticPoiData id 3899 'VILLARDS' (departure 1707, arrival 1826, length 573 m), checked 2026-12-06",
    "length_m": 573,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 8,
@@ -3827,8 +3870,11 @@
    "notes": [
     "Evening/late hours on the operator page (village lift): closes after the ski lifts"
    ],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3899",
+   "base_m_research": 1702,
+   "top_m_research": 1817
   },
   {
    "num": null,
@@ -3839,9 +3885,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1789,
-   "top_m": 2362,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1795,
+   "top_m": 2389,
+   "altitude_source": "operator Lumiplay staticPoiData id 3900 'CARRELEY.' (departure 1795, arrival 2389, length 1972 m), checked 2026-12-06",
    "length_m": 1972,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
@@ -3872,8 +3918,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3900",
+   "base_m_research": 1789,
+   "top_m_research": 2362
   },
   {
    "num": null,
@@ -3884,9 +3933,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1708,
-   "top_m": 2270,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1713,
+   "top_m": 2275,
+   "altitude_source": "operator Lumiplay staticPoiData id 3901 'VAGERE.' (departure 1713, arrival 2275, length 2121 m), checked 2026-12-06",
    "length_m": 2121,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
@@ -3917,8 +3966,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3901",
+   "base_m_research": 1708,
+   "top_m_research": 2270
   },
   {
    "num": null,
@@ -3929,9 +3981,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 1729,
-   "top_m": 2109,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1745,
+   "top_m": 2120,
+   "altitude_source": "operator Lumiplay staticPoiData id 3902 'CHARMETTOGER.' (departure 1745, arrival 2120, length 1580 m), checked 2026-12-06",
    "length_m": 1580,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -3962,8 +4014,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3902",
+   "base_m_research": 1729,
+   "top_m_research": 2109
   },
   {
    "num": null,
@@ -3974,9 +4029,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 1665,
-   "top_m": 1745,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1675,
+   "top_m": 1770,
+   "altitude_source": "operator Lumiplay staticPoiData id 3903 'JARDIN ALPIN' (departure 1675, arrival 1770, length 406 m), checked 2026-12-06",
    "length_m": 406,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -4007,8 +4062,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3903",
+   "base_m_research": 1665,
+   "top_m_research": 1745
   },
   {
    "num": null,
@@ -4019,10 +4077,10 @@
    "type": "magic carpet",
    "type_letter": "s",
    "official_type": "Magic carpet",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": null,
+   "base_m": 1703,
+   "top_m": 1706,
+   "altitude_source": "operator Lumiplay staticPoiData id 3905 '1ere GLISSE 1800' (departure 1703, arrival 1706, length 23 m), checked 2026-12-06",
+   "length_m": 23,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -4053,7 +4111,10 @@
    ],
    "notes": [],
    "confirm": true,
-   "confirm_note": "no length found (aggregator has none)"
+   "confirm_note": "no length found (aggregator has none)",
+   "lumiplan_id": "3905",
+   "base_m_research": null,
+   "top_m_research": null
   },
   {
    "num": null,
@@ -4064,10 +4125,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Rope tow",
-   "base_m": 1826,
-   "top_m": 1826,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": null,
+   "base_m": 1827,
+   "top_m": 1832,
+   "altitude_source": "operator Lumiplay staticPoiData id 3904 '1ers VIRAGES 1800' (departure 1827, arrival 1832, length 60 m), checked 2026-12-06",
+   "length_m": 60,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -4097,8 +4158,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official; no length found (aggregator has none)"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3904",
+   "base_m_research": 1826,
+   "top_m_research": 1826
   },
   {
    "num": null,
@@ -4109,9 +4173,9 @@
    "type": "cable car",
    "type_letter": "g",
    "official_type": "Tram / aerial tramway",
-   "base_m": 2674,
-   "top_m": 3131,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2670,
+   "top_m": 3210,
+   "altitude_source": "operator Lumiplay staticPoiData id 3949 'AIGUILLE ROUGE..' (departure 2670, arrival 3210, length 1067 m), checked 2026-12-06",
    "length_m": 1067,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 70,
@@ -4142,9 +4206,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3949",
+   "base_m_research": 2674,
+   "top_m_research": 3131
   },
   {
    "num": null,
@@ -4155,9 +4222,9 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Gondola",
-   "base_m": 2108,
-   "top_m": 2659,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2120,
+   "top_m": 2675,
+   "altitude_source": "operator Lumiplay staticPoiData id 3950 'VARET' (departure 2120, arrival 2675, length 1845 m), checked 2026-12-06",
    "length_m": 1845,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 8,
@@ -4188,9 +4255,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3950",
+   "base_m_research": 2108,
+   "top_m_research": 2659
   },
   {
    "num": null,
@@ -4201,9 +4271,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable bubble chairlift",
-   "base_m": 2187,
-   "top_m": 2510,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2145,
+   "top_m": 2540,
+   "altitude_source": "operator Lumiplay staticPoiData id 3952 'ARCABULLE' (departure 2145, arrival 2540, length 1870 m), checked 2026-12-06",
    "length_m": 1870,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
@@ -4234,9 +4304,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3952",
+   "base_m_research": 2187,
+   "top_m_research": 2510
   },
   {
    "num": null,
@@ -4247,10 +4320,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable bubble chairlift",
-   "base_m": 1831,
-   "top_m": 2281,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 2825,
+   "base_m": 1830,
+   "top_m": 2300,
+   "altitude_source": "operator Lumiplay staticPoiData id 3953 'PRE ST ESPRIT' (departure 1830, arrival 2300, length 2882 m), checked 2026-12-06",
+   "length_m": 2882,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -4280,9 +4353,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3953",
+   "base_m_research": 1831,
+   "top_m_research": 2281
   },
   {
    "num": null,
@@ -4293,10 +4369,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 2015,
-   "top_m": 2404,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 1032,
+   "base_m": 2020,
+   "top_m": 2410,
+   "altitude_source": "operator Lumiplay staticPoiData id 3954 'BOIS DE L'OURS.' (departure 2020, arrival 2410, length 1080 m), checked 2026-12-06",
+   "length_m": 1080,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -4326,9 +4402,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3954",
+   "base_m_research": 2015,
+   "top_m_research": 2404
   },
   {
    "num": null,
@@ -4339,9 +4418,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1835,
-   "top_m": 2320,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1829,
+   "top_m": 2316,
+   "altitude_source": "operator Lumiplay staticPoiData id 3955 'COMBORCIERE.' (departure 1829, arrival 2316, length 1623 m), checked 2026-12-06",
    "length_m": 1623,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -4372,9 +4451,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3955",
+   "base_m_research": 1835,
+   "top_m_research": 2320
   },
   {
    "num": null,
@@ -4385,10 +4467,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 2015,
-   "top_m": 2188,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 881,
+   "base_m": 2020,
+   "top_m": 2205,
+   "altitude_source": "operator Lumiplay staticPoiData id 3956 'MARMOTTES.' (departure 2020, arrival 2205, length 872 m), checked 2026-12-06",
+   "length_m": 872,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -4418,9 +4500,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3956",
+   "base_m_research": 2015,
+   "top_m_research": 2188
   },
   {
    "num": null,
@@ -4431,9 +4516,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 2255,
-   "top_m": 2518,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2245,
+   "top_m": 2540,
+   "altitude_source": "operator Lumiplay staticPoiData id 3957 'PLAGNETTES.' (departure 2245, arrival 2540, length 1333 m), checked 2026-12-06",
    "length_m": 1333,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -4464,9 +4549,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3957",
+   "base_m_research": 2255,
+   "top_m_research": 2518
   },
   {
    "num": null,
@@ -4477,9 +4565,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 2446,
-   "top_m": 2797,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2450,
+   "top_m": 2830,
+   "altitude_source": "operator Lumiplay staticPoiData id 3958 'GRAND COL.' (departure 2450, arrival 2830, length 1429 m), checked 2026-12-06",
    "length_m": 1429,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -4510,9 +4598,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3958",
+   "base_m_research": 2446,
+   "top_m_research": 2797
   },
   {
    "num": null,
@@ -4523,9 +4614,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 2139,
-   "top_m": 2474,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2130,
+   "top_m": 2495,
+   "altitude_source": "operator Lumiplay staticPoiData id 3959 'LANCHETTES' (departure 2130, arrival 2495, length 949 m), checked 2026-12-06",
    "length_m": 949,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -4556,9 +4647,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3959",
+   "base_m_research": 2139,
+   "top_m_research": 2474
   },
   {
    "num": null,
@@ -4569,9 +4663,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 2113,
-   "top_m": 2218,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2120,
+   "top_m": 2235,
+   "altitude_source": "operator Lumiplay staticPoiData id 3960 'ST JACQUES.' (departure 2120, arrival 2235, length 738 m), checked 2026-12-06",
    "length_m": 738,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 3,
@@ -4602,9 +4696,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3960",
+   "base_m_research": 2113,
+   "top_m_research": 2218
   },
   {
    "num": null,
@@ -4615,9 +4712,9 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 2138,
-   "top_m": 2151,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2120,
+   "top_m": 2155,
+   "altitude_source": "operator Lumiplay staticPoiData id 3961 'LAC DES COMBES' (departure 2120, arrival 2155, length 162 m), checked 2026-12-06",
    "length_m": 162,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
@@ -4648,9 +4745,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3961",
+   "base_m_research": 2138,
+   "top_m_research": 2151
   },
   {
    "num": null,
@@ -4661,9 +4761,9 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 2119,
-   "top_m": 2126,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2115,
+   "top_m": 2135,
+   "altitude_source": "operator Lumiplay staticPoiData id 3962 'RHODOS' (departure 2115, arrival 2135, length 105 m), checked 2026-12-06",
    "length_m": 105,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
@@ -4694,9 +4794,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3962",
+   "base_m_research": 2119,
+   "top_m_research": 2126
   },
   {
    "num": null,
@@ -4707,10 +4810,10 @@
    "type": "magic carpet",
    "type_letter": "s",
    "official_type": "Magic carpet",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": null,
+   "base_m": 2140,
+   "top_m": 2160,
+   "altitude_source": "operator Lumiplay staticPoiData id 3964 'ELDORADOR.' (departure 2140, arrival 2160, length 98 m), checked 2026-12-06",
+   "length_m": 98,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -4742,7 +4845,10 @@
    "notes": [],
    "confirm": true,
    "confirm_note": "no length found (aggregator has none)",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3964",
+   "base_m_research": null,
+   "top_m_research": null
   },
   {
    "num": null,
@@ -4753,10 +4859,10 @@
    "type": "magic carpet",
    "type_letter": "s",
    "official_type": "Magic carpet",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": null,
+   "base_m": 2180,
+   "top_m": 2190,
+   "altitude_source": "operator Lumiplay staticPoiData id 3965 'ETERLOU' (departure 2180, arrival 2190, length 140 m), checked 2026-12-06",
+   "length_m": 140,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -4788,7 +4894,10 @@
    "notes": [],
    "confirm": true,
    "confirm_note": "no length found (aggregator has none)",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3965",
+   "base_m_research": null,
+   "top_m_research": null
   },
   {
    "num": null,
@@ -4799,10 +4908,10 @@
    "type": "magic carpet",
    "type_letter": "s",
    "official_type": "Magic carpet",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": null,
+   "base_m": 2145,
+   "top_m": 2160,
+   "altitude_source": "operator Lumiplay staticPoiData id 3966 'FLAMME OLYMPIQUE' (departure 2145, arrival 2160, length 100 m), checked 2026-12-06",
+   "length_m": 100,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -4834,7 +4943,10 @@
    "notes": [],
    "confirm": true,
    "confirm_note": "no length found (aggregator has none)",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3966",
+   "base_m_research": null,
+   "top_m_research": null
   },
   {
    "num": null,
@@ -4845,10 +4957,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Rope tow",
-   "base_m": 2290,
-   "top_m": 2294,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 100,
+   "base_m": 2292,
+   "top_m": 2300,
+   "altitude_source": "operator Lumiplay staticPoiData id 3963 'PLAN VERT.' (departure 2292, arrival 2300, length 64 m), checked 2026-12-06",
+   "length_m": 64,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -4878,9 +4990,12 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3963",
+   "base_m_research": 2290,
+   "top_m_research": 2294
   },
   {
    "num": null,
@@ -4891,9 +5006,9 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Pulsed gondola (Cabriolet)",
-   "base_m": 2049,
-   "top_m": 2099,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2055,
+   "top_m": 2130,
+   "altitude_source": "operator Lumiplay staticPoiData id 3951 'CABRIOLET' (departure 2055, arrival 2130, length 239 m), checked 2026-12-06",
    "length_m": 239,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 16,
@@ -4926,9 +5041,12 @@
    "notes": [
     "Evening/late hours on the operator page (village lift): closes after the ski lifts"
    ],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official",
-   "sub_area_research": "Arc 2000 / Arc 1950"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "sub_area_research": "Arc 2000 / Arc 1950",
+   "lumiplan_id": "3951",
+   "base_m_research": 2049,
+   "top_m_research": 2099
   },
   {
    "num": null,
@@ -4939,9 +5057,9 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Gondola",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
+   "base_m": 1311,
+   "top_m": 1596,
+   "altitude_source": "operator Lumiplay staticPoiData id 3810 'TELEVILLAGE' (departure 1311, arrival 1596, length 775 m), checked 2026-12-06",
    "length_m": 775,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 10,
@@ -4978,7 +5096,10 @@
    "confirm": true,
    "confirm_note": "new lift status unconfirmed",
    "osm_id_research": null,
-   "osm_id_note": "OSM \"Lonzagne\" (ref 73), the Peisey-Nancroix to Plan Peisey gondola: the only gondola there; name differs, confirm"
+   "osm_id_note": "OSM \"Lonzagne\" (ref 73), the Peisey-Nancroix to Plan Peisey gondola: the only gondola there; name differs, confirm",
+   "lumiplan_id": "3810",
+   "base_m_research": null,
+   "top_m_research": null
   },
   {
    "num": null,
@@ -4989,10 +5110,10 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Gondola",
-   "base_m": 1562,
-   "top_m": 2112,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 2053,
+   "base_m": 1565,
+   "top_m": 2140,
+   "altitude_source": "operator Lumiplay staticPoiData id 3814 'VALLANDRY' (departure 1565, arrival 2140, length 2137 m), checked 2026-12-06",
+   "length_m": 2137,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 10,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5022,8 +5143,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3814",
+   "base_m_research": 1562,
+   "top_m_research": 2112
   },
   {
    "num": null,
@@ -5034,10 +5158,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1932,
-   "top_m": 2299,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 1498,
+   "base_m": 1935,
+   "top_m": 2330,
+   "altitude_source": "operator Lumiplay staticPoiData id 3811 'DERBY' (departure 1935, arrival 2330, length 1466 m), checked 2026-12-06",
+   "length_m": 1466,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5067,8 +5191,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3811",
+   "base_m_research": 1932,
+   "top_m_research": 2299
   },
   {
    "num": null,
@@ -5079,10 +5206,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1608,
-   "top_m": 2257,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 2369,
+   "base_m": 1615,
+   "top_m": 2280,
+   "altitude_source": "operator Lumiplay staticPoiData id 3812 'GRIZZLY' (departure 1615, arrival 2280, length 2271 m), checked 2026-12-06",
+   "length_m": 2271,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5112,8 +5239,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3812",
+   "base_m_research": 1608,
+   "top_m_research": 2257
   },
   {
    "num": null,
@@ -5124,10 +5254,10 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Detachable chairlift",
-   "base_m": 1609,
-   "top_m": 2078,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 2000,
+   "base_m": 1610,
+   "top_m": 2085,
+   "altitude_source": "operator Lumiplay staticPoiData id 3813 'PEISEY' (departure 1610, arrival 2085, length 1800 m), checked 2026-12-06",
+   "length_m": 1800,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 6,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5157,8 +5287,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3813",
+   "base_m_research": 1609,
+   "top_m_research": 2078
   },
   {
    "num": null,
@@ -5169,9 +5302,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 2021,
-   "top_m": 2178,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 2020,
+   "top_m": 2195,
+   "altitude_source": "operator Lumiplay staticPoiData id 3815 '2300' (departure 2020, arrival 2195, length 687 m), checked 2026-12-06",
    "length_m": 687,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -5202,8 +5335,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3815",
+   "base_m_research": 2021,
+   "top_m_research": 2178
   },
   {
    "num": null,
@@ -5214,9 +5350,9 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
-   "base_m": 1654,
-   "top_m": 1756,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
+   "base_m": 1665,
+   "top_m": 1760,
+   "altitude_source": "operator Lumiplay staticPoiData id 3816 'PARCHEY' (departure 1665, arrival 1760, length 302 m), checked 2026-12-06",
    "length_m": 302,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
@@ -5247,8 +5383,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3816",
+   "base_m_research": 1654,
+   "top_m_research": 1756
   },
   {
    "num": null,
@@ -5259,10 +5398,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": null,
+   "base_m": 2125,
+   "top_m": 2150,
+   "altitude_source": "operator Lumiplay staticPoiData id 3819 '1ER VIRAGES' (departure 2125, arrival 2150, length 125 m), checked 2026-12-06",
+   "length_m": 125,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -5293,7 +5432,10 @@
    ],
    "notes": [],
    "confirm": true,
-   "confirm_note": "no length found (aggregator has none)"
+   "confirm_note": "no length found (aggregator has none)",
+   "lumiplan_id": "3819",
+   "base_m_research": null,
+   "top_m_research": null
   },
   {
    "num": null,
@@ -5304,10 +5446,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 2014,
-   "top_m": 2067,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 264,
+   "base_m": 2027,
+   "top_m": 2080,
+   "altitude_source": "operator Lumiplay staticPoiData id 3817 'CABRI.' (departure 2027, arrival 2080, length 320 m), checked 2026-12-06",
+   "length_m": 320,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5337,8 +5479,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3817",
+   "base_m_research": 2014,
+   "top_m_research": 2067
   },
   {
    "num": null,
@@ -5349,10 +5494,10 @@
    "type": "magic carpet",
    "type_letter": "s",
    "official_type": "Magic carpet",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": null,
+   "base_m": 2129,
+   "top_m": 2137,
+   "altitude_source": "operator Lumiplay staticPoiData id 8681 '1ERE GLISSE' (departure 2129, arrival 2137, length 70 m), checked 2026-12-06",
+   "length_m": 70,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -5383,7 +5528,10 @@
    ],
    "notes": [],
    "confirm": true,
-   "confirm_note": "no length found (aggregator has none)"
+   "confirm_note": "no length found (aggregator has none)",
+   "lumiplan_id": "8681",
+   "base_m_research": null,
+   "top_m_research": null
   },
   {
    "num": null,
@@ -5394,10 +5542,10 @@
    "type": "gondola",
    "type_letter": "g",
    "official_type": "Gondola",
-   "base_m": 1201,
-   "top_m": 2120,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 2045,
+   "base_m": 1200,
+   "top_m": 2119,
+   "altitude_source": "operator Lumiplay staticPoiData id 72014 'VILLAROGER.' (departure 1200, arrival 2119, length 2242 m), checked 2026-12-06",
+   "length_m": 2242,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 10,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5427,8 +5575,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "72014",
+   "base_m_research": 1201,
+   "top_m_research": 2120
   },
   {
    "num": null,
@@ -5440,9 +5591,9 @@
    "type_letter": "c",
    "official_type": "Fixed-grip chairlift",
    "base_m": 2120,
-   "top_m": 2324,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 1043,
+   "top_m": 2346,
+   "altitude_source": "operator Lumiplay staticPoiData id 3975 'DROSET.' (departure 2120, arrival 2346, length 1045 m), checked 2026-12-06",
+   "length_m": 1045,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 4,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5472,8 +5623,11 @@
     "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/"
    ],
    "notes": [],
-   "confirm": true,
-   "confirm_note": "altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3975",
+   "base_m_research": 2120,
+   "top_m_research": 2324
   },
   {
    "num": null,
@@ -5484,10 +5638,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Surface lift",
-   "base_m": 1797,
-   "top_m": 1806,
-   "altitude_source": "terrain estimate (Copernicus DEM 90 m via Open-Meteo at the OSM line ends); no official altitude published",
-   "length_m": 264,
+   "base_m": 1800,
+   "top_m": 1850,
+   "altitude_source": "operator Lumiplay staticPoiData id 3978 'RHONAZ.' (departure 1800, arrival 1850, length 260 m), checked 2026-12-06",
+   "length_m": 260,
    "length_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
    "seats": 1,
    "seats_source": "https://www.skiresort.com/en/ski-resort/les-arcs-peisey-vallandry-paradiski/ski-lifts/ (aggregator)",
@@ -5511,8 +5665,11 @@
    "notes": [
     "Operator page shows no hours: \"access back to Villaroger only\""
    ],
-   "confirm": true,
-   "confirm_note": "no hours on the operator page; altitudes are terrain estimates, not official"
+   "confirm": false,
+   "confirm_note": "altitudes are the operator's own (Lumiplay staticPoiData)",
+   "lumiplan_id": "3978",
+   "base_m_research": 1797,
+   "top_m_research": 1806
   },
   {
    "num": null,
@@ -5523,10 +5680,10 @@
    "type": "drag",
    "type_letter": "s",
    "official_type": "Rope tow",
-   "base_m": null,
-   "top_m": null,
-   "altitude_source": null,
-   "length_m": null,
+   "base_m": 1431,
+   "top_m": 1440,
+   "altitude_source": "operator Lumiplay staticPoiData id 3979 'AZURE' (departure 1431, arrival 1440, length 40 m), checked 2026-12-06",
+   "length_m": 40,
    "length_source": null,
    "seats": null,
    "seats_source": null,
@@ -5559,7 +5716,10 @@
     "Not in the aggregator list (skiresort.com lists Tétras instead); rope tow at Villaroger per operator page"
    ],
    "confirm": true,
-   "confirm_note": "no length found (aggregator has none)"
+   "confirm_note": "no length found (aggregator has none)",
+   "lumiplan_id": "3979",
+   "base_m_research": null,
+   "top_m_research": null
   }
  ],
  "flags": {
