@@ -1,0 +1,280 @@
+{
+ "slug": "zell-am-see-kaprun",
+ "name": "Zell am See-Kaprun (Schmittenhöhe, Kitzsteinhorn glacier, Maiskogel, Lechnerberg)",
+ "shortName": "Zell am See-Kaprun",
+ "resortName": "Zell am See-Kaprun",
+ "headline": "Zell am See · Kaprun · Schmittenhöhe · Kitzsteinhorn",
+ "headlineShort": "Zell-Kaprun",
+ "placesText": "Zell am See-Kaprun in Salzburgerland: the Schmittenhöhe above Zell am See and the Kitzsteinhorn glacier with Maiskogel and Lechnerberg above Kaprun, two separate lift systems joined by bus 660",
+ "country": "AT",
+ "countries": [
+  "AT"
+ ],
+ "mapVersion": "zell-am-see-kaprun-v1",
+ "tz": "Europe/Vienna",
+ "currency": "EUR",
+ "origin": {
+  "lat": 47.2775,
+  "lon": 12.745
+ },
+ "bbox": {
+  "s": 47.17,
+  "w": 12.65,
+  "n": 47.385,
+  "e": 12.84
+ },
+ "hBase": 600,
+ "difficulty": "at",
+ "liftOpenDefault": "09:00",
+ "season": {
+  "start": "2026-10-10",
+  "end": "2027-05-02"
+ },
+ "avalanche": {
+  "source": "at-05",
+  "regionIds": [
+   "AT-05-10",
+   "AT-05-14"
+  ]
+ },
+ "weather": {
+  "lat": 47.32884,
+  "lon": 12.73845,
+  "elev": 1955,
+  "name": "Schmittenhöhe",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "areitXpress valley station (Schüttdorf, Zell am See)",
+    "role": "valley",
+    "lat": 47.3,
+    "lon": 12.7884,
+    "elev": 766,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of areitXpress, bottom end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "MK Maiskogelbahn valley station (Kaprun)",
+    "role": "valley",
+    "lat": 47.27374,
+    "lon": 12.75667,
+    "elev": 768,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of MK Maiskogelbahn, bottom end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "Gletscherjet 1 valley station (Kitzsteinhorn)",
+    "role": "valley",
+    "lat": 47.22898,
+    "lon": 12.72597,
+    "elev": 911,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Gletscherjet 1, bottom end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "Maiskogel (MK Maiskogelbahn top station)",
+    "role": "mid",
+    "lat": 47.25792,
+    "lon": 12.71518,
+    "elev": 1570,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of MK Maiskogelbahn, top end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "trassXpress top station (Schmittenhöhe)",
+    "role": "mid",
+    "lat": 47.32423,
+    "lon": 12.73688,
+    "elev": 1901,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of trassXpress, top end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "Langwied (Langwiedbahn base, Gletscherjet 1 top)",
+    "role": "mid",
+    "lat": 47.21986,
+    "lon": 12.69876,
+    "elev": 1976,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Langwiedbahn, bottom end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "Alpincenter (Gletscherjet 2 top station)",
+    "role": "mid",
+    "lat": 47.20917,
+    "lon": 12.68959,
+    "elev": 2453,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Gletscherjet 2, top end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "Schmittenhöhe (Schmittenhöhebahn top station)",
+    "role": "top",
+    "lat": 47.32884,
+    "lon": 12.73845,
+    "elev": 1955,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Schmittenhöhebahn, top end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "Kristallbahn top station (Kitzsteinhorn)",
+    "role": "top",
+    "lat": 47.20355,
+    "lon": 12.67722,
+    "elev": 2678,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Kristallbahn, top end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   },
+   {
+    "name": "Kitzsteinhorn summit (Gipfelbahn top station)",
+    "role": "top",
+    "lat": 47.18924,
+    "lon": 12.68517,
+    "elev": 3029,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Gipfelbahn, top end, as drawn in data.json (ODbL); altitude from the lift list at kitzsteinhorn.at / schmitten.at / skiresort.com (confirm)"
+   }
+  ]
+ },
+ "gmSuffix": "Zell am See, Salzburg, Austria",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 26000,
+  "rPhone": 48000,
+  "th": -0.45,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 1500,
+  "amp": 700,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Trass Abfahrt",
+  "from": "Zell am See",
+  "to": "Schmittenhöhe"
+ },
+ "areas": [
+  {
+   "name": "Schmittenhöhe",
+   "label": "Schmittenhöhe (Zell am See)",
+   "town": "Zell am See",
+   "dbName": "Schmittenhöhe",
+   "open": "2026-12-04",
+   "close": "2027-04-04",
+   "notes": "Planned season 4 Dec 2026 to 4 Apr 2027 (schmitten.at, all dates marked planned and snow dependent). The cityXpress and the Schmittenhöhebahn cable car start 10 and 11 Dec, the cable car ends 29 Mar. 4 Apr is the latest date on the operator's lift page, not a stated season end."
+  },
+  {
+   "name": "Kitzsteinhorn-Kaprun",
+   "label": "Kitzsteinhorn, Maiskogel and Lechnerberg (Kaprun)",
+   "town": "Kaprun",
+   "dbName": "Kitzsteinhorn-Kaprun",
+   "open": "2026-10-10",
+   "close": "2027-05-02",
+   "notes": "Kitzsteinhorn glacier from 10 Oct 2026 (snow dependent) to 2 May 2027 (the Ski ALPIN CARD validity and the Glacier Spring Festival; aggregators say up to 17 May). The MK Maiskogelbahn and 3K K-onnection run from 5 Dec as a shuttle to the glacier, skiing on Maiskogel from 12 Dec, Lechnerberg from 18 Dec; no end dates are published for them."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Schmittenhöhe",
+   "area": "Schmittenhöhe",
+   "town": "Zell am See",
+   "resort": "Zell am See-Kaprun"
+  },
+  {
+   "name": "Kitzsteinhorn",
+   "area": "Kitzsteinhorn-Kaprun",
+   "town": "Kaprun",
+   "resort": "Zell am See-Kaprun"
+  },
+  {
+   "name": "Maiskogel",
+   "area": "Kitzsteinhorn-Kaprun",
+   "town": "Kaprun",
+   "resort": "Zell am See-Kaprun"
+  },
+  {
+   "name": "Lechnerberg",
+   "area": "Kitzsteinhorn-Kaprun",
+   "town": "Kaprun",
+   "resort": "Zell am See-Kaprun"
+  }
+ ],
+ "showUnconfirmed": true,
+ "hidden": true,
+ "bookingTowns": [
+  {
+   "key": "zell-am-see",
+   "title": "Zell am See",
+   "subAreas": [
+    "Schmittenhöhe"
+   ],
+   "mapTown": "Zell am See",
+   "desc": "Zell am See is the lakeside town below the Schmittenhöhe, a wide open mountain of long blue and red runs with the lake in view and a few blacks, among them the Trass run of about 4 km straight down to the town. The cityXpress gondola and the Schmittenhöhebahn cable car start at the edge of town, and the areitXpress gondola from Schüttdorf, 2 km south, is the other way up. Après-ski is in the old town and at the huts on the mountain. The Kitzsteinhorn glacier is not lift-linked: it is a bus 660 ride to Kaprun (about 25 minutes) and on to the glacier valley station. The same Ski ALPIN CARD covers both areas and also Skicircus Saalbach, which is its own area on this map.",
+   "stays": [
+    {
+     "name": "Zell am See",
+     "booking": "Zell am See, Salzburg, Austria",
+     "airbnb": "Zell-am-See--Austria"
+    },
+    {
+     "name": "Schüttdorf",
+     "booking": "Schüttdorf, Zell am See, Salzburg, Austria",
+     "airbnb": "Sch%C3%BCttdorf--Austria"
+    }
+   ],
+   "levels": {
+    "B": 21,
+    "R": 39,
+    "K": 23,
+    "U": 15,
+    "P": 3,
+    "km": 62.1,
+    "lifts": 24,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   }
+  },
+  {
+   "key": "kaprun",
+   "title": "Kaprun",
+   "subAreas": [
+    "Kitzsteinhorn-Kaprun",
+    "Kitzsteinhorn",
+    "Maiskogel",
+    "Lechnerberg"
+   ],
+   "mapTown": "Kaprun",
+   "desc": "Kaprun is the village at the foot of the glacier side. The MK Maiskogelbahn gondola leaves from the village centre up to the family-friendly Maiskogel, and the 3K K-onnection gondola carries on from there to the Kitzsteinhorn glacier (about 12 km of lift in all), so you can ski the glacier without a bus. The glacier, with its Gipfelwelt 3000 summit at 3029 m, opens in October and runs into May and the steep Black Mamba is its black run. Bus K takes about 14 minutes from the Maiskogelbahn to the glacier valley station, and bus 660 goes to Zell am See and the Schmittenhöhe (about 25 minutes). Not lift-linked to Zell am See.",
+   "stays": [
+    {
+     "name": "Kaprun",
+     "booking": "Kaprun, Salzburg, Austria",
+     "airbnb": "Kaprun--Austria"
+    }
+   ],
+   "levels": {
+    "B": 39,
+    "R": 29,
+    "K": 14,
+    "U": 18,
+    "P": 0,
+    "km": 43.4,
+    "lifts": 23,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   }
+  }
+ ],
+ "tripPrice": {
+  "price": 155,
+  "pm": 40,
+  "currency": "EUR",
+  "unit": "per person a night, half board, double room",
+  "confirm": true,
+  "source": "https://www.its.de/ibe/hotel/vaya-zell-am-see-111hNZ/angebote",
+  "read": "2026-12-07",
+  "note": "Estimate from one dated sample read through a search summary (VAYA Zell am See, 11 to 18 Dec 2026, 7 nights half board, about EUR 153 per person a night; other hits about EUR 188 and from EUR 95), not a survey. Owner may replace."
+ },
+ "seasonNote": "Three windows, not one. Kitzsteinhorn glacier: from 10 Oct 2026, snow dependent, to 2 May 2027 (pass validity; aggregators say up to 17 May). Maiskogel: the MK Maiskogelbahn and 3K K-onnection run as a shuttle to the glacier from 5 Dec, skiing from 12 Dec; Lechnerberg from 18 Dec; no end dates published. Schmittenhöhe: planned 4 Dec 2026 to 4 Apr 2027 (every Schmitten date on schmitten.at is marked planned), the cityXpress from 10 Dec, the Schmittenhöhebahn cable car 11 Dec to 29 Mar. Hours per lift are on the lift cards: Schmitten lifts mostly 09:00 to 16:00 (main gondolas 08:30 to 16:30), Gletscherjet 1 from 08:15 to 16:45. Buses: line 660 Zell am See to Kaprun and the glacier (every 15 min 19 Dec to 4 Apr, 30 min otherwise; the sheet is valid from 22 May 2026), K and D in Kaprun, line 71 in Zell and the Schüttdorf shuttle (2024/25 and 2025/26 sheets only, 2026/27 not found). Free with a ski pass or the Ski ALPIN CARD; within Kaprun free for everyone. There is no live lift status for this area: both operators' imprints bar storing and passing on their data, and the Kitzsteinhorn status comes from a service whose robots file blocks it. Look at schmitten.at and kitzsteinhorn.at before you go.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Lift names, numbers (Schmittenhöhe 1 to 29), types, hours and opening dates are the operators' own (schmitten.at lift hours page, kitzsteinhorn.at hours page, 7 Dec 2026); altitudes, lengths and ride times are mostly from skiresort.com (an aggregator) and the Schmitten chairs and T-bars have none, so the terrain model gives their heights. Schmittenhöhe run numbers and names are the operator's; colours and lengths come from a hotel blog quoting the operator (hotel-schuetthof.at, 6 Nov 2026), so they are unconfirmed: six runs run in two colours (1, 2, 5, 8, 9, 15) and are drawn in their OpenStreetMap colours piece by piece. The Kitzsteinhorn does not publish run colours: they are OpenStreetMap's (OSM novice, the Austrian green, shows as blue). Run numbers repeat between the two operators (14 is the Trass at Schmitten and Black Mamba at Kitzsteinhorn). Trass: the map line is about 3.7 km against the operator's 'over 4 km'. The Gletschershuttle funicular, the Bambilift and the three magic carpets at Schmitten are not in OpenStreetMap and are not drawn. The glacier and Maiskogel gondolas (Gletscherjet 1, Panoramabahn, 3K K-onnection, MK Maiskogelbahn) are assumed to carry skiers down as well as up (unconfirmed). Zell am See and Kaprun are not lift-linked: the bus 660 time is one run's ride time plus half the wait. Skicircus Saalbach is a separate area; the Ski ALPIN CARD covers both. Terrain on the map is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved), a 30 m surface model. Slope gradients and sun hours are computed from the Austrian national laser elevation model: Altitudes: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DGM 1 m (CC BY 4.0), with the airborne laser scan data of the Austrian federal states (changed: gradients computed; wording to confirm). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors (ODbL). Avalanche bulletin: State of Salzburg, Salzburg Avalanche Warning Service, CC BY 4.0. Many huts open with the lifts or later, so call ahead."
+}
