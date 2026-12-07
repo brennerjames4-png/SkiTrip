@@ -1,0 +1,361 @@
+{
+ "slug": "mayrhofen",
+ "name": "Mayrhofen Mountopolis (Penken, Ahorn, Rastkogel, Eggalm)",
+ "shortName": "Mayrhofen",
+ "resortName": "Mayrhofen Mountopolis",
+ "headline": "Mayrhofen · Penken · Horberg · Finkenberg · Ahorn",
+ "headlineShort": "Mayrhofen",
+ "placesText": "Mayrhofen Mountopolis in the Zillertal: the Penken, Horberg, Finkenberg, Rastkogel and Eggalm side (one lift-linked area, entered from Mayrhofen, Finkenberg, Schwendau/Hippach and the Tux valley) and the separate Ahorn sector (its own gondola from Mayrhofen, reached by a short walk or ski bus)",
+ "country": "AT",
+ "countries": [
+  "AT"
+ ],
+ "mapVersion": "mayrhofen-v1",
+ "tz": "Europe/Vienna",
+ "currency": "EUR",
+ "origin": {
+  "lat": 47.165,
+  "lon": 11.795
+ },
+ "bbox": {
+  "s": 47.105,
+  "w": 11.675,
+  "n": 47.225,
+  "e": 11.905
+ },
+ "hBase": 500,
+ "difficulty": "at",
+ "liftOpenDefault": "08:00",
+ "season": {
+  "start": "2026-12-04",
+  "end": "2027-04-11"
+ },
+ "avalanche": {
+  "source": [
+   "euregio"
+  ],
+  "regionIds": [
+   "AT-07-15",
+   "AT-07-16",
+   "AT-07-23-01"
+  ]
+ },
+ "weather": {
+  "lat": 47.17596,
+  "lon": 11.81604,
+  "elev": 1993,
+  "name": "Penken (Kombibahn top)",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Penkenbahn valley station (Mayrhofen)",
+    "role": "valley",
+    "lat": 47.16342,
+    "lon": 11.86064,
+    "elev": 645,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/344469170"
+   },
+   {
+    "name": "Finkenberger Almbahn I valley station (Finkenberg)",
+    "role": "valley",
+    "lat": 47.1525,
+    "lon": 11.82217,
+    "elev": 878,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/29160845"
+   },
+   {
+    "name": "Horbergbahn valley station (Schwendau)",
+    "role": "valley",
+    "lat": 47.19056,
+    "lon": 11.85778,
+    "elev": 625,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/156215470"
+   },
+   {
+    "name": "Rastkogelbahn valley station (Vorderlanersbach)",
+    "role": "mid",
+    "lat": 47.16367,
+    "lon": 11.74311,
+    "elev": 1286,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/27337827"
+   },
+   {
+    "name": "Möslbahn valley station (Hochschwendberg, Hippach)",
+    "role": "mid",
+    "lat": 47.20592,
+    "lon": 11.8189,
+    "elev": 1394,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/6140938072"
+   },
+   {
+    "name": "Horbergbahn top station",
+    "role": "mid",
+    "lat": 47.18263,
+    "lon": 11.81048,
+    "elev": 1625,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/156215470"
+   },
+   {
+    "name": "Finkenberger Almbahn I top station",
+    "role": "mid",
+    "lat": 47.16215,
+    "lon": 11.80757,
+    "elev": 1767,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/29160845"
+   },
+   {
+    "name": "Kombibahn Penken top station (Penken)",
+    "role": "top",
+    "lat": 47.17596,
+    "lon": 11.81604,
+    "elev": 1993,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/97725127 (end node 1131342548); altitude 1993 m = the lift list's top altitude (skiresort.info, aggregator); Open-Meteo best_match answered 7 Dec 2026 (terrain height 1972 m)"
+   },
+   {
+    "name": "Rastkogelbahn top station",
+    "role": "top",
+    "lat": 47.18301,
+    "lon": 11.74555,
+    "elev": 2115,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/29159902"
+   },
+   {
+    "name": "Ahornbahn top station (Filzenboden)",
+    "role": "top",
+    "lat": 47.13656,
+    "lon": 11.8705,
+    "elev": 1968,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/way/31892248"
+   }
+  ]
+ },
+ "gmSuffix": "Mayrhofen, Tyrol, Austria",
+ "camera": {
+  "tx": -1700,
+  "tz": 250,
+  "r": 21000,
+  "rPhone": 48000,
+  "th": -0.45,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 1500,
+  "amp": 700,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Tappenalm",
+  "from": "Mayrhofen",
+  "to": "Penken"
+ },
+ "areas": [
+  {
+   "name": "Penken-Horberg",
+   "label": "Penken-Horberg (with Finkenberg, Rastkogel, Eggalm)",
+   "town": "Mayrhofen",
+   "dbName": "Penken-Horberg",
+   "open": "2026-12-04",
+   "close": "2027-04-11",
+   "notes": "Season 4 Dec 2026 to 11 Apr 2027 (Penkenbahn, Horbergbahn; the Mosl gondola 12 Dec to 4 Apr). Finkenberg, Rastkogel and Eggalm lift dates are not published per lift: the main season is used (unconfirmed)."
+  },
+  {
+   "name": "Ahorn",
+   "label": "Ahorn",
+   "town": "Mayrhofen",
+   "dbName": "Ahorn",
+   "open": "2026-12-12",
+   "close": "2027-04-04",
+   "notes": "Own gondola from the village, not lift-linked to Penken. Ahornbahn 12 Dec 2026 to 4 Apr 2027, first ride 07:30."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Penken-Horberg",
+   "area": "Penken-Horberg",
+   "town": "Mayrhofen",
+   "resort": "Mayrhofen"
+  },
+  {
+   "name": "Finkenberg",
+   "area": "Penken-Horberg",
+   "town": "Finkenberg",
+   "resort": "Mayrhofen"
+  },
+  {
+   "name": "Rastkogel",
+   "area": "Penken-Horberg",
+   "town": "Mayrhofen",
+   "resort": "Mayrhofen"
+  },
+  {
+   "name": "Eggalm",
+   "area": "Penken-Horberg",
+   "town": "Mayrhofen",
+   "resort": "Mayrhofen"
+  },
+  {
+   "name": "Ahorn",
+   "area": "Ahorn",
+   "town": "Mayrhofen",
+   "resort": "Mayrhofen"
+  },
+  {
+   "name": "Penken",
+   "area": "Penken-Horberg",
+   "town": "Mayrhofen",
+   "resort": "Mayrhofen",
+   "liftsOnly": true
+  },
+  {
+   "name": "Horberg",
+   "area": "Penken-Horberg",
+   "town": "Hippach",
+   "resort": "Mayrhofen",
+   "liftsOnly": true
+  },
+  {
+   "name": "Mayrhofen",
+   "area": "Penken-Horberg",
+   "town": "Mayrhofen",
+   "resort": "Mayrhofen",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  },
+  {
+   "name": "Hippach/Schwendau",
+   "area": "Penken-Horberg",
+   "town": "Hippach",
+   "resort": "Mayrhofen",
+   "liftsOnly": true,
+   "note": "town-spot spelling (Horberg base)"
+  },
+  {
+   "name": "Vorderlanersbach",
+   "area": "Penken-Horberg",
+   "town": "Vorderlanersbach",
+   "resort": "Mayrhofen",
+   "liftsOnly": true,
+   "note": "town-spot spelling (Tux side lift base, owner question Q5)"
+  },
+  {
+   "name": "Lanersbach",
+   "area": "Penken-Horberg",
+   "town": "Lanersbach",
+   "resort": "Mayrhofen",
+   "liftsOnly": true,
+   "note": "town-spot spelling (Tux side lift base, owner question Q5)"
+  }
+ ],
+ "showUnconfirmed": true,
+ "hidden": true,
+ "bookingTowns": [
+  {
+   "key": "mayrhofen",
+   "title": "Mayrhofen",
+   "subAreas": [
+    "Penken-Horberg",
+    "Finkenberg",
+    "Rastkogel",
+    "Eggalm",
+    "Penken",
+    "Horberg",
+    "Ahorn",
+    "Mayrhofen"
+   ],
+   "mapTown": "Mayrhofen",
+   "levels": {
+    "B": 33,
+    "R": 50,
+    "K": 12,
+    "U": 5,
+    "P": 0,
+    "km": 125.0,
+    "lifts": 43,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Mayrhofen is the Zillertal's big ski village: the Penken gondola leaves from the edge of the village centre and the Ahorn gondola a short walk away, so you can ski two different mountains from the same bed. Mostly red and blue slopes with a fair share of blacks, a snow park on the Penken, and the liveliest apres-ski in the valley (the Ice Bar at the Penken gondola, then the bars along the main street). Penken and Ahorn are not joined on the mountain: going between them means a short walk or the free ski bus through the village.",
+   "stays": [
+    {
+     "name": "Mayrhofen",
+     "booking": "Mayrhofen, Tyrol, Austria",
+     "airbnb": "Mayrhofen--Austria"
+    }
+   ]
+  },
+  {
+   "key": "finkenberg",
+   "title": "Finkenberg",
+   "subAreas": [
+    "Penken-Horberg",
+    "Finkenberg",
+    "Rastkogel",
+    "Eggalm",
+    "Penken",
+    "Horberg"
+   ],
+   "mapTown": "Finkenberg",
+   "levels": {
+    "B": 31,
+    "R": 53,
+    "K": 10,
+    "U": 5,
+    "P": 0,
+    "km": 113.4,
+    "lifts": 37,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Finkenberg is a quieter village a few minutes' bus ride from Mayrhofen, with its own gondola straight onto the Penken side and the same lift network (Penken, Horberg, Rastkogel and Eggalm) from the top. It does not reach Ahorn on the mountain: that is a trip back through Mayrhofen.",
+   "stays": [
+    {
+     "name": "Finkenberg",
+     "booking": "Finkenberg, Tyrol, Austria",
+     "airbnb": "Finkenberg--Austria"
+    }
+   ]
+  },
+  {
+   "key": "hippach",
+   "title": "Hippach / Schwendau",
+   "subAreas": [
+    "Penken-Horberg",
+    "Finkenberg",
+    "Rastkogel",
+    "Eggalm",
+    "Penken",
+    "Horberg",
+    "Hippach/Schwendau"
+   ],
+   "mapTown": "Hippach",
+   "levels": {
+    "B": 31,
+    "R": 53,
+    "K": 10,
+    "U": 5,
+    "P": 0,
+    "km": 113.4,
+    "lifts": 37,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Hippach and Schwendau are the two villages just north of Mayrhofen: the Horberg gondola starts in Schwendau and the Mosl gondola above Hippach, both onto the Penken side, with a few bars and apres-ski places around the Horberg base. Booking.com and Airbnb searches for Hippach alone can return few places: try Schwendau as well. Ahorn is across Mayrhofen, not on the mountain.",
+   "stays": [
+    {
+     "name": "Hippach",
+     "booking": "Hippach, Tyrol, Austria",
+     "airbnb": "Hippach--Austria"
+    }
+   ]
+  }
+ ],
+ "seasonNote": "Season 4 Dec 2026 to 11 Apr 2027 for the Penken, Horberg, Finkenberg, Rastkogel and Eggalm side; the Mosl gondola and the Ahorn sector run 12 Dec 2026 to 4 Apr 2027. The operator may change dates with snow and demand. Lifts on the mountain are shown with the operator's general hours (8:30 to 16:00 until 24 Dec, then 8:00 to 16:00); per-lift hours and the order lifts open in are not published. No live lift or slope status is shown for Mayrhofen.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry; run numbers, colours and ski routes follow Mayrhofner Bergbahnen's official run list (mayrhofen.at) and the 2026/27 Zillertal 3000 piste map. Lift names, types and altitudes come from the lift list on skiresort.info (an aggregator: a few altitudes are off by 20 to 40 m against the terrain model); hours come from the operator's price and hours page and, for the Tux-Finkenberg gondolas, hintertuxergletscher.at. Run lengths are measured on the map (about), the operator's rounded figures are not shown where OSM names only part of a run. The sixteen magic carpets are not drawn. The Hintertux glacier is a separate area and is not included. Buses are the 2025/26 ski bus sheet (the 2026/27 sheet was not published): check the times locally. Terrain is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved); it is a 30 m surface model, so gradients are approximate. Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Many huts open with the lifts or later, so call ahead."
+}

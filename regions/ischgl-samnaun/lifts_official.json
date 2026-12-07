@@ -1,0 +1,1211 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Silvrettabahn",
+   "no": "A1",
+   "bottom": 1360,
+   "top": 2321,
+   "minutes": 11,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "08:30",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "08:30",
+     "close": "17:30"
+    }
+   ]
+  },
+  {
+   "n": "Zeblasbahn",
+   "no": "D2",
+   "bottom": 2416,
+   "top": 2791,
+   "minutes": 4.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Palinkopfbahn",
+   "no": "D1",
+   "bottom": 2413,
+   "top": 2853,
+   "minutes": 5.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Greitspitzbahn",
+   "no": "O1",
+   "bottom": 2458,
+   "top": 2872,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Viderjochbahn II",
+   "no": "O4",
+   "bottom": 2462,
+   "top": 2756,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Idjochbahn",
+   "no": "B3",
+   "bottom": 2302,
+   "top": 2763,
+   "minutes": 6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Flimjochbahn",
+   "no": "B2",
+   "bottom": 2298,
+   "top": 2752,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Paznauner Thayabahn",
+   "no": "E1",
+   "bottom": 1973,
+   "top": 2272,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Bodenalpbahn",
+   "no": "E3",
+   "bottom": 1834,
+   "top": 2150,
+   "minutes": 5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ]
+  },
+  {
+   "n": "Twinliner (Pendelbahn Samnaun-Ravaisch)",
+   "no": "L1",
+   "bottom": 1789,
+   "top": 2511,
+   "minutes": 5.7,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "08:15",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "08:15",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Alp Trider Sattelbahn",
+   "no": "N6",
+   "bottom": 2276,
+   "top": 2505,
+   "minutes": 3.4,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "08:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "08:30",
+     "close": "16:00"
+    }
+   ]
+  },
+  {
+   "n": "Flimsattelbahn",
+   "no": "N1",
+   "bottom": 2265,
+   "top": 2754,
+   "minutes": 9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Viderjochbahn I",
+   "no": "N4",
+   "bottom": 2266,
+   "top": 2609,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Visnitzbahn",
+   "no": "N2",
+   "bottom": 2261,
+   "top": 2633,
+   "minutes": 4.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ]
+  },
+  {
+   "n": "Mullerbahn",
+   "no": "M2",
+   "bottom": 2306,
+   "top": 2509,
+   "minutes": 3.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Grivaleabahn",
+   "no": "M1",
+   "bottom": 2314,
+   "top": 2657,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Gratbahn",
+   "no": "B8",
+   "bottom": 2307,
+   "top": 2625,
+   "minutes": 3.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Velillbahn",
+   "no": "B1",
+   "bottom": 2321,
+   "top": 2602,
+   "minutes": 4.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Luftseilbahn Samnaun-Ravaisch",
+   "no": "L2",
+   "bottom": 1790,
+   "top": 2510,
+   "minutes": 6,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "08:15",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "08:15",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Höllspitzbahn",
+   "no": "E2",
+   "bottom": 1994,
+   "top": 2639,
+   "minutes": 6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Blais Grondalift",
+   "no": "O2",
+   "bottom": 2456,
+   "top": 2598,
+   "minutes": 3.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Nachtweidebahn",
+   "no": "C4",
+   "bottom": 2089,
+   "top": 2446,
+   "minutes": 6.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Gampenbahn",
+   "no": "E4",
+   "bottom": 1924,
+   "top": 2848,
+   "minutes": 7.87,
+   "type": "c",
+   "open": "09:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:30",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Schwarzwasserlift",
+   "no": "G2",
+   "bottom": 1697,
+   "top": 1687,
+   "minutes": 4.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Höllkarbahn",
+   "no": "C2",
+   "bottom": 2141,
+   "top": 2468,
+   "minutes": 5.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Greitspitzlift",
+   "no": "B4",
+   "bottom": 2753,
+   "top": 2874,
+   "minutes": 3.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Velilleckbahn",
+   "no": "F1",
+   "bottom": 2048,
+   "top": 2620,
+   "minutes": 5.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Milolift",
+   "no": "N3",
+   "bottom": 2264,
+   "top": 2289,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Lange Wandbahn",
+   "no": "C5",
+   "bottom": 2221,
+   "top": 2853,
+   "minutes": 5.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Alp Trider Ecklift",
+   "no": "N5",
+   "bottom": 2377,
+   "top": 2510,
+   "minutes": 3.9,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:15"
+    }
+   ],
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Musellalift",
+   "no": "P1",
+   "bottom": 1840,
+   "top": 1920,
+   "minutes": 2.6,
+   "type": "s",
+   "open": "09:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:30",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:30",
+     "close": "16:00"
+    }
+   ],
+   "note": "Closed for lunch 12:00-13:00 (operator table: 09:30-12:00 and 13:00-16:00). The app shows one range, 09:30-16:00.",
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnenbahn",
+   "no": "B5",
+   "bottom": 2306,
+   "top": 2434,
+   "minutes": 2.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Pardatschgratbahn",
+   "no": "A2",
+   "bottom": 1365,
+   "top": 2616,
+   "minutes": 9.4,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "08:30",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "08:30",
+     "close": "17:30"
+    }
+   ]
+  },
+  {
+   "n": "Übungslift Velill",
+   "no": "B6",
+   "bottom": 2320,
+   "top": 2371,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Übungslift Viderböden",
+   "no": "B7",
+   "bottom": 2316,
+   "top": 2348,
+   "minutes": 1.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Übungslift Mathon",
+   "no": "G1",
+   "bottom": 1463,
+   "top": 1558,
+   "minutes": 2.7,
+   "type": "s",
+   "open": "10:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "10:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "10:00",
+     "close": "16:00"
+    }
+   ]
+  },
+  {
+   "n": "Piz Val Grondabahn",
+   "no": "E5",
+   "bottom": 2295,
+   "top": 2811.5,
+   "minutes": 5.4,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:00"
+    }
+   ]
+  },
+  {
+   "n": "Pardoramabahn",
+   "no": "F2",
+   "bottom": 1889,
+   "top": 2624,
+   "minutes": 5.4,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Sassgalunbahn",
+   "no": "C3",
+   "bottom": 2141,
+   "top": 2280,
+   "minutes": 1.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ]
+  },
+  {
+   "n": "Höllbodenbahn",
+   "no": "C1",
+   "bottom": 2141,
+   "top": 2379,
+   "minutes": 4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ]
+  },
+  {
+   "n": "Fimbabahn",
+   "no": "A3",
+   "bottom": 1371,
+   "top": 2321,
+   "minutes": 15.1,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02",
+    "note": "operator season, winter 26 Nov-27 Mar, spring 28 Mar-2 May"
+   },
+   "hours": [
+    {
+     "from": "2026-11-26",
+     "to": "2027-03-27",
+     "open": "08:30",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "open": "08:30",
+     "close": "17:30"
+    }
+   ]
+  }
+ ]
+}
