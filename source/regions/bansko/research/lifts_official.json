@@ -1,0 +1,791 @@
+{
+ "area": "bansko",
+ "checked": "2026-12-07",
+ "timezone": "Europe/Sofia",
+ "currency": "EUR (operator price page: all prices in euro)",
+ "method": "Operator pages banskoski.com (lifts-and-ski-slopes, prices, news incl. the 19 Dec 2026 opening article, map, gondola hours news; robots.txt allows all) for names, lengths, rise, capacity and hours. Operator gives NO altitudes and NO ride times: those come from remontees-mecaniques.net lift pages (third-party database) and are marked confirm. skiresort.com used for seats of drags, year, builder. No Overpass, no OSM.",
+ "count": {
+  "lifts_in_file": 14,
+  "by_type": {
+   "gondola": 1,
+   "chair": 9,
+   "drag": 4
+  },
+  "operator_lift_table_rows": 15,
+  "note": "operator table has 15 rows; the unnamed 412 m drag is Panitsa B, so 14 lifts. 13 are expected to run; Tsarna Mogila is listed closed. Plus 'other' moving carpets/people mover on the operator list (not itemised). Dobrinishte out."
+ },
+ "season": {
+  "operator_news": {
+   "opens": "2026-12-19",
+   "note": "Official opening 19 Dec 2026 (ceremony 18:00 Vaptsarov Square); some runs may open earlier if snowmaking allows",
+   "source": "https://banskoski.com/en/news/bansko-ski-area-officially-launches-the-2026-2027-winter-season-on-december-19th"
+  },
+  "operator_price_page": {
+   "from": "2026-12-01",
+   "to": "2027-04-11",
+   "source": "https://banskoski.com/en/page/prices",
+   "note": "winter season; operator may change dates"
+  },
+  "aggregators": {
+   "from": "2026-12-12",
+   "to": "2027-04-11",
+   "note": "as quoted in the brief, not re-verified"
+  }
+ },
+ "flags": [
+  "SEASON CONFLICT: operator news says opens 19 Dec 2026; operator price page says season 1 Dec 2026 - 11 Apr 2027; aggregators say 12 Dec. 11 Apr end only from the price page. Lift status page on 7 Dec 2026 shows Gondola, Kolarski, Stara kotva, Detska kotva and Panitsa B OPEN already (snowmaking); the rest closed. File uses 19 Dec - 11 Apr with expected:true.",
+  "Hours (operator, same on four pages, undated): gondola 08:30-17:00; Banderitsa 2 09:00 first, last ride 16:15; Plato 09:00, last ride 16:00; all other lifts 08:45-16:15. No mid-season closing or lunch break published.",
+  "Gondola: first ride up 08:30; last ride up and last ride down in winter are NOT published separately (end of operation 17:00). Off-season notices say last up 16:00 / last down 16:30 (08:00-16:30), summer only. No published early or late queue-hours; queues are not mentioned by the operator.",
+  "Ski road: operator lists Ski road 1 and Ski road 2 (orange = red run grade as shown on its list) with open/closed status only. No closing time published. Ski road 1 open on 7 Dec 2026, Ski road 2 closed.",
+  "Tsarna Mogila listed closed by operator; confirm whether it runs at all.",
+  "No new lifts for 2026/27 announced in operator news (Chalin Valog 1 slope carries a 'new' icon, unexplained).",
+  "Operator table length/rise conflicts with the database for several lifts (see each row's confirm_note); operator values kept for length_m.",
+  "Operator name: banskoski.com is run by Ulen (Yulen) AD; summer notices spell it Ulen. Info phones on a 2025 notice: 0749/88911, 0749/88942 (may be out of date).",
+  "Pass: one Bansko ski pass for all lifts (not re-checked per lift)."
+ ],
+ "gaps": [
+  "Station altitudes for all lifts, ride times: operator does not publish; database figures need operator/OSM check",
+  "Winter last ride up/down of gondola; early or late gondola hours",
+  "Ski road closing time",
+  "Mid-season closures, maintenance days",
+  "2026/27 hours for weekends or holidays (page is undated)",
+  "Tsarna Mogila status, altitudes",
+  "Moving carpets and the people mover (operator 'other' list): not itemised, no data"
+ ],
+ "sources": [
+  "https://banskoski.com/en/page/lifts-and-ski-slopes",
+  "https://banskoski.com/en/page/prices",
+  "https://banskoski.com/en/news",
+  "https://banskoski.com/en/map",
+  "https://banskoski.com/en/news/bansko-ski-area-officially-launches-the-2026-2027-winter-season-on-december-19th",
+  "https://banskoski.com/en/news/gondola-working-hours-from-april-to-november-2025",
+  "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+  "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/",
+  "https://luckybansko.com/bansko-cabin-lift-p44208"
+ ],
+ "aggregators_used": [
+  "remontees-mecaniques.net (altitudes, ride times, seats of drags)",
+  "skiresort.com (seats, year, builder, section lengths)",
+  "luckybansko.com (gondola altitude cross-check)"
+ ],
+ "lifts": [
+  {
+   "num": null,
+   "name": "Bansko Gondola (Bansko - Chalin Valog - Banderishka Polyana)",
+   "name_ascii": "Bansko Gondola (Bansko - Chalin Valog - Banderishka Polyana)",
+   "name_bg": "Кабинков лифт Банско",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": "8-seat detachable gondola, two sections, mid-station Chalin Valog",
+   "base_m": 994,
+   "top_m": 1594,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 6233,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 8,
+   "seats_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "ride_min": 18,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:30",
+     "time": "17:00",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [
+    "The only lift from town into the ski area (a forum post says 99% of skiers use it).",
+    "Operator lists it as one gondola 'Bansko' 6,233 m, rise 601 m."
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes: bottom 994 m (remontees-mecaniques.net) vs 998 m (luckybansko.com), mid 1467 vs 1468, top 1594 vs 1595: kept the database figures. Last ride up and last ride down in winter not published separately; ride 18 min (database) vs 20-25 min (luckybansko.com, 6 m/s). Queue-time or early-opening hours not published.",
+   "stations": [
+    {
+     "name": "Bansko (town)",
+     "ele_m": 994
+    },
+    {
+     "name": "Chalin Valog (mid)",
+     "ele_m": 1467
+    },
+    {
+     "name": "Banderishka Polyana (top)",
+     "ele_m": 1594
+    }
+   ],
+   "sections": [
+    {
+     "from": "Bansko",
+     "to": "Chalin Valog",
+     "length_m": 3315
+    },
+    {
+     "from": "Chalin Valog",
+     "to": "Banderishka Polyana",
+     "length_m": 2918
+    }
+   ],
+   "capacity_pph": 2000,
+   "first_up": "08:30",
+   "last_up": null,
+   "last_down": "17:00",
+   "hours_note": "operator: gondola 08:30 to 17:00. Operator gives no separate last ride up from Bansko and no separate last ride down; 17:00 is the end of operation. Off-season notices (2025, summer) give last up 16:00, last down 16:30 (08:00-16:30): those are not winter hours."
+  },
+  {
+   "num": null,
+   "name": "Kolarski",
+   "name_ascii": "Kolarski",
+   "name_bg": "Коларски",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat detachable chair",
+   "base_m": 1538,
+   "top_m": 1914,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 774,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 6,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": 2.75,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; rise 316 m agrees."
+  },
+  {
+   "num": null,
+   "name": "Mosta",
+   "name_ascii": "Mosta",
+   "name_bg": "Моста",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chair",
+   "base_m": 1657,
+   "top_m": 2207,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 2606,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 4,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": 8.67,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator rise 581 m vs database drop 550 m; length 2,606 m (operator) vs 2,607 m (database)."
+  },
+  {
+   "num": null,
+   "name": "Banderitsa 1",
+   "name_ascii": "Banderitsa 1",
+   "name_bg": "Бъндерица 1",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chair",
+   "base_m": 1604,
+   "top_m": 2230,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 1745,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 4,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": 5.83,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; length 1,745 m (operator) vs 1,746 m (database)."
+  },
+  {
+   "num": null,
+   "name": "Banderitsa 2",
+   "name_ascii": "Banderitsa 2",
+   "name_bg": "Бъндерица 2",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chair",
+   "base_m": 2228,
+   "top_m": 2529,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 972,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 4,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": 3.25,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; opens 09:00, last ride 16:15 (operator)."
+  },
+  {
+   "num": null,
+   "name": "Shiligarnika",
+   "name_ascii": "Shiligarnika",
+   "name_bg": "Шилигарника",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chair",
+   "base_m": 1721,
+   "top_m": 2204,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 2042,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 4,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": 6.67,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator rise 483 m vs database drop 475 m; length 2,042 m (operator) vs 2,050 m (database)."
+  },
+  {
+   "num": null,
+   "name": "Chalin Valog",
+   "name_ascii": "Chalin Valog",
+   "name_bg": "Чалин Валог",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chair with bubble",
+   "base_m": 1150,
+   "top_m": 1475,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 1099,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 4,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": 4,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator page rise 325 m agrees. Operator news shows a 'new' icon on slope Chalin Valog 1 (unexplained)."
+  },
+  {
+   "num": null,
+   "name": "Plato",
+   "name_ascii": "Plato",
+   "name_bg": "Плато",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "4-seat detachable chair",
+   "base_m": 2143,
+   "top_m": 2518,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 1513,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 4,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": 5.42,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:00",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; opens 09:00, last ride 16:00 (operator); operator rise 381 m vs database drop 375 m."
+  },
+  {
+   "num": null,
+   "name": "Todorka",
+   "name_ascii": "Todorka",
+   "name_bg": "Тодорка",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "6-seat detachable chair",
+   "base_m": 1725,
+   "top_m": 2428,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 2415,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 6,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": null,
+   "ride_source": null,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "length conflict: operator 2,415 m (its table also says 800 per hour, which matches the old 1986 Todorka triple chair, so the row may be stale) vs 2,298 m (remontees-mecaniques.net, new 2015 Leitner chair, 2,000 per hour); kept the operator length, flagged. Altitudes from database, drop 703 m (operator rise 700 m). Ride time not published.",
+   "length_alt_m": 2298,
+   "capacity_pph": 2000
+  },
+  {
+   "num": null,
+   "name": "Tsarna Mogila",
+   "name_ascii": "Tsarna Mogila",
+   "name_bg": "Църна могила",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": "2-seat chair (operator lists it as closed)",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2420,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 2,
+   "seats_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "ride_min": null,
+   "ride_source": null,
+   "opens": null,
+   "closes": [],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [
+    "Likely not operating in 2026/27: ask operator."
+   ],
+   "confirm": true,
+   "confirm_note": "operator table marks it closed; on the 7 Dec 2026 status page it is closed; not in skiresort.com or remontees-mecaniques.net lists (probably out of service). Operator rise 740 m. Altitudes and ride time not found.",
+   "status": "closed",
+   "rise_m": 740
+  },
+  {
+   "num": null,
+   "name": "Stara kotva",
+   "name_ascii": "Stara kotva",
+   "name_bg": "Стара котва",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "T-bar",
+   "base_m": 1691,
+   "top_m": 1879,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 802,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 2,
+   "seats_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "ride_min": 4.17,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; length 802 m (operator) vs 775 m (database) vs 802 m (skiresort.com)."
+  },
+  {
+   "num": null,
+   "name": "Detska kotva",
+   "name_ascii": "Detska kotva",
+   "name_bg": "Детска котва",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "T-bar (children's)",
+   "base_m": 1731,
+   "top_m": 1876,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 573,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 2,
+   "seats_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "ride_min": 2.83,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; length 573 m (operator) vs 519 m (database) vs 700 m (skiresort.com): three values."
+  },
+  {
+   "num": null,
+   "name": "Vlek Chalin",
+   "name_ascii": "Vlek Chalin",
+   "name_bg": "Влек Чалин",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "drag lift (J-bar per skiresort.com)",
+   "base_m": 1135,
+   "top_m": 1220,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 150,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 1,
+   "seats_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "ride_min": 4.33,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; length 150 m (operator) vs 649 m (database, skiresort.com): large conflict, rise 87 m (operator) vs 85 m (database)."
+  },
+  {
+   "num": null,
+   "name": "Panitsa B",
+   "name_ascii": "Panitsa B",
+   "name_bg": "Паница Б",
+   "sub_area": "Bansko",
+   "region": "Bansko",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": "baby drag",
+   "base_m": 1603,
+   "top_m": 1653,
+   "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "length_m": 412,
+   "length_source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "seats": 1,
+   "seats_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "ride_min": 3.33,
+   "ride_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "08:45",
+     "time": "16:15",
+     "note": "daily winter hours on operator lifts page and price page; lifts run only as snow and wind allow"
+    }
+   ],
+   "lunch_break": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "opening 19 Dec per operator news; end 11 Apr per operator price page; operator may change dates"
+   },
+   "days_note": null,
+   "new_2026_27": false,
+   "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+   "sources": [
+    "https://banskoski.com/en/page/lifts-and-ski-slopes",
+    "https://banskoski.com/en/page/prices",
+    "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
+    "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator table says 'Panica B' 100 m baby drag, and also an unnamed drag 412 m / rise 52 m: that unnamed row matches this lift, so 412 m used."
+  }
+ ]
+}
