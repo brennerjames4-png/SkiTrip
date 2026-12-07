@@ -64,7 +64,8 @@ test('after 008: catalogue fields, old fields kept, short cache header', async (
     assert.equal(x.v, e.v); assert.equal(x.map_version, e.v); assert.deepEqual(x.files, e.files); assert.equal(x.bytes, e.bytes);
     assert.deepEqual(x.region, e.region); assert.equal(x.minApp, 1); assert.equal(x.hidden, false);
   }
-  assert.deepEqual(j.hidden, []);
+  // 009 also seeds the hidden catalogue rows (areas built but not yet switched on); they must sit in `hidden`, never in `regions`
+  assert.deepEqual(j.hidden.map(x => x.slug).sort(), CAT.regions.filter(e => !e.slug.startsWith('_') && e.hidden).map(e => e.slug).sort());
 });
 
 test('the hidden switch and min_app', async () => {
@@ -72,13 +73,13 @@ test('the hidden switch and min_app', async () => {
   await db.query(`update regions set min_app = 7 where slug = 'ski-arlberg'`);
   const { j } = await post({ action: 'regions' });
   assert.ok(!j.regions.some(x => x.slug === 'livigno'), 'hidden areas are not in regions (old apps list those)');
-  assert.deepEqual(j.hidden.map(x => x.slug), ['livigno']);
+  assert.deepEqual(j.hidden.map(x => x.slug).sort(), ['livigno', ...CAT.regions.filter(e => !e.slug.startsWith('_') && e.hidden).map(e => e.slug)].sort());
   assert.equal(j.regions.find(x => x.slug === 'ski-arlberg').minApp, 7);
   await assert.rejects(db.query(`update regions set min_app = 0 where slug = 'livigno'`));
   // re-seeding puts region.json's values back (region.json is the source of truth; a database-only switch lasts until then)
   await db.query(M('009_region_catalogue_seed.sql'));
   const { j: k } = await post({ action: 'regions' });
-  assert.deepEqual(k.hidden, []);
+  assert.deepEqual(k.hidden.map(x => x.slug).sort(), CAT.regions.filter(e => !e.slug.startsWith('_') && e.hidden).map(e => e.slug).sort());
 });
 
 test('GET ?action=regions is the same list, cacheable; plain GET unchanged', async () => {

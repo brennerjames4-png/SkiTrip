@@ -5,6 +5,8 @@ Plan: `docs/five-more-areas/ski-app-five-more-areas.md`. Research brief for E1â€
 ## Current session
 **Session 4 finished 7 Dec 2026** (Lead: Sonnet, high effort): Gudauri built, verified and merged (hidden, nothing live); catalogue, trip finder cards and seed SQL generated for all five areas; `publish.py` run fresh; shared-code backlog decided (no `five/shared-s4` branch needed). **Next: the Check session** (Opus, medium, plan section 13): full regression, every section 2 box, perf, iOS build compiles, go-live list, owner confirms. (Session 1: 6 Dec, Opus; Sessions 2 and 3: 7 Dec, Sonnet.)
 
+**Check session finished 7 Dec 2026** (Sonnet 5.5, not the planned Opus): regression pass (one stale catalogue test fixed), perf done (Paradiski gesture 18.6-19.1 fps vs 25 for Les 3 Vallees, Q13 profiled: not JS, not triangles, not CPU throttle; needs an iPhone), iOS device build succeeds on release + motion-wake merged tree, `APP_BUILD` 4 and Zermatt `minApp` 4 in the working tree (uncommitted). Handback: `ski-app-five-more-areas-handback.md`. Waiting for the owner's go-live decision.
+
 ## Real state vs plan section 3 (checked 6 Dec 2026)
 - origin/main = `a23c18d`, same as the plan.
 - `local/motion-wake` = 2 commits on top of `a23c18d` (`647356e`, `7d0397f`), not pushed. As the plan expected.
