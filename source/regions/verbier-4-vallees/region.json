@@ -1,0 +1,180 @@
+{
+ "slug": "verbier-4-vallees",
+ "name": "Verbier 4 Vallées",
+ "shortName": "Verbier",
+ "resortName": "Verbier 4 Vallées",
+ "headline": "Verbier · La Tzoumaz · Bruson · Nendaz · Veysonnaz · Thyon",
+ "headlineShort": "Verbier 4 Vallées",
+ "placesText": "Verbier 4 Vallées: Verbier with Le Châble, La Tzoumaz and Bruson, across Mont-Fort to Nendaz and Siviez, Veysonnaz and Thyon (Les Collons)",
+ "country": "CH",
+ "countries": [
+  "CH"
+ ],
+ "mapVersion": "verbier-4-vallees-v1",
+ "tz": "Europe/Zurich",
+ "currency": "CHF",
+ "origin": {
+  "lat": 46.13,
+  "lon": 7.3
+ },
+ "bbox": {
+  "s": 46.045,
+  "w": 7.17,
+  "n": 46.215,
+  "e": 7.43
+ },
+ "hBase": 400,
+ "difficulty": "ch",
+ "liftOpenDefault": "08:45",
+ "season": {
+  "start": "2026-11-07",
+  "end": "2027-04-25"
+ },
+ "avalanche": {
+  "source": "slf",
+  "regionIds": [
+   "CH-4115",
+   "CH-4122"
+  ]
+ },
+ "hidden": true,
+ "showUnconfirmed": true,
+ "weather": {
+  "lat": 46.0936,
+  "lon": 7.2337,
+  "elev": 1500,
+  "name": "Verbier",
+  "model": "best_match",
+  "confirm": true,
+  "points": []
+ },
+ "gmSuffix": "Valais, Switzerland",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 30000,
+  "rPhone": 44000,
+  "th": -0.5,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2300,
+  "amp": 900,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Lacs",
+  "from": "Verbier",
+  "to": "Haute-Nendaz"
+ },
+ "areas": [
+  {
+   "name": "Verbier",
+   "label": "Verbier",
+   "town": "Verbier",
+   "dbName": "Verbier",
+   "open": "2026-12-05",
+   "close": "2027-04-25",
+   "notes": "The hub: Médran, Attelas-Ruinettes, Lac des Vaux, La Chaux, Mont-Gelé and the Le Châble gondola from the valley. Early skiing from 7 Nov (Lac des Vaux, weekends only) and daily Attelas-Ruinettes from 28 Nov; the operator's whole area opens on 12 Dec. All dates are provisional and depend on snow."
+  },
+  {
+   "name": "La Tzoumaz",
+   "label": "La Tzoumaz (Savoleyres)",
+   "town": "La Tzoumaz",
+   "dbName": "La Tzoumaz",
+   "open": "2026-12-05",
+   "close": "2027-04-25",
+   "notes": "Savoleyres and La Tzoumaz, reached from Verbier by the Esserts-Planards-Savoleyres gondola or from the village by the Savoleyres gondola. Opens 5 Dec. One agency page quotes an 11 Apr close for these lifts while the Verbier-La Tzoumaz ticket runs to 25 Apr: not settled."
+  },
+  {
+   "name": "Bruson",
+   "label": "Bruson",
+   "town": "Bruson",
+   "dbName": "Bruson",
+   "open": "2026-12-12",
+   "close": "2027-04-04",
+   "notes": "A separate side valley reached by the Châble-Bruson gondola from Le Châble station. Own lift ticket (12 Dec 2026 to 4 Apr 2027). It does not link to the rest of the area on skis."
+  },
+  {
+   "name": "Mont-Fort",
+   "label": "Mont-Fort and Gentianes",
+   "town": "Siviez",
+   "dbName": "Mont-Fort",
+   "open": "2026-12-12",
+   "close": "2027-04-18",
+   "notes": "The glacier lifts to 3,330 m: Tortin-Gentianes and Mont-Fort cable cars and the Gentianes drag. Needs the 4 Vallées pass. The Nendaz timetable lists them from 19 Dec; the operator opens the whole area on 12 Dec."
+  },
+  {
+   "name": "Nendaz",
+   "label": "Nendaz and Siviez",
+   "town": "Haute-Nendaz",
+   "dbName": "Nendaz",
+   "open": "2026-12-05",
+   "close": "2027-04-11",
+   "notes": "Haute-Nendaz (Tracouet), Siviez (Plan du Fou, Tortin) and the link to Verbier. First runs from 28 Nov, daily from 5 Dec, the full area on 19 Dec. The Tortin chair runs to 18 Apr. Needs the 4 Vallées pass."
+  },
+  {
+   "name": "Veysonnaz",
+   "label": "Veysonnaz",
+   "town": "Veysonnaz",
+   "dbName": "Veysonnaz",
+   "open": "2026-12-05",
+   "close": "2027-04-11",
+   "notes": "Veysonnaz (Mayens de l'Ours gondola, Veysonnaz gondola) and the Piste de l'Ours. Needs the 4 Vallées pass."
+  },
+  {
+   "name": "Thyon",
+   "label": "Thyon and Les Collons",
+   "town": "Thyon 2000",
+   "dbName": "Thyon",
+   "open": "2026-12-05",
+   "close": "2027-04-11",
+   "notes": "Thyon 2000 and Les Collons on the eastern end: the Matze and Trabanta lifts and the black Ethérolla. Needs the 4 Vallées pass. Thyon's own site gives 5 Dec to 11 Apr; one aggregator says 4 Dec."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Verbier",
+   "area": "Verbier",
+   "town": "Verbier",
+   "resort": "Verbier 4 Vallées"
+  },
+  {
+   "name": "La Tzoumaz",
+   "area": "La Tzoumaz",
+   "town": "La Tzoumaz",
+   "resort": "Verbier 4 Vallées"
+  },
+  {
+   "name": "Bruson",
+   "area": "Bruson",
+   "town": "Bruson",
+   "resort": "Verbier 4 Vallées"
+  },
+  {
+   "name": "Mont-Fort",
+   "area": "Mont-Fort",
+   "town": "Siviez",
+   "resort": "Verbier 4 Vallées"
+  },
+  {
+   "name": "Nendaz",
+   "area": "Nendaz",
+   "town": "Haute-Nendaz",
+   "resort": "Verbier 4 Vallées"
+  },
+  {
+   "name": "Veysonnaz",
+   "area": "Veysonnaz",
+   "town": "Veysonnaz",
+   "resort": "Verbier 4 Vallées"
+  },
+  {
+   "name": "Thyon",
+   "area": "Thyon",
+   "town": "Thyon 2000",
+   "resort": "Verbier 4 Vallées"
+  }
+ ],
+ "seasonNote": "Staged and provisional (snow-dependent): Lac des Vaux weekends from 7 Nov, Attelas-Ruinettes daily from 28 Nov, Verbier, La Tzoumaz, Nendaz, Veysonnaz and Thyon from 5 Dec, the whole 4 Vallées with Bruson and Mont-Fort from 12 Dec (Nendaz's full timetable from 19 Dec). Closing: Bruson 4 Apr, Nendaz, Veysonnaz and Thyon 11 Apr, Mont-Fort 18 Apr, Verbier 25 Apr 2027. Live lift and slope status comes from Téléverbier SA (Verbier, La Tzoumaz, Bruson and the 4 Vallées slopes); the Nendaz, Veysonnaz and Thyon lifts have no live status."
+}
