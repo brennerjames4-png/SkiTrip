@@ -142,7 +142,7 @@ function paradiskiArcs(html){const h=String(html||''),out=[],marks=[...h.matchAl
 // CZ_OPEN is open, any other unknown code is no information (null), never open. Runs carry the official number as the name's first word ("10 Du Col", "5A ...").
 const CZ_OPEN=/^(O|OUVERT|A|OPEN)$/i,CZ_SHUT=/^(F|FERME|C|CLOSED)$/i,CZ_SECTORS=/^\s*(VALTOURNENCHE|CERVINIA\s+(IMPIANTI|PISTE))\s*$/i;
 function cervinoImpianti(html){const h=String(html||''),i=h.indexOf('window.__NUXT__=(function(');if(i<0)return[];
- const e=h.indexOf('</script>',i),sc=h.slice(i,e<0?h.length:e),pe=sc.indexOf('){return '),k=sc.lastIndexOf('}(');if(pe<0||k<pe)return[];
+ const e=h.indexOf('</scr'+'ipt>',i),sc=h.slice(i,e<0?h.length:e),pe=sc.indexOf('){return '),k=sc.lastIndexOf('}(');if(pe<0||k<pe)return[];
  const params=sc.slice(sc.indexOf('(function(')+10,pe).split(',').map(x=>x.trim()),body=sc.slice(pe+8,k),argText=sc.slice(k+2).replace(/\)\)\s*;?\s*$/,'');
  const args=[];{let d='',q=false,esc=false;for(const ch of argText){if(q){d+=ch;if(esc)esc=false;else if(ch==='\\')esc=true;else if(ch==='"')q=false;continue}
   if(ch==='"'){q=true;d+=ch}else if(ch===','){args.push(d.trim());d=''}else d+=ch}args.push(d.trim())}

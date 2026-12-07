@@ -63,3 +63,9 @@ test('trip API: cervinia.it every 10 minutes, Zermatt appended from the daily so
   assert.ok(api.indexOf("'zermatt-cervinia-zbag': {") < api.indexOf("'zermatt-cervinia': {"));
   assert.equal(cfg.zermattEvery, 'daily'); assert.notEqual(cfg.every, 'daily', 'the engine runs at 10 minutes; only the Zermatt rows are daily');
 });
+
+// The app source is inlined into <script type="text/x-skitrip">: a literal closing script tag in any shared app file ends that block early and the page never loads.
+test('app files carry no literal closing script tag (live_parsers.js, status.js)', () => {
+  for (const f of ['live_parsers.js', 'status.js'])
+    assert.ok(!/<\/script/i.test(fs.readFileSync(new URL('../../source/app/' + f, import.meta.url), 'utf8')), f);
+});
