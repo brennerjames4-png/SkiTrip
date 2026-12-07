@@ -113,6 +113,9 @@ def main():
     print(f"  OSM {ometa['elements']} elements ({ometa['endpoint']}, data as of {ometa['osm_base']})")
 
     lifts_off = R('lifts_official.json')
+    # research closed [{from, to, why, source}]: mid-season closures (ISO dates), passed to lifts_official.json for the app's liftOpen
+    badc = [o['name'] for o in lifts_off['lifts'] for c in (o.get('closed') or []) if not all(isinstance(c.get(k), str) and len(c[k]) == 10 and c[k][4] == '-' and c[k][7] == '-' for k in ('from', 'to'))]
+    if badc: sys.exit(f"{slug}: research/lifts_official.json closed needs from and to as YYYY-MM-DD: {', '.join(badc)}")
     # build.json trainWays [{lift, ways: [OSM way ids]}]: rack railways (OSM railway=*, e.g. Gornergrat narrow_gauge + railway:rack=abt; not aerialway, so not in the query above),
     # fetched in one small cached query and drawn as lifts of type t. No key: no query, nothing changes.
     trains = []
@@ -202,7 +205,7 @@ def main():
                                       'lifts': [dict(n=L['n'], no=L['no'], bottom=L['zb'], top=L['zt'], minutes=L['m'], type=L['t'], open=first_open(o), lastRide=L['cl'],
                                                      season=o.get('season'), **({'hours': lift_hours(o)} if len(lift_hours(o)) > 1 else {}),
                                                      **({'minutesEstimated': True} if r['est'] else {}),
-                                                     **{k: o[k] for k in ('rideDown', 'note', 'alsoOpenUntil') if o.get(k) not in (None, '', False)},
+                                                     **{k: o[k] for k in ('rideDown', 'note', 'alsoOpenUntil', 'closed') if o.get(k) not in (None, '', False)},
                                                      **({'altitudesFromTerrain': True} if r['dem_alt'] else {}), **lift_u(o))
                                                 for L, r in zip(lifts, lrep) for o in [official_row(lifts_off['lifts'], L, r)]]}, True)
 
