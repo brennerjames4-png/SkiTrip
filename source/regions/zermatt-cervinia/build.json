@@ -78,5 +78,52 @@
   "route",
   "itinerary"
  ],
- "stepNote": "50 m: the box is about 18 x 21 km, about 150k nodes (Les 3 Vallees 202k at 50 m, Paradiski 206k at 50 m)."
+ "stepNote": "50 m: the box is about 18 x 21 km, about 150k nodes (Les 3 Vallees 202k at 50 m, Paradiski 206k at 50 m).",
+ "trainWays": [
+  {
+   "lift": "Gornergrat Bahn (rack railway Zermatt-Gornergrat)",
+   "ways": [
+    964918333,
+    1457149063,
+    141532428,
+    54781990,
+    1457149062,
+    1457149064,
+    54781995,
+    207792174,
+    207792176,
+    207792172,
+    903146839,
+    207792173,
+    1111139925,
+    264766347,
+    264766348,
+    207858199,
+    207858198,
+    33279510,
+    33279514,
+    207858205,
+    306214992,
+    903144518,
+    155880338,
+    155880340,
+    28541041,
+    207858197,
+    903144515,
+    964368236,
+    964368237,
+    903146841,
+    964362424,
+    964362425,
+    841046969,
+    905024749,
+    905024748,
+    964357997,
+    964357996,
+    903146842,
+    903146843
+   ],
+   "_doc": "find_train.py: shortest path over the unserviced narrow_gauge ways (one side of each loop), 9292 m against the official 9339 m"
+  }
+ ]
 }

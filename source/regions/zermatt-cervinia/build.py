@@ -31,14 +31,14 @@ def join(osm, first, rest):
     return w
 
 
-def build_lifts(osm, fr, ter, official, cfg, patches, log):
+def build_lifts(osm, fr, ter, official, cfg, patches, log, *args, **kw):
     view = copy.copy(osm); view.ways = dict(osm.ways)
     for first, rest in CHAIN.items():
         if first in view.ways and all(i in view.ways for i in rest):
             view.ways[first] = join(osm, first, rest)
             for i in rest: del view.ways[i]
             log.append(('lift', 'joined', f"OSM {first} + {', '.join(map(str, rest))}: one lift line (build.py CHAIN)"))
-    return _lifts(view, fr, ter, official, cfg, patches, log)
+    return _lifts(view, fr, ter, official, cfg, patches, log, *args, **kw)
 
 
 def setup():

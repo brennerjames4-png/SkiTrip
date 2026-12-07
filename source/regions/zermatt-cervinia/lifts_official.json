@@ -1,5 +1,5 @@
 {
- "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag, t rack railway), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
  "lifts": [
   {
    "n": "Zermatt-Sunnegga (SunneggaExpress)",
@@ -887,6 +887,7 @@
     }
    ],
    "minutesEstimated": true,
+   "rideDown": true,
    "altitudesFromTerrain": true,
    "u": [
     "*"
@@ -1214,6 +1215,7 @@
     }
    ],
    "minutesEstimated": true,
+   "rideDown": true,
    "altitudesFromTerrain": true,
    "u": [
     "*"
@@ -1262,6 +1264,7 @@
     }
    ],
    "minutesEstimated": true,
+   "rideDown": true,
    "altitudesFromTerrain": true
   },
   {
@@ -1347,6 +1350,50 @@
    ],
    "minutesEstimated": true,
    "altitudesFromTerrain": true
+  },
+  {
+   "n": "Gornergrat Bahn (rack railway Zermatt-Gornergrat)",
+   "no": null,
+   "bottom": 1605,
+   "top": 3089,
+   "minutes": 33,
+   "type": "t",
+   "open": "08:24",
+   "lastRide": "16:24",
+   "season": {
+    "from": "2026-11-15",
+    "to": "2027-03-29",
+    "note": "Winter timetables from 28 Nov 2026 to 29 Mar 2027; late-autumn timetable 15-27 Nov (Mon-Fri only first train 07:00); 2-14 Nov 2026 closed for construction. After 29 Mar a spring timetable applies (not read)."
+   },
+   "hours": [
+    {
+     "from": "2026-11-15",
+     "to": "2026-11-27",
+     "open": "07:00",
+     "close": "16:24"
+    },
+    {
+     "from": "2026-11-28",
+     "to": "2026-12-12",
+     "open": "08:24",
+     "close": "16:24"
+    },
+    {
+     "from": "2026-12-13",
+     "to": "2026-12-22",
+     "open": "08:24",
+     "close": "20:03"
+    },
+    {
+     "from": "2026-12-23",
+     "to": "2027-03-29",
+     "open": "08:24",
+     "close": "20:03"
+    }
+   ],
+   "u": [
+    "hrs"
+   ]
   }
  ]
 }

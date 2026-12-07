@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 04:49 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 43 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 07 Dec 2026 04:52 UTC by `python3 source/pipeline/build_region.py zermatt-cervinia` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -20,7 +20,7 @@ Generated 07 Dec 2026 04:49 UTC by `python3 source/pipeline/build_region.py zerm
 
 ### Lifts: official altitudes vs terrain
 
-48 of 59 official lifts drawn from OSM. 3 of 4 stations are within ±15 m of the official altitude; 1 lifts have a station further off. 3 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
+49 of 59 official lifts drawn from OSM. 5 of 6 stations are within ±15 m of the official altitude; 1 lifts have a station further off. 3 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
@@ -72,8 +72,9 @@ Generated 07 Dec 2026 04:49 UTC by `python3 source/pipeline/build_region.py zerm
 |  | Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise) | g | 3451 | 3451 (-0) | 3780 | 3780 (-0) | ride time estimated, no official altitude: terrain used |
 |  | Kumme | g | 2127 | 2127 (-0) | 3094 | 3094 (+0) | ride time estimated, no official altitude: terrain used |
 |  | Matterhorn Express 1 (Zermatt-Furi) | g | 1637 | 1637 (-0) | 1861 | 1861 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Gornergrat Bahn (rack railway Zermatt-Gornergrat) | t | 1605 | 1608 (+3) | 3089 | 3085 (-4) |  |
 
-Missing from OSM (not drawn): Leisee-Shuttle, Wollipark carpet, Gornergrat Bahn (rack railway Zermatt-Gornergrat), Theodul Express, Skilift Plateau Rosa (Matterhorn Glacier Paradise), Snowpark lift (Matterhorn Glacier Paradise), Tappeto Cretaz, Tappeto Plan Maison, Gobba di Rollin, Désert, Snowpark (Valtournenche)
+Missing from OSM (not drawn): Leisee-Shuttle, Wollipark carpet, Theodul Express, Skilift Plateau Rosa (Matterhorn Glacier Paradise), Snowpark lift (Matterhorn Glacier Paradise), Tappeto Cretaz, Tappeto Plan Maison, Gobba di Rollin, Désert, Snowpark (Valtournenche)
 
 ### Runs
 
@@ -153,20 +154,20 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Transport links
 
-1 bus and 1 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+3 bus and 3 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
 
 ### Data sizes
 
 | File | Bytes |
 |---|---|
-| data.json | 202,984 |
+| data.json | 210,261 |
 | hm.txt | 403,648 |
 | osm_towns.json | 368,201 |
 | spots.json | 15,059 |
-| roads.json | 12,517 |
+| roads.json | 13,337 |
 | patches.json | 803 |
 | runs_official.json | 357 |
-| lifts_official.json | 24,512 |
+| lifts_official.json | 25,562 |
 | forest.txt | 201,824 |
 
 ### Mismatch log
@@ -220,10 +221,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Matterhorn Express 1 (Zermatt-Furi): no official base/top altitude, terrain heights used
 - **lift / joined** (1)
   - OSM 660153038 + 903540908: one lift line (build.py CHAIN)
-- **lift / missing-from-osm** (11)
+- **lift / missing-from-osm** (10)
   - official lift Leisee-Shuttle has no OSM line: not drawn
   - official lift Wollipark carpet has no OSM line: not drawn
-  - official lift Gornergrat Bahn (rack railway Zermatt-Gornergrat) has no OSM line: not drawn
   - official lift Theodul Express has no OSM line: not drawn
   - official lift Skilift Plateau Rosa (Matterhorn Glacier Paradise) has no OSM line: not drawn
   - official lift Snowpark lift (Matterhorn Glacier Paradise) has no OSM line: not drawn
@@ -261,6 +261,8 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1094470361 magic_carpet Tapis Roulant Sant'Anna 2 (magic carpet: not drawn)
   - OSM 1266342298 magic_carpet  (magic carpet: not drawn)
   - OSM 1305881378 magic_carpet Testa Grigia (magic carpet: not drawn)
+- **lift / train** (1)
+  - Gornergrat Bahn (rack railway Zermatt-Gornergrat): rack railway from 39 OSM ways (964918333, 1457149063, 141532428, 54781990, 1457149062, 1457149064, 54781995, 207792174, 207792176, 207792172, 903146839, 207792173, 1111139925, 264766347, 264766348, 207858199, 207858198, 33279510, 33279514, 207858205, 306214992, 903144518, 155880338, 155880340, 28541041, 207858197, 903144515, 964368236, 964368237, 903146841, 964362424, 964362425, 841046969, 905024749, 905024748, 964357997, 964357996, 903146842, 903146843), 658 points
 - **run / clipped** (7)
   - OSM 33199788 'Contenéry' runs past the terrain box: clipped
   - OSM 33201608 'Moos' runs past the terrain box: clipped
@@ -395,9 +397,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 180243320 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 180243321 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 180243322 'Riedweg' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
-  - OSM 207858210 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
-  - OSM 207858212 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
-  - OSM 207858213 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 207858210 'Balmbrunnen' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 207858212 'Balmbrunnen' (R, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 207858213 'Balmbrunnen' (R, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 217319360 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 229166834 'Grünsee' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 229166837 'Grünsee' (R, Gornergrat) is not on the official list: kept with OSM colour
@@ -411,7 +413,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 263293786 'Vallone 5bis' (K, Breuil-Cervinia) is not on the official list: kept with OSM colour
   - OSM 263293794 'Chateau' (R, Valtournenche) is not on the official list: kept with OSM colour
   - OSM 263293821 'Riffelalp' (R, Gornergrat) is not on the official list: kept with OSM colour
-  - OSM 263293822 'Moos' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 263293822 'Moos' (U, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 296199299 'White Hare' (R, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 296199301 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 296326625 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
@@ -438,7 +440,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 905048250 'Tuftern' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 905056539 'Grünsee' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 905056541 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
-  - OSM 905056543 'Balmbrunnen' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
+  - OSM 905056543 'Balmbrunnen' (R, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 905056545 'Grünsee' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 905070723 'Rotenboden' (B, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 905730814 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
@@ -476,14 +478,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1163384663 'Canestrini bis' (R, Valtournenche) is not on the official list: kept with OSM colour
   - OSM 1194638820 'Stafelalp' (R, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
   - OSM 1305881375 'Grenzpiste (stillgelegt)' (U, Breuil-Cervinia) is not on the official list: kept with OSM colour
-  - OSM 1390349115 'Moosstrasse' (B, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1390349115 'Moosstrasse' (B, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 1390418642 'Landtunnel' (R, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 1390418643 'Schweigmatten' (R, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 1390418644 'Grieschumme' (U, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 1396688412 'Grenzpiste' (B, Breuil-Cervinia) is not on the official list: kept with OSM colour
   - OSM 1421556618 'Eisfluh' (B, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
-  - OSM 1428926032 'Moosstrasse' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
-  - OSM 1428926033 'Moosstrasse' (U, Matterhorn Glacier Paradise) is not on the official list: kept with OSM colour
+  - OSM 1428926032 'Moosstrasse' (U, Gornergrat) is not on the official list: kept with OSM colour
+  - OSM 1428926033 'Moosstrasse' (U, Gornergrat) is not on the official list: kept with OSM colour
   - OSM 1428939561 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 1459564618 'Riedweg' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
   - OSM 1459564619 'Brunnjeschbord' (R, Sunnegga–Rothorn) is not on the official list: kept with OSM colour
@@ -515,7 +517,29 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1468744873 'Zen Steckenstrasse' 8 m: duplicate of OSM 23398085 'Zen Steckenstrasse'
   - OSM 1459564619 'Brunnjeschbord' 6 m: duplicate of OSM 217319360 'Brunnjeschbord'
   - OSM 23400007 '' 11 m: duplicate of OSM 664790632 ''
-- **transport / lift** (2)
-  - lift_access Gornergrat railway (Zermatt GGB station): no such lift on the map
+- **transport / lift** (1)
   - lift_access Cervinia lifts (Breuil-Plan Maison cable car etc.): no such lift on the map
 <!-- build_region:end -->
+
+## Builder notes (Area Builder, card F, 7 Dec 2026, round 1)
+
+### Decisions and sources
+- **Sub-area names:** the research spelled the five sectors three ways (runs, lifts, huts). `prep_research.py` (re-runnable) maps all to the five region.json areas: Matterhorn Glacier Paradise, Sunnegga–Rothorn, Gornergrat, Breuil-Cervinia, Valtournenche (old value kept in `sub_area_research`). Zermatt town spots use a `liftsOnly` sub-area "Zermatt".
+- **Season:** `season` 24 Oct 2026 to 2 May 2027 and `areas` staged per sector from `research/area_info.json` (Glacier Paradise 1 Nov, Sunnegga–Rothorn 28 Nov to 11 Apr, Gornergrat 28 Nov to 18 Apr, Cervinia 24 Oct to 2 May (confirm), Valtournenche 28 Nov to 25 Apr). Conflicts settled as in the research: close 2 May (pass page's 3 May ignored), Sunnegga 11 Apr / Gornergrat 18 Apr.
+- **Countries, scheme, currency, tz:** CH + IT, `difficulty: ch`, `subAreas[].difficulty: it` on Breuil-Cervinia and Valtournenche, CHF, Europe/Zurich (Rome has the same offset all season). Italian-only pass prices are EUR (research): not stated in the app, no `tripPrice` (no sourced Zermatt nightly price).
+- **Run names/colours:** research rows 5, 5a, 83, 84, 87 had empty name or colour; filled from the saved cervinia.it list sample (confirm). 74 of 83 official runs matched; 445 map pieces (the Zermatt official list has only 25 runs, so most Zermatt runs are OSM-named, kept with OSM colour). Two `nameRuns` in patches.json (Gran Sometta 11, Ventina Gletscher 84). Not in OSM: Testa Grigia 80.1, Rotweng oben, 6a Testa-Bontadini, 5 Plan Maison-Cervinia, 5a, "bassa", Snowpark (Cervinia), two Cervinia "percorso battuto" ski routes, run lengths unpublished by both operators.
+- **Lifts:** 49 drawn of 59 official rows (58 research rows; the Findelbahn row is split into its two OSM chairs, same hours). OSM way id per lift decided by hand (`OSM_ID` in prep_research.py). Kumme is two OSM sections joined by `build.py` CHAIN. Gornergrat Bahn drawn as a rack railway (lift type t) from 39 OSM ways of ONE track (`find_train.py`, `build.json trainWays`; 9,292 m drawn against 9,339 m official). Not drawn (no OSM line): Theodul Express, Leisee-Shuttle, Wollipark carpet, Tappeto Cretaz, Tappeto Plan Maison, Gobba di Rollin, Skilift Plateau Rosa (Glacier Paradise), Snowpark lift (Glacier Paradise), Désert, Snowpark (Valtournenche).
+- **Two-way glacier lifts:** Matterhorn Glacier Ride I and II and Hohtälli–Rote Nase get `rideDown: true` (operator timetable lists a last descent for Ride I; pass pages sell the Glacier Paradise to Testa Grigia descent). Without it the router found no way from Zermatt to Cervinia.
+- **Glacier Ride II closure 7 Jan to 26 Feb 2027:** stored as `closed: [{from,to,why,source}]` on the lift row and in the card text/season note. **The app has no mid-season closure yet** (a lift has one season window, hours ranges only): until a shared change reads `closed`, the router still sends people over the link on those dates (request in STATUS.md). Last ascent from Zermatt for Cervinia (14:50 to 29 Jan, 15:20 from 30 Jan) is in the area notes; it is not a per-lift field.
+- **Weather:** 10 points snapped to OSM stations (`weather_snap.json`; Zermatt, Sunnegga, Rothorn, Gornergrat, Furi, Schwarzsee, Trockener Steg, Plateau Rosa, Breuil-Cervinia, Valtournenche), elevations from OSM station tags or the terrain, model `best_match` (as Ischgl and Paradiski; not checked against Open-Meteo for the Alps).
+- **Avalanche:** `["slf","aineva"]`, `CH-4222`, `CH-4224` (SLF.md: Gornergrat, Trockener Steg and Glacier Paradise are in CH-4224), `IT-23-AO-20` (Cervinia, Plan Maison, Plateau Rosa), `IT-23-AO-24` (Valtournenche). `assemble.py` validates ownership (passes). Polygons not checked beyond SLF.md and the research's name checks.
+- **Terrain:** swissALTI3D for the Swiss side, GLO-30 elsewhere and for runs crossing the border (approximate), per TERRAIN.md (`BEST['zermatt-cervinia']`).
+- **Buses:** Elektrobus 571/572 from `transport.json` (GTFS, per-stop first/last times) joined to the lifts by `lift_access`: 3 bus + 3 walk links between the Matterhorn Express, Sunnegga and Gornergrat Bahn bottoms (bus fare unconfirmed: Zermatt e-bus site blocks bots). Täsch shuttle (R40) not drawn: no lift at Täsch, and Täsch is outside the box. Cervinia / Valtournenche buses: only last season's Arriva "Cielo Alto" timetable exists and one unconfirmed `lift_access` row, so no Italian bus link is built (needs 2026/27 timetable; research flags `confirm`).
+- **Villages:** boxes for Zermatt, Breuil-Cervinia, Valtournenche (the last moved to the Salette gondola base, 45.888 N: the lower village there; the first box at the church was 1.7 km off the lift and the router had no way to it).
+
+### Routing (checks/islands.py, the page's own router, Fri 5 Mar 2027 09:00 Zurich, outside the closure)
+All 49 drawn lifts reachable from the Zermatt hub and back; all three towns both ways. Zermatt to Breuil-Cervinia 1 h 19; Breuil-Cervinia to Zermatt 1 h 06; Valtournenche to Breuil-Cervinia 51 min; Breuil-Cervinia to Valtournenche 55 min; Zermatt to Valtournenche 1 h 30; Valtournenche to Zermatt 1 h 28. Output in `checks/islands.txt`.
+**Not yet:** the same check on a day inside 7 Jan to 26 Feb (the router cannot know the closure until shared code reads `closed`).
+
+### Gaps (round 1)
+Live adapter, seed SQL, `checks/skiday_lap.mjs`, screenshots, day-planner and Advanced Plus checks, section 2 checklist evidence: not done yet (see STATUS.md).

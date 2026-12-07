@@ -96,6 +96,8 @@ def main():
             for l in d['lifts']:
                 if l['name'] in OSM_ID and l.get('osm_id') != OSM_ID[l['name']]:
                     l['osm_id_research'] = l.get('osm_id'); l['osm_id'] = OSM_ID[l['name']]; n += 1
+                if l['name'] in RIDE_DOWN and not l.get('rideDown'):
+                    l['rideDown'] = True; n += 1
                 if l['name'].startswith('Matterhorn Glacier Ride II') and not l.get('closed'):
                     l['closed'] = [CLOSURE]; n += 1
         if n:
