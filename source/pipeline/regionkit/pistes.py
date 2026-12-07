@@ -9,7 +9,12 @@ from .geo import resample, plen, poly_dist
 LIFT_T = {'gondola': 'g', 'cable_car': 'g', 'mixed_lift': 'g', 'funicular': 'g', 'chair_lift': 'c',
           'drag_lift': 's', 't-bar': 's', 'j-bar': 's', 'platter': 's', 'rope_tow': 's'}
 LIFT_SKIP = {'magic_carpet', 'goods', 'zip_line', 'station', 'pylon', 'yes', 'canopy'}
-SPEED = {'g': 5.0, 'c': 4.0, 's': 3.0}          # m/s, only for lifts with no published ride time
+SPEED = {'g': 5.0, 'c': 4.0, 's': 3.0, 't': 4.5}   # m/s, only for lifts with no published ride time (t: Gornergrat 9.3 km in 33 min)
+# Lift type t = rack railway (Gornergrat Bahn, Zermatt). OSM draws it as a railway (railway=narrow_gauge + railway:rack=abt), not aerialway, so the main query does not
+# return it: build.json trainWays [{lift: official name or number, ways: [OSM way ids]}] names its ways, build_region.py fetches
+# them in one small cached query and train_lines() joins them into one line. An official row is a train when its research
+# type is one of TRAIN_TYPES (or its type_letter is t); without a trainWays entry it is "missing-from-osm" like any lift.
+TRAIN_TYPES = {'train', 'rack railway', 'rack_railway', 'rack', 'cog railway', 'railway'}
 COLOUR_K = {'green': 'G', 'blue': 'B', 'red': 'R', 'black': 'K', 'ski route': 'U', 'skiroute': 'U', 'ski-route': 'U', 'freeride': 'U', 'park': 'P',
             'yellow': 'U'}   # Swiss yellow: marked, unprepared descent ("Abfahrt", SKUS guidelines 2025) = ski route
 # region.json `difficulty`: the piste colour scheme of the country (OSM piste:difficulty -> app kind G/B/R/K/U/P). Only the
@@ -50,6 +55,75 @@ def num_of(o):
     return None if v in (None, '') else str(v)
 
 
+def official_letter(o):
+    """the app's lift type letter the research gives a row: t for a train (TRAIN_TYPES), else its type_letter (None if unset)"""
+    if str(o.get('type') or '').strip().lower() in TRAIN_TYPES or o.get('type_letter') == 't': return 't'
+    return o.get('type_letter')
+
+
+def pick_official(cands, osm=None, no=None, sub_area=None, t=None, zb=None, zt=None, used=None, either=False, last=False):
+    """One official row out of several with the same name (Paradiski 'Arpette', Mayrhofen 'Lämmerbichl', SkiWelt 'Sonnenlift').
+    Narrowed step by step, each step kept only when it leaves a row: not yet used, OSM way id, official number, sub-area, type
+    letter, nearest base + top altitude (either = the line may still be drawn either way); then the first row (last=True: the
+    last, as the old name lookup did). One candidate is returned as it is."""
+    c = list(cands)
+    def keep(f):
+        nonlocal c
+        k = [o for o in c if f(o)]
+        if k: c = k
+    if len(c) > 1 and used is not None: keep(lambda o: id(o) not in used)
+    if len(c) > 1 and osm is not None: keep(lambda o: osm in osm_ids(o))
+    if len(c) > 1 and no not in (None, ''): keep(lambda o: num_of(o) == str(no))
+    if len(c) > 1 and sub_area: keep(lambda o: o.get('sub_area') == sub_area)
+    if len(c) > 1 and t: keep(lambda o: official_letter(o) == t)
+    if len(c) > 1 and zb is not None and zt is not None:
+        alt = [o for o in c if o.get('base_m') is not None and o.get('top_m') is not None]
+        if alt:
+            d = lambda o: min(abs(o['base_m'] - zb) + abs(o['top_m'] - zt), abs(o['base_m'] - zt) + abs(o['top_m'] - zb)) if either else abs(o['base_m'] - zb) + abs(o['top_m'] - zt)
+            c = [min(alt, key=d)]
+    return c[-1] if last else c[0]
+
+
+def chain_ways(osm, ids):
+    """OSM ways (any order, either direction) that meet end to end -> one node id list, or (None, why)"""
+    miss = [i for i in ids if i not in osm.ways]
+    if miss: return None, f'OSM ways not in the answer: {miss}'
+    segs = [list(osm.ways[i]['nodes']) for i in ids]
+    line = segs.pop(0)
+    while segs:
+        for k, s in enumerate(segs):
+            if s[0] == line[-1]: line = line + s[1:]
+            elif s[-1] == line[-1]: line = line + s[::-1][1:]
+            elif s[-1] == line[0]: line = s[:-1] + line
+            elif s[0] == line[0]: line = s[::-1][:-1] + line
+            else: continue
+            segs.pop(k); break
+        else:
+            return None, f'{len(segs)} of {len(ids)} ways do not join the line end to end (give one track, bottom to top, no sidings)'
+    return line, None
+
+
+def train_lines(osm, entries, official, log):
+    """build.json trainWays [{lift, ways}] -> [{id, tags, c, o}]: each entry's ways joined into one line (lat, lon points) and
+    paired with its official row (by name, else number). build_lifts draws them as lifts of type t. A bad entry is logged, left out."""
+    out = []
+    for e in entries or []:
+        key = str(e.get('lift') or '')
+        o = next((x for x in official if norm(x['name']) == norm(key)), None) or next((x for x in official if num_of(x) == key), None)
+        if not o:
+            log.append(('lift', 'train', f"trainWays '{key}': no official lift of that name or number: left out")); continue
+        ids = [int(i) for i in e.get('ways', [])]
+        nodes, why = chain_ways(osm, ids) if ids else (None, 'no ways given')
+        if not nodes:
+            log.append(('lift', 'train', f"trainWays '{key}': {why}: left out")); continue
+        if official_letter(o) != 't':
+            log.append(('lift', 'train', f"trainWays '{key}': official type {o.get('type')!r}, drawn as a rack railway (t)"))
+        c = [(osm.nodes[n]['lat'], osm.nodes[n]['lon']) for n in nodes if n in osm.nodes]
+        out.append(dict(id=ids[0], tags={'railway': 'rack', 'name': o['name']}, c=c, o=o, ways=ids))
+        log.append(('lift', 'train', f"{o['name']}: rack railway from {len(ids)} OSM ways ({', '.join(map(str, ids))}), {len(c)} points"))
+    return out
+
+
 def norm(s):
     s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
     s = re.sub(r'\(\s*\w+\s*\)', ' ', s)            # "Teola Pianoni Bassi (1)" -> drop the lift number
@@ -72,25 +146,40 @@ def osm_kind(t, scheme):
 
 
 # ---------------------------------------------------------------- lifts
-def build_lifts(osm, fr, ter, official, cfg, patches, log):
+def build_lifts(osm, fr, ter, official, cfg, patches, log, trains=None):
+    """trains: train_lines() output (build.json trainWays), drawn after the aerialways as lifts of type t"""
     area_of = {str(n): a for a, nums in cfg.get('liftAreas', {}).items() for n in nums}
     force_flip = set(patches.get('forceFlipLifts', []))
     by_id = {i: o for o in official for i in osm_ids(o)}
     by_no = {num_of(o): o for o in official if num_of(o) is not None}
     extend = {str(e.get('lift')): e for e in patches.get('extendLift', [])}
     by_name = {norm(o['name']): o for o in official}
+    # official rows with one and the same name (exact text, not only after norm): a lift matched by that name is paired by
+    # pick_official (unused row, OSM type, altitudes) instead of always the last row; other names keep the plain lookup
+    same = {}
+    for o in official: same.setdefault(norm(o['name']), []).append(o)
+    same = {k: v for k, v in same.items() if len(v) > 1 and len({o['name'] for o in v}) == 1}
     used, lifts, rep = set(), [], []
-    for w in sorted(osm.ways.values(), key=lambda w: w['id']):
+    seq = [(w, None) for w in sorted(osm.ways.values(), key=lambda w: w['id'])] + [(tw, tw) for tw in (trains or [])]
+    for w, tw in seq:
         t = w['tags']; at = t.get('aerialway')
-        if not at or at in LIFT_SKIP:
-            if at in ('magic_carpet',): log.append(('lift', 'skipped', f"OSM {w['id']} {at} {t.get('name') or ''} (magic carpet: not drawn)"))
-            continue
-        c = osm.coords(w)
-        if len(c) < 2 or not any(fr.inside(*p, 30) for p in c): continue
-        o = by_id.get(w['id']) or by_no.get(str(t.get('ref') or '')) or by_name.get(norm(t.get('name')))
-        if not o:
-            log.append(('lift', 'osm-not-official', f"OSM {w['id']} {at} '{t.get('name') or ''}' not in the official list: left out"))
-            continue
+        if tw:
+            c, o = tw['c'], tw['o']
+            if len(c) < 2 or not any(fr.inside(*p, 30) for p in c):
+                log.append(('lift', 'train', f"{o['name']}: the trainWays line is outside the map: left out")); continue
+        else:
+            if not at or at in LIFT_SKIP:
+                if at in ('magic_carpet',): log.append(('lift', 'skipped', f"OSM {w['id']} {at} {t.get('name') or ''} (magic carpet: not drawn)"))
+                continue
+            c = osm.coords(w)
+            if len(c) < 2 or not any(fr.inside(*p, 30) for p in c): continue
+            o = by_id.get(w['id']) or by_no.get(str(t.get('ref') or ''))
+            if not o and norm(t.get('name')) in same:
+                o = pick_official(same[norm(t.get('name'))], t=LIFT_T.get(at), zb=ter.at(*c[0]), zt=ter.at(*c[-1]), used=used, either=True, last=True)
+            o = o or by_name.get(norm(t.get('name')))
+            if not o:
+                log.append(('lift', 'osm-not-official', f"OSM {w['id']} {at} '{t.get('name') or ''}' not in the official list: left out"))
+                continue
         if id(o) in used:
             log.append(('lift', 'duplicate', f"OSM {w['id']} is a second way for official lift {_no(o)}{o['name']}: left out")); continue
         used.add(id(o))
@@ -111,7 +200,7 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log):
         if e:
             pts, ha, hb = _extend(pts, ter, e, zb, zt, ha, hb, o['name'], log)
         L = plen(pts)
-        typ = o.get('type_letter') or LIFT_T.get(at, 'c')
+        typ = 't' if tw else (official_letter(o) or LIFT_T.get(at, 'c'))
         if LIFT_T.get(at) and LIFT_T[at] != typ:
             log.append(('lift', 'type', f"{o['name']}: OSM {at}, official {o.get('type')}: official kept"))
         mins = o.get('ride_min'); est = mins is None
