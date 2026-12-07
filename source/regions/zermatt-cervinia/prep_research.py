@@ -21,7 +21,7 @@ RUN_AREA = {'Zermatt – Matterhorn Glacier Paradise / Schwarzsee / Trockener St
 LIFT_AREA = {'Schwarzsee-Trockener Steg-Matterhorn Glacier Paradise': 'Matterhorn Glacier Paradise', 'Sunnegga-Rothorn': 'Sunnegga–Rothorn'}
 HUT_AREA = {'Zermatt: Sunnegga–Rothorn': 'Sunnegga–Rothorn', 'Zermatt: Gornergrat': 'Gornergrat',
             'Zermatt: Schwarzsee–Trockener Steg–Matterhorn Glacier Paradise': 'Matterhorn Glacier Paradise'}
-CLOSURE = {'from': '2027-01-07', 'to': '2027-02-26', 'why': 'Matterhorn Glacier Ride II closed for maintenance (ZBAG winter timetable 2026/27, footnote 2): the Zermatt-Cervinia link is shut, Zermatt-side lifts do not reach Italy',
+CLOSURE = {'from': '2027-01-07', 'to': '2027-02-26', 'why': 'maintenance',   # ZBAG winter timetable 2026/27, footnote 2: the Zermatt-Cervinia link is shut
            'source': 'https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-winter/2026-2027/fahrplan_winter%202026_27.pdf'}
 
 
@@ -98,7 +98,7 @@ def main():
                     l['osm_id_research'] = l.get('osm_id'); l['osm_id'] = OSM_ID[l['name']]; n += 1
                 if l['name'] in RIDE_DOWN and not l.get('rideDown'):
                     l['rideDown'] = True; n += 1
-                if l['name'].startswith('Matterhorn Glacier Ride II') and not l.get('closed'):
+                if l['name'].startswith('Matterhorn Glacier Ride II') and l.get('closed') != [CLOSURE]:
                     l['closed'] = [CLOSURE]; n += 1
         if n:
             d.setdefault('builder_edits', []).append(f'prep_research.py: {n} edits (sub_area names to region.json areas; Glacier Ride II closure)')

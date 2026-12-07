@@ -262,6 +262,69 @@
    "note": "hut and town-spot spelling"
   }
  ],
+ "live": {
+  "adapter": "zermattCervinia",
+  "minItems": 40,
+  "source": "https://www.cervinia.it/en/impianti (Cervinia and Valtournenche, every 10 minutes) and https://www.matterhornparadise.ch/en/information/lifts-and-pistes (Zermatt lifts, once a day by the trip API)",
+  "credit": "Cervino S.p.A. (cervinia.it) for Cervinia and Valtournenche, Zermatt Bergbahnen AG (matterhornparadise.ch) for the Zermatt lifts, checked once a day",
+  "zermattEvery": "daily",
+  "zermattAfter": "09:45",
+  "runSectors": {
+   "Breuil-Cervinia": "CERVINIA PISTE",
+   "Valtournenche": "VALTOURNENCHE"
+  },
+  "liftAlias": {
+   "FU Breuil-Plan Maison": "Breuil-Plan Maison II (cable car)",
+   "TC Breuil-Plan Maison": "Breuil-Plan Maison (gondola)",
+   "Cime Bianche Laghi": "Plan Maison-Laghi Cime Bianche (Cime Bianche Laghi)",
+   "Plateau Rosa": "Laghi Cime Bianche-Plateau Rosa",
+   "Plan Maison": "Plan Maison (chair)",
+   "Fornet": "Fornet",
+   "Bontadini": "Bontadini",
+   "Cretaz": "Cretaz (Campetto-Plan Torrette)",
+   "Pancheron": "Pancheron",
+   "Campetto": "Campetto",
+   "Cielo Alto": "Cieloalto",
+   "Goillet": "Lago Goillet (Goillet)",
+   "Baby La Vieille": "Baby La Vieille",
+   "Salette": "Valtournenche-Salette",
+   "Bec Carre": "Bec Carré",
+   "Gran Sometta": "Gran Sometta",
+   "Becca d Aran": "Becca d'Aran",
+   "Du Col": "Du Col",
+   "Motta": "Motta (Salette-Alpe Motta)"
+  },
+  "zermattAlias": {
+   "Zermatt - Sunnegga": "Zermatt-Sunnegga (SunneggaExpress)",
+   "Sunnegga - Blauherd": "Sunnegga-Blauherd",
+   "Blauherd - Rothorn": "Blauherd-Rothorn",
+   "Hublot-Express: Gant - Blauherd": "Hublot-Express (Gant-Blauherd)",
+   "Eja - Sunnegga": "Findelbahn (Eja-Sunnegga)",
+   "Eja - Breitenboden": "Findelbahn (Eja-Breitenboden)",
+   "Gifthittli": "Gifthittli",
+   "Gant - Hohtälli": "Gant-Hohtälli",
+   "Furi - Riffelberg": "Furi-Riffelberg (Riffelberg Express)",
+   "Zermatt - Furi (Matterhorn-Express)": "Matterhorn Express 1 (Zermatt-Furi)",
+   "Furi - Schwarzsee": "Matterhorn Express 2 (Furi-Schwarzsee)",
+   "Schwarzsee - Furgg": "Matterhorn Express 3.1 (Schwarzsee-Furgg)",
+   "Furgg - Trockener Steg": "Matterhorn Express 3.2 (Furgg-Trockener Steg)",
+   "Matterhorn Glacier Ride I": "Matterhorn Glacier Ride I (Trockener Steg-Matterhorn Glacier Paradise)",
+   "Matterhorn Glacier Ride II": "Matterhorn Glacier Ride II (Testa Grigia-Matterhorn Glacier Paradise)",
+   "Furggsattel": "Furggsattel"
+  },
+  "rail": [
+   {
+    "lift": "Gornergrat Bahn (rack railway Zermatt-Gornergrat)",
+    "legs": [
+     "Zermatt - Riffelalp",
+     "Riffelalp - Riffelberg",
+     "Riffelberg - Rotenboden",
+     "Rotenboden - Gornergrat"
+    ]
+   }
+  ],
+  "note": "Cervinia and Valtournenche lifts and runs come from cervinia.it every 10 minutes (runs by sector and official number). The Zermatt lifts come from the matterhornparadise.ch tabs, read once a day after 09:45 by the trip API only (its terms restrict reuse); a Zermatt lift read as closed stays closed for the day. The cervinia.it copy of the Zermatt lifts is not used. Open codes were not seen before the season: an unknown state is no information, never open. Zermatt slopes are not matched (none listed before they open)."
+ },
  "showUnconfirmed": true,
  "hidden": true,
  "bookingTowns": [
