@@ -227,8 +227,66 @@ def runs():
     save('runs_official.json', R); return n
 
 
+# ---- POI coordinates for huts and spots (poi_query.py, cached) -----------------------------------------------------------------
+ART = {'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'a', 'au', 'aux', 'et', 'chez', 'restaurant', 'bar', 'the'}
+def pstem(s):
+    s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+    s = re.sub(r'\(.*?\)', ' ', s); s = re.sub(r"[^a-z0-9 ]", ' ', s.replace("'", ' '))
+    return ' '.join(x for x in s.split() if x not in ART)
+
+
+VILLAGE_XY = {'Verbier': (46.0960, 7.2290), 'Le Châble': (46.0795, 7.2155), 'Bruson': (46.0670, 7.2200), 'La Tzoumaz': (46.1450, 7.2320),
+              'Nendaz': (46.1795, 7.2875), 'Siviez': (46.1130, 7.3000), 'Veysonnaz': (46.1950, 7.3410), 'Thyon / Les Collons': (46.1810, 7.3860)}
+
+
+def pois():
+    p = glob.glob(str(SRC / '.cache/osm/verbier-4-vallees-pois-*.json'))
+    if not p: return []
+    out = []
+    for e in json.load(open(p[0]))['data']['elements']:
+        t = e.get('tags', {}); c = e.get('center') or e
+        if t.get('name') and 'lat' in c: out.append((pstem(t['name']), t['name'], c['lat'], c['lon'], f"{e['type']}/{e['id']}"))
+    return out
+
+
+# decided by hand from the cached POI list where the plain name matches two places: research name -> OSM id (sub_area / position checked)
+MANUAL = {('hut', 'Restaurant Le Mont-Rouge'): 'way/242142423',      # restaurant "Mont Rouge" at Thyon 2000; the other Mont-Rouge is a hotel in Haute-Nendaz
+          ('hut', 'Le Carrefour'): 'node/310816160',                  # Verbier, at the Carrefour; the other one is at Le Châble
+          ('hut', 'Tipi (Siviez)'): 'node/2275477056'}                # Le Tipi biergarten 2 km NE of Siviez (Plan du Fou side); the other Le Tipi is a bar at Thyon 2000
+
+
+def place(rows, P, kind):
+    n = 0; log = []
+    for r in rows:
+        if r.get('lat') is not None and not str(r.get('coords_source', '')).startswith('OSM'): continue
+        m = MANUAL.get((kind, r['name']))
+        if m:
+            q = [p for p in P if p[4] == m]
+            if q: r['lat'], r['lon'] = round(q[0][2], 6), round(q[0][3], 6); r['coords_source'] = f'OSM {m} "{q[0][1]}" (picked by hand among same-name places)'; n += 1; continue
+        k = pstem(r['name'])
+        if not k: continue
+        c = [p for p in P if p[0] == k or (len(k) >= 5 and (difflib.SequenceMatcher(None, k, p[0]).ratio() >= .88 or (p[0].startswith(k) and len(k.split()) >= 2)))]
+        vxy = VILLAGE_XY.get(r.get('village')) if kind == 'spot' else None
+        if vxy: c = [p for p in c if math.hypot((p[2] - vxy[0]) * 111.2, (p[3] - vxy[1]) * 78.7) <= 3.0]
+        if not c: log.append(f'{kind} {r["name"]}: no OSM place of that name'); continue
+        if len({(round(p[2], 3), round(p[3], 3)) for p in c}) > 1: log.append(f'{kind} {r["name"]}: {len(c)} OSM places of that name, none taken'); continue
+        p = c[0]; r['lat'], r['lon'] = round(p[2], 6), round(p[3], 6); r['coords_source'] = f'OSM {p[4]} "{p[1]}" (prep_research.py, POI query cached)'; n += 1
+    return n, log
+
+
+def places():
+    P = pois()
+    if not P: return 0, ['no POI cache yet']
+    H = load('huts.json'); S = load('spots.json')
+    n1, l1 = place(H['huts'], P, 'hut'); n2, l2 = place(S['spots'], P, 'spot')
+    H['builder_edits'] = [e for e in H.get('builder_edits', []) if not e.startswith('coordinates')] + [f'coordinates from OSM POI query for {n1} huts (unique name match)']
+    S['builder_edits'] = [e for e in S.get('builder_edits', []) if not e.startswith('coordinates')] + [f'coordinates from OSM POI query for {n2} spots (unique name match within 3 km of the village)']
+    H['coords_log'] = l1; S['coords_log'] = l2
+    save('huts.json', H); save('spots.json', S); return n1 + n2, l1 + l2
+
+
 def main():
-    print('lifts', lifts()); print('extra lifts', extra_lifts()); print('huts', huts()); print('runs', runs()); print('transport', transport())
+    print('lifts', lifts()); print('extra lifts', extra_lifts()); print('huts', huts()); print('runs', runs()); print('transport', transport()); n, lg = places(); print('poi coordinates', n); [print('  ', x) for x in lg]
 
 
 if __name__ == '__main__':

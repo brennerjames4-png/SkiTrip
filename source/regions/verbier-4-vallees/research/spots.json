@@ -106,8 +106,8 @@
    "name": "Crock No Name",
    "village": "Verbier",
    "part": "Route des Creux 22",
-   "lat": null,
-   "lon": null,
+   "lat": 46.097291,
+   "lon": 7.229832,
    "kind": "night",
    "hours": "Tue–Sun 17:00–02:00, Mon closed (verbier.ch, 'all year' entry)",
    "phone": null,
@@ -119,7 +119,8 @@
     "https://www.fodors.com/world/europe/switzerland/valais/things-to-do/nightlife"
    ],
    "confirm": true,
-   "confirm_note": "Coordinates and phone not read (winter listing page not found); hours from summer listing."
+   "confirm_note": "Coordinates and phone not read (winter listing page not found); hours from summer listing.",
+   "coords_source": "OSM node/1650211313 \"Crock noname\" (prep_research.py, POI query cached)"
   },
   {
    "name": "Experimental Chalet Cocktail & Bar",
@@ -446,8 +447,8 @@
    "name": "Le Bob",
    "village": "Nendaz",
    "part": "Chemin des Clèves, Haute-Nendaz",
-   "lat": null,
-   "lon": null,
+   "lat": 46.175821,
+   "lon": 7.288922,
    "kind": "après",
    "hours": null,
    "phone": "+41 78 715 35 96",
@@ -458,7 +459,8 @@
     "https://www.nendaz.ch/en/P75733/le-bob"
    ],
    "confirm": true,
-   "confirm_note": "Hours and coordinates not published."
+   "confirm_note": "Hours and coordinates not published.",
+   "coords_source": "OSM way/247406547 \"Le Bob\" (prep_research.py, POI query cached)"
   },
   {
    "name": "The Gallery",
@@ -591,8 +593,8 @@
    "name": "Bar le Tipi",
    "village": "Veysonnaz",
    "part": "Thyon plateau, 2,000 m (on the slopes)",
-   "lat": null,
-   "lon": null,
+   "lat": 46.180994,
+   "lon": 7.367483,
    "kind": "après",
    "hours": null,
    "phone": "+41 79 221 63 53",
@@ -603,7 +605,8 @@
     "https://www.veysonnaz.ch/en/P74913/bar-le-tipi"
    ],
    "confirm": true,
-   "confirm_note": "Hours and coordinates not published."
+   "confirm_note": "Hours and coordinates not published.",
+   "coords_source": "OSM way/1007779152 \"Le Tipi\" (prep_research.py, POI query cached)"
   },
   {
    "name": "Le John's",
@@ -678,5 +681,19 @@
   "https://www.thyon.ch/winter/offers/le-johns-thyon-vex-en-winter-4629709/",
   "https://www.fodors.com/world/europe/switzerland/valais/things-to-do/nightlife"
  ],
- "blocked_sources": []
+ "blocked_sources": [],
+ "builder_edits": [
+  "coordinates from OSM POI query for 3 spots (unique name match within 3 km of the village)"
+ ],
+ "coords_log": [
+  "spot Edelweiss Bar: no OSM place of that name",
+  "spot Cheersbar: no OSM place of that name",
+  "spot The Gallery: no OSM place of that name",
+  "spot Cactus Saloon / Le Carnotz': no OSM place of that name",
+  "spot Le NYX Club: no OSM place of that name",
+  "spot Yétibar: no OSM place of that name",
+  "spot Bar Vague à l'Âme: no OSM place of that name",
+  "spot Bar l'Igloo: no OSM place of that name",
+  "spot L'Alpin Snack Bar (formerly Le Pub): no OSM place of that name"
+ ]
 }

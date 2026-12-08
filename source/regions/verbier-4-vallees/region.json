@@ -41,13 +41,94 @@
  "hidden": true,
  "showUnconfirmed": true,
  "weather": {
-  "lat": 46.0936,
-  "lon": 7.2337,
-  "elev": 1500,
-  "name": "Verbier",
-  "model": "best_match",
+  "lat": 46.09348,
+  "lon": 7.23379,
+  "elev": 1531,
+  "name": "Verbier (Médran 4 base)",
+  "model": "meteoswiss_icon_ch1",
   "confirm": true,
-  "points": []
+  "points": [
+   {
+    "name": "Le Châble (Châble-Verbier gondola base)",
+    "role": "valley, Le Châble (train station, lowest point)",
+    "lat": 46.07868,
+    "lon": 7.21471,
+    "elev": 824,
+    "confirm": true
+   },
+   {
+    "name": "Verbier (Médran 4 base)",
+    "role": "village, Verbier centre",
+    "lat": 46.09348,
+    "lon": 7.23379,
+    "elev": 1531,
+    "confirm": true
+   },
+   {
+    "name": "Les Ruinettes (Médran 4 top)",
+    "role": "mid, Les Ruinettes (south-east of Verbier)",
+    "lat": 46.0911,
+    "lon": 7.25266,
+    "elev": 2190,
+    "confirm": true
+   },
+   {
+    "name": "Mont-Fort (cable car top)",
+    "role": "top, Mont-Fort, highest lift",
+    "lat": 46.08006,
+    "lon": 7.31835,
+    "elev": 3290,
+    "confirm": true
+   },
+   {
+    "name": "Savoleyres (gondola top)",
+    "role": "mid-high, Savoleyres (north of Verbier)",
+    "lat": 46.12278,
+    "lon": 7.21989,
+    "elev": 2334,
+    "confirm": true
+   },
+   {
+    "name": "La Tzoumaz (Savoleyres gondola base)",
+    "role": "village, La Tzoumaz (north, in the Rhône valley side)",
+    "lat": 46.14481,
+    "lon": 7.23312,
+    "elev": 1528,
+    "confirm": true
+   },
+   {
+    "name": "Mayens de Bruson (Châble-Bruson gondola top)",
+    "role": "mid, Bruson side (south-west)",
+    "lat": 46.06039,
+    "lon": 7.19639,
+    "elev": 1648,
+    "confirm": true
+   },
+   {
+    "name": "Haute-Nendaz (Tracouet gondola base)",
+    "role": "village, Haute-Nendaz (north-east)",
+    "lat": 46.17982,
+    "lon": 7.29117,
+    "elev": 1391,
+    "confirm": true
+   },
+   {
+    "name": "Siviez (Siviez-Plan du Fou gondola base)",
+    "role": "mid, Siviez and Tortin (centre, link to Verbier)",
+    "lat": 46.13531,
+    "lon": 7.31576,
+    "elev": 1735,
+    "confirm": true
+   },
+   {
+    "name": "Thyon 2000 (Veysonnaz gondola top)",
+    "role": "mid-high, Thyon 2000 (east, link to Veysonnaz)",
+    "lat": 46.18032,
+    "lon": 7.36607,
+    "elev": 2115,
+    "confirm": true
+   }
+  ]
  },
  "gmSuffix": "Valais, Switzerland",
  "camera": {
@@ -184,5 +265,175 @@
   "source": "https://verbier4vallees.ch/en/useful-information/live-information-winter",
   "credit": "Téléverbier SA (verbier4vallees.ch): Verbier, La Tzoumaz, Bruson lifts and the slopes of all four sectors (including Nendaz, Veysonnaz, Thyon); lifts of Nendaz, Veysonnaz, Thyon, Mont-Fort and most of Bruson are not on that page and keep the season calendar"
  },
- "avalancheNote": "SLF regions by point-in-polygon on the SLF CAAML geojson (7 Dec 2026) over every drawn lift end, run end and hut: CH-4115 Martigny - Verbier (949 points: Verbier, La Tzoumaz, Mont-Fort, Siviez, Nendaz, Veysonnaz, Thyon), CH-4122 Val d'Hérens (94: Les Collons end), CH-4113 Val d'Entremont - Val Ferret (19: La Pasay and Grand-Tsai lifts and runs, the west end of Bruson). CH-4116 Haut Val de Bagnes: no point inside (Mont-Fort summit, Col des Gentianes and Tortin are CH-4115)."
+ "avalancheNote": "SLF regions by point-in-polygon on the SLF CAAML geojson (7 Dec 2026) over every drawn lift end, run end and hut: CH-4115 Martigny - Verbier (949 points: Verbier, La Tzoumaz, Mont-Fort, Siviez, Nendaz, Veysonnaz, Thyon), CH-4122 Val d'Hérens (94: Les Collons end), CH-4113 Val d'Entremont - Val Ferret (19: La Pasay and Grand-Tsai lifts and runs, the west end of Bruson). CH-4116 Haut Val de Bagnes: no point inside (Mont-Fort summit, Col des Gentianes and Tortin are CH-4115).",
+ "bookingTowns": [
+  {
+   "key": "verbier",
+   "title": "Verbier",
+   "subAreas": [
+    "Verbier",
+    "Mont-Fort"
+   ],
+   "mapTown": "Verbier",
+   "levels": {
+    "B": 23,
+    "R": 28,
+    "K": 11,
+    "O": 1,
+    "km": 54.3,
+    "lifts": 20,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Swiss areas have no green runs. The operator publishes no blue/red/black run count for the whole area (410 km of runs and freeride routes), so there is no official table to compare."
+   },
+   "desc": "Verbier is the big, lively resort of the area, at about 1,500 m, with the steepest skiing, the Mont-Fort glacier lifts to 3,330 m and most of the bars and après. Médran and the Le Châble gondola are in the village, and free shuttle buses link the lift stations.",
+   "stays": [
+    {
+     "name": "Verbier",
+     "booking": "Verbier, Valais, Switzerland",
+     "airbnb": "Verbier--Switzerland"
+    }
+   ]
+  },
+  {
+   "key": "le-chable",
+   "title": "Le Châble",
+   "subAreas": [
+    "Verbier",
+    "Bruson"
+   ],
+   "mapTown": "Le Châble",
+   "levels": {
+    "B": 31,
+    "R": 26,
+    "K": 10,
+    "O": 1,
+    "km": 61.1,
+    "lifts": 20,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Swiss areas have no green runs. The operator publishes no blue/red/black run count for the whole area (410 km of runs and freeride routes), so there is no official table to compare."
+   },
+   "desc": "Le Châble is the valley town (about 800 m) with the train station: the Le Châble gondola to Verbier leaves next to it and so does the Bruson gondola. Quiet and cheaper, with the gondola running from 05:10 to 23:55.",
+   "stays": [
+    {
+     "name": "Le Châble",
+     "booking": "Le Chable, Valais, Switzerland",
+     "airbnb": "Le-Chable--Switzerland"
+    }
+   ]
+  },
+  {
+   "key": "la-tzoumaz",
+   "title": "La Tzoumaz",
+   "subAreas": [
+    "La Tzoumaz"
+   ],
+   "mapTown": "La Tzoumaz",
+   "levels": {
+    "B": 43,
+    "R": 36,
+    "K": 0,
+    "O": 5,
+    "km": 16.3,
+    "lifts": 6,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Swiss areas have no green runs. The operator publishes no blue/red/black run count for the whole area (410 km of runs and freeride routes), so there is no official table to compare."
+   },
+   "desc": "La Tzoumaz is a small, quiet village on the Savoleyres side, linked to Verbier by the Savoleyres lifts and runs. Good for families and smaller budgets, with a few bars.",
+   "stays": [
+    {
+     "name": "La Tzoumaz",
+     "booking": "La Tzoumaz, Valais, Switzerland",
+     "airbnb": "La-Tzoumaz--Switzerland"
+    }
+   ]
+  },
+  {
+   "key": "nendaz",
+   "title": "Nendaz",
+   "subAreas": [
+    "Nendaz"
+   ],
+   "mapTown": "Haute-Nendaz",
+   "levels": {
+    "B": 16,
+    "R": 46,
+    "K": 11,
+    "O": 0,
+    "km": 38.1,
+    "lifts": 13,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Swiss areas have no green runs. The operator publishes no blue/red/black run count for the whole area (410 km of runs and freeride routes), so there is no official table to compare."
+   },
+   "desc": "Haute-Nendaz is a large, family-friendly resort at about 1,365 m with the Tracouet gondola to the ski area. Siviez and the Tortin chair link it to Verbier and Mont-Fort.",
+   "stays": [
+    {
+     "name": "Nendaz",
+     "booking": "Haute-Nendaz, Valais, Switzerland",
+     "airbnb": "Nendaz--Switzerland"
+    }
+   ]
+  },
+  {
+   "key": "veysonnaz",
+   "title": "Veysonnaz",
+   "subAreas": [
+    "Veysonnaz"
+   ],
+   "mapTown": "Veysonnaz",
+   "levels": {
+    "B": 8,
+    "R": 88,
+    "K": 4,
+    "O": 0,
+    "km": 16.7,
+    "lifts": 8,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Swiss areas have no green runs. The operator publishes no blue/red/black run count for the whole area (410 km of runs and freeride routes), so there is no official table to compare."
+   },
+   "desc": "Veysonnaz is a small village at about 1,233 m with two gondolas, the Mayens de l'Ours and Veysonnaz lifts, and the Piste de l'Ours down to the village. It links over Thyon 2000 to Siviez and Nendaz.",
+   "stays": [
+    {
+     "name": "Veysonnaz",
+     "booking": "Veysonnaz, Valais, Switzerland",
+     "airbnb": "Veysonnaz--Switzerland"
+    }
+   ]
+  },
+  {
+   "key": "thyon",
+   "title": "Thyon 2000 / Les Collons",
+   "subAreas": [
+    "Thyon"
+   ],
+   "mapTown": "Thyon 2000",
+   "levels": {
+    "B": 50,
+    "R": 35,
+    "K": 12,
+    "O": 0,
+    "km": 13.0,
+    "lifts": 9,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Swiss areas have no green runs. The operator publishes no blue/red/black run count for the whole area (410 km of runs and freeride routes), so there is no official table to compare."
+   },
+   "desc": "Thyon 2000 (about 2,100 m, ski in and out) and Les Collons (about 1,800 m) are the eastern end of the area, a gentler, family-oriented side with the Matze and Trabanta lifts.",
+   "stays": [
+    {
+     "name": "Thyon 2000",
+     "booking": "Thyon 2000, Valais, Switzerland",
+     "airbnb": "Thyon--Switzerland"
+    },
+    {
+     "name": "Les Collons",
+     "booking": "Les Collons, Valais, Switzerland",
+     "airbnb": "Les-Collons--Switzerland"
+    }
+   ]
+  }
+ ],
+ "tripPrice": {
+  "price": 125,
+  "pm": 25,
+  "perPerson": true,
+  "currency": "CHF",
+  "basis": "No market-average nightly price was found. Range per person: a 4-star Nendaz hotel lists double rooms at CHF 104 to 150 per person a night with breakfast and spa (single hotel, undated); a Verbier property manager quotes studios at CHF 150 to 300 a night for the flat (about 75 to 150 each for two). 125 CHF each give or take 25 covers both. Booking.com weekend averages were in USD and mixed with 4-5 star pages, so not used.",
+  "source": "https://static.mycity.travel/manage/uploads/9/66/392143/4/liste-des-prix-b2b.pdf and https://sejours-alpin.ch/en/destinations/verbier/ (research/area_info.json tripPrice, checked 7 Dec 2026)",
+  "checked": "2026-12-07",
+  "confirm": true
+ },
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run names and colours follow the operator's live slope list (Téléverbier SA, 7 Dec 2026), which has no run numbers; the pieces are matched to OpenStreetMap by name and colour. Run lengths and drops are measured from OpenStreetMap lines, because the operator publishes no run-length list we can read (two Nendaz and Veysonnaz runs have tourist-office figures). Lift hours come from the operator's 2026/27 opening-hours PDF (Verbier, La Tzoumaz, Bruson, Mont-Fort) and Nendaz's own timetable (Nendaz, Siviez, Veysonnaz); Thyon has only a general 08:30-16:30. Dates are provisional and depend on snow. Passes: the Verbier-La Tzoumaz pass, the 4 Vallées pass and Bruson's own pass are noted on each lift card; routing ignores them. Buses: Verbier free shuttle lines 1-7 and the regional lines, Le Châble train and the PostBus and local lines, timetables from the Swiss open timetable data (opentransportdata.swiss, GTFS 2027, feed 20261205); a typical Tuesday, free or paid as the research states. Live status: Téléverbier SA (verbier4vallees.ch) for Verbier, La Tzoumaz, Bruson and the 4 Vallées slopes; the Nendaz, Veysonnaz and Thyon lifts have no live status. Terrain: Altitudes: Federal Office of Topography swisstopo, swissALTI3D (©swisstopo), for run gradients; the map surface is Copernicus GLO-30 (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors, ODbL. Avalanche bulletins: WSL Institute for Snow and Avalanche Research SLF (www.slf.ch), CC BY 4.0. Many huts open with the lifts, so call ahead."
 }

@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 07 Dec 2026 20:53 UTC by `python3 source/pipeline/build_region.py verbier-4-vallees` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 05:03 UTC by `python3 source/pipeline/build_region.py verbier-4-vallees` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -17,7 +17,7 @@ Generated 07 Dec 2026 20:53 UTC by `python3 source/pipeline/build_region.py verb
 - Grid 402 × 379 = 152,358 nodes at 50 m over bbox s 46.045 w 7.17 n 46.215 e 7.43.
 - Height range 463–3465 m. `hm.txt` is Uint16 of (h − 400) × 10, so it covers 400–6953 m: no clipping.
 - Tree cover by height band (WorldCover): 400: 23%; 500: 56%; 600: 73%; 700: 75%; 800: 63%; 900: 69%; 1000: 73%; 1100: 74%; 1200: 69%; 1300: 70%; 1400: 69%; 1500: 68%; 1600: 71%; 1700: 77%; 1800: 78%; 1900: 71%; 2000: 59%; 2100: 37%; 2200: 11%; 2300: 3%; 2400: 1%; 2500: 1%; 2600: 1%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%.
-- Fast load (`build.json` fastLoad): 18,549 of 37,800 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+- Fast load (`build.json` fastLoad): 16,928 of 37,800 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
 
 ### Lifts: official altitudes vs terrain
 
@@ -133,6 +133,21 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Restaurant de la Pasay | 2170 | 2156 |
 | La Grange à Tienne Oeudan | 1852 | 1845 |
 | Restaurant de la Côt | 1555 | 1567 |
+| Restaurant du Plan du Fou | 2400 | 2432 |
+| Restaurant de Tracouet | 2200 | 2190 |
+| Le Hameau de Tortin | — | 2044 |
+| Restaurant Les Chottes | — | 2210 |
+| Restaurant Le Mont-Rouge | 2200 | 2123 |
+| Restaurant La Combyre | — | 2134 |
+| Restaurant Ô Caboulis (Les Caboulis) | — | 1473 |
+| Le Carrefour | — | 1758 |
+| Chalet Novelly | — | 1859 |
+| Restaurant Combatseline | — | 2232 |
+| Restaurant La Remointze | — | 1693 |
+| La Tétine | — | 1866 |
+| Restaurant Le Mayen | — | 1618 |
+| Restaurant Magrappé | — | 1356 |
+| Tipi (Siviez) | — | 1869 |
 
 ### Villages (OSM buildings per box)
 
@@ -141,6 +156,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | Verbier | 1797 | 426 | 31 | 46.088, 7.215, 46.103, 7.245 |
 | Le Châble | 944 | 427 | 34 | 46.074, 7.205, 46.086, 7.228 |
 | La Tzoumaz | 725 | 133 | 10 | 46.138, 7.222, 46.152, 7.242 |
+| Bruson | 540 | 122 | 8 | 46.062, 7.212, 46.072, 7.228 |
+| Haute-Nendaz | 1714 | 673 | 96 | 46.172, 7.275, 46.187, 7.3 |
+| Siviez | 46 | 53 | 13 | 46.13, 7.304, 46.14, 7.326 |
+| Veysonnaz | 622 | 258 | 21 | 46.19, 7.33, 46.2, 7.352 |
+| Les Collons | 519 | 117 | 11 | 46.175, 7.378, 46.188, 7.395 |
+| Thyon 2000 | 42 | 14 | 5 | 46.173, 7.362, 46.182, 7.38 |
 
 ### Transport links
 
@@ -150,10 +171,10 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 165,381 |
+| data.json | 169,731 |
 | hm.txt | 406,288 |
-| osm_towns.json | 474,583 |
-| spots.json | 6,096 |
+| osm_towns.json | 1,064,477 |
+| spots.json | 6,898 |
 | roads.json | 106,206 |
 | patches.json | 116 |
 | runs_official.json | 503 |
@@ -162,27 +183,14 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Mismatch log
 
-- **hut / altitude** (1)
+- **hut / altitude** (3)
   - Restaurant et Pizzeria de Savoleyres: published 2238 m, terrain 2340 m at its position
-- **hut / not-placed** (18)
-  - Restaurant du Plan du Fou: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant de Tracouet: no fixed position (map: false or no lat/lon), left off the map
-  - Le Hameau de Tortin: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant Les Chottes: no fixed position (map: false or no lat/lon), left off the map
+  - Restaurant du Plan du Fou: published 2400 m, terrain 2432 m at its position
+  - Restaurant Le Mont-Rouge: published 2200 m, terrain 2123 m at its position
+- **hut / not-placed** (3)
   - Cabane des Crêtes: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant Le Mont-Rouge: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant La Combyre: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant Ô Caboulis (Les Caboulis): no fixed position (map: false or no lat/lon), left off the map
   - Chalet Carlsberg: no fixed position (map: false or no lat/lon), left off the map
   - Buvette de la Chaux: no fixed position (map: false or no lat/lon), left off the map
-  - Le Carrefour: no fixed position (map: false or no lat/lon), left off the map
-  - Chalet Novelly: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant Combatseline: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant La Remointze: no fixed position (map: false or no lat/lon), left off the map
-  - La Tétine: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant Le Mayen: no fixed position (map: false or no lat/lon), left off the map
-  - Restaurant Magrappé: no fixed position (map: false or no lat/lon), left off the map
-  - Tipi (Siviez): no fixed position (map: false or no lat/lon), left off the map
 - **lift / altitude-from-terrain** (60)
   - Trabanta: no official base/top altitude, terrain heights used
   - Veysonnaz: no official base/top altitude, terrain heights used
@@ -426,11 +434,9 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 316835942 '' 14 m: duplicate of OSM 316835946 'Gentianes-Tortin'
   - OSM 446319341 '' 14 m: duplicate of OSM 316835946 'Gentianes-Tortin'
   - OSM 446319362 '' 14 m: duplicate of OSM 23214319 ''
-- **spot / not-placed** (12)
-  - Crock No Name
+- **spot / not-placed** (9)
   - Edelweiss Bar
   - Cheersbar
-  - Le Bob
   - The Gallery
   - Cactus Saloon / Le Carnotz'
   - Le NYX Club
@@ -438,7 +444,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Bar Vague à l'Âme
   - Bar l'Igloo
   - L'Alpin Snack Bar (formerly Le Pub)
-  - Bar le Tipi
 <!-- build_region:end -->
 
 ## Builder notes (hand-written, Sonnet 5.5, 7 Dec 2026)

@@ -1,5 +1,5 @@
 {
- "_doc": "build_region.py settings (pipeline input only; the app never reads this). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints). ROUND 1: only the three villages whose Overpass answers are cached (Verbier, Le Châble, La Tzoumaz) while overpass-api.de answered 502; the full list is build.full.json (copy it back to build.json and rebuild).",
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints).",
  "step": 50,
  "liftAreas": {},
  "numberedAreas": [],
@@ -32,13 +32,67 @@
     46.152,
     7.242
    ]
+  },
+  {
+   "n": "Bruson",
+   "box": [
+    46.062,
+    7.212,
+    46.072,
+    7.228
+   ]
+  },
+  {
+   "n": "Haute-Nendaz",
+   "box": [
+    46.172,
+    7.275,
+    46.187,
+    7.3
+   ]
+  },
+  {
+   "n": "Siviez",
+   "box": [
+    46.13,
+    7.304,
+    46.14,
+    7.326
+   ]
+  },
+  {
+   "n": "Veysonnaz",
+   "box": [
+    46.19,
+    7.33,
+    46.2,
+    7.352
+   ]
+  },
+  {
+   "n": "Les Collons",
+   "box": [
+    46.175,
+    7.378,
+    46.188,
+    7.395
+   ]
+  },
+  {
+   "n": "Thyon 2000",
+   "box": [
+    46.173,
+    7.362,
+    46.182,
+    7.38
+   ]
   }
  ],
  "towns": [
   {
    "n": "Verbier",
-   "lat": 46.0965,
-   "lon": 7.2285,
+   "lat": 46.095,
+   "lon": 7.2311,
    "e": 1500,
    "k": "town"
   },
@@ -72,8 +126,8 @@
   },
   {
    "n": "Siviez",
-   "lat": 46.1137,
-   "lon": 7.3,
+   "lat": 46.1353,
+   "lon": 7.3158,
    "e": 1730,
    "k": "town"
   },
@@ -112,5 +166,7 @@
   "retour",
   "variante",
   "route"
- ]
+ ],
+ "_doc_siviez": "Siviez moved 8 Dec 2026: the first estimate (46.1137 N) was 2.4 km south of the drawn Siviez-Plan du Fou gondola base (46.1353 N 7.3158 E, 1735 m).",
+ "_doc_verbier": "Verbier label moved 8 Dec 2026 (46.0965 N 7.2285 E to 46.0950 N 7.2311 E, halfway to the drawn Médran 4 base): the planner joins a town to the nearest lift bottom and the old spot was nearest to Les Moulins (a beginner drag lift on an island), so Verbier could not be routed to or from."
 }
