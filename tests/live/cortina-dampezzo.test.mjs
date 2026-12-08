@@ -63,6 +63,11 @@ test('the status.js adapter block is registered under the name "odhdss" and read
   assert.ok(s.includes("odhtagfilter='+tag") && s.includes('Mapping.dss.regionId'));
 });
 
+test('odhdss is used only by an area that names its own regionIds (an area naming it without them, like Sella Ronda, stays without live status and never reads region 1)', () => {
+  const s = fs.readFileSync(new URL('../../source/app/status.js', import.meta.url), 'utf8');
+  assert.ok(s.includes("LIVE_CFG.adapter!=='odhdss'||(LIVE_CFG.regionIds&&LIVE_CFG.regionIds.length)"));
+});
+
 test('the built area (source/regions/cortina-dampezzo): every drawn lift id and every run id exists in the feed (the Skyline sections share one id)', () => {
   const p = process.env.CORTINA_DATA ? process.env.CORTINA_DATA : new URL('../../source/regions/cortina-dampezzo/data.json', import.meta.url);
   if (!fs.existsSync(p)) return;   // area files arrive with the area branch

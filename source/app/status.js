@@ -236,7 +236,7 @@ const odhdss={urls:[odhdssUrl(null,'aufstiegsanlagen'),odhdssUrl(null,'pisten')]
   liftObjs.forEach((o,i)=>{const id=liftLiveId(o.L);if(id&&!lifts.has(i)&&by.has(id)){lifts.set(i,by.get(id));c.lifts[1]++;if(by.get(id).open)c.lifts[0]++}});
   return{lifts,runs:liveMatchRuns(items,c),counts:c}}};
 const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,odhdss,soelden};
-const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
+const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]&&(LIVE_CFG.adapter!=='odhdss'||(LIVE_CFG.regionIds&&LIVE_CFG.regionIds.length))?LIVE_ADAPTERS[LIVE_CFG.adapter]:null; // odhdss needs the area's own regionIds: an area that names it without them (Sella Ronda) stays without live status, it never reads another area's region
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
 // kept for the harnesses and the console (window.__live)
