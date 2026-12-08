@@ -145,6 +145,14 @@ def stage1b():
         d['lifts'] = [L for L in d['lifts'] if L['name'] != 'Cortina Skyline'] + rows
         d['skyline_original'] = old
         note(d, f'Builder {DATE}: Cortina Skyline split into the two OSM sections (rows 85 and 86, same live_id), rideDown true, altitudes of the unknown ends from the terrain.')
+    # Cima Tofana cable car (Freccia nel Cielo stage 3): the summit has no marked piste, so skiers ride down
+    for L in d['lifts']:
+        if L['name'] == 'Ra Valles – Cima Tofana' and not L.get('rideDown'):
+            L['rideDown'] = True
+            L['rideDown_note'] = (f'Builder {DATE}: no marked piste leaves the 3192 m top station (only the off-piste Canalone), so the cable car must carry skiers down; assumed from the lack of a piste and the cable-car type, '
+                                  'not read on the operator page: confirm.')
+            L['confirm_fields'] = sorted(set(L.get('confirm_fields') or ['hours']) | {'rideDown'})
+            note(d, f'Builder {DATE}: Ra Valles - Cima Tofana rideDown true (summit has no piste).')
     save('lifts_official.json', d)
     # patches.json
     pa = json.loads((HERE / 'patches.json').read_text())

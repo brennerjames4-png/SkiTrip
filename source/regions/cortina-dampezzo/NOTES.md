@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 08 Dec 2026 04:53 UTC by `python3 source/pipeline/build_region.py cortina-dampezzo` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 04:56 UTC by `python3 source/pipeline/build_region.py cortina-dampezzo` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -124,7 +124,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | roads.json | 35,108 |
 | patches.json | 1,435 |
 | runs_official.json | 1,502 |
-| lifts_official.json | 9,814 |
+| lifts_official.json | 9,846 |
 | forest.txt | 189,420 |
 
 ### Mismatch log

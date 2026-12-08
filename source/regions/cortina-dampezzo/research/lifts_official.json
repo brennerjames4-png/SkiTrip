@@ -987,7 +987,13 @@
    "confirm": true,
    "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; winter dates/hours not published; runs only on some days (aggregator note, not read at the operator); 3192 m (ODH, lift top station) vs 3244 m (summit on official page)",
    "sub_area_research": "Tofana–Socrepes–Pocol",
-   "live_id": "1_235"
+   "live_id": "1_235",
+   "rideDown": true,
+   "rideDown_note": "Builder 8 Dec 2026: no marked piste leaves the 3192 m top station (only the off-piste Canalone), so the cable car must carry skiers down; assumed from the lack of a piste and the cable-car type, not read on the operator page: confirm.",
+   "confirm_fields": [
+    "hours",
+    "rideDown"
+   ]
   },
   {
    "num": 28,
@@ -1949,7 +1955,8 @@
  ],
  "builder_edits": [
   "Builder 8 Dec 2026: 8 lifts of the Misurina, San Vito and Auronzo sides moved to lifts_out_of_scope (owner question A9); sub_area = the four sector names of region.json (old value in sub_area_research; Cortina Skyline goes under Cinque Torri-Falzarego-Lagazuoi); live_id = odh_id.",
-  "Builder 8 Dec 2026: Cortina Skyline split into the two OSM sections (rows 85 and 86, same live_id), rideDown true, altitudes of the unknown ends from the terrain."
+  "Builder 8 Dec 2026: Cortina Skyline split into the two OSM sections (rows 85 and 86, same live_id), rideDown true, altitudes of the unknown ends from the terrain.",
+  "Builder 8 Dec 2026: Ra Valles - Cima Tofana rideDown true (summit has no piste)."
  ],
  "skyline_original": {
   "num": 85,
