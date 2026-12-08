@@ -63,7 +63,7 @@ ADD = [   # beginner lifts that OSM names and the research did not itemise ("nam
     ("École du Tourchet", "Les Houches", 'drag', 249342912, "Le Tourchet beginner area, Les Houches"),
 ]
 LETTER = {'chair': 'c', 'drag': 's', 'gondola': 'g', 'cable car': 'g', 'funicular': 'g', 'train': 't'}
-SRC_LIVE = 'https://www.montblancnaturalresort.com/en/info-live (one GET, 7 Dec 2026; research/live_sample_cmb_infolive_page_parsed.json)'
+SRC_LIVE = 'https://www.montblancnaturalresort.com/en/info-live (one GET, 7 Dec 2026; the parsed sample file was removed from the repo on 8 Dec 2026, facts kept in NOTES.md)'
 CLOSED = {   # lifts the operator's own dates say open later than their area (dates as the operator gives them; never guessed)
     "Argentière–Lognan gondola (new)": [dict(**{'from': '2026-12-05', 'to': '2026-12-18'}, why="new 10-seat gondola: the operator's area page and live page (7 Dec: CLOSED, scheduled 19 Dec) say it opens 19 Dec; chamonix.com prints hours from 5 Dec and chamonix.net said unavailable on the 5-6 Dec weekend",
                                          source=SRC_LIVE, confirm=True)],
@@ -72,6 +72,12 @@ CLOSED = {   # lifts the operator's own dates say open later than their area (da
 RIDE_DOWN = {n: "excursion lift for walkers and sightseers: carries passengers both ways (operator timetable, last return after the last climb); no piste leads back" for n in (
     "Aiguille du Midi cable car, section 1 (Chamonix–Plan de l'Aiguille)", "Aiguille du Midi cable car, section 2 (Plan de l'Aiguille–Aiguille du Midi)",
     "Montenvers rack railway (Chamonix–Montenvers/Mer de Glace)", "Mer de Glace gondola (Montenvers–ice cave)")}
+# the Brévent cable car also carries skiers down to Plan Praz (Lead and Verifier, 8 Dec 2026): the top of the area has a way back to the valley other than the black run
+RIDE_DOWN["TPH Plan Praz-Brévent"] = "cable car carries passengers both ways; the only piste from the top is the black Charles Bozon (Verifier defect 3, 8 Dec 2026: confirm with the operator)"
+# Les Houches: the printed hours of every lift but the Prarion gondola and the Ecole chair end 4 Apr (chamonix.net grid); the research says only part of the area runs 5-11 Apr
+HOUCHES_ALL_SEASON = {"TC Les Houches-Prarion", "TS Ecole", "Tourchet", "École du Tourchet"}
+HOUCHES_END = "2027-04-04"
+LIFT_NOTE = {"Plan Joran": "Drawn on the OpenStreetMap line, which ends higher (about 2,135 m on the survey terrain) than the published top of 1,923 m: the exact station position is not confirmed."}
 
 
 def lifts():
@@ -104,6 +110,9 @@ def lifts():
         if oid and o.get('osm_id') != oid:
             o['osm_id'] = oid; o['osm_id_note'] = 'prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)'; n += 1
         if o['name'] in CLOSED and not o.get('closed'): o['closed'] = CLOSED[o['name']]; n += 1
+        if o.get('sub_area') == 'Les Houches' and o['name'] not in HOUCHES_ALL_SEASON and isinstance(o.get('season'), dict) and o['season'].get('to') != HOUCHES_END:
+            o['season'] = dict(o['season'], to=HOUCHES_END, note=(o['season'].get('note') or '') + ' Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm.'); n += 1
+        if o['name'] in LIFT_NOTE and o.get('note') != LIFT_NOTE[o['name']]: o['note'] = LIFT_NOTE[o['name']]; n += 1
         if o['name'] in RIDE_DOWN and not o.get('rideDown'): o['rideDown'] = True; o['rideDown_source'] = RIDE_DOWN[o['name']]; n += 1
     if n: L.setdefault('builder_edits', []).append(f'sub_area / type_letter / osm_id / closed / rideDown / not drawn / beginner lifts added: {n} changes')
     save('lifts_official.json', L); return len(L['lifts'])
@@ -144,7 +153,7 @@ def transport():
     new['ski1-direct'] = trip('ski1-direct', 'SKI1 DIRECT', 'SKI1 DIRECT: Les Praz Flégère - Chamonix - Les Houches Le Prarion (express, both ways)',
         [('ski1-direct-b', ['Place Mont Blanc', 'Chamonix Centre', 'Chamonix Sud Gare Routière', 'Le Grépon', 'Les Houches Mairie', 'Bellevue', 'Le Prarion'])],
         "2025/26 printed timetable, all stops of the direction Les Praz to Le Prarion read from one trip (b table, Place Mont Blanc to Le Prarion 20 min); Les Praz Flégère to Place Mont Blanc 6 min from the a table (08:03 to 08:09), placed before it as a gap. Rebuilt as a single trip because the research lists the first bus at each stop, which mixes trips. 2026/27 times not published: confirm.")
-    new['ski1-direct']['stops'].insert(0, dict(name='Les Praz Flégère', first='07:43', last=None, lat=45.940776, lon=6.886811, first_note='6 min before Place Mont Blanc (a table 08:03 to 08:09), shifted to the single trip'))
+    new['ski1-direct']['stops'].insert(0, dict(name='Les Praz Flégère', first='07:54', last=None, lat=45.940776, lon=6.886811, first_note='6 min before Place Mont Blanc 08:00 (a table 08:03 to 08:09): 07:54; the research table printed 07:43, which contradicts its own note (Verifier defect 5, 8 Dec 2026)'))
     new['ski2-direct'] = trip('ski2-direct', 'SKI2 DIRECT', 'SKI2 DIRECT: Chamonix Sud - Les Grands Montets (express)', [('ski2-direct-a', ['Chamonix Sud Gare Routière', 'Chamonix Centre', 'Place Mont Blanc', 'Les Grands Montets'])],
         '2025/26 printed timetable, outbound trip (Chamonix Sud 08:05 to Les Grands Montets 08:29). 2026/27 times not published: confirm.')
     new['ski3-direct'] = trip('ski3-direct', 'SKI3 DIRECT', 'SKI3 DIRECT: Chamonix Sud - Le Tour (Balme, express)', [('ski3-direct-a', ['Chamonix Sud Gare Routière', 'Chamonix Centre', 'Place Mont Blanc', 'Le Tour'])],

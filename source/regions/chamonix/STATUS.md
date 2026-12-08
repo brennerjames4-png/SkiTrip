@@ -1,4 +1,4 @@
-# Chamonix Mont-Blanc (card F): Builder status, handback 2 (8 Dec 2026)
+# Chamonix Mont-Blanc (card F): Builder status, handback 3 (8 Dec 2026, Verifier fixes)
 
 Worktree `.worktrees/area-chamonix`, branch `area/chamonix`. Nothing pushed, merged, applied to Neon or deployed. `hidden: true`. Full detail, checklist and sources are in `NOTES.md` (Builder notes).
 
@@ -33,3 +33,13 @@ Worktree `.worktrees/area-chamonix`, branch `area/chamonix`. Nothing pushed, mer
 
 ## Last commit
 See `git log -1` on `area/chamonix` (this handback's commit).
+
+## Round 3: Verifier fixes (8 Dec 2026)
+All eight defects and the live-sample removal are done; detail in NOTES.md "Verifier fixes".
+- Vallée Blanche (9 pieces) and Point de Vue removed by name in `build.py` `OFFPISTE_NAMES`; 262 run pieces now; none left in data.json; run_facts, slope_grid, mk_region base+final, mk_seed and the islands check rerun (53 of 61 lifts reachable from the hub and back).
+- Plan Joran: card note plus `confirm` (line not clipped). Brévent TPH `rideDown`. SKI1 DIRECT Les Praz 07:54 (links 2,340 s and 1,380 s). Les Houches lifts `season.to` 4 Apr except Prarion gondola, Ecole chair, Tourchet. Montenvers note names Planards and Grépon.
+- Poya 1/2 not linked (no stop); Mer de Glace gondola is an island now that the James Bond Track is gone: both in NOTES Gaps.
+- 5 PNGs in `docs/areas-west/screens/chamonix/`, including a real Advanced Plus brief (FR-03 bulletin of 7 Dec 2026 through the dev fixture loader).
+- `git rm` of the CMB live sample.
+- Tests: `tests/areas/validate_check.py` all 18 areas pass; polygon check all inside FR-03; skiday lap PASS; `catalogue.test.mjs` needs the throwaway Postgres (same known failure, not run).
+- Open for the Lead: Pas du Chevre, Combe des Amethystes, La Face and Couloir de Poubelle (Grands Montets, kind U) look like itineraries too.

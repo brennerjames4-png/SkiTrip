@@ -17,7 +17,7 @@ select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
   ('Balme',            '2026-12-12', '2027-04-11', 'Charamillon gondola from Le Tour and the Vallorcine gondola, meeting at the Col de Balme side.'),
   ('Les Houches',      '2026-12-12', '2027-04-11', 'Prarion gondola and Bellevue cable car from Les Houches, with the Col de Voza runs. Limited opening 12-18 Dec, then full to 4 Apr; 5-11 Apr only the Prarion gondola, Ecole chair and carpet. The Saint-Gervais side is not part of this map.'),
   ('Aiguille du Midi', '2026-12-19', '2027-05-30', 'Sightseeing cable cars from Chamonix to 3,842 m: no pistes. The Vallée Blanche is off-piste and not drawn.'),
-  ('Montenvers',       '2026-12-05', '2027-04-30', 'Rack railway from Chamonix to the Mer de Glace at Montenvers: no pistes. The train runs from 5 Dec; the Mer de Glace gondola and ice cave from 19 Dec.')) a(name, o, c, notes)
+  ('Montenvers',       '2026-12-05', '2027-04-30', 'Rack railway from Chamonix to the Mer de Glace at Montenvers: no pistes above Montenvers; beginner lifts and runs at Planards and Grépon in the valley. The train runs from 5 Dec; the Mer de Glace gondola and ice cave from 19 Dec.')) a(name, o, c, notes)
 where r.slug = 'chamonix'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 

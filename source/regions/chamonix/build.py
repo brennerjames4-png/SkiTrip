@@ -47,13 +47,20 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log, trains=None):
 # Saint-Gervais side west of the Prarion ridge (Lead's scope decision: Les Houches lift-linked area only). A piste way is dropped when its middle point is in a box.
 EXCLUDE = [('Plaine Joux (Passy)', 45.935, 6.60, 45.975, 6.82), ('north-west corner (Vallee du Trient / Salvan side)', 46.0, 6.60, 46.07, 6.88),
            ('Saint-Gervais side, west of the Prarion ridge', 45.86, 6.60, 45.91, 6.7495)]
+# off-piste or ski-touring routes that OSM tags as pistes: not runs on this map (Verifier defect 1, 8 Dec 2026; research/runs_official.json scope:
+# the Vallee Blanche is off-piste, Point de Vue is a ski-touring route)
+OFFPISTE_NAMES = {'vallée blanche classique', 'la vraie vallée blanche', 'la vallée noire', 'moyen envers du plan', 'grand envers du plan',
+                  'petit envers du plan', 'les pentes du rognon', 'james bond track', "arête équipée de l'aiguille du midi", 'point de vue',
+                  'point de vue (sometimes groomed)'}
 _runs = pistes.build_runs
 
 
 def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
     view = copy.copy(osm); view.ways = {}
-    n = {x[0]: 0 for x in EXCLUDE}
+    n = {x[0]: 0 for x in EXCLUDE}; off = 0
     for i, w in osm.ways.items():
+        if w['tags'].get('piste:type') and (w['tags'].get('name') or '').strip().lower() in OFFPISTE_NAMES:
+            off += 1; log.append(('run', 'offpiste', f"OSM {i} '{w['tags'].get('name')}' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)")); continue
         if w['tags'].get('piste:type'):
             c = osm.coords(w)
             if c:

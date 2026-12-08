@@ -1,6 +1,6 @@
 # Chamonix: live status, transport, avalanche (E5)
 
-Checked 7 Dec 2026 (pre-season). Each live source was fetched once. Items marked **confirm** were not settled. Files: `transport.json`, `terms.md`, `live_sample_cmb_infolive_page_parsed.json` (the one live sample: lifts of every Chamonix zone plus 8 trails each, parsed from one GET).
+Checked 7 Dec 2026 (pre-season). Each live source was fetched once. Items marked **confirm** were not settled. Files: `transport.json`, `terms.md`, `live_sample_cmb_infolive_page_parsed.json (removed 8 Dec 2026, see NOTES.md)` (the one live sample: lifts of every Chamonix zone plus 8 trails each, parsed from one GET).
 
 ## 1. Live status
 

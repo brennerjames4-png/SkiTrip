@@ -20,7 +20,7 @@ AREAS = [  # name, label, town, open, close, notes
     ("Aiguille du Midi", "Aiguille du Midi", "Chamonix", "2026-12-19", "2027-05-30",
      "Sightseeing cable cars from Chamonix to 3,842 m: no pistes. The Vallée Blanche is off-piste and not drawn."),
     ("Montenvers", "Montenvers", "Chamonix", "2026-12-05", "2027-04-30",
-     "Rack railway from Chamonix to the Mer de Glace at Montenvers: no pistes. The train runs from 5 Dec; the Mer de Glace gondola and ice cave from 19 Dec."),
+     "Rack railway from Chamonix to the Mer de Glace at Montenvers: no pistes above Montenvers; beginner lifts and runs at Planards and Grépon in the valley. The train runs from 5 Dec; the Mer de Glace gondola and ice cave from 19 Dec."),
 ]
 TOWN_OF = {"Brévent": "Chamonix", "Flégère": "Les Praz", "Grands Montets": "Argentière", "Balme": "Le Tour", "Les Houches": "Les Houches",
            "Aiguille du Midi": "Chamonix", "Montenvers": "Chamonix"}
@@ -101,7 +101,7 @@ def final():
                            source="https://destinationwellknown.com/where-to-stay-chamonix/ (via research/area_info.json towns[].tripPrice, checked 7 Dec 2026)", checked='2026-12-07', confirm=True)
     reg['dataNotes'] = ("Lifts and runs are OpenStreetMap geometry. Run names follow the labels of the official piste maps (2026/27); colours are OSM's piste:difficulty (the operator publishes no per-run list before opening). "
                         "Run lengths and drops are measured from OpenStreetMap lines, so some differ from the operator's figures. The press kit counts 82 lifts, 91 runs and 169 km for the valley including the Saint-Gervais side of the Les Houches area; this map shows the Les Houches lifts and runs only, "
-                        "and leaves out Saint-Gervais' own lifts, Megève, the Vallée Blanche (off-piste) and the Panoramic Mont-Blanc gondola. Lift names, lengths and build years come from skiresort.com and the operator's pages; lift hours are per ski area (the operator prints one timetable per area), not per lift. "
+                        "and leaves out Saint-Gervais' own lifts, Megève, the Vallée Blanche and Point de Vue (off-piste and ski-touring routes, no runs drawn) and the Panoramic Mont-Blanc gondola. Lift names, lengths and build years come from skiresort.com and the operator's pages; lift hours are per ski area (the operator prints one timetable per area), not per lift. "
                         "The Grands Montets summit cable cars stay closed in 2026/27. The Aiguille du Midi cable cars and the Montenvers train are sightseeing lifts with no pistes. "
                         "Buses: Chamonix Mobilité ski buses, times from the 2025/26 printed guide (the 2026/27 guide is not out); trains: Mont-Blanc Express, SNCF open timetable data (ODbL, credit SNCF). There is no live lift status for this area. "
                         "Terrain: Altitudes: IGN - RGE ALTI (Géoplateforme), Licence Ouverte 2.0, and Federal Office of Topography swisstopo, swissALTI3D (©swisstopo), for run gradients; the map surface is Copernicus GLO-30 (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). "
