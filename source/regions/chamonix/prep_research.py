@@ -167,13 +167,16 @@ def transport():
             row("Balme–Charamillon gondola (Le Tour)", "Le Tour;Le Tour Village", "SKI3 DIRECT,SKI15", "Le Tour terminus (GTFS 46.0039 N 6.9467 E) at the Charamillon gondola bottom (OSM 46.0041 N 6.9474 E)"),
             row("Vallorcine", "Vallorcine", "mbx", "Vallorcine railway station (GTFS 46.0325 N 6.9327 E) next to the Vallorcine gondola bottom (OSM 46.0334 N 6.9332 E)"),
             row("TC Les Houches-Prarion / TPH de Bellevue", "Le Prarion;Bellevue", "SKI1 DIRECT,SKI16", "Les Houches Le Prarion (45.8946 N 6.7826 E) and Bellevue (45.8898 N 6.7891 E) stops at the two lift bottoms (OSM 45.8946 N 6.7816 E, 45.8896 N 6.7889 E)"),
+            row("Tourchet / École du Tourchet", "La Griaz / Le Tourchet", "SKI16", "La Griaz / Le Tourchet stop (GTFS 45.8932 N 6.8006 E) about 100 m from the Tourchet drag lift bottom (OSM 45.8923 N 6.8006 E); SKI16 has times at this stop and at Le Prarion (08:40 and 08:46); the lift is the beginner area of Les Houches village, and without this row the village sat on an island (islands check 8 Dec 2026)"),
+            row("Chosalets / Baby Chosalets", "Les Chosalets", "SKI15", "Les Chosalets stop (GTFS 45.9756 N 6.9215 E) about 200 m from the Chosalets drag lift bottom (OSM 45.9750 N 6.9240 E); SKI15 has a time at this stop (08:42); beginner area of Argentière, an island without this row (islands check 8 Dec 2026)"),
+            row("TS Planards / TK Baby / TK Grépon", "Les Planards", "SKI14", "stop Les Planards on SKI14 (first stop of the line, 08:20; no published coordinates); research areas_to_lines lists Planards on SKI14; the beginner lifts stand at 45.925 N 6.880 E; matched by name, walking time not measured; an island without this row (islands check 8 Dec 2026)"),
             row("Aiguille du Midi cable car, section 1 (Chamonix–Plan de l'Aiguille)", "Chamonix Sud Gare Routière;Chamonix Centre", "SKI1 DIRECT,SKI2 DIRECT,SKI3 DIRECT,SKI14", "the cable car bottom (OSM 45.9181 N 6.8701 E) is about 250 m from the bus station stop (45.9173 N 6.8672 E)"),
             row("Montenvers rack railway (Chamonix–Montenvers/Mer de Glace)", "Chamonix-Mont-Blanc;Montenvers Mer de Glace", "mbx,SKI14", "the rack railway starts beside the SNCF station (OSM 45.9212 N 6.8733 E; station 45.9228 N 6.8736 E)")]
     if T.get('lift_access') != rows:
         if 'lift_access_research' not in T: T['lift_access_research'] = T.get('lift_access')
         T['lift_access'] = rows
     T['builder_edits'] = ['lines: SKI1/2/3 DIRECT and the Mont-Blanc Express rebuilt as single-trip lines (the research lists the first bus at each stop, which mixes trips; the originals are in lines_research)',
-                          'lift_access: eight rows for lifts whose bottom station is at a published stop; the research rows are in lift_access_research']
+                          'lift_access: eleven rows for lifts whose bottom station is at a published stop; the research rows are in lift_access_research']
     save('transport.json', T); return len(rows)
 
 

@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 08 Dec 2026 05:16 UTC by `python3 source/pipeline/build_region.py chamonix` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 05:25 UTC by `python3 source/pipeline/build_region.py chamonix` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -148,7 +148,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 ### Transport links
 
-16 bus and 3 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+23 bus and 5 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
 
 ### Data sizes
 
@@ -158,7 +158,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | hm.txt | 450,080 |
 | osm_towns.json | 1,085,246 |
 | spots.json | 5,802 |
-| roads.json | 42,709 |
+| roads.json | 44,311 |
 | patches.json | 116 |
 | runs_official.json | 317 |
 | lifts_official.json | 40,569 |
