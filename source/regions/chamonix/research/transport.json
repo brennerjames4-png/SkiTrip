@@ -69,6 +69,1175 @@
  },
  "lines": [
   {
+   "id": "ski15",
+   "name": "SKI15: Le Grépon (Chamonix) to Le Tour via Les Praz Flégère, Argentière and Grands Montets",
+   "ref": "SKI15",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 ran 20 Dec 2025 to the ski area closing. 2026/27 dates not yet published."
+   },
+   "every_min": 30,
+   "stops": [
+    {
+     "name": "Le Grépon",
+     "first": "08:18",
+     "last": "17:18",
+     "lat": 45.915996,
+     "lon": 6.869271,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Chamonix Sud Gare Routière",
+     "first": "08:19",
+     "last": "17:19",
+     "lat": 45.917271,
+     "lon": 6.86721,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Chamonix Centre",
+     "first": "08:21",
+     "last": "17:21",
+     "lat": 45.922346,
+     "lon": 6.867313,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Place Mont Blanc",
+     "first": "08:23",
+     "last": "17:23",
+     "lat": 45.924975,
+     "lon": 6.871488,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Médiathèque",
+     "first": "08:24",
+     "last": "17:24",
+     "lat": 45.925679,
+     "lon": 6.874155,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "La Frasse",
+     "first": "08:26",
+     "last": "17:26"
+    },
+    {
+     "name": "L'Arveyron",
+     "first": "08:29",
+     "last": "17:29"
+    },
+    {
+     "name": "Les Vardesses",
+     "first": "08:30",
+     "last": "17:30"
+    },
+    {
+     "name": "Les Praz Flégère",
+     "first": "08:31",
+     "last": "17:31",
+     "lat": 45.940776,
+     "lon": 6.886811,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Les Bois",
+     "first": "08:33",
+     "last": "17:33"
+    },
+    {
+     "name": "Les Tines",
+     "first": "08:35",
+     "last": "17:35"
+    },
+    {
+     "name": "Le Lavancher",
+     "first": "08:37",
+     "last": "17:37"
+    },
+    {
+     "name": "Les Îles Grassonnets",
+     "first": "08:41",
+     "last": "17:41"
+    },
+    {
+     "name": "Les Chosalets",
+     "first": "08:42",
+     "last": "17:42",
+     "lat": 45.975579,
+     "lon": 6.921471,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Les Grands Montets",
+     "first": "08:43",
+     "last": "17:43"
+    },
+    {
+     "name": "Argentière",
+     "first": "08:46",
+     "last": "17:46",
+     "lat": 45.981971,
+     "lon": 6.925889,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Argentière la Fis",
+     "first": "08:47",
+     "last": "17:47",
+     "lat": 45.985102,
+     "lon": 6.927328,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Moulin",
+     "first": "08:49",
+     "last": "17:49"
+    },
+    {
+     "name": "Montroc",
+     "first": "08:50",
+     "last": "17:50",
+     "lat": 45.996753,
+     "lon": 6.934887,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Tour Village",
+     "first": "08:53",
+     "last": "17:53",
+     "lat": 46.00272,
+     "lon": 6.944871,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Tour",
+     "first": "08:53",
+     "last": "17:53",
+     "lat": 46.003869,
+     "lon": 6.946672,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Last winter's (2025/26) printed timetable; the 2026/27 winter guide was not published when checked (7 Dec 2026). Dates and times must be re-read. Outbound only. Stop names from the plan; times from two table blocks (Chamonix to Les Tines, then Le Lavancher to Le Tour). Return run (Le Tour to Praz Flégère) exists, first 08:58 from Le Tour: times not transcribed."
+  },
+  {
+   "id": "ski14",
+   "name": "SKI14: Les Planards to Le Brévent via Montenvers and Chamonix",
+   "ref": "SKI14",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 ran 20 Dec 2025 to the ski area closing. 2026/27 dates not yet published."
+   },
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Les Planards",
+     "first": "08:20",
+     "last": "18:00"
+    },
+    {
+     "name": "Montenvers Mer de Glace",
+     "first": "08:21",
+     "last": "18:01"
+    },
+    {
+     "name": "Jean Franco",
+     "first": null,
+     "last": null,
+     "confirm": true
+    },
+    {
+     "name": "Le Grépon",
+     "first": "08:26",
+     "last": "18:06",
+     "lat": 45.915996,
+     "lon": 6.869271,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Chamonix Sud Gare Routière",
+     "first": "08:27",
+     "last": "18:07",
+     "lat": 45.917271,
+     "lon": 6.86721,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Chamonix Centre",
+     "first": "08:28",
+     "last": "18:08",
+     "lat": 45.922346,
+     "lon": 6.867313,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Mummery",
+     "first": "08:31",
+     "last": "18:11",
+     "lat": 45.92614,
+     "lon": 6.870087,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Savoy",
+     "first": "08:33",
+     "last": "18:13",
+     "lat": 45.928147,
+     "lon": 6.869026,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Brévent",
+     "first": "08:34",
+     "last": "18:14",
+     "lat": 45.924986,
+     "lon": 6.863418,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Last winter's (2025/26) printed timetable; the 2026/27 winter guide was not published when checked (7 Dec 2026). Dates and times must be re-read. Column-to-stop mapping of the 9-column table is not certain (Jean Franco and the Grépon columns): confirm. Only Les Planards to Le Brévent read; the return table has 8 columns."
+  },
+  {
+   "id": "ski17",
+   "name": "SKI17: Le Brévent to Les Praz Flégère",
+   "ref": "SKI17",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26: 20 Dec-4 Jan and 7 Feb-8 Mar only."
+   },
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Le Brévent",
+     "first": "08:30",
+     "last": null,
+     "lat": 45.924986,
+     "lon": 6.863418,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Savoy",
+     "first": null,
+     "last": null,
+     "lat": 45.928147,
+     "lon": 6.869026,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Vallot",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Champraz",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Les Nants",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Les Îlettes",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Les Praz Poste",
+     "first": null,
+     "last": null,
+     "lat": 45.939865,
+     "lon": 6.883078,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Les Praz Flégère",
+     "first": null,
+     "last": "17:57",
+     "lat": 45.940776,
+     "lon": 6.886811,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Last winter's (2025/26) printed timetable; the 2026/27 winter guide was not published when checked (7 Dec 2026). Dates and times must be re-read. Runs only on 20 Dec 2025-4 Jan and 7 Feb-8 Mar 2026 (school holidays) in 2025/26. First departure Le Brévent 08:30, last arrival Les Praz Flégère 17:57; per-stop times not separated by direction."
+  },
+  {
+   "id": "ski12",
+   "name": "SKI12: Les Îles Grassonnets / Les Chosalets / Grands Montets / Argentière / Montroc to Le Tour",
+   "ref": "SKI12",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 ran 20 Dec 2025 to the ski area closing. 2026/27 dates not yet published."
+   },
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Les Îles Grassonnets",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Les Chosalets",
+     "first": null,
+     "last": null,
+     "lat": 45.975579,
+     "lon": 6.921471,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Les Grands Montets",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Argentière",
+     "first": null,
+     "last": null,
+     "lat": 45.981971,
+     "lon": 6.925889,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Argentière la Fis",
+     "first": null,
+     "last": null,
+     "lat": 45.985102,
+     "lon": 6.927328,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Moulin",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Montroc",
+     "first": null,
+     "last": null,
+     "lat": 45.996753,
+     "lon": 6.934887,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Tour",
+     "first": null,
+     "last": null,
+     "lat": 46.003869,
+     "lon": 6.946672,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Last winter's (2025/26) printed timetable; the 2026/27 winter guide was not published when checked (7 Dec 2026). Dates and times must be re-read. Stop names from plan; times: first 09:30 from Les Îles, last 17:15 at terminus (8-column table, direction unclear). Runs only 20 Dec-4 Jan and 7 Feb-8 Mar 2026 in 2025/26."
+  },
+  {
+   "id": "ski13",
+   "name": "SKI13: Plaine Saint-Jean (Servoz) to Le Prarion (Les Houches)",
+   "ref": "SKI13",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 ran 20 Dec 2025 to the ski area closing. 2026/27 dates not yet published."
+   },
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Plaine Saint Jean",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Servoz Ancienne Poste",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Le Bouchet Église",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "La Griaz / Le Tourchet",
+     "first": null,
+     "last": null,
+     "lat": 45.893161,
+     "lon": 6.800599,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Les Houches Mairie",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Les Esserts",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Bellevue",
+     "first": null,
+     "last": null,
+     "lat": 45.889832,
+     "lon": 6.789114,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Fouilly",
+     "first": null,
+     "last": null
+    },
+    {
+     "name": "Le Prarion",
+     "first": "08:28",
+     "last": "16:58",
+     "lat": 45.894582,
+     "lon": 6.782615,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Last winter's (2025/26) printed timetable; the 2026/27 winter guide was not published when checked (7 Dec 2026). Dates and times must be re-read. First 08:10 from Plaine Saint-Jean, last arrival at Le Prarion 16:58 (table read; return last 17:20-17:36). Stop-by-stop times not transcribed."
+  },
+  {
+   "id": "ski16",
+   "name": "SKI16: Les Rebats (Chamonix) to Le Prarion (Les Houches), via Les Bossons and Les Houches Gare",
+   "ref": "SKI16",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26: 20 Dec 2025-8 Mar 2026."
+   },
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Les Rebats",
+     "first": "08:26",
+     "last": "17:15"
+    },
+    {
+     "name": "Les Pècles Moussoux",
+     "first": "08:27",
+     "last": "17:16"
+    },
+    {
+     "name": "Les Gaillands",
+     "first": "08:29",
+     "last": "17:17"
+    },
+    {
+     "name": "Lac des Gaillands",
+     "first": "08:30",
+     "last": "17:18"
+    },
+    {
+     "name": "Les Bossons",
+     "first": "08:32",
+     "last": "17:19"
+    },
+    {
+     "name": "Les Montquarts",
+     "first": "08:33",
+     "last": "17:20"
+    },
+    {
+     "name": "Taconnaz",
+     "first": "08:35",
+     "last": "17:22"
+    },
+    {
+     "name": "Le Pont",
+     "first": "08:37",
+     "last": "17:23"
+    },
+    {
+     "name": "Les Granges",
+     "first": "08:38",
+     "last": "17:24"
+    },
+    {
+     "name": "Saint Antoine",
+     "first": "08:39",
+     "last": "17:24"
+    },
+    {
+     "name": "La Griaz / Le Tourchet",
+     "first": "08:40",
+     "last": "17:26",
+     "lat": 45.893161,
+     "lon": 6.800599,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Les Houches Gare SNCF",
+     "first": "08:41",
+     "last": "17:29",
+     "lat": 45.893787,
+     "lon": 6.79754,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Les Houches Mairie",
+     "first": "08:43",
+     "last": "17:30"
+    },
+    {
+     "name": "Les Esserts",
+     "first": "08:43",
+     "last": "17:32"
+    },
+    {
+     "name": "Bellevue",
+     "first": "08:44",
+     "last": "17:33",
+     "lat": 45.889832,
+     "lon": 6.789114,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    },
+    {
+     "name": "Le Fouilly",
+     "first": "08:45",
+     "last": "17:34"
+    },
+    {
+     "name": "Le Prarion",
+     "first": "08:46",
+     "last": "17:35",
+     "lat": 45.894582,
+     "lon": 6.782615,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Last winter's (2025/26) printed timetable; the 2026/27 winter guide was not published when checked (7 Dec 2026). Dates and times must be re-read. Outbound; 2025/26 ran only 20 Dec-8 Mar. Column mapping assumed in plan order."
+  },
+  {
+   "id": "line1",
+   "name": "Line 1: Les Houches Le Prarion to Les Praz Flégère (all-year main line)",
+   "ref": "1",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": false,
+   "free_note": "Regular line; paid ticket 2.20 EUR single (1 h), or 5 EUR day pass. Free with a lift pass only on the SKI lines (guide 2025/26: confirm for lines 1-3).",
+   "every_min": 12,
+   "every_note": "Network page said 12 min in winter and summer, 20 min in between (secondary source, an older page).",
+   "first": "05:50",
+   "last": "21:09",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 winter timetable from 20 Dec 2025."
+   },
+   "stops": [],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://en.chamonix.com/usual-information-services/transports/public-transports"
+   ],
+   "confirm": true,
+   "confirm_note": "First 05:50 / last 21:09 are the first and last columns of the 2025/26 table (terminus times); per-stop times not transcribed. Autumn 2026 GTFS (lines 1,2,3,5-11,13,21,N1,N3,N4) covers only to 18 Dec 2026."
+  },
+  {
+   "id": "line2",
+   "name": "Line 2: Le Tour to Les Bossons (Glacier des Bossons)",
+   "ref": "2",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": false,
+   "free_note": "as line 1",
+   "every_min": null,
+   "stops": [],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Times not transcribed (2025/26 guide). Also Line 3 Servoz-Chamonix Sud, Line 5 Vallorcine Barberine-Le Buet, Le Mulet town shuttle, Chamo'nuit N1/N3/N4 night buses (20:35-02:24, 4.50 EUR, reservation on last slots)."
+  },
+  {
+   "id": "mulet",
+   "name": "Le Mulet: Chamonix town-centre electric shuttle (Triangle de l'Amitié to bus station)",
+   "ref": "Mulet",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité",
+   "free": false,
+   "free_note": "fare not read",
+   "every_min": null,
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26: 20 Dec 2025 to 20 Apr 2026."
+   },
+   "stops": [
+    {
+     "name": "Aiguille du Midi",
+     "first": null,
+     "last": null,
+     "confirm": true
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "Stop list contains an Aiguille du Midi stop; times not transcribed."
+  },
+  {
+   "id": "ski1-direct",
+   "name": "SKI1 DIRECT: Les Praz Flégère - Chamonix - Les Houches Le Prarion (express, both ways)",
+   "ref": "SKI1 DIRECT",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 ran 20 Dec 2025 to the ski area closing. 2026/27 dates not yet published."
+   },
+   "every_min": 30,
+   "stops": [
+    {
+     "name": "Les Praz Flégère",
+     "first": "07:54",
+     "last": null,
+     "lat": 45.940776,
+     "lon": 6.886811,
+     "first_note": "6 min before Place Mont Blanc 08:00 (a table 08:03 to 08:09): 07:54; the research table printed 07:43, which contradicts its own note (Verifier defect 5, 8 Dec 2026)"
+    },
+    {
+     "name": "Place Mont Blanc",
+     "first": "08:00",
+     "last": null,
+     "lat": 45.924975,
+     "lon": 6.871488,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski1-direct-b (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Chamonix Centre",
+     "first": "08:02",
+     "last": null,
+     "lat": 45.922346,
+     "lon": 6.867313,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski1-direct-b (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Chamonix Sud Gare Routière",
+     "first": "08:04",
+     "last": null,
+     "lat": 45.917271,
+     "lon": 6.86721,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski1-direct-b (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Le Grépon",
+     "first": "08:05",
+     "last": null,
+     "lat": 45.915996,
+     "lon": 6.869271,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski1-direct-b (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Les Houches Mairie",
+     "first": "08:17",
+     "last": null,
+     "first_note": "single-trip time rebuilt from research line ski1-direct-b (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Bellevue",
+     "first": "08:18",
+     "last": null,
+     "lat": 45.889832,
+     "lon": 6.789114,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski1-direct-b (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Le Prarion",
+     "first": "08:20",
+     "last": null,
+     "note": "terminus arrival",
+     "lat": 45.894582,
+     "lon": 6.782615,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski1-direct-b (08:00 = start of the first stop)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "2025/26 printed timetable, all stops of the direction Les Praz to Le Prarion read from one trip (b table, Place Mont Blanc to Le Prarion 20 min); Les Praz Flégère to Place Mont Blanc 6 min from the a table (08:03 to 08:09), placed before it as a gap. Rebuilt as a single trip because the research lists the first bus at each stop, which mixes trips. 2026/27 times not published: confirm."
+  },
+  {
+   "id": "ski2-direct",
+   "name": "SKI2 DIRECT: Chamonix Sud - Les Grands Montets (express)",
+   "ref": "SKI2 DIRECT",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 ran 20 Dec 2025 to the ski area closing. 2026/27 dates not yet published."
+   },
+   "every_min": 20,
+   "stops": [
+    {
+     "name": "Chamonix Sud Gare Routière",
+     "first": "08:00",
+     "last": null,
+     "lat": 45.917271,
+     "lon": 6.86721,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski2-direct-a (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Chamonix Centre",
+     "first": "08:02",
+     "last": null,
+     "lat": 45.922346,
+     "lon": 6.867313,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski2-direct-a (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Place Mont Blanc",
+     "first": "08:04",
+     "last": null,
+     "lat": 45.924975,
+     "lon": 6.871488,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski2-direct-a (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Les Grands Montets",
+     "first": "08:24",
+     "last": null,
+     "note": "arrival",
+     "first_note": "single-trip time rebuilt from research line ski2-direct-a (08:00 = start of the first stop)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "2025/26 printed timetable, outbound trip (Chamonix Sud 08:05 to Les Grands Montets 08:29). 2026/27 times not published: confirm."
+  },
+  {
+   "id": "ski3-direct",
+   "name": "SKI3 DIRECT: Chamonix Sud - Le Tour (Balme, express)",
+   "ref": "SKI3 DIRECT",
+   "kind": "bus",
+   "operator": "Chamonix Mobilité (Transdev)",
+   "free": true,
+   "free_note": "Skibus lines are free with a lift pass (guide 2025/26: \"free of charge with your lift pass\"). Others: single ticket 2.20 EUR.",
+   "season": {
+    "from": null,
+    "to": null,
+    "confirm": true,
+    "confirm_note": "2025/26 ran 20 Dec 2025 to the ski area closing. 2026/27 dates not yet published."
+   },
+   "every_min": null,
+   "stops": [
+    {
+     "name": "Chamonix Sud Gare Routière",
+     "first": "08:00",
+     "last": null,
+     "lat": 45.917271,
+     "lon": 6.86721,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski3-direct-a (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Chamonix Centre",
+     "first": "08:01",
+     "last": null,
+     "lat": 45.922346,
+     "lon": 6.867313,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski3-direct-a (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Place Mont Blanc",
+     "first": "08:03",
+     "last": null,
+     "lat": 45.924975,
+     "lon": 6.871488,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski3-direct-a (08:00 = start of the first stop)"
+    },
+    {
+     "name": "Le Tour",
+     "first": "08:27",
+     "last": null,
+     "note": "arrival",
+     "lat": 46.003869,
+     "lon": 6.946672,
+     "coord_source": "GTFS Réseau Chamonix Mobilité autumn 2026 (stop of nearest name; confirm)",
+     "first_note": "single-trip time rebuilt from research line ski3-direct-a (08:00 = start of the first stop)"
+    }
+   ],
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf"
+   ],
+   "confirm": true,
+   "confirm_note": "2025/26 printed timetable, outbound trip (Chamonix Sud 07:40 to Le Tour 08:07). 2026/27 times not published: confirm."
+  },
+  {
+   "id": "mbx-east",
+   "name": "Mont-Blanc Express (Chedde to Chamonix)",
+   "ref": "TER 189xx",
+   "kind": "train",
+   "operator": "SNCF TER Auvergne-Rhône-Alpes",
+   "free": false,
+   "free_note": "Servoz to Vallorcine is free with the Carte d'hôte (Chamonix tourist office page). Otherwise paid. Whether lift passes include it: not found, confirm.",
+   "every_min": 60,
+   "every_note": "About 40 train calls a day at Chamonix across both directions: roughly every 60 min per direction with gaps; times at the stop are both directions merged.",
+   "first": "06:34",
+   "last": "21:13",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-04-04",
+    "confirm": false,
+    "note": "Winter timetable per the tourist office; SNCF GTFS valid 6 Dec 2026-31 May 2027."
+   },
+   "stops": [
+    {
+     "name": "Chedde",
+     "first": "06:34",
+     "last": "20:35",
+     "lat": 45.92634,
+     "lon": 6.719784
+    },
+    {
+     "name": "Servoz",
+     "first": "06:43",
+     "last": "20:43",
+     "lat": 45.924493,
+     "lon": 6.763472
+    },
+    {
+     "name": "Vaudagne",
+     "first": "06:47",
+     "last": "20:47",
+     "lat": 45.908818,
+     "lon": 6.772591
+    },
+    {
+     "name": "Viaduc Sainte-Marie",
+     "first": "06:51",
+     "last": "20:51",
+     "lat": 45.897132,
+     "lon": 6.785002
+    },
+    {
+     "name": "Les Houches",
+     "first": "06:54",
+     "last": "20:54",
+     "lat": 45.893564,
+     "lon": 6.796924
+    },
+    {
+     "name": "Taconnaz",
+     "first": "06:59",
+     "last": "20:59",
+     "lat": 45.899504,
+     "lon": 6.825817
+    },
+    {
+     "name": "Les Bossons",
+     "first": "07:04",
+     "last": "21:04",
+     "lat": 45.9068,
+     "lon": 6.83918
+    },
+    {
+     "name": "Chamonix-Mont-Blanc",
+     "first": "07:15",
+     "last": "21:13",
+     "lat": 45.92277,
+     "lon": 6.87363
+    }
+   ],
+   "source": [
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip"
+   ],
+   "confirm": true,
+   "confirm_note": "From the SNCF GTFS (feed 6 Dec 2026-31 May 2027), a Tuesday (9 Feb 2027); first/last are the earliest and latest call at each stop in either direction (so some are terminus arrivals), only trips calling at 4+ of these stops; identical on 15 Dec, 11 Jan and 9 Feb. St-Gervais-Le Fayet (terminus) not in this extract. Stop order is along the line (west to east), Les Praz comes after Chamonix. Coordinates in stops_coords. Split into one monotone run (Chedde to Chamonix) because the research merges both directions; the minutes between stops are those of the earliest train of that direction. Confirm against the SNCF timetable."
+  },
+  {
+   "id": "mbx-west",
+   "name": "Mont-Blanc Express (Vallorcine to Chamonix)",
+   "ref": "TER 189xx",
+   "kind": "train",
+   "operator": "SNCF TER Auvergne-Rhône-Alpes",
+   "free": false,
+   "free_note": "Servoz to Vallorcine is free with the Carte d'hôte (Chamonix tourist office page). Otherwise paid. Whether lift passes include it: not found, confirm.",
+   "every_min": 60,
+   "every_note": "About 40 train calls a day at Chamonix across both directions: roughly every 60 min per direction with gaps; times at the stop are both directions merged.",
+   "first": "06:34",
+   "last": "21:13",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-04-04",
+    "confirm": false,
+    "note": "Winter timetable per the tourist office; SNCF GTFS valid 6 Dec 2026-31 May 2027."
+   },
+   "stops": [
+    {
+     "name": "Vallorcine",
+     "first": "06:40",
+     "last": "21:01",
+     "lat": 46.032498,
+     "lon": 6.932669
+    },
+    {
+     "name": "Montroc-le-Planet",
+     "first": "06:49",
+     "last": "20:52",
+     "lat": 45.996459,
+     "lon": 6.934548
+    },
+    {
+     "name": "Argentière",
+     "first": "06:53",
+     "last": "20:46",
+     "lat": 45.981944,
+     "lon": 6.926484
+    },
+    {
+     "name": "Les Praz de Chamonix",
+     "first": "07:06",
+     "last": "20:41",
+     "lat": 45.939459,
+     "lon": 6.888753
+    },
+    {
+     "name": "Chamonix-Mont-Blanc",
+     "first": "07:15",
+     "last": "21:13",
+     "lat": 45.92277,
+     "lon": 6.87363
+    }
+   ],
+   "source": [
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip"
+   ],
+   "confirm": true,
+   "confirm_note": "From the SNCF GTFS (feed 6 Dec 2026-31 May 2027), a Tuesday (9 Feb 2027); first/last are the earliest and latest call at each stop in either direction (so some are terminus arrivals), only trips calling at 4+ of these stops; identical on 15 Dec, 11 Jan and 9 Feb. St-Gervais-Le Fayet (terminus) not in this extract. Stop order is along the line (west to east), Les Praz comes after Chamonix. Coordinates in stops_coords. Split into one monotone run (Vallorcine to Chamonix) because the research merges both directions; the minutes between stops are those of the earliest train of that direction. Confirm against the SNCF timetable."
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "TC Chamonix-Plan Praz",
+   "stop": "Le Brévent",
+   "lines": "SKI14",
+   "confirm": true,
+   "confirm_note": "stop 'Le Brévent' (GTFS 45.9250 N 6.8634 E) at the Planpraz gondola bottom station (OSM 45.9240 N 6.8632 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Flégère",
+   "stop": "Les Praz Flégère;Les Praz de Chamonix",
+   "lines": "SKI1 DIRECT,SKI15,mbx",
+   "confirm": true,
+   "confirm_note": "Les Praz bus stop (45.9408 N 6.8868 E) and Les Praz de Chamonix railway station (45.9395 N 6.8888 E) at the Flégère gondola bottom (OSM 45.9418 N 6.8853 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Plan Joran / Argentière–Lognan gondola (new)",
+   "stop": "Les Grands Montets;Argentière",
+   "lines": "SKI2 DIRECT,SKI15,mbx",
+   "confirm": true,
+   "confirm_note": "Les Grands Montets bus stop (no published coordinates) and Argentière railway station (45.9819 N 6.9265 E); both gondolas leave from Argentière (OSM 45.9790 N 6.9282 E, 45.9786 N 6.9266 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Balme–Charamillon gondola (Le Tour)",
+   "stop": "Le Tour;Le Tour Village",
+   "lines": "SKI3 DIRECT,SKI15",
+   "confirm": true,
+   "confirm_note": "Le Tour terminus (GTFS 46.0039 N 6.9467 E) at the Charamillon gondola bottom (OSM 46.0041 N 6.9474 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Vallorcine",
+   "stop": "Vallorcine",
+   "lines": "mbx",
+   "confirm": true,
+   "confirm_note": "Vallorcine railway station (GTFS 46.0325 N 6.9327 E) next to the Vallorcine gondola bottom (OSM 46.0334 N 6.9332 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "TC Les Houches-Prarion / TPH de Bellevue",
+   "stop": "Le Prarion;Bellevue",
+   "lines": "SKI1 DIRECT,SKI16",
+   "confirm": true,
+   "confirm_note": "Les Houches Le Prarion (45.8946 N 6.7826 E) and Bellevue (45.8898 N 6.7891 E) stops at the two lift bottoms (OSM 45.8946 N 6.7816 E, 45.8896 N 6.7889 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Tourchet / École du Tourchet",
+   "stop": "La Griaz / Le Tourchet",
+   "lines": "SKI16",
+   "confirm": true,
+   "confirm_note": "La Griaz / Le Tourchet stop (GTFS 45.8932 N 6.8006 E) about 100 m from the Tourchet drag lift bottom (OSM 45.8923 N 6.8006 E); SKI16 has times at this stop and at Le Prarion (08:40 and 08:46); the lift is the beginner area of Les Houches village, and without this row the village sat on an island (islands check 8 Dec 2026): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Chosalets / Baby Chosalets",
+   "stop": "Les Chosalets",
+   "lines": "SKI15",
+   "confirm": true,
+   "confirm_note": "Les Chosalets stop (GTFS 45.9756 N 6.9215 E) about 200 m from the Chosalets drag lift bottom (OSM 45.9750 N 6.9240 E); SKI15 has a time at this stop (08:42); beginner area of Argentière, an island without this row (islands check 8 Dec 2026): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "TS Planards / TK Baby / TK Grépon",
+   "stop": "Les Planards",
+   "lines": "SKI14",
+   "confirm": true,
+   "confirm_note": "stop Les Planards on SKI14 (first stop of the line, 08:20; no published coordinates); research areas_to_lines lists Planards on SKI14; the beginner lifts stand at 45.925 N 6.880 E; matched by name, walking time not measured; an island without this row (islands check 8 Dec 2026): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Aiguille du Midi cable car, section 1 (Chamonix–Plan de l'Aiguille)",
+   "stop": "Chamonix Sud Gare Routière;Chamonix Centre",
+   "lines": "SKI1 DIRECT,SKI2 DIRECT,SKI3 DIRECT,SKI14",
+   "confirm": true,
+   "confirm_note": "the cable car bottom (OSM 45.9181 N 6.8701 E) is about 250 m from the bus station stop (45.9173 N 6.8672 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  },
+  {
+   "lift": "Montenvers rack railway (Chamonix–Montenvers/Mer de Glace)",
+   "stop": "Chamonix-Mont-Blanc;Montenvers Mer de Glace",
+   "lines": "mbx,SKI14",
+   "confirm": true,
+   "confirm_note": "the rack railway starts beside the SNCF station (OSM 45.9212 N 6.8733 E; station 45.9228 N 6.8736 E): matched by the position of the stop, walking time not measured; 2026/27 times not published",
+   "source": [
+    "https://www.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2025-2026.pdf",
+    "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "OSM lift stations"
+   ]
+  }
+ ],
+ "gaps": [
+  "2026/27 winter bus timetable and dates (guide not published; the autumn GTFS ends 18 Dec 2026)",
+  "Per-stop times for lines 1, 2, 3, 5, 11, SKI12, SKI13 and the SKI14/15/17 return directions",
+  "Stop coordinates for the Grands Montets, Le Mulet and most SKI-only stops",
+  "Whether lift passes include the Mont-Blanc Express",
+  "Fare for Montenvers train is a lift price, not transport (E2)"
+ ],
+ "lines_research": [
+  {
    "id": "ski1-direct-a",
    "name": "SKI1 DIRECT: Le Prarion to Les Praz Flégère (express)",
    "ref": "SKI1 DIRECT",
@@ -1246,7 +2415,7 @@
    "confirm_note": "From the SNCF GTFS (feed 6 Dec 2026-31 May 2027), a Tuesday (9 Feb 2027); first/last are the earliest and latest call at each stop in either direction (so some are terminus arrivals), only trips calling at 4+ of these stops; identical on 15 Dec, 11 Jan and 9 Feb. St-Gervais-Le Fayet (terminus) not in this extract. Stop order is along the line (west to east), Les Praz comes after Chamonix. Coordinates in stops_coords."
   }
  ],
- "lift_access": [
+ "lift_access_research": [
   {
    "lift": "TPH Aiguille du Midi (and Plan de l'Aiguille)",
    "feed_ids": "7473/7472",
@@ -1380,11 +2549,8 @@
    ]
   }
  ],
- "gaps": [
-  "2026/27 winter bus timetable and dates (guide not published; the autumn GTFS ends 18 Dec 2026)",
-  "Per-stop times for lines 1, 2, 3, 5, 11, SKI12, SKI13 and the SKI14/15/17 return directions",
-  "Stop coordinates for the Grands Montets, Le Mulet and most SKI-only stops",
-  "Whether lift passes include the Mont-Blanc Express",
-  "Fare for Montenvers train is a lift price, not transport (E2)"
+ "builder_edits": [
+  "lines: SKI1/2/3 DIRECT and the Mont-Blanc Express rebuilt as single-trip lines (the research lists the first bus at each stop, which mixes trips; the originals are in lines_research)",
+  "lift_access: eleven rows for lifts whose bottom station is at a published stop; the research rows are in lift_access_research"
  ]
 }
