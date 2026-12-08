@@ -1,0 +1,212 @@
+{
+ "slug": "bansko",
+ "name": "Bansko",
+ "shortName": "Bansko",
+ "resortName": "Bansko",
+ "headline": "Bansko · Chalin Valog · Banderishka Poliana · Shiligarnika · Todorka",
+ "headlineShort": "Bansko",
+ "placesText": "Bansko, Bulgaria: the Pirin mountains' biggest ski area, one gondola from the old town up to Banderishka Poliana, chairlifts on to Shiligarnika, Plato and Todorka, and a ski road back to town",
+ "country": "BG",
+ "countries": [
+  "BG"
+ ],
+ "mapVersion": "bansko-v1",
+ "tz": "Europe/Sofia",
+ "origin": {
+  "lat": 41.795,
+  "lon": 23.45
+ },
+ "bbox": {
+  "s": 41.735,
+  "w": 23.375,
+  "n": 41.855,
+  "e": 23.52
+ },
+ "hBase": 500,
+ "difficulty": "bg",
+ "currency": "EUR",
+ "liftOpenDefault": "08:45",
+ "season": {
+  "start": "2026-12-01",
+  "end": "2027-04-11"
+ },
+ "hidden": true,
+ "showUnconfirmed": true,
+ "gmSuffix": "Bulgaria",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 14000,
+  "rPhone": 24000,
+  "th": -0.5,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 1800,
+  "amp": 600,
+  "bumps": []
+ },
+ "areas": [
+  {
+   "name": "Bansko",
+   "label": "Bansko",
+   "town": "Bansko",
+   "dbName": "Bansko",
+   "open": "2026-12-01",
+   "close": "2027-04-11",
+   "notes": "One operator (Yulen AD, banskoski.com): the town gondola (6.2 km, 601 m vertical) from Bansko up to Banderishka Poliana, the chairlifts on to Shiligarnika, Plato and Todorka, and two ski roads back to town. Season dates are the operator's price page (1 Dec to 11 Apr); the official launch is 19 Dec 2026 and lifts open in stages (5 of 14 ran on 7 Dec)."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Bansko",
+   "area": "Bansko",
+   "town": "Bansko",
+   "resort": "Bansko"
+  }
+ ],
+ "seasonNote": "Season 1 Dec 2026 to 11 Apr 2027 (operator price page; weather and snow can change the dates). The operator's official launch is 19 Dec 2026 and the lifts open in stages: on 7 Dec only the gondola and four other lifts ran. Hours: gondola 08:30 to 17:00; Banderitsa 2 from 09:00 (last ride up 16:15); Plato from 09:00 (last ride up 16:00); all other lifts 08:45 to 16:15. No live lift or slope status is shown: the operator's site has no data feed and its terms do not allow reuse. There is no rated avalanche bulletin for Bulgaria, so SkiTrip shows no off-piste information here.",
+ "weather": {
+  "model": "best_match",
+  "lat": 41.82702,
+  "lon": 23.47727,
+  "elev": 994,
+  "name": "Bansko (gondola base)",
+  "points": [
+   {
+    "name": "Bansko (gondola base)",
+    "role": "valley, Bansko town, the gondola station",
+    "lat": 41.82702,
+    "lon": 23.47727,
+    "elev": 994,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Chalin Valog (gondola mid-station)",
+    "role": "mid, Chalin Valog, 1,467 m",
+    "lat": 41.79861,
+    "lon": 23.46587,
+    "elev": 1467,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Banderishka Poliana (gondola top)",
+    "role": "mid, Banderishka Poliana, the hub of the ski area",
+    "lat": 41.78128,
+    "lon": 23.43949,
+    "elev": 1594,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Shiligarnika (chair bottom)",
+    "role": "mid, Shiligarnika, junction of several runs",
+    "lat": 41.77962,
+    "lon": 23.44875,
+    "elev": 1721,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Kolarski (chair top)",
+    "role": "mid, Kolarski",
+    "lat": 41.77426,
+    "lon": 23.4413,
+    "elev": 1914,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Plato (chair top)",
+    "role": "top, Plato plateau",
+    "lat": 41.75786,
+    "lon": 23.43576,
+    "elev": 2518,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Mosta (chair top)",
+    "role": "top, east side, Mosta",
+    "lat": 41.76004,
+    "lon": 23.44948,
+    "elev": 2207,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Banderitsa 1 (chair top)",
+    "role": "top, Banderitsa",
+    "lat": 41.76568,
+    "lon": 23.43911,
+    "elev": 2230,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Banderitsa 2 (chair top)",
+    "role": "top, highest chair in the area",
+    "lat": 41.75796,
+    "lon": 23.43485,
+    "elev": 2529,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   },
+   {
+    "name": "Todorka (chair top)",
+    "role": "top, Todorka",
+    "lat": 41.76126,
+    "lon": 23.43697,
+    "elev": 2428,
+    "confirm": true,
+    "source": "drawn lift station, OpenStreetMap geometry (read 8 Dec 2026); altitude from the lift table (remontees-mecaniques.net via the operator list), else the terrain model"
+   }
+  ],
+  "modelNote": "best_match resolves to the ICON-EU model for Bulgaria (hourly temperature identical to icon_seamless and icon_eu in a test request of 8 Dec 2026; ECMWF, GFS and Meteo-France differ)."
+ },
+ "bookingTowns": [
+  {
+   "key": "bansko",
+   "title": "Bansko",
+   "subAreas": [
+    "Bansko"
+   ],
+   "mapTown": "Bansko",
+   "levels": {
+    "G": 0,
+    "B": 54,
+    "R": 37,
+    "K": 9,
+    "O": 0,
+    "km": 29.6,
+    "lifts": 19,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. Bansko has no green runs: the blue runs are the beginner runs. The operator publishes no per-run lengths and no total (older sources say 75 km including the ski roads and 35% beginner, 40% intermediate, 25% advanced), so there is no current official table to compare."
+   },
+   "desc": "Bansko is an old mountain town at about 936 m in the Pirin mountains, and the only base for this ski area: the gondola station is at the edge of town, so most hotels are a short walk or hotel shuttle away. The 6 km gondola climbs through Chalin Valog to Banderishka Poliana, from where chairlifts serve the runs and a ski road leads back to town. Runs are mostly easy and intermediate, with two black runs and no green ones. The old town has many mehanas (Bulgarian taverns), bars and clubs; there is no public bus to the lifts that we could find. Razlog, about 9 km north, has no lift access.",
+   "stays": [
+    {
+     "name": "Bansko",
+     "booking": "Bansko, Bulgaria",
+     "airbnb": "Bansko--Bulgaria"
+    }
+   ]
+  }
+ ],
+ "tripPrice": {
+  "price": 45,
+  "pm": 20,
+  "perPerson": true,
+  "basis": "No dated 2026/27 nightly price was found. Booking.com's Bansko city page gives all-year GBP averages per night (3-star about 57, 4-star about 97, 5-star about 148, not season-specific). Half a double room at 3 to 4 stars, converted at roughly 1.15 EUR per GBP (the builder's approximation, no rate was sourced), is about 33 to 56 EUR a head; 45 EUR with a wide margin is shown. Peak-season and holiday weeks cost more. Owner question Q5.",
+  "source": "https://www.booking.com/city/bg/bansko.en-gb.html (via research/area_info.json towns[].tripPrice_note, checked 7 Dec 2026)",
+  "checked": "2026-12-07",
+  "confirm": true
+ },
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run names, numbers and colours follow the operator's run list (17 numbered runs and four connectors; blue, red and black, no green); the operator publishes no run lengths, drops or altitudes, so lengths and drops are measured on the map (about) and carry that mark. The two ski roads (Ski road No. 1 and No. 2) are orange on the official map and are drawn blue here: they are the groomed way home to town. Lift names, lengths and types follow the operator's lift table; altitudes and ride times are from remontees-mecaniques.net, a third-party database (the operator gives only the rise). The gondola is drawn as two sections joined at the Chalin Valog mid-station. Tsarna Mogila is closed (operator list, 7 Dec 2026) and shown closed all season. Lifts open in stages from 1 Dec (the operator's price page; the official launch is 19 Dec). Lift hours are the operator's, one set for all lifts apart from the gondola, Banderitsa 2 and Plato. There is no live lift status (the operator's site has no feed and its terms do not allow reuse), no avalanche bulletin (none is published as data for Bulgaria) and no public bus to the gondola. Terrain is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved); it is a 30 m surface model, so run gradients are approximate. Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0. Map data © OpenStreetMap contributors (ODbL). Many huts open with the lifts, so call ahead.",
+ "defaults": {
+  "walkRun": "Shiligarnik 2",
+  "from": "Bansko",
+  "to": "Bla-Bla Restaurant"
+ }
+}
