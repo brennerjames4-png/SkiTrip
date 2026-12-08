@@ -160,3 +160,49 @@ None in the app or the shared code. Three stale-copy items for the joint Check, 
 ### Verdict
 
 **PASS**, with three sync steps for the joint Check: `node db/sync_wx.mjs`, `node db/sync_conditions.mjs` and `node db/sync_live_parsers.mjs`. After all three, the only failing node tests are the four DB-only tests.
+
+---
+
+## Merge 5: Chamonix (8 Dec 2026, card H, QA/Regression)
+
+**HEAD:** `77170ec` (Merge 5: Chamonix built hidden, on top of Merge 4 Verbier; Verifier PASS after fixes; merged into `release/areas-west`)
+**Baseline:** `e4da417` (before the Chamonix merge) and the Merge 4 section above
+**Scope:** run and report only. No code changed, nothing committed or pushed, `publish.py` not run, no Neon touched, `perf_bench` not run, no Overpass calls. The `db/` syncs ran in the worktree and were restored with `git checkout -- db/`. Everything else (assemble, app.check, pistes, guards, perf_verify, screens) ran in a scratch copy (rsync, no `.git`, no `node_modules`) at scratchpad `m5/root`, so the worktree gained no build output. Only this file was edited.
+
+**Setup notes:** as in Merge 4. Scratch `tests/areas/node_modules` links to the scratchpad playwright copy, and `mobile/node_modules` links read-only to the main checkout's three.js. The `pg` package is not linked, so the four DB-only tests fail on `Cannot find package 'pg'`. `app.check` needed one change, in the scratch copy only: `chromium.launch()` takes `CHROME` as `executablePath`, because the default `chromium-1234` browser is not installed on this machine (the cached 1217 headless shell is used). The unpatched run failed at browser launch, before any area code ran. Screenshot harness copies (`m5/phase0_w.py`, `m5/shot_w.py`) point at scratch `m5/root`, write to `m5/shots`, bind port 8702 themselves, and ran one job at a time (`J=1`). perf_verify was served from a `python3 -m http.server 8702` on the scratch root, stopped afterwards. Port 8702 was free at each start.
+
+`git status` in the worktree showed ` M docs/areas-west/SESSION-STATE.md` before this run started and still does. It is not from these checks and was not reverted.
+
+### Results
+
+| # | Check | Command | Result | vs Merge 4 |
+|---|---|---|---|---|
+| 1 | Node unit tests, per file (30 files, 213 tests), as the worktree stands | `node --test <file>` for each `tests/**/*.test.mjs` (scratch) | 205 pass, 8 fail, 0 skip. Four are the DB-only tests (`areas/catalogue`, `groups/groups`, `live/daily`, `strava/server`). Four are stale copies: `weather/api` (wxpoint), `conditions/api` and `conditions/foundation` (conditions), `live/live` (live parsers) | Same stale set as Merge 4. Chamonix needs no new sync step |
+| 1a | The three syncs | `node db/sync_wx.mjs`, `node db/sync_conditions.mjs`, `node db/sync_live_parsers.mjs` in the worktree (each wrote `db/api/index.mjs`), then `--check` for wx and conditions (both "up to date"), copy `db/` to scratch, `git checkout -- db/` | Worktree restored; `git status` shows only SESSION-STATE.md | As Merge 4 |
+| 1b | The four stale tests with synced copies (scratch) | `node --test` on each | `weather/api` 6/6, `conditions/api` 5/5, `conditions/foundation` 9/9, `live/live` 10/10. The weather copy includes chamonix's weather points | Clears all four |
+| 1c | Full suite with synced copies (scratch) | `node --test` per file | 209 pass, 4 fail (the DB-only four), 0 skip, 213 tests | Same as Merge 4 |
+| 1d | Conditions tests after the syncs | within 1c | `conditions` 12/12, `gates` 10/10, `west` 5/5, `api` 5/5, `foundation` 9/9 | Same |
+| 1e | pistes | `venv313/bin/python tests/foundation/pistes_check.py` (scratch) | 96 region checks pass | Was 95; +1 for Chamonix |
+| 1f | guards | `venv313/bin/python tests/foundation/guards_check.py` (scratch) | 5 checks pass | Same |
+| 2 | Diff vs `e4da417` (`git diff --name-only e4da417 HEAD`) | Outside `source/regions/chamonix/` and `docs/areas-west/`: nothing. Inside: 34 files under `source/regions/chamonix/` (27 added, 6 modified, 1 deleted; 35 tracked files on disk) and 5 PNGs under `docs/areas-west/screens/chamonix/` (advanced_brief, day_planner, hut_card, overview, run_card) | Clean | Same allowed set as Merge 4 |
+| 2a | Forbidden files vs `e4da417` | `index.html`, `source/app/index.html`, `regions/`, `db/migrations/`, `version.json` | none changed | Same |
+| 3 | Overview screenshots, Campiglio (desktop + iPhone) | `phase0_w.py campiglio-m5` (scratch, `ONLY=overview`, `J=1`, port 8702), then `pdiff.py` against `docs/areas-west/screens/after/campiglio` | desktop-overview 0.000%, 100.00% exact; mobile-overview 0.000%, 100.00% exact | Same as the "after" set |
+| 3a | Overview screenshots, Les 3 Vallées (desktop + iPhone) | `phase0_w.py l3v-m5 "" "?region=les-3-vallees"` (`ONLY=overview`), then `pdiff.py` against `after/les-3-vallees` and `before/les-3-vallees` | 0.000% and 100.00% exact on both, against both sets | Same |
+| 4 | Hidden areas stay out of the picker | scratch `assemble.py` (exit 0, writes `app/index.html` in scratch only); `source/app/areas.js` line 147 `shown()` | 19 entries: 9 visible, 10 hidden (`_stub`, `alpe-dhuez`, `chamonix`, `grandvalira`, `gudauri`, `ischgl-samnaun`, `mayrhofen`, `paradiski`, `verbier-4-vallees`, `zermatt-cervinia`). `shown()` drops hidden areas unless `?dev=1` or `urc_dev=1`. Chamonix hidden as intended | Was 9 of 18; +1 Chamonix |
+| 4a | Region validation, all areas | `tests/areas/validate_check.py` (scratch) | "validate_check: all 19 areas pass; broken copies rejected" (the oversized-file and `brandnew` warnings are the expected ones) | Was 18; +1 Chamonix |
+| 4b | App check | `node tests/areas/app.check.mjs` (scratch, `CHROME` patch as above) | exit 0, "app.check: all remote-area checks passed" | Same |
+| 4c | perf_verify | `PAGE=http://127.0.0.1:8702/index.html PW=<playwright> CHROME=<headless shell> node source/pipeline/perf_verify.mjs west-h` (scratch, OUT in scratchpad) | 24 PASS, 2 FAIL: "pin label shown" (info only) and "route focus fades and boldens runs" (bold 0). The same two known FAILs | Same (24 / 2) |
+| 5 | Chamonix avalanche block and `FR-03` name | grep `source/app/avalanche.js` `RNAME`; `source/regions/chamonix/mk_region.py` | `RNAME` line 83 has `'FR-03':'Mont-Blanc'` (comment on line 82 names FR-03 Chamonix). The region's `avalanche` block is `{"source": "meteofrance", "regionIds": ["FR-03"]}`, so it resolves to `Mont-Blanc` | New |
+| 6 | Size on disk | `du` and `find` on `source/regions/chamonix` | 2.8 MB on disk (`du` 2,908 KB), 35 files, 2,911,926 bytes apparent | New |
+
+Other output: `assemble.py` warns that the sella-ronda live source `odhdss` has no adapter in `status.js`. Not from Chamonix, not a failure.
+
+### Regressions
+
+None in the app or the shared code. The four stale copies (1) are the expected ones and are cleared by the same three syncs as Merge 4. The DB-only four fail on `pg` as before.
+
+Environment only, not code: the `app.check` browser patch in the scratch copy (see setup notes). `SESSION-STATE.md` is modified in the worktree, not by this run.
+
+### Verdict
+
+**PASS**, with three sync steps for the joint Check (as Merge 4): `node db/sync_wx.mjs`, `node db/sync_conditions.mjs` and `node db/sync_live_parsers.mjs`. After all three, the only failing node tests are the four DB-only tests.

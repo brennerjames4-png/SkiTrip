@@ -3,7 +3,8 @@
 Plan: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md`. Research brief for E1–E6: `docs/areas-west/RESEARCH_BRIEF.md`.
 
 ## Current session
-**Session 2 finished 7 Dec 2026** (Lead: Sonnet 5.5, high, as plan section 14): Grandvalira and Alpe d'Huez built (hidden), each verified by a fresh Verifier (PASS after one data fix), fixed, merged into `release/areas-west`, QA (H) after each merge. **Next: Session 3** (Sonnet, high): build Verbier 4 Vallées and Chamonix.
+**Session 3 finished 8 Dec 2026** (Lead: Sonnet 5.5, high, as plan section 14): Verbier 4 Vallées and Chamonix built (hidden), each verified by a fresh Verifier (both PASS with fixes), fixed, merged into `release/areas-west`, QA (H) after each merge. **Next: Session 4** (Sonnet, high): build Bansko; `bookingTowns`, `tripPrice` and area seeds for all five; handback; "Ready for joint Check".
+Session 2 (7 Dec 2026): Grandvalira and Alpe d'Huez built (hidden), verified, merged, QA after each merge.
 Session 1 (Opus, 7 Dec 2026): research for all five areas (30 cards) committed; Scout; Phase 0 and the terrain test merged after QA.
 
 ## Real state vs plan section 3 (checked 7 Dec 2026)
@@ -24,6 +25,9 @@ Session 1 (Opus, 7 Dec 2026): research for all five areas (30 cards) committed; 
 | `west/pipeline` | `.worktrees/west-pipeline` | D: terrain (`92d5205`) | merged into `west/shared` |
 | `area/grandvalira` | `.worktrees/area-grandvalira` | F + G fixes (`b7869bc`, VERIFY `fbebb58`) | merged (`b18aad7`) |
 | `area/alpe-dhuez` | `.worktrees/area-alpe-dhuez` | F rounds 1-2 + G fix (`bf672fc`, VERIFY `ff316fc`) | merged (`8559c9f`) |
+| `area/verbier-4-vallees` | `.worktrees/area-verbier-4-vallees` | F rounds 1-3 + G fixes (`510afd7`, rebased: the live adapter commit was moved out, see below) | merged (`c937937`) |
+| `area/chamonix` | `.worktrees/area-chamonix` | F rounds 1-3 + G fixes + 4 itineraries off (`3ab334d`, VERIFY `0338ef5`) | merged (`77170ec`) |
+| `west/shared` | `.worktrees/west-shared` | + Verbier live adapter `c0c55b4` (cherry-picked from `c1b2954`), merged into the release branch (`d459608`) before the Verbier area merge | merged |
 
 ## Session 1 results
 - **Research (E1–E6, 30 agents, Sonnet medium):** all in `source/regions/<slug>/research/` (9 files each). Counts (runs / lifts / huts / town spots):
@@ -49,13 +53,16 @@ Session 1 (Opus, 7 Dec 2026): research for all five areas (30 cards) committed; 
 | F Grandvalira (2 rounds), F Alpe d'Huez (3 rounds) | Sonnet / high | done |
 | G Grandvalira, G Alpe d'Huez | Sonnet / medium | done (one pass each; fixes checked by the Lead from the data) |
 | H after merge 2 (Grandvalira), merge 3 (Alpe d'Huez) | Haiku / medium | see `REGRESSION.md` |
+| F Verbier (3 rounds + fixes), F Chamonix (3 rounds + 2 fix rounds) | Sonnet / high | done |
+| G Verbier, G Chamonix | Sonnet / medium | PASS with fixes (all fixed except what is listed in the area's NOTES gaps) |
+| H after merge 4 (Verbier), merge 5 (Chamonix) | Haiku / medium | see `REGRESSION.md` |
 
 Escalated models: none.
 
 ## Done / left / blocked
-- Done: Sessions 1 and 2 in full.
-- Left: Sessions 3–4, then the joint Check.
-- Blocked: nothing.
+- Done: Sessions 1, 2 and 3 in full.
+- Left: Session 4 (Bansko, `bookingTowns`/`tripPrice`/seeds for all five, handback), then the joint Check.
+- Blocked: nothing. (Overpass was at capacity 7 Dec evening to 8 Dec morning: builders waited; no other server used.)
 
 ## Decisions (Lead, Session 1)
 - Researchers made **no Overpass calls** (two plans share the Mac). Builders match OSM, one Overpass caller at a time per plan, plain User-Agent, `Accept: */*`, 10 min wait on 406/429/502.
@@ -91,6 +98,11 @@ Escalated models: none.
 **Verifier findings fixed:** Grandvalira's second Tamarro (Grau Roig, black) was merged with El Tarter's by name: matched by sector now. Alpe d'Huez: `dataNotes` states measured lengths.
 **Lessons for Sessions 3-4:** (1) OSM lift names often carry operator codes: name matching fails, pair by OSM way id and keep names unique by adding the code (the pipeline drops bracketed words). (2) Overpass returned 502 repeatedly: the lock + 10 min wait worked; one builder at a time. (3) Don't force run counts to operator totals. (4) Hut `hrs` as dated free text is how Paradiski does it; the Day Planner then finds no open lunch hut (shared behaviour, not an area bug). (5) `shot.py` picks a random port and a fixed clock `FAKE=1799929800000` is 14 Jan 2027 12:30 UTC: use a scratchpad copy patched to port 8702. (6) After the build, `node db/sync_wx.mjs` is needed for `tests/weather/api.test.mjs` to pass: the joint Check runs it (generated file, not committed).
 
+## Session 3 results
+**Verbier 4 Vallées** (`source/regions/verbier-4-vallees/`, NOTES/STATUS/VERIFY): 9 villages, 461 run pieces (78 of 107 official runs matched to OSM; ~14 official runs match nothing, listed in NOTES), 60 lifts drawn of 68 research rows (the 8 not drawn are carpets/baby lifts; plus 3 OSM-only lifts Muraz, La Meina, La Combyre marked `confirm`, no hours), 35 of 38 huts, 24 of 33 spots, 6,949 buildings, `ch` scheme, CHF, swissALTI3D, `avalanche` slf `CH-4115`, `CH-4122`, **`CH-4113`** (La Pasay, Grand-Tsai, west Bruson; `CH-4116` has no station or run end by polygon: 972/95/19 points), live status every 10 min from the Téléverbier SA page (adapter on `west/shared`, `// area: verbier-4-vallees`, 4 tests), 2 bus links + 9 `lift_access` rows (all `confirm`), pass note on lift cards (Verbier–La Tzoumaz vs 4 Vallées vs Bruson). Sizes vs Paradiski: `data.json` 170 KB vs 383 KB, `hm.txt` 406 vs 549, `run_facts.json` 134 vs 319, `slope.json` 306 vs 445; only `osm_towns.json` is larger (1.06 MB vs 0.84 MB, nine villages). 58 of 60 lifts reachable from the Médran hub and back (Les Moulins, Grand-Tsai not), 16 cross-sector route proofs pass. `perf_bench` not run (joint Check). Verifier: PASS with fixes (hut-hours wording, Savoleyres close date shown as 18 Apr lifts / 25 Apr area / 11 Apr agency page all `confirm`, 5 screenshots, PostBus 364 link 120 min gap `confirm`).
+**Chamonix** (`source/regions/chamonix/`): 61 lifts drawn of 62 research rows (Funi 2000 has no OSM line), 257 run pieces under 127 names (21 official map labels have no OSM piste of that name), 23 huts, 22 spots, 23 bus + 5 walk links (SKI buses 2025/26 times, all `confirm`; Mont-Blanc Express from SNCF GTFS, ODbL), 7,533 buildings, `fr`, EUR, `ign-swisstopo`, `avalanche` meteofrance `FR-03` only (all 122 lift ends, 556 run ends, 23 huts and 6 villages are inside FR-03: no Swiss ends, no SLF id), no live status (CMB legal notice; the parsed live sample was removed from the repo), weather model `best_match`. Montenvers is type `train`; Aiguille du Midi two cable-car sections as excursion lifts; Vallée Blanche, Point de Vue, Pas du Chèvre, Combe des Améthystes, La Face and Couloir de Poubelle are **not** drawn (off-piste/touring). Les Houches: lift-linked side only (Mélèzes, Crozat, Plancerts out). Grands Montets: old Lognan/summit cable cars closed all winter, new Argentière–Lognan gondola drawn closed 5–18 Dec `confirm` (sources say 5 Dec / Christmas / 19 Dec), Bochard top. 53 of 61 lifts reachable from the Chamonix hub and back. Known gaps: Poya 1/2 (Vallorcine beginner lifts, no stop to link), Mer de Glace gondola island, five lifts that fail only at blue level. Verifier: PASS with fixes (Vallée Blanche/Point de Vue drawn as runs: fixed; Plan Joran line ends ~212 m above the official 1,923 m: note + `confirm`).
+**Process lessons for Session 4:** (1) Overpass was unavailable from the evening of 7 Dec to about 07:15 on 8 Dec (502/504 even though the status page showed free slots): builders waited 10 min between tries and did non-Overpass work meanwhile (live adapter, transport, polygon checks); keep the lock script. (2) A researcher's lift `type_letter` `d` crashed the pipeline (`KeyError: 'd'`): normalise types in `prep_research.py`. (3) A town label joins the nearest lift bottom even when that lift is an island: move the label to the hub lift (Verbier, Siviez). (4) Verifier findings that mattered most were scope ones (itineraries drawn as runs): ask the builder to list every `U`-kind piece by name before the Verifier starts. (5) A live adapter commit goes on `west/shared` (cherry-pick, then rebase it out of the area branch), merged into the release branch before the area; its test reads the area's `data.json`, so it only passes once both are merged.
+
 ## Requests for files the sister plan owns
 - none
 
@@ -111,18 +123,32 @@ Escalated models: none.
 - **Q8 Grandvalira bus times:** the national L3 has termini times only; the builder borrowed the free bus's example-day stop times (marked `confirm`, 6 links). Do those example days apply this winter? Recommend: keep marked unconfirmed (Encamp base needs them); owner may ask the Govern or Grandvalira for the stop times. If removed, the Encamp base links one way only.
 - **Q9 Sarenne length (Alpe d'Huez):** OSM measures 8.4 km / 1,638 m vs 16 km / 1,820 m officially (the OSM line ends at the Chalvet base). Recommend: ship as measured with the data note; owner may ask SATA for the real route.
 - **Q7 Chamonix Les Houches scope:** Lead decision above (Les Houches side only, Saint-Gervais/Megève out). Recommend: keep; add Saint-Gervais with Megève later if wanted.
+- **Q10 NV Remontées Mécaniques (Nendaz/Veysonnaz/Thyon lifts):** only 3 of those lifts get a live state (from the Téléverbier page). Recommend: owner may ask info@nvrm.ch for written permission to reuse lift status; until then ship as is.
+- **Q11 Verbier shuttle and times:** free-ness and season dates of the Verbier shuttle (TMR), no bus line to Thyon 2000 or Siviez in the feed, local-line fares not read. Recommend: ship with `confirm`; owner confirms on tmrsa.ch / the posted map.
+- **Q12 Verbier hours and dates:** Muraz, La Meina, La Combyre have no hours; the Savoleyres/La Tzoumaz close date is 18 Apr (lifts PDF) / 25 Apr (area pass) / 11 Apr (agency page). Recommend: owner phones Téléverbier or checks verbier4vallees.ch before go-live; ships `confirm`.
+- **Q13 Verbier nightly price:** CHF 125 ± 25 from one Nendaz hotel and one Verbier property manager (`confirm`). Recommend: owner picks a figure from a hand Booking.com search.
+- **Q14 Chamonix Saint-Gervais side:** Mélèzes, Crozat, Plancerts (Prarion ridge, Saint-Gervais side) are out by the scope rule. Recommend: add them with Saint-Gervais/Megève later if wanted.
+- **Q15 Chamonix passes and prices:** the Les Houches pass is separate from Chamonix Le Pass (price sheet not read); Aiguille du Midi and Montenvers are not on Le Pass. Nightly price EUR 110 ± 45 rests on one blog's three hotels (`confirm`). Recommend: owner checks the pass sheet and picks a price.
+- **Q16 Chamonix Plan Joran gondola top:** OSM line ends ~2,135 m, official top 1,923 m (food court 1,915 m about 800 m away). Recommend: ship with the note and `confirm`; owner or a local checks.
+- **Q17 Chamonix Grands Montets gondola opening:** the new Argentière–Lognan gondola's first day is 5 Dec / Christmas / 19 Dec by source; drawn closed 5–18 Dec `confirm`. Recommend: re-check the operator's page at go-live. Bus times are 2025/26 until the 2026/27 guide is out.
 
 ## Shared-code requests (for the joint Check, optional, none blocking)
 - `source/app/dayplan.js` ~line 279: every bus link is labelled just "Ski bus / transfer", with no unconfirmed mark (Grandvalira's L3 times are borrowed and `confirm`): add a suffix for `confirm` links if wanted.
 - `regionkit/places.py` `links()`: allow a ride time per stop pair so termini-only timetables can ship bus links (Grandvalira borrowed the free bus's example-day times).
 - Router: walk from a run end to a lift base beyond 110 m (up to about 200 m): Grandvalira's Soldeu town marker is not reachable from the end of Avet; a route to Soldeu goes on to El Tarter and the L3 bus back.
 - `regionkit/pistes.py`: join OSM way chains for multi-way lifts by `osm_id` (Alpe d'Huez used an area-local `CHAIN`, as Ischgl does); `piste:type=connection` is still not read.
-- `shot.py`: fixed port option and fixture folder option.
+- `shot.py`: fixed port option and fixture folder option (Chamonix and Verbier both worked around it with scratch pages).
+- `db/api/index.mjs`: add a `verbier4vallees` entry to `LIVE_SOURCES` (Verbier adapter is `// area: verbier-4-vallees` in `live_parsers.js`/`status.js`), then `node db/sync_live_parsers.mjs` (the QA run shows `tests/live/live.test.mjs` fails "copy is out of date" until it runs).
+- `places.ride()` should use the absolute time difference (a stop-time list running backwards gave a 24 h ride for PostBus 364; Verbier fixed it in data).
+- `regionkit/pistes.py`: join reversed lift sections and gaps under 60 m (Verbier); clear error for a research `type_letter` outside g/c/s/t (Chamonix `d`).
+- Run cards have no pass-note field (the Verbier pass note shows on lift cards only).
+- App town link: a town joins the nearest lift bottom even when that lift is an island (Verbier, Siviez, Chamonix villages beside beginner drags); both areas fixed it in data by moving labels.
+- The planner does not join the Montenvers train top to the Mer de Glace gondola top (Chamonix: that gondola is an island).
 
 ## Go-live list (owner confirms once, at the joint Check)
 1. Trip API redeploy carrying the `avalanche.js` copy (`db/api/index.mjs`): adds the FR-03 and FR-12 region names only (cosmetic until the areas go live).
-2. Joint Check runs the generated-file syncs (not committed on this branch, QA confirmed they clear the failures): `node db/sync_wx.mjs` (Grandvalira and Alpe d'Huez weather points) and `node db/sync_conditions.mjs` (stale since Alpe d'Huez), then reruns `tests/weather/api.test.mjs` and `tests/conditions/*`.
+2. Joint Check runs the generated-file syncs (not committed on this branch, QA confirmed they clear the failures): `node db/sync_wx.mjs` (weather points of the built West areas) and `node db/sync_conditions.mjs`, and **`node db/sync_live_parsers.mjs`** (new with Verbier), then reruns `tests/weather/api.test.mjs`, `tests/conditions/*` and `tests/live/*`. Also add the `verbier4vallees` entry to `LIVE_SOURCES` in `db/api/index.mjs` (see shared-code requests) before the trip API redeploy.
 3. Everything else comes with the joint Check (publish, catalogue seed migration, area seeds, merge to main, Pages, iOS build).
 
 ## Next start prompt
-"[Start on Sonnet, high effort.] Continue the West areas plan. Read docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md and docs/areas-west/SESSION-STATE.md. You are Session 3. Confirm state and that you're on the model in section 14, do only Session 3's work (build Verbier 4 Vallées and Chamonix), finish with the session switch." 
+"[Start on Sonnet, high effort.] Continue the West areas plan. Read docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md and docs/areas-west/SESSION-STATE.md (especially "Session 2 results", "Session 3 results" and their lessons). You are Session 4. Confirm state and that you're on the model in section 14, do only Session 4's work (build Bansko with the same flow: worktree area/bansko from release/areas-west, one Sonnet-high builder, a fresh Sonnet-medium Verifier, fixes, Haiku-medium QA after the merge; check that bookingTowns, tripPrice and re-runnable seeds exist for all five areas: Verbier and Chamonix already have them from Session 3, Grandvalira and Alpe d'Huez from Session 2 need a look; write the handback docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria-handback.md; set SESSION-STATE to Ready for joint Check), finish with the session switch. Overpass: one caller at a time with the lock script; on 502/504 wait 10 minutes; do non-Overpass work meanwhile."
