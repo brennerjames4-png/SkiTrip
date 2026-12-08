@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 08 Dec 2026 14:36 UTC by `python3 source/pipeline/build_region.py bansko` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 14:38 UTC by `python3 source/pipeline/build_region.py bansko` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -47,10 +47,10 @@ Generated 08 Dec 2026 14:36 UTC by `python3 source/pipeline/build_region.py bans
 
 ### Runs
 
-- 44 OSM run ways in the box; 42 kept as run pieces (2 removed as phantoms or duplicates).
+- 51 OSM run ways in the box; 47 kept as run pieces (4 removed as phantoms or duplicates).
 - 19 of 21 current official runs matched to OSM; 2 missing from OSM: Connection with Shiligarnik 1 (Bansko), Tsarna Mogila (Bansko).
 - Named OSM runs not on the official list (kept with OSM colour): none.
-- Piste length on the map by kind: B 16.4 km, K 2.5 km, R 11.2 km.
+- Piste length on the map by kind: B 20.3 km, K 2.5 km, R 11.2 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -58,7 +58,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Ski road No. 1 / top-to-town run (17) | Bansko | 16000 | 5490 | -65.7% | 5192 | 1600 | 712 | -55.5% | — | 1705–993 | outside 5% |
+| Ski road No. 1 / top-to-town run (17) | Bansko | 16000 | 7910 | -50.6% | 9110 | 1600 | 712 | -55.5% | — | 1705–993 | outside 5% |
 | Tomba (9) | Bansko | 2567 | 1790 | -30.3% | 1670 | 925 | 602 | -34.9% | — | 2201–1599 | outside 5% |
 | Todorka (6) | Bansko | 1690 | 1226 | -27.5% | 1076 | 470 | 424 | -9.8% | — | 2306–1882 | outside 5% |
 | Shiligarnik 1 (5) | Bansko | 2047 | 1922 | -6.1% | 1871 | 487 | 420 | -13.9% | — | 2199–1780 | outside 5% |
@@ -89,7 +89,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 24,345 |
+| data.json | 26,776 |
 | hm.txt | 172,952 |
 | osm_towns.json | 429,482 |
 | spots.json | 5,223 |
@@ -151,24 +151,33 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 911566851 ref 15 'Чалин валог 2' is official 15 'Chalin Valog 2': official name used
   - OSM 911566852 ref 16 'Чалин валог 1' is official 16 'Chalin Valog 1': official name used
   - OSM 1357212485 ref 2 'Banderitza' is official 2 'Banderitsa': official name used
-- **run / named** (14)
+- **run / named** (21)
   - OSM 28007931 'Ски път' is 'Ski road No. 2' (patches.json nameRuns: OSM "Ски път" ref 2 (novice, 2.3 km, Mosta bottom to the Chalin Valog mid-station); OSM re…)
   - OSM 28013487 'Алберто Томба' is 'Tomba's sleeve' (patches.json nameRuns: OSM "Алберто Томба" ref 9а: the 9a is typed with a Cyrillic a, so the ref does not match t…)
   - OSM 28015241 'Банско' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 28022048 'Банско' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 28022050 'Банско' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
+  - OSM 28022475 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
+  - OSM 72664157 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 472694162 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 605934726 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 605934727 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
+  - OSM 718384550 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
+  - OSM 718384553 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
+  - OSM 718384554 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
+  - OSM 718384558 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
+  - OSM 718384559 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 945029794 'Банско' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 945029795 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 945029796 '' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 1149307771 'Банско' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
   - OSM 1357208430 '' is 'Kolarski' (patches.json nameRuns: unnamed OSM piece from the Kolarski chair top down to where OSM ref 1 (Kolarski) continues…)
   - OSM 1590029476 'Банско' is 'Ski road No. 1' (patches.json nameRuns: the ski road from the Shiligarnika area down past the hub and Chalin Valog to the gondola …)
-- **run / removed** (2)
+- **run / removed** (4)
   - OSM 28016351 '' 20 m: unnamed 22 m stub at the Kolarski chair top: not a run
   - OSM 1357208429 '' 20 m: unnamed 22 m stub at the Kolarski chair top: not a run
+  - OSM 28022475 '' 9 m: duplicate of OSM 718384558 'Ski road No. 1'
+  - OSM 718384553 '' 11 m: duplicate of OSM 718384554 'Ski road No. 1'
 - **run / skiroad-added** (1)
   - 7 member ways of OSM relation 12734496 (route ref 1 = Ski road No. 1) have no piste:type in OSM: drawn as pieces of the ski road (build.py)
 - **spot / not-placed** (20)
