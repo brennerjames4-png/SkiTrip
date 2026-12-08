@@ -1,0 +1,294 @@
+{
+ "slug": "cortina-dampezzo",
+ "name": "Cortina d'Ampezzo (Tofana, Faloria–Cristallo, Cinque Torri–Lagazuoi, Col Gallina)",
+ "shortName": "Cortina d'Ampezzo",
+ "resortName": "Cortina d'Ampezzo",
+ "headline": "Cortina d'Ampezzo · Tofana · Faloria · Cinque Torri · Lagazuoi",
+ "headlineShort": "Cortina",
+ "placesText": "Cortina d'Ampezzo in the Veneto Dolomites: the Tofana and Pocol, Faloria with Cristallo and Rio Gere, Cinque Torri with Passo Falzarego and Lagazuoi, and Col Gallina, four sectors joined by the Dolomiti Bus ski buses",
+ "country": "IT",
+ "countries": [
+  "IT"
+ ],
+ "mapVersion": "cortina-dampezzo-v1",
+ "hidden": true,
+ "showUnconfirmed": true,
+ "tz": "Europe/Rome",
+ "currency": "EUR",
+ "origin": {
+  "lat": 46.537,
+  "lon": 12.1
+ },
+ "bbox": {
+  "s": 46.482,
+  "w": 11.99,
+  "n": 46.595,
+  "e": 12.225
+ },
+ "hBase": 900,
+ "difficulty": "it",
+ "liftOpenDefault": "09:00",
+ "season": {
+  "start": "2026-11-27",
+  "end": "2027-05-02"
+ },
+ "gmSuffix": "Cortina d'Ampezzo, Veneto, Italy",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 22000,
+  "rPhone": 32000,
+  "th": -0.5,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 1500,
+  "amp": 800,
+  "bumps": []
+ },
+ "weather": {
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Cortina town (Faloria cable car valley station)",
+    "role": "valley",
+    "lat": 46.538,
+    "lon": 12.14068,
+    "elev": 1226,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Faloria, bottom end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Socrepes (Lacedel – Socrepes gondola valley station)",
+    "role": "valley",
+    "lat": 46.53519,
+    "lon": 12.12096,
+    "elev": 1334,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Lacedel – Socrepes, bottom end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Rio Gere (Rio Gere – Son Forca chair valley station)",
+    "role": "mid",
+    "lat": 46.55178,
+    "lon": 12.18938,
+    "elev": 1691,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Rio Gere – Son Forca, bottom end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Col Drusciè (Freccia nel Cielo, middle station)",
+    "role": "mid",
+    "lat": 46.54357,
+    "lon": 12.10398,
+    "elev": 1769,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Cortina – Col Drusciè, top end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Faloria (cable car top station)",
+    "role": "mid",
+    "lat": 46.53262,
+    "lon": 12.17267,
+    "elev": 2120,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Faloria, top end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Passo Falzarego (Lagazuoi cable car valley station)",
+    "role": "mid",
+    "lat": 46.51911,
+    "lon": 12.00844,
+    "elev": 2105,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Falzarego – Lagazuoi, bottom end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Cima Tofana (Freccia nel Cielo top station)",
+    "role": "top",
+    "lat": 46.55175,
+    "lon": 12.06764,
+    "elev": 3192,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Ra Valles – Cima Tofana, top end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Vitelli (chair top station, Faloria)",
+    "role": "top",
+    "lat": 46.5277,
+    "lon": 12.18364,
+    "elev": 2359,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Vitelli, top end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Lagazuoi (cable car top station)",
+    "role": "top",
+    "lat": 46.5275,
+    "lon": 12.00893,
+    "elev": 2740,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Falzarego – Lagazuoi, top end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   },
+   {
+    "name": "Averau / Nuvolau (Averau chair top station)",
+    "role": "top",
+    "lat": 46.50012,
+    "lon": 12.04045,
+    "elev": 2424,
+    "confirm": true,
+    "source": "OpenStreetMap lift line of Averau, top end, as drawn in data.json (ODbL); altitude from the official lift altitude, Open Data Hub (CC0) and the lift companies (confirm)"
+   }
+  ],
+  "lat": 46.54357,
+  "lon": 12.10398,
+  "elev": 1769,
+  "name": "Col Drusciè"
+ },
+ "avalanche": {
+  "source": [
+   "aineva",
+   "euregio"
+  ],
+  "regionIds": [
+   "IT-34-BL-02",
+   "IT-34-BL-01",
+   "IT-32-BZ-19"
+  ]
+ },
+ "live": {
+  "adapter": "odhdss",
+  "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss",
+  "credit": "Dolomiti Superski via the Open Data Hub (CC0)",
+  "minItems": 20,
+  "regionIds": [
+   "1"
+  ],
+  "skipPids": [
+   "101",
+   "56",
+   "57"
+  ],
+  "skipIds": [
+   "1_219"
+  ],
+  "note": "Lifts and slopes open or closed per row, from the Open Data Hub's import of Dolomiti Superski data (licence CC0, region 1 = Cortina; two GETs per poll, no key). The importer runs every few hours (changes seen at 06:00, 09:00, 12:00 and 18:00 UTC), so 'open' means open today, not open now. Poll every 10 minutes server-side at most. Rows of the Misurina, San Vito and Auronzo sides and the ski-bus record are dropped. Adapter on branch aust/shared (826f9c4); the trip API read entry (db/api/index.mjs) is for the joint Check. Owner decision A11 pending."
+ },
+ "areas": [
+  {
+   "name": "Tofana–Socrepes–Pocol",
+   "label": "Tofana, Socrepes and Pocol",
+   "town": "Cortina d'Ampezzo",
+   "dbName": "Tofana–Socrepes–Pocol",
+   "open": "2026-12-04",
+   "close": "2027-04-05",
+   "notes": "Tofana lifts 4 Dec 2026 to 5 Apr 2027 (Open Data Hub schedules: Piè Tofana, Duca d'Aosta, Pomedes and Lacedel to 5 Apr, Freccia nel Cielo to 4 Apr; the operator says 'early April'). The Lacedel-Socrepes gondola is new this season. Olimpia, Tofana Express and Baby Socrepes have no published winter schedule (confirm). Dates depend on snow."
+  },
+  {
+   "name": "Cristallo–Faloria–Mietres",
+   "label": "Faloria, Cristallo and Rio Gere",
+   "town": "Cortina d'Ampezzo",
+   "dbName": "Cristallo–Faloria–Mietres",
+   "open": "2026-12-05",
+   "close": "2027-05-02",
+   "notes": "Faloria cable car and lifts from 5 Dec 2026 (confirmed by the press); the 2 May end is the Open Data Hub schedule only, no operator states an end date (confirm). Rio Gere-Son Forca and Padeon have no published winter schedule (confirm)."
+  },
+  {
+   "name": "Cinque Torri–Falzarego–Lagazuoi",
+   "label": "Cinque Torri, Passo Falzarego and Lagazuoi",
+   "town": "Passo Falzarego",
+   "dbName": "Cinque Torri–Falzarego–Lagazuoi",
+   "open": "2026-11-27",
+   "close": "2027-05-02",
+   "notes": "Staged: the Falzarego chair opens first (27 Nov 2026, to 2 May); the 5 Torri chair runs 5 Dec to 4 Apr; the Falzarego-Lagazuoi cable car 23 Dec 2026 to 4 Apr 2027 (Open Data Hub, press). Averau, Fedare, Croda Negra (Passo Giau side) and the Cortina Skyline have no published winter schedule (confirm). The long run from Lagazuoi to Armentarola leaves the area into Alta Badia (Sella Ronda)."
+  },
+  {
+   "name": "Col Gallina",
+   "label": "Col Gallina",
+   "town": "Passo Falzarego",
+   "dbName": "Col Gallina",
+   "open": "2026-11-27",
+   "close": "2027-05-02",
+   "notes": "Col Gallina opened the season on 27 Nov 2026 (press). No end date is published for it: the area end is used (confirm). The operator closes it on race-training days."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Tofana–Socrepes–Pocol",
+   "area": "Tofana–Socrepes–Pocol",
+   "town": "Cortina d'Ampezzo",
+   "resort": "Cortina d'Ampezzo"
+  },
+  {
+   "name": "Cristallo–Faloria–Mietres",
+   "area": "Cristallo–Faloria–Mietres",
+   "town": "Cortina d'Ampezzo",
+   "resort": "Cortina d'Ampezzo"
+  },
+  {
+   "name": "Cinque Torri–Falzarego–Lagazuoi",
+   "area": "Cinque Torri–Falzarego–Lagazuoi",
+   "town": "Passo Falzarego",
+   "resort": "Cortina d'Ampezzo"
+  },
+  {
+   "name": "Col Gallina",
+   "area": "Col Gallina",
+   "town": "Passo Falzarego",
+   "resort": "Cortina d'Ampezzo"
+  }
+ ],
+ "defaults": {
+  "walkRun": "Faloria Normale",
+  "from": "Cortina d'Ampezzo",
+  "to": "Rifugio Faloria"
+ },
+ "bookingTowns": [
+  {
+   "key": "cortina",
+   "title": "Cortina d'Ampezzo",
+   "subAreas": [
+    "Tofana–Socrepes–Pocol",
+    "Cristallo–Faloria–Mietres",
+    "Cinque Torri–Falzarego–Lagazuoi",
+    "Col Gallina"
+   ],
+   "mapTown": "Cortina d'Ampezzo",
+   "desc": "Cortina is the town in the middle of four ski sectors, which are not one connected circuit. The Faloria cable car (to Faloria, Cristallo and Rio Gere, with the black Vitelli runs) and the Freccia nel Cielo cable cars up to Cima Tofana (about 3,200 m, where the women's Olympic downhill of 2026, the Olimpia delle Tofane, was run) start at the edge of town. Pocol and Socrepes, the foot of the Tofana, are a short ski bus ride away (line S33). From Pocol the Cortina Skyline gondola crosses to the Cinque Torri side (Bai de Dones), which also leads to Passo Falzarego, Lagazuoi and Col Gallina; from Lagazuoi the long run to Armentarola leads into Alta Badia. Sectors are joined by free ski buses and the Skyline, not by one lift system. Mostly reds and blues.",
+   "stays": [
+    {
+     "name": "Cortina d'Ampezzo",
+     "booking": "Cortina d'Ampezzo, Veneto, Italy",
+     "airbnb": "Cortina-d'Ampezzo--Italy"
+    },
+    {
+     "name": "Pocol",
+     "booking": "Pocol, Cortina d'Ampezzo, Veneto, Italy",
+     "airbnb": "Pocol--Italy"
+    }
+   ],
+   "levels": {
+    "B": 39,
+    "R": 44,
+    "K": 11,
+    "G": 1,
+    "U": 5,
+    "km": 83.3,
+    "lifts": 27,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed); lifts counts the Skyline as two sections. The official figure for the Cortina Skiworld is 120 km (press, aggregators), which includes San Vito, Auronzo and Misurina."
+   }
+  }
+ ],
+ "tripPrice": {
+  "price": 249,
+  "pm": 60,
+  "currency": "EUR",
+  "unit": "per person a night, 4-star hotel, double room, mostly breakfast",
+  "confirm": true,
+  "source": "https://www.voyage-prive.it/offerte/hotel-natale-cortina",
+  "read": "2026-12-07",
+  "note": "Estimate, not a survey: Voyage Prive quotes about EUR 249 per person a night as an indicative price for a 4-star in Cortina over the Christmas holidays (24 to 27 Dec 2026, page updated 9 Nov 2026), not a live offer. Christmas week is the peak, so this overstates an ordinary week; the plus or minus 60 is a guess. Owner may replace."
+ },
+ "seasonNote": "Four sectors with their own dates, not one season. Col Gallina and the Falzarego chair open first (27 Nov 2026); the Tofana lifts and Lacedel-Socrepes on 4 Dec; Faloria, Cristallo and the 5 Torri chair on 5 Dec; the Falzarego-Lagazuoi cable car only on 23 Dec (to 4 Apr). Ends: Tofana 4-5 Apr, 5 Torri and Lagazuoi 4 Apr, Faloria and the Falzarego chair 2 May (Open Data Hub schedules, which no operator page confirms: unconfirmed). Hours per lift are on the lift cards (mostly 09:00 to 16:30; the Faloria cable car 08:30 to 16:20, Freccia nel Cielo 08:15 to 16:40); 13 lifts have no published winter schedule. Buses: Dolomiti Bus ski bus lines S31, S32, S33, S34 and S38 run daily 5 Dec 2026 to 29 Mar 2027, every 15 to 60 minutes, free with a ski pass (times read by eye from image timetables: confirm). Line S37 to Cinque Torri, Col Gallina and Passo Falzarego prints one run a day each way (16:05 out, 16:45 back), so for a morning start it is no help: ask Dolomiti Bus; the Cortina Express runs on Saturdays and Sundays 19 Dec to 28 Mar (reserve). Armentarola to Passo Falzarego (the way back from the Lagazuoi run) is a paid taxi bus, not in the ski pass.",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Lift names, numbers, types, altitudes and hours are the Open Data Hub's (Dolomiti Superski data, CC0) and the lift companies' own pages (impianticortina.it, freccianelcielo.com), 7 to 8 Dec 2026; 13 lifts have no published winter schedule. Run names, numbers and colours are the Cortina ski map (a PDF of Cortina Marketing, Dec 2024, colours read by eye), cross-checked against dolomiti.it and the Open Data Hub; where they disagree the map is used and the run is marked unconfirmed. Only the black runs have a published length and drop, so every other run card shows the measured length; run lengths and drops here are approximate because the only elevation data is the 30 m Copernicus surface model (no laser model covers Cortina). The Cortina Skyline is two gondola sections on the map (Son dei Prade to Cianzopè to Bai de Dones), one record in the status feed; it is the lift link between the Tofana (Pocol) and Cinque Torri sectors and is assumed to carry skiers both ways (unconfirmed). Freccia nel Cielo (Cortina to Col Drusciè, Colfiere is the middle station) is drawn as one lift. The Passo Giau lifts (Fedare, Croda Negra) are included because they are lift-linked to the Averau chair at Nuvolau. The Misurina, San Vito and Auronzo sides are not part of this area. The Lagazuoi to Armentarola run is drawn only as far as the map's edge (it leaves for Alta Badia, the Sella Ronda area); the card shows the published 7.5 km. Ski buses: stop names and times from the Dolomiti Bus 2026/27 sheets (read by eye, unconfirmed); ride times between stops are the difference of the printed times. The Olimpia delle Tofane race course (2,560 m, 760 m drop) is not one run on the map: the Schuss and the Stratofana are drawn as two runs. Terrain on the map is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved), a 30 m surface model, so gradients, lengths and altitudes are approximate. Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors (ODbL). Live open or closed status (when switched on): Dolomiti Superski via the Open Data Hub, CC0; it is refreshed every few hours and means open today. Avalanche bulletin: ARPAV, the Veneto regional agency, via AINEVA (CC BY 4.0), and for the Armentarola run the Avalanche Warning Service Tyrol, South Tyrol, Trentino (Euregio). Many huts open with the lifts or later, so call ahead."
+}
