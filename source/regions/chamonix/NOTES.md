@@ -1,0 +1,502 @@
+# Chamonix Mont-Blanc: region notes
+
+<!-- build_region:start -->
+## Build report (build_region.py)
+
+Generated 08 Dec 2026 05:15 UTC by `python3 source/pipeline/build_region.py chamonix` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+
+### Sources and attribution
+
+- **Terrain:** produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Tiles: Copernicus_DSM_COG_10_N45_00_E006_00_DEM, Copernicus_DSM_COG_10_N45_00_E007_00_DEM, Copernicus_DSM_COG_10_N46_00_E006_00_DEM, Copernicus_DSM_COG_10_N46_00_E007_00_DEM (AWS open data, `copernicus-dem-30m`). Sampled to the 50 m grid (no profile fitting; gradients are the DEM's). Copernicus GLO-30 is a surface model, so trees and buildings are included in it.
+- **Forests:** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0). Class 10 (tree cover), averaged per grid cell into `forest.txt`.
+- **Pistes, lifts, peaks, roads, village buildings and streets:** © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Overpass (https://overpass-api.de/api/interpreter), fetched 2026-12-07 16:47 UTC, OSM data as of 2026-12-07T16:46:42Z.
+- **Official run and lift tables, huts, town spots, buses:** the research files in `research/` (each fact has its source URL there).
+
+### Terrain
+
+- Grid 388 × 435 = 168,780 nodes at 50 m over bbox s 45.865 w 6.74 n 46.06 e 6.99.
+- Height range 724–4154 m. `hm.txt` is Uint16 of (h − 500) × 10, so it covers 500–7053 m: no clipping.
+- Tree cover by height band (WorldCover): 700: 62%; 800: 76%; 900: 81%; 1000: 61%; 1100: 88%; 1200: 85%; 1300: 88%; 1400: 85%; 1500: 81%; 1600: 70%; 1700: 54%; 1800: 38%; 1900: 22%; 2000: 10%; 2100: 4%; 2200: 1%; 2300: 1%; 2400: 1%; 2500: 0%; 2600: 0%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%; 3500: 0%; 3600: 0%; 3700: 0%; 3800: 0%; 3900: 0%; 4000: 0%.
+- Fast load (`build.json` fastLoad): 19,399 of 41,881 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+
+### Lifts: official altitudes vs terrain
+
+61 of 62 official lifts drawn from OSM. 1 of 4 stations are within ±15 m of the official altitude; 2 lifts have a station further off. 3 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
+
+| No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
+|---|---|---|---|---|---|---|---|
+|  | Aiguille du Midi cable car, section 1 (Chamonix–Plan de l'Aiguille) | g | 1035 | 1032 (-3) | 2317 | 2296 (-21) | top off > 15 m |
+|  | TPH Plan Praz-Brévent | g | 1990 | 1990 (-0) | 2408 | 2408 (-0) | ride time estimated, no official altitude: terrain used |
+|  | TSD Cornu | c | 1807 | 1807 (-0) | 2320 | 2320 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TS de Charlanon | c | 1783 | 1783 (+0) | 1964 | 1964 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Balme–Charamillon gondola (Le Tour) | g | 1491 | 1491 (-0) | 1856 | 1856 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Les Autannes | c | 1856 | 1856 (-0) | 2192 | 2192 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Plan des Reines | s | 1976 | 1976 (-0) | 2249 | 2249 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Le Col | s | 1937 | 1937 (+0) | 2126 | 2126 (+0) | ride time estimated, no official altitude: terrain used |
+|  | L'Arve | s | 1880 | 1880 (+0) | 2118 | 2118 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Tête de Balme | c | 1646 | 1646 (-0) | 2249 | 2249 (+0) | ride time estimated, no official altitude: terrain used |
+|  | L'Aiguillette | s | 1971 | 1971 (+0) | 2153 | 2153 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Retour Pendant | c | 1801 | 1801 (-0) | 2142 | 2142 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Bochard | g | 1964 | 1964 (-0) | 2765 | 2762 (-3) | ride time estimated, no official altitude: terrain used |
+|  | La Herse | c | 1971 | 1971 (+0) | 2575 | 2575 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TS Coupe du Monde | c | 1016 | 1016 (-0) | 1228 | 1228 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TC Les Houches-Prarion | g | 1016 | 1016 (-0) | 1900 | 1845 (-55) | top off > 15 m, ride time estimated, no official altitude: terrain used |
+|  | TS de Maison Neuve | c | 1230 | 1230 (-0) | 1572 | 1572 (-0) | ride time estimated, no official altitude: terrain used |
+|  | TS du Kandahar | c | 1584 | 1584 (+0) | 1883 | 1883 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TPH de Bellevue | g | 998 | 998 (-0) | 1800 | 1795 (-5) | ride time estimated, no official altitude: terrain used |
+|  | TK des Grands Bois | s | 1636 | 1636 (+0) | 1793 | 1793 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TS Voza Prarion | c | 1631 | 1631 (+0) | 1883 | 1883 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Flégère | g | 1064 | 1064 (-0) | 1884 | 1884 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TSD de l'Index | c | 1888 | 1888 (-0) | 2396 | 2396 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Vallorcine | g | 1259 | 1259 (+0) | 1929 | 1929 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Vormaine 2 | s | 1482 | 1482 (+0) | 1600 | 1600 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Vormaine 3 | s | 1482 | 1482 (-0) | 1615 | 1615 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TS Planards | c | 1069 | 1069 (+0) | 1242 | 1242 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TC Chamonix-Plan Praz | g | 1095 | 1095 (-0) | 2012 | 2012 (-0) | ride time estimated, no official altitude: terrain used |
+|  | TK du Mont-Blanc | s | 1772 | 1772 (+0) | 1803 | 1803 (-0) | ride time estimated, no official altitude: terrain used |
+|  | TS Schuss des Dames | c | 1611 | 1611 (+0) | 1757 | 1757 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TS Ecole | c | 1827 | 1827 (+0) | 1860 | 1860 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Liaison Brévent-Flégère | g | 1720 | 1720 (+0) | 1812 | 1812 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TK Savoy | s | 1048 | 1048 (+0) | 1104 | 1104 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TS des Chavanne | c | 1836 | 1836 (+0) | 2063 | 2063 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Évettes | c | 1694 | 1694 (-0) | 1981 | 1981 (-0) | ride time estimated, no official altitude: terrain used |
+|  | TS la Trappe | c | 1744 | 1744 (+0) | 1911 | 1911 (-0) | ride time estimated, no official altitude: terrain used |
+|  | TK Baby | s | 1054 | 1054 (+0) | 1067 | 1067 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TK de Samaran | s | 1047 | 1047 (-0) | 1060 | 1060 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Aiguille du Midi cable car, section 2 (Plan de l'Aiguille–Aiguille du Midi) | g | 2317 | 2296 (-21) | 3842 | 3679 (-163) | base off > 15 m, top off > 15 m |
+|  | TS les Sources | c | 1791 | 1791 (-0) | 1973 | 1973 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Minivor | s | 1482 | 1482 (+0) | 1500 | 1500 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TK Grépon | s | 1055 | 1055 (+0) | 1109 | 1109 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Tourchet | s | 1007 | 1007 (-0) | 1071 | 1071 (-0) | ride time estimated, no official altitude: terrain used |
+|  | École du Tourchet | s | 1005 | 1005 (-0) | 1027 | 1027 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Chosalets | s | 1227 | 1227 (+0) | 1255 | 1255 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Baby Chosalets | s | 1229 | 1229 (+0) | 1241 | 1241 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Poya 1 | s | 1359 | 1359 (-0) | 1460 | 1460 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Poya 2 | s | 1360 | 1360 (-0) | 1507 | 1507 (+0) | ride time estimated, no official altitude: terrain used |
+|  | Vormaine 1 | s | 1483 | 1483 (-0) | 1517 | 1517 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TK du Col de Voza | s | 1644 | 1644 (+0) | 1658 | 1658 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Plan Joran | g | 1244 | 1244 (-0) | 1923 | 2135 (+212) | top off > 15 m, ride time estimated, no official altitude: terrain used |
+|  | La Parsa | c | 1785 | 1785 (+0) | 2073 | 2073 (+0) | ride time estimated, no official altitude: terrain used |
+|  | TK 2000 | s | 2037 | 2037 (+0) | 2068 | 2068 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Tabé | c | 1884 | 1884 (-0) | 2193 | 2193 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Posettes | s | 1933 | 1933 (+0) | 2036 | 2036 (-0) | ride time estimated, no official altitude: terrain used |
+|  | TK Floria | s | 2364 | 2364 (+0) | 2479 | 2479 (+0) | reversed in OSM, ride time estimated, no official altitude: terrain used |
+|  | Marmottons | s | 1956 | 1956 (+0) | 1987 | 1987 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Mer de Glace gondola (Montenvers–ice cave) | g | 1759 | 1759 (-0) | 1897 | 1897 (-0) | reversed in OSM, ride time estimated, no official altitude: terrain used |
+|  | Argentière–Lognan gondola (new) | g | 1239 | 1235 (-4) | 1963 | 1963 (+0) | reversed in OSM, ride time estimated, no official altitude: terrain used |
+|  | Petits Marmottons | s | 1959 | 1959 (-0) | 1973 | 1973 (-0) | ride time estimated, no official altitude: terrain used |
+|  | Montenvers rack railway (Chamonix–Montenvers/Mer de Glace) | t | 1041 | 1041 (+0) | 1913 | 1889 (-24) | top off > 15 m, ride time estimated, no official altitude: terrain used |
+
+Missing from OSM (not drawn): Funi 2000
+
+### Runs
+
+- 285 OSM run ways in the box; 280 kept as run pieces (5 removed as phantoms or duplicates).
+- 45 of 66 current official runs matched to OSM; 21 missing from OSM: Cornu (Brévent), Mélèzes (Brévent), Vioz (Brévent), Géant (Brévent), C. Bozon (Brévent), Retour Brévent (Brévent), Variante de l'hôtel (Grands Montets), Bas Bochard (Grands Montets), Lognan (Grands Montets), Le Pré (Grands Montets), Les Écuries (Balme), Combe de la Pendant (Grands Montets), Les Caisets (Balme), Solonges (Balme), Marmottes (Balme), Belle Place (Balme), Forêt Verte (Balme), Les Alpages (Balme), Les Crèches (Balme), Les Esserts (Balme), Plan des Reines (Balme).
+- Named OSM runs not on the official list (kept with OSM colour): Abbaye, Accès TK Floria, Aillouds, Alpages, Arête Équipée de l'Aiguille du Midi, Baby aux Chosalets, Belle Place Bas, Belle Place Haut, Bellevue, Blatière, Boardercross, Bochard Bas, Bochard Haut, Béchat Esserts, Caisets, Charles Bozon, Chosalets, Col, Col Cornu, Col de Voza, Combe Vioz, Combe des Amethystes, Couloir de Poubelle, Esserts Haut, Forêt aux Chosalets, Friaz, Grand Envers du Plan, Grande Ourse, Grands Bois, Grands Champs, Grépon, James Bond Track, Jorland retour Coupe du Monde, Jorland retour Téléphérique, Kandahar Inférieur Schuss Battendier, Kandahar Intermédiaire, Kandahar Supérieur La Cassure, La Face, La Louve, La Moraine, La Peuf, La Pierre à Ric, La Vallée Noire, La Vraie Vallée Blanche, Le Tourchet, Les Aillouds Intermédiaire La Carbotte, Les Aillouds Retour Télécabine, Les Aillouds Supérieur Col de Voza, Les Crys, Les pentes du Rognon, Liaison, Maison Neuve, Martre, Mont Blanc, Moyen Envers du Plan, Mur des Épines Inférieur, Mur des Épines Intermédiaire, Mur des Épines Supérieur, Pas du Chevre, Petit Envers du Plan, Petit Marmotton, Piste de vitesse, Piste à Léon, Planards, Point de vue, Point de vue (sometimes groomed), Praz Dru, Pylônes Bas, Pylônes Haut, Retour Brévent Bleue, Retour Planpraz, Retour Planpraz Verte, Retour Stade, Savoy, Schuss des Dames, Snow Park, Snowpark, Solonges Bas, Solonges Haut, Sources, Stade, Stade Balme, Stade ESF, Stade FIS, Stade Grand Bois, Stade Géant, Stade Slalom filmé chronométré, Stade club des Sports, Stade de slalom, Stade filmé, Table d'Orientation, Table d'orientation, Tremplin, Vallée Blanche classique, Variante, Variante Hotel, Variante Hôtel, Variante Vioz, Verte 2000, Vormaine 3, École.
+- Piste length on the map by kind: B 44.9 km, G 8.5 km, K 25.4 km, P 7.1 km, R 47.5 km, U 44.1 km.
+
+### Validation runs (official length and drop vs the model; target ±5%)
+
+Model length = the app's run length (pieces joined, duplicates not summed, slope distance); plan length = the OSM pieces' map length summed; model drop and top–bottom = the ends of the OSM run on the terrain grid. Where the model's top or bottom differs from the official one, the OSM line does not cover the whole run (compare the lift-station check above, which tests the terrain itself).
+
+| Run | Area | Official length | Model length | Δ | Plan length (pieces summed) | Official drop | Model drop | Δ | Official top–bottom | Model top–bottom | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Point de Vue | Grands Montets | 4000 | 2862 | -28.4% | 2736 | 1303 | 1175 | -9.8% | 3275–1972 | 3229–2054 | outside 5% |
+| La Verte des Houches | Les Houches | 3300 | — | — | — | 870 | — | — | — | — | not on the map |
+| Combe Lachenal | Brévent | — | — | — | — | — | — | — | — | — | not on the map |
+| Pierre à Ric | Grands Montets | — | 2935 | — | 2828 | — | 726 | — | — | 1970–1243 | no length_m and no drop_m |
+
+### Huts
+
+| Hut | Published m | Terrain m |
+|---|---|---|
+| La Bergerie de Planpraz | 2000 | 2011 |
+| Le Panoramic (Brévent) | — | 2419 |
+| L'Adret de la Flégère | — | 1892 |
+| Foehn (Flégère) | — | 1893 |
+| Refuge de la Flégère | — | 1874 |
+| Plan Joran Food Court | — | 1915 |
+| Chalet Refuge de Lognan | — | 2024 |
+| Le Spot de Lognan | — | 1960 |
+| L'Argentero | — | 1242 |
+| La Crémerie du Glacier | — | 1304 |
+| Chalet de Charamillon (Charamillon food court) | — | 1853 |
+| Les Ecuries de Charamillon | — | 1911 |
+| Alpage de Balme | — | 1984 |
+| Refuge du Col de Balme | 2190 | 2202 |
+| Le Café Comptoir (Vallorcine) | — | 1264 |
+| Le Hors Pistes (Prarion) | — | 1575 |
+| Hôtel Restaurant Le Prarion | 1860 | 1857 |
+| La Fre Mi (La Frémi) | 1600 | 1559 |
+| La Chalette 1800 | 1800 | 1798 |
+| Snack Bar APAS, Col de Voza | 1650 | 1658 |
+| Montenvers Restaurant (Refuge du Montenvers) | 1913 | 1906 |
+| Bar des Glaciers (Montenvers) | — | 1914 |
+| Le 3842 (Aiguille du Midi) | 3842 | 3680 |
+
+### Villages (OSM buildings per box)
+
+| Village box | Buildings | Streets | Areas | Box (s, w, n, e) |
+|---|---|---|---|---|
+| Chamonix | 3101 | 1152 | 105 | 45.913, 6.858, 45.933, 6.884 |
+| Les Praz | 1436 | 275 | 19 | 45.935, 6.878, 45.946, 6.896 |
+| Argentière | 1020 | 267 | 37 | 45.972, 6.915, 45.992, 6.94 |
+| Le Tour | 272 | 55 | 4 | 45.997, 6.936, 46.008, 6.956 |
+| Vallorcine | 444 | 108 | 8 | 46.025, 6.918, 46.04, 6.945 |
+| Les Houches | 1260 | 299 | 22 | 45.884, 6.785, 45.898, 6.812 |
+
+### Transport links
+
+16 bus and 3 walk links between lift bottom stations (roads.json). 0 links of suspended shuttles kept in `suspendedLinks`, not routed.
+
+### Data sizes
+
+| File | Bytes |
+|---|---|
+| data.json | 142,110 |
+| hm.txt | 450,080 |
+| osm_towns.json | 1,085,246 |
+| spots.json | 5,802 |
+| roads.json | 42,709 |
+| patches.json | 116 |
+| runs_official.json | 317 |
+| lifts_official.json | 40,569 |
+| forest.txt | 225,040 |
+
+### Mismatch log
+
+- **hut / altitude** (2)
+  - La Fre Mi (La Frémi): published 1600 m, terrain 1559 m at its position
+  - Le 3842 (Aiguille du Midi): published 3842 m, terrain 3680 m at its position
+- **hut / not-placed** (8)
+  - Brev'Bar: no fixed position (map: false or no lat/lon), left off the map
+  - Le Comptoir de Planpraz: no fixed position (map: false or no lat/lon), left off the map
+  - Chara (Charamillon snack): no fixed position (map: false or no lat/lon), left off the map
+  - Hôtel-Restaurant du Buet (bar-restaurant de la Poya): no fixed position (map: false or no lat/lon), left off the map
+  - Les Vieilles Luges: no fixed position (map: false or no lat/lon), left off the map
+  - La Cha: no fixed position (map: false or no lat/lon), left off the map
+  - Le Panoramique (Montenvers): no fixed position (map: false or no lat/lon), left off the map
+  - 3842 Summit (sandwich shop): no fixed position (map: false or no lat/lon), left off the map
+- **lift / altitude-from-terrain** (59)
+  - TPH Plan Praz-Brévent: no official base/top altitude, terrain heights used
+  - TSD Cornu: no official base/top altitude, terrain heights used
+  - TS de Charlanon: no official base/top altitude, terrain heights used
+  - Balme–Charamillon gondola (Le Tour): no official base/top altitude, terrain heights used
+  - Les Autannes: no official base/top altitude, terrain heights used
+  - Plan des Reines: no official base/top altitude, terrain heights used
+  - Le Col: no official base/top altitude, terrain heights used
+  - L'Arve: no official base/top altitude, terrain heights used
+  - Tête de Balme: no official base/top altitude, terrain heights used
+  - L'Aiguillette: no official base/top altitude, terrain heights used
+  - Retour Pendant: no official base/top altitude, terrain heights used
+  - Bochard: no official base/top altitude, terrain heights used
+  - La Herse: no official base/top altitude, terrain heights used
+  - TS Coupe du Monde: no official base/top altitude, terrain heights used
+  - TC Les Houches-Prarion: no official base/top altitude, terrain heights used
+  - TS de Maison Neuve: no official base/top altitude, terrain heights used
+  - TS du Kandahar: no official base/top altitude, terrain heights used
+  - TPH de Bellevue: no official base/top altitude, terrain heights used
+  - TK des Grands Bois: no official base/top altitude, terrain heights used
+  - TS Voza Prarion: no official base/top altitude, terrain heights used
+  - Flégère: no official base/top altitude, terrain heights used
+  - TSD de l'Index: no official base/top altitude, terrain heights used
+  - Vallorcine: no official base/top altitude, terrain heights used
+  - Vormaine 2: no official base/top altitude, terrain heights used
+  - Vormaine 3: no official base/top altitude, terrain heights used
+  - TS Planards: no official base/top altitude, terrain heights used
+  - TC Chamonix-Plan Praz: no official base/top altitude, terrain heights used
+  - TK du Mont-Blanc: no official base/top altitude, terrain heights used
+  - TS Schuss des Dames: no official base/top altitude, terrain heights used
+  - TS Ecole: no official base/top altitude, terrain heights used
+  - Liaison Brévent-Flégère: no official base/top altitude, terrain heights used
+  - TK Savoy: no official base/top altitude, terrain heights used
+  - TS des Chavanne: no official base/top altitude, terrain heights used
+  - Évettes: no official base/top altitude, terrain heights used
+  - TS la Trappe: no official base/top altitude, terrain heights used
+  - TK Baby: no official base/top altitude, terrain heights used
+  - TK de Samaran: no official base/top altitude, terrain heights used
+  - TS les Sources: no official base/top altitude, terrain heights used
+  - Minivor: no official base/top altitude, terrain heights used
+  - TK Grépon: no official base/top altitude, terrain heights used
+  - Tourchet: no official base/top altitude, terrain heights used
+  - École du Tourchet: no official base/top altitude, terrain heights used
+  - Chosalets: no official base/top altitude, terrain heights used
+  - Baby Chosalets: no official base/top altitude, terrain heights used
+  - Poya 1: no official base/top altitude, terrain heights used
+  - Poya 2: no official base/top altitude, terrain heights used
+  - Vormaine 1: no official base/top altitude, terrain heights used
+  - TK du Col de Voza: no official base/top altitude, terrain heights used
+  - Plan Joran: no official base/top altitude, terrain heights used
+  - La Parsa: no official base/top altitude, terrain heights used
+  - TK 2000: no official base/top altitude, terrain heights used
+  - Tabé: no official base/top altitude, terrain heights used
+  - Posettes: no official base/top altitude, terrain heights used
+  - TK Floria: no official base/top altitude, terrain heights used
+  - Marmottons: no official base/top altitude, terrain heights used
+  - Mer de Glace gondola (Montenvers–ice cave): no official base/top altitude, terrain heights used
+  - Argentière–Lognan gondola (new): no official base/top altitude, terrain heights used
+  - Petits Marmottons: no official base/top altitude, terrain heights used
+  - Montenvers rack railway (Chamonix–Montenvers/Mer de Glace): no official base/top altitude, terrain heights used
+- **lift / missing-from-osm** (1)
+  - official lift Funi 2000 has no OSM line: not drawn
+- **lift / osm-not-official** (23)
+  - OSM 23575295 chair_lift 'Crozat' not in the official list: left out
+  - OSM 23575315 platter 'Plancerts' not in the official list: left out
+  - OSM 25970098 chair_lift 'Glacier des Bossons' not in the official list: left out
+  - OSM 56179773 cable_car 'Panoramic Mont Blanc' not in the official list: left out
+  - OSM 66823863 cable_car 'Téléphérique de service Barberine - Col de la Gueulaz' not in the official list: left out
+  - OSM 198748756 platter 'Feulatiere' not in the official list: left out
+  - OSM 198748757 platter 'Balme' not in the official list: left out
+  - OSM 208433533 platter 'Blaireau' not in the official list: left out
+  - OSM 208433535 platter 'Arc en ciel' not in the official list: left out
+  - OSM 231454630 cable_car 'Ligne de service Aiguille du Midi 1' not in the official list: left out
+  - OSM 260726604 platter 'Ardoisière' not in the official list: left out
+  - OSM 294934329 rope_tow 'Bambins' not in the official list: left out
+  - OSM 299250852 platter 'Fontaines' not in the official list: left out
+  - OSM 299250853 platter 'Cascades' not in the official list: left out
+  - OSM 319928657 platter 'Jardin d'Enfants' not in the official list: left out
+  - OSM 375553933 chair_lift 'Mélèzes' not in the official list: left out
+  - OSM 516698137 rope_tow 'Poya - Buet' not in the official list: left out
+  - OSM 684473989 chair_lift 'Vagnys' not in the official list: left out
+  - OSM 684473990 chair_lift 'Pralet' not in the official list: left out
+  - OSM 936227223 drag_lift 'Beudeix' not in the official list: left out
+  - OSM 1184249390 chair_lift 'Barmus' not in the official list: left out
+  - OSM 1447084429 construction '' not in the official list: left out
+  - OSM 1525842703 platter 'Floria' not in the official list: left out
+- **lift / skipped** (4)
+  - OSM 201278035 magic_carpet Tapis École (magic carpet: not drawn)
+  - OSM 249196939 magic_carpet Savoy (magic carpet: not drawn)
+  - OSM 319297894 magic_carpet Jardin d'enfants (magic carpet: not drawn)
+  - OSM 652399479 magic_carpet Gypaète (magic carpet: not drawn)
+- **lift / train** (1)
+  - Montenvers rack railway (Chamonix–Montenvers/Mer de Glace): rack railway from 29 OSM ways (25286028, 793507642, 346330729, 793507644, 793507643, 177843450, 482115689, 482115688, 183149764, 482115693, 482115692, 482115696, 482115695, 363363617, 363363614, 363363619, 363363618, 585398022, 585398023, 363363620, 363363622, 363363623, 363363624, 363363626, 363363625, 363363628, 363363627, 242518313, 1416510172), 296 points
+- **run / area** (4)
+  - OSM 240670200 'Blanchots' sits by a Brévent lift; official sub-area Grands Montets used
+  - OSM 244281102 'Pylônes' sits by a Grands Montets lift; official sub-area Flégère used
+  - OSM 250805979 'Chamois' sits by a Les Houches lift; official sub-area Grands Montets used
+  - OSM 1556405971 'Bouquetins' sits by a Flégère lift; official sub-area Brévent used
+- **run / clipped** (4)
+  - OSM 32451314 'La Peuf' runs past the terrain box: clipped
+  - OSM 244411393 'Vallée Blanche classique' runs past the terrain box: clipped
+  - OSM 244411419 'La Vallée Noire' runs past the terrain box: clipped
+  - OSM 1435170527 'Martre' runs past the terrain box: clipped
+- **run / excluded** (3)
+  - 26 OSM piste ways with their middle point in the box "Plaine Joux (Passy)" are another ski area: left out (build.py EXCLUDE)
+  - 35 OSM piste ways with their middle point in the box "north-west corner (Vallee du Trient / Salvan side)" are another ski area: left out (build.py EXCLUDE)
+  - 9 OSM piste ways with their middle point in the box "Saint-Gervais side, west of the Prarion ridge" are another ski area: left out (build.py EXCLUDE)
+- **run / missing-from-osm** (21)
+  - Brévent  Cornu (None): on the official list, not in OSM
+  - Brévent  Mélèzes (None): on the official list, not in OSM
+  - Brévent  Vioz (None): on the official list, not in OSM
+  - Brévent  Géant (None): on the official list, not in OSM
+  - Brévent  C. Bozon (None): on the official list, not in OSM
+  - Brévent  Retour Brévent (None): on the official list, not in OSM
+  - Grands Montets  Variante de l'hôtel (None): on the official list, not in OSM
+  - Grands Montets  Bas Bochard (None): on the official list, not in OSM
+  - Grands Montets  Lognan (None): on the official list, not in OSM
+  - Grands Montets  Le Pré (None): on the official list, not in OSM
+  - Balme  Les Écuries (None): on the official list, not in OSM
+  - Grands Montets  Combe de la Pendant (None): on the official list, not in OSM
+  - Balme  Les Caisets (None): on the official list, not in OSM
+  - Balme  Solonges (None): on the official list, not in OSM
+  - Balme  Marmottes (None): on the official list, not in OSM
+  - Balme  Belle Place (None): on the official list, not in OSM
+  - Balme  Forêt Verte (None): on the official list, not in OSM
+  - Balme  Les Alpages (None): on the official list, not in OSM
+  - Balme  Les Crèches (None): on the official list, not in OSM
+  - Balme  Les Esserts (None): on the official list, not in OSM
+  - Balme  Plan des Reines (None): on the official list, not in OSM
+- **run / osm-not-official** (170)
+  - OSM 22876874 'Combe Vioz' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 23186407 'Solonges Bas' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 23186408 'Belle Place Haut' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 23575929 'Les Aillouds Retour Télécabine' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 23575932 'Aillouds' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 32451314 'La Peuf' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 49802960 'Caisets' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 52124029 'Alpages' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 83811881 'Couloir de Poubelle' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 123620945 'Grande Ourse' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 123620949 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 134163363 'Bochard Bas' (R, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 201238939 'Stade Grand Bois' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201238940 'Grands Bois' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201239926 'Bellevue' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201245246 'Mur des Épines Supérieur' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201249686 'Snowpark' (P, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201253545 'Aillouds' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201272173 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201273541 'Kandahar Intermédiaire' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201273542 'Kandahar Supérieur La Cassure' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 201273920 'Abbaye' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 217314842 'Col Cornu' (R, Brévent) is not on the official list: kept with OSM colour
+  - OSM 217779741 'Grands Champs' (G, Balme) is not on the official list: kept with OSM colour
+  - OSM 217779742 'Les Crys' (G, Balme) is not on the official list: kept with OSM colour
+  - OSM 217801715 'Col' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 217801719 'Stade Balme' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 217801720 'Stade ESF' (P, Balme) is not on the official list: kept with OSM colour
+  - OSM 217804671 'Charles Bozon' (K, Brévent) is not on the official list: kept with OSM colour
+  - OSM 217804691 'Combe Vioz' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 217804702 'Retour Planpraz Verte' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 217812984 'Snowpark' (P, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 217812993 'La Pierre à Ric' (R, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 217813980 'Retour Brévent Bleue' (B, Flégère) is not on the official list: kept with OSM colour
+  - OSM 217813985 'Accès TK Floria' (R, Flégère) is not on the official list: kept with OSM colour
+  - OSM 218454353 'Point de vue' (K, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 240670199 'Retour Stade' (U, Brévent) is not on the official list: kept with OSM colour
+  - OSM 243278878 'Mont Blanc' (G, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 243803148 'Retour Stade' (U, Brévent) is not on the official list: kept with OSM colour
+  - OSM 244280613 'Variante Hotel' (K, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 244280614 'Pylônes Haut' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 244280952 'Point de vue' (K, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 244411393 'Vallée Blanche classique' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 244411406 'La Vraie Vallée Blanche' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 244411409 'Moyen Envers du Plan' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 244411410 'Grand Envers du Plan' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 244411411 'Petit Envers du Plan' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 244411414 'Les pentes du Rognon' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 244411419 'La Vallée Noire' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 249196930 'Savoy' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 249342914 'Le Tourchet' (G, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 249342915 'Le Tourchet' (G, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 249342916 'Le Tourchet' (G, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250800767 'Kandahar Intermédiaire' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250800768 'Mur des Épines Intermédiaire' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250800770 'Kandahar Inférieur Schuss Battendier' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250800771 'Jorland retour Téléphérique' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805968 'Stade FIS' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805970 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805972 'Stade FIS' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805974 'Col de Voza' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805977 'Friaz' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805980 'École' (G, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805984 'Table d'Orientation' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805985 'Maison Neuve' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805992 'Schuss des Dames' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805994 'Praz Dru' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805997 'Aillouds' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 250805999 'Snowpark' (P, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 251808666 'Planards' (B, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 251808667 'Stade de slalom' (R, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 251808668 'Stade de slalom' (P, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 251808669 'Grépon' (G, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 251808670 'Blatière' (G, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 252657418 'Esserts Haut' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 252860372 'Forêt aux Chosalets' (G, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 252860375 'Chosalets' (G, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 252860376 'Baby aux Chosalets' (G, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 252862482 'Chosalets' (G, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 252865347 'La Moraine' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 252865551 'Jorland retour Coupe du Monde' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 253799126 'Pylônes Bas' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 258170324 'Belle Place Bas' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 275728494 'Mur des Épines Inférieur' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 275728495 'Les Aillouds Intermédiaire La Carbotte' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 275728496 'Les Aillouds Intermédiaire La Carbotte' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 275728497 'Kandahar Intermédiaire' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 290500953 'Tremplin' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 311743620 'Point de vue (sometimes groomed)' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 320042767 'Retour Planpraz' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 320042774 'Sources' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 320042784 'Savoy' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 322900596 'Vormaine 3' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 325447237 'Grépon' (G, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 325447238 'Blatière' (G, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 325447239 'Planards' (B, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 325447240 'Liaison' (G, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 325489432 'Liaison' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 325489440 'Alpages' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 325709725 'La Pierre à Ric' (R, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 364907688 'Grande Ourse' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 368485197 'Table d'orientation' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368488115 'Grands Bois' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368488116 'Stade' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368488117 'Schuss des Dames' (K, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368583560 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368583561 'Les Aillouds Intermédiaire La Carbotte' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368583562 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368583566 'École' (G, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368583567 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368583569 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368583570 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368584677 'Les Aillouds Intermédiaire La Carbotte' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 368611366 'Retour Planpraz Verte' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 368611368 'Verte 2000' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 369383609 'Boardercross' (P, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 369384499 'Stade de slalom' (P, Brévent) is not on the official list: kept with OSM colour
+  - OSM 369385509 'Stade filmé' (P, Balme) is not on the official list: kept with OSM colour
+  - OSM 369385511 'Stade club des Sports' (P, Balme) is not on the official list: kept with OSM colour
+  - OSM 369706745 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 375552383 'Snow Park' (P, Balme) is not on the official list: kept with OSM colour
+  - OSM 377286625 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 377312003 'Combe des Amethystes' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 377312004 'Combe des Amethystes' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 377312006 'La Face' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 379123898 'La Pierre à Ric' (R, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 383423370 'Piste de vitesse' (P, Flégère) is not on the official list: kept with OSM colour
+  - OSM 384677611 'Stade filmé' (P, Balme) is not on the official list: kept with OSM colour
+  - OSM 441750428 'Combe Vioz' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 441750429 'Combe Vioz' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 441950149 'Stade Géant' (P, Brévent) is not on the official list: kept with OSM colour
+  - OSM 441950150 'Stade Slalom filmé chronométré' (P, Brévent) is not on the official list: kept with OSM colour
+  - OSM 463223839 'Verte 2000' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 463223840 'Verte 2000' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 463223841 'Verte 2000' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 463223842 'Retour Planpraz' (G, Brévent) is not on the official list: kept with OSM colour
+  - OSM 463223843 'Combe Vioz' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 696377683 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 696377684 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 740929568 'Béchat Esserts' (K, Balme) is not on the official list: kept with OSM colour
+  - OSM 741299331 'Boardercross' (P, Flégère) is not on the official list: kept with OSM colour
+  - OSM 860901464 'Point de vue' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 946362119 'Petit Marmotton' (G, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 1204040704 'Mont Blanc' (G, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1205221065 'Variante' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1220285511 'Grande Ourse' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 1220285512 'La Louve' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 1220285513 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 1365539612 'James Bond Track' (U, Montenvers) is not on the official list: kept with OSM colour
+  - OSM 1365539613 'Pas du Chevre' (U, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 1365542198 'Arête Équipée de l'Aiguille du Midi' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 1415966444 'Sources' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 1415966445 'Sources' (B, Brévent) is not on the official list: kept with OSM colour
+  - OSM 1434833522 'Point de vue (sometimes groomed)' (K, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 1434833523 'Point de vue (sometimes groomed)' (K, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 1435170527 'Martre' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1441622374 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
+  - OSM 1442625769 'Petit Marmotton' (G, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 1481136983 'Variante Vioz' (R, Brévent) is not on the official list: kept with OSM colour
+  - OSM 1481150077 'Solonges Haut' (R, Balme) is not on the official list: kept with OSM colour
+  - OSM 1483322423 'Bochard Haut' (R, Grands Montets) is not on the official list: kept with OSM colour
+  - OSM 1483341122 'Bellevue' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1483341123 'Praz Dru' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1483341125 'Mur des Épines Supérieur' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1483341126 'Variante Hôtel' (R, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1483341127 'Piste à Léon' (B, Les Houches) is not on the official list: kept with OSM colour
+  - OSM 1487592750 'Sources' (B, Flégère) is not on the official list: kept with OSM colour
+  - OSM 1490942037 'La Vallée Noire' (U, Aiguille du Midi) is not on the official list: kept with OSM colour
+  - OSM 1556405679 'Charles Bozon' (K, Brévent) is not on the official list: kept with OSM colour
+  - OSM 1556405680 'Charles Bozon' (K, Brévent) is not on the official list: kept with OSM colour
+- **run / removed** (5)
+  - OSM 1469449068 '' 6572 m: unnamed and 6.6 km long (phantom)
+  - OSM 1188780875 'Nants' 19 m: duplicate of OSM 531493702 'Nants'
+  - OSM 51753036 'Lachenal' 7 m: duplicate of OSM 357794099 'Lachenal'
+  - OSM 294934325 '' 8 m: duplicate of OSM 252864518 ''
+  - OSM 1204040704 'Mont Blanc' 10 m: duplicate of OSM 243278878 'Mont Blanc'
+- **spot / not-placed** (14)
+  - Monkey Bar
+  - Munster Bar
+  - La Folie Douce Chamonix (hotel bar and terrace)
+  - Café Bluebird
+  - Big Mountain Basecamp
+  - L'Amnesia
+  - Le Vert Bar
+  - Quartz Bar
+  - Le Cabanon Bar
+  - Fubar
+  - Slalom Bar
+  - La Cabane des Praz
+  - Rocky Pop Bar
+  - Slalom Hotel Bar
+<!-- build_region:end -->
