@@ -194,7 +194,25 @@ const zermattCervinia={parse:h=>LiveParsers.cervinoImpianti(h),
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>(x.sector||'')+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia};
+// area: verbier-4-vallees
+// ---------- Verbier 4 Vallées (Téléverbier SA, verbier4vallees.ch: every 10 minutes, facts only) ----------
+// The operator's live page (robots allow it, reuse allowed with a named credit "Téléverbier SA (verbier4vallees.ch)"): 19 lifts (Verbier, La Tzoumaz, and Matze, Siviez - Plan du Fou, Tortin of the 4 Vallées sector) and
+// 107 slopes of all four sectors, which includes the Nendaz, Veysonnaz, Thyon and link slopes. Most Nendaz / Veysonnaz / Thyon lifts, Mont-Fort and most Bruson lifts are not on the page, so they keep
+// the season calendar (no live status from NV Remontées Mécaniques). Slopes are matched by name and colour, lifts by name (LiveParsers.matchV4V). The phone reads the page itself, the website goes through the
+// trip API. A closed or in-preparation reading only applies where the season calendar says open (a Closed on a calendar-closed day changes nothing).
+const verbier4vallees={urls:['https://verbier4vallees.ch/en/useful-information/live-information-winter'],minItems:60,parse:h=>LiveParsers.v4v(h),
+ fetch(cfg){const u=cfg.urls||verbier4vallees.urls,min=cfg.minItems||verbier4vallees.minItems;
+  return liveVia(async H=>LiveParsers.v4v(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
+ match(items){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),
+  m=LiveParsers.matchV4V(items,liftObjs.map((o,i)=>({i,name:o.L.n})),runs.filter(o=>o.r.n).map(o=>({i:o.i,name:o.r.n,diff:o.r.k})));
+  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x))});
+  m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'})});
+  liftObjs.forEach((o,i)=>{const v=lifts.get(i);c.lifts[1]++;if(v?v.open:liftOpen(o.L,day))c.lifts[0]++});
+  const rep=new Map();runs.forEach(o=>{if(!o.r.n||(typeof isShared==='function'&&isShared(o.r)))return;const k=runKey(o.r),p=rep.get(k);if(!p||o.r.L>p.r.L)rep.set(k,o)});
+  rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
+  c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>x.valley+': '+x.name);
+  return{lifts,runs:rs,counts:c}}};
+const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,verbier4vallees};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
