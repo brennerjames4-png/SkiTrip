@@ -1,34 +1,35 @@
-# Chamonix Mont-Blanc (card F): Builder status, handback 1 (7 Dec 2026)
+# Chamonix Mont-Blanc (card F): Builder status, handback 2 (8 Dec 2026)
 
-Worktree `.worktrees/area-chamonix`, branch `area/chamonix`. Nothing pushed, merged, applied to Neon or deployed. `hidden: true` in region.json. **Round 1 stopped at about 55 tool calls: the build has not completed yet** (Overpass 502 on the last small query, see "Blocked").
+Worktree `.worktrees/area-chamonix`, branch `area/chamonix`. Nothing pushed, merged, applied to Neon or deployed. `hidden: true`. Full detail, checklist and sources are in `NOTES.md` (Builder notes).
 
-## Done (committed `855c4b2` + this handback)
-- `region.json` base (`mk_region.py base`): FR, Europe/Paris, `fr`, EUR, `avalanche meteofrance FR-03`, bbox 45.865/6.74 - 46.06/6.99, hBase 500, season 28 Nov 2026 to 30 May 2027, 7 season areas with the operator's dates (Brévent 12 Dec-18 Apr, Flégère 28 Nov-11 Apr, Grands Montets 5 Dec-2 May, Balme 12 Dec-11 Apr, Les Houches 12 Dec-11 Apr, Aiguille du Midi 19 Dec-30 May, Montenvers 5 Dec-30 Apr), weather model `best_match`. `mk_region.py final` (weather points snapped to lift stations incl. Aiguille du Midi top, 4 bookingTowns, tripPrice, dataNotes with IGN + swisstopo + OSM + Météo-France lines) is written, **not run yet** (needs data.json).
-- `build.json` (6 village boxes, 6 towns, Montenvers `trainWays`: 29 OSM ways joined from the cached rail query, 5.08 km), `patches.json` (empty so far), area-local `build.py` (single Overpass server; `EXCLUDE` boxes drop OSM pistes of Plaine Joux, the Salvan/Trient corner and the Saint-Gervais side west of the Prarion ridge, logged), `osm_extra.py` (POI + rail queries; both answered and are cached in `source/.cache/osm/`; the main ski query is cached too: 23,594 elements).
-- `prep_research.py` (re-runnable, ran once): 62 lift rows paired to OSM ways by id (58 research rows - 5 not drawn + 9 beginner lifts OSM names), type letters fixed (research used `d` for drags: crashed the pipeline), areas named, `closed` for the new Lognan gondola (5-18 Dec, operator says 19 Dec) and La Herse (5-11 Dec, scheduled 12 Dec), `rideDown` for the 4 excursion lifts, huts/spots areas and OSM POI coordinates (21 of 31 huts + 36 spots found by unique name: see `coords_log` in huts.json/spots.json), run rows moved to area names, transport rebuilt (below).
-- Transport: the research's per-stop `first` times mix trips, so SKI1/2/3 DIRECT and the Mont-Blanc Express were rebuilt as single-trip lines (`ski1-direct`, `ski2-direct`, `ski3-direct`, `mbx-east`, `mbx-west`; originals in `lines_research`); 8 `lift_access` rows (Planpraz base, Flégère + Les Praz station, Plan Joran + new Lognan gondola with Argentière station, Charamillon, Vallorcine station, Prarion + Bellevue, Aiguille du Midi base, Montenvers + Chamonix station). All `confirm` (2025/26 bus times; 2026/27 guide not out). SKI12/13/17 have no usable per-stop times: no link. No `suspendedLinks` (nothing fits the pattern).
-- `checks/avalanche_polygon.py` (FR-03 + SLF CH polygons; geojsons in `/private/tmp/claude-501/s/985871993284/scratchpad/cham_geo/FR.geojson` and `CH.geojson`, GET 7 Dec 2026), `checks/islands.py` (Chamonix hub, 10 route proofs), `mk_seed.py` (copy of Alpe d'Huez's, not run).
+## Done
+- Full build passed on try 4 (Overpass 502 on tries 1-3 at 06:40, 06:52, 07:03, then 200). Rebuilt three more times from the cache (no new Overpass calls).
+- Counts: **61 lifts** drawn (62 official, Funi 2000 not in OSM), **278 run pieces / 142 names**, **23 huts**, **22 spots**, **23 bus + 5 walk links**, **7,533 buildings** in 6 villages, 51 seed places.
+- `prep_research.py` rerun (runs take the nearest lift's area: Brévent 35, Flégère 41, Grands Montets 57, Balme 66, Les Houches 62, Montenvers 10, Aiguille du Midi 9).
+- Balme/Switzerland check: everything in FR-03, no SLF id needed.
+- `mk_region.py final` (10 weather points, `best_match`, 4 bookingTowns, tripPrice 110 +/- 45, dataNotes, defaults), `run_facts.py` (ign-swisstopo, 278 runs), `slope_grid.py` (ign-swisstopo, 64 tiles), `mk_seed.py` (`db/seed_chamonix.sql`, re-runnable, not applied).
+- Islands check (`checks/islands.txt`): 52 of 61 lifts reachable from the hub and back, all 6 villages both ways, route proofs pass. Fixes made from it: Les Houches village was joined only to the isolated Tourchet drag, Chosalets and Planards were islands; all three are now on bus stops (SKI16, SKI15, SKI14).
+- `checks/skiday_lap.mjs`: PASS (2 lifts, 2 runs, a stop at the Refuge de la Flégère).
+- `tests/areas/validate_check.py`: all 18 areas pass. `catalogue.test.mjs` fails here as before (needs the throwaway Postgres; not run). `node db/sync_wx.mjs` and `perf_bench` not run, as instructed.
+- Screenshots on port 8702 (fake clock 14 Jan 2027 12:30 UTC): `source/shots/chamonix/` overview, run card, hut card, Day Planner ("Plan with your group"); 3 small PNGs in `docs/areas-west/screens/chamonix/`.
 
-## Decisions made (note in NOTES.md)
-- **Les Houches scope:** Prarion gondola, Bellevue, Coupe du Monde, Maison Neuve, Kandahar, Voza-Prarion, Schuss des Dames, École chair+carpet, Grands Bois, Mont-Blanc and Col de Voza tows, plus Tourchet beginner tows. **Left out (Saint-Gervais side):** Mélèzes (bottom 6.737 E), Crozat (6.733 E), Plancerts (6.729-6.744 E): bottoms are west of the Prarion ridge (6.7495 E). OSM piste ways there are dropped by `EXCLUDE`.
-- **Aiguille du Midi:** both sections drawn (OSM 4821009 + 231454637) as excursion lifts with `rideDown`; the Panoramic Mont-Blanc gondola (to Pointe Helbronner, Italy, closed until 29 May 2027, outside the map) is not drawn; the Vallée Blanche is off-piste, no run. Bossons glacier chairlift: summer only, not drawn. Montenvers train type `train` (`t`) from OSM `railway=narrow_gauge` (Zermatt's pattern).
-- **Grands Montets:** the old Lognan and summit cable cars (3S) are closed all of 2026/27 (chamonix.com ski-area page; chamonix.net news 5 Dec 2026), and the research has no row for them. The new 10-seat Argentière-Lognan gondola (OSM 1447077066, 1.7 km) is the TC Lognan of the live page (id 8250, CLOSED 7 Dec, "Reopening on December 19th"); sources differ on its start (chamonix.com hours from 5 Dec; project page "Christmas"; operator area page 19 Dec; chamonix.net unavailable on 5-6 Dec): shown `closed` 5-18 Dec with `confirm`. Bochard gondola (OSM 23266367, top at 2,765 m) is the top lift this winter (OPEN 7 Dec). Point de Vue is ski-touring only: not a run. OSM has the Lognan-summit 3S as `aerialway=construction` (not drawn).
-- **Live status:** none (CMB legal notice: written consent needed for any reuse; terms.md). No adapter.
-
-## Left (round 2, in this order)
-1. Rerun the build after a 10 min wait on 502: `/private/tmp/claude-501/s/985871993284/scratchpad/build_locked.sh chamonix /private/tmp/claude-501/s/344744753937/scratchpad/venv313/bin/python source/regions/chamonix/build.py > <log> 2>&1` (first full run: villages and the train query still need Overpass; the main ski answer is cached). Read the mismatch log and validation report in NOTES.md; add `CHAIN` entries for lifts drawn in several OSM ways if the log shows a short line (Aiguille du Midi, Prarion gondola 2.4 km already one way).
-2. `python3 prep_research.py` again (runs get the nearest-lift area) then rebuild; match unmatched map labels with `MAP_ALIAS`-style `osm_names`; unmatched OSM names (Les Houches has no research rows: its OSM pistes stay with OSM colours).
-3. **Balme check:** `python3 source/regions/chamonix/checks/avalanche_polygon.py <FR.geojson> <CH.geojson>` (paths above). If a lift or run end is in CH, set `avalanche.source ["meteofrance","slf"]` and add the `CH-xxxx` id (the app supports two sources; `assemble.py` needs each id owned by exactly one source) and add `CH` to `countries`; else record "all inside FR-03".
-4. `python3 mk_region.py final`; `run_facts.py chamonix` and `slope_grid.py chamonix` (BEST key `ign-swisstopo`); `python3 mk_seed.py`; islands check (`checks/islands.py`, needs playwright python); `checks/skiday_lap.mjs` (adapt Alpe's: Flégère gondola + Index chair + a run each); screenshots on port 8702 to `source/shots/chamonix/` + 2-3 PNGs to `docs/areas-west/screens/chamonix/`; tests; NOTES.md (section 2 checklist); commit.
-5. Hut aliases: 10 huts and about 20 spots had no OSM name match (Panoramic, Brev'Bar, Refuge de la Flégère, Montenvers restaurant, ...): check OSM names by hand and add `ALIAS_NAMES` where the same venue; never guess a position.
-
-## Blocked / watch
-- Overpass 502 on the 29-way `way(id:...)` train query at 19:03 (also at 18:52); the earlier rail query worked at 18:4x. Lock released. Not faked.
+## Left
+- Advanced Plus brief screenshot (needs a fixture bulletin and an Advanced Plus session; the shot tool serves only `regions/`).
+- Islands still open (9 lifts): Poya 1/2, TPH Plan Praz-Brévent top to hub, L'Aiguillette, TK du Mont-Blanc, Schuss des Dames, TPH de Bellevue top, TK des Grands Bois, Mer de Glace gondola top. Mostly blue-level walls, see NOTES.md Gaps.
+- 21 official run labels without an OSM piste of that name; 8 huts and about 14 town spots unplaced (no OSM place of that name).
+- Montenvers area notes text says "no pistes": should mention the Planards beginner lifts.
 
 ## Shared-code requests
-- None yet. (Possible: `regionkit/pistes.py` multi-way lift chains; piste:type=connection not read; the type_letter `d` of researchers' files breaks `SPEED[typ]`: a clearer error would help.)
+- `regionkit/pistes.py`: a clear error when a research lift row has `type_letter` outside g/c/s/t (a `d` gave `KeyError: 'd'`).
+- `regionkit/places.py` links: walk links only join the first lift of each `lift_access` group; the town-to-lift link in the app uses the nearest lift bottom, so a village next to a beginner drag lift can end up on an island. A request to let the town link prefer a lift on the network.
+- Shot tool: option to serve a fixture folder so the Advanced Plus brief can be shot.
 
 ## Owner questions
-- Q-Cham-1: the three Saint-Gervais-side Prarion-ridge lifts (Mélèzes, Crozat, Plancerts) are left out by the Lead's scope rule; add them with Saint-Gervais/Megève later if wanted.
-- Q-Cham-2: Les Houches pass: separate from Chamonix Le Pass per the operator rates (price sheet not read); Aiguille du Midi / Montenvers are not on Le Pass.
-- Q5-Cham: tripPrice rests on one blog's three hotels (Chamonix 165, Les Praz 105, Argentière 101, Les Houches 78 EUR per person); pick figures after a hand Booking.com search or keep marked unconfirmed.
+- Q-Cham-1: the three Saint-Gervais-side Prarion-ridge lifts (Mélèzes, Crozat, Plancerts) are left out by the Lead's scope rule.
+- Q-Cham-2: Les Houches pass is separate from Le Pass; Aiguille du Midi and Montenvers are not on Le Pass.
+- Q-Cham-3: Plan Joran gondola: OSM line ends at 2,135 m terrain, official top 1,923 m, food court 1,915 m about 800 m away. Which is right?
+- Q5-Cham: tripPrice rests on one blog's three hotels; confirm or replace.
+- Argentière-Lognan gondola first day: 5 Dec, Christmas or 19 Dec (sources disagree); drawn closed 5-18 Dec, `confirm`.
+
+## Last commit
+See `git log -1` on `area/chamonix` (this handback's commit).

@@ -496,3 +496,45 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Rocky Pop Bar
   - Slalom Hotel Bar
 <!-- build_region:end -->
+
+## Builder notes (card F, 8 Dec 2026)
+
+Everything below is kept by hand. The build report above is rewritten on every build.
+
+### Scope and decisions
+- **Area:** the Chamonix valley as four ski areas that are not linked by lift (Brévent-Flégère, Grands Montets, Balme-Le Tour-Vallorcine, Les Houches) plus the Aiguille du Midi and Montenvers excursions. 7 `areas` in region.json: Brévent, Flégère, Grands Montets, Balme, Les Houches, Aiguille du Midi, Montenvers (the Montenvers area also holds the Planards beginner lifts; its notes line says "no pistes" and should mention Planards when the owner next edits text).
+- **Les Houches** is the lift-linked area only: Prarion gondola, Bellevue, Coupe du Monde, Maison Neuve, Kandahar, Voza-Prarion, Schuss des Dames, Grands Bois, Mont-Blanc and Col de Voza, École, Tourchet. The Saint-Gervais side (Bettex, Mont d'Arbois, Mélèzes, Crozat, Plancerts) and Megève stay OUT (Lead decision). `build.py` EXCLUDE drops OSM piste ways whose middle point is in the Plaine Joux box, the NW corner box or west of the Prarion ridge (6.7495 E); the boxes reach 6.60 E so ways clipped by the terrain edge go too.
+- **Grands Montets (answer):** the old Lognan and summit cable cars are closed for all of 2026/27 (chamonix.com ski-area page; chamonix.net news 5 Dec 2026). The new 10-seat Argentière-Lognan gondola (OSM 1447077066) is the live-feed "TC Lognan" (id 8250, shown closed on 7 Dec, "reopening 19 Dec" on the operator's live page https://www.montblancnaturalresort.com/en/info-live, one GET 7 Dec 2026). Sources disagree on its first day (5 Dec on chamonix.com, "Christmas holidays", 19 Dec at the operator): drawn with a `closed` window 5-18 Dec, `confirm`. Bochard (top 2,765 m) was open on 7 Dec. Point de Vue is ski touring only. OSM has the Lognan-summit 3S as `aerialway=construction` (not drawn).
+- **Live status: none.** The Compagnie du Mont-Blanc legal notice asks for written consent for any reuse of its data (research/terms.md), so there is no adapter; the map opens without live lift or run status.
+- **Aiguille du Midi:** both sections drawn (OSM 4821009 and 231454637) as excursion lifts with `rideDown`; the summit official altitude 3,842 m is used, the 50 m terrain grid gives 3,679 m (the needle is smaller than a cell; Copernicus GLO-30 is a surface model). Panoramic Mont-Blanc (to Pointe Helbronner, Italy) is closed until 29 May 2027 and outside the box: not drawn. Montenvers is the rack railway drawn from 29 OSM `railway=narrow_gauge` ways (5.08 km) as type `t`.
+- **Avalanche:** `meteofrance` FR-03 only. `checks/avalanche_polygon.py` (EAWS FR and CH micro-region polygons saved 7 Dec 2026; the SLF warning-region endpoint is a Swagger page) finds all 122 lift ends, 556 run ends and vertices, 23 huts and 6 villages inside FR-03: **no Swiss lift or run end, so no SLF id** (Balme check). The mapped Balme runs stop at the border; the Swiss side of Col de Balme (Les Esserts, Les Marécottes) is not mapped.
+- **Terrain:** BEST key `ign-swisstopo` (swissALTI3D inside Switzerland, IGN RGE ALTI elsewhere; 43 tiles for run facts, 64 for the slope grid, 0 cells from GLO-30). Attribution is in region.json `dataNotes`. The build's own height grid and lift-altitude table use Copernicus GLO-30.
+
+### Checklist (section 2) with evidence
+| Item | Result | Evidence |
+|---|---|---|
+| region.json valid, hidden | yes, 14 KB, `hidden: true`, `showUnconfirmed: true` | `tests/areas/validate_check.py`: all 18 areas pass; `assemble.py` run to a scratch file lists chamonix (hidden) |
+| Region keys | FR, Europe/Paris, `fr`, EUR, `avalanche {meteofrance, [FR-03]}`, `defaults.walkRun` Charlanon | region.json |
+| 10 weather points + model | yes, `best_match`, each snapped to a lift station | region.json `weather.points` (mk_region.py final) |
+| Lifts | 61 drawn of 62 official (Funi 2000 not in OSM), 9 beginner lifts added by OSM name, all `confirm` where thin | build report |
+| Runs | 278 run pieces, 142 names, about 177 km of piste ways (OSM; the press kit says 169 km, 91 runs; OSM also has stadiums, snowparks and a boardercross) | build report, `run_facts.json` (278 runs, 5 drawn uphill) |
+| Huts and spots | 23 huts placed (aliases checked against OSM POIs 8 Dec 2026), 22 spots, 51 seed places with the 6 villages | `spots.json`, `db/seed_chamonix.sql` (not applied) |
+| Villages | 6 boxes, 7,533 OSM buildings | build report |
+| Buses and trains | 23 bus and 5 walk links; SKI1/2/3 DIRECT, SKI14, SKI15, SKI16, Mont-Blanc Express, Montenvers train | `roads.json`, research/transport.json (all times 2025/26, `confirm`) |
+| Islands, both ways | 52 of 61 lifts reachable from the Chamonix hub and back; all 6 villages both ways; route proofs Chamonix to and from Les Praz, Argentière, Le Tour, Vallorcine pass (bus and walk); the 9 lifts that fail one way or both are listed under Gaps (Brévent, Flégère, Grands Montets, Aiguille du Midi and Montenvers are otherwise fully reachable) | `checks/islands.txt` (the app's own planner, clock 15 Jan 2027 09:00, level blue) |
+| Ski-day lap | PASS: 2 lifts, 2 runs, a stop at the Refuge de la Flégère | `node source/regions/chamonix/checks/skiday_lap.mjs` |
+| Booking towns, trip price | 4 towns (Chamonix with Les Praz, Les Houches, Argentière, Le Tour with Vallorcine); 110 EUR per person, plus or minus 45, `confirm` (one blog) | region.json |
+| Screenshots | overview, run card, hut card, Plan with your group (Day Planner) taken on port 8702, clock 14 Jan 2027 12:30 UTC | `source/shots/chamonix/` (ignored), 3 small PNGs in `docs/areas-west/screens/chamonix/` |
+
+### Gaps (open)
+- **Islands left:** Poya 1 and 2 (Vallorcine beginner lifts, 1.7 km from the station, no bus stop in the research); TPH Plan Praz-Brévent top to the hub (the only way down is the black Charles Bozon, the check uses blue level); L'Aiguillette, TK du Mont-Blanc, Schuss des Dames, TPH de Bellevue top and TK des Grands Bois (blue-level walls on the slopes); the Mer de Glace gondola top (no rideDown given in the research). The planner is the real app's, nothing was hand-forced.
+- **Planards link:** the stop "Les Planards" (SKI14) has no published coordinates; matched by name, `confirm`.
+- **Plan Joran gondola:** the OSM line (2.1 km, matches the 2,136 m official length) ends where the 50 m terrain is 2,135 m; the official top is 1,923 m and the Plan Joran food court stands at 1,915 m about 800 m away. One of the three is wrong; the drawn line follows OSM. Ask the owner or check on site (Q-Cham-3).
+- **Prarion gondola top:** official 1,900 m, OSM end 1,845 m (-55 m); TC Les Houches-Prarion and Montenvers top (-24 m) are flagged in the build report.
+- **Runs:** 21 official map labels have no OSM piste of that name (Cornu, Vioz, Géant, C. Bozon, Mélèzes, Lognan, Belle Place, Les Alpages, Plan des Reines and others). Their OSM neighbours are drawn under OSM names (Col Cornu, Combe Vioz, Stade Géant, Charles Bozon, Belle Place Bas and Haut); no alias was added without a source. Point de Vue is 28% short in OSM (ski touring route). Les Houches has no official run table: its 62 pieces come from OSM and have OSM names.
+- **Huts not placed (no OSM place of that name):** Brev'Bar, Le Comptoir de Planpraz, Chara, Hôtel-Restaurant du Buet, Les Vieilles Luges, La Cha, Le Panoramique (Montenvers), 3842 Summit; about 14 town spots (Monkey Bar, Munster Bar, La Folie Douce, Café Bluebird and others).
+- **Advanced Plus brief screenshot:** not taken. The brief needs an Advanced Plus fixture and a bulletin file; the shot tool serves only `regions/`.
+- **Hours:** lift hours are by area from the operator, all `confirm`; bus times are 2025/26.
+
+### Sources (checked 7-8 Dec 2026)
+https://www.chamonix.com (ski areas, lifts), https://www.chamonix.net (lift dates and news), https://www.montblancnaturalresort.com (annual openings, info-live, timetables), https://www.skiresort.com (lift lengths, aggregator), GTFS Réseau Chamonix Mobilité autumn 2026 (stops), OSM via Overpass 7 Dec 2026, EAWS micro-region polygons, IGN RGE ALTI and swisstopo swissALTI3D, Copernicus GLO-30, ESA WorldCover 2021, Météo-France BRA. Each fact in `research/*.json` carries its own URL and date.
