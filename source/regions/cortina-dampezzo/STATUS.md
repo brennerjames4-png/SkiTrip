@@ -13,7 +13,7 @@ Branch `area/cortina-dampezzo` (from `release/areas-austria-italy`). Area is `hi
 
 ## Left for round 2
 1. `git merge release/areas-austria-italy` into the branch first, then rebuild if shared code changed.
-2. Gaps to close if possible: Lagazuoi OSM line 2295 m vs official 3500 m; the Olimpia delle Tofane top (96 m low); Stries not in OSM; 9 huts and 17 spots unplaced; skirt and hBase untuned (camera set); 13 lifts without winter hours.
+2. Gaps to close if possible: Lagazuoi is within 5% of the Open Data Hub (2295 vs 2388 m; the 3500 m figure is not used); the Olimpia delle Tofane top (96 m low); Stries not in OSM; 9 huts and 17 spots unplaced; skirt and hBase untuned (camera set); 11 lifts without winter season.
 3. Advanced Plus screenshot with a current Euregio bulletin for IT-32-BZ-19 (none in the repo; see owner question 1).
 4. Joint Check with the West plan; Verifier G pass.
 
@@ -37,8 +37,8 @@ Tests run: area test 9 of 9; conditions, foundation, runfacts, slope, dayplan, w
 - Sella Ronda's `region.json` already names `odhdss` with no `regionIds`: before `aust/shared` is merged it needs its own region id and skip lists, or it would read Cortina's region 1.
 
 ## Owner questions
-1. Keep IT-32-BZ-19 (Euregio)? No lift is in it, only the Armentarola run; if Euregio has no current bulletin the app withholds the Advanced Plus brief for the whole area. Alternative: AINEVA only.
-2. A9: Passo Giau lifts (Averau, Fedare, Croda Negra) included because they are lift-linked in OSM: agree?
+1. DECIDED by the Lead (8 Dec): KEEP IT-32-BZ-19 and euregio. Availability cost: the Advanced Plus brief is withheld for the whole area when Euregio has no current bulletin for BZ-19 (no lift is in it, only the Armentarola run).
+2. A9: Passo Giau lifts (Averau, Fedare, Croda Negra) included because the Nuvolau pistes join them to the top of the Averau chair (no lift link, no bus link from Passo Giau): agree?
 3. A11: live status from the Open Data Hub (CC0, Dolomiti Superski data, "open" means open today, updated every few hours): agree, and the 10-minute server-side cache?
 4. A10: tripPrice 249 +-60 EUR (one Christmas-week source): keep or replace?
 5. Does the Cortina Skyline carry skiers down, and the Ra Valles – Cima Tofana cable car (`rideDown` assumed, `confirm`)?
@@ -48,3 +48,12 @@ Tests run: area test 9 of 9; conditions, foundation, runfacts, slope, dayplan, w
 
 ## Handback
 Round 1 complete. Commit SHAs are in the Lead report. Adapter: `aust/shared` 826f9c4.
+
+## Round 3 (8 Dec 2026): done (Verifier G D1 to D10)
+Done (details per defect in NOTES.md, section "Round 3"): D1 source-difference table + `dataNotes`; D2 Olimpia/Lagazuoi/Canalone texts; D3 `rideDown` in `dataNotes` and lift card `note` (Cima Tofana, Skyline 1 and 2), Fedare/Croda Negra wording; D5 count 11, season-end `confirm` on Col Gallina, Falzarego and Faloria; D7 `.bak` removed, usage line fixed; D8 `seasonNote` hours; D9 and D10 noted in NOTES (no format change possible / source difference). Seed regenerated (area notes changed), still re-runnable and NOT applied. Data rebuilt only for the lift notes (`prep_research.py` stage 1d, `build.py`); runs unchanged, so run_facts/slope_grid not re-run.
+
+Not done here, shared requests (new):
+- D6: `wx/cortina-dampezzo-calm.json` weather fixture and a `TREELINE` entry in `source/app/snowrules.js` (2000 or 2100 m with a source; default 2000 applies silently). Zell and Sölden have neither either.
+- D9: the `roads.json` link has one time `t` for both directions (S33 Lacedel to Pocol 8 min, back 4 min); a per-direction time would need a shared change in `places.links()` and the router.
+- D3: a direction tag ("rides down: assumed") on lift cards.
+- D4 (Lead): Sella Ronda `regionIds` before `aust/shared` merges (already listed above).

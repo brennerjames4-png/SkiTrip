@@ -89,7 +89,9 @@
    "Loita",
    "San Marco",
    "Cortina Skyline"
-  ]
+  ],
+  "without_hours_in_scope": 11,
+  "without_hours_in_scope_note": "Builder 8 Dec 2026 (Verifier G D5): 11 of the 27 lifts drawn have no published winter season (Averau, Fedare, Croda Negra, Olimpia, Baby Socrepes, Tofana Express, Ra Valles - Cima Tofana, Rio Gere - Son Forca, Padeon, Cortina Skyline 1 and 2); the count of 13 above includes 3 out-of-scope lifts and counts the Skyline once."
  },
  "flags": {
   "new_or_changed": [
@@ -304,7 +306,12 @@
    "confirm": true,
    "confirm_note": "ISTA news says \"Col Gallina chairlift\": Col Gallina no. 3 is a drag, so the chairlift meant is probably Falzarego no. 2; 2 May end is ODH only",
    "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
-   "live_id": "1_215"
+   "live_id": "1_215",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "Open Data Hub 1_215",
+   "note": "The 2 May season end is the Open Data Hub winter window of this chair alone (1_215); no operator page states it (unconfirmed)."
   },
   {
    "num": 3,
@@ -362,7 +369,12 @@
    "confirm": true,
    "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; hours and 27 Nov start taken from the ISTA news item about \"Col Gallina chairlift\"; no end date; drag may be closed for race training on some days (banner on impianticortina.it)",
    "sub_area_research": "Col Gallina",
-   "live_id": "1_216"
+   "live_id": "1_216",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "none: area end used; opening from impianticortina.it",
+   "note": "No season end is published: the 2 May area end is used (unconfirmed). Opening 27 Nov is a press item on impianticortina.it."
   },
   {
    "num": 4,
@@ -993,7 +1005,8 @@
    "confirm_fields": [
     "hours",
     "rideDown"
-   ]
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
   },
   {
    "num": 28,
@@ -1148,9 +1161,14 @@
    "notes": [
     "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
    ],
-   "confirm": false,
+   "confirm": true,
    "sub_area_research": "Cristallo–Faloria–Mietres",
-   "live_id": "1_243"
+   "live_id": "1_243",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "Open Data Hub 1_243",
+   "note": "The 2 May season end is the Open Data Hub winter window only (1_243); no operator page states it (unconfirmed)."
   },
   {
    "num": 52,
@@ -1511,7 +1529,8 @@
     "hours",
     "rideDown",
     "altitudes"
-   ]
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
   },
   {
    "name": "Cortina Skyline 2 (Cianzopè – Bai de Dones)",
@@ -1584,7 +1603,8 @@
     "hours",
     "rideDown",
     "altitudes"
-   ]
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
   }
  ],
  "lifts_out_of_scope": [

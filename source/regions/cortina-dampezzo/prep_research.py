@@ -293,6 +293,36 @@ def stage1c():
     print('run live ids', n, 'without:', miss)
 
 
+RIDE_NOTE = 'Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).'
+SEASON_CONFIRM = {   # lift -> (card note, real single source of the end date)
+    'Falzarego': ('The 2 May season end is the Open Data Hub winter window of this chair alone (1_215); no operator page states it (unconfirmed).', 'Open Data Hub 1_215'),
+    'Faloria': ('The 2 May season end is the Open Data Hub winter window only (1_243); no operator page states it (unconfirmed).', 'Open Data Hub 1_243'),
+    'Col Gallina': ('No season end is published: the 2 May area end is used (unconfirmed). Opening 27 Nov is a press item on impianticortina.it.', 'none: area end used; opening from impianticortina.it'),
+}
+
+
+def stage1d():
+    """Round 3 (Verifier G D3, D5): ride-down note on the lift cards, season-end doubts on three lifts, the count of lifts without a winter season (11)."""
+    d = load('lifts_official.json')
+    for L in d['lifts']:
+        if L.get('rideDown') and RIDE_NOTE not in (L.get('note') or ''):
+            L['note'] = ((L.get('note') + ' ') if L.get('note') else '') + RIDE_NOTE
+        if L['name'] in SEASON_CONFIRM:
+            txt, src = SEASON_CONFIRM[L['name']]
+            L['confirm'] = True
+            cf = list(L.get('confirm_fields') or [])
+            if 'season end date' not in cf: cf.append('season end date')
+            L['confirm_fields'] = cf
+            L['season_end_confirm_source'] = src
+            if txt not in (L.get('note') or ''): L['note'] = ((L.get('note') + ' ') if L.get('note') else '') + txt
+    c = d['count']
+    c['without_hours_in_scope'] = 11
+    c['without_hours_in_scope_note'] = (f'Builder {DATE} (Verifier G D5): 11 of the 27 lifts drawn have no published winter season (Averau, Fedare, Croda Negra, Olimpia, Baby Socrepes, Tofana Express, '
+                                        'Ra Valles - Cima Tofana, Rio Gere - Son Forca, Padeon, Cortina Skyline 1 and 2); the count of 13 above includes 3 out-of-scope lifts and counts the Skyline once.')
+    save('lifts_official.json', d)
+    print('stage 1d: ride-down notes, season-end doubts, count 11')
+
+
 if __name__ == '__main__':
-    stage1(); stage1b(); stage1c()
+    stage1(); stage1b(); stage1c(); stage1d()
     if '--places' in sys.argv: stage2()

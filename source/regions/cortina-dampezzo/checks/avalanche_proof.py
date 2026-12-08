@@ -1,6 +1,6 @@
 """Point-in-polygon proof of the avalanche region ids for Cortina d'Ampezzo, with the REAL lift and run coordinates (OSM, as built into data.json).
 
-    python3 source/regions/zell-am-see-kaprun/checks/avalanche_proof.py <IT-34.geojson> <IT-32-BZ.geojson>
+    python3 source/regions/cortina-dampezzo/checks/avalanche_proof.py <IT-34.geojson> <IT-32-BZ.geojson>
 
 Polygons: EAWS micro-regions (https://regions.avalanches.org/micro-regions/IT-34_micro-regions.geojson.json and IT-32-BZ_..., CC0 repo https://gitlab.com/eaws/eaws-regions).
 Points: both end stations and every vertex of every lift drawn in data.json, and every vertex of every run piece drawn (x, z metres from region.origin -> lat/lon with the

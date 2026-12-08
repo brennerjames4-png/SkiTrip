@@ -84,3 +84,13 @@ test('huts, spots, seed: 23 huts and 17 spots placed from OpenStreetMap, the res
   const sql = fs.readFileSync(new URL('db/seed_cortina-dampezzo.sql', D), 'utf8');
   assert.equal((sql.match(/on conflict/g) || []).length, 4); assert.match(sql, /NOT APPLIED/); assert.ok(!/\);\non conflict/.test(sql), 'no semicolon before on conflict');
 });
+
+test('round 3: ride-down assumption on the lift cards and in dataNotes; 11 lifts without a winter season; season-end doubts; no stale files', () => {
+  const L = n => J('lifts_official.json').lifts.find(l => l.n === n);
+  for (const n of ['Ra Valles – Cima Tofana', 'Cortina Skyline 1 (Son dei Prade – Cianzopè)', 'Cortina Skyline 2 (Cianzopè – Bai de Dones)']) assert.match(L(n).note, /Riding down is assumed/, n);
+  assert.match(REG.dataNotes, /Cima Tofana cable car is assumed to carry skiers down/); assert.doesNotMatch(REG.dataNotes, /lift-linked/);
+  assert.equal(LO.lifts.filter(l => !l.opens).length, 11); assert.match(REG.seasonNote, /11 lifts have no published winter schedule/); assert.doesNotMatch(REG.seasonNote + REG.dataNotes, /13 lifts/);
+  for (const n of ['Col Gallina', 'Falzarego', 'Faloria']) assert.ok(L(n).u.includes('hrs') && /unconfirmed/.test(L(n).note), n);
+  assert.doesNotMatch(REG.dataNotes, /Only the black runs have a published length/); assert.doesNotMatch(REG.seasonNote, /mostly 09:00/);
+  assert.ok(!fs.existsSync(new URL('checks/avalanche_proof.py.bak', D)));
+});
