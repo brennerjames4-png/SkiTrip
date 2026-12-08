@@ -3,7 +3,8 @@
 Plan: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md`. Research brief for E1–E6: `docs/areas-west/RESEARCH_BRIEF.md`.
 
 ## Current session
-**Session 3 finished 8 Dec 2026** (Lead: Sonnet 5.5, high, as plan section 14): Verbier 4 Vallées and Chamonix built (hidden), each verified by a fresh Verifier (both PASS with fixes), fixed, merged into `release/areas-west`, QA (H) after each merge. **Next: Session 4** (Sonnet, high): build Bansko; `bookingTowns`, `tripPrice` and area seeds for all five; handback; "Ready for joint Check".
+**Ready for joint Check** (Session 4 finished 8 Dec 2026, Lead: Sonnet 5.5, high, as plan section 14): Bansko built (hidden), verified by a fresh Verifier (PASS with fixes), fixed, merged into `release/areas-west` (`a438f1d`), QA (H) after the merge. `bookingTowns`, `tripPrice` and re-runnable seeds checked for all five areas. Handback written: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria-handback.md`. **Next: the joint Check** (Opus, medium) once the Austria-Italy plan also says "Ready for joint Check"; nothing is live.
+**Session 3 finished 8 Dec 2026**: Verbier 4 Vallées and Chamonix built (hidden), each verified (PASS with fixes), fixed, merged, QA after each merge.
 Session 2 (7 Dec 2026): Grandvalira and Alpe d'Huez built (hidden), verified, merged, QA after each merge.
 Session 1 (Opus, 7 Dec 2026): research for all five areas (30 cards) committed; Scout; Phase 0 and the terrain test merged after QA.
 
@@ -27,6 +28,7 @@ Session 1 (Opus, 7 Dec 2026): research for all five areas (30 cards) committed; 
 | `area/alpe-dhuez` | `.worktrees/area-alpe-dhuez` | F rounds 1-2 + G fix (`bf672fc`, VERIFY `ff316fc`) | merged (`8559c9f`) |
 | `area/verbier-4-vallees` | `.worktrees/area-verbier-4-vallees` | F rounds 1-3 + G fixes (`510afd7`, rebased: the live adapter commit was moved out, see below) | merged (`c937937`) |
 | `area/chamonix` | `.worktrees/area-chamonix` | F rounds 1-3 + G fixes + 4 itineraries off (`3ab334d`, VERIFY `0338ef5`) | merged (`77170ec`) |
+| `area/bansko` | `.worktrees/area-bansko` | F rounds 1-2 (`b0b9e41`), VERIFY `b3610a7` | merged (`a438f1d`) |
 | `west/shared` | `.worktrees/west-shared` | + Verbier live adapter `c0c55b4` (cherry-picked from `c1b2954`), merged into the release branch (`d459608`) before the Verbier area merge | merged |
 
 ## Session 1 results
@@ -56,12 +58,16 @@ Session 1 (Opus, 7 Dec 2026): research for all five areas (30 cards) committed; 
 | F Verbier (3 rounds + fixes), F Chamonix (3 rounds + 2 fix rounds) | Sonnet / high | done |
 | G Verbier, G Chamonix | Sonnet / medium | PASS with fixes (all fixed except what is listed in the area's NOTES gaps) |
 | H after merge 4 (Verbier), merge 5 (Chamonix) | Haiku / medium | see `REGRESSION.md` |
+| F Bansko (2 rounds, 70 + 10 calls) | Sonnet / high | done |
+| G Bansko | Sonnet / medium | PASS with fixes (all fixed) |
+| H after merge 6 (Bansko) | Haiku / medium | see `REGRESSION.md` |
 
 Escalated models: none.
 
 ## Done / left / blocked
-- Done: Sessions 1, 2 and 3 in full.
-- Left: Session 4 (Bansko, `bookingTowns`/`tripPrice`/seeds for all five, handback), then the joint Check.
+- Done: Sessions 1, 2, 3 and 4 in full (five areas built, verified, merged; seeds, `bookingTowns`, `tripPrice` checked; handback written).
+- Left: the joint Check (shared with the sister plan).
+- **Open for the joint Check:** `tests/areas/app.check.mjs` times out on `page.goto` after 6 to 8 steps on this Mac (8 Dec evening), at a different step each run; it also fails on the Merge 5 scratch copy that passed earlier, and with Bansko removed, so it is the machine (`airportd`/`WiFiAgent` were spinning at 100%+ CPU), not the merge. Re-run it on a quiet Mac (`CHROME=<headless shell> node tests/areas/app.check.mjs`; ports via `APP_PORT`/`AREA_PORT`/`WEB_PORT`). Everything else in QA Merge 6 passes.
 - Blocked: nothing. (Overpass was at capacity 7 Dec evening to 8 Dec morning: builders waited; no other server used.)
 
 ## Decisions (Lead, Session 1)
@@ -103,6 +109,11 @@ Escalated models: none.
 **Chamonix** (`source/regions/chamonix/`): 61 lifts drawn of 62 research rows (Funi 2000 has no OSM line), 257 run pieces under 127 names (21 official map labels have no OSM piste of that name), 23 huts, 22 spots, 23 bus + 5 walk links (SKI buses 2025/26 times, all `confirm`; Mont-Blanc Express from SNCF GTFS, ODbL), 7,533 buildings, `fr`, EUR, `ign-swisstopo`, `avalanche` meteofrance `FR-03` only (all 122 lift ends, 556 run ends, 23 huts and 6 villages are inside FR-03: no Swiss ends, no SLF id), no live status (CMB legal notice; the parsed live sample was removed from the repo), weather model `best_match`. Montenvers is type `train`; Aiguille du Midi two cable-car sections as excursion lifts; Vallée Blanche, Point de Vue, Pas du Chèvre, Combe des Améthystes, La Face and Couloir de Poubelle are **not** drawn (off-piste/touring). Les Houches: lift-linked side only (Mélèzes, Crozat, Plancerts out). Grands Montets: old Lognan/summit cable cars closed all winter, new Argentière–Lognan gondola drawn closed 5–18 Dec `confirm` (sources say 5 Dec / Christmas / 19 Dec), Bochard top. 53 of 61 lifts reachable from the Chamonix hub and back. Known gaps: Poya 1/2 (Vallorcine beginner lifts, no stop to link), Mer de Glace gondola island, five lifts that fail only at blue level. Verifier: PASS with fixes (Vallée Blanche/Point de Vue drawn as runs: fixed; Plan Joran line ends ~212 m above the official 1,923 m: note + `confirm`).
 **Process lessons for Session 4:** (1) Overpass was unavailable from the evening of 7 Dec to about 07:15 on 8 Dec (502/504 even though the status page showed free slots): builders waited 10 min between tries and did non-Overpass work meanwhile (live adapter, transport, polygon checks); keep the lock script. (2) A researcher's lift `type_letter` `d` crashed the pipeline (`KeyError: 'd'`): normalise types in `prep_research.py`. (3) A town label joins the nearest lift bottom even when that lift is an island: move the label to the hub lift (Verbier, Siviez). (4) Verifier findings that mattered most were scope ones (itineraries drawn as runs): ask the builder to list every `U`-kind piece by name before the Verifier starts. (5) A live adapter commit goes on `west/shared` (cherry-pick, then rebase it out of the area branch), merged into the release branch before the area; its test reads the area's `data.json`, so it only passes once both are merged.
 
+## Session 4 results
+**Bansko** (`source/regions/bansko/`, NOTES/STATUS/VERIFY): 47 run pieces under 19 names (19 of 21 official runs matched; 10a and 14 have no OSM piste), 19 lifts (14 official rows with the gondola in two sections joined at Chalin Valog, plus 4 OSM-only beginner lifts Baby Drag and Panitsa A, C, D marked `confirm`), 6 of 12 huts (4 at the lift station of the area the operator names, `confirm`), 20 of 40 spots, 0 buses (no public bus, no GTFS: none invented), 3,598 buildings, `bg` scheme (no green), EUR, `Europe/Sofia`, GLO-30 approximate, **no `avalanche` key** (not rated; the Advanced Plus brief says "no avalanche bulletin source for this area yet"), weather `best_match` resolves to ICON-EU (`weather.modelNote`), no live adapter (policy), nothing under `source/app`, `source/pipeline` or `db` changed. Both ski roads drawn blue by the Lead's rule (OSM novice/easy); Ski road 1 is 18 pieces plus 1a variants, drawn from Shiligarnika (7.9 km vs the old catalogue's 16 km: `dataNotes`). Island check: 18 of 19 lifts reachable from the town gondola and back (Tsarna Mogila no: drawn closed all season, `confirm`). `tripPrice` EUR 45 +- 20 `confirm`. Sizes vs Paradiski: all smaller (`data.json` 27 KB vs 383). Verifier: PASS with fixes (Kolarski base 1,538 -> 1,598 m and Mosta 1,657 -> 1,626 m from the operator's rise, ski road note, Tomba length explanation, Panitsa B length `confirm`, three huts at the same pin fanned, Latin peak labels, Tsarna Mogila wording, town label note). Todorka's run line stops about 120 m below the lift top (OSM geometry, noted).
+**Cross-area check (Session 4):** all five areas have `bookingTowns` (Grandvalira 6, Alpe d'Huez 5, Verbier 6, Chamonix 4, Bansko 1 town; levels, Booking.com and Airbnb queries, plain descriptions), a `tripPrice` with `confirm` and its basis, and a seed with `on conflict ... do update` for regions, region_areas and places. The four earlier seeds were regenerated (`make_seed.py` for Grandvalira, `mk_seed.py` for the others): no diff. Seeds are not applied.
+**Lessons for the joint Check:** (1) The committed `source/app/index.html` has no new-area data: to open a new area in a browser for checks, assemble a scratch page (`source/regions/bansko/checks/assemble_scratch.py` writes to `$OUT_HTML`); the Verifier's own rerun loaded another region without it. (2) OSM relation member ways without `piste:type` are dropped by `pistes.build_runs`; Bansko draws them in `build.py` by way id. (3) A derived base altitude (top minus the operator's rise) beat the research value where the two disagreed; both are kept.
+
 ## Requests for files the sister plan owns
 - none
 
@@ -132,6 +143,13 @@ Escalated models: none.
 - **Q16 Chamonix Plan Joran gondola top:** OSM line ends ~2,135 m, official top 1,923 m (food court 1,915 m about 800 m away). Recommend: ship with the note and `confirm`; owner or a local checks.
 - **Q17 Chamonix Grands Montets gondola opening:** the new Argentière–Lognan gondola's first day is 5 Dec / Christmas / 19 Dec by source; drawn closed 5–18 Dec `confirm`. Recommend: re-check the operator's page at go-live. Bus times are 2025/26 until the 2026/27 guide is out.
 
+- **Q18 Bansko season start:** shown 1 Dec (operator price page) with the 19 Dec official launch in the season note, `confirm`. Recommend: keep; owner confirms with Yulen AD.
+- **Q19 Bansko Tsarna Mogila (lift 14):** drawn closed all season `confirm` (the operator's page showed "Closed" on 7/8 Dec but so did most lifts; the evidence is the 2016 catalogue). Recommend: owner asks the operator.
+- **Q20 Bansko ski roads colour:** drawn blue (OSM novice/easy; orange on the official map); Ski road 1 drawn from Shiligarnika (7.9 km vs the old catalogue's 16 km). Recommend: keep, with the `dataNotes` line.
+- **Q21 Bansko nightly price:** EUR 45 +- 20 `confirm` (Booking.com all-year GBP averages with an approximate rate). Recommend: owner picks a figure from a hand search.
+- **Q22 Bansko missing data:** gondola last ride, ski-road closing time, per-lift opening dates; 6 huts and 20 spots with no OSM position; 4 huts placed at lift stations. Recommend: ship `confirm`; owner phones Yulen AD.
+- **Q23 Bansko live status and avalanche:** none (terms silent, HTML only; avalanche.bg 403, no feed). Recommend: ship without; owner may ask Yulen AD and the Bulgarian Avalanche Association later.
+
 ## Shared-code requests (for the joint Check, optional, none blocking)
 - `source/app/dayplan.js` ~line 279: every bus link is labelled just "Ski bus / transfer", with no unconfirmed mark (Grandvalira's L3 times are borrowed and `confirm`): add a suffix for `confirm` links if wanted.
 - `regionkit/places.py` `links()`: allow a ride time per stop pair so termini-only timetables can ship bus links (Grandvalira borrowed the free bus's example-day times).
@@ -143,6 +161,8 @@ Escalated models: none.
 - `regionkit/pistes.py`: join reversed lift sections and gaps under 60 m (Verbier); clear error for a research `type_letter` outside g/c/s/t (Chamonix `d`).
 - Run cards have no pass-note field (the Verbier pass note shows on lift cards only).
 - App town link: a town joins the nearest lift bottom even when that lift is an island (Verbier, Siviez, Chamonix villages beside beginner drags); both areas fixed it in data by moving labels.
+- `regionkit/pistes.py` `build_runs`: read member ways of a downhill route relation that carry no `piste:type` (Bansko did it area-locally by way id); `build_lifts`: draw `magic_carpet` (Bansko's beginner carpets are not drawn).
+- Planner wording at the end of a ski road: "Walk to Bansko about 0.2 mi off the piste" (the Bansko town label is 380 m from the ski-road end; moving it would change every town route).
 - The planner does not join the Montenvers train top to the Mer de Glace gondola top (Chamonix: that gondola is an island).
 
 ## Go-live list (owner confirms once, at the joint Check)
@@ -151,4 +171,5 @@ Escalated models: none.
 3. Everything else comes with the joint Check (publish, catalogue seed migration, area seeds, merge to main, Pages, iOS build).
 
 ## Next start prompt
-"[Start on Sonnet, high effort.] Continue the West areas plan. Read docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md and docs/areas-west/SESSION-STATE.md (especially "Session 2 results", "Session 3 results" and their lessons). You are Session 4. Confirm state and that you're on the model in section 14, do only Session 4's work (build Bansko with the same flow: worktree area/bansko from release/areas-west, one Sonnet-high builder, a fresh Sonnet-medium Verifier, fixes, Haiku-medium QA after the merge; check that bookingTowns, tripPrice and re-runnable seeds exist for all five areas: Verbier and Chamonix already have them from Session 3, Grandvalira and Alpe d'Huez from Session 2 need a look; write the handback docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria-handback.md; set SESSION-STATE to Ready for joint Check), finish with the session switch. Overpass: one caller at a time with the lock script; on 502/504 wait 10 minutes; do non-Overpass work meanwhile."
+"[Start on Opus, medium effort.] Run the joint Check for the Austria-Italy and West areas plans. Read docs/areas-austria-italy/ski-app-areas-austria-italy.md section 13, docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md section 13, and both SESSION-STATE.md files. Confirm both say Ready for joint Check and that you're on Opus medium, then do the joint Check and send the owner one go-live list."
+(West plan: Ready for joint Check, handback `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria-handback.md`. If the Austria-Italy plan does not say Ready yet, this plan finishes first: stop and wait.)

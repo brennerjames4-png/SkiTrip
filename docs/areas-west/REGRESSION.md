@@ -206,3 +206,45 @@ Environment only, not code: the `app.check` browser patch in the scratch copy (s
 ### Verdict
 
 **PASS**, with three sync steps for the joint Check (as Merge 4): `node db/sync_wx.mjs`, `node db/sync_conditions.mjs` and `node db/sync_live_parsers.mjs`. After all three, the only failing node tests are the four DB-only tests.
+
+---
+
+## Merge 6: Bansko (8 Dec 2026, card H, QA/Regression)
+
+**HEAD:** `a438f1d` (Merge 6: Bansko built, hidden, Verifier PASS after fixes; merged into `release/areas-west`)
+**Baseline:** `2ee0a54` (before the Bansko merge) and the Merge 5 section above
+**Scope:** run and report only. No code changed, nothing committed or pushed, `publish.py` not run, no Neon touched, `perf_bench` not run, no Overpass calls. The three `db/` syncs ran in the worktree and were restored with `git checkout -- db/`. Everything else ran in scratch `m6/root` (rsync, no `.git`, no `node_modules`), so the worktree gained no build output.
+
+**Setup notes:** as in Merge 5. `tests/areas/node_modules` and `mobile/node_modules` are links into the scratchpad playwright copy and the main checkout's three.js. `app.check` was patched in the scratch copy only to pass `CHROME` to `chromium.launch`. Screenshot harness copies (`m6/phase0_w.py`, `m6/shot_w.py`) point at `m6/root`. perf_verify was served from `python3 -m http.server 8702` on the scratch root, stopped afterwards. The Bansko folder was moved out of scratch for one `app.check` run and moved back (worktree untouched).
+
+### Results
+
+| # | Check | Command | Result | vs Merge 5 |
+|---|---|---|---|---|
+| 1 | Node unit tests, per file (30 files, 213 tests), before syncs | `node --test <file>` per file (scratch) | 205 pass, 8 fail, 0 skip. Four DB-only (`areas/catalogue`, `groups/groups`, `live/daily`, `strava/server`); four stale copies (`weather/api`, `conditions/api`, `conditions/foundation`, `live/live`) | Same as Merge 5. Bansko adds no failure |
+| 1a | The three syncs | `node db/sync_wx.mjs`, `node db/sync_conditions.mjs`, `node db/sync_live_parsers.mjs` in the worktree (each "updated db/api/index.mjs"); `--check` for wx and conditions: "up to date"; `db/` copied to scratch; `git checkout -- db/` | Worktree `db/` restored | As Merge 5 |
+| 1b | Node unit tests after syncs (scratch) | `node --test` per file | 213 tests: 209 pass, 4 fail (the DB-only four, `Cannot find package 'pg'`), 0 skip | Same as Merge 5 |
+| 2 | pistes | `tests/foundation/pistes_check.py` (venv313, scratch) | 97 region checks pass | Was 96; +1 Bansko |
+| 3 | guards | `tests/foundation/guards_check.py` | 5 checks pass | Same |
+| 4 | Diff vs `2ee0a54` (`git diff --name-only`) | 36 files: 31 under `source/regions/bansko/` (including `research/`, `checks/`, `db/`) and 5 under `docs/areas-west/screens/bansko/` | Nothing outside those two paths. `index.html`, `source/app/index.html`, `regions/`, `db/migrations/`, `version.json`: none changed. `source/app`, `source/pipeline`, `db`: no changes | Same allowed set as Merge 5, plus Bansko |
+| 5 | Overview screenshots, Campiglio (desktop + iPhone) | `phase0_w.py campiglio-m6` (scratch, `ONLY=overview`, `J=1`, port 8702), then `pdiff.py` against `docs/areas-west/screens/after/campiglio` | desktop-overview 0.000%, 100.00% exact; mobile-overview 0.000%, 100.00% exact | Same as the "after" set |
+| 6 | Overview screenshots, Les 3 Vallées (desktop + iPhone) | `phase0_w.py l3v-m6 "" "?region=les-3-vallees"`, `pdiff.py` against `after/les-3-vallees` and `before/les-3-vallees` | 0.000% and 100.00% exact on both sets | Same |
+| 7 | Hidden areas stay out of the picker | scratch `assemble.py` (exit 0, writes `app/index.html` in scratch only); `source/app/areas.js` line 147 `shown()` | 20 entries: 9 visible, 11 hidden (`_stub`, `bansko`, `alpe-dhuez`, `chamonix`, `grandvalira`, `gudauri`, `ischgl-samnaun`, `mayrhofen`, `paradiski`, `verbier-4-vallees`, `zermatt-cervinia`). Bansko hidden as intended | Was 19 (9 + 10); +1 Bansko |
+| 8 | Region validation, all areas | `tests/areas/validate_check.py` (scratch) | "validate_check: all 20 areas pass; broken copies rejected" | Was 19; +1 Bansko |
+| 9 | App check | `node tests/areas/app.check.mjs` (scratch, `CHROME` patch) | **FAILED in this run, exit 1.** `TimeoutError`: `page.goto` with `domcontentloaded` timed out after 60 s at step 10b (line 290, the `open(APP)` after Livigno is switched off). Reproduced on a second run. Same failure with Bansko moved out of scratch. Same failure on the Merge 5 scratch copy (`m5/root`), which passed in Merge 5 | Regression in Merge 5 terms, but not caused by Bansko. Environment, not isolated further. **Needs a clean re-run before the joint Check** |
+| 10 | perf_verify | `PAGE=http://127.0.0.1:8702/index.html PW=<playwright> CHROME=<headless shell> node source/pipeline/perf_verify.mjs west-h` (scratch) | 24 PASS, 2 FAIL: "pin label shown" (info only) and "route focus fades and boldens runs" (bold 0) | Same (24 / 2) |
+| 11 | Bansko specifics | `region.json` read; `du` and `stat` on `source/regions/bansko`; `avalanche.js` and `cond.js` code | `avalanche` key: absent. `difficulty`: `bg`. `currency`: `EUR`. `hidden`: `true`. Size: 36 files, 1,080,788 bytes apparent, 1,144 KB on disk. "Not rated" path (code reading, not a runtime check): `cond.js` line 21 gives `avalanche:null` for a region without the key, `cond.js` line 65 skips loading, and `avalanche.js` line 132 falls back to `{}` with no `regionIds`, which yields "not rated" (line 128) | New |
+
+Other output: `assemble.py` warns that the sella-ronda live source `odhdss` has no adapter in `status.js`. Not from Bansko, not a failure.
+
+### Regressions
+
+None caused by Bansko. Four stale-copy items (1) are the expected ones, cleared by the three syncs (1a). The four DB-only tests fail on `pg` as before.
+
+Open item: `app.check` (9) failed in this run. The Merge 5 scratch copy fails at the same step now, and the Bansko-free build fails too, so the cause is the environment on this machine and not the Bansko merge. The check needs a clean re-run before the joint Check. Scratch `app.check` also needed the `CHROME` patch, as in Merge 5.
+
+Environment, not code: `docs/areas-west/SESSION-STATE.md` is modified and `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria-handback.md` is untracked in the worktree. Both appeared during this run. Neither is from these checks; neither was reverted. `db/` is restored (`git status -- db/` clean).
+
+### Verdict
+
+**PASS** for Bansko: no regression in node, pistes, guards, diff scope, screenshots, picker, validate_check or perf_verify. **Open:** `app.check` needs a clean re-run (environment failure, not Bansko). After the three syncs, the only failing node tests are the four DB-only tests.
