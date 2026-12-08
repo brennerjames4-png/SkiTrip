@@ -85,7 +85,12 @@ def huts():
         if h.get('sub_area') != new:
             h.setdefault('sub_area_research', h['sub_area']); h['sub_area'] = new; n += 1
     if n: H.setdefault('builder_edits', []).append(f'sub_area names mapped to the region.json areas: {n} huts')
-    save('huts.json', H); return n
+    # no published hours: say so (the app's own fallback "Opens with the lifts" is not from any source); confirm stays as the research set it
+    k = 0
+    for h in H['huts']:
+        if not h.get('hours'): h['hours'] = 'Times not published: call ahead.'; h['hours_published'] = False; k += 1
+    if k: H['builder_edits'] = [e for e in H.get('builder_edits', []) if not e.startswith('hours wording')] + [f'hours wording: {k} huts without published hours read "Times not published: call ahead." (confirm kept)']
+    save('huts.json', H); return n + k
 
 
 # ---- transport: lift_access rows re-pointed at drawn lifts (names as in lifts_official.json) and published stops (names as in lines[].stops) -----------------
@@ -125,6 +130,12 @@ def transport():
     if flipped:
         T['builder_edits'] = [e for e in T.get('builder_edits', []) if not e.startswith('stop lists reversed')] + ['stop lists reversed where first-times fall along the list (' + ', '.join(flipped) + '): needed for ride times only']
         save('transport.json', T)
+    for l in T['lines']:
+        if l['id'] == 'postbus-364' and l.get('every_min') != 120:
+            l['every_min'] = 120      # the feed's own gap: "6-7 trips, gap about 2 h (GTFS)": the default 40 min made the link 25 min, the data says ride 5 min + half of 2 h = 65 min
+            l['confirm_note'] = (l.get('confirm_note') or '').rstrip('. ') + '. every_min 120 set by the builder from the feed (6-7 trips a day, gap about 2 h): the Veysonnaz - Mayens de l\'Ours link is 5 min ride + 60 min average wait = 65 min; confirm the posted timetable.'
+            T['builder_edits'] = [e for e in T.get('builder_edits', []) if not e.startswith('PostBus 364 every_min')] + ['PostBus 364 every_min 120 (feed gap about 2 h), link 65 min, confirm']
+            save('transport.json', T)
     if T.get('lift_access') != rows:
         T.setdefault('lift_access_research', T.get('lift_access')); T['lift_access'] = rows
         T['builder_edits'] = [e for e in T.get('builder_edits', []) if not e.startswith('lift_access rows')] + [f'lift_access rows re-pointed at {len(rows)} drawn lifts and published stops (prep_research.py ACCESS); Siviez shuttle and Thyon 2000 have no feed line: no row']

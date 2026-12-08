@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 08 Dec 2026 05:03 UTC by `python3 source/pipeline/build_region.py verbier-4-vallees` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 05:14 UTC by `python3 source/pipeline/build_region.py verbier-4-vallees` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -171,7 +171,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 169,731 |
+| data.json | 169,721 |
 | hm.txt | 406,288 |
 | osm_towns.json | 1,064,477 |
 | spots.json | 6,898 |
@@ -466,9 +466,19 @@ Point-in-polygon on the SLF CAAML geojson (`checks/slf_polygon.py <slf.geojson>`
 ### Transport decisions
 - Source: opentransportdata.swiss GTFS feed 20261205, a typical Tuesday (9 Feb 2027). Season dates for the winter ski buses are not in the feed (confirm).
 - `lift_access` has 9 rows on drawn lifts and published stops (Le Châble-Verbier, Châble-Bruson, Médran 4, Esserts-Planards-Savoleyres, La Tzoumaz-Savoleyres, Tracouet, Veysonnaz, Mayens de l'Ours, Trabanta), all `confirm`: matched by position, walking distance not timed.
-- roads.json links: Médran 4 - Esserts (shuttle line 2, 540 s) and Veysonnaz - Mayens de l'Ours (PostBus 364, 1500 s). Verbier - La Tzoumaz is routed with a "ski bus / transfer about 9 min" leg plus the Esserts gondola; Bruson and Le Châble are reached by the gondolas and a walk.
+- roads.json links: Médran 4 - Esserts (shuttle line 2, 540 s) and Veysonnaz - Mayens de l'Ours (PostBus 364, **3900 s = 5 min ride + 60 min average wait**: the feed gives 6-7 trips a day, a gap of about 2 h, so `every_min` is 120 in my transport data; confirm the posted timetable). Verbier - La Tzoumaz is routed with a "ski bus / transfer about 9 min" leg plus the Esserts gondola; Bruson and Le Châble are reached by the gondolas and a walk.
 - Fixed in my data: the feed's "first" time falls along lines listed outward from the town, and `places.ride()` wrapped it over 24 h (PostBus 364 read 87300 s). `prep_research.py` lists those lines the other way round (builder_edits note). A shared fix (absolute difference) is in STATUS.md.
 - No row for Siviez (the live page names a "Nendaz-Siviez shuttle" that is not in the feed) or Thyon 2000 ("Les Collons, Télémixte aval" is a GTFS station, not a stop on line 373): both confirm.
+
+### Reading the route proofs (verifier notes)
+- **Bruson**: the town label (46.0666 N 7.219 E) is 1.4 km from the Châble-Bruson gondola station. The 11-minute Verbier - Bruson proof is the Le Châble gondola plus a walk of about 0.9 mi that is **not timed on a real path** (straight line at walking speed, flagged "off the piste"); bus 252 (Le Châble gare - Bruson, about hourly) would be the other way and is not used by the router.
+- **Verbier to Nendaz / Thyon / Siviez / Veysonnaz / Les Collons** goes over the **Chassoure-Tortin itinerary** (an OSM ski route, "yellow" itinerary, rarely groomed, drawn in the map) and so shows "includes black runs" (Col, Chassoure-Tortin, the Siviez side). Whether the marked connection is open on the day is not known from the live page: confirm with Téléverbier.
+
+### Hut hours wording
+10 huts have no published hours (Ice Cube, Black Tap, Le Carrefour, Chalet Novelly, Restaurant Combatseline, Restaurant La Remointze, La Tétine, Restaurant Le Mayen, Restaurant Magrappé, Tipi (Siviez)). They now read "Times not published: call ahead." (research `hours` is set by `prep_research.py`, confirm kept); before, the app's own fallback "Opens with the lifts; call ahead." showed, which no source gives.
+
+### Savoleyres / La Tzoumaz close date (conflict, confirm)
+Three dates, none settled (`research/area_info.json` conflicts): **18 Apr 2027** operator lift PDF (Savoleyres lifts; slopes closed from 12 Apr, runs only for the connection), **25 Apr 2027** Verbier-Tzoumaz pass validity (area), **11 Apr 2027** agency page quoting Televerbier. The map uses the PDF for the lifts (18 Apr); all three are on the record and marked confirm. Ask Téléverbier.
 
 ### Island check (`checks/islands.py`, `checks/islands.txt`, port 8702, clock Fri 15 Jan 2027 09:00 Zurich)
 60 drawn lifts; 58 reachable from the hub (bottom of Médran 4) and back. Two are not: **Les Moulins** (beginner drag lift in Verbier village, no connecting run in OSM) and **Grand-Tsai** (Bruson: reachable, but no run leads back from its top to the hub). **All 16 route proofs pass**: Verbier to and from Thyon 2000, Haute-Nendaz, Siviez, La Tzoumaz, Bruson, Le Châble, Veysonnaz and Les Collons (about 1 h 20 to Thyon, 1 h 10 to Haute-Nendaz, 40 min to Siviez, 30 min to La Tzoumaz, 11 min to Le Châble and Bruson). Page errors: none.

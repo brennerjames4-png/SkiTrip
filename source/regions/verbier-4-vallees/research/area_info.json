@@ -41,9 +41,9 @@
     "https://verbier4vallees.ch/en/useful-information/news/dates-to-note_news_2074437",
     "https://www.agencedomus.ch/en/blog/verbier-news/verbier-ski-slopes-opening/"
    ],
-   "note": "La Tzoumaz opens 5 Dec (operator news 2 Dec). Close 11 Apr 2027 from agencedomus.ch quoting Televerbier; the Verbier-Tzoumaz pass runs to 25 Apr.",
+   "note": "La Tzoumaz opens 5 Dec (operator news 2 Dec). Close: three dates, the operator lift PDF gives 18 Apr 2027 (slopes closed from 12 Apr), the Verbier-Tzoumaz pass runs to 25 Apr, agencedomus.ch quoting Televerbier says 11 Apr.",
    "confirm": true,
-   "confirm_note": "Close conflicts with pass validity, see conflicts."
+   "confirm_note": "Close date 18 Apr (PDF) vs 25 Apr (pass) vs 11 Apr (agency): confirm, see conflicts."
   },
   {
    "sub_area": "Bruson",
@@ -154,8 +154,12 @@
    "why": "Operator page is authoritative for tickets; the 5 Dec lifts are early-season and sold on the cheaper 'season start' ticket (CHF 69/day)."
   },
   {
-   "what": "Savoleyres-La Tzoumaz close",
+   "what": "Savoleyres-La Tzoumaz close (18 Apr lifts PDF / 25 Apr area pass / 11 Apr agency)",
    "values": [
+    {
+     "value": "2027-04-18 (operator 2026/27 lift PDF: Savoleyres lifts run to 18 Apr, slopes closed from 12 Apr, connection only; footnote 4)",
+     "source": "https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_EN.pdf"
+    },
     {
      "value": "2027-04-11 (agencedomus.ch quoting Televerbier)",
      "source": "https://www.agencedomus.ch/en/blog/verbier-news/verbier-ski-slopes-opening/"
@@ -166,7 +170,8 @@
     }
    ],
    "settled": null,
-   "why": "Not settled. Pass covers the whole Verbier sector to 25 Apr; the 11 Apr date may be the Savoleyres lifts only. Ask Televerbier or check the Savoleyres timetable."
+   "why": "Three dates, none settled: the operator PDF lists the Savoleyres lifts to 18 Apr (slopes closed from 12 Apr, runs only for the connection); the Verbier-Tzoumaz pass is valid to 25 Apr; an agency quoting Televerbier says 11 Apr. Ask Televerbier. The map uses the PDF (18 Apr) for lifts and marks the date confirm.",
+   "confirm": true
   },
   {
    "what": "Mont-Fort open day",

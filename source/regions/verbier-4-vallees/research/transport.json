@@ -1937,7 +1937,7 @@
    "trips_sampled_day": 13,
    "first": "07:00",
    "last": "20:05",
-   "every_min": null,
+   "every_min": 120,
    "every_note": "6-7 trips, gap about 2 h (GTFS)",
    "stops": [
     {
@@ -2167,7 +2167,7 @@
    "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
    "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
    "confirm": true,
-   "confirm_note": "Fare not read from a fare page."
+   "confirm_note": "Fare not read from a fare page. every_min 120 set by the builder from the feed (6-7 trips a day, gap about 2 h): the Veysonnaz - Mayens de l'Ours link is 5 min ride + 60 min average wait = 65 min; confirm the posted timetable."
   },
   {
    "id": "veysonnaz-365",
@@ -2831,7 +2831,8 @@
  "builder_edits": [
   "lift_access lift names set to the names in lifts_official.json (E5, 7 Dec 2026): 'Médran 4' for the Médran hub and 'Esserts–Planards–Savoleyres' for the Savoleyres bus stop are best guesses: confirm; 'Tapis Thyon 2000' is a carpet and is only the nearest-named lift for the Thyon 2000 stop; the Thyon 2000 lift name needs the area builder's check.",
   "lift_access rows re-pointed at 9 drawn lifts and published stops (prep_research.py ACCESS); Siviez shuttle and Thyon 2000 have no feed line: no row",
-  "stop lists reversed where first-times fall along the list (tmr-252, tzoumaz-393, postbus-392, postbus-362, postbus-364): needed for ride times only"
+  "stop lists reversed where first-times fall along the list (tmr-252, tzoumaz-393, postbus-392, postbus-362, postbus-364): needed for ride times only",
+  "PostBus 364 every_min 120 (feed gap about 2 h), link 65 min, confirm"
  ],
  "lift_access_research": [
   {
