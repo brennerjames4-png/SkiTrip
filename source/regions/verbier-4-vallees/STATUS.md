@@ -1,3 +1,51 @@
+# Verbier 4 Vallées (card F): Builder status, handback 3 (8 Dec 2026)
+
+Branch `area/verbier-4-vallees`. Nothing pushed, merged, applied or deployed. Hidden in region.json. The full 9-village build passed on the second try this morning (502 on Haute-Nendaz the first time, fine after 10 min); a Siviez box change needed one more query. No Overpass lock is held. The live-adapter commit `c1b2954` is untouched (cherry-pick it as it is).
+
+## Commits (new this round)
+- `40765ab` full 9-village build, POI coordinates, Siviez and Verbier town positions, run_facts + slope grid (swissALTI3D), region.json from build (mk_region), seed SQL, islands check
+- the next commit (last sha, below): skiday_lap, SLF polygon script, NOTES.md with the section 2 checklist, 3 screenshots, this file
+- earlier: `a291476`, `0e71bbb`, `565342c`, `c1b2954` (live adapter), `7cf688b`, `0b050d0`
+
+## Done
+1. Full rebuild, POI query (476 elements, cached), prep_research re-run: 35 of 38 huts and 24 of 33 spots have positions.
+2. Cleanup: Siviez was 2.4 km off (moved, 46 buildings now); Verbier label moved halfway to the Médran base (Verbier could not be routed because the nearest lift bottom was the Les Moulins island). 29 unmatched official run rows are mostly not runs (listed in NOTES.md; none guessed). 0 lifts reversed; no official altitudes for most lifts (terrain, flagged).
+3. Islands check on port 8702: 58 of 60 lifts reachable from the Médran 4 hub and back; unreachable: Les Moulins (beginner drag in the village) and Grand-Tsai (back only). All 16 route proofs pass (Verbier to and from Thyon 2000, Haute-Nendaz, Siviez, La Tzoumaz, Bruson, Le Châble, Veysonnaz, Les Collons). `checks/islands.txt`.
+4. mk_region (10 weather points, bookingTowns x6, tripPrice CHF 125 +- 25 confirm), run_facts (461 runs, swissALTI3D), slope_grid (swissALTI3D, 0 GLO-30 cells), mk_seed (68 places, 3 upserts, not applied), `checks/skiday_lap.mjs` PASS, SLF polygon recheck on the full data (`checks/slf_polygon.py`): CH-4115 972, CH-4122 95, CH-4113 19, nothing unlisted.
+5. Screenshots on 8702 (overview, run card, hut card, plan flow, Advanced Plus brief) in `source/shots/verbier-4-vallees/` (git-ignored); 3 PNGs in `docs/areas-west/screens/verbier-4-vallees/`. Tests: `node --test` on the 29 `*.test.mjs` files: 199 pass, 8 fail in 4 files that cannot start here (pg missing: catalogue, groups, live/daily, strava/server) plus the "conditions copy is out of date" checks (`node db/sync_conditions.mjs` writes shared db/api; I did not run it, the Lead runs it at merge). `node --test tests/live/verbier-4-vallees.test.mjs`: 4 pass.
+
+## Counts and sizes vs Paradiski
+| | Verbier 4 Vallées | Paradiski |
+|---|---|---|
+| run pieces / lifts / huts | 461 / 60 / 35 | 1,137 / 116 / 42 |
+| data.json | 169,731 | 382,567 |
+| hm.txt | 406,288 | 549,336 |
+| osm_towns.json | 1,064,477 | 843,592 |
+| roads.json | 106,206 | 126,076 |
+| run_facts.json | 134,329 | 319,404 |
+| slope.json | 306,309 | 445,241 |
+| forest.txt | 203,144 | 274,668 |
+| spots.json / huts.json | 6,898 / 11,421 | 13,176 / 11,892 |
+Only osm_towns.json is larger than Paradiski (nine villages, 6,949 buildings; Nendaz and Le Châble are the big boxes). Everything else is 25-60% smaller: the page should load faster than Paradiski. perf_bench not run (not mine). Counts: 60 lifts (24 drag, 20 gondola/cable car, 16 chair), 461 run pieces (78 of 107 official rows matched), 35 huts, 24 spots, 2 bus links (0 shuttle buses in routing), 6,949 buildings.
+
+## Left / for the Lead
+- Offline `sw.js` and iOS bundle, publish.py, catalogue entry, migrations (not mine).
+- Apply `source/regions/verbier-4-vallees/db/seed_verbier_4_vallees.sql` at merge (hidden until then).
+- Cherry-pick `c1b2954`, then `node db/sync_live_parsers.mjs` and the trip API `LIVE_SOURCES` entry (below).
+
+## Shared-code requests
+- `db/api/index.mjs` `LIVE_SOURCES`: add `verbier4vallees` (URL as in region.json live.source, parser `v4v`); run `node db/sync_live_parsers.mjs` so the trip API carries `v4v` and `matchV4V`.
+- `regionkit/places.py` `ride()`: use the absolute difference when the feed's "first" falls along the stop list (I list those lines the other way round in my data).
+- `regionkit/pistes.py`: join `osm_id` chains incl. reversed sections and gaps under 60 m (area-local `join` in build.py); carpets are never drawn (8 rows).
+- Run cards have no note field (pass note is on lift cards only).
+- `regionkit/towns.py` or the planner: a town joins the nearest lift bottom even if that lift is an island (Verbier today needed a label move); consider the nearest lift in the main network.
+
+## Owner questions
+- Lift status feed contact (NV Remontées Mécaniques info@nvrm.ch); Verbier shuttle free? and ski-bus season dates (TMR); PostBus fares; nightly price CHF 125 +- 25 (one Nendaz hotel, one Verbier property manager); Savoleyres close 11 Apr vs 25 Apr; hours for Muraz, La Meina, La Combyre; how Siviez and Thyon 2000 are reached by bus (shuttle not in the feed); coordinates for 3 huts and 9 Nendaz/Veysonnaz spots OSM names differently; the 13 real official runs with no OSM match (NOTES.md); Les Moulins and Grand-Tsai connections (OSM runs missing).
+
+---
+(handback 2 below)
+
 # Verbier 4 Vallées (card F): Builder status, handback 2 (7 Dec 2026)
 
 Branch `area/verbier-4-vallees`. Nothing pushed, merged, applied or deployed. Hidden in region.json. **Overpass is still blocked**: one more attempt through the lock script (the Lead's single retry) answered `502 Bad Gateway` on both tries (7 Dec, after the 2 h block); `build.json` is back to the cut-down 3-village version, so the tree equals the committed state.

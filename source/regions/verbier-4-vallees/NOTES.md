@@ -446,33 +446,65 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - L'Alpin Snack Bar (formerly Le Pub)
 <!-- build_region:end -->
 
-## Builder notes (hand-written, Sonnet 5.5, 7 Dec 2026)
+## Builder notes (hand-written, Sonnet 5.5, 7-8 Dec 2026)
 
-Everything above the build_region markers is the automatic build report. The build on disk is the cut-down one (3 villages: Verbier, Le Châble, La Tzoumaz) because overpass-api.de kept answering 502 for the village queries; `build.full.json` holds the 9-village version. See STATUS.md for the one-command rebuild.
+Everything above the build_region markers is the automatic build report (full 9-village build, 8 Dec 2026).
 
-### Avalanche regions (checked 7 Dec 2026)
-Point-in-polygon on the SLF CAAML geojson over every drawn lift end, run end and hut (1062 points):
-- CH-4115 Martigny - Verbier: 949 points (Verbier, La Tzoumaz, Mont-Fort, Siviez, Nendaz, Veysonnaz, Thyon).
-- CH-4122 Val d'Hérens: 94 points (the Les Collons end).
+### Avalanche regions (checked 8 Dec 2026, full data)
+Point-in-polygon on the SLF CAAML geojson (`checks/slf_polygon.py <slf.geojson>`) over every lift end, run end, hut and town of data.json:
+- CH-4115 Martigny - Verbier: 972 points (Verbier, La Tzoumaz, Mont-Fort, Siviez, Nendaz, Veysonnaz, Thyon).
+- CH-4122 Val d'Hérens: 95 points (the Les Collons end).
 - CH-4113 Val d'Entremont - Val Ferret: 19 points (La Pasay and Grand-Tsai lifts and runs, the west end of Bruson). Not in the brief; needed.
-- CH-4116 Haut Val de Bagnes: no point inside. Mont-Fort summit, Col des Gentianes and Tortin all fall in CH-4115. Not listed.
-`region.json` avalanche.regionIds = CH-4115, CH-4122, CH-4113. The lift ends are from the cut-down build: re-run the check once the 6 other villages are drawn (Nendaz/Veysonnaz/Thyon sit in CH-4115/CH-4122 by the same polygons, so a change is unlikely).
+- CH-4116 Haut Val de Bagnes: no point inside (Mont-Fort summit, Col des Gentianes and Tortin are CH-4115). Not listed.
+`region.json` avalanche.regionIds = CH-4115, CH-4122, CH-4113; the script prints nothing unlisted.
+
+### Corrections made after the first look at the full build
+- **Siviez was misplaced**: the first estimate (46.1137 N) was 2.4 km south of the drawn Siviez-Plan du Fou gondola base (46.1353 N 7.3158 E, 1735 m). The town label and the village box moved (46 buildings now, was 15).
+- **Verbier label** moved halfway to the Médran 4 base (46.0950 N 7.2311 E): the planner joins a town to the nearest lift bottom and the old spot was nearest to Les Moulins (a beginner drag lift on an island), so Verbier could not be routed to or from. Other labels sit 7-430 m from a drawn lift station; Bruson is the village in the middle of the Châble-Bruson gondola line.
+- Hut and spot coordinates: one Overpass POI query (`poi_query.py`, cached) matched by name: 35 of 38 huts and 24 of 33 spots now have a position (3 huts picked by hand among same-name places, see MANUAL in prep_research.py). Left off the map: Cabane des Crêtes, Chalet Carlsberg, Buvette de la Chaux (huts) and 9 Nendaz/Veysonnaz spots OSM does not name the same way (Edelweiss Bar, Cheersbar, The Gallery, Cactus Saloon, Le NYX Club, Yétibar, Bar Vague à l'Âme, Bar l'Igloo, L'Alpin Snack Bar): owner can give coordinates.
 
 ### Transport decisions
-- Source: opentransportdata.swiss GTFS feed 20261205, a typical Tuesday (9 Feb 2027). Times are the earliest and latest trip at a stop in either direction. Season dates for the winter ski buses are not in the feed (confirm).
-- `lift_access` re-pointed at 9 drawn lifts (Le Châble-Verbier, Châble-Bruson, Médran 4, Esserts-Planards-Savoleyres, La Tzoumaz-Savoleyres, Tracouet, Veysonnaz, Mayens de l'Ours, Trabanta). All rows are `confirm`: matched by position, walking distance not timed.
-- Links in roads.json today: Médran 4 to Esserts (shuttle line 2, 540 s) and Veysonnaz to Mayens de l'Ours (PostBus 364, 1500 s: 5 min ride plus half of the 40 min default gap). The other village pairs are joined by the lifts themselves (Le Châble gondola, Bruson gondola); Le Châble gondola and Bruson gondola stations are about 30 m apart, so they need no link.
-- Bug found and fixed in my data (not shared code): the feed's "first" time falls along the stop list on lines listed outward from the town, and `places.ride()` then wrapped it over 24 h (PostBus 364 read 87300 s). `prep_research.py` lists those lines the other way round (a `builder_edits` note records it). A shared-code fix (use the absolute difference) is better: in STATUS.md.
-- No row for Siviez (the live page names a "Nendaz-Siviez shuttle" that is not in the feed) or Thyon 2000 ("Les Collons, Télémixte aval" is a GTFS station, not a stop on line 373, and no bus serves Thyon 2000): both confirm, owner to check the posted shuttle.
-- Not a bus link: Le Châble to Verbier on bus 251 (stops at Verbier, station poste, not at Médran): left out because the gondola does the trip and the stop-to-lift distance is not in the research.
+- Source: opentransportdata.swiss GTFS feed 20261205, a typical Tuesday (9 Feb 2027). Season dates for the winter ski buses are not in the feed (confirm).
+- `lift_access` has 9 rows on drawn lifts and published stops (Le Châble-Verbier, Châble-Bruson, Médran 4, Esserts-Planards-Savoleyres, La Tzoumaz-Savoleyres, Tracouet, Veysonnaz, Mayens de l'Ours, Trabanta), all `confirm`: matched by position, walking distance not timed.
+- roads.json links: Médran 4 - Esserts (shuttle line 2, 540 s) and Veysonnaz - Mayens de l'Ours (PostBus 364, 1500 s). Verbier - La Tzoumaz is routed with a "ski bus / transfer about 9 min" leg plus the Esserts gondola; Bruson and Le Châble are reached by the gondolas and a walk.
+- Fixed in my data: the feed's "first" time falls along lines listed outward from the town, and `places.ride()` wrapped it over 24 h (PostBus 364 read 87300 s). `prep_research.py` lists those lines the other way round (builder_edits note). A shared fix (absolute difference) is in STATUS.md.
+- No row for Siviez (the live page names a "Nendaz-Siviez shuttle" that is not in the feed) or Thyon 2000 ("Les Collons, Télémixte aval" is a GTFS station, not a stop on line 373): both confirm.
+
+### Island check (`checks/islands.py`, `checks/islands.txt`, port 8702, clock Fri 15 Jan 2027 09:00 Zurich)
+60 drawn lifts; 58 reachable from the hub (bottom of Médran 4) and back. Two are not: **Les Moulins** (beginner drag lift in Verbier village, no connecting run in OSM) and **Grand-Tsai** (Bruson: reachable, but no run leads back from its top to the hub). **All 16 route proofs pass**: Verbier to and from Thyon 2000, Haute-Nendaz, Siviez, La Tzoumaz, Bruson, Le Châble, Veysonnaz and Les Collons (about 1 h 20 to Thyon, 1 h 10 to Haute-Nendaz, 40 min to Siviez, 30 min to La Tzoumaz, 11 min to Le Châble and Bruson). Page errors: none.
+
+### Run drawing notes
+- `run_facts.json`: 461 runs, all from swissALTI3D; 7 pieces drawn uphill or flat (Piccolo and 6 unnamed connector pieces, indices 196, 289, 290, 416, 441, 451): short OSM connectors, left as drawn.
+- 29 official rows have no OSM run: almost all are not skiable runs (bus shuttle rows, carpets, lift connection routes such as "Siviez - Verbier (via Mont-Fort)", the Tracouet bottom/connection rows); the real runs among them (Chaux, FIS inférieure/intermédiaire, Tsarbonné, Etablons, Planards, Planards-Carrefour, Route du Marteau, Sud, Taillay, Tournelle, Inalpe, Patiefray, Theytaz 1) share a name with a lift or an OSM piste spelled differently; none was guessed. Validation: "La Jean-Pierre (long)" is 334 m on the map against 3200 m official (the OSM line is two short pieces): confirm.
 
 ### Sources and attribution
 - Lifts, slopes, hours: Téléverbier SA 2026/27 PDF and verbier4vallees.ch; Nendaz and Veysonnaz-Thyon from the operators' own pages (see research/*.json per row).
-- Map: OpenStreetMap contributors (ODbL). Terrain: swissALTI3D (swisstopo), GLO-30 for the map surface. Avalanche: SLF (CC BY 4.0). Transport: opentransportdata.swiss.
-- Live: verbier4vallees.ch/en/useful-information/live-information-winter (Téléverbier SA), parsed by `LiveParsers.v4v`; 126 rows on the capture (19 lifts, 107 slopes); fixture and 4 tests in tests/live.
+- Map: OpenStreetMap contributors (ODbL). Terrain: swissALTI3D (swisstopo; run_facts and slope grid), GLO-30 for the map surface. Avalanche: SLF (CC BY 4.0). Transport: opentransportdata.swiss.
+- Live: verbier4vallees.ch/en/useful-information/live-information-winter (Téléverbier SA), parsed by `LiveParsers.v4v`; 126 rows on the capture (19 lifts, 107 slopes); fixture and 4 tests in tests/live (commit c1b2954).
 
-### Gaps (need Overpass or the owner)
-- 6 villages not drawn yet: Bruson, Haute-Nendaz, Siviez, Veysonnaz, Les Collons, Thyon 2000 (Overpass).
-- 19 huts and 12 spots in Nendaz, Veysonnaz, Thyon, Siviez have no coordinates (one POI query).
-- Tapis Tzoumaz and Baby-Lift Siviez have no OSM id (carpets: not drawn).
-- Lift hours for the three builder_added lifts (Muraz, La Meina, La Combyre) are not published: confirm.
+### Section 2 checklist (docs/NEXT_PHASE_FIVE_AREAS.md), evidence
+Map and terrain
+- [x] 3D terrain, Overview/Walk/Follow: page loads with no errors on 8702 (`source/shots/verbier-4-vallees/overview.png`; 3 PNGs in docs/areas-west/screens/verbier-4-vallees/). Terrain 463-3465 m.
+- [x] Runs from OSM against the official list: 78 of 107 official rows matched; 461 run pieces; 29 official rows unmatched and listed above, 29 OSM-only names kept with OSM colour (build report). Swiss areas have no run numbers.
+- [x] Lifts: 60 drawn of 68 official rows (+3 OSM-only, builder_added/confirm); the 8 not drawn are carpets/baby lifts. Closing time on all 60 (3 builder_added rows use the area default 16:30, confirm). Directions: 0 reversed per the build; no official altitudes for most lifts (terrain used, flagged in the card).
+- [x] Run cards: colour, length, drop, gradient (run_facts, swissALTI3D), sun window: `run_card_attelas.png`. No official length for most runs.
+- [x] Arrows, route focus, poles, trees, skiers, cabins: shared app code, unchanged.
+- [x] Sun and shade at local time (Europe/Zurich in region.json).
+Towns
+- [x] OSM buildings and streets for all 9 villages: 7,000 buildings (6,949 in the build report), Siviez and Thyon 2000 are small. Procedural chalets: none added by me.
+- [~] Roads, bus links: 2 links plus the gondolas and walk edges; Siviez shuttle and Thyon 2000 bus not in the feed (confirm).
+Places
+- [x] Huts and après: 35 on the map (of 38), hours, phone, après flag, elevation; 3 off the map with no position. [x] Town spots: 24 on the map (of 33), own layer. [x] Search links / card actions: shared code (`hut_card.png`).
+Routing and live
+- [x] Routing quickest / no blacks / easiest, season dates per sub-area, opening hours: island check and 16 proofs above.
+- [x] Live status: adapter `verbier4vallees` (commit c1b2954, parser and name+colour matcher, 4 tests). The trip API's `LIVE_SOURCES` entry is a shared-code request.
+- [~] Weather chip: 10 points snapped to stations, model meteoswiss_icon_ch1, all `confirm`; not testable offline (page shows "unavailable").
+Everything else
+- [x] Ski days: `checks/skiday_lap.mjs` PASS (3 runs: Route de Médran, Attelas, then Combe; stop at Le Flocon).
+- [x] GPS box: from region.json box. [x] My places, après check, route home: shared code. [x] Plans/pins: seed `db/seed_verbier_4_vallees.sql` (68 places; 3 upserts; not applied).
+- [x] Trip finder: bookingTowns (6 towns, level split from data.json), tripPrice CHF 125 ± 25 (confirm), Booking.com/Airbnb queries. [x] Advanced Plus: slope.json from swissALTI3D, brief `advanced_plus_brief.png`, SLF regions CH-4115/4122/4113. [ ] Offline `sw.js`/iOS bundle: Lead at publish (I do not run publish.py).
+
+### Gaps (owner or later)
+- Hours for Muraz, La Meina, La Combyre (OSM-only lifts) not published. Lift altitudes: mostly terrain, no official ones.
+- 3 huts and 9 spots without coordinates (names above). 29 official run rows unmatched (above).
+- Siviez shuttle and Thyon 2000 bus; PostBus fares; ski-bus season dates.
