@@ -497,9 +497,9 @@
    "no": "17",
    "name": "Ski road No. 1",
    "name_bg": "Ски път №1",
-   "colour": "ski route",
+   "colour": "blue",
    "colour_official": "orange",
-   "kind": "U",
+   "kind": "B",
    "connector": false,
    "length_m": null,
    "drop_m": null,
@@ -513,7 +513,10 @@
    "confirm": true,
    "confirm_note": "Official page gives number, name and colour only; no run length or drop is published.",
    "note": "Valley run beside the gondola back to town. Orange = ski road on the official map.",
-   "unconfirmed_figures": "Official 2016 catalogue: 16 km ski run, 1600 m drop, Todorka peak to the gondola base; the last 7 km lit. That is the whole top-to-town run, not necessarily Ski road No. 1 alone (skiresort.info says Ski road No. 1 is ~8 km)."
+   "unconfirmed_figures": "Official 2016 catalogue: 16 km ski run, 1600 m drop, Todorka peak to the gondola base; the last 7 km lit. That is the whole top-to-town run, not necessarily Ski road No. 1 alone (skiresort.info says Ski road No. 1 is ~8 km).",
+   "colour_research": "ski route",
+   "kind_research": "U",
+   "colour_note": "Orange on the official map (ski road). Drawn as a blue (easy) run: the groomed way home, not an unprepared route; the OSM piste:difficulty of its pieces is novice/easy (owner decision 7 Dec 2026: use OSM, else blue)."
   },
   {
    "key": "bansko:18",
@@ -521,9 +524,9 @@
    "no": "18",
    "name": "Ski road No. 2",
    "name_bg": "Ски път №2",
-   "colour": "ski route",
+   "colour": "blue",
    "colour_official": "orange",
-   "kind": "U",
+   "kind": "B",
    "connector": false,
    "length_m": null,
    "drop_m": null,
@@ -536,7 +539,10 @@
    "source_bg": "https://banskoski.com/bg/page/lifts-and-ski-slopes",
    "confirm": true,
    "confirm_note": "Official page gives number, name and colour only; no run length or drop is published.",
-   "note": "Second ski road; no length published."
+   "note": "Second ski road; no length published.",
+   "colour_research": "ski route",
+   "kind_research": "U",
+   "colour_note": "Orange on the official map (ski road). Drawn as a blue (easy) run: the groomed way home, not an unprepared route; the OSM piste:difficulty of its pieces is novice/easy (owner decision 7 Dec 2026: use OSM, else blue)."
   }
  ],
  "ski_routes": {
@@ -572,7 +578,8 @@
    "bottom_m": null,
    "source": "https://banskoski.com/storage/files/1/pdf/bansko_catalogue_2016.pdf",
    "confirm": true,
-   "confirm_note": "Operator catalogue (2016, still linked on the downloads page): 'unique 16-kilometer uninterrupted ski run, vertical drop 1600 m, from Todorka peak to the gondola base station', last 7 km lit. Dated and a whole-route figure. Conflicts: skiresort.info 16 km / 1540 m for mountain-to-valley station, ski road No. 1 alone about 8 km. Peak 2746 m minus town 936 m (map labels) = 1810 m, so 1600 is not the map altitude difference. Use as sanity range only."
+   "confirm_note": "Operator catalogue (2016, still linked on the downloads page): 'unique 16-kilometer uninterrupted ski run, vertical drop 1600 m, from Todorka peak to the gondola base station', last 7 km lit. Dated and a whole-route figure. Conflicts: skiresort.info 16 km / 1540 m for mountain-to-valley station, ski road No. 1 alone about 8 km. Peak 2746 m minus town 936 m (map labels) = 1810 m, so 1600 is not the map altitude difference. Use as sanity range only.",
+   "sub_area": "Bansko"
   },
   {
    "key": "bansko:9",
@@ -584,7 +591,8 @@
    "bottom_m": null,
    "source": "https://www.bulgariaski.com/bansko/skiruns.shtml",
    "confirm": true,
-   "confirm_note": "Aggregator figure (bulgariaski.com). Not on the operator page. Conflicts: skiresort.com says 2 km / 630 m; another listing 2,470 m. Official length not published."
+   "confirm_note": "Aggregator figure (bulgariaski.com). Not on the operator page. Conflicts: skiresort.com says 2 km / 630 m; another listing 2,470 m. Official length not published.",
+   "sub_area": "Bansko"
   },
   {
    "key": "bansko:6",
@@ -596,7 +604,8 @@
    "bottom_m": null,
    "source": "https://www.bulgariaski.com/bansko/skiruns.shtml",
    "confirm": true,
-   "confirm_note": "Aggregator figure (bulgariaski.com), several listings agree on about 1,690 m. Todorka lift rise is 700 m (operator), so a 470 m drop looks like a lower section only."
+   "confirm_note": "Aggregator figure (bulgariaski.com), several listings agree on about 1,690 m. Todorka lift rise is 700 m (operator), so a 470 m drop looks like a lower section only.",
+   "sub_area": "Bansko"
   },
   {
    "key": "bansko:5",
@@ -608,7 +617,8 @@
    "bottom_m": null,
    "source": "https://www.bulgariaski.com/bansko/skiruns.shtml",
    "confirm": true,
-   "confirm_note": "Aggregator figure. Close to the operator's Shiligarnik lift (2042 m long, 483 m rise), so likely the run under the lift; still not an official run figure."
+   "confirm_note": "Aggregator figure. Close to the operator's Shiligarnik lift (2042 m long, 483 m rise), so likely the run under the lift; still not an official run figure.",
+   "sub_area": "Bansko"
   },
   {
    "key": "bansko:15",
@@ -620,7 +630,8 @@
    "bottom_m": null,
    "source": "https://www.bulgariaski.com/bansko/skiruns.shtml",
    "confirm": true,
-   "confirm_note": "Aggregator figure. Chalin Valog lift is 1099 m / 325 m rise (operator)."
+   "confirm_note": "Aggregator figure. Chalin Valog lift is 1099 m / 325 m rise (operator).",
+   "sub_area": "Bansko"
   }
  ],
  "validation_note": "Operator publishes no per-run figures: validation uses the 2016 catalogue (ski road, whole route) and bulgariaski.com aggregator rows; all confirm. Cross-check lifts instead: gondola 6233 m / 601 m rise, Todorka lift 2300-2415 m / 700 m rise, Shiligarnik lift 2042 m / 483 m rise (operator lift table).",
@@ -666,5 +677,9 @@
    "what": "aggregator, totals"
   }
  ],
- "builder_note": "Key by number (bansko:<no>), no field is a string because of 4a/5a/9a/10a. kind from colour via COLOUR_K. Connectors have connector:true; build them as runs too (they are on the official list). Ski roads: colour 'ski route' (kind U) with colour_official 'orange'; owner may prefer blue. Lengths/drops are null: show OSM length."
+ "builder_note": "Key by number (bansko:<no>), no field is a string because of 4a/5a/9a/10a. kind from colour via COLOUR_K. Connectors have connector:true; build them as runs too (they are on the official list). Ski roads: colour 'ski route' (kind U) with colour_official 'orange'; owner may prefer blue. Lengths/drops are null: show OSM length.",
+ "builder_edits": [
+  "2026-12-08: validation_runs sub_area = Bansko (5)",
+  "2026-12-08: validation_runs sub_area = Bansko; ski roads 17/18 drawn blue (2)"
+ ]
 }

@@ -1,0 +1,408 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Todorka",
+   "no": null,
+   "bottom": 1725,
+   "top": 2428,
+   "minutes": 10.1,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Banderitsa 1",
+   "no": null,
+   "bottom": 1604,
+   "top": 2230,
+   "minutes": 5.83,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Shiligarnika",
+   "no": null,
+   "bottom": 1721,
+   "top": 2204,
+   "minutes": 6.67,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Mosta",
+   "no": null,
+   "bottom": 1626,
+   "top": 2207,
+   "minutes": 8.67,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Banderitsa 2",
+   "no": null,
+   "bottom": 2228,
+   "top": 2529,
+   "minutes": 3.25,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Kolarski",
+   "no": null,
+   "bottom": 1598,
+   "top": 1914,
+   "minutes": 2.75,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Chalin Valog",
+   "no": null,
+   "bottom": 1150,
+   "top": 1475,
+   "minutes": 4,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Tsarna Mogila",
+   "no": null,
+   "bottom": 1590,
+   "top": 2461,
+   "minutes": 10.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "minutesEstimated": true,
+   "closed": [
+    {
+     "from": "2026-12-01",
+     "to": "2027-04-11",
+     "why": "Listed closed by the operator on 7 Dec 2026 (lift list and run 14) and absent from the 2016 catalogue count of working lifts; no opening date published. Treated as closed for the whole season; the owner may ask the operator.",
+     "source": "https://banskoski.com/en/page/lifts-and-ski-slopes"
+    }
+   ],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Plato",
+   "no": null,
+   "bottom": 2143,
+   "top": 2518,
+   "minutes": 5.42,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Stara kotva",
+   "no": null,
+   "bottom": 1691,
+   "top": 1879,
+   "minutes": 4.17,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Detska kotva",
+   "no": null,
+   "bottom": 1731,
+   "top": 1876,
+   "minutes": 2.83,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Vlek Chalin",
+   "no": null,
+   "bottom": 1135,
+   "top": 1220,
+   "minutes": 4.33,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Baby Drag (Bansko gondola base)",
+   "no": null,
+   "bottom": 993,
+   "top": 1000,
+   "minutes": 1.3,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Gondola Bansko - Chalin Valog",
+   "no": null,
+   "bottom": 994,
+   "top": 1467,
+   "minutes": 11.6,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Panitsa B",
+   "no": null,
+   "bottom": 1603,
+   "top": 1653,
+   "minutes": 3.33,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Panitsa D",
+   "no": null,
+   "bottom": 1588,
+   "top": 1591,
+   "minutes": 0.8,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Panitsa A",
+   "no": null,
+   "bottom": 1591,
+   "top": 1598,
+   "minutes": 1.1,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Panitsa C",
+   "no": null,
+   "bottom": 1598,
+   "top": 1604,
+   "minutes": 1.1,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Gondola Chalin Valog - Banderishka Poliana",
+   "no": null,
+   "bottom": 1467,
+   "top": 1594,
+   "minutes": 10.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-11",
+    "expected": true,
+    "note": "season start 1 Dec and end 11 Apr from the operator price page; the official launch is 19 Dec and lifts open in stages (operator news); the operator may change the dates"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  }
+ ]
+}
