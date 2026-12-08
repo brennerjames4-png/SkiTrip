@@ -202,3 +202,55 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Ginger Bar & Diner
   - Smokey Mountain Bar & Grill
 <!-- build_region:end -->
+
+# Builder notes (Sonnet high, round 1, 8 Dec 2026; outside the build_region markers, kept on rebuild)
+
+## Sources
+- Operator Yulen AD, banskoski.com (lift table, run list, hours, price page, news), read 7 Dec 2026 by the researcher; third-party altitudes and ride times from remontees-mecaniques.net (the operator gives only the rise), all `confirm`.
+- OpenStreetMap (ODbL) via Overpass: lifts, pistes, huts and places, village buildings (3,598), streets. OSM answer of 8 Dec 2026 14:28 UTC. Terrain: Copernicus GLO-30 (the only open DEM; marked approximate in `run_facts.json`), forest ESA WorldCover.
+- Weather: `best_match` resolves to ICON-EU for Bulgaria (a test request of 8 Dec 2026 gave the same hourly temperatures as `icon_seamless` and `icon_eu`; ECMWF, GFS and Meteo-France differ). Kept as `best_match`; `weather.modelNote` says so.
+
+## Builder decisions
+- One area and one sub-area, "Bansko" (the research has one sub-area; the zones Chalin Valog and Shiligarnika are places on the map, not sub-areas).
+- **Gondola** is two lifts joined at the Chalin Valog mid-station (OSM has two ways, 3,297 m and 2,913 m; research 6,233 m total): "Gondola Bansko - Chalin Valog" and "Gondola Chalin Valog - Banderishka Poliana". The mid-station name is OSM's and the research's; the operator page does not name it (`confirm`). Both share the operator's one gondola hours (08:30 to 17:00).
+- **Ski roads** (official runs 17 and 18) are orange on the official map. OSM tags their pieces `novice`/`easy`, so they are drawn **blue** (the groomed way home), `research/runs_official.json` `colour_note` says so. Ski road No. 1 is 18 OSM pieces: OSM relation 12734496 (route ref 1) and the `Банско` ref 1 / 1а ways; seven relation members have no `piste:type` in OSM (highway=track) and `build.py` draws them as downhill pieces. Ski road No. 2 is OSM way 28007931. OSM refs 1 and 2 would otherwise match Kolarski (run 1) and Banderitsa (run 2): `patches.json` `nameRuns` fixes this by way id. Run `9a` (Cyrillic "а" in the OSM ref) is named the same way.
+- OSM piste names are Cyrillic; runs match by the official run number (`numberedAreas: ["Bansko"]`, OSM `piste:ref`), and the official English names are shown. Lift pairing is by OSM way id (`prep_research.py` `OSM_ID`).
+- **Run lengths** are measured from OSM lines (the operator publishes none); `dataNotes` says so. Run kinds are the operator's colours (official over OSM; 5 differences logged in the mismatch log, e.g. Chalin Valog 1 and 2 are black or blue in OSM, red officially).
+- **Hours by date range** (`closes`): gondola 08:30-17:00; Banderitsa 2 from 09:00, last ride 16:15; Plato from 09:00, last 16:00; all other lifts 08:45-16:15. Source: operator lifts page, read 7 Dec 2026 (undated page, no 2026/27 timetable). The research ranges began on 19 Dec (launch); they now begin 1 Dec (price page season start) with the 19 Dec launch and staged opening in the note and `seasonNote`. Season 1 Dec 2026 to 11 Apr 2027.
+- **Tsarna Mogila** (chair, operator lists it closed; run 14 closed): drawn, `closed` for the whole season, `confirm`. It is not reachable from the network (no OSM run to its bottom); run 14 is not in OSM.
+- **Five OSM-only beginner lifts** are drawn, `confirm`: Baby Drag at the gondola base, Panitsa A, C, D (rope tows), and Panitsa B (platter, on the operator list). The OSM magic carpet at Banderishka Poliana (way 255966686) is not drawn (the pipeline does not draw carpets). `lifts_official.json` `lifts_not_drawn` keeps it.
+- **Huts: 6 of 12 placed.** OSM: The Barrels (Bachvite) and Kolibata. At the lift station of the area the operator names (not the building, `confirm`): VIP Room Club, Shtekite, Cafe Chajnika (bottom of Banderitsa 1, Banderishka Poliana), Bla-Bla Restaurant (bottom of Shiligarnika). Not placed (no OSM place and no position in the research): 180 degrees, Kozela, The Goat, Umbrella bars, Peshterite, Snow Road bar.
+- **Town spots: 20 of 40 placed** (19 by OSM name, hand-matched; Dedo Pene had a position already). Not placed: the 14 bars and clubs not in OSM (Happy End, Hub 360, Tipsy 360, Queen's Pub, Morris, Contrabar, Base Camp, Sing Sing, Jack's House, Flash Club, Oxygen Club, Platinum Casino) and taverns Hadji Georgi, Dedo Tase, Byrdareva, Dumanova, Banski Aiduti, Staria Komita, Ginger Bar, Smokey Mountain.
+- **Town label** "Bansko" is at 41.8297 N 23.4795 E (Pirin Street, about 400 m from the gondola base), not the town centre 1 km away, so the planner walks from the ski-road end and the gondola to the label. Walk 0.2 mi "off the piste" at the ski road end is the router's wording.
+- **Transport:** no public bus or GTFS found; `roads.json` has no bus links; the gondola is the link. `transport.json` used as is (all `confirm`); hotel shuttles are not published, no bus invented. Razlog (9 km) has no lift access and is not a booking town.
+- **Live status: no adapter, nothing added to `source/app/*`.** The operator site is HTML only (no feed, no ids or timestamps), its website terms are silent and its mobile-app terms say personal, non-commercial use; owner policy: not at all until asked. The parsed live sample stays in `research/` as data.
+- **Avalanche: not rated** (no `avalanche` key). No EAWS bulletin for Bulgaria; avalanche.bg (volunteer) returned 403 and has no known feed. The app shows "no avalanche bulletin source for this area yet" (screenshot `advanced_brief.png`).
+- **`tripPrice` EUR 45 ± 20 per person, `confirm`:** no dated price found; derived from Booking.com's all-year GBP averages with an approximate unsourced exchange rate (basis text in region.json). Owner question Q5.
+
+## Every U-kind, off-piste or touring piece (listed before the Verifier)
+- **No piece has kind U**, no freeride / backcountry piste was left out or drawn, and no off-piste or touring route is on the map. All 47 pieces are blue (B 60% by length), red (R 33%) or black (K 8%); black = Tomba (9) and Tomba's sleeve (9a) only.
+- Every piece is a named official run except three unnamed OSM pieces kept with OSM colour: OSM 28013752 (easy, 282 m, beside the Kolarski chair top) and OSM 584217815 (intermediate, 321 m, near Chalin Valog), both short connectors; none is an itinerary. Cross-country and biathlon tracks (nordic relation 380223 and ways) are not downhill and are not read by the pipeline.
+- Official runs with no OSM piste: 10a (Connection with Shiligarnik 1), 14 (Tsarna Mogila, closed). 19 of 21 matched.
+- `run_facts.py` reports "drawn uphill: Ski road No. 1": the run is a chain of 18 pieces that includes the parallel 1а variants, so its length, drop and gradient are the whole chain, not one line. The planner skis it downhill in the route proofs (Todorka to Bansko 25 min).
+
+## Section 2 checklist (evidence)
+| Box | Evidence |
+|---|---|
+| Map, terrain, lifts, runs, huts, spots, buildings, roads, routing both ways | 19 lifts (14 research + gondola second section + 5 OSM-only, minus none), 47 run pieces under 19 names, 6 huts, 20 spots, 3,598 buildings; `checks/islands.txt`: 18 of 19 lifts reachable from the town gondola and back (Tsarna Mogila not); Bansko to Todorka, Chalin Valog, Shiligarnika, Plato, Banderitsa 2 and back by ski road all route |
+| `run_facts.json`, `slope.json` | 47 runs, all `glo30` ("approximate"), 14 KB / 46 KB |
+| Day Planner | screenshot `day_planner.png` |
+| Weather | 10 points on drawn stations, `model: best_match` (= ICON-EU); `node db/sync_wx.mjs` left to the joint Check |
+| Avalanche | not rated (see above), brief screenshot shows the no-source text |
+| Live status | none, reason above |
+| Bus/train links | none exist (no public bus found) |
+| Lift hours, closed | hours by range with source and checked date; Tsarna Mogila closed; no train |
+| `bookingTowns`, `tripPrice` | one town, Bansko (B 60 / R 33 / K 8, 33.5 km, 19 lifts), Booking.com and Airbnb queries; EUR 45, `confirm` |
+| Seed | `db/seed_bansko.sql`, 3 upserts, not applied |
+| Screenshots | 5 PNGs in `docs/areas-west/screens/bansko/` (port 8702, clock 14 Jan 2027 12:30 UTC) |
+| `VERIFY.md` | not written (the Verifier does it) |
+
+## Gaps
+- Run lengths and drops are OSM-measured; Tomba 1.7 km against 2.57 km in the aggregators, Todorka 1.2 against 1.7 (validation table above): OSM lines are shorter than the aggregator figures. The 16 km "top to town" ski run (2016 catalogue) is not one run on the map.
+- Kolarski base: database altitude 1,538 m, OSM line starts at the hub (about 1,599 m on the terrain), flagged in the lift table; Mosta base 24 m off.
+- Gondola last ride up and down, ski-road closing time, per-lift opening dates: not published (Q4).
+- 6 huts and 20 spots have no position; the 3 beginner-lift stubs and carpets are not itemised by the operator.

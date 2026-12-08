@@ -23,7 +23,7 @@ def base():
         "difficulty": "bg", "currency": "EUR", "liftOpenDefault": "08:45",
         "season": {"start": OPEN, "end": CLOSE},
         "hidden": True, "showUnconfirmed": True, "gmSuffix": "Bulgaria",
-        "camera": {"tx": 0, "tz": 0, "r": 14000, "rPhone": 24000, "th": -0.5, "ph": 0.92},
+        "camera": {"tx": 0, "tz": 0, "r": 10000, "rPhone": 16000, "th": -0.5, "ph": 0.92},
         "skirt": {"base": 1800, "amp": 600, "bumps": []},
         "areas": [dict(name="Bansko", label="Bansko", town="Bansko", dbName="Bansko", open=OPEN, close=CLOSE, notes=AREA_NOTE)],
         "subAreas": [dict(name="Bansko", area="Bansko", town="Bansko", resort="Bansko")],
