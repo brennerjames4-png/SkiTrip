@@ -1,0 +1,75 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). Run through ./build.py.",
+ "step": 40,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "liftAreas": {},
+ "numbersUnique": false,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [],
+ "liftCloseDefault": "16:30",
+ "villages": [
+  {
+   "n": "Cortina d'Ampezzo",
+   "box": [
+    46.525,
+    12.115,
+    46.552,
+    12.16
+   ]
+  },
+  {
+   "n": "Pocol",
+   "box": [
+    46.519,
+    12.098,
+    46.529,
+    12.12
+   ]
+  },
+  {
+   "n": "Passo Falzarego",
+   "box": [
+    46.515,
+    12.0,
+    46.523,
+    12.02
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Cortina d'Ampezzo",
+   "lat": 46.5403,
+   "lon": 12.1361,
+   "e": 1224,
+   "k": "town"
+  },
+  {
+   "n": "Pocol",
+   "lat": 46.5285,
+   "lon": 12.1126,
+   "e": 1470,
+   "k": "town"
+  },
+  {
+   "n": "Passo Falzarego",
+   "lat": 46.5189,
+   "lon": 12.0094,
+   "e": 2105,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 16,
+ "peakSpacingM": 1500,
+ "stopWords": [
+  "pista",
+  "piste",
+  "skiweg",
+  "variante",
+  "raccordo"
+ ]
+}

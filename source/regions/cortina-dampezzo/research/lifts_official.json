@@ -89,7 +89,9 @@
    "Loita",
    "San Marco",
    "Cortina Skyline"
-  ]
+  ],
+  "without_hours_in_scope": 11,
+  "without_hours_in_scope_note": "Builder 8 Dec 2026 (Verifier G D5): 11 of the 27 lifts drawn have no published winter season (Averau, Fedare, Croda Negra, Olimpia, Baby Socrepes, Tofana Express, Ra Valles - Cima Tofana, Rio Gere - Son Forca, Padeon, Cortina Skyline 1 and 2); the count of 13 above includes 3 out-of-scope lifts and counts the Skyline once."
  },
  "flags": {
   "new_or_changed": [
@@ -197,7 +199,7 @@
   {
    "num": 1,
    "name": "Falzarego – Lagazuoi",
-   "sub_area": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
    "region": "Veneto",
    "type": "cable car",
    "type_letter": "g",
@@ -243,12 +245,14 @@
     "Lagazuoi cable car opens 23 Dec 2026 per ODH; ilnordest (3 Dec 2026) says \"weekend before Christmas\". Operator page not found, DSS refuses us"
    ],
    "confirm": true,
-   "confirm_note": "operator site (lagazuoi / Falzarego–Lagazuoi company) not read; dates from ODH + news"
+   "confirm_note": "operator site (lagazuoi / Falzarego–Lagazuoi company) not read; dates from ODH + news",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_214"
   },
   {
    "num": 2,
    "name": "Falzarego",
-   "sub_area": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
    "region": "Veneto",
    "type": "chair",
    "type_letter": "c",
@@ -300,7 +304,14 @@
     "Open Data Hub season 27 Nov 2026 to 2 May 2027, 08:30-16:30 = the Col Gallina-area early start; ISTA news says \"Col Gallina chairlift and Ovest piste opened 27 Nov, 08:30-16:30\" (the chairlift in that area is Falzarego no. 2)"
    ],
    "confirm": true,
-   "confirm_note": "ISTA news says \"Col Gallina chairlift\": Col Gallina no. 3 is a drag, so the chairlift meant is probably Falzarego no. 2; 2 May end is ODH only"
+   "confirm_note": "ISTA news says \"Col Gallina chairlift\": Col Gallina no. 3 is a drag, so the chairlift meant is probably Falzarego no. 2; 2 May end is ODH only",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_215",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "Open Data Hub 1_215",
+   "note": "The 2 May season end is the Open Data Hub winter window of this chair alone (1_215); no operator page states it (unconfirmed)."
   },
   {
    "num": 3,
@@ -356,12 +367,19 @@
     "ISTA news: Col Gallina area opened 27 Nov 2026, 08:30-16:30 (lift not named exactly); banner says Col Gallina \"closed for training\" (race training) on 7 Dec. ODH has no schedule for the drag"
    ],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; hours and 27 Nov start taken from the ISTA news item about \"Col Gallina chairlift\"; no end date; drag may be closed for race training on some days (banner on impianticortina.it)"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; hours and 27 Nov start taken from the ISTA news item about \"Col Gallina chairlift\"; no end date; drag may be closed for race training on some days (banner on impianticortina.it)",
+   "sub_area_research": "Col Gallina",
+   "live_id": "1_216",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "none: area end used; opening from impianticortina.it",
+   "note": "No season end is published: the 2 May area end is used (unconfirmed). Opening 27 Nov is a press item on impianticortina.it."
   },
   {
    "num": 4,
    "name": "5 Torri",
-   "sub_area": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
    "region": "Veneto",
    "type": "chair",
    "type_letter": "c",
@@ -406,12 +424,14 @@
    "notes": [
     "5 Torri detachable 4-seat chair opens Sat 5 Dec 2026 per ODH and ilnordest"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_217"
   },
   {
    "num": 5,
    "name": "Averau",
-   "sub_area": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
    "region": "Veneto",
    "type": "chair",
    "type_letter": "c",
@@ -446,12 +466,14 @@
     "ODH id 1_218 is named \"5 Torri\" no. 5; matched to the Averau chairlift by altitudes/length/seats (Leitner 2011, 2178-2420 m, 988 m, 2 seats, 1196 pph per remontees-mecaniques.net, operator Impianti Averau srl). Name used here: Averau, as listed by dolomiti.it"
    ],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; no 2026/27 hours; presumably opens with 5 Torri; match to Averau is ours (operator values 2178-2420 m, 988 m vs ODH 2183-2424 m, 946 m)"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; no 2026/27 hours; presumably opens with 5 Torri; match to Averau is ours (operator values 2178-2420 m, 988 m vs ODH 2183-2424 m, 946 m)",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_218"
   },
   {
    "num": 7,
    "name": "Fedare",
-   "sub_area": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
    "region": "Veneto",
    "type": "chair",
    "type_letter": "c",
@@ -483,12 +505,14 @@
    "key": "cortina-dampezzo:Cinque:Fedare",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Passo Giau side, listed by ODH and dolomiti.it under Cortina; ODH has only a summer schedule (Fedare) or none (Croda Negra): sub-area membership and winter operation unconfirmed"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Passo Giau side, listed by ODH and dolomiti.it under Cortina; ODH has only a summer schedule (Fedare) or none (Croda Negra): sub-area membership and winter operation unconfirmed",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_259"
   },
   {
    "num": 8,
    "name": "Croda Negra",
-   "sub_area": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
    "region": "Veneto",
    "type": "chair",
    "type_letter": "c",
@@ -520,7 +544,9 @@
    "key": "cortina-dampezzo:Cinque:Croda Negra",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Passo Giau side, listed by ODH and dolomiti.it under Cortina; ODH has only a summer schedule (Fedare) or none (Croda Negra): sub-area membership and winter operation unconfirmed"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Passo Giau side, listed by ODH and dolomiti.it under Cortina; ODH has only a summer schedule (Fedare) or none (Croda Negra): sub-area membership and winter operation unconfirmed",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_260"
   },
   {
    "num": 14,
@@ -565,7 +591,9 @@
     "Olimpia chair (Pocol): ilnordest says later, no date; ODH has no schedule; ISTA gives lift values only"
    ],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_220"
   },
   {
    "num": 15,
@@ -618,7 +646,9 @@
     "ISTA opening news (impianticortina.it, read 7 Dec 2026): open from Fri 4 Dec 2026, 08:30-16:30; same hours in Open Data Hub",
     "new Olympic-era gondola (Apollonio/Lacedel – Socrepes, works completed 5 Mar 2026 per ildolomiti.it, sponsored article); 10-seat, 3000 pph; ISTA names it Nuova Cabinovia Socrepes. New record in the Open Data Hub (id ends 1762184646), so it replaces an older Socrepes lift: old name not confirmed"
    ],
-   "confirm_note": "\"new for 2026/27\" is our reading: finished March 2026, first full winter in service is 2026/27; ISTA page says the gondola starts at Socrepes in one place and Lacedel in another; length not stated by ISTA, 1288 m is Open Data Hub"
+   "confirm_note": "\"new for 2026/27\" is our reading: finished March 2026, first full winter in service is 2026/27; ISTA page says the gondola starts at Socrepes in one place and Lacedel in another; length not stated by ISTA, 1288 m is Open Data Hub",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_1762184646"
   },
   {
    "num": 16,
@@ -660,7 +690,9 @@
    "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Baby Socrepes",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_221"
   },
   {
    "num": 19,
@@ -702,7 +734,9 @@
    "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Tofana Express",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_224"
   },
   {
    "num": 21,
@@ -757,7 +791,9 @@
    "notes": [
     "ISTA opening news (impianticortina.it, read 7 Dec 2026): open from Fri 4 Dec 2026, 08:30-16:30; same hours in Open Data Hub"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_225"
   },
   {
    "num": 22,
@@ -812,7 +848,9 @@
    "notes": [
     "ISTA opening news (impianticortina.it, read 7 Dec 2026): open from Fri 4 Dec 2026, 08:30-16:15; same hours in Open Data Hub"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_226"
   },
   {
    "num": 25,
@@ -863,7 +901,9 @@
     "Freccia nel Cielo, stage 1 (Cortina to Col Drusciè, via Colfiere). Official page (freccianelcielo.com, read 7 Dec 2026): first ride 08:15, last descent from Col Drusciè 16:40; season \"begun 4 Dec 2026 to early April 2027\". ODH 08:15-16:40, 4 Dec-4 Apr"
    ],
    "confirm": true,
-   "confirm_note": "end of season: official page says \"early April\", ODH 4 Apr; 2025/26 ran to 12 Apr: confirm"
+   "confirm_note": "end of season: official page says \"early April\", ODH 4 Apr; 2025/26 ran to 12 Apr: confirm",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_228"
   },
   {
    "num": 26,
@@ -915,7 +955,9 @@
     "Freccia nel Cielo, stage 2 (Col Drusciè to Ra Valles). Official page: first ride from Col Drusciè 08:30, last ride from Ra Valles 16:30; ODH says 08:30-16:00 (CONFLICT, 30 min)"
    ],
    "confirm": true,
-   "confirm_note": "CONFLICT closing time: official Freccia nel Cielo 16:30 (last ride from Ra Valles) vs ODH/DSS 16:00; ODH shows closed on 7 Dec though lift was announced for 4 Dec; news calls it a \"funicular\" but it is a cable car"
+   "confirm_note": "CONFLICT closing time: official Freccia nel Cielo 16:30 (last ride from Ra Valles) vs ODH/DSS 16:00; ODH shows closed on 7 Dec though lift was announced for 4 Dec; news calls it a \"funicular\" but it is a cable car",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_229"
   },
   {
    "num": 27,
@@ -955,7 +997,16 @@
     "Freccia nel Cielo, stage 3 (Ra Valles to Cima Tofana, top 3192 m ODH; official page 3244 m for the summit). ODH has only a summer schedule (09:00-16:50); the official winter page gives no times. Bergfex notes extra openings on some winter days, weather permitting"
    ],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; winter dates/hours not published; runs only on some days (aggregator note, not read at the operator); 3192 m (ODH, lift top station) vs 3244 m (summit on official page)"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; winter dates/hours not published; runs only on some days (aggregator note, not read at the operator); 3192 m (ODH, lift top station) vs 3244 m (summit on official page)",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_235",
+   "rideDown": true,
+   "rideDown_note": "Builder 8 Dec 2026: no marked piste leaves the 3192 m top station (only the off-piste Canalone), so the cable car must carry skiers down; assumed from the lack of a piste and the cable-car type, not read on the operator page: confirm.",
+   "confirm_fields": [
+    "hours",
+    "rideDown"
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
   },
   {
    "num": 28,
@@ -1006,7 +1057,9 @@
     "opens Mon 7 Dec 2026 08:30-15:30 per ODH (record changed 7 Dec 09:00); ilnordest listed it for 4 Dec: it opened later"
    ],
    "confirm": true,
-   "confirm_note": "opening day conflict: ilnordest said 4 Dec, ODH shows 7 Dec"
+   "confirm_note": "opening day conflict: ilnordest said 4 Dec, ODH shows 7 Dec",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_230"
   },
   {
    "num": 29,
@@ -1056,7 +1109,9 @@
    "notes": [
     "ODH: 4 Dec-4 Apr 08:30-15:30 (no. 29); ilnordest listed it for 4 Dec; ODH shows closed on 7 Dec (updated 5 Dec)"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_231"
   },
   {
    "num": 51,
@@ -1106,7 +1161,14 @@
    "notes": [
     "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
    ],
-   "confirm": false
+   "confirm": true,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_243",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "Open Data Hub 1_243",
+   "note": "The 2 May season end is the Open Data Hub winter window only (1_243); no operator page states it (unconfirmed)."
   },
   {
    "num": 52,
@@ -1156,7 +1218,9 @@
    "notes": [
     "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_241"
   },
   {
    "num": 54,
@@ -1206,7 +1270,9 @@
    "notes": [
     "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_242"
   },
   {
    "num": 55,
@@ -1256,7 +1322,9 @@
    "notes": [
     "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_244"
   },
   {
    "num": 56,
@@ -1306,7 +1374,9 @@
    "notes": [
     "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
    ],
-   "confirm": false
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_245"
   },
   {
    "num": 57,
@@ -1345,7 +1415,9 @@
     "ODH shows only a summer 2026 schedule; open flag false on 7 Dec; second source says it was open in 2025/26 from 5 Dec; \"two chairlifts on the Cristallo\" opened 5 Dec 2026 (ilnordest, not named)"
    ],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; two Cristallo chairlifts reportedly opened 5 Dec 2026 (ilnordest, names not given); which ones is not stated"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; two Cristallo chairlifts reportedly opened 5 Dec 2026 (ilnordest, names not given); which ones is not stated",
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_247"
   },
   {
    "num": 59,
@@ -1382,8 +1454,160 @@
    "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Padeon",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; two Cristallo chairlifts reportedly opened 5 Dec 2026 (ilnordest, names not given); which ones is not stated"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; two Cristallo chairlifts reportedly opened 5 Dec 2026 (ilnordest, names not given); which ones is not stated",
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_246"
   },
+  {
+   "name": "Cortina Skyline 1 (Son dei Prade – Cianzopè)",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1637,
+   "top_m": null,
+   "length_m": 4498,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "seats": 10,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.29,
+   "capacity_pph": 1800,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+    "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia",
+    "https://www.scimagazine.it/?p=21269",
+    "https://cortina.dolomiti.org/it/prenotazioni"
+   ],
+   "odh_id": "1_793997110",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cortina:Cortina Skyline 1 (Son dei Prade – Cianzopè)",
+   "stations": [
+    {
+     "name": "Son dei Prade (Pocol)",
+     "role": "valley",
+     "base": true,
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Cianzopè",
+     "role": "intermediate",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Bai de Dones (5 Torri)",
+     "role": "top",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    }
+   ],
+   "flags_note": "operator contact per listing: impianticortina.it, +39 0436 861263",
+   "notes": [
+    "Cortina Skyline, two gondola sections: I Son dei Prade (Pocol, valley) to Cianzopè (intermediate); II Cianzopè to Bai de Dones (5 Torri, top). 54 cabins x 10, 1100 pph rising to 1800, about 4.5-4.6 km. Leitner GD10 Skyline I+II. Opened for the 2021 World Championships (not new for 2026/27); reopened 23 Dec 2025 after Olympic-year works"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 opening dates or hours published (ODH has no winter schedule); altitudes of the middle station not published; both ways assumed",
+   "sub_area_research": "Cortina Skyline",
+   "live_id": "1_793997110",
+   "num": 85,
+   "osm_id": 1004286463,
+   "rideDown": true,
+   "osm_id_source": "Builder 8 Dec 2026: OSM way 1004286463, matched by its ref 85 and its name",
+   "rideDown_note": "Builder 8 Dec 2026: the Skyline is the link between the Tofana (Pocol) and Cinque Torri-Falzarego sectors, so it must carry skiers both ways (assumed from the link role, not read on an operator page: confirm).",
+   "section_note": "OSM draws the Skyline as two gondola sections; the Open Data Hub has one record (1_793997110, altitudes 1637 m and 1879 m, its two coordinates both lie at Bai de Dones: data-quality flag). The official altitude of the end that is known is used, the other end comes from the terrain.",
+   "confirm_fields": [
+    "hours",
+    "rideDown",
+    "altitudes"
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
+  },
+  {
+   "name": "Cortina Skyline 2 (Cianzopè – Bai de Dones)",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": null,
+   "top_m": 1879,
+   "length_m": 4498,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "seats": 10,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.29,
+   "capacity_pph": 1800,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+    "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia",
+    "https://www.scimagazine.it/?p=21269",
+    "https://cortina.dolomiti.org/it/prenotazioni"
+   ],
+   "odh_id": "1_793997110",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cortina:Cortina Skyline 2 (Cianzopè – Bai de Dones)",
+   "stations": [
+    {
+     "name": "Son dei Prade (Pocol)",
+     "role": "valley",
+     "base": true,
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Cianzopè",
+     "role": "intermediate",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Bai de Dones (5 Torri)",
+     "role": "top",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    }
+   ],
+   "flags_note": "operator contact per listing: impianticortina.it, +39 0436 861263",
+   "notes": [
+    "Cortina Skyline, two gondola sections: I Son dei Prade (Pocol, valley) to Cianzopè (intermediate); II Cianzopè to Bai de Dones (5 Torri, top). 54 cabins x 10, 1100 pph rising to 1800, about 4.5-4.6 km. Leitner GD10 Skyline I+II. Opened for the 2021 World Championships (not new for 2026/27); reopened 23 Dec 2025 after Olympic-year works"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 opening dates or hours published (ODH has no winter schedule); altitudes of the middle station not published; both ways assumed",
+   "sub_area_research": "Cortina Skyline",
+   "live_id": "1_793997110",
+   "num": 86,
+   "osm_id": 1004286464,
+   "rideDown": true,
+   "osm_id_source": "Builder 8 Dec 2026: OSM way 1004286464, matched by its ref 86 and its name",
+   "rideDown_note": "Builder 8 Dec 2026: the Skyline is the link between the Tofana (Pocol) and Cinque Torri-Falzarego sectors, so it must carry skiers both ways (assumed from the link role, not read on an operator page: confirm).",
+   "section_note": "OSM draws the Skyline as two gondola sections; the Open Data Hub has one record (1_793997110, altitudes 1637 m and 1879 m, its two coordinates both lie at Bai de Dones: data-quality flag). The official altitude of the end that is known is used, the other end comes from the terrain.",
+   "confirm_fields": [
+    "hours",
+    "rideDown",
+    "altitudes"
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
+  }
+ ],
+ "lifts_out_of_scope": [
   {
    "num": 61,
    "name": "Misurina – Col de Varda",
@@ -1419,7 +1643,8 @@
    "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Misurina – Col de Varda",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Misurina lifts: sub-area membership our grouping; no 2026/27 schedule"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Misurina lifts: sub-area membership our grouping; no 2026/27 schedule",
+   "out_of_scope_why": "Misurina side (ODH skiresort pid 101): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   },
   {
    "num": 62,
@@ -1456,7 +1681,8 @@
    "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Loita",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Misurina lifts: sub-area membership our grouping; no 2026/27 schedule"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Misurina lifts: sub-area membership our grouping; no 2026/27 schedule",
+   "out_of_scope_why": "Misurina side (ODH skiresort pid 101): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   },
   {
    "num": 71,
@@ -1505,7 +1731,8 @@
    "notes": [
     "Cortina valley lift; ODH season 5 Dec 2026-14 Mar 2027 (shorter than the main area)"
    ],
-   "confirm": false
+   "confirm": false,
+   "out_of_scope_why": "San Vito di Cadore side (ODH pid 56): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   },
   {
    "num": 72,
@@ -1554,7 +1781,8 @@
    "notes": [
     "Cortina valley lift; ODH season 5 Dec 2026-14 Mar 2027 (shorter than the main area)"
    ],
-   "confirm": false
+   "confirm": false,
+   "out_of_scope_why": "San Vito di Cadore side (ODH pid 56): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   },
   {
    "num": 73,
@@ -1591,7 +1819,8 @@
    "key": "cortina-dampezzo:Cortina:San Marco",
    "notes": [],
    "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Cortina valley lift; no 2026/27 schedule"
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Cortina valley lift; no 2026/27 schedule",
+   "out_of_scope_why": "San Vito di Cadore side (ODH pid 56): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   },
   {
    "num": 80,
@@ -1640,7 +1869,8 @@
    "notes": [
     "Cortina valley lift; ODH season 19 Dec 2026-14 Mar 2027"
    ],
-   "confirm": false
+   "confirm": false,
+   "out_of_scope_why": "Auronzo side (ODH pid 57): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   },
   {
    "num": 82,
@@ -1689,7 +1919,8 @@
    "notes": [
     "Cortina valley lift; ODH season 19 Dec 2026-14 Mar 2027"
    ],
-   "confirm": false
+   "confirm": false,
+   "out_of_scope_why": "Auronzo side (ODH pid 57): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   },
   {
    "num": 84,
@@ -1738,68 +1969,76 @@
    "notes": [
     "Cortina valley lift; ODH season 19 Dec 2026-14 Mar 2027"
    ],
-   "confirm": false
-  },
-  {
-   "num": 85,
-   "name": "Cortina Skyline",
-   "sub_area": "Cortina Skyline",
-   "region": "Veneto",
-   "type": "gondola",
-   "type_letter": "g",
-   "official_type": null,
-   "base_m": 1637,
-   "top_m": 1879,
-   "length_m": 4498,
-   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
-   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
-   "seats": 10,
-   "ride_min": null,
-   "odh_ride_raw_hours": 0.29,
-   "capacity_pph": 1800,
-   "odh_values": null,
-   "opens": null,
-   "closes": [],
-   "season": null,
-   "closed": [],
-   "last_ascent": null,
-   "new_2026_27": false,
-   "replaces": null,
-   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
-   "sources": [
-    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
-    "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia",
-    "https://www.scimagazine.it/?p=21269",
-    "https://cortina.dolomiti.org/it/prenotazioni"
-   ],
-   "odh_id": "1_793997110",
-   "odh_is_open_2026_12_07": false,
-   "odh_last_change": "2026-12-02T18:00",
-   "key": "cortina-dampezzo:Cortina:Cortina Skyline",
-   "stations": [
-    {
-     "name": "Son dei Prade (Pocol)",
-     "role": "valley",
-     "base": true,
-     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
-    },
-    {
-     "name": "Cianzopè",
-     "role": "intermediate",
-     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
-    },
-    {
-     "name": "Bai de Dones (5 Torri)",
-     "role": "top",
-     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
-    }
-   ],
-   "flags_note": "operator contact per listing: impianticortina.it, +39 0436 861263",
-   "notes": [
-    "Cortina Skyline, two gondola sections: I Son dei Prade (Pocol, valley) to Cianzopè (intermediate); II Cianzopè to Bai de Dones (5 Torri, top). 54 cabins x 10, 1100 pph rising to 1800, about 4.5-4.6 km. Leitner GD10 Skyline I+II. Opened for the 2021 World Championships (not new for 2026/27); reopened 23 Dec 2025 after Olympic-year works"
-   ],
-   "confirm": true,
-   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; no winter 2026/27 dates or hours anywhere (ODH has the summer schedule only; ISTA news and ilnordest do not mention it); base 1637 / top 1879 m and 4498 m length are ODH, tourism page says nearly 4.6 km about 15 min; owner brief calls it \"new, 2026 Olympics\" but it dates from 2021; sections not listed separately in ODH"
+   "confirm": false,
+   "out_of_scope_why": "Auronzo side (ODH pid 57): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
   }
- ]
+ ],
+ "builder_edits": [
+  "Builder 8 Dec 2026: 8 lifts of the Misurina, San Vito and Auronzo sides moved to lifts_out_of_scope (owner question A9); sub_area = the four sector names of region.json (old value in sub_area_research; Cortina Skyline goes under Cinque Torri-Falzarego-Lagazuoi); live_id = odh_id.",
+  "Builder 8 Dec 2026: Cortina Skyline split into the two OSM sections (rows 85 and 86, same live_id), rideDown true, altitudes of the unknown ends from the terrain.",
+  "Builder 8 Dec 2026: Ra Valles - Cima Tofana rideDown true (summit has no piste)."
+ ],
+ "skyline_original": {
+  "num": 85,
+  "name": "Cortina Skyline",
+  "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+  "region": "Veneto",
+  "type": "gondola",
+  "type_letter": "g",
+  "official_type": null,
+  "base_m": 1637,
+  "top_m": 1879,
+  "length_m": 4498,
+  "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+  "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+  "seats": 10,
+  "ride_min": null,
+  "odh_ride_raw_hours": 0.29,
+  "capacity_pph": 1800,
+  "odh_values": null,
+  "opens": null,
+  "closes": [],
+  "season": null,
+  "closed": [],
+  "last_ascent": null,
+  "new_2026_27": false,
+  "replaces": null,
+  "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+  "sources": [
+   "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia",
+   "https://www.scimagazine.it/?p=21269",
+   "https://cortina.dolomiti.org/it/prenotazioni"
+  ],
+  "odh_id": "1_793997110",
+  "odh_is_open_2026_12_07": false,
+  "odh_last_change": "2026-12-02T18:00",
+  "key": "cortina-dampezzo:Cortina:Cortina Skyline",
+  "stations": [
+   {
+    "name": "Son dei Prade (Pocol)",
+    "role": "valley",
+    "base": true,
+    "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+   },
+   {
+    "name": "Cianzopè",
+    "role": "intermediate",
+    "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+   },
+   {
+    "name": "Bai de Dones (5 Torri)",
+    "role": "top",
+    "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+   }
+  ],
+  "flags_note": "operator contact per listing: impianticortina.it, +39 0436 861263",
+  "notes": [
+   "Cortina Skyline, two gondola sections: I Son dei Prade (Pocol, valley) to Cianzopè (intermediate); II Cianzopè to Bai de Dones (5 Torri, top). 54 cabins x 10, 1100 pph rising to 1800, about 4.5-4.6 km. Leitner GD10 Skyline I+II. Opened for the 2021 World Championships (not new for 2026/27); reopened 23 Dec 2025 after Olympic-year works"
+  ],
+  "confirm": true,
+  "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; no winter 2026/27 dates or hours anywhere (ODH has the summer schedule only; ISTA news and ilnordest do not mention it); base 1637 / top 1879 m and 4498 m length are ODH, tourism page says nearly 4.6 km about 15 min; owner brief calls it \"new, 2026 Olympics\" but it dates from 2021; sections not listed separately in ODH",
+  "sub_area_research": "Cortina Skyline",
+  "live_id": "1_793997110"
+ }
 }
