@@ -51,7 +51,9 @@ EXCLUDE = [('Plaine Joux (Passy)', 45.935, 6.60, 45.975, 6.82), ('north-west cor
 # the Vallee Blanche is off-piste, Point de Vue is a ski-touring route)
 OFFPISTE_NAMES = {'vallée blanche classique', 'la vraie vallée blanche', 'la vallée noire', 'moyen envers du plan', 'grand envers du plan',
                   'petit envers du plan', 'les pentes du rognon', 'james bond track', "arête équipée de l'aiguille du midi", 'point de vue',
-                  'point de vue (sometimes groomed)'}
+                  'point de vue (sometimes groomed)',
+                  # Grands Montets off-piste itineraries, none on the official run list (Lead, 8 Dec 2026)
+                  'pas du chevre', 'pas du chèvre', 'combe des amethystes', 'combe des améthystes', 'la face', 'couloir de poubelle'}
 _runs = pistes.build_runs
 
 

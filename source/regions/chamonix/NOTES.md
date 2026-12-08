@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 08 Dec 2026 06:46 UTC by `python3 source/pipeline/build_region.py chamonix` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 06:49 UTC by `python3 source/pipeline/build_region.py chamonix` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -17,7 +17,7 @@ Generated 08 Dec 2026 06:46 UTC by `python3 source/pipeline/build_region.py cham
 - Grid 388 × 435 = 168,780 nodes at 50 m over bbox s 45.865 w 6.74 n 46.06 e 6.99.
 - Height range 724–4154 m. `hm.txt` is Uint16 of (h − 500) × 10, so it covers 500–7053 m: no clipping.
 - Tree cover by height band (WorldCover): 700: 62%; 800: 76%; 900: 81%; 1000: 61%; 1100: 88%; 1200: 85%; 1300: 88%; 1400: 85%; 1500: 81%; 1600: 70%; 1700: 54%; 1800: 38%; 1900: 22%; 2000: 10%; 2100: 4%; 2200: 1%; 2300: 1%; 2400: 1%; 2500: 0%; 2600: 0%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%; 3500: 0%; 3600: 0%; 3700: 0%; 3800: 0%; 3900: 0%; 4000: 0%.
-- Fast load (`build.json` fastLoad): 21,754 of 41,881 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+- Fast load (`build.json` fastLoad): 21,862 of 41,881 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
 
 ### Lifts: official altitudes vs terrain
 
@@ -91,10 +91,10 @@ Missing from OSM (not drawn): Funi 2000
 
 ### Runs
 
-- 267 OSM run ways in the box; 262 kept as run pieces (5 removed as phantoms or duplicates).
+- 262 OSM run ways in the box; 257 kept as run pieces (5 removed as phantoms or duplicates).
 - 45 of 66 current official runs matched to OSM; 21 missing from OSM: Cornu (Brévent), Mélèzes (Brévent), Vioz (Brévent), Géant (Brévent), C. Bozon (Brévent), Retour Brévent (Brévent), Variante de l'hôtel (Grands Montets), Bas Bochard (Grands Montets), Lognan (Grands Montets), Le Pré (Grands Montets), Les Écuries (Balme), Combe de la Pendant (Grands Montets), Les Caisets (Balme), Solonges (Balme), Marmottes (Balme), Belle Place (Balme), Forêt Verte (Balme), Les Alpages (Balme), Les Crèches (Balme), Les Esserts (Balme), Plan des Reines (Balme).
-- Named OSM runs not on the official list (kept with OSM colour): Abbaye, Accès TK Floria, Aillouds, Alpages, Baby aux Chosalets, Belle Place Bas, Belle Place Haut, Bellevue, Blatière, Boardercross, Bochard Bas, Bochard Haut, Béchat Esserts, Caisets, Charles Bozon, Chosalets, Col, Col Cornu, Col de Voza, Combe Vioz, Combe des Amethystes, Couloir de Poubelle, Esserts Haut, Forêt aux Chosalets, Friaz, Grande Ourse, Grands Bois, Grands Champs, Grépon, Jorland retour Coupe du Monde, Jorland retour Téléphérique, Kandahar Inférieur Schuss Battendier, Kandahar Intermédiaire, Kandahar Supérieur La Cassure, La Face, La Louve, La Moraine, La Pierre à Ric, Le Tourchet, Les Aillouds Intermédiaire La Carbotte, Les Aillouds Retour Télécabine, Les Aillouds Supérieur Col de Voza, Les Crys, Liaison, Maison Neuve, Mont Blanc, Mur des Épines Inférieur, Mur des Épines Intermédiaire, Mur des Épines Supérieur, Pas du Chevre, Petit Marmotton, Piste de vitesse, Piste à Léon, Planards, Praz Dru, Pylônes Bas, Pylônes Haut, Retour Brévent Bleue, Retour Planpraz, Retour Planpraz Verte, Retour Stade, Savoy, Schuss des Dames, Snow Park, Snowpark, Solonges Bas, Solonges Haut, Sources, Stade, Stade Balme, Stade ESF, Stade FIS, Stade Grand Bois, Stade Géant, Stade Slalom filmé chronométré, Stade club des Sports, Stade de slalom, Stade filmé, Table d'Orientation, Table d'orientation, Tremplin, Variante, Variante Hotel, Variante Hôtel, Variante Vioz, Verte 2000, Vormaine 3, École.
-- Piste length on the map by kind: B 44.6 km, G 8.5 km, K 24.2 km, P 7.1 km, R 47.5 km, U 9.6 km.
+- Named OSM runs not on the official list (kept with OSM colour): Abbaye, Accès TK Floria, Aillouds, Alpages, Baby aux Chosalets, Belle Place Bas, Belle Place Haut, Bellevue, Blatière, Boardercross, Bochard Bas, Bochard Haut, Béchat Esserts, Caisets, Charles Bozon, Chosalets, Col, Col Cornu, Col de Voza, Combe Vioz, Esserts Haut, Forêt aux Chosalets, Friaz, Grande Ourse, Grands Bois, Grands Champs, Grépon, Jorland retour Coupe du Monde, Jorland retour Téléphérique, Kandahar Inférieur Schuss Battendier, Kandahar Intermédiaire, Kandahar Supérieur La Cassure, La Louve, La Moraine, La Pierre à Ric, Le Tourchet, Les Aillouds Intermédiaire La Carbotte, Les Aillouds Retour Télécabine, Les Aillouds Supérieur Col de Voza, Les Crys, Liaison, Maison Neuve, Mont Blanc, Mur des Épines Inférieur, Mur des Épines Intermédiaire, Mur des Épines Supérieur, Petit Marmotton, Piste de vitesse, Piste à Léon, Planards, Praz Dru, Pylônes Bas, Pylônes Haut, Retour Brévent Bleue, Retour Planpraz, Retour Planpraz Verte, Retour Stade, Savoy, Schuss des Dames, Snow Park, Snowpark, Solonges Bas, Solonges Haut, Sources, Stade, Stade Balme, Stade ESF, Stade FIS, Stade Grand Bois, Stade Géant, Stade Slalom filmé chronométré, Stade club des Sports, Stade de slalom, Stade filmé, Table d'Orientation, Table d'orientation, Tremplin, Variante, Variante Hotel, Variante Hôtel, Variante Vioz, Verte 2000, Vormaine 3, École.
+- Piste length on the map by kind: B 44.6 km, G 8.5 km, K 24.2 km, P 7.1 km, R 47.5 km, U 4.9 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -154,7 +154,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 122,170 |
+| data.json | 119,385 |
 | hm.txt | 450,080 |
 | osm_towns.json | 1,085,246 |
 | spots.json | 5,802 |
@@ -302,7 +302,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Balme  Les Crèches (None): on the official list, not in OSM
   - Balme  Les Esserts (None): on the official list, not in OSM
   - Balme  Plan des Reines (None): on the official list, not in OSM
-- **run / offpiste** (16)
+- **run / offpiste** (21)
   - OSM 244411393 'Vallée Blanche classique' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 244411406 'La Vraie Vallée Blanche' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 244411409 'Moyen Envers du Plan' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
@@ -313,13 +313,18 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1365539612 'James Bond Track' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 244411419 'La Vallée Noire' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 1490942037 'La Vallée Noire' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
+  - OSM 1365539613 'Pas du Chevre' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
+  - OSM 83811881 'Couloir de Poubelle' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
+  - OSM 377312006 'La Face' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 860901464 'Point de vue' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 218454353 'Point de vue' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 1434833522 'Point de vue (sometimes groomed)' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 1434833523 'Point de vue (sometimes groomed)' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 311743620 'Point de vue (sometimes groomed)' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
+  - OSM 377312003 'Combe des Amethystes' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
   - OSM 244280952 'Point de vue' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
-- **run / osm-not-official** (152)
+  - OSM 377312004 'Combe des Amethystes' is an off-piste or ski-touring route: not a run on this map (build.py OFFPISTE_NAMES)
+- **run / osm-not-official** (147)
   - OSM 22876874 'Combe Vioz' (B, Brévent) is not on the official list: kept with OSM colour
   - OSM 23186407 'Solonges Bas' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 23186408 'Belle Place Haut' (R, Balme) is not on the official list: kept with OSM colour
@@ -327,7 +332,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 23575932 'Aillouds' (B, Les Houches) is not on the official list: kept with OSM colour
   - OSM 49802960 'Caisets' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 52124029 'Alpages' (B, Balme) is not on the official list: kept with OSM colour
-  - OSM 83811881 'Couloir de Poubelle' (U, Grands Montets) is not on the official list: kept with OSM colour
   - OSM 123620945 'Grande Ourse' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 123620949 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
   - OSM 134163363 'Bochard Bas' (R, Grands Montets) is not on the official list: kept with OSM colour
@@ -431,9 +435,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 369706745 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
   - OSM 375552383 'Snow Park' (P, Balme) is not on the official list: kept with OSM colour
   - OSM 377286625 'Les Aillouds Supérieur Col de Voza' (B, Les Houches) is not on the official list: kept with OSM colour
-  - OSM 377312003 'Combe des Amethystes' (U, Grands Montets) is not on the official list: kept with OSM colour
-  - OSM 377312004 'Combe des Amethystes' (U, Grands Montets) is not on the official list: kept with OSM colour
-  - OSM 377312006 'La Face' (U, Grands Montets) is not on the official list: kept with OSM colour
   - OSM 379123898 'La Pierre à Ric' (R, Grands Montets) is not on the official list: kept with OSM colour
   - OSM 383423370 'Piste de vitesse' (P, Flégère) is not on the official list: kept with OSM colour
   - OSM 384677611 'Stade filmé' (P, Balme) is not on the official list: kept with OSM colour
@@ -456,7 +457,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1220285511 'Grande Ourse' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 1220285512 'La Louve' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 1220285513 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
-  - OSM 1365539613 'Pas du Chevre' (U, Grands Montets) is not on the official list: kept with OSM colour
   - OSM 1415966444 'Sources' (B, Brévent) is not on the official list: kept with OSM colour
   - OSM 1415966445 'Sources' (B, Brévent) is not on the official list: kept with OSM colour
   - OSM 1441622374 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
@@ -515,7 +515,7 @@ Everything below is kept by hand. The build report above is rewritten on every b
 | Region keys | FR, Europe/Paris, `fr`, EUR, `avalanche {meteofrance, [FR-03]}`, `defaults.walkRun` Charlanon | region.json |
 | 10 weather points + model | yes, `best_match`, each snapped to a lift station | region.json `weather.points` (mk_region.py final) |
 | Lifts | 61 drawn of 62 official (Funi 2000 not in OSM), 9 beginner lifts added by OSM name, all `confirm` where thin | build report |
-| Runs | 262 run pieces, 131 names (the Vallée Blanche and Point de Vue are no longer drawn, see Verifier fixes); the press kit says 169 km, 91 runs; OSM also has stadiums, snowparks and a boardercross | build report, `run_facts.json` (262 runs, 5 drawn uphill) |
+| Runs | 257 run pieces, 127 names (the Vallée Blanche, Point de Vue and four Grands Montets itineraries are no longer drawn, see Verifier fixes); the press kit says 169 km, 91 runs; OSM also has stadiums, snowparks and a boardercross | build report, `run_facts.json` (257 runs, 5 drawn uphill) |
 | Huts and spots | 23 huts placed (aliases checked against OSM POIs 8 Dec 2026), 22 spots, 51 seed places with the 6 villages | `spots.json`, `db/seed_chamonix.sql` (not applied) |
 | Villages | 6 boxes, 7,533 OSM buildings | build report |
 | Buses and trains | 23 bus and 5 walk links; SKI1/2/3 DIRECT, SKI14, SKI15, SKI16, Mont-Blanc Express, Montenvers train | `roads.json`, research/transport.json (all times 2025/26, `confirm`) |
@@ -531,14 +531,14 @@ Everything below is kept by hand. The build report above is rewritten on every b
 - **Prarion gondola top:** official 1,900 m, OSM end 1,845 m (-55 m); TC Les Houches-Prarion and Montenvers top (-24 m) are flagged in the build report.
 - **Runs:** 21 official map labels have no OSM piste of that name (Cornu, Vioz, Géant, C. Bozon, Mélèzes, Lognan, Belle Place, Les Alpages, Plan des Reines and others). Their OSM neighbours are drawn under OSM names (Col Cornu, Combe Vioz, Stade Géant, Charles Bozon, Belle Place Bas and Haut); no alias was added without a source. Point de Vue is 28% short in OSM (ski touring route). Les Houches has no official run table: its 62 pieces come from OSM and have OSM names.
 - **Huts not placed (no OSM place of that name):** Brev'Bar, Le Comptoir de Planpraz, Chara, Hôtel-Restaurant du Buet, Les Vieilles Luges, La Cha, Le Panoramique (Montenvers), 3842 Summit; about 14 town spots (Monkey Bar, Munster Bar, La Folie Douce, Café Bluebird and others).
-- **Other U-kind routes still drawn (Grands Montets):** Pas du Chevre, Combe des Amethystes, La Face and Couloir de Poubelle are OSM `piste:type=downhill` ways drawn as kind U. They are probably itinerary or off-piste lines too; they were not on the Verifier's list and were left. Decide with the Lead.
+- **Poya 1/2 and the Mer de Glace gondola** are known islands (see above). Pierre à Ric stays: it is a label on the official map.
 - **Hours:** lift hours are by area from the operator, all `confirm`; bus times are 2025/26.
 
 ### Sources (checked 7-8 Dec 2026)
 https://www.chamonix.com (ski areas, lifts), https://www.chamonix.net (lift dates and news), https://www.montblancnaturalresort.com (annual openings, info-live, timetables), https://www.skiresort.com (lift lengths, aggregator), GTFS Réseau Chamonix Mobilité autumn 2026 (stops), OSM via Overpass 7 Dec 2026, EAWS micro-region polygons, IGN RGE ALTI and swisstopo swissALTI3D, Copernicus GLO-30, ESA WorldCover 2021, Météo-France BRA. Each fact in `research/*.json` carries its own URL and date.
 
 ### Verifier fixes (8 Dec 2026, VERIFY.md)
-1. **Vallée Blanche and Point de Vue removed.** `build.py` `OFFPISTE_NAMES` drops the OSM ways named Vallée Blanche classique, La Vraie Vallée Blanche, La Vallée Noire, Moyen, Grand and Petit Envers du Plan, Les pentes du Rognon, James Bond Track, Arête Équipée de l'Aiguille du Midi, Point de vue and Point de vue (sometimes groomed). Checked in `data.json`: none remain; Aiguille du Midi now has no runs (excursion lifts only). 262 run pieces left (was 278). `run_facts.json`, `slope.json`, `db/seed_chamonix.sql`, `region.json` (dataNotes now names Point de Vue) and `checks/islands.txt` were regenerated; the polygon check still reads "all inside FR-03".
+1. **Vallée Blanche and Point de Vue removed.** `build.py` `OFFPISTE_NAMES` drops the OSM ways named Vallée Blanche classique, La Vraie Vallée Blanche, La Vallée Noire, Moyen, Grand and Petit Envers du Plan, Les pentes du Rognon, James Bond Track, Arête Équipée de l'Aiguille du Midi, Point de vue and Point de vue (sometimes groomed). Checked in `data.json`: none remain; Aiguille du Midi now has no runs (excursion lifts only). 257 run pieces left (was 278); see item 10 for the second removal. `run_facts.json`, `slope.json`, `db/seed_chamonix.sql`, `region.json` (dataNotes now names Point de Vue) and `checks/islands.txt` were regenerated; the polygon check still reads "all inside FR-03".
 2. **Plan Joran top (Q-Cham-3):** the line is not clipped. The lift card now carries a note that the drawn line follows OSM and ends higher (about 2,135 m on the survey terrain) than the published 1,923 m; the row stays `confirm`.
 3. **rideDown** set on TPH Plan Praz-Brévent (confirm with the operator; the Verifier and the Lead asked for it). The Mer de Glace gondola already had it. Islands: the Brévent lift is no longer an island; the Mer de Glace gondola is one now (see Gaps).
 4. **Poya 1 and 2:** no stop to link to, listed in Gaps.
@@ -547,3 +547,4 @@ https://www.chamonix.com (ski areas, lifts), https://www.chamonix.net (lift date
 7. **Montenvers area note** now says there are no pistes above Montenvers and names the beginner lifts and runs at Planards and Grépon (region.json and the seed).
 8. **Screenshots:** all 5 re-taken after fix 1 (overview, run card, hut card, Plan with your group, Advanced Plus brief) in `docs/areas-west/screens/chamonix/`. The brief is real: Advanced Plus level and rules accepted in the page's storage, and the page's own `?dev=1&cond=` fixture loader fed with the Météo-France Mont-Blanc (FR-03) bulletin of 7 Dec 2026 already in `tests/conditions/fixtures/fr-west-2026-12-07.json` (copied into a scratch site folder outside the repo; nothing added to `tests/`). Page on port 8702, fake clock 14 Jan 2027 12:30 UTC.
 9. **CMB live sample removed:** `git rm research/live_sample_cmb_infolive_page_parsed.json` (the operator's notice requires written consent for reuse; the policy is no live use). Facts kept from it, source https://www.montblancnaturalresort.com/en/info-live (one GET, 7 Dec 2026): TC Lognan (id 8250) shown closed, "Reopening on December 19th"; the Aiguille du Midi cable cars shown closed, reopening 19 Dec; Bochard open; La Herse closed, scheduled 12 Dec. They are used only for the `closed` windows and notes in `research/lifts_official.json`, not for any live feed.
+10. **Four Grands Montets itineraries removed (Lead, 8 Dec 2026):** Pas du Chèvre, Combe des Améthystes, La Face and Couloir de Poubelle (off-piste itineraries, none on the research's official run list) were added to `OFFPISTE_NAMES`. Pierre à Ric stays (a label on the official map). Final counts: 257 run pieces, 127 names, 61 lifts, 53 of 61 lifts reachable from the hub and back; Grands Montets has 46 pieces. All regenerated (`run_facts` 257 runs, slope grid, seed, region.json, islands); polygon check all inside FR-03; ski-day lap PASS; the 5 screenshots re-shot.
