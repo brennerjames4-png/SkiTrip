@@ -51,6 +51,13 @@ CLOSED_ALL = ('Listed closed by the operator on 7 Dec 2026 (lift list and run 14
               'Treated as closed for the whole season; the owner may ask the operator.')
 
 
+ALT_FIX = {   # name -> (new base_m, why): the third-party base altitude contradicts the operator's rise (Verifier, 8 Dec 2026)
+    'Kolarski': (1598, 'Base altitude 1,598 m = top 1,914 m (remontees-mecaniques.net) minus the operator rise of 316 m; the database gives 1,538 m, which gives a 376 m rise and contradicts the operator. The terrain at the OSM station is 1,599 m.'),
+    'Mosta': (1626, 'Base altitude 1,626 m = top 2,207 m (remontees-mecaniques.net) minus the operator rise of 581 m; the database gives 1,657 m (550 m rise). The terrain at the OSM station is 1,633 m.'),
+}
+PANITSA_B = ('Length 412 m is the operator table\'s unnamed drag row (412 m, rise 52 m); the operator names "Panica B" as a 100 m baby drag. Which row is this lift is the builder\'s guess (length and rise fit the OSM platter, 389 m, 50 m): length unconfirmed.')
+
+
 def lifts():
     L = load('lifts_official.json'); n = 0; rows = L['lifts']
     if any(o['name'].startswith('Bansko Gondola') for o in rows):
@@ -84,6 +91,12 @@ def lifts():
         for c in o.get('closes') or []:
             if c.get('from') == '2026-12-19':
                 c['from'] = OPEN; c['note'] = HRS_NOTE; c['source'] = 'https://banskoski.com/en/page/lifts-and-ski-slopes'; c['checked'] = '2026-12-07'; n += 1
+        if o['name'] in ALT_FIX and o.get('base_m') != ALT_FIX[o['name']][0]:
+            o['base_m_research'] = o['base_m']; o['base_m'] = ALT_FIX[o['name']][0]
+            o['altitude_derived'] = ALT_FIX[o['name']][1]; o['confirm'] = True
+            o['confirm_note'] = (o.get('confirm_note') or '') + ' ' + ALT_FIX[o['name']][1] + ' Base altitude derived: confirm.'; n += 1
+        if o['name'] == 'Panitsa B' and not o.get('length_guess'):
+            o['length_guess'] = PANITSA_B; o['confirm'] = True; o['confirm_note'] = (o.get('confirm_note') or '') + ' ' + PANITSA_B; n += 1
         if o['name'] == 'Tsarna Mogila' and not o.get('closed'):
             o['closed'] = [{'from': OPEN, 'to': CLOSE, 'why': CLOSED_ALL, 'source': 'https://banskoski.com/en/page/lifts-and-ski-slopes'}]; n += 1
     if n: L.setdefault('builder_edits', []).append(f'{CHECKED}: osm_id / gondola split / hours from 1 Dec / Tsarna Mogila closed / beginner lifts added: {n} changes')
@@ -108,6 +121,7 @@ HUT_OSM = {   # research name -> (OSM element, note)
     'Bachvite (The Barrels) / Restaurant Buchvite': ('node/5018176094', 'OSM "The Barrels" (restaurant at Banderishka Poliana)'),
     'Kolibata': ('way/944734061', 'OSM "Колибата" (restaurant beside the Chalin Valog run); the research names it only from a photo caption'),
 }
+OFFSET_M = {'VIP Room Club': (-18, 10), 'Shtekite (fast food, The Poles)': (18, 10), 'Cafe Chajnika': (0, -20)}   # (east, north) metres: three places share one station, so their pins are fanned out 18-20 m (not their real positions: OSM has none)
 HUT_LIFT = {   # research name -> (drawn lift, end b/t, note): the research puts the place at a named lift area; the position is that station, marked confirm
     'VIP Room Club': ('Banderitsa 1', 'b', 'Banderishka Poliana, lift area of the Bunderitsa lifts (operator page)'),
     'Shtekite (fast food, The Poles)': ('Banderitsa 1', 'b', 'Banderishka Poliana (operator page)'),
@@ -143,14 +157,18 @@ def places():
         return round(R0['lat'] - l['p'][i + 1] / KY, 6), round(R0['lon'] + l['p'][i] / KX, 6)
     H = load('huts.json'); m = 0
     for h in H['huts']:
-        if h.get('lat') is not None: continue
+        if h.get('lat') is not None and not str(h.get('coord_source') or '').startswith('drawn lift station'): continue
         if h['name'] in HUT_OSM:
             k, note = HUT_OSM[h['name']]; h['lat'], h['lon'] = pos(k); h['coord_source'] = stamp.format(k=k); h['sources'] = list(h.get('sources') or []) + [f'https://www.openstreetmap.org/{k}']
             h['confirm'] = True; h['confirm_note'] = ((h.get('confirm_note') or '') + ' Position from OpenStreetMap: ' + note + '.').strip(); m += 1
         elif h['name'] in HUT_LIFT:
             ln, e, note = HUT_LIFT[h['name']]; h['lat'], h['lon'] = station(ln, e)
+            dx, dy = OFFSET_M.get(h['name'], (0, 0))
+            if dx or dy: h['lat'] = round(h['lat'] + dy / KY, 6); h['lon'] = round(h['lon'] + dx / KX, 6); note += f'; pin moved {abs(dx) or abs(dy)} m so three places at one station do not overlap'
             h['coord_source'] = f'drawn lift station: {ln} ({"top" if e == "t" else "bottom"}), OpenStreetMap geometry, read {CHECKED}; {note}'
-            h['confirm'] = True; h['confirm_note'] = ((h.get('confirm_note') or '') + ' Position is the lift station of the area named on the operator page, not the building.').strip(); m += 1
+            if 'Position is the lift station' not in (h.get('confirm_note') or ''):
+                h['confirm_note'] = ((h.get('confirm_note') or '') + ' Position is the lift station of the area named on the operator page, not the building.').strip()
+            h['confirm'] = True; m += 1
     H['builder_edits'] = [f'{CHECKED}: coordinates for {sum(1 for h in H["huts"] if h.get("lat") is not None)} of {len(H["huts"])} huts (OSM POI by name; four at the lift station of their named area); the rest have no OSM place and no position in the research']
     save('huts.json', H)
     S = load('spots.json'); n = 0

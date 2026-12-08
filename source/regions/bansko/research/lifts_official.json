@@ -257,7 +257,7 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "6-seat detachable chair",
-   "base_m": 1538,
+   "base_m": 1598,
    "top_m": 1914,
    "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
    "length_m": 774,
@@ -296,9 +296,11 @@
    ],
    "notes": [],
    "confirm": true,
-   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; rise 316 m agrees.",
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; rise 316 m agrees. Base altitude 1,598 m = top 1,914 m (remontees-mecaniques.net) minus the operator rise of 316 m; the database gives 1,538 m, which gives a 376 m rise and contradicts the operator. The terrain at the OSM station is 1,599 m. Base altitude derived: confirm.",
    "osm_id": 28006103,
-   "osm_id_source": "OpenStreetMap way/28006103, paired by the builder 2026-12-08: OSM \"Бъндеришка поляна - Коларски път\" (name:en \"Kolarski\")"
+   "osm_id_source": "OpenStreetMap way/28006103, paired by the builder 2026-12-08: OSM \"Бъндеришка поляна - Коларски път\" (name:en \"Kolarski\")",
+   "base_m_research": 1538,
+   "altitude_derived": "Base altitude 1,598 m = top 1,914 m (remontees-mecaniques.net) minus the operator rise of 316 m; the database gives 1,538 m, which gives a 376 m rise and contradicts the operator. The terrain at the OSM station is 1,599 m."
   },
   {
    "num": null,
@@ -310,7 +312,7 @@
    "type": "chair",
    "type_letter": "c",
    "official_type": "4-seat detachable chair",
-   "base_m": 1657,
+   "base_m": 1626,
    "top_m": 2207,
    "altitude_source": "https://www.remontees-mecaniques.net/bdd/station-bansko-372.html",
    "length_m": 2606,
@@ -349,9 +351,11 @@
    ],
    "notes": [],
    "confirm": true,
-   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator rise 581 m vs database drop 550 m; length 2,606 m (operator) vs 2,607 m (database).",
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator rise 581 m vs database drop 550 m; length 2,606 m (operator) vs 2,607 m (database). Base altitude 1,626 m = top 2,207 m (remontees-mecaniques.net) minus the operator rise of 581 m; the database gives 1,657 m (550 m rise). The terrain at the OSM station is 1,633 m. Base altitude derived: confirm.",
    "osm_id": 28006100,
-   "osm_id_source": "OpenStreetMap way/28006100, paired by the builder 2026-12-08: OSM \"Железен мост - Плато\" (name:en \"Mosta\")"
+   "osm_id_source": "OpenStreetMap way/28006100, paired by the builder 2026-12-08: OSM \"Железен мост - Плато\" (name:en \"Mosta\")",
+   "base_m_research": 1657,
+   "altitude_derived": "Base altitude 1,626 m = top 2,207 m (remontees-mecaniques.net) minus the operator rise of 581 m; the database gives 1,657 m (550 m rise). The terrain at the OSM station is 1,633 m."
   },
   {
    "num": null,
@@ -936,9 +940,10 @@
    ],
    "notes": [],
    "confirm": true,
-   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator table says 'Panica B' 100 m baby drag, and also an unnamed drag 412 m / rise 52 m: that unnamed row matches this lift, so 412 m used.",
+   "confirm_note": "altitudes and ride time are from remontees-mecaniques.net (third-party database), not the operator; operator gives only rise; operator table says 'Panica B' 100 m baby drag, and also an unnamed drag 412 m / rise 52 m: that unnamed row matches this lift, so 412 m used. Length 412 m is the operator table's unnamed drag row (412 m, rise 52 m); the operator names \"Panica B\" as a 100 m baby drag. Which row is this lift is the builder's guess (length and rise fit the OSM platter, 389 m, 50 m): length unconfirmed.",
    "osm_id": 942992805,
-   "osm_id_source": "OpenStreetMap way/942992805, paired by the builder 2026-12-08: OSM \"Panica B\" platter"
+   "osm_id_source": "OpenStreetMap way/942992805, paired by the builder 2026-12-08: OSM \"Panica B\" platter",
+   "length_guess": "Length 412 m is the operator table's unnamed drag row (412 m, rise 52 m); the operator names \"Panica B\" as a 100 m baby drag. Which row is this lift is the builder's guess (length and rise fit the OSM platter, 389 m, 50 m): length unconfirmed."
   },
   {
    "num": null,
@@ -1083,7 +1088,8 @@
  ],
  "builder_edits": [
   "2026-12-08: osm_id / gondola split / hours from 1 Dec / Tsarna Mogila closed / beginner lifts added: 49 changes",
-  "2026-12-08: osm_id / gondola split / hours from 1 Dec / Tsarna Mogila closed / beginner lifts added: 1 changes"
+  "2026-12-08: osm_id / gondola split / hours from 1 Dec / Tsarna Mogila closed / beginner lifts added: 1 changes",
+  "2026-12-08: osm_id / gondola split / hours from 1 Dec / Tsarna Mogila closed / beginner lifts added: 3 changes"
  ],
  "lifts_not_drawn": [
   {

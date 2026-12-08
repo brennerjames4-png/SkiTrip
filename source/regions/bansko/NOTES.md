@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 08 Dec 2026 14:38 UTC by `python3 source/pipeline/build_region.py bansko` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 14:47 UTC by `python3 source/pipeline/build_region.py bansko` in 0 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -21,16 +21,16 @@ Generated 08 Dec 2026 14:38 UTC by `python3 source/pipeline/build_region.py bans
 
 ### Lifts: official altitudes vs terrain
 
-19 of 19 official lifts drawn from OSM. 25 of 28 stations are within ±15 m of the official altitude; 3 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
+19 of 19 official lifts drawn from OSM. 27 of 28 stations are within ±15 m of the official altitude; 1 lifts have a station further off. 0 drawn the wrong way in OSM (flipped). Terrain = the 50 m grid at the OSM end point, as the app shows it.
 
 | No | Lift | Type | Official base | Terrain base (Δ) | Official top | Terrain top (Δ) | Flags |
 |---|---|---|---|---|---|---|---|
 |  | Todorka | c | 1725 | 1720 (-5) | 2428 | 2421 (-7) | ride time estimated |
 |  | Banderitsa 1 | c | 1604 | 1599 (-5) | 2230 | 2227 (-3) |  |
 |  | Shiligarnika | c | 1721 | 1717 (-4) | 2204 | 2199 (-5) |  |
-|  | Mosta | c | 1657 | 1633 (-24) | 2207 | 2208 (+1) | base off > 15 m |
+|  | Mosta | c | 1626 | 1633 (+7) | 2207 | 2208 (+1) |  |
 |  | Banderitsa 2 | c | 2228 | 2221 (-7) | 2529 | 2521 (-8) |  |
-|  | Kolarski | c | 1538 | 1599 (+61) | 1914 | 1908 (-6) | base off > 15 m |
+|  | Kolarski | c | 1598 | 1599 (+1) | 1914 | 1908 (-6) |  |
 |  | Chalin Valog | c | 1150 | 1156 (+6) | 1475 | 1466 (-9) |  |
 |  | Tsarna Mogila | c | 1590 | 1590 (+0) | 2461 | 2461 (-0) | ride time estimated, no official altitude: terrain used |
 |  | Plato | c | 2143 | 2140 (-3) | 2518 | 2514 (-4) |  |
@@ -71,7 +71,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | VIP Room Club | — | 1599 |
 | Bachvite (The Barrels) / Restaurant Buchvite | — | 1597 |
 | Shtekite (fast food, The Poles) | — | 1599 |
-| Cafe Chajnika | — | 1599 |
+| Cafe Chajnika | — | 1600 |
 | Bla-Bla Restaurant | — | 1717 |
 | Kolibata | — | 1113 |
 
@@ -89,7 +89,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 26,776 |
+| data.json | 26,680 |
 | hm.txt | 172,952 |
 | osm_towns.json | 429,482 |
 | spots.json | 5,223 |
@@ -217,11 +217,15 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - OSM piste names are Cyrillic; runs match by the official run number (`numberedAreas: ["Bansko"]`, OSM `piste:ref`), and the official English names are shown. Lift pairing is by OSM way id (`prep_research.py` `OSM_ID`).
 - **Run lengths** are measured from OSM lines (the operator publishes none); `dataNotes` says so. Run kinds are the operator's colours (official over OSM; 5 differences logged in the mismatch log, e.g. Chalin Valog 1 and 2 are black or blue in OSM, red officially).
 - **Hours by date range** (`closes`): gondola 08:30-17:00; Banderitsa 2 from 09:00, last ride 16:15; Plato from 09:00, last 16:00; all other lifts 08:45-16:15. Source: operator lifts page, read 7 Dec 2026 (undated page, no 2026/27 timetable). The research ranges began on 19 Dec (launch); they now begin 1 Dec (price page season start) with the 19 Dec launch and staged opening in the note and `seasonNote`. Season 1 Dec 2026 to 11 Apr 2027.
-- **Tsarna Mogila** (chair, operator lists it closed; run 14 closed): drawn, `closed` for the whole season, `confirm`. It is not reachable from the network (no OSM run to its bottom); run 14 is not in OSM.
+- **Tsarna Mogila** (chair, run 14): drawn, `closed` for the whole season, `confirm`. The operator page showing "Closed" on 7 and 8 Dec does **not** prove it: most lifts show Closed on those days because the season has not started. The evidence is the 2016 catalogue, which counts 15 lifts including a closed Tsarna Mogila, and the absence of the lift from skiresort.com and remontees-mecaniques.net. It is not reachable from the network (no OSM run to its bottom); run 14 is not in OSM.
+- **Panitsa B length (412 m)** is matched to an unnamed operator row (drag 412 m, rise 52 m) by the builder's guess; the operator names "Panica B" as a 100 m baby drag. The length is `confirm` (`length_guess` in `research/lifts_official.json`); OSM measures the platter at 389 m.
+- **Three huts at one station:** VIP Room Club, Shtekite and Cafe Chajnika are all "Banderishka Poliana" on the operator page and OSM has none of them, so their pins are fanned 18-20 m around the Banderitsa 1 bottom station (not real positions, `confirm`).
+- **Peak labels** were Cyrillic only; `build.py` now wraps `places.peaks` (area-local) and uses OSM `name:en` / `int_name` / `name:latin`, else the Bulgarian streamlined transliteration (Vihren, Todorka, Golyama Strazha, Kalyata...).
+- **Town label stays** at 41.8297 N 23.4795 E: it is 351 m from the gondola base and 380 m from the ski-road end, which is the router's "walk 0.2 mi"; where the bars, mehanas and hotels are. Moving it onto the gondola base would change every town route and make the walk look like zero.
 - **Four OSM-only beginner lifts** are drawn, `confirm`: Baby Drag at the gondola base and Panitsa A, C, D (rope tows); Panitsa B (platter) is on the operator list. The OSM magic carpet at Banderishka Poliana (way 255966686) is not drawn (the pipeline does not draw carpets). `lifts_official.json` `lifts_not_drawn` keeps it.
 - **Huts: 6 of 12 placed.** OSM: The Barrels (Bachvite) and Kolibata. At the lift station of the area the operator names (not the building, `confirm`): VIP Room Club, Shtekite, Cafe Chajnika (bottom of Banderitsa 1, Banderishka Poliana), Bla-Bla Restaurant (bottom of Shiligarnika). Not placed (no OSM place and no position in the research): 180 degrees, Kozela, The Goat, Umbrella bars, Peshterite, Snow Road bar.
 - **Town spots: 20 of 40 placed** (19 by OSM name, hand-matched; Dedo Pene had a position already). Not placed: the 14 bars and clubs not in OSM (Happy End, Hub 360, Tipsy 360, Queen's Pub, Morris, Contrabar, Base Camp, Sing Sing, Jack's House, Flash Club, Oxygen Club, Platinum Casino) and taverns Hadji Georgi, Dedo Tase, Byrdareva, Dumanova, Banski Aiduti, Staria Komita, Ginger Bar, Smokey Mountain.
-- **Town label** "Bansko" is at 41.8297 N 23.4795 E (Pirin Street, about 400 m from the gondola base), not the town centre 1 km away, so the planner walks from the ski-road end and the gondola to the label. Walk 0.2 mi "off the piste" at the ski road end is the router's wording.
+- **Town label (history)** "Bansko" is at 41.8297 N 23.4795 E (Pirin Street, about 400 m from the gondola base), not the town centre 1 km away, so the planner walks from the ski-road end and the gondola to the label. Walk 0.2 mi "off the piste" at the ski road end is the router's wording.
 - **Transport:** no public bus or GTFS found; `roads.json` has no bus links; the gondola is the link. `transport.json` used as is (all `confirm`); hotel shuttles are not published, no bus invented. Razlog (9 km) has no lift access and is not a booking town.
 - **Live status: no adapter, nothing added to `source/app/*`.** The operator site is HTML only (no feed, no ids or timestamps), its website terms are silent and its mobile-app terms say personal, non-commercial use; owner policy: not at all until asked. The parsed live sample stays in `research/` as data.
 - **Avalanche: not rated** (no `avalanche` key). No EAWS bulletin for Bulgaria; avalanche.bg (volunteer) returned 403 and has no known feed. The app shows "no avalanche bulletin source for this area yet" (screenshot `advanced_brief.png`).
@@ -250,7 +254,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 | `VERIFY.md` | not written (the Verifier does it) |
 
 ## Gaps
-- Run lengths and drops are OSM-measured; Tomba 1.7 km against 2.57 km in the aggregators, Todorka 1.2 against 1.7 (validation table above): OSM lines are shorter than the aggregator figures. The 16 km "top to town" ski run (2016 catalogue) is not one run on the map.
-- Kolarski base: database altitude 1,538 m, OSM line starts at the hub (about 1,599 m on the terrain), flagged in the lift table; Mosta base 24 m off.
+- Run lengths and drops are OSM-measured (the operator publishes none; the "official" figures in the validation table are aggregator or 2016-catalogue numbers). **Tomba:** Tomba (1,670 m) plus Tomba's sleeve 9a (877 m) = 2,547 m against the aggregators' 2,567 m (-0.8%): the aggregator figure is Tomba with its connector, so the validation row (1,790 m model, -30%) compares one run with two, and OSM does not measure short. Their 925 m drop looks unreliable (Tomba starts at about 2,198 m on the map; 925 m would start near 2,520 m). **Shiligarnik 1** is 6.1% short on length and 13.9% short on drop against the aggregator figures (1,922 m / 420 m against 2,047 m / 487 m); the OSM line is not checked further. **Todorka's** run starts about 120 m below the lift top (OSM run top 2,306 m, lift top 2,428 m), so the drawn run misses its upper part (1,226 m / 424 m against 1,690 m / 470 m). The 16 km "top to town" run (2016 catalogue) is not one run on the map; **Ski road No. 1** is drawn from the bottom of Shiligarnika (1,735 m) to the gondola base (about 7.9 km, 712 m drop), so its card shows half the catalogue figure: `dataNotes` says why.
+- **Altitude fixes (Verifier, round 2):** Kolarski base set to 1,598 m (top 1,914 m minus the operator rise of 316 m; the database's 1,538 m gave a 376 m rise; terrain 1,599 m) and Mosta base to 1,626 m (top 2,207 m minus the rise of 581 m; the database's 1,657 m gave 550 m; terrain 1,633 m). Both are derived values, `confirm`, with the database figure kept as `base_m_research`. 27 of 28 stations are now within 15 m of the terrain.
 - Gondola last ride up and down, ski-road closing time, per-lift opening dates: not published (Q4).
 - 6 huts and 20 spots have no position; the 3 beginner-lift stubs and carpets are not itemised by the operator.

@@ -4,7 +4,7 @@ Serves the assembled page (source/app/index.html, three.js inlined, every other 
 opens ?region=bansko&dev=1 with the clock faked to Fri 15 Jan 2027 09:00 Paris, and for every drawn lift asks the
 route planner (findRoute: closed lifts are allowed as a fallback, so this is the network, not the day's opening) for
   hub -> bottom of the lift   and   top of the lift -> hub.
-Hub = the bottom of the Planpraz gondola TC Bansko-Plan Praz (Bansko town (Planpraz gondola base)). A lift that fails either way is on an island (or is a dead end
+Hub = the bottom of the town gondola (Gondola Bansko - Chalin Valog). PAGE_HTML must be the page made by checks/assemble_scratch.py (it holds Bansko's data). A lift that fails either way is on an island (or is a dead end
 the network cannot leave). Also lists the town endpoints the planner can reach both ways. The page runs in Playwright, where
 navigator.webdriver is true, so the guard keeps directions silent (not touched or stubbed)."""
 import asyncio, functools, http.server, os, pathlib, threading, json, collections

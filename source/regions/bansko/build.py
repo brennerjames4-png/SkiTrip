@@ -12,7 +12,7 @@ import sys, pathlib, copy
 SLUG = 'bansko'
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'pipeline'))
-from regionkit import fetch, pistes
+from regionkit import fetch, pistes, places
 
 SKIROAD_REL = 12734496
 EXCLUDE = []        # (label, s, w, n, e): filled in from the first OSM answer (see NOTES.md, Builder decisions)
@@ -45,9 +45,31 @@ def build_runs(osm, fr, ter, runs_doc, lifts, cfg, scheme, patches, log):
     return _runs(view, fr, ter, runs_doc, lifts, cfg, scheme, patches, log)
 
 
+BG = dict(zip('абвгдежзийклмнопрстуфхцчшщъьюя', ['a','b','v','g','d','e','zh','z','i','y','k','l','m','n','o','p','r','s','t','u','f','h','ts','ch','sh','sht','a','y','yu','ya']))
+_peaks = places.peaks
+
+
+def latin(n):
+    """OSM peak names are Cyrillic: name:en / int_name / name:latin when OSM has one, else the Bulgarian streamlined transliteration (2009 law), digits kept"""
+    out = ''.join(BG.get(c.lower(), c).capitalize() if c.lower() in BG and c.isupper() else BG.get(c, c) for c in n)
+    return out
+
+
+def peaks(osm, fr, ter, cfg):
+    view = copy.copy(osm); view.nodes = {}
+    for i, nd in osm.nodes.items():
+        t = nd['tags']
+        if t.get('natural') == 'peak' and t.get('name'):
+            nm = t.get('name:en') or t.get('int_name') or t.get('name:latin') or latin(t['name'])
+            nd = dict(nd, tags=dict(t, name=nm))
+        view.nodes[i] = nd
+    return _peaks(view, fr, ter, cfg)
+
+
 def setup():
     fetch.OVERPASS[:] = ['https://overpass-api.de/api/interpreter']
     pistes.build_runs = build_runs
+    places.peaks = peaks
 
 
 if __name__ == '__main__':
