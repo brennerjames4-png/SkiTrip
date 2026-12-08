@@ -221,7 +221,21 @@ const soelden={urls:['https://www.soelden.com/en/live-information/status'],minIt
  fetch(cfg){const u=cfg.urls||soelden.urls,min=cfg.minItems||soelden.minItems;
   return liveVia(async H=>LiveParsers.soelden(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
  match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
-const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,soelden};
+// area: cortina-dampezzo
+// ---------- Open Data Hub DSS import (Cortina d'Ampezzo; Dolomiti Superski data, CC0): lifts and slopes, open or closed today per row; no hours ----------
+// Every 10 minutes server-side is the most that is useful (the importer runs every few hours: LastChange 06:00, 09:00, 12:00, 18:00 UTC seen; "open" means open today, not now). Owner decision
+// A11 pending at the joint Check; policy: research/terms.md (CC0, licence holder dolomitisuperski.com). Two GETs per poll (lifts, slopes), a plain client, no key. Region by region.json live
+// {regionIds:["1"], skipPids:["101","56","57"], skipIds:["1_219"]}; matched by the feed's id (lifts_official live_id = data.json id; runs by id too). Reusable for another DSS region by cfg.
+// The Cortina Skyline is two gondola sections on the map but one record in the feed (both sections take its status). Credit: region.json live.credit.
+const odhdssUrl=(cfg,tag)=>'https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter='+tag+'&pagesize='+(tag==='pisten'?1000:500)+'&rawfilter='+encodeURIComponent('in(Mapping.dss.regionId,'+((cfg&&cfg.regionIds)||['1']).map(r=>'"'+r+'"').join(',')+')')+'&fields='+encodeURIComponent('Id,Number,IsOpen,LastChange,Mapping.dss,Detail.it.Title');
+const odhdss={urls:[odhdssUrl(null,'aufstiegsanlagen'),odhdssUrl(null,'pisten')],minItems:20,parse:j=>LiveParsers.odhdss(j),
+ async fetch(cfg){const min=cfg.minItems||odhdss.minItems;
+  return liveVia(async H=>{const g=async tag=>LiveParsers.odhdss(liveText(await H.get({url:odhdssUrl(cfg,tag),headers:{'Accept':'*/*'},responseType:'text'})),cfg);return[...await g('aufstiegsanlagen'),...await g('pisten')]},min)},
+ match(items,cfg){const c=liveCounts(),lifts=liveMatchLifts(items,c);
+  const by=new Map();liftObjs.forEach((o,i)=>{const id=liftLiveId(o.L);if(id&&lifts.has(i))by.set(id,lifts.get(i))});
+  liftObjs.forEach((o,i)=>{const id=liftLiveId(o.L);if(id&&!lifts.has(i)&&by.has(id)){lifts.set(i,by.get(id));c.lifts[1]++;if(by.get(id).open)c.lifts[0]++}});
+  return{lifts,runs:liveMatchRuns(items,c),counts:c}}};
+const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,odhdss,soelden};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];

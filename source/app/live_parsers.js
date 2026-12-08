@@ -233,5 +233,20 @@ function soelden(body){const out=[];const m=String(body||'').match(/<section[^>]
   const row={kind:'slopes',id:gname(g)+'|'+t+'|'+(prev?2:1),name,no,group:gname(g),open,state:open===true?'open':open===false?'closed':'',hrs:'',diff};
   if(prev){row.name=name+' (row 2)';if(open===true&&prev.open!==true){prev.open=true;prev.state='open'}}else seen.set(key,row);out.push(row)}
  return out}
-return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,kitzbuehel,soelden}})();
+// area: cortina-dampezzo
+// Open Data Hub DSS import (Dolomiti Superski data, licence CC0): https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen (lifts) or =pisten (slopes), rawfilter
+// in(Mapping.dss.regionId,"<region>") (Cortina = "1"). One JSON answer: {Items:[{Id:"urn:odhactivitypoi:dss:lift:1_217", Number:"4", IsOpen:true, LastChange, Mapping.dss:{pid, regionId, skiresort_pid, lifttype_rid,
+// onlyForExport}, Detail.it.Title}]}. The id is "<regionId>_<pid>" (= lifts_official live_id = data.json id). The importer runs every few hours (LastChange), so "open" means open today, not now.
+// Dropped: the ski-bus record (lifttype_rid 14, Armentarola-Passo Falzarego), slope rows that are link pieces (onlyForExport "true"), and, with cfg.skipPids / cfg.skipIds, the sectors outside the area
+// (Cortina: skiresort_pid 101 Misurina, 56 San Vito, 57 Auronzo). Reusable for any DSS region by passing its cfg (Sella Ronda could use it with its region ids); no region-specific default.
+function odhdss(body,cfg){const out=[];let j;try{j=typeof body==='string'?JSON.parse(body):body}catch(e){return out}
+ const it=j&&Array.isArray(j.Items)?j.Items:[],c=cfg||{},skipP=new Set((c.skipPids||[]).map(String)),skipI=new Set((c.skipIds||[]).map(String));
+ for(const x of it){const m=String(x&&x.Id||'').match(/^urn:odhactivitypoi:dss:(lift|slope):(\d+_\d+)$/);if(!m)continue;
+  const d=(x['Mapping.dss']||(x.Mapping&&x.Mapping.dss))||{},id=m[2],lift=m[1]==='lift';
+  if(skipI.has(id)||skipP.has(String(d.skiresort_pid))||(lift&&String(d.lifttype_rid)==='14')||(!lift&&String(d.onlyForExport)==='true'))continue;
+  const t=x['Detail.it.Title']||(x.Detail&&x.Detail.it&&x.Detail.it.Title)||'',open=x.IsOpen===true?true:x.IsOpen===false?false:null;
+  out.push({kind:lift?'lifts':'slopes',id,no:x.Number==null?'':String(x.Number),name:String(t).replace(/\s+/g,' ').trim(),group:String(d.skiresort_pid||''),open,state:open===true?'open':open===false?'closed':'',hrs:'',changed:String(x.LastChange||'').slice(0,16)})}
+ return out}
+
+return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,kitzbuehel,soelden,odhdss}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;
