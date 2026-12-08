@@ -45,8 +45,8 @@ def build_lifts(osm, fr, ter, official, cfg, patches, log, trains=None):
 
 # OSM pistes of neighbouring ski areas inside the terrain box: Plaine Joux (Passy), Les Marecottes / Salvan side (Switzerland, north-west corner), and the
 # Saint-Gervais side west of the Prarion ridge (Lead's scope decision: Les Houches lift-linked area only). A piste way is dropped when its middle point is in a box.
-EXCLUDE = [('Plaine Joux (Passy)', 45.935, 6.74, 45.975, 6.82), ('north-west corner (Vallee du Trient / Salvan side)', 46.0, 6.74, 46.07, 6.88),
-           ('Saint-Gervais side, west of the Prarion ridge', 45.86, 6.70, 45.91, 6.7495)]
+EXCLUDE = [('Plaine Joux (Passy)', 45.935, 6.60, 45.975, 6.82), ('north-west corner (Vallee du Trient / Salvan side)', 46.0, 6.60, 46.07, 6.88),
+           ('Saint-Gervais side, west of the Prarion ridge', 45.86, 6.60, 45.91, 6.7495)]
 _runs = pistes.build_runs
 
 

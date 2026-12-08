@@ -66,7 +66,7 @@ def final():
          ("Brévent (cable car top)", "top, Le Brévent", "TPH Plan Praz-Brévent", 'top'),
          ("Flégère (gondola top)", "mid, La Flégère", "Flégère", 'top'),
          ("Lognan (Bochard gondola base)", "mid, Grands Montets, Lognan plateau", "Bochard", 'bottom'),
-         ("Balme (Tête de Balme chair top)", "top, Balme / Col de Balme side", "TSD Tête de Balme", 'top'),
+         ("Balme (Tête de Balme chair top)", "top, Balme / Col de Balme side", "Tête de Balme", 'top'),
          ("Aiguille du Midi (top station)", "top, Aiguille du Midi, highest lift", "Aiguille du Midi cable car, section 2 (Plan de l'Aiguille–Aiguille du Midi)", 'top'),
          ("Prarion (gondola top)", "mid, Les Houches, Prarion", "TC Les Houches-Prarion", 'top')]
     pts = []
@@ -106,6 +106,7 @@ def final():
                         "Buses: Chamonix Mobilité ski buses, times from the 2025/26 printed guide (the 2026/27 guide is not out); trains: Mont-Blanc Express, SNCF open timetable data (ODbL, credit SNCF). There is no live lift status for this area. "
                         "Terrain: Altitudes: IGN - RGE ALTI (Géoplateforme), Licence Ouverte 2.0, and Federal Office of Topography swisstopo, swissALTI3D (©swisstopo), for run gradients; the map surface is Copernicus GLO-30 (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). "
                         "Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors, ODbL. Avalanche bulletins: Météo-France, Licence Ouverte 2.0. Many huts open with the lifts, so call ahead.")
+    reg['defaults'] = {'walkRun': 'Charlanon', 'from': 'Chamonix', 'to': 'Brévent'}   # Walk starts on a long Brévent-side run in a run that exists in data.json
     RF.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + '\n')
     for b in reg['bookingTowns']: print(b['key'], b['levels'])
     print([(p['name'], p['lat'], p['lon'], p['elev']) for p in pts])

@@ -3,7 +3,7 @@
 <!-- build_region:start -->
 ## Build report (build_region.py)
 
-Generated 08 Dec 2026 05:15 UTC by `python3 source/pipeline/build_region.py chamonix` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
+Generated 08 Dec 2026 05:16 UTC by `python3 source/pipeline/build_region.py chamonix` in 1 s. Everything between the build_region markers is rewritten on every build; notes outside them are kept.
 
 ### Sources and attribution
 
@@ -17,7 +17,7 @@ Generated 08 Dec 2026 05:15 UTC by `python3 source/pipeline/build_region.py cham
 - Grid 388 × 435 = 168,780 nodes at 50 m over bbox s 45.865 w 6.74 n 46.06 e 6.99.
 - Height range 724–4154 m. `hm.txt` is Uint16 of (h − 500) × 10, so it covers 500–7053 m: no clipping.
 - Tree cover by height band (WorldCover): 700: 62%; 800: 76%; 900: 81%; 1000: 61%; 1100: 88%; 1200: 85%; 1300: 88%; 1400: 85%; 1500: 81%; 1600: 70%; 1700: 54%; 1800: 38%; 1900: 22%; 2000: 10%; 2100: 4%; 2200: 1%; 2300: 1%; 2400: 1%; 2500: 0%; 2600: 0%; 2700: 0%; 2800: 0%; 2900: 0%; 3000: 0%; 3100: 0%; 3200: 0%; 3300: 0%; 3400: 0%; 3500: 0%; 3600: 0%; 3700: 0%; 3800: 0%; 3900: 0%; 4000: 0%.
-- Fast load (`build.json` fastLoad): 19,399 of 41,881 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
+- Fast load (`build.json` fastLoad): 19,820 of 41,881 2 × 2 blocks lie more than 1000 m from every run, lift, hut, town, peak and village box and are stored on the 100 m grid (their inner nodes on the block's two triangles); the app draws them with 2 triangles instead of 8 and paints them at half resolution. Nodes near the map keep their 50 m heights.
 
 ### Lifts: official altitudes vs terrain
 
@@ -91,10 +91,10 @@ Missing from OSM (not drawn): Funi 2000
 
 ### Runs
 
-- 285 OSM run ways in the box; 280 kept as run pieces (5 removed as phantoms or duplicates).
+- 283 OSM run ways in the box; 278 kept as run pieces (5 removed as phantoms or duplicates).
 - 45 of 66 current official runs matched to OSM; 21 missing from OSM: Cornu (Brévent), Mélèzes (Brévent), Vioz (Brévent), Géant (Brévent), C. Bozon (Brévent), Retour Brévent (Brévent), Variante de l'hôtel (Grands Montets), Bas Bochard (Grands Montets), Lognan (Grands Montets), Le Pré (Grands Montets), Les Écuries (Balme), Combe de la Pendant (Grands Montets), Les Caisets (Balme), Solonges (Balme), Marmottes (Balme), Belle Place (Balme), Forêt Verte (Balme), Les Alpages (Balme), Les Crèches (Balme), Les Esserts (Balme), Plan des Reines (Balme).
-- Named OSM runs not on the official list (kept with OSM colour): Abbaye, Accès TK Floria, Aillouds, Alpages, Arête Équipée de l'Aiguille du Midi, Baby aux Chosalets, Belle Place Bas, Belle Place Haut, Bellevue, Blatière, Boardercross, Bochard Bas, Bochard Haut, Béchat Esserts, Caisets, Charles Bozon, Chosalets, Col, Col Cornu, Col de Voza, Combe Vioz, Combe des Amethystes, Couloir de Poubelle, Esserts Haut, Forêt aux Chosalets, Friaz, Grand Envers du Plan, Grande Ourse, Grands Bois, Grands Champs, Grépon, James Bond Track, Jorland retour Coupe du Monde, Jorland retour Téléphérique, Kandahar Inférieur Schuss Battendier, Kandahar Intermédiaire, Kandahar Supérieur La Cassure, La Face, La Louve, La Moraine, La Peuf, La Pierre à Ric, La Vallée Noire, La Vraie Vallée Blanche, Le Tourchet, Les Aillouds Intermédiaire La Carbotte, Les Aillouds Retour Télécabine, Les Aillouds Supérieur Col de Voza, Les Crys, Les pentes du Rognon, Liaison, Maison Neuve, Martre, Mont Blanc, Moyen Envers du Plan, Mur des Épines Inférieur, Mur des Épines Intermédiaire, Mur des Épines Supérieur, Pas du Chevre, Petit Envers du Plan, Petit Marmotton, Piste de vitesse, Piste à Léon, Planards, Point de vue, Point de vue (sometimes groomed), Praz Dru, Pylônes Bas, Pylônes Haut, Retour Brévent Bleue, Retour Planpraz, Retour Planpraz Verte, Retour Stade, Savoy, Schuss des Dames, Snow Park, Snowpark, Solonges Bas, Solonges Haut, Sources, Stade, Stade Balme, Stade ESF, Stade FIS, Stade Grand Bois, Stade Géant, Stade Slalom filmé chronométré, Stade club des Sports, Stade de slalom, Stade filmé, Table d'Orientation, Table d'orientation, Tremplin, Vallée Blanche classique, Variante, Variante Hotel, Variante Hôtel, Variante Vioz, Verte 2000, Vormaine 3, École.
-- Piste length on the map by kind: B 44.9 km, G 8.5 km, K 25.4 km, P 7.1 km, R 47.5 km, U 44.1 km.
+- Named OSM runs not on the official list (kept with OSM colour): Abbaye, Accès TK Floria, Aillouds, Alpages, Arête Équipée de l'Aiguille du Midi, Baby aux Chosalets, Belle Place Bas, Belle Place Haut, Bellevue, Blatière, Boardercross, Bochard Bas, Bochard Haut, Béchat Esserts, Caisets, Charles Bozon, Chosalets, Col, Col Cornu, Col de Voza, Combe Vioz, Combe des Amethystes, Couloir de Poubelle, Esserts Haut, Forêt aux Chosalets, Friaz, Grand Envers du Plan, Grande Ourse, Grands Bois, Grands Champs, Grépon, James Bond Track, Jorland retour Coupe du Monde, Jorland retour Téléphérique, Kandahar Inférieur Schuss Battendier, Kandahar Intermédiaire, Kandahar Supérieur La Cassure, La Face, La Louve, La Moraine, La Pierre à Ric, La Vallée Noire, La Vraie Vallée Blanche, Le Tourchet, Les Aillouds Intermédiaire La Carbotte, Les Aillouds Retour Télécabine, Les Aillouds Supérieur Col de Voza, Les Crys, Les pentes du Rognon, Liaison, Maison Neuve, Mont Blanc, Moyen Envers du Plan, Mur des Épines Inférieur, Mur des Épines Intermédiaire, Mur des Épines Supérieur, Pas du Chevre, Petit Envers du Plan, Petit Marmotton, Piste de vitesse, Piste à Léon, Planards, Point de vue, Point de vue (sometimes groomed), Praz Dru, Pylônes Bas, Pylônes Haut, Retour Brévent Bleue, Retour Planpraz, Retour Planpraz Verte, Retour Stade, Savoy, Schuss des Dames, Snow Park, Snowpark, Solonges Bas, Solonges Haut, Sources, Stade, Stade Balme, Stade ESF, Stade FIS, Stade Grand Bois, Stade Géant, Stade Slalom filmé chronométré, Stade club des Sports, Stade de slalom, Stade filmé, Table d'Orientation, Table d'orientation, Tremplin, Vallée Blanche classique, Variante, Variante Hotel, Variante Hôtel, Variante Vioz, Verte 2000, Vormaine 3, École.
+- Piste length on the map by kind: B 44.6 km, G 8.5 km, K 25.4 km, P 7.1 km, R 47.5 km, U 44.1 km.
 
 ### Validation runs (official length and drop vs the model; target ±5%)
 
@@ -154,7 +154,7 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 
 | File | Bytes |
 |---|---|
-| data.json | 142,110 |
+| data.json | 141,785 |
 | hm.txt | 450,080 |
 | osm_towns.json | 1,085,246 |
 | spots.json | 5,802 |
@@ -276,14 +276,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 244281102 'Pylônes' sits by a Grands Montets lift; official sub-area Flégère used
   - OSM 250805979 'Chamois' sits by a Les Houches lift; official sub-area Grands Montets used
   - OSM 1556405971 'Bouquetins' sits by a Flégère lift; official sub-area Brévent used
-- **run / clipped** (4)
-  - OSM 32451314 'La Peuf' runs past the terrain box: clipped
+- **run / clipped** (2)
   - OSM 244411393 'Vallée Blanche classique' runs past the terrain box: clipped
   - OSM 244411419 'La Vallée Noire' runs past the terrain box: clipped
-  - OSM 1435170527 'Martre' runs past the terrain box: clipped
 - **run / excluded** (3)
-  - 26 OSM piste ways with their middle point in the box "Plaine Joux (Passy)" are another ski area: left out (build.py EXCLUDE)
-  - 35 OSM piste ways with their middle point in the box "north-west corner (Vallee du Trient / Salvan side)" are another ski area: left out (build.py EXCLUDE)
+  - 27 OSM piste ways with their middle point in the box "Plaine Joux (Passy)" are another ski area: left out (build.py EXCLUDE)
+  - 36 OSM piste ways with their middle point in the box "north-west corner (Vallee du Trient / Salvan side)" are another ski area: left out (build.py EXCLUDE)
   - 9 OSM piste ways with their middle point in the box "Saint-Gervais side, west of the Prarion ridge" are another ski area: left out (build.py EXCLUDE)
 - **run / missing-from-osm** (21)
   - Brévent  Cornu (None): on the official list, not in OSM
@@ -307,13 +305,12 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - Balme  Les Crèches (None): on the official list, not in OSM
   - Balme  Les Esserts (None): on the official list, not in OSM
   - Balme  Plan des Reines (None): on the official list, not in OSM
-- **run / osm-not-official** (170)
+- **run / osm-not-official** (168)
   - OSM 22876874 'Combe Vioz' (B, Brévent) is not on the official list: kept with OSM colour
   - OSM 23186407 'Solonges Bas' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 23186408 'Belle Place Haut' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 23575929 'Les Aillouds Retour Télécabine' (B, Les Houches) is not on the official list: kept with OSM colour
   - OSM 23575932 'Aillouds' (B, Les Houches) is not on the official list: kept with OSM colour
-  - OSM 32451314 'La Peuf' (B, Brévent) is not on the official list: kept with OSM colour
   - OSM 49802960 'Caisets' (R, Balme) is not on the official list: kept with OSM colour
   - OSM 52124029 'Alpages' (B, Balme) is not on the official list: kept with OSM colour
   - OSM 83811881 'Couloir de Poubelle' (U, Grands Montets) is not on the official list: kept with OSM colour
@@ -463,7 +460,6 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
   - OSM 1415966445 'Sources' (B, Brévent) is not on the official list: kept with OSM colour
   - OSM 1434833522 'Point de vue (sometimes groomed)' (K, Grands Montets) is not on the official list: kept with OSM colour
   - OSM 1434833523 'Point de vue (sometimes groomed)' (K, Grands Montets) is not on the official list: kept with OSM colour
-  - OSM 1435170527 'Martre' (B, Les Houches) is not on the official list: kept with OSM colour
   - OSM 1441622374 'La Louve' (B, Balme) is not on the official list: kept with OSM colour
   - OSM 1442625769 'Petit Marmotton' (G, Grands Montets) is not on the official list: kept with OSM colour
   - OSM 1481136983 'Variante Vioz' (R, Brévent) is not on the official list: kept with OSM colour
