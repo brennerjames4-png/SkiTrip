@@ -234,3 +234,88 @@ Model length = the app's run length (pieces joined, duplicates not summed, slope
 - **town / gap** (1)
   - Passo Falzarego: only 18 OSM buildings in its box
 <!-- build_region:end -->
+
+## Builder notes (Area Builder F, round 1, 8 Dec 2026)
+
+### Scope and decisions
+- **In:** Tofana–Socrepes–Pocol (Freccia nel Cielo, Pocol, Socrepes, Col Druscie, the Cima Tofana cable car), Cristallo–Faloria–Mietres (Faloria, Vitelli, Rio Gere–Son Forca, Padeon), Cinque Torri–Passo Falzarego–Lagazuoi (incl. Averau, Fedare, Croda Negra), Col Gallina, the Cortina Skyline and the valley practice and baby lifts. Four `areas` and four `subAreas` (one per sector; the Dolomiti Superski number of each sector is in `research/lifts_official.json`).
+- **A9 decision, Passo Giau:** included, because the Averau, Fedare and Croda Negra lifts are in OSM, are linked to the 5 Torri chair and carry the Open Data Hub sector 82 tag. There is no Giau village or bus line in scope.
+- **Out:** Misurina–Col de Varda (ODH sector 101), San Vito di Cadore (56) and Auronzo (57): 8 official lifts kept aside as `lifts_out_of_scope` in `research/lifts_official.json` with the reason. Their live records are skipped in the adapter (`skipPids`).
+- **Armentarola:** the run from Lagazuoi to Alta Badia (7500 m, 1130 m drop) leaves the area. It is drawn clipped at the box edge (OSM pieces, 189 vertices inside IT-32-BZ-19) and noted as a run that leaves the area; the Sella Ronda link is a note only. Taxi price and bus back are not published in the research: `confirm`.
+- **Colours:** Italian scheme (`difficulty: "it"`), OSM `novice` maps to blue. Official colours (Cortina Marketing ski map, PDF, Dec 2024, read by eye) override OSM per piece; where the map and dolomiti.it disagree the map is used and the run is `confirm`.
+- **Names:** the Cortina OSM spellings differ from the official list (Olympia, Cinque Torri, "Bus Tofana", Canalini 1/2): `osm_names` in `research/runs_official.json`. 4 OSM runs of the Col Tondo chair and platter at Cortina town (OSM 909088241, 909120044, 924137987, 909087148) are removed in `patches.json` (not on any official list; owner question). Two OSM ways called "Taiarezze" (an Auronzo run name, ref 96) are renamed "Colfiere – Cortina (ski way)" because they join Colfiere to the Freccia nel Cielo base. "Faloriai Normale" typo renamed.
+- **Freccia nel Cielo** is one official lift (ODH 1_228, no. 25) drawn as two OSM ways: `CHAIN = {26780550: [1547744398]}` in `build.py` (top was 322 m off with one way).
+- **Cortina Skyline:** OSM draws two gondola sections (Son dei Prade–Cianzopè, Cianzopè–Bai de Dones, ways 1004286463 and 1004286464); ODH has one record (1_793997110) whose two coordinates both lie at Bai de Dones. Split into two official rows (85 and 86, same `live_id`); middle-station altitude comes from the terrain.
+- **rideDown (ASSUMPTION, `confirm`):** set on both Skyline sections (the link between the Tofana and Cinque Torri sectors must carry skiers both ways) and on the Ra Valles – Cima Tofana cable car (no marked piste leaves the 3192 m top station, so the cable car must carry skiers down; found because 2 of the first 33 route checks failed from that top). Neither is read on an operator page. Without them the routes from the Cima Tofana top and from the Tofana to the Cinque Torri sector cannot be found.
+- **Season:** region 27 Nov 2026 to 2 May 2027; Tofana 4 Dec to 5 Apr; Faloria 5 Dec to 2 May (the end is the ODH schedule only); Cinque Torri–Falzarego–Lagazuoi 27 Nov to 2 May (staged); Col Gallina 27 Nov to 2 May. 13 lifts have no published winter schedule (`confirm`).
+- **tripPrice** 249 +-60 EUR per person a night, 4-star double, one source (Voyage Prive, Christmas week 24 to 27 Dec 2026): peak week, so it overstates an ordinary week. `confirm`, owner may replace.
+
+### Build numbers
+- Box: s 46.482, w 11.990, n 46.595, e 12.225; grid 451 x 315 at 40 m; terrain 1016 to 3195 m; `hBase` 900.
+- Lifts: 27 drawn of 27 in scope (8 out of scope); 43 of 50 stations within 15 m, 1 reversed (build report above).
+- Runs: 62 official in scope (63 rows, 1 `likely_obsolete`), 61 matched to OSM, 1 not in OSM (Stries); 137 run pieces; named map length 83.3 km (B 39, R 44, K 11, G 1, U 5 by the area summary), drawn 91.8 km by colour (B 35.0, G 0.5, K 9.0, R 38.2, U 9.1).
+- **Size vs about 120 km:** the 120 km is the marketing figure for the whole Cortina Skiworld (5 areas, over 70 runs, 35 lifts) which includes the Misurina, San Vito and Auronzo sectors left out here. One source sums its colours to 91.8 km for 84 runs and 35 lifts; this map draws exactly 91.8 km (shorter because of the 8 out-of-scope lifts, the unmatched Stries and the clipped Armentarola). Official lengths exist only for 12 of the 62 runs (22.6 km), so the numbers are the OSM line lengths.
+- Huts: 23 of 32 placed from OSM by name (9 unplaced in `research/huts.json`); spots: 17 of 34 (17 unplaced). Places in the seed: 43 (23 huts, 17 spots, 3 towns).
+- Terrain: GLO-30 (Copernicus DEM, 30 m) for `hm.txt`, `run_facts.json` (`method` GLO-30) and `slope.json`; run facts are marked approximate in the app; attribution is in the help small print (`dataNotes`).
+- Network: `checks/graph_gaps.py` finds ONE component (4857 vertices, 137 runs, 27 lifts): nothing is cut off on the map.
+- Roads: 7 bus lines (S31, S32, S33, S34, S37, S38, Cortina Express), 12 bus links and 3 walk links in `roads.json`, 8 `lift_access` groups.
+
+### Avalanche
+- Sources `aineva` (IT-34-BL-02 main, IT-34-BL-01 for Fedare, Croda Negra, Col Gallina, Averau) and `euregio` (IT-32-BZ-19). `validate_multi` clean: each region id belongs to exactly one listed source; the app credits both.
+- Proof: `checks/avalanche_proof.py` and `.txt`, point in polygon on the EAWS micro-region polygons (IT-34 and IT-32-BZ geojson from regions.avalanches.org, passed as arguments). All 27 lift end stations fall in IT-34-BL-02 (48) or IT-34-BL-01 (6); **no lift station is in IT-32-BZ-19; only the Armentarola run (189 vertices) is.** Closest approach of any lift vertex to another region is 38 m (Averau, in BL-01), so BL-01 is needed for the Nuvolau side.
+- Consequence for the owner: if Euregio has no current bulletin for BZ-19 the app shows "No current avalanche bulletin" for that part and withholds the rest of the Advanced Plus brief (checked in the dev brief: only the March Euregio bulletin exists in the repo fixtures). Option: drop IT-32-BZ-19 and the Armentarola vertices, then only AINEVA applies. Owner question below.
+- Fixture `tests/conditions/fixtures/cortina-dampezzo-calm.json`: the unchanged AINEVA bulletin of 6 Dec 2026 (IT-34-BL-01..04 in one bulletin) plus the unchanged Euregio bulletin of 9 Mar 2026 (the only real one covering IT-32-BZ-19 in the repo). A current-season Euregio file for BZ-19 is needed for a clean Advanced Plus screenshot.
+
+### Live status (Open Data Hub, CC0)
+- Adapter `odhdss` on `aust/shared` (`/Users/jamesbrenner/building/skitrip planner/.worktrees/aust-shared`, **SHA 826f9c4**): `live_parsers.js` parser, `status.js` adapter, `tests/live/cortina-dampezzo.test.mjs` with two real fixtures. Reusable by region id: `live.regionIds` (here `["1"]`), `skipPids` (101, 56, 57), `skipIds` (1_219, a duplicate record). Matching is by id (`1_<odh id>` = `live_id` in data.json); two sections with the same id (the Skyline) both receive the status.
+- The ODH importer updates every few hours and "open" means open today. **Polling decision:** the trip API read entry fetches the feed and caches it for 10 minutes; a shorter period gains nothing. The owner confirms at the joint Check.
+- Sella Ronda's `region.json` already names `odhdss` with no `regionIds`: when the adapter is merged it would read region 1 (Cortina's records) for Sella too. Sella needs its own `regionIds` and skip lists before that merge (see STATUS).
+
+### Routing (checks/route_check.py, Fri 15 Jan 2027 11:30 Rome clock, result in `checks/route_check_result.txt`)
+- 33 of 33 routes found, no page errors. Key journeys: Cortina d'Ampezzo to Top of 5 Torri 1 h 09 (bus S33 to Pocol, Olimpia, Skyline 1 and 2, 5 Torri chair); back from the 5 Torri top 53 min; Cortina to Top of Faloria 11 min, back 55 min; Cortina to Top of Ra Valles – Cima Tofana 44 min, back 41 min; Cortina to Pocol 31 min; Cortina to Passo Falzarego 1 h 46, back 1 h 06; every sector top (Rio Gere, Padeon, Vitelli, Averau, Fedare, Croda Negra, Falzarego, Col Gallina) is reached from Cortina and returns.
+- The S37 ski bus (Cortina, Socrepes, Pocol, Cinque Torri, Col Gallina, Passo Falzarego) runs once a day; the ride time of the link is the difference of the stop times plus half the headway (1440 min), about 12 h, so the router never chooses it; trips use the Skyline instead. Router limit: bus links carry no time of day.
+- First run of the check failed 2 of 33 (Cima Tofana top to Cortina and to 5 Torri): fixed by `rideDown` on the summit cable car (above).
+- **Olimpia delle Tofane** (2560 m, 760 m drop, `confirm`, validation row "not on the map"): the model has the Stratofana Olimpica Schuss (487 m) and the Stratofana Olimpica (1637 m) in sequence: 2124 m long (17% under), top 2229 m, bottom 1565 m, 664 m drop (13% under). The bottom matches the official finish at Pocol (1565 m); the OSM line starts about 96 m below the official start (around the Pomedes top, 2305 m). Not forced.
+
+### Ski-day lap (checks/skiday_lap.mjs)
+Faloria cable car, Faloria Normale (60), walk to the Cortina – Col Druscie gondola, ride it, Col Druscie B (40), 40 min at the Faloria valley station. PASS: 2 lifts, 2 runs ("Faloria Normale (60)", "Col Druscié B (40)"), vertical 673 m, a town segment of 58 min.
+
+### Screenshots (iPhone 390x844, fixed clock 15 Jan 2027 12:30 Rome, `?region=cortina-dampezzo&dev=1`, harness pinned to port 8701 by a scratch copy of `shot.py`)
+Looked at each: **overview** (all four sectors, labels Cortina d'Ampezzo and Passo Falzarego, purple lifts, black/blue/red runs, orange ski routes; camera set to tx -300, tz 700, rPhone 41000); **run card** "51 Forcella Rossa": black, difficult, Tofana–Socrepes–Pocol, 1.3 mi (official), about 1,988 ft drop, gradient 31% average and 85% steepest "(approximate)", in sun; **hut card** Rifugio Averau: 7,917 ft, hours "Winter season 'early December to Easter' (own site, approximate); no daily hours.", `unconfirmed` tags, phone; **Day Planner** "Your day", Classic / Intermediate, Fri 15 Jan: 7.5 mi, 5,906 ft down, 9 lift rides, "Every lift boarded at least 56 min before its last ride"; **Advanced Plus brief** (rider level and rules set in local storage): "Off-piste conditions", the dev-fixture banner, "No current avalanche bulletin ... (IT-32-BZ-19)" with the AINEVA and Euregio links, the AINEVA bulletin block below (see Avalanche). Console: no page errors (one 404 for a file the harness does not serve). Kept: `docs/areas-austria-italy/screens/cortina-dampezzo/{overview,runcard,dayplan}.png`.
+
+### Section-2 checklist with evidence
+| Item | Result | Evidence |
+|---|---|---|
+| region.json valid | yes | `assemble.py validate_multi` clean; area test 1 |
+| `hidden: true`, `showUnconfirmed` | yes | area test 1 |
+| 10 weather points + model | yes (main point Col Druscie) | area test 1 |
+| Terrain GLO-30, run facts approximate, DEM attribution | yes | `run_facts.json` method; `dataNotes`; test 1 and 7; run card "(approximate)" |
+| Attribution OSM/ODbL | yes | `dataNotes`; test 1 |
+| Avalanche proof (BL-02, -01, BZ-19) | yes | `checks/avalanche_proof.txt`; test 3 |
+| Lifts from OSM, stations within 15 m | 27 of 27, 43/50 within 15 m | build report; test 4 |
+| Runs matched, colours official | 61 of 62 (Stries not in OSM) | build report; test 5 |
+| OSM `novice` to blue (IT) | yes | `difficulty: it`; test 1 |
+| `run_facts`, `slope_grid` | yes, 137 runs | test 7 |
+| Huts and spots from Overpass by name | 23 huts, 17 spots | test 9 |
+| Bus links and `lift_access` | 12 bus + 3 walk; 8 groups | `roads.json`; test 8 |
+| stop:null and drop_m guards | worked around area-locally | requests in STATUS |
+| Routing across every sector | 33 of 33 | `checks/route_check_result.txt` |
+| Key journey Cortina to Cinque Torri | 1 h 09 | route check |
+| Olimpia delle Tofane vs model | model 2124 m / 664 m vs 2560 m / 760 m | above; test 6 |
+| Ski-day lap | PASS | `checks/skiday_lap.mjs` |
+| Seed SQL re-runnable, not applied | yes | `db/seed_cortina-dampezzo.sql`, 43 places, 4 conflict clauses; test 9 |
+| bookingTowns, tripPrice | one town (Cortina, Pocol); 249 +-60 EUR `confirm` | test 1 |
+| Live adapter | yes, on `aust/shared` 826f9c4 | `tests/live/cortina-dampezzo.test.mjs` on that branch |
+| Area test | 9 of 9 pass | `tests/areas/cortina-dampezzo.test.mjs` |
+| Size vs about 120 km | 91.8 km drawn; reason above | Build numbers |
+| Screenshots | 3 kept | `docs/areas-austria-italy/screens/cortina-dampezzo/` |
+
+### Gaps
+- Lagazuoi: model 2295 m (OSM) vs official 3500 m (ODH 2388 m): the OSM piece stops short; top 2669 m, bottom 2107 m. Forcella Rossa drop is 6% under (607 vs 646 m). Not forced.
+- Olimpia delle Tofane, the full Tofana descent (Bus de Tofana to the Freccia nel Cielo base, 1650 m drop) and Stries are not drawn as such (validation rows "not on the map").
+- 9 huts and 17 spots unplaced (no OSM match by name); their rows stay in `research/*.json` with `lat: null`.
+- Lift hours and end dates: 13 lifts have none (`confirm`); the Open Data Hub record of the Cima Tofana lift has a summer schedule only.
+- DEM top offsets: GLO-30 (30 m) and the OSM station positions differ by up to a few tens of metres on steep tops (see "Lifts: official altitudes vs terrain").
+- S37 is one run a day, the router has no time of day for buses, the Skyline and the summit cable car both-ways are assumed.
+- ODH has a second record named like Col Drusciè – Ra Valles (1_1796635792, number 28, carrying the Bus Tofana chair's coordinates). It is kept as it is (it matches no drawn lift by id, so it changes nothing on the map): owner or Dolomiti Superski to say which is current. `skipIds` holds 1_219 (the Armentarola–Passo Falzarego ski-bus record, closed, placeholder coordinates).
+- Fixture for the Advanced Plus brief has no current Euregio bulletin for BZ-19.
