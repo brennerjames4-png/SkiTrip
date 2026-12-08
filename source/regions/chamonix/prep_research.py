@@ -188,7 +188,13 @@ def stem(s):
 VILLAGE_XY = {'Chamonix': (45.9231, 6.8697), 'Argentière': (45.9819, 6.9265), 'Les Praz': (45.9394, 6.8887), 'Vallorcine': (46.0325, 6.9327), 'Les Houches': (45.8908, 6.7992)}
 HUT_AREA = {'brevent-flegere': 'Flégère', 'grands-montets': 'Grands Montets', 'balme': 'Balme', 'les-houches': 'Les Houches', 'excursion-montenvers': 'Montenvers', 'excursion-aiguille-du-midi': 'Aiguille du Midi'}
 BREVENT_HUTS = {'La Bergerie de Planpraz', 'Le Panoramic (Brévent)', "Brev'Bar", 'Le Comptoir de Planpraz'}
-ALIAS_NAMES = {}   # research name -> OSM name of the same venue (added when the log shows a spelling difference)
+ALIAS_NAMES = {   # research name -> OSM name of the same venue (same place and function; checked against the OSM POI list 8 Dec 2026)
+    'Le Panoramic (Brévent)': 'Le Panoramic Restaurant',                 # both OSM entries are at the Brévent top station (45.9333 N 6.8378 E)
+    'Montenvers Restaurant (Refuge du Montenvers)': 'Le Restaurant du Refuge',   # at the Montenvers station (45.9333 N 6.9171 E)
+    'Plan Joran Food Court': 'Plan Joran', 'Le Spot de Lognan': 'Le Spot', 'Refuge de la Flégère': 'La Flégère',
+    'Hôtel-Restaurant du Buet (bar-restaurant de la Poya)': 'Le Buet', 'Hôtel Restaurant Le Prarion': 'Hôtel Le Prarion',
+    'La Chalette 1800': 'La Chalette', 'Snack Bar APAS, Col de Voza': 'Snack Bar du Col de Voza',
+    'Bighorn Bistro Bar': 'Bighorn', "Beer O'Clock Bar": "Beer O'Clock Chamonix", 'Le Shack Restaurant & Bar': 'Le Shack!', 'The Office Bar': 'The Office'}
 
 
 def pois():
