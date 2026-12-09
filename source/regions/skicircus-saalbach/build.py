@@ -93,7 +93,7 @@ _links = B.places.links
 
 def links(transport, lifts, cfg, log):
     """build_region's walk/bus links plus build.json extraWalkLinks: village practice lifts the pistes don't reach, joined on
-    foot to the nearest main lift bottom (the research has no bus stop times, so there are no bus links)"""
+    foot to the nearest main lift bottom (bus links come from the stop times in research/transport.json)"""
     out, sus = _links(transport, lifts, cfg, log)
     names = {L['n'] for L in lifts}
     for x in cfg.get('extraWalkLinks', []):

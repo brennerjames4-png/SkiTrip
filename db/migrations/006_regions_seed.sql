@@ -151,7 +151,7 @@ where r.slug = 'ski-arlberg'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('skicircus-saalbach', 'Skicircus Saalbach Hinterglemm Leogang Fieberbrunn', 'AT', 'Europe/Vienna', 47.4175, 12.63, 47.34, 12.485, 47.495, 12.775, '54bf7d89b918')
+values ('skicircus-saalbach', 'Skicircus Saalbach Hinterglemm Leogang Fieberbrunn', 'AT', 'Europe/Vienna', 47.4175, 12.63, 47.34, 12.485, 47.495, 12.775, '151abab95087')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
