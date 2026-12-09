@@ -574,91 +574,109 @@
    "name": "Skibus Fieberbrunn - Leogang (Fieberbrunn Bergbahnen - Hochfilzen - Hütten - Asitz - Steinberg)",
    "kind": "bus",
    "operator": null,
-   "season": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
    "free": true,
    "first": "08:16 from Fieberbrunn Bergbahnen; 08:50 from Leogang Krallerhof/Steinbergbahn",
    "last": "16:40 from Fieberbrunn Bergbahnen; 17:15 from Leogang Krallerhof/Steinbergbahn",
    "frequency": "7 trips per direction, 1-2 h apart, no fixed interval; about 28 min end to end",
-   "every_min": null,
+   "every_min": 90,
    "stops": [
     {
      "name": "Fieberbrunn Bergbahnen",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:16"
     },
     {
      "name": "Fieberbrunn Walchau",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:19"
     },
     {
      "name": "Fieberbrunn Buchau",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:21"
     },
     {
      "name": "Pfaffenschwendt Ortsmitte",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:22"
     },
     {
      "name": "Hochfilzen Feistenau",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:23"
     },
     {
      "name": "Hochfilzen Am Rossberg",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:25"
     },
     {
      "name": "Hochfilzen Gemeindeamt",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:27"
     },
     {
      "name": "Hochfilzen Bahnhof",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:28"
     },
     {
      "name": "Hütten bei Leogang Grießen",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:32"
     },
     {
      "name": "Hütten bei Leogang Ederbauer",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:34"
     },
     {
      "name": "Hütten bei Leogang Berg",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:36"
     },
     {
      "name": "Hütten bei Leogang Ortsmitte",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:38"
     },
     {
      "name": "Leogang Asitzbahnen",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:40"
     },
     {
      "name": "Leogang Hotel Leonhard/Finsterbach",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:42"
     },
     {
      "name": "Leogang Krallerhof/Steinbergbahn",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:44"
     }
    ],
    "confirm": true,
-   "confirm_note": "Times read from a flattened PDF text where the 2026/27 and 2025/26 versions show identical departures; a few extra 'ab bzw. an' rows at Fieberbrunn Bergbahnen (e.g. 16:40, 15:55, 13:01) are unexplained. Village feeder stops in Fieberbrunn (Gruberau, Obermair, Rosenegg, Aubad, Zentrum) are mentioned with times 08:10-08:14 and 17:44-17:48 but the direction is unclear. Date conflict for the weekend start (04.-08.12. vs 'Fri-Sun 04.-13.12.'). fieberbrunn.com says there is no ski bus Saalbach Hinterglemm to Leogang or Fieberbrunn. No official lat/lon found: timetables, saalbach.com, saalfelden-leogang.com, fieberbrunn.com and viehhofen.at publish stop names only; the Intermaps map has pixel positions on its own SVG, not coordinates. OSM not used (team policy).",
+   "confirm_note": "Stop times are the 08:16 run from Fieberbrunn Bergbahnen in the official 2026/27 table (daily 18.12.26-04.04.27, read 09/12/2026). every_min 90 is a guess: 7 runs a day each way with gaps of 64-146 min, so the app's wait (half of every_min) is an average, not a timetable.",
    "source": "https://www.kitzbueheler-alpen.com/media/skibus-fb-leogang-winter-26-27.pdf"
   },
   {
@@ -693,7 +711,7 @@
    "first": "Mon-Sat 06:00 and Sun/holiday 06:48 (Hinterglemm-direction column); 06:10 Mon-Sat and 06:55 Sun (Zell am See-direction column)",
    "last": "19:55 (Hinterglemm-direction column) and 20:06 (Zell am See-direction column), all day types",
    "frequency": "No headway stated; several departures per hour at some times (individual departures only)",
-   "every_min": null,
+   "every_min": 30,
    "stops": [
     {
      "name": "Zell am See Schüttdorf Gymnasium/HAK",
@@ -823,7 +841,8 @@
     {
      "name": "Saalbach Schönleitenbahn (A/L111)",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:49"
     },
     {
      "name": "Saalbach Reitermühlesiedlung",
@@ -863,7 +882,8 @@
     {
      "name": "Saalbach Schattberg X-Press",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "08:58"
     },
     {
      "name": "Saalbach Siegmundshof",
@@ -898,7 +918,8 @@
     {
      "name": "Hinterglemm Zwölferkogelbahn (L111)",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "09:06"
     },
     {
      "name": "Hinterglemm Stererfeldweg",
@@ -918,7 +939,8 @@
     {
      "name": "Hinterglemm Hochalmbahnen",
      "lat": null,
-     "lon": null
+     "lon": null,
+     "first": "09:08"
     },
     {
      "name": "Hinterglemm Kolling",
@@ -937,8 +959,8 @@
     }
    ],
    "confirm": true,
-   "confirm_note": "Column header to direction mapping of first/last is ambiguous in the flattened text; the 2027 timetable (valid from 13.12.2026, expected) was not found. Toward Zell am See the line continues past Schüttdorf to Saalfelden (Am Postplatz, HTL/HBLA) per the text. Some trips run only on Salzburg school days. No official lat/lon found: timetables, saalbach.com, saalfelden-leogang.com, fieberbrunn.com and viehhofen.at publish stop names only; the Intermaps map has pixel positions on its own SVG, not coordinates. OSM not used (team policy).",
-   "source": "https://www.salzburg-verkehr.at/wp-content/uploads/2025/11/96-680-j26-10.pdf"
+   "confirm_note": "Column header to direction mapping of first/last is ambiguous in the flattened text; the 2027 timetable (valid from 13.12.2026, expected) was not found. Toward Zell am See the line continues past Schüttdorf to Saalfelden (Am Postplatz, HTL/HBLA) per the text. Some trips run only on Salzburg school days. No official lat/lon found: timetables, saalbach.com, saalfelden-leogang.com, fieberbrunn.com and viehhofen.at publish stop names only; the Intermaps map has pixel positions on its own SVG, not coordinates. OSM not used (team policy). 09/12/2026: stop times set from the Saturday 08:22 Zell am See run (Schönleiten 08:49, Schattberg 08:58, Zwölferkogel 09:06, Hochalm 09:08) in the 2026 timetable valid from 03.08.2026 (96-680-j26-40.pdf). The winter 2026/27 table from mid-December was not yet published; ride times are expected to stay similar. every_min 30 is a guess from the roughly half-hourly daytime runs.",
+   "source": "https://salzburg-verkehr.at/wp-content/uploads/2026/07/96-680-j26-40.pdf"
   },
   {
    "id": "vvt-8302",
@@ -1101,8 +1123,8 @@
   {
    "lift": "12er KOGEL I",
    "lift_no": "B1",
-   "stop": "Hinterglemm Zwölferkogelbahn (Talstation)",
-   "lines": "sb-skibus-glemmtal",
+   "stop": "Hinterglemm Zwölferkogelbahn (Talstation);Hinterglemm Zwölferkogelbahn (L111)",
+   "lines": "sb-skibus-glemmtal, pb-680",
    "walk_m": null,
    "confirm": true,
    "source": "https://www.saalbach.com/en/service/info/skibus"
@@ -1128,8 +1150,8 @@
   {
    "lift": "Schönleitenbahn I",
    "lift_no": "I1",
-   "stop": "Saalbach Schönleitenbahn Talstation (Parkplatz)",
-   "lines": "sb-skibus-glemmtal, vh-schoenleiten",
+   "stop": "Saalbach Schönleitenbahn Talstation (Parkplatz);Saalbach Schönleitenbahn (A/L111)",
+   "lines": "sb-skibus-glemmtal, vh-schoenleiten, pb-680",
    "walk_m": null,
    "confirm": true,
    "source": "https://www.viehhofen.at/en/winter/skiing/skibus"
@@ -1137,20 +1159,20 @@
   {
    "lift": "Asitzbahn I",
    "lift_no": "L1",
-   "stop": "Leogang Asitzbahnen (Fieberbrunn-Leogang skibus) / 'Asitz Bahn'",
-   "lines": "",
+   "stop": "Leogang Asitzbahnen;Asitz Bahn",
+   "lines": "fb-leogang-skibus, leo-skibus",
    "walk_m": null,
    "confirm": true,
-   "source": "https://www.saalfelden-leogang.com/Ski-bus-en"
+   "source": "https://www.kitzbueheler-alpen.com/media/skibus-fb-leogang-winter-26-27.pdf"
   },
   {
    "lift": "Steinbergbahn I",
    "lift_no": "L3",
-   "stop": "Leogang Krallerhof/Steinbergbahn (Fieberbrunn-Leogang skibus) / 'Steinberg Bahn'",
-   "lines": "",
+   "stop": "Leogang Krallerhof/Steinbergbahn;Steinberg Bahn",
+   "lines": "fb-leogang-skibus, leo-skibus",
    "walk_m": null,
    "confirm": true,
-   "source": "https://www.saalfelden-leogang.com/Ski-bus-en"
+   "source": "https://www.kitzbueheler-alpen.com/media/skibus-fb-leogang-winter-26-27.pdf"
   },
   {
    "lift": "Streuböden I",

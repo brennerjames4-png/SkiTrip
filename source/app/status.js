@@ -194,6 +194,40 @@ const zermattCervinia={parse:h=>LiveParsers.cervinoImpianti(h),
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>(x.sector||'')+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
+// ---------- Skicircus Saalbach, SkiWelt, Portes du Soleil (9 Dec 2026, waiting for the owner's go-ahead on cadence) ----------
+// All three sources have unclear reuse terms (research terms.md per area: a copyright line, no data licence), so like Les 3 Vallées and
+// Paradiski they are read ONCE A DAY by the trip API only (region.json live.every = "daily"), never from the phone. The trip API's reply
+// carries the reading time. A Closed reading on a day the season calendar says closed changes nothing; an item the source does not list,
+// or lists without a state, keeps the season calendar. Counts are the les3vallees ones (live status where there is one, else the calendar).
+//   saalbach: saalbach.com Lifts and Pistes, matched by the official code (lift A1…, piste number from the map's "Run 161a" name)
+//   skiwelt: skiwelt.at's facility feed, lifts by number, runs by number + name
+//   pds: the six Portes du Soleil resort pages (not Les Gets: no winter list yet), matched by sector + name (match3v, cfg.valleys)
+const viaApiDaily=async()=>{const r=NAT&&window.Capacitor.Plugins.CapacitorHttp?await postNative({action:'lift_status',region:REG.slug}):LIVE_SERVER?await api('lift_status',{region:REG.slug}):null;
+ if(!r)throw new Error('no live source on the website yet');const items=liveRows(r);items.readAt=r.at;return items};
+function dailyResult(m,items,label){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map();
+ m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x))});
+ m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'})});
+ liftObjs.forEach((o,i)=>{const v=lifts.get(i);c.lifts[1]++;if(v?v.open:liftOpen(o.L,day))c.lifts[0]++});
+ const rep=new Map();runs.forEach(o=>{if(!o.r.n||(typeof isShared==='function'&&isShared(o.r)))return;const k=runKey(o.r),p=rep.get(k);if(!p||o.r.L>p.r.L)rep.set(k,o)});
+ rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
+ c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(label);
+ return{lifts,runs:rs,counts:c}}
+const saalbachLive={parse:h=>LiveParsers.saalbach(h),fetch:viaApiDaily,
+ match(items){const m=LiveParsers.matchSaalbach(items,liftObjs.map((o,i)=>({i,no:o.L.no})),runs.filter(o=>o.r.n).map(o=>({i:o.i,name:o.r.n})));
+  return dailyResult(m,items,x=>(x.route?'route ':x.kind==='lifts'?'':'piste ')+x.no)}};
+const skiweltLive={parse:j=>[...LiveParsers.skiwelt(j,'lifts')],fetch:viaApiDaily,
+ match(items){const m=LiveParsers.matchSkiwelt(items,liftObjs.map((o,i)=>({i,no:o.L.no})),runs.filter(o=>o.r.n).map(o=>({i:o.i,no:o.r.no,name:o.r.n})));
+  return dailyResult(m,items,x=>(x.no?x.no+' ':'')+x.name)}};
+const pdsLive={parse:h=>LiveParsers.pds(h),fetch:viaApiDaily,
+ match(items,cfg){const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
+   ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
+  return dailyResult(m,items,x=>x.valley+': '+x.name)}};
+// Gudauri: MTA's portal feed (mta.ski /api/operations-inventory), once a day after 10:15 Tbilisi through the trip API, matched by name (match3v; one
+// empty sector for the whole area, so the two KOBI gondola rows match the one Kobi lift when they agree).
+const mtaLive={parse:j=>LiveParsers.mta(j,REG.tz),fetch:viaApiDaily,
+ match(items,cfg){const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
+   ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
+  return dailyResult(m,items,x=>x.name)}};
 
 // area: obertauern
 // ---------- obertauern.com (Obertauern: the tourist board's lift table, 26 lifts, open or closed per lift; no hours, no runs) ----------
@@ -253,7 +287,7 @@ const verbier4vallees={urls:['https://verbier4vallees.ch/en/useful-information/l
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>x.valley+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,odhdss,soelden,verbier4vallees};
+const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,odhdss,soelden,verbier4vallees,saalbach:saalbachLive,skiwelt:skiweltLive,pds:pdsLive,mta:mtaLive};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]&&(LIVE_CFG.adapter!=='odhdss'||(LIVE_CFG.regionIds&&LIVE_CFG.regionIds.length))?LIVE_ADAPTERS[LIVE_CFG.adapter]:null; // odhdss needs the area's own regionIds: an area that names it without them (Sella Ronda) stays without live status, it never reads another area's region
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];

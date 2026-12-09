@@ -27,6 +27,15 @@
   "start": "2026-12-03",
   "end": "2027-04-04"
  },
+ "avalanche": {
+  "source": [
+   "euregio"
+  ],
+  "regionIds": [
+   "AT-07-17-02",
+   "AT-07-06"
+  ]
+ },
  "weather": {
   "lat": 47.4650179,
   "lon": 12.2041746,
@@ -163,6 +172,14 @@
    12.19
   ]
  ],
+ "live": {
+  "adapter": "skiwelt",
+  "source": "https://www.skiwelt.at/en/lift-status-winter.html",
+  "credit": "SkiWelt Wilder Kaiser – Brixental (skiwelt.at)",
+  "every": "daily",
+  "after": "09:30",
+  "minItems": 250
+ },
  "areas": [
   {
    "name": "Brixen im Thale",
@@ -257,7 +274,7 @@
    "resort": "Westendorf (incl. Ki-West)"
   }
  ],
- "seasonNote": "Season 5 Dec 2026 to 29 Mar 2027 on SkiWelt's lift list; Ellmau and Going lifts already run from 3 Dec, and Ellmau runs until 4 Apr 2027. Lifts open in stages as snow allows. Live lift and run status is not shown for SkiWelt yet: the map shows season dates and each lift's published hours.",
+ "seasonNote": "Season 5 Dec 2026 to 29 Mar 2027 on SkiWelt's lift list; Ellmau and Going lifts already run from 3 Dec, and Ellmau runs until 4 Apr 2027. Lifts open in stages as snow allows. Live lift and run status comes from SkiWelt's own lift and slope lists, checked once a day after 09:30; lifts and runs it doesn't list keep the season dates and published hours.",
  "dataNotes": "Lifts and runs are OpenStreetMap geometry. Lift and run names, numbers, colours, lengths, hours and seasons follow SkiWelt's official lift and run lists (skiwelt.at, skimap.skiwelt.at); SkiWelt numbers each run after its lift, so several runs can share a number. Lift altitudes come from the terrain model (only the Salvistabahn gondola, 30, has published station heights), so they are approximate. Run lengths without an official figure are measured on the map (≈). Kelchsau's practice conveyor (36), the Mühlbichl practice area in Söll and a few magic carpets are not on the map (not in OpenStreetMap). KitzSki (Kirchberg) and Ski Juwel (Wildschönau) runs inside the map box are left out: they are separate ski areas. Terrain is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Many huts open with the lifts, so call ahead.",
  "bookingTowns": [
   {

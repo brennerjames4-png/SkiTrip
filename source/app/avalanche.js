@@ -91,7 +91,7 @@ const Avalanche=(()=>{
    credit:'Avalanche bulletin: WSL Institute for Snow and Avalanche Research SLF (www.slf.ch), CC BY 4.0, shown unchanged; not endorsed by them.'}};
  // names for regions a feed gives without one (the EAWS aggregate's French massifs; names as regions.avalanches.org gives them).
  // FR-03 Chamonix (all four areas), FR-12 Alpe d'Huez: docs/areas-west/AVALANCHE.md
- const RNAME={'FR-06':'Haute-Tarentaise','FR-09':'Maurienne','FR-10':'Vanoise','FR-11':'Haute-Maurienne','FR-03':'Mont-Blanc','FR-12':'Grandes-Rousses'};
+ const RNAME={'FR-01':'Chablais','FR-06':'Haute-Tarentaise','FR-09':'Maurienne','FR-10':'Vanoise','FR-11':'Haute-Maurienne','FR-03':'Mont-Blanc','FR-12':'Grandes-Rousses'};
  const srcList=s=>Array.isArray(s)?s:s?[s]:[];
  // which of the area's listed feeds covers a region ID (Arlberg uses two, Ischgl–Samnaun euregio + slf): the one whose `ids`
  // own it, else null = no bulletin for that region (fail closed: the area shows "No current avalanche bulletin")

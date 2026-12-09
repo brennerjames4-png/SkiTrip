@@ -191,6 +191,82 @@ function matchZC(items,lifts,runs,cfg){cfg=cfg||{};const nrm=s=>String(s==null?'
   if(h){out.runs.set(r.i,h);out.used.add(h)}});
  return out}
 
+// Skicircus Saalbach Hinterglemm Leogang Fieberbrunn: https://www.saalbach.com/en/live-info/lifts-and-pistes (server-rendered; checked 9 Dec 2026).
+// div#lifte (lifts) then div#pisten (pistes, then a "ski routes" group headed by span.state-tour). One div.info-row.fz20 per item: the state
+// icon (state-open "operating" / state-close "closed" / state-inactive "no status") and a cell whose first <span> is the official code
+// (lifts A1…L13, pistes 161a, routes 4a; a route's code can follow an empty <span>), the lift name after it. Open/closed only: no hours.
+// Not the Intermaps feed behind the map (robots.txt disallows it). Rows {src:'saalbach', kind, route, no, name, open, state}.
+function saalbach(html){const h=String(html||''),out=[],a=h.indexOf('id="lifte"'),b=h.indexOf('id="pisten"');if(a<0||b<a)return out;
+ let e=h.indexOf('id="alpincard"',b);if(e<0)e=h.length;
+ [['lifts',h.slice(a,b)],['slopes',h.slice(b,e)]].forEach(([kind,s])=>{let route=false;
+  for(const t of s.split(/<div class="info-row/).slice(1)){
+   if(/^--head/.test(t)){route=/state-tour/.test(t.slice(0,200));continue}
+   if(!/^ fz20/.test(t))continue;
+   const st=/state-open/.test(t)?'open':/state-close/.test(t)?'closed':/state-inactive/.test(t)?'none':'',c=t.match(/col-xs-(?:10|8)">([\s\S]*?)<\/div>/);if(!c)continue;
+   const sp=c[1].match(/<span[^>]*>([^<]*)<\/span>([\s\S]*)$/);let no=sp?un(sp[1]):'',name=sp?un(sp[2]):un(c[1]);
+   if(!no){const m=name.match(/^(\S+)\s*(.*)$/);if(m){no=m[1];name=m[2]}}
+   if(!no)continue;
+   out.push({src:'saalbach',kind,route:kind==='slopes'&&route,no,name:kind==='lifts'?name:'',open:st==='open'?true:st==='closed'?false:null,state:st,hrs:''})}});
+ return out}
+// Matching for the Skicircus (pure): lifts [{i, no}] by the official code; runs [{i, name}] by the code in the map's run name ("Run 161a" -> piste
+// 161a, "Ski route 4a" -> ski route 4a), pistes and ski routes kept apart (40a is both a black piste and a ski route). A code listed twice in
+// one group with different states is left out.
+function matchSaalbach(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),used:new Set()},key=(k,no)=>k+'|'+String(no).toLowerCase(),idx=new Map();
+ items.forEach(x=>{const k=key(x.kind==='lifts'?'L':x.route?'S':'P',x.no);if(!idx.has(k))idx.set(k,[]);idx.get(k).push(x)});
+ const pick=k=>{const c=idx.get(k);if(!c||!c.length||c.some(x=>x.open!==c[0].open))return null;c.forEach(x=>out.used.add(x));return c[0]};
+ lifts.forEach(o=>{if(o.no==null||o.no==='')return;const x=pick(key('L',o.no));if(x)out.lifts.set(o.i,x)});
+ runs.forEach(o=>{const m=String(o.name||'').match(/^(Run|Ski route)\s+(\d+[a-z]?)$/i);if(!m)return;const x=pick(key(/^ski/i.test(m[1])?'S':'P',m[2]));if(x)out.runs.set(o.i,x)});
+ return out}
+
+// SkiWelt Wilder Kaiser – Brixental: skiwelt.at's own facility feed (the JSON its lift and slope status pages load; robots.txt allows /webapi/):
+// .../FacilityApi/List.api&…&typeIDs=1 (lifts, 83) and typeIDs=2&pageSize=300 (runs, 227). Items {number, title, location, state: opened|closed,
+// facilityTypeIdentifier, operatingTimes}; meta.lastUpdate. Lift numbers are unique; run numbers are not (one number can be a run and its
+// variants), so runs are matched by number + name. Rows {src:'skiwelt', kind, no, name, area, open, state, type}.
+function skiwelt(body,kind){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ return((j&&j.items)||[]).map(it=>({src:'skiwelt',kind,no:String(it.number==null?'':it.number).trim(),name:un(it.title),area:it.location||'',
+  open:it.state==='opened'?true:it.state==='closed'?false:null,state:String(it.state||''),hrs:'',type:it.facilityTypeIdentifier||''}))}
+// Matching for SkiWelt (pure): lifts [{i, no}] by number; runs [{i, no, name}] by number + name (accents, case and punctuation ignored), else by
+// name alone where the feed has that name once. Rows with the same key and different states are left out (no guess).
+function matchSkiwelt(items,lifts,runs){const nrm=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),
+ out={lifts:new Map(),runs:new Map(),used:new Set()},add=(m,k,x)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(x)},L=new Map(),NN=new Map(),N=new Map();
+ items.forEach(x=>{if(x.kind==='lifts'){if(x.no)add(L,x.no.toLowerCase(),x)}else{add(NN,x.no.toLowerCase()+'|'+nrm(x.name),x);add(N,nrm(x.name),x)}});
+ const one=c=>c&&c.length&&c.every(x=>x.open===c[0].open)?c:null;
+ lifts.forEach(o=>{if(o.no==null||o.no==='')return;const c=one(L.get(String(o.no).toLowerCase()));if(c&&c.length===1){out.lifts.set(o.i,c[0]);out.used.add(c[0])}});
+ runs.forEach(o=>{if(!o.name)return;const no=o.no==null?'':String(o.no).toLowerCase();let c=one(NN.get(no+'|'+nrm(o.name)));
+  if(!c){const g=N.get(nrm(o.name));if(g&&g.length===1)c=g}
+  if(c){out.runs.set(o.i,c[0]);c.forEach(x=>out.used.add(x))}});
+ return out}
+
+// Portes du Soleil: the Portes du Soleil association's per-resort pages, en.portesdusoleil.com/in-winter/openings-slopes-and-lifts/<page>/
+// (server-rendered; robots.txt allows them; checked 9 Dec 2026). Per sector a card (span.sector-name) with groups "Slopes", "Ski lifts",
+// "Liaisons" (span.title in div.sector-sub-header), one li.item per row: span.title (name; lifts start with a type word "Td6", "Tsd",
+// "Tk"…; Swiss lifts and runs start with their official number), div.horaires (today's hours, only while open), span.status open|closed|
+// prepare ("Coming soon"). Slopes carry data-color. prepare is read as NO INFORMATION (null), not as open or closed: before the season it is
+// on every run although the sector counter can count those runs as open (Super Châtel "23/23" on 9 Dec 2026 with every row "Coming soon"),
+// so its meaning on a season day is not known yet. Liaison rows (resort-to-resort links) are not returned. The Swiss pages' sector names
+// ("Remontees champery", "Pistes champery") lose the first word, so lifts and runs of one resort share a sector ("champery").
+// Rows {src:'pds', kind, valley, no, name, open, state, hrs, diff}.
+const PDS_LIFT=/^(?:td\d|ts\d|tsd|ts|tk|tph|tlc|tc|tapis(?:\s+de)?)\s+/i;
+function pds(html){const h=String(html||''),out=[],marks=[...h.matchAll(/class="sector-name">([^<]*)<|sector-sub-header"><span class="title">([^<]*)<|<li class="item"/g)];let valley='',grp='';
+ marks.forEach((m,k)=>{if(m[1]!==undefined){valley=un(m[1]).replace(/^(remontees|pistes|liaisons)\s+/i,'');grp='';return}if(m[2]!==undefined){grp=un(m[2]);return}
+  const kind=grp==='Ski lifts'?'lifts':grp==='Slopes'?'slopes':null;if(!kind||!valley)return;
+  const seg=h.slice(m.index,k+1<marks.length?marks[k+1].index:h.length),t=seg.match(/<span class="title">([^<]*)</),st=(seg.match(/<span class="status ([a-z]+)/)||[])[1]||'';if(!t)return;
+  let name=un(t[1]),no='';const n=name.match(/^(\d+[a-z]?)\s+(.*)$/i);if(n){no=n[1];name=n[2]}if(kind==='lifts')name=name.replace(PDS_LIFT,'');
+  const c=(seg.match(/data-color="(\w+)"/)||[])[1]||'',open=st==='open'?true:st==='closed'?false:null;
+  out.push({src:'pds',kind,valley,no,name,open,state:st,hrs:open?hrsOf(un((seg.match(/<div class="horaires">([\s\S]*?)<\/div>/)||[])[1]||'')):'',diff:{green:'G',blue:'B',red:'R',black:'K'}[c]||''})});
+ return out}
+
+// Gudauri: the operator MTA's own portal (mta.ski, "website is in testing mode"), JSON at /api/operations-inventory?slug=gudauri-kobi&locale=en,
+// found 09/12/2026 (robots.txt: Allow /). {state, assets:[{assetId, name, type: lift|trail, liftType, difficulty, effectiveStatus, reason,
+// lastVerifiedAt, operatingFrom, operatingTo}]}: 21 lifts and 41 trails, all CLOSED (PLANNED_OPEN_CLOSE) before the 20/12/2026 opening.
+// Only CLOSED was seen: a status starting OPEN is read as open, CLOSED as closed, anything else as no information. Hours are today's
+// operatingFrom / operatingTo in Tbilisi time. Rows {src:'mta', kind, id, name, open, state, hrs, type, diff}.
+const MTA_T={gondola:'g',chairlift:'c','drag-lift':'s','magic-carpet':'m'},MTA_D={green:'G',easy:'B',blue:'B',medium:'R',red:'R',black:'K',difficult:'K'};
+function mta(body,tz){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ const hm=s=>{if(!s)return'';try{return new Intl.DateTimeFormat('en-GB',{timeZone:tz||'Asia/Tbilisi',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(s))}catch(e){return''}};
+ return((j&&j.assets)||[]).filter(a=>a&&(a.type==='lift'||a.type==='trail')).map(a=>{const st=String(a.effectiveStatus||''),open=/^OPEN/i.test(st)?true:/^CLOSED/i.test(st)?false:null;
+  return{src:'mta',kind:a.type==='lift'?'lifts':'slopes',id:String(a.assetId||''),valley:'',name:un(a.name),open,state:st,hrs:open&&a.operatingFrom&&a.operatingTo?hm(a.operatingFrom)+' - '+hm(a.operatingTo):'',type:MTA_T[a.liftType]||'',diff:MTA_D[String(a.difficulty||'').toLowerCase()]||''}})}
+
 
 // area: obertauern
 // Obertauern: https://www.obertauern.com/en/winter/lift-systems.html (Tourismusverband Obertauern, server-rendered TYPO3 table "Obertauern Daten", no timestamp, no hours).
@@ -275,5 +351,5 @@ function matchV4V(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),us
  (runs||[]).forEach(r=>{const c=(rs.get(v4vNm(r.name))||[]).filter(x=>v4vOk(x.diff,r.diff)),x=c.find(y=>y.diff!=='C')||c[0];if(x){out.runs.set(r.i,x);out.used.add(x)}});
  return out}
 
-return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
+return{mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;
