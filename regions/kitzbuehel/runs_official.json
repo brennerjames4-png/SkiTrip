@@ -1,0 +1,531 @@
+{
+ "_doc": "Official run lengths (metres) from research/runs_official.json (the lift companies' own run lists), keyed by area + official number where the area numbers its runs, else area + name. Built by build_region.py.",
+ "stopWords": [
+  "skiweg",
+  "skiroute",
+  "variante",
+  "piste",
+  "abfahrt",
+  "talabfahrt",
+  "run",
+  "skiroute"
+ ],
+ "runs": [
+  {
+   "area": "KitzSki",
+   "no": 41,
+   "name": "Gaisberg",
+   "len": 2000
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Übungswiese Reith I",
+   "len": 300
+  },
+  {
+   "area": "KitzSki",
+   "no": 16,
+   "name": "Streiteck",
+   "len": 3550
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Jufen-Steilhang",
+   "len": 450
+  },
+  {
+   "area": "KitzSki",
+   "no": 17,
+   "name": "Powder Heaven",
+   "len": 1000
+  },
+  {
+   "area": "KitzSki",
+   "no": 18,
+   "name": "Sonnenrast",
+   "len": 1300
+  },
+  {
+   "area": "KitzSki",
+   "no": 19,
+   "name": "Kapellenabfahrt",
+   "len": 1500
+  },
+  {
+   "area": "KitzSki",
+   "no": 20,
+   "name": "Asten",
+   "len": 6350
+  },
+  {
+   "area": "KitzSki",
+   "no": 21,
+   "name": "Streif-Familienabfahrt",
+   "len": 7800
+  },
+  {
+   "area": "KitzSki",
+   "no": 21,
+   "name": "Walde",
+   "len": 1300
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Waldehang",
+   "len": 350
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Seidlalmhang",
+   "len": 350
+  },
+  {
+   "area": "KitzSki",
+   "no": 22,
+   "name": "Kampen",
+   "len": 3850
+  },
+  {
+   "area": "KitzSki",
+   "no": 23,
+   "name": "Griesalm",
+   "len": 3450
+  },
+  {
+   "area": "KitzSki",
+   "no": 24,
+   "name": "Jufen",
+   "len": 900
+  },
+  {
+   "area": "KitzSki",
+   "no": 25,
+   "name": "Fleck",
+   "len": 8450
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Fleck",
+   "len": 350
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Kaser-Fleck",
+   "len": 1200
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Ochsalm Tal bis Maierl Tal",
+   "len": 1950
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Kaser-Krin",
+   "len": 1150
+  },
+  {
+   "area": "KitzSki",
+   "no": 27,
+   "name": "Brunn",
+   "len": 2300
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Brunn",
+   "len": 2200
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Brunn-Steilhang",
+   "len": 500
+  },
+  {
+   "area": "KitzSki",
+   "no": 28,
+   "name": "Silberstube",
+   "len": 1450
+  },
+  {
+   "area": "KitzSki",
+   "no": 29,
+   "name": "Kasereck",
+   "len": 1750
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Kasereck",
+   "len": 1000
+  },
+  {
+   "area": "KitzSki",
+   "no": 30,
+   "name": "Pengelstein II",
+   "len": 4800
+  },
+  {
+   "area": "KitzSki",
+   "no": 32,
+   "name": "Hieslegg",
+   "len": 3200
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Hieslegg",
+   "len": 650
+  },
+  {
+   "area": "KitzSki",
+   "no": 33,
+   "name": "Giggling",
+   "len": 6000
+  },
+  {
+   "area": "KitzSki",
+   "no": 34,
+   "name": "Pengelstein-Süd",
+   "len": 11400
+  },
+  {
+   "area": "KitzSki",
+   "no": 36,
+   "name": "Hahnenkamm",
+   "len": 2100
+  },
+  {
+   "area": "KitzSki",
+   "no": 37,
+   "name": "Melkalm",
+   "len": 2400
+  },
+  {
+   "area": "KitzSki",
+   "no": 38,
+   "name": "Direttissima",
+   "len": 2500
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Direttissima-Griesalm",
+   "len": 300
+  },
+  {
+   "area": "KitzSki",
+   "no": 39,
+   "name": "Obwiesen",
+   "len": 1400
+  },
+  {
+   "area": "KitzSki",
+   "no": 40,
+   "name": "Kaser Nord",
+   "len": 1850
+  },
+  {
+   "area": "KitzSki",
+   "no": 43,
+   "name": "Ochsalm",
+   "len": 2900
+  },
+  {
+   "area": "KitzSki",
+   "no": 55,
+   "name": "Hochsaukaser",
+   "len": 1200
+  },
+  {
+   "area": "KitzSki",
+   "no": 56,
+   "name": "Schwarzkogel",
+   "len": 3850
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Verbindung - Rasmusleiten",
+   "len": 450
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Übungswiese Aschau",
+   "len": 250
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Übungswiese Kirchberg",
+   "len": 500
+  },
+  {
+   "area": "KitzSki",
+   "no": 60,
+   "name": "Wagstätt",
+   "len": 5250
+  },
+  {
+   "area": "KitzSki",
+   "no": 61,
+   "name": "Talsen",
+   "len": 2050
+  },
+  {
+   "area": "KitzSki",
+   "no": 62,
+   "name": "Bärenbadkogel I",
+   "len": 2000
+  },
+  {
+   "area": "KitzSki",
+   "no": 63,
+   "name": "Bärenbadkogel II",
+   "len": 1200
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Verbindung Bärenbadkogel I + II",
+   "len": 2300
+  },
+  {
+   "area": "KitzSki",
+   "no": 65,
+   "name": "Bärenbadkogel-Nord",
+   "len": 3800
+  },
+  {
+   "area": "KitzSki",
+   "no": 66,
+   "name": "Jägerwurz",
+   "len": 2800
+  },
+  {
+   "area": "KitzSki",
+   "no": 67,
+   "name": "Wurzhöhe-Süd",
+   "len": 2900
+  },
+  {
+   "area": "KitzSki",
+   "no": 68,
+   "name": "Trattenbach",
+   "len": 2800
+  },
+  {
+   "area": "KitzSki",
+   "no": 69,
+   "name": "Rettenstein",
+   "len": 950
+  },
+  {
+   "area": "KitzSki",
+   "no": 70,
+   "name": "Resterhöhe",
+   "len": 3750
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Resterhöhe/ Resterkogel",
+   "len": 1050
+  },
+  {
+   "area": "KitzSki",
+   "no": 71,
+   "name": "Resterkogel",
+   "len": 750
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Resterkogel - Hanglalm",
+   "len": 1200
+  },
+  {
+   "area": "KitzSki",
+   "no": 72,
+   "name": "Hanglalm",
+   "len": 1900
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Hanglalm",
+   "len": 650
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Hanglalm - Resterkogel",
+   "len": 1000
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Hanglalm - Hartkaser",
+   "len": 1000
+  },
+  {
+   "area": "KitzSki",
+   "no": 73,
+   "name": "Hartkaser",
+   "len": 2200
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Verbindung - Hanglalm",
+   "len": 600
+  },
+  {
+   "area": "KitzSki",
+   "no": 74,
+   "name": "Hartkaser",
+   "len": 1900
+  },
+  {
+   "area": "KitzSki",
+   "no": 75,
+   "name": "Zweitausender",
+   "len": 2300
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Zweitausender",
+   "len": 1950
+  },
+  {
+   "area": "KitzSki",
+   "no": 76,
+   "name": "Pass Thurn Direktabfahrt",
+   "len": 5900
+  },
+  {
+   "area": "KitzSki",
+   "no": 77,
+   "name": "Breitmoos",
+   "len": 3350
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Verbindung - Hausleiten",
+   "len": 500
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Verbindung - Resterhöhe",
+   "len": 750
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Verbindung - Resterkogel",
+   "len": 650
+  },
+  {
+   "area": "KitzSki",
+   "no": null,
+   "name": "Verbindung - Trattenbach",
+   "len": 690
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 1,
+   "name": "Brunellenfeld",
+   "len": 2900
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 2,
+   "name": "Lärchenhang",
+   "len": 950
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": null,
+   "name": "Pletzerwald",
+   "len": 4200
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 3,
+   "name": "Hagstein",
+   "len": 5100
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 4,
+   "name": "Raintal",
+   "len": 1350
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": null,
+   "name": "Raintal",
+   "len": 750
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 5,
+   "name": "Unterberg",
+   "len": 2900
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 6,
+   "name": "Horn-Standard",
+   "len": 2900
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 11,
+   "name": "Hornköpfl direkt",
+   "len": 1250
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 12,
+   "name": "Rote Teufel Trainingsstrecke",
+   "len": 800
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 13,
+   "name": "Hornköpfl-Süd",
+   "len": 1200
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 14,
+   "name": "Hornköpfl",
+   "len": 1400
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": 15,
+   "name": "Eggl",
+   "len": 700
+  },
+  {
+   "area": "Kitzbüheler Horn",
+   "no": null,
+   "name": "Verbindung - Trattalmmulde",
+   "len": 250
+  }
+ ]
+}

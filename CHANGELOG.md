@@ -3,6 +3,16 @@
 One entry per release, newest first. The number is in `source/app/version.json` and shows at the bottom of the profile
 page (the person button). How to number a release: `docs/RELEASING.md`.
 
+## 2.2 · date set at go-live · iPhone build 5
+
+Ten more ski areas, built hidden (each switched on by its database row, one at a time), and the shared code they needed.
+
+- New areas: Obertauern, Kitzbühel, Sölden, Zell am See–Kaprun, Cortina d'Ampezzo, Grandvalira, Alpe d'Huez, Verbier 4 Vallées, Chamonix, Bansko (Andorra and Bulgaria join the country filter).
+- Avalanche bulletins from LWD Salzburg (at-05) and AINEVA Veneto (IT-34); Météo-France region names for Mont-Blanc (FR-03) and Grandes-Rousses (FR-12); Andorra and Bulgaria say "not rated".
+- Live lift status adapters for Obertauern, Kitzbühel, Sölden, Cortina (Open Data Hub) and Verbier 4 Vallées (each only once the owner allows it).
+- Terrain: BEV 1 m (Austria), IGN + swissALTI3D composite (Chamonix); piste schemes for Andorra and Bulgaria.
+- App feature level 5: older apps are asked to update for Obertauern, Kitzbühel, Zell am See–Kaprun and Cortina (the new avalanche sources).
+
 ## 2.1 · 7 Dec 2026 · iPhone build 4
 
 Five more ski areas (each switched on by its database row, one at a time), and the shared code they needed.

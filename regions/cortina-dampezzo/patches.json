@@ -1,0 +1,44 @@
+{
+ "_doc": "Corrections. build_region.py applies nameRuns, removeRuns, forceFlipLifts, extendLift, renameRuns (see ski-arlberg/patches.json).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 909088241,
+   "name_osm": "Cinque",
+   "why": "a short chain of OSM pistes (Uno, Quattro, Cinque) with the Col Tondo chair and platter at Cortina town: none is on the official lists or in the Open Data Hub: not part of the network"
+  },
+  {
+   "osm": 909120044,
+   "name_osm": "Quattro",
+   "why": "same chain as Cinque (Col Tondo): not on any official list"
+  },
+  {
+   "osm": 924137987,
+   "name_osm": "Uno",
+   "why": "same chain as Cinque (Col Tondo): not on any official list"
+  },
+  {
+   "osm": 909087148,
+   "name_osm": "",
+   "why": "piste of the OSM Col Tondo platter, not on any official list"
+  }
+ ],
+ "renameRuns": [
+  {
+   "osm": 295883802,
+   "name": "Faloria Normale",
+   "why": "OSM typo \"Faloriai Normale\" (official 60 Faloria Normale)"
+  },
+  {
+   "osm": 767865776,
+   "name": "Colfiere – Cortina (ski way)",
+   "why": "OSM names this way \"Taiarezze\" with ref 96, which are an Auronzo run name and number (ODH 96 Taiarezze, skiresort 57); it joins Colfiere to the Cortina base of the Freccia nel Cielo: neutral name, official name unconfirmed (candidates Stries 44 or Skiweg Rumerlo 45)"
+  },
+  {
+   "osm": 99343073,
+   "name": "Colfiere – Cortina (ski way)",
+   "why": "same as 767865776"
+  }
+ ]
+}
