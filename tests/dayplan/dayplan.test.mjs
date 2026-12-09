@@ -287,7 +287,7 @@ test('planDay: lift hours and waits are obeyed exactly', () => {
   // a beginner has only the Blue Chair: the day ends with it, and the plan says so
   const b = DP.planDay(base({ level: 'beginner', startTime: '08:00' }), ctx);
   assert.ok(b.steps.filter(s => s.kind === 'lift').every(s => s.ref === 0 && s.t0 <= H(11.5)));
-  assert.ok(b.warnings.some(w => /^Only \d+ min of skiing fits|^Beginner terrain here is small/.test(w)), b.warnings.join(' | '));
+  assert.ok(b.warnings.some(w => /^Only \d+ min of skiing fits|^Beginner terrain here is small|practice laps/.test(w)), b.warnings.join(' | '));
 });
 
 test('planDay: live closures are obeyed; no level-safe way says so', () => {
@@ -368,11 +368,18 @@ test('off-piste ideas: only Advanced Plus + ticked + allowOffPiste; information 
 
 // ---------- variety: lap caps, zone moves, shorter days ----------
 test('lap caps: no loop more than 6 times (fewer for short loops), repeats cost more each time; a small zone gives a shorter day, said so', () => {
+  // the fixture's only beginner loop: practice laps (owner question 8, first version): sessions of laps with a rest between,
+  // at most 12 laps of one loop, and the plan says why one run is lapped
   const p = DP.planDay(base({ level: 'beginner', dayType: 'big' }), area().ctx);
   const laps = p.cards.filter(c => c.key).length;
-  assert.ok(p.laps.maxLoop <= 6 && p.laps.maxLift <= 8, JSON.stringify(p.laps));
-  assert.ok(laps <= 8, `${laps} laps of the only beginner loop`);
-  assert.ok(p.warnings.some(w => /^Beginner terrain here is small: this is a shorter day \(\d+ min of skiing, \d+ min on lifts\) rather than more laps of the same runs\./.test(w)), p.warnings.join(' | '));
+  assert.ok(p.laps.practice >= 1 && p.laps.maxLoop <= 12 && p.laps.maxLift <= 14, JSON.stringify(p.laps));
+  assert.ok(laps <= 12, `${laps} laps of the only beginner loop`);
+  assert.ok(p.steps.some(s => s.kind === 'break' && s.note === 'rest between practice laps'), 'a rest between sessions');
+  assert.ok(p.warnings.some(w => /^Beginner terrain here is small: .+ is the only beginner loop near you that comes back to a lift, so the plan does practice laps with a 20-min rest between sessions \(at most \d+ laps of one run\) and then stops: this is a shorter day \(\d+ min of skiing, \d+ min on lifts\)\./.test(w)), p.warnings.join(' | '));
+  // the minutes in the line are the plan's own totals (VERIFY R3-7 minor)
+  { const m = p.warnings.join(' ').match(/\((\d+) min of skiing, (\d+) min on lifts\)/); assert.ok(m && +m[1] === p.totals.skiMin && +m[2] === p.totals.liftMin, `${m} vs ${JSON.stringify(p.totals)}`) }
+  // an intermediate never gets practice laps
+  assert.equal(DP.planDay(base({ level: 'intermediate', dayType: 'big' }), area().ctx).laps.practice, 0);
   assert.ok(!p.warnings.some(w => /^Only \d+ min/.test(w)), 'the reason is the small terrain, not the generic one');
   // two loops of similar value: variety wins (the planner alternates instead of lapping one)
   const i = DP.planDay(base({ level: 'intermediate', dayType: 'classic' }), area().ctx);
@@ -461,7 +468,7 @@ test('S1/S5/S9/S4/S3: cards name every lift and every run skied a minute or more
     // laps the Verifier's way: each lift up and the named runs after it until the next lift (ways to lunch and home included)
     const K = new Map(); let cur = null; const lap = () => { if (cur && cur.size) { const k = [...cur].sort().join('+'); K.set(k, (K.get(k) || 0) + 1) } };
     for (const x of p.steps) { if (x.kind === 'lift') { lap(); cur = x.dn ? null : new Set([`L${x.ref}`]); continue } if (cur && x.kind === 'run') x.runs.forEach(r => cur.add(r)) }
-    lap(); assert.ok(Math.max(0, ...K.values()) <= 6, `${w}: a lap ${Math.max(...K.values())} times`);
+    lap(); assert.ok(Math.max(0, ...K.values()) <= (p.laps.practice ? 12 : 6), `${w}: a lap ${Math.max(...K.values())} times`);
     // S3: a move to new slopes never rides a lift down to ride it straight back up (lunch down the valley may)
     const inMove = j => p.cards.some(c => (c.zone || c.transfer) && j >= c.from && j < c.to);
     p.steps.forEach((x, j) => { if (x.kind === 'lift' && x.dn && inMove(j)) { const up = p.steps.findIndex((y, k) => k > j && y.kind === 'lift' && y.ref === x.ref && !y.dn);

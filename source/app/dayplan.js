@@ -62,6 +62,10 @@ const DayPlan=(()=>{
  // variety (Lead review 3 Dec: an instructor moves a beginner on rather than lapping one lift all day)
  const loopCap=D=>D.t<90?3:D.t<240?4:6;   // laps of one loop (lift + the same way down) a day; fewer for very short loops
  const LIFT_EXTRA=2;        // laps of one lift a day: its longest loop's cap + 2 (a lift with two ways down)
+ // practice laps (owner question 8, first version, GUESS: 4 more laps per session, 2 sessions, 20-min rest): a beginner whose
+ // loops are all at their cap and who has no richer zone to move to (Campiglio Bamby, Grual) gets another session of laps
+ // after a rest rather than a day that ends at 09:30. At most 4 + 2 x 4 = 12 laps of one loop (3 + 8 = 11 for very short ones)
+ const NURSE_LAPS=4,NURSE_SESSIONS=2,NURSE_REST=1200,NURSE_MAX=12;   // and never more than 12 laps of one loop (14 rides of one lift)
  const SMALL_ZONE=[1500,4000,4000,4000];
  const ZONE_CAP=30000;   // liftsFor zone: m of runs counted at most (a default start only needs to tell pockets from the main terrain)   // m of level-safe runs still to ski "here" (by level): below it, look for a richer zone elsewhere
  const ZONE_T=3600;         // a zone move takes at most 60 min (lifts up or down, level-safe runs, walks, buses)
@@ -380,11 +384,11 @@ const DayPlan=(()=>{
      if(overCap(st,w.steps)){why.cap++;continue}
      // near lunch, once a loop or lift is at its cap: a hut reachable now (inside the caps and the lunch window) must still be
      // reachable after this loop (else the way to lunch would be one lap too many)
-     if(lunchKind&&lunchKind!=='packed'&&!st.lunch&&w.t>=A.tL-7200&&atCap(s2.steps)){if(lok===undefined)lok=doLunch(clone(st));if(lok&&!doLunch(clone(s2))){why.lunch++;continue}}
+     if(lunchKind&&lunchKind!=='packed'&&!st.lunch&&w.t>=A.tL-7200&&atCap(s2.steps,s2)){if(lok===undefined)lok=doLunch(clone(st));if(lok&&!doLunch(clone(s2))){why.lunch++;continue}}
      // near the end (or when strict): the real way home from here, which must not lap a loop or lift past its cap either
      // (also for a loop that ends 20+ min from the finish after lunch: its way home mustn't add a long walk, S4; and once a
      // loop or lift is at its cap: the way home mustn't be one lap too many)
-     if(canFin(c.end)&&(strict||w.t+est>deadline-5400||(st.lunch&&est>1200)||atCap(s2.steps))){const f=finishLeg(c.end,w.t);if(!f||!f.ok){why.fin++;continue}if(overCap(s2,f.steps)){why.cap++;continue}
+     if(canFin(c.end)&&(strict||w.t+est>deadline-5400||(st.lunch&&est>1200)||atCap(s2.steps,s2))){const f=finishLeg(c.end,w.t);if(!f||!f.ok){why.fin++;continue}if(overCap(s2,f.steps)){why.cap++;continue}
       const fw=walkOf(f.steps);if(fw>WALK_LOOP){if(hw===undefined){const h=finishLeg(st.v,st.t);hw=h?walkOf(h.steps):0}if(fw>hw+120){why.walk++;continue}}}
      const ix=w.steps.findIndex(x=>x.kind==='lift'&&x.ref===c.li&&!x.dn),pre=skiedTxt(w.steps.slice(0,ix)).filter(()=>w.steps.slice(0,ix).some(x=>x.kind==='run'&&x.t1-x.t0>=60)),post=skiedTxt(w.steps.slice(ix+1));
      const text=`${pre.length?'Ski '+pre.join(' → ')+' to the lift, t':'T'}ake ${liftCard(ctx.lifts[c.li])}, ski ${post.length?post.join(' → '):'the connecting runs'}, ${Math.max(1,Math.round(c.dt/60))} min`;
@@ -393,6 +397,11 @@ const DayPlan=(()=>{
     if(!took){
      // nothing to ski from here at this level: move to lifts that have runs at the level (a lift, bus or walk away)
      if(st.transfers<3){const s2=moveZone(st,zoneValue(st.v,st,st.t),true)||transfer(st);if(s2){if(tok)s2.gi=Infinity;st=s2;continue}}
+     // a beginner in a small zone with every loop at its cap and nowhere to move: rest, then another session of practice laps
+     // (only when the day would be short, and only when the new session really has a lap to ski)
+     if(lv===0&&why.cap>0&&st.loops>0&&st.active<targetLo-900&&(st.nurse||0)<NURSE_SESSIONS&&st.t+NURSE_REST<deadline-3600&&(()=>{const s1=clone(st);s1.nurse=(st.nurse||0)+1;s1.t+=NURSE_REST;return candidates(s1).length>0})()){const s2=clone(st);s2.nurse=(st.nurse||0)+1;
+      if(!(lunchKind&&!st.lunch&&st.t+NURSE_REST>=A.tL-600)){s2.steps.push(Object.assign(breakStep(st.v,st.t,NURSE_REST),{note:'rest between practice laps'}));s2.t+=NURSE_REST}
+      s2.via={prev:st,kind:'break'};if(tok)s2.gi=Infinity;st=s2;continue}
      // stuck up to 90 min before lunch: rest, then lunch (it often opens new runs near the hut) rather than ending the day
      if(lunchKind&&!st.lunch&&st.t>=A.tL-5400&&st.t<A.tL-LUNCH_SLACK){const s2=clone(st),d=A.tL-LUNCH_SLACK-st.t;s2.steps.push(Object.assign(breakStep(st.v,st.t,d),{note:'rest before lunch'}));s2.t+=d;s2.via={prev:st,kind:'break'};st=s2;continue}
      // lunch early rather than ending the day before it: from 45 min before the chosen time (after a rest), or up to 2 h
@@ -447,7 +456,7 @@ const DayPlan=(()=>{
   plan.steps=steps;plan.lunch=st.lunch;
   // the laps as the plan reads (each lift ridden up and the named runs after it, the whole day, laps before a re-plan included)
   // (lift rides: the way home not counted, it may ride a lift once more when nothing else gets there)
-  {const cc=capCounts(st.steps.concat(F.steps)),cl=capCounts(st.steps);plan.laps={maxLoop:Math.max(0,...cc.K.values()),maxLift:Math.max(0,...cl.L.values()),loops:st.loops,zoneMoves:st.zoneMoves}}
+  {const cc=capCounts(st.steps.concat(F.steps)),cl=capCounts(st.steps);plan.laps={maxLoop:Math.max(0,...cc.K.values()),maxLift:Math.max(0,...cl.L.values()),loops:st.loops,zoneMoves:st.zoneMoves,practice:practiced(cc,cl)?st.nurse:0}}
   plan.cards=(st.cards||[]).map(c=>{let from=at[c.from]??steps.length-1;if(c.from>0&&at[c.from-1]===from)from++;const to=c.to>0?(at[c.to-1]??steps.length-2)+1:from;return Object.assign({},c,{from,to:Math.max(from,to)})});
   plan.cards=plan.cards.filter(c=>c.to>c.from);   // a connection card whose walk was joined to the one before has no step of its own
   // every lift ride is on a card (S5): the ways to lunch and home, and anything else between cards, get one too
@@ -466,7 +475,10 @@ const DayPlan=(()=>{
    if(lvHere.length&&!finSoft)plan._finBlocked=true;
    warnings.push(fromHere?`No runs at ${LEVEL_NAME[A.levelName]} level from here lead back to your finish point on runs at that level. Choose a finish at the bottom of the lifts you'll ski, or plan to take a lift down at the end.`:lvHere.length?`Runs at ${LEVEL_NAME[A.levelName]} level can be reached from your start (from ${andJ([...new Set(lvHere.map(li=>ctx.lifts[li].n))].slice(0,3))}), but none of them lead back to ${finName} on lifts and runs at that level. Choose a finish at the bottom of those lifts, or plan to take a lift down at the end.`:where.size?`No runs at ${LEVEL_NAME[A.levelName]} level can be reached from your start on lifts and runs at that level. Runs at this level are in: ${[...where].join(', ')}.`:`This ski area has no runs open at ${LEVEL_NAME[A.levelName]} level today.`)}
   else if(short&&A.tF-A.t0>3*3600)warnings.push(shortWhy(st,res));
-  plan.short=short?shortCause(st,res):null;plan._walkCut=!!(trWalk||(res.why&&res.why.walk));   // walking turned loops down where the day ended: plan2() also tries rule 2plan._why=()=>({cause:shortCause(st,res),line:shortWhy(st,res)});
+  // practice laps on a day that isn't short (or too short a window for the shorter-day line): still say why one run is lapped
+  if(st.loops&&!warnings.some(w=>/practice laps/.test(w))&&practiceTxt(st)){const t=practiceTxt(st);warnings.push(t[0].toUpperCase()+t.slice(1)+'.')}
+  plan.short=short?shortCause(st,res):null;plan._walkCut=!!(trWalk||(res.why&&res.why.walk));   // walking turned loops down where the day ended: plan2() also tries rule 2
+  plan._why=()=>({cause:shortCause(st,res),line:shortWhy(st,res)});   // S12: was inside the comment above, so calmer fallbacks never said why
   return plan;
 
   // ---- helpers that use the closure ----
@@ -492,29 +504,33 @@ const DayPlan=(()=>{
   function lapsOf(steps){const out=[];let cur=null;for(const x of steps){if(x.kind==='lift'){if(cur)out.push(cur);cur=x.dn?null:{li:x.ref,names:new Set()};continue}
     if(cur&&x.kind==='run'&&x.ref!=null&&ctx.runs[x.ref].n)cur.names.add(ctx.runs[x.ref].n)}if(cur)out.push(cur);
    return out.filter(l=>l.names.size).map(l=>({li:l.li,key:l.li+'>'+[...l.names].sort().join('+')}))}
-  function keyCap(key){if(KC.has(key))return KC.get(key);const D=descents(+key.split('>')[0],false).find(D=>D.key===key);const c=D?loopCap(D):6;KC.set(key,c);return c}
+  function keyCap(key,s){let c=KC.get(key);if(c==null){const D=descents(+key.split('>')[0],false).find(D=>D.key===key);c=D?loopCap(D):6;KC.set(key,c)}return withPractice(c,s,NURSE_MAX)}
+  // the practice-lap sessions a beginner day has opened (0 for every other level and day): extra laps on every cap
+  function nb(s){return s&&s.nurse?s.nurse*NURSE_LAPS:0}
+  // a cap with the practice sessions opened so far, never over max (and never under the normal cap)
+  function withPractice(c,s,max){return s&&s.nurse?Math.max(c,Math.min(c+nb(s),max)):c}
   // would the day so far plus these steps (a loop, the way home or to lunch, a move) ride a lift or lap a loop past its cap?
   // Counted on the whole day's steps (laps ridden before a re-plan included), the way the plan reads: a lap is a lift and
   // the named runs after it, also when they are skied after lunch at its top
   // (only what the new steps add counts: a way to lunch allowed past a cap earlier doesn't block the rest of the day)
   function capCounts(steps){const L=new Map(PRIOR_L),K=new Map(PRIOR_K);for(const x of steps)if(x.kind==='lift'&&!x.dn)L.set(x.ref,(L.get(x.ref)||0)+1);
    for(const l of lapsOf(steps))K.set(l.key,(K.get(l.key)||0)+1);return{L,K}}
-  function atCap(steps){const c=capCounts(steps);for(const [li,k] of c.L)if(k>=liftCap(li))return true;for(const [key,k] of c.K)if(k>=keyCap(key))return true;return false}
+  function atCap(steps,s){const c=capCounts(steps);for(const [li,k] of c.L)if(k>=liftCap(li,s))return true;for(const [key,k] of c.K)if(k>=keyCap(key,s))return true;return false}
   function overCap(s,steps){if(s._ccn!==s.steps.length){s._cc=capCounts(s.steps);s._ccn=s.steps.length}const o=s._cc,a=capCounts(s.steps.concat(steps));
-   for(const [li,k] of a.L)if(k>(o.L.get(li)||0)&&k>liftCap(li))return true;
-   for(const [key,k] of a.K)if(k>(o.K.get(key)||0)&&k>keyCap(key))return true;return false}
+   for(const [li,k] of a.L)if(k>(o.L.get(li)||0)&&k>liftCap(li,s))return true;
+   for(const [key,k] of a.K)if(k>(o.K.get(key)||0)&&k>keyCap(key,s))return true;return false}
   // the runs a card names: every named run skied for a minute or more, in order (else the longest): S1
   function skiedTxt(steps){const t=new Map();for(const x of steps)if(x.kind==='run'&&x.ref!=null&&ctx.runs[x.ref].n){const k=runCard(ctx.runs[x.ref]);t.set(k,(t.get(k)||0)+x.t1-x.t0)}
    const long=[...t].filter(x=>x[1]>=60).map(x=>x[0]);return long.length?long:[...t].sort((a,b)=>b[1]-a[1]).slice(0,1).map(x=>x[0])}
   function noUp(s,li){return s.noUp.has(li)&&s.loops-s.noUp.get(li)<2}
   // ---- zones: how much level-safe skiing is left near a point, and moving to a richer one ----
-  function liftCap(li){let c=LC.get(li);if(c==null){c=Math.max(0,...descents(li,false).map(loopCap))+LIFT_EXTRA;LC.set(li,c)}return c}
+  function liftCap(li,s){let c=LC.get(li);if(c==null){c=Math.max(0,...descents(li,false).map(loopCap))+LIFT_EXTRA;LC.set(li,c)}return withPractice(c,s,NURSE_MAX+LIFT_EXTRA)}
   function reachSet(v){let r=RS.get(v);if(r)return r;const S=searchS(adjX,[[v,0]],reachCost,REACH);r=[];for(const b of isBase.keys())if(isFinite(S.cost[b]))r.push(b);RS.set(v,r);return r}
   // m of distinct level-safe runs on loops still open to the rider from v (lift open with 30+ min to spare, under the lap caps,
   // ending where another loop starts and the finish can be reached)
   function zoneValue(v,s,t){let tot=0;const seen=new Set();
-   for(const b of reachSet(v))for(const li of isBase.get(b)){const x=ls(li);if(!x.open||t>x.cs-SPARE-1200||(s.usedLift.get(li)||0)>=liftCap(li)||noUp(s,li))continue;
-    for(const D of descents(li,false)){if(!alive(D.b)||!(finSoft||canFin(D.b))||(s.used.get(D.key)||0)>=loopCap(D))continue;
+   for(const b of reachSet(v))for(const li of isBase.get(b)){const x=ls(li);if(!x.open||t>x.cs-SPARE-1200||(s.usedLift.get(li)||0)>=liftCap(li,s)||noUp(s,li))continue;
+    for(const D of descents(li,false)){if(!alive(D.b)||!(finSoft||canFin(D.b))||(s.used.get(D.key)||0)>=withPractice(loopCap(D),s,NURSE_MAX))continue;
      for(const ri of D.runs)if(!seen.has(ri)){seen.add(ri);const f=facts&&facts[ri];tot+=f&&num(f.len)?f.len:ctx.runs[ri].L||100}}}
    return tot}
   // the richest zone within ZONE_T (lifts up or down, level-safe runs and walks, buses), routed with the level rule;
@@ -607,7 +623,15 @@ const DayPlan=(()=>{
    if(c==='walk')return`More lifts at your level from here need long walks, and walking never takes more of the day than skiing and lifts: this is a shorter day (${mins}) rather than a day on foot.${elsewhere(st)}${early}`;
    if(c==='finish')return`Getting back to ${finName} by your finish time limits this day: this is a shorter day (${mins}). A finish nearer the lifts you ski, a later finish time or a lift down at the end gives a longer day.${early}`;
    if(c==='away')return`Every loop has to end where ${finName} can still be reached on runs at your level, and the other lifts near here don't: this is a shorter day (${mins}). A finish nearer the lifts you ski or a lift down at the end gives a longer day.${early}`;
+   if(practiceTxt(st))return`${Lv} terrain here is small: ${practiceTxt(st)} and then stops: this is a shorter day (${mins}).${elsewhere(st)}${early}`;
    return`${Lv} terrain here is small: this is a shorter day (${mins}) rather than more laps of the same runs.${elsewhere(st)}${early}`}
+  // laps past the normal caps (so the practice sessions were used)
+  function practiced(cc,cl){for(const [k,n] of cc.K)if(n>keyCap(k))return true;for(const [li,n] of cl.L)if(n>liftCap(li))return true;return false}
+  // "Bamby is the only beginner loop you can reach and come back from, so the plan does practice laps …" ('' without practice laps)
+  function practiceTxt(st){if(!st.nurse||!practiced(capCounts(st.steps),capCounts(st.steps)))return'';const Lv=LEVEL_NAME[A.levelName].toLowerCase();
+   const nm=[...new Set(st.cards.filter(c=>c.key&&c.li!=null).map(c=>ctx.lifts[c.li].n))].slice(0,3),k=nm.length;
+   return`${k?andJ(nm)+(k>1?' are the only '+Lv+' loops':' is the only '+Lv+' loop'):'there are few '+Lv+' loops'} near you that come${k===1?'s':''} back to a lift, so the plan does practice laps with a ${NURSE_REST/60}-min rest between sessions (at most ${keyCapMax(st)} laps of one run)`}
+  function keyCapMax(st){let m=0;for(const k of st.used.keys())m=Math.max(m,keyCap(k,st));return m}
   // larger zones at the level elsewhere in the area (sub-areas): " More Beginner runs are in X, Y: start there for a longer day."
   function elsewhere(st){const Lv=LEVEL_NAME[A.levelName],cur=zoneValue(src,S0,A.t0),big=new Set();for(const b of isBase.keys()){const L=ctx.lifts[isBase.get(b)[0]];if(L.a&&!big.has(L.a)&&zoneValue(b,S0,A.t0)>=Math.max(cur*ZONE_RATIO,cur+ZONE_GAIN))big.add(L.a)}
    const here=ctx.lifts[(isBase.get(st.v)||isBase.get(src)||[0])[0]].a;big.delete(here);
@@ -623,9 +647,9 @@ const DayPlan=(()=>{
      const tTop=tb+le.t,w=liftTopWx(li,tTop);
      let topPen=0;if(w){const early=tTop<10.5*3600?1.5:1;topPen=(Math.max(0,-12-(w.f??w.t))/8+Math.max(0,(w.g||0)-45)/25)*early*.4}
      const pools=stretchAllowed?[false,true]:[false];
-     const lrep=s.usedLift.get(li)||0;if(lrep>=liftCap(li)){out.capped=true;why.cap++;continue}
+     const lrep=s.usedLift.get(li)||0;if(lrep>=liftCap(li,s)){out.capped=true;why.cap++;continue}
      for(const stretch of pools)for(const D of descents(li,stretch)){if(stretch&&!D.stretch)continue;
-      const key=D.key,rep=s.used.get(key)||0;if(rep>=loopCap(D)){out.capped=true;why.cap++;continue}
+      const key=D.key,rep=s.used.get(key)||0;if(rep>=withPractice(loopCap(D),s,NURSE_MAX)){out.capped=true;why.cap++;continue}
       const end=D.b,tEnd=tTop+D.t,loopT=tEnd-s.t;if(tEnd>A.tF){why.time++;continue}
       if(s.ban&&s.ban.has(key+'>'+end))continue;
       if(!alive(end)&&!(canFin(end)&&tEnd>=deadline-3600)){why.dead++;continue}
@@ -663,7 +687,7 @@ const DayPlan=(()=>{
        if(s.walk+walkT>WALK_DAY||(m===2&&s.walk+(s.walkMv||0)+walkT>Math.max(WALK_FREE,s.active+la))){out.capped=true;why.walk++;continue}
        if(m===1&&walkT>Math.max(WALK_LOOP,la)){out.capped=true;why.walk++;continue}}
       // the day type's pace doesn't change the share (a Chill day gets no extra laps for skiing them slower)
-      if(lv===0){const lt=s.liftT+le.t,sk=(s.skiT+D.t)/T.pace;if(lt>LIFT_FREE&&lt>LIFT_SHARE*(lt+sk)){out.capped=true;why.share++;continue}}
+      if(lv===0){const lt=s.liftT+le.t,sk=(s.skiT+D.t)/T.pace;if(lt>LIFT_FREE&&lt>(s.nurse?LIFT_SHARE-.02:LIFT_SHARE)*(lt+sk)){out.capped=true;why.share++;continue}}
       const skiMin=D.t/60,value=skiMin*(1+q)+bonus*10;
       let score=W.eff*value/(loopT/60)+(1-W.eff)*(1+q)+bonus;
       // look-ahead: lunch near its time, the finish, the must-do
@@ -695,6 +719,9 @@ const DayPlan=(()=>{
    s.text=s.kind==='lift'?`${s.dn?'Ride down':'Take'} ${liftCard(ctx.lifts[s.ref])}, ${s.mins} min`:s.kind==='run'?`Ski ${s.name}, ${s.mins} min`:s.kind==='lunch'?(s.ref==null?'Packed lunch':`Lunch at ${s.name}`):s.kind==='finish'?'Finish':s.name}
   if(!ctx.wx)plan.warnings.push('No weather forecast here: temperatures are not shown.');
   plan.totals={km:Math.round(km/100)/10,vert:Math.round(vert),lifts,skiMin:Math.round(ski/60),liftMin:Math.round(lift/60),breakMin:Math.round(br/60),lunchMin:Math.round(lunch/60),waitMin:Math.round(wait/60),walkMin:Math.round(walk/60),busMin:Math.round(bus/60),activeMin:Math.round((ski+lift)/60)};
+  // the shorter-day line's minutes are counted where the day ended (before the way home and the merged steps): say the plan's own
+  // totals, so the line and the summary agree (VERIFY R3-7 minor)
+  plan.warnings=plan.warnings.map(w=>w.replace(/\(\d+ min of skiing, \d+ min on lifts\)/,`(${plan.totals.skiMin} min of skiing, ${plan.totals.liftMin} min on lifts)`));
   // spare before the relevant last lift: the smallest gap between boarding a lift and its last ride
   let sp=Infinity;for(const s of plan.steps)if(s.kind==='lift'){const st=ctx.liftState(s.ref,plan.day);if(st&&num(st.cs))sp=Math.min(sp,(st.cs-s.t0)/60)}
   plan.spareMin=isFinite(sp)?Math.floor(sp):null;
