@@ -1,0 +1,1178 @@
+{
+ "area": "cortina-dampezzo",
+ "checked": "2026-12-07",
+ "by": "E5 Live, transport & avalanche",
+ "summary": "Dolomiti Bus urban ski bus network of Cortina d'Ampezzo, season 2026/27 sheets (SB26 v0), 5 Dec 2026 - 29 Mar 2027, free for ski pass holders only. Times read by eye from image PDFs: every time marked checked-by-eye; confirm against dolomitibus.it. Stop coordinates null (no OSM/Nominatim on this card). No open GTFS with licence found for Dolomiti Bus.",
+ "free_rule": {
+  "text": "Servizio gratuito per i soli possessori di skipass (footer of every sheet).",
+  "source": "https://dolomitibus.it/it/skibus-2027"
+ },
+ "read_by_eye": true,
+ "gtfs": {
+  "found": false,
+  "note": "No Dolomiti Bus / Regione Veneto GTFS feed or licence found in one search; not downloaded. confirm."
+ },
+ "lines": [
+  {
+   "id": "S31",
+   "name": "Skibus S31 Col - Tofana Freccia nel cielo - La Vera - Hotel Bellevue (loop)",
+   "kind": "bus",
+   "operator": "Dolomiti Bus (Servizio urbano di Cortina d'Ampezzo; Comune di Cortina d'Ampezzo)",
+   "free": true,
+   "free_note": "Timetable footer: free for ski pass holders only; all other passengers need a regular ticket. Which passes count (Dolomiti Superski, Cortina-only, day vs multi-day): confirm.",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "every_min": 30,
+   "every_note": "every 30 min from Col 08:15 to 15:45; no run 12:45-13:45 at Col; extra 07:55 and 13:55 start at Tofana Freccia nel cielo. Printed first/last per stop = first/last printed time in that row. Stop 'Col' is both start and end of the loop; H. Corona, H. Beppe Sello appear on both legs.",
+   "daily": true,
+   "timetable": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf",
+   "stops": [
+    {
+     "name": "Col",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "15:45",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "Bivio per Col - Lacedel",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "15:45",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "Socrepes",
+     "lat": 46.534923,
+     "lon": 12.123513,
+     "first": "08:17",
+     "last": "15:47",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515850 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Socrepes"
+    },
+    {
+     "name": "V. Marianna - H. V. Oretta",
+     "lat": null,
+     "lon": null,
+     "first": "08:19",
+     "last": "15:49",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Beppe Sello",
+     "lat": null,
+     "lon": null,
+     "first": "08:21",
+     "last": "15:51",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Corona",
+     "lat": null,
+     "lon": null,
+     "first": "08:22",
+     "last": "15:52",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "Tofana Freccia nel cielo",
+     "lat": null,
+     "lon": null,
+     "first": "07:55",
+     "last": "15:55",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "La Vera",
+     "lat": null,
+     "lon": null,
+     "first": "08:02",
+     "last": "15:32",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "Bivio ospedale Codivilla",
+     "lat": 46.553138,
+     "lon": 12.130161,
+     "first": "08:02",
+     "last": "15:32",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5730227426 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Bivio Ospedale Codivilla"
+    },
+    {
+     "name": "Bivio Cadin - H. Menardi",
+     "lat": null,
+     "lon": null,
+     "first": "08:03",
+     "last": "15:33",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Trieste",
+     "lat": null,
+     "lon": null,
+     "first": "08:06",
+     "last": "15:36",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Franceschi",
+     "lat": null,
+     "lon": null,
+     "first": "08:08",
+     "last": "15:38",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Corona",
+     "lat": null,
+     "lon": null,
+     "first": "08:08",
+     "last": "15:38",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Beppe Sello",
+     "lat": null,
+     "lon": null,
+     "first": "08:09",
+     "last": "15:39",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "H. V. Oretta - V. Marianna",
+     "lat": null,
+     "lon": null,
+     "first": "08:10",
+     "last": "15:40",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "Gilardon - Socrepes",
+     "lat": null,
+     "lon": null,
+     "first": "08:12",
+     "last": "15:42",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "Lacedel - Bivio per Col",
+     "lat": null,
+     "lon": null,
+     "first": "08:14",
+     "last": "15:44",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    },
+    {
+     "name": "Col",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "15:45",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS31_SB26_v0.pdf"
+    }
+   ],
+   "ref": "S31"
+  },
+  {
+   "id": "S32",
+   "name": "Skibus S32 Acquabona Parcheggio - Funivia Faloria - Cortina Scuole (loop)",
+   "kind": "bus",
+   "operator": "Dolomiti Bus (Servizio urbano di Cortina d'Ampezzo; Comune di Cortina d'Ampezzo)",
+   "free": true,
+   "free_note": "Timetable footer: free for ski pass holders only; all other passengers need a regular ticket. Which passes count (Dolomiti Superski, Cortina-only, day vs multi-day): confirm.",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "every_min": 30,
+   "every_note": "every 30 min 07:30-11:00 and 14:30-19:00 from Acquabona; no run 11:30-14:00. Header names Piazza Roma but no stop of that name is printed.",
+   "daily": true,
+   "timetable": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+   "stops": [
+    {
+     "name": "Acquabona Parcheggio",
+     "lat": 46.502942,
+     "lon": 12.163474,
+     "first": "07:30",
+     "last": "19:00",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12507171070 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Acquabona Parcheggio"
+    },
+    {
+     "name": "Acquabona - Bivio per Socol",
+     "lat": 46.508702,
+     "lon": 12.156572,
+     "first": "07:32",
+     "last": "19:02",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12507171064 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Acquabona-bivio Per Socol"
+    },
+    {
+     "name": "Zuel fermata Dolomitibus",
+     "lat": 46.516157,
+     "lon": 12.143812,
+     "first": "07:35",
+     "last": "19:05",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/8804527141 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Zuel Fermata Dolomitibus"
+    },
+    {
+     "name": "Manaigo - Pezié - H. Ladjadira",
+     "lat": null,
+     "lon": null,
+     "first": "07:36",
+     "last": "19:06",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Fanes - H. Dolomiti",
+     "lat": null,
+     "lon": null,
+     "first": "07:38",
+     "last": "19:08",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Roma - (H. Cristallino)",
+     "lat": null,
+     "lon": null,
+     "first": "07:40",
+     "last": "19:10",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Franchetti",
+     "lat": 46.536614,
+     "lon": 12.140634,
+     "first": "07:41",
+     "last": "19:11",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/830447647 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Via Franchetti"
+    },
+    {
+     "name": "Funivia Faloria",
+     "lat": null,
+     "lon": null,
+     "first": "07:43",
+     "last": "19:13",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "Hotel Franceschi",
+     "lat": null,
+     "lon": null,
+     "first": "07:47",
+     "last": "19:17",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "Cortina Scuole",
+     "lat": null,
+     "lon": null,
+     "first": "07:50",
+     "last": "19:20",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Olimpia - Imbocco Sud",
+     "lat": null,
+     "lon": null,
+     "first": "07:50",
+     "last": "19:20",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Dolomiti - H. Fanes",
+     "lat": null,
+     "lon": null,
+     "first": "07:51",
+     "last": "19:21",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Lajadira - Pezié - Manaigo",
+     "lat": null,
+     "lon": null,
+     "first": "07:53",
+     "last": "19:23",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf"
+    },
+    {
+     "name": "Zuel fermata Dolomitibus",
+     "lat": 46.516157,
+     "lon": 12.143812,
+     "first": "07:54",
+     "last": "19:24",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/8804527141 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Zuel Fermata Dolomitibus"
+    },
+    {
+     "name": "Acquabona - Bivio per Socol",
+     "lat": 46.508702,
+     "lon": 12.156572,
+     "first": "07:57",
+     "last": "19:27",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12507171064 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Acquabona-bivio Per Socol"
+    },
+    {
+     "name": "Acquabona Parcheggio",
+     "lat": 46.502942,
+     "lon": 12.163474,
+     "first": "07:59",
+     "last": "19:29",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS32_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12507171070 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Acquabona Parcheggio"
+    }
+   ],
+   "ref": "S32"
+  },
+  {
+   "id": "S33",
+   "name": "Skibus S33 Piazza Roma - Funivia Faloria - Socrepes - Pocol (out and back)",
+   "kind": "bus",
+   "operator": "Dolomiti Bus (Servizio urbano di Cortina d'Ampezzo; Comune di Cortina d'Ampezzo)",
+   "free": true,
+   "free_note": "Timetable footer: free for ski pass holders only; all other passengers need a regular ticket. Which passes count (Dolomiti Superski, Cortina-only, day vs multi-day): confirm.",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "every_min": 30,
+   "every_note": "every 30 min from Piazza Roma 08:10-11:40, then 13:10-16:40 (no 12:10/12:40). Pocol 08:30-17:00 (about 20 min from Piazza Roma). Socrepes/Lacedel stops are served twice (out and back).",
+   "daily": true,
+   "timetable": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf",
+   "stops": [
+    {
+     "name": "Piazza Roma",
+     "lat": 46.537791,
+     "lon": 12.135801,
+     "first": "08:10",
+     "last": "16:40",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12496663867 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Piazza Roma"
+    },
+    {
+     "name": "Via Franchetti",
+     "lat": 46.536614,
+     "lon": 12.140634,
+     "first": "08:12",
+     "last": "16:42",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/830447647 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Via Franchetti"
+    },
+    {
+     "name": "Funivia Faloria",
+     "lat": null,
+     "lon": null,
+     "first": "08:14",
+     "last": "16:44",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Corona",
+     "lat": null,
+     "lon": null,
+     "first": "08:17",
+     "last": "16:47",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Beppe Sello",
+     "lat": null,
+     "lon": null,
+     "first": "08:18",
+     "last": "16:48",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "H. V. Oretta - V. Marianna",
+     "lat": null,
+     "lon": null,
+     "first": "08:19",
+     "last": "16:49",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "Gilardon - Socrepes",
+     "lat": null,
+     "lon": null,
+     "first": "08:21",
+     "last": "16:51",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "Lacedel",
+     "lat": 46.53233,
+     "lon": 12.120991,
+     "first": "08:22",
+     "last": "16:52",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515849 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Lacedel"
+    },
+    {
+     "name": "Pocol",
+     "lat": 46.524102,
+     "lon": 12.112067,
+     "first": "08:30",
+     "last": "17:00",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515848 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Pocol"
+    },
+    {
+     "name": "Lacedel",
+     "lat": 46.53233,
+     "lon": 12.120991,
+     "first": "08:34",
+     "last": "17:04",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515849 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Lacedel"
+    },
+    {
+     "name": "Socrepes - Gilardon",
+     "lat": null,
+     "lon": null,
+     "first": "08:35",
+     "last": "17:05",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "V. Marianna - H. V. Oretta",
+     "lat": null,
+     "lon": null,
+     "first": "08:36",
+     "last": "17:06",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Beppe Sello",
+     "lat": null,
+     "lon": null,
+     "first": "08:37",
+     "last": "17:07",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Corona",
+     "lat": null,
+     "lon": null,
+     "first": "08:37",
+     "last": "17:07",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "Bivio via Grohmann",
+     "lat": null,
+     "lon": null,
+     "first": "08:38",
+     "last": "17:08",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+    },
+    {
+     "name": "Piazza Roma",
+     "lat": 46.537791,
+     "lon": 12.135801,
+     "first": "08:40",
+     "last": "17:10",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12496663867 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Piazza Roma"
+    }
+   ],
+   "ref": "S33"
+  },
+  {
+   "id": "S34",
+   "name": "Skibus S34 Cortina Scuole - Funivia Faloria - Tofana Freccia nel cielo (loop)",
+   "kind": "bus",
+   "operator": "Dolomiti Bus (Servizio urbano di Cortina d'Ampezzo; Comune di Cortina d'Ampezzo)",
+   "free": true,
+   "free_note": "Timetable footer: free for ski pass holders only; all other passengers need a regular ticket. Which passes count (Dolomiti Superski, Cortina-only, day vs multi-day): confirm.",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "every_min": 15,
+   "every_note": "every 15 min from Cortina Scuole 08:15-11:15 and 14:30-17:15; every 30 min 11:15-14:15 (11:45, 12:15, 12:30, 13:00, 13:30, 14:00 as printed). Funivia Faloria 08:21-17:21; Freccia nel cielo 08:31-17:31.",
+   "daily": true,
+   "timetable": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf",
+   "stops": [
+    {
+     "name": "Cortina Scuole",
+     "lat": null,
+     "lon": null,
+     "first": "08:15",
+     "last": "17:15",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Olimpia",
+     "lat": null,
+     "lon": null,
+     "first": "08:18",
+     "last": "17:18",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Roma - H. Cristallino",
+     "lat": null,
+     "lon": null,
+     "first": "08:19",
+     "last": "17:19",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Roma - H. Majoni",
+     "lat": null,
+     "lon": null,
+     "first": "08:19",
+     "last": "17:19",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Franchetti",
+     "lat": 46.536614,
+     "lon": 12.140634,
+     "first": "08:19",
+     "last": "17:19",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/830447647 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Via Franchetti"
+    },
+    {
+     "name": "Funivia Faloria",
+     "lat": null,
+     "lon": null,
+     "first": "08:21",
+     "last": "17:21",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Bellevue",
+     "lat": null,
+     "lon": null,
+     "first": "08:24",
+     "last": "17:24",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Bellaria - H. Venezia",
+     "lat": null,
+     "lon": null,
+     "first": "08:25",
+     "last": "17:25",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Trieste",
+     "lat": null,
+     "lon": null,
+     "first": "08:26",
+     "last": "17:26",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "Tofana Freccia nel cielo",
+     "lat": null,
+     "lon": null,
+     "first": "08:31",
+     "last": "17:31",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "H. Franceschi",
+     "lat": null,
+     "lon": null,
+     "first": "08:34",
+     "last": "17:34",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    },
+    {
+     "name": "Via Cesare Battisti",
+     "lat": 46.539127,
+     "lon": 12.133582,
+     "first": "08:35",
+     "last": "17:35",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12164264525 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Via Cesare Battisti"
+    },
+    {
+     "name": "Piazza Roma",
+     "lat": 46.537791,
+     "lon": 12.135801,
+     "first": "08:37",
+     "last": "17:37",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/12496663867 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Piazza Roma"
+    },
+    {
+     "name": "Cortina Scuole",
+     "lat": null,
+     "lon": null,
+     "first": "08:40",
+     "last": "17:40",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+    }
+   ],
+   "ref": "S34"
+  },
+  {
+   "id": "S38",
+   "name": "Skibus S38 Cortina - Funivia Faloria - Rio Gere - Passo Tre Croci",
+   "kind": "bus",
+   "operator": "Dolomiti Bus (Servizio urbano di Cortina d'Ampezzo; Comune di Cortina d'Ampezzo)",
+   "free": true,
+   "free_note": "Timetable footer: free for ski pass holders only; all other passengers need a regular ticket. Which passes count (Dolomiti Superski, Cortina-only, day vs multi-day): confirm.",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "every_min": 60,
+   "every_note": "hourly outbound 08:45-11:45, 14:45-16:45 (no 12:45/13:45); return from Passo Tre Croci 09:15-12:15, 15:15-17:15",
+   "daily": true,
+   "timetable": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+   "stops": [
+    {
+     "name": "Cortina Scuole",
+     "lat": null,
+     "lon": null,
+     "first": "08:45",
+     "last": "16:45",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Funivia Faloria",
+     "lat": null,
+     "lon": null,
+     "first": "08:49",
+     "last": "16:49",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Rio Gere",
+     "lat": 46.551433,
+     "lon": 12.190128,
+     "first": "09:05",
+     "last": "17:05",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515855 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Rio Gere"
+    },
+    {
+     "name": "Passo Tre Croci",
+     "lat": 46.556915,
+     "lon": 12.201968,
+     "first": "09:10",
+     "last": "17:10",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515856 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Passo Tre Croci"
+    }
+   ],
+   "return_stops": [
+    {
+     "name": "Passo Tre Croci",
+     "lat": null,
+     "lon": null,
+     "first": "09:15",
+     "last": "17:15",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Rio Gere",
+     "lat": null,
+     "lon": null,
+     "first": "09:19",
+     "last": "17:19",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Piazza Roma",
+     "lat": null,
+     "lon": null,
+     "first": "09:38",
+     "last": "17:38",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Cortina Scuole",
+     "lat": null,
+     "lon": null,
+     "first": "09:40",
+     "last": "17:40",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    }
+   ],
+   "return_note": "Return legs listed in return_stops; Piazza Roma stop appears only on the way back.",
+   "ref": "S38"
+  },
+  {
+   "id": "S37",
+   "name": "Skibus S37 Cortina - Socrepes - Pocol - Cinque Torri - Col Gallina - Passo Falzarego",
+   "kind": "bus",
+   "operator": "Dolomiti Bus (Servizio urbano di Cortina d'Ampezzo; Comune di Cortina d'Ampezzo)",
+   "free": true,
+   "free_note": "Timetable footer: free for ski pass holders only; all other passengers need a regular ticket. Which passes count (Dolomiti Superski, Cortina-only, day vs multi-day): confirm.",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "every_min": 1440,
+   "every_note": "ONE outbound run (16:05 from Cortina Scuole, 16:41 at Passo Falzarego) and ONE return (16:45 from Passo Falzarego, 17:20 Cortina Scuole) per day as printed. Useless for a morning start: confirm with Dolomiti Bus whether the sheet is complete; Cortina Express weekend ski bus (below) is the other link.",
+   "daily": true,
+   "timetable": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+   "stops": [
+    {
+     "name": "Cortina Scuole",
+     "lat": null,
+     "lon": null,
+     "first": "16:05",
+     "last": "16:05",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Socrepes",
+     "lat": 46.534923,
+     "lon": 12.123513,
+     "first": "16:11",
+     "last": "16:11",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515850 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Socrepes"
+    },
+    {
+     "name": "Pocol",
+     "lat": 46.524102,
+     "lon": 12.112067,
+     "first": "16:18",
+     "last": "16:18",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515848 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Pocol"
+    },
+    {
+     "name": "Son dei Prade",
+     "lat": 46.522432,
+     "lon": 12.099268,
+     "first": "16:21",
+     "last": "16:21",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/280584703 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Son Dei Prade"
+    },
+    {
+     "name": "Cinque torri",
+     "lat": 46.520512,
+     "lon": 12.03882,
+     "first": "16:33",
+     "last": "16:33",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515844 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Cinque Torri"
+    },
+    {
+     "name": "Col Gallina",
+     "lat": 46.519935,
+     "lon": 12.019238,
+     "first": "16:38",
+     "last": "16:38",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/5190515842 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Col Gallina"
+    },
+    {
+     "name": "Passo Falzarego",
+     "lat": 46.518723,
+     "lon": 12.008818,
+     "first": "16:41",
+     "last": "16:41",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+     "coord_source": "OpenStreetMap node/1826356451 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Passo Falzarego"
+    }
+   ],
+   "return_stops": [
+    {
+     "name": "Passo Falzarego",
+     "lat": null,
+     "lon": null,
+     "first": "16:45",
+     "last": "16:45",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Col Gallina",
+     "lat": null,
+     "lon": null,
+     "first": "16:46",
+     "last": "16:46",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Cinque torri",
+     "lat": null,
+     "lon": null,
+     "first": "16:52",
+     "last": "16:52",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Son dei Prade",
+     "lat": null,
+     "lon": null,
+     "first": "17:03",
+     "last": "17:03",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Pocol",
+     "lat": null,
+     "lon": null,
+     "first": "17:07",
+     "last": "17:07",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Socrepes",
+     "lat": null,
+     "lon": null,
+     "first": "17:13",
+     "last": "17:13",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    },
+    {
+     "name": "Cortina Scuole",
+     "lat": null,
+     "lon": null,
+     "first": "17:20",
+     "last": "17:20",
+     "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "Only one run each way printed; likely incomplete or a late-day service. Confirm with Dolomiti Bus.",
+   "ref": "S37",
+   "every_min_research": 1440,
+   "every_min_note": "Builder 8 Dec 2026: the sheet prints one run a day each way (16:05 out, 16:45 back), so the interval is a day (1440 min): the router adds half of it as waiting time and offers this link only as a last resort. The router has no time of day for bus links (shared-code request in STATUS.md)."
+  },
+  {
+   "id": "CE-WE",
+   "name": "Cortina Express ski bus Cortina - 5 Torri - Passo Falzarego - Val Badia (weekends)",
+   "kind": "bus",
+   "operator": "Cortina Express",
+   "free": null,
+   "free_note": "Tickets by reservation and payment (lagazuoi.it page). Not stated free with ski pass.",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28"
+   },
+   "every_min": null,
+   "every_note": "Saturdays and Sundays only, no service 25 Dec; stops and times not published on the page read. Page does not list Armentarola. Info +39 0436 867350.",
+   "daily": false,
+   "stops": [
+    {
+     "name": "Cortina",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://lagazuoi.it/EN/pTer38-Connections-of-the-Lagazuoi-ski-area-with-the-Badia-Valley"
+    },
+    {
+     "name": "5 Torri",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://lagazuoi.it/EN/pTer38-Connections-of-the-Lagazuoi-ski-area-with-the-Badia-Valley"
+    },
+    {
+     "name": "Passo Falzarego",
+     "lat": 46.518723,
+     "lon": 12.008818,
+     "first": null,
+     "last": null,
+     "source": "https://lagazuoi.it/EN/pTer38-Connections-of-the-Lagazuoi-ski-area-with-the-Badia-Valley",
+     "coord_source": "OpenStreetMap node/1826356451 (matched by stop name, 8 Dec 2026)",
+     "osm_name": "Passo Falzarego"
+    },
+    {
+     "name": "Badia Valley",
+     "lat": null,
+     "lon": null,
+     "first": null,
+     "last": null,
+     "source": "https://lagazuoi.it/EN/pTer38-Connections-of-the-Lagazuoi-ski-area-with-the-Badia-Valley"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "Read via a third-party (Lagazuoi lift company) page, not cortinaexpress.it timetable. Get times from the operator.",
+   "ref": "CE-WE"
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "1_243",
+   "stop": "Funivia Faloria",
+   "lines": "S32,S33,S34,S38",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": false
+  },
+  {
+   "lift": "1_228",
+   "stop": "Tofana Freccia nel cielo",
+   "lines": "S31,S34",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": false
+  },
+  {
+   "lift": "1_1762184646, 1_221",
+   "stop": "Socrepes - Gilardon;Gilardon - Socrepes;Lacedel;Lacedel - Bivio per Col;Bivio per Col - Lacedel;Socrepes",
+   "lines": "S31,S33",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": true,
+   "confirm_note": "walking distance from the stop to the station not measured (researcher)"
+  },
+  {
+   "lift": "1_220, 1_224",
+   "stop": "Pocol",
+   "lines": "S33,S37",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": true,
+   "confirm_note": "walking distance from the stop to the station not measured (researcher)"
+  },
+  {
+   "lift": "1_247, 1_244, 1_245",
+   "stop": "Rio Gere",
+   "lines": "S38",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": false
+  },
+  {
+   "lift": "1_214, 1_215",
+   "stop": "Passo Falzarego",
+   "lines": "S37",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": false
+  },
+  {
+   "lift": "1_216",
+   "stop": "Col Gallina",
+   "lines": "S37",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": false
+  },
+  {
+   "lift": "1_217, 1_793997110",
+   "stop": "Cinque torri",
+   "lines": "S37",
+   "source": "research/transport.json lift_access_research (stop names from the Dolomiti Bus sheets), lifts by ODH id",
+   "confirm": true,
+   "confirm_note": "walking distance from the stop to the station not measured (researcher)"
+  }
+ ],
+ "links": [
+  {
+   "from": "Cortina centre (Piazza Roma / Cortina Scuole)",
+   "to": "Faloria cable car",
+   "mode": "bus S32/S33/S34/S38 or walk",
+   "travel_min": 6,
+   "note": "Cortina Scuole to Funivia Faloria 6 min on S34 (08:15 -> 08:21); S38 4 min. Walking time not measured.",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+  },
+  {
+   "from": "Funivia Faloria",
+   "to": "Tofana Freccia nel cielo",
+   "mode": "bus S34",
+   "travel_min": 10,
+   "note": "S34 08:21 -> 08:31. Faloria/Cristallo and Tofana sectors have no lift link: bus only.",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+  },
+  {
+   "from": "Cortina Scuole",
+   "to": "Tofana Freccia nel cielo",
+   "mode": "bus S34 / S31",
+   "travel_min": 16,
+   "note": "S34 08:15 -> 08:31",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS34_SB26_v0.pdf"
+  },
+  {
+   "from": "Piazza Roma",
+   "to": "Pocol",
+   "mode": "bus S33",
+   "travel_min": 20,
+   "note": "S33 08:10 -> 08:30",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS33_SB26_v0.pdf"
+  },
+  {
+   "from": "Cortina Scuole",
+   "to": "Rio Gere",
+   "mode": "bus S38",
+   "travel_min": 20,
+   "note": "S38 08:45 -> 09:05; to Passo Tre Croci 25 min",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf"
+  },
+  {
+   "from": "Cortina Scuole",
+   "to": "Passo Falzarego (Col Gallina, Cinque Torri, Lagazuoi)",
+   "mode": "bus S37 (one printed run a day) or Cortina Express weekends",
+   "travel_min": 36,
+   "note": "S37 16:05 -> 16:41; Cinque torri 28 min, Col Gallina 33 min. Falzarego sector is not lift-linked to Tofana/Pocol or Faloria. Tofana/Pocol -> Falzarego: S37 Pocol 16:18 -> Cinque torri 16:33 (15 min).",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/LineaS35-S37-S38_SB26_v0.pdf",
+   "confirm": true
+  },
+  {
+   "from": "Passo Falzarego (Lagazuoi / Cinque Torri side)",
+   "to": "Cortina Skyline Cianzopè - Bai de Dones",
+   "mode": "gondola (ODH no. 85, valley 1637 m, top 1879 m)",
+   "travel_min": null,
+   "note": "Skyline valley point (46.5191,12.0389) is by the Cinque Torri chair valley station, not in the town. Not open in the 2026-12-07 feed (no winter schedule listed): confirm opening.",
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss (live_sample.json)",
+   "confirm": true
+  },
+  {
+   "from": "Lagazuoi top (Armentarola run end, Hotel Armentarola)",
+   "to": "Passo Falzarego",
+   "mode": "taxi bus (paid, not in ski pass), 10.2 km; horse tow Capanna Alpina - Armentarola from 26 Dec (weather)",
+   "travel_min": null,
+   "note": "Taxi buses wait at Hotel Armentarola; if none, +39 0471 180000, 08:30-17:00. Price/minimum differ by source (Alta Badia pages say EUR 8 per person with a minimum; not confirmed). Armentarola is outside Cortina's pass (Sella Ronda side): Sella Ronda link note only. ODH also lists a 'ski bus' record 'Armentarola-Passo Falzarego' (1_219, closed, no schedule).",
+   "source": "https://lagazuoi.it/EN/pTer38-Connections-of-the-Lagazuoi-ski-area-with-the-Badia-Valley",
+   "confirm": true
+  }
+ ],
+ "not_mapped": [
+  {
+   "id": "S35",
+   "name": "San Vito - Cortina",
+   "note": "one morning and one evening run; outside scope"
+  },
+  {
+   "id": "S39",
+   "name": "Fiames Campo Sportivo - Podestagno - Cimabanche",
+   "note": "23 Dec - 28 Feb, 10 runs; no lifts in scope (nordic/outside)"
+  },
+  {
+   "id": "map",
+   "name": "Network map",
+   "note": "https://dolomitibus.it/files/mappe/Mappa_SB_Cortina_2027.pdf (not read); live bus map skibus.dolomitibus.it not used."
+  }
+ ],
+ "counts": {
+  "lines": 7,
+  "stop_rows": 90,
+  "lift_access": 8,
+  "links": 8
+ },
+ "lift_access_research": [
+  {
+   "lift": "Faloria cable car (ODH no. 51 Funivia Faloria)",
+   "nearest_stop": "Funivia Faloria",
+   "lines": [
+    "S32",
+    "S33",
+    "S34",
+    "S38"
+   ],
+   "confirm": false,
+   "confirm_note": null,
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  },
+  {
+   "lift": "Freccia nel Cielo gondola (ODH no. 25 Cortina - Colfiere - Col Drusciè)",
+   "nearest_stop": "Tofana Freccia nel cielo",
+   "lines": [
+    "S31",
+    "S34"
+   ],
+   "confirm": false,
+   "confirm_note": null,
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  },
+  {
+   "lift": "Lacedel - Socrepes gondola (ODH no. 15) and Baby Socrepes (16)",
+   "nearest_stop": "Socrepes - Gilardon",
+   "lines": [
+    "S31",
+    "S33"
+   ],
+   "confirm": true,
+   "confirm_note": "Walking distance from stop to station not measured; stop name from the sheet, no stop coordinates.",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  },
+  {
+   "lift": "Pocol side: Olimpia chair (ODH no. 14) and Tofana Express (19)",
+   "nearest_stop": "Pocol",
+   "lines": [
+    "S33",
+    "S37"
+   ],
+   "confirm": true,
+   "confirm_note": "Walking distance from stop to station not measured; stop name from the sheet, no stop coordinates.",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  },
+  {
+   "lift": "Rio Gere - Pian de Ra Bigontina chair (ODH no. 55) and Pian de Ra Bigontina chair (56)",
+   "nearest_stop": "Rio Gere",
+   "lines": [
+    "S38"
+   ],
+   "confirm": false,
+   "confirm_note": null,
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  },
+  {
+   "lift": "Falzarego chair (ODH no. 2), Falzarego - Lagazuoi cable car (1)",
+   "nearest_stop": "Passo Falzarego",
+   "lines": [
+    "S37"
+   ],
+   "confirm": false,
+   "confirm_note": null,
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  },
+  {
+   "lift": "Col Gallina drag (ODH no. 3)",
+   "nearest_stop": "Col Gallina",
+   "lines": [
+    "S37"
+   ],
+   "confirm": false,
+   "confirm_note": null,
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  },
+  {
+   "lift": "5 Torri chair (ODH no. 4), Cortina Skyline Cianzopè (85)",
+   "nearest_stop": "Cinque torri",
+   "lines": [
+    "S37"
+   ],
+   "confirm": true,
+   "confirm_note": "Walking distance from stop to station not measured; stop name from the sheet, no stop coordinates.",
+   "source": "https://dolomitibus.it/files/orari/invernali/skibus/(sheets above); lift names/numbers from the ODH sample"
+  }
+ ],
+ "builder_edits": [
+  "Builder 8 Dec 2026: line ref = id; lift_access rewritten for build_region.py (one entry per group of lifts, ODH ids, stops joined by ';'); researcher's rows in lift_access_research; S37 every_min 1440 (one run a day each way)."
+ ]
+}

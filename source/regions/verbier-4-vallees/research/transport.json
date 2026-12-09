@@ -1,0 +1,2949 @@
+{
+ "area": "verbier-4-vallees",
+ "checked": "2026-12-07",
+ "by": "E5 Live, transport & avalanche",
+ "summary": "Transport for Verbier-4 Vallées from the open Swiss GTFS (opentransportdata.swiss timetable 2027, feed_version 20261205, valid 13 Dec 2026 to 11 Dec 2027). Stop times are first/last at each stop on a typical Tuesday (9 Feb 2027), both directions. Verbier resort shuttle lines 1-7 (TMR), Le Châble - Verbier and Le Châble - Bruson buses, La Tzoumaz local and PostBus lines, PostBus Sion - Nendaz / Veysonnaz, Les Collons local lines, the R81 train Martigny - Le Châble and the Le Châble - Verbier gondola. The 'free' flag for the Verbier shuttles rests on TMR's page as read through a search summary: confirm.",
+ "licence": {
+  "name": "opentransportdata.swiss Open Data Terms of Use (see https://opentransportdata.swiss/en/terms-of-use)",
+  "note": "Name the source in app credits. Exact licence wording to be re-read by the Lead before shipping (the dataset page links the terms; the licence name was not read from the page in this run).",
+  "source": "https://opentransportdata.swiss/en/terms-of-use"
+ },
+ "free_rule": {
+  "text": "Verbier resort shuttles (lines 1-7): free, no ticket, per TMR's page (via search summary, confirm). Verbier tourism site describes the network as L1-L7 with different labels and says buses run about 08:00-20:00 daily (confirm which source matches the GTFS numbers). Le Châble-Verbier bus: a TMR listing says free with the 4 Vallées annual pass (confirm). PostBus regional lines, R81 train: paid. Nendaz-Siviez, Veysonnaz, Thyon, La Tzoumaz local lines: fare not read.",
+  "source": [
+   "https://www.tmrsa.ch/en/verbier-shuttle/",
+   "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+  ]
+ },
+ "lines": [
+  {
+   "id": "verbier-1",
+   "name": "Verbier shuttle line 1 (Médran - Savoleyres - Carrefour, then Les Creux - Parc Ermitage loop)",
+   "ref": "1",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-1-U-j27-1"
+   ],
+   "trips_sampled_day": 50,
+   "first": "06:50",
+   "last": "23:30",
+   "every_min": 15,
+   "every_note": "median gap 15 min between departures from Médran (GTFS Tue 9 Feb 2027); one direction listed as a loop in the feed",
+   "stops": [
+    {
+     "name": "Verbier, Médran",
+     "first": "06:50",
+     "last": "23:35",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09360378,
+     "lon": 7.2331628
+    },
+    {
+     "name": "Verbier, La Tinte",
+     "first": "06:51",
+     "last": "23:36",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0984004,
+     "lon": 7.23217466
+    },
+    {
+     "name": "Verbier, Ransou",
+     "first": "06:52",
+     "last": "23:37",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10063038,
+     "lon": 7.22968632
+    },
+    {
+     "name": "Verbier, Les Creux",
+     "first": "06:53",
+     "last": "23:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10360147,
+     "lon": 7.22465576
+    },
+    {
+     "name": "Verbier, Nifortsié",
+     "first": "06:54",
+     "last": "23:47",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10623607,
+     "lon": 7.22909343
+    },
+    {
+     "name": "Verbier, Pleyeuse",
+     "first": "06:54",
+     "last": "23:47",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10709556,
+     "lon": 7.23096193
+    },
+    {
+     "name": "Verbier, Route du Golf",
+     "first": "06:55",
+     "last": "23:46",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10740697,
+     "lon": 7.23339636
+    },
+    {
+     "name": "Verbier, La Marlénaz",
+     "first": "06:55",
+     "last": "23:46",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10708311,
+     "lon": 7.23647759
+    },
+    {
+     "name": "Verbier, Savoleyres",
+     "first": "06:56",
+     "last": "23:46",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10494059,
+     "lon": 7.23942406
+    },
+    {
+     "name": "Verbier, Carrefour",
+     "first": "06:58",
+     "last": "23:45",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10140275,
+     "lon": 7.24210104
+    },
+    {
+     "name": "Verbier, Brunet",
+     "first": "07:03",
+     "last": "23:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10120343,
+     "lon": 7.22893174
+    },
+    {
+     "name": "Verbier, Montaney",
+     "first": "07:06",
+     "last": "22:56",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09666245,
+     "lon": 7.22451203
+    },
+    {
+     "name": "Verbier, Parc Ermitage",
+     "first": "07:08",
+     "last": "23:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09602083,
+     "lon": 7.22774596
+    }
+   ],
+   "free": true,
+   "free_note": "TMR's own page says the Verbier resort shuttles are free with no ticket (read through a search summary, not the page itself): confirm on tmrsa.ch/en/verbier-shuttle.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Free status from TMR page via search summary. GTFS numbering 1-7 matches TMR's 7 lines, but the Verbier tourism site names routes L1-L7 differently: check the line labels against the posted map.",
+   "free_source": [
+    "https://www.tmrsa.ch/en/verbier-shuttle/",
+    "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+   ]
+  },
+  {
+   "id": "verbier-2",
+   "name": "Verbier shuttle line 2 (Médran - Les Creux - Les Esserts - Hameau)",
+   "ref": "2",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-A00-9-j27-1"
+   ],
+   "trips_sampled_day": 98,
+   "first": "06:20",
+   "last": "23:00",
+   "every_min": 10,
+   "every_note": "median gap 10 min from Médran (GTFS)",
+   "stops": [
+    {
+     "name": "Verbier, Médran",
+     "first": "06:20",
+     "last": "23:03",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09360378,
+     "lon": 7.2331628
+    },
+    {
+     "name": "Verbier, La Tinte",
+     "first": "06:21",
+     "last": "23:04",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0984004,
+     "lon": 7.23217466
+    },
+    {
+     "name": "Verbier, Ransou",
+     "first": "06:22",
+     "last": "23:05",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10063038,
+     "lon": 7.22968632
+    },
+    {
+     "name": "Verbier, Les Creux",
+     "first": "06:23",
+     "last": "23:15",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10360147,
+     "lon": 7.22465576
+    },
+    {
+     "name": "Verbier, Camargue",
+     "first": "06:23",
+     "last": "23:11",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.1045482,
+     "lon": 7.22882394
+    },
+    {
+     "name": "Verbier, Les Esserts",
+     "first": "06:24",
+     "last": "23:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10423677,
+     "lon": 7.23270466
+    },
+    {
+     "name": "Verbier, Hameau",
+     "first": "06:25",
+     "last": "23:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10162699,
+     "lon": 7.23484265
+    }
+   ],
+   "free": true,
+   "free_note": "TMR's own page says the Verbier resort shuttles are free with no ticket (read through a search summary, not the page itself): confirm on tmrsa.ch/en/verbier-shuttle.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Free status and line label: see line 1. Feed lists only direction 0 (loop), 98 trips.",
+   "free_source": [
+    "https://www.tmrsa.ch/en/verbier-shuttle/",
+    "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+   ]
+  },
+  {
+   "id": "verbier-3",
+   "name": "Verbier shuttle line 3 (Médran - Pra Michaud - Crettaz Cô - Périn - Patier loop)",
+   "ref": "3",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-A00-G-j27-1"
+   ],
+   "trips_sampled_day": 40,
+   "first": "08:10",
+   "last": "17:55",
+   "every_min": 15,
+   "every_note": "median gap 15 min (GTFS); first Médran 08:10, last 17:55 (daytime line)",
+   "stops": [
+    {
+     "name": "Verbier, Médran",
+     "first": "08:10",
+     "last": "17:55",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09360378,
+     "lon": 7.2331628
+    },
+    {
+     "name": "Verbier, La Tinte",
+     "first": "08:11",
+     "last": "17:56",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0984004,
+     "lon": 7.23217466
+    },
+    {
+     "name": "Verbier, Ransou",
+     "first": "08:12",
+     "last": "17:57",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10063038,
+     "lon": 7.22968632
+    },
+    {
+     "name": "Verbier, Les Creux",
+     "first": "08:15",
+     "last": "18:00",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10360147,
+     "lon": 7.22465576
+    },
+    {
+     "name": "Verbier, Brunet",
+     "first": "08:15",
+     "last": "18:00",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10120343,
+     "lon": 7.22893174
+    },
+    {
+     "name": "Verbier, Mondzeu",
+     "first": "08:17",
+     "last": "18:02",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09635722,
+     "lon": 7.2281502
+    },
+    {
+     "name": "Verbier, Pra Michaud",
+     "first": "08:18",
+     "last": "18:14",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09748472,
+     "lon": 7.22480847
+    },
+    {
+     "name": "Verbier, Centre Sportif",
+     "first": "08:19",
+     "last": "18:13",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09765913,
+     "lon": 7.2216464
+    },
+    {
+     "name": "Verbier, Crettaz Cô",
+     "first": "08:20",
+     "last": "18:13",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09789584,
+     "lon": 7.21784653
+    },
+    {
+     "name": "Verbier, Périn",
+     "first": "08:25",
+     "last": "18:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09919149,
+     "lon": 7.21899637
+    },
+    {
+     "name": "Verbier, Patier",
+     "first": "08:27",
+     "last": "18:12",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09965244,
+     "lon": 7.21228596
+    },
+    {
+     "name": "Verbier, Montaney",
+     "first": "08:30",
+     "last": "18:15",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09666245,
+     "lon": 7.22451203
+    },
+    {
+     "name": "Verbier, Parc Ermitage",
+     "first": "08:32",
+     "last": "18:17",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09602083,
+     "lon": 7.22774596
+    }
+   ],
+   "free": true,
+   "free_note": "TMR's own page says the Verbier resort shuttles are free with no ticket (read through a search summary, not the page itself): confirm on tmrsa.ch/en/verbier-shuttle.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Free status: see line 1.",
+   "free_source": [
+    "https://www.tmrsa.ch/en/verbier-shuttle/",
+    "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+   ]
+  },
+  {
+   "id": "verbier-4",
+   "name": "Verbier shuttle line 4 (Médran - Pra Michaud - Crettaz Cô - fromagerie - Les Colonnes loop)",
+   "ref": "4",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-A00-B-j27-1"
+   ],
+   "trips_sampled_day": 24,
+   "first": "08:10",
+   "last": "19:40",
+   "every_min": 30,
+   "every_note": "median gap 30 min (GTFS)",
+   "stops": [
+    {
+     "name": "Verbier, Médran",
+     "first": "08:10",
+     "last": "19:40",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09360378,
+     "lon": 7.2331628
+    },
+    {
+     "name": "Verbier, La Tinte",
+     "first": "08:11",
+     "last": "19:41",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0984004,
+     "lon": 7.23217466
+    },
+    {
+     "name": "Verbier, Ransou",
+     "first": "08:12",
+     "last": "19:42",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10063038,
+     "lon": 7.22968632
+    },
+    {
+     "name": "Verbier, Les Creux",
+     "first": "08:15",
+     "last": "19:45",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10360147,
+     "lon": 7.22465576
+    },
+    {
+     "name": "Verbier, Brunet",
+     "first": "08:15",
+     "last": "19:45",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10120343,
+     "lon": 7.22893174
+    },
+    {
+     "name": "Verbier, Mondzeu",
+     "first": "08:17",
+     "last": "19:47",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09635722,
+     "lon": 7.2281502
+    },
+    {
+     "name": "Verbier, Pra Michaud",
+     "first": "08:18",
+     "last": "19:48",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09748472,
+     "lon": 7.22480847
+    },
+    {
+     "name": "Verbier, Centre Sportif",
+     "first": "08:19",
+     "last": "19:49",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09765913,
+     "lon": 7.2216464
+    },
+    {
+     "name": "Verbier, Crettaz Cô",
+     "first": "08:20",
+     "last": "19:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09789584,
+     "lon": 7.21784653
+    },
+    {
+     "name": "Verbier, fromagerie",
+     "first": "08:22",
+     "last": "19:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09476248,
+     "lon": 7.21831365
+    },
+    {
+     "name": "Verbier, Les Colonnes",
+     "first": "08:24",
+     "last": "19:24",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0928749,
+     "lon": 7.21970604
+    },
+    {
+     "name": "Verbier, Montaney",
+     "first": "08:29",
+     "last": "19:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09666245,
+     "lon": 7.22451203
+    },
+    {
+     "name": "Verbier, Parc Ermitage",
+     "first": "08:35",
+     "last": "19:35",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09602083,
+     "lon": 7.22774596
+    }
+   ],
+   "free": true,
+   "free_note": "TMR's own page says the Verbier resort shuttles are free with no ticket (read through a search summary, not the page itself): confirm on tmrsa.ch/en/verbier-shuttle.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Free status: see line 1.",
+   "free_source": [
+    "https://www.tmrsa.ch/en/verbier-shuttle/",
+    "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+   ]
+  },
+  {
+   "id": "verbier-5",
+   "name": "Verbier shuttle line 5 (Sonalon - Savoleyres - Carrefour - Esserts - Les Creux loop)",
+   "ref": "5",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-5-O-j27-1"
+   ],
+   "trips_sampled_day": 35,
+   "first": "08:15",
+   "last": "17:30",
+   "every_min": 15,
+   "every_note": "median gap 15 min (GTFS); Sonalon first 08:15, last 17:30",
+   "stops": [
+    {
+     "name": "Verbier, Sonalon",
+     "first": "08:15",
+     "last": "17:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10849687,
+     "lon": 7.2232993
+    },
+    {
+     "name": "Verbier, la Cot",
+     "first": "08:15",
+     "last": "17:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10818547,
+     "lon": 7.22565289
+    },
+    {
+     "name": "Verbier, Rte de la Marlène",
+     "first": "08:15",
+     "last": "17:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10866503,
+     "lon": 7.22930005
+    },
+    {
+     "name": "Verbier, La Marlénaz",
+     "first": "08:18",
+     "last": "17:33",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10708311,
+     "lon": 7.23647759
+    },
+    {
+     "name": "Verbier, Savoleyres",
+     "first": "08:19",
+     "last": "17:34",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10494059,
+     "lon": 7.23942406
+    },
+    {
+     "name": "Verbier, Carrefour",
+     "first": "08:21",
+     "last": "17:36",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10140275,
+     "lon": 7.24210104
+    },
+    {
+     "name": "Verbier, Esserts Haut",
+     "first": "08:23",
+     "last": "17:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10385061,
+     "lon": 7.2388671
+    },
+    {
+     "name": "Verbier, Esserts Milieu",
+     "first": "08:23",
+     "last": "17:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10457934,
+     "lon": 7.23636979
+    },
+    {
+     "name": "Verbier, Esserts Bas",
+     "first": "08:24",
+     "last": "17:39",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10418072,
+     "lon": 7.23531876
+    },
+    {
+     "name": "Verbier, Les Creux",
+     "first": "08:26",
+     "last": "17:41",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10360147,
+     "lon": 7.22465576
+    }
+   ],
+   "free": true,
+   "free_note": "TMR's own page says the Verbier resort shuttles are free with no ticket (read through a search summary, not the page itself): confirm on tmrsa.ch/en/verbier-shuttle.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Free status: see line 1.",
+   "free_source": [
+    "https://www.tmrsa.ch/en/verbier-shuttle/",
+    "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+   ]
+  },
+  {
+   "id": "verbier-6",
+   "name": "Verbier shuttle line 6 (Médran - Les Creux - Planalui - Alani - La Marlénaz - Savoleyres - Carrefour)",
+   "ref": "6",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-A00-F-j27-1",
+    "92-A00-F-j27-1"
+   ],
+   "trips_sampled_day": 48,
+   "first": "07:45",
+   "last": "17:25",
+   "every_min": 30,
+   "every_note": "median gap 30 min both directions (GTFS)",
+   "stops": [
+    {
+     "name": "Verbier, Médran",
+     "first": "07:45",
+     "last": "17:00",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09360378,
+     "lon": 7.2331628
+    },
+    {
+     "name": "Verbier, La Tinte",
+     "first": "07:46",
+     "last": "17:01",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0984004,
+     "lon": 7.23217466
+    },
+    {
+     "name": "Verbier, Ransou",
+     "first": "07:47",
+     "last": "17:02",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10063038,
+     "lon": 7.22968632
+    },
+    {
+     "name": "Verbier, Les Creux",
+     "first": "07:50",
+     "last": "17:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10360147,
+     "lon": 7.22465576
+    },
+    {
+     "name": "Verbier, Nifortsié",
+     "first": "07:51",
+     "last": "17:27",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10623607,
+     "lon": 7.22909343
+    },
+    {
+     "name": "Verbier, Planalui",
+     "first": "07:53",
+     "last": "17:08",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10607414,
+     "lon": 7.22452101
+    },
+    {
+     "name": "Verbier, Alani",
+     "first": "07:55",
+     "last": "17:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10690872,
+     "lon": 7.22633561
+    },
+    {
+     "name": "Verbier, Rte de la Marlène",
+     "first": "07:57",
+     "last": "17:12",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10866503,
+     "lon": 7.22930005
+    },
+    {
+     "name": "Verbier, La Marlénaz",
+     "first": "08:00",
+     "last": "17:26",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10708311,
+     "lon": 7.23647759
+    },
+    {
+     "name": "Verbier, Savoleyres",
+     "first": "08:01",
+     "last": "17:26",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10494059,
+     "lon": 7.23942406
+    },
+    {
+     "name": "Verbier, Carrefour",
+     "first": "08:03",
+     "last": "17:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10140275,
+     "lon": 7.24210104
+    },
+    {
+     "name": "Verbier, Route du Golf",
+     "first": "08:11",
+     "last": "17:26",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10740697,
+     "lon": 7.23339636
+    },
+    {
+     "name": "Verbier, Pleyeuse",
+     "first": "08:12",
+     "last": "17:27",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10709556,
+     "lon": 7.23096193
+    },
+    {
+     "name": "Verbier, Brunet",
+     "first": "08:15",
+     "last": "17:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10120343,
+     "lon": 7.22893174
+    },
+    {
+     "name": "Verbier, Montaney",
+     "first": "08:18",
+     "last": "16:48",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09666245,
+     "lon": 7.22451203
+    },
+    {
+     "name": "Verbier, Parc Ermitage",
+     "first": "08:20",
+     "last": "16:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09602083,
+     "lon": 7.22774596
+    }
+   ],
+   "free": true,
+   "free_note": "TMR's own page says the Verbier resort shuttles are free with no ticket (read through a search summary, not the page itself): confirm on tmrsa.ch/en/verbier-shuttle.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Free status: see line 1.",
+   "free_source": [
+    "https://www.tmrsa.ch/en/verbier-shuttle/",
+    "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+   ]
+  },
+  {
+   "id": "verbier-7",
+   "name": "Verbier shuttle line 7 (Médran - La Velle - La Bergerie - Plans Pras - Périn - Catogne loop)",
+   "ref": "7",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-7-I-j27-1"
+   ],
+   "trips_sampled_day": 30,
+   "first": "08:15",
+   "last": "17:45",
+   "every_min": 15,
+   "every_note": "median gap 15 min (GTFS)",
+   "stops": [
+    {
+     "name": "Verbier, Médran",
+     "first": "08:25",
+     "last": "17:45",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09360378,
+     "lon": 7.2331628
+    },
+    {
+     "name": "Verbier, La Tinte",
+     "first": "08:26",
+     "last": "17:46",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0984004,
+     "lon": 7.23217466
+    },
+    {
+     "name": "Verbier, Ransou",
+     "first": "08:27",
+     "last": "17:47",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10063038,
+     "lon": 7.22968632
+    },
+    {
+     "name": "Verbier, La Velle",
+     "first": "08:27",
+     "last": "17:47",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10129064,
+     "lon": 7.22835682
+    },
+    {
+     "name": "Verbier, La Bergerie",
+     "first": "08:28",
+     "last": "17:48",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10183254,
+     "lon": 7.22373948
+    },
+    {
+     "name": "Verbier, Plans Pras",
+     "first": "08:28",
+     "last": "17:48",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.1021938,
+     "lon": 7.22101758
+    },
+    {
+     "name": "Verbier, Périn",
+     "first": "08:30",
+     "last": "17:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09919149,
+     "lon": 7.21899637
+    },
+    {
+     "name": "Verbier, Catogne",
+     "first": "08:22",
+     "last": "17:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09680573,
+     "lon": 7.22208658
+    }
+   ],
+   "free": true,
+   "free_note": "TMR's own page says the Verbier resort shuttles are free with no ticket (read through a search summary, not the page itself): confirm on tmrsa.ch/en/verbier-shuttle.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Free status: see line 1.",
+   "free_source": [
+    "https://www.tmrsa.ch/en/verbier-shuttle/",
+    "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/"
+   ]
+  },
+  {
+   "id": "tmr-251",
+   "name": "Le Châble - Verbier bus (TMR), line 251",
+   "ref": "251",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-251-A-j27-1",
+    "92-251-A-j27-1"
+   ],
+   "trips_sampled_day": 20,
+   "first": "05:40",
+   "last": "20:17",
+   "every_min": null,
+   "every_note": "about 10 trips each way on the sample day, gaps up to ~90 min (GTFS)",
+   "stops": [
+    {
+     "name": "Le Châble VS, gare",
+     "first": "05:40",
+     "last": "20:42",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.07899329,
+     "lon": 7.214397
+    },
+    {
+     "name": "Cotterg, village",
+     "first": "05:41",
+     "last": "20:33",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08509964,
+     "lon": 7.20980661
+    },
+    {
+     "name": "Cotterg-d'en-Haut",
+     "first": "05:42",
+     "last": "20:32",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08731769,
+     "lon": 7.20897117
+    },
+    {
+     "name": "Le Châble VS,Fontenelle-Dessou",
+     "first": "05:44",
+     "last": "20:31",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08699371,
+     "lon": 7.21465751
+    },
+    {
+     "name": "Fontenelle",
+     "first": "05:45",
+     "last": "20:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08653266,
+     "lon": 7.21684041
+    },
+    {
+     "name": "Le Châble VS, Le Tarpin",
+     "first": "05:46",
+     "last": "20:28",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08984093,
+     "lon": 7.21346275
+    },
+    {
+     "name": "Verbier, Médières",
+     "first": "05:48",
+     "last": "20:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09079413,
+     "lon": 7.22221234
+    },
+    {
+     "name": "Verbier, Les Colonnes",
+     "first": "05:50",
+     "last": "20:23",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0928749,
+     "lon": 7.21970604
+    },
+    {
+     "name": "Verbier, fromagerie",
+     "first": "05:53",
+     "last": "20:21",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09476248,
+     "lon": 7.21831365
+    },
+    {
+     "name": "Verbier, Crettaz Cô",
+     "first": "05:55",
+     "last": "20:20",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09789584,
+     "lon": 7.21784653
+    },
+    {
+     "name": "Verbier, Pra Michaud",
+     "first": "05:58",
+     "last": "20:18",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09748472,
+     "lon": 7.22480847
+    },
+    {
+     "name": "Verbier, station poste",
+     "first": "06:05",
+     "last": "20:17",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09667491,
+     "lon": 7.22829393
+    }
+   ],
+   "free": null,
+   "free_note": "A TMR listing says the Le Châble-Verbier bus is free with the 4 Vallées annual pass; fare for others not read. Treat as paid unless confirmed.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare and free-with-pass rule: confirm on tmrsa.ch. The gondola (below) is the main Le Châble-Verbier link."
+  },
+  {
+   "id": "tmr-252",
+   "name": "Le Châble - Bruson bus (TMR), line 252",
+   "ref": "252",
+   "kind": "bus",
+   "operator": "Service d'automobiles TMR (TMR SA, Le Châble)",
+   "gtfs_route_ids": [
+    "92-252-A-j27-1",
+    "92-252-A-j27-1"
+   ],
+   "trips_sampled_day": 25,
+   "first": "06:14",
+   "last": "18:35",
+   "every_min": null,
+   "every_note": "about 12 trips each way, gap about 1 h (GTFS)",
+   "stops": [
+    {
+     "name": "Bruson, Valbord",
+     "first": "06:14",
+     "last": "18:35",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0633131,
+     "lon": 7.21551091
+    },
+    {
+     "name": "Bruson, village",
+     "first": "06:17",
+     "last": "18:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.06667886,
+     "lon": 7.21912213
+    },
+    {
+     "name": "Le Châble VS, La Condemine",
+     "first": "06:18",
+     "last": "18:39",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.06972033,
+     "lon": 7.21808907
+    },
+    {
+     "name": "Le Châble VS, Le Sapey",
+     "first": "06:20",
+     "last": "18:41",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0724438,
+     "lon": 7.21563667
+    },
+    {
+     "name": "Le Châble VS, place communale",
+     "first": "06:24",
+     "last": "18:45",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08005261,
+     "lon": 7.21093848
+    },
+    {
+     "name": "Le Châble VS, gare",
+     "first": "06:29",
+     "last": "18:48",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.07899329,
+     "lon": 7.214397
+    }
+   ],
+   "free": null,
+   "free_note": "Regional line, fare not read.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read. Bruson's own gondola (Le Châble - Mayens de Bruson) starts at the Le Châble gondola station; this bus serves Bruson village and Valbord."
+  },
+  {
+   "id": "tzoumaz-394",
+   "name": "La Tzoumaz local bus (Riddes commune), line 394 (télécabine - Les Portes)",
+   "ref": "394",
+   "kind": "bus",
+   "operator": "Bus de la commune de Riddes",
+   "gtfs_route_ids": [
+    "92-394-A-j27-1",
+    "92-394-A-j27-1"
+   ],
+   "trips_sampled_day": 79,
+   "first": "08:30",
+   "last": "17:30",
+   "every_min": 15,
+   "every_note": "median gap 15 min (GTFS); runs 08:30-17:35 roughly",
+   "stops": [
+    {
+     "name": "La Tzoumaz, télécabine",
+     "first": "08:30",
+     "last": "17:35",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14504296,
+     "lon": 7.23315382
+    },
+    {
+     "name": "La Tzoumaz, Vouatère Parc",
+     "first": "08:33",
+     "last": "17:34",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14179402,
+     "lon": 7.23704352
+    },
+    {
+     "name": "La Tzoumaz, Vouatère",
+     "first": "08:34",
+     "last": "17:33",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14051804,
+     "lon": 7.23928033
+    },
+    {
+     "name": "La Tzoumaz, Les Esserts",
+     "first": "08:35",
+     "last": "17:32",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.13939765,
+     "lon": 7.24115781
+    },
+    {
+     "name": "La Tzoumaz, Taillay",
+     "first": "08:36",
+     "last": "17:31",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.13958438,
+     "lon": 7.23959474
+    },
+    {
+     "name": "La Tzoumaz, Les Portes",
+     "first": "08:37",
+     "last": "17:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14029396,
+     "lon": 7.23601945
+    }
+   ],
+   "free": null,
+   "free_note": "Fare not read.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read (village shuttle: free status unknown)."
+  },
+  {
+   "id": "tzoumaz-393",
+   "name": "La Tzoumaz local bus (Riddes commune), line 393 (village loop)",
+   "ref": "393",
+   "kind": "bus",
+   "operator": "Bus de la commune de Riddes",
+   "gtfs_route_ids": [
+    "92-393-A-j27-1",
+    "92-393-A-j27-1"
+   ],
+   "trips_sampled_day": 33,
+   "first": "08:10",
+   "last": "17:35",
+   "every_min": 15,
+   "every_note": "morning (08:10-13:09) and afternoon (10:30-17:50) loops on different trip patterns; gap about 15-20 min (GTFS)",
+   "stops": [
+    {
+     "name": "La Tzoumaz, Som de Proz",
+     "first": "08:10",
+     "last": "17:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14699099,
+     "lon": 7.22276929
+    },
+    {
+     "name": "La Tzoumaz, Villy",
+     "first": "08:13",
+     "last": "17:48",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15408546,
+     "lon": 7.23014446
+    },
+    {
+     "name": "La Tzoumaz, Le Belochet",
+     "first": "08:15",
+     "last": "17:45",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15261064,
+     "lon": 7.23254296
+    },
+    {
+     "name": "La Tzoumaz, Pramin",
+     "first": "08:16",
+     "last": "17:43",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15044499,
+     "lon": 7.23495045
+    },
+    {
+     "name": "La Tzoumaz, Larzine",
+     "first": "08:17",
+     "last": "17:42",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14891406,
+     "lon": 7.23655843
+    },
+    {
+     "name": "La Tzoumaz, Les Crus",
+     "first": "08:18",
+     "last": "17:41",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14676694,
+     "lon": 7.2372681
+    },
+    {
+     "name": "La Tzoumaz, La Chapelle",
+     "first": "08:19",
+     "last": "17:40",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14548485,
+     "lon": 7.2405739
+    },
+    {
+     "name": "La Tzoumaz, La Maya",
+     "first": "08:20",
+     "last": "17:39",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14388531,
+     "lon": 7.2423885
+    },
+    {
+     "name": "La Tzoumaz, Prés Laurent",
+     "first": "08:22",
+     "last": "17:08",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.13968397,
+     "lon": 7.24715855
+    },
+    {
+     "name": "La Tzoumaz, Les Ravires",
+     "first": "08:21",
+     "last": "17:09",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14290814,
+     "lon": 7.24349343
+    },
+    {
+     "name": "La Tzoumaz, Place de l'Ours",
+     "first": "08:24",
+     "last": "17:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14264051,
+     "lon": 7.24319698
+    },
+    {
+     "name": "La Tzoumaz, Les Eriez",
+     "first": "08:25",
+     "last": "17:37",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.1426654,
+     "lon": 7.24176866
+    },
+    {
+     "name": "La Tzoumaz, Nevada",
+     "first": "08:25",
+     "last": "17:37",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14367992,
+     "lon": 7.23900185
+    },
+    {
+     "name": "La Tzoumaz, Les Rocailles",
+     "first": "08:26",
+     "last": "17:36",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14355544,
+     "lon": 7.2373759
+    },
+    {
+     "name": "La Tzoumaz, centre",
+     "first": "08:26",
+     "last": "17:36",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14400979,
+     "lon": 7.23604639
+    },
+    {
+     "name": "La Tzoumaz, L'Eterpey",
+     "first": "08:28",
+     "last": "17:08",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14899496,
+     "lon": 7.23100685
+    },
+    {
+     "name": "La Tzoumaz, télécabine",
+     "first": "08:30",
+     "last": "17:35",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14504296,
+     "lon": 7.23315382
+    }
+   ],
+   "free": null,
+   "free_note": "Fare not read.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read. Two partial patterns in the feed; check the posted loop."
+  },
+  {
+   "id": "postbus-392",
+   "name": "PostBus 392: Riddes station - La Tzoumaz",
+   "ref": "392",
+   "kind": "bus",
+   "operator": "PostAuto AG",
+   "gtfs_route_ids": [
+    "96-424-j27-1",
+    "96-424-j27-1"
+   ],
+   "trips_sampled_day": 16,
+   "first": "06:44",
+   "last": "19:05",
+   "every_min": null,
+   "every_note": "8 trips each way on the sample day, gap about 75-90 min (GTFS)",
+   "stops": [
+    {
+     "name": "La Tzoumaz, télécabine",
+     "first": "06:44",
+     "last": "19:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14504296,
+     "lon": 7.23315382
+    },
+    {
+     "name": "La Tzoumaz, centre",
+     "first": "06:46",
+     "last": "19:33",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14400979,
+     "lon": 7.23604639
+    },
+    {
+     "name": "La Tzoumaz, Place de l'Ours",
+     "first": "06:47",
+     "last": "19:32",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14264051,
+     "lon": 7.24319698
+    },
+    {
+     "name": "La Tzoumaz, Les Crus",
+     "first": "06:48",
+     "last": "19:31",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14676694,
+     "lon": 7.2372681
+    },
+    {
+     "name": "La Tzoumaz, Larzine",
+     "first": "06:48",
+     "last": "19:31",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14891406,
+     "lon": 7.23655843
+    },
+    {
+     "name": "La Tzoumaz, Le Belochet",
+     "first": "06:49",
+     "last": "19:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15261064,
+     "lon": 7.23254296
+    },
+    {
+     "name": "La Tzoumaz, Som de Proz",
+     "first": "06:50",
+     "last": "19:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.14699099,
+     "lon": 7.22276929
+    },
+    {
+     "name": "La Tzoumaz, Villy",
+     "first": "06:51",
+     "last": "19:28",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15408546,
+     "lon": 7.23014446
+    },
+    {
+     "name": "La Tzoumaz, Domus",
+     "first": "06:53",
+     "last": "19:26",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15593361,
+     "lon": 7.2291653
+    },
+    {
+     "name": "La Tzoumaz, Les Combes",
+     "first": "06:55",
+     "last": "19:24",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15570337,
+     "lon": 7.22546424
+    },
+    {
+     "name": "La Tzoumaz, Rosselin (bif.)",
+     "first": "06:56",
+     "last": "19:23",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.16083059,
+     "lon": 7.22943479
+    },
+    {
+     "name": "Riddes, téléphérique",
+     "first": "08:37",
+     "last": "19:07",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17115202,
+     "lon": 7.22094571
+    },
+    {
+     "name": "Riddes, gare",
+     "first": "08:25",
+     "last": "19:05",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17233397,
+     "lon": 7.21799026
+    }
+   ],
+   "free": false,
+   "free_note": "PostBus regional line: paid (standard Swiss fare).",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read from a fare page; PostBus regional lines are paid in general."
+  },
+  {
+   "id": "postbus-362",
+   "name": "PostBus 362: Sion - Salins - Nendaz (Haute-Nendaz télécabine)",
+   "ref": "362",
+   "kind": "bus",
+   "operator": "PostAuto AG",
+   "gtfs_route_ids": [
+    "96-401-j27-1",
+    "96-401-j27-1"
+   ],
+   "trips_sampled_day": 49,
+   "first": "05:37",
+   "last": "22:05",
+   "every_min": null,
+   "every_note": "25 trips to Nendaz, gap about 40 min (GTFS)",
+   "stops": [
+    {
+     "name": "Haute-Nendaz, télécabine",
+     "first": "05:37",
+     "last": "22:43",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18051366,
+     "lon": 7.29151736
+    },
+    {
+     "name": "Haute-Nendaz, bif.Le Déserteur",
+     "first": "05:38",
+     "last": "22:40",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18022755,
+     "lon": 7.29508368
+    },
+    {
+     "name": "Haute-Nendaz, station/poste",
+     "first": "05:39",
+     "last": "22:39",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18312593,
+     "lon": 7.29461655
+    },
+    {
+     "name": "Haute-Nendaz, La Crettaz",
+     "first": "05:41",
+     "last": "22:37",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18440092,
+     "lon": 7.29926084
+    },
+    {
+     "name": "Haute-Nendaz, église",
+     "first": "05:43",
+     "last": "22:36",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18690106,
+     "lon": 7.29762591
+    },
+    {
+     "name": "Sornard (Nendaz), Iggier",
+     "first": "05:45",
+     "last": "22:34",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18922074,
+     "lon": 7.30028492
+    },
+    {
+     "name": "Sornard (Nendaz), Le Mihi",
+     "first": "05:45",
+     "last": "22:34",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18774063,
+     "lon": 7.30209053
+    },
+    {
+     "name": "Sornard (Nendaz), village",
+     "first": "05:45",
+     "last": "22:34",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18504151,
+     "lon": 7.30506396
+    },
+    {
+     "name": "Basse-Nendaz, La Poya",
+     "first": "05:48",
+     "last": "22:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18908392,
+     "lon": 7.30836077
+    },
+    {
+     "name": "Basse-Nendaz, Le Jaheux",
+     "first": "05:49",
+     "last": "22:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19357376,
+     "lon": 7.30702229
+    },
+    {
+     "name": "Basse-Nendaz, village",
+     "first": "05:50",
+     "last": "22:28",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19012868,
+     "lon": 7.31216065
+    },
+    {
+     "name": "Beuson (Nendaz), village",
+     "first": "05:53",
+     "last": "22:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18183225,
+     "lon": 7.32486283
+    },
+    {
+     "name": "Brignon (Nendaz), Château",
+     "first": "05:55",
+     "last": "22:23",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18781526,
+     "lon": 7.32373993
+    },
+    {
+     "name": "Brignon (Nendaz), village",
+     "first": "05:56",
+     "last": "22:22",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18939487,
+     "lon": 7.32703675
+    },
+    {
+     "name": "Baar (Nendaz), La Mury",
+     "first": "05:57",
+     "last": "22:20",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19780208,
+     "lon": 7.32294942
+    },
+    {
+     "name": "Baar (Nendaz), village",
+     "first": "05:58",
+     "last": "22:19",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20549305,
+     "lon": 7.33229189
+    },
+    {
+     "name": "Salins, Arvillard",
+     "first": "06:00",
+     "last": "22:17",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2097391,
+     "lon": 7.34335914
+    },
+    {
+     "name": "Salins, La Courtaz",
+     "first": "06:01",
+     "last": "22:16",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21156673,
+     "lon": 7.34699732
+    },
+    {
+     "name": "Salins, Turin",
+     "first": "06:02",
+     "last": "22:15",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21589312,
+     "lon": 7.35609725
+    },
+    {
+     "name": "Salins, Le Parfait",
+     "first": "06:03",
+     "last": "22:14",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21793187,
+     "lon": 7.36070561
+    },
+    {
+     "name": "Sion, Les Fournaises",
+     "first": "06:05",
+     "last": "22:12",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2223572,
+     "lon": 7.37616561
+    },
+    {
+     "name": "Sion, Dixence",
+     "first": "06:07",
+     "last": "22:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22739741,
+     "lon": 7.37172794
+    },
+    {
+     "name": "Sion, Tourbillon",
+     "first": "06:11",
+     "last": "22:07",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22857195,
+     "lon": 7.36093917
+    },
+    {
+     "name": "Sion, poste/gare",
+     "first": "06:16",
+     "last": "22:05",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22757142,
+     "lon": 7.35838795
+    }
+   ],
+   "free": false,
+   "free_note": "PostBus regional line: paid.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read from a fare page."
+  },
+  {
+   "id": "postbus-363",
+   "name": "PostBus 363: Sion - Salins - Les Agettes - Veysonnaz station",
+   "ref": "363",
+   "kind": "bus",
+   "operator": "PostAuto AG",
+   "gtfs_route_ids": [
+    "96-400-j27-1",
+    "96-400-j27-1"
+   ],
+   "trips_sampled_day": 22,
+   "first": "05:48",
+   "last": "18:20",
+   "every_min": null,
+   "every_note": "10-12 trips, gap about 1 h (GTFS)",
+   "stops": [
+    {
+     "name": "Sion, poste/gare",
+     "first": "06:28",
+     "last": "18:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22757142,
+     "lon": 7.35838795
+    },
+    {
+     "name": "Sion, Tourbillon",
+     "first": "06:30",
+     "last": "18:44",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22857195,
+     "lon": 7.36093917
+    },
+    {
+     "name": "Sion, Dixence",
+     "first": "06:32",
+     "last": "18:41",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22739741,
+     "lon": 7.37172794
+    },
+    {
+     "name": "Sion, Les Fournaises",
+     "first": "06:33",
+     "last": "18:39",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2223572,
+     "lon": 7.37616561
+    },
+    {
+     "name": "Salins, Le Parfait",
+     "first": "06:35",
+     "last": "18:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21793187,
+     "lon": 7.36070561
+    },
+    {
+     "name": "Salins, Turin",
+     "first": "06:36",
+     "last": "18:37",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21589312,
+     "lon": 7.35609725
+    },
+    {
+     "name": "Salins, La Courtaz",
+     "first": "06:37",
+     "last": "18:36",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21156673,
+     "lon": 7.34699732
+    },
+    {
+     "name": "Salins, Arvillard",
+     "first": "06:38",
+     "last": "18:35",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2097391,
+     "lon": 7.34335914
+    },
+    {
+     "name": "Salins, Pravidondaz",
+     "first": "06:39",
+     "last": "18:21",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21135538,
+     "lon": 7.35171347
+    },
+    {
+     "name": "Salins, Misériez",
+     "first": "06:41",
+     "last": "18:23",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20926043,
+     "lon": 7.35000667
+    },
+    {
+     "name": "Salins, village",
+     "first": "06:42",
+     "last": "18:24",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21080212,
+     "lon": 7.35753455
+    },
+    {
+     "name": "Les Agettes,s Crettaz-à-l'Oeil",
+     "first": "06:43",
+     "last": "18:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21223187,
+     "lon": 7.36475701
+    },
+    {
+     "name": "Les Agettes, Stade US",
+     "first": "06:43",
+     "last": "18:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2127789,
+     "lon": 7.37017385
+    },
+    {
+     "name": "Les Agettes, Crettaz-à-l'Oeil",
+     "first": "06:44",
+     "last": "18:26",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21139889,
+     "lon": 7.3707847
+    },
+    {
+     "name": "La Vernaz VS",
+     "first": "06:46",
+     "last": "18:28",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2105286,
+     "lon": 7.37238371
+    },
+    {
+     "name": "La Vernaz VS, d'en-Haut",
+     "first": "06:47",
+     "last": "18:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2104167,
+     "lon": 7.37459356
+    },
+    {
+     "name": "Les Agettes, contour du Pêchot",
+     "first": "06:48",
+     "last": "18:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2076441,
+     "lon": 7.36748789
+    },
+    {
+     "name": "Veysonnaz, Tierpeu",
+     "first": "05:55",
+     "last": "18:36",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19687561,
+     "lon": 7.33647804
+    },
+    {
+     "name": "Veysonnaz, bif. Clèbes",
+     "first": "05:50",
+     "last": "18:37",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19448785,
+     "lon": 7.33486108
+    },
+    {
+     "name": "Veysonnaz, La Fantanette",
+     "first": "05:49",
+     "last": "18:38",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19579989,
+     "lon": 7.33834654
+    },
+    {
+     "name": "Veysonnaz, station",
+     "first": "05:48",
+     "last": "18:41",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19525269,
+     "lon": 7.34127505
+    },
+    {
+     "name": "Veysonnaz, Pranu",
+     "first": "07:19",
+     "last": "18:24",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19776477,
+     "lon": 7.33379208
+    },
+    {
+     "name": "Beuson (Nendaz), bif.Veysonnaz",
+     "first": "07:24",
+     "last": "18:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18246666,
+     "lon": 7.32556351
+    },
+    {
+     "name": "Brignon (Nendaz), Château",
+     "first": "07:25",
+     "last": "18:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18781526,
+     "lon": 7.32373993
+    },
+    {
+     "name": "Brignon (Nendaz), village",
+     "first": "07:26",
+     "last": "18:31",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18939487,
+     "lon": 7.32703675
+    },
+    {
+     "name": "Baar (Nendaz), La Mury",
+     "first": "07:27",
+     "last": "18:32",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19780208,
+     "lon": 7.32294942
+    },
+    {
+     "name": "Baar (Nendaz), village",
+     "first": "07:28",
+     "last": "18:33",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20549305,
+     "lon": 7.33229189
+    }
+   ],
+   "free": false,
+   "free_note": "PostBus regional line: paid.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read from a fare page."
+  },
+  {
+   "id": "postbus-364",
+   "name": "PostBus 364: Sion - Les Agettes - Mayens-de-l'Ours - Veysonnaz",
+   "ref": "364",
+   "kind": "bus",
+   "operator": "PostAuto AG",
+   "gtfs_route_ids": [
+    "96-399-j27-1",
+    "96-399-j27-1"
+   ],
+   "trips_sampled_day": 13,
+   "first": "07:00",
+   "last": "20:05",
+   "every_min": 120,
+   "every_note": "6-7 trips, gap about 2 h (GTFS)",
+   "stops": [
+    {
+     "name": "Veysonnaz, station",
+     "first": "07:00",
+     "last": "20:39",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19525269,
+     "lon": 7.34127505
+    },
+    {
+     "name": "Mayens-de-l'Ours, télécabine",
+     "first": "07:05",
+     "last": "20:34",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19802592,
+     "lon": 7.36403836
+    },
+    {
+     "name": "Les Agettes, bif. M.-de-l'Ours",
+     "first": "07:06",
+     "last": "20:33",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19979176,
+     "lon": 7.36866468
+    },
+    {
+     "name": "Les Mayens-de-Sion, Ouest",
+     "first": "07:07",
+     "last": "20:31",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20222903,
+     "lon": 7.3699313
+    },
+    {
+     "name": "Les Agettes, Crételannaz",
+     "first": "07:08",
+     "last": "20:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20383309,
+     "lon": 7.37489
+    },
+    {
+     "name": "Les Agettes, Les Crêtes",
+     "first": "07:09",
+     "last": "20:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20431803,
+     "lon": 7.36890723
+    },
+    {
+     "name": "Les Agettes, d'en haut",
+     "first": "07:10",
+     "last": "20:27",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20821603,
+     "lon": 7.37823174
+    },
+    {
+     "name": "Les Agettes, village",
+     "first": "07:11",
+     "last": "20:27",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20962099,
+     "lon": 7.37938158
+    },
+    {
+     "name": "Les Agettes, garage",
+     "first": "07:12",
+     "last": "20:26",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20867607,
+     "lon": 7.37660579
+    },
+    {
+     "name": "Les Agettes, Tsamorés",
+     "first": "07:12",
+     "last": "20:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20821603,
+     "lon": 7.37144946
+    },
+    {
+     "name": "Les Agettes, contour du Pêchot",
+     "first": "07:13",
+     "last": "20:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2076441,
+     "lon": 7.36748789
+    },
+    {
+     "name": "La Vernaz VS, d'en-Haut",
+     "first": "07:14",
+     "last": "20:24",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2104167,
+     "lon": 7.37459356
+    },
+    {
+     "name": "La Vernaz VS",
+     "first": "07:16",
+     "last": "20:23",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2105286,
+     "lon": 7.37238371
+    },
+    {
+     "name": "Les Agettes, Crettaz-à-l'Oeil",
+     "first": "07:17",
+     "last": "20:21",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21139889,
+     "lon": 7.3707847
+    },
+    {
+     "name": "Les Agettes, Stade US",
+     "first": "07:17",
+     "last": "20:20",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2127789,
+     "lon": 7.37017385
+    },
+    {
+     "name": "Les Agettes,s Crettaz-à-l'Oeil",
+     "first": "07:18",
+     "last": "20:20",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21223187,
+     "lon": 7.36475701
+    },
+    {
+     "name": "Salins, village",
+     "first": "07:19",
+     "last": "20:19",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21080212,
+     "lon": 7.35753455
+    },
+    {
+     "name": "Salins, Misériez",
+     "first": "07:20",
+     "last": "20:18",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.20926043,
+     "lon": 7.35000667
+    },
+    {
+     "name": "Salins, Pravidondaz",
+     "first": "07:22",
+     "last": "20:16",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21135538,
+     "lon": 7.35171347
+    },
+    {
+     "name": "Salins, Arvillard",
+     "first": "07:23",
+     "last": "20:15",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2097391,
+     "lon": 7.34335914
+    },
+    {
+     "name": "Salins, La Courtaz",
+     "first": "07:24",
+     "last": "20:14",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21156673,
+     "lon": 7.34699732
+    },
+    {
+     "name": "Salins, Turin",
+     "first": "07:25",
+     "last": "20:13",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21589312,
+     "lon": 7.35609725
+    },
+    {
+     "name": "Salins, Le Parfait",
+     "first": "07:26",
+     "last": "20:12",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.21793187,
+     "lon": 7.36070561
+    },
+    {
+     "name": "Sion, Les Fournaises",
+     "first": "07:27",
+     "last": "20:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.2223572,
+     "lon": 7.37616561
+    },
+    {
+     "name": "Sion, Dixence",
+     "first": "07:29",
+     "last": "20:09",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22739741,
+     "lon": 7.37172794
+    },
+    {
+     "name": "Sion, Tourbillon",
+     "first": "07:33",
+     "last": "20:07",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22857195,
+     "lon": 7.36093917
+    },
+    {
+     "name": "Sion, poste/gare",
+     "first": "07:40",
+     "last": "20:05",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.22757142,
+     "lon": 7.35838795
+    }
+   ],
+   "free": false,
+   "free_note": "PostBus regional line: paid.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read from a fare page. every_min 120 set by the builder from the feed (6-7 trips a day, gap about 2 h): the Veysonnaz - Mayens de l'Ours link is 5 min ride + 60 min average wait = 65 min; confirm the posted timetable."
+  },
+  {
+   "id": "veysonnaz-365",
+   "name": "Veysonnaz local bus (Theytaz Excursions), line 365 (Bif. Clèbes - station - télécabine - parking Magrappé)",
+   "ref": "365",
+   "kind": "bus",
+   "operator": "Theytaz Excursions Sion",
+   "gtfs_route_ids": [
+    "92-365-j27-1",
+    "92-365-j27-1"
+   ],
+   "trips_sampled_day": 20,
+   "first": "08:30",
+   "last": "17:02",
+   "every_min": 32,
+   "every_note": "gap about 30 min (GTFS), 08:30-17:16",
+   "stops": [
+    {
+     "name": "Veysonnaz, bif. Clèbes",
+     "first": "08:30",
+     "last": "16:30",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19448785,
+     "lon": 7.33486108
+    },
+    {
+     "name": "Veysonnaz, La Fantanette",
+     "first": "08:31",
+     "last": "16:31",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19579989,
+     "lon": 7.33834654
+    },
+    {
+     "name": "Veysonnaz, l'Arge",
+     "first": "08:32",
+     "last": "17:02",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19604239,
+     "lon": 7.33950537
+    },
+    {
+     "name": "Veysonnaz, ch. de Pra",
+     "first": "08:35",
+     "last": "17:05",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19327528,
+     "lon": 7.33624448
+    },
+    {
+     "name": "Veysonnaz, Greppon Blanc",
+     "first": "08:37",
+     "last": "17:07",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19195074,
+     "lon": 7.33790636
+    },
+    {
+     "name": "Veysonnaz, La Ramuge",
+     "first": "08:40",
+     "last": "17:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19394064,
+     "lon": 7.33878671
+    },
+    {
+     "name": "Veysonnaz, station",
+     "first": "08:41",
+     "last": "17:11",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19525269,
+     "lon": 7.34127505
+    },
+    {
+     "name": "Veysonnaz, télécabine",
+     "first": "08:44",
+     "last": "17:14",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19575014,
+     "lon": 7.34414966
+    },
+    {
+     "name": "Veysonnaz, parking Magrappé",
+     "first": "08:46",
+     "last": "17:16",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.19609214,
+     "lon": 7.35172245
+    }
+   ],
+   "free": null,
+   "free_note": "Fare not read.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare / free status not read."
+  },
+  {
+   "id": "thyon-373",
+   "name": "Les Collons - Thyon local bus (Theytaz Excursions), line 373",
+   "ref": "373",
+   "kind": "bus",
+   "operator": "Theytaz Excursions Sion",
+   "gtfs_route_ids": [
+    "92-373-j27-1",
+    "92-373-j27-1"
+   ],
+   "trips_sampled_day": 34,
+   "first": "08:00",
+   "last": "16:40",
+   "every_min": 30,
+   "every_note": "gap 30 min (GTFS), about 08:00-16:40",
+   "stops": [
+    {
+     "name": "Les Collons, Les Plans Verneys",
+     "first": "08:25",
+     "last": "16:51",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18338715,
+     "lon": 7.38909237
+    },
+    {
+     "name": "Les Collons, Les Thermes",
+     "first": "08:26",
+     "last": "16:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17954336,
+     "lon": 7.3873676
+    },
+    {
+     "name": "Les Collons, Trabanta",
+     "first": "08:28",
+     "last": "16:48",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.1805883,
+     "lon": 7.38670285
+    },
+    {
+     "name": "Les Collons, Le Grenier",
+     "first": "08:29",
+     "last": "16:47",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18228007,
+     "lon": 7.3861459
+    },
+    {
+     "name": "Les Collons, Office Tourisme",
+     "first": "08:30",
+     "last": "16:46",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18530273,
+     "lon": 7.3860381
+    },
+    {
+     "name": "Les Collons, La Croisée",
+     "first": "08:31",
+     "last": "16:45",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18714982,
+     "lon": 7.3843852
+    },
+    {
+     "name": "Les Collons, L'Ours",
+     "first": "08:33",
+     "last": "16:37",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18418946,
+     "lon": 7.38487927
+    },
+    {
+     "name": "Les Collons, Sporting",
+     "first": "08:35",
+     "last": "16:35",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18017157,
+     "lon": 7.38487927
+    },
+    {
+     "name": "Les Collons, Cambuse",
+     "first": "08:39",
+     "last": "16:40",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18303264,
+     "lon": 7.38355875
+    }
+   ],
+   "free": null,
+   "free_note": "Fare not read.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read. Serves Les Collons only (Trabanta, Télé-Thyon lifts); no Thyon 2000 stop on this line."
+  },
+  {
+   "id": "thyon-374",
+   "name": "Hérémence - Les Masses - Les Collons - Pralong (Theytaz Excursions), line 374",
+   "ref": "374",
+   "kind": "bus",
+   "operator": "Theytaz Excursions Sion",
+   "gtfs_route_ids": [
+    "92-374-j27-1",
+    "92-374-j27-1"
+   ],
+   "trips_sampled_day": 4,
+   "first": "08:05",
+   "last": "14:53",
+   "every_min": null,
+   "every_note": "2 trips each way on the sample day (GTFS)",
+   "stops": [
+    {
+     "name": "Hérémence",
+     "first": "08:05",
+     "last": "08:05",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18119162,
+     "lon": 7.40452543
+    },
+    {
+     "name": "Prolin",
+     "first": "08:08",
+     "last": "15:15",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.16756867,
+     "lon": 7.39621601
+    },
+    {
+     "name": "Hérémence, Ayer",
+     "first": "08:09",
+     "last": "15:14",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.16996381,
+     "lon": 7.39695263
+    },
+    {
+     "name": "Hérémence, La Crêta",
+     "first": "08:11",
+     "last": "15:13",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17816874,
+     "lon": 7.4001147
+    },
+    {
+     "name": "Hérémence, Piroua",
+     "first": "08:12",
+     "last": "15:12",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17997875,
+     "lon": 7.39826417
+    },
+    {
+     "name": "Hérémence, Les Mélèzes",
+     "first": "08:13",
+     "last": "15:11",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17801323,
+     "lon": 7.39703348
+    },
+    {
+     "name": "Les Masses, télésiège",
+     "first": "08:20",
+     "last": "15:10",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17806921,
+     "lon": 7.39570397
+    },
+    {
+     "name": "Les Masses, centre",
+     "first": "08:21",
+     "last": "15:09",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18043902,
+     "lon": 7.39593753
+    },
+    {
+     "name": "Les Masses, Chémô",
+     "first": "08:23",
+     "last": "15:07",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18195664,
+     "lon": 7.39418582
+    },
+    {
+     "name": "Les Masses, La Brecca",
+     "first": "08:24",
+     "last": "15:05",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18754162,
+     "lon": 7.39098781
+    },
+    {
+     "name": "Les Masses, Darbelenne",
+     "first": "08:25",
+     "last": "15:04",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18073758,
+     "lon": 7.38980204
+    },
+    {
+     "name": "Les Collons, Les Plans Verneys",
+     "first": "08:26",
+     "last": "15:03",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18338715,
+     "lon": 7.38909237
+    },
+    {
+     "name": "Les Collons, Les Thermes",
+     "first": "08:27",
+     "last": "15:02",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.17954336,
+     "lon": 7.3873676
+    },
+    {
+     "name": "Les Collons, Trabanta",
+     "first": "08:28",
+     "last": "15:00",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.1805883,
+     "lon": 7.38670285
+    },
+    {
+     "name": "Les Collons, Office Tourisme",
+     "first": "08:30",
+     "last": "14:58",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18530273,
+     "lon": 7.3860381
+    },
+    {
+     "name": "Les Collons, Sporting",
+     "first": "08:34",
+     "last": "14:49",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18017157,
+     "lon": 7.38487927
+    },
+    {
+     "name": "Les Collons, Cambuse",
+     "first": "08:36",
+     "last": "14:53",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.18303264,
+     "lon": 7.38355875
+    },
+    {
+     "name": "Hérémence, Cerise",
+     "first": "09:01",
+     "last": "15:16",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.1631887,
+     "lon": 7.39460803
+    },
+    {
+     "name": "Mâche",
+     "first": "09:04",
+     "last": "15:19",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.15531135,
+     "lon": 7.39158969
+    },
+    {
+     "name": "Prapperot",
+     "first": "09:09",
+     "last": "15:24",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.12732705,
+     "lon": 7.38933491
+    },
+    {
+     "name": "Léteygeon",
+     "first": "09:10",
+     "last": "15:25",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.11935739,
+     "lon": 7.39393429
+    },
+    {
+     "name": "Pralong, (Val d'Hérémence)",
+     "first": "09:12",
+     "last": "15:27",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.11251377,
+     "lon": 7.3968089
+    }
+   ],
+   "free": null,
+   "free_note": "Fare not read.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Fare not read. Very thin: two round trips."
+  },
+  {
+   "id": "rail-r81",
+   "name": "St-Bernard Express R81 Martigny - Sembrancher - Le Châble VS",
+   "ref": "R81",
+   "kind": "train",
+   "operator": "Regionalps (TMR group)",
+   "gtfs_route_ids": [
+    "91-81-B-j27-1",
+    "91-81-B-j27-1"
+   ],
+   "trips_sampled_day": 53,
+   "first": "05:30",
+   "last": "23:24",
+   "every_min": 35,
+   "every_note": "gap about 35 min (GTFS); first from Le Châble 05:30, last 22:44; first from Martigny 06:02, last 23:24",
+   "stops": [
+    {
+     "name": "Le Châble VS",
+     "first": "05:30",
+     "last": "23:50",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.07894968,
+     "lon": 7.21507972
+    },
+    {
+     "name": "Etiez",
+     "first": "05:35",
+     "last": "23:43",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08296873,
+     "lon": 7.16065079
+    },
+    {
+     "name": "Sembrancher",
+     "first": "05:39",
+     "last": "23:41",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.07689954,
+     "lon": 7.14537943
+    },
+    {
+     "name": "Bovernier",
+     "first": "05:44",
+     "last": "23:34",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.07852594,
+     "lon": 7.08212007
+    },
+    {
+     "name": "Martigny-Croix",
+     "first": "05:49",
+     "last": "23:29",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.08655135,
+     "lon": 7.05856624
+    },
+    {
+     "name": "Martigny-Bourg",
+     "first": "05:51",
+     "last": "23:27",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.0931677,
+     "lon": 7.06993892
+    },
+    {
+     "name": "Martigny",
+     "first": "05:55",
+     "last": "23:24",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.10588106,
+     "lon": 7.07788901
+    }
+   ],
+   "free": false,
+   "free_note": "Paid train (Swiss GA / Half-fare apply).",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Commercial name 'St-Bernard Express' not in the GTFS (route name R81, operator Regionalps): confirm on tmrsa.ch. Fares not read."
+  },
+  {
+   "id": "gondola-chable-verbier",
+   "name": "Le Châble - Verbier gondola (Téléverbier) as listed in the timetable feed",
+   "ref": "2160",
+   "kind": "gondola",
+   "operator": "Téléverbier SA",
+   "gtfs_route_ids": [
+    "93-216-0-j27-1",
+    "93-216-0-j27-1"
+   ],
+   "trips_sampled_day": 4,
+   "first": "05:10",
+   "last": "16:00",
+   "every_min": null,
+   "every_note": "live page shows 05:10-23:55 on 7 Dec 2026 (verbier4vallees.ch), the feed lists only 05:10 and 16:00 departures",
+   "stops": [
+    {
+     "name": "Le Châble TV",
+     "first": "05:10",
+     "last": "16:13",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.07864434,
+     "lon": 7.21462158
+    },
+    {
+     "name": "Verbier (télécabine)",
+     "first": "05:10",
+     "last": "16:13",
+     "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+     "lat": 46.09362246,
+     "lon": 7.23367484
+    }
+   ],
+   "free": null,
+   "free_note": "Part of the lift system: a lift ticket is needed; the pass/fare split belongs to E2/E3. The timetable feed lists only 2 trips a day each way: do not use it for hours.",
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-12-11",
+    "label": "GTFS calendar covers the whole timetable year; the winter ski-bus season dates are not in the feed (confirm)"
+   },
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "timetable_basis": "Tuesday 9 Feb 2027, opentransportdata.swiss GTFS feed_version 20261205 (valid 2026-12-13 to 2027-12-11); first/last = earliest/latest time the line serves that stop that day, both directions",
+   "confirm": true,
+   "confirm_note": "Hours: use the live page / E2 lift hours, not the feed (feed has 2 departures per direction on the sample day). Ride time 13 min (feed).",
+   "kind_note": "Valley access: Le Châble station to Verbier Médran, 13 min per the feed."
+  }
+ ],
+ "gondola_links": [
+  {
+   "lift": "Le Châble-Verbier gondola",
+   "links": "Le Châble VS railway station (R81, Martigny) <-> Verbier Médran",
+   "note": "valley access: the train drops at Le Châble, the gondola (feed shows 13 min) leaves from Le Châble TV next to the station. Live page on 7 Dec 2026 listed it open 05:10-23:55; page header said the line closes for maintenance on Tue 8 Dec from 21:15 and reopens Wed 05:15.",
+   "source": "https://verbier4vallees.ch/en/useful-information/live-information-winter"
+  },
+  {
+   "lift": "Siviez - Plan du Fou and Matze/Trabanta",
+   "links": "Nendaz <-> Veysonnaz <-> Thyon links and Verbier <-> Nendaz via Mont-Fort",
+   "note": "lift links between the villages; live status for the 4 Vallées sector on verbier4vallees.ch",
+   "source": "https://verbier4vallees.ch/en/useful-information/live-information-winter"
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "Le Châble–Verbier",
+   "village": "Le Châble",
+   "stop": "Le Châble VS, gare",
+   "lines": "rail-r81,tmr-251,tmr-252",
+   "confirm": true,
+   "confirm_note": "the Le Châble TV station is 42 m from the stop \"Le Châble VS, gare\" (research, straight line); the St-Bernard Express R81 and buses 251, 252 stop there; matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "Châble–Bruson",
+   "village": "Le Châble",
+   "stop": "Le Châble VS, gare",
+   "lines": "rail-r81,tmr-252",
+   "confirm": true,
+   "confirm_note": "the Bruson gondola starts at the same station (OSM station 30 m from the Le Châble-Verbier gondola); bus 252 runs from the station to Bruson; matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "Médran 4",
+   "village": "Verbier",
+   "stop": "Verbier, Médran",
+   "lines": "verbier-1,verbier-2,verbier-3,verbier-4,verbier-6,verbier-7",
+   "confirm": true,
+   "confirm_note": "bus stop at the Médran lift hub, where the Le Châble gondola arrives (research: 40 m); matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "Esserts–Planards–Savoleyres",
+   "village": "Verbier",
+   "stop": "Verbier, Les Esserts;Verbier, Esserts Bas",
+   "lines": "verbier-2,verbier-5",
+   "confirm": true,
+   "confirm_note": "the new Esserts gondola bottom station (OSM 46.1038 N 7.2399 E) is at the Esserts stops of shuttle lines 2 and 5; walking distance not measured; matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "La Tzoumaz–Savoleyres (La Tzoumaz)",
+   "village": "La Tzoumaz",
+   "stop": "La Tzoumaz, télécabine",
+   "lines": "tzoumaz-394,tzoumaz-393,postbus-392",
+   "confirm": true,
+   "confirm_note": "village stop at the gondola valley station (research: 37 m); matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "Tracouet",
+   "village": "Haute-Nendaz",
+   "stop": "Haute-Nendaz, télécabine",
+   "lines": "postbus-362",
+   "confirm": true,
+   "confirm_note": "terminus of PostBus 362 at the Tracouet gondola (research: 70 m); matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "Veysonnaz",
+   "village": "Veysonnaz",
+   "stop": "Veysonnaz, télécabine;Veysonnaz, station",
+   "lines": "veysonnaz-365,postbus-363,postbus-364",
+   "confirm": true,
+   "confirm_note": "local line 365 stops at the gondola (research: 106 m); PostBus 363 and 364 end at Veysonnaz station, about 280 m away; matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "Mayens de l'Ours (L'Ours)",
+   "village": "Veysonnaz",
+   "stop": "Mayens-de-l'Ours, télécabine",
+   "lines": "postbus-364",
+   "confirm": true,
+   "confirm_note": "PostBus 364 stops at the Mayens de l'Ours gondola; matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  },
+  {
+   "lift": "Trabanta",
+   "village": "Les Collons",
+   "stop": "Les Collons, Trabanta",
+   "lines": "thyon-373,thyon-374",
+   "confirm": true,
+   "confirm_note": "bus stop at the Trabanta lift (research: 44 m); matched by position, walking distance not timed (GTFS stop coordinates only). Times: a typical Tuesday, 9 Feb 2027.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020 (GTFS feed 20261205) + OSM lift stations"
+  }
+ ],
+ "not_in_scope_v1": [
+  {
+   "name": "Nendaz-Siviez shuttle bus ('Nendaz-Siviez (par bus navette)')",
+   "note": "named on the live page as a slope-connection shuttle; no GTFS line found and no timetable read",
+   "source": "https://verbier4vallees.ch/en/useful-information/live-information-winter"
+  },
+  {
+   "name": "TMR valley line 253 Le Châble - Lourtier and night line 258",
+   "note": "valley/regional lines, not needed for ski access",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+  },
+  {
+   "name": "Mont-Fort / Col des Gentianes buses",
+   "note": "none found; access is by lift (feed route 2166 Col-des-Gentianes - Tortin)",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
+  }
+ ],
+ "sources": [
+  "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+  "https://www.tmrsa.ch/en/verbier-shuttle/",
+  "https://www.verbier.ch/en/practice/shop-stores-and-boutique/verbier-shuttle-bus-verbier-en-2923683/",
+  "https://verbier4vallees.ch/en/useful-information/live-information-winter"
+ ],
+ "builder_edits": [
+  "lift_access lift names set to the names in lifts_official.json (E5, 7 Dec 2026): 'Médran 4' for the Médran hub and 'Esserts–Planards–Savoleyres' for the Savoleyres bus stop are best guesses: confirm; 'Tapis Thyon 2000' is a carpet and is only the nearest-named lift for the Thyon 2000 stop; the Thyon 2000 lift name needs the area builder's check.",
+  "lift_access rows re-pointed at 9 drawn lifts and published stops (prep_research.py ACCESS); Siviez shuttle and Thyon 2000 have no feed line: no row",
+  "stop lists reversed where first-times fall along the list (tmr-252, tzoumaz-393, postbus-392, postbus-362, postbus-364): needed for ride times only",
+  "PostBus 364 every_min 120 (feed gap about 2 h), link 65 min, confirm"
+ ],
+ "lift_access_research": [
+  {
+   "lift": "Le Châble–Verbier",
+   "stop": "Le Châble VS, gare",
+   "walk_m_approx": 42,
+   "lines": "R81 (train, from Martigny); bus 251, 252, 253",
+   "method": "straight line between GTFS station coordinates ('Le Châble TV' to stop 'Le Châble VS, gare')",
+   "note": "Rail station to gondola valley station: Téléverbier's own stop. Straight-line distance only; the walking route is not measured.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Le Châble–Verbier",
+   "confirm": true
+  },
+  {
+   "lift": "Médran 4",
+   "stop": "Verbier, Médran",
+   "walk_m_approx": 40,
+   "lines": "1, 2, 3, 4, 6, 7",
+   "method": "straight line between GTFS station coordinates ('Verbier (télécabine)' to stop 'Verbier, Médran')",
+   "note": "Bus stop at the Médran lift hub (arrival of the Le Châble gondola). GTFS 'Verbier (télécabine)' is the Médran station.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Médran 4",
+   "confirm": true
+  },
+  {
+   "lift": "Esserts–Planards–Savoleyres",
+   "stop": "Verbier, Savoleyres",
+   "walk_m_approx": null,
+   "lines": "1, 5, 6",
+   "method": "not measured: the feed has no station for the Verbier-side Savoleyres lift (the GTFS 'Savoleyres' station is the top)",
+   "note": "Bus stop 'Verbier, Savoleyres' (lines 1, 5, 6) is the stop named for the lift; the lower-station position is not in the feed, so no distance.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Esserts–Planards–Savoleyres",
+   "confirm": true
+  },
+  {
+   "lift": "La Tzoumaz–Savoleyres (La Tzoumaz)",
+   "stop": "La Tzoumaz, télécabine",
+   "walk_m_approx": 37,
+   "lines": "394, 393, 392 (PostBus from Riddes)",
+   "method": "straight line between GTFS station coordinates ('La Tzoumaz (téléc. Savoleyres)' to stop 'La Tzoumaz, télécabine')",
+   "note": "Village bus stop at the gondola valley station.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "La Tzoumaz–Savoleyres (La Tzoumaz)",
+   "confirm": true
+  },
+  {
+   "lift": "Siviez–Plan du Fou",
+   "stop": "Siviez (Super-Nendaz)",
+   "walk_m_approx": 115,
+   "lines": "Nendaz-Siviez shuttle (live page names it; no feed line found)",
+   "method": "straight line between GTFS station coordinates ('Siviez (Plan du Fou aval)' to stop 'Siviez (Super-Nendaz)')",
+   "note": "Siviez has a bus-stop entry in the feed but no GTFS bus line serves it in the sample; the live page says 'Nendaz-Siviez (par bus navette)'. Check the shuttle.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Siviez–Plan du Fou",
+   "confirm": true
+  },
+  {
+   "lift": "Tracouet",
+   "stop": "Haute-Nendaz, télécabine",
+   "walk_m_approx": 70,
+   "lines": "362 (PostBus from Sion)",
+   "method": "straight line between GTFS station coordinates ('Haute-Nendaz (télécabine)' to stop 'Haute-Nendaz, télécabine')",
+   "note": "Terminus of PostBus 362.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Tracouet",
+   "confirm": true
+  },
+  {
+   "lift": "Veysonnaz",
+   "stop": "Veysonnaz, télécabine",
+   "walk_m_approx": 106,
+   "lines": "365; 363 and 364 reach Veysonnaz, station (about 280 m away)",
+   "method": "straight line between GTFS station coordinates ('Veysonnaz (télécabine)' to stop 'Veysonnaz, télécabine')",
+   "note": "Local line 365 stops at the télécabine.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Veysonnaz",
+   "confirm": true
+  },
+  {
+   "lift": "Tapis Thyon 2000",
+   "stop": "Les Collons, Télémixte aval",
+   "walk_m_approx": 847,
+   "lines": "373 (Les Collons only)",
+   "method": "straight line between GTFS station coordinates ('Thyon 2000' to stop 'Les Collons, Télémixte aval')",
+   "note": "No bus line to Thyon 2000 found in the feed; the nearest stop is the Les Collons télémixte lower station. Confirm how Thyon 2000 is reached (route 2185 Les Collons-Thyon télémixte is a lift).",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Tapis Thyon 2000",
+   "confirm": true
+  },
+  {
+   "lift": "Trabanta",
+   "stop": "Les Collons, Trabanta",
+   "walk_m_approx": 44,
+   "lines": "373, 374",
+   "method": "straight line between GTFS station coordinates ('Les Collons (Trabanta)' to stop 'Les Collons, Trabanta')",
+   "note": "Bus stop at the Trabanta lift.",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Trabanta",
+   "confirm": true
+  },
+  {
+   "lift": "Châble–Bruson",
+   "stop": "Le Châble VS, gare",
+   "walk_m_approx": 42,
+   "lines": "R81, 251, 252",
+   "method": "straight line between GTFS station coordinates ('Le Châble TV' to stop 'Le Châble VS, gare')",
+   "note": "Bruson gondola valley station is the same Le Châble station complex as the Verbier gondola (feed route 2158 Le Châble TV - Mayens de Bruson).",
+   "source": "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020",
+   "lift_research": "Châble–Bruson",
+   "confirm": true
+  }
+ ]
+}

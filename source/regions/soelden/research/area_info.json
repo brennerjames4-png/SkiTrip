@@ -1,0 +1,523 @@
+{
+  "area": "soelden",
+  "checked": "2026-12-07",
+  "tz": "Europe/Vienna",
+  "currency": "EUR",
+  "currency_source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/further-tickets",
+  "season": {
+    "opens": "2026-11-06",
+    "closes": "2027-04-18",
+    "staged": true,
+    "note": "Winter ski area 6 Nov 2026 - 18 Apr 2027; glacier ski area 9 Oct 2026 - 2 May 2027 (operator news page). Gaislachkogl lifts' own page starts 12 Nov.",
+    "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+    "sources": [
+      "https://www.soelden.com/en/live-information/ski-resort-news",
+      "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423",
+      "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
+      "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47",
+      "https://www.soelden.com/en/region-villages/soelden-a-z/tiefenbach-gondola.i-ca9e2769-4c01-45e3-a9c3-e543b8b0538a"
+    ]
+  },
+  "seasons": [
+    {
+      "sub_area": "Rettenbach and Tiefenbach glaciers",
+      "sub_area_ascii": "Rettenbach and Tiefenbach glaciers",
+      "opens": "2026-10-09",
+      "closes": "2027-05-02",
+      "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+      "sources": [
+        "https://www.soelden.com/en/live-information/ski-resort-news",
+        "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47",
+        "https://www.soelden.com/en/region-villages/soelden-a-z/tiefenbach-gondola.i-ca9e2769-4c01-45e3-a9c3-e543b8b0538a"
+      ],
+      "note": "Operator news page: glacier ski area 9 Oct 2026 - 2 May 2027. Lift pages: Schwarze Schneid Bahn 9 Oct-2 May; Tiefenbachbahn page via search snippet says 5 Oct.",
+      "confirm": true,
+      "confirm_note": "Tiefenbachbahn 5 Oct is from a search snippet only; the glacier area is already open now (autumn)."
+    },
+    {
+      "sub_area": "Giggijoch",
+      "opens": "2026-11-06",
+      "closes": "2027-04-18",
+      "source": "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423",
+      "sources": [
+        "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423",
+        "https://www.soelden.com/en/live-information/ski-resort-news"
+      ],
+      "note": "Giggijochbahn page: 6 Nov 2026 - 18 Apr 2027. The Giggijoch chairlift (SB) runs Saturday and Sunday only until 13 Dec 2026 (news page; name may be the Giggijoch chair).",
+      "confirm": true,
+      "confirm_note": "Sunday/Saturday-only lift name not matched to our list."
+    },
+    {
+      "sub_area": "Gaislachkogl",
+      "opens": "2026-11-12",
+      "closes": "2027-04-18",
+      "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
+      "sources": [
+        "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
+        "https://www.soelden.com/en/live-information/ski-resort-news"
+      ],
+      "note": "Gaislachkoglbahn I+II page: 12 Nov 2026 - 18 Apr 2027. The news page gives 6 Nov as the whole winter area start.",
+      "confirm": true,
+      "confirm_note": "Other Gaislachkogl chairs/drags carry only the area window."
+    },
+    {
+      "sub_area": "Hochsölden",
+      "opens": "2026-11-06",
+      "closes": "2027-04-18",
+      "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+      "sources": [
+        "https://www.soelden.com/en/live-information/ski-resort-news"
+      ],
+      "note": "No own dates published: takes the winter area window from the news page. Rotkoglbahn winter hours not found.",
+      "confirm": true,
+      "confirm_note": "Not a per-lift date."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Whole-area opening: 6 Nov vs 12 Nov vs 4 Dec 'partial'",
+      "values": [
+        {
+          "value": "2026-11-06",
+          "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+          "detail": "operator news page; Giggijochbahn page same"
+        },
+        {
+          "value": "2026-11-12",
+          "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
+          "detail": "Gaislachkoglbahn page; bergfex via search snippet; price list low season starts Thu 12.11.26"
+        },
+        {
+          "value": "2026-12-04 partial",
+          "source": "https://www.austria.info/en-us/highlights/winter-openings/",
+          "detail": "austria.info, as noted in lifts_official.json (not re-read)"
+        }
+      ],
+      "settled": "6 Nov for the winter area (Giggijoch), 12 Nov for Gaislachkogl lifts",
+      "why": "Operator pages give both dates for different lifts; the 12 Nov start of the Bergbahnen price list is the sales season. austria.info is secondary.",
+      "confirm": true
+    },
+    {
+      "what": "Glacier opening: 9 Oct vs 5 Oct",
+      "values": [
+        {
+          "value": "2026-10-09",
+          "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+          "detail": "news page, Schwarze Schneid page"
+        },
+        {
+          "value": "2026-10-05",
+          "source": "https://www.soelden.com/en/region-villages/soelden-a-z/tiefenbach-gondola.i-ca9e2769-4c01-45e3-a9c3-e543b8b0538a",
+          "detail": "Tiefenbachbahn page (search snippet)"
+        }
+      ],
+      "settled": "2026-10-09 (glacier already open on 7 Dec; the exact day only matters for the past)",
+      "confirm": true
+    },
+    {
+      "what": "Winter end 18 Apr vs glacier 2 May",
+      "values": [
+        {
+          "value": "2027-04-18",
+          "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+          "detail": "winter area"
+        },
+        {
+          "value": "2027-05-02",
+          "source": "https://www.soelden.com/en/live-information/ski-resort-news",
+          "detail": "glacier"
+        }
+      ],
+      "settled": "Two windows: 18 Apr (main area) and 2 May (glacier only)",
+      "why": "Not a conflict, two sub-areas; the app must not show the whole area open to 2 May.",
+      "confirm": false
+    },
+    {
+      "what": "Gaislachkoglbahn hours 08:00-16:00 vs 08:45-16:45",
+      "values": [
+        {
+          "value": "08:00-16:00",
+          "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
+          "detail": "page, last descent 16:30"
+        },
+        {
+          "value": "08:45-16:45",
+          "source": "search snippet",
+          "detail": "probably summer"
+        }
+      ],
+      "settled": "08:00-16:00",
+      "confirm": true
+    }
+  ],
+  "lifts_default": {
+    "opens": "08:00",
+    "closes": "16:00",
+    "spring_closes": null,
+    "note": "Main lifts per soelden.com lift pages: Giggijochbahn and Gaislachkoglbahn I+II 08:00-16:00 (last descent 16:30); Tiefenbachbahn 08:00-16:00; Schwarze Schneid Bahn I+II 09:00-16:00 (last descent 16:00). Other lifts have no published hours (live page is dynamic).",
+    "source": "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423",
+    "sources": [
+      "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423",
+      "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
+      "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47",
+      "https://www.soelden.com/en/region-villages/soelden-a-z/tiefenbach-gondola.i-ca9e2769-4c01-45e3-a9c3-e543b8b0538a"
+    ],
+    "periods": [
+      {
+        "from": "2026-11-06",
+        "to": "2027-04-18",
+        "opens": "08:00",
+        "closes": "16:00"
+      }
+    ],
+    "later_closing": [],
+    "earlier_closing": [],
+    "later_opening": [
+      {
+        "lifts": [
+          "Schwarze Schneid Bahn I",
+          "Schwarze Schneid Bahn II"
+        ],
+        "opens": "09:00",
+        "source": "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47"
+      }
+    ],
+    "spring_confirm": true,
+    "confirm": true,
+    "confirm_note": "Only 6 of 31 lifts have official hours; the 16:00 close in April/May for the glacier lifts is not separately published."
+  },
+  "weather_point": {
+    "name": "Hochsölden village",
+    "role": "mid",
+    "lat": 46.977417,
+    "lon": 10.984028,
+    "elev": 2083,
+    "ele_m": 2083,
+    "elev_source": "de.wikipedia Hochsölden: 2,083 m",
+    "source": "https://de.wikipedia.org/wiki/Hochsölden",
+    "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+    "confirm": true,
+    "note": "Centre-ish mid point (Hochsölden village, 2,083 m). Upper points: Gaislachkogl 3,048 m, Schwarze Schneid 3,255 m."
+  },
+  "weather_points": [
+    {
+      "name": "Sölden village (church)",
+      "role": "valley",
+      "lat": 46.9677,
+      "lon": 11.00714,
+      "elev": 1368,
+      "ele_m": 1368,
+      "elev_source": "de.wikipedia Sölden: village at 1,368 m",
+      "source": "https://de.wikipedia.org/wiki/Sölden",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true
+    },
+    {
+      "name": "Giggijochbahn valley station",
+      "role": "valley",
+      "lat": 46.9725,
+      "lon": 11.008611,
+      "elev": 1352,
+      "ele_m": 1352,
+      "elev_source": "de.wikipedia Giggijochbahn: valley station 1,352 m (lift list aggregator says 1,362)",
+      "source": "https://de.wikipedia.org/wiki/Giggijochbahn",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true,
+      "note": "Article coordinate taken as the valley station; confirm."
+    },
+    {
+      "name": "Hochsölden village",
+      "role": "mid",
+      "lat": 46.977417,
+      "lon": 10.984028,
+      "elev": 2083,
+      "ele_m": 2083,
+      "elev_source": "de.wikipedia Hochsölden: 2,083 m",
+      "source": "https://de.wikipedia.org/wiki/Hochsölden",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true
+    },
+    {
+      "name": "Rotkogelhütte",
+      "role": "top",
+      "lat": 46.96604051,
+      "lon": 10.95777937,
+      "elev": 2660,
+      "ele_m": 2660,
+      "elev_source": "de.wikipedia Rotkogelhütte: 2,660 m",
+      "source": "https://de.wikipedia.org/wiki/Rotkogelhütte",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true,
+      "note": "Restaurant above Hochsölden; whether a groomed piste passes it is not checked."
+    },
+    {
+      "name": "Gaislachkogl summit",
+      "role": "top",
+      "lat": 46.942222,
+      "lon": 10.966944,
+      "elev": 3056,
+      "ele_m": 3056,
+      "elev_source": "de.wikipedia Gaislachkogel summit 3,056 m; operator says 3,048 m (soelden.com ski area map) and lift top 3,040 m (aggregator)",
+      "source": "https://de.wikipedia.org/wiki/Gaislachkogel",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true,
+      "note": "Peak coordinates, not the cable car top station. Use 3,048 m (operator) for talk."
+    },
+    {
+      "name": "Rettenbach glacier (Gletscherexpress area)",
+      "role": "top",
+      "lat": 46.943072,
+      "lon": 10.929753,
+      "elev": 2672,
+      "ele_m": 2672,
+      "elev_source": "lift list base of Gletscherexpress 2,672 m (aggregator skiresort.com, in source/regions/soelden/research/lifts_official.json)",
+      "source": "https://de.wikipedia.org/wiki/Rettenbachferner",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true,
+      "note": "Point is the glacier article coordinate; altitude is the lift base, not the point itself."
+    },
+    {
+      "name": "Tiefenbach glacier (Karleskogel peak)",
+      "role": "top",
+      "lat": 46.937222,
+      "lon": 10.922222,
+      "elev": 3107,
+      "ele_m": 3107,
+      "elev_source": "de.wikipedia Karleskogel 3,107 m; lift list says Karleskogl drag top 3,248 m (aggregator): conflict",
+      "source": "https://de.wikipedia.org/wiki/Karleskogel",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true,
+      "note": "Stand-in for the Tiefenbach glacier area; no lift-station coordinate found."
+    },
+    {
+      "name": "Äußere Schwarze Schneid",
+      "role": "top",
+      "lat": 46.9375,
+      "lon": 10.9525,
+      "elev": 3255,
+      "ele_m": 3255,
+      "elev_source": "de.wikipedia 3,255 m; Schwarze Schneid Bahn II top 3,250 m (aggregator)",
+      "source": "https://de.wikipedia.org/wiki/Äußere_Schwarze_Schneid",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true
+    },
+    {
+      "name": "Innere Schwarze Schneid",
+      "role": "top",
+      "lat": 46.923889,
+      "lon": 10.921111,
+      "elev": 3340,
+      "ele_m": 3340,
+      "elev_source": "operator BIG3 page height of Schwarze Schneid 3,340 m, as quoted in runs_official.json; de.wikipedia altitude not read",
+      "source": "https://de.wikipedia.org/wiki/Innere_Schwarze_Schneid",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true,
+      "note": "Altitude not checked on the Wikipedia article; confirm."
+    },
+    {
+      "name": "Schwarzkogl chairlift area",
+      "role": "mid",
+      "lat": 46.962194,
+      "lon": 10.938694,
+      "elev": 2964,
+      "ele_m": 2964,
+      "elev_source": "lift list top of Schwarzkogl chair 2,964 m (aggregator skiresort.com, in source/regions/soelden/research/lifts_official.json)",
+      "source": "https://de.wikipedia.org/wiki/Schwarzkogel_(%C3%96tztaler_Alpen)",
+      "coord_source_kind": "de.wikipedia article coordinates (geosearch API), not an OSM lift node",
+      "confirm": true,
+      "note": "Coordinate is the peak Schwarzkogel; altitude is the chair top."
+    }
+  ],
+  "weather_points_note": "No OSM call made (rate limits). Coordinates are the de.wikipedia article coordinates from one geosearch call (Wikimedia API); altitudes from Wikipedia or the lift list (aggregator). Not lift-station nodes: confirm before using for exact altitude.",
+  "description": "Sölden is a high Ötztal resort whose three linked areas, Gaislachkogl, Giggijoch with Hochsölden, and the Rettenbach and Tiefenbach glaciers, are reached by big gondolas straight from the village. The slopes climb from the valley at about 1,350 m to over 3,000 m, so the glacier side opens in early October and keeps snow into May. The Gaislachkogl cable car at 3,048 m is the start of the long run back down to the valley.",
+  "description_sources": [
+    "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+    "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/glacier",
+    "https://www.soelden.com/en/live-information/ski-resort-news"
+  ],
+  "towns": [
+    {
+      "name": "Sölden",
+      "name_ascii": "Solden",
+      "country": "Austria",
+      "booking_query": "Sölden, Tyrol, Austria",
+      "airbnb_query": "Sölden--Austria",
+      "lift_base": {
+        "name": "Giggijochbahn valley station",
+        "lat": 46.9725,
+        "lon": 11.008611,
+        "source": "https://de.wikipedia.org/wiki/Giggijochbahn",
+        "note": "Gaislachkoglbahn I (1,363 m) is the second village lift; no coordinate read"
+      },
+      "village_point": {
+        "lat": 46.9677,
+        "lon": 11.00714,
+        "source": "https://de.wikipedia.org/wiki/Sölden"
+      },
+      "ele_m": 1368,
+      "ele_source": "https://de.wikipedia.org/wiki/Sölden",
+      "confirm": true,
+      "note": "Main base: two gondolas leave from the village (Giggijoch and Gaislachkogl). Zentrum Shuttle funicular links the centre.",
+      "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes"
+    },
+    {
+      "name": "Hochsölden",
+      "name_ascii": "Hochsolden",
+      "country": "Austria",
+      "booking_query": "Hochsölden, Tyrol, Austria",
+      "airbnb_query": "Hochsölden--Austria",
+      "lift_base": {
+        "name": "Rotkoglbahn / Heidebahn area (Hochsölden village on the piste)",
+        "lat": 46.977417,
+        "lon": 10.984028,
+        "source": "https://de.wikipedia.org/wiki/Hochsölden"
+      },
+      "village_point": {
+        "lat": 46.977417,
+        "lon": 10.984028,
+        "source": "https://de.wikipedia.org/wiki/Hochsölden"
+      },
+      "ele_m": 2083,
+      "ele_source": "https://de.wikipedia.org/wiki/Hochsölden",
+      "confirm": true,
+      "note": "Ski-in hotel village above Sölden; lift list base of Rotkoglbahn 1,938 m, Heidebahn 1,952 m, Stabele 1,960 m (aggregator). Zwieselstein not listed: it has no lift of this area (Obergurgl road).",
+      "source": "https://de.wikipedia.org/wiki/Hochsölden"
+    }
+  ],
+  "official_stats": {
+    "km": 147,
+    "runs": null,
+    "lifts": 31,
+    "top_m": 3048,
+    "low_m": 1350,
+    "town_m": 1368,
+    "glacier_km": 34.5,
+    "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+    "sources": [
+      "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+      "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/glacier",
+      "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/"
+    ],
+    "claims": [
+      {
+        "claim": "147 km of slopes",
+        "value": 147,
+        "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+        "kind": "operator",
+        "note": "soelden.com ski area map page, read 7 Dec 2026"
+      },
+      {
+        "claim": "146 km",
+        "value": 146,
+        "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+        "kind": "operator interactive map blurb via search summary, not read",
+        "confirm": true
+      },
+      {
+        "claim": "144 km",
+        "value": 144,
+        "source": "https://skitrips24.co.uk/piste-map-solden/",
+        "kind": "aggregator (bergfex figure)",
+        "confirm": true
+      },
+      {
+        "claim": "145.7 km",
+        "value": 145.7,
+        "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/",
+        "kind": "aggregator, per brief; km not seen on page fetched",
+        "confirm": true
+      },
+      {
+        "claim": "141.5 km",
+        "value": 141.5,
+        "source": "https://www.skiinfo.de/tirol/soelden/pistenplan",
+        "kind": "aggregator",
+        "confirm": true
+      },
+      {
+        "claim": "31 lifts",
+        "value": 31,
+        "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/",
+        "kind": "aggregator; operator '31 mountain lifts' via search snippet",
+        "confirm": true
+      },
+      {
+        "claim": "glacier 34.5 km, 9 lifts, 2,675-3,250 m",
+        "value": 34.5,
+        "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/glacier",
+        "kind": "operator",
+        "note": "stats box shows 34 km"
+      },
+      {
+        "claim": "Gaislachkogl 3,048 m",
+        "value": 3048,
+        "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+        "kind": "operator"
+      },
+      {
+        "claim": "runs count",
+        "value": null,
+        "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+        "kind": "operator",
+        "note": "not stated; runs_official.json counts 45 pistes + 13 ski routes from the Ötztal list"
+      }
+    ],
+    "note": "Operator says 147 km; aggregators 141.5-146. Build should measure and report. Level split not filled.",
+    "confirm": true
+  },
+  "pass_notes": {
+    "currency": "EUR",
+    "source": "https://bergbahnen.soelden.com/local/Bergbahnen%20S%C3%B6lden/Preise/WINTER_26-27_Preise_B2C20-_DE-EN.pdf",
+    "sources": [
+      "https://bergbahnen.soelden.com/local/Bergbahnen%20S%C3%B6lden/Preise/WINTER_26-27_Preise_B2C20-_DE-EN.pdf",
+      "https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/further-tickets",
+      "https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/autumn-spring"
+    ],
+    "area_pass": "Sölden pass: tickets up to 2 days are valid only in the Sölden ski area. From 3 days the ticket automatically is the Ötztal Superskipass (from 19 Nov 2026), valid in all Ötztal areas: Sölden, Obergurgl-Hochgurgl, Hochötz-Kühtai, Vent, Niederthai, Gries. (Price list wording.)",
+    "price_sample": "Operator group price list (20+ people, already -12%/-2% off the regular cash price, valid 12 Nov 2026-18 Apr 2027, dated 5 Feb 2026): adult 1 day EUR 71.50 low season (12 Nov-4 Dec), EUR 74.50 peak, 83.00 / 85.00 top season; 3 days EUR 208.00; 6 days EUR 396.00 low season. Regular individual prices not read: a search summary quotes 1 day from EUR 81.00 online.",
+    "glacier_only": "No separate glacier-only ticket found on the 'further tickets' page; the glacier lifts are included in the normal pass. Glacier road toll is separate. Autumn/spring price page exists (soelden.com) but was not read.",
+    "other_tickets": "Season pass adult EUR 930 (Sölden, Gurgl, Vent) or EUR 966 (Ötztal), valid 12 Nov 2026-2 May 2027 (further-tickets page). Afternoon tickets from 11:00, 12:00, 13:00 exist.",
+    "pass_for_app": "A group skiing just Sölden for 1-2 days needs only the Sölden pass; 3+ days is the Ötztal pass automatically but this app maps Sölden only.",
+    "confirm": true
+  },
+  "currency_note": "EUR as on the operator's price list.",
+  "tripPrice": {
+    "value": 170,
+    "plus_minus": 60,
+    "currency": "EUR",
+    "unit": "per person a night",
+    "basis": "half board, double room, estimate",
+    "confirm": true,
+    "confirm_note": "Estimate only. Samples read 7 Dec 2026 through a web-search summary (hotel pages themselves not opened; bergfex returns 403): Tyrolerhof half board plus EUR 157 per person (no dates); Chalet Resort Sölden half board from EUR 184 (no dates); Hotel Erhart 5-night half-board package 5-19 Dec 2026 from EUR 675 (reading as per person gives about EUR 135 a night, unclear); Das Central 4 nights half board 25-29 Nov 2026 EUR 1,120 per person (about EUR 280 a night, luxury). Sölden prices spread widely. Owner may replace.",
+    "source": "https://www.dertour.de/hotel/das-central-111obn",
+    "sources": [
+      "https://www.dertour.de/hotel/das-central-111obn",
+      "https://www.dertour.de/hotel/tyrolerhof-111jxK",
+      "https://www.alpen-guide.de/hotel/FERATEL-0ecfbb8f-e4fc-46d6-8c23-4f9a6e71d5ab",
+      "https://www.bergfex.at/soelden/pauschalangebote/skipauschale/soelden,70220/"
+    ],
+    "read": "2026-12-07"
+  },
+  "flags_for_area_head": [
+    "Two season windows: winter area 6 Nov-18 Apr, glacier 9 Oct-2 May; Gaislachkogl lifts 12 Nov. Help text must not say the whole area runs to 2 May.",
+    "Size: operator 147 km vs 146/145.7/144/141.5 aggregators; measure the built map and report.",
+    "Lift hours: only six lifts have official hours; 08:00-16:00 (Schwarze Schneid 09:00). 08:45-16:45 snippet read as summer.",
+    "Weather points are Wikipedia article coordinates, not lift-station nodes; Rettenbach and Tiefenbach points are stand-ins with altitudes from lift list or peaks (confirm). Innere Schwarze Schneid altitude 3,340 m taken from the operator BIG3 text.",
+    "Hochsölden has no own dates; Rotkoglbahn winter hours not found. Zwieselstein not a base for this area.",
+    "Pass: tickets up to 2 days Sölden only; from 3 days automatically the Ötztal Superskipass (from 19 Nov 2026). Prices read are the 20+ group list, not the individual cash price.",
+    "Glacier road open to 9 Dec 2026 (news page); winter closure after that unknown: matters for reaching Tiefenbach by road.",
+    "tripPrice 170 +/- 60 EUR is an estimate from undated snippets, marked confirm."
+  ],
+  "sources": [
+    "https://www.soelden.com/en/live-information/ski-resort-news",
+    "https://www.soelden.com/en/region-villages/soelden-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423",
+    "https://www.soelden.com/en/region-villages/soelden-a-z/gaislachkoglbahn-i-ii.i-ce338cb3-2e01-4bc7-8bb7-ac5e990d8405",
+    "https://www.soelden.com/en/region-villages/soelden-a-z/schwarze-schneid-bahn.i-ca5c7cca-103a-40a4-a16c-0f748c554d47",
+    "https://www.soelden.com/en/region-villages/soelden-a-z/tiefenbach-gondola.i-ca9e2769-4c01-45e3-a9c3-e543b8b0538a",
+    "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+    "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/glacier",
+    "https://bergbahnen.soelden.com/local/Bergbahnen%20S%C3%B6lden/Preise/WINTER_26-27_Preise_B2C20-_DE-EN.pdf",
+    "https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/further-tickets",
+    "https://de.wikipedia.org/w/api.php (geosearch, one call)"
+  ]
+}

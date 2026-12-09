@@ -19,9 +19,12 @@ COLOUR_K = {'green': 'G', 'blue': 'B', 'red': 'R', 'black': 'K', 'ski route': 'U
             'yellow': 'U'}   # Swiss yellow: marked, unprepared descent ("Abfahrt", SKUS guidelines 2025) = ski route
 # region.json `difficulty`: the piste colour scheme of the country (OSM piste:difficulty -> app kind G/B/R/K/U/P). Only the
 # novice grade differs: green where the country has green runs. it/at/ch: blue/red/black (+ Swiss yellow descents, OSM
-# freeride/backcountry -> U); fr/ge: green/blue/red/black (Georgia, Gudauri: mta.ski legend, georgia.travel). An unknown scheme
-# is an error (build_region.py checks it first), never silently Italian. subAreas[].difficulty overrides it per sub-area.
-SCHEMES = {'it': 'B', 'at': 'B', 'ch': 'B', 'fr': 'G', 'ge': 'G'}
+# freeride/backcountry -> U); fr/ge: green/blue/red/black (Georgia, Gudauri: mta.ski legend, georgia.travel). ad (Andorra,
+# Grandvalira): green/blue/red/black, green = beginner (grandvalira.com open-slopes page, 7 Dec 2026: 23 green, 53 blue, 46 red,
+# 20 black); own key, same colours as fr. bg (Bulgaria, Bansko): blue/red/black + orange ski roads, no green (banskoski.com
+# lifts-and-ski-slopes page, 7 Dec 2026), so novice -> blue. An unknown scheme is an error (build_region.py checks it first),
+# never silently Italian. subAreas[].difficulty overrides it per sub-area.
+SCHEMES = {'it': 'B', 'at': 'B', 'ch': 'B', 'fr': 'G', 'ge': 'G', 'ad': 'G', 'bg': 'B'}
 # the live source's id in the official tables (data.json "id", as text; status.js matches on it):
 # Ski Arlberg intermaps_id L_… / map_id R_…, Tignes lumiplan_id, Sella Ronda and Les 3 Vallées live_id
 LIFT_ID_KEYS = ('id', 'live_id', 'liveId', 'intermaps_id', 'lumiplan_id')

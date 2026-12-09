@@ -1,0 +1,94 @@
+-- Grandvalira seed: the region, its seven sector areas and its places (huts, town spots, towns).
+-- Made by source/regions/grandvalira/make_seed.py (node db/gen_seed.mjs grandvalira ..., then on-conflict clauses, in the style of 006_regions_seed.sql).
+-- NOT APPLIED. Run on Neon only when the owner says to release Grandvalira. The Lead moves it into db/migrations/ (next number) at merge;
+-- Grandvalira is hidden in region.json, so db/gen_regions.mjs leaves it out of the catalogue seed until then.
+begin;
+insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
+values ('grandvalira', 'Grandvalira (Pas de la Casa, Grau Roig, Soldeu, El Tarter, Canillo, Encamp)', 'AD', 'Europe/Andorra', 42.553, 1.66, 42.500, 1.540, 42.600, 1.780, 'grandvalira-v1')
+on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
+  center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
+  bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
+
+insert into region_areas (region_id, name, season_open, season_close, notes)
+select r.id, a.name, a.o::date, a.c::date, a.notes from regions r, (values
+  ('Encamp',         '2026-12-04', '2027-04-04', 'Funicamp sector: the funitel from Encamp (valley) up to Solanelles, with the Cortals and Solanelles lifts and runs. Opens in stages from 4 Dec (the Funicamp and the link to the rest of the area were expected from 5 Dec).'),
+  ('Canillo',        '2026-12-04', '2027-04-04', 'Canillo gondola sector.'),
+  ('El Tarter',      '2026-12-04', '2027-04-04', 'El Tarter gondola and chairs, Riba and Pi de Migdia.'),
+  ('Soldeu',         '2026-12-04', '2027-04-04', 'Soldeu gondola, Espiolets, Solana and Solanelles.'),
+  ('Peretol',        '2026-12-04', '2027-04-04', 'Peretol (Bordes d''Envalira): the link between Soldeu and Grau Roig; Sunset Park Peretol (snowpark) runs Tuesday to Sunday 15:00 to 21:00, weather permitting.'),
+  ('Grau Roig',      '2026-12-04', '2027-04-04', 'High sector between Soldeu and Pas de la Casa: Cubil, Les Antenes, Pic Blanc, Coma Blanca.'),
+  ('Pas de la Casa', '2026-12-04', '2027-04-04', 'Pas de la Casa on the French border: Els Pioners gondola, Costa Rodona, Font Negre. Limited opening on 4 Dec; Tubs slope is lit at night (night pass).')) a(name, o, c, notes)
+where r.slug = 'grandvalira'
+on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
+
+insert into places (region_id, map_key, kind, name, lat, lon, elevation_m, area_id, hours_text, phone, google_maps_query, is_apres, description, source)
+select r.id, p.key, p.kind, p.name, p.lat, p.lon, p.e, a.id, p.hrs, p.ph, p.gq, p.ap, p.descr, p.src
+from regions r cross join (values
+  ('hut:raco-de-solanelles', 'hut', 'Racó de Solanelles', 42.54236, 1.661137, null::int, 'Encamp', 'Daily 10:00-17:00. Opening date not stated: call ahead.', '+376 603 252', 'Racó de Solanelles', false, 'Grill restaurant with views. Booking email racosolanelles@grandvalira.com.', 'hut and tourism sites (handover)'),
+  ('hut:colibri', 'hut', 'Colibri', 42.542178, 1.660466, null::int, 'Encamp', 'Daily 9:00-17:00. Opening date ''to be confirmed'': call ahead.', null, 'Colibri', false, 'Fast-food cafe, breakfast and breaks. Name taken from the sleep-eat FAQ list; page content read at /colibri.', 'hut and tourism sites (handover)'),
+  ('hut:llac-de-cubil', 'hut', 'Llac de Cubil', 42.538389, 1.675491, null::int, 'Grau Roig', 'Daily 9:30-16:30, from 4 Dec 2026 (as listed).', null, 'Llac de Cubil', false, 'Cafe fare, sandwiches, sausages, burgers. Official page puts it in Grau Roig; FAQ list files it under Encamp.', 'hut and tourism sites (handover)'),
+  ('hut:borda-1957-snack-bar-1960', 'hut', 'Borda 1957 / Snack Bar 1960', 42.55514, 1.687108, null::int, 'Peretol', 'Daily 9:30-16:30, from 4 Dec 2026 (as listed).', null, 'Borda 1957 / Snack Bar 1960', false, 'Tapas, pintxos, vermouth. Page title says Snack Bar 1960, heading says Bordes 1957. FAQ lists it as ''1957 Bordes d''Envalira'' under Encamp. Another page of the operator gives 11:00-16:00.', 'hut and tourism sites (handover)'),
+  ('hut:roc-de-les-bruixes', 'hut', 'Roc de les Bruixes', 42.554621, 1.616347, null::int, 'Canillo', 'Daily 12:00-15:30. Opening date ''to be confirmed'': call ahead.', '+376 753 181', 'Roc de les Bruixes', false, 'Family mountain restaurant, Pyrenean dishes. Bookings email forn@soldeu.ad.', 'hut and tourism sites (handover)'),
+  ('hut:la-cuina-del-forn-xiri-el-forn-and-self-service', 'hut', 'La Cuina del Forn (Xiri El Forn and self-service)', 42.555959, 1.616112, null::int, 'Canillo', 'Xiringuito daily 12:00-15:30 (coffee 9:00-16:30), date to be confirmed; self-service 12:00-15:30 February only (as listed). Call ahead.', null, 'La Cuina del Forn (Xiri El Forn and self-service)', false, '', 'hut and tourism sites (handover)'),
+  ('hut:snowclub-el-tarter', 'apres', 'Snowclub El Tarter', 42.568613, 1.642867, null::int, 'El Tarter', 'Daily 11:30-16:00. Opening ''to be confirmed'': call ahead.', null, 'Snowclub El Tarter', true, 'Large terrace with DJ booth, live music and shows.', 'hut and tourism sites (handover)'),
+  ('hut:l-abarset', 'apres', 'L''Abarset', 42.578254, 1.645229, null::int, 'El Tarter', 'Daily; kitchen 12:00-17:00, apres-ski and VIP 16:00-21:00, from 28 Nov 2026 (as listed).', '+376 890 557', 'L''Abarset', true, 'Bistronomic restaurant with outdoor apres terrace (tapas and cocktails from 16:00). Phone is for private dinners. Email reservesabarset@soldeu.ad. Operator pages also say ''foot of the slopes'': place not specific.', 'hut and tourism sites (handover)'),
+  ('hut:wine-meat-bar-by-jean-leon', 'hut', 'Wine & Meat Bar by Jean Leon', 42.564152, 1.66277, 2250, 'Soldeu', 'Daily 12:00-15:30. Opening date not stated: call ahead.', '+376 890 733', 'Wine & Meat Bar by Jean Leon', false, 'Wine bar and grill. Altitude about 2,250 m as stated by operator for summer. Access needs the Basic cable car pass (FAQ). Bookings email galldebosc@soldeu.ad. The operator page does not call it ''Gall de Bosc''; only the email does.', 'hut and tourism sites (handover)'),
+  ('hut:la-cabana-d-espiolets-self-service', 'hut', 'La Cabana d''Espiolets Self-Service', 42.564139, 1.665216, null::int, 'Soldeu', 'Daily 12:00-15:30. Opening date ''to be confirmed'': call ahead.', null, 'La Cabana d''Espiolets Self-Service', false, '', 'hut and tourism sites (handover)'),
+  ('hut:frankfurt-gourmet-soldeu-xiri-frankfurt-espiolets', 'hut', 'Frankfurt Gourmet Soldeu (Xiri Frankfurt Espiolets)', 42.563981, 1.6649, null::int, 'Soldeu', 'Wed-Sun 12:00-15:30. Opening date to be confirmed: call ahead.', null, 'Frankfurt Gourmet Soldeu (Xiri Frankfurt Espiolets)', false, 'Sausage terrace.', 'hut and tourism sites (handover)'),
+  ('hut:refugi-del-llac-de-pessons', 'hut', 'Refugi del Llac de Pessons', 42.526001, 1.687885, 2350, 'Grau Roig', 'Daily; kitchen 12:30-15:30, terrace 9:30-16:30, from 4 Dec 2026 (as listed).', null, 'Refugi del Llac de Pessons', false, 'Mountain restaurant plus new food court. Altitude 2,350 m is the operator''s figure for the summer refuge. Group dinners email bookingpasgrau@grandvalira.com.', 'hut and tourism sites (handover)'),
+  ('hut:braseria-piolet', 'apres', 'Braseria Piolet', 42.525867, 1.698275, null::int, 'Grau Roig', 'Daily 9:00-16:00 (page says winter 9-16, other operator listing says 12:00-15:30), from 4 Dec 2026. Dinners by reservation.', '+376 872 927', 'Braseria Piolet', true, 'Nandu Jubany restaurant, fireside, night dinners. Page: grandvalira.com/en/leisure-dining/restaurants/brasserie-piolet. Email bookingpasgrau@grandvalira.com.', 'hut and tourism sites (handover)'),
+  ('hut:vodka-bar', 'apres', 'Vodka Bar', 42.525208, 1.697985, null::int, 'Grau Roig', 'Hours ''to be determined'' on operator page; dinners at night by reservation. Call ahead.', '+376 872 927', 'Vodka Bar', true, 'Shared-plates refuge-style restaurant, Jubany kitchen. Same phone number as Piolet on the operator pages.', 'hut and tourism sites (handover)'),
+  ('hut:self-service-cubil', 'hut', 'Self-Service Cubil', 42.532077, 1.695954, null::int, 'Grau Roig', '9:00-17:00 (as listed). Opening date not stated: call ahead.', null, 'Self-Service Cubil', false, '', 'hut and tourism sites (handover)'),
+  ('hut:abelletes-la-plage-blanche', 'apres', 'Abelletes La Plage Blanche', 42.536973, 1.733021, null::int, 'Pas de la Casa', 'Daily 9:00-17:00; closes later on event nights (as listed).', null, 'Abelletes La Plage Blanche', true, 'Refurbished terrace bar with music and fast food.', 'hut and tourism sites (handover)'),
+  ('hut:cbbc-costa-rodona-restaurant-and-brugal-terrace', 'apres', 'CBbC Costa Rodona (restaurant and Brugal terrace)', 42.537162, 1.726241, null::int, 'Pas de la Casa', 'Terrace 9:00-17:00, longer on night-ski days (extended times not published).', null, 'CBbC Costa Rodona (restaurant and Brugal terrace)', true, 'New Brugal terrace with resident DJ and dance area.', 'hut and tourism sites (handover)'),
+  ('spot:bar-colorado-aspen-bar', 'bar', 'Bar Colorado (Aspen Bar)', 42.576972, 1.666813, null::int, 'Peretol', '', null, 'Bar Colorado (Aspen Bar) Soldeu', false, 'Resort-centre pub with big screens and live sport; guides call it Aspen Bar.', 'outdooractive (handover)'),
+  ('spot:pub-villager-tapas-wine', 'apres', 'Pub Villager Tapas & Wine', 42.576398, 1.668524, null::int, 'Peretol', '', null, 'Pub Villager Tapas & Wine Soldeu', true, 'Irish-style pub with tapas and wine, run with Sport Hotel.', 'outdooractive (handover)'),
+  ('spot:glass-bar-sport-hotel-hermitage', 'bar', 'Glass Bar (Sport Hotel Hermitage)', 42.575417, 1.670883, null::int, 'Peretol', '', null, 'Glass Bar (Sport Hotel Hermitage) Soldeu', false, 'Hotel bar at Sport Hotel Hermitage.', 'outdooractive (handover)'),
+  ('spot:the-harp-l-arpa-d-or', 'bar', 'The Harp (L''Arpa d''Or)', 42.576897, 1.667069, null::int, 'Peretol', '', null, 'The Harp (L''Arpa d''Or) Soldeu', false, 'Irish pub in the village centre; listed as L''Arpa d''Or and The Harp.', 'outdooractive (handover)'),
+  ('spot:hotel-naudi-bar', 'bar', 'Hotel Naudi bar', 42.576973, 1.666057, null::int, 'Peretol', '', null, 'Hotel Naudi bar Soldeu', false, 'Hotel restaurant and bar at the top of the village.', 'outdooractive (handover)'),
+  ('spot:ibaya', 'restaurant', 'Ibaya', 42.575292, 1.671368, null::int, 'Peretol', '', null, 'Ibaya Soldeu', false, 'Michelin-starred restaurant at Sport Hotel; visitandorra names the chef.', 'outdooractive (handover)'),
+  ('spot:la-taverna-de-la-iaia', 'restaurant', 'La Taverna de la Iaia', 42.577052, 1.667457, null::int, 'Peretol', '', null, 'La Taverna de la Iaia Soldeu', false, 'Tapas restaurant in the old village.', 'outdooractive (handover)'),
+  ('spot:la-llar-de-l-artesa', 'restaurant', 'La Llar de l''Artesà', 42.559508, 1.68575, null::int, 'Peretol', '', null, 'La Llar de l''Artesà Soldeu', false, 'Rustic restaurant with open fireplace, out of the village centre.', 'outdooractive (handover)'),
+  ('spot:pizzeria-l-avet', 'restaurant', 'Pizzeria L''Avet', 42.577158, 1.666122, null::int, 'Peretol', '', null, 'Pizzeria L''Avet Soldeu', false, 'Pizzeria.', 'outdooractive (handover)'),
+  ('spot:braseria-sol-i-neu', 'restaurant', 'Braseria Sol i Neu', 42.576051, 1.667839, null::int, 'Peretol', '', null, 'Braseria Sol i Neu Soldeu', false, 'Grill restaurant at Sport Hotel.', 'outdooractive (handover)'),
+  ('spot:l-abarset', 'apres', 'L''Abarset', 42.578254, 1.645229, null::int, 'El Tarter', 'Après 16:00-22:00 daily; L''After 22:00-02:00 on selected Fridays and Saturdays; opens 28 Nov 2026 (Grandvalira page).', null, 'L''Abarset El Tarter', true, 'House and electronic music après venue with restaurant at the gondola base.', 'outdooractive (handover)'),
+  ('spot:the-boss', 'apres', 'The Boss', 42.579292, 1.640937, null::int, 'El Tarter', '', null, 'The Boss El Tarter', true, 'Après-style restaurant bar on the main road; own site named thebossapreski.com.', 'outdooractive (handover)'),
+  ('spot:snack-bar-el-clos', 'bar', 'Snack Bar El Clos', 42.577836, 1.649186, null::int, 'El Tarter', '', null, 'Snack Bar El Clos El Tarter', false, 'Snack bar at the foot of the slopes.', 'outdooractive (handover)'),
+  ('spot:sa-terrasseta', 'restaurant', 'Sa Terrasseta', 42.579039, 1.653153, null::int, 'El Tarter', '', null, 'Sa Terrasseta El Tarter', false, 'Terrace restaurant on the village square (same group as Nør).', 'outdooractive (handover)'),
+  ('spot:dagda-irish-pub', 'bar', 'Dagda Irish Pub', 42.563756, 1.600976, null::int, 'Canillo', '', null, 'Dagda Irish Pub Canillo', false, 'Irish pub run with Hotel Roc Meler.', 'outdooractive (handover)'),
+  ('spot:la-taula', 'restaurant', 'La Taula', 42.565923, 1.598106, null::int, 'Canillo', '', null, 'La Taula Canillo', false, 'Restaurant in the village.', 'outdooractive (handover)'),
+  ('spot:moli-del-peano', 'restaurant', 'Molí del Peano', 42.567816, 1.602391, null::int, 'Canillo', '', null, 'Molí del Peano Canillo', false, 'Restaurant in the village.', 'outdooractive (handover)'),
+  ('spot:borda-vella', 'restaurant', 'Borda Vella', 42.534709, 1.578401, null::int, 'Encamp', 'We-Sa 13:00-15:00; We-Sa 20:00-22:00 (OpenStreetMap, not confirmed)', null, 'Borda Vella Encamp', false, 'Traditional restaurant in Encamp.', 'outdooractive (handover)'),
+  ('spot:borda-del-tremat', 'restaurant', 'Borda del Tremat', 42.534669, 1.583259, null::int, 'Encamp', '', null, 'Borda del Tremat Encamp', false, 'Restaurant.', 'outdooractive (handover)'),
+  ('spot:paddy-s-irish-bar', 'apres', 'Paddy''s Irish Bar', 42.541542, 1.732342, null::int, 'Pas de la Casa', '09:00-03:00; food until 18:00 (community guide).', null, 'Paddy''s Irish Bar Pas de la Casa', true, 'Irish pub with live music and sport.', 'outdooractive (handover)'),
+  ('spot:underground-bar-grill', 'apres', 'Underground Bar & Grill', 42.54167, 1.732099, null::int, 'Pas de la Casa', 'Daily 16:00-late (community guide).', null, 'Underground Bar & Grill Pas de la Casa', true, 'Après sessions with DJs; grill menu with sport on screens.', 'outdooractive (handover)'),
+  ('spot:ksb-kamikaze-surf-bar', 'apres', 'KSB Kamikaze Surf Bar', 42.540841, 1.731902, null::int, 'Pas de la Casa', '17:00-03:00 (community guide).', null, 'KSB Kamikaze Surf Bar Pas de la Casa', true, 'Slope-view bar-restaurant with parties and pool table.', 'outdooractive (handover)'),
+  ('spot:milwaukee', 'bar', 'Milwaukee', 42.542148, 1.731762, null::int, 'Pas de la Casa', '17:00-01:00 (community guide).', null, 'Milwaukee Pas de la Casa', false, 'American sports bar with Rib Shack night.', 'outdooractive (handover)'),
+  ('spot:el-gargantua', 'restaurant', 'El Gargantua', 42.539364, 1.73339, null::int, 'Pas de la Casa', '', null, 'El Gargantua Pas de la Casa', false, 'Restaurant.', 'outdooractive (handover)'),
+  ('spot:mulligan-s', 'bar', 'Mulligan''s', 42.541084, 1.731684, null::int, 'Pas de la Casa', '', null, 'Mulligan''s Pas de la Casa', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:kyu', 'bar', 'Kyu', 42.540867, 1.731753, null::int, 'Pas de la Casa', '', null, 'Kyu Pas de la Casa', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:lizarran', 'restaurant', 'Lizarrán', 42.541441, 1.732737, null::int, 'Pas de la Casa', '', null, 'Lizarrán Pas de la Casa', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:la-creperie-bretonne', 'restaurant', 'La Creperie Bretonne', 42.54148, 1.733893, null::int, 'Pas de la Casa', '', null, 'La Creperie Bretonne Pas de la Casa', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:barcode', 'bar', 'Barcode', 42.576644, 1.667598, null::int, 'Peretol', '', null, 'Barcode Soldeu', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:bruxelles-restaurant', 'restaurant', 'Bruxelles Restaurant', 42.576744, 1.666665, null::int, 'Peretol', '', null, 'Bruxelles Restaurant Soldeu', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:koy-hermitage', 'restaurant', 'Koy Hermitage', 42.575985, 1.66937, null::int, 'Peretol', '', null, 'Koy Hermitage Soldeu', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:dylan-s', 'restaurant', 'Dylan''s', 42.579864, 1.651803, null::int, 'El Tarter', 'Mo-Su 13:00-01:00 (OpenStreetMap)', null, 'Dylan''s El Tarter', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:orlando-s-bar', 'bar', 'Orlando''s Bar', 42.534335, 1.585607, null::int, 'Encamp', '', null, 'Orlando''s Bar Encamp', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('spot:liguana', 'bar', 'Liguana', 42.566529, 1.598974, null::int, 'Canillo', '', null, 'Liguana Canillo', false, 'Listed in OpenStreetMap only.', 'outdooractive (handover)'),
+  ('town:encamp', 'town', 'Encamp', 42.53611, 1.582784, 1238, null, null, null, 'Encamp', false, null, 'map bundle'),
+  ('town:canillo', 'town', 'Canillo', 42.565915, 1.601357, 1526, null, null, null, 'Canillo', false, null, 'map bundle'),
+  ('town:el-tarter', 'town', 'El Tarter', 42.583003, 1.650001, 1766, null, null, null, 'El Tarter', false, null, 'map bundle'),
+  ('town:soldeu', 'town', 'Soldeu', 42.576572, 1.66828, 1710, null, null, null, 'Soldeu', false, null, 'map bundle'),
+  ('town:grau-roig', 'town', 'Grau Roig', 42.532423, 1.700217, 2120, null, null, null, 'Grau Roig', false, null, 'map bundle'),
+  ('town:pas-de-la-casa', 'town', 'Pas de la Casa', 42.541254, 1.733582, 2080, null, null, null, 'Pas de la Casa', false, null, 'map bundle'),
+  ('town:peretol', 'town', 'Peretol', 42.56024, 1.682609, 1935, null, null, null, 'Peretol', false, null, 'map bundle'),
+  ('town:bordes-d-envalira', 'town', 'Bordes d''Envalira', 42.537198, 1.684194, 2423, null, null, null, 'Bordes d''Envalira', false, null, 'map bundle'),
+  ('town:port-d-envalira', 'town', 'Port d''Envalira', 42.540904, 1.718302, 2396, null, null, null, 'Port d''Envalira', false, null, 'map bundle')
+) p(key, kind, name, lat, lon, e, area, hrs, ph, gq, ap, descr, src)
+left join region_areas a on a.region_id = r.id and a.name = p.area
+where r.slug = 'grandvalira'
+on conflict (region_id, map_key) do update set kind = excluded.kind, name = excluded.name, lat = excluded.lat, lon = excluded.lon,
+  elevation_m = excluded.elevation_m, area_id = excluded.area_id, hours_text = excluded.hours_text, phone = excluded.phone,
+  google_maps_query = excluded.google_maps_query, is_apres = excluded.is_apres, description = excluded.description, source = excluded.source;
+
+commit;

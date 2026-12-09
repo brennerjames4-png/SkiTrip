@@ -1,0 +1,877 @@
+{
+ "_doc": "Corrections. build_region.py applies nameRuns, removeRuns, forceFlipLifts, extendLift (see ski-arlberg/patches.json).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 26562565,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 26562566,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 26562568,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 26562569,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 26562571,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 26562670,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 29337313,
+   "name_osm": "Limbergabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 29337474,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 29877387,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30004618,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30004627,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30004631,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30004632,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30042905,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30042907,
+   "name_osm": "Verbindung Roßwald - Hochalm-Mitte",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30042950,
+   "name_osm": "Standard",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30043236,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30043316,
+   "name_osm": "Familienabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30043814,
+   "name_osm": "Schattberg Nord Abfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30043833,
+   "name_osm": "Muldenabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30044943,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 30729604,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31865039,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31865569,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31991128,
+   "name_osm": "Doischberg",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31991130,
+   "name_osm": "Lärchfilzkogel",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31991134,
+   "name_osm": "Neuner",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31991135,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31991138,
+   "name_osm": "Sonnenmulde",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31991140,
+   "name_osm": "Reckmoos Süd",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 31991142,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 48507872,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 52253329,
+   "name_osm": "Jausernabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 93248051,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 93248055,
+   "name_osm": "Schattberg Nord Abfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 93248065,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 104394891,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 104401157,
+   "name_osm": "Jausernabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 171065669,
+   "name_osm": "Reckmoos Nord",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 179476490,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 306558013,
+   "name_osm": "Zehner-Standardabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 325947947,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 336983951,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 336983954,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 377059923,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 377212243,
+   "name_osm": "9",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 550176825,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 550177015,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 550485934,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 550649913,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 551105869,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 551105870,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 628083733,
+   "name_osm": "Zehner-Standardabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 763040086,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 763602076,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 763602077,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 763602079,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 765157945,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 765159227,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 766068939,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 766070586,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 777518079,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 777518080,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 777527750,
+   "name_osm": "9",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 777527757,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 982774510,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 991122275,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 991122278,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017568617,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017568618,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017568619,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017568623,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017576853,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017576854,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017576855,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017576857,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017576859,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017583633,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017583635,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017583636,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017638578,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017638579,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017649127,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1017649129,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1019748233,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1019748235,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1019764344,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1019764347,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1073421224,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1073421225,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1073421226,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1110875434,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1110875435,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1127665721,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1127856955,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1236478588,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1236478589,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1239834879,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1240729321,
+   "name_osm": "Jausernabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1240729323,
+   "name_osm": "Jausernabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1240730714,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1270704858,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1358330896,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1359530026,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1363977528,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1370265776,
+   "name_osm": "Zehner-Standardabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1370265777,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1422714333,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1422714335,
+   "name_osm": "Sonnenmulde",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1422714336,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794294,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794295,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794296,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794298,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794300,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794302,
+   "name_osm": "Reckmoos Süd",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794304,
+   "name_osm": "Sonnenmulde",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794306,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794307,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794308,
+   "name_osm": "Jausernabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794309,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794310,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794311,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794312,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794313,
+   "name_osm": "Jausernabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794314,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794318,
+   "name_osm": "Familienabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794319,
+   "name_osm": "Familienabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794321,
+   "name_osm": "Spieleck",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794326,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794328,
+   "name_osm": "Reckmoos Süd",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794331,
+   "name_osm": "Lärchfilzkogel",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794333,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794334,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794337,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794338,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794339,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794341,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794344,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794345,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794359,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794360,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445794361,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445823327,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445823329,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445823330,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445823331,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445836558,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445836562,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445836567,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445836573,
+   "name_osm": "Familienabfahrt",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445836574,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445847992,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  },
+  {
+   "osm": 1445847993,
+   "name_osm": "",
+   "why": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn (a separate area), Piesendorf Nagelköpfl or Fusch: not part of Zell am See-Kaprun; the box clips them"
+  }
+ ],
+ "nameRuns": [
+  {
+   "osm": 750898785,
+   "run": "Trass Abfahrt",
+   "no": "14",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM names this top part of the Trass \"Trassabfahrt\" but gives it ref 1 (Breiteckpiste): it is official piste 14, the Trass"
+  },
+  {
+   "osm": 319880256,
+   "run": "Rennstrecke",
+   "no": "6",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM \"Rennstrecke\" ref 6: two official rows share number 6 (Rennstrecke red, Slalomhang black); the name decides"
+  },
+  {
+   "osm": 53621625,
+   "run": "Rettenwandpiste",
+   "no": "10a",
+   "sub_area": "Kitzsteinhorn-Kaprun",
+   "why": "OSM \"10a Rettenwandpiste 2\" carries ref X4 (Jump Run): it is the Rettenwandpiste 10a"
+  },
+  {
+   "osm": 447345386,
+   "run": "Magnetköpflpiste",
+   "no": "1a",
+   "sub_area": "Kitzsteinhorn-Kaprun",
+   "why": "OSM \"1a Magnetköpflpiste\" has no ref: official 1a"
+  },
+  {
+   "osm": 104920223,
+   "run": "Familienabfahrt",
+   "no": "31",
+   "sub_area": "Kitzsteinhorn-Kaprun",
+   "why": "OSM names this way \"31\" with no ref: official piste 31 (Maiskogel Familienabfahrt)"
+  },
+  {
+   "osm": 1354862218,
+   "run": "Familienabfahrt",
+   "no": "31",
+   "sub_area": "Kitzsteinhorn-Kaprun",
+   "why": "OSM names this way \"31\" with no ref: official piste 31"
+  },
+  {
+   "osm": 1354862225,
+   "run": "Familienabfahrt",
+   "no": "31",
+   "sub_area": "Kitzsteinhorn-Kaprun",
+   "why": "OSM names this way \"31\" with no ref: official piste 31"
+  },
+  {
+   "osm": 1433334703,
+   "run": "Zeller Skiweg",
+   "no": "7",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM names this way \"7\" with no ref: official piste 7"
+  },
+  {
+   "osm": 285709462,
+   "run": "Standard Abfahrt",
+   "no": "13",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM spells it \"Standardabfahrt\" with no ref: official piste 13"
+  },
+  {
+   "osm": 1456228266,
+   "run": "Viehhofen-Abfahrt",
+   "no": "X4",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM \"X4 Skiroute Viehhofen neu\": the Viehhofen ski route X4 (OSM draws it as a red piste)"
+  },
+  {
+   "osm": 104878017,
+   "run": "Sonnkogel Route",
+   "no": "X5",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM spells it \"Sonnenkogel Route\" with no ref: official X5"
+  },
+  {
+   "osm": 52253329,
+   "run": "Hirschkogelpiste",
+   "no": "2",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM \"Jausernabfahrt\" without ref, same name as the pieces of ref 2: official piste 2"
+  },
+  {
+   "osm": 963661741,
+   "run": "Piste Drachentunnel",
+   "sub_area": "Schmittenhöhe",
+   "why": "OSM \"Drachenpiste\": the short piste of the Drachentunnel carpet (by name, confirm)"
+  }
+ ],
+ "extendLift": [
+  {
+   "lift": "Kapellenbahn",
+   "end": "bottom",
+   "maxM": 300,
+   "why": "new 8-seat chair 1728-1964 m (2026/27): the OSM line is the shorter old alignment, its base is 28 m too high; carried straight on down to the official altitude"
+  }
+ ]
+}

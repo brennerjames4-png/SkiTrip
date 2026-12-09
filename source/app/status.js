@@ -228,8 +228,67 @@ const mtaLive={parse:j=>LiveParsers.mta(j,REG.tz),fetch:viaApiDaily,
  match(items,cfg){const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
    ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
   return dailyResult(m,items,x=>x.name)}};
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,saalbach:saalbachLive,skiwelt:skiweltLive,pds:pdsLive,mta:mtaLive};
-const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
+
+// area: obertauern
+// ---------- obertauern.com (Obertauern: the tourist board's lift table, 26 lifts, open or closed per lift; no hours, no runs) ----------
+// Every 10 minutes (owner decision pending at the joint Check; policy: research/terms.md). Matched by the lift number on the page (lifts_official live_id, "01"-"26").
+// No per-run status: runs are open when a lift they are reached from is open (liveRunsFromLifts), as in Livigno. Credit: region.json live.credit.
+const obertauern={urls:['https://www.obertauern.com/en/winter/lift-systems.html'],minItems:20,parse:h=>LiveParsers.obertauern(h),
+ fetch(cfg){const u=cfg.urls||obertauern.urls,min=cfg.minItems||obertauern.minItems;
+  return liveVia(async H=>LiveParsers.obertauern(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
+ match(items){const c=liveCounts(),lifts=liveMatchLifts(items,c);return{lifts,runs:liveRunsFromLifts(lifts,c),counts:c}}};
+// area: kitzbuehel
+// ---------- kitzski.at (KitzSki Kitzbuehel: the operator's own lift feed, 57 lifts of the area, open or closed per lift with hours; no runs) ----------
+// Every 10 minutes (owner decision pending at the joint Check; policy: research/terms.md, `open_with_caution`: the site's own front-end JSON, robots allow all, no clause against it).
+// One GET per poll, a plain client. Matched by the operator's lift code (A1..H10 = lifts_official live_id = data.json id); the Bichlalm rows H11/H12 are dropped by the parser.
+// No per-run status: runs are open when a lift they are reached from is open (liveRunsFromLifts). Credit: region.json live.credit.
+const kitzbuehel={urls:['https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift'],minItems:40,parse:j=>LiveParsers.kitzbuehel(j),
+ fetch(cfg){const u=cfg.urls||kitzbuehel.urls,min=cfg.minItems||kitzbuehel.minItems;
+  return liveVia(async H=>LiveParsers.kitzbuehel(liveText(await H.get({url:u[0],headers:{'Accept':'application/json'}}))),min)},
+ match(items){const c=liveCounts(),lifts=liveMatchLifts(items,c);return{lifts,runs:liveRunsFromLifts(lifts,c),counts:c}}};
+// area: soelden
+// ---------- soelden.com (Soelden: the operator's status page, 31 lifts and 59 slope rows in three sub-areas, hours per lift) ----------
+// Every 10 minutes (owner decision pending at the joint Check; policy: research/terms.md, `open_with_caution`: robots allow it, no clause against it; the operator updates the page daily from 08:00,
+// so 10 minutes between 08:00 and 17:00 is the most that is useful). One GET (about 1 MB HTML) per poll, a plain client. Lifts matched by the page's lift title (lifts_official live_id = data.json id);
+// slopes by name and number ("Piste 1", "Skiroute 60"); runs the page does not list keep the season calendar. Credit: region.json live.credit.
+const soelden={urls:['https://www.soelden.com/en/live-information/status'],minItems:25,parse:h=>LiveParsers.soelden(h),
+ fetch(cfg){const u=cfg.urls||soelden.urls,min=cfg.minItems||soelden.minItems;
+  return liveVia(async H=>LiveParsers.soelden(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
+ match(items){const c=liveCounts();return{lifts:liveMatchLifts(items,c),runs:liveMatchRuns(items,c),counts:c}}};
+// area: cortina-dampezzo
+// ---------- Open Data Hub DSS import (Cortina d'Ampezzo; Dolomiti Superski data, CC0): lifts and slopes, open or closed today per row; no hours ----------
+// Every 10 minutes server-side is the most that is useful (the importer runs every few hours: LastChange 06:00, 09:00, 12:00, 18:00 UTC seen; "open" means open today, not now). Owner decision
+// A11 pending at the joint Check; policy: research/terms.md (CC0, licence holder dolomitisuperski.com). Two GETs per poll (lifts, slopes), a plain client, no key. Region by region.json live
+// {regionIds:["1"], skipPids:["101","56","57"], skipIds:["1_219"]}; matched by the feed's id (lifts_official live_id = data.json id; runs by id too). Reusable for another DSS region by cfg.
+// The Cortina Skyline is two gondola sections on the map but one record in the feed (both sections take its status). Credit: region.json live.credit.
+const odhdssUrl=(cfg,tag)=>'https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter='+tag+'&pagesize='+(tag==='pisten'?1000:500)+'&rawfilter='+encodeURIComponent('in(Mapping.dss.regionId,'+((cfg&&cfg.regionIds)||['1']).map(r=>'"'+r+'"').join(',')+')')+'&fields='+encodeURIComponent('Id,Number,IsOpen,LastChange,Mapping.dss,Detail.it.Title');
+const odhdss={urls:[odhdssUrl(null,'aufstiegsanlagen'),odhdssUrl(null,'pisten')],minItems:20,parse:j=>LiveParsers.odhdss(j),
+ async fetch(cfg){const min=cfg.minItems||odhdss.minItems;
+  return liveVia(async H=>{const g=async tag=>LiveParsers.odhdss(liveText(await H.get({url:odhdssUrl(cfg,tag),headers:{'Accept':'*/*'},responseType:'text'})),cfg);return[...await g('aufstiegsanlagen'),...await g('pisten')]},min)},
+ match(items,cfg){const c=liveCounts(),lifts=liveMatchLifts(items,c);
+  const by=new Map();liftObjs.forEach((o,i)=>{const id=liftLiveId(o.L);if(id&&lifts.has(i))by.set(id,lifts.get(i))});
+  liftObjs.forEach((o,i)=>{const id=liftLiveId(o.L);if(id&&!lifts.has(i)&&by.has(id)){lifts.set(i,by.get(id));c.lifts[1]++;if(by.get(id).open)c.lifts[0]++}});
+  return{lifts,runs:liveMatchRuns(items,c),counts:c}}};
+// area: verbier-4-vallees
+// ---------- Verbier 4 Vallées (Téléverbier SA, verbier4vallees.ch: every 10 minutes, facts only) ----------
+// The operator's live page (robots allow it, reuse allowed with a named credit "Téléverbier SA (verbier4vallees.ch)"): 19 lifts (Verbier, La Tzoumaz, and Matze, Siviez - Plan du Fou, Tortin of the 4 Vallées sector) and
+// 107 slopes of all four sectors, which includes the Nendaz, Veysonnaz, Thyon and link slopes. Most Nendaz / Veysonnaz / Thyon lifts, Mont-Fort and most Bruson lifts are not on the page, so they keep
+// the season calendar (no live status from NV Remontées Mécaniques). Slopes are matched by name and colour, lifts by name (LiveParsers.matchV4V). The phone reads the page itself, the website goes through the
+// trip API. A closed or in-preparation reading only applies where the season calendar says open (a Closed on a calendar-closed day changes nothing).
+const verbier4vallees={urls:['https://verbier4vallees.ch/en/useful-information/live-information-winter'],minItems:60,parse:h=>LiveParsers.v4v(h),
+ fetch(cfg){const u=cfg.urls||verbier4vallees.urls,min=cfg.minItems||verbier4vallees.minItems;
+  return liveVia(async H=>LiveParsers.v4v(liveText(await H.get({url:u[0],headers:{'Accept-Language':'en'},responseType:'text'}))),min)},
+ match(items){const c=liveCounts(),day=italyNow().day,lifts=new Map(),rs=new Map(),
+  m=LiveParsers.matchV4V(items,liftObjs.map((o,i)=>({i,name:o.L.n})),runs.filter(o=>o.r.n).map(o=>({i:o.i,name:o.r.n,diff:o.r.k})));
+  m.lifts.forEach((x,i)=>{if(x.open==null||(!x.open&&!liftOpen(liftObjs[i].L,day)))return;lifts.set(i,liveV(x))});
+  m.runs.forEach((x,i)=>{const o=runs[i];if(x.open==null||(!x.open&&!runOpen(o,day)))return;rs.set(i,{open:x.open,via:'run'})});
+  liftObjs.forEach((o,i)=>{const v=lifts.get(i);c.lifts[1]++;if(v?v.open:liftOpen(o.L,day))c.lifts[0]++});
+  const rep=new Map();runs.forEach(o=>{if(!o.r.n||(typeof isShared==='function'&&isShared(o.r)))return;const k=runKey(o.r),p=rep.get(k);if(!p||o.r.L>p.r.L)rep.set(k,o)});
+  rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
+  c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>x.valley+': '+x.name);
+  return{lifts,runs:rs,counts:c}}};
+const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,odhdss,soelden,verbier4vallees,saalbach:saalbachLive,skiwelt:skiweltLive,pds:pdsLive,mta:mtaLive};
+const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]&&(LIVE_CFG.adapter!=='odhdss'||(LIVE_CFG.regionIds&&LIVE_CFG.regionIds.length))?LIVE_ADAPTERS[LIVE_CFG.adapter]:null; // odhdss needs the area's own regionIds: an area that names it without them (Sella Ronda) stays without live status, it never reads another area's region
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];
 // kept for the harnesses and the console (window.__live)

@@ -1,0 +1,446 @@
+{
+  "area": "bansko",
+  "checked": "2026-12-07",
+  "tz": "Europe/Sofia",
+  "method": "Thin data. Web fetch/search only, no Overpass. Operator pages banskoski.com read 7 Dec 2026 (prices, news, lift list, lift hours). Place coordinates from Nominatim (OSM) lookups; elevations from skiresort.com webcam list or Wikipedia/Booking. Operator publishes no km total and no station elevations.",
+  "season": {
+    "opens": "2026-12-01",
+    "closes": "2027-04-11",
+    "staged": true,
+    "note": "Operator price page: season 1 Dec 2026 to 11 Apr 2027 inclusive, dates may change with weather/snow. Operator news item announces the official launch on 19 Dec 2026 ('Star dust on the slopes'). The home page on 7 Dec 2026 already says the area is open, with 5 lifts (gondola cabin, Kolarski, Stara kotva, Detska kotva, Panitsa B) and 4 runs open and the rest closed: lifts open in stages.",
+    "source": "https://www.banskoski.com/en/page/ceni",
+    "sources": [
+      "https://www.banskoski.com/en/page/ceni",
+      "https://www.banskoski.com/en/news/bansko-ski-area-officially-launches-the-2026-2027-winter-season-on-december-19th",
+      "https://www.banskoski.com/en"
+    ],
+    "confirm": true,
+    "confirm_note": "Opening is staged: 1 Dec contractual start, 19 Dec official launch. Ask owner which date the app should show; closing 11 Apr is on operator page but changeable."
+  },
+  "seasons": [
+    {
+      "sub_area": "Bansko",
+      "opens": "2026-12-01",
+      "closes": "2027-04-11",
+      "source": "https://www.banskoski.com/en/page/ceni",
+      "sources": [
+        "https://www.banskoski.com/en/page/ceni",
+        "https://www.banskoski.com/en/news/bansko-ski-area-officially-launches-the-2026-2027-winter-season-on-december-19th",
+        "https://www.banskoski.com/en"
+      ],
+      "note": "Whole area is one operator (Yulen / Bansko Ski). Lifts open progressively; on 7 Dec 5 of 14 open per home page.",
+      "confirm": true,
+      "confirm_note": "Per-lift opening dates not published; E2 and the live status decide."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Season dates 2026/27",
+      "values": [
+        {
+          "value": "2026-12-01 to 2027-04-11",
+          "source": "https://www.banskoski.com/en/page/ceni",
+          "kind": "operator price page"
+        },
+        {
+          "value": "official launch event 2026-12-19",
+          "source": "https://www.banskoski.com/en/news/bansko-ski-area-officially-launches-the-2026-2027-winter-season-on-december-19th",
+          "kind": "operator news"
+        },
+        {
+          "value": "lifts already running 2026-12-07 (5 of 14)",
+          "source": "https://www.banskoski.com/en",
+          "kind": "operator home page"
+        },
+        {
+          "value": "2026-12-03 to 2027-04-11",
+          "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+          "kind": "aggregator"
+        },
+        {
+          "value": "2026-12-04 to 2027-04-11",
+          "source": "https://www.skiinfo.fr/pirin/bansko/forfaits-de-ski-saison.html",
+          "kind": "aggregator"
+        },
+        {
+          "value": "2026-12-12 to 2027-04-11",
+          "source": "brief / aggregators (not re-read)",
+          "kind": "aggregator"
+        }
+      ],
+      "settled": "1 Dec 2026 to 11 Apr 2027 (operator), launch event 19 Dec (confirm)",
+      "why": "Operator pages beat aggregators; the 12 Dec figure from the brief was not found on the operator."
+    },
+    {
+      "what": "Km of pistes",
+      "values": [
+        {
+          "value": "75 km (44 easy / 25 intermediate / 6 difficult)",
+          "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+          "kind": "aggregator"
+        },
+        {
+          "value": "75 km (as of 2010)",
+          "source": "https://en.wikipedia.org/wiki/Bansko",
+          "kind": "Wikipedia"
+        },
+        {
+          "value": "about 70 km",
+          "source": "https://www.booking.com/city/bg/bansko.en-gb.html",
+          "kind": "booking site"
+        },
+        {
+          "value": "no km total",
+          "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+          "kind": "operator"
+        }
+      ],
+      "settled": null,
+      "why": "Operator gives none; the build measures from the map."
+    },
+    {
+      "what": "Number of lifts",
+      "values": [
+        {
+          "value": "14 (status list)",
+          "source": "https://www.banskoski.com/en",
+          "kind": "operator"
+        },
+        {
+          "value": "15 table rows, one unnamed drag extra",
+          "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+          "kind": "operator"
+        },
+        {
+          "value": "14 (two separate gondola sections Bansko 1 and 2 counted)",
+          "source": "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/",
+          "kind": "aggregator"
+        }
+      ],
+      "settled": null,
+      "why": "Operator shows one gondola 'Cabin' (6,233 m) while skiresort splits it in two sections via Chalin Valog; counts are not like for like. Left to E2."
+    },
+    {
+      "what": "Number of runs",
+      "values": [
+        {
+          "value": "17 slopes (status list)",
+          "source": "https://www.banskoski.com/en",
+          "kind": "operator"
+        },
+        {
+          "value": "20 numbered runs and connections plus 2 ski roads",
+          "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+          "kind": "operator"
+        },
+        {
+          "value": "15 pistes",
+          "source": "https://www.skiinfo.fr/pirin/bansko/forfaits-de-ski-saison.html",
+          "kind": "aggregator"
+        }
+      ],
+      "settled": null,
+      "why": "Left to E1."
+    },
+    {
+      "what": "Elevation range",
+      "values": [
+        {
+          "value": "990 to 2,530 m",
+          "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+          "kind": "aggregator"
+        },
+        {
+          "value": "930 to 2,600 m",
+          "source": "https://www.alps2alps.com/wiki/resorts/bansko-transfers/",
+          "kind": "aggregator (via search summary)"
+        },
+        {
+          "value": "town 925 m, summit about 2,600 m",
+          "source": "https://en.wikipedia.org/wiki/Bansko",
+          "kind": "Wikipedia"
+        },
+        {
+          "value": "town about 936 m",
+          "source": "https://www.booking.com/city/bg/bansko.en-gb.html",
+          "kind": "booking site"
+        }
+      ],
+      "settled": null,
+      "why": "Operator gives none."
+    },
+    {
+      "what": "Adult day pass",
+      "values": [
+        {
+          "value": "EUR 45 (gondola alone EUR 28 round trip)",
+          "source": "https://www.banskoski.com/en/page/ceni",
+          "kind": "operator 2026/27"
+        },
+        {
+          "value": "EUR 59 'main season'",
+          "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+          "kind": "aggregator"
+        },
+        {
+          "value": "EUR 33 (table last updated 2018)",
+          "source": "https://www.skiinfo.fr/pirin/bansko/forfaits-de-ski-saison.html",
+          "kind": "aggregator, stale"
+        }
+      ],
+      "settled": "EUR 45 (operator)",
+      "why": "Operator page is the source."
+    }
+  ],
+  "lifts_default": {
+    "opens": "08:30",
+    "closes": "17:00",
+    "spring_closes": null,
+    "note": "Operator home page: town gondola 08:30 to 17:00. All other lifts 08:45 first, 16:15 last ride. Exceptions: Banderitsa 2 opens 09:00, last 16:15; Plato opens 09:00, last 16:00. Default taken as the gondola (first and last lift of the day). No spring hours published.",
+    "source": "https://www.banskoski.com/en",
+    "sources": [
+      "https://www.banskoski.com/en",
+      "https://banskoski.com/en/page/lifts-and-ski-slopes"
+    ],
+    "confirm": true,
+    "confirm_note": "Home page is a live page, not a dated 2026/27 timetable; spring hours not published."
+  },
+  "weather_point": {
+    "name": "Banderishka Poliana (Bunderishka polyana, gondola top)",
+    "role": "mid",
+    "lat": 41.7899084,
+    "lon": 23.4527118,
+    "elev": 1620,
+    "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+    "confirm_note": "Coordinates are an OSM biathlon-track way at Banderishka Poliana (Nominatim way/1518974603), not a lift station; elevation 1,620 m from skiresort.com webcam list. Mid-height of the area, where most lifts start.",
+    "confirm": true
+  },
+  "weather_points": [
+    {
+      "name": "Bansko town",
+      "role": "valley",
+      "lat": 41.8344086,
+      "lon": 23.4841698,
+      "elev": 936,
+      "source": "https://nominatim.openstreetmap.org/ (place lookup, 7 Dec 2026)",
+      "confirm_note": "Coordinates from OSM town relation centre (Nominatim relation 21387786); 936 m from Booking.com, 925 m on Wikipedia, 990 m skiresort valley station.",
+      "confirm": true
+    },
+    {
+      "name": "Bansko gondola base station",
+      "role": "valley",
+      "lat": null,
+      "lon": null,
+      "elev": 990,
+      "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+      "confirm_note": "Elevation is skiresort.com's 'valley station' webcam altitude; coordinates not found (no Overpass).",
+      "confirm": true
+    },
+    {
+      "name": "Chalin Valog (gondola mid-station)",
+      "role": "mid",
+      "lat": 41.804206,
+      "lon": 23.4651626,
+      "elev": 1200,
+      "source": "https://nominatim.openstreetmap.org/ (place lookup, 7 Dec 2026)",
+      "confirm_note": "OSM way named Chalin Valog (Nominatim way/28007934), not a lift station; 1,200 m from skiresort.com.",
+      "confirm": true
+    },
+    {
+      "name": "Banderishka Poliana",
+      "role": "mid",
+      "lat": 41.7899084,
+      "lon": 23.4527118,
+      "elev": 1620,
+      "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+      "confirm_note": "As the main weather point; same OSM way.",
+      "confirm": true
+    },
+    {
+      "name": "Shiligarnika",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": 1730,
+      "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+      "confirm_note": "Elevation only (skiresort.com webcam); no coordinates found.",
+      "confirm": true
+    },
+    {
+      "name": "Bunderitsa 1 and 2 top",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+      "confirm_note": "Lift lengths 1,745 m and 972 m (rise 630 m and 301 m) on operator page; no coordinates or elevations.",
+      "confirm": true
+    },
+    {
+      "name": "Plato (top of Plato chair)",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "elev": 2200,
+      "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+      "confirm_note": "Elevation only; no coordinates found.",
+      "confirm": true
+    },
+    {
+      "name": "Todorka (top of Todorka chair)",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "elev": 2550,
+      "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+      "confirm_note": "Elevation 2,550 m from skiresort.com webcam list. Todorka peak is 2,746 m (another source), not the lift top. No coordinates found.",
+      "confirm": true
+    },
+    {
+      "name": "Kolarski (top of Kolarski chair)",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+      "confirm_note": "Lift 774 m long, 316 m rise; no coordinates or elevations found.",
+      "confirm": true
+    },
+    {
+      "name": "Tsarna Mogila (top)",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+      "confirm_note": "Lift 2,420 m long, 740 m rise (largest rise); closed on 7 Dec. No coordinates found. Vihren side not used: not a lift-served area.",
+      "confirm": true
+    }
+  ],
+  "weather_points_note": "Only Bansko town, Chalin Valog and Banderishka Poliana have coordinates (OSM place lookups). The other seven need an OSM pass by the builder; elevations from skiresort.com's webcam locations (aggregator). Vihren (the brief's guess) is outside the lift-served area, so Tsarna Mogila replaces it.",
+  "description": "Bansko is Bulgaria's biggest ski area, in the Pirin mountains above an old town of about 900 m. One long gondola from the town climbs through Chalin Valog to Banderishka Poliana, the hub for the chairlifts up to Shiligarnika, Plato and Todorka, and a ski road brings you back to town. Mostly easy and intermediate runs, cheap compared with the Alps, but published data (lengths, hours, elevations) is thin.",
+  "description_sources": [
+    "https://www.banskoski.com/en",
+    "https://www.skiresort.com/en/ski-resort/bansko/",
+    "https://en.wikipedia.org/wiki/Bansko"
+  ],
+  "towns": [
+    {
+      "name": "Bansko",
+      "name_ascii": "Bansko",
+      "country": "Bulgaria",
+      "booking_query": "Bansko, Bulgaria",
+      "airbnb_query": "Bansko--Bulgaria",
+      "lift_base": {
+        "name": "Bansko town gondola base",
+        "lat": null,
+        "lon": null,
+        "source": null,
+        "note": "Coordinates not found; builder should snap to the gondola station."
+      },
+      "ele_m": 936,
+      "ele_note": "Booking.com 936 m; Wikipedia 925 m; skiresort valley station 990 m.",
+      "note": "Only main town and the only gondola base. Razlog (about 9 km north by coordinates) left out: no lift access found.",
+      "source": "https://www.booking.com/city/bg/bansko.en-gb.html",
+      "confirm": true,
+      "tripPrice": null,
+      "tripPrice_currency": "EUR",
+      "tripPrice_note": "No sourced nightly price in EUR. Booking.com city page shows GBP averages (3-star about 57, 4-star about 97, 5-star about 148 GBP, not season-specific). Not converted: no rate sourced.",
+      "tripPrice_source": "https://www.booking.com/city/bg/bansko.en-gb.html",
+      "tripPrice_confirm": true
+    }
+  ],
+  "trip_price": null,
+  "official_stats": {
+    "km": null,
+    "km_published": [
+      {
+        "km": 75,
+        "source": "https://www.skiresort.com/en/ski-resort/bansko/",
+        "kind": "aggregator"
+      },
+      {
+        "km": 75,
+        "source": "https://en.wikipedia.org/wiki/Bansko",
+        "kind": "Wikipedia (2010)"
+      },
+      {
+        "km": 70,
+        "source": "https://www.booking.com/city/bg/bansko.en-gb.html",
+        "kind": "booking site"
+      }
+    ],
+    "runs": null,
+    "runs_published": [
+      {
+        "runs": 17,
+        "source": "https://www.banskoski.com/en",
+        "note": "slope status list"
+      },
+      {
+        "runs": 20,
+        "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+        "note": "numbered runs and connections, plus 2 ski roads"
+      },
+      {
+        "runs": 15,
+        "source": "https://www.skiinfo.fr/pirin/bansko/forfaits-de-ski-saison.html",
+        "kind": "aggregator"
+      }
+    ],
+    "lifts": null,
+    "lifts_published": [
+      {
+        "lifts": 14,
+        "source": "https://www.banskoski.com/en"
+      },
+      {
+        "lifts": 15,
+        "source": "https://banskoski.com/en/page/lifts-and-ski-slopes",
+        "note": "technical table incl. unnamed drag"
+      },
+      {
+        "lifts": 14,
+        "source": "https://www.skiresort.com/en/ski-resort/bansko/ski-lifts/",
+        "kind": "aggregator"
+      }
+    ],
+    "top_m": null,
+    "top_published": [
+      {
+        "m": 2530,
+        "source": "https://www.skiresort.com/en/ski-resort/bansko/"
+      },
+      {
+        "m": 2600,
+        "source": "https://en.wikipedia.org/wiki/Bansko"
+      }
+    ],
+    "bottom_m": null,
+    "source": "https://www.banskoski.com/en",
+    "confirm": true,
+    "confirm_note": "Operator publishes no km total and no elevations; no figure chosen, the build measures."
+  },
+  "pass_notes": {
+    "text": "Bansko Ski (Yulen) sells its own passes only; nothing was found that links it to another pass. 2026/27 prices in EUR incl. VAT: 1 day adult 45, student/12-18 and retiree up to 74 41, child 7-11 23, under 7 0.65 (and 75+ 0.65); seasonal adult 870 (student 820, child 460, kids 55); year-round pass 870 (Bansko Loyalty Club members only); gondola round trip adult 28. No multi-day passes listed. Seasonal prices bought 1 Oct to 10 Dec 2026 and 'same as last year'; the page lists only 1-day prices from 3 Dec.",
+    "sources": [
+      "https://www.banskoski.com/en/page/ceni"
+    ],
+    "confirm": true,
+    "confirm_note": "Season pass price after 10 Dec 2026 not shown. Pass cover of the gondola-only ticket vs day pass not read."
+  },
+  "currency": {
+    "code": "EUR",
+    "source": "https://www.banskoski.com/en/page/ceni",
+    "confirm": false,
+    "note": "Operator price page states: all prices are in Euro (EUR) and include VAT. No BGN (lev) amounts on the 2026/27 page. A 2025/26 page version showed EUR 1020 with BGN 1994.95 (search summary only); the BGN figures are gone from the 2026/27 page."
+  },
+  "flags_for_area_head": [
+    "Thin data: operator gives no km, no elevations, no coordinates.",
+    "Season staged: 1 Dec dates on the price page, 19 Dec official launch, 5 of 14 lifts already open 7 Dec. Brief's 12 Dec date not found on the operator.",
+    "Lift count 14 vs 15; gondola counted as one (operator) or two (skiresort).",
+    "Only 3 of 10 weather points have coordinates; the builder needs an OSM pass.",
+    "Nightly price: only GBP averages found; tripPrice left null.",
+    "Tsarna Mogila, Mosta and several lifts shown closed on 7 Dec; per-lift opening dates unpublished."
+  ]
+}

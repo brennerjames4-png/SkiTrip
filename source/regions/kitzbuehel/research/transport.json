@@ -1,0 +1,759 @@
+{
+ "area": "kitzbuehel",
+ "checked": "2026-12-07",
+ "by": "E5 Live, transport & avalanche",
+ "summary": "KitzSki guests ride every bus marked 'Skibus' free with a valid ski ticket and ski clothing (kitzski.at winter info plan 2026/27). The 2026/27 per-stop timetables were NOT found: kitzski.at's timetable page (https://www.kitzski.at/de/fahrplan-winter-2024-25.html, titled Fahrplan Winter 2026/27) holds only opening dates and a summer-2026 PDF. The newest bus sheets found are for 2024/25 (line 4010) and March 2025 (line 4004). They are used here for STOP ORDER and NAMES only (confirm names still current); first/last/every_min are null: never guessed. No GTFS was downloaded: VVT Tirol GTFS is on the Mobilitätsverbünde Österreich platform (licence 'Data License Mobilitätsverbünde Österreich', text not read; dataset 57, feed year to 12 Dec 2026 per a GitHub issue): the builder can read first/last from it. Stop coordinates null (Nominatim refused with HTTP 629, OSM API rate limited: no further attempts).",
+ "free_rule": {
+  "text": "Free for KitzSki guests with a valid ski ticket and in ski clothing on every bus marked 'Skibus' (winter info plan 2026/27). Optional/online/combination tickets: only in ski gear (older press text, 2023: confirm).",
+  "source": [
+   "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf",
+   "https://press.kitzski.at/de/umweltfreundliche-anreise-ins-skigebiet-kitzski-mit-bus-und-bahn-1.html"
+  ]
+ },
+ "open_data": {
+  "gtfs": "Verkehrsverbund Tirol (VVT) GTFS on https://data.mobilitaetsverbuende.at/de/data-sets and https://mobilitaetsdaten.gv.at/en/daten/soll-fahrplandaten-gtfs",
+  "licence": "Data License Mobilitätsverbünde Österreich (named on route.lw1.at; licence text not read: confirm CC BY or own terms)",
+  "downloaded": false,
+  "note": "RegioFlink on-demand not in the feed (GitHub issue mfdz/GTFS-Issues #325)."
+ },
+ "lines": [
+  {
+   "id": "4010",
+   "name": "4010 Kitzbühel - Jochberg - Pass Thurn - Mittersill (Skibus)",
+   "kind": "bus",
+   "operator": "Österreichische Postbus AG (Kitzbühel)",
+   "free": true,
+   "free_note": "Ski ticket + ski clothing on runs marked SKIBUS in the sheet; some runs 'kein Skibus' (not free): confirm per run.",
+   "every_min": null,
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "2026/27 sheet not found. Sheet seen: 'Gültig von 21.12.2024 bis 16.03.2025' (daily, Mon-Sat/school-day notes). Confirm 2026/27."
+   },
+   "stops": [
+    {
+     "name": "Kitzbühel Hahnenkamm Bahnhst",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Ganslernbahn",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Pfarrauparkplatz",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Bahnhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Hornweg",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Griesgasse",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Hammerschmiedstraße",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Stadtwerke",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Fachmarktzentrum",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Gh Eisenbad",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kitzbühel Langau",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Aurach b. Kb. Auwirt",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Aurach b. Kb. Traidlsteg",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Aurach b. Kb. Hechenmoos",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Jochberg Jochberghütte",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Jochberg Ortsmitte",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Jochberg Wagstättlift",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Jochberg Alpenhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Jochberg Alte Wacht",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Jochberg Jochbergwald",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pass Thurn Rester Höhe",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pass Thurn Passhöhe",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pass Thurn Panoramabahn Mittelstation",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pass Thurn Tauernblick",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pass Thurn Dietsteinhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pass Thurn Hohe Brücke",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Lipperkreuz",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Spielbichl",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Schachernhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Schloss",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Schlossberg",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Felbertauernstraße",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Bahnhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mittersill Stadtplatz",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "stops_note": "Order from the 2024/25 sheet, direction Kitzbühel to Mittersill. The first three stops (Hahnenkamm Bahnhst, Ganslernbahn, Pfarrauparkplatz) are served only on some runs. Return direction runs the same stops reversed and ends Kitzbühel Hahnenkamm Bahnhst / Volksschule / Bahnhof. Panoramabahn Mittelstation = G8/G9 Panoramabahn Kitzbüheler Alpen; Pass Thurn Rester Höhe = G1 Resterhöhe. Panoramabahn valley station (Breitmoos, 5730 Mittersill/Hollersbach) has no stop on this sheet: confirm how skiers reach it.",
+   "confirm": true,
+   "confirm_note": "Names/order from a superseded sheet; times null.",
+   "source": "https://www.kitzski.at/media/4010-kitz-mittersill-vollbetrieb-4.pdf"
+  },
+  {
+   "id": "4004",
+   "name": "4004 Kitzbühel - Kirchberg - Fleckalm - Ki-West / Aschau (Skibus)",
+   "kind": "bus",
+   "operator": "Postbus / Stadtwerke Kitzbühel (VVT)",
+   "free": true,
+   "free_note": "As the Skibus rule; some runs may be unmarked: confirm.",
+   "every_min": null,
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "2026/27 sheet not found. Sheet seen: Winter Woodstock bus plan valid 17-30 March 2025 (third-party host). Confirm."
+   },
+   "stops": [
+    {
+     "name": "Kitzbühel Bahnhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hornbahn Talstation",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hornweg",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Im Gries",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hammerschmiedstraße",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Hahnenkamm Bahnhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Volksschule",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Ganslernbahn",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pfarrauparkplatz",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Sinwell",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Schwarzsee Bahnhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Abzw Reith",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Gundhabing",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Kirchberg i. T. Fleckalm Bundesstraße",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Fleckalmbahn Talstation",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Ost",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Alpenresidenz Adler",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Gemeindeamt",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Bahnhof",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Lend",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Gaisberg",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Maierl",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Maierlbahn",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Krefeld",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Taxacher",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Zeinlach",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Obwiesen",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Pengelstein I",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Skirast",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Aschau Gh Reiserer",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Ki-West",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Brechhorn",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mauerbrücke",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Mühle",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Gh Falkenstein",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    },
+    {
+     "name": "Dorf",
+     "first": null,
+     "last": null,
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "stops_note": "Order from the March 2025 sheet, Kitzbühel Bahnhof to Aschau Dorf. 'Hornbahn Talstation' is called on very few runs on that sheet (two times a day only): this is the Horn bus link candidate. 'Kitzbühel Bahnhof' is the sheet's own stop name with a platform letter (D).",
+   "confirm": true,
+   "confirm_note": "Names/order from a March 2025 sheet; times null.",
+   "source": "https://www.winterwoodstock.at/wp-content/uploads/wwdb25_busplan-4004.pdf"
+  },
+  {
+   "id": "860",
+   "name": "860 Kitzbühel - Reith - Wörgl (named on 2026/27 info plan)",
+   "kind": "bus",
+   "operator": null,
+   "free": null,
+   "every_min": null,
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "unpublished here"
+   },
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "Line number only: the 2026/27 winter info plan's bus schematic names 860 (Kitzbühel, Reith, Wörgl) next to the Fleckalmbahn; route/times not read.",
+   "source": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf"
+  },
+  {
+   "id": "861",
+   "name": "861 Kitzbühel - Kirchberg - Aschau (named on 2026/27 info plan)",
+   "kind": "bus",
+   "operator": null,
+   "free": null,
+   "every_min": null,
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "unpublished here"
+   },
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "Line number only (info plan schematic). Possible overlap with 4004: confirm.",
+   "source": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf"
+  },
+  {
+   "id": "850",
+   "name": "850 Kitzbühel - Mittersill (named on 2026/27 info plan)",
+   "kind": "bus",
+   "operator": null,
+   "free": null,
+   "every_min": null,
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "unpublished here"
+   },
+   "stops": [],
+   "confirm": true,
+   "confirm_note": "Line number only; relation to 4010 unclear: confirm.",
+   "source": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf"
+  }
+ ],
+ "links": [
+  {
+   "id": "horn-hahnenkamm",
+   "name": "Hahnenkamm base to Kitzbüheler Horn base",
+   "kind": "bus_or_walk",
+   "note": "Bus: line 4004 stops 'Hahnenkamm Bahnhof' and 'Hornbahn Talstation' (Horn only on a few runs on the March 2025 sheet); town buses 4002/4008 (Stadtwerke Kitzbühel, electric, half-hourly, Mon-Sat 07:00-20:00, Sun/holidays 08:00-18:00 in the town centre per a news item; not confirmed for 2026/27) and a 'Ringbus' (third-party guide) reach Hornbahn. Walk: a guide says Hornbahn I is about 10 minutes on foot from the town centre; no measured walk time found.",
+   "free": null,
+   "confirm": true,
+   "source": [
+    "https://www.stadtwerke-kitzbuehel.at/de/verkehrsbetrieb/stadtbus.html",
+    "https://www.kitzski.at/en/service-info/travel-information.html"
+   ]
+  },
+  {
+   "id": "panoramabahn",
+   "name": "Panoramabahn Kitzbüheler Alpen (Hollersbach/Mittersill) to Pass Thurn",
+   "kind": "cable_car_link",
+   "note": "G8 Panoramabahn I and G9 Panoramabahn II are KitzSki lifts (G9 2026-11-21 to 2027-01-31 per the live feed). Valley address: Breitmoos 46, Mittersill. By bus: line 4010 stop 'Pass Thurn Panoramabahn Mittelstation' (mid station).",
+   "free": null,
+   "confirm": true,
+   "source": [
+    "https://www.kitzski.at/en/service-info/travel-information.html",
+    "https://www.kitzski.at/webapi/micadoweb (live_sample.md)"
+   ]
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "A1 Hahnenkammbahn",
+   "stop": "Kitzbühel Hahnenkamm Bahnhst",
+   "lines": [
+    "4010"
+   ],
+   "live_id": "A1"
+  },
+  {
+   "lift": "A1 Hahnenkammbahn",
+   "stop": "Hahnenkamm Bahnhof",
+   "lines": [
+    "4004"
+   ],
+   "live_id": "A1"
+  },
+  {
+   "lift": "A5 Ganslern",
+   "stop": "Kitzbühel Ganslernbahn",
+   "lines": [
+    "4010"
+   ],
+   "live_id": "A5"
+  },
+  {
+   "lift": "A5 Ganslern",
+   "stop": "Ganslernbahn",
+   "lines": [
+    "4004"
+   ],
+   "live_id": "A5"
+  },
+  {
+   "lift": "B1 Fleckalmbahn",
+   "stop": "Fleckalmbahn Talstation",
+   "lines": [
+    "4004"
+   ],
+   "live_id": "B1"
+  },
+  {
+   "lift": "B2 Maierlbahn",
+   "stop": "Maierlbahn",
+   "lines": [
+    "4004"
+   ],
+   "live_id": "B2"
+  },
+  {
+   "lift": "D1 Pengelstein I",
+   "stop": "Pengelstein I",
+   "lines": [
+    "4004"
+   ],
+   "live_id": "D1"
+  },
+  {
+   "lift": "D9 3S-Bahn",
+   "stop": "Ki-West",
+   "lines": [
+    "4004"
+   ],
+   "confirm": true,
+   "confirm_note": "3S-Bahn runs Kirchberg Ki-West to Jochberg; stop name match only",
+   "live_id": "D9"
+  },
+  {
+   "lift": "F1 Wagstättbahn",
+   "stop": "Jochberg Wagstättlift",
+   "lines": [
+    "4010"
+   ],
+   "live_id": "F1"
+  },
+  {
+   "lift": "G1 Resterhöhe",
+   "stop": "Pass Thurn Rester Höhe",
+   "lines": [
+    "4010"
+   ],
+   "live_id": "G1"
+  },
+  {
+   "lift": "G2 Pass Thurn",
+   "stop": "Pass Thurn Passhöhe",
+   "lines": [
+    "4010"
+   ],
+   "confirm": true,
+   "confirm_note": "name match only",
+   "live_id": "G2"
+  },
+  {
+   "lift": "G9 Panoramabahn II",
+   "stop": "Pass Thurn Panoramabahn Mittelstation",
+   "lines": [
+    "4010"
+   ],
+   "confirm": true,
+   "confirm_note": "mid station",
+   "live_id": "G9"
+  },
+  {
+   "lift": "H1 Hornbahn I",
+   "stop": "Hornbahn Talstation",
+   "lines": [
+    "4004"
+   ],
+   "confirm": true,
+   "confirm_note": "few runs only",
+   "live_id": "H1"
+  },
+  {
+   "lift": "Gaisberg",
+   "stop": "Gaisberg",
+   "lines": [
+    "4004"
+   ],
+   "confirm": true,
+   "confirm_note": "Kirchberg village gondola (Gaisbergbahn); stop name \"Gaisberg\" on line 4004. Added so the walk link (710 m) to the Maierlbahn exists; lift matched by name."
+  },
+  {
+   "lift": "Übungslift Seewiesen Kirchberg (Schatzerlift)",
+   "stop": "",
+   "lines": [],
+   "confirm": true,
+   "confirm_note": "No bus stop at this practice lift: listed only so the walk link (580 m) to the Gaisbergbahn exists (the Kirchberg town place binds to its nearest lift bottom, this one)."
+  }
+ ],
+ "lift_access_unmatched": "All other lifts (B3-B6, C1-C2, D2-D8, D10-D11, E1-E4, F2-F7, G3-G8, H2-H12): no stop/coordinates collected; builder must match with stop and lift coordinates."
+}

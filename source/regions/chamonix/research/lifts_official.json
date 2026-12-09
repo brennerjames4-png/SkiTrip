@@ -1,0 +1,3599 @@
+{
+ "area": "chamonix",
+ "checked": "2026-12-07",
+ "timezone": "Europe/Paris",
+ "method": "Lift names, types, seats, lengths and build years: skiresort.com per-area lift tables (aggregator, read 2026-12-07); the operator publishes no per-lift technical data on pages we may read. Dates and hours: Compagnie du Mont-Blanc pages (montblancnaturalresort.com annual openings; domaineschamonix.montblancnaturalresort.com timetable and area pages for Balme and Grands Montets), the tourist office chamonix.com lift and ski-area pages, and chamonix.net lift times (reproduces the operator timetable) and chamonixmontblanc365.com. Hours are per area (the operator prints one timetable per area/gondola), not per lift; `time` = last return from the top, `opens` = first lift. The operator's winter timetable and map PDFs are under compagniedumontblanc.fr/Marketing/, which that site's robots.txt disallows: they are NOT used as a source here (a downloaded copy was deleted).",
+ "count": {
+  "lifts_in_file": 58,
+  "by_type": {
+   "funicular": 1,
+   "cable car": 5,
+   "gondola": 10,
+   "chair": 22,
+   "drag": 19,
+   "train": 1
+  },
+  "by_sub_area": {
+   "brevent-flegere": 16,
+   "valley-beginner": 4,
+   "grands-montets": 8,
+   "balme": 10,
+   "les-houches": 14,
+   "excursion": 6
+  },
+  "official_total": "82 lifts (2026/27 press kit, as given in the brief; press kit itself not read)"
+ },
+ "lifts": [
+  {
+   "num": null,
+   "name": "Funi 2000",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "funicular",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 73,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 16,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2015,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [
+    "Plateau 2000 beginner area at Planpraz (domaineschamonix easy-skiing page)",
+    "Brévent sector 12-18 Apr 2027: limited opening (Planpraz gondola per chamonix.net; fuller lift list not confirmed)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Funi 2000",
+   "sub_area_research": "brevent-flegere"
+  },
+  {
+   "num": null,
+   "name": "TPH Plan Praz-Brévent",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "cable car",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1350,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 60,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1987,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [
+    "Brévent sector 12-18 Apr 2027: limited opening (Planpraz gondola per chamonix.net; fuller lift list not confirmed)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TPH Plan Praz-Brévent",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 4821092,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)",
+   "rideDown": true,
+   "rideDown_source": "cable car carries passengers both ways; the only piste from the top is the black Charles Bozon (Verifier defect 3, 8 Dec 2026: confirm with the operator)"
+  },
+  {
+   "num": null,
+   "name": "Liaison Brévent-Flégère",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "cable car",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 852,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 40,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1997,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11",
+    "note": "link between the two sectors; runs while both sectors are open. Brévent sector closes 18 Apr, Flégère 11 Apr: confirm the link last day"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "Liaison has no hours of its own on any page read: assumed to follow Brévent and Flégère hours (confirm). Opens 12 Dec when Brévent opens; Flégère sector alone opens 28 Nov.",
+   "pass_note": "Brévent–Flégère pass covers it (confirm)",
+   "name_ascii": "Liaison Brévent-Flégère",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 217343492,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Flégère",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 2237,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2019,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Flégère",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 25277191,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TC Chamonix-Plan Praz",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1832,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2008,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [
+    "Brévent sector 12-18 Apr 2027: limited opening (Planpraz gondola per chamonix.net; fuller lift list not confirmed)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TC Chamonix-Plan Praz",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 187932942,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Évettes",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 694,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2026,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": true,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [
+    "new 2026 6-seat chair replaces the old Évettes chair (skiresort.com)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Évettes",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 217807403,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "La Parsa",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1157,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2016,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [
+    "Brévent sector 12-18 Apr 2027: limited opening (Planpraz gondola per chamonix.net; fuller lift list not confirmed)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "La Parsa",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 435032514,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TSD Cornu",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1415,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2006,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TSD Cornu",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 22876846,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TSD de l'Index",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1476,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2005,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TSD de l'Index",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 25283855,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS les Sources",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 390,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2002,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TS les Sources",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 232973541,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS de Charlanon",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 471,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2000,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TS de Charlanon",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 22876847,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS la Trappe",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 775,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1999,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [
+    "Flégère beginner chair serving 2 green runs (domaineschamonix easy-skiing page)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TS la Trappe",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 217807417,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS des Chavanne",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 790,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 3,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1986,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TS des Chavanne",
+   "sub_area_research": "brevent-flegere",
+   "osm_id": 217807399,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TK 2000",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 167,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 2016,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [
+    "Plateau 2000 beginner area at Planpraz (domaineschamonix easy-skiing page)",
+    "Brévent sector 12-18 Apr 2027: limited opening (Planpraz gondola per chamonix.net; fuller lift list not confirmed)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TK 2000",
+   "sub_area_research": "brevent-flegere",
+   "type_letter_research": "d",
+   "osm_id": 463223838,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TK Floria",
+   "sub_area": "Flégère",
+   "region": "Brévent–Flégère",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 420,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 2001,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TK Floria",
+   "sub_area_research": "brevent-flegere",
+   "type_letter_research": "d",
+   "osm_id": 1110838534,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TK de Samaran",
+   "sub_area": "Brévent",
+   "region": "Brévent–Flégère",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 145,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1994,
+   "opens": "08:50",
+   "closes": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "opens": "08:50",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "08:50",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "TK de Samaran",
+   "sub_area_research": "brevent-flegere",
+   "type_letter_research": "d",
+   "osm_id": 231452314,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TK Savoy",
+   "sub_area": "Brévent",
+   "region": "Valley floor (Chamonix)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 474,
+   "length_source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1962,
+   "opens": null,
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-28",
+     "opens": null,
+     "time": null
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28",
+    "note": "Le Savoy beginner area, chamonix.net/seechamonix; one aggregator-style source says 15 Mar"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no hours published; season per seechamonix.com/lifts/dates (19 Dec-28 Mar, subject to snow); skiresort lists it under Brévent-Flégère: confirm",
+   "name_ascii": "TK Savoy",
+   "sub_area_research": "valley-beginner",
+   "type_letter_research": "d",
+   "osm_id": 217804698,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Bochard",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": 2765,
+   "altitude_source": "chamonix.net/chamonix.com: Bochard is the top of the area in 2026/27 at 2,765 m",
+   "length_m": 2337,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 12,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2022,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "note": "operator page lists TC Bochard from 19 Dec (09:10-15:50) but chamonix.net says Plan Joran and Bochard run on opening day 5 Dec: conflict"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "seats 12 (table) vs a 15-person mention in the intro of the same page; start date conflict (5 vs 19 Dec): confirm",
+   "name_ascii": "Bochard",
+   "sub_area_research": "grands-montets",
+   "osm_id": 23266367,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Argentière–Lognan gondola (new)",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": 1239,
+   "top_m": null,
+   "altitude_source": "https://en.chamonix.com/activities/practical-information-about-the-lifts/telecabine-de-lognan-les-grands-montets (start point 1,239 m; top not given)",
+   "length_m": 1865,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2026,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-02",
+    "note": "new 10-person gondola Argentière-Lognan, \"for the 2026 Christmas holidays\" per chamonix.com; operator page lists TC Lognan from 19 Dec (scheduled); chamonix.net 3 Dec: unavailable on the 5-6 Dec opening weekend (used for construction)"
+   },
+   "new_2026_27": true,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets",
+    "https://en.chamonix.com/things-to-see-and-do/sports-and-outdoor/skiing-in-chamonix-mont-blanc-valley/list-of-ski-areas/ski-area-grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "opening day not confirmed by anyone (first ride from 19 Dec scheduled, 5 Dec printed on the tourist-office page); length 1,865 m is skiresort.com only; ride time not published",
+   "name_ascii": "Argentiere-Lognan gondola",
+   "hours_note": "chamonix.com Lognan page: 5 Dec-5 Feb 09:00-16:45, 6 Feb-12 Mar 09:00-17:15, 13 Mar-2 May 08:30-17:15 (pedestrian ticket EUR 25 adult return). Operator domaineschamonix page shows TC Lognan 09:10-15:50 and \"scheduled to open 19 Dec\": the two differ.",
+   "sub_area_research": "grands-montets",
+   "osm_id": 1447077066,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)",
+   "closed": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-18",
+     "why": "new 10-seat gondola: the operator's area page and live page (7 Dec: CLOSED, scheduled 19 Dec) say it opens 19 Dec; chamonix.com prints hours from 5 Dec and chamonix.net said unavailable on the 5-6 Dec weekend",
+     "source": "https://www.montblancnaturalresort.com/en/info-live (one GET, 7 Dec 2026; the parsed sample file was removed from the repo on 8 Dec 2026, facts kept in NOTES.md)",
+     "confirm": true
+    }
+   ]
+  },
+  {
+   "num": null,
+   "name": "Plan Joran",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": 1923,
+   "altitude_source": "chamonix.com Lognan page (Plan Joran gondola 1,923 m)",
+   "length_m": 2136,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2014,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "note": "access gondola from Argentière in the meantime; operator page said \"scheduled to open 12 Dec\" (09:00-16:30); chamonix.com and chamonix.net say 5 Dec"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "opens 5 Dec per chamonix.com/chamonix.net, 12 Dec per operator timetable page text: confirm",
+   "name_ascii": "Plan Joran",
+   "sub_area_research": "grands-montets",
+   "osm_id": 305162724,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)",
+   "note": "Drawn on the OpenStreetMap line, which ends higher (about 2,135 m on the survey terrain) than the published top of 1,923 m: the exact station position is not confirmed."
+  },
+  {
+   "num": null,
+   "name": "Tabé",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 959,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2018,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Tabé",
+   "sub_area_research": "grands-montets",
+   "osm_id": 624174241,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "La Herse",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1422,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 6,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2003,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "La Herse",
+   "sub_area_research": "grands-montets",
+   "osm_id": 23266370,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)",
+   "closed": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "why": "live page 7 Dec: TSD LA HERSE closed; the operator's area page says it is scheduled to open 12 Dec",
+     "source": "https://www.montblancnaturalresort.com/en/info-live (one GET, 7 Dec 2026; the parsed sample file was removed from the repo on 8 Dec 2026, facts kept in NOTES.md)",
+     "confirm": true
+    }
+   ]
+  },
+  {
+   "num": null,
+   "name": "Retour Pendant",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1048,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 3,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1986,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Retour Pendant",
+   "sub_area_research": "grands-montets",
+   "osm_id": 23266365,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Marmottons",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 185,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 2018,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Marmottons",
+   "sub_area_research": "grands-montets",
+   "type_letter_research": "d",
+   "osm_id": 1150889370,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Petits Marmottons",
+   "sub_area": "Grands Montets",
+   "region": "Grands Montets",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 108,
+   "length_source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 2018,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "opens": "09:00",
+     "time": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "opens": "09:00",
+     "time": "17:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Petits Marmottons",
+   "sub_area_research": "grands-montets",
+   "type_letter_research": "d",
+   "osm_id": 1483322424,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Balme–Charamillon gondola (Le Tour)",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1403,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 10,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2022,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [
+    "chamonix.com lists station altitude 1,850 m for \"Balme - Charamillon\" (the mid station; not stated what it measures)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Balme–Charamillon gondola (Le Tour)",
+   "sub_area_research": "balme",
+   "osm_id": 23186074,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Vallorcine",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1520,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 8,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2004,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [
+    "chamonix.com lists 2,250 m for the Vallorcine gondola (top, not stated)"
+   ],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Vallorcine",
+   "sub_area_research": "balme",
+   "osm_id": 37281908,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Tête de Balme",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1684,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1997,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Tête de Balme",
+   "sub_area_research": "balme",
+   "osm_id": 23186406,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Les Autannes",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1368,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1992,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Les Autannes",
+   "sub_area_research": "balme",
+   "osm_id": 23186402,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Posettes",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 595,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 2019,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Posettes",
+   "sub_area_research": "balme",
+   "type_letter_research": "d",
+   "osm_id": 740929569,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Minivor",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 133,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 2011,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Minivor",
+   "sub_area_research": "balme",
+   "type_letter_research": "d",
+   "osm_id": 232973653,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "L'Aiguillette",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 723,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1990,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "L'Aiguillette",
+   "sub_area_research": "balme",
+   "type_letter_research": "d",
+   "osm_id": 23189489,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Plan des Reines",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1270,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1990,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Plan des Reines",
+   "sub_area_research": "balme",
+   "type_letter_research": "d",
+   "osm_id": 23186403,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Vormaine 1",
+   "sub_area": "Balme",
+   "region": "Valley floor (Le Tour)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 270,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1985,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30",
+     "note": "16:30 to 5 Feb, 17:00 from 6 Feb (operator timetable per chamonix.net/c365)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "note": "La Vormaine beginner area; partial opening from 12 Dec depends on snow (operator annual openings, chamonix.net)"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Vormaine 1",
+   "sub_area_research": "valley-beginner",
+   "type_letter_research": "d",
+   "osm_id": 252865341,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Vormaine 2",
+   "sub_area": "Balme",
+   "region": "Valley floor (Le Tour)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 677,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1985,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30",
+     "note": "16:30 to 5 Feb, 17:00 from 6 Feb (operator timetable per chamonix.net/c365)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "note": "La Vormaine beginner area; partial opening from 12 Dec depends on snow (operator annual openings, chamonix.net)"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Vormaine 2",
+   "sub_area_research": "valley-beginner",
+   "type_letter_research": "d",
+   "osm_id": 39222100,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Vormaine 3",
+   "sub_area": "Balme",
+   "region": "Valley floor (Le Tour)",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 735,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1985,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "16:30",
+     "note": "16:30 to 5 Feb, 17:00 from 6 Feb (operator timetable per chamonix.net/c365)"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "note": "La Vormaine beginner area; partial opening from 12 Dec depends on snow (operator annual openings, chamonix.net)"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Vormaine 3",
+   "sub_area_research": "valley-beginner",
+   "type_letter_research": "d",
+   "osm_id": 39222101,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "Le Col",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1079,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1982,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "Le Col",
+   "sub_area_research": "balme",
+   "type_letter_research": "d",
+   "osm_id": 23186404,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "L'Arve",
+   "sub_area": "Balme",
+   "region": "Balme–Le Tour–Vallorcine",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 945,
+   "length_source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1961,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "opens": "09:00",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "opens": "09:00",
+     "time": "17:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes and ride time not published (null); hours are area-wide, not per lift, and the tail end of each day differs by cabin on the operator timetable: confirm",
+   "name_ascii": "L'Arve",
+   "sub_area_research": "balme",
+   "type_letter_research": "d",
+   "osm_id": 23186405,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TC Les Houches-Prarion",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "gondola",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": 1900,
+   "altitude_source": "chamonix.com altitudes page: Prarion 1,900 m (unclear whether station or summit)",
+   "length_m": 2532,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 8,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2006,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TC Les Houches-Prarion",
+   "sub_area_research": "les-houches",
+   "osm_id": 23575302,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TPH de Bellevue",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "cable car",
+   "type_letter": "g",
+   "base_m": null,
+   "top_m": 1800,
+   "altitude_source": "chamonix.com altitudes page: Bellevue 1,800 m (unclear whether station)",
+   "length_m": 2054,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 37,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1936,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TPH de Bellevue",
+   "sub_area_research": "les-houches",
+   "osm_id": 23575314,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS Ecole",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 180,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2012,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm"
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TS Ecole",
+   "sub_area_research": "les-houches",
+   "osm_id": 201275212,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS Schuss des Dames",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 497,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2007,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TS Schuss des Dames",
+   "sub_area_research": "les-houches",
+   "osm_id": 201248180,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS Voza Prarion",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 995,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2007,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TS Voza Prarion",
+   "sub_area_research": "les-houches",
+   "osm_id": 23575326,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS Coupe du Monde",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 895,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 2002,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TS Coupe du Monde",
+   "sub_area_research": "les-houches",
+   "osm_id": 23575292,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS du Kandahar",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 973,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1994,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TS du Kandahar",
+   "sub_area_research": "les-houches",
+   "osm_id": 23575308,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TS de Maison Neuve",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 1208,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": 4,
+   "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+   "ride_min": null,
+   "year_built": 1986,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TS de Maison Neuve",
+   "sub_area_research": "les-houches",
+   "osm_id": 23575304,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TK des Grands Bois",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 556,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1993,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TK des Grands Bois",
+   "sub_area_research": "les-houches",
+   "type_letter_research": "d",
+   "osm_id": 23575323,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TK du Mont-Blanc",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 350,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 1993,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TK du Mont-Blanc",
+   "sub_area_research": "les-houches",
+   "type_letter_research": "d",
+   "osm_id": 201244754,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "name": "TK du Col de Voza",
+   "sub_area": "Les Houches",
+   "region": "Les Houches–Saint-Gervais",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": 133,
+   "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+   "seats": null,
+   "seats_source": null,
+   "ride_min": null,
+   "year_built": 2007,
+   "opens": "08:45",
+   "closes": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "opens": "08:45",
+     "time": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "opens": "08:45",
+     "time": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "opens": "08:45",
+     "time": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "opens": "08:45",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "new_2026_27": false,
+   "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+   "name_ascii": "TK du Col de Voza",
+   "sub_area_research": "les-houches",
+   "type_letter_research": "d",
+   "osm_id": 258685725,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)"
+  },
+  {
+   "num": null,
+   "type_letter": "g",
+   "excursion": true,
+   "no_pistes": true,
+   "new_2026_27": false,
+   "confirm": true,
+   "altitude_source": null,
+   "seats": null,
+   "ride_min": 8,
+   "name": "Aiguille du Midi cable car, section 1 (Chamonix–Plan de l'Aiguille)",
+   "sub_area": "Aiguille du Midi",
+   "region": "Aiguille du Midi",
+   "type": "cable car",
+   "official_type": "Aerial tramway, 2 sections",
+   "base_m": 1035,
+   "top_m": 2317,
+   "length_m": null,
+   "opens": "08:10",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-28",
+     "opens": "08:10",
+     "time": "16:30",
+     "note": "last round trip up 15:00; last one-way up 16:00; last return 16:30 (cabin every 10, 15 or 30 min); weekends/holidays in March: first cabin 07:30"
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-05-30",
+     "opens": "08:10",
+     "time": "17:00",
+     "note": "last round trip up 15:30; last one-way 16:30; last return 17:00; weekends/holidays in Mar-May: first cabin 07:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-30",
+    "note": "closed 1 Nov-18 Dec 2026 for works (chamonix.net, operator annual openings page 19 Dec-30 May)"
+   },
+   "source": "https://www.chamonix.net/english/lift-systems/dates-times",
+   "sources": [
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://en.wikipedia.org/wiki/Aiguille_du_Midi",
+    "https://en.chamonix.com/activities/practical-information-about-the-lifts/aiguille-du-midi-cable-car"
+   ],
+   "confirm_note": "altitudes/ride times from Wikipedia and tourist guides (mid station 2,317 m; one source says 2,310 m); length not read; no ski pistes",
+   "name_ascii": "Aiguille du Midi cable car, section 1 (Chamonix–Plan de l'Aiguille)",
+   "sub_area_research": "excursion",
+   "osm_id": 4821009,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)",
+   "rideDown": true,
+   "rideDown_source": "excursion lift for walkers and sightseers: carries passengers both ways (operator timetable, last return after the last climb); no piste leads back"
+  },
+  {
+   "num": null,
+   "type_letter": "g",
+   "excursion": true,
+   "no_pistes": true,
+   "new_2026_27": false,
+   "confirm": true,
+   "altitude_source": null,
+   "seats": null,
+   "ride_min": 8,
+   "name": "Aiguille du Midi cable car, section 2 (Plan de l'Aiguille–Aiguille du Midi)",
+   "sub_area": "Aiguille du Midi",
+   "region": "Aiguille du Midi",
+   "type": "cable car",
+   "official_type": "Aerial tramway, 2 sections",
+   "base_m": 2317,
+   "top_m": 3842,
+   "length_m": null,
+   "opens": "08:10",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-28",
+     "opens": "08:10",
+     "time": "16:30",
+     "note": "last round trip up 15:00; last one-way up 16:00; last return 16:30 (cabin every 10, 15 or 30 min); weekends/holidays in March: first cabin 07:30"
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-05-30",
+     "opens": "08:10",
+     "time": "17:00",
+     "note": "last round trip up 15:30; last one-way 16:30; last return 17:00; weekends/holidays in Mar-May: first cabin 07:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-30",
+    "note": "closed 1 Nov-18 Dec 2026 for works (chamonix.net, operator annual openings page 19 Dec-30 May)"
+   },
+   "source": "https://www.chamonix.net/english/lift-systems/dates-times",
+   "sources": [
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://en.wikipedia.org/wiki/Aiguille_du_Midi",
+    "https://en.chamonix.com/activities/practical-information-about-the-lifts/aiguille-du-midi-cable-car"
+   ],
+   "confirm_note": "top station 3,842 m is the terrace figure on chamonix.com; one source puts the cabin station at 3,777 m: confirm; Vallée Blanche is off-piste, no run",
+   "name_ascii": "Aiguille du Midi cable car, section 2 (Plan de l'Aiguille–Aiguille du Midi)",
+   "sub_area_research": "excursion",
+   "osm_id": 231454637,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)",
+   "rideDown": true,
+   "rideDown_source": "excursion lift for walkers and sightseers: carries passengers both ways (operator timetable, last return after the last climb); no piste leads back"
+  },
+  {
+   "num": null,
+   "type_letter": "t",
+   "excursion": true,
+   "no_pistes": true,
+   "new_2026_27": false,
+   "confirm": true,
+   "altitude_source": "https://en.chamonix.com/activities/practical-information-about-the-lifts",
+   "seats": null,
+   "ride_min": null,
+   "name": "Montenvers rack railway (Chamonix–Montenvers/Mer de Glace)",
+   "sub_area": "Montenvers",
+   "region": "Montenvers",
+   "type": "train",
+   "official_type": "Rack railway (Régie du train du Montenvers)",
+   "stations": [
+    "Chamonix Montenvers station (1,035 m, not read: confirm)",
+    "Montenvers–Mer de Glace (1,913 m per chamonix.com)"
+   ],
+   "base_m": null,
+   "top_m": 1913,
+   "length_m": null,
+   "opens": "10:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-12",
+     "opens": "10:00",
+     "time": "16:30",
+     "note": "hourly trains 10:00-16:00 from Chamonix; last train up 16:00; last return from the summit 16:30; last departure for the ice cave 14:30"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-04-30",
+     "opens": "10:00",
+     "time": "17:00",
+     "note": "hourly 10:00-14:00 then every 30 min from 14:30; last train up 16:30; last return 17:00; last ice-cave departure 15:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-30",
+    "note": "closed 2 Nov-4 Dec for renovation; ice cave opens 19 Dec per operator page (the Mer de Glace cave gondola 17 Dec on chamonix.com live page, 19 Dec on the operator openings page); operator annual-openings page prints 19 Dec as the opening of \"Montenvers - Mer de Glace\" (starred), chamonix.net and chamonix365 say trains from 5 Dec; spring closure 18-28 May 2027 (chamonix.com live page)"
+   },
+   "source": "https://www.chamonix.net/english/lift-systems/dates-times",
+   "sources": [
+    "https://www.chamonix.net/english/lift-systems/dates-times",
+    "https://www.montblancnaturalresort.com/en/annual-openings",
+    "https://chamonixmontblanc365.com/pratique/dates-ouverture-remontees-chamonix/",
+    "https://www.chamonix.com/informations-remontees-mecaniques-en-temps-reel",
+    "https://en.chamonix.com/activities/practical-information-about-the-lifts/mer-de-glace-et-train-du-montenvers"
+   ],
+   "confirm_note": "timetable per chamonix.net and chamonixmontblanc365; train start 5 Dec vs 19 Dec conflict; length, ride time not read; Chamonix station altitude not read from a page",
+   "name_ascii": "Montenvers rack railway (Chamonix–Montenvers/Mer de Glace)",
+   "sub_area_research": "excursion",
+   "type_letter_research": "g",
+   "rideDown": true,
+   "rideDown_source": "excursion lift for walkers and sightseers: carries passengers both ways (operator timetable, last return after the last climb); no piste leads back"
+  },
+  {
+   "num": null,
+   "type_letter": "g",
+   "excursion": true,
+   "no_pistes": true,
+   "new_2026_27": false,
+   "confirm": true,
+   "altitude_source": null,
+   "seats": null,
+   "ride_min": null,
+   "name": "Mer de Glace gondola (Montenvers–ice cave)",
+   "sub_area": "Montenvers",
+   "region": "Montenvers",
+   "type": "gondola",
+   "official_type": "Télécabine de la Grotte de la Mer de Glace",
+   "base_m": null,
+   "top_m": null,
+   "length_m": null,
+   "opens": "10:30",
+   "closes": [],
+   "season": {
+    "from": "2026-12-17",
+    "to": "2027-04-30",
+    "note": "reopens 17 Dec on chamonix.com live status page; operator openings page says 19 Dec; spring closure 10-28 May 2027"
+   },
+   "source": "https://www.chamonix.com/informations-remontees-mecaniques-en-temps-reel",
+   "sources": [
+    "https://www.chamonix.com/informations-remontees-mecaniques-en-temps-reel",
+    "https://www.montblancnaturalresort.com/en/annual-openings"
+   ],
+   "confirm_note": "no hours read from an allowed source: confirm; no pistes",
+   "name_ascii": "Mer de Glace gondola (Montenvers–ice cave)",
+   "sub_area_research": "excursion",
+   "osm_id": 1183440386,
+   "osm_id_note": "prep_research.py OSM_ID: set by hand from the cached Overpass reply (name, type, position, length)",
+   "rideDown": true,
+   "rideDown_source": "excursion lift for walkers and sightseers: carries passengers both ways (operator timetable, last return after the last climb); no piste leads back"
+  },
+  {
+   "num": null,
+   "name": "TS Planards",
+   "name_ascii": "TS Planards",
+   "sub_area": "Montenvers",
+   "region": "Chamonix Mont-Blanc",
+   "type": "chair",
+   "type_letter": "c",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 42681322 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/42681322"
+   ],
+   "notes": [
+    "Les Planards beginner area, Chamonix (live page 7 Dec: TS PLANARDS closed; TK BABY and TK GREPON open)"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "TK Baby",
+   "name_ascii": "TK Baby",
+   "sub_area": "Montenvers",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 231430219 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/231430219"
+   ],
+   "notes": [
+    "Les Planards beginner area (live page 7 Dec: open)"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "TK Grépon",
+   "name_ascii": "TK Grepon",
+   "sub_area": "Montenvers",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 234296399 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/234296399"
+   ],
+   "notes": [
+    "Les Planards beginner area (live page 7 Dec: open)"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "Chosalets",
+   "name_ascii": "Chosalets",
+   "sub_area": "Grands Montets",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 252860368 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/252860368"
+   ],
+   "notes": [
+    "Les Chosalets beginner area, Argentière"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "Baby Chosalets",
+   "name_ascii": "Baby Chosalets",
+   "sub_area": "Grands Montets",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 252860370 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/252860370"
+   ],
+   "notes": [
+    "Les Chosalets beginner area, Argentière"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "Poya 1",
+   "name_ascii": "Poya 1",
+   "sub_area": "Balme",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 252864516 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/252864516"
+   ],
+   "notes": [
+    "La Poya beginner area, Vallorcine"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "Poya 2",
+   "name_ascii": "Poya 2",
+   "sub_area": "Balme",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 252864517 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/252864517"
+   ],
+   "notes": [
+    "La Poya beginner area, Vallorcine"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "Tourchet",
+   "name_ascii": "Tourchet",
+   "sub_area": "Les Houches",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 249342909 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/249342909"
+   ],
+   "notes": [
+    "Le Tourchet beginner area, Les Houches"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  },
+  {
+   "num": null,
+   "name": "École du Tourchet",
+   "name_ascii": "Ecole du Tourchet",
+   "sub_area": "Les Houches",
+   "region": "Chamonix Mont-Blanc",
+   "type": "drag",
+   "type_letter": "s",
+   "base_m": null,
+   "top_m": null,
+   "altitude_source": null,
+   "length_m": null,
+   "seats": null,
+   "ride_min": null,
+   "opens": null,
+   "closes": [],
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "new_2026_27": false,
+   "source": "OSM aerialway way 249342912 (name and type from OpenStreetMap, 7 Dec 2026)",
+   "sources": [
+    "https://www.openstreetmap.org/way/249342912"
+   ],
+   "notes": [
+    "Le Tourchet beginner area, Les Houches"
+   ],
+   "confirm": true,
+   "confirm_note": "beginner lift named from OpenStreetMap: the operator names, hours and dates are not published on a page we may read; altitudes from the terrain",
+   "builder_added": true
+  }
+ ],
+ "grands_montets_2026_27": {
+  "answer": "2026/27: the old Lognan cable car and the top Grands Montets cable car (3S/tram, burnt 2018) do NOT run all winter. A new 10-person Argentière–Lognan gondola is the first stage; it is due for Christmas 2026 (opening day not confirmed; not running on the 5-6 Dec opening weekend). The Lognan–summit 3S is for winter 2027/28. Until then Bochard (2,765 m) is the top and access is the Plan Joran gondola.",
+  "sources_closed": [
+   "https://en.chamonix.com/things-to-see-and-do/sports-and-outdoor/skiing-in-chamonix-mont-blanc-valley/list-of-ski-areas/ski-area-grands-montets (older line: 'The cable cars Lognan and Grands Montets are closed for the entire winter season')",
+   "https://www.chamonix.net/english/news/les-grands-montets-open-5-december-2026"
+  ],
+  "sources_new_gondola": [
+   "https://en.chamonix.com/activities/practical-information-about-the-lifts/telecabine-de-lognan-les-grands-montets (hours 5 Dec-5 Feb 09:00-16:45, 6 Feb-12 Mar 09:00-17:15, 13 Mar-2 May 08:30-17:15)",
+   "https://www.montblancnaturalresort.com/en/news/grands-montets-project (Dec 2026 gondola; Winter 2027-28 summit 3S)",
+   "https://domaineschamonix.montblancnaturalresort.com/en/domaine/grands-montets (TC Lognan scheduled 19 Dec)",
+   "https://www.skiworld.co.uk/blog/grands-montets-reopening-2026-27/"
+  ],
+  "conflicts": [
+   "Both statements sit on the same chamonix.com page: the 'closed all winter' line refers to the OLD cable cars; the new gondola is a different lift. Not a real contradiction.",
+   "Lognan gondola start: 5 Dec (chamonix.com Lognan page hours), 'Christmas' (project page), 19 Dec (operator area page), 'unavailable this weekend' 5-6 Dec (chamonix.net).",
+   "Plan Joran / Bochard start: 5 Dec (chamonix.net, chamonix.com) vs 12 Dec / 19 Dec (operator area page text)."
+  ],
+  "press_kit": "2026/27 press kit (en.chamonix.com) not found/read by this agent: figures 82 lifts / 169 km are from the brief, unconfirmed"
+ },
+ "flags": {
+  "links": [
+   {
+    "lift": "Liaison Brévent-Flégère",
+    "note": "aerial tram 852 m, 40 seats (skiresort.com); no separate hours or dates published on pages read. Brévent sector opens 12 Dec, Flégère 28 Nov (partial, snow dependent), so the link can only run from 12 Dec. Brévent area closes 18 Apr, Flégère 11 Apr (operator annual openings) or 18 Apr (chamonixmontblanc365 / seechamonix: domain 18 Apr, cable car 11 Apr): confirm."
+   },
+   {
+    "lift": "Chamonix buses / Mont-Blanc Express",
+    "note": "transport links (E5), not in this file; the four ski areas are joined by bus and train only"
+   }
+  ],
+  "season_by_area": {
+   "flegere": "28 Nov 2026 (partial, snow) - 11 Apr 2027 (operator annual openings; seechamonix says domain to 18 Apr)",
+   "grands_montets": "5 Dec 2026 (partial opening; 28-29 Nov preview depends on snow per chamonix.net) - 2 May 2027",
+   "brevent": "12 Dec 2026 - 18 Apr 2027 (12-18 Apr limited)",
+   "balme": "12 Dec 2026 - 11 Apr 2027",
+   "les_houches": "12 Dec 2026 (partial to 18 Dec) - 11 Apr 2027 per operator; seechamonix says 19 Dec start; chamonix.net grid ends 4 Apr",
+   "aiguille_du_midi": "19 Dec 2026 - 30 May 2027",
+   "montenvers": "5 Dec 2026 (trains) - 30 Apr 2027; operator openings page prints 19 Dec"
+  },
+  "new_or_removed_2026_27": [
+   "New: Argentière–Lognan gondola (10 seats) at Grands Montets",
+   "New: Évettes 6-seat chair at Flégère (skiresort.com)",
+   "Not running in 2026/27: old Lognan and Grands Montets cable cars (summit)",
+   "Panoramic Mont-Blanc closed until 29 May 2027 (or 16 May)"
+  ],
+  "not_itemised_beginner_lifts": {
+   "Domaine des Planards (Chamonix)": "2 drag lifts + 1 chair (names not read); season 19 Dec-11 Apr (12 Dec lessons per one source)",
+   "Les Chosalets (Argentière)": "2 drag lifts (names not read)",
+   "Le Tourchet (Les Houches)": "2 drag lifts, floodlit nights some evenings (names not read)",
+   "La Poya (Vallorcine)": "2 small drag lifts + rope tow (names not read)",
+   "Clos du Savoy": "1 magic carpet + 2 drags; only TK Savoy itemised",
+   "Le Tour carpet": "magic carpet at La Vormaine"
+  },
+  "excluded": [
+   "Tramway du Mont-Blanc (Saint-Gervais rack tram, 12,400 m, 1920): outside the Chamonix lift scope; hours 2025/26 only on chamonix.net, season 12 Dec-29 Mar per chamonixmontblanc365 (confirm if wanted)",
+   "Megève / Evasion Mont-Blanc lifts (separate area)"
+  ],
+  "passes": "Pass splits (Chamonix Le Pass / Mont-Blanc Unlimited / single-area) not recorded per lift: E6"
+ },
+ "gaps": [
+  "Lift count: 58 rows in lifts[] (52 ski lifts + 6 excursion rows) vs 82 in the 2026/27 press kit: the rest are valley-floor beginner lifts and carpets (Planards, Chosalets, Tourchet, La Poya, Savoy carpet) and magic carpets, none of which has a readable name/length on an allowed page. The press kit itself was not found.",
+  "Base/top altitude per lift is not published anywhere readable (the operator PDFs are robots-blocked): null except where noted; ride minutes null except the Aiguille du Midi sections (about 8 min each, tourist sources).",
+  "Hours are per area from the operator timetable as reproduced by chamonix.net/chamonixmontblanc365; the operator's labels for 'last ascent / last one-way / last return' columns come out scrambled in fetched text, so `time` is the latest printed closing time (last return): confirm per cabin.",
+  "Operator real-time page (montblancnaturalresort.com/en/info-live) not read; per-day closures (wind, snow) will not show here.",
+  "Brévent 12-18 Apr limited-opening lift list not confirmed (chamonix.net: Planpraz gondola only).",
+  "Lognan–Plan Joran–Bochard first day (5 vs 12 vs 19 Dec) unresolved."
+ ],
+ "sources": [
+  "https://www.chamonix.net/english/lift-systems/dates-times",
+  "https://www.montblancnaturalresort.com/en/annual-openings",
+  "https://chamonixmontblanc365.com/pratique/dates-ouverture-remontees-chamonix/",
+  "https://en.chamonix.com/activities/practical-information-about-the-lifts",
+  "https://www.montblancnaturalresort.com/en/news/grands-montets-project",
+  "https://www.skiresort.com/en/ski-resort/brevent-flegere-chamonix/ski-lifts/",
+  "https://www.skiresort.com/en/ski-resort/grands-montets-argentiere-chamonix/ski-lifts/",
+  "https://www.skiresort.com/en/ski-resort/balme-les-autannes-vallorcine-le-tour/ski-lifts/",
+  "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+  "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/balme",
+  "https://domaineschamonix.montblancnaturalresort.com/en/timetables-rates/grands-montets",
+  "https://domaineschamonix.montblancnaturalresort.com/en/domaine/grands-montets",
+  "https://www.seechamonix.com/lifts/dates",
+  "https://domaineschamonix.montblancnaturalresort.com/en/page/easy-skiing",
+  "https://en.wikipedia.org/wiki/Aiguille_du_Midi"
+ ],
+ "aggregators_used": [
+  "skiresort.com (names, seats, lengths, years)",
+  "chamonix.net and chamonixmontblanc365.com (hours reproduced from the operator timetable)",
+  "seechamonix.com (beginner areas)"
+ ],
+ "blocked": [
+  "compagniedumontblanc.fr/Marketing/* PDFs (timetable, maps): robots.txt Disallow /Marketing/; not used",
+  "skiresort.com robots.txt returned CloudFront 403 to curl; page reads done through the fetch tool only"
+ ],
+ "lifts_not_drawn": [
+  {
+   "name": "Les Mélèzes",
+   "why": "Saint-Gervais side: bottom station at 6.737 E, west of the Prarion ridge (Lead's scope decision 7 Dec: Les Houches lift-linked area only)",
+   "row": {
+    "num": null,
+    "name": "Les Mélèzes",
+    "sub_area": "les-houches",
+    "region": "Les Houches–Saint-Gervais",
+    "type": "chair",
+    "type_letter": "c",
+    "base_m": null,
+    "top_m": null,
+    "altitude_source": null,
+    "length_m": 1185,
+    "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+    "seats": 4,
+    "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+    "ride_min": null,
+    "year_built": 2015,
+    "opens": "08:45",
+    "closes": [
+     {
+      "from": "2026-12-12",
+      "to": "2026-12-18",
+      "opens": "08:45",
+      "time": "16:00"
+     },
+     {
+      "from": "2026-12-19",
+      "to": "2027-02-05",
+      "opens": "08:45",
+      "time": "16:30"
+     },
+     {
+      "from": "2027-02-06",
+      "to": "2027-03-07",
+      "opens": "08:45",
+      "time": "17:00"
+     },
+     {
+      "from": "2027-03-08",
+      "to": "2027-04-04",
+      "opens": "08:45",
+      "time": "16:30"
+     }
+    ],
+    "season": {
+     "from": "2026-12-12",
+     "to": "2027-04-11",
+     "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm"
+    },
+    "new_2026_27": false,
+    "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "sources": [
+     "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+     "https://www.chamonix.net/english/lift-systems/dates-times",
+     "https://www.montblancnaturalresort.com/en/annual-openings"
+    ],
+    "notes": [],
+    "confirm": true,
+    "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+    "name_ascii": "Les Mélèzes"
+   }
+  },
+  {
+   "name": "TS du Crozat",
+   "why": "Saint-Gervais side: bottom station at 6.733 E, west of the Prarion ridge (scope decision)",
+   "row": {
+    "num": null,
+    "name": "TS du Crozat",
+    "sub_area": "les-houches",
+    "region": "Les Houches–Saint-Gervais",
+    "type": "chair",
+    "type_letter": "c",
+    "base_m": null,
+    "top_m": null,
+    "altitude_source": null,
+    "length_m": 1399,
+    "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+    "seats": 4,
+    "seats_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator)",
+    "ride_min": null,
+    "year_built": 1994,
+    "opens": "08:45",
+    "closes": [
+     {
+      "from": "2026-12-12",
+      "to": "2026-12-18",
+      "opens": "08:45",
+      "time": "16:00"
+     },
+     {
+      "from": "2026-12-19",
+      "to": "2027-02-05",
+      "opens": "08:45",
+      "time": "16:30"
+     },
+     {
+      "from": "2027-02-06",
+      "to": "2027-03-07",
+      "opens": "08:45",
+      "time": "17:00"
+     },
+     {
+      "from": "2027-03-08",
+      "to": "2027-04-04",
+      "opens": "08:45",
+      "time": "16:30"
+     }
+    ],
+    "season": {
+     "from": "2026-12-12",
+     "to": "2027-04-11",
+     "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm"
+    },
+    "new_2026_27": false,
+    "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "sources": [
+     "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+     "https://www.chamonix.net/english/lift-systems/dates-times",
+     "https://www.montblancnaturalresort.com/en/annual-openings"
+    ],
+    "notes": [],
+    "confirm": true,
+    "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+    "name_ascii": "TS du Crozat"
+   }
+  },
+  {
+   "name": "TK des Plancerts",
+   "why": "Saint-Gervais side: both ends at 6.729-6.744 E, outside the Les Houches map (scope decision)",
+   "row": {
+    "num": null,
+    "name": "TK des Plancerts",
+    "sub_area": "les-houches",
+    "region": "Les Houches–Saint-Gervais",
+    "type": "drag",
+    "type_letter": "d",
+    "base_m": null,
+    "top_m": null,
+    "altitude_source": null,
+    "length_m": 1361,
+    "length_source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/ (aggregator, read 2026-12-07)",
+    "seats": null,
+    "seats_source": null,
+    "ride_min": null,
+    "year_built": 1975,
+    "opens": "08:45",
+    "closes": [
+     {
+      "from": "2026-12-12",
+      "to": "2026-12-18",
+      "opens": "08:45",
+      "time": "16:00"
+     },
+     {
+      "from": "2026-12-19",
+      "to": "2027-02-05",
+      "opens": "08:45",
+      "time": "16:30"
+     },
+     {
+      "from": "2027-02-06",
+      "to": "2027-03-07",
+      "opens": "08:45",
+      "time": "17:00"
+     },
+     {
+      "from": "2027-03-08",
+      "to": "2027-04-04",
+      "opens": "08:45",
+      "time": "16:30"
+     }
+    ],
+    "season": {
+     "from": "2026-12-12",
+     "to": "2027-04-11",
+     "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm"
+    },
+    "new_2026_27": false,
+    "source": "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+    "sources": [
+     "https://www.skiresort.com/en/ski-resort/les-houches-saint-gervais-prarion-bellevue-chamonix/ski-lifts/",
+     "https://www.chamonix.net/english/lift-systems/dates-times",
+     "https://www.montblancnaturalresort.com/en/annual-openings"
+    ],
+    "notes": [],
+    "confirm": true,
+    "confirm_note": "altitudes/ride time not published; hours area-wide; end of season conflict (see season note)",
+    "name_ascii": "TK des Plancerts"
+   }
+  },
+  {
+   "name": "Panoramic Mont-Blanc gondola (Aiguille du Midi–Pointe Helbronner)",
+   "why": "closed until 29 May 2027 (chamonix.net; another site says 16 May: confirm), runs on to Pointe Helbronner in Italy, outside the map; not drawn",
+   "row": {
+    "num": null,
+    "type_letter": "g",
+    "excursion": true,
+    "no_pistes": true,
+    "new_2026_27": false,
+    "confirm": true,
+    "altitude_source": null,
+    "seats": null,
+    "ride_min": null,
+    "name": "Panoramic Mont-Blanc gondola (Aiguille du Midi–Pointe Helbronner)",
+    "sub_area": "excursion",
+    "region": "Aiguille du Midi",
+    "type": "gondola",
+    "official_type": "Panoramic Mont-Blanc cabins (summer sightseeing)",
+    "base_m": 3777,
+    "top_m": null,
+    "length_m": null,
+    "opens": null,
+    "closes": [],
+    "season": {
+     "from": "2027-05-29",
+     "to": null,
+     "note": "closed for maintenance until 29 May 2027 (chamonix.net); chamonixmontblanc365 says closed 28 Sep 2026-16 May 2027 \"to be confirmed\""
+    },
+    "status": "closed all winter",
+    "source": "https://www.chamonix.net/english/lift-systems/dates-times",
+    "sources": [
+     "https://www.chamonix.net/english/lift-systems/dates-times",
+     "https://chamonixmontblanc365.com/pratique/dates-ouverture-remontees-chamonix/",
+     "https://en.chamonix.com/activities/practical-information-about-the-lifts/panoramic-mont-blanc-cable-car"
+    ],
+    "confirm_note": "does NOT run in winter 2026/27; reopening 29 May vs 16 May conflict; altitude and length not read",
+    "name_ascii": "Panoramic Mont-Blanc gondola (Aiguille du Midi–Pointe Helbronner)"
+   }
+  },
+  {
+   "name": "Bossons glacier chairlift",
+   "why": "summer sightseeing lift, closed 14 Sep 2026 to 11 Jun 2027 (chamonixmontblanc365; the operator's live page shows it closed): not a winter lift",
+   "row": {
+    "num": null,
+    "type_letter": "g",
+    "excursion": true,
+    "no_pistes": true,
+    "new_2026_27": false,
+    "confirm": true,
+    "altitude_source": null,
+    "seats": null,
+    "ride_min": null,
+    "name": "Bossons glacier chairlift",
+    "sub_area": "excursion",
+    "region": "Les Houches / Bossons",
+    "type": "chair",
+    "base_m": 1410,
+    "top_m": null,
+    "length_m": null,
+    "opens": null,
+    "closes": [],
+    "season": {
+     "from": null,
+     "to": null,
+     "note": "summer sightseeing lift: closed 14 Sep 2026-11 Jun 2027 per chamonixmontblanc365; chamonix.com live page shows closed"
+    },
+    "status": "closed all winter",
+    "source": "https://chamonixmontblanc365.com/pratique/dates-ouverture-remontees-chamonix/",
+    "sources": [
+     "https://chamonixmontblanc365.com/pratique/dates-ouverture-remontees-chamonix/",
+     "https://en.chamonix.com/activities/practical-information-about-the-lifts/the-bossons-glacier-chair-lift"
+    ],
+    "confirm_note": "not a winter lift",
+    "name_ascii": "Bossons glacier chairlift"
+   }
+  }
+ ],
+ "builder_edits": [
+  "sub_area / type_letter / osm_id / closed / rideDown / not drawn / beginner lifts added: 143 changes",
+  "sub_area / type_letter / osm_id / closed / rideDown / not drawn / beginner lifts added: 11 changes"
+ ]
+}

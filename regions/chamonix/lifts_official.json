@@ -1,0 +1,2137 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag, t rack railway), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Aiguille du Midi cable car, section 1 (Chamonix–Plan de l'Aiguille)",
+   "no": null,
+   "bottom": 1035,
+   "top": 2317,
+   "minutes": 8,
+   "type": "g",
+   "open": "08:10",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-30",
+    "note": "closed 1 Nov-18 Dec 2026 for works (chamonix.net, operator annual openings page 19 Dec-30 May)"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-28",
+     "open": "08:10",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-05-30",
+     "open": "08:10",
+     "close": "17:00"
+    }
+   ],
+   "rideDown": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "TPH Plan Praz-Brévent",
+   "no": null,
+   "bottom": 1990,
+   "top": 2408,
+   "minutes": 4.9,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "rideDown": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TSD Cornu",
+   "no": null,
+   "bottom": 1807,
+   "top": 2320,
+   "minutes": 6.4,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS de Charlanon",
+   "no": null,
+   "bottom": 1783,
+   "top": 1964,
+   "minutes": 2.4,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Balme–Charamillon gondola (Le Tour)",
+   "no": null,
+   "bottom": 1491,
+   "top": 1856,
+   "minutes": 5.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Les Autannes",
+   "no": null,
+   "bottom": 1856,
+   "top": 2192,
+   "minutes": 6.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Plan des Reines",
+   "no": null,
+   "bottom": 1976,
+   "top": 2249,
+   "minutes": 7.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Le Col",
+   "no": null,
+   "bottom": 1937,
+   "top": 2126,
+   "minutes": 5.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "L'Arve",
+   "no": null,
+   "bottom": 1880,
+   "top": 2118,
+   "minutes": 5.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Tête de Balme",
+   "no": null,
+   "bottom": 1646,
+   "top": 2249,
+   "minutes": 7.4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "L'Aiguillette",
+   "no": null,
+   "bottom": 1971,
+   "top": 2153,
+   "minutes": 4.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Retour Pendant",
+   "no": null,
+   "bottom": 1801,
+   "top": 2142,
+   "minutes": 4.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Bochard",
+   "no": null,
+   "bottom": 1964,
+   "top": 2765,
+   "minutes": 8.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "note": "operator page lists TC Bochard from 19 Dec (09:10-15:50) but chamonix.net says Plan Joran and Bochard run on opening day 5 Dec: conflict"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "La Herse",
+   "no": null,
+   "bottom": 1971,
+   "top": 2575,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "closed": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-11",
+     "why": "live page 7 Dec: TSD LA HERSE closed; the operator's area page says it is scheduled to open 12 Dec",
+     "source": "https://www.montblancnaturalresort.com/en/info-live (one GET, 7 Dec 2026; the parsed sample file was removed from the repo on 8 Dec 2026, facts kept in NOTES.md)",
+     "confirm": true
+    }
+   ],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS Coupe du Monde",
+   "no": null,
+   "bottom": 1016,
+   "top": 1228,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TC Les Houches-Prarion",
+   "no": null,
+   "bottom": 1016,
+   "top": 1900,
+   "minutes": 9.0,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS de Maison Neuve",
+   "no": null,
+   "bottom": 1230,
+   "top": 1572,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS du Kandahar",
+   "no": null,
+   "bottom": 1584,
+   "top": 1883,
+   "minutes": 4.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TPH de Bellevue",
+   "no": null,
+   "bottom": 998,
+   "top": 1800,
+   "minutes": 7.4,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TK des Grands Bois",
+   "no": null,
+   "bottom": 1636,
+   "top": 1793,
+   "minutes": 3.6,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS Voza Prarion",
+   "no": null,
+   "bottom": 1631,
+   "top": 1883,
+   "minutes": 4.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Flégère",
+   "no": null,
+   "bottom": 1064,
+   "top": 1884,
+   "minutes": 7.9,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TSD de l'Index",
+   "no": null,
+   "bottom": 1888,
+   "top": 2396,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vallorcine",
+   "no": null,
+   "bottom": 1259,
+   "top": 1929,
+   "minutes": 5.4,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vormaine 2",
+   "no": null,
+   "bottom": 1482,
+   "top": 1600,
+   "minutes": 4.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "note": "La Vormaine beginner area; partial opening from 12 Dec depends on snow (operator annual openings, chamonix.net)"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vormaine 3",
+   "no": null,
+   "bottom": 1482,
+   "top": 1615,
+   "minutes": 4.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "note": "La Vormaine beginner area; partial opening from 12 Dec depends on snow (operator annual openings, chamonix.net)"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS Planards",
+   "no": null,
+   "bottom": 1069,
+   "top": 1242,
+   "minutes": 3.1,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "TC Chamonix-Plan Praz",
+   "no": null,
+   "bottom": 1095,
+   "top": 2012,
+   "minutes": 6.5,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TK du Mont-Blanc",
+   "no": null,
+   "bottom": 1772,
+   "top": 1803,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS Schuss des Dames",
+   "no": null,
+   "bottom": 1611,
+   "top": 1757,
+   "minutes": 2.5,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS Ecole",
+   "no": null,
+   "bottom": 1827,
+   "top": 1860,
+   "minutes": 1.8,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Liaison Brévent-Flégère",
+   "no": null,
+   "bottom": 1720,
+   "top": 1812,
+   "minutes": 3.5,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11",
+    "note": "link between the two sectors; runs while both sectors are open. Brévent sector closes 18 Apr, Flégère 11 Apr: confirm the link last day"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "TK Savoy",
+   "no": null,
+   "bottom": 1048,
+   "top": 1104,
+   "minutes": 2.6,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28",
+    "note": "Le Savoy beginner area, chamonix.net/seechamonix; one aggregator-style source says 15 Mar"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "TS des Chavanne",
+   "no": null,
+   "bottom": 1836,
+   "top": 2063,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Évettes",
+   "no": null,
+   "bottom": 1694,
+   "top": 1981,
+   "minutes": 3.4,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TS la Trappe",
+   "no": null,
+   "bottom": 1744,
+   "top": 1911,
+   "minutes": 3.7,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TK Baby",
+   "no": null,
+   "bottom": 1054,
+   "top": 1067,
+   "minutes": 1.1,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "TK de Samaran",
+   "no": null,
+   "bottom": 1047,
+   "top": 1060,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Aiguille du Midi cable car, section 2 (Plan de l'Aiguille–Aiguille du Midi)",
+   "no": null,
+   "bottom": 2317,
+   "top": 3842,
+   "minutes": 8,
+   "type": "g",
+   "open": "08:10",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-30",
+    "note": "closed 1 Nov-18 Dec 2026 for works (chamonix.net, operator annual openings page 19 Dec-30 May)"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-28",
+     "open": "08:10",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-05-30",
+     "open": "08:10",
+     "close": "17:00"
+    }
+   ],
+   "rideDown": true
+  },
+  {
+   "n": "TS les Sources",
+   "no": null,
+   "bottom": 1791,
+   "top": 1973,
+   "minutes": 2.2,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Minivor",
+   "no": null,
+   "bottom": 1482,
+   "top": 1500,
+   "minutes": 1.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TK Grépon",
+   "no": null,
+   "bottom": 1055,
+   "top": 1109,
+   "minutes": 2.3,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Tourchet",
+   "no": null,
+   "bottom": 1007,
+   "top": 1071,
+   "minutes": 2.8,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "École du Tourchet",
+   "no": null,
+   "bottom": 1005,
+   "top": 1027,
+   "minutes": 1.4,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Chosalets",
+   "no": null,
+   "bottom": 1227,
+   "top": 1255,
+   "minutes": 1.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Baby Chosalets",
+   "no": null,
+   "bottom": 1229,
+   "top": 1241,
+   "minutes": 0.9,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Poya 1",
+   "no": null,
+   "bottom": 1359,
+   "top": 1460,
+   "minutes": 2.6,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Poya 2",
+   "no": null,
+   "bottom": 1360,
+   "top": 1507,
+   "minutes": 3.4,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Vormaine 1",
+   "no": null,
+   "bottom": 1483,
+   "top": 1517,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11",
+    "note": "La Vormaine beginner area; partial opening from 12 Dec depends on snow (operator annual openings, chamonix.net)"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TK du Col de Voza",
+   "no": null,
+   "bottom": 1644,
+   "top": 1658,
+   "minutes": 1.3,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04",
+    "note": "12-18 Dec partial opening depending on snow; end date conflict: 11 Apr (operator annual openings) vs 4 Apr (chamonix.net timetable grid) vs 26 Mar (other); 5-11 Apr only part of the area is open: confirm Season end set to 4 Apr (printed hours end there); only the Prarion gondola, the Ecole chair and the carpets run 5-11 Apr (research/Verifier O6, 8 Dec 2026): confirm."
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "open": "08:45",
+     "close": "16:00"
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-05",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "open": "08:45",
+     "close": "17:00"
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Plan Joran",
+   "no": null,
+   "bottom": 1244,
+   "top": 1923,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "note": "access gondola from Argentière in the meantime; operator page said \"scheduled to open 12 Dec\" (09:00-16:30); chamonix.com and chamonix.net say 5 Dec"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Drawn on the OpenStreetMap line, which ends higher (about 2,135 m on the survey terrain) than the published top of 1,923 m: the exact station position is not confirmed.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "La Parsa",
+   "no": null,
+   "bottom": 1785,
+   "top": 2073,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TK 2000",
+   "no": null,
+   "bottom": 2037,
+   "top": 2068,
+   "minutes": 1.4,
+   "type": "s",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Tabé",
+   "no": null,
+   "bottom": 1884,
+   "top": 2193,
+   "minutes": 4.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Posettes",
+   "no": null,
+   "bottom": 1933,
+   "top": 2036,
+   "minutes": 3.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "TK Floria",
+   "no": null,
+   "bottom": 2364,
+   "top": 2479,
+   "minutes": 2.7,
+   "type": "s",
+   "open": "08:50",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-05",
+     "open": "08:50",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-11",
+     "open": "08:50",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Marmottons",
+   "no": null,
+   "bottom": 1956,
+   "top": 1987,
+   "minutes": 1.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Mer de Glace gondola (Montenvers–ice cave)",
+   "no": null,
+   "bottom": 1759,
+   "top": 1897,
+   "minutes": 2.4,
+   "type": "g",
+   "open": "10:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-17",
+    "to": "2027-04-30",
+    "note": "reopens 17 Dec on chamonix.com live status page; operator openings page says 19 Dec; spring closure 10-28 May 2027"
+   },
+   "minutesEstimated": true,
+   "rideDown": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Argentière–Lognan gondola (new)",
+   "no": null,
+   "bottom": 1239,
+   "top": 1963,
+   "minutes": 6.6,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-02",
+    "note": "new 10-person gondola Argentière-Lognan, \"for the 2026 Christmas holidays\" per chamonix.com; operator page lists TC Lognan from 19 Dec (scheduled); chamonix.net 3 Dec: unavailable on the 5-6 Dec opening weekend (used for construction)"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "08:30",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "closed": [
+    {
+     "from": "2026-12-05",
+     "to": "2026-12-18",
+     "why": "new 10-seat gondola: the operator's area page and live page (7 Dec: CLOSED, scheduled 19 Dec) say it opens 19 Dec; chamonix.com prints hours from 5 Dec and chamonix.net said unavailable on the 5-6 Dec weekend",
+     "source": "https://www.montblancnaturalresort.com/en/info-live (one GET, 7 Dec 2026; the parsed sample file was removed from the repo on 8 Dec 2026, facts kept in NOTES.md)",
+     "confirm": true
+    }
+   ],
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Petits Marmottons",
+   "no": null,
+   "bottom": 1959,
+   "top": 1973,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-05",
+     "open": "09:00",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-12",
+     "open": "09:00",
+     "close": "17:15"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-05-02",
+     "open": "09:00",
+     "close": "17:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Montenvers rack railway (Chamonix–Montenvers/Mer de Glace)",
+   "no": null,
+   "bottom": 1041,
+   "top": 1913,
+   "minutes": 19.4,
+   "type": "t",
+   "open": "10:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-30",
+    "note": "closed 2 Nov-4 Dec for renovation; ice cave opens 19 Dec per operator page (the Mer de Glace cave gondola 17 Dec on chamonix.com live page, 19 Dec on the operator openings page); operator annual-openings page prints 19 Dec as the opening of \"Montenvers - Mer de Glace\" (starred), chamonix.net and chamonix365 say trains from 5 Dec; spring closure 18-28 May 2027 (chamonix.com live page)"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-12",
+     "open": "10:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-04-30",
+     "open": "10:00",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "rideDown": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  }
+ ]
+}

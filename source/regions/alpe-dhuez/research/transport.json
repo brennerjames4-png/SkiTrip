@@ -1,0 +1,1018 @@
+{
+ "area": "alpe-dhuez",
+ "checked": "2026-12-07",
+ "by": "E5 Live & Transport",
+ "summary": "Alpe d'Huez resort shuttles from the open GTFS of operator Résalp (5 lines, 25 named stops with coordinates, valid 2026-12-05 to 2027-04-25). Free resort lifts Télécentre, Alpe Express, Huez Express (free in winter per the tourist office). Valley gondola Eau d'Olle Express (Allemont to Oz 3300). No published bus or lift link table found for Auris, Vaujany, Villard-Reculas (see gaps). Isère regional/Transaltitude GTFS: licence found but the download host did not respond, so not read.",
+ "free_rule": {
+  "text": "Résalp resort shuttles and the Télécentre, Alpe Express and Huez Express lifts are free in winter. Eau d'Olle Express: included in Oz-Vaujany or Alpe d'Huez Grand Domaine ski passes; pedestrians with a skipass EUR 1.80, others EUR 2.50 (magnetic card), under 5 free.",
+  "source": [
+   "https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort",
+   "https://skipass.alpedhuez.com/hiver/en/urban-lifts/",
+   "https://www.alpes-isere.com/?p=40861"
+  ]
+ },
+ "gtfs_note": {
+  "datasets": [
+   {
+    "name": "Résalp Alpe d'Huez winter shuttles",
+    "url": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211",
+    "download": "https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez",
+    "licence": "odc-odbl (data.gouv.fr API field license)",
+    "operator": "Autocars Résalp",
+    "valid": "2026-12-05 to 2027-04-25",
+    "downloaded": "2026-12-07, once",
+    "note": "dataset description still says 6 lines and stale temporal_coverage 2021-22; the file itself has 5 routes and the 2026-27 calendar",
+    "realtime": "https://zenbus.net/gtfs/rt/poll.proto?dataset=alpe-huez (GTFS-RT, not read)"
+   },
+   {
+    "name": "Desserte des stations de ski iséroises (Transaltitude 38)",
+    "url": "https://transport.data.gouv.fr/datasets/desserte-des-stations-de-ski-iseroises-transaltitude-38",
+    "download": "https://api.oura3.cityway.fr/dataflow/offre-tc/download?provider=TRANSALTITUDE&dataFormat=gtfs",
+    "licence": "odc-odbl and 'Specific usage conditions' (read on the dataset page, conditions text not read)",
+    "producer": "Région Auvergne-Rhône-Alpes",
+    "valid": "2026-11-28 to 2027-04-25 (page)",
+    "downloaded": false,
+    "issues": "connection to api.oura3.cityway.fr timed out twice; not worked around. Expected to hold the seasonal ski buses from Grenoble/valley to Oisans resorts but this is unverified: confirm routes serving Alpe d'Huez, Vaujany, Oz, Auris, Villard-Reculas"
+   },
+   {
+    "name": "Réseau cars Région Isère 38 (ex TransIsère)",
+    "url": "https://transport.data.gouv.fr/datasets/reseau-cars-region-isere-38",
+    "licence": "not read",
+    "downloaded": false
+   }
+  ],
+  "decision": "Résalp GTFS used for the resort shuttles. Isère/Transaltitude not used: confirm by the builder or a later pass."
+ },
+ "lines": [
+  {
+   "id": "ah-deb-fin",
+   "name": "Alpe d'Huez: start/end-of-season line (feed name says winter 22-23)",
+   "operator": "Résalp (Autocars Résalp), for the commune",
+   "kind": "bus",
+   "free": true,
+   "free_note": "free shuttle per the tourist office page (https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort); no pass check stated",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "service_note": "GTFS service id cal1-mon-tue-wed-thu-fri-sat-sun; main-season service (one extra Saturday-only service 19 Dec on the first-last trip). Trips run every day.",
+   "trips_per_day": 10,
+   "first_departure_any_trip": "07:45",
+   "last_arrival_any_trip": "18:00",
+   "every_min": 65,
+   "every_note": "derived from the GTFS departure times of the line's first stop (not printed as a frequency); Huez line: 1 hour loop, a bus about every 65 min from Huez Bas in the morning; Héliotropes: ~25 min from the Héliotropes loop in the day; Altiport: every 30 min with a lunch gap 10:25-11:30 and 14:25-15:30; Nocturne: hourly 19:10-22:25 departures from Huez Bas. Line gaps at lunch are in the feed.",
+   "stops": [
+    {
+     "name": "Huez Bas",
+     "first": "07:45",
+     "last": "18:00",
+     "lat": 45.081305,
+     "lon": 6.059472
+    },
+    {
+     "name": "Huez Haut",
+     "first": "07:47",
+     "last": "17:56",
+     "lat": 45.082222,
+     "lon": 6.059972
+    },
+    {
+     "name": "Grand Broue Montant",
+     "first": "07:48",
+     "last": "16:58",
+     "lat": 45.083,
+     "lon": 6.058916
+    },
+    {
+     "name": "Maona",
+     "first": "07:49",
+     "last": "17:53",
+     "lat": 45.085,
+     "lon": 6.060055
+    },
+    {
+     "name": "Virage 2",
+     "first": "07:50",
+     "last": "17:52",
+     "lat": 45.088664,
+     "lon": 6.060499
+    },
+    {
+     "name": "Balcons de Sagnes",
+     "first": "07:51",
+     "last": "17:51",
+     "lat": 45.090666,
+     "lon": 6.058138
+    },
+    {
+     "name": "Chalets delta",
+     "first": "07:52",
+     "last": "17:49",
+     "lat": 45.091361,
+     "lon": 6.056527
+    },
+    {
+     "name": "Heliotropes",
+     "first": "07:54",
+     "last": "17:47",
+     "lat": 45.090972,
+     "lon": 6.061527
+    },
+    {
+     "name": "Paganon",
+     "first": "07:56",
+     "last": "17:46",
+     "lat": 45.090388,
+     "lon": 6.0655
+    },
+    {
+     "name": "Le Castillan",
+     "first": "07:58",
+     "last": "17:43",
+     "lat": 45.092039,
+     "lon": 6.062591
+    },
+    {
+     "name": "Val d'Ys",
+     "first": "08:00",
+     "last": "17:42",
+     "lat": 45.092638,
+     "lon": 6.063861
+    },
+    {
+     "name": "Place Jean Moulin",
+     "first": "08:02",
+     "last": "17:41",
+     "lat": 45.093194,
+     "lon": 6.068388
+    },
+    {
+     "name": "Rond-point du Tour De France",
+     "first": "08:03",
+     "last": "17:40",
+     "lat": 45.092833,
+     "lon": 6.072
+    },
+    {
+     "name": "Cognet",
+     "first": "08:04",
+     "last": "17:39",
+     "lat": 45.095805,
+     "lon": 6.070444
+    },
+    {
+     "name": "Rond-point des Grandes Rousses",
+     "first": "08:05",
+     "last": "17:38",
+     "lat": 45.096928,
+     "lon": 6.069924
+    },
+    {
+     "name": "Piste de roller - aire de jeux",
+     "first": "08:09",
+     "last": "17:19",
+     "lat": 45.09135,
+     "lon": 6.06787
+    },
+    {
+     "name": "Agoralp",
+     "first": "08:10",
+     "last": "17:20",
+     "lat": 45.090194,
+     "lon": 6.069611
+    },
+    {
+     "name": "Les Bergers",
+     "first": "08:12",
+     "last": "17:33",
+     "lat": 45.089638,
+     "lon": 6.076194
+    },
+    {
+     "name": "Les Melezes",
+     "first": "08:14",
+     "last": "17:31",
+     "lat": 45.089027,
+     "lon": 6.078555
+    },
+    {
+     "name": "Club Med",
+     "first": "08:16",
+     "last": "17:30",
+     "lat": 45.090027,
+     "lon": 6.080944
+    },
+    {
+     "name": "Chalets de l'Altiport",
+     "first": "08:17",
+     "last": "17:29",
+     "lat": 45.089833,
+     "lon": 6.083777
+    },
+    {
+     "name": "Altiport",
+     "first": "08:18",
+     "last": "17:28",
+     "lat": 45.089,
+     "lon": 6.084444
+    },
+    {
+     "name": "Rond-point de l'Europe",
+     "first": "08:24",
+     "last": "17:34",
+     "lat": 45.090611,
+     "lon": 6.074138
+    },
+    {
+     "name": "Grand Broue Descendant",
+     "first": "08:44",
+     "last": "17:54",
+     "lat": 45.083722,
+     "lon": 6.057527
+    }
+   ],
+   "stop_order_note": "order from the longest trip of the line in GTFS; the route is a loop so some stops repeat on the trip (listed once); first/last are the earliest and latest departure at that stop on any trip of the line, not per direction",
+   "confirm": true,
+   "confirm_note": "every_min is derived, not published; names in the feed prefixed ALPE D'HUEZ-; line 'ALPHU DEB FIN' is named for winter 2022-23 and is a start/end-of-season variant: confirm it runs 2026-27",
+   "source": "https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez"
+  },
+  {
+   "id": "ah-altiport",
+   "name": "Alpe d'Huez: Altiport line",
+   "operator": "Résalp (Autocars Résalp), for the commune",
+   "kind": "bus",
+   "free": true,
+   "free_note": "free shuttle per the tourist office page (https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort); no pass check stated",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "service_note": "GTFS service id cal3-mon-tue-wed-thu-fri-sat-sun; main-season service (one extra Saturday-only service 19 Dec on the first-last trip). Trips run every day.",
+   "trips_per_day": 17,
+   "first_departure_any_trip": "08:05",
+   "last_arrival_any_trip": "18:25",
+   "every_min": 30,
+   "every_note": "derived from the GTFS departure times of the line's first stop (not printed as a frequency); Huez line: 1 hour loop, a bus about every 65 min from Huez Bas in the morning; Héliotropes: ~25 min from the Héliotropes loop in the day; Altiport: every 30 min with a lunch gap 10:25-11:30 and 14:25-15:30; Nocturne: hourly 19:10-22:25 departures from Huez Bas. Line gaps at lunch are in the feed.",
+   "stops": [
+    {
+     "name": "Rond-point des Grandes Rousses",
+     "first": "08:25",
+     "last": "18:25",
+     "lat": 45.096928,
+     "lon": 6.069924
+    },
+    {
+     "name": "Cognet",
+     "first": "08:24",
+     "last": "18:24",
+     "lat": 45.095805,
+     "lon": 6.070444
+    },
+    {
+     "name": "Rond-point du Tour De France",
+     "first": "08:23",
+     "last": "18:23",
+     "lat": 45.092833,
+     "lon": 6.072
+    },
+    {
+     "name": "Place Jean Moulin",
+     "first": "08:05",
+     "last": "18:04",
+     "lat": 45.093194,
+     "lon": 6.068388
+    },
+    {
+     "name": "Piste de roller - aire de jeux",
+     "first": "08:06",
+     "last": "18:05",
+     "lat": 45.09135,
+     "lon": 6.06787
+    },
+    {
+     "name": "Agoralp",
+     "first": "08:07",
+     "last": "18:06",
+     "lat": 45.090194,
+     "lon": 6.069611
+    },
+    {
+     "name": "Rond-point de Brandes",
+     "first": "08:08",
+     "last": "18:07",
+     "lat": 45.090297,
+     "lon": 6.071657
+    },
+    {
+     "name": "Les Bergers",
+     "first": "08:09",
+     "last": "18:20",
+     "lat": 45.089638,
+     "lon": 6.076194
+    },
+    {
+     "name": "Les Melezes",
+     "first": "08:10",
+     "last": "18:19",
+     "lat": 45.089027,
+     "lon": 6.078555
+    },
+    {
+     "name": "Club Med",
+     "first": "08:11",
+     "last": "18:18",
+     "lat": 45.090027,
+     "lon": 6.080944
+    },
+    {
+     "name": "Chalets de l'Altiport",
+     "first": "08:12",
+     "last": "18:16",
+     "lat": 45.089833,
+     "lon": 6.083777
+    },
+    {
+     "name": "Altiport",
+     "first": "08:15",
+     "last": "18:15",
+     "lat": 45.089,
+     "lon": 6.084444
+    },
+    {
+     "name": "Rond-point de l'Europe",
+     "first": "08:22",
+     "last": "18:22",
+     "lat": 45.090611,
+     "lon": 6.074138
+    }
+   ],
+   "stop_order_note": "order from the longest trip of the line in GTFS; the route is a loop so some stops repeat on the trip (listed once); first/last are the earliest and latest departure at that stop on any trip of the line, not per direction",
+   "confirm": true,
+   "confirm_note": "every_min is derived, not published; names in the feed prefixed ALPE D'HUEZ-; line 'ALPHU DEB FIN' is named for winter 2022-23 and is a start/end-of-season variant: confirm it runs 2026-27",
+   "source": "https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez"
+  },
+  {
+   "id": "ah-huez",
+   "name": "Alpe d'Huez: Huez line (loop Huez Bas - Place Jean Moulin - Grandes Rousses - Huez Bas)",
+   "operator": "Résalp (Autocars Résalp), for the commune",
+   "kind": "bus",
+   "free": true,
+   "free_note": "free shuttle per the tourist office page (https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort); no pass check stated",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "service_note": "GTFS service id cal3-mon-tue-wed-thu-fri-sat-sun; main-season service (one extra Saturday-only service 19 Dec on the first-last trip). Trips run every day.",
+   "trips_per_day": 14,
+   "first_departure_any_trip": "07:15",
+   "last_arrival_any_trip": "19:05",
+   "every_min": 65,
+   "every_note": "derived from the GTFS departure times of the line's first stop (not printed as a frequency); Huez line: 1 hour loop, a bus about every 65 min from Huez Bas in the morning; Héliotropes: ~25 min from the Héliotropes loop in the day; Altiport: every 30 min with a lunch gap 10:25-11:30 and 14:25-15:30; Nocturne: hourly 19:10-22:25 departures from Huez Bas. Line gaps at lunch are in the feed.",
+   "stops": [
+    {
+     "name": "Huez Bas",
+     "first": "07:15",
+     "last": "19:05",
+     "lat": 45.081305,
+     "lon": 6.059472
+    },
+    {
+     "name": "Huez Haut",
+     "first": "07:17",
+     "last": "18:58",
+     "lat": 45.082222,
+     "lon": 6.059972
+    },
+    {
+     "name": "Grand Broue Montant",
+     "first": "07:19",
+     "last": "18:09",
+     "lat": 45.083,
+     "lon": 6.058916
+    },
+    {
+     "name": "Maona",
+     "first": "07:21",
+     "last": "18:55",
+     "lat": 45.085,
+     "lon": 6.060055
+    },
+    {
+     "name": "Virage 2",
+     "first": "07:22",
+     "last": "18:53",
+     "lat": 45.088664,
+     "lon": 6.060499
+    },
+    {
+     "name": "Balcons de Sagnes",
+     "first": "07:23",
+     "last": "18:52",
+     "lat": 45.090666,
+     "lon": 6.058138
+    },
+    {
+     "name": "Chalets delta",
+     "first": "07:25",
+     "last": "18:50",
+     "lat": 45.091361,
+     "lon": 6.056527
+    },
+    {
+     "name": "Heliotropes",
+     "first": "07:27",
+     "last": "18:48",
+     "lat": 45.090972,
+     "lon": 6.061527
+    },
+    {
+     "name": "Paganon",
+     "first": "07:30",
+     "last": "18:46",
+     "lat": 45.090388,
+     "lon": 6.0655
+    },
+    {
+     "name": "Le Castillan",
+     "first": "07:31",
+     "last": "18:44",
+     "lat": 45.092039,
+     "lon": 6.062591
+    },
+    {
+     "name": "Val d'Ys",
+     "first": "07:32",
+     "last": "18:42",
+     "lat": 45.092638,
+     "lon": 6.063861
+    },
+    {
+     "name": "Place Jean Moulin",
+     "first": "07:33",
+     "last": "18:40",
+     "lat": 45.093194,
+     "lon": 6.068388
+    },
+    {
+     "name": "Piste de roller - aire de jeux",
+     "first": "07:35",
+     "last": "18:25",
+     "lat": 45.09135,
+     "lon": 6.06787
+    },
+    {
+     "name": "Agoralp",
+     "first": "07:36",
+     "last": "18:26",
+     "lat": 45.090194,
+     "lon": 6.069611
+    },
+    {
+     "name": "Rond-point de Brandes",
+     "first": "07:37",
+     "last": "18:27",
+     "lat": 45.090297,
+     "lon": 6.071657
+    },
+    {
+     "name": "Rond-point de l'Europe",
+     "first": "07:38",
+     "last": "18:28",
+     "lat": 45.090611,
+     "lon": 6.074138
+    },
+    {
+     "name": "Rond-point du Tour De France",
+     "first": "07:39",
+     "last": "18:38",
+     "lat": 45.092833,
+     "lon": 6.072
+    },
+    {
+     "name": "Cognet",
+     "first": "07:40",
+     "last": "18:36",
+     "lat": 45.095805,
+     "lon": 6.070444
+    },
+    {
+     "name": "Rond-point des Grandes Rousses",
+     "first": "07:45",
+     "last": "18:35",
+     "lat": 45.096928,
+     "lon": 6.069924
+    },
+    {
+     "name": "Grand Broue Descendant",
+     "first": "08:07",
+     "last": "18:57",
+     "lat": 45.083722,
+     "lon": 6.057527
+    }
+   ],
+   "stop_order_note": "order from the longest trip of the line in GTFS; the route is a loop so some stops repeat on the trip (listed once); first/last are the earliest and latest departure at that stop on any trip of the line, not per direction",
+   "confirm": true,
+   "confirm_note": "every_min is derived, not published; names in the feed prefixed ALPE D'HUEZ-; line 'ALPHU DEB FIN' is named for winter 2022-23 and is a start/end-of-season variant: confirm it runs 2026-27",
+   "source": "https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez"
+  },
+  {
+   "id": "ah-heliotropes",
+   "name": "Alpe d'Huez: Héliotropes line",
+   "operator": "Résalp (Autocars Résalp), for the commune",
+   "kind": "bus",
+   "free": true,
+   "free_note": "free shuttle per the tourist office page (https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort); no pass check stated",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "service_note": "GTFS service id cal3-mon-tue-wed-thu-fri-sat-sun; main-season service (one extra Saturday-only service 19 Dec on the first-last trip). Trips run every day.",
+   "trips_per_day": 19,
+   "first_departure_any_trip": "07:15",
+   "last_arrival_any_trip": "18:05",
+   "every_min": 25,
+   "every_note": "derived from the GTFS departure times of the line's first stop (not printed as a frequency); Huez line: 1 hour loop, a bus about every 65 min from Huez Bas in the morning; Héliotropes: ~25 min from the Héliotropes loop in the day; Altiport: every 30 min with a lunch gap 10:25-11:30 and 14:25-15:30; Nocturne: hourly 19:10-22:25 departures from Huez Bas. Line gaps at lunch are in the feed.",
+   "stops": [
+    {
+     "name": "Huez Bas",
+     "first": "07:40",
+     "last": "17:35",
+     "lat": 45.081305,
+     "lon": 6.059472
+    },
+    {
+     "name": "Huez Haut",
+     "first": "07:33",
+     "last": "17:37",
+     "lat": 45.082222,
+     "lon": 6.059972
+    },
+    {
+     "name": "Grand Broue Montant",
+     "first": "07:49",
+     "last": "17:39",
+     "lat": 45.083,
+     "lon": 6.058916
+    },
+    {
+     "name": "Maona",
+     "first": "07:30",
+     "last": "17:41",
+     "lat": 45.085,
+     "lon": 6.060055
+    },
+    {
+     "name": "Virage 2",
+     "first": "07:28",
+     "last": "17:42",
+     "lat": 45.088664,
+     "lon": 6.060499
+    },
+    {
+     "name": "Balcons de Sagnes",
+     "first": "07:27",
+     "last": "17:43",
+     "lat": 45.090666,
+     "lon": 6.058138
+    },
+    {
+     "name": "Chalets delta",
+     "first": "07:25",
+     "last": "17:45",
+     "lat": 45.091361,
+     "lon": 6.056527
+    },
+    {
+     "name": "Heliotropes",
+     "first": "07:23",
+     "last": "17:47",
+     "lat": 45.090972,
+     "lon": 6.061527
+    },
+    {
+     "name": "Paganon",
+     "first": "07:21",
+     "last": "17:50",
+     "lat": 45.090388,
+     "lon": 6.0655
+    },
+    {
+     "name": "Le Castillan",
+     "first": "07:19",
+     "last": "17:51",
+     "lat": 45.092039,
+     "lon": 6.062591
+    },
+    {
+     "name": "Val d'Ys",
+     "first": "07:17",
+     "last": "17:52",
+     "lat": 45.092638,
+     "lon": 6.063861
+    },
+    {
+     "name": "Place Jean Moulin",
+     "first": "07:15",
+     "last": "17:53",
+     "lat": 45.093194,
+     "lon": 6.068388
+    },
+    {
+     "name": "Piste de roller - aire de jeux",
+     "first": "08:05",
+     "last": "17:55",
+     "lat": 45.09135,
+     "lon": 6.06787
+    },
+    {
+     "name": "Agoralp",
+     "first": "08:06",
+     "last": "17:56",
+     "lat": 45.090194,
+     "lon": 6.069611
+    },
+    {
+     "name": "Rond-point de Brandes",
+     "first": "08:07",
+     "last": "17:57",
+     "lat": 45.090297,
+     "lon": 6.071657
+    },
+    {
+     "name": "Rond-point de l'Europe",
+     "first": "08:08",
+     "last": "17:58",
+     "lat": 45.090611,
+     "lon": 6.074138
+    },
+    {
+     "name": "Rond-point du Tour De France",
+     "first": "08:09",
+     "last": "17:59",
+     "lat": 45.092833,
+     "lon": 6.072
+    },
+    {
+     "name": "Cognet",
+     "first": "08:10",
+     "last": "18:00",
+     "lat": 45.095805,
+     "lon": 6.070444
+    },
+    {
+     "name": "Rond-point des Grandes Rousses",
+     "first": "08:15",
+     "last": "18:05",
+     "lat": 45.096928,
+     "lon": 6.069924
+    },
+    {
+     "name": "Grand Broue Descendant",
+     "first": "07:32",
+     "last": "17:22",
+     "lat": 45.083722,
+     "lon": 6.057527
+    }
+   ],
+   "stop_order_note": "order from the longest trip of the line in GTFS; the route is a loop so some stops repeat on the trip (listed once); first/last are the earliest and latest departure at that stop on any trip of the line, not per direction",
+   "confirm": true,
+   "confirm_note": "every_min is derived, not published; names in the feed prefixed ALPE D'HUEZ-; line 'ALPHU DEB FIN' is named for winter 2022-23 and is a start/end-of-season variant: confirm it runs 2026-27",
+   "source": "https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez"
+  },
+  {
+   "id": "ah-nocturne",
+   "name": "Alpe d'Huez: night line (Nocturne)",
+   "operator": "Résalp (Autocars Résalp), for the commune",
+   "kind": "bus",
+   "free": true,
+   "free_note": "free shuttle per the tourist office page (https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort); no pass check stated",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "service_note": "GTFS service id cal3-mon-tue-wed-thu-fri-sat-sun; main-season service (one extra Saturday-only service 19 Dec on the first-last trip). Trips run every day.",
+   "trips_per_day": 4,
+   "first_departure_any_trip": "19:10",
+   "last_arrival_any_trip": "23:30",
+   "every_min": 65,
+   "every_note": "derived from the GTFS departure times of the line's first stop (not printed as a frequency); Huez line: 1 hour loop, a bus about every 65 min from Huez Bas in the morning; Héliotropes: ~25 min from the Héliotropes loop in the day; Altiport: every 30 min with a lunch gap 10:25-11:30 and 14:25-15:30; Nocturne: hourly 19:10-22:25 departures from Huez Bas. Line gaps at lunch are in the feed.",
+   "stops": [
+    {
+     "name": "Huez Bas",
+     "first": "19:10",
+     "last": "23:30",
+     "lat": 45.081305,
+     "lon": 6.059472
+    },
+    {
+     "name": "Huez Haut",
+     "first": "19:12",
+     "last": "23:26",
+     "lat": 45.082222,
+     "lon": 6.059972
+    },
+    {
+     "name": "Grand Broue Montant",
+     "first": "19:13",
+     "last": "22:28",
+     "lat": 45.083,
+     "lon": 6.058916
+    },
+    {
+     "name": "Maona",
+     "first": "19:14",
+     "last": "23:22",
+     "lat": 45.085,
+     "lon": 6.060055
+    },
+    {
+     "name": "Virage 2",
+     "first": "19:15",
+     "last": "23:21",
+     "lat": 45.088664,
+     "lon": 6.060499
+    },
+    {
+     "name": "Balcons de Sagnes",
+     "first": "19:16",
+     "last": "23:20",
+     "lat": 45.090666,
+     "lon": 6.058138
+    },
+    {
+     "name": "Chalets delta",
+     "first": "19:17",
+     "last": "23:18",
+     "lat": 45.091361,
+     "lon": 6.056527
+    },
+    {
+     "name": "Heliotropes",
+     "first": "19:19",
+     "last": "23:17",
+     "lat": 45.090972,
+     "lon": 6.061527
+    },
+    {
+     "name": "Paganon",
+     "first": "19:21",
+     "last": "23:16",
+     "lat": 45.090388,
+     "lon": 6.0655
+    },
+    {
+     "name": "Le Castillan",
+     "first": "19:23",
+     "last": "23:14",
+     "lat": 45.092039,
+     "lon": 6.062591
+    },
+    {
+     "name": "Val d'Ys",
+     "first": "19:25",
+     "last": "23:13",
+     "lat": 45.092638,
+     "lon": 6.063861
+    },
+    {
+     "name": "Place Jean Moulin",
+     "first": "19:27",
+     "last": "23:12",
+     "lat": 45.093194,
+     "lon": 6.068388
+    },
+    {
+     "name": "Rond-point du Tour De France",
+     "first": "19:28",
+     "last": "23:11",
+     "lat": 45.092833,
+     "lon": 6.072
+    },
+    {
+     "name": "Cognet",
+     "first": "19:29",
+     "last": "23:10",
+     "lat": 45.095805,
+     "lon": 6.070444
+    },
+    {
+     "name": "Rond-point des Grandes Rousses",
+     "first": "19:30",
+     "last": "23:09",
+     "lat": 45.096928,
+     "lon": 6.069924
+    },
+    {
+     "name": "Piste de roller - aire de jeux",
+     "first": "19:34",
+     "last": "22:49",
+     "lat": 45.09135,
+     "lon": 6.06787
+    },
+    {
+     "name": "Agoralp",
+     "first": "19:35",
+     "last": "22:50",
+     "lat": 45.090194,
+     "lon": 6.069611
+    },
+    {
+     "name": "Rond-point de Brandes",
+     "first": "19:36",
+     "last": "22:51",
+     "lat": 45.090297,
+     "lon": 6.071657
+    },
+    {
+     "name": "Les Bergers",
+     "first": "19:38",
+     "last": "23:05",
+     "lat": 45.089638,
+     "lon": 6.076194
+    },
+    {
+     "name": "Les Melezes",
+     "first": "19:39",
+     "last": "23:03",
+     "lat": 45.089027,
+     "lon": 6.078555
+    },
+    {
+     "name": "Club Med",
+     "first": "19:40",
+     "last": "23:02",
+     "lat": 45.090027,
+     "lon": 6.080944
+    },
+    {
+     "name": "Chalets de l'Altiport",
+     "first": "19:41",
+     "last": "23:01",
+     "lat": 45.089833,
+     "lon": 6.083777
+    },
+    {
+     "name": "Altiport",
+     "first": "19:45",
+     "last": "23:00",
+     "lat": 45.089,
+     "lon": 6.084444
+    },
+    {
+     "name": "Rond-point de l'Europe",
+     "first": "19:51",
+     "last": "23:06",
+     "lat": 45.090611,
+     "lon": 6.074138
+    },
+    {
+     "name": "Grand Broue Descendant",
+     "first": "20:09",
+     "last": "23:24",
+     "lat": 45.083722,
+     "lon": 6.057527
+    }
+   ],
+   "stop_order_note": "order from the longest trip of the line in GTFS; the route is a loop so some stops repeat on the trip (listed once); first/last are the earliest and latest departure at that stop on any trip of the line, not per direction",
+   "confirm": true,
+   "confirm_note": "every_min is derived, not published; names in the feed prefixed ALPE D'HUEZ-; line 'ALPHU DEB FIN' is named for winter 2022-23 and is a start/end-of-season variant: confirm it runs 2026-27",
+   "source": "https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez"
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "Huez Express",
+   "village": "Huez",
+   "stop": "Huez Bas",
+   "lines": "ah-deb-fin,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Huez Express bottom station, Huez village (OSM 45.0826 N 6.0563 E); the GTFS stop is 200 m away: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Alpe Express",
+   "village": "Alpe d'Huez",
+   "stop": "Paganon",
+   "lines": "ah-deb-fin,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Alpe Express bottom station (45.0896 N 6.0662 E) is about 60 m from the Paganon stop: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Télécentre",
+   "village": "Alpe d'Huez",
+   "stop": "Place Jean Moulin",
+   "lines": "ah-deb-fin,ah-altiport,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Télécentre line passes Place Jean Moulin (tourist office); its bottom station is 350 m south-west, so the bus link ends at the bottom: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Pic Blanc 1",
+   "village": "Alpe d'Huez",
+   "stop": "Rond-point des Grandes Rousses",
+   "lines": "ah-deb-fin,ah-altiport,ah-huez,ah-heliotropes,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Pic Blanc 1 bottom station (45.0978 N 6.0701 E) is about 100 m from the roundabout stop: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  },
+  {
+   "lift": "Marmottes 1",
+   "village": "Alpe d'Huez",
+   "stop": "Les Bergers",
+   "lines": "ah-deb-fin,ah-altiport,ah-nocturne",
+   "confirm": true,
+   "confirm_note": "the Marmottes 1 bottom station (45.0902 N 6.0774 E) is about 140 m from the Les Bergers stop: matched by position, walking distance not timed",
+   "source": "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211 (Résalp GTFS, ODbL) + OSM lift stations"
+  }
+ ],
+ "links_to_other_villages": {
+  "auris": {
+   "found": false,
+   "confirm": true,
+   "note": "no bus or lift link found on fetched official pages; Auris is a ski-in village on the Alpe d'Huez lift system, bus access not read"
+  },
+  "oz": {
+   "found": true,
+   "note": "Eau d'Olle Express gondola Allemont to Oz 3300, 8 min; daily 08:30-18:00, 2026-12-05 to 2027-04-25, subject to weather; 217 free covered parking spaces at Allemont",
+   "source": "https://www.alpes-isere.com/?p=40861",
+   "confirm": false
+  },
+  "vaujany": {
+   "found": false,
+   "confirm": true,
+   "note": "search snippets say the Vaujany-Montfrais cable car gives access to the Alpe d'Huez area and is free for pedestrians (Vaujany tourist office, 2026 notice) - times not found. Valley access to Vaujany by bus not read."
+  },
+  "villard_reculas": {
+   "found": false,
+   "confirm": true,
+   "note": "no link or bus found"
+  }
+ },
+ "not_in_scope_v1": [
+  "Regional buses Grenoble/Bourg d'Oisans to the resorts",
+  "Vaujany, Oz, Auris, Villard-Reculas village shuttles",
+  "Rail"
+ ],
+ "sources": [
+  "https://www.data.gouv.fr/datasets/61fd29da29ea95c7bc0e1211",
+  "https://skipass.alpedhuez.com/hiver/en/urban-lifts/",
+  "https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort",
+  "https://www.alpes-isere.com/?p=40861",
+  "https://transport.data.gouv.fr/datasets/desserte-des-stations-de-ski-iseroises-transaltitude-38"
+ ],
+ "lift_access_research": [
+  {
+   "lift": "Alpe Express",
+   "village": "Alpe d'Huez",
+   "stop": "Paganon",
+   "lines": "ah-huez; ah-heliotropes; ah-deb-fin; ah-nocturne",
+   "note": "official page: starts from Place Paganon, serves Eclose and Bergers; stop name Paganon in GTFS is the nearest by name",
+   "confirm": true,
+   "confirm_note": "GTFS stop Paganon is matched to Place Paganon by name only; E2 must confirm the exact lift name and that it is the Alpe Express base",
+   "source": "https://skipass.alpedhuez.com/hiver/en/urban-lifts/"
+  },
+  {
+   "lift": "Alpe Express (top)",
+   "village": "Alpe d'Huez",
+   "stop": "Les Bergers",
+   "lines": "ah-altiport; ah-deb-fin; ah-nocturne",
+   "note": "Bergers is the Alpe Express upper district",
+   "confirm": true,
+   "confirm_note": "match by name only",
+   "source": "https://skipass.alpedhuez.com/hiver/en/urban-lifts/"
+  },
+  {
+   "lift": "Télécentre",
+   "village": "Alpe d'Huez",
+   "stop": "Place Jean Moulin",
+   "lines": "ah-huez; ah-heliotropes; ah-altiport; ah-deb-fin; ah-nocturne",
+   "note": "official page: Télécentre leaves in front of the tourist office and serves Place Jean Moulin",
+   "confirm": true,
+   "confirm_note": "stop matched by name",
+   "source": "https://www.alpedhuez.com/en/your-stay/access/transport-to-the-resort"
+  },
+  {
+   "lift": "Huez Express",
+   "village": "Huez (village)",
+   "stop": "Huez Bas",
+   "lines": "ah-huez; ah-heliotropes; ah-deb-fin; ah-nocturne",
+   "note": "Huez Express runs Huez village - Alpe d'Huez; the Huez Bas stop is on the bus loop but the distance to the gondola base is not measured",
+   "confirm": true,
+   "confirm_note": "match by name only",
+   "source": "https://skipass.alpedhuez.com/hiver/en/urban-lifts/"
+  },
+  {
+   "lift": "Eau d'Olle Express",
+   "village": "Allemont (valley) - Oz 3300",
+   "stop": null,
+   "lines": null,
+   "note": "valley gondola Allemont to Oz 3300 in 8 min; no shuttle stop; see links",
+   "confirm": false,
+   "source": "https://www.alpes-isere.com/?p=40861"
+  }
+ ],
+ "builder_edits": [
+  "lift_access: five drawn lifts whose bottom station is at a published Résalp stop (per-stop first times in lines[].stops)"
+ ]
+}
