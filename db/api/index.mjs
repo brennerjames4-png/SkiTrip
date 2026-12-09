@@ -521,7 +521,25 @@ function matchV4V(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),us
  (runs||[]).forEach(r=>{const c=(rs.get(v4vNm(r.name))||[]).filter(x=>v4vOk(x.diff,r.diff)),x=c.find(y=>y.diff!=='C')||c[0];if(x){out.runs.set(r.i,x);out.used.add(x)}});
  return out}
 
-return{skiweltHrs,mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
+// Bansko: banskoski.com (operator Yulen AD), the "Lifts and ski slopes" block (div.lifts-menu) that every page carries, read from
+// /en/page/lifts-and-ski-slopes (robots.txt disallows nothing; site terms silent on reuse, so once a day, owner's choice 09/12/2026).
+// Rows: icon, English title, open.png / close.png. No ids, no hours. Run rows' icon file is the run number (16-new = 16, 1-road = 17,
+// 2-road = 18, as on the map). Lift rows are matched by name; "Cabin" is the gondola (both sections on the map). Rows {src:'bansko', kind, no, name, open, state}.
+function bansko(html){const h=String(html||''),i=h.indexOf('lifts-menu');if(i<0)return[];const b=h.slice(i),out=[];
+ const sl=b.indexOf('<h3>Ski slopes'),cut=sl<0?Infinity:sl;
+ for(const m of b.matchAll(/icons\/([\w-]+)\.png"[^>]*><\/span>\s*<span class="title">([^<]*)<\/span>\s*(?:<span class="status"><img[^>]*icons\/(open|close)\.png)?/g)){
+  const kind=m.index<cut?'lifts':'slopes',ic=m[1],st=m[3]||'';let no='';
+  if(kind==='slopes'){const r=ic.match(/^(\d+)-road$/);no=r?String(16+ +r[1]):(ic.match(/^(\d+)/)||[])[1]||''}
+  out.push({src:'bansko',kind,no,name:un(m[2]),open:st==='open'?true:st==='close'?false:null,state:st,hrs:''})}
+ return out}
+function matchBansko(items,lifts,runs){const nrm=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,''),out={lifts:new Map(),runs:new Map(),used:new Set()};
+ const L=new Map(),R=new Map();items.forEach(x=>{if(x.kind==='lifts')L.set(nrm(x.name),x);else if(x.no)R.set(x.no,x)});
+ const AKA={shiligarnika:'shiligarnik'};   // map name (operator's lift table) -> the status list's spelling
+ lifts.forEach(o=>{const k=nrm(o.name),x=o.type==='g'?L.get('cabin'):L.get(k)||L.get(AKA[k]);if(x){out.lifts.set(o.i,x);out.used.add(x)}});
+ runs.forEach(o=>{if(o.no==null||!/^\d+$/.test(String(o.no)))return;const x=R.get(String(o.no));if(x){out.runs.set(o.i,x);out.used.add(x)}});
+ return out}
+
+return{bansko,matchBansko,skiweltHrs,mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
 // ---- end live_parsers.js ----
 const UA = { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' };
 const getText = (u, o = {}) => fetch(u, { ...o, headers: { ...UA, ...(o.headers || {}) } }).then(r => r.ok ? r.text() : '');
@@ -615,6 +633,11 @@ const LIVE_SOURCES = {
   gudauri: { every: 'daily', after: '10:15', tz: 'Asia/Tbilisi', tries: 2, retryMin: 60,
     ok: rows => rows.filter(x => x.kind === 'lifts').length >= 15 && rows.filter(x => x.kind === 'slopes').length >= 30,
     read: async () => LiveParsers.mta(await getText('https://mta.ski/api/operations-inventory?slug=gudauri-kobi&locale=en', { signal: AbortSignal.timeout(20000), headers: { Accept: 'application/json' } }), 'Asia/Tbilisi') },
+  // Bansko: banskoski.com lifts and slopes block (robots.txt allows all; terms silent on reuse), once a day after 09:15 Sofia (lifts open 08:30-08:45),
+  // owner's choice 09/12/2026. 14 lifts and 17 runs on the page.
+  bansko: { every: 'daily', after: '09:15', tz: 'Europe/Sofia', tries: 2, retryMin: 60,
+    ok: rows => rows.filter(x => x.kind === 'lifts').length >= 10 && rows.filter(x => x.kind === 'slopes').length >= 12,
+    read: async () => LiveParsers.bansko(await getText('https://www.banskoski.com/en/page/lifts-and-ski-slopes', { signal: AbortSignal.timeout(20000), headers: { 'Accept-Language': 'en' } })) },
   'zermatt-cervinia': { minItems: 40, read: async () => {
     const it = LiveParsers.cervinoImpianti(await getText('https://www.cervinia.it/en/impianti', { signal: AbortSignal.timeout(20000) }));
     let z = [];
