@@ -35,6 +35,7 @@ const css=document.createElement('style');css.textContent=`
 #listp .dpsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}#listp .dpsum div{background:var(--tint);border-radius:12px;padding:8px}#listp .dpsum b{display:block;font:800 17px Archivo,sans-serif}#listp .dpsum small{font-size:11.5px;color:var(--sub)}
 #listp .dptime{font-size:13px;color:var(--ink);margin:4px 0}#listp .dptime span{color:var(--sub)}
 #listp .dpwarn{background:#fdf0e6;border-left:4px solid #b54708;border-radius:10px;padding:8px 10px;font-size:13.5px;margin:6px 0}
+#listp .dpshort{background:#eef4fb;border-left:4px solid #2a6db5;border-radius:10px;padding:8px 10px;margin:8px 0}#listp .dpshort b{display:block;font-size:14px;margin-bottom:2px}#listp .dpshort p{margin:0;font-size:13.5px}
 #listp .dpalert{background:#fde8e6;border:2px solid #d8322d;border-radius:14px;padding:10px 12px;margin:8px 0}#listp .dpalert b{display:block;font-size:15px}#listp .dpalert .row{margin-top:8px}
 #listp .dplist{list-style:none;margin:8px 0;padding:0}
 #listp .dpc{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;padding:9px 8px;border-radius:12px;border-left:6px solid var(--kc,#c9d3dc);background:rgba(15,76,129,.04);margin:0 0 6px;cursor:pointer}
@@ -334,13 +335,17 @@ const KC=s=>s.kind==='run'?COL[s.colour]||COL.B:s.kind==='lift'?'#14202b':s.kind
 const tmp=s=>s.tempC==null?'':uTemp(s.tempC)+(s.feelsC!=null?` <span title="feels like">(${uTemp(s.feelsC)})</span>`:'');
 const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 function rows(p){const out=[],byFrom=new Map();p.cards.forEach((c,ci)=>byFrom.set(c.from,ci));
- for(let i=0;i<p.steps.length;){const ci=byFrom.get(i);if(ci!=null&&p.cards[ci].to>i){const c=p.cards[ci];out.push({card:ci,c,steps:p.steps.slice(c.from,c.to),i0:c.from});i=c.to;continue}out.push({step:i,s:p.steps[i]});i++}
+ for(let i=0;i<p.steps.length;){const ci=byFrom.get(i);if(ci!=null&&p.cards[ci].to>i){const c=p.cards[ci];
+   // laps of the same loop back to back (practice laps on a nursery lift, say) read as one card: "…, 4 laps, 27 min"
+   const l=out[out.length-1];if(c.key&&l&&l.c&&l.c.key===c.key&&l.i1===c.from){l.laps=(l.laps||1)+1;l.i1=c.to;l.all=l.all.concat(p.steps.slice(c.from,c.to));
+    const m=Math.max(1,Math.round((p.steps[c.to-1].t1-p.steps[l.i0].t0)/60));l.c=Object.assign({},l.c,{text:l.c.text.replace(/(, \d+ laps)?, \d+ min$/,'')+`, ${l.laps} laps, ${m} min`});i=c.to;continue}
+   out.push({card:ci,c,steps:p.steps.slice(c.from,c.to),all:p.steps.slice(c.from,c.to),i0:c.from,i1:c.to});i=c.to;continue}out.push({step:i,s:p.steps[i]});i++}
  return out}
 function cardHTML(r,p){const S=r.steps.filter(s=>s.kind!=='link'||s.mins>=2),runsS=S.filter(s=>s.kind==='run'),order={G:0,S:1,B:2,P:3,R:4,K:5,U:6};
  const col=runsS.map(s=>s.colour).sort((a,b)=>order[a]-order[b]).pop()||'B',lift=S.find(s=>s.kind==='lift'),t=lift&&lift.tempC!=null?lift:S.find(s=>s.tempC!=null);
  const route=runsS.some(s=>s.colour==='U');
  return `<li class="dpc${DP.focus===r.card?' on':''}" data-card="${r.card}" data-colour="${runsS.map(s=>s.colour).join('')}" style="--kc:${COL[col]||'#c9d3dc'}"><span class="t">${dpHM(r.c.t0)}</span><div><b>${esc(r.c.text)}</b>
-  ${route?'<p>Ski route · marked, not groomed</p>':''}<ol>${S.map(s=>`<li style="--kc2:${KC(s)}"><i></i>${dpHM(s.t0)} ${esc(s.text)}${s.kind==='lift'&&s.note?' · '+esc(s.note):''}${s.tempC!=null?' · '+uTemp(s.tempC):''}</li>`).join('')}</ol></div><span class="tc">${t?tmp(t):''}</span></li>`}
+  ${route?'<p>Ski route · marked, not groomed</p>':''}<ol>${S.map(s=>`<li style="--kc2:${KC(s)}"><i></i>${dpHM(s.t0)} ${esc(s.text)}${s.kind==='lift'&&s.note?' · '+esc(s.note):''}${s.tempC!=null?' · '+uTemp(s.tempC):''}</li>`).join('')}${r.laps>1?`<li style="--kc2:${KC(S[0]||{})}"><i></i>Then the same lap ${r.laps-1} more time${r.laps>2?'s':''}, until ${dpHM(r.all[r.all.length-1].t1)}</li>`:''}</ol></div><span class="tc">${t?tmp(t):''}</span></li>`}
 function stepHTML(r,p){const s=r.s;if(s.kind==='lunch'){const L=p.lunch||{},ph=String(L.phone||'').trim(),tel=ph.replace(/[^\d+]/g,'');
   return `<li class="dpc lunch" data-step="${r.step}" style="--kc:${KC(s)}"><span class="t">${dpHM(s.t0)}</span><div><b>${esc(s.text)}${L.bookAhead?'<span class="dpbadge">Book ahead</span>':''}</b><p>${s.mins} min${s.note?' · '+esc(s.note):''}</p>
    ${L.hrs?`<p>Hours: ${esc(L.hrs)}</p>`:''}${ph?`<p>Phone: <a href="tel:${esc(tel)}">${esc(ph)}</a></p>`:''}</div><span class="tc">${tmp(s)}</span></li>`}
@@ -358,16 +363,21 @@ function dayHTML(){const D=DP.day;if(!D)return'';const N=window.__nav&&__nav.nav
  return `<div class="dpday" id="dpDay"><b>Your day is on</b><p>${m?esc(m.short):N&&N.on?'Arrived':'Directions paused'}${N&&N.on&&!N.engaged?' · waiting for GPS on the plan':''}${D.behind!=null&&D.behind>=5?` · ${D.behind} min behind`:D.behind!=null?' · on time':''}</p>
   ${D.alert?`<div class="dpalert" id="dpAlert" role="alert"><b>${esc(D.alert)}</b><p>Re-plan from where you are now? Nothing changes until you say so.</p><div class="row"><button class="pri" id="dpRe">Re-plan from here</button><button id="dpKeep">Keep my plan</button></div></div>`:''}
   <div class="dpbar"><button class="stop" id="dpStop">Stop day</button><button id="dpVoice">${N&&N.voice?'Voice on':'Voice off'}</button></div></div>`}
+// the line that says why a day is shorter than its type (or why one run is lapped): shown on its own, above the totals
+const isWhy=w=>/shorter day|practice laps/.test(w);
+function whyHTML(p){const w=p.warnings.find(isWhy);if(!w)return'';const short=/shorter day/.test(w);
+ return `<div class="dpshort" id="dpShort"><b>${short?'Why this day is shorter':'Why the same run again'}</b><p>${esc(w)}</p></div>`}
 function planHTML(){const p=DP.plan,T=p.totals,q=DP.q||{};const lv=DPN[p.level]||p.level,dt=(TYPE_TXT[p.dayType]||[p.dayType])[0];
  DP.finishName=p.answers&&p.answers.finishPlace?(q.finish?placeName(q.finish):'your finish point'):placeName(q.start||{kind:'lift'},true);
  const R=rows(p);
  const e=getEntry(DP.cur),sv=e&&e.saved,stale=!!(sv&&e.upd>sv.at),run=!!(DP.day&&DP.day.id===DP.cur);
  return `<div class="dph"><h3>Your day</h3><button class="dpmine" id="dpMine">‹ My plans</button></div><p class="dpsub">${esc(dt)} · ${esc(lv)}${p.answers&&p.answers.gear==='board'?' · snowboard':''} · ${dpDate(p.day)}${p.replanned?` · re-planned at ${dpHM(p.replanned.at)}`:''}</p>
   ${run?dayHTML():''}
+  ${whyHTML(p)}
   ${p.steps.length>1?`<div class="dpsum"><div><b>${uLen(T.km*1000)}</b><small>skiing</small></div><div><b>${uAlt(T.vert)}</b><small>down</small></div><div><b>${T.lifts}</b><small>lift ride${T.lifts===1?'':'s'}</small></div></div>
   <p class="dptime">Skiing ${dur(T.skiMin)} · lifts ${dur(T.liftMin)} · breaks ${dur(T.breakMin+T.lunchMin+T.waitMin)}${T.walkMin?` · walking ${dur(T.walkMin)}`:''}${T.busMin?` · ski bus ${dur(T.busMin)}`:''}</p>
   ${p.spareMin!=null?`<p class="dptime" id="dpSpare"><span>Every lift boarded at least ${p.spareMin} min before its last ride.</span></p>`:''}`:''}
-  ${devTag('dpDev')}${p.warnings.map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
+  ${devTag('dpDev')}${p.warnings.filter((w,i)=>!(isWhy(w)&&p.warnings.findIndex(isWhy)===i)).map(w=>`<p class="dpwarn">${esc(w)}</p>`).join('')}
   ${p.groupNote?`<p class="dpgrp" id="dpGroup">${esc(p.groupNote)}</p>${p.meetPoints.length?`<p class="dplab">Meeting points</p><ul class="dpmeet">${p.meetPoints.map(m=>`<li>${dpHM(m.t)} · ${esc(m.name)}</li>`).join('')}</ul>`:''}`:''}
   <div class="dpbar">${run?'':`<button class="pri" id="dpStart">Start day</button>`}${toItems(p).length?`<button id="dpSave"${sv&&!stale?' disabled':''}>${sv?(stale?'Update group plan':'Saved to group'):'Save to group plan'}</button>`:''}<button id="dpEdit">Change answers</button><button id="dpNew">New plan</button><button class="del" id="dpDel">Delete plan</button></div>
   ${DP.delAsk===DP.cur&&groupIds(e)?delBox(e):''}

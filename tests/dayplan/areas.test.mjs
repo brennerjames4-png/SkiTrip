@@ -48,6 +48,9 @@ const KNOWN_GAPS = { 'ski-arlberg': ['beginner'] };
 // variety (Lead review 3 Dec): no loop (lift + the same way down) more than LOOP_CAP times a day, no lift more than LIFT_CAP
 // times on loops; a beginner day is not mostly lift riding (over LIFT_FREE min of lifts, at most LIFT_SHARE of skiing + lift minutes)
 // (the planner allows 60 min of lifts before the 70 % rule; 75 here leaves room for a zone move's lifts)
+// practice laps (owner question 8, first version): a beginner in a small zone with nowhere to move gets up to 2 more sessions
+// of 4 laps after a rest, so one loop at most 12 times (plan.laps.practice says how many sessions were opened)
+const PRACTICE_CAP = 12;
 const LOOP_CAP = 6, LIFT_CAP = 8, LIFT_SHARE = +(process.env.DP_LIFT_SHARE || 0.7), LIFT_FREE = 75;
 let chromium = null;
 try { chromium = createRequire(path.join(ROOT, 'tests/areas/package.json'))('playwright').chromium } catch (e) {}
@@ -271,8 +274,12 @@ function checkArea(slug, R) {
     });
     lap();
     const maxLoop = Math.max(0, ...byKey.values()), maxLift = Math.max(0, ...byLift.values());
-    if (maxLoop > LOOP_CAP) fails.push(`${w}: one loop ${maxLoop} times (cap ${LOOP_CAP}): ${[...byKey].filter(x => x[1] > LOOP_CAP).map(x => x[0]).join(', ')}`);
-    if (maxLift > LIFT_CAP) fails.push(`${w}: one lift ridden up ${maxLift} times before the way home (cap ${LIFT_CAP})`);
+    const practice = p.laps && p.laps.practice || 0;
+    if (practice && lv !== 0) fails.push(`${w}: practice laps on a ${LEVELS[lv]} plan`);
+    if (practice && !p.warnings.some(x => /practice laps/.test(x))) fails.push(`${w}: practice laps without the line that says so`);
+    const loopCap = practice ? PRACTICE_CAP : LOOP_CAP, liftCap = practice ? PRACTICE_CAP + 2 : LIFT_CAP;
+    if (maxLoop > loopCap) fails.push(`${w}: one loop ${maxLoop} times (cap ${loopCap}): ${[...byKey].filter(x => x[1] > loopCap).map(x => x[0]).join(', ')}`);
+    if (maxLift > liftCap) fails.push(`${w}: one lift ridden up ${maxLift} times before the way home (cap ${liftCap})`);
     if (!p.laps || p.laps.maxLoop !== maxLoop || p.laps.maxLift !== maxLift) fails.push(`${w}: plan.laps ${JSON.stringify(p.laps)} doesn't match the steps (${maxLoop}, ${maxLift})`);
     // walking never more than the active time (S4)
     if (p.totals.walkMin > Math.max(30, p.totals.activeMin)) fails.push(`${w}: ${p.totals.walkMin} min walking, ${p.totals.activeMin} min active (S4)`);
@@ -289,9 +296,10 @@ function checkArea(slug, R) {
     // the finish can't be reached at the level: the plan ends where it really ends and says how to get there (S6)
     if (fin.unreached && !(fin.name === 'End of plan' && fin.note && p.warnings.some(x => /No way back|no way to your finish|no way out|There is no way from your start/i.test(x)))) fails.push(`${w}: ends short of the finish without saying how to get there`);
     if (p.spareMin != null && p.spareMin < 30) fails.push(`${w}: spare ${p.spareMin} min`);
-    // a day that ends 3 h or more early, well under its day type's target, says why (S12: calmer fallbacks too)
+    // a day that ends an hour or more early, under its day type's target, says why (S12: calmer fallbacks too; VERIFY R3-7 found
+    // L3V i=4 / i=8 and Tignes i=29 silent, which the old 3-hour threshold let through)
     { const t0 = +a.startTime.slice(0, 2) * 3600 + +a.startTime.slice(3) * 60;
-      if (fin.t0 < tF - 3 * 3600 && tF - t0 > 4 * 3600 && p.totals.activeMin < p.lo - 60 && p.totals.activeMin > 0 && !p.warnings.some(x => /shorter day|No runs at|no runs open|No way back|no way to your finish|There is no way from your start|stop early|closures|after your finish time/i.test(x)))
+      if (fin.t0 < tF - 3600 && tF - t0 > 3 * 3600 && p.totals.activeMin < p.lo - 20 && p.totals.activeMin > 0 && !p.warnings.some(x => /shorter day|No runs at|no runs open|No way back|no way to your finish|There is no way from your start|stop early|closures|after your finish time/i.test(x)))
         fails.push(`${w}: ${p.totals.activeMin} min${p.calmerPlan ? ' (calmer ' + p.dayType + ')' : ''}, ends ${Math.round((tF - fin.t0) / 60)} min early, no word why (S12)`) }
     // lunch at a hut open at lunch
     const lunchStep = p.steps.find(s => s.k === 'lunch');
