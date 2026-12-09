@@ -1,0 +1,24 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this).",
+ "step": 50,
+ "fastLoad": {"bufferM": 1000},
+ "liftAreas": {},
+ "numbersUnique": false,
+ "runSubAreaLevel": "area",
+ "numberedAreas": ["Schmittenhöhe", "Kitzsteinhorn-Kaprun"],
+ "villages": [
+  {"n": "Zell am See", "box": [47.312, 12.782, 47.335, 12.815]},
+  {"n": "Schüttdorf", "box": [47.294, 12.778, 47.312, 12.80]},
+  {"n": "Kaprun", "box": [47.262, 12.745, 47.284, 12.78]}
+ ],
+ "towns": [
+  {"n": "Zell am See", "lat": 47.32338, "lon": 12.79817, "e": 750, "k": "town"},
+  {"n": "Schüttdorf", "lat": 47.30306, "lon": 12.79333, "e": 760, "k": "town"},
+  {"n": "Kaprun", "lat": 47.2725, "lon": 12.75944, "e": 768, "k": "town"}
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": ["skiweg", "skiroute", "variante", "piste", "abfahrt", "talabfahrt", "run", "route"]
+}

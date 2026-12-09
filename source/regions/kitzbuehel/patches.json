@@ -1,0 +1,1325 @@
+{
+ "_doc": "Corrections. build_region.py applies nameRuns, removeRuns, forceFlipLifts, extendLift (see ski-arlberg/patches.json).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 30743187,
+   "name_osm": "",
+   "why": "SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips"
+  },
+  {
+   "osm": 39208295,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 39217935,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 39218191,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 46267551,
+   "name_osm": "Anfänger Tellerlift",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 46578570,
+   "name_osm": "Braunkogel",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48051109,
+   "name_osm": "Braunkogel",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48135117,
+   "name_osm": "Wilkogelbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48214568,
+   "name_osm": "Pfeifferköpfl (\"Autobahn\")",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48215511,
+   "name_osm": "Smaragdbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48215512,
+   "name_osm": "Wildkogelscharte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348677,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348680,
+   "name_osm": "Wildkogelbahn Berg - Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348681,
+   "name_osm": "Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348682,
+   "name_osm": "Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348684,
+   "name_osm": "Frühmesser",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348685,
+   "name_osm": "Frühmesser - Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348686,
+   "name_osm": "Braunkogel / Frühmesser Süd - Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48348688,
+   "name_osm": "Gensbichlalm - Braunkogel",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48356189,
+   "name_osm": "Peifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48356190,
+   "name_osm": "Smaragdbahn Berg - Ganzer X-Press",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48356197,
+   "name_osm": "Pfeifferköpfl (Route)",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48356209,
+   "name_osm": "Wildkogelbahn Berg - Pfeifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48598430,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48646419,
+   "name_osm": "Neukichen Talabfahrt - Umfahrung Steilhang",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48646420,
+   "name_osm": "Wilkogelbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48646421,
+   "name_osm": "Wildkogelscharte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48646422,
+   "name_osm": "Wildkogelscharte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48646423,
+   "name_osm": "Wildkogelscharte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48646425,
+   "name_osm": "Wildkogelbahn Mitte - Neukichen Talabfahrt",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 48646515,
+   "name_osm": "Gensbichlalm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 49607527,
+   "name_osm": "Wilkogelbahn Berg - Gensbichlalm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 49801627,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 94596118,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 94596121,
+   "name_osm": "Wilkogelbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 127683519,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 127683523,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 127683528,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 127683532,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 127683535,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 146790084,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 155182824,
+   "name_osm": "Tanzer Abfahrt",
+   "why": "SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips"
+  },
+  {
+   "osm": 155851709,
+   "name_osm": "Almbahn",
+   "why": "SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips"
+  },
+  {
+   "osm": 206864229,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 206864231,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 206873915,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 206873916,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 206873924,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 209825227,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 209825228,
+   "name_osm": "Skiweg und Rodelbahn \"Stockenbaum\"",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 299803494,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 299803496,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 330857552,
+   "name_osm": "Ki-West Abfahrt",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 332971324,
+   "name_osm": "Stuckkogel",
+   "why": "Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out"
+  },
+  {
+   "osm": 349891840,
+   "name_osm": "Bichlalm-Standard",
+   "why": "Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out"
+  },
+  {
+   "osm": 364620630,
+   "name_osm": "Bichlalm-Standard",
+   "why": "Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out"
+  },
+  {
+   "osm": 364620631,
+   "name_osm": "Bichlalm-Süd",
+   "why": "Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out"
+  },
+  {
+   "osm": 364620632,
+   "name_osm": "Golf",
+   "why": "Bichlalm (runs 50-52), out of scope: the plan leaves the Bichlalm sector out"
+  },
+  {
+   "osm": 397908879,
+   "name_osm": "Ki-West Abfahrt",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 399338036,
+   "name_osm": "Köglbahn",
+   "why": "SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips"
+  },
+  {
+   "osm": 399487410,
+   "name_osm": "Almbahn",
+   "why": "SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips"
+  },
+  {
+   "osm": 400721479,
+   "name_osm": "Ki-West Abfahrt",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 400721480,
+   "name_osm": "Ki-West Abfahrt",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 400723830,
+   "name_osm": "Ki-West Abfahrt",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 400891835,
+   "name_osm": "Ki-West Abfahrt",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 400981081,
+   "name_osm": "Ki-West Abfahrt",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 474012914,
+   "name_osm": "Ganzeralm - Pfeifferköpfle",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 474012915,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 474012916,
+   "name_osm": "Pfeifferköpfl Berg - Smaragdbahn Berg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 507963317,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 801292833,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 809977769,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023587340,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023587341,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023623642,
+   "name_osm": "Geisl Hochalm - Ganzer X-Press",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023623645,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023634262,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023634263,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023634264,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023634265,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023634267,
+   "name_osm": "Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023634269,
+   "name_osm": "Peifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023634270,
+   "name_osm": "Ganzer X-Press",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023638419,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023643064,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023643066,
+   "name_osm": "\"Skimovie\" Rennstrecke",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023643069,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023645128,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023657460,
+   "name_osm": "Smaragdbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1023663382,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1073992765,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1073992766,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1073992767,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899056,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899057,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899058,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899059,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899062,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899063,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899064,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899065,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899066,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899067,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899068,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899069,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899070,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1102899071,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1104058285,
+   "name_osm": "Pfeifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1104058286,
+   "name_osm": "Autobahn",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1122586092,
+   "name_osm": "Geisl Hochalm - Ganzer X-Press",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1122586093,
+   "name_osm": "Ganzer X-Press",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1133493823,
+   "name_osm": "10 Stanglalm Umfahrung",
+   "why": "Ki-West (Kirchberg west) / Harschbichl (St. Johann): not on the KitzSki list, and the lift that reaches it is not drawn (Verifier D3)"
+  },
+  {
+   "osm": 1137060111,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1348957610,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1348957611,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1348957612,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1348957613,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1354724994,
+   "name_osm": "Köglbahn",
+   "why": "SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips"
+  },
+  {
+   "osm": 1390220272,
+   "name_osm": "87a Umfahrung Seppenbauer",
+   "why": "SkiWelt Wilder Kaiser-Brixental (Brixen), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725535,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725536,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725537,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725538,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725540,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725543,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725546,
+   "name_osm": "Skiweg und Rodelbahn \"Neuhaus\"",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725548,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725549,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725550,
+   "name_osm": "Smaragdbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725551,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725552,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725553,
+   "name_osm": "Smaragdbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725554,
+   "name_osm": "Smaragdbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725555,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725558,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725559,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446725560,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735700,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735701,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735702,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735703,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735704,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735706,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735707,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735708,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735709,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735710,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735711,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735712,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735713,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735714,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735715,
+   "name_osm": "Wilkogelbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735716,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735717,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735718,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735721,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735730,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735731,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735734,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446735737,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743378,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743379,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743381,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743382,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743383,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743384,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743387,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743388,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743389,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446743390,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748417,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748418,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748419,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748420,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748421,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748422,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748423,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748424,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748425,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748426,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748427,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748428,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748429,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748430,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748431,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748432,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446748433,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772799,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772800,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772801,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772802,
+   "name_osm": "Peifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772803,
+   "name_osm": "Peifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772804,
+   "name_osm": "Wildkogelbahn Berg - Pfeifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772805,
+   "name_osm": "Wildkogelbahn Berg - Pfeifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772806,
+   "name_osm": "Wildkogelbahn Berg - Pfeifferköpfl",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772807,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772808,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772809,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772811,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772812,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772813,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772814,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772815,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772816,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772817,
+   "name_osm": "Pfeifferköpfl (\"Autobahn\")",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772818,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772819,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772820,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446772821,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446896448,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446896449,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1446896450,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1447546275,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1447546276,
+   "name_osm": "Wildkogelbahn Mitte - Neukichen Talabfahrt",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1447546279,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1447546280,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1469873290,
+   "name_osm": "",
+   "why": "unnamed 34 m piece joined to the Stanglalm Umfahrung (Harschbichl), removed with it (Verifier D3)"
+  },
+  {
+   "osm": 1469875668,
+   "name_osm": "1 Harschbichlabfahrt",
+   "why": "Harschbichl (St. Johann in Tirol), a different ski area that the box clips"
+  },
+  {
+   "osm": 1469875669,
+   "name_osm": "1 Harschbichlabfahrt",
+   "why": "Harschbichl (St. Johann in Tirol), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471736869,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471736870,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471736871,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773149,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773151,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773152,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773153,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773154,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773155,
+   "name_osm": "Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773156,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773157,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1471773158,
+   "name_osm": "Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052956,
+   "name_osm": "Funslope / Familypark",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052958,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052959,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052960,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052961,
+   "name_osm": "Frühmesser - Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052963,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052964,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052965,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052966,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052967,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472052968,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472058492,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472058493,
+   "name_osm": "Smaragdbahn Berg - Mitte",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472058496,
+   "name_osm": "14b-Talabfahrt Bramberg",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472058497,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472464057,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472464058,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472464059,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1472464060,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1473393035,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1473393036,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1473393038,
+   "name_osm": "Wildkogelbahn Berg - Ganzeralm",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1479807777,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1479807778,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1479807779,
+   "name_osm": "Gensbichlalm - Braunkogel",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1479807780,
+   "name_osm": "Smaragdbahn Berg - Ganzer X-Press",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1479807781,
+   "name_osm": "Smaragdbahn Berg - Ganzer X-Press",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1479807782,
+   "name_osm": "Pfeifferköpfl (\"Autobahn\")",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1479807783,
+   "name_osm": "",
+   "why": "Wildkogel Arena (Neukirchen / Bramberg), a different ski area that the box clips"
+  },
+  {
+   "osm": 1564814934,
+   "name_osm": "1 Harschbichlabfahrt",
+   "why": "Harschbichl (St. Johann in Tirol), a different ski area that the box clips"
+  },
+  {
+   "osm": 1564905177,
+   "name_osm": "1 Harschbichlabfahrt",
+   "why": "Harschbichl (St. Johann in Tirol), a different ski area that the box clips"
+  }
+ ],
+ "nameRuns": [
+  {
+   "osm": 1577194171,
+   "run": "Hieslegg",
+   "no": "32",
+   "why": "OSM names this red piste way just \"32\", in the Hieslegg corridor between the Hieslegg lift and run 32a: it is official run 32 Hieslegg (red, 3200 m); Verifier D4"
+  }
+ ]
+}

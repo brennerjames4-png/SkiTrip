@@ -1,0 +1,1946 @@
+{
+ "area": "soelden",
+ "checked": "2026-12-07",
+ "researcher": "E1 Runs",
+ "scope": "Sölden ski area (Bergbahnen Sölden / Ötztaler Gletscherbahn): Gaislachkogl, Giggijoch (with Hochsölden side), Rettenbach and Tiefenbach glaciers incl. the BIG3 peaks. Obergurgl-Hochgurgl and Vent OUT.",
+ "numbering": {
+  "answer": "Yes. One area-wide series, no repeats except piste 19 (two rows). Ranges: 1-10 incl. letters + 50 (Gaislachkogl group), 11-25 + 30 (Giggijoch group), 31-41 (glacier group), ski routes 60-65 (Gaislachkogl), 70-73 (Giggijoch), 80-81 (glacier). No official run names exist: name is null; use 'Piste <no>' as the display name. Gaps in the series: 17, 26-29, 35, 37 are not on the list.",
+  "sub_area_note": "sub_area slugs follow the three groups on the Ötztal list (gaislachkogel -> gaislachkogl, giggijoch, glacier). Hochsölden has no group; its runs sit inside giggijoch or gaislachkogl on the list (piste 50 in gaislachkogl). Obergurgl-Hochgurgl numbers (HOG) are not included."
+ },
+ "official_lists": {
+  "oetztal_open_slopes": {
+   "url": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "note": "Ötztal Tourismus page fed by the lift operator's data: number, difficulty colour, length rounded to 100 m, open/closed icon, last-change date, in three groups (gaislachkogel, giggijoch, glacier). 56 rows incl. 3 snowpark/aggregate rows. No names, no drops, no altitudes. Icons carry no text: open/closed read as tick = open (Nov/Dec 2026 last-change dates), cross = closed (spring 2026 dates). robots.txt: no restrictions. Fetched once."
+  },
+  "soelden_com_status": {
+   "url": "https://www.soelden.com/en/live-information/status?card=slopes",
+   "note": "Operator live slope list loads by script (no data in the HTML); live feed NOT called (E5 owns live sampling)."
+  },
+  "soelden_com_ski_area_map": {
+   "url": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+   "note": "Operator page: 147 km, 3 areas. Links the official piste map as a CELUM pin download (media.oetztal.com/pinaccess/showpin.do?pinCode=giIVeHAQJv02)."
+  },
+  "piste_map": {
+   "url": "https://media.oetztal.com/pinaccess/showpin.do?pinCode=giIVeHAQJv02",
+   "note": "NOT downloaded. The pin page shows usage terms (panorama by Prof. Franz Stummvoll, signum and credit required, no alteration) and a download step with an accept-terms interceptor. Accepting terms is not allowed for the research agent: owner/Lead may download it by hand into source/reference/soelden/ if wanted. Run colours here come from the Ötztal list, not read off the map."
+  }
+ },
+ "size_claims": [
+  {
+   "km": 147,
+   "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+   "who": "operator (soelden.com ski area map page, read 2026-12-07)"
+  },
+  {
+   "km": 146,
+   "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+   "who": "soelden.com interactive map blurb as quoted in a web-search summary, not read directly",
+   "confirm": true
+  },
+  {
+   "km": 144,
+   "source": "https://skitrips24.co.uk/piste-map-solden/",
+   "who": "bergfex figure per brief; also on skitrips24 page ('Pistes in Sölden 144 km', vertical 1,972 m, 1,368 to 3,340 m)",
+   "confirm": true,
+   "confirm_note": "bergfex 403s us, not fetched directly."
+  },
+  {
+   "km": 145.7,
+   "source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/",
+   "who": "skiresort.com per brief; the lifts page fetched shows no km (31 lifts, 35.5 km lift length)",
+   "confirm": true
+  },
+  {
+   "km": 141.5,
+   "source": "https://www.skiinfo.de/tirol/soelden/pistenplan",
+   "who": "skiinfo.de (aggregator): 40 pistes listed, longest 15 km, 31 lifts",
+   "confirm": true
+  },
+  {
+   "km": 147,
+   "source": "https://monsguide.com/guides/resort-guides/solden/piste-map/",
+   "who": "monsguide (aggregator) agrees 147 km, 31 lifts; glacier 35.1 km on 8 lifts (28.8 blue, 1.6 red, 3.2 black, 1.5 ski route)",
+   "confirm": true
+  },
+  {
+   "km": 34.5,
+   "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/glacier",
+   "who": "operator, glacier only (text 34.5 km, stats box 34 km, 9 lifts; 2,675-3,250 m)"
+  }
+ ],
+ "list_sum_km": 137.4,
+ "list_sum_note": "Sum of the official list's piste lengths (incl. closed and duplicate rows) (137.4 km) is below the 147 km claim and not a piste-km total: several giggijoch pistes (11, 13, 14, 15) show valley-run lengths of 9-11 km that overlap other rows, and the list carries no hidden sub-pistes.",
+ "counts": {
+  "entries_total": 58,
+  "pistes_kind_P": 45,
+  "ski_routes_kind_U": 13,
+  "by_sub_area": {
+   "gaislachkogl": 25,
+   "giggijoch": 22,
+   "glacier": 11
+  },
+  "by_colour": {
+   "red": 15,
+   "blue": 21,
+   "black": 9,
+   "ski route": 13
+  },
+  "by_kind": {
+   "P": 45,
+   "U": 13
+  },
+  "open_on_list_2026_12_07": 34,
+  "with_length": 58,
+  "with_official_name": 0,
+  "with_drop": 0,
+  "parks": 3,
+  "official_km_claims": [
+   147,
+   146,
+   144,
+   145.7,
+   141.5
+  ],
+  "official_lifts_total": 31,
+  "lift_source": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/ (aggregator; E2 owns lifts)",
+  "note": "Runs counted from the Ötztal list. The operator publishes no run count; skiinfo.de says 40 pistes, which does not match the list (45 pistes incl. letter variants, plus 13 ski routes): do not use."
+ },
+ "runs": [
+  {
+   "key": "gaislachkogl:1",
+   "sub_area": "Gaislachkogl",
+   "no": "1",
+   "name": "Piste 1",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 3000,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "12.11.2026",
+   "osm_names": [
+    "1"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 3400,
+    "drop_m": 618,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "soelden.com: piste 1 is the only run from the Gaislachkogl summit (3,048 m).",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:10",
+   "sub_area": "Gaislachkogl",
+   "no": "10",
+   "name": "Piste 10",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "05.12.2026",
+   "osm_names": [
+    "10"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1300,
+    "drop_m": 246,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:1a",
+   "sub_area": "Gaislachkogl",
+   "no": "1a",
+   "name": "Piste 1a",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 400,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "13.02.2025",
+   "osm_names": [
+    "1a"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 900,
+    "drop_m": 177,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 400 m differs a lot from the 2023 GPS reference 900 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:1b",
+   "sub_area": "Gaislachkogl",
+   "no": "1b",
+   "name": "Piste 1b",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1800,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "12.11.2026",
+   "osm_names": [
+    "1b"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:2",
+   "sub_area": "Gaislachkogl",
+   "no": "2",
+   "name": "Piste 2",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 6200,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "02.12.2026",
+   "osm_names": [
+    "2"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2300,
+    "drop_m": 441,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 6200 m differs a lot from the 2023 GPS reference 2300 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:2a",
+   "sub_area": "Gaislachkogl",
+   "no": "2a",
+   "name": "Piste 2a",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 1900,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "17.04.2026",
+   "osm_names": [
+    "2a"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "soelden.com names piste 2a as the Fun Slope Heidebahn (400 m, 60 m drop, start at the Heidebahn chair); the Ötztal list gives 1.9 km red. Conflict: see parks.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:3",
+   "sub_area": "Gaislachkogl",
+   "no": "3",
+   "name": "Piste 3",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 3900,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "27.11.2026",
+   "osm_names": [
+    "3"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1600,
+    "drop_m": 547,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 3900 m differs a lot from the 2023 GPS reference 1600 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:3a",
+   "sub_area": "Gaislachkogl",
+   "no": "3a",
+   "name": "Piste 3a",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 500,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "27.11.2026",
+   "osm_names": [
+    "3a"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1000,
+    "drop_m": 173,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 500 m differs a lot from the 2023 GPS reference 1000 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:3b",
+   "sub_area": "Gaislachkogl",
+   "no": "3b",
+   "name": "Piste 3b",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1100,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "27.11.2026",
+   "osm_names": [
+    "3b"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1700,
+    "drop_m": 286,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:4",
+   "sub_area": "Gaislachkogl",
+   "no": "4",
+   "name": "Piste 4",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 5500,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "12.11.2026",
+   "osm_names": [
+    "4"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2100,
+    "drop_m": 593,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 5500 m differs a lot from the 2023 GPS reference 2100 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:5",
+   "sub_area": "Gaislachkogl",
+   "no": "5",
+   "name": "Piste 5",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 1600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "05.12.2026",
+   "osm_names": [
+    "5"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2500,
+    "drop_m": 580,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:50",
+   "sub_area": "Gaislachkogl",
+   "no": "50",
+   "name": "Piste 50",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 2200,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "09.04.2026",
+   "osm_names": [
+    "50"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 400,
+    "drop_m": 70,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 2200 m differs a lot from the 2023 GPS reference 400 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length. Piste 50 sits in the 'gaislachkogel' group on the Ötztal list; Hochsölden (Sölden's third base) has no group of its own on the list. Bergfex also gives 2200 m; GPS reference shows only 400 m. Sub-area placement unconfirmed.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:5a",
+   "sub_area": "Gaislachkogl",
+   "no": "5a",
+   "name": "Piste 5a",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 800,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "28.05.2026",
+   "osm_names": [
+    "5a"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 300,
+    "drop_m": 66,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 800 m differs a lot from the 2023 GPS reference 300 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:6",
+   "sub_area": "Gaislachkogl",
+   "no": "6",
+   "name": "Piste 6",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1100,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "12.11.2026",
+   "osm_names": [
+    "6"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1300,
+    "drop_m": 154,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:7",
+   "sub_area": "Gaislachkogl",
+   "no": "7",
+   "name": "Piste 7",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 800,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "03.12.2026",
+   "osm_names": [
+    "7"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1000,
+    "drop_m": 310,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:7a",
+   "sub_area": "Gaislachkogl",
+   "no": "7a",
+   "name": "Piste 7a",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1400,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "03.12.2026",
+   "osm_names": [
+    "7a"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1800,
+    "drop_m": 200,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:8",
+   "sub_area": "Gaislachkogl",
+   "no": "8",
+   "name": "Piste 8",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1400,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "17.04.2026",
+   "osm_names": [
+    "8"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 4000,
+    "drop_m": 473,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 1400 m differs a lot from the 2023 GPS reference 4000 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:9",
+   "sub_area": "Gaislachkogl",
+   "no": "9",
+   "name": "Piste 9",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 900,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "03.12.2026",
+   "osm_names": [
+    "9"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 900,
+    "drop_m": 118,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:60",
+   "sub_area": "Gaislachkogl",
+   "no": "60",
+   "name": "Skiroute 60",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 200,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "08.04.2026",
+   "osm_names": [
+    "60"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:61",
+   "sub_area": "Gaislachkogl",
+   "no": "61",
+   "name": "Skiroute 61",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 300,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "61"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:62",
+   "sub_area": "Gaislachkogl",
+   "no": "62",
+   "name": "Skiroute 62",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 200,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "08.04.2026",
+   "osm_names": [
+    "62"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:63",
+   "sub_area": "Gaislachkogl",
+   "no": "63",
+   "name": "Skiroute 63",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 200,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "63"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:64",
+   "sub_area": "Gaislachkogl",
+   "no": "64",
+   "name": "Skiroute 64",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 500,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "64"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:65",
+   "sub_area": "Gaislachkogl",
+   "no": "65",
+   "name": "Skiroute 65",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 800,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "65"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "gaislachkogl",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:11",
+   "sub_area": "Giggijoch",
+   "no": "11",
+   "name": "Piste 11",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 9000,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "19.11.2026",
+   "osm_names": [
+    "11"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 3400,
+    "drop_m": 721,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 9000 m differs a lot from the 2023 GPS reference 3400 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:12",
+   "sub_area": "Giggijoch",
+   "no": "12",
+   "name": "Piste 12",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 4100,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "06.11.2026",
+   "osm_names": [
+    "12"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1700,
+    "drop_m": 293,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 4100 m differs a lot from the 2023 GPS reference 1700 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:13",
+   "sub_area": "Giggijoch",
+   "no": "13",
+   "name": "Piste 13",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 10800,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "05.11.2026",
+   "osm_names": [
+    "13"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2100,
+    "drop_m": 379,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 10800 m differs a lot from the 2023 GPS reference 2100 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:14",
+   "sub_area": "Giggijoch",
+   "no": "14",
+   "name": "Piste 14",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 10700,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "25.11.2026",
+   "osm_names": [
+    "14"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:15",
+   "sub_area": "Giggijoch",
+   "no": "15",
+   "name": "Piste 15",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 9900,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "12.11.2026",
+   "osm_names": [
+    "15"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1500,
+    "drop_m": 312,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 9900 m differs a lot from the 2023 GPS reference 1500 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:16",
+   "sub_area": "Giggijoch",
+   "no": "16",
+   "name": "Piste 16",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 100,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "19.04.2026",
+   "osm_names": [
+    "16"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Length 0.1 km is the list's rounding (100 m).",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:18",
+   "sub_area": "Giggijoch",
+   "no": "18",
+   "name": "Piste 18",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 1500,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "16.04.2026",
+   "osm_names": [
+    "18"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1200,
+    "drop_m": 227,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:19",
+   "sub_area": "Giggijoch",
+   "no": "19",
+   "name": "Piste 19",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 2600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "16.04.2026",
+   "osm_names": [
+    "19"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2100,
+    "drop_m": 371,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:19-2",
+   "sub_area": "Giggijoch",
+   "no": "19",
+   "name": "Piste 19",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 1100,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "same_as:19",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "20.11.2026",
+   "osm_names": [
+    "19"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Piste number 19 appears twice on the official list (red 2.6 km closed, last change 16.04.2026; red 1.1 km open, last change 20.11.2026): second row keyed 19-2; which is the 2026/27 piste is unclear.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names",
+   "same_as_note": "the status page lists 'Piste Nr. 19' twice (two sections, one open one closed on 7 Dec); OSM carries both under ref 19, so the second row is folded into the first (length 2600 + 1100 m on the list)"
+  },
+  {
+   "key": "giggijoch:20",
+   "sub_area": "Giggijoch",
+   "no": "20",
+   "name": "Piste 20",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 2100,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "20.11.2026",
+   "osm_names": [
+    "20"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 600,
+    "drop_m": 182,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 2100 m differs a lot from the 2023 GPS reference 600 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:21",
+   "sub_area": "Giggijoch",
+   "no": "21",
+   "name": "Piste 21",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 700,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "19.04.2026",
+   "osm_names": [
+    "21"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2700,
+    "drop_m": 614,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 700 m differs a lot from the 2023 GPS reference 2700 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:21a",
+   "sub_area": "Giggijoch",
+   "no": "21a",
+   "name": "Piste 21a",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 100,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "02.12.2026",
+   "osm_names": [
+    "21a"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 100,
+    "drop_m": 21,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Length 0.1 km is the list's rounding (100 m).",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:22",
+   "sub_area": "Giggijoch",
+   "no": "22",
+   "name": "Piste 22",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 3000,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "02.12.2026",
+   "osm_names": [
+    "22"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1500,
+    "drop_m": 323,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 3000 m differs a lot from the 2023 GPS reference 1500 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:22a",
+   "sub_area": "Giggijoch",
+   "no": "22a",
+   "name": "Piste 22a",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 300,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "02.12.2026",
+   "osm_names": [
+    "22a"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 300,
+    "drop_m": 67,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:23",
+   "sub_area": "Giggijoch",
+   "no": "23",
+   "name": "Piste 23",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1300,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "17.11.2026",
+   "osm_names": [
+    "23"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1100,
+    "drop_m": 159,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:24",
+   "sub_area": "Giggijoch",
+   "no": "24",
+   "name": "Piste 24",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 2900,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "17.11.2026",
+   "osm_names": [
+    "24"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1400,
+    "drop_m": 266,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 2900 m differs a lot from the 2023 GPS reference 1400 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:25",
+   "sub_area": "Giggijoch",
+   "no": "25",
+   "name": "Piste 25",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 1600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "13.04.2026",
+   "osm_names": [
+    "25"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1400,
+    "drop_m": 396,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:30",
+   "sub_area": "Giggijoch",
+   "no": "30",
+   "name": "Piste 30",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 5900,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "17.11.2026",
+   "osm_names": [
+    "30"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 5100,
+    "drop_m": 705,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:70",
+   "sub_area": "Giggijoch",
+   "no": "70",
+   "name": "Skiroute 70",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 300,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "70"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:71",
+   "sub_area": "Giggijoch",
+   "no": "71",
+   "name": "Skiroute 71",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 500,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "28.05.2026",
+   "osm_names": [
+    "71"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:72",
+   "sub_area": "Giggijoch",
+   "no": "72",
+   "name": "Skiroute 72",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "72"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "giggijoch:73",
+   "sub_area": "Giggijoch",
+   "no": "73",
+   "name": "Skiroute 73",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 300,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "02.08.2024",
+   "osm_names": [
+    "73"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "giggijoch",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:31",
+   "sub_area": "Glacier",
+   "no": "31",
+   "name": "Piste 31",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 2400,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "31"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1100,
+    "drop_m": 288,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 2400 m differs a lot from the 2023 GPS reference 1100 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length. Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:32",
+   "sub_area": "Glacier",
+   "no": "32",
+   "name": "Piste 32",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 6300,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "32"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 600,
+    "drop_m": 114,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 6300 m differs a lot from the 2023 GPS reference 600 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length. Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:33",
+   "sub_area": "Glacier",
+   "no": "33",
+   "name": "Piste 33",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 5600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "33"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1700,
+    "drop_m": 390,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 5600 m differs a lot from the 2023 GPS reference 1700 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length. Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:34",
+   "sub_area": "Glacier",
+   "no": "34",
+   "name": "Piste 34",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 1200,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "34"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1100,
+    "drop_m": 311,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:36",
+   "sub_area": "Glacier",
+   "no": "36",
+   "name": "Piste 36",
+   "colour": "red",
+   "kind": "P",
+   "length_m": 1600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "36"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1000,
+    "drop_m": 240,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:38",
+   "sub_area": "Glacier",
+   "no": "38",
+   "name": "Piste 38",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 8400,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "38"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2300,
+    "drop_m": 453,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 8400 m differs a lot from the 2023 GPS reference 2300 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length. Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:39",
+   "sub_area": "Glacier",
+   "no": "39",
+   "name": "Piste 39",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 7000,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "39"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 2500,
+    "drop_m": 418,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Official-list length 7000 m differs a lot from the 2023 GPS reference 2500 m (GPS table splits a piste into sub-pistes, so either side may be partial). Builder: compare with measured length. Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:40",
+   "sub_area": "Glacier",
+   "no": "40",
+   "name": "Piste 40",
+   "colour": "blue",
+   "kind": "P",
+   "length_m": 300,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "25.02.2026",
+   "osm_names": [
+    "40"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:41",
+   "sub_area": "Glacier",
+   "no": "41",
+   "name": "Piste 41",
+   "colour": "black",
+   "kind": "P",
+   "length_m": 800,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "open",
+   "list_last_change": "26.11.2026",
+   "osm_names": [
+    "41"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "ref_gps_2023": {
+    "length_m": 1000,
+    "drop_m": 284,
+    "source": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+    "note": "Hobby GPS measurement, 28 Jan 2023, not official. Reference only."
+   },
+   "confirm": true,
+   "confirm_note": "Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:80",
+   "sub_area": "Glacier",
+   "no": "80",
+   "name": "Skiroute 80",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 600,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "80"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published. Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "glacier:81",
+   "sub_area": "Glacier",
+   "no": "81",
+   "name": "Skiroute 81",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 900,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "closed",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "81"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Glacier group (Rettenbach/Tiefenbach, lifts run from autumn): the run list publishes no per-run season, so which runs open in the Oct-Nov glacier season only is not published. Ski route: ungroomed, not controlled.",
+   "sub_area_slug": "glacier",
+   "name_note": "label made by the builder from the run number: the operator publishes numbers only, no names"
+  },
+  {
+   "key": "gaislachkogl:skirouten-gaislachalm",
+   "sub_area": "Gaislachkogl",
+   "no": null,
+   "name": "Skirouten Gaislachalm",
+   "colour": "ski route",
+   "kind": "U",
+   "length_m": 2700,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "list_state_2026_12_07": "no icon on list",
+   "list_last_change": "11.04.2026",
+   "osm_names": [
+    "Gaislachalm"
+   ],
+   "in_osm": null,
+   "source": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "confirm": true,
+   "confirm_note": "Single unnumbered row on the Ötztal list covering the Gaislachalm ski routes (2.7 km). GPS reference (skiraware 2023) shows 'SR Gaislachalm' 1.8 km, 158 m drop. Treat as a group row, not one run.",
+   "sub_area_slug": "gaislachkogl"
+  }
+ ],
+ "parks": [
+  {
+   "key": "giggijoch:area47-snowpark",
+   "sub_area": "giggijoch",
+   "name": "Area 47 Snowpark Sölden",
+   "colour": "park",
+   "kind": "park",
+   "length_m": 744,
+   "area_ha": 4.7,
+   "location": "Giggijoch",
+   "note": "5 boxes, 7 pipes, 8 rails, 2 wall rides, 7 kickers, 1 chill area; beginner to pro. Operator text also says approx. 5 hectares. The Ötztal list shows 'Snowpark Giggijoch 1.7 km' (list length, differs from 744 m).",
+   "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/highlights-in-the-ski-area/snowpark-funslopes-funcross",
+   "confirm": true,
+   "confirm_note": "Lift serving it not named by the operator page; 744 m (operator) vs 1.7 km (Ötztal list)."
+  },
+  {
+   "key": "giggijoch:fun-slope-giggijoch",
+   "sub_area": "giggijoch",
+   "name": "Fun Slope Giggijoch",
+   "colour": "park",
+   "kind": "park",
+   "length_m": 950,
+   "drop_m": 140,
+   "location": "from Giggijoch top station (8SK, C36)",
+   "note": "11 turns, 5 obstacles. Fun Cross Giggijoch uses the same 950 m line (4-rider race, 9 turns).",
+   "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/highlights-in-the-ski-area/snowpark-funslopes-funcross"
+  },
+  {
+   "key": "gaislachkogl:fun-slope-heidebahn",
+   "sub_area": "gaislachkogl",
+   "name": "Fun Slope Heidebahn",
+   "colour": "park",
+   "kind": "park",
+   "no": "2a",
+   "length_m": 400,
+   "drop_m": 60,
+   "location": "from Heidebahn chair top (4SK, A13)",
+   "note": "Kids/easy track, 5 turns, 7 obstacles. Operator names it piste 2a; the Ötztal list shows 2a as red 1.9 km (conflict).",
+   "source": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/highlights-in-the-ski-area/snowpark-funslopes-funcross",
+   "confirm": true,
+   "confirm_note": "Piste 2a: 400 m (operator fun-slope page) vs 1.9 km red (Ötztal list)."
+  }
+ ],
+ "validation_runs": [
+  {
+   "name": "Piste 31 (Rettenbach World Cup slope)",
+   "no": "31",
+   "key": "glacier:worldcup-rettenbach",
+   "sub_area": "Glacier",
+   "length_m": 1198,
+   "drop_m": 370,
+   "top_m": 3040,
+   "bottom_m": 2670,
+   "gradient_pct": {
+    "max": 68.2,
+    "min": 15.5,
+    "avg": 33
+   },
+   "source": "https://www.soelden.com/en/events-leisure-tips/events/audi-fis-ski-world-cup-opening/world-cup-slope",
+   "confirm": true,
+   "confirm_note": "Operator page (read 2026-12-07): 1,198 m, 370 m, 3,040 to 2,670 m. Older course data (de.wikipedia, gruener-soelden.com, 2017-ish): 1,170 m, 368 or 370 m, steepest 61 percent: earlier layout. No piste number published; it lies on the Rettenbach glacier, glacier group, only open for racing/training in Oct unless released: ask the owner/E2 whether it is one of pistes 31-41. Built map should show about 1.2 km.",
+   "no_note": "the operator publishes no piste number for the World Cup slope. Identified by the builder (7 Dec 2026) as piste 31 (black): it is the only OSM run that ends at 2670 m on the Rettenbach glacier under the Schwarze Schneid lifts, 1.25 km long (OSM 1020 m + 233 m pieces); confirm. The OSM line starts at the lift top (2990 m), the race start (3040 m) is 50 m higher"
+  }
+ ],
+ "validation_note": "Only the World Cup slope has a published length, drop, top and bottom. For every other run the operator publishes number, colour and rounded length only: drops and altitudes are null. The Ötztal-list lengths for pistes 2, 11, 13, 15, 38 may be multi-piste routes: check against measured length on the built map before trusting.",
+ "glacier_season": {
+  "note": "The run list does not mark runs as glacier-season-only. All glacier-group runs (31-41, ski routes 80-81) are served by the glacier lifts (Gletscherexpress, Schwarze Schneid, Tiefenbach, Einzeiger, Mutkogl; E2 owns lift dates), which start in autumn: dates found by web search conflict (25 Sep, 2 Oct, 9 Oct, 15 Oct 2026) and the main area opened 6/12 Nov. Runs below the glacier in the main area (30 Rettenbach valley run, 2, 10) depend on snow. soelden.com glacier page: 'autumn to spring', 2,675 to 3,250 m, 9 lifts. World Cup opening 24-25 Oct 2026 per web-search summary. E6 settles dates on soelden.com.",
+  "confirm": true
+ },
+ "flags": {
+  "official_not_in_osm": [],
+  "osm_not_official": [],
+  "note": "OpenSkiMap NOT checked (Overpass not allowed). All osm_names empty and in_osm null.",
+  "other": [
+   "List-length outliers vs 2023 GPS reference: gaislachkogl:1a, gaislachkogl:2, gaislachkogl:3, gaislachkogl:3a, gaislachkogl:4, gaislachkogl:50, gaislachkogl:5a, gaislachkogl:8, giggijoch:11, giggijoch:12, giggijoch:13, giggijoch:15, giggijoch:20, giggijoch:21, giggijoch:22, giggijoch:24, glacier:31, glacier:32, glacier:33, glacier:38, glacier:39 (official length at least double or at most half the GPS length; GPS table splits pistes into sub-pistes, so many gaps are explained by that, not by an error).",
+   "Piste 19 appears twice on the list (2.6 km closed / 1.1 km open); keyed 19 and 19-2.",
+   "Piste 2a: red 1.9 km on the list vs Fun Slope Heidebahn 400 m (operator).",
+   "Piste 50 (blue 2.2 km, list; bergfex 2200 m; GPS 0.4 km) sits in the Gaislachkogl group: Hochsölden placement unclear.",
+   "Run numbers on the 2023 GPS list but not on the official list: 1St1/1St2, 2b, 2c, 3c-3e, 4a, 4b, 9a, 13a, 13b, 15a, 15b, 20a, 30a, 33a, 36a, 36b, 38a-38e, 39a, 39b: sub-pistes of earlier years, not published now; do not build rows for them.",
+   "Official list pistes with no GPS reference: 14, 16, 40.",
+   "Skiroute rows 60-65, 70-73, 80-81 are numbered on the list; 'Skirouten Gaislachalm' (2.7 km) is a group row.",
+   "Piste 2a also the Heidebahn fun slope; Fun Cross Giggijoch shares the 950 m fun-slope line.",
+   "Closed-list state is inferred from icon plus last-change date (tick/cross have no text): the builder should not treat list_state as live status."
+  ]
+ },
+ "sources": [
+  {
+   "id": "oetztal_slopes",
+   "url": "https://www.oetztal.at/en/free-time/ski-resorts/soelden-hochsoelden/open-slopes/",
+   "what": "Run list: number, colour, length, state, last change"
+  },
+  {
+   "id": "soelden_world_cup_slope",
+   "url": "https://www.soelden.com/en/events-leisure-tips/events/audi-fis-ski-world-cup-opening/world-cup-slope",
+   "what": "1,198 m / 370 m / 3,040-2,670 m"
+  },
+  {
+   "id": "soelden_glacier",
+   "url": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/glacier",
+   "what": "34.5 km glacier, 15 km / ~2,000 m longest run claim"
+  },
+  {
+   "id": "soelden_big3",
+   "url": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/highlights-in-the-ski-area/big3-viewing-platforms-rally",
+   "what": "BIG3 Rally ~50 km, 5,200 m; peaks"
+  },
+  {
+   "id": "soelden_parks",
+   "url": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/highlights-in-the-ski-area/snowpark-funslopes-funcross",
+   "what": "Area 47 Snowpark, fun slopes"
+  },
+  {
+   "id": "soelden_ski_area_map",
+   "url": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/ski-area-information/ski-area-map-lifts-slopes",
+   "what": "147 km, pin link to piste map"
+  },
+  {
+   "id": "skiraware_gps",
+   "url": "https://www.skiraware.de/Ski/Soelden/GPS/indexSoeldenGPS.html",
+   "what": "Hobby GPS lengths/drops, 28 Jan 2023 (reference only)"
+  },
+  {
+   "id": "skiresort_lifts",
+   "url": "https://www.skiresort.com/en/ski-resort/soelden/ski-lifts/",
+   "what": "31 lifts (aggregator)"
+  },
+  {
+   "id": "monsguide",
+   "url": "https://monsguide.com/guides/resort-guides/solden/piste-map/",
+   "what": "glacier 35.1 km split, route text (aggregator)"
+  },
+  {
+   "id": "skitrips24",
+   "url": "https://skitrips24.co.uk/piste-map-solden/",
+   "what": "144 km, 1,972 m (aggregator, bergfex data)"
+  },
+  {
+   "id": "skiinfo",
+   "url": "https://www.skiinfo.de/tirol/soelden/pistenplan",
+   "what": "141.5 km, 40 pistes (aggregator)"
+  }
+ ],
+ "blocked": [
+  "winterfocus.com piste page: TLS certificate expired; not worked around, not used.",
+  "bergfex.com, winter.intermaps.com: not fetched (known 403/robots); bergfex numbers used only as quoted by other pages and web-search summaries, marked confirm.",
+  "soelden.com slope-status list loads by script; live feed not called (E5).",
+  "media.oetztal.com piste-map pin: needs accepting terms to download; not downloaded (nothing in source/reference/soelden/).",
+  "OpenSkiMap/Overpass not used."
+ ],
+ "builder_note": "Add runs[] rows with kind P (pistes) or U (ski routes); length_m is the Ötztal list length rounded to 100 m, flagged where far from the 2023 GPS reference. Names are null: display 'Piste <no>'. drop/top/bottom are null except the World Cup slope. list_state fields are not live status. Skip 'ref_gps_2023' in the app: it is for checking only. Obergurgl-Hochgurgl and Vent excluded.",
+ "validation_runs_dropped": [
+  {
+   "name": "Longest descent: Schwarze Schneid (3,340 m) to Sölden valley",
+   "length_m": 15000,
+   "why": "the list length is rounded to 100 m and the \"valley run\" rows combine several pistes (Piste 13/14/38), or the row is a route, not a run (BIG3 Rally, Longest descent): not comparable with one OSM run"
+  },
+  {
+   "name": "BIG3 Rally (route, not a piste)",
+   "length_m": 50000,
+   "why": "the list length is rounded to 100 m and the \"valley run\" rows combine several pistes (Piste 13/14/38), or the row is a route, not a run (BIG3 Rally, Longest descent): not comparable with one OSM run"
+  },
+  {
+   "name": "Piste 13 (longest numbered run on the list)",
+   "length_m": 10800,
+   "why": "the list length is rounded to 100 m and the \"valley run\" rows combine several pistes (Piste 13/14/38), or the row is a route, not a run (BIG3 Rally, Longest descent): not comparable with one OSM run"
+  },
+  {
+   "name": "Piste 14 (longest black)",
+   "length_m": 10700,
+   "why": "the list length is rounded to 100 m and the \"valley run\" rows combine several pistes (Piste 13/14/38), or the row is a route, not a run (BIG3 Rally, Longest descent): not comparable with one OSM run"
+  },
+  {
+   "name": "Piste 1 (only run from the Gaislachkogl summit)",
+   "length_m": 3000,
+   "why": "the list length is rounded to 100 m and the \"valley run\" rows combine several pistes (Piste 13/14/38), or the row is a route, not a run (BIG3 Rally, Longest descent): not comparable with one OSM run"
+  },
+  {
+   "name": "Piste 38 (longest glacier run)",
+   "length_m": 8400,
+   "why": "the list length is rounded to 100 m and the \"valley run\" rows combine several pistes (Piste 13/14/38), or the row is a route, not a run (BIG3 Rally, Longest descent): not comparable with one OSM run"
+  }
+ ]
+}

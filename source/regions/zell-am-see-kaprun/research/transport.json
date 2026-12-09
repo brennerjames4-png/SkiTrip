@@ -1,0 +1,1116 @@
+{
+ "area": "zell-am-see-kaprun",
+ "checked": "2026-12-07",
+ "by": "E5 Live, transport & avalanche",
+ "summary": "2026/27 sheets found for line 660 (Zell am See - Kaprun - Kitzsteinhorn, valid from 22 May 2026), line K (Kaprun Burg - Kitzsteinhorn, 10 Oct 2026-2 May 2027) and line D (Dorfbus Kaprun, 25 Dec 2026-4 Apr 2027): per-stop first/last are from those sheets. Line 71 (Zell Postplatz - Schmittenhöhebahn) and the Schüttdorf shuttle exist only as older sheets (2024/25, 2025/26): confirm. 660 sheet is an image PDF: times read by eye. Stop coordinates null (no OSM/Nominatim allowed this card).",
+ "free_rule": {
+  "text": "Ski buses free with a valid ski pass (Kitzsteinhorn page) or Ski ALPIN CARD (Schmitten page); Zell am See <-> Kaprun also free with Guest Mobility Ticket or KlimaTicket. Within Kaprun (lines K, D and village stops) free for everyone. Shuttle Schüttdorf-areitXpress: free only with ski pass.",
+  "source": [
+   "https://www.kitzsteinhorn.at/en/winter/information/ski-bus",
+   "https://www.schmitten.at/en/Service/Directions/Ski-bus"
+  ]
+ },
+ "open_data": {
+  "gtfs": "Salzburger Verkehrsverbund (Salzburg Verkehr) is a data owner in the Mobilitätsverbünde Österreich GTFS collection (https://mobilitaetsdaten.gv.at/en/daten/soll-fahrplandaten-gtfs; downloads via https://data.mobilitaetsverbuende.at/de/data-sets)",
+  "licence": "Page says 'Licence and Free of charge'; sample contract 'Lizenzvereinbarung_DBP_v1.1.pdf' linked; exact licence name not given on that page (other agents cite 'Data License Mobilitätsverbünde Österreich'): confirm. Feed listed as valid 01/12/2025-12/12/2026, so a new one is due.",
+  "downloaded": false,
+  "online_planners": [
+   "https://fahrplan.salzburg-verkehr.at/",
+   "ÖBB Scotty"
+  ]
+ },
+ "lines": [
+  {
+   "id": "660",
+   "name": "660 Zell am See - Kaprun - Kitzsteinhorn (Kesselfall)",
+   "ref": "660",
+   "kind": "bus",
+   "operator": "Österreichische Postbus AG / Salzburg Verkehr",
+   "free": true,
+   "free_note": "Zell am See <-> Kaprun free with a valid ski pass, Guest Mobility Ticket or KlimaTicket (kitzsteinhorn.at). Schmitten page: free with a valid Ski ALPIN CARD. Within Kaprun free for everyone.",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "label": "kitzsteinhorn.at frequency table 10 Oct 2026 - 2 May 2027; timetable sheet 'Gültig ab 22.05.2026', no end date printed"
+   },
+   "every_min": 15,
+   "every_note": "Operator: every 30 min 10 Oct-18 Dec and 5 Apr-2 May; every 15 min 19 Dec-4 Apr (11:20-14:20 every 30). The printed sheet shows ~15-min departures from Zell am See Postplatz between about 07:20 and 17:50 (Mon-Fri), then hourly/two-hourly early morning and evening. first/last per stop = Mon-Fri, direction Zell am See -> Kitzsteinhorn, from the sheet image read by eye; early and late runs stop at Tauernplatz or Kaprun Ortsmitte area. Stop 'Schüttdorf EKZ Süd' (one run) and 'Kesselfall' (gorge stop, only 22 May-11 Oct) left out. Weekend sheet differs: confirm.",
+   "stops": [
+    {
+     "name": "Zell am See Postplatz",
+     "lat": 47.323319,
+     "lon": 12.796,
+     "first": "07:20",
+     "last": "20:20",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "first_sheet": "05:45",
+     "first_note": "set to the 07:20 Mon-Fri run's time (research links 'minutes_note'): the sheet's first column mixes early runs that stop short; a ride time must be one run's difference. Day's first bus in first_sheet.",
+     "coord_source": "OpenStreetMap node/661028766 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Postplatz"
+    },
+    {
+     "name": "Zell am See Bahnhof",
+     "lat": 47.32089,
+     "lon": 12.796352,
+     "first": "07:23",
+     "last": "20:23",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "first_sheet": "05:48",
+     "first_note": "set to the 07:20 Mon-Fri run's time (research links 'minutes_note'): the sheet's first column mixes early runs that stop short; a ride time must be one run's difference. Day's first bus in first_sheet.",
+     "coord_source": "OpenStreetMap node/1712613362 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Bahnhof"
+    },
+    {
+     "name": "Zell am See Seespitz",
+     "lat": 47.313956,
+     "lon": 12.79388,
+     "first": "05:49",
+     "last": "20:25",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/329143783 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Seespitz"
+    },
+    {
+     "name": "Schüttdorf Tischlerhäusl",
+     "lat": 47.30791,
+     "lon": 12.793164,
+     "first": "05:50",
+     "last": "20:26",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811069026 (matched by stop name, 2026-12-07)",
+     "osm_name": "Schüttdorf Tischlerhäusl"
+    },
+    {
+     "name": "Schüttdorf Areitbahn",
+     "lat": null,
+     "lon": null,
+     "first": "07:29",
+     "last": "20:29",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "first_sheet": "05:52",
+     "first_note": "set to the 07:20 Mon-Fri run's time (research links 'minutes_note'): the sheet's first column mixes early runs that stop short; a ride time must be one run's difference. Day's first bus in first_sheet."
+    },
+    {
+     "name": "Bruckberg Bahnhof",
+     "lat": 47.298263,
+     "lon": 12.787374,
+     "first": "05:53",
+     "last": "20:30",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/251335396 (matched by stop name, 2026-12-07)",
+     "osm_name": "Bruckberg Bahnhof"
+    },
+    {
+     "name": "Fürth-Kaprun Bahnhof",
+     "lat": 47.288215,
+     "lon": 12.74603,
+     "first": "05:58",
+     "last": "20:35",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811068981 (matched by stop name, 2026-12-07)",
+     "osm_name": "Fürth-Kaprun Bahnhof"
+    },
+    {
+     "name": "Kaprun Tauern SPA",
+     "lat": 47.282676,
+     "lon": 12.758823,
+     "first": "07:37",
+     "last": "20:37",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/4429401607 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Tauern SPA"
+    },
+    {
+     "name": "Kaprun Maiskogelbahn (A / Sigm.-Thun-Str.)",
+     "lat": 47.274072,
+     "lon": 12.758803,
+     "first": "07:41",
+     "last": "20:41",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "first_sheet": "06:01",
+     "first_note": "set to the 07:20 Mon-Fri run's time (research links 'minutes_note'): the sheet's first column mixes early runs that stop short; a ride time must be one run's difference. Day's first bus in first_sheet.",
+     "coord_source": "OpenStreetMap node/21648517 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Maiskogelbahn"
+    },
+    {
+     "name": "Kaprun Ortsmitte",
+     "lat": 47.271482,
+     "lon": 12.757151,
+     "first": "07:43",
+     "last": "20:43",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "first_sheet": "06:02",
+     "first_note": "set to the 07:20 Mon-Fri run's time (research links 'minutes_note'): the sheet's first column mixes early runs that stop short; a ride time must be one run's difference. Day's first bus in first_sheet.",
+     "coord_source": "OpenStreetMap node/21648521 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Ortsmitte"
+    },
+    {
+     "name": "Kaprun Tauernhof",
+     "lat": 47.270167,
+     "lon": 12.755823,
+     "first": "06:02",
+     "last": "20:43",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/7130642546 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Tauernhof"
+    },
+    {
+     "name": "Kaprun Achenstraße",
+     "lat": 47.267938,
+     "lon": 12.753283,
+     "first": "06:03",
+     "last": "20:44",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811069018 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Achenstraße"
+    },
+    {
+     "name": "Kaprun Jugendgästehaus",
+     "lat": 47.26675,
+     "lon": 12.749502,
+     "first": "06:04",
+     "last": "20:45",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811069016 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Jugendgästehaus"
+    },
+    {
+     "name": "Kaprun Gh Mühle",
+     "lat": null,
+     "lon": null,
+     "first": "06:04",
+     "last": "20:46",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf"
+    },
+    {
+     "name": "Kaprun Tauernplatz",
+     "lat": 47.261589,
+     "lon": 12.744979,
+     "first": "06:05",
+     "last": "20:47",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811069020 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Tauernplatz"
+    },
+    {
+     "name": "Kaprun Sigmund-Thun-Klamm",
+     "lat": 47.259681,
+     "lon": 12.74039,
+     "first": "07:13",
+     "last": "20:48",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/146173363 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Sigmund-Thun-Klamm"
+    },
+    {
+     "name": "Kaprun Aubrücke",
+     "lat": 47.246246,
+     "lon": 12.734751,
+     "first": "07:16",
+     "last": "17:06",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811068899 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Aubrücke"
+    },
+    {
+     "name": "Kaprun Künstleralm",
+     "lat": 47.242528,
+     "lon": 12.732409,
+     "first": "07:16",
+     "last": "17:06",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811068926 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Künstleralm"
+    },
+    {
+     "name": "Kaprun Hinterwald",
+     "lat": 47.23819,
+     "lon": 12.730844,
+     "first": "07:17",
+     "last": "17:07",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "coord_source": "OpenStreetMap node/811068948 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Hinterwald"
+    },
+    {
+     "name": "Kaprun Kitzsteinhorn Bergbahn",
+     "lat": 47.229466,
+     "lon": 12.726611,
+     "first": "07:54",
+     "last": "17:09",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+     "first_sheet": "07:19",
+     "first_note": "set to the 07:20 Mon-Fri run's time (research links 'minutes_note'): the sheet's first column mixes early runs that stop short; a ride time must be one run's difference. Day's first bus in first_sheet.",
+     "coord_source": "OpenStreetMap node/82525304 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Kitzsteinhorn Bergbahn"
+    }
+   ],
+   "reverse_first_last": {
+    "from": "Kaprun Kitzsteinhorn Bergbahn",
+    "first": "08:08",
+    "last": "17:38",
+    "to_zell_postplatz_arrive_first": "08:43",
+    "note": "Mon-Fri direction Kitzsteinhorn -> Zell am See; first dep 08:08, last dep from Kitzsteinhorn Bergbahn 17:38 (sheet read by eye). Later Mon-Fri runs start at Kaprun Tauernplatz: confirm.",
+    "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_Kitzsteinhorn_ZellamSee.pdf"
+   },
+   "confirm": true,
+   "confirm_note": "Per-stop times read by eye from an image PDF (no text layer). Re-check against ÖBB Scotty / Salzburg Verkehr or GTFS.",
+   "source": [
+    "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+    "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_Kitzsteinhorn_ZellamSee.pdf",
+    "https://www.kitzsteinhorn.at/en/winter/information/ski-bus"
+   ]
+  },
+  {
+   "id": "K",
+   "name": "K Kaprun Burg - Maiskogelbahn - Ortsmitte - Kitzsteinhorn",
+   "ref": "K",
+   "kind": "bus",
+   "operator": "Österreichische Postbus AG",
+   "free": true,
+   "free_note": "Kaprun <-> Kitzsteinhorn free for everyone, also without a ticket (kitzsteinhorn.at).",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "label": "sheet 'Gültig ab 10.10.2026 bis 02.05.2027', daily"
+   },
+   "every_min": 30,
+   "every_note": "Daily, every 30 min. first/last per stop = Burg -> Kitzsteinhorn direction; reverse direction leaves Kitzsteinhorn Bergbahn 08:20 to 16:50 (arrive Burg 08:40-17:10).",
+   "stops": [
+    {
+     "name": "Burg",
+     "lat": 47.273517,
+     "lon": 12.77004,
+     "first": "07:45",
+     "last": "16:15",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/251335190 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Burg"
+    },
+    {
+     "name": "Schlossstraße",
+     "lat": 47.272631,
+     "lon": 12.767364,
+     "first": "07:46",
+     "last": "16:16",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/13671475980 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Schlossstraße"
+    },
+    {
+     "name": "Häuslhof",
+     "lat": 47.273002,
+     "lon": 12.765251,
+     "first": "07:47",
+     "last": "16:17",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/13671475983 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Häuslhof"
+    },
+    {
+     "name": "Gasthof Mitteregger",
+     "lat": null,
+     "lon": null,
+     "first": "07:48",
+     "last": "16:18",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Maiskogelbahn (Talstation)",
+     "lat": 47.274072,
+     "lon": 12.758803,
+     "first": "07:50",
+     "last": "16:20",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/21648517 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Maiskogelbahn"
+    },
+    {
+     "name": "Ortsmitte",
+     "lat": 47.271482,
+     "lon": 12.757151,
+     "first": "07:52",
+     "last": "16:22",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/21648521 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Ortsmitte"
+    },
+    {
+     "name": "Tauernhof",
+     "lat": 47.270167,
+     "lon": 12.755823,
+     "first": "07:52",
+     "last": "16:22",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/7130642546 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Tauernhof"
+    },
+    {
+     "name": "Achenstraße",
+     "lat": 47.267938,
+     "lon": 12.753283,
+     "first": "07:53",
+     "last": "16:23",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/811069018 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Achenstraße"
+    },
+    {
+     "name": "Jugendgästehaus",
+     "lat": 47.26675,
+     "lon": 12.749502,
+     "first": "07:54",
+     "last": "16:24",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/811069016 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Jugendgästehaus"
+    },
+    {
+     "name": "Gasthof Mühle",
+     "lat": 47.263772,
+     "lon": 12.746345,
+     "first": "07:55",
+     "last": "16:25",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/811068937 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Gasthof Mühle"
+    },
+    {
+     "name": "Tauernplatz",
+     "lat": 47.261589,
+     "lon": 12.744979,
+     "first": "07:56",
+     "last": "16:26",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/811069020 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Tauernplatz"
+    },
+    {
+     "name": "Sigmund-Thun-Klamm",
+     "lat": 47.259681,
+     "lon": 12.74039,
+     "first": "07:57",
+     "last": "16:27",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/146173363 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Sigmund-Thun-Klamm"
+    },
+    {
+     "name": "Aubrücke",
+     "lat": 47.246246,
+     "lon": 12.734751,
+     "first": "07:59",
+     "last": "16:29",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/811068899 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Aubrücke"
+    },
+    {
+     "name": "Künstleralm",
+     "lat": 47.242528,
+     "lon": 12.732409,
+     "first": "08:00",
+     "last": "16:30",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/811068926 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Künstleralm"
+    },
+    {
+     "name": "Hinterwald",
+     "lat": 47.23819,
+     "lon": 12.730844,
+     "first": "08:01",
+     "last": "16:31",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/811068948 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Hinterwald"
+    },
+    {
+     "name": "Kitzsteinhorn Bergbahn",
+     "lat": 47.229466,
+     "lon": 12.726611,
+     "first": "08:04",
+     "last": "16:34",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+     "coord_source": "OpenStreetMap node/82525304 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Kitzsteinhorn Bergbahn"
+    }
+   ],
+   "reverse_stops": [
+    {
+     "name": "Kitzsteinhorn Bergbahn",
+     "lat": null,
+     "lon": null,
+     "first": "08:20",
+     "last": "16:50",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Hinterwald",
+     "lat": null,
+     "lon": null,
+     "first": "08:21",
+     "last": "16:51",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Künstleralm",
+     "lat": null,
+     "lon": null,
+     "first": "08:22",
+     "last": "16:52",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Aubrücke",
+     "lat": null,
+     "lon": null,
+     "first": "08:23",
+     "last": "16:53",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Sigmund-Thun-Klamm",
+     "lat": null,
+     "lon": null,
+     "first": "08:25",
+     "last": "16:55",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Tauernplatz",
+     "lat": null,
+     "lon": null,
+     "first": "08:27",
+     "last": "16:57",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Gasthof Mühle",
+     "lat": null,
+     "lon": null,
+     "first": "08:28",
+     "last": "16:58",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Jugendgästehaus",
+     "lat": null,
+     "lon": null,
+     "first": "08:29",
+     "last": "16:59",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Achenstraße",
+     "lat": null,
+     "lon": null,
+     "first": "08:30",
+     "last": "17:00",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Tauernhof",
+     "lat": null,
+     "lon": null,
+     "first": "08:30",
+     "last": "17:00",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Ortsmitte",
+     "lat": null,
+     "lon": null,
+     "first": "08:31",
+     "last": "17:01",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Maiskogelbahn (Talstation)",
+     "lat": null,
+     "lon": null,
+     "first": "08:35",
+     "last": "17:05",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Gasthof Mitteregger",
+     "lat": null,
+     "lon": null,
+     "first": "08:36",
+     "last": "17:06",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Häuslhof",
+     "lat": null,
+     "lon": null,
+     "first": "08:37",
+     "last": "17:07",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Schlossstraße",
+     "lat": null,
+     "lon": null,
+     "first": "08:38",
+     "last": "17:08",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    },
+    {
+     "name": "Burg",
+     "lat": null,
+     "lon": null,
+     "first": "08:40",
+     "last": "17:10",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+    }
+   ],
+   "source": [
+    "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+    "https://www.kitzsteinhorn.at/en/winter/information/ski-bus"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "D Dorfbus Kaprun: Maiskogelbahn - Lechnerberg - Ortsmitte",
+   "ref": "D",
+   "kind": "bus",
+   "operator": "Österreichische Postbus AG",
+   "free": true,
+   "free_note": "Shuttle in Kaprun, free for everyone (kitzsteinhorn.at: within Kaprun free for all).",
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-04-04",
+    "label": "sheet 'Gültig ab 25.12.2026 bis 04.04.2027', daily"
+   },
+   "every_min": 20,
+   "every_note": "Daily, every 20 min, loop starting and ending at Maiskogelbahn (Talstation). Connects Maiskogel and Lechnerberg.",
+   "stops": [
+    {
+     "name": "Maiskogelbahn (Talstation)",
+     "lat": 47.274072,
+     "lon": 12.758803,
+     "first": "08:30",
+     "last": "17:10",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+     "coord_source": "OpenStreetMap node/21648517 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Maiskogelbahn"
+    },
+    {
+     "name": "Gasthof Mitteregger",
+     "lat": null,
+     "lon": null,
+     "first": "08:31",
+     "last": "17:11",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf"
+    },
+    {
+     "name": "Häuslhof",
+     "lat": 47.273002,
+     "lon": 12.765251,
+     "first": "08:32",
+     "last": "17:12",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+     "coord_source": "OpenStreetMap node/13671475983 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Häuslhof"
+    },
+    {
+     "name": "Lechnerdorf",
+     "lat": null,
+     "lon": null,
+     "first": "08:33",
+     "last": "17:13",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf"
+    },
+    {
+     "name": "Peter-Buchner-Straße",
+     "lat": null,
+     "lon": null,
+     "first": "08:35",
+     "last": "17:15",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf"
+    },
+    {
+     "name": "Imbachbrücke",
+     "lat": null,
+     "lon": null,
+     "first": "08:37",
+     "last": "17:17",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf"
+    },
+    {
+     "name": "Salzburger Platz",
+     "lat": null,
+     "lon": null,
+     "first": "08:38",
+     "last": "17:18",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf"
+    },
+    {
+     "name": "Tauernhof",
+     "lat": 47.270167,
+     "lon": 12.755823,
+     "first": "08:39",
+     "last": "17:19",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+     "coord_source": "OpenStreetMap node/7130642546 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Tauernhof"
+    },
+    {
+     "name": "Essreithweg",
+     "lat": null,
+     "lon": null,
+     "first": "08:41",
+     "last": "17:21",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf"
+    },
+    {
+     "name": "Lechnerberglift",
+     "lat": null,
+     "lon": null,
+     "first": "08:42",
+     "last": "17:22",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf"
+    },
+    {
+     "name": "Ortsmitte",
+     "lat": 47.271482,
+     "lon": 12.757151,
+     "first": "08:43",
+     "last": "17:23",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+     "coord_source": "OpenStreetMap node/21648521 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Ortsmitte"
+    },
+    {
+     "name": "Maiskogelbahn (Talstation)",
+     "lat": 47.274072,
+     "lon": 12.758803,
+     "first": "08:46",
+     "last": "17:26",
+     "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+     "coord_source": "OpenStreetMap node/21648517 (matched by stop name, 2026-12-07)",
+     "osm_name": "Kaprun Maiskogelbahn"
+    }
+   ],
+   "source": [
+    "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+    "https://www.kitzsteinhorn.at/en/winter/information/ski-bus"
+   ]
+  },
+  {
+   "id": "71",
+   "name": "71 Zell am See Postplatz - Schmittenhöhebahn Talstation (Stadtverkehr)",
+   "ref": "71",
+   "kind": "bus",
+   "operator": "Salzburg Verkehr / Stadtverkehr Zell am See (sheet footer: SVG)",
+   "free": true,
+   "free_note": "Schmitten page: free with a valid Ski ALPIN CARD. Runs 'bei Betrieb der Schmittenhöhebahn'.",
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "ONLY the 2024/25 sheet found (valid 29 Nov 2024 - 21 Apr 2025 and 28 Nov-13 Dec 2025); 2026/27 sheet not found"
+   },
+   "every_min": 15,
+   "every_note": "Mon-Fri about every 15 min 08:20-17:05, then 17:20, 17:50, 18:15 (non-school days). 07:08 school-day run exists. Winter first/last per stop = Mon-Fri, Postplatz -> Talstation. Saturday/Sunday: first 08:20, last 18:15 at Postplatz (same as weekdays).",
+   "stops": [
+    {
+     "name": "Postplatz",
+     "lat": 47.323319,
+     "lon": 12.796,
+     "first": "08:20",
+     "last": "18:15",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+     "coord_source": "OpenStreetMap node/661028766 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Postplatz"
+    },
+    {
+     "name": "cityXpress Talstation",
+     "lat": 47.323615,
+     "lon": 12.794108,
+     "first": "08:21",
+     "last": "18:16",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+     "coord_source": "OpenStreetMap node/811083492 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See cityXpress Talstation"
+    },
+    {
+     "name": "Hotel Stadt Wien/Waldhof",
+     "lat": 47.325151,
+     "lon": 12.790011,
+     "first": "08:22",
+     "last": "18:17",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+     "coord_source": "OpenStreetMap node/329138431 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Hotel Stadt Wien/Waldhof"
+    },
+    {
+     "name": "Sonnberg",
+     "lat": 47.325366,
+     "lon": 12.782871,
+     "first": "08:23",
+     "last": "18:18",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+     "coord_source": "OpenStreetMap node/329126641 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Sonnberg"
+    },
+    {
+     "name": "Landhotel Martha",
+     "lat": 47.326258,
+     "lon": 12.780356,
+     "first": "08:23",
+     "last": "18:18",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+     "coord_source": "OpenStreetMap node/811083478 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Landhotel Martha"
+    },
+    {
+     "name": "Schmittenhöhebahn Parkplatz 6",
+     "lat": null,
+     "lon": null,
+     "first": "08:24",
+     "last": "18:19",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf"
+    },
+    {
+     "name": "Schmittenhof",
+     "lat": 47.325898,
+     "lon": 12.775524,
+     "first": "08:24",
+     "last": "18:19",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+     "coord_source": "OpenStreetMap node/811083476 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Schmittenhof"
+    },
+    {
+     "name": "Schmittenhöhebahn Talstation",
+     "lat": null,
+     "lon": null,
+     "first": "08:26",
+     "last": "18:20",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "2024/25 sheet used for stop order and typical times; 2026/27 not found.",
+   "source": [
+    "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+    "https://www.schmitten.at/en/Service/Directions/Ski-bus"
+   ]
+  },
+  {
+   "id": "shuttle-schuettdorf-areitxpress",
+   "name": "Shuttle Schüttdorf - areitXpress",
+   "ref": null,
+   "kind": "bus",
+   "operator": "Schmittenhöhebahn AG",
+   "free": true,
+   "free_note": "Sheet: free only with a valid ski pass; first ride with ski/snowboard equipment.",
+   "season": {
+    "from": null,
+    "to": null,
+    "label": "ONLY 21 Dec 2025 - 6 Apr 2026 sheet found; 2026/27 not found"
+   },
+   "every_min": null,
+   "every_note": "Two runs a day to the lift (08:35 and 09:35 from Seespitz, 08:45/09:45 at areitXpress) and one back from areitXpress 16:20 (Seespitz 16:30). Per-stop times above are the 08:35 / 16:20 runs, in the direction Seespitz -> areitXpress; the return calls in reverse order.",
+   "stops": [
+    {
+     "name": "Seespitz",
+     "lat": 47.313956,
+     "lon": 12.79388,
+     "first": "08:35",
+     "last": "16:30",
+     "note": "first/last = morning run 08:35 (second run 09:35) / afternoon run back from areitXpress 16:20 (at stop: time shown)",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf",
+     "coord_source": "OpenStreetMap node/329143783 (matched by stop name, 2026-12-07)",
+     "osm_name": "Zell am See Seespitz"
+    },
+    {
+     "name": "Pension Müllauer",
+     "lat": null,
+     "lon": null,
+     "first": "08:37",
+     "last": "16:28",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf"
+    },
+    {
+     "name": "Tennishalle",
+     "lat": 47.303636,
+     "lon": 12.802161,
+     "first": "08:39",
+     "last": "16:26",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf",
+     "coord_source": "OpenStreetMap node/329126896 (matched by stop name, 2026-12-07)",
+     "osm_name": "Schüttdorf Tennishalle"
+    },
+    {
+     "name": "Bernhofer",
+     "lat": null,
+     "lon": null,
+     "first": "08:41",
+     "last": "16:24",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf"
+    },
+    {
+     "name": "Imbachhornstraße",
+     "lat": 47.300071,
+     "lon": 12.795841,
+     "first": "08:43",
+     "last": "16:23",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf",
+     "coord_source": "OpenStreetMap node/329135401 (matched by stop name, 2026-12-07)",
+     "osm_name": "Schüttdorf Imbachhornstraße"
+    },
+    {
+     "name": "Shopping Center Süd",
+     "lat": null,
+     "lon": null,
+     "first": "08:44",
+     "last": "16:22",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf"
+    },
+    {
+     "name": "areitXpress",
+     "lat": null,
+     "lon": null,
+     "first": "08:45",
+     "last": "16:20",
+     "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf"
+    }
+   ],
+   "confirm": true,
+   "confirm_note": "2025/26 sheet: confirm 2026/27 times and dates.",
+   "source": [
+    "https://www.schmitten.at/Downloads/Skiserviceangebot/2025-26/Shuttle_Sch%C3%BCttdorf_areitXpress_2025-26.pdf",
+    "https://www.schmitten.at/en/Service/Directions/Ski-bus"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "id": "zell-kaprun",
+   "name": "Zell am See <-> Kaprun (Schmittenhöhe <-> Kitzsteinhorn/Maiskogel)",
+   "kind": "bus",
+   "lines": [
+    "660"
+   ],
+   "minutes": {
+    "zell_postplatz_to_kaprun_ortsmitte": 23,
+    "zell_bahnhof_to_kaprun_ortsmitte": 20,
+    "zell_postplatz_to_kitzsteinhorn_bergbahn": 34,
+    "zell_postplatz_to_kaprun_maiskogelbahn": 21,
+    "schuettdorf_areitbahn_to_kaprun_maiskogelbahn": 12
+   },
+   "minutes_note": "From the 07:20 Mon-Fri run of the sheet valid from 22.05.2026 (Postplatz 07:20, Bahnhof 07:23, Schüttdorf Areitbahn 07:29, Kaprun Maiskogelbahn 07:41, Ortsmitte 07:43, Kitzsteinhorn Bergbahn 07:54). Peak times may be longer.",
+   "every_min": 15,
+   "free": true,
+   "note": "Free with ski pass / ALPIN CARD. No lift link between Schmittenhöhe and Kitzsteinhorn: bus 660 only. Schüttdorf Areitbahn (areitXpress base) is a stop on the way.",
+   "source": [
+    "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+    "https://www.schmitten.at/en/Service/Directions/Ski-bus"
+   ]
+  },
+  {
+   "id": "kaprun-kitzsteinhorn",
+   "name": "Kaprun village / Maiskogelbahn <-> Kitzsteinhorn valley station",
+   "kind": "bus",
+   "lines": [
+    "K",
+    "660"
+   ],
+   "minutes": {
+    "maiskogelbahn_to_kitzsteinhorn_bergbahn_K": 14,
+    "ortsmitte_to_kitzsteinhorn_bergbahn_K": 12
+   },
+   "every_min": 30,
+   "free": true,
+   "note": "Free for everyone. Maiskogel-Kitzsteinhorn also joined by the K-ONNECTION lift (E2).",
+   "source": [
+    "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf",
+    "https://www.kitzsteinhorn.at/en/winter/information/ski-bus"
+   ]
+  },
+  {
+   "id": "other-lines-not-read",
+   "name": "Other ski buses named by the operators, not read",
+   "kind": "bus",
+   "lines": [
+    "70",
+    "680",
+    "Bruck-Fusch",
+    "Piesendorf-Niedernsill",
+    "Maishofen",
+    "Viehhofen shuttle",
+    "Pinzgauer Lokalbahn"
+   ],
+   "note": "Line 70 Zell-Thumersbach (2024/25 sheet downloaded, stops not mapped to lifts), Bruck-Fusch (2 runs/day, 12 Dec-3 Apr) and Piesendorf-Niedernsill (3 runs/day, 19 Dec-4 Apr) go to Maiskogel/Kitzsteinhorn; 680 and the Viehhofen shuttle link zellamseeXpress to Skicircus (out of scope); PLB Krimml-Zell am See is a rail line.",
+   "confirm": true,
+   "source": [
+    "https://www.kitzsteinhorn.at/en/winter/information/ski-bus",
+    "https://www.schmitten.at/en/Service/Directions/Ski-bus"
+   ]
+  }
+ ],
+ "lift_access": [
+  {
+   "lift": "areitXpress",
+   "stop": "Schüttdorf Areitbahn;areitXpress",
+   "lines": "660, shuttle-schuettdorf-areitxpress",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+   "confirm": true,
+   "confirm_note": "660 stop \"Schüttdorf Areitbahn\"; the shuttle sheet is 2025/26: confirm 2026/27."
+  },
+  {
+   "lift": "cityXpress",
+   "stop": "cityXpress Talstation;Zell am See Postplatz;Zell am See Bahnhof",
+   "lines": "71, 660",
+   "walk_m_approx": null,
+   "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+   "confirm": true,
+   "confirm_note": "Line 71 stop cityXpress Talstation (2024/25 sheet). Bus 660 is boarded at Postplatz or Bahnhof, one stop (about 1 min on line 71) from the cityXpress base: the walk is not added to the ride time."
+  },
+  {
+   "lift": "Schmittenhöhebahn",
+   "stop": "Schmittenhöhebahn Talstation",
+   "lines": "71",
+   "walk_m_approx": null,
+   "source": "https://www.schmitten.at/Downloads/Skiserviceangebot/2024_25/Linie%2071.pdf",
+   "confirm": true,
+   "confirm_note": "2024/25 sheet; 2026/27 not found."
+  },
+  {
+   "lift": "trassXpress",
+   "stop": "",
+   "lines": "",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+   "confirm": true,
+   "confirm_note": "Zell valley station; no bus stop of that name on the sheets read (listed for the walk links only)."
+  },
+  {
+   "lift": "Sonnenalmbahn",
+   "stop": "",
+   "lines": "",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+   "confirm": true,
+   "confirm_note": "Zell valley station; no bus stop of that name on the sheets read (listed for the walk links only)."
+  },
+  {
+   "lift": "MK Maiskogelbahn",
+   "stop": "Kaprun Maiskogelbahn (A / Sigm.-Thun-Str.);Maiskogelbahn (Talstation)",
+   "lines": "660, K, D",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+  },
+  {
+   "lift": "Gletscherjet 1",
+   "stop": "Kaprun Kitzsteinhorn Bergbahn;Kitzsteinhorn Bergbahn",
+   "lines": "660, K",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan_LinieK_Kaprun.pdf"
+  },
+  {
+   "lift": "Panoramabahn",
+   "stop": "Kaprun Kitzsteinhorn Bergbahn;Kitzsteinhorn Bergbahn",
+   "lines": "660, K",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Fahrplan660_ZellamSee-Kitzsteinhorn.pdf",
+   "confirm": true,
+   "confirm_note": "Valley station of the Panoramabahn is a few hundred metres from the Gletscherjet 1 station; the bus stop \"Kitzsteinhorn Bergbahn\" serves both (operator: Gletscherbahn valley station)."
+  },
+  {
+   "lift": "Lechnerberglift 1",
+   "stop": "Lechnerberglift",
+   "lines": "D",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+   "note": "operator bus stop no. 59"
+  },
+  {
+   "lift": "Lechnerberglift 2",
+   "stop": "Lechnerberglift",
+   "lines": "D",
+   "walk_m_approx": null,
+   "source": "https://www.kitzsteinhorn.at/pdfs/fahrplaene/Dorfbus-Fahrplan.pdf",
+   "note": "operator bus stop no. 59"
+  }
+ ],
+ "lift_access_unmatched": "All other Schmitten lifts and mid-mountain lifts are not bus-served; Schmitten lifts 2-3, 5, 6, 12-27 are on the mountain. zellamseeXpress (28/29) valley station is in Viehhofen (Skicircus shuttle 5 / line 680: out of scope). Lechnerberg (separate small area, not in scope list) bus stop 59.",
+ "lift_access_research": [
+  {
+   "lift": "1 areitXpress",
+   "stop": "Schüttdorf Areitbahn",
+   "lines": [
+    "660"
+   ]
+  },
+  {
+   "lift": "1 areitXpress",
+   "stop": "areitXpress",
+   "lines": [
+    "shuttle-schuettdorf-areitxpress"
+   ],
+   "confirm": true,
+   "confirm_note": "2025/26 sheet"
+  },
+  {
+   "lift": "4 cityXpress",
+   "stop": "cityXpress Talstation",
+   "lines": [
+    "71"
+   ],
+   "confirm": true,
+   "confirm_note": "2024/25 sheet"
+  },
+  {
+   "lift": "7 Schmittenhöhebahn",
+   "stop": "Schmittenhöhebahn Talstation",
+   "lines": [
+    "71"
+   ],
+   "confirm": true,
+   "confirm_note": "2024/25 sheet"
+  },
+  {
+   "lift": "Maiskogelbahn (Kaprun)",
+   "stop": "Kaprun Maiskogelbahn (A / Sigm.-Thun-Str.)",
+   "lines": [
+    "660"
+   ]
+  },
+  {
+   "lift": "Maiskogelbahn (Kaprun)",
+   "stop": "Maiskogelbahn (Talstation)",
+   "lines": [
+    "K",
+    "D"
+   ]
+  },
+  {
+   "lift": "Kitzsteinhorn Gletscherbahn valley station",
+   "stop": "Kaprun Kitzsteinhorn Bergbahn",
+   "lines": [
+    "660"
+   ]
+  },
+  {
+   "lift": "Kitzsteinhorn Gletscherbahn valley station",
+   "stop": "Kitzsteinhorn Bergbahn",
+   "lines": [
+    "K"
+   ]
+  },
+  {
+   "lift": "Lechnerberglift",
+   "stop": "Lechnerberglift",
+   "lines": [
+    "D"
+   ],
+   "note": "operator bus stop no. 59"
+  }
+ ],
+ "lift_access_note": "rewritten by prep_research.py: one row per valley lift, lift = official number or name; the original rows (E5) are kept in lift_access_research"
+}

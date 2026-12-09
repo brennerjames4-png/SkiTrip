@@ -1,0 +1,817 @@
+{
+ "area": "soelden",
+ "checked": "2026-12-07",
+ "method": "Own sites for ice Q, Giggijoch, Hühnersteign, glacier restaurants; soelden.com A-Z detail pages (winter 2026/27 dated hours) for most huts; skiresort.com gastronomy and après pages for names and altitudes (marked); tirol.at for Sonnblick. Coordinates NOT filled: the OSM map API returned 429 on every bbox tile (after one earlier sweep gave only two alpine huts); not worked around. Hours only as published; the soelden.com live hut status card is script-loaded and could not be read.",
+ "piste_map_hut_icons": {
+  "checked": false,
+  "note": "Piste map not opened; on_official_map null everywhere."
+ },
+ "huts": [
+  {
+   "name": "ice Q",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.94221,
+   "lon": 10.967634,
+   "ele_m": 3048,
+   "ele_source": "own site: '3,048 metres'",
+   "hours": "Gourmet restaurant 12 Nov 2026 – 18 Apr 2027; Wine & Tapas Lounge 29 Nov 2026 – 11 Apr 2027. Both daily 09:00–16:00 (own site); warm food 11:30–15:00 (restaurant), 11:30–14:30 (lounge). Höhenflug 3048 dinner Wednesdays 23 Dec 2026 – 17 Mar 2027, booking needed.",
+   "phone": "+43 664 96 09 368",
+   "website": "https://www.iceq.at/en/",
+   "apres": false,
+   "note": "Glass-cube gourmet restaurant and lounge at the Gaislachkogl top station; roof has the BIG3 viewing platform. Booking advised.",
+   "near": "Gaislachkogl top station (Gaislachkoglbahn II)",
+   "on_official_map": null,
+   "source": "https://www.iceq.at/en/",
+   "sources": [
+    "https://www.iceq.at/en/",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/323215795 \"Ice Q\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "skiresort lists 3,058 m; own site 3,048 m (own site used)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Gaislachkoglbahn II, 44 m), by map position"
+  },
+  {
+   "name": "Falcon (à la carte) and Falcon Market restaurant",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.950735,
+   "lon": 10.98815,
+   "ele_m": 2174,
+   "ele_source": "skiresort.com (2,174 m); own site gives none",
+   "hours": "Opening hours not published; assumed to follow the lifts; call ahead.",
+   "phone": "+43 664 88 24 33 60",
+   "website": "https://www.das-falcon.at/en/index.html",
+   "apres": false,
+   "note": "Mid-station of the Gaislachkogl cable cars: self-service market restaurant with show kitchen plus an à la carte restaurant. Hours not on the pages read.",
+   "near": "Gaislachkogl mid station",
+   "on_official_map": null,
+   "source": "https://www.das-falcon.at/en/index.html",
+   "sources": [
+    "https://www.das-falcon.at/en/index.html",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/",
+    "https://www.soelden.com/en/ski-area/ski-huts-with-table-service"
+   ],
+   "coord_source": "OpenStreetMap way/316561647 \"Falcon\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Gaislachkoglbahn I, 27 m), by map position"
+  },
+  {
+   "name": "Wirtshaus am Giggijoch",
+   "sub_area": "Giggijoch",
+   "lat": 46.976752,
+   "lon": 10.975589,
+   "ele_m": 2282,
+   "ele_source": "own site: 2,282 m",
+   "hours": "Season 13 Nov 2026 – 18 Apr 2027 (depends on snow). Daily 09:00–16:30, hot food 11:30–15:45.",
+   "phone": "+43 664 96 09 362",
+   "website": "https://www.giggijoch-soelden.at/en/",
+   "apres": true,
+   "note": "Table-service inn at the Giggijoch top station. 'Sölden Party' 13:45–16:30 on the terrace with DJs; terrace tables for the party by email/phone. Also an ice bar and umbrella bar on site.",
+   "near": "Giggijochbahn top station",
+   "on_official_map": null,
+   "source": "https://www.giggijoch-soelden.at/en/",
+   "sources": [
+    "https://www.giggijoch-soelden.at/en/",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap node/333227855 \"Wirtshaus Giggijoch\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "skiresort lists 2,284 m; own site 2,282 m."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Roßkirplbahn, 47 m), by map position"
+  },
+  {
+   "name": "Panorama self-service restaurant (Giggijoch)",
+   "sub_area": "Giggijoch",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "Self-service 06 Nov 2026 – 18 Apr 2027 (soelden.com) daily 08:30–16:30; hot food 11:00–15:45 (own site) / 11:00–15:45.",
+   "phone": "+43 664 9609 362",
+   "website": "https://www.giggijoch-soelden.at/en/",
+   "apres": false,
+   "note": "Self-service restaurant at the Giggijoch top station; ground-floor ice bar. Same phone as the Wirtshaus.",
+   "near": "Giggijochbahn top station",
+   "on_official_map": null,
+   "source": "https://soelden.com/en/region-villages/soelden-a-z/sb-restaurant-giggijoch.i-d404098c-c994-42d8-bd6d-c821a670c545",
+   "sources": [
+    "https://soelden.com/en/region-villages/soelden-a-z/sb-restaurant-giggijoch.i-d404098c-c994-42d8-bd6d-c821a670c545",
+    "https://www.giggijoch-soelden.at/en/"
+   ],
+   "coord_source": null,
+   "conflicts": [
+    "Own site says open from Fri 6 Nov; soelden.com page says 06.11.2026 – 18.04.2027, so check the 6 Nov start vs lifts."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Gampe Thaya",
+   "sub_area": "Giggijoch",
+   "lat": 46.968629,
+   "lon": 10.985209,
+   "ele_m": 2000,
+   "ele_source": "skiresort.com (2,000 m); not on soelden.com page",
+   "hours": "27 Nov 2026 – 18 Apr 2027 (soelden.com). Tue–Sun 08:30–17:00, Monday no hours listed; warm kitchen 09:00–16:30.",
+   "phone": "+43 664 2466 246",
+   "website": "http://www.gampethaya.at",
+   "apres": false,
+   "note": "Family-run hut directly on piste 11 with own-farm produce; inside 60, outside 80. Winter walking trail to the hut.",
+   "near": "Piste 11",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gampe-thaya.i-9af3f47b-9316-4270-8ef0-51a1cda6dc3e",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/gampe-thaya.i-9af3f47b-9316-4270-8ef0-51a1cda6dc3e",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/51040854 \"Gampe Thaya\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Phone: soelden.com +43 664 2466 246 vs bergwelten +43 664 19 72 544 (soelden.com used).",
+    "Season: one soelden.com line says late Nov – mid Apr, hours block 27.11.2026–18.04.2027 shown under an unclear 'Is closed' label."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Langegg, 316 m), by map position"
+  },
+  {
+   "name": "Gampe Alm",
+   "sub_area": "Giggijoch",
+   "lat": 46.969171,
+   "lon": 10.985684,
+   "ele_m": 2000,
+   "ele_source": "skiresort.com (2,000 m)",
+   "hours": "20 Nov 2026 – 18 Apr 2027, daily 09:00–18:00, warm kitchen 09:00–18:00 (soelden.com).",
+   "phone": "+43 5254 3040 4",
+   "website": "http://www.gampealm.at",
+   "apres": true,
+   "note": "Traditional hut on piste 11 with large terrace and umbrella bar; inside 80, outside 180.",
+   "near": "Piste 11",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/gampe-alm.i-adf360fe-b476-4f8b-9350-3a9ff2d1d10c",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/gampe-alm.i-adf360fe-b476-4f8b-9350-3a9ff2d1d10c",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/51040105 \"Gampe\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Page text says 'early December to April' but the dated hours block says 20.11.2026 – 18.04.2027."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Langegg, 376 m), by map position"
+  },
+  {
+   "name": "Eugen's Obstlerhütte",
+   "sub_area": "Giggijoch",
+   "lat": 46.975401,
+   "lon": 10.988763,
+   "ele_m": 1950,
+   "ele_source": "skiresort.com (1,950 m)",
+   "hours": "20 Nov 2026 – 18 Apr 2027, daily 10:00–18:30, warm food 11:00–16:00 (soelden.com).",
+   "phone": "+43 5254 2268",
+   "website": "http://www.obstlerhuette.com",
+   "apres": true,
+   "note": "Rustic table-service ski hut with daily après parties; live music Tuesdays from 15:00 (skiresort). Reach by taxi, on foot or ski.",
+   "near": "Rotkogl gondola valley station, piste 21/22 per soelden.com",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/eugen-s-obstlerhuette.i-4d0637b4-e9f1-4103-88a6-f46227802867",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/eugen-s-obstlerhuette.i-4d0637b4-e9f1-4103-88a6-f46227802867",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap node/4420481748 \"Eugen's Obstlerhütte\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Piste: soelden.com says 21/22, skiresort says slope 19. Check on the piste map."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Rotkoglbahn, 29 m), by map position"
+  },
+  {
+   "name": "Hühnersteign (Annemarie's Hühnersteign)",
+   "sub_area": "Giggijoch",
+   "lat": 46.964127,
+   "lon": 10.97909,
+   "ele_m": 2012,
+   "ele_source": "own site: 'Auf 2.012 Metern'",
+   "hours": "Open summer and winter (closed in May); winter dates and times not given on the page read. Terrace from February. Call ahead.",
+   "phone": "+43 664 445 2069",
+   "website": "https://www.huehnersteign.at/",
+   "apres": true,
+   "note": "Rustic hut directly on the slope and the glacier road; grilled chicken daily from February (skiresort). Described as well suited for après.",
+   "near": "Piste 30 (descent from the glacier)",
+   "on_official_map": null,
+   "source": "https://www.huehnersteign.at/",
+   "sources": [
+    "https://www.huehnersteign.at/",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ],
+   "coord_source": "OpenStreetMap way/93052208 \"Hühnersteign\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Own site 2,012 m vs skiresort 2,000 m (own site used). Second phone on own site: +43 664 249 8997."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Langegg, 191 m), by map position"
+  },
+  {
+   "name": "Gaislach Alm (Alpengasthof Gaislach Alm)",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.934325,
+   "lon": 10.998471,
+   "ele_m": 2040,
+   "ele_source": "soelden.com: '2040 meters'",
+   "hours": "Daily 07:30–22:00 listed, warm food until 19:00. Season 'mid December to 1 week after Easter'.",
+   "phone": "+43 5254 2914",
+   "website": "http://www.gaislachalm.com",
+   "apres": true,
+   "note": "Alpine inn with rooms and live music on some days; ski-in from the Gaislachalm area. Inside 120, outside 120.",
+   "near": "Gaislachalm, near Gaislachkoglbahn mid station",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/alpine-guesthouse-gaislach-alm.i-53e0bdaa-075e-4ffd-a8a1-f0859e4f917b",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/alpine-guesthouse-gaislach-alm.i-53e0bdaa-075e-4ffd-a8a1-f0859e4f917b"
+   ],
+   "coord_source": "OpenStreetMap way/92100053 \"Gaislachalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Page also shows 'Is closed' 19.12.2026 – 11.04.2027, conflicting with the season text. Other pages list 09:00–16:30 and 10:00–16:30."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon",
+    "ele_m"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin. Listed altitude 2040 m (soelden.com) against about 1970 m ground at the OSM position (BEV 1971 m): the listed figure is shown, confirm.",
+   "sub_area_note": "group of the nearest lift (Gaislachalm, 324 m), by map position"
+  },
+  {
+   "name": "Löple Alm",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.941145,
+   "lon": 10.999574,
+   "ele_m": 1970,
+   "ele_source": "skiresort.com (1,970 m)",
+   "hours": "02 Dec 2026 – 18 Apr 2027, daily 10:00–17:00, warm kitchen 10:30–16:30 (soelden.com).",
+   "phone": "+43 5254 3032 7",
+   "website": "http://www.loeplealm.at",
+   "apres": true,
+   "note": "Rustic parlours with a masonry stove and a cosy bar; sun terrace and playground. Inside 150, outside 200.",
+   "near": "Heidebahn",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/loeple-alm.i-6a172643-bb65-4af8-beb5-7b39a1dd5d3e",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/loeple-alm.i-6a172643-bb65-4af8-beb5-7b39a1dd5d3e",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/92100968 \"Löple Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Page text says 'mid December to mid April'; dated block starts 02.12.2026."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Heidebahn, 69 m), by map position"
+  },
+  {
+   "name": "Heidealm",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.937955,
+   "lon": 10.995084,
+   "ele_m": 2130,
+   "ele_source": "soelden.com: 2,130 m",
+   "hours": "04 Dec 2026 – 18 Apr 2027, Mon–Wed and Fri–Sun 09:00–16:00, Thursday closed; warm kitchen 11:00–16:00.",
+   "phone": "+43 664 5048 641",
+   "website": "http://www.waldesruh-soelden.com/alm_willkommen.html",
+   "apres": false,
+   "note": "Cosy hut with tiled stove, sun terrace and a giant wooden telescope; sun loungers area.",
+   "near": "Heidebahn, on the glacier road",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/heidealm.i-d116c2de-64d1-4940-9f38-6e164a2f7939",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/heidealm.i-d116c2de-64d1-4940-9f38-6e164a2f7939",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/92272130 \"Heide Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Gaislachalm, 77 m), by map position"
+  },
+  {
+   "name": "Alpengasthof Sonneck",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.935899,
+   "lon": 11.00335,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "17 Dec 2026 – 18 Apr 2027, daily 09:00–18:00 (soelden.com).",
+   "phone": "+43 5254 2905",
+   "website": "http://www.alpengasthof-sonneck.at",
+   "apres": false,
+   "note": "Guesthouse with rooms directly in the ski area; inside 150, outside 50.",
+   "near": "Gaislachalm area",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/alpengasthof-sonneck.i-653ebec7-e078-4e3f-9490-95a3d973403e",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/alpengasthof-sonneck.i-653ebec7-e078-4e3f-9490-95a3d973403e",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/92100421 \"Alpengasthof Sonneck\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Gaislachalm, 43 m), by map position"
+  },
+  {
+   "name": "Rotkogelhütte",
+   "sub_area": "Giggijoch",
+   "lat": 46.966086,
+   "lon": 10.957757,
+   "ele_m": 2666,
+   "ele_source": "soelden.com: 2,666 m",
+   "hours": "12 Nov 2026 – 18 Apr 2027, daily 09:30–16:00 (soelden.com); 'open as soon as the lifts open'.",
+   "phone": "+43 664 4428 105",
+   "website": "http://www.rotkogel.com",
+   "apres": true,
+   "note": "Self-service hut with umbrella bar that opens in the morning; view of the Rettenbach glacier. About 100 inside, 250 outside.",
+   "near": "Rotkogljoch top station",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/rotkogelhuette.i-b84810c7-0cb4-49df-ae90-ae0f738224a1",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/rotkogelhuette.i-b84810c7-0cb4-49df-ae90-ae0f738224a1",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/92968103 \"Rotkogelhütte\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "skiresort lists 2,662 m and spells it 'Rotkoglhütte'; soelden.com 2,666 m (soelden.com used)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Seekogl, 57 m), by map position"
+  },
+  {
+   "name": "Restaurant Schwarzkogl",
+   "sub_area": "Schwarzkogl / Rettenbach side",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "04 Dec 2026 – 04 Apr 2027, daily 09:00–15:30; à la carte area Fri–Sun 4–20 Dec, daily from 21 Dec; mountain brunch daily from 18 Dec 09:30–11:30; hot kitchen 11:30–15:30.",
+   "phone": "+43 664 6194 774",
+   "website": "https://www.soelden.com/schwarzkogl",
+   "apres": true,
+   "note": "Self-service plus à la carte, sun terrace over the Rettenbach glacier, DJ events. Inside 200, outside 200.",
+   "near": "Schwarzkogl",
+   "on_official_map": null,
+   "source": "https://www.soelden.com/en/region-villages/soelden-a-z/restaurant-schwarzkogl.i-0e118642-d099-46b8-a965-79b54884a60a",
+   "sources": [
+    "https://www.soelden.com/en/region-villages/soelden-a-z/restaurant-schwarzkogl.i-0e118642-d099-46b8-a965-79b54884a60a"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "apres",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "s'Stabele Schirmbar",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.965336,
+   "lon": 10.983082,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "Mon–Sun 09:00–18:00 per tirol.at/tyrol.com listing (season not stated); warm food 09:00–17:00.",
+   "phone": "+43 664 3436 884",
+   "website": "http://www.stabele-schirmbar.at",
+   "apres": true,
+   "note": "Umbrella bar with table service next to the Stabele chairlift; après bar and sun terrace.",
+   "near": "Stabele chairlift",
+   "on_official_map": null,
+   "source": "https://www.tyrol.com/activities/food/restaurants/sstabele-bar-1",
+   "sources": [
+    "https://www.tyrol.com/activities/food/restaurants/sstabele-bar-1",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ],
+   "coord_source": "OpenStreetMap node/9264478409 \"Stabele Schirmbar\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Stabele, 51 m), by map position"
+  },
+  {
+   "name": "Panorama Alm",
+   "sub_area": "Giggijoch",
+   "lat": 46.973632,
+   "lon": 11.002096,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "02 Dec 2026 – 17 Apr 2027: Mon, Tue, Sun 09:00–20:00, Wed–Sat 09:00–22:00; warm kitchen 17:00–21:00 (soelden.com).",
+   "phone": "+43 650 2366 487",
+   "website": "https://www.panoramaalm.tirol",
+   "apres": true,
+   "note": "Last hut on the valley run to the Giggijochbahn; fondue, live music. Inside 80, outside 120.",
+   "near": "Valley run to the Giggijochbahn",
+   "on_official_map": null,
+   "source": "https://soelden.com/en/region-villages/soelden-a-z/panorama-alm.i-6b1c810d-51b3-4a8d-9eb9-3a99ec3ab758",
+   "sources": [
+    "https://soelden.com/en/region-villages/soelden-a-z/panorama-alm.i-6b1c810d-51b3-4a8d-9eb9-3a99ec3ab758",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ],
+   "coord_source": "OpenStreetMap way/202130073 \"Panoramaalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "tirol.at snippets show different evening-only hours (Fri–Mon 17:00–23:00); soelden.com block used."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Giggijochbahn, 76 m), by map position"
+  },
+  {
+   "name": "Sonnblick (Hochsölden)",
+   "sub_area": "Giggijoch",
+   "lat": 46.976049,
+   "lon": 10.982507,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "Daily 09:00–16:00, warm kitchen 11:00–16:00; winter early Dec to mid Apr (tirol.at, undated).",
+   "phone": "+43 5254 501 60",
+   "website": "https://sonnblick.riml.com",
+   "apres": false,
+   "note": "Sun-terrace restaurant at the Hochsölden-Rotkoglbahn mountain station; playground.",
+   "near": "Hochsölden-Rotkoglbahn mountain station",
+   "on_official_map": null,
+   "source": "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/sonnblick-2",
+   "sources": [
+    "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/sonnblick-2"
+   ],
+   "coord_source": "OpenStreetMap way/92968113 \"Sonnblick\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Rotkoglbahn, 30 m), by map position"
+  },
+  {
+   "name": "Rettenbach Market Restaurant (Gletscher Arena)",
+   "sub_area": "Glacier",
+   "lat": 46.942117,
+   "lon": 10.932313,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "Glacier opening hours; glacier restaurants usually open late Sept – mid Oct (soelden.com). Exact 2026/27 dates not published on pages read.",
+   "phone": "+43 5254 501-50",
+   "website": "https://www.oetztalergletscher.com/en/",
+   "apres": false,
+   "note": "Self-service restaurant on the Rettenbach glacier; also Gletscherspalte bar and Snow Beach.",
+   "near": "Rettenbach glacier lifts",
+   "on_official_map": null,
+   "source": "https://www.oetztalergletscher.com/en/",
+   "sources": [
+    "https://www.oetztalergletscher.com/en/",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/867342307 \"Restaurant Rettenbach\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "the nearest lift is the Gletscherexpress (Giggijoch group, 51 m), but the restaurant stands at the Rettenbach glacier base by the Schwarze Schneid I base (OSM way 867342307, BEV ground about 2669 m): filed under Glacier by hand in round 3 (Verifier D5)"
+  },
+  {
+   "name": "Restaurant Gletschertisch",
+   "sub_area": "Rettenbach glacier",
+   "lat": null,
+   "lon": null,
+   "ele_m": 3000,
+   "ele_source": "own site: 'over 3000 meters' (approximate)",
+   "hours": "Daily during glacier opening hours 09:30–16:00 in autumn and winter. Season dates not published.",
+   "phone": "+43 5254 501-520",
+   "website": "https://www.oetztalergletscher.com/en/rettenbach-glacier/restaurant-gletschertisch",
+   "apres": false,
+   "note": "Table-service restaurant at over 3,000 m on the Rettenbach glacier.",
+   "near": "Rettenbach glacier",
+   "on_official_map": null,
+   "source": "https://www.oetztalergletscher.com/en/rettenbach-glacier/restaurant-gletschertisch",
+   "sources": [
+    "https://www.oetztalergletscher.com/en/rettenbach-glacier/restaurant-gletschertisch"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "name": "Tiefenbach Glacier Restaurant",
+   "sub_area": "Glacier",
+   "lat": 46.923319,
+   "lon": 10.944619,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "Glacier opening hours; season dates not published on the page read.",
+   "phone": "+43 5254 501-516",
+   "website": "https://www.oetztalergletscher.com/en/",
+   "apres": true,
+   "note": "Glacier restaurant; skiresort mentions après at Tiefenbachferner (no name).",
+   "near": "Tiefenbachbahn / Tiefenbach glacier",
+   "on_official_map": null,
+   "source": "https://www.oetztalergletscher.com/en/",
+   "sources": [
+    "https://www.oetztalergletscher.com/en/",
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap node/1583804402 \"Tiefenbachgletscher SB Restaurant\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "group of the nearest lift (Tiefenbachbahn, 43 m), by map position"
+  },
+  {
+   "name": "s'Finale",
+   "sub_area": "Gaislachkogl",
+   "lat": 46.963485,
+   "lon": 11.004352,
+   "ele_m": null,
+   "ele_source": null,
+   "hours": "09:00–21:00, warm kitchen 10:00–18:00 (soelden.com, season not stated).",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Après bar directly on the slope in Innerwald; Unterwaldstraße 10. Borderline valley-base: kept as a slope venue.",
+   "near": "Pistes 7–10 (valley run), Innerwald",
+   "on_official_map": null,
+   "source": "https://soelden.com/en/region-villages/soelden-a-z/s-finale.i-13dcce05-cba3-4488-93fa-ee9463fe5fc8",
+   "sources": [
+    "https://soelden.com/en/region-villages/soelden-a-z/s-finale.i-13dcce05-cba3-4488-93fa-ee9463fe5fc8"
+   ],
+   "coord_source": "OpenStreetMap node/6219439003 \"s'Finale\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin. No phone number is published on the page read: left empty, not invented.",
+   "sub_area_note": "group of the nearest lift (Innerwald I, 29 m), by map position"
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "Zum Kuckuck",
+   "why": "Après at the Giggijochbahn valley station",
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "apres": true,
+   "near": "Giggijochbahn valley station",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Marco's",
+   "why": "Après on the valley run in the centre of Sölden",
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "apres": true,
+   "near": "Sölden centre",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Katapult Club.Bar.Lounge",
+   "why": "Sölden centre",
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "apres": true,
+   "near": "Sölden centre",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Fire & Ice",
+   "why": "Sölden centre",
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "apres": true,
+   "near": "Sölden centre",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Icebar Philipp (Restaurant Icebar Philipp)",
+   "why": "Named in skiresort captions; village",
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "apres": true,
+   "near": "Sölden",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Après at the Gaislachkogelbahn valley station",
+   "why": "Unnamed in skiresort caption",
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "apres": true,
+   "near": "Gaislachkoglbahn valley station",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ]
+  },
+  {
+   "name": "Icebar Innerwald",
+   "why": "Innerwald district caption only",
+   "lat": null,
+   "lon": null,
+   "hours": null,
+   "apres": true,
+   "near": "Innerwald",
+   "sources": [
+    "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/"
+   ]
+  }
+ ],
+ "unplaced_official_entries": [
+  {
+   "name": "Bubis Schihütte",
+   "note": "Named only in skiresort.com photo captions; no hours, phone or location read."
+  },
+  {
+   "name": "Restaurant Rauthalm",
+   "note": "Named only in skiresort.com photo captions; no hours, phone or location read."
+  },
+  {
+   "name": "Silbertalalm",
+   "note": "Named only in skiresort.com photo captions; no hours, phone or location read."
+  },
+  {
+   "name": "Restaurant Sonnblick (see Sonnblick row)",
+   "note": "Named only in skiresort.com photo captions; no hours, phone or location read."
+  },
+  {
+   "name": "powder Q (Gaislachkogl)",
+   "note": "Named only in skiresort.com photo captions; no hours, phone or location read."
+  },
+  {
+   "name": "Lounge at Rettenbachferner",
+   "note": "Named only in skiresort.com photo captions; no hours, phone or location read."
+  },
+  {
+   "name": "Giggijoch restaurants (partly covered by Wirtshaus/Panorama rows)",
+   "note": "Named only in skiresort.com photo captions; no hours, phone or location read."
+  },
+  {
+   "name": "Wasserkar",
+   "note": "Starting name: no hut, restaurant or bar of this name found on any page read."
+  }
+ ],
+ "gaps": [
+  "No coordinates for any row (OSM API 429). Builder to place from OSM/piste map.",
+  "Falcon, Sonnblick, Stabele, glacier restaurants: hours/season missing or undated.",
+  "Hühnersteign winter hours not published on the page read.",
+  "Bubis Schihütte, Rauthalm, Silbertalalm not detailed; Wasserkar not found.",
+  "Hochsölden huts thin: only Eugen's, Sonnblick, Rotkogelhütte found.",
+  "soelden.com live hut status card not readable (script-loaded); skiresort says 33 huts, 26 names found.",
+  "Altitudes only where a page gives one (others null)."
+ ],
+ "sources": [
+  "https://www.soelden.com/en/ski-area/ski-huts-with-table-service",
+  "https://www.skiresort.com/en/ski-resort/soelden/test-result/gastronomy/",
+  "https://www.skiresort.com/en/ski-resort/soelden/test-result/apres-ski/",
+  "https://www.iceq.at/en/",
+  "https://www.giggijoch-soelden.at/en/",
+  "https://www.huehnersteign.at/",
+  "https://www.oetztalergletscher.com/en/",
+  "https://www.tirol.at/aktivitaeten/kulinarik/gastronomie/sonnblick-2"
+ ],
+ "conflicts_summary": [
+  "Eugen's piste 19 vs 21/22",
+  "Gampe Thaya phone and season",
+  "Gaislach Alm hours and a closed block",
+  "Rotkogelhütte 2,662 vs 2,666 m",
+  "ice Q 3,058 vs 3,048 m",
+  "Hühnersteign 2,000 vs 2,012 m"
+ ],
+ "blocked_sources": [
+  "OSM map API: HTTP 429 (not worked around)",
+  "soelden.com /en/ski-area/huts and /en/restaurants-huts: 404"
+ ],
+ "sub_area_names": [
+  "Gaislachkogl",
+  "Gaislachalm",
+  "Giggijoch",
+  "Hochsölden / Piste 11",
+  "Rotkogljoch / Rettenbach glacier",
+  "Rettenbach glacier",
+  "Tiefenbach glacier",
+  "Innerwald"
+ ]
+}

@@ -1,0 +1,497 @@
+{
+  "area": "zell-am-see-kaprun",
+  "checked": "2026-12-07",
+  "tz": "Europe/Vienna",
+  "currency": "EUR",
+  "currency_source": "https://www.kitzsteinhorn.at/en/tickets-prices/ski-board",
+  "season": {
+    "opens": "2026-10-10",
+    "closes": "2027-05-02",
+    "staged": true,
+    "note": "Three windows: Kitzsteinhorn 10 Oct 2026 - 2 May 2027 (pass validity), Maiskogel skiing from 12 Dec (K-ONNECTION and Maiskogelbahn shuttle to the glacier from 5 Dec), Schmittenhöhe planned 4 Dec 2026 - 4 Apr 2027 (lift pages).",
+    "source": "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+    "sources": [
+      "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+      "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+      "https://www.schmitten.at/en/winter/fis-rules"
+    ]
+  },
+  "seasons": [
+    {
+      "sub_area": "Kitzsteinhorn",
+      "opens": "2026-10-10",
+      "closes": "2027-05-02",
+      "source": "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+      "sources": [
+        "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+        "https://www.schneehoehen.de/artikel/winter-2026-2027-zell-am-see-kaprun",
+        "https://www.kitzsteinhorn.at/en/service/backstage/press/winter-2026-27-pr15634"
+      ],
+      "note": "Operator: Ski ALPIN CARD season pass valid 10.10.2026-02.05.2027; operator events page lists Glacier Spring Festival 1-2 May 2027. Start 10 Oct is 'depending on snow' (operator via search result). Operator hours page gives no end date.",
+      "confirm": true,
+      "confirm_note": "No operator page states 'last ski day' in words; 2 May comes from pass validity plus the festival. Opening 10 Oct already past."
+    },
+    {
+      "sub_area": "Maiskogel",
+      "opens": "2026-12-12",
+      "closes": null,
+      "source": "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+      "sources": [
+        "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+        "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+      ],
+      "note": "Operator: skiing at Maiskogel expected to start 12 Dec; MK Maiskogelbahn and 3K K-ONNECTION reopen 5 Dec as a shuttle to the Kitzsteinhorn. Lechnerberg (not in scope) starts 18 Dec. No own end date published; ride to glacier follows the glacier window.",
+      "confirm": true,
+      "confirm_note": "End date not published; null."
+    },
+    {
+      "sub_area": "Schmittenhöhe",
+      "opens": "2026-12-04",
+      "closes": "2027-04-04",
+      "source": "https://www.schmitten.at/en/winter/fis-rules",
+      "sources": [
+        "https://www.schmitten.at/en/winter/fis-rules",
+        "https://www.skiinfo.fr/salzbourg/zell-am-see-schmittenhoehe/forfaits-de-ski-saison.html"
+      ],
+      "note": "Operator lift-hours page: winter season starts 4 Dec 2026 (planned). Main lifts (trassXpress, areitXpress, cityXpress, zellamseeXpress) planned to 4 Apr 2027; Schmittenhöhebahn cable car 11 Dec 2026 - 29 Mar 2027. French ski-pass site also shows 4 Dec-4 Apr. wetter.com shows 5 Dec-6 Apr (older).",
+      "confirm": true,
+      "confirm_note": "All 'planned', weather and snow dependent. Operator gives no single season-end sentence; 4 Apr is the end date on its main lifts."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Kitzsteinhorn closing: 2 May vs 17 May",
+      "values": [
+        {
+          "value": "2027-05-02",
+          "source": "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+          "detail": "operator pass validity and Glacier Spring Festival 1-2 May"
+        },
+        {
+          "value": "2027-05-17",
+          "source": "https://www.skiinfo.fr/salzbourg/kitzsteinhorn-maiskogel-kaprun/forfaits-de-ski.html",
+          "detail": "French aggregator via search result; schneehoehen.de says 'into May'"
+        }
+      ],
+      "settled": "2027-05-02 (operator first)",
+      "why": "Operator pass runs to 2 May; aggregators are later and without guarantee.",
+      "confirm": true
+    },
+    {
+      "what": "Schmittenhöhe opening: 4 Dec vs austria.info 'no date yet' vs wetter.com 5 Dec",
+      "values": [
+        {
+          "value": "2026-12-04",
+          "source": "https://www.schmitten.at/en/winter/fis-rules",
+          "detail": "operator, planned"
+        },
+        {
+          "value": "unknown",
+          "source": "https://www.austria.info/en-us/highlights/winter-openings",
+          "detail": "older listing via search result"
+        },
+        {
+          "value": "2026-12-05",
+          "source": "https://ch.wetter.com/skigebiete/oesterreich/schmitten-zell-am-see-3085",
+          "detail": "aggregator, looks old"
+        }
+      ],
+      "settled": "2026-12-04",
+      "why": "Operator page.",
+      "confirm": false
+    },
+    {
+      "what": "Schmittenhöhe lift closing dates: 4 Apr vs 29 Mar",
+      "values": [
+        {
+          "value": "2027-04-04",
+          "source": "https://www.schmitten.at/en/winter/fis-rules",
+          "detail": "trassXpress, areitXpress, cityXpress, zellamseeXpress"
+        },
+        {
+          "value": "2027-03-29",
+          "source": "https://www.schmitten.at/en/winter/fis-rules",
+          "detail": "Schmittenhöhebahn cable car (summit cable car only)"
+        }
+      ],
+      "settled": "4 Apr for the area; the summit cable car stops earlier",
+      "why": "Different lifts.",
+      "confirm": true
+    },
+    {
+      "what": "Maiskogel: open 5 Dec vs skiing 12 Dec",
+      "values": [
+        {
+          "value": "2026-12-05",
+          "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+          "detail": "shuttle to the glacier"
+        },
+        {
+          "value": "2026-12-12",
+          "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+          "detail": "skiing at Maiskogel expected"
+        }
+      ],
+      "settled": "12 Dec for skiing",
+      "why": "Lifts run earlier as a shuttle only.",
+      "confirm": false
+    }
+  ],
+  "lifts_default": {
+    "opens": "09:00",
+    "closes": "16:00",
+    "note": "Per-sub-area defaults. Kitzsteinhorn: Gletscherjet 1 08:15-16:45 (last up 15:30), Gletscherjet 2 08:30-16:30, Gletscherjet 3/4 09:00-15:40, Gipfelbahn 09:00-16:00, 3K K-ONNECTION 09:00-16:15, MK Maiskogelbahn 08:30-16:30. Schmitten: most lifts 09:00-16:00; a few (trassXpress, areitXpress, cityXpress, Sonnenalmbahn, Ebenbergbahn) 08:30-16:30; Schmittenhöhebahn 08:30-17:00 (11 Dec-29 Mar).",
+    "sub_areas": {
+      "kitzsteinhorn": {
+        "opens": "08:15",
+        "closes": "16:45",
+        "first_lift": "Gletscherjet 1",
+        "last_lift": "Gletscherjet 1",
+        "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+      },
+      "maiskogel": {
+        "opens": "08:30",
+        "closes": "16:30",
+        "first_lift": "MK Maiskogelbahn",
+        "last_lift": "MK Maiskogelbahn",
+        "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+      },
+      "schmittenhoehe": {
+        "opens": "08:30",
+        "closes": "16:30",
+        "later_default": "09:00-16:00 for most lifts; Schmittenhöhebahn closes 17:00",
+        "source": "https://www.schmitten.at/en/winter/fis-rules"
+      }
+    },
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "sources": [
+      "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+      "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+      "https://www.schmitten.at/en/winter/fis-rules"
+    ],
+    "confirm": true,
+    "confirm_note": "Hours depend on weather and snow (operators). Schmitten hours are planned. Pistes at Schmitten close 17:00 for grooming. Spring closing times not published."
+  },
+  "weather_point": {
+    "name": "Schmittenhöhe summit",
+    "role": "top",
+    "lat": 47.32916667,
+    "lon": 12.73777778,
+    "elev": 1965,
+    "ele_m": 1965,
+    "elev_source": "1965 m per the Lead's card; not re-read on schmitten.at",
+    "source": "https://de.wikipedia.org/w/api.php (prop=coordinates, one call, 7 Dec 2026)",
+    "coord_source_kind": "de.wikipedia article coordinates, not a lift node",
+    "confirm": true,
+    "note": "Centre of the Schmitten side. A top-of-glacier point (Gipfelwelt 3029 m) is listed too; the area spans 760-3,029 m."
+  },
+  "weather_points": [
+    {
+      "name": "Zell am See (town)",
+      "role": "valley",
+      "lat": 47.32338,
+      "lon": 12.79817,
+      "elev": null,
+      "ele_m": null,
+      "elev_source": "not read: operator gives piste bottom 760 m only (skiinfo, via search)",
+      "source": "https://de.wikipedia.org/w/api.php (prop=coordinates, one call, 7 Dec 2026)",
+      "coord_source_kind": "de.wikipedia article coordinates, not a lift node",
+      "confirm": true,
+      "note": "Elevation null; confirm."
+    },
+    {
+      "name": "Schüttdorf",
+      "role": "valley",
+      "lat": 47.30305556,
+      "lon": 12.79333333,
+      "elev": null,
+      "ele_m": null,
+      "elev_source": "not read",
+      "source": "https://de.wikipedia.org/w/api.php (prop=coordinates, one call, 7 Dec 2026)",
+      "coord_source_kind": "de.wikipedia article coordinates, not a lift node",
+      "confirm": true,
+      "note": "Base of Areitbahn / Zell side; elevation null."
+    },
+    {
+      "name": "Kaprun (town)",
+      "role": "valley",
+      "lat": 47.2725,
+      "lon": 12.75944444,
+      "elev": 768,
+      "ele_m": 768,
+      "elev_source": "operator: K-ONNECTION range starts at 768 m (kitzsteinhorn.at press page)",
+      "source": "https://de.wikipedia.org/w/api.php (prop=coordinates, one call, 7 Dec 2026)",
+      "coord_source_kind": "de.wikipedia article coordinates, not a lift node",
+      "confirm": true,
+      "note": "768 m is the K-ONNECTION valley end, taken as town level."
+    },
+    {
+      "name": "Schmittenhöhe summit",
+      "role": "top",
+      "lat": 47.32916667,
+      "lon": 12.73777778,
+      "elev": 1965,
+      "ele_m": 1965,
+      "elev_source": "1965 m per the Lead's card; not re-read on schmitten.at",
+      "source": "https://de.wikipedia.org/w/api.php (prop=coordinates, one call, 7 Dec 2026)",
+      "coord_source_kind": "de.wikipedia article coordinates, not a lift node",
+      "confirm": true,
+      "note": "Peak coordinate, not the Schmittenhöhebahn top station."
+    },
+    {
+      "name": "Areit mid station",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "ele_m": null,
+      "elev_source": "not found",
+      "source": null,
+      "coord_source_kind": "not found",
+      "confirm": true,
+      "confirm_note": "No coordinate found without OSM/Nominatim (barred for this card); builder fills from OSM."
+    },
+    {
+      "name": "Sonnkogel (Schmitten side)",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "ele_m": null,
+      "elev_source": "not found",
+      "source": null,
+      "coord_source_kind": "not found",
+      "confirm": true,
+      "confirm_note": "No coordinate found without OSM/Nominatim (barred for this card); builder fills from OSM.",
+      "note": "Wikipedia has no matching page title under the one tried."
+    },
+    {
+      "name": "Maiskogel",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "ele_m": null,
+      "elev_source": "operator: Maiskogel area 768-1,730 m (runs_official.json size_claims)",
+      "source": null,
+      "coord_source_kind": "not found",
+      "confirm": true,
+      "confirm_note": "No coordinate found without OSM/Nominatim (barred for this card); builder fills from OSM.",
+      "note": "Top of area 1,730 m is operator; coordinate not found."
+    },
+    {
+      "name": "Langwied (Langwiedbahn base)",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "elev": null,
+      "ele_m": null,
+      "elev_source": "not found",
+      "source": null,
+      "coord_source_kind": "not found",
+      "confirm": true,
+      "confirm_note": "No coordinate found without OSM/Nominatim (barred for this card); builder fills from OSM.",
+      "note": "Piste 'down to Langwied' on the operator hours page."
+    },
+    {
+      "name": "Alpincenter",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "elev": 2450,
+      "ele_m": 2450,
+      "elev_source": "huts.json: 2450 m (per the brief card)",
+      "source": null,
+      "coord_source_kind": "not found",
+      "confirm": true,
+      "confirm_note": "No coordinate found without OSM/Nominatim (barred for this card); builder fills from OSM.",
+      "note": "Coordinate not found; elevation from the brief."
+    },
+    {
+      "name": "Kitzsteinhorn Gipfelwelt 3000",
+      "role": "top",
+      "lat": 47.18777778,
+      "lon": 12.68722222,
+      "elev": 3029,
+      "ele_m": 3029,
+      "elev_source": "operator: top 3,029 m (kitzsteinhorn.at press page)",
+      "source": "https://de.wikipedia.org/w/api.php (prop=coordinates, one call, 7 Dec 2026)",
+      "coord_source_kind": "de.wikipedia article coordinates, not a lift node",
+      "confirm": true,
+      "note": "Coordinate is the Kitzsteinhorn peak article, not the Gipfelbahn top station."
+    }
+  ],
+  "weather_points_note": "No OSM or Nominatim call (barred for this card). Coordinates from one Wikipedia coordinates call; 6 of 10 points have null coordinates for the builder to fill. Peak coordinates are not lift stations.",
+  "description": "Zell am See-Kaprun is two ski areas on either side of the Salzach valley: the Schmittenhöhe above Zell am See, with long open runs and lake views, and the Kitzsteinhorn glacier above Kaprun, which opens in October and runs into May. The K-ONNECTION gondola from Kaprun links the village to the glacier via the family-friendly Maiskogel, and a bus links Zell and Kaprun. The Ski ALPIN CARD also covers Skicircus Saalbach, which is a separate area in the app.",
+  "description_sources": [
+    "https://www.schneehoehen.de/artikel/winter-2026-2027-zell-am-see-kaprun",
+    "https://www.kitzsteinhorn.at/en/service/backstage/press/winter-2026-27-pr15634",
+    "https://www.schmitten.at/en/winter/fis-rules"
+  ],
+  "towns": [
+    {
+      "name": "Zell am See",
+      "country": "Austria",
+      "booking_query": "Zell am See, Salzburg, Austria",
+      "airbnb_query": "Zell-am-See--Austria",
+      "lift_base": {
+        "name": "Areitbahn / cityXpress area (Schmittenhöhebahn base in Zell)",
+        "lat": 47.32338,
+        "lon": 12.79817,
+        "source": "https://de.wikipedia.org/wiki/Zell_am_See"
+      },
+      "ele_m": null,
+      "ele_source": "not read",
+      "confirm": true,
+      "note": "Lat/lon is the town coordinate, not the station. Which lift is the main base is unconfirmed; operator lists cityXpress and Schmittenhöhebahn in the town.",
+      "source": "https://de.wikipedia.org/wiki/Zell_am_See"
+    },
+    {
+      "name": "Schüttdorf",
+      "country": "Austria",
+      "booking_query": "Schüttdorf, Zell am See, Salzburg, Austria",
+      "airbnb_query": "Schüttdorf--Austria",
+      "lift_base": {
+        "name": "areitXpress valley station (Schüttdorf)",
+        "lat": 47.30305556,
+        "lon": 12.79333333,
+        "source": "https://de.wikipedia.org/wiki/Schüttdorf"
+      },
+      "ele_m": null,
+      "ele_source": "not read",
+      "confirm": true,
+      "note": "Lat/lon is the village coordinate; areitXpress is on the operator hours list but its base location is not confirmed here.",
+      "source": "https://de.wikipedia.org/wiki/Schüttdorf"
+    },
+    {
+      "name": "Kaprun",
+      "country": "Austria",
+      "booking_query": "Kaprun, Salzburg, Austria",
+      "airbnb_query": "Kaprun--Austria",
+      "lift_base": {
+        "name": "3K K-ONNECTION valley station (Kaprun)",
+        "lat": 47.2725,
+        "lon": 12.75944444,
+        "source": "https://de.wikipedia.org/wiki/Kaprun"
+      },
+      "ele_m": 768,
+      "ele_source": "https://www.kitzsteinhorn.at/en/service/backstage/press/winter-2026-27-pr15634",
+      "confirm": true,
+      "note": "K-ONNECTION starts at 768 m in the centre of Kaprun (operator); lat/lon is the town point.",
+      "source": "https://de.wikipedia.org/wiki/Kaprun"
+    }
+  ],
+  "official_stats": {
+    "km": null,
+    "runs": null,
+    "lifts": null,
+    "note": "No operator publishes one combined figure. Schmittenhöhe 77 km, 27 lifts (operator); Kitzsteinhorn 61 km (operator, may include Maiskogel). Sum 138 km only if so. 408 km is the ALPIN CARD (not this area's size). Build should measure.",
+    "claims": [
+      {
+        "claim": "Schmittenhöhe 77 km (30 blue, 28 red, 19 black), 27 lifts, 8 ski routes",
+        "value": 77,
+        "kind": "operator",
+        "source": "https://www.schmitten.at/de/Winter-Bergerlebnis/Skifahren"
+      },
+      {
+        "claim": "Schmittenhöhe 28 lifts / 41 pistes",
+        "value": 77,
+        "kind": "aggregator (TUI, skiinfo)",
+        "source": "https://www.skiinfo.de/salzburg/zell-am-see-schmittenhoehe/skigebiet",
+        "confirm": true
+      },
+      {
+        "claim": "Kitzsteinhorn 62.5 km total, Kitzsteinhorn 41 km, 24 lifts and cable cars, K-ONNECTION 12 km axis 768-3,029 m, 17 huts",
+        "value": 62.5,
+        "kind": "operator press page (2026/27)",
+        "source": "https://www.kitzsteinhorn.at/en/service/backstage/press/winter-2026-27-pr15634",
+        "confirm": true,
+        "confirm_note": "Operator press page says 62.5 km, runs_official.json earlier recorded 61 km from another operator page; the two differ."
+      },
+      {
+        "claim": "Kitzsteinhorn 61 km",
+        "value": 61,
+        "kind": "operator",
+        "source": "https://www.kitzsteinhorn.at/de/winter/kitzsteinhorn-ski-board",
+        "confirm": true
+      },
+      {
+        "claim": "Maiskogel about 20 km, 768-1,730 m",
+        "value": 20,
+        "kind": "operator",
+        "source": "https://www.kitzsteinhorn.at/de/winter/maiskogel-ski-board",
+        "confirm": true,
+        "note": "probably inside the 61/62.5"
+      },
+      {
+        "claim": "Kitzsteinhorn lift list: 15 lifts plus MK Maiskogelbahn (16 unique)",
+        "value": 16,
+        "kind": "operator lift table",
+        "source": "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+        "confirm": true
+      },
+      {
+        "claim": "Ski ALPIN CARD 408 km, 121 lifts",
+        "value": 408,
+        "kind": "operator pass total",
+        "source": "https://www.kitzsteinhorn.at/en/service/backstage/press/winter-2026-27-pr15634",
+        "not_area_size": true,
+        "note": "not this area's size; includes Skicircus Saalbach"
+      }
+    ],
+    "top_m": 3029,
+    "low_m": 760,
+    "confirm": true
+  },
+  "pass_notes": {
+    "currency": "EUR",
+    "source": "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+    "sources": [
+      "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+      "https://www.kitzsteinhorn.at/en/tickets-prices/ski-board",
+      "https://www.schmitten.at/en/winter/fis-rules"
+    ],
+    "ski_alpin_card": "Ski ALPIN CARD (adult EUR 875 until 8 Dec 2026, EUR 1,049 from 9 Dec, valid 10 Oct 2026-2 May 2027): Kitzsteinhorn, Maiskogel, Lechnerberg, Schmittenhöhe, Skicircus Saalbach Hinterglemm Leogang Fieberbrunn, Hinterreitlifte Maria Alm, Naglköpfl Piesendorf; night skiing included. Day tickets (adult): 1 day EUR 74 (27 Nov-18 Dec), 82 (19 Dec-12 Mar), 74 (13 Mar-4 Apr); 2 days 145/161/145; 6 days 396/440/396. Source: kitzsteinhorn.at ski-board page.",
+    "kitzsteinhorn_pass": "Not found as a separate Kitzsteinhorn-only ticket; the operator ticket page shows ALPIN CARD prices. A Kitzsteinhorn-only day ticket price was not seen.",
+    "schmitten_pass": "Schmitten-only day tickets and season pass exist per schmitten.at (discounted half/full-day tickets are valid on the Schmittenhöhe only, per search summary), but the prices page (schmitten.at/en/winter-prices.html) was not read.",
+    "other": "SuperSkiCard Premium EUR 1,049 to 3 Dec, 1,190 from 4 Dec (23 regions); 365 ALPIN CARD annual passes EUR 1,020 (Classic) / 1,209 (Action).",
+    "pass_for_app": "One Ski ALPIN CARD covers both sub-areas; Skicircus Saalbach is a separate area in the app.",
+    "confirm": true
+  },
+  "currency_note": "EUR as on the operator's price page.",
+  "tripPrice": {
+    "value": 155,
+    "plus_minus": 40,
+    "currency": "EUR",
+    "unit": "per person a night",
+    "basis": "half board, double room",
+    "confirm": true,
+    "confirm_note": "Single dated sample, read 7 Dec 2026 through a web-search summary (hotel page not opened): VAYA Zell am See, 11-18 Dec 2026, 7 nights superior room half board, EUR 1,073 per person with two adults, about EUR 153 per person a night. Other undated hits: Hotel Latini about EUR 188; ever.grün Kaprun from EUR 476 per person for 5 days. Range +/-40 is a guess to cover them. Owner may replace.",
+    "source": "https://www.its.de/ibe/hotel/vaya-zell-am-see-111hNZ/angebote",
+    "sources": [
+      "https://www.its.de/ibe/hotel/vaya-zell-am-see-111hNZ/angebote",
+      "https://www.kurzurlaub.de/angebote/468165-weihnachten-in-zell-am-see-inkl-festlichem-menue-7-naechte-hotel-latini.html",
+      "https://www.kurzurlaub.de/angebote/467757-kurzurlaub-in-zell-am-see-kaprun-inkl-halbpension-und-wellnessbereich-ever-gruen-kaprun.html"
+    ],
+    "read": "2026-12-07"
+  },
+  "flags_for_area_head": [
+    "Three windows, not one: Kitzsteinhorn 10 Oct-2 May, Schmitten 4 Dec-4 Apr (planned, summit cable car 11 Dec-29 Mar), Maiskogel skiing from 12 Dec (K-ONNECTION shuttle from 5 Dec). Help text must not show the whole area open before 4 Dec.",
+    "Kitzsteinhorn end 2 May is from pass validity; aggregator says 17 May.",
+    "Size: Kitzsteinhorn operator pages disagree (61 vs 62.5 km) and it is unclear if Maiskogel is inside; no combined operator figure; 408 km is the ALPIN CARD, never use.",
+    "Level split not filled. 6 of 10 weather points have null coordinates and Zell/Schüttdorf elevations are null (no OSM/Nominatim allowed).",
+    "Schmitten lift hours are 'planned'; Schmitten pass prices not read. Kitzsteinhorn-only ticket price not seen.",
+    "Operator hours page lists lifts by number on schmitten.at; numbered lifts 23 Bambilift, 25 Enzianlift, 26 Ebenbergbahn run only some days.",
+    "tripPrice 155 +/- 40 EUR from one dated sample, confirm."
+  ],
+  "sources": [
+    "https://www.kitzsteinhorn.at/en/tickets-prices/season-annual-tickets",
+    "https://kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+    "https://www.schmitten.at/en/winter/fis-rules",
+    "https://www.schneehoehen.de/artikel/winter-2026-2027-zell-am-see-kaprun",
+    "https://www.kitzsteinhorn.at/en/service/backstage/press/winter-2026-27-pr15634",
+    "https://www.kitzsteinhorn.at/en/tickets-prices/ski-board",
+    "https://de.wikipedia.org/w/api.php (coordinates, one call)"
+  ]
+}

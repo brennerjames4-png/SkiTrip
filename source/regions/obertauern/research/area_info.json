@@ -1,0 +1,399 @@
+{
+  "area": "obertauern",
+  "checked": "2026-12-07",
+  "tz": "Europe/Vienna",
+  "currency": "EUR",
+  "currency_source": "https://www.ski-obertauern.at/en/ski-pass",
+  "season": {
+    "opens": "2026-11-20",
+    "closes": "2027-05-02",
+    "staged": true,
+    "note": "Operator (Liftgemeinschaft Obertauern): season opens 20 Nov 2026; lifts run until 2 May 2027. The small red Tauernrunde (clockwise) runs 27 Nov 2026 to 18 Apr 2027, subject to snow; 19 Apr to 2 May is partial operation and the affected lifts are to be named later.",
+    "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+    "sources": [
+      "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "https://www.ski-obertauern.at/en/ski-pass",
+      "https://www.skiresort.com/en/ski-resort/obertauern/",
+      "https://www.austria.info/en-us/highlights/winter-openings/"
+    ]
+  },
+  "seasons": [
+    {
+      "sub_area": "Obertauern (whole circuit)",
+      "sub_area_ascii": "Obertauern (whole circuit)",
+      "opens": "2026-11-20",
+      "closes": "2027-05-02",
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+        "https://www.ski-obertauern.at/en/ski-pass",
+        "https://www.skiresort.com/en/ski-resort/obertauern/"
+      ],
+      "note": "Opening 20 Nov 2026 on the operator's operating-hours page; the 2 May 2027 end is not stated on that page itself but is the end of the pass 'Season B' dates on the operator's ski-pass page (20.11.26-25.12.26, 09.01.-22.01.27, 03.04.-02.05.27) and matches skiresort.com. Early season may run only some lifts."
+    },
+    {
+      "sub_area": "Tauernrunde (small red circuit, clockwise)",
+      "sub_area_ascii": "Tauernrunde (small red circuit, clockwise)",
+      "opens": "2026-11-27",
+      "closes": "2027-04-18",
+      "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "sources": [
+        "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure"
+      ],
+      "note": "Subject to snow. 19 Apr to 2 May 2027: partial operation, lifts to be named later by the operator.",
+      "confirm": true,
+      "confirm_note": "Which lifts run 19 Apr to 2 May is not yet published."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Opening: 20 Nov vs 27 Nov 2026 (austria.info language versions)",
+      "values": [
+        {
+          "value": "2026-11-20",
+          "source": "https://www.austria.info/en-us/highlights/winter-openings/",
+          "detail": "English (US) page read 7 Dec 2026: '20 November 2026, start of season'; the 27 Nov to 8 Dec entry there is the ski opening week with concerts"
+        },
+        {
+          "value": "2026-11-27",
+          "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+          "detail": "Tauernrunde (small red circuit) starts 27 Nov, subject to snow; the lift season starts 20 Nov"
+        },
+        {
+          "value": "no date / partial operation 27 Nov",
+          "source": "https://b2b.austria.info (other language versions, as found in lifts_official.json conflicts)",
+          "detail": "Earlier E2 note: some austria.info language versions gave no date or 'partial operation 27 Nov'. Not re-read in full today."
+        }
+      ],
+      "settled": "2026-11-20 for lifts; 2026-11-27 for the Tauernrunde",
+      "why": "The operator's own page gives both dates for different things, so there is no real conflict once split. austria.info is secondary.",
+      "confirm": true
+    },
+    {
+      "what": "Season end 2 May 2027 not on the operating-hours page",
+      "values": [
+        {
+          "value": "2027-05-02",
+          "source": "https://www.ski-obertauern.at/en/ski-pass",
+          "detail": "ski-pass Season B dates"
+        },
+        {
+          "value": "2027-05-02",
+          "source": "https://www.skiresort.com/en/ski-resort/obertauern/",
+          "detail": "aggregator"
+        }
+      ],
+      "settled": "2027-05-02",
+      "why": "Operator page on operating hours says only 'partial operation 19 Apr to 2 May'; the pass page runs to 2 May. Consistent.",
+      "confirm": true
+    },
+    {
+      "what": "Altitude range: 1,630-2,313 m vs 1,640-2,526 m",
+      "values": [
+        {
+          "value": "1630-2313",
+          "source": "https://www.obertauern.com/en/",
+          "detail": "operator tourist office home page; same on skiresort.com"
+        },
+        {
+          "value": "1640-2526",
+          "source": "https://www.austria.info/de-at/regionen/obertauern/",
+          "detail": "austria.info FAQ (2,526 m probably counts a peak, not a lift)"
+        }
+      ],
+      "settled": "1630-2313 (lifts)",
+      "why": "2,313 m matches the highest lift top (Gamsleiten 2, aggregator 2313).",
+      "confirm": true
+    }
+  ],
+  "lifts_default": {
+    "opens": "09:00",
+    "closes": "16:00",
+    "spring_closes": null,
+    "note": "General rule on the operator's operating-hours page: lifts run daily 09:00-16:00 for the whole season; Kirchbuehellift and Achenrainbahn run to about 16:30. No per-lift hours are published (same finding as research/lifts_official.json). Slopes close for grooming from 17:00 to 08:00 (the page also shows 18:30 in brackets: unclear). Ticket machines 07:30-16:30. Morning skiing 'Guten Morgen' (Achenrain, Gamsleiten, Zehnerkar) has times only posted locally.",
+    "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+    "sources": [
+      "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+      "https://www.ski-obertauern.at/en/lifts-pists"
+    ],
+    "periods": [
+      {
+        "from": "2026-11-20",
+        "to": "2027-05-02",
+        "opens": "09:00",
+        "closes": "16:00"
+      }
+    ],
+    "later_closing": [
+      {
+        "lifts": [
+          "Kirchbühellift",
+          "Achenrain"
+        ],
+        "closes": "16:30",
+        "source": "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure"
+      }
+    ],
+    "spring_confirm": true
+  },
+  "weather_point": {
+    "name": "Plattenkarbahn top station (mid-range, centre of the circuit)",
+    "role": "mid",
+    "lat": 47.2519751,
+    "lon": 13.5777387,
+    "elev": 2051,
+    "ele_m": 2051,
+    "elev_source": "official-list altitude via skiresort.com (aggregator), lift 03 Plattenkar top in source/regions/obertauern/research/lifts_official.json; confirm",
+    "source": "https://www.openstreetmap.org/node/249522682",
+    "note": "Mid-range point inside the circuit. Altitude is the aggregator value for the lift top (official pages give none): confirm. Upper point: Gamsleiten 2 top 2313 m.",
+    "confirm": true
+  },
+  "weather_points": [
+    {
+      "name": "Zehnerkarbahn valley station (Obertauern village)",
+      "role": "valley",
+      "lat": 47.2508753,
+      "lon": 13.5455146,
+      "elev": 1670,
+      "ele_m": 1670,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 01 Zehnerkar base in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/248567223"
+    },
+    {
+      "name": "Schaidbergbahn valley station",
+      "role": "valley",
+      "lat": 47.2409598,
+      "lon": 13.5721693,
+      "elev": 1631,
+      "ele_m": 1631,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 02 Schaidberg base in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/248723915"
+    },
+    {
+      "name": "Achenrainbahn valley station",
+      "role": "valley",
+      "lat": 47.2416731,
+      "lon": 13.5708459,
+      "elev": 1638,
+      "ele_m": 1638,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 13 Achenrain base in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/249522637"
+    },
+    {
+      "name": "Angerbahn valley station",
+      "role": "mid",
+      "lat": 47.2585245,
+      "lon": 13.5649739,
+      "elev": 1789,
+      "ele_m": 1789,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 12 Anger base in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/249522781"
+    },
+    {
+      "name": "Seekarspitzbahn valley station",
+      "role": "mid",
+      "lat": 47.2646138,
+      "lon": 13.5636126,
+      "elev": 1807,
+      "ele_m": 1807,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 05 Seekarspitz base in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/248661854"
+    },
+    {
+      "name": "Hochalmbahn valley station",
+      "role": "mid",
+      "lat": 47.2616242,
+      "lon": 13.545304,
+      "elev": 1944,
+      "ele_m": 1944,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 22 Hochalm base in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/248569521"
+    },
+    {
+      "name": "Gamsleitenbahn 2 top station",
+      "role": "top",
+      "lat": 47.2392748,
+      "lon": 13.5480593,
+      "elev": 2313,
+      "ele_m": 2313,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 26 Gamsleiten 2 top; highest lift of the area in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/344467050"
+    },
+    {
+      "name": "Panoramabahn top station",
+      "role": "top",
+      "lat": 47.2705601,
+      "lon": 13.546757,
+      "elev": 2208,
+      "ele_m": 2208,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 10 Panorama top in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/344467668"
+    },
+    {
+      "name": "Seekarspitzbahn top station",
+      "role": "top",
+      "lat": 47.2709451,
+      "lon": 13.5470638,
+      "elev": 2203,
+      "ele_m": 2203,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 05 Seekarspitz top in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/248661856"
+    },
+    {
+      "name": "Zehnerkar top station (end of gondola, OSM final station)",
+      "role": "top",
+      "lat": 47.2403606,
+      "lon": 13.5335425,
+      "elev": 2192,
+      "ele_m": 2192,
+      "elev_source": "official-list altitude via skiresort.com (aggregator), lift 01 Zehnerkar top in source/regions/obertauern/research/lifts_official.json; confirm",
+      "source": "https://www.openstreetmap.org/node/248567243"
+    }
+  ],
+  "weather_points_note": "Coordinates from OSM lift-station nodes (read through the plain OSM map API, one call, not Overpass). Altitudes: OSM has no ele tag on these nodes, so the lift altitudes in lifts_official.json (skiresort.com, aggregator) are used. confirm.",
+  "description": "Obertauern is a compact, high-lying resort on the Radstädter Tauern pass in Salzburgerland, with the village sitting at the foot of the slopes and lifts leaving straight from it. Its 26 lifts form one connected circuit, and the Tauernrunde links the main sectors in a loop that can be skied in either direction. Slopes run from roughly 1,630 m to 2,313 m, so it keeps snow well into spring.",
+  "description_sources": [
+    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+    "https://www.obertauern.com/en/",
+    "https://www.skiresort.com/en/ski-resort/obertauern/"
+  ],
+  "towns": [
+    {
+      "name": "Obertauern",
+      "name_ascii": "Obertauern",
+      "country": "Austria",
+      "booking_query": "Obertauern, Salzburg, Austria",
+      "airbnb_query": "Obertauern--Austria",
+      "lift_base": {
+        "name": "Zehnerkarbahn valley station",
+        "lat": 47.2508753,
+        "lon": 13.5455146,
+        "source": "https://www.openstreetmap.org/node/248567223"
+      },
+      "village_point": {
+        "lat": 47.2494362,
+        "lon": 13.5569603,
+        "source": "https://www.openstreetmap.org/node/491993485"
+      },
+      "ele_m": 1630,
+      "ele_source": "https://www.austria.info/de-at/regionen/obertauern/",
+      "confirm": true,
+      "note": "Only real bed base: the lifts leave from the village. Village 1,630 m per austria.info 'Schnellinfo'; the nearby lift bases sit at 1,630-1,670 m (aggregator). Untertauern and Radstadt are valley towns about 10 km or more away with no lift of this area; not listed as bases. Gnadenalm (hut and toboggan area before the pass, ski-bus stop) has no lift on the official list.",
+      "source": "https://www.obertauern.com/en/",
+      "sources": [
+        "https://www.austria.info/de-at/regionen/obertauern/",
+        "https://www.openstreetmap.org/node/491993485"
+      ]
+    }
+  ],
+  "official_stats": {
+    "km": 100,
+    "runs": 76,
+    "lifts": 26,
+    "blue": 61,
+    "red": 35,
+    "black": 4,
+    "colour_unit": "km (blue 61, red 35, black 4; skiresort.com easy/intermediate/difficult)",
+    "top_m": 2313,
+    "town_m": 1630,
+    "low_m": 1630,
+    "source": "https://www.skiresort.com/en/ski-resort/obertauern/",
+    "sources": [
+      "https://www.skiresort.com/en/ski-resort/obertauern/",
+      "https://www.ski-obertauern.at/en/lifts-pists",
+      "https://www.obertauern.com/en/",
+      "https://www.austria.info/de-at/regionen/obertauern/"
+    ],
+    "claims": [
+      {
+        "claim": "26 lifts",
+        "value": 26,
+        "source": "https://www.ski-obertauern.at/en/lifts-pists",
+        "kind": "operator",
+        "note": "numbered 01-26; same on obertauern.com home, skiresort.com, austria.info"
+      },
+      {
+        "claim": "about 100 km of slopes",
+        "value": 100,
+        "source": "https://www.skiresort.com/en/ski-resort/obertauern/",
+        "kind": "aggregator",
+        "note": "skiresort.com 100 km (61 easy, 35 intermediate, 4 difficult)"
+      },
+      {
+        "claim": "over 100 km",
+        "value": ">100",
+        "source": "https://www.austria.info/de-at/regionen/obertauern/",
+        "kind": "tourism board (secondary)",
+        "note": "austria.info says over 100 km and also 100 km"
+      },
+      {
+        "claim": "km of slopes on operator pages",
+        "value": null,
+        "source": "https://www.ski-obertauern.at/en/lifts-pists",
+        "kind": "operator",
+        "note": "not stated on ski-obertauern.at (lifts-pists, operating-hours) nor on the obertauern.com home page; a web search snippet of obertauern.com says 'more than 100 kilometres' but that page was not opened"
+      },
+      {
+        "claim": "76 runs",
+        "value": 76,
+        "source": "web search summary of aggregator pages (hdsports/others), not opened",
+        "kind": "aggregator, unverified",
+        "note": "count not on any operator page read; confirm"
+      }
+    ],
+    "note": "The ~100 km claim is UNCHECKED against a measurement: operator pages read give no km figure; 100 km is the aggregator (skiresort.com) number and austria.info says 'over 100'. The build should measure the lift-linked area and compare. Colour split here is skiresort.com's; the level split is to be computed from the built map.",
+    "colour_split_confirm": true,
+    "top_confirm": true,
+    "confirm": true
+  },
+  "pass_notes": {
+    "currency": "EUR",
+    "source": "https://www.ski-obertauern.at/en/ski-pass",
+    "area_pass": "Obertauern day pass (up to 1 day): valid only in Obertauern. Adult 1 day EUR 72.00 in both seasons (plus EUR 2.00 KeyCard deposit). Adult 6 days EUR 368.00 in Season A (26.12.26-08.01.27, 23.01.-02.04.27) or EUR 331.00 in Season B (20.11.-25.12.26, 09.01.-22.01.27, 03.04.-02.05.27). Youth 1 day EUR 54, child EUR 36 (skiresort.com).",
+    "multi_day": "Passes from 1.5 days are valid in Obertauern, the Speiereck ski area in Mauterndorf/St. Michael and for night skiing.",
+    "season_pass": "Obertauern WinterCard adult EUR 771 pre-sale, EUR 811 from 4 Dec 2026 (Obertauern and Speiereck). 2 SeasonsCard EUR 911 / 951.",
+    "ski_amade": "The operator's ski-pass page does not mention Ski amade; the lift company is not read as a Ski amade member here. The page says the Lungo Ski Pass and the SuperSkiCard (Salzburger Super Ski Card) are sold at Obertauern cash desks, with prices on separate sites that were not read.",
+    "pass_for_app": "A group skiing Obertauern needs the Obertauern pass; the app maps only Obertauern (Speiereck is out of scope).",
+    "ski_bus": "Not checked here (E5).",
+    "prices_note": "Read 7 Dec 2026 from ski-obertauern.at/en/ski-pass; the page's prices exclude the EUR 2.00 deposit.",
+    "super_ski_card_confirm": true
+  },
+  "currency_note": "EUR as on the operator's ski-pass page.",
+  "tripPrice": {
+    "value": 140,
+    "plus_minus": 40,
+    "currency": "EUR",
+    "unit": "per person a night",
+    "basis": "half board, double room, estimate",
+    "confirm": true,
+    "confirm_note": "Estimate from two dated public samples, not a winter-dated survey: (1) DAV-Haus Obertauern price list 'Stand Juli 2026', winter 2026/27, non-member adult half board EUR 120 (low season) / EUR 140 (main), budget end, plus tourist tax; (2) a bergfex listing for Hotel Solaria, seen only through a web-search snippet (page itself returned 403, not worked around): winter 2026/27 half board from EUR 145 low / EUR 155 high per person a night, 7-night minimum, plus tax. Bergfex package pages were refused. Owner may replace.",
+    "source": "https://www.alpenverein.de/files/preisliste_dav_haus_obertauern_winter_2026-2027.pdf",
+    "sources": [
+      "https://www.alpenverein.de/files/preisliste_dav_haus_obertauern_winter_2026-2027.pdf",
+      "https://www.bergfex.at/obertauern/hotel-solaria/"
+    ],
+    "read": "2026-12-07"
+  },
+  "flags_for_area_head": [
+    "Size is UNCHECKED: operator pages give no km. 100 km / 61-35-4 and 76 runs are aggregator; measure the circuit and report both.",
+    "Tauernrunde starts 27 Nov (subject to snow), lifts 20 Nov; 19 Apr to 2 May is partial operation and the lifts are unnamed: closing-date caveat in Help text.",
+    "Lift hours are one general rule 09:00-16:00 (Kirchbühellift and Achenrain 16:30); no per-lift hours. Slope closing time 17:00 vs 18:30 unclear on the page.",
+    "No lift at Gnadenalm or Untertauern on the official list, so the scope item 'Gnadenalm/Untertauern side lifts' is empty; Obertauern is the only town base.",
+    "Two aggregator-only replacements planned for 2027 (Kringsalm 8-seat, Schönalm 6-seat): not for 2026/27.",
+    "Pass: Obertauern pass is Obertauern-only up to 1 day; 1.5 days+ also covers Speiereck (out of scope). SuperSkiCard sold at cash desk, not read.",
+    "Weather point and lift-station altitudes are aggregator values (OSM stations have no ele); confirm if exact altitudes matter.",
+    "tripPrice 140 +/- 40 EUR is an estimate marked confirm."
+  ],
+  "sources": [
+    "https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure",
+    "https://www.ski-obertauern.at/en/lifts-pists",
+    "https://www.ski-obertauern.at/en/ski-pass",
+    "https://www.obertauern.com/en/",
+    "https://www.obertauern.com/en/start-of-the-ski-season.html",
+    "https://www.austria.info/en-us/highlights/winter-openings/",
+    "https://www.austria.info/de-at/regionen/obertauern/",
+    "https://www.skiresort.com/en/ski-resort/obertauern/",
+    "https://www.alpenverein.de/files/preisliste_dav_haus_obertauern_winter_2026-2027.pdf",
+    "https://api.openstreetmap.org/api/0.6/map"
+  ]
+}

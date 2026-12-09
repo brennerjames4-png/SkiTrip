@@ -1,0 +1,2055 @@
+{
+ "_note": "Reduced sample of ONE ODH request, read 2026-12-07 (Rome) ; source=dss regionId=1 (Cortina); fields reduced",
+ "read_at": "2026-12-07",
+ "url_lifts": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen&pagesize=500&rawfilter=in(Mapping.dss.regionId,\"1\")&fields=...&referer=<app>",
+ "url_slopes": "same with odhtagfilter=pisten&pagesize=1000",
+ "license": "CC0 (LicenseHolder https://www.dolomitisuperski.com)",
+ "lifts": [
+  {
+   "id": "1_218",
+   "number": "5",
+   "title": "Averau",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:11.823806+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "82",
+   "valley": [
+    46.51089761600486,
+    12.041848132865645,
+    2183.0
+   ],
+   "mountain": [
+    46.50107941990609,
+    12.041314413796613,
+    2424.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_217",
+   "number": "4",
+   "title": "5 Torri",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.340002+00:00",
+   "dss_type": "21",
+   "skiresort_pid": "82",
+   "valley": [
+    46.5186841114763,
+    12.03782780895097,
+    1876.0
+   ],
+   "mountain": [
+    46.50784521958912,
+    12.046797115858428,
+    2254.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-04",
+     "hours": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "from": "2026-06-06",
+     "to": "2026-10-11",
+     "hours": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_258",
+   "number": "84",
+   "title": "Ansiei",
+   "is_open": false,
+   "last_change": "2026-12-03T12:00:09.1590132+00:00",
+   "dss_type": "9",
+   "skiresort_pid": "57",
+   "valley": [
+    46.56004377848,
+    12.41823202829,
+    862.0
+   ],
+   "mountain": [
+    46.55901718465,
+    12.41681706274,
+    901.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-14",
+     "hours": [
+      [
+       "09:00",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_219",
+   "number": "",
+   "title": "Armentarola-Passo Falzarego",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:11.8817149+00:00",
+   "dss_type": "14",
+   "skiresort_pid": "82",
+   "valley": [
+    46.57416242246033,
+    11.673888187402358,
+    null
+   ],
+   "mountain": [
+    null,
+    null,
+    null
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_221",
+   "number": "16",
+   "title": "Baby Socrepes",
+   "is_open": true,
+   "last_change": "2026-12-06T09:00:07.1071622+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "83",
+   "valley": [
+    46.53392112145998,
+    12.11819043839712,
+    1338.0
+   ],
+   "mountain": [
+    46.533035438099425,
+    12.1162056036431,
+    1372.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_231",
+   "number": "29",
+   "title": "Cacciatori",
+   "is_open": false,
+   "last_change": "2026-12-05T09:00:07.6367822+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "83",
+   "valley": [
+    46.548724290877374,
+    12.083079713074497,
+    2456.0
+   ],
+   "mountain": [
+    46.543067608657026,
+    12.07701813387439,
+    2612.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "hours": [
+      [
+       "08:30",
+       "15:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_229",
+   "number": "26",
+   "title": "Col Drusciè /Ra Valles",
+   "is_open": false,
+   "last_change": "2026-12-05T09:00:07.4272066+00:00",
+   "dss_type": "1",
+   "skiresort_pid": "100",
+   "valley": [
+    46.543701141391566,
+    12.103425429829604,
+    1770.0
+   ],
+   "mountain": [
+    46.5479809697095,
+    12.08565847875799,
+    2463.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "hours": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    },
+    {
+     "from": "2026-06-13",
+     "to": "2026-09-27",
+     "hours": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_216",
+   "number": "3",
+   "title": "Col Gallina",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:11.7373819+00:00",
+   "dss_type": "9",
+   "skiresort_pid": "82",
+   "valley": [
+    46.513924549308356,
+    12.014671512276289,
+    2160.0
+   ],
+   "mountain": [
+    46.57416242246033,
+    11.673888187402358,
+    2311.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_228",
+   "number": "25",
+   "title": "Cortina - Colfiere - Col Drusciè",
+   "is_open": true,
+   "last_change": "2026-12-04T06:00:09.0336+00:00",
+   "dss_type": "3",
+   "skiresort_pid": "83",
+   "valley": [
+    46.54573973607556,
+    12.13123198113737,
+    1215.0
+   ],
+   "mountain": [
+    46.54359854682018,
+    12.103877097440854,
+    1769.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "hours": [
+      [
+       "08:15",
+       "16:40"
+      ]
+     ]
+    },
+    {
+     "from": "2026-06-13",
+     "to": "2026-09-27",
+     "hours": [
+      [
+       "09:00",
+       "17:10"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_260",
+   "number": "8",
+   "title": "Croda Negra",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:13.3786115+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "82",
+   "valley": [
+    46.49773910382,
+    12.03232996032,
+    2244.0
+   ],
+   "mountain": [
+    46.50122351195,
+    12.03125428255,
+    2423.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_252",
+   "number": "71",
+   "title": "Donariè",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.9127059+00:00",
+   "dss_type": "9",
+   "skiresort_pid": "56",
+   "valley": [
+    46.46395576178,
+    12.20736739039,
+    1049.0
+   ],
+   "mountain": [
+    46.46442317751,
+    12.21559425614,
+    1150.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-14",
+     "hours": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_226",
+   "number": "22",
+   "title": "Duca D'Aosta/Pomedes",
+   "is_open": true,
+   "last_change": "2026-12-04T06:00:08.9750318+00:00",
+   "dss_type": "8",
+   "skiresort_pid": "83",
+   "valley": [
+    46.53745494552129,
+    12.08455695168935,
+    2093.0
+   ],
+   "mountain": [
+    46.53640695351088,
+    12.076016798509544,
+    2305.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-05",
+     "hours": [
+      [
+       "08:30",
+       "16:15"
+      ]
+     ]
+    },
+    {
+     "from": "2026-06-27",
+     "to": "2026-09-13",
+     "hours": [
+      [
+       "08:45",
+       "16:50"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_215",
+   "number": "2",
+   "title": "Falzarego",
+   "is_open": true,
+   "last_change": "2026-12-02T18:00:11.6909271+00:00",
+   "dss_type": "8",
+   "skiresort_pid": "82",
+   "valley": [
+    46.51938622837,
+    12.01842193938,
+    2057.0
+   ],
+   "mountain": [
+    46.51533688664,
+    12.01690958842,
+    2175.0
+   ],
+   "winter": [
+    {
+     "from": "2026-11-27",
+     "to": "2027-05-02",
+     "hours": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_214",
+   "number": "1",
+   "title": "Falzarego - Lagazuoi",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:11.6452695+00:00",
+   "dss_type": "1",
+   "skiresort_pid": "82",
+   "valley": [
+    46.51932457092756,
+    12.008569513408991,
+    2105.0
+   ],
+   "mountain": [
+    46.52769651146775,
+    12.00898325016166,
+    2740.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-23",
+     "to": "2027-04-04",
+     "hours": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "from": "2026-06-06",
+     "to": "2026-10-18",
+     "hours": [
+      [
+       "09:00",
+       "16:40"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_259",
+   "number": "7",
+   "title": "Fedare",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:13.3240296+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "82",
+   "valley": [
+    46.488108953738056,
+    12.03414829839745,
+    2003.0
+   ],
+   "mountain": [
+    46.49979109003598,
+    12.040323561508096,
+    2423.0
+   ],
+   "winter": [
+    {
+     "from": "2026-07-18",
+     "to": "2026-09-13",
+     "hours": [
+      [
+       "09:00",
+       "16:45"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_243",
+   "number": "51",
+   "title": "Funivia Faloria",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.6328737+00:00",
+   "dss_type": "1",
+   "skiresort_pid": "99",
+   "valley": [
+    46.537971490629516,
+    12.140803243394663,
+    1226.0
+   ],
+   "mountain": [
+    46.532504208909884,
+    12.172902064021619,
+    2120.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "hours": [
+      [
+       "08:30",
+       "16:20"
+      ]
+     ]
+    },
+    {
+     "from": "2026-07-11",
+     "to": "2026-09-20",
+     "hours": [
+      [
+       "08:30",
+       "16:20"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_1762184646",
+   "number": "15",
+   "title": "Lacedel-Socrepes",
+   "is_open": true,
+   "last_change": "2026-12-04T06:00:08.8733156+00:00",
+   "dss_type": "3",
+   "skiresort_pid": "83",
+   "valley": [
+    46.53392112145998,
+    12.11819043839712,
+    1334.0
+   ],
+   "mountain": [
+    46.533035438099425,
+    12.1162056036431,
+    1558.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-05",
+     "hours": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "from": "2026-06-20",
+     "to": "2026-09-13",
+     "hours": [
+      [
+       "09:00",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_251",
+   "number": "62",
+   "title": "Loita",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:13.0439742+00:00",
+   "dss_type": "9",
+   "skiresort_pid": "101",
+   "valley": [
+    46.58916116844,
+    12.25773007831,
+    1752.0
+   ],
+   "mountain": [
+    46.59318798653,
+    12.26375839854,
+    1864.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_257",
+   "number": "82",
+   "title": "Malón",
+   "is_open": false,
+   "last_change": "2026-12-03T12:00:09.0877006+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "57",
+   "valley": [
+    46.55417981347,
+    12.40121540794,
+    1351.0
+   ],
+   "mountain": [
+    46.54640403849,
+    12.4051174741,
+    1589.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-14",
+     "hours": [
+      [
+       "09:00",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_250",
+   "number": "61",
+   "title": "Misurina - Col de Varda",
+   "is_open": false,
+   "last_change": "2026-12-03T18:00:10.3522557+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "101",
+   "valley": [
+    46.57829949022,
+    12.25375326412,
+    1752.0
+   ],
+   "mountain": [
+    46.57085419013,
+    12.2667033584,
+    2114.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_220",
+   "number": "14",
+   "title": "Olimpia",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:11.9606225+00:00",
+   "dss_type": "16",
+   "skiresort_pid": "83",
+   "valley": [
+    46.52795155068902,
+    12.112580802268175,
+    1467.0
+   ],
+   "mountain": [
+    46.52381964946076,
+    12.097633349135263,
+    1676.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_246",
+   "number": "59",
+   "title": "Padeon",
+   "is_open": false,
+   "last_change": "2026-12-03T18:00:10.2289549+00:00",
+   "dss_type": "16",
+   "skiresort_pid": "100",
+   "valley": [
+    46.566839726030764,
+    12.17607000717826,
+    2009.0
+   ],
+   "mountain": [
+    46.567470633161015,
+    12.185914755924871,
+    2217.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_230",
+   "number": "28",
+   "title": "Pian Ra Valles -Bus Tofana",
+   "is_open": true,
+   "last_change": "2026-12-07T09:00:07.7377289+00:00",
+   "dss_type": "21",
+   "skiresort_pid": "83",
+   "valley": [
+    46.54791259813636,
+    12.083902485528077,
+    2211.0
+   ],
+   "mountain": [
+    46.54780729992019,
+    12.068183634190568,
+    2750.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-07",
+     "to": "2027-04-04",
+     "hours": [
+      [
+       "08:30",
+       "15:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_225",
+   "number": "21",
+   "title": "Piè Tofana - Duca d'Aosta",
+   "is_open": true,
+   "last_change": "2026-12-04T06:00:08.9247548+00:00",
+   "dss_type": "16",
+   "skiresort_pid": "83",
+   "valley": [
+    46.54120570242775,
+    12.09821069926617,
+    1669.0
+   ],
+   "mountain": [
+    46.53774070931873,
+    12.085359282705207,
+    2096.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-05",
+     "hours": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    },
+    {
+     "from": "2026-06-27",
+     "to": "2026-09-13",
+     "hours": [
+      [
+       "08:30",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_235",
+   "number": "27",
+   "title": "Ra Valles/Cima Tofana",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:12.5104045+00:00",
+   "dss_type": "1",
+   "skiresort_pid": "83",
+   "valley": [
+    46.550745891806,
+    12.074520922433255,
+    2470.0
+   ],
+   "mountain": [
+    46.55156486986479,
+    12.067159101768796,
+    3192.0
+   ],
+   "winter": [
+    {
+     "from": "2026-06-18",
+     "to": "2026-09-27",
+     "hours": [
+      [
+       "09:00",
+       "16:50"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_244",
+   "number": "55",
+   "title": "Rio Gere - Pian de Ra Bigontina",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.7982327+00:00",
+   "dss_type": "8",
+   "skiresort_pid": "99",
+   "valley": [
+    46.57416242246033,
+    11.673888187402358,
+    1690.0
+   ],
+   "mountain": [
+    46.550954606430366,
+    12.190107291111056,
+    1756.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "hours": [
+      [
+       "08:30",
+       "15:45"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_247",
+   "number": "57",
+   "title": "Rio Gere/Son Forca",
+   "is_open": false,
+   "last_change": "2026-12-03T18:00:10.2802969+00:00",
+   "dss_type": "21",
+   "skiresort_pid": "100",
+   "valley": [
+    46.55163305469933,
+    12.18931634880421,
+    1691.0
+   ],
+   "mountain": [
+    46.5678115213082,
+    12.186501534898781,
+    2224.0
+   ],
+   "winter": [
+    {
+     "from": "2026-06-20",
+     "to": "2026-09-20",
+     "hours": [
+      [
+       "08:30",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_254",
+   "number": "73",
+   "title": "San Marco",
+   "is_open": false,
+   "last_change": "2026-12-03T18:00:10.4012152+00:00",
+   "dss_type": "7",
+   "skiresort_pid": "56",
+   "valley": [
+    46.47170944166,
+    12.23619458914,
+    1247.0
+   ],
+   "mountain": [
+    46.46554844322,
+    12.22425071239,
+    1584.0
+   ],
+   "winter": []
+  },
+  {
+   "id": "1_241",
+   "number": "52",
+   "title": "Sciovia Tondi di Faloria",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.4015998+00:00",
+   "dss_type": "9",
+   "skiresort_pid": "99",
+   "valley": [
+    46.5320741040899,
+    12.17307286693206,
+    2121.0
+   ],
+   "mountain": [
+    46.52742803482933,
+    12.1761298287593,
+    2255.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "hours": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_245",
+   "number": "56",
+   "title": "Seggiovia Pian de Ra Bigontina",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.8530915+00:00",
+   "dss_type": "16",
+   "skiresort_pid": "99",
+   "valley": [
+    46.53648407326924,
+    12.18281343864378,
+    1746.0
+   ],
+   "mountain": [
+    46.54613818591701,
+    12.185138172546651,
+    2059.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "hours": [
+      [
+       "08:30",
+       "16:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_793997110",
+   "number": "85",
+   "title": "Cortina Skyline",
+   "is_open": false,
+   "last_change": "2026-12-02T18:00:13.4291931+00:00",
+   "dss_type": "3",
+   "skiresort_pid": "82",
+   "valley": [
+    46.519062099058516,
+    12.038886960093427,
+    1637.0
+   ],
+   "mountain": [
+    46.50815978057364,
+    12.04671305593521,
+    1879.0
+   ],
+   "winter": [
+    {
+     "from": "2026-06-27",
+     "to": "2026-09-06",
+     "hours": [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_255",
+   "number": "80",
+   "title": "Taiarezze/Malon",
+   "is_open": false,
+   "last_change": "2026-12-03T12:00:09.0273352+00:00",
+   "dss_type": "16",
+   "skiresort_pid": "57",
+   "valley": [
+    46.56071020919723,
+    12.417691249839578,
+    862.0
+   ],
+   "mountain": [
+    46.554395135796334,
+    12.402070065128777,
+    1357.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-14",
+     "hours": [
+      [
+       "09:00",
+       "16:00"
+      ]
+     ]
+    },
+    {
+     "from": "2026-05-30",
+     "to": "2026-09-13",
+     "hours": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_1669905897",
+   "number": "72",
+   "title": "Tambres",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.296711+00:00",
+   "dss_type": "8",
+   "skiresort_pid": "56",
+   "valley": [
+    46.45943492453,
+    12.21591364064,
+    1102.0
+   ],
+   "mountain": [
+    46.46216082117,
+    12.22542790539,
+    1343.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-14",
+     "hours": [
+      [
+       "09:00",
+       "16:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_224",
+   "number": "19",
+   "title": "Tofana Express",
+   "is_open": true,
+   "last_change": "2026-12-04T12:00:22.5885027+00:00",
+   "dss_type": "17",
+   "skiresort_pid": "83",
+   "valley": [
+    46.53405352588983,
+    12.108029771142814,
+    1478.0
+   ],
+   "mountain": [
+    46.53872048847285,
+    12.093558741307284,
+    1756.0
+   ],
+   "winter": [
+    {
+     "from": "2026-06-20",
+     "to": "2026-09-13",
+     "hours": [
+      [
+       "09:00",
+       "17:30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1_242",
+   "number": "54",
+   "title": "Vitelli",
+   "is_open": true,
+   "last_change": "2026-12-05T06:00:10.5207696+00:00",
+   "dss_type": "16",
+   "skiresort_pid": "99",
+   "valley": [
+    46.52772792781943,
+    12.183452740583967,
+    2019.0
+   ],
+   "mountain": [
+    46.53512476418801,
+    12.179326337931645,
+    2359.0
+   ],
+   "winter": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "hours": [
+      [
+       "08:30",
+       "16:10"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "slopes": [
+  {
+   "id": "1_215834",
+   "number": "11",
+   "title": "5 Torri",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.6686144+00:00",
+   "difficulty": "4",
+   "length_m": 1528.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_76378594",
+   "number": "",
+   "title": "5 Torri - Averau",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:38.3242671+00:00",
+   "difficulty": "4",
+   "length_m": 200.0,
+   "skiresort_pid": "82",
+   "only_for_export": "true"
+  },
+  {
+   "id": "1_215838",
+   "number": "89",
+   "title": "Antelao",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.7808587+00:00",
+   "difficulty": "4",
+   "length_m": 1037.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215840",
+   "number": "1",
+   "title": "Armentarola",
+   "is_open": false,
+   "last_change": "2026-11-26T16:20:32.0479245+00:00",
+   "difficulty": "4",
+   "length_m": 7300.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215836",
+   "number": "95",
+   "title": "A. Tomba",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.7266404+00:00",
+   "difficulty": "4",
+   "length_m": 2714.0,
+   "skiresort_pid": "57",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215841",
+   "number": "9",
+   "title": "Averau",
+   "is_open": true,
+   "last_change": "2026-12-05T08:21:22.7072021+00:00",
+   "difficulty": "2",
+   "length_m": 1235.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215843",
+   "number": "83",
+   "title": "Bianca",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.8324852+00:00",
+   "difficulty": "4",
+   "length_m": 2056.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215844",
+   "number": "66",
+   "title": "Bigontina",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:31.5994381+00:00",
+   "difficulty": "6",
+   "length_m": 756.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215845",
+   "number": "88",
+   "title": "Brosolàs",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.8860643+00:00",
+   "difficulty": "2",
+   "length_m": 113.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215846",
+   "number": "46",
+   "title": "Bus Tofana",
+   "is_open": true,
+   "last_change": "2026-12-07T08:20:19.8031871+00:00",
+   "difficulty": "4",
+   "length_m": 1464.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_30683525",
+   "number": "47",
+   "title": "Cacciatori",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:37.9046932+00:00",
+   "difficulty": "2",
+   "length_m": 680.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215848",
+   "number": "34",
+   "title": "Cacciatori",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:31.8387781+00:00",
+   "difficulty": "4",
+   "length_m": 545.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_13503193",
+   "number": "",
+   "title": "Campo scuola Ansiei",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.415721+00:00",
+   "difficulty": "2",
+   "length_m": 50.0,
+   "skiresort_pid": "57",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215849",
+   "number": "",
+   "title": "Campo Scuola Socrepes",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.0933598+00:00",
+   "difficulty": "2",
+   "length_m": 413.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215850",
+   "number": "48",
+   "title": "Canalini 1",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:31.99003+00:00",
+   "difficulty": "4",
+   "length_m": 863.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215847",
+   "number": "48",
+   "title": "Canalini 2",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:31.7765826+00:00",
+   "difficulty": "4",
+   "length_m": 680.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215852",
+   "number": "32",
+   "title": "Canalone",
+   "is_open": true,
+   "last_change": "2026-12-07T08:20:19.912251+00:00",
+   "difficulty": "4",
+   "length_m": 2040.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215853",
+   "number": "63",
+   "title": "Canalone Franchetti",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:32.1056185+00:00",
+   "difficulty": "6",
+   "length_m": 1055.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215855",
+   "number": "36",
+   "title": "Caprioli",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.0617763+00:00",
+   "difficulty": "4",
+   "length_m": 832.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215856",
+   "number": "86",
+   "title": "Caprioli 1",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.1053458+00:00",
+   "difficulty": "4",
+   "length_m": 1174.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215858",
+   "number": "85",
+   "title": "Ciastèl",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.1505111+00:00",
+   "difficulty": "6",
+   "length_m": 966.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215859",
+   "number": "75",
+   "title": "Col de Varda",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.1948385+00:00",
+   "difficulty": "4",
+   "length_m": 1503.0,
+   "skiresort_pid": "101",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215860",
+   "number": "41",
+   "title": "Col Druscié A",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.1431094+00:00",
+   "difficulty": "6",
+   "length_m": 907.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215861",
+   "number": "40",
+   "title": "Col Drusciè B",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.1870585+00:00",
+   "difficulty": "2",
+   "length_m": 1428.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215862",
+   "number": "5",
+   "title": "Col Gallina",
+   "is_open": false,
+   "last_change": "2026-11-26T16:20:32.1868278+00:00",
+   "difficulty": "2",
+   "length_m": 696.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_76378592",
+   "number": "",
+   "title": "Collegamento Col Gallina-Lagazuoi",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:38.1235392+00:00",
+   "difficulty": "4",
+   "length_m": 1528.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215864",
+   "number": "29",
+   "title": "Col Tarón",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.2325426+00:00",
+   "difficulty": "2",
+   "length_m": 863.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215869",
+   "number": "19",
+   "title": "Costón del Falco",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.3389294+00:00",
+   "difficulty": "2",
+   "length_m": 1109.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215871",
+   "number": "71",
+   "title": "Creste Bianche",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.383909+00:00",
+   "difficulty": "4",
+   "length_m": 150.0,
+   "skiresort_pid": "100",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215872",
+   "number": "87",
+   "title": "Donarié",
+   "is_open": true,
+   "last_change": "2026-12-05T08:21:22.7674024+00:00",
+   "difficulty": "2",
+   "length_m": 601.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_1703176754",
+   "number": "",
+   "title": "Prati",
+   "is_open": true,
+   "last_change": "2026-12-05T08:21:22.6158057+00:00",
+   "difficulty": "2",
+   "length_m": 601.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215873",
+   "number": "60",
+   "title": "Faloria Normale",
+   "is_open": true,
+   "last_change": "2026-12-05T08:21:22.8232977+00:00",
+   "difficulty": "4",
+   "length_m": 2843.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215874",
+   "number": "4",
+   "title": "Falzarego",
+   "is_open": false,
+   "last_change": "2026-12-01T20:20:24.4746599+00:00",
+   "difficulty": "2",
+   "length_m": 2183.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215868",
+   "number": "8",
+   "title": "Falzarego Bai de Dones",
+   "is_open": false,
+   "last_change": "2026-11-26T16:20:32.236334+00:00",
+   "difficulty": "4",
+   "length_m": 1579.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215875",
+   "number": "97",
+   "title": "Fedo",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:33.2599385+00:00",
+   "difficulty": "6",
+   "length_m": 835.0,
+   "skiresort_pid": "57",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215876",
+   "number": "51",
+   "title": "Forcella Rossa",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.4776626+00:00",
+   "difficulty": "6",
+   "length_m": 2102.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215881",
+   "number": "2",
+   "title": "Lagazuoi",
+   "is_open": false,
+   "last_change": "2026-11-26T16:20:32.3494144+00:00",
+   "difficulty": "4",
+   "length_m": 2388.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215879",
+   "number": "76",
+   "title": "La Pala",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.5250896+00:00",
+   "difficulty": "6",
+   "length_m": 526.0,
+   "skiresort_pid": "101",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215883",
+   "number": "7",
+   "title": "Limedes",
+   "is_open": false,
+   "last_change": "2026-11-26T16:20:32.3975718+00:00",
+   "difficulty": "4",
+   "length_m": 1798.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215902",
+   "number": "14",
+   "title": "Lino Lacedelli",
+   "is_open": true,
+   "last_change": "2026-12-05T08:21:22.8735402+00:00",
+   "difficulty": "4",
+   "length_m": 1431.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215884",
+   "number": "78",
+   "title": "Loita",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:33.5618561+00:00",
+   "difficulty": "2",
+   "length_m": 793.0,
+   "skiresort_pid": "101",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215885",
+   "number": "94",
+   "title": "Malón",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:33.6197985+00:00",
+   "difficulty": "2",
+   "length_m": 860.0,
+   "skiresort_pid": "57",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215886",
+   "number": "77",
+   "title": "Mazzorana",
+   "is_open": false,
+   "last_change": "2026-12-01T20:20:24.5356216+00:00",
+   "difficulty": "4",
+   "length_m": 1437.0,
+   "skiresort_pid": "101",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215888",
+   "number": "67",
+   "title": "Monti/Zardini",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:33.8097594+00:00",
+   "difficulty": "4",
+   "length_m": 550.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215889",
+   "number": "43",
+   "title": "Muro de Ra Cioures",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.2869324+00:00",
+   "difficulty": "2",
+   "length_m": 1437.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215891",
+   "number": "90",
+   "title": "Nuvolau",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.6246969+00:00",
+   "difficulty": "4",
+   "length_m": 1800.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215894",
+   "number": "21",
+   "title": "Olimpia  Pocol",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.7466451+00:00",
+   "difficulty": "2",
+   "length_m": 1506.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215892",
+   "number": "35",
+   "title": "Olympia - Stratofana Olimpica  (pista Schuss)",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.6967476+00:00",
+   "difficulty": "6",
+   "length_m": 689.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215897",
+   "number": "6",
+   "title": "Ovest",
+   "is_open": false,
+   "last_change": "2026-12-03T16:21:29.3768134+00:00",
+   "difficulty": "4",
+   "length_m": 510.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215898",
+   "number": "70",
+   "title": "Padeón",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.8388058+00:00",
+   "difficulty": "4",
+   "length_m": 842.0,
+   "skiresort_pid": "100",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215899",
+   "number": "49",
+   "title": "Pian Ra Valles",
+   "is_open": true,
+   "last_change": "2026-12-07T08:20:20.0285527+00:00",
+   "difficulty": "2",
+   "length_m": 961.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215901",
+   "number": "10",
+   "title": "Potor",
+   "is_open": false,
+   "last_change": "2026-11-26T16:20:32.4908352+00:00",
+   "difficulty": "4",
+   "length_m": 1431.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215900",
+   "number": "93",
+   "title": "Raccordo Follina",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:32.9296347+00:00",
+   "difficulty": "2",
+   "length_m": 1100.0,
+   "skiresort_pid": "57",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215903",
+   "number": "91",
+   "title": "Raccordo Nuvolau",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:34.97941+00:00",
+   "difficulty": "2",
+   "length_m": 264.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215904",
+   "number": "42",
+   "title": "Raccordo Piè Tofana",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.4217563+00:00",
+   "difficulty": "2",
+   "length_m": 1047.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_4032099",
+   "number": "",
+   "title": "raccordo tondi slittone",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:38.0364938+00:00",
+   "difficulty": "4",
+   "length_m": null,
+   "skiresort_pid": "99",
+   "only_for_export": "true"
+  },
+  {
+   "id": "1_1673337767",
+   "number": "52",
+   "title": "Ra Stradéla",
+   "is_open": true,
+   "last_change": "2026-12-07T08:20:19.7126659+00:00",
+   "difficulty": "2",
+   "length_m": null,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215905",
+   "number": "26",
+   "title": "Redoncè",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.0604483+00:00",
+   "difficulty": "2",
+   "length_m": 917.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215907",
+   "number": "73",
+   "title": "Rio Gere",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.1036065+00:00",
+   "difficulty": "4",
+   "length_m": 2556.0,
+   "skiresort_pid": "100",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215908",
+   "number": "",
+   "title": "Rio Gere - Pian de Ra Bigontina",
+   "is_open": false,
+   "last_change": "2026-12-04T00:22:25.9317489+00:00",
+   "difficulty": "2",
+   "length_m": 0.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215909",
+   "number": "27",
+   "title": "Roncato",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.4724276+00:00",
+   "difficulty": "2",
+   "length_m": 1006.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215911",
+   "number": "23",
+   "title": "Rosà",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.1885393+00:00",
+   "difficulty": "2",
+   "length_m": 656.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_1767515762",
+   "number": "22",
+   "title": "Prati",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.6009122+00:00",
+   "difficulty": "2",
+   "length_m": 656.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215912",
+   "number": "28",
+   "title": "San Zan",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.2355049+00:00",
+   "difficulty": "2",
+   "length_m": 1243.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215913",
+   "number": "12",
+   "title": "Scoiattoli",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:35.8916939+00:00",
+   "difficulty": "4",
+   "length_m": 607.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_76378593",
+   "number": "",
+   "title": "Scoiattoli bassa",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:38.2182557+00:00",
+   "difficulty": "4",
+   "length_m": 1528.0,
+   "skiresort_pid": "82",
+   "only_for_export": "true"
+  },
+  {
+   "id": "1_27039414",
+   "number": "68",
+   "title": "Scoiattolo",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:37.7087727+00:00",
+   "difficulty": "6",
+   "length_m": 905.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215914",
+   "number": "82",
+   "title": "Serpentina",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.2807138+00:00",
+   "difficulty": "4",
+   "length_m": 1527.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215915",
+   "number": "92",
+   "title": "Skiweg Croda Negra",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.3235735+00:00",
+   "difficulty": "4",
+   "length_m": 1740.0,
+   "skiresort_pid": "82",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215916",
+   "number": "65",
+   "title": "Slittone",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:36.2753603+00:00",
+   "difficulty": "4",
+   "length_m": 636.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215917",
+   "number": "25",
+   "title": "Socrepes",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.5215817+00:00",
+   "difficulty": "2",
+   "length_m": 332.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215918",
+   "number": "72",
+   "title": "Son Forca",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.4389348+00:00",
+   "difficulty": "2",
+   "length_m": 966.0,
+   "skiresort_pid": "100",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_40320912",
+   "number": "",
+   "title": "son forca - padeon",
+   "is_open": false,
+   "last_change": "2026-10-16T16:25:18.2306917+00:00",
+   "difficulty": "4",
+   "length_m": 200.0,
+   "skiresort_pid": "99",
+   "only_for_export": "true"
+  },
+  {
+   "id": "1_215895",
+   "number": "35",
+   "title": "Olympia - Stratofana Olimpica",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.330339+00:00",
+   "difficulty": "4",
+   "length_m": 2402.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215921",
+   "number": "64",
+   "title": "Stratondi",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:36.851043+00:00",
+   "difficulty": "6",
+   "length_m": 846.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_1681714202",
+   "number": "45",
+   "title": "Skiweg Rumerlo",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:31.0133788+00:00",
+   "difficulty": "2",
+   "length_m": null,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215922",
+   "number": "44",
+   "title": "Stries",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:36.9201122+00:00",
+   "difficulty": "2",
+   "length_m": 1737.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215923",
+   "number": "96",
+   "title": "Taiarezze",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:33.4827285+00:00",
+   "difficulty": "2",
+   "length_m": 863.0,
+   "skiresort_pid": "57",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215924",
+   "number": "84",
+   "title": "Tambres",
+   "is_open": true,
+   "last_change": "2026-12-05T08:21:22.9225579+00:00",
+   "difficulty": "2",
+   "length_m": 1524.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215925",
+   "number": "",
+   "title": "Tambres 2",
+   "is_open": true,
+   "last_change": "2026-12-06T16:21:02.0625005+00:00",
+   "difficulty": "2",
+   "length_m": 280.0,
+   "skiresort_pid": "56",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215927",
+   "number": "38",
+   "title": "Tofanina",
+   "is_open": false,
+   "last_change": "2026-12-01T20:20:24.5974969+00:00",
+   "difficulty": "2",
+   "length_m": 3418.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215928",
+   "number": "61",
+   "title": "Tondi Normale",
+   "is_open": true,
+   "last_change": "2026-12-05T08:21:22.9701904+00:00",
+   "difficulty": "4",
+   "length_m": 1065.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215929",
+   "number": "31",
+   "title": "Valón",
+   "is_open": true,
+   "last_change": "2026-12-03T16:21:29.5617745+00:00",
+   "difficulty": "4",
+   "length_m": 927.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_29007331",
+   "number": "50",
+   "title": "Variante Pian Ra Valles",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:37.7905018+00:00",
+   "difficulty": "4",
+   "length_m": 394.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_1673337769",
+   "number": "",
+   "title": "collegamento Pocol Socrepes",
+   "is_open": false,
+   "last_change": "2026-11-27T12:20:31.4723768+00:00",
+   "difficulty": "2",
+   "length_m": 1396.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215930",
+   "number": "33",
+   "title": "Vertigine Bianca",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:37.4797832+00:00",
+   "difficulty": "6",
+   "length_m": 871.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_1771490254",
+   "number": "37",
+   "title": "Labirinti",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:31.195038+00:00",
+   "difficulty": "6",
+   "length_m": 871.0,
+   "skiresort_pid": "83",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215932",
+   "number": "62",
+   "title": "Vitelli",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:37.6145568+00:00",
+   "difficulty": "6",
+   "length_m": 1169.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  },
+  {
+   "id": "1_215931",
+   "number": "62",
+   "title": "Vitelli Bassa",
+   "is_open": false,
+   "last_change": "2026-10-09T20:23:37.5431884+00:00",
+   "difficulty": "4",
+   "length_m": 1751.0,
+   "skiresort_pid": "99",
+   "only_for_export": "false"
+  }
+ ]
+}
