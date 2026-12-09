@@ -222,7 +222,13 @@ const pdsLive={parse:h=>LiveParsers.pds(h),fetch:viaApiDaily,
  match(items,cfg){const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
    ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
   return dailyResult(m,items,x=>x.valley+': '+x.name)}};
-const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,saalbach:saalbachLive,skiwelt:skiweltLive,pds:pdsLive};
+// Gudauri: MTA's portal feed (mta.ski /api/operations-inventory), once a day after 10:15 Tbilisi through the trip API, matched by name (match3v; one
+// empty sector for the whole area, so the two KOBI gondola rows match the one Kobi lift when they agree).
+const mtaLive={parse:j=>LiveParsers.mta(j,REG.tz),fetch:viaApiDaily,
+ match(items,cfg){const m=LiveParsers.match3v(items,[...liftObjs.map((o,i)=>({kind:'lifts',i,name:o.L.n,area:o.L.a,type:o.L.t})),
+   ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
+  return dailyResult(m,items,x=>x.name)}};
+const LIVE_ADAPTERS={skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,saalbach:saalbachLive,skiwelt:skiweltLive,pds:pdsLive,mta:mtaLive};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]||null;
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];

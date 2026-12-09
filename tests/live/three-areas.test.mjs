@@ -80,9 +80,21 @@ test('Portes du Soleil pages: type words and Swiss numbers off the names, prepar
   assert.deepEqual(got, ['Champery-Croix de Culet=true', 'Des Raverettes=false', 'Super-Châtel=true'], 'a name found once on the whole map matches outside its sector too');
 });
 
+test('Gudauri (mta.ski feed): statuses, Tbilisi hours, every map lift matched by name', () => {
+  const f = json(new URL('gudauri_mta_compact_2026-12-09.json', FX));
+  const assets = [...f.lifts.map(([n, t], k) => ({ assetId: 'l' + k, name: n, type: 'lift', liftType: t, effectiveStatus: k === 0 ? 'OPEN' : k === 1 ? 'WIND_HOLD' : 'CLOSED', operatingFrom: '2026-12-09T06:00:00+00:00', operatingTo: '2026-12-09T13:00:00+00:00' })),
+    ...f.trails.split(', ').map((n, k) => ({ assetId: 't' + k, name: n, type: 'trail', effectiveStatus: 'CLOSED' }))];
+  const it = LP.mta(JSON.stringify({ assets }), 'Asia/Tbilisi');
+  assert.deepEqual([it[0].open, it[0].hrs, it[0].type, it[1].open, it[2].open], [true, '10:00 - 17:00', 'g', null, false]);
+  const reg = json(new URL('gudauri/region.json', REGS)), d = json(new URL('gudauri/data.json', REGS));
+  const m = LP.match3v(it, [...d.lifts.map((L, i) => ({ kind: 'lifts', i, name: L.n, area: L.a, type: L.t })), ...d.runs.map((r, i) => ({ kind: 'slopes', i, name: r.n, area: r.a, diff: r.k })).filter(t => t.name)], reg.live);
+  assert.equal(m.lifts.size, d.lifts.length);
+  assert.equal(m.lifts.get(d.lifts.findIndex(L => L.n === 'Truso')).open, true);
+});
+
 test('region.json live config of the three areas: daily, trip API adapters that exist', () => {
   const st = fs.readFileSync(new URL('../../source/app/status.js', import.meta.url), 'utf8');
-  for (const [slug, ad] of [['skicircus-saalbach', 'saalbach'], ['skiwelt', 'skiwelt'], ['portes-du-soleil', 'pds']]) {
+  for (const [slug, ad] of [['skicircus-saalbach', 'saalbach'], ['skiwelt', 'skiwelt'], ['portes-du-soleil', 'pds'], ['gudauri', 'mta']]) {
     const live = json(new URL(slug + '/region.json', REGS)).live;
     assert.equal(live.adapter, ad); assert.equal(live.every, 'daily'); assert.match(live.after, /^\d\d:\d\d$/);
     assert.ok(new RegExp('[{,]' + ad + '[:,}]').test(st.match(/LIVE_ADAPTERS=\{[^}]*\}/)[0]), ad + ' in LIVE_ADAPTERS');

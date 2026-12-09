@@ -256,5 +256,16 @@ function pds(html){const h=String(html||''),out=[],marks=[...h.matchAll(/class="
   out.push({src:'pds',kind,valley,no,name,open,state:st,hrs:open?hrsOf(un((seg.match(/<div class="horaires">([\s\S]*?)<\/div>/)||[])[1]||'')):'',diff:{green:'G',blue:'B',red:'R',black:'K'}[c]||''})});
  return out}
 
-return{pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
+// Gudauri: the operator MTA's own portal (mta.ski, "website is in testing mode"), JSON at /api/operations-inventory?slug=gudauri-kobi&locale=en,
+// found 09/12/2026 (robots.txt: Allow /). {state, assets:[{assetId, name, type: lift|trail, liftType, difficulty, effectiveStatus, reason,
+// lastVerifiedAt, operatingFrom, operatingTo}]}: 21 lifts and 41 trails, all CLOSED (PLANNED_OPEN_CLOSE) before the 20/12/2026 opening.
+// Only CLOSED was seen: a status starting OPEN is read as open, CLOSED as closed, anything else as no information. Hours are today's
+// operatingFrom / operatingTo in Tbilisi time. Rows {src:'mta', kind, id, name, open, state, hrs, type, diff}.
+const MTA_T={gondola:'g',chairlift:'c','drag-lift':'s','magic-carpet':'m'},MTA_D={green:'G',easy:'B',blue:'B',medium:'R',red:'R',black:'K',difficult:'K'};
+function mta(body,tz){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ const hm=s=>{if(!s)return'';try{return new Intl.DateTimeFormat('en-GB',{timeZone:tz||'Asia/Tbilisi',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(s))}catch(e){return''}};
+ return((j&&j.assets)||[]).filter(a=>a&&(a.type==='lift'||a.type==='trail')).map(a=>{const st=String(a.effectiveStatus||''),open=/^OPEN/i.test(st)?true:/^CLOSED/i.test(st)?false:null;
+  return{src:'mta',kind:a.type==='lift'?'lifts':'slopes',id:String(a.assetId||''),valley:'',name:un(a.name),open,state:st,hrs:open&&a.operatingFrom&&a.operatingTo?hm(a.operatingFrom)+' - '+hm(a.operatingTo):'',type:MTA_T[a.liftType]||'',diff:MTA_D[String(a.difficulty||'').toLowerCase()]||''}})}
+
+return{mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;
