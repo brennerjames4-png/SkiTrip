@@ -1,0 +1,263 @@
+{
+ "slug": "obertauern",
+ "name": "Obertauern (Tauernrunde circuit)",
+ "shortName": "Obertauern",
+ "resortName": "Obertauern",
+ "headline": "Obertauern · Tauernrunde · Zehnerkar · Gamsleiten · Schaidberg",
+ "headlineShort": "Obertauern",
+ "placesText": "Obertauern, the Salzburg ski village on the Radstädter Tauern pass: one lift-linked circuit of 26 lifts around the village (the Tauernrunde, skiable in both directions), reached by Postbus 280 from Radstadt and Tweng or by the free Village Shuttle along the pass road",
+ "country": "AT",
+ "countries": [
+  "AT"
+ ],
+ "mapVersion": "obertauern-v1",
+ "tz": "Europe/Vienna",
+ "currency": "EUR",
+ "origin": {
+  "lat": 47.2535,
+  "lon": 13.555
+ },
+ "bbox": {
+  "s": 47.226,
+  "w": 13.512,
+  "n": 47.284,
+  "e": 13.605
+ },
+ "hBase": 1400,
+ "difficulty": "at",
+ "liftOpenDefault": "09:00",
+ "season": {
+  "start": "2026-11-20",
+  "end": "2027-05-02"
+ },
+ "avalanche": {
+  "source": "at-05",
+  "regionIds": [
+   "AT-05-04",
+   "AT-05-02"
+  ]
+ },
+ "weather": {
+  "lat": 47.2519751,
+  "lon": 13.5777387,
+  "elev": 2051,
+  "name": "Plattenkar (top station, middle of the circuit)",
+  "model": "best_match",
+  "points": [
+   {
+    "name": "Zehnerkarbahn valley station (Obertauern village)",
+    "role": "valley",
+    "lat": 47.2508753,
+    "lon": 13.5455146,
+    "elev": 1670,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/248567223 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Schaidbergbahn valley station",
+    "role": "valley",
+    "lat": 47.2409598,
+    "lon": 13.5721693,
+    "elev": 1631,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/248723915 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Achenrainbahn valley station",
+    "role": "valley",
+    "lat": 47.2416731,
+    "lon": 13.5708459,
+    "elev": 1638,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/249522637 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Angerbahn valley station",
+    "role": "mid",
+    "lat": 47.2585245,
+    "lon": 13.5649739,
+    "elev": 1789,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/249522781 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Seekarspitzbahn valley station",
+    "role": "mid",
+    "lat": 47.2646138,
+    "lon": 13.5636126,
+    "elev": 1807,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/248661854 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Hochalmbahn valley station",
+    "role": "mid",
+    "lat": 47.2616242,
+    "lon": 13.545304,
+    "elev": 1944,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/248569521 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Gamsleitenbahn 2 top station",
+    "role": "top",
+    "lat": 47.2392748,
+    "lon": 13.5480593,
+    "elev": 2313,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/344467050 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Panoramabahn top station",
+    "role": "top",
+    "lat": 47.2705601,
+    "lon": 13.546757,
+    "elev": 2208,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/344467668 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Seekarspitzbahn top station",
+    "role": "top",
+    "lat": 47.2709451,
+    "lon": 13.5470638,
+    "elev": 2203,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/248661856 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   },
+   {
+    "name": "Zehnerkar top station (end of gondola, OSM final station)",
+    "role": "top",
+    "lat": 47.2403606,
+    "lon": 13.5335425,
+    "elev": 2192,
+    "confirm": true,
+    "source": "https://www.openstreetmap.org/node/248567243 (OSM lift station; altitude from the lift list at skiresort.com, an aggregator)"
+   }
+  ]
+ },
+ "gmSuffix": "Obertauern, Salzburg, Austria",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 7500,
+  "rPhone": 15000,
+  "th": -0.45,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 1800,
+  "amp": 500,
+  "bumps": []
+ },
+ "defaults": {
+  "walkRun": "Zehnerkar piste",
+  "from": "Obertauern",
+  "to": "Zehnerkar"
+ },
+ "areas": [
+  {
+   "name": "Obertauern",
+   "label": "Obertauern",
+   "town": "Obertauern",
+   "dbName": "Obertauern",
+   "open": "2026-11-20",
+   "close": "2027-05-02",
+   "notes": "Lifts 20 Nov 2026 to 2 May 2027 (operator, subject to snow); small red Tauernrunde 27 Nov to 18 Apr, then only some lifts to 2 May (not named). Unconfirmed per lift."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Zehnerkar-Kehrkopf",
+   "area": "Obertauern",
+   "town": "Obertauern",
+   "resort": "Obertauern"
+  },
+  {
+   "name": "Hochalm-Seekareck",
+   "area": "Obertauern",
+   "town": "Obertauern",
+   "resort": "Obertauern"
+  },
+  {
+   "name": "Hundskogel-Kringsalm",
+   "area": "Obertauern",
+   "town": "Obertauern",
+   "resort": "Obertauern"
+  },
+  {
+   "name": "Gamsleiten-Zentral",
+   "area": "Obertauern",
+   "town": "Obertauern",
+   "resort": "Obertauern"
+  },
+  {
+   "name": "Plattenkar-Schaidberg",
+   "area": "Obertauern",
+   "town": "Obertauern",
+   "resort": "Obertauern"
+  },
+  {
+   "name": "Obertauern",
+   "area": "Obertauern",
+   "town": "Obertauern",
+   "resort": "Obertauern",
+   "liftsOnly": true,
+   "note": "town-spot spelling"
+  }
+ ],
+ "showUnconfirmed": true,
+ "hidden": true,
+ "tripPrice": {
+  "price": 140,
+  "pm": 40,
+  "currency": "EUR",
+  "unit": "per person a night, half board, double room",
+  "confirm": true,
+  "source": "https://www.alpenverein.de/files/preisliste_dav_haus_obertauern_winter_2026-2027.pdf",
+  "read": "2026-12-07",
+  "note": "Estimate from two dated public samples (DAV-Haus price list July 2026, a bergfex listing seen in a search snippet), not a winter survey; owner may replace."
+ },
+ "bookingTowns": [
+  {
+   "key": "obertauern",
+   "title": "Obertauern",
+   "subAreas": [
+    "Obertauern",
+    "Zehnerkar-Kehrkopf",
+    "Hochalm-Seekareck",
+    "Hundskogel-Kringsalm",
+    "Gamsleiten-Zentral",
+    "Plattenkar-Schaidberg"
+   ],
+   "mapTown": "Obertauern",
+   "levels": {
+    "B": 53,
+    "R": 38,
+    "K": 7,
+    "U": 2,
+    "P": 0,
+    "km": 69.1,
+    "lifts": 25,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); U = ski routes (marked, not groomed)."
+   },
+   "desc": "Obertauern is the only bed base for this ski area, and that is its point: the lifts leave straight from the village on the Tauern pass, so you ski from the door. It is high (the village sits at about 1,630 m), snow-sure from late November into early May, and mostly blue and red slopes with a few blacks. One lift-linked circuit of 26 lifts, the Tauernrunde, can be skied in either direction. Après-ski is lively along the main road (Gruber Stadl, Lürzer Alm, Latsch'n Alm and the bars around them). The village is a long strip along the pass road: a free Village Shuttle and the Postbus 280 connect its ends. Untertauern and Radstadt are valley towns about 10 km away with no lift of this area.",
+   "stays": [
+    {
+     "name": "Obertauern",
+     "booking": "Obertauern, Salzburg, Austria",
+     "airbnb": "Obertauern--Austria"
+    }
+   ]
+  }
+ ],
+ "seasonNote": "Lifts open 20 Nov 2026 to 2 May 2027 (operator, subject to snow). The small red Tauernrunde circuit (clockwise) runs from 27 Nov to 18 Apr 2027; from 19 Apr to 2 May only some lifts run (the operator has not said which). The operator publishes one general rule for lift hours, 9:00 to 16:00 daily (Kirchbühellift and Achenrainbahn to about 16:30), no hours per lift: the times shown follow that rule and are unconfirmed. Night skiing on the Edelweiß slope Mondays and Thursdays 19:00 to 22:00. Free Village Shuttle 19 Dec to 29 Mar (hourly, last run about 15:15, before the lifts close) and Postbus 280 (free with a valid ski pass from Obertauern to Radstadt and in the Lungau).",
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run numbers and colours (blue, red, black, one ski route) are read from the operator's 2026/27 Obertauern panorama map: the operator publishes numbers only (a number for the lift that serves the run, plus a letter), no run names and no lengths, so each run is labelled here with the name of its lift (for example 'Zehnerkar piste', number 1a) and lengths are measured on the map. Colours and numbers are read by eye from the map and are unconfirmed. Lift names, types and numbers 01 to 26 follow the operator's list; altitudes come from skiresort.com (an aggregator) and a few are off by 10 to 40 m against the terrain model. Sectors (Zehnerkar-Kehrkopf, Hochalm-Seekareck, Hundskogel-Kringsalm, Gamsleiten-Zentral, Plattenkar-Schaidberg) are our own split by map position: the operator publishes none. About 100 km of slopes is the tourist office's and skiresort.com's claim; the drawn pistes add up to about 70 km. The Speiereck ski area (Mauterndorf) and the lifts of Untertauern and Tweng are not part of this map. Buses: Postbus line 280 and the Village Shuttle, winter 2026/27 sheets (some runs only on certain dates): check the times locally. Terrain on the map is the Copernicus GLO-30 elevation model (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved), a 30 m surface model. Slope gradients and sun hours are computed from the Austrian national laser elevation model: Altitudes: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DGM 1 m (CC BY 4.0), with the airborne laser scan data of the Austrian federal states (changed: gradients computed; wording to confirm). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors (ODbL). Many huts open with the lifts or later, so call ahead. Avalanche bulletin: State of Salzburg, Salzburg Avalanche Warning Service, CC BY 4.0, shown unchanged; not endorsed by them.",
+ "live": {
+  "adapter": "obertauern",
+  "source": "https://www.obertauern.com/en/winter/lift-systems.html",
+  "credit": "Tourismusverband Obertauern (obertauern.com)",
+  "minItems": 20,
+  "note": "Lifts only (open or closed per lift, no hours, no runs); runs are open when a lift they are reached from is open. Page read every 10 minutes. Status icon 1.gif/0.gif read as open/closed (no legend): confirm. Adapter on branch aust/shared (commit cb96193); the trip API read entry (db/api/index.mjs) is for the joint Check. Owner decision A1 pending."
+ }
+}

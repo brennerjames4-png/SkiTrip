@@ -225,12 +225,14 @@ def main():
     for v in runs_doc.get('validation_runs', []):
         no = int(v['no']) if str(v.get('no') or '').isdigit() else None
         m = next((x for x in model.values() if x['a'] == v['sub_area'] and ((no and x['no'] == no) or (not no and pistes.norm(x['name']) == pistes.norm(v['name'])))), None)
-        if not m: vrows.append([v['name'], v['sub_area'], v['length_m'], '—', '—', '—', v['drop_m'], '—', '—', '—', '—', 'not on the map']); continue
-        dl, dd = report.pct(m['len'], v['length_m']), report.pct(m['vert'], v['drop_m'])
-        ok = abs(dl) <= 5 and abs(dd) <= 5
+        L0, D0 = v.get('length_m'), v.get('drop_m')       # a research row may lack one: shown as "—", never a crash
+        if not m: vrows.append([v['name'], v['sub_area'], L0 if L0 is not None else '—', '—', '—', '—', D0 if D0 is not None else '—', '—', '—', '—', '—', 'not on the map']); continue
+        dl, dd = report.pct(m['len'], L0) if L0 is not None else None, report.pct(m['vert'], D0) if D0 is not None else None
+        ok = dl is not None and dd is not None and abs(dl) <= 5 and abs(dd) <= 5
         otb = f"{v['top_m']}–{v['bottom_m']}" if v.get('top_m') else '—'
-        vrows.append([v['name'] + (f" ({v['no']})" if v.get('no') else ''), v['sub_area'], v['length_m'], f"{m['len']:.0f}", f'{dl:+.1f}%', f"{m['plan']:.0f}",
-                      v['drop_m'], f"{m['vert']:.0f}", f'{dd:+.1f}%', otb, f"{m['top']:.0f}–{m['bot']:.0f}", 'within 5%' if ok else 'outside 5%'])
+        res = 'within 5%' if ok else 'outside 5%' if dl is not None and dd is not None else ' and '.join(x for x, y in (('no length_m', dl), ('no drop_m', dd)) if y is None)
+        vrows.append([v['name'] + (f" ({v['no']})" if v.get('no') else ''), v['sub_area'], L0 if L0 is not None else '—', f"{m['len']:.0f}", f'{dl:+.1f}%' if dl is not None else '—', f"{m['plan']:.0f}",
+                      D0 if D0 is not None else '—', f"{m['vert']:.0f}", f'{dd:+.1f}%' if dd is not None else '—', otb, f"{m['top']:.0f}–{m['bot']:.0f}", res])
     val_tab = report.table(['Run', 'Area', 'Official length', 'Model length', 'Δ', 'Plan length (pieces summed)', 'Official drop', 'Model drop', 'Δ',
                             'Official top–bottom', 'Model top–bottom', 'Result'], vrows)
     hut_tab = report.table(['Hut', 'Published m', 'Terrain m'], [[n, e or '—', f'{d:.0f}'] for n, e, d in hrep])

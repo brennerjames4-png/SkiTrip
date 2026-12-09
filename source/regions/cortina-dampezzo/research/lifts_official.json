@@ -1,0 +1,2044 @@
+{
+ "area": "cortina-dampezzo",
+ "checked": "2026-12-07",
+ "timezone": "Europe/Rome",
+ "method": "Lift list, numbers, types, altitudes, lengths, seats, capacity and winter schedules from the Open Data Hub (tourism.opendatahub.com, DSS lift records, licence CC0, licence holder dolomitisuperski.com; one bulk GET of the dss source, Cortina = skiarea 1, ids 1_xxx; no DSS website page was read). ISTA (impianticortina.it, operator of Tofana/Socrepes/Pocol/Falzarego/Col Gallina) overrides altitude/length/seats for 7 lifts and gives 4 Dec hours; freccianelcielo.com (operator) for the three Freccia nel Cielo cable cars; ilnordest.it (3 Dec 2026) for opening days; dolomiti.it list as a cross-check of names. ride_min left null: the ODH DistanceDuration looks unreliable for cable cars (see gaps). Sub-areas are our grouping.",
+ "licence": {
+  "odh": "CC0 (record field LicenseInfo.License), holder https://www.dolomitisuperski.com",
+  "note": "API read is open; website itself refuses us (403)"
+ },
+ "season": {
+  "tofana_socrepes_pocol": {
+   "from": "2026-12-04",
+   "to": "2027-04-05",
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_225",
+   "note": "Piè Tofana/Duca d'Aosta/Pomedes/Lacedel to 5 Apr (ODH); Freccia nel Cielo official: \"early April\", ODH 4 Apr",
+   "confirm": true
+  },
+  "col_gallina_falzarego": {
+   "from": "2026-11-27",
+   "to": "2027-05-02",
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_215",
+   "note": "27 Nov start confirmed by ISTA news; 2 May end ODH only",
+   "confirm": true
+  },
+  "cristallo_faloria": {
+   "from": "2026-12-05",
+   "to": "2027-05-02",
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_243",
+   "note": "5 Dec confirmed by ilnordest; 2 May ODH only",
+   "confirm": true
+  },
+  "cinque_torri": {
+   "from": "2026-12-05",
+   "to": "2027-04-04",
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_217",
+   "confirm": true
+  },
+  "lagazuoi": {
+   "from": "2026-12-23",
+   "to": "2027-04-04",
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_214",
+   "confirm": true
+  },
+  "cortina_valley": {
+   "from": "2026-12-05",
+   "to": "2027-03-14",
+   "note": "Donariè and Tambres; Taiarezze, Malón, Ansiei from 19 Dec",
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_252",
+   "confirm": true
+  },
+  "skyline": {
+   "from": null,
+   "to": null,
+   "confirm": true,
+   "note": "no winter dates published"
+  },
+  "note": "owner brief season 28 Nov-~2 May: not found as one season. Sub-areas open on their own dates (27 Nov, 4 Dec, 5 Dec, 23 Dec, 19 Dec)"
+ },
+ "count": {
+  "this_file": 34,
+  "by_sub_area": {
+   "Cinque Torri–Passo Falzarego–Lagazuoi": 6,
+   "Col Gallina": 1,
+   "Tofana–Socrepes–Pocol": 11,
+   "Cristallo–Faloria–Mietres": 9,
+   "Cortina valley (Tambres–Malón–San Marco)": 6,
+   "Cortina Skyline": 1
+  },
+  "by_type": {
+   "cable car": 4,
+   "chair": 22,
+   "drag": 5,
+   "gondola": 3
+  },
+  "official_total_source": "ODH 34 lifts (+ Armentarola–Falzarego bus, left out); dolomiti.it page lists 34 names (its summary says 35: 4 cable cars, 3 gondolas, 22 chairs, 5 drags, 1 carpet); skiresort.info ~25 (not read: redirect to skiresort.com, page without lift data)",
+  "with_winter_hours": 21,
+  "without_hours": 13,
+  "without_hours_names": [
+   "Averau",
+   "Fedare",
+   "Croda Negra",
+   "Olimpia",
+   "Baby Socrepes",
+   "Tofana Express",
+   "Ra Valles – Cima Tofana",
+   "Rio Gere – Son Forca",
+   "Padeon",
+   "Misurina – Col de Varda",
+   "Loita",
+   "San Marco",
+   "Cortina Skyline"
+  ],
+  "without_hours_in_scope": 11,
+  "without_hours_in_scope_note": "Builder 8 Dec 2026 (Verifier G D5): 11 of the 27 lifts drawn have no published winter season (Averau, Fedare, Croda Negra, Olimpia, Baby Socrepes, Tofana Express, Ra Valles - Cima Tofana, Rio Gere - Son Forca, Padeon, Cortina Skyline 1 and 2); the count of 13 above includes 3 out-of-scope lifts and counts the Skyline once."
+ },
+ "flags": {
+  "new_or_changed": [
+   {
+    "finding": "Lacedel – Socrepes (Apollonio/Socrepes) 10-seat gondola: new, works completed 5 Mar 2026, open from 4 Dec 2026",
+    "source": [
+     "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/",
+     "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1762184646"
+    ],
+    "confirm": true
+   },
+   {
+    "finding": "Cortina Skyline Pocol–Cianzopè–Bai de Dones: not new for 2026/27 (opened Dec 2021 for the Worlds, reopened 23 Dec 2025); no 2026/27 dates yet",
+    "source": [
+     "https://www.scimagazine.it/?p=21269",
+     "https://cortina.dolomiti.org/it/prenotazioni"
+    ],
+    "confirm": true
+   },
+   {
+    "finding": "Olympic-era closure 26 Jan-15 Mar 2026 (Freccia nel Cielo, Duca d'Aosta/Pomedes, others) belongs to the 2025/26 season; nothing similar found for 2026/27",
+    "source": [
+     "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/"
+    ],
+    "confirm": false
+   }
+  ],
+  "some_days_only": [
+   {
+    "lift": "Ra Valles – Cima Tofana",
+    "note": "Bergfex note: extra openings on some winter days, weather permitting; operator page silent",
+    "confirm": true
+   },
+   {
+    "lift": "Col Gallina area",
+    "note": "\"closed for training\" banner on impianticortina.it on 7 Dec 2026: closes on race-training days",
+    "confirm": true
+   }
+  ],
+  "links_and_edges": [
+   {
+    "note": "Lagazuoi run to Armentarola (Alta Badia / Sella Ronda link) leaves the area; the Armentarola–Falzarego bus (ODH 1_219, 12 km, 0.42 h) is a bus, not a lift: left out"
+   },
+   {
+    "note": "Skyline links Pocol (Tofana) with Bai de Dones (5 Torri); Falzarego links 5 Torri/Col Gallina with Lagazuoi"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "lift": "Col Drusciè – Ra Valles",
+   "field": "closing time",
+   "official": "16:30 (freccianelcielo.com)",
+   "odh": "16:00",
+   "used": "16:30"
+  },
+  {
+   "lift": "Tofana Express, Piè Tofana, Pomedes, Olimpia, Falzarego, Col Gallina, Baby Socrepes",
+   "field": "altitude / length",
+   "note": "ISTA vs ODH differ by 3-4 m in altitude and up to 100 m in length; ISTA used (odh_values kept per row)"
+  },
+  {
+   "lift": "Pian Ra Valles, Cacciatori",
+   "field": "opening day",
+   "note": "ilnordest listed both for 4 Dec; ODH: Pian Ra Valles from 7 Dec, Cacciatori 4 Dec but closed on 7 Dec"
+  },
+  {
+   "lift": "Ra Valles – Cima Tofana",
+   "field": "top height",
+   "odh": "3192 m (lift)",
+   "official": "3244 m (summit, official page)"
+  }
+ ],
+ "gaps": [
+  "Cortina Skyline: no winter 2026/27 dates/hours, no station altitudes beyond ODH base/top (1637/1879), sections not split in ODH",
+  "Open Data Hub has no 2026/27 winter schedule for 13 lifts (names in count/without_hours_names): hours and season left null",
+  "ride_min: ODH DistanceDuration (decimal hours) gives implausible values for cable cars (e.g. Lagazuoi 13 min, Faloria 20 min), so none used; raw value kept as odh_ride_raw_hours",
+  "Mietres: no lift of that name found in any list; sub-area name kept from the owner brief; Cristallo group holds Faloria/Rio Gere/Son Forca/Padeon/Misurina",
+  "Faloria/Cristallo, Lagazuoi, Cinque Torri/Averau and Skyline companies' own sites not read (no hits / 2026/27 pages not found); hours there come from ODH",
+  "cortinadolomiti.eu fetch failed (connection reset); cortina.dolomiti.org page had no content",
+  "Season end dates (2 May, 5 Apr, 14 Mar) are ODH data only; no operator states an end date",
+  "Passo Giau lifts Fedare and Croda Negra: belong to Cortina on ODH/dolomiti.it lists but not obviously to the Cinque Torri sub-area; confirm"
+ ],
+ "sources": {
+  "open_data_hub": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss (CC0)",
+  "ista": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+  "ista_news": "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/",
+  "freccia": "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/",
+  "news": "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68",
+  "dolomiti_it": "https://www.dolomiti.it/it/impianti-di-risalita/cortina-d-ampezzo",
+  "averau": "https://www.remontees-mecaniques.net/bdd/reportage-tsf2-averau-leitner-8880.html",
+  "skyline_tourism": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+ },
+ "aggregators_used": [
+  "dolomiti.it (names cross-check only, publisher DESTINATION S.r.l.)",
+  "remontees-mecaniques.net (Averau technical data)",
+  "Bergfex note via search snippet (Cima Tofana some days)"
+ ],
+ "blocked_sources": [
+  "dolomitisuperski.com (403, known; not fetched; its DSS map PDF/widget pages appeared in search results and were not opened)",
+  "winter.intermaps.com (not used)",
+  "cortinadolomiti.eu (ECONNRESET on one attempt)"
+ ],
+ "lifts": [
+  {
+   "num": 1,
+   "name": "Falzarego – Lagazuoi",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 2105,
+   "top_m": 2740,
+   "length_m": 956,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_214",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_214",
+   "seats": 50,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.22,
+   "capacity_pph": 850,
+   "odh_values": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-23",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_214"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_214",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_214",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_214",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cinque:Falzarego – Lagazuoi",
+   "notes": [
+    "Lagazuoi cable car opens 23 Dec 2026 per ODH; ilnordest (3 Dec 2026) says \"weekend before Christmas\". Operator page not found, DSS refuses us"
+   ],
+   "confirm": true,
+   "confirm_note": "operator site (lagazuoi / Falzarego–Lagazuoi company) not read; dates from ODH + news",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_214"
+  },
+  {
+   "num": 2,
+   "name": "Falzarego",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2054,
+   "top_m": 2172,
+   "length_m": 473,
+   "altitude_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "length_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "seats": 3,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.07,
+   "capacity_pph": 1800,
+   "odh_values": {
+    "base_m": 2057,
+    "top_m": 2175,
+    "length_m": 449
+   },
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-27",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_215"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "sources": [
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_215",
+    "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/"
+   ],
+   "odh_id": "1_215",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cinque:Falzarego",
+   "season_note": "ODH says to 2 May; ISTA gives no end date",
+   "notes": [
+    "Open Data Hub season 27 Nov 2026 to 2 May 2027, 08:30-16:30 = the Col Gallina-area early start; ISTA news says \"Col Gallina chairlift and Ovest piste opened 27 Nov, 08:30-16:30\" (the chairlift in that area is Falzarego no. 2)"
+   ],
+   "confirm": true,
+   "confirm_note": "ISTA news says \"Col Gallina chairlift\": Col Gallina no. 3 is a drag, so the chairlift meant is probably Falzarego no. 2; 2 May end is ODH only",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_215",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "Open Data Hub 1_215",
+   "note": "The 2 May season end is the Open Data Hub winter window of this chair alone (1_215); no operator page states it (unconfirmed)."
+  },
+  {
+   "num": 3,
+   "name": "Col Gallina",
+   "sub_area": "Col Gallina",
+   "region": "Veneto",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": 2159,
+   "top_m": 2311,
+   "length_m": 700,
+   "altitude_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "length_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "seats": null,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.1,
+   "capacity_pph": 900,
+   "odh_values": {
+    "base_m": 2160,
+    "top_m": 2311,
+    "length_m": 675
+   },
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-11-27",
+     "to": null,
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-11-27",
+    "to": null,
+    "source": "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "sources": [
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_216",
+    "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/"
+   ],
+   "odh_id": "1_216",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Col:Col Gallina",
+   "notes": [
+    "ISTA news: Col Gallina area opened 27 Nov 2026, 08:30-16:30 (lift not named exactly); banner says Col Gallina \"closed for training\" (race training) on 7 Dec. ODH has no schedule for the drag"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; hours and 27 Nov start taken from the ISTA news item about \"Col Gallina chairlift\"; no end date; drag may be closed for race training on some days (banner on impianticortina.it)",
+   "sub_area_research": "Col Gallina",
+   "live_id": "1_216",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "none: area end used; opening from impianticortina.it",
+   "note": "No season end is published: the 2 May area end is used (unconfirmed). Opening 27 Nov is a press item on impianticortina.it."
+  },
+  {
+   "num": 4,
+   "name": "5 Torri",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1876,
+   "top_m": 2254,
+   "length_m": 1272,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_217",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_217",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.1,
+   "capacity_pph": 2200,
+   "odh_values": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-04-04",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_217"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_217",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_217",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_217",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cinque:5 Torri",
+   "notes": [
+    "5 Torri detachable 4-seat chair opens Sat 5 Dec 2026 per ODH and ilnordest"
+   ],
+   "confirm": false,
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_217"
+  },
+  {
+   "num": 5,
+   "name": "Averau",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2183,
+   "top_m": 2424,
+   "length_m": 946,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_218",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_218",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.12,
+   "capacity_pph": 1200,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_218",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_218",
+    "https://www.remontees-mecaniques.net/bdd/reportage-tsf2-averau-leitner-8880.html"
+   ],
+   "odh_id": "1_218",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cinque:Averau",
+   "notes": [
+    "ODH id 1_218 is named \"5 Torri\" no. 5; matched to the Averau chairlift by altitudes/length/seats (Leitner 2011, 2178-2420 m, 988 m, 2 seats, 1196 pph per remontees-mecaniques.net, operator Impianti Averau srl). Name used here: Averau, as listed by dolomiti.it"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; no 2026/27 hours; presumably opens with 5 Torri; match to Averau is ours (operator values 2178-2420 m, 988 m vs ODH 2183-2424 m, 946 m)",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_218"
+  },
+  {
+   "num": 7,
+   "name": "Fedare",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2003,
+   "top_m": 2423,
+   "length_m": 1396,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_259",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_259",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.23,
+   "capacity_pph": 700,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_259",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_259"
+   ],
+   "odh_id": "1_259",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cinque:Fedare",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Passo Giau side, listed by ODH and dolomiti.it under Cortina; ODH has only a summer schedule (Fedare) or none (Croda Negra): sub-area membership and winter operation unconfirmed",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_259"
+  },
+  {
+   "num": 8,
+   "name": "Croda Negra",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2244,
+   "top_m": 2423,
+   "length_m": 389,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_260",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_260",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.07,
+   "capacity_pph": 1192,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_260",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_260"
+   ],
+   "odh_id": "1_260",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cinque:Croda Negra",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Passo Giau side, listed by ODH and dolomiti.it under Cortina; ODH has only a summer schedule (Fedare) or none (Croda Negra): sub-area membership and winter operation unconfirmed",
+   "sub_area_research": "Cinque Torri–Passo Falzarego–Lagazuoi",
+   "live_id": "1_260"
+  },
+  {
+   "num": 14,
+   "name": "Olimpia",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1467,
+   "top_m": 1676,
+   "length_m": 1233,
+   "altitude_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "length_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.09,
+   "capacity_pph": 2400,
+   "odh_values": {
+    "base_m": 1467,
+    "top_m": 1676,
+    "length_m": 1212
+   },
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "sources": [
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_220",
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/"
+   ],
+   "odh_id": "1_220",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Olimpia",
+   "notes": [
+    "Olimpia chair (Pocol): ilnordest says later, no date; ODH has no schedule; ISTA gives lift values only"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_220"
+  },
+  {
+   "num": 15,
+   "name": "Lacedel – Socrepes",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1334,
+   "top_m": 1558,
+   "length_m": 1288,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1762184646",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1762184646",
+   "seats": 10,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.07,
+   "capacity_pph": 3000,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-05",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-05",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1762184646"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": true,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1762184646",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1762184646",
+    "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/",
+    "https://www.ildolomiti.it/altra-montagna/attualita/2026/a-cortina-e-pronto-il-nuovo-discusso-impianto-olimpico-conclusi-i-lavori-della-cabinovia-apollonio-socrepes"
+   ],
+   "odh_id": "1_1762184646",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-04T06:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Lacedel – Socrepes",
+   "confirm": true,
+   "notes": [
+    "ISTA opening news (impianticortina.it, read 7 Dec 2026): open from Fri 4 Dec 2026, 08:30-16:30; same hours in Open Data Hub",
+    "new Olympic-era gondola (Apollonio/Lacedel – Socrepes, works completed 5 Mar 2026 per ildolomiti.it, sponsored article); 10-seat, 3000 pph; ISTA names it Nuova Cabinovia Socrepes. New record in the Open Data Hub (id ends 1762184646), so it replaces an older Socrepes lift: old name not confirmed"
+   ],
+   "confirm_note": "\"new for 2026/27\" is our reading: finished March 2026, first full winter in service is 2026/27; ISTA page says the gondola starts at Socrepes in one place and Lacedel in another; length not stated by ISTA, 1288 m is Open Data Hub",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_1762184646"
+  },
+  {
+   "num": 16,
+   "name": "Baby Socrepes",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1334,
+   "top_m": 1368,
+   "length_m": 330,
+   "altitude_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "length_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.07,
+   "capacity_pph": 1200,
+   "odh_values": {
+    "base_m": 1338,
+    "top_m": 1372,
+    "length_m": 322
+   },
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "sources": [
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_221"
+   ],
+   "odh_id": "1_221",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-06T09:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Baby Socrepes",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_221"
+  },
+  {
+   "num": 19,
+   "name": "Tofana Express",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1475,
+   "top_m": 1753,
+   "length_m": 1223,
+   "altitude_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "length_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "seats": 6,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.08,
+   "capacity_pph": 2200,
+   "odh_values": {
+    "base_m": 1478,
+    "top_m": 1756,
+    "length_m": 1186
+   },
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "sources": [
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_224"
+   ],
+   "odh_id": "1_224",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-04T12:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Tofana Express",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_224"
+  },
+  {
+   "num": 21,
+   "name": "Piè Tofana – Duca d'Aosta",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1665,
+   "top_m": 2092,
+   "length_m": 1120,
+   "altitude_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "length_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.08,
+   "capacity_pph": 2400,
+   "odh_values": {
+    "base_m": 1669,
+    "top_m": 2096,
+    "length_m": 1020
+   },
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-05",
+     "opens": "08:30",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-05",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_225"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "sources": [
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_225",
+    "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/"
+   ],
+   "odh_id": "1_225",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-04T06:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Piè Tofana – Duca d'Aosta",
+   "notes": [
+    "ISTA opening news (impianticortina.it, read 7 Dec 2026): open from Fri 4 Dec 2026, 08:30-16:30; same hours in Open Data Hub"
+   ],
+   "confirm": false,
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_225"
+  },
+  {
+   "num": 22,
+   "name": "Duca d'Aosta – Pomedes",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2093,
+   "top_m": 2305,
+   "length_m": 661,
+   "altitude_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "length_source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "seats": 3,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.1,
+   "capacity_pph": 1800,
+   "odh_values": {
+    "base_m": 2093,
+    "top_m": 2305,
+    "length_m": 657
+   },
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-05",
+     "opens": "08:30",
+     "time": "16:15"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-05",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_226"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+   "sources": [
+    "https://www.impianticortina.it/impianti-sci-cortina-seggiovie-tofana-falzarego/",
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_226",
+    "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/"
+   ],
+   "odh_id": "1_226",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-04T06:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Duca d'Aosta – Pomedes",
+   "notes": [
+    "ISTA opening news (impianticortina.it, read 7 Dec 2026): open from Fri 4 Dec 2026, 08:30-16:15; same hours in Open Data Hub"
+   ],
+   "confirm": false,
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_226"
+  },
+  {
+   "num": 25,
+   "name": "Cortina – Col Drusciè",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1215,
+   "top_m": 1769,
+   "length_m": 2105,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_228",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_228",
+   "seats": 70,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.18,
+   "capacity_pph": 1100,
+   "odh_values": null,
+   "opens": "08:15",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "08:15",
+     "time": "16:40"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_228"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_228",
+    "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/"
+   ],
+   "odh_id": "1_228",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-04T06:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Cortina – Col Drusciè",
+   "notes": [
+    "Freccia nel Cielo, stage 1 (Cortina to Col Drusciè, via Colfiere). Official page (freccianelcielo.com, read 7 Dec 2026): first ride 08:15, last descent from Col Drusciè 16:40; season \"begun 4 Dec 2026 to early April 2027\". ODH 08:15-16:40, 4 Dec-4 Apr"
+   ],
+   "confirm": true,
+   "confirm_note": "end of season: official page says \"early April\", ODH 4 Apr; 2025/26 ran to 12 Apr: confirm",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_228"
+  },
+  {
+   "num": 26,
+   "name": "Col Drusciè – Ra Valles",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1770,
+   "top_m": 2463,
+   "length_m": 1494,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_229",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_229",
+   "seats": 80,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.16,
+   "capacity_pph": 1100,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "16:30",
+     "alt_time_odh": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_229"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_229",
+    "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/"
+   ],
+   "odh_id": "1_229",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-05T09:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Col Drusciè – Ra Valles",
+   "notes": [
+    "Freccia nel Cielo, stage 2 (Col Drusciè to Ra Valles). Official page: first ride from Col Drusciè 08:30, last ride from Ra Valles 16:30; ODH says 08:30-16:00 (CONFLICT, 30 min)"
+   ],
+   "confirm": true,
+   "confirm_note": "CONFLICT closing time: official Freccia nel Cielo 16:30 (last ride from Ra Valles) vs ODH/DSS 16:00; ODH shows closed on 7 Dec though lift was announced for 4 Dec; news calls it a \"funicular\" but it is a cable car",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_229"
+  },
+  {
+   "num": 27,
+   "name": "Ra Valles – Cima Tofana",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 2470,
+   "top_m": 3192,
+   "length_m": 1428,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_235",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_235",
+   "seats": 50,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.61,
+   "capacity_pph": 650,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_235",
+    "https://www.freccianelcielo.com/en/what-to-do-in-winter/winter-hours-and-prices/"
+   ],
+   "odh_id": "1_235",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Ra Valles – Cima Tofana",
+   "notes": [
+    "Freccia nel Cielo, stage 3 (Ra Valles to Cima Tofana, top 3192 m ODH; official page 3244 m for the summit). ODH has only a summer schedule (09:00-16:50); the official winter page gives no times. Bergfex notes extra openings on some winter days, weather permitting"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; winter dates/hours not published; runs only on some days (aggregator note, not read at the operator); 3192 m (ODH, lift top station) vs 3244 m (summit on official page)",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_235",
+   "rideDown": true,
+   "rideDown_note": "Builder 8 Dec 2026: no marked piste leaves the 3192 m top station (only the off-piste Canalone), so the cable car must carry skiers down; assumed from the lack of a piste and the cable-car type, not read on the operator page: confirm.",
+   "confirm_fields": [
+    "hours",
+    "rideDown"
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
+  },
+  {
+   "num": 28,
+   "name": "Pian Ra Valles – Bus Tofana",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2211,
+   "top_m": 2750,
+   "length_m": 1156,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_230",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_230",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.08,
+   "capacity_pph": 1530,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-07",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "15:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-07",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_230"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_230",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_230",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_230",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-07T09:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Pian Ra Valles – Bus Tofana",
+   "notes": [
+    "opens Mon 7 Dec 2026 08:30-15:30 per ODH (record changed 7 Dec 09:00); ilnordest listed it for 4 Dec: it opened later"
+   ],
+   "confirm": true,
+   "confirm_note": "opening day conflict: ilnordest said 4 Dec, ODH shows 7 Dec",
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_230"
+  },
+  {
+   "num": 29,
+   "name": "Cacciatori",
+   "sub_area": "Tofana–Socrepes–Pocol",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2456,
+   "top_m": 2612,
+   "length_m": 599,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_231",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_231",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.17,
+   "capacity_pph": 1200,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "opens": "08:30",
+     "time": "15:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_231"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_231",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_231",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_231",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-05T09:00",
+   "key": "cortina-dampezzo:Tofana–Socrepes–Pocol:Cacciatori",
+   "notes": [
+    "ODH: 4 Dec-4 Apr 08:30-15:30 (no. 29); ilnordest listed it for 4 Dec; ODH shows closed on 7 Dec (updated 5 Dec)"
+   ],
+   "confirm": false,
+   "sub_area_research": "Tofana–Socrepes–Pocol",
+   "live_id": "1_231"
+  },
+  {
+   "num": 51,
+   "name": "Faloria",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "cable car",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1226,
+   "top_m": 2120,
+   "length_m": 2519,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_243",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_243",
+   "seats": 45,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.33,
+   "capacity_pph": 600,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "16:20"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_243"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_243",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_243",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_243",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Faloria",
+   "notes": [
+    "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
+   ],
+   "confirm": true,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_243",
+   "confirm_fields": [
+    "season end date"
+   ],
+   "season_end_confirm_source": "Open Data Hub 1_243",
+   "note": "The 2 May season end is the Open Data Hub winter window only (1_243); no operator page states it (unconfirmed)."
+  },
+  {
+   "num": 52,
+   "name": "Tondi di Faloria",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": 2121,
+   "top_m": 2255,
+   "length_m": 634,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_241",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_241",
+   "seats": null,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.07,
+   "capacity_pph": 900,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_241"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_241",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_241",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_241",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Tondi di Faloria",
+   "notes": [
+    "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
+   ],
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_241"
+  },
+  {
+   "num": 54,
+   "name": "Vitelli",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2019,
+   "top_m": 2359,
+   "length_m": 886,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_242",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_242",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.07,
+   "capacity_pph": 2200,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "16:10"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_242"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_242",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_242",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_242",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Vitelli",
+   "notes": [
+    "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
+   ],
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_242"
+  },
+  {
+   "num": 55,
+   "name": "Rio Gere – Pian de Ra Bigontina",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1690,
+   "top_m": 1756,
+   "length_m": 638,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_244",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_244",
+   "seats": 3,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.11,
+   "capacity_pph": 1420,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "15:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_244"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_244",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_244",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_244",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Rio Gere – Pian de Ra Bigontina",
+   "notes": [
+    "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
+   ],
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_244"
+  },
+  {
+   "num": 56,
+   "name": "Pian de Ra Bigontina",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1746,
+   "top_m": 2059,
+   "length_m": 1056,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_245",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_245",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.06,
+   "capacity_pph": 2200,
+   "odh_values": null,
+   "opens": "08:30",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-05-02",
+     "opens": "08:30",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_245"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_245",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_245",
+    "https://www.ilnordest.it/cronaca/inizio-stagione-sci-2026-2027-aperture-impianti-a75ptg68"
+   ],
+   "odh_id": "1_245",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Pian de Ra Bigontina",
+   "notes": [
+    "opens Sat 5 Dec 2026 per ODH and ilnordest (3 Dec 2026); season to 2 May 2027 per ODH"
+   ],
+   "confirm": false,
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_245"
+  },
+  {
+   "num": 57,
+   "name": "Rio Gere – Son Forca",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1691,
+   "top_m": 2224,
+   "length_m": 1782,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_247",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_247",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.1,
+   "capacity_pph": 1200,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_247",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_247"
+   ],
+   "odh_id": "1_247",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-03T18:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Rio Gere – Son Forca",
+   "notes": [
+    "ODH shows only a summer 2026 schedule; open flag false on 7 Dec; second source says it was open in 2025/26 from 5 Dec; \"two chairlifts on the Cristallo\" opened 5 Dec 2026 (ilnordest, not named)"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; two Cristallo chairlifts reportedly opened 5 Dec 2026 (ilnordest, names not given); which ones is not stated",
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_247"
+  },
+  {
+   "num": 59,
+   "name": "Padeon",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 2009,
+   "top_m": 2217,
+   "length_m": 757,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_246",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_246",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.14,
+   "capacity_pph": 2160,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_246",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_246"
+   ],
+   "odh_id": "1_246",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-03T18:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Padeon",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; two Cristallo chairlifts reportedly opened 5 Dec 2026 (ilnordest, names not given); which ones is not stated",
+   "sub_area_research": "Cristallo–Faloria–Mietres",
+   "live_id": "1_246"
+  },
+  {
+   "name": "Cortina Skyline 1 (Son dei Prade – Cianzopè)",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": 1637,
+   "top_m": null,
+   "length_m": 4498,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "seats": 10,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.29,
+   "capacity_pph": 1800,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+    "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia",
+    "https://www.scimagazine.it/?p=21269",
+    "https://cortina.dolomiti.org/it/prenotazioni"
+   ],
+   "odh_id": "1_793997110",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cortina:Cortina Skyline 1 (Son dei Prade – Cianzopè)",
+   "stations": [
+    {
+     "name": "Son dei Prade (Pocol)",
+     "role": "valley",
+     "base": true,
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Cianzopè",
+     "role": "intermediate",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Bai de Dones (5 Torri)",
+     "role": "top",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    }
+   ],
+   "flags_note": "operator contact per listing: impianticortina.it, +39 0436 861263",
+   "notes": [
+    "Cortina Skyline, two gondola sections: I Son dei Prade (Pocol, valley) to Cianzopè (intermediate); II Cianzopè to Bai de Dones (5 Torri, top). 54 cabins x 10, 1100 pph rising to 1800, about 4.5-4.6 km. Leitner GD10 Skyline I+II. Opened for the 2021 World Championships (not new for 2026/27); reopened 23 Dec 2025 after Olympic-year works"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 opening dates or hours published (ODH has no winter schedule); altitudes of the middle station not published; both ways assumed",
+   "sub_area_research": "Cortina Skyline",
+   "live_id": "1_793997110",
+   "num": 85,
+   "osm_id": 1004286463,
+   "rideDown": true,
+   "osm_id_source": "Builder 8 Dec 2026: OSM way 1004286463, matched by its ref 85 and its name",
+   "rideDown_note": "Builder 8 Dec 2026: the Skyline is the link between the Tofana (Pocol) and Cinque Torri-Falzarego sectors, so it must carry skiers both ways (assumed from the link role, not read on an operator page: confirm).",
+   "section_note": "OSM draws the Skyline as two gondola sections; the Open Data Hub has one record (1_793997110, altitudes 1637 m and 1879 m, its two coordinates both lie at Bai de Dones: data-quality flag). The official altitude of the end that is known is used, the other end comes from the terrain.",
+   "confirm_fields": [
+    "hours",
+    "rideDown",
+    "altitudes"
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
+  },
+  {
+   "name": "Cortina Skyline 2 (Cianzopè – Bai de Dones)",
+   "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+   "region": "Veneto",
+   "type": "gondola",
+   "type_letter": "g",
+   "official_type": null,
+   "base_m": null,
+   "top_m": 1879,
+   "length_m": 4498,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "seats": 10,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.29,
+   "capacity_pph": 1800,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+    "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia",
+    "https://www.scimagazine.it/?p=21269",
+    "https://cortina.dolomiti.org/it/prenotazioni"
+   ],
+   "odh_id": "1_793997110",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cortina:Cortina Skyline 2 (Cianzopè – Bai de Dones)",
+   "stations": [
+    {
+     "name": "Son dei Prade (Pocol)",
+     "role": "valley",
+     "base": true,
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Cianzopè",
+     "role": "intermediate",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    },
+    {
+     "name": "Bai de Dones (5 Torri)",
+     "role": "top",
+     "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+    }
+   ],
+   "flags_note": "operator contact per listing: impianticortina.it, +39 0436 861263",
+   "notes": [
+    "Cortina Skyline, two gondola sections: I Son dei Prade (Pocol, valley) to Cianzopè (intermediate); II Cianzopè to Bai de Dones (5 Torri, top). 54 cabins x 10, 1100 pph rising to 1800, about 4.5-4.6 km. Leitner GD10 Skyline I+II. Opened for the 2021 World Championships (not new for 2026/27); reopened 23 Dec 2025 after Olympic-year works"
+   ],
+   "confirm": true,
+   "confirm_note": "no 2026/27 opening dates or hours published (ODH has no winter schedule); altitudes of the middle station not published; both ways assumed",
+   "sub_area_research": "Cortina Skyline",
+   "live_id": "1_793997110",
+   "num": 86,
+   "osm_id": 1004286464,
+   "rideDown": true,
+   "osm_id_source": "Builder 8 Dec 2026: OSM way 1004286464, matched by its ref 86 and its name",
+   "rideDown_note": "Builder 8 Dec 2026: the Skyline is the link between the Tofana (Pocol) and Cinque Torri-Falzarego sectors, so it must carry skiers both ways (assumed from the link role, not read on an operator page: confirm).",
+   "section_note": "OSM draws the Skyline as two gondola sections; the Open Data Hub has one record (1_793997110, altitudes 1637 m and 1879 m, its two coordinates both lie at Bai de Dones: data-quality flag). The official altitude of the end that is known is used, the other end comes from the terrain.",
+   "confirm_fields": [
+    "hours",
+    "rideDown",
+    "altitudes"
+   ],
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed)."
+  }
+ ],
+ "lifts_out_of_scope": [
+  {
+   "num": 61,
+   "name": "Misurina – Col de Varda",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1752,
+   "top_m": 2114,
+   "length_m": 1295,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_250",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_250",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.14,
+   "capacity_pph": 1200,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_250",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_250"
+   ],
+   "odh_id": "1_250",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-03T18:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Misurina – Col de Varda",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Misurina lifts: sub-area membership our grouping; no 2026/27 schedule",
+   "out_of_scope_why": "Misurina side (ODH skiresort pid 101): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  },
+  {
+   "num": 62,
+   "name": "Loita",
+   "sub_area": "Cristallo–Faloria–Mietres",
+   "region": "Veneto",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": 1752,
+   "top_m": 1864,
+   "length_m": 639,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_251",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_251",
+   "seats": null,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.07,
+   "capacity_pph": 720,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_251",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_251"
+   ],
+   "odh_id": "1_251",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-02T18:00",
+   "key": "cortina-dampezzo:Cristallo–Faloria–Mietres:Loita",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Misurina lifts: sub-area membership our grouping; no 2026/27 schedule",
+   "out_of_scope_why": "Misurina side (ODH skiresort pid 101): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  },
+  {
+   "num": 71,
+   "name": "Donariè",
+   "sub_area": "Cortina valley (Tambres–Malón–San Marco)",
+   "region": "Veneto",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": 1049,
+   "top_m": 1150,
+   "length_m": 625,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_252",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_252",
+   "seats": null,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.08,
+   "capacity_pph": 720,
+   "odh_values": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-14",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_252"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_252",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_252"
+   ],
+   "odh_id": "1_252",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cortina:Donariè",
+   "notes": [
+    "Cortina valley lift; ODH season 5 Dec 2026-14 Mar 2027 (shorter than the main area)"
+   ],
+   "confirm": false,
+   "out_of_scope_why": "San Vito di Cadore side (ODH pid 56): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  },
+  {
+   "num": 72,
+   "name": "Tambres",
+   "sub_area": "Cortina valley (Tambres–Malón–San Marco)",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1102,
+   "top_m": 1343,
+   "length_m": 790,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1669905897",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1669905897",
+   "seats": 3,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.09,
+   "capacity_pph": 1800,
+   "odh_values": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-03-14",
+     "opens": "09:00",
+     "time": "16:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1669905897"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1669905897",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1669905897"
+   ],
+   "odh_id": "1_1669905897",
+   "odh_is_open_2026_12_07": true,
+   "odh_last_change": "2026-12-05T06:00",
+   "key": "cortina-dampezzo:Cortina:Tambres",
+   "notes": [
+    "Cortina valley lift; ODH season 5 Dec 2026-14 Mar 2027 (shorter than the main area)"
+   ],
+   "confirm": false,
+   "out_of_scope_why": "San Vito di Cadore side (ODH pid 56): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  },
+  {
+   "num": 73,
+   "name": "San Marco",
+   "sub_area": "Cortina valley (Tambres–Malón–San Marco)",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1247,
+   "top_m": 1584,
+   "length_m": 1153,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_254",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_254",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.14,
+   "capacity_pph": 1200,
+   "odh_values": null,
+   "opens": null,
+   "closes": [],
+   "season": null,
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_254",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_254"
+   ],
+   "odh_id": "1_254",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-03T18:00",
+   "key": "cortina-dampezzo:Cortina:San Marco",
+   "notes": [],
+   "confirm": true,
+   "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; Cortina valley lift; no 2026/27 schedule",
+   "out_of_scope_why": "San Vito di Cadore side (ODH pid 56): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  },
+  {
+   "num": 80,
+   "name": "Taiarezze/Malon",
+   "sub_area": "Cortina valley (Tambres–Malón–San Marco)",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 862,
+   "top_m": 1357,
+   "length_m": 1351,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_255",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_255",
+   "seats": 4,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.11,
+   "capacity_pph": 1200,
+   "odh_values": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-14",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_255"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_255",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_255"
+   ],
+   "odh_id": "1_255",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-03T12:00",
+   "key": "cortina-dampezzo:Cortina:Taiarezze/Malon",
+   "notes": [
+    "Cortina valley lift; ODH season 19 Dec 2026-14 Mar 2027"
+   ],
+   "confirm": false,
+   "out_of_scope_why": "Auronzo side (ODH pid 57): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  },
+  {
+   "num": 82,
+   "name": "Malón",
+   "sub_area": "Cortina valley (Tambres–Malón–San Marco)",
+   "region": "Veneto",
+   "type": "chair",
+   "type_letter": "c",
+   "official_type": null,
+   "base_m": 1351,
+   "top_m": 1589,
+   "length_m": 909,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_257",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_257",
+   "seats": 2,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.12,
+   "capacity_pph": 1200,
+   "odh_values": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-14",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_257"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_257",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_257"
+   ],
+   "odh_id": "1_257",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-03T12:00",
+   "key": "cortina-dampezzo:Cortina:Malón",
+   "notes": [
+    "Cortina valley lift; ODH season 19 Dec 2026-14 Mar 2027"
+   ],
+   "confirm": false,
+   "out_of_scope_why": "Auronzo side (ODH pid 57): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  },
+  {
+   "num": 84,
+   "name": "Ansiei",
+   "sub_area": "Cortina valley (Tambres–Malón–San Marco)",
+   "region": "Veneto",
+   "type": "drag",
+   "type_letter": "s",
+   "official_type": null,
+   "base_m": 862,
+   "top_m": 901,
+   "length_m": 215,
+   "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_258",
+   "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_258",
+   "seats": null,
+   "ride_min": null,
+   "odh_ride_raw_hours": 0.02,
+   "capacity_pph": 720,
+   "odh_values": null,
+   "opens": "09:00",
+   "closes": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-03-14",
+     "opens": "09:00",
+     "time": "16:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_258"
+   },
+   "closed": [],
+   "last_ascent": null,
+   "new_2026_27": false,
+   "replaces": null,
+   "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_258",
+   "sources": [
+    "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_258"
+   ],
+   "odh_id": "1_258",
+   "odh_is_open_2026_12_07": false,
+   "odh_last_change": "2026-12-03T12:00",
+   "key": "cortina-dampezzo:Cortina:Ansiei",
+   "notes": [
+    "Cortina valley lift; ODH season 19 Dec 2026-14 Mar 2027"
+   ],
+   "confirm": false,
+   "out_of_scope_why": "Auronzo side (ODH pid 57): not one of Cortina d'Ampezzo's own areas (Lead decision on owner question A9, 8 Dec 2026)"
+  }
+ ],
+ "builder_edits": [
+  "Builder 8 Dec 2026: 8 lifts of the Misurina, San Vito and Auronzo sides moved to lifts_out_of_scope (owner question A9); sub_area = the four sector names of region.json (old value in sub_area_research; Cortina Skyline goes under Cinque Torri-Falzarego-Lagazuoi); live_id = odh_id.",
+  "Builder 8 Dec 2026: Cortina Skyline split into the two OSM sections (rows 85 and 86, same live_id), rideDown true, altitudes of the unknown ends from the terrain.",
+  "Builder 8 Dec 2026: Ra Valles - Cima Tofana rideDown true (summit has no piste)."
+ ],
+ "skyline_original": {
+  "num": 85,
+  "name": "Cortina Skyline",
+  "sub_area": "Cinque Torri–Falzarego–Lagazuoi",
+  "region": "Veneto",
+  "type": "gondola",
+  "type_letter": "g",
+  "official_type": null,
+  "base_m": 1637,
+  "top_m": 1879,
+  "length_m": 4498,
+  "altitude_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+  "length_source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+  "seats": 10,
+  "ride_min": null,
+  "odh_ride_raw_hours": 0.29,
+  "capacity_pph": 1800,
+  "odh_values": null,
+  "opens": null,
+  "closes": [],
+  "season": null,
+  "closed": [],
+  "last_ascent": null,
+  "new_2026_27": false,
+  "replaces": null,
+  "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+  "sources": [
+   "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_793997110",
+   "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia",
+   "https://www.scimagazine.it/?p=21269",
+   "https://cortina.dolomiti.org/it/prenotazioni"
+  ],
+  "odh_id": "1_793997110",
+  "odh_is_open_2026_12_07": false,
+  "odh_last_change": "2026-12-02T18:00",
+  "key": "cortina-dampezzo:Cortina:Cortina Skyline",
+  "stations": [
+   {
+    "name": "Son dei Prade (Pocol)",
+    "role": "valley",
+    "base": true,
+    "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+   },
+   {
+    "name": "Cianzopè",
+    "role": "intermediate",
+    "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+   },
+   {
+    "name": "Bai de Dones (5 Torri)",
+    "role": "top",
+    "source": "https://www.visitdolomitibellunesi.com/en/pois/park-skyline-cabinovia"
+   }
+  ],
+  "flags_note": "operator contact per listing: impianticortina.it, +39 0436 861263",
+  "notes": [
+   "Cortina Skyline, two gondola sections: I Son dei Prade (Pocol, valley) to Cianzopè (intermediate); II Cianzopè to Bai de Dones (5 Torri, top). 54 cabins x 10, 1100 pph rising to 1800, about 4.5-4.6 km. Leitner GD10 Skyline I+II. Opened for the 2021 World Championships (not new for 2026/27); reopened 23 Dec 2025 after Olympic-year works"
+  ],
+  "confirm": true,
+  "confirm_note": "no 2026/27 winter schedule published yet (Open Data Hub record has none as of 7 Dec 2026): hours and season left null; no winter 2026/27 dates or hours anywhere (ODH has the summer schedule only; ISTA news and ilnordest do not mention it); base 1637 / top 1879 m and 4498 m length are ODH, tourism page says nearly 4.6 km about 15 min; owner brief calls it \"new, 2026 Olympics\" but it dates from 2021; sections not listed separately in ODH",
+  "sub_area_research": "Cortina Skyline",
+  "live_id": "1_793997110"
+ }
+}

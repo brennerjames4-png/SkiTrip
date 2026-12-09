@@ -1,0 +1,1382 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Soldeu gondola",
+   "no": null,
+   "bottom": 1818,
+   "top": 2258,
+   "minutes": 5.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Canillo",
+   "no": null,
+   "bottom": 1548,
+   "top": 2065,
+   "minutes": 6.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Solana TSD6",
+   "no": null,
+   "bottom": 2120,
+   "top": 2465,
+   "minutes": 8.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Tosa Espiolets",
+   "no": null,
+   "bottom": 2076,
+   "top": 2462,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Llosada TSD6",
+   "no": null,
+   "bottom": 2071,
+   "top": 2553,
+   "minutes": 8.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Assaladors",
+   "no": null,
+   "bottom": 2274,
+   "top": 2550,
+   "minutes": 6.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Solanelles",
+   "no": null,
+   "bottom": 2274,
+   "top": 2499,
+   "minutes": 4.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Soldeu TSD6",
+   "no": null,
+   "bottom": 1818,
+   "top": 2261,
+   "minutes": 5.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Bassots",
+   "no": null,
+   "bottom": 2254,
+   "top": 2268,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Llac del Cubil TSF4",
+   "no": null,
+   "bottom": 2265,
+   "top": 2464,
+   "minutes": 3.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Cubil",
+   "no": null,
+   "bottom": 2108,
+   "top": 2455,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Coma Blanca",
+   "no": null,
+   "bottom": 2110,
+   "top": 2381,
+   "minutes": 6.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pic Blanc",
+   "no": null,
+   "bottom": 2107,
+   "top": 2623,
+   "minutes": 10.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pla de les Pedres Soldeu",
+   "no": null,
+   "bottom": 2121,
+   "top": 2494,
+   "minutes": 8.4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pla de les Pedres Encamp",
+   "no": null,
+   "bottom": 1960,
+   "top": 2500,
+   "minutes": 11.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Escola",
+   "no": null,
+   "bottom": 2246,
+   "top": 2274,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Tarter TC10",
+   "no": null,
+   "bottom": 1675,
+   "top": 2080,
+   "minutes": 4.5,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Tarter TSD4",
+   "no": null,
+   "bottom": 1698,
+   "top": 2129,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Enradort",
+   "no": null,
+   "bottom": 2265,
+   "top": 2446,
+   "minutes": 5.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Portella",
+   "no": null,
+   "bottom": 1977,
+   "top": 2453,
+   "minutes": 6.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Júnior Canillo",
+   "no": null,
+   "bottom": 1975,
+   "top": 2041,
+   "minutes": 1.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Llosada TK",
+   "no": null,
+   "bottom": 2381,
+   "top": 2552,
+   "minutes": 4.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Clots",
+   "no": null,
+   "bottom": 2383,
+   "top": 2453,
+   "minutes": 3.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Colibrí",
+   "no": null,
+   "bottom": 2385,
+   "top": 2503,
+   "minutes": 2.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Espiolets TK",
+   "no": null,
+   "bottom": 2208,
+   "top": 2272,
+   "minutes": 2.1,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Font Roges",
+   "no": null,
+   "bottom": 2077,
+   "top": 2332,
+   "minutes": 5.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pi de Migdia",
+   "no": null,
+   "bottom": 2036,
+   "top": 2146,
+   "minutes": 3.4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Riba TSF2",
+   "no": null,
+   "bottom": 2037,
+   "top": 2080,
+   "minutes": 1.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Funicamp 1",
+   "no": null,
+   "bottom": 1330,
+   "top": 2090,
+   "minutes": 12.7,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null,
+    "note": "opens with the ski area; first ride on 5 Dec 2026 per the operator's partial-opening news (Encamp/Funicamp joins the skiable area on Saturday 5 Dec, weather permitting)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Solana TSF4",
+   "no": null,
+   "bottom": 2117,
+   "top": 2275,
+   "minutes": 4.3,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Pas de la Casa",
+   "no": null,
+   "bottom": 2114,
+   "top": 2529,
+   "minutes": 8.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Font Negre",
+   "no": null,
+   "bottom": 2122,
+   "top": 2599,
+   "minutes": 7.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Coma III",
+   "no": null,
+   "bottom": 2382,
+   "top": 2465,
+   "minutes": 3.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Les Antenes",
+   "no": null,
+   "bottom": 2121,
+   "top": 2520,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Montmalús",
+   "no": null,
+   "bottom": 2153,
+   "top": 2386,
+   "minutes": 5.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Clot",
+   "no": null,
+   "bottom": 2150,
+   "top": 2180,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Xavi",
+   "no": null,
+   "bottom": 2109,
+   "top": 2187,
+   "minutes": 2.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Costa Rodona",
+   "no": null,
+   "bottom": 2221,
+   "top": 2530,
+   "minutes": 4.4,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Coll dels Isards",
+   "no": null,
+   "bottom": 2148,
+   "top": 2293,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Encampadana",
+   "no": null,
+   "bottom": 2421,
+   "top": 2484,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Llac del Cubil TK",
+   "no": null,
+   "bottom": 2264,
+   "top": 2462,
+   "minutes": 4.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Solana TLC",
+   "no": null,
+   "bottom": 2125,
+   "top": 2126,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pessons",
+   "no": null,
+   "bottom": 2106,
+   "top": 2130,
+   "minutes": 1.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Forn",
+   "no": null,
+   "bottom": 2027,
+   "top": 2043,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Riba TK",
+   "no": null,
+   "bottom": 2046,
+   "top": 2072,
+   "minutes": 1.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Peretol",
+   "no": null,
+   "bottom": 1934,
+   "top": 1961,
+   "minutes": 1.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pessons II",
+   "no": null,
+   "bottom": 2103,
+   "top": 2127,
+   "minutes": 1.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Cortals",
+   "no": null,
+   "bottom": 2488,
+   "top": 2498,
+   "minutes": 1.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Cortals II",
+   "no": null,
+   "bottom": 2457,
+   "top": 2488,
+   "minutes": 1.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Planell de la Font",
+   "no": null,
+   "bottom": 2068,
+   "top": 2329,
+   "minutes": 4.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Els Pioners",
+   "no": null,
+   "bottom": 2114,
+   "top": 2144,
+   "minutes": 1.9,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pic Negre",
+   "no": null,
+   "bottom": 2272,
+   "top": 2464,
+   "minutes": 5.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Cortals III",
+   "no": null,
+   "bottom": 2385,
+   "top": 2459,
+   "minutes": 2.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Moretó",
+   "no": null,
+   "bottom": 2109,
+   "top": 2132,
+   "minutes": 1.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Valira",
+   "no": null,
+   "bottom": 2038,
+   "top": 2078,
+   "minutes": 2.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Gall de Bosc TK",
+   "no": null,
+   "bottom": 2246,
+   "top": 2266,
+   "minutes": 1.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Riberal I",
+   "no": null,
+   "bottom": 2528,
+   "top": 2533,
+   "minutes": 0.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Gall de Bosc TLC",
+   "no": null,
+   "bottom": 2236,
+   "top": 2240,
+   "minutes": 1.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Les Abelletes TK",
+   "no": null,
+   "bottom": 2156,
+   "top": 2173,
+   "minutes": 1.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Bordes",
+   "no": null,
+   "bottom": 1950,
+   "top": 1976,
+   "minutes": 1.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Seig",
+   "no": null,
+   "bottom": 2212,
+   "top": 2481,
+   "minutes": 4.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Refugi",
+   "no": null,
+   "bottom": 2064,
+   "top": 2072,
+   "minutes": 1.1,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "note": "operator season 4 Dec 2026 - 4 Apr 2027, weather permitting; opening is phased (see flags.phased_opening)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs"
+   ]
+  },
+  {
+   "n": "Funicamp 2",
+   "no": null,
+   "bottom": 2090,
+   "top": 2502,
+   "minutes": 8.8,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": null,
+    "to": null,
+    "note": "opens with the ski area; first ride on 5 Dec 2026 per the operator's partial-opening news (Encamp/Funicamp joins the skiable area on Saturday 5 Dec, weather permitting)"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  }
+ ]
+}

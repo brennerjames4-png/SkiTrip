@@ -1,0 +1,1288 @@
+{
+ "area": "zell-am-see-kaprun",
+ "checked": "2026-12-07",
+ "method": "Operator lists: kitzsteinhorn.at winter huts page (18 venues, with altitudes) and hours page; schmitten.at huts list (names only) and mountain-hut guide; zellamsee-kaprun.com ski-huts list (38 entries, pages 1-5: phones, address, dated hours); skiresort.com for Schmitten altitudes and sites. Coordinates left null on every row (OSM API/Nominatim budget; builder fills from OSM). zellamsee-kaprun.com hours are from the tourism database, not the hut: all Schmitten hours marked or to call ahead. Altitudes only where an operator or skiresort gives them.",
+ "piste_map_hut_icons": {
+  "checked": false,
+  "note": "Official piste map not opened; on_official_map null for every row."
+ },
+ "huts": [
+  {
+   "name": "Gipfel Restaurant (Gipfelwelt 3000)",
+   "sub_area": "Kitzsteinhorn",
+   "lat": 47.189099,
+   "lon": 12.685082,
+   "ele_m": 3029,
+   "hours": "Daily 9:15-15:00, year-round (kitzsteinhorn.at hours page); zellamsee-kaprun.com lists 9:00-15:00. Weather dependent.",
+   "phone": null,
+   "website": null,
+   "apres": null,
+   "note": "Salzburg's highest restaurant at the Gipfelwelt 3000 summit station (3,029 m); free with a lift pass.",
+   "near": "Gipfelbahn mountain station",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/-gipfel-restaurant-r18",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2"
+   ],
+   "coord_source": "OpenStreetMap node/310153455 \"Gipfelrestaurant\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Hours 9:15 (operator) vs 9:00 (zellamsee-kaprun.com)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "phone",
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Gipfelbahn, 17 m), by map position"
+  },
+  {
+   "name": "ICE CAMP Snack Bar & Sun Deck",
+   "sub_area": "Kitzsteinhorn",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2600,
+   "hours": "No hours published. Operator page says the snack bar reopens in winter 2027 and ICE CAMP opens in January (no date). Snacks and drinks served at the Sun Deck before ICE CAMP opens.",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Igloo village (ICE CAMP) with a sun deck and lounge music, above the Alpincenter. Own season: confirm dates.",
+   "near": "Above the Alpincenter, ICE CAMP trail",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/ice-camp-snack-bar-r76",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/ice-camp-snack-bar-r76",
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "phone",
+    "apres",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at"
+  },
+  {
+   "name": "Gletschermühle Restaurant",
+   "sub_area": "Kitzsteinhorn",
+   "lat": 47.20881,
+   "lon": 12.689695,
+   "ele_m": 2450,
+   "hours": "Daily 8:30-16:00, 22 Oct 2026 - 2 May 2027 (zellamsee-kaprun.com); operator: 8:30-16:00 winter season.",
+   "phone": "+43 6547 8621",
+   "website": null,
+   "apres": null,
+   "note": "Glacier restaurant next to the Alpincenter.",
+   "near": "Alpincenter, glacier plateau",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/gletschermuhle-restaurant-r70",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4"
+   ],
+   "coord_source": "OpenStreetMap node/310153458 \"Gletschermühle\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Gletscherjet 2, 40 m), by map position"
+  },
+  {
+   "name": "Alpincenter Restaurant",
+   "sub_area": "Kitzsteinhorn",
+   "lat": 47.208283,
+   "lon": 12.689495,
+   "ele_m": 2450,
+   "hours": "Daily 8:30-16:00, 10 Oct 2026 - 23 May 2027 (zellamsee-kaprun.com); operator: 8:30-16:00 winter season.",
+   "phone": "+43 6547 8621",
+   "website": null,
+   "apres": null,
+   "note": "Main restaurant at the Alpincenter, top of Gletscherjet 2.",
+   "near": "Alpincenter",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/alpincenter-restaurant-r71",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": "OpenStreetMap node/310153457 \"Alpincenter\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Gipfelbahn, 77 m), by map position"
+  },
+  {
+   "name": "Skyline Bar",
+   "sub_area": "Kitzsteinhorn",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2450,
+   "hours": "Daily 9:00-16:00, 10 Oct 2026 - 2 May 2027 (zellamsee-kaprun.com); operator: 8:30-16:00 winter season.",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Bar at the Alpincenter; marked apres because it is a bar, not confirmed.",
+   "near": "Alpincenter",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/skyline-bar-r69",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4"
+   ],
+   "coord_source": null,
+   "conflicts": [
+    "Opens 9:00 (zellamsee-kaprun.com) vs 8:30 (operator)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "apres",
+    "phone",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at"
+  },
+  {
+   "name": "Parasol Umbrella Bar (Schirmbar)",
+   "sub_area": "Kitzsteinhorn",
+   "lat": null,
+   "lon": null,
+   "ele_m": 2450,
+   "hours": "Daily 9:00-16:00, 15 Nov 2026 - 1 May 2027 (zellamsee-kaprun.com only).",
+   "phone": null,
+   "website": null,
+   "apres": true,
+   "note": "Umbrella bar on the Alpincenter terrace.",
+   "near": "Alpincenter terrace",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/parasol-umbrella-bar-r72",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "apres",
+    "phone",
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at"
+  },
+  {
+   "name": "Krefelder Hütte",
+   "sub_area": "Kitzsteinhorn",
+   "lat": 47.211923,
+   "lon": 12.696404,
+   "ele_m": 2300,
+   "hours": "Daily 8:00-16:00, 15 Nov 2026 - 25 Apr 2027 (zellamsee-kaprun.com only; operator lists no hours).",
+   "phone": "+43 664 5444726",
+   "website": null,
+   "apres": null,
+   "note": "Hut at 2,300 m on the Kitzsteinhorn.",
+   "near": "Kitzsteinhorn, Langwied side",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/krefelder-hutte-r73",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": "OpenStreetMap way/217894316 \"Krefelder Hütte\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Gletscherjet 2, 280 m), by map position"
+  },
+  {
+   "name": "Häuslalm",
+   "sub_area": "Kitzsteinhorn",
+   "lat": 47.220534,
+   "lon": 12.698529,
+   "ele_m": 1976,
+   "hours": "Daily 9:00-16:00, 27 Nov 2026 - 2 May 2027 (zellamsee-kaprun.com only; operator lists no hours).",
+   "phone": "+43 6547 8294",
+   "website": null,
+   "apres": null,
+   "note": "Hut at 1,976 m, Langwied area. zellamsee-kaprun.com gives address as Gletscherjet 1 mountain station.",
+   "near": "Langwied / Gletscherjet 1 mountain station",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/hauslalm-r74",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2"
+   ],
+   "coord_source": "OpenStreetMap node/298231625 \"Häuslalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Operator says Langwied; address says Gletscherjet 1 mountain station."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Panoramabahn, 53 m), by map position"
+  },
+  {
+   "name": "kitz900m",
+   "sub_area": "Kitzsteinhorn",
+   "lat": 47.229517,
+   "lon": 12.726093,
+   "ele_m": 911,
+   "hours": "Daily 8:15-17:00, 17 Oct 2026 - 15 May 2027 (zellamsee-kaprun.com); operator: 8:00-17:00 winter season.",
+   "phone": "+43 6547 8621257",
+   "website": null,
+   "apres": null,
+   "note": "Restaurant at the Gletscherjet 1 valley station (911 m). Valley base, kept as a mountain row because operator lists it as a hut.",
+   "near": "Gletscherjet 1 valley station",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/kitz900m-r17",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": "OpenStreetMap node/1567035722 \"Kitz900m\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Opens 8:15 vs 8:00."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Panoramabahn, 44 m), by map position"
+  },
+  {
+   "name": "Glocknerblick",
+   "sub_area": "Maiskogel",
+   "lat": 47.255532,
+   "lon": 12.717336,
+   "ele_m": 1675,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 664 8206000",
+   "website": null,
+   "apres": null,
+   "note": "Hut on the Maiskogel, 1,675 m.",
+   "near": "Maiskogel",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/glocknerblick-r77",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2"
+   ],
+   "coord_source": "OpenStreetMap way/38873434 \"Glocknerblick\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Almbahn, 176 m), by map position"
+  },
+  {
+   "name": "Sauloch Alm",
+   "sub_area": "Maiskogel",
+   "lat": 47.25826,
+   "lon": 12.714881,
+   "ele_m": 1560,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 699 17219108",
+   "website": null,
+   "apres": null,
+   "note": "Next to the MK Maiskogelbahn top station.",
+   "near": "MK Maiskogelbahn mountain station",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/sauloch-alm-r79",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4"
+   ],
+   "coord_source": "OpenStreetMap node/1209817466 \"Saulochalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (MK Maiskogelbahn, 44 m), by map position"
+  },
+  {
+   "name": "Maiskogel Alm Ranch",
+   "sub_area": "Maiskogel",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1545,
+   "hours": "Tue-Sun 9:30-16:30, 5 Dec 2026 - 29 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 676 5275740",
+   "website": null,
+   "apres": null,
+   "note": "Hut near the Maiskogel top station.",
+   "near": "Maiskogel top station",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/maiskogel-alm-ranch-r78",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at"
+  },
+  {
+   "name": "Berggasthof Stangerbauer",
+   "sub_area": "Maiskogel",
+   "lat": 47.269255,
+   "lon": 12.734087,
+   "ele_m": 1100,
+   "hours": "Mon and Wed-Sun 11:00-19:00, 15 Dec 2026 - 1 Apr 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6547 8804",
+   "website": null,
+   "apres": null,
+   "note": "Farm inn on the Maiskogel, 1,100 m.",
+   "near": "Maiskogel, Kaprun side",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/berggasthof-stangerbauer-r81",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4"
+   ],
+   "coord_source": "OpenStreetMap node/7700478758 \"Gasthaus & Jausenstation Stangerbauer\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (MK Maiskogelbahn, 42 m), by map position"
+  },
+  {
+   "name": "Eisbär Bar",
+   "sub_area": "Maiskogel",
+   "lat": 47.27039,
+   "lon": 12.739877,
+   "ele_m": 1040,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 664 5466820",
+   "website": null,
+   "apres": true,
+   "note": "Bar at slope 33 on the Maiskogel. Marked apres because it is a bar; not confirmed.",
+   "near": "Maiskogel slope 33",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/eisbar-bar-r82",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2"
+   ],
+   "coord_source": "OpenStreetMap node/9410036720 \"Eisbär Bar\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "apres",
+    "website",
+    "lat",
+    "lon",
+    "altitude"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (MK Maiskogelbahn, 71 m), by map position",
+   "ele_note": "Published 1040 m (kitzsteinhorn.at); the position (OSM) is 999 m on the BEV laser model: the card shows the published value. Not confirmed."
+  },
+  {
+   "name": "Zaglgut",
+   "sub_area": "Maiskogel",
+   "lat": null,
+   "lon": null,
+   "ele_m": 950,
+   "hours": "Daily, 4 Dec 2026 - 29 Mar 2027, three sittings 7:30-10:30, 12:00-16:00, 18:00-21:00 (zellamsee-kaprun.com).",
+   "phone": "+43 6547 70200",
+   "website": null,
+   "apres": null,
+   "note": "Farm restaurant on the Maiskogel, 950 m.",
+   "near": "Maiskogel, Kaprun",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/zaglgut-r15676",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=5"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at"
+  },
+  {
+   "name": "Jausenstation Unteraigen",
+   "sub_area": "Maiskogel",
+   "lat": 47.272816,
+   "lon": 12.750871,
+   "ele_m": 860,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 6547 7277",
+   "website": null,
+   "apres": null,
+   "note": "Snack station on the Maiskogel, 860 m.",
+   "near": "Maiskogel, Kaprun",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/jausenstation-unteraigen-r80",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=5"
+   ],
+   "coord_source": "OpenStreetMap way/38969737 \"Jausenstation Unteraigen\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (MK Maiskogelbahn, 153 m), by map position"
+  },
+  {
+   "name": "Maisi Alm",
+   "sub_area": "Maiskogel",
+   "lat": 47.274241,
+   "lon": 12.757032,
+   "ele_m": 768,
+   "hours": "Daily 9:00-17:00, year-round (operator); zellamsee-kaprun.com: 8:00-19:00.",
+   "phone": "+43 6547 8621160",
+   "website": null,
+   "apres": null,
+   "note": "At the MK Maiskogelbahn valley station in Kaprun (768 m).",
+   "near": "MK Maiskogelbahn valley station",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/maisi-alm-r56",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": "OpenStreetMap node/12556344914 \"Maisi Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Hours 9:00-17:00 (operator) vs 8:00-19:00 (zellamsee-kaprun.com)."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (MK Maiskogelbahn, 62 m), by map position"
+  },
+  {
+   "name": "Christl's Alm",
+   "sub_area": "Maiskogel",
+   "lat": null,
+   "lon": null,
+   "ele_m": 768,
+   "hours": "Opening hours not published for this season: call ahead. Lechnerberg beginners' area opens about 18 Dec (operator).",
+   "phone": "+43 664 3933931",
+   "website": null,
+   "apres": null,
+   "note": "Hut at the Lechnerberg beginners' area, Kaprun.",
+   "near": "Lechnerberg beginners' area",
+   "on_official_map": null,
+   "source": "https://www.kitzsteinhorn.at/en/winter/huts-restaurants/christl-s-alm-r57",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "kitzsteinhorn.at"
+  },
+  {
+   "name": "Berghotel Schmittenhöhe & Genussalm",
+   "sub_area": "Schmittenhöhe",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Daily 9:00-16:30, 11 Dec 2026 - 28 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6542 72489",
+   "website": null,
+   "apres": null,
+   "note": "Summit hotel restaurant with a large sun terrace; schmitten.at photo caption calls it Berghotel SchnapsHans, probably the same venue (SchnapsHans Alm listed as apres).",
+   "near": "Schmittenhöhebahn mountain station",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Berghotel-Schmittenhohe-Genussalm_g_304",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+    "https://www.schmitten.at/en/Magazine/Mountain-hut-guide-for-the-Schmittenhohe_bba_358"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "apres",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null
+  },
+  {
+   "name": "Das Panorama",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.324185,
+   "lon": 12.736046,
+   "ele_m": 1900,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 6542 789227",
+   "website": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Das-Panorama_g_318",
+   "apres": true,
+   "note": "Hub restaurant at the trassXpress / Areitbahn mountain station: self-service, table service, lounge and apres bar (schirmBAR, wunderBAR).",
+   "near": "trassXpress mountain station",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Das-Panorama_g_318",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap way/259246043 \"Das Panorama\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Address Aufhausen 279, Piesendorf."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "skiresort.com",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Areitbahn III, 26 m), by map position"
+  },
+  {
+   "name": "Franzl",
+   "sub_area": "Schmittenhöhe",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1900,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 6542 789227",
+   "website": "https://www.schmitten.at/de/kulinarik/franzl_g4053",
+   "apres": null,
+   "note": "Table-service restaurant with lounge bar at the Panorama building (trassXpress). Phone is the same as Das Panorama.",
+   "near": "trassXpress mountain station",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Franzl_g_308",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "apres",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "skiresort.com"
+  },
+  {
+   "name": "AreitAlm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.30689,
+   "lon": 12.766887,
+   "ele_m": 1400,
+   "hours": "Daily 9:00-16:00, 5 Dec 2026 - 29 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6542 57177",
+   "website": "https://www.dieareitalm.at/",
+   "apres": null,
+   "note": "Restaurant with sun terrace, self-service and wine vinotheque at the areitXpress mountain station.",
+   "near": "areitXpress mountain station",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/AreitAlm_g_302",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts"
+   ],
+   "coord_source": "OpenStreetMap way/259259148 \"Areitalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "ele_source": "skiresort.com",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Areitbahn II, 45 m), by map position"
+  },
+  {
+   "name": "AreitLounge",
+   "sub_area": "Schmittenhöhe",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1400,
+   "hours": "Daily 9:00-17:00, 14 Dec 2026 - 29 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6542 57177",
+   "website": "https://www.schmitten.at/de/kulinarik/areitlounge_g3337",
+   "apres": true,
+   "note": "Lounge with open fireplace and sun terrace at the areitXpress mountain station. Apres flag unconfirmed.",
+   "near": "areitXpress mountain station",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/AreitLounge_g_303",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "apres",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "skiresort.com"
+  },
+  {
+   "name": "Cabrio (Après-Ski-Bar)",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.300513,
+   "lon": 12.789276,
+   "ele_m": null,
+   "hours": "Daily 10:00-20:00, 4 Dec 2026 - 30 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6542 789224",
+   "website": null,
+   "apres": true,
+   "note": "Cafe / apres bar at the areitXpress, listed as an apres venue by schmitten.at.",
+   "near": "areitXpress",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Cabrio_g_307",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+    "https://www.schmitten.at/en/Magazine/Mountain-hut-guide-for-the-Schmittenhohe_bba_358"
+   ],
+   "coord_source": "OpenStreetMap way/554000091 \"Cabrio\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (areitXpress, 87 m), by map position"
+  },
+  {
+   "name": "Häferl (Häferl & The Base 939)",
+   "sub_area": "Schmittenhöhe",
+   "lat": null,
+   "lon": null,
+   "ele_m": null,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 6542 789222",
+   "website": null,
+   "apres": true,
+   "note": "Restaurant and cafe at the Sonnenalmbahn base; schmitten.at lists Häferl & The Base 939 as an apres venue. Valley base: may belong in the village handoff.",
+   "near": "Sonnenalmbahn",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Haferl_g_312",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2",
+    "https://www.schmitten.at/en/Magazine/Mountain-hut-guide-for-the-Schmittenhohe_bba_358"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null
+  },
+  {
+   "name": "Sonnkogel Restaurant",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.343985,
+   "lon": 12.755352,
+   "ele_m": null,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 6542 789223",
+   "website": null,
+   "apres": null,
+   "note": "Gourmet-station restaurant at the Sonnenalmbahn.",
+   "near": "Sonnenalmbahn",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Sonnkogel-Restaurant_g_324",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4"
+   ],
+   "coord_source": "OpenStreetMap node/661044755 \"Sonnkogel Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Sonnkogelbahn, 19 m), by map position"
+  },
+  {
+   "name": "Blaickner's Sonnalm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.335849,
+   "lon": 12.766062,
+   "ele_m": null,
+   "hours": "Daily 8:30-16:30, 12 Dec 2026 - 4 Apr 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6542 73262",
+   "website": null,
+   "apres": null,
+   "note": "Hut on the Sonnalm.",
+   "near": "Sonnenalmbahn",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts"
+   ],
+   "coord_source": "OpenStreetMap node/5483546769 \"Blaickner\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Hochmaisbahn, 41 m), by map position"
+  },
+  {
+   "name": "Jaga Alm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.330879,
+   "lon": 12.776791,
+   "ele_m": null,
+   "hours": "Daily 8:00-21:00, 18 Dec 2026 - 28 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6542 72969",
+   "website": null,
+   "apres": null,
+   "note": "Restaurant at Sonnalmweg; open into the evening.",
+   "near": "Sonnalm area",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4"
+   ],
+   "coord_source": "OpenStreetMap way/181013496 \"Jaga-Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "website",
+    "near",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Sonnenalmbahn, 512 m), by map position"
+  },
+  {
+   "name": "Schmiedhof Alm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.34422,
+   "lon": 12.766094,
+   "ele_m": 1720,
+   "hours": "Daily 9:00-16:30, 11 Dec 2026 - 28 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 664 1826290",
+   "website": "https://www.schmiedhofalm.at/",
+   "apres": null,
+   "note": "Hut at the Hochmaisbahn. Breakfast on opening days on reservation.",
+   "near": "Hochmaisbahn",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants/Schmiedhof-Alm_g_321",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4",
+    "https://www.schmitten.at/en/Schmiedhof-Alm_g_321"
+   ],
+   "coord_source": "OpenStreetMap way/181017226 \"Schmiedhofalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "lat",
+    "lon"
+   ],
+   "ele_source": "skiresort.com",
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Schmiedhoflift, 133 m), by map position"
+  },
+  {
+   "name": "Eder Hütte",
+   "sub_area": "Schmittenhöhe",
+   "lat": null,
+   "lon": null,
+   "ele_m": 1800,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 6542 5317513",
+   "website": "https://www.eder-huette.at/",
+   "apres": null,
+   "note": "Hut at the Kapellenbahn (opened 2016/17).",
+   "near": "Kapellenbahn",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/test-result/gastronomy/"
+   ],
+   "coord_source": null,
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "hours",
+    "lat",
+    "lon"
+   ],
+   "ele_source": "skiresort.com"
+  },
+  {
+   "name": "Breiteckalm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.322047,
+   "lon": 12.744819,
+   "ele_m": null,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 6542 73419",
+   "website": null,
+   "apres": true,
+   "note": "Hut at the Breiteckbahn with umbrella bar and sun terrace; schmitten.at lists it as an apres venue. Skiresort links a test.breiteckalm.at address: not used as website.",
+   "near": "Breiteckbahn",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap node/440712913 \"Breiteckalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Breiteckbahn, 158 m), by map position"
+  },
+  {
+   "name": "Pinzgauer Hütte",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.322862,
+   "lon": 12.719105,
+   "ele_m": null,
+   "hours": "Daily 9:00-17:00, 13 Dec 2026 - 29 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6549 7861",
+   "website": null,
+   "apres": null,
+   "note": "Hut 'Nr. 145 auf der Schmittenhöhe'.",
+   "near": "Schmittenhöhe",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3"
+   ],
+   "coord_source": "OpenStreetMap way/259246373 \"Pinzgauer Hütte\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Hahnkopflift, 594 m), by map position"
+  },
+  {
+   "name": "Bergrestaurant Glockneralm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.367423,
+   "lon": 12.726327,
+   "ele_m": null,
+   "hours": "Winter daily 11:00-16:30, 5 Dec 2026 - 29 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 664 2083890",
+   "website": null,
+   "apres": null,
+   "note": "Newer mountain restaurant near the Drachenpark.",
+   "near": "Drachenpark",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+    "https://www.zellamsee-kaprun.com/en/poi/bergrestaurant-glockneralm~8940"
+   ],
+   "coord_source": "OpenStreetMap node/10255515834 \"Bergrestaurant\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (zellamseeXpress I (Viehhofen - Winkelstation), 386 m), by map position"
+  },
+  {
+   "name": "Ebenbergalm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.318044,
+   "lon": 12.789199,
+   "ele_m": null,
+   "hours": "Wed-Mon 10:00-16:00 per zellamsee-kaprun.com; Tuesday not listed. Date range shown (15 Dec 2026 - 15 Dec 2027) looks like a year-long default.",
+   "phone": "+43 699 11552241",
+   "website": null,
+   "apres": null,
+   "note": "Hut on the Schmitten.",
+   "near": "Schmitten",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2"
+   ],
+   "coord_source": "OpenStreetMap way/181087812 \"Ebenbergalm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [
+    "Source shows a 12-month date range, not winter hours."
+   ],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "hours",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Ebenbergbahn, 311 m), by map position"
+  },
+  {
+   "name": "Kettingalm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.327506,
+   "lon": 12.728472,
+   "ele_m": null,
+   "hours": "Daily 9:00-16:00, 5 Dec 2026 - 29 Mar 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 664 3503510",
+   "website": null,
+   "apres": null,
+   "note": "On schmitten.at list; address Viehofen 68, so probably on the Viehhofen side: confirm it is on the Schmitten slopes.",
+   "near": "Viehhofen side",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=3",
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants"
+   ],
+   "coord_source": "OpenStreetMap way/189119292 \"Ketting Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "near",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Hahnkopflift, 111 m), by map position"
+  },
+  {
+   "name": "Hochzeller Alm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.332273,
+   "lon": 12.738484,
+   "ele_m": null,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 664 3410450",
+   "website": null,
+   "apres": null,
+   "note": "On schmitten.at list; address Viehhofen 101, confirm it is on the Schmitten slopes.",
+   "near": "Viehhofen side",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2",
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants"
+   ],
+   "coord_source": "OpenStreetMap way/102413629 \"Hochzeller-Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "hours",
+    "near",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Hochzellerbahn, 138 m), by map position"
+  },
+  {
+   "name": "Schober Alm",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.301213,
+   "lon": 12.77925,
+   "ele_m": null,
+   "hours": "Daily 11:00-21:00, 20 Dec 2026 - 4 Apr 2027 (zellamsee-kaprun.com).",
+   "phone": "+43 6542 55777",
+   "website": "https://www.schober-alm.at/",
+   "apres": null,
+   "note": "Inn on the Schüttabfahrt run (Bruckberg); open into the evening.",
+   "near": "Schüttabfahrt",
+   "on_official_map": null,
+   "source": "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4",
+    "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/test-result/gastronomy/"
+   ],
+   "coord_source": "OpenStreetMap node/661062379 \"Schober-Alm\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (areitXpress, 191 m), by map position"
+  },
+  {
+   "name": "Restaurant Mittelstation by Rudi Eder",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.315551,
+   "lon": 12.77212,
+   "ele_m": null,
+   "hours": "Opening hours not published for this season: call ahead.",
+   "phone": "+43 664 5116881",
+   "website": null,
+   "apres": null,
+   "note": "Mid-station restaurant (Bruckberg 63), probably the Schmittenhöhebahn middle station: confirm.",
+   "near": "Schmittenhöhebahn middle station (to confirm)",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=4"
+   ],
+   "coord_source": "OpenStreetMap way/189120211 \"Gasthof Mittelstation\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "hours",
+    "near",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (Hirschkogel-Express, 65 m), by map position"
+  },
+  {
+   "name": "Enzianhütte",
+   "sub_area": "Schmittenhöhe",
+   "lat": 47.322683,
+   "lon": 12.83863,
+   "ele_m": null,
+   "hours": "Mon-Sat 9:00-20:00, 15 Dec 2026 - 29 Mar 2027 (zellamsee-kaprun.com; Sunday time shown garbled).",
+   "phone": "+43 664 73555853",
+   "website": null,
+   "apres": null,
+   "note": "Address Erlbergweg 85, Zell am See; not on schmitten.at or the operator list: confirm it is on the slopes.",
+   "near": "Erlberg (to confirm)",
+   "on_official_map": null,
+   "source": "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2",
+   "sources": [
+    "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts?page=2"
+   ],
+   "coord_source": "OpenStreetMap way/127474671 \"Enzianhütte\" (matched by name by the builder 2026-12-07)",
+   "conflicts": [],
+   "confirm": true,
+   "confirm_fields": [
+    "ele_m",
+    "hours",
+    "near",
+    "website",
+    "lat",
+    "lon"
+   ],
+   "ele_source": null,
+   "confirm_note": "Position from OpenStreetMap, matched by name: not an official pin. Position from OpenStreetMap, matched by name: not an official pin.",
+   "sub_area_note": "sub-area of the nearest lift (cityXpress, 3365 m), by map position"
+  }
+ ],
+ "village_base_handoff": [
+  {
+   "name": "kitz900m (note)",
+   "why": "Kept in huts because the operator lists it as a hut; it is a valley station.",
+   "sources": [
+    "https://www.kitzsteinhorn.at/en/winter/huts-restaurants"
+   ]
+  },
+  {
+   "name": "Häferl (Häferl & The Base 939)",
+   "why": "Sonnenalmbahn base at Zell am See; apres venue, builder may prefer E4 spots.",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants"
+   ]
+  },
+  {
+   "name": "Cabrio",
+   "why": "Apres bar at the areitXpress (Schmittenstraße/Aufhausen area); on schmitten.at as a cafe.",
+   "sources": [
+    "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants"
+   ]
+  },
+  {
+   "name": "Zell am See centre, Schüttdorf and Kaprun village bars",
+   "why": "Not researched in this card; E4 decides.",
+   "sources": []
+  }
+ ],
+ "unplaced_official_entries": [
+  {
+   "name": "Baum Bar",
+   "note": "Starting name; not found on any list read (schmitten.at, kitzsteinhorn.at, zellamsee-kaprun.com pages 1-5). Not added."
+  },
+  {
+   "name": "Ice Camp (igloo village)",
+   "note": "Only the snack bar is a row; the igloo village is an attraction."
+  },
+  {
+   "name": "Mittelstation Inn / Schmitten Café / Schmittenhöhe-Genussalm",
+   "note": "Names on skiresort; Mittelstation matched to Rudi Eder row; Café unplaced."
+  },
+  {
+   "name": "SchnapsHans Alm",
+   "note": "schmitten.at apres list; probably the Berghotel Schmittenhöhe (caption); merged, confirm."
+  }
+ ],
+ "gaps": [
+  "No coordinates on any row (builder fills from OSM). Schmitten altitudes missing for most huts (only skiresort values for Areit, Panorama, Schmiedhof, Eder).",
+  "Schmitten hut hours come only from zellamsee-kaprun.com listings, not the huts; several rows have no hours (call ahead).",
+  "Websites only for a handful; schmitten.at detail pages were not opened (list pages only).",
+  "Hochzeller Alm, Kettingalm, Enzianhütte and the Mittelstation location on the Schmitten slopes are unconfirmed. Franzl and Das Panorama share one phone and address on zellamsee-kaprun.com.",
+  "Après flags: only those named as apres on schmitten.at guide are true; Skyline, Parasol, Eisbär, ICE CAMP flagged true but confirm."
+ ],
+ "sources": [
+  "https://www.kitzsteinhorn.at/en/winter/huts-restaurants",
+  "https://www.kitzsteinhorn.at/en/service/information/hours-of-operation",
+  "https://www.schmitten.at/en/Culinary-offers/Huts-Restaurants",
+  "https://www.schmitten.at/en/Magazine/Mountain-hut-guide-for-the-Schmittenhohe_bba_358",
+  "https://www.zellamsee-kaprun.com/en/enjoy/cuisine/ski-huts",
+  "https://www.skiresort.com/en/ski-resort/schmittenhoehe-zell-am-see/test-result/gastronomy/"
+ ],
+ "conflicts_summary": [
+  "Gipfel Restaurant 9:15 (operator) vs 9:00 (tourism listing); similar small differences at Skyline, kitz900m, Maisi Alm."
+ ],
+ "sub_area_names": [
+  "Schmittenhöhe",
+  "Maiskogel",
+  "Kitzsteinhorn"
+ ]
+}

@@ -191,5 +191,89 @@ function matchZC(items,lifts,runs,cfg){cfg=cfg||{};const nrm=s=>String(s==null?'
   if(h){out.runs.set(r.i,h);out.used.add(h)}});
  return out}
 
-return{matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs}})();
+
+// area: obertauern
+// Obertauern: https://www.obertauern.com/en/winter/lift-systems.html (Tourismusverband Obertauern, server-rendered TYPO3 table "Obertauern Daten", no timestamp, no hours).
+// Section "Lifte" = the 26 official lifts: status icon 1.gif (open) / 0.gif (closed; the page has no legend, so the reading is unconfirmed), two-digit lift number
+// (= the operator's list number = lifts_official live_id), name, type text. The other sections (ski links, valley rides, night skiing, Bibo, "Guten Morgen") are left out.
+function obertauern(html){const out=[],i=String(html||'').search(/od-obertauerndaten-section__title">\s*Lifte\s*</);if(i<0)return out;
+ let seg=html.slice(i);const j=seg.search(/<\/section>/);if(j>0)seg=seg.slice(0,j);
+ for(const m of seg.matchAll(/<tr class="od-obertauerndaten-row">([\s\S]*?)<\/tr>/g)){const r=m[1],st=r.match(/liftstatus[\s\S]*?Images\/([01])\.gif/),id=r.match(/class="liftid">\s*(\d{1,2})\s*</),nm=r.match(/class="liftname">([\s\S]*?)<\/td>/);
+  if(!id||!nm)continue;const no=String(+id[1]);out.push({kind:'lifts',id:id[1].padStart(2,'0'),no,name:un(nm[1]),open:st?st[1]==='1':null,state:st?(st[1]==='1'?'open':'closed'):'',hrs:''})}
+ return out}
+
+// area: kitzbuehel
+// Kitzbuehel: KitzSki's own lift feed, https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https://sgm.kitzski.at&lang=en&region=kitzski&season=winter&type=lift
+// (the call the operator's own lift-status page makes; JSON, no key). facilities[]: identifier A1..H12 (= the operator's lift code), status 1 open / 2 closed,
+// operatingTimePeriod "08:30 - 16:00", operatingDateFrom/To (the lift's published window, not the season end). H11 Bichlalm and H12 Schneekatze are the Bichlalm
+// sector, outside the area: left out here. Hours are given for an open lift and for a closed one inside its window (a lift that has not started its season has none).
+function kitzbuehel(body){const out=[];let j;try{j=typeof body==='string'?JSON.parse(body):body}catch(e){return out}
+ const f=j&&Array.isArray(j.facilities)?j.facilities:[],today=String((j&&j.meta&&j.meta.lastUpdate)||'').slice(0,10);
+ for(const x of f){const id=String(x&&x.identifier||'');if(!/^[A-H]\d{1,2}$/.test(id)||id==='H11'||id==='H12')continue;
+  const open=x.status===1?true:x.status===2?false:null,per=String(x.operatingTimePeriod||'').trim(),from=String(x.operatingDateFrom||'').slice(0,10),to=String(x.operatingDateTo||'').slice(0,10),
+   inWin=!!(today&&from&&to&&today>=from&&today<=to);
+  out.push({kind:'lifts',id,no:id,name:String(x.title||'').replace(/^[A-H]\d{1,2}\s+/,''),open,state:open===true?'open':open===false?'closed':'',hrs:/^\d{1,2}:\d\d\s*-\s*\d{1,2}:\d\d$/.test(per)&&(open||inWin)?per:''})}
+ return out}
+// area: soelden
+// Soelden: the operator's status page, https://www.soelden.com/en/live-information/status (server-rendered; the data is HTML-escaped JSON in the data-data attribute of
+// <section class="live-infos">: items[].detail.type 'lifts' / 'tracks', each with groups = the operator's sub-areas Gaislachkogl, Giggijoch, Glacier). Lifts: title "8EUB Gaislachkogl I"
+// (type code + name, the id), state open/closed, text "Operating time: 08:00 - 16:00<br>Last descent: 16:30". Slopes: title "Piste Nr. 1" / "Skiroute Nr. 60", state, difficulty label.
+// "Piste Nr. 19" is listed twice (two sections with one number): the first of a repeated number takes the OR of both states, the second row is kept under its own name ("Piste 19 (row 2)").
+// The operator updates the page daily from 08:00.
+function soelden(body){const out=[];const m=String(body||'').match(/<section[^>]*\blive-infos\b[^>]*?\bdata-data="([^"]*)"/);if(!m)return out;
+ const unq=s=>s.replace(/&quot;/g,'"').replace(/&#0?39;|&#x27;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+ let j;try{j=JSON.parse(unq(m[1]))}catch(e){return out}
+ const it=Array.isArray(j&&j.items)?j.items:[],groups=ty=>{const x=it.find(y=>y&&y.detail&&y.detail.type===ty),g=x&&x.detail&&x.detail.data&&x.detail.data.groups;return g&&typeof g==='object'?Object.values(g):[]};
+ const gname=g=>String(g&&g.headline||'').replace(/\s+\d+\/\d+$/,'').trim(),st=s=>s==='open'?true:s==='closed'?false:null;
+ for(const g of groups('lifts'))for(const x of g.items||[]){const id=String(x&&x.title||'').trim();if(!id)continue;const open=st(x.state),tx=String(x.text||''),h=tx.match(/Operating time:\s*(\d{1,2}:\d\d)\s*-\s*(\d{1,2}:\d\d)/),d=tx.match(/Last descent:\s*(\d{1,2}:\d\d)/);
+  out.push({kind:'lifts',id,name:id.replace(/^\d+[A-Z]{2,3}\s+|^SL\s+/,''),group:gname(g),open,state:open===true?'open':open===false?'closed':'',hrs:h?h[1]+' - '+h[2]:'',last:d?d[1]:''})}
+ const seen=new Map();
+ for(const g of groups('tracks'))for(const x of g.items||[]){const t=String(x&&x.title||'').trim(),n=t.match(/^(Piste|Skiroute)\s+Nr\.\s*(\w+)$/i);if(!t)continue;const open=st(x.state),diff={Blue:'B',Red:'R',Black:'K','Ski route':'U',Skiroute:'U'}[x.difficulty&&x.difficulty.label]||'';
+  let name=n?n[1][0].toUpperCase()+n[1].slice(1).toLowerCase()+' '+n[2]:t,no=n?n[2]:'';const key=gname(g)+'|'+name,prev=seen.get(key);
+  const row={kind:'slopes',id:gname(g)+'|'+t+'|'+(prev?2:1),name,no,group:gname(g),open,state:open===true?'open':open===false?'closed':'',hrs:'',diff};
+  if(prev){row.name=name+' (row 2)';if(open===true&&prev.open!==true){prev.open=true;prev.state='open'}}else seen.set(key,row);out.push(row)}
+ return out}
+// area: cortina-dampezzo
+// Open Data Hub DSS import (Dolomiti Superski data, licence CC0): https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=aufstiegsanlagen (lifts) or =pisten (slopes), rawfilter
+// in(Mapping.dss.regionId,"<region>") (Cortina = "1"). One JSON answer: {Items:[{Id:"urn:odhactivitypoi:dss:lift:1_217", Number:"4", IsOpen:true, LastChange, Mapping.dss:{pid, regionId, skiresort_pid, lifttype_rid,
+// onlyForExport}, Detail.it.Title}]}. The id is "<regionId>_<pid>" (= lifts_official live_id = data.json id). The importer runs every few hours (LastChange), so "open" means open today, not now.
+// Dropped: the ski-bus record (lifttype_rid 14, Armentarola-Passo Falzarego), slope rows that are link pieces (onlyForExport "true"), and, with cfg.skipPids / cfg.skipIds, the sectors outside the area
+// (Cortina: skiresort_pid 101 Misurina, 56 San Vito, 57 Auronzo). Reusable for any DSS region by passing its cfg (Sella Ronda could use it with its region ids); no region-specific default.
+function odhdss(body,cfg){const out=[];let j;try{j=typeof body==='string'?JSON.parse(body):body}catch(e){return out}
+ const it=j&&Array.isArray(j.Items)?j.Items:[],c=cfg||{},skipP=new Set((c.skipPids||[]).map(String)),skipI=new Set((c.skipIds||[]).map(String));
+ for(const x of it){const m=String(x&&x.Id||'').match(/^urn:odhactivitypoi:dss:(lift|slope):(\d+_\d+)$/);if(!m)continue;
+  const d=(x['Mapping.dss']||(x.Mapping&&x.Mapping.dss))||{},id=m[2],lift=m[1]==='lift';
+  if(skipI.has(id)||skipP.has(String(d.skiresort_pid))||(lift&&String(d.lifttype_rid)==='14')||(!lift&&String(d.onlyForExport)==='true'))continue;
+  const t=x['Detail.it.Title']||(x.Detail&&x.Detail.it&&x.Detail.it.Title)||'',open=x.IsOpen===true?true:x.IsOpen===false?false:null;
+  out.push({kind:lift?'lifts':'slopes',id,no:x.Number==null?'':String(x.Number),name:String(t).replace(/\s+/g,' ').trim(),group:String(d.skiresort_pid||''),open,state:open===true?'open':open===false?'closed':'',hrs:'',changed:String(x.LastChange||'').slice(0,16)})}
+ return out}
+
+// area: verbier-4-vallees
+// Verbier 4 Vallées: https://verbier4vallees.ch/en/useful-information/live-information-winter (Téléverbier SA, server-rendered, today's view only; the page's
+// date and sector filters are scripts and are not used). Sections "Lifts in <sector>" and "Slopes in <sector>" (sectors Verbier, La Tzoumaz, Bruson, 4 Vallées), then
+// "All activities" (not read). One <section class="facility-item"> per row: icon-<type>, h3 name, subtitle (lifts: type; slopes: Blue / Red / Black / Yellow
+// (freeride route) / Blue/Red / Connection slope), optional times "HH:MM - HH:MM", status text open | closed | in preparation. Facts only. There are no run or lift
+// numbers (a few ids "infoRow--n" exist and are not used): rows are matched by name and, for slopes, colour (duplicate names: Lacs blue/red/black, Chaux blue/red).
+const V4V_DIFF={blue:'B',red:'R',black:'K',yellow:'U','blue/red':'BR','connection slope':'C'};
+function v4v(html){const h=String(html||''),out=[],un2=s=>un(String(s||'').replace(/&eacute;/g,'é').replace(/&egrave;/g,'è').replace(/&ocirc;/g,'ô').replace(/&oelig;/g,'œ').replace(/&acirc;/g,'â').replace(/&ecirc;/g,'ê'));
+ let kind=null,valley='';
+ for(const m of h.matchAll(/<h2[^>]*>\s*(Lifts|Slopes) in\s+([^<]*?)\s*<\/h2>|<h2[^>]*>\s*All activities\s*<\/h2>|<section class="facility-item\b[\s\S]*?<\/section>/g)){
+  if(m[1]){kind=m[1]==='Lifts'?'lifts':'slopes';valley=un2(m[2]);continue}
+  if(!/^<section/.test(m[0])){kind=null;continue}
+  if(!kind)continue;const s=m[0],name=un2((s.match(/facility-item__title">([\s\S]*?)<\/h3>/)||[])[1]),sub=un2((s.match(/facility-item__subtitle">([\s\S]*?)<\/div>/)||[])[1]),
+   times=un2((s.match(/\btimes">([\s\S]*?)<\/div>/)||[])[1]),state=un2((s.match(/facility-item__status-text">([\s\S]*?)<\/span>/)||[])[1]).toLowerCase();
+  if(!name)continue;
+  out.push({src:'v4v',kind,valley,name,sub,diff:kind==='slopes'?V4V_DIFF[sub.toLowerCase()]||'':'',open:state==='open'?true:state==='closed'||state==='in preparation'?false:null,state,hrs:hrsOf(times)})}
+ return out}
+const v4vNm=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(le|la|les|l|the) /,'').trim();
+const V4V_LIFT_ALIAS={'barnes line':'medran 4','chaux express':'chaux express'};
+const v4vOk=(d,k)=>d==='C'||(d==='BR'?k==='B'||k==='R':d===k);
+// lifts: [{i,name}], runs: [{i,name,diff}] (diff = the map's kind letter B R K U). A lift by name (Barnes Line is Médran 4); a slope by name AND colour; a connection row by name only.
+function matchV4V(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),used:new Set()},ls=new Map(),rs=new Map();
+ (items||[]).forEach(x=>{if(x.open==null)return;const k=v4vNm(x.name);if(x.kind==='lifts'){const a=V4V_LIFT_ALIAS[k]||k;if(!ls.has(a))ls.set(a,x)}else if(x.kind==='slopes'){if(!rs.has(k))rs.set(k,[]);rs.get(k).push(x)}});
+ (lifts||[]).forEach(l=>{const x=ls.get(v4vNm(l.name));if(x){out.lifts.set(l.i,x);out.used.add(x)}});
+ (runs||[]).forEach(r=>{const c=(rs.get(v4vNm(r.name))||[]).filter(x=>v4vOk(x.diff,r.diff)),x=c.find(y=>y.diff!=='C')||c[0];if(x){out.runs.set(r.i,x);out.used.add(x)}});
+ return out}
+
+return{obertauern,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;

@@ -1,0 +1,491 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Rio Gere – Son Forca",
+   "no": "57",
+   "bottom": 1691,
+   "top": 2224,
+   "minutes": 8.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Cortina – Col Drusciè",
+   "no": "25",
+   "bottom": 1215,
+   "top": 1769,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_228"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Falzarego – Lagazuoi",
+   "no": "1",
+   "bottom": 2105,
+   "top": 2740,
+   "minutes": 4.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_214"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Falzarego",
+   "no": "2",
+   "bottom": 2054,
+   "top": 2172,
+   "minutes": 2.5,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_215"
+   },
+   "minutesEstimated": true,
+   "note": "The 2 May season end is the Open Data Hub winter window of this chair alone (1_215); no operator page states it (unconfirmed).",
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Col Gallina",
+   "no": "3",
+   "bottom": 2159,
+   "top": 2311,
+   "minutes": 4.4,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-27",
+    "to": null,
+    "source": "https://www.impianticortina.it/apertura-impianti-sci-cortina-tofane/"
+   },
+   "minutesEstimated": true,
+   "note": "No season end is published: the 2 May area end is used (unconfirmed). Opening 27 Nov is a press item on impianticortina.it.",
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Fedare",
+   "no": "7",
+   "bottom": 2003,
+   "top": 2423,
+   "minutes": 6.6,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Croda Negra",
+   "no": "8",
+   "bottom": 2244,
+   "top": 2423,
+   "minutes": 2.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Pian Ra Valles – Bus Tofana",
+   "no": "28",
+   "bottom": 2211,
+   "top": 2750,
+   "minutes": 8.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-07",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_230"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Duca d'Aosta – Pomedes",
+   "no": "22",
+   "bottom": 2093,
+   "top": 2305,
+   "minutes": 3.4,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-05",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_226"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Tofana Express",
+   "no": "19",
+   "bottom": 1475,
+   "top": 1753,
+   "minutes": 5.7,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Padeon",
+   "no": "59",
+   "bottom": 2009,
+   "top": 2217,
+   "minutes": 3.8,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Vitelli",
+   "no": "54",
+   "bottom": 2019,
+   "top": 2359,
+   "minutes": 4.5,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_242"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Cacciatori",
+   "no": "29",
+   "bottom": 2456,
+   "top": 2612,
+   "minutes": 3.1,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_231"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Olimpia",
+   "no": "14",
+   "bottom": 1467,
+   "top": 1676,
+   "minutes": 5.7,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Ra Valles – Cima Tofana",
+   "no": "27",
+   "bottom": 2470,
+   "top": 3192,
+   "minutes": 5.8,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "rideDown": true,
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).",
+   "closed": [],
+   "u": [
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Col Drusciè – Ra Valles",
+   "no": "26",
+   "bottom": 1770,
+   "top": 2463,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_229"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Piè Tofana – Duca d'Aosta",
+   "no": "21",
+   "bottom": 1665,
+   "top": 2092,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-05",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_225"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Rio Gere – Pian de Ra Bigontina",
+   "no": "55",
+   "bottom": 1690,
+   "top": 1756,
+   "minutes": 3.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_244"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Tondi di Faloria",
+   "no": "52",
+   "bottom": 2121,
+   "top": 2255,
+   "minutes": 3.9,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_241"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Pian de Ra Bigontina",
+   "no": "56",
+   "bottom": 1746,
+   "top": 2059,
+   "minutes": 5.2,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_245"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Baby Socrepes",
+   "no": "16",
+   "bottom": 1334,
+   "top": 1368,
+   "minutes": 1.9,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Faloria",
+   "no": "51",
+   "bottom": 1226,
+   "top": 2120,
+   "minutes": 9.4,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-05-02",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_243"
+   },
+   "minutesEstimated": true,
+   "note": "The 2 May season end is the Open Data Hub winter window only (1_243); no operator page states it (unconfirmed).",
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Averau",
+   "no": "5",
+   "bottom": 2183,
+   "top": 2424,
+   "minutes": 4.6,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "closed": [],
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "5 Torri",
+   "no": "4",
+   "bottom": 1876,
+   "top": 2254,
+   "minutes": 6.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_217"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  },
+  {
+   "n": "Cortina Skyline 1 (Son dei Prade – Cianzopè)",
+   "no": "85",
+   "bottom": 1637,
+   "top": 1732,
+   "minutes": 7.6,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "rideDown": true,
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).",
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Cortina Skyline 2 (Cianzopè – Bai de Dones)",
+   "no": "86",
+   "bottom": 1732,
+   "top": 1879,
+   "minutes": 8.7,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": null,
+   "minutesEstimated": true,
+   "rideDown": true,
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).",
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Lacedel – Socrepes",
+   "no": "15",
+   "bottom": 1334,
+   "top": 1558,
+   "minutes": 4.9,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-05",
+    "source": "https://tourism.api.opendatahub.com/v1/ODHActivityPoi/urn%3Aodhactivitypoi%3Adss%3Alift%3A1_1762184646"
+   },
+   "minutesEstimated": true,
+   "closed": []
+  }
+ ]
+}

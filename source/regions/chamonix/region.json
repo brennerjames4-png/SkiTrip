@@ -1,0 +1,387 @@
+{
+ "slug": "chamonix",
+ "name": "Chamonix Mont-Blanc",
+ "shortName": "Chamonix",
+ "resortName": "Chamonix Mont-Blanc",
+ "headline": "Chamonix · Les Praz · Argentière · Le Tour · Vallorcine · Les Houches",
+ "headlineShort": "Chamonix",
+ "placesText": "Chamonix Mont-Blanc: the four valley ski areas (Brévent-Flégère, Grands Montets, Balme-Le Tour-Vallorcine and Les Houches) joined by bus and the Mont-Blanc Express train, with the Aiguille du Midi and Montenvers sightseeing lifts",
+ "country": "FR",
+ "countries": [
+  "FR"
+ ],
+ "mapVersion": "chamonix-v1",
+ "tz": "Europe/Paris",
+ "origin": {
+  "lat": 45.96,
+  "lon": 6.865
+ },
+ "bbox": {
+  "s": 45.865,
+  "w": 6.74,
+  "n": 46.06,
+  "e": 6.99
+ },
+ "hBase": 500,
+ "difficulty": "fr",
+ "currency": "EUR",
+ "liftOpenDefault": "08:50",
+ "season": {
+  "start": "2026-11-28",
+  "end": "2027-05-30"
+ },
+ "avalanche": {
+  "source": "meteofrance",
+  "regionIds": [
+   "FR-03"
+  ]
+ },
+ "avalancheNote": "FR-03 Mont-Blanc (Meteo-France BRA). Lift stations, run ends, huts and towns of all four areas placed by point-in-polygon on the EAWS FR micro-regions (checks/avalanche_polygon.py).",
+ "hidden": true,
+ "showUnconfirmed": true,
+ "gmSuffix": "Haute-Savoie, France",
+ "camera": {
+  "tx": 0,
+  "tz": 0,
+  "r": 30000,
+  "rPhone": 44000,
+  "th": -0.5,
+  "ph": 0.92
+ },
+ "skirt": {
+  "base": 2200,
+  "amp": 800,
+  "bumps": []
+ },
+ "areas": [
+  {
+   "name": "Brévent",
+   "label": "Brévent",
+   "town": "Chamonix",
+   "dbName": "Brévent",
+   "open": "2026-12-12",
+   "close": "2027-04-18",
+   "notes": "Planpraz gondola, Brévent cable car and Funi 2000 from Chamonix. Normal hours to 11 Apr, then 12-18 Apr limited to the Planpraz gondola, Parsa chair, TK 2000, Funi 2000 and the Brévent cable car, snow permitting."
+  },
+  {
+   "name": "Flégère",
+   "label": "Flégère",
+   "town": "Les Praz",
+   "dbName": "Flégère",
+   "open": "2026-11-28",
+   "close": "2027-04-11",
+   "notes": "Flégère gondola from Les Praz and the Index chair. Opens first (28 Nov or 5 Dec depending on snow; partial until 11 Dec). Linked to Brévent by the Liaison cable car, which runs only when both sides are open."
+  },
+  {
+   "name": "Grands Montets",
+   "label": "Grands Montets",
+   "town": "Argentière",
+   "dbName": "Grands Montets",
+   "open": "2026-12-05",
+   "close": "2027-05-02",
+   "notes": "Argentière side. The summit cable cars are closed all of 2026/27; Bochard (2,765 m) is the top. The new Argentière-Lognan gondola is scheduled for 19 Dec."
+  },
+  {
+   "name": "Balme",
+   "label": "Balme · Le Tour · Vallorcine",
+   "town": "Le Tour",
+   "dbName": "Balme",
+   "open": "2026-12-12",
+   "close": "2027-04-11",
+   "notes": "Charamillon gondola from Le Tour and the Vallorcine gondola, meeting at the Col de Balme side."
+  },
+  {
+   "name": "Les Houches",
+   "label": "Les Houches",
+   "town": "Les Houches",
+   "dbName": "Les Houches",
+   "open": "2026-12-12",
+   "close": "2027-04-11",
+   "notes": "Prarion gondola and Bellevue cable car from Les Houches, with the Col de Voza runs. Limited opening 12-18 Dec, then full to 4 Apr; 5-11 Apr only the Prarion gondola, Ecole chair and carpet. The Saint-Gervais side is not part of this map."
+  },
+  {
+   "name": "Aiguille du Midi",
+   "label": "Aiguille du Midi",
+   "town": "Chamonix",
+   "dbName": "Aiguille du Midi",
+   "open": "2026-12-19",
+   "close": "2027-05-30",
+   "notes": "Sightseeing cable cars from Chamonix to 3,842 m: no pistes. The Vallée Blanche is off-piste and not drawn."
+  },
+  {
+   "name": "Montenvers",
+   "label": "Montenvers",
+   "town": "Chamonix",
+   "dbName": "Montenvers",
+   "open": "2026-12-05",
+   "close": "2027-04-30",
+   "notes": "Rack railway from Chamonix to the Mer de Glace at Montenvers: no pistes above Montenvers; beginner lifts and runs at Planards and Grépon in the valley. The train runs from 5 Dec; the Mer de Glace gondola and ice cave from 19 Dec."
+  }
+ ],
+ "subAreas": [
+  {
+   "name": "Brévent",
+   "area": "Brévent",
+   "town": "Chamonix",
+   "resort": "Chamonix Mont-Blanc"
+  },
+  {
+   "name": "Flégère",
+   "area": "Flégère",
+   "town": "Les Praz",
+   "resort": "Chamonix Mont-Blanc"
+  },
+  {
+   "name": "Grands Montets",
+   "area": "Grands Montets",
+   "town": "Argentière",
+   "resort": "Chamonix Mont-Blanc"
+  },
+  {
+   "name": "Balme",
+   "area": "Balme",
+   "town": "Le Tour",
+   "resort": "Chamonix Mont-Blanc"
+  },
+  {
+   "name": "Les Houches",
+   "area": "Les Houches",
+   "town": "Les Houches",
+   "resort": "Chamonix Mont-Blanc"
+  },
+  {
+   "name": "Aiguille du Midi",
+   "area": "Aiguille du Midi",
+   "town": "Chamonix",
+   "resort": "Chamonix Mont-Blanc"
+  },
+  {
+   "name": "Montenvers",
+   "area": "Montenvers",
+   "town": "Chamonix",
+   "resort": "Chamonix Mont-Blanc"
+  }
+ ],
+ "seasonNote": "Four separate ski areas with their own dates: Flégère 28 Nov, Grands Montets 5 Dec, Brévent, Balme and Les Houches 12 Dec (Les Houches limited until 18 Dec); Aiguille du Midi 19 Dec to 30 May. Closing: Flégère, Balme and Les Houches 11 Apr, Brévent 18 Apr, Grands Montets 2 May. The Grands Montets summit cable cars stay closed this winter. All dates are the operator's, partial and snow-dependent. There is no live lift status for this area yet.",
+ "weather": {
+  "model": "best_match",
+  "lat": 45.92403,
+  "lon": 6.86319,
+  "elev": 1095,
+  "name": "Chamonix (Planpraz gondola base)",
+  "points": [
+   {
+    "name": "Chamonix (Planpraz gondola base)",
+    "role": "valley, Chamonix town centre",
+    "lat": 45.92403,
+    "lon": 6.86319,
+    "elev": 1095,
+    "confirm": true
+   },
+   {
+    "name": "Les Houches (Prarion gondola base)",
+    "role": "valley, Les Houches (west end)",
+    "lat": 45.8946,
+    "lon": 6.78164,
+    "elev": 1016,
+    "confirm": true
+   },
+   {
+    "name": "Argentière (Plan Joran gondola base)",
+    "role": "valley, Argentière",
+    "lat": 45.97901,
+    "lon": 6.92822,
+    "elev": 1244,
+    "confirm": true
+   },
+   {
+    "name": "Le Tour (Charamillon gondola base)",
+    "role": "valley, Le Tour (Balme side, north end)",
+    "lat": 46.00412,
+    "lon": 6.94738,
+    "elev": 1491,
+    "confirm": true
+   },
+   {
+    "name": "Brévent (cable car top)",
+    "role": "top, Le Brévent",
+    "lat": 45.93334,
+    "lon": 6.83791,
+    "elev": 2408,
+    "confirm": true
+   },
+   {
+    "name": "Flégère (gondola top)",
+    "role": "mid, La Flégère",
+    "lat": 45.96033,
+    "lon": 6.88705,
+    "elev": 1884,
+    "confirm": true
+   },
+   {
+    "name": "Lognan (Bochard gondola base)",
+    "role": "mid, Grands Montets, Lognan plateau",
+    "lat": 45.96791,
+    "lon": 6.94295,
+    "elev": 1964,
+    "confirm": true
+   },
+   {
+    "name": "Balme (Tête de Balme chair top)",
+    "role": "top, Balme / Col de Balme side",
+    "lat": 46.03075,
+    "lon": 6.96251,
+    "elev": 2249,
+    "confirm": true
+   },
+   {
+    "name": "Aiguille du Midi (top station)",
+    "role": "top, Aiguille du Midi, highest lift",
+    "lat": 45.87929,
+    "lon": 6.88699,
+    "elev": 3842,
+    "confirm": true
+   },
+   {
+    "name": "Prarion (gondola top)",
+    "role": "mid, Les Houches, Prarion",
+    "lat": 45.88623,
+    "lon": 6.75311,
+    "elev": 1900,
+    "confirm": true
+   }
+  ]
+ },
+ "bookingTowns": [
+  {
+   "key": "chamonix",
+   "title": "Chamonix",
+   "subAreas": [
+    "Brévent",
+    "Flégère"
+   ],
+   "mapTown": "Chamonix",
+   "levels": {
+    "G": 10,
+    "B": 21,
+    "R": 29,
+    "K": 30,
+    "O": 5,
+    "km": 41.7,
+    "lifts": 16,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. The press kit gives 13% beginner, 36% intermediate, 37% advanced and 14% expert for the whole valley (91 runs) but no per-village table, so there is no official table to compare."
+   },
+   "desc": "Chamonix is the valley's town and hub, at 1,035 m: the Brévent lifts start here, the Aiguille du Midi (3,842 m) and the Montenvers train leave from town, and La Flégère is a short bus ride away at Les Praz. Most of the après, shops and nightlife are here, and buses and the Mont-Blanc Express train link the other villages. The four ski areas are not connected by lift.",
+   "stays": [
+    {
+     "name": "Chamonix",
+     "booking": "Chamonix-Mont-Blanc, France",
+     "airbnb": "Chamonix-Mont-Blanc--France"
+    },
+    {
+     "name": "Les Praz",
+     "booking": "Les Praz-de-Chamonix, France",
+     "airbnb": "Les-Praz-de-Chamonix--France"
+    }
+   ]
+  },
+  {
+   "key": "les-houches",
+   "title": "Les Houches",
+   "subAreas": [
+    "Les Houches"
+   ],
+   "mapTown": "Les Houches",
+   "levels": {
+    "G": 4,
+    "B": 40,
+    "R": 37,
+    "K": 17,
+    "O": 1,
+    "km": 26.7,
+    "lifts": 13,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. The press kit gives 13% beginner, 36% intermediate, 37% advanced and 14% expert for the whole valley (91 runs) but no per-village table, so there is no official table to compare."
+   },
+   "desc": "Les Houches is a family village at the valley mouth, 796 m (the ski area starts at 1,000 m), with the Prarion gondola and Bellevue cable car on its doorstep and the Col de Voza runs above. It has its own lift pass area and is about 20 minutes from Chamonix by train or the SKI1 bus.",
+   "stays": [
+    {
+     "name": "Les Houches",
+     "booking": "Les Houches, France",
+     "airbnb": "Les-Houches--France"
+    }
+   ]
+  },
+  {
+   "key": "argentiere",
+   "title": "Argentière",
+   "subAreas": [
+    "Grands Montets"
+   ],
+   "mapTown": "Argentière",
+   "levels": {
+    "G": 2,
+    "B": 33,
+    "R": 32,
+    "K": 23,
+    "O": 5,
+    "km": 25.9,
+    "lifts": 10,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. The press kit gives 13% beginner, 36% intermediate, 37% advanced and 14% expert for the whole valley (91 runs) but no per-village table, so there is no official table to compare."
+   },
+   "desc": "Argentière is a quieter village at 1,252 m, next to Les Grands Montets, the valley's steepest and highest skiing. This winter the summit cable cars are closed, so the top is Bochard at 2,765 m; the new Argentière-Lognan gondola is scheduled for 19 December. Train and bus run to Chamonix.",
+   "stays": [
+    {
+     "name": "Argentière",
+     "booking": "Argentière, Chamonix-Mont-Blanc, France",
+     "airbnb": "Argentiere--Chamonix-Mont-Blanc--France"
+    }
+   ]
+  },
+  {
+   "key": "le-tour-vallorcine",
+   "title": "Le Tour · Vallorcine",
+   "subAreas": [
+    "Balme"
+   ],
+   "mapTown": "Le Tour",
+   "levels": {
+    "G": 4,
+    "B": 40,
+    "R": 45,
+    "K": 3,
+    "O": 8,
+    "km": 35.5,
+    "lifts": 15,
+    "how": "Share of named run length on the map (data.json), as the trip finder works it out (trip.js tripMix); O = snowparks and ski paths. The press kit gives 13% beginner, 36% intermediate, 37% advanced and 14% expert for the whole valley (91 runs) but no per-village table, so there is no official table to compare."
+   },
+   "desc": "Le Tour (1,453 m) and Vallorcine are the quiet end of the valley, with the gentler Balme area up to the Col de Balme (2,270 m), a beginner area at La Vormaine and a gondola from each village. The Mont-Blanc Express stops at Vallorcine; a ski bus serves Le Tour.",
+   "stays": [
+    {
+     "name": "Le Tour",
+     "booking": "Le Tour, Chamonix-Mont-Blanc, France",
+     "airbnb": "Le-Tour--Chamonix-Mont-Blanc--France"
+    },
+    {
+     "name": "Vallorcine",
+     "booking": "Vallorcine, France",
+     "airbnb": "Vallorcine--France"
+    }
+   ]
+  }
+ ],
+ "tripPrice": {
+  "price": 110,
+  "pm": 45,
+  "perPerson": true,
+  "basis": "One travel blog's three hotels for a March weekend (published 19 Nov 2026), per person = half the double-room price: Chamonix about 165 EUR, Les Praz 105, Argentière 101, Les Houches 78 (no price found for Le Tour or Vallorcine). The valley mean of the four, 112, is rounded to 110 with a wide margin. February and holidays cost more per the same source; aggregator pages gave wildly different figures.",
+  "source": "https://destinationwellknown.com/where-to-stay-chamonix/ (via research/area_info.json towns[].tripPrice, checked 7 Dec 2026)",
+  "checked": "2026-12-07",
+  "confirm": true
+ },
+ "dataNotes": "Lifts and runs are OpenStreetMap geometry. Run names follow the labels of the official piste maps (2026/27); colours are OSM's piste:difficulty (the operator publishes no per-run list before opening). Run lengths and drops are measured from OpenStreetMap lines, so some differ from the operator's figures. The press kit counts 82 lifts, 91 runs and 169 km for the valley including the Saint-Gervais side of the Les Houches area; this map shows the Les Houches lifts and runs only, and leaves out Saint-Gervais' own lifts, Megève, the Vallée Blanche and Point de Vue (off-piste and ski-touring routes, no runs drawn) and the Panoramic Mont-Blanc gondola. Lift names, lengths and build years come from skiresort.com and the operator's pages; lift hours are per ski area (the operator prints one timetable per area), not per lift. The Grands Montets summit cable cars stay closed in 2026/27. The Aiguille du Midi cable cars and the Montenvers train are sightseeing lifts with no pistes. Buses: Chamonix Mobilité ski buses, times from the 2025/26 printed guide (the 2026/27 guide is not out); trains: Mont-Blanc Express, SNCF open timetable data (ODbL, credit SNCF). There is no live lift status for this area. Terrain: Altitudes: IGN - RGE ALTI (Géoplateforme), Licence Ouverte 2.0, and Federal Office of Topography swisstopo, swissALTI3D (©swisstopo), for run gradients; the map surface is Copernicus GLO-30 (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Forest data: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Map data © OpenStreetMap contributors, ODbL. Avalanche bulletins: Météo-France, Licence Ouverte 2.0. Many huts open with the lifts, so call ahead.",
+ "defaults": {
+  "walkRun": "Charlanon",
+  "from": "Chamonix",
+  "to": "Brévent"
+ }
+}

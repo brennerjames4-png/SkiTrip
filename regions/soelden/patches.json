@@ -1,0 +1,20 @@
+{
+ "_doc": "Corrections. build_region.py applies nameRuns, removeRuns, forceFlipLifts, extendLift (see ski-arlberg/patches.json).",
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "osm": 23510278,
+   "why": "OSM 'Notwegabfahrt' (emergency descent route, 6.2 km): not on the operator's run list and not a public run"
+  },
+  {
+   "osm": 411503401,
+   "why": "OSM 'Ötztal' (piste:difficulty freeride, 10.4 km): a freeride itinerary, not on the operator's run list; kept out of the map and the route graph"
+  },
+  {
+   "osm": 777524526,
+   "why": "OSM 'Flug' (203 m snow-park line, no difficulty): not on the list, joined to no run (graph island)"
+  }
+ ],
+ "nameRuns": []
+}

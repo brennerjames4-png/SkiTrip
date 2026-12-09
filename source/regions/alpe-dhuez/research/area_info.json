@@ -1,0 +1,548 @@
+{
+  "area": "alpe-dhuez",
+  "checked": "2026-12-07",
+  "researcher": "E6 Seasons & trip finder",
+  "tz": "Europe/Paris",
+  "season": {
+    "opens": "2026-12-05",
+    "closes": "2027-04-25",
+    "staged": true,
+    "note": "Operator: open 5 Dec 2026 to 25 Apr 2027. Opening weekend 5-6 Dec is partial (39 lifts, 52 runs per the operator's main page), full domain later. Auris and Villard-Reculas close 18 Apr 2027 (operator blog). Pic Blanc, Sarenne and Alpe d'Huez village have no separate dates.",
+    "source": "https://skipass.alpedhuez.com/hiver/",
+    "sources": [
+      "https://skipass.alpedhuez.com/hiver/",
+      "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "https://alpes-isere.com/en/sit/alpe-dhuez-ski-area-193788",
+      "https://www.alpedhuez.com/en/download/free-shuttle-schedules-and-circuits"
+    ]
+  },
+  "seasons": [
+    {
+      "sub_area": "Alpe d'Huez (resort, Huez Express, Alpe Express, Signal, Sarenne side)",
+      "opens": "2026-12-05",
+      "closes": "2027-04-25",
+      "source": "https://skipass.alpedhuez.com/hiver/",
+      "note": "No separate dates: the operator's main page and the Isère tourism page give the whole-domain dates.",
+      "sources": [
+        "https://skipass.alpedhuez.com/hiver/",
+        "https://alpes-isere.com/en/sit/alpe-dhuez-ski-area-193788"
+      ]
+    },
+    {
+      "sub_area": "Oz-en-Oisans / Oz 3300",
+      "opens": "2026-12-05",
+      "closes": "2027-04-25",
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "note": "Operator blog groups Oz and Vaujany (Oz-Vaujany) to 25 Apr. Eau d'Olle Express valley access from Allemond first ride 08:30 in opening week.",
+      "sources": [
+        "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+      ]
+    },
+    {
+      "sub_area": "Vaujany",
+      "opens": "2026-12-05",
+      "closes": "2027-04-25",
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "note": "Grouped with Oz to 25 Apr by the operator. vaujany.com says opening 5 Dec 'subject to snow'. Third-party closing dates for Vaujany differ (see conflicts).",
+      "sources": [
+        "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+        "https://www.vaujany.com/en/winter-opening/"
+      ]
+    },
+    {
+      "sub_area": "Auris-en-Oisans",
+      "opens": "2026-12-05",
+      "closes": "2027-04-18",
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "note": "Operator blog: closes 18 Apr 2027, a week before the domain.",
+      "sources": [
+        "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+      ]
+    },
+    {
+      "sub_area": "Villard-Reculas",
+      "opens": "2026-12-05",
+      "closes": "2027-04-18",
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "note": "Operator blog: closes 18 Apr 2027, a week before the domain.",
+      "sources": [
+        "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+      ]
+    },
+    {
+      "sub_area": "Pic Blanc (summit access, 3,330 m, by booking)",
+      "opens": null,
+      "closes": null,
+      "source": "https://skipass.alpedhuez.com/hiver/reservation-pic-blanc/",
+      "note": "No own season dates read on the operator pages fetched. Assume the whole-domain dates only after confirming; the summit cable car often depends on weather and the operator sells it with a booking.",
+      "sources": [
+        "https://skipass.alpedhuez.com/hiver/reservation-pic-blanc/"
+      ],
+      "confirm": true,
+      "confirm_note": "Own dates not found."
+    },
+    {
+      "sub_area": "Sarenne (black run, 16 km)",
+      "opens": null,
+      "closes": null,
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "note": "Not listed separately. Run, not a lift sector: depends on the Pic Blanc / Sarenne lifts and snow. Take the domain dates.",
+      "sources": [
+        "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+      ],
+      "confirm": true,
+      "confirm_note": "No separate dates; depends on snow."
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Vaujany / Oz-Vaujany closing day",
+      "values": [
+        {
+          "value": "2027-04-25",
+          "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/"
+        },
+        {
+          "value": "2027-04-25",
+          "source": "https://guide-ski.fr/?p=9436 (media, via search result)"
+        },
+        {
+          "value": "2027-04-18",
+          "source": "https://www.alti-mag.com/domaines-skiables/domaine-oz-vaujany (media, via search result)"
+        },
+        {
+          "value": "2027-04-11",
+          "source": "https://www.skiinfo.fr (aggregator, via search result)"
+        }
+      ],
+      "settled": "2027-04-25",
+      "why": "The operator's own blog groups Oz-Vaujany to 25 Apr; the 18 Apr and 11 Apr values come from media/aggregators and may be older."
+    },
+    {
+      "what": "Domain size: number of runs",
+      "values": [
+        {
+          "value": 111,
+          "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/plan-des-pistes/"
+        },
+        {
+          "value": 111,
+          "source": "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/"
+        },
+        {
+          "value": 135,
+          "source": "https://www.alpedhuez.com/en (tourist office, 'varied tracks')"
+        },
+        {
+          "value": "128 to 137",
+          "source": "aggregators (skiinfo.fr 137, others), via E1"
+        }
+      ],
+      "settled": "111 (operator, 34 green / 31 blue / 30 red / 16 black)",
+      "why": "Operator pages agree; the tourist office page says 135."
+    },
+    {
+      "what": "Domain size: number of lifts",
+      "values": [
+        {
+          "value": 67,
+          "source": "https://alpes-isere.com/en/sit/alpe-dhuez-ski-area-193788"
+        },
+        {
+          "value": 64,
+          "source": "https://peakvisor.com (aggregator, via search)"
+        },
+        {
+          "value": "69-72",
+          "source": "snowtrex 69/71, onthesnow 72 (aggregators, via search)"
+        },
+        {
+          "value": 69,
+          "source": "E2 lifts_official.json rows (68 skiresort.com rows plus Ecole 2)"
+        },
+        {
+          "value": 39,
+          "source": "https://skipass.alpedhuez.com/hiver/ (open on opening weekend only)"
+        }
+      ],
+      "settled": "67 (Isère tourism page; also the plan figure)",
+      "why": "The operator's own pages read give no lift count; 67 is from alpes-isere.com. 39 is only the opening-weekend number."
+    },
+    {
+      "what": "Domain size: km",
+      "values": [
+        {
+          "value": 250,
+          "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/plan-des-pistes/"
+        },
+        {
+          "value": "249",
+          "source": "peakvisor (aggregator)"
+        },
+        {
+          "value": "251",
+          "source": "onthesnow (aggregator)"
+        }
+      ],
+      "settled": "250",
+      "why": "Operator figure."
+    },
+    {
+      "what": "Number of resorts/sectors",
+      "values": [
+        {
+          "value": "5 stations",
+          "source": "https://skipass.alpedhuez.com/hiver/"
+        },
+        {
+          "value": "six stations",
+          "source": "https://skipass.alpedhuez.com/hiver/ (same page, other place)"
+        }
+      ],
+      "settled": "five villages",
+      "why": "The operator's page contradicts itself; every list of names has five villages (the sixth is probably Pic Blanc)."
+    },
+    {
+      "what": "Run name for Sarenne",
+      "values": [
+        {
+          "value": "longest black run in the world, 16 km",
+          "source": "https://www.alpedhuez.com/en"
+        },
+        {
+          "value": "longest black run in Europe",
+          "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/plan-des-pistes/"
+        }
+      ],
+      "settled": "16 km, black",
+      "why": "Marketing wording differs; build measures the length."
+    }
+  ],
+  "lifts_default": {
+    "opens": "09:00",
+    "closes": null,
+    "spring_closes": null,
+    "confirm": true,
+    "note": "Operator blog, opening week only: first lifts 08:00 (Huez Express, Alpe Express), 08:30 (Eau d'Olle Express from Allemond), 09:00 for Auris, Vaujany and Villard-Reculas; E2 has provisional first-week stops of 16:10-16:40 for linked lifts (guide-ski.fr, media). A Vaujany tourism page quoted by a search result gave 08:45-16:45 on the 5-6 Dec weekend and 17:00 close from February (not read directly). The operator's hours page is a live.aten-altitude.com iframe whose robots.txt disallows everything, so not read. No official default last lift. Use 09:00 as a default start only; keep last lift null until the live feed or timetable is read.",
+    "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "sources": [
+      "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "https://www.vaujany.com/en/winter-opening/",
+      "https://guide-ski.fr/alpe-huez-ouverture-ski-decembre-2026/"
+    ]
+  },
+  "weather_point": {
+    "name": "Alpe d'Huez",
+    "lat": 45.092,
+    "lon": 6.069,
+    "ele_m": 1860,
+    "source": "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/",
+    "confirm": true,
+    "note": "Resort height 1,860 m official; lat/lon unverified (see weather_points). Domain runs 1,300 to 3,330 m; Alpe d'Huez sits near the middle of the height range."
+  },
+  "weather_points": [
+    {
+      "name": "Vaujany (valley)",
+      "role": "valley",
+      "lat": 45.15861,
+      "lon": 6.0775,
+      "ele_m": 1250,
+      "source": "https://fr.wikipedia.org/wiki/Vaujany",
+      "note": "Village height 1,250 m from the operator's discover page (https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/). coordinates from Wikipedia (commune or place point, read 7 Dec 2026 through the MediaWiki coordinates API), not a lift station: builder should snap to the nearest OSM lift station.",
+      "confirm": true,
+      "confirm_note": "Coordinates are a commune point; height official."
+    },
+    {
+      "name": "Oz-en-Oisans / Oz 3300 (valley)",
+      "role": "valley",
+      "lat": 45.1406,
+      "lon": 6.0511,
+      "ele_m": 1350,
+      "source": "https://fr.wikipedia.org/wiki/Oz_(Isère)",
+      "note": "Village height 1,350 m from the operator's discover page. coordinates from Wikipedia (commune or place point, read 7 Dec 2026 through the MediaWiki coordinates API), not a lift station: builder should snap to the nearest OSM lift station.",
+      "confirm": true,
+      "confirm_note": "Coordinates are a commune point; height official."
+    },
+    {
+      "name": "Huez village (valley)",
+      "role": "valley",
+      "lat": 45.08333,
+      "lon": 6.06,
+      "ele_m": null,
+      "source": "https://fr.wikipedia.org/wiki/Huez",
+      "note": "Old village below the resort. coordinates from Wikipedia (commune or place point, read 7 Dec 2026 through the MediaWiki coordinates API), not a lift station: builder should snap to the nearest OSM lift station.",
+      "confirm": true,
+      "confirm_note": "Height not read from an official page: leave to DEM/OSM."
+    },
+    {
+      "name": "Villard-Reculas (mid)",
+      "role": "mid",
+      "lat": 45.09306,
+      "lon": 6.0325,
+      "ele_m": 1500,
+      "source": "https://fr.wikipedia.org/wiki/Villard-Reculas",
+      "note": "Village height 1,500 m from the operator's discover page. coordinates from Wikipedia (commune or place point, read 7 Dec 2026 through the MediaWiki coordinates API), not a lift station: builder should snap to the nearest OSM lift station.",
+      "confirm": true,
+      "confirm_note": "Coordinates are a commune point; height official."
+    },
+    {
+      "name": "Auris-en-Oisans (mid)",
+      "role": "mid",
+      "lat": 45.04722,
+      "lon": 6.0875,
+      "ele_m": 1600,
+      "source": "https://fr.wikipedia.org/wiki/Auris",
+      "note": "Village height 1,600 m from the operator's discover page. coordinates from Wikipedia (commune or place point, read 7 Dec 2026 through the MediaWiki coordinates API), not a lift station: builder should snap to the nearest OSM lift station.",
+      "confirm": true,
+      "confirm_note": "Coordinates are a commune point; height official."
+    },
+    {
+      "name": "Alpe d'Huez (mid, main resort)",
+      "role": "mid",
+      "lat": 45.092,
+      "lon": 6.069,
+      "ele_m": 1860,
+      "source": "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/",
+      "note": "Resort height 1,860 m official. Lat/lon is the well-known resort-centre position written from memory; the Wikipedia English page gives 45.0603, 6.0714, which looks like a commune-level point and does not match the resort. Confirm against OSM.",
+      "confirm": true,
+      "confirm_note": "Coordinates unverified: two values disagree; snap to the Huez Express / Alpe Express station."
+    },
+    {
+      "name": "Col de Sarenne (mid-high)",
+      "role": "mid",
+      "lat": 45.0875,
+      "lon": 6.14917,
+      "ele_m": null,
+      "source": "https://en.wikipedia.org/wiki/Col_de_Sarenne",
+      "note": "Pass on the Sarenne run side. coordinates from Wikipedia (commune or place point, read 7 Dec 2026 through the MediaWiki coordinates API), not a lift station: builder should snap to the nearest OSM lift station.",
+      "confirm": true,
+      "confirm_note": "Height not read from a page I fetched: leave to DEM."
+    },
+    {
+      "name": "Pic Blanc (top)",
+      "role": "top",
+      "lat": 45.12532,
+      "lon": 6.127675,
+      "ele_m": 3330,
+      "source": "https://fr.wikipedia.org/wiki/Pic_Blanc_(Grandes_Rousses)",
+      "note": "Summit; 3,330 m is the operator's figure (https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/). Wikipedia coordinates for the peak."
+    },
+    {
+      "name": "Pic Blanc mid station (Pic Blanc 2 top, 2,609 m)",
+      "role": "mid",
+      "lat": null,
+      "lon": null,
+      "ele_m": 2609,
+      "source": "https://peakvisor.com/ski/france/auvergne-rhone-alpes/alpe-d-huez/live",
+      "note": "Height from the aggregator Peakvisor (via E2 lifts_official.json); no coordinates read: builder takes them from the OSM station.",
+      "confirm": true,
+      "confirm_note": "Aggregator height, no lat/lon."
+    },
+    {
+      "name": "Oz 3300 top (Poutran / L'Alpette area)",
+      "role": "top",
+      "lat": null,
+      "lon": null,
+      "ele_m": null,
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "note": "Oz access lifts (Poutran, L'Alpette) are named by the operator; no coordinates or heights read. Builder to place from OSM lift stations.",
+      "confirm": true,
+      "confirm_note": "No lat/lon or height read."
+    }
+  ],
+  "description": "Alpe d'Huez Grand Domaine links five villages, Alpe d'Huez, Auris, Oz, Vaujany and Villard-Reculas, on a south-facing slope with 250 km of pistes, 111 marked runs and 67 lifts. The lifts climb from about 1,300 m to the Pic Blanc at 3,330 m, and the 16 km Sarenne black run drops from the glacier side down towards the valley. The season is 5 December 2026 to 25 April 2027, with Auris and Villard-Reculas closing a week early.",
+  "description_sources": [
+    "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/",
+    "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+    "https://alpes-isere.com/en/sit/alpe-dhuez-ski-area-193788"
+  ],
+  "towns": [
+    {
+      "name": "Alpe d'Huez",
+      "country": "France",
+      "booking_query": "Alpe d'Huez, France",
+      "airbnb_query": "L-Alpe-d-Huez--France",
+      "lift_base": {
+        "name": "Alpe d'Huez (Huez Express / Alpe Express gondolas)",
+        "lat": 45.092,
+        "lon": 6.069,
+        "note": "village point, not a lift station: builder should snap to the nearest lift base"
+      },
+      "ele_m": 1860,
+      "ele_note": "Operator's discover page (official village height)",
+      "note": "Main resort and hub of the domain; Huez Express and Alpe Express gondolas are the first lifts (08:00 in opening week, per the operator's blog).",
+      "source": "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/",
+      "tripPrice": {
+        "nightly_eur": null,
+        "currency": "EUR",
+        "confirm": true,
+        "confirm_note": "No sourced EUR nightly price found. Booking.com city page shows GBP 'price from' per listing (e.g. 2-star about GBP 116 for 1 night, 2 adults; a 4-star spa hotel about GBP 415), and a search summary gave Booking.com averages of GBP 252 (3-star), GBP 338 (4-star) per night for L'Alpe d'Huez: all in GBP, season/year unclear, aggregator. Not converted. Needs a dated EUR sample before use."
+      },
+      "confirm": true
+    },
+    {
+      "name": "Auris-en-Oisans",
+      "country": "France",
+      "booking_query": "Auris-en-Oisans, France",
+      "airbnb_query": "Auris--France",
+      "lift_base": {
+        "name": "Auris-en-Oisans (Alpauris chair link to Alpe d'Huez)",
+        "lat": 45.04722,
+        "lon": 6.0875,
+        "note": "commune point from Wikipedia, not a lift station"
+      },
+      "ele_m": 1600,
+      "ele_note": "Operator's discover page (official village height)",
+      "note": "Quieter village sector; ski lifts here stop 18 Apr 2027 while the domain runs to 25 Apr.",
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "tripPrice": {
+        "nightly_eur": null,
+        "currency": "EUR",
+        "confirm": true,
+        "confirm_note": "No sourced EUR nightly price found. Booking.com city page shows GBP 'price from' per listing (e.g. 2-star about GBP 116 for 1 night, 2 adults; a 4-star spa hotel about GBP 415), and a search summary gave Booking.com averages of GBP 252 (3-star), GBP 338 (4-star) per night for L'Alpe d'Huez: all in GBP, season/year unclear, aggregator. Not converted. Needs a dated EUR sample before use. Auris has few listings; none priced on the pages read."
+      },
+      "confirm": true
+    },
+    {
+      "name": "Oz-en-Oisans (Oz 3300)",
+      "country": "France",
+      "booking_query": "Oz-en-Oisans, France",
+      "airbnb_query": "Oz-en-Oisans--France",
+      "lift_base": {
+        "name": "Oz 3300 (Poutran / L'Alpette access)",
+        "lat": 45.1406,
+        "lon": 6.0511,
+        "note": "commune point from Wikipedia, not a lift station"
+      },
+      "ele_m": 1350,
+      "ele_note": "Operator's discover page (official village height)",
+      "note": "Village at the Oz-Vaujany side of the domain; sold as 'OZ 3300' by the operator.",
+      "source": "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/",
+      "tripPrice": {
+        "nightly_eur": null,
+        "currency": "EUR",
+        "confirm": true,
+        "confirm_note": "No sourced EUR nightly price found. Booking.com city page shows GBP 'price from' per listing (e.g. 2-star about GBP 116 for 1 night, 2 adults; a 4-star spa hotel about GBP 415), and a search summary gave Booking.com averages of GBP 252 (3-star), GBP 338 (4-star) per night for L'Alpe d'Huez: all in GBP, season/year unclear, aggregator. Not converted. Needs a dated EUR sample before use. No Oz prices shown on the Booking.com city page (only two listings named)."
+      },
+      "confirm": true
+    },
+    {
+      "name": "Vaujany",
+      "country": "France",
+      "booking_query": "Vaujany, France",
+      "airbnb_query": "Vaujany--France",
+      "lift_base": {
+        "name": "Vaujany (Vaujany-Alpette cable car)",
+        "lat": 45.15861,
+        "lon": 6.0775,
+        "note": "commune point from Wikipedia, not a lift station"
+      },
+      "ele_m": 1250,
+      "ele_note": "Operator's discover page (official village height)",
+      "note": "Lowest village base of the domain, reached by cable car up to the Alpette.",
+      "source": "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/",
+      "tripPrice": {
+        "nightly_eur": null,
+        "currency": "EUR",
+        "confirm": true,
+        "confirm_note": "No sourced EUR nightly price found. Booking.com city page shows GBP 'price from' per listing (e.g. 2-star about GBP 116 for 1 night, 2 adults; a 4-star spa hotel about GBP 415), and a search summary gave Booking.com averages of GBP 252 (3-star), GBP 338 (4-star) per night for L'Alpe d'Huez: all in GBP, season/year unclear, aggregator. Not converted. Needs a dated EUR sample before use. Vaujany not listed on the Booking.com Alpe d'Huez city page."
+      },
+      "confirm": true
+    },
+    {
+      "name": "Villard-Reculas",
+      "country": "France",
+      "booking_query": "Villard-Reculas, France",
+      "airbnb_query": "Villard-Reculas--France",
+      "lift_base": {
+        "name": "Villard-Reculas (Le Villarais chair link)",
+        "lat": 45.09306,
+        "lon": 6.0325,
+        "note": "commune point from Wikipedia, not a lift station"
+      },
+      "ele_m": 1500,
+      "ele_note": "Operator's discover page (official village height)",
+      "note": "Small village sector on the sunny side; its lifts stop 18 Apr 2027.",
+      "source": "https://skipass.alpedhuez.com/blog/ouverture-domaine/",
+      "tripPrice": {
+        "nightly_eur": null,
+        "currency": "EUR",
+        "confirm": true,
+        "confirm_note": "No sourced EUR nightly price found. Booking.com city page shows GBP 'price from' per listing (e.g. 2-star about GBP 116 for 1 night, 2 adults; a 4-star spa hotel about GBP 415), and a search summary gave Booking.com averages of GBP 252 (3-star), GBP 338 (4-star) per night for L'Alpe d'Huez: all in GBP, season/year unclear, aggregator. Not converted. Needs a dated EUR sample before use. No prices read."
+      },
+      "confirm": true
+    }
+  ],
+  "official_stats": {
+    "km": 250,
+    "runs": 111,
+    "lifts": 67,
+    "blue": 31,
+    "red": 30,
+    "black": 16,
+    "green": 34,
+    "top_m": 3330,
+    "low_m": 1300,
+    "drop_m": 2000,
+    "town_m": 1860,
+    "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/plan-des-pistes/",
+    "sources": [
+      "https://skipass.alpedhuez.com/hiver/domaine-skiable/plan-des-pistes/",
+      "https://skipass.alpedhuez.com/hiver/en/discover-alpe-dhuez-ski-resort/",
+      "https://alpes-isere.com/en/sit/alpe-dhuez-ski-area-193788"
+    ],
+    "lifts_source": "https://alpes-isere.com/en/sit/alpe-dhuez-ski-area-193788",
+    "lifts_confirm": true,
+    "note": "Runs, km and colour split from the operator's piste-map page; lifts (67) from the Isère tourism page, not from the operator's own pages. Conflicts listed in 'conflicts'. The build's own level split will replace the colour counts.",
+    "village_heights_m": {
+      "Alpe d'Huez": 1860,
+      "Auris-en-Oisans": 1600,
+      "Villard-Reculas": 1500,
+      "Oz 3300": 1350,
+      "Vaujany": 1250
+    }
+  },
+  "pass_notes": "The operator (Alpe d'Huez Grand Domaine Ski) sells passes for the whole domain: 1-10 day pass, 10 flexible days, week and group discounts, beginner, Saturday and weekend promos, spring youth pass, and season and year passes. Multi-domain: Supernova (Espace Alpe d'Huez, Les 2 Alpes, La Grave) and AEON (pay-per-day after membership; same three areas). The operator's page names no separate sector or village passes; a 'Grand Domaine pass' by that name was not found. Pic Blanc summit is booked separately. Prices on the hiver page run from 26 EUR (beginner) to 1,365.50 EUR (Supernova).",
+  "pass_sources": [
+    "https://skipass.alpedhuez.com/hiver/",
+    "https://skipass.alpedhuez.com/hiver/reservation-pic-blanc/"
+  ],
+  "pass_confirm": true,
+  "currency": {
+    "code": "EUR",
+    "symbol": "€",
+    "source": "https://skipass.alpedhuez.com/hiver/",
+    "note": "Prices on the operator's winter page are in euros."
+  },
+  "flags_for_area_head": [
+    "Events: Tomorrowland Winter 2027 at Alpe d'Huez, 20-27 Mar 2027. Source: press (djmag.com, weraveyou.com, snowstash.com via search); the organiser's own site (winter.tomorrowland.com) could not be fetched by the tool, so the dates are not read from the organiser. Event is large (press says up to 22,000 visitors, aggregator number): busy lifts and full beds that week.",
+    "Auris and Villard-Reculas close 18 Apr 2027 (operator blog); the domain runs to 25 Apr. The Alpauris and Le Villarais link lifts therefore stop a week early: routing must treat Auris and Villard-Reculas as closed 19-25 Apr.",
+    "Opening is partial: 5-6 Dec has 39 lifts and 52 runs open (operator main page). The live feed decides.",
+    "Operator live hours page is behind live.aten-altitude.com (robots Disallow all) and skipass.alpedhuez.com/wp-json/ is disallowed: neither read. pistesalpedhuez.com reserves rights against AI collection: not used.",
+    "Lift count 67 comes from alpes-isere.com only; E2 holds 69 rows.",
+    "Alpe d'Huez resort lat/lon: two sources disagree (my memory 45.092, 6.069 vs Wikipedia en 45.0603, 6.0714); village and weather coordinates elsewhere are commune points: snap to OSM lift stations.",
+    "Nightly prices not sourced in EUR: tripPrice is null with confirm for all five towns.",
+    "Pic Blanc and Sarenne have no own dates and Pic Blanc is sold by booking; confirm summit access rules and whether it follows weather."
+  ],
+  "events": [
+    {
+      "name": "Tomorrowland Winter 2027",
+      "from": "2027-03-20",
+      "to": "2027-03-27",
+      "place": "Alpe d'Huez",
+      "sources": [
+        "https://djmag.com/news/tomorrowland-winter-2027-dates-and-ticket-sales-announced",
+        "https://weraveyou.com/2026/09/tomorrowland-winter-2027-alpe-dhuez/",
+        "https://snowstash.com/news/2026/06/tomorrowland-winter-2027-alpe-d-huez-dates"
+      ],
+      "confirm": true,
+      "confirm_note": "Press only; organiser's site not fetchable."
+    }
+  ],
+  "blocked_sources": [
+    "https://skipass.alpedhuez.com/wp-json/ (robots disallow)",
+    "https://live.aten-altitude.com/alpehuez/ (robots Disallow all)",
+    "https://www.pistesalpedhuez.com (reserves rights against AI collection)",
+    "https://winter.tomorrowland.com/ (fetch tool refused the host)"
+  ]
+}

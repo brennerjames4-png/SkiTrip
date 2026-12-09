@@ -19,7 +19,9 @@ const legacySourceFor = (av, id) => { const L = A.srcList(av.source); if (L.leng
 const legacyCredit = av => [...new Set(A.srcList(av.source).map(s => A.SOURCES[s] && A.SOURCES[s].credit).filter(Boolean))];
 // the five areas of the five-more-areas phase use two-source configs on purpose: the legacy routing below only describes the nine that were live before
 const FIVE_NEW = ['ischgl-samnaun', 'paradiski', 'zermatt-cervinia', 'mayrhofen', 'gudauri'];
-const live = fs.readdirSync(REGS).filter(s => fs.existsSync(new URL(s + '/region.json', REGS))).map(s => [s, JSON.parse(fs.readFileSync(new URL(s + '/region.json', REGS), 'utf8'))]).filter(([s, r]) => r.avalanche && !FIVE_NEW.includes(s));
+// the Austria–Italy areas (docs/areas-austria-italy) are new too: Salzburg (at-05), Euregio + at-05 (KitzSki) and AINEVA IT-34 configs
+const AUST_IT = ['obertauern', 'kitzbuehel', 'soelden', 'zell-am-see-kaprun', 'cortina-dampezzo'];
+const live = fs.readdirSync(REGS).filter(s => fs.existsSync(new URL(s + '/region.json', REGS))).map(s => [s, JSON.parse(fs.readFileSync(new URL(s + '/region.json', REGS), 'utf8'))]).filter(([s, r]) => r.avalanche && !FIVE_NEW.includes(s) && !AUST_IT.includes(s));
 const fxArea = () => { const r = raw('test-at-ch.region'); return { slug: r.slug, name: r.name, tz: r.tz, lat: r.origin.lat, lon: r.origin.lon, avalanche: r.avalanche, treeline: 2000 }; };
 const parseArea = (ar, json) => A.merge(A.srcList(ar.avalanche.source).map(s => A.parse(json, s, A.idsFor(ar.avalanche, s))));
 
@@ -42,7 +44,7 @@ test('sourceFor: owners by ID pattern, fail closed when no listed source owns an
   assert.equal(A.sourceFor(zermatt, 'IT-23-AO-20'), 'aineva');
   assert.equal(A.sourceFor({ source: 'euregio' }, 'CH-7121'), null, 'single source no longer takes every ID');
   assert.equal(A.sourceFor({ source: ['euregio', 'at-08'] }, 'FR-10'), null);
-  assert.equal(A.sourceFor({ source: 'aineva' }, 'IT-21-x'), null, 'AINEVA owns only the groups wired (IT-23, IT-25)');
+  assert.equal(A.sourceFor({ source: 'aineva' }, 'IT-21-x'), null, 'AINEVA owns only the groups wired (IT-23, IT-25, IT-34)');
   assert.equal(A.sourceFor({ source: 'nope' }, 'CH-7121'), null, 'unknown source owns nothing');
   assert.equal(A.sourceFor({ source: 'euregio' }, 'AT-071'), null, 'prefix must end at a dash');
   // an area whose CH region has no owning source: no bulletin for it -> not current -> no off-piste content

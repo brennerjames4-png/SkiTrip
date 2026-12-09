@@ -1,0 +1,1170 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "areitXpress",
+   "no": "1",
+   "bottom": 766,
+   "top": 1400,
+   "minutes": 7.2,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "hours": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-01-30",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Areitbahn II",
+   "no": "2",
+   "bottom": 1404,
+   "top": 1713,
+   "minutes": 4.8,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": null,
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Areitbahn III",
+   "no": "3",
+   "bottom": 1713,
+   "top": 1901,
+   "minutes": 4.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": null,
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hirschkogel-Express",
+   "no": "5",
+   "bottom": 1325,
+   "top": 1706,
+   "minutes": 7.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "hours": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Schmittenhöhebahn",
+   "no": "7",
+   "bottom": 945,
+   "top": 1955,
+   "minutes": 5.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-29",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnenalmbahn",
+   "no": "8",
+   "bottom": 947,
+   "top": 1375,
+   "minutes": 2.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Panoramabahn",
+   "no": null,
+   "bottom": 929,
+   "top": 1978,
+   "minutes": 7.5,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "rideDown": true,
+   "note": "Last ascent 15:30 (kitzsteinhorn.at, 7 Dec 2026); the lift runs until 16:30. The map uses the closing time: not confirmed. Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).",
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Kristallbahn",
+   "no": null,
+   "bottom": 2265,
+   "top": 2678,
+   "minutes": 6.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnenkarbahn 1",
+   "no": null,
+   "bottom": 2414,
+   "top": 2673,
+   "minutes": 2.8,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Schmiedingerbahn",
+   "no": null,
+   "bottom": 2530,
+   "top": 2775,
+   "minutes": 2.7,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gletscherjet 2",
+   "no": null,
+   "bottom": 1979,
+   "top": 2453,
+   "minutes": 4.5,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "note": "Last ascent 16:00 (kitzsteinhorn.at, 7 Dec 2026); the lift runs until 16:30. The map uses the closing time: not confirmed.",
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Almbahn",
+   "no": null,
+   "bottom": 1125,
+   "top": 1733,
+   "minutes": 7.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Langwiedbahn",
+   "no": null,
+   "bottom": 1976,
+   "top": 2453,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gletscherjet 1",
+   "no": null,
+   "bottom": 911,
+   "top": 1978,
+   "minutes": 7.5,
+   "type": "g",
+   "open": "08:15",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "rideDown": true,
+   "note": "Last ascent 15:30 (kitzsteinhorn.at, 7 Dec 2026); the lift runs until 16:45. The map uses the closing time: not confirmed. Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).",
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gipfelbahn",
+   "no": null,
+   "bottom": 2452,
+   "top": 3029,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "note": "Last ascent 15:30 (kitzsteinhorn.at, 7 Dec 2026); the lift runs until 16:00. The map uses the closing time: not confirmed.",
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "trassXpress",
+   "no": "15",
+   "bottom": 943,
+   "top": 1901,
+   "minutes": 8.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Kapellenbahn",
+   "no": "17",
+   "bottom": 1728,
+   "top": 1964,
+   "minutes": 3.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hahnkopflift",
+   "no": "16",
+   "bottom": 1771,
+   "top": 1843,
+   "minutes": 4.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hochmaisbahn",
+   "no": "22",
+   "bottom": 1373,
+   "top": 1751,
+   "minutes": 5.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnkogelbahn",
+   "no": "9",
+   "bottom": 1377,
+   "top": 1828,
+   "minutes": 5.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnengratbahn",
+   "no": "10",
+   "bottom": 1692,
+   "top": 1908,
+   "minutes": 3.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Hochzellerbahn",
+   "no": "11",
+   "bottom": 1884,
+   "top": 1920,
+   "minutes": 2.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gletschershuttle",
+   "no": null,
+   "bottom": 2928,
+   "top": 3029,
+   "minutes": 1.0,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "note": "Last ascent 15:15 (kitzsteinhorn.at, 7 Dec 2026); the lift runs until 15:30. The map uses the closing time: not confirmed.",
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Magnetköpflift",
+   "no": null,
+   "bottom": 2850,
+   "top": 2913,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Kettingbahn",
+   "no": "12",
+   "bottom": 1647,
+   "top": 1958,
+   "minutes": 4.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Schmiedhoflift",
+   "no": "21",
+   "bottom": 1676,
+   "top": 1751,
+   "minutes": 2.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Osthanglift",
+   "no": "20",
+   "bottom": 1673,
+   "top": 1837,
+   "minutes": 3.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Breiteckbahn",
+   "no": "6",
+   "bottom": 1676,
+   "top": 1893,
+   "minutes": 4.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "cityXpress",
+   "no": "4",
+   "bottom": 782,
+   "top": 1328,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "hours": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "open": "08:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-10",
+     "to": "2027-01-30",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "open": "08:30",
+     "close": "16:30"
+    }
+   ],
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Ebenbergbahn",
+   "no": "26",
+   "bottom": 776,
+   "top": 1021,
+   "minutes": 3.3,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Sonnenkarbahn 2",
+   "no": null,
+   "bottom": 2414,
+   "top": 2611,
+   "minutes": 5.7,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Fallegglift",
+   "no": "19",
+   "bottom": 942,
+   "top": 1016,
+   "minutes": 2.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Enzianlift",
+   "no": "25",
+   "bottom": 1307,
+   "top": 1324,
+   "minutes": 1.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Lechnerberglift 2",
+   "no": null,
+   "bottom": 802,
+   "top": 997,
+   "minutes": 3.7,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-18",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Glocknerbahn",
+   "no": "13",
+   "bottom": 1384,
+   "top": 1568,
+   "minutes": 4.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "hours": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-03-05",
+     "open": "08:30",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2026-12-04",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gletscherjet 3",
+   "no": null,
+   "bottom": 2448,
+   "top": 2628,
+   "minutes": 3.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "15:40",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Gletscherjet 4",
+   "no": null,
+   "bottom": 2628,
+   "top": 2926,
+   "minutes": 4.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:40",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Schneehasenlift",
+   "no": null,
+   "bottom": 2599,
+   "top": 2648,
+   "minutes": 2.0,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "zellamseeXpress II (Winkelstation - Salersbachköpfl)",
+   "no": "28",
+   "bottom": 1120,
+   "top": 1920,
+   "minutes": 8.8,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Maisilift I",
+   "no": null,
+   "bottom": 1094,
+   "top": 1175,
+   "minutes": 3.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Lechnerberglift 1",
+   "no": null,
+   "bottom": 774,
+   "top": 845,
+   "minutes": 4.3,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-18",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Kitzlift 2",
+   "no": null,
+   "bottom": 2615,
+   "top": 2905,
+   "minutes": 7.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Kitzlift 1",
+   "no": null,
+   "bottom": 2615,
+   "top": 2904,
+   "minutes": 7.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Maurerlift",
+   "no": null,
+   "bottom": 2627,
+   "top": 2875,
+   "minutes": 4.2,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-10-10",
+    "to": "2027-05-02",
+    "source": "https://www.kitzsteinhorn.at/landing-pages/fall-skiing"
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "MK Maiskogelbahn",
+   "no": null,
+   "bottom": 768,
+   "top": 1570,
+   "minutes": 12.0,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "rideDown": true,
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).",
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "3K K-onnection",
+   "no": null,
+   "bottom": 1570,
+   "top": 1975,
+   "minutes": 9.1,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "rideDown": true,
+   "note": "Riding down is assumed: the operator does not say skiers may ride this lift downhill (unconfirmed).",
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "zellamseeXpress I (Viehhofen - Winkelstation)",
+   "no": "29",
+   "bottom": 865,
+   "top": 1120,
+   "minutes": 2.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04",
+    "source": "https://www.schmitten.at/en/openinghours",
+    "planned": true
+   },
+   "closed": [],
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Maisilift II",
+   "no": null,
+   "bottom": 1094,
+   "top": 1175,
+   "minutes": 3.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": null,
+    "source": "https://kitzsteinhorn.at/en/service/information/hours-of-operation"
+   },
+   "minutesEstimated": true,
+   "closed": [],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  }
+ ]
+}

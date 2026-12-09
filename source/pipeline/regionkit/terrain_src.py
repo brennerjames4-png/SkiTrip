@@ -11,10 +11,16 @@ so run_facts.py can fall back to Copernicus GLO-30 (dem.py) run by run.
                 CC BY 3.0 IT). Fixed tiles: an index of their bounds is built once from the tile headers.
   swissalti3d   Switzerland (and Liechtenstein): swisstopo swissALTI3D (DTM, 2 m product) as cloud-optimised GeoTIFF 1 km tiles from
                 the official STAC API (data.geo.admin.ch). Open Government Data: free for any use, source line required.
+  bev-als-dtm   Austria: BEV (Bundesamt für Eich- und Vermessungswesen) ALS-DGM, the national 1 m laser-scan terrain model, as
+                50 km cloud-optimised GeoTIFF tiles (EPSG:3035) read by HTTP range requests, cut into 2 km blocks at 2 m and cached.
+                CC BY 4.0. No key, no account.
+  ideandorra-dtm5  Andorra: Govern d'Andorra IDE Andorra DTM 5 m from the Govern's public ArcGIS ImageServer (anonymous). Built, tested,
+                but NOT in BEST: no open licence is published (docs/areas-west/TERRAIN.md).
+  ign-swisstopo France + Switzerland composite (Chamonix): swissALTI3D inside Switzerland, RGE ALTI elsewhere.
   glo30         Copernicus GLO-30 (30 m surface model), the fallback everywhere.
 
 Nothing is sent but the tile requests themselves."""
-import json, math, re, time, urllib.request
+import json, math, re, time, urllib.error, urllib.request
 import numpy as np
 from scipy.ndimage import map_coordinates
 from . import CACHE
@@ -71,8 +77,9 @@ def _read(path):
 class GridTiles:
     """A WMS / ImageServer that serves any bbox: the plane is cut into fixed square tiles (tile_m) fetched with a margin of
     a few pixels, so bilinear sampling never needs a neighbour tile."""
-    def __init__(self, sid, epsg, res, tile_m, url_fn):
+    def __init__(self, sid, epsg, res, tile_m, url_fn, valid_min=None):
         self.id, self.epsg, self.res, self.tile_m, self.url_fn = sid, epsg, res, tile_m, url_fn
+        self.valid_min = valid_min      # services that fill "no data" with 0 (Andorra): anything below this is no data
         self.dir = CACHE / sid; self.mem = {}; self.fetched = 0
 
     def _tile(self, i, j):
@@ -85,7 +92,9 @@ class GridTiles:
         if not (p.exists() and p.stat().st_size > 0):
             n = int(round((x1 - x0) / self.res))
             _get(self.url_fn(x0, y0, x1, y1, n), p); self.fetched += 1
-        self.mem[k] = _read(p)
+        a, t = _read(p)
+        if self.valid_min is not None: a[a < self.valid_min] = np.nan
+        self.mem[k] = (a, t)
         return self.mem[k]
 
     def sample(self, lat, lon):
@@ -126,6 +135,25 @@ def lombardia_dtm5():
                   record='https://data.europa.eu/data/datasets/r_lombar-dfc98d60-5f02-4a2b-8113-5ad24cc53a9c',
                   attribution='DTM 5x5 (ed. 2015): Regione Lombardia – Geoportale della Lombardia, CC BY 4.0 (gradients computed from it)',
                   via='ArcGIS ImageServer cartografia.servizirl.it BaseMap/DTM5_RL_img, exportImage (float GeoTIFF, EPSG:32632)')
+    return s
+
+
+def ideandorra_dtm5():
+    """Govern d'Andorra, IDE Andorra DTM 5 m (national, whole country) from the Govern's public ArcGIS Server ImageServer
+    sig.govern.ad/server/rest/services/IDE/Andorra_DTM_5m_WGS84 (anonymous, no token). Read as 5 m float GeoTIFF in ETRS89 UTM 31N.
+    The server fills everything outside Andorra with 0, so heights below 100 m are no data (the country's lowest point is 840 m).
+    NOT in BEST: no open licence is published for it (see docs/areas-west/TERRAIN.md); enable it by adding the slug to BEST
+    once the Govern has given written terms."""
+    def url(x0, y0, x1, y1, n):
+        return ('https://sig.govern.ad/server/rest/services/IDE/Andorra_DTM_5m_WGS84/ImageServer/exportImage'
+                f'?bbox={x0},{y0},{x1},{y1}&bboxSR=25831&imageSR=25831&size={n},{n}&format=tiff&pixelType=F32'
+                '&interpolation=RSP_BilinearInterpolation&f=image')
+    s = GridTiles('ideandorra-dtm5', 25831, 5.0, 2000.0, url, valid_min=100.0)
+    s.meta = dict(id='ideandorra-dtm5', name="Govern d'Andorra IDE Andorra DTM 5 m", res='5 m', approx=False,
+                  licence='not published (see docs/areas-west/TERRAIN.md); site legal notice reserves reproduction and commercial use',
+                  licence_url='https://www.cartografia.ad/avis-legal',
+                  attribution="Altituds: Govern d'Andorra – IDE Andorra, Model digital del terreny 5 m (wording to be confirmed with the Govern)",
+                  via='ArcGIS Server ImageServer sig.govern.ad/server/rest/services/IDE/Andorra_DTM_5m_WGS84, exportImage (float GeoTIFF, EPSG:25831)')
     return s
 
 
@@ -263,6 +291,139 @@ class SwissAlti3d:
         return out
 
 
+class BevAlsDtm:
+    """BEV ALS-DGM (Austria-wide 1 m terrain model from the airborne laser scans of the federal and state surveys), one
+    cloud-optimised GeoTIFF (LZW, 512 px blocks, overviews) per 50 km square of the EPSG:3035 grid, one folder per reference date
+    (data.bev.gv.at/download/ALS/DTM/<yyyy>0915/ALS_DTM_CRS3035RES50000mN<n>E<e>.tif, 9 GB each, so never downloaded whole).
+    Like GridTiles, the plane is cut into fixed 2 km blocks (with a margin of 4 cells) read at 2 m through the file's overview
+    by range requests and cached in source/.cache/bev-als-dtm/; a block that straddles two 50 km squares is stitched from both.
+    The newest folder that has the square is used. Outside Austria the tiles hold no data (-9999) and the points come back NaN,
+    so run_facts.py falls back to GLO-30 for runs that leave the country. Heights: EVRF2000 Austria (orthometric); the 2021
+    folder uses Gebrauchshoehen (Trieste), within a decimetre."""
+    BASE = 'https://data.bev.gv.at/download/ALS/DTM/'
+    DATES = ('20250915', '20240915', '20230915', '20220915', '20210915')
+    TILE = 2000      # block edge, m (a divisor of the 50 km squares)
+    RES = 2          # m per cell: the file's first overview
+    MARGIN = 8       # m of overlap on every side, so bilinear sampling never needs a neighbour block
+    SQ = 50000
+
+    def __init__(self):
+        self.id = 'bev-als-dtm'; self.epsg = 3035; self.dir = CACHE / self.id; self.mem = {}; self.fetched = 0
+        self.url = {}; self.ds = {}
+        self.meta = dict(id='bev-als-dtm', name='BEV ALS-DGM (digital terrain model from airborne laser scanning)', res='1 m product, read at 2 m', approx=False,
+                         licence='CC BY 4.0', licence_url='https://creativecommons.org/licenses/by/4.0/',
+                         record='https://data.bev.gv.at/geonetwork/srv/api/records/7adf557b-4a6e-4a58-a21f-ae0dbc909b09',
+                         attribution='Altitudes: Bundesamt für Eich- und Vermessungswesen (BEV), ALS-DGM 1 m (CC BY 4.0, read Dec 2026), with the airborne laser scan data of the Austrian federal states',
+                         via='data.bev.gv.at/download/ALS/DTM/ (50 km Cloud Optimized GeoTIFF squares, EPSG:3035, HTTP range reads)')
+
+    def _square_url(self, e50, n50):
+        k = (e50, n50)
+        if k in self.url: return self.url[k]
+        idx = self.dir / 'squares.json'
+        known = json.loads(idx.read_text()) if idx.exists() else {}
+        key = f'{e50}_{n50}'
+        if key not in known:
+            found = None
+            for d in self.DATES:
+                u = f'{self.BASE}{d}/ALS_DTM_CRS3035RES50000mN{n50}E{e50}.tif'
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(u, headers=UA_HDR, method='HEAD'), timeout=60): found = u
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code != 404: raise
+            known[key] = found
+            self.dir.mkdir(parents=True, exist_ok=True); idx.write_text(json.dumps(known))
+        self.url[k] = known[key]
+        return self.url[k]
+
+    def _open(self, u):
+        import rasterio
+        if u not in self.ds:
+            err = None
+            for k in range(3):
+                try:
+                    with rasterio.Env(GDAL_HTTP_USERAGENT=UA, GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif',
+                                      GDAL_HTTP_TIMEOUT='120', GDAL_HTTP_MAX_RETRY='3', VSI_CACHE='TRUE'):
+                        self.ds[u] = rasterio.open('/vsicurl/' + u)
+                    break
+                except Exception as e: err = e; time.sleep(3 * (k + 1))
+            else: raise RuntimeError(f'{u}: {err}')
+        return self.ds[u]
+
+    def _build(self, i, j, path):
+        import rasterio
+        from rasterio.windows import Window
+        from rasterio.enums import Resampling
+        from rasterio.transform import Affine
+        n = (self.TILE + 2 * self.MARGIN) // self.RES
+        gx0 = i * self.TILE - self.MARGIN                      # centre x of the first 1 m column
+        gy0 = (j + 1) * self.TILE + self.MARGIN                # centre y of the top 1 m row (both even: overview cells line up)
+        w1 = n * self.RES
+        out = np.full((n, n), np.nan, np.float32)
+        for e50 in range(gx0 // self.SQ * self.SQ, gx0 + w1, self.SQ):
+            for n50 in range((gy0 - w1) // self.SQ * self.SQ, gy0 + 1, self.SQ):
+                x_lo, x_hi = max(gx0, e50), min(gx0 + w1, e50 + self.SQ)            # columns [x_lo, x_hi): the square owns x in [E, E+50000)
+                y_hi, y_lo = min(gy0, n50 + self.SQ), max(gy0 - w1 + 1, n50 + 1)    # rows y_hi down to y_lo: it owns y in (N, N+50000]
+                if x_hi <= x_lo or y_hi < y_lo: continue
+                u = self._square_url(e50, n50)
+                if u is None: continue
+                ds = self._open(u)
+                c0, r0 = x_lo - e50, (n50 + self.SQ) - y_hi
+                w, h = x_hi - x_lo, y_hi - y_lo + 1
+                a = ds.read(1, window=Window(c0, r0, w, h), out_shape=(h // self.RES, w // self.RES), resampling=Resampling.average).astype(np.float32)
+                a[(a <= -9000) | (a > 9000)] = np.nan
+                out[(gy0 - y_hi) // self.RES: (gy0 - y_hi) // self.RES + a.shape[0], (x_lo - gx0) // self.RES: (x_lo - gx0) // self.RES + a.shape[1]] = a
+        self.dir.mkdir(parents=True, exist_ok=True)
+        tr = Affine(self.RES, 0, gx0 - 0.5, 0, -self.RES, gy0 + 0.5)
+        tmp = path.with_suffix('.part')
+        with rasterio.open(tmp, 'w', driver='GTiff', width=n, height=n, count=1, dtype='float32', crs='EPSG:3035', transform=tr, nodata=-9999.0,
+                           compress='deflate', predictor=3) as o:
+            o.write(np.where(np.isnan(out), -9999.0, out).astype(np.float32), 1)
+        tmp.rename(path)
+
+    def _tile(self, i, j):
+        k = (i, j)
+        if k not in self.mem:
+            p = self.dir / f'{i}_{j}.tif'
+            if not (p.exists() and p.stat().st_size > 0): self._build(i, j, p); self.fetched += 1
+            self.mem[k] = _read(p)
+        return self.mem[k]
+
+    def sample(self, lat, lon):
+        x, y = to_crs(self.epsg, np.asarray(lat, float), np.asarray(lon, float))
+        out = np.full(len(x), np.nan)
+        ti = np.floor(x / self.TILE).astype(int); tj = np.floor(y / self.TILE).astype(int)
+        for i, j in set(zip(ti.tolist(), tj.tolist())):
+            sel = (ti == i) & (tj == j)
+            a, t = self._tile(i, j)
+            c = (x[sel] - t.c) / t.a - 0.5; r = (y[sel] - t.f) / t.e - 0.5
+            out[sel] = map_coordinates(a, [r, c], order=1, mode='nearest', cval=np.nan)
+        return out
+
+
+class IgnSwiss:
+    """France with a Swiss edge (Chamonix: Balme / Col de Balme). The Géoplateforme layer does not stop at the border: it fills a
+    strip of foreign land with a coarse 30 m-class surface (tested: it tracks GLO-30, not a DTM), and still labels it RGE ALTI. So
+    swissALTI3D goes first (it answers only inside Switzerland / Liechtenstein) and IGN RGE ALTI takes the rest. Both are DTMs of 2 m or
+    better, so a run that crosses the border is read from real terrain on both sides."""
+    def __init__(self):
+        self.parts = [SwissAlti3d(), ign_rgealti()]
+        self.id = 'ign-swisstopo'
+        a, b = self.parts[0].meta, self.parts[1].meta
+        self.meta = dict(id=self.id, name='IGN RGE ALTI (France) with swisstopo swissALTI3D (Switzerland)', res='1 m product read at 2 m (France) / 2 m (Switzerland)',
+                         approx=False, licence=f"{b['licence']}; {a['licence']}", licence_url=b['licence_url'],
+                         attribution=f"{b['attribution']}; {a['attribution']}", via=f"{b['via']}; {a['via']}")
+
+    @property
+    def fetched(self): return sum(p.fetched for p in self.parts)
+
+    def sample(self, lat, lon):
+        lat = np.asarray(lat, float); lon = np.asarray(lon, float)
+        out = self.parts[0].sample(lat, lon); m = np.isnan(out)
+        if m.any(): out[m] = self.parts[1].sample(lat[m], lon[m])
+        return out
+
+
 class Glo30:
     def __init__(self, bbox):
         from .dem import DEM, ATTRIBUTION
@@ -279,6 +440,13 @@ class Glo30:
 # Five-more-areas phase (docs/five-more-areas/TERRAIN.md): paradiski -> RGE ALTI; ischgl-samnaun and zermatt-cervinia -> swissALTI3D
 # (runs on the Austrian / Italian side have no Swiss tile and fall back to GLO-30 run by run); mayrhofen and gudauri -> GLO-30
 # (Tirol's open DGM host did not answer, Georgia has no open national DEM). Add a slug here if the builder names the folder differently.
+# West areas phase (docs/areas-west/TERRAIN.md): alpe-dhuez -> RGE ALTI; chamonix -> RGE ALTI + swissALTI3D for the Swiss edge (the IGN layer
+# fills foreign land with coarse data); verbier-4-vallees -> swissALTI3D.
+# grandvalira: ideandorra_dtm5 works but is NOT listed (no published licence); bansko -> GLO-30 (no open national DEM).
 BEST = {'les-3-vallees': ign_rgealti, 'tignes-val-disere': ign_rgealti, 'livigno': lombardia_dtm5,
         'campiglio-dolomiti': PatBoth,
-        'paradiski': ign_rgealti, 'ischgl-samnaun': SwissAlti3d, 'zermatt-cervinia': SwissAlti3d}
+        'paradiski': ign_rgealti, 'ischgl-samnaun': SwissAlti3d, 'zermatt-cervinia': SwissAlti3d,
+        # Austria-Italy phase (docs/areas-austria-italy/TERRAIN.md): the four Austrian areas -> BEV ALS-DGM (1 m, whole country). Cortina is
+        # not listed: Veneto's open DTM gives no bulk heights (styled WMS only; the region's own host does not answer), so GLO-30, approximate.
+        'obertauern': BevAlsDtm, 'kitzbuehel': BevAlsDtm, 'soelden': BevAlsDtm, 'zell-am-see-kaprun': BevAlsDtm,
+        'alpe-dhuez': ign_rgealti, 'chamonix': IgnSwiss, 'verbier-4-vallees': SwissAlti3d}

@@ -1,0 +1,96 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this).",
+ "step": 50,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "liftAreas": {},
+ "numbersUnique": true,
+ "runSubAreaLevel": "area",
+ "numberedAreas": [
+  "KitzSki",
+  "Kitzbüheler Horn"
+ ],
+ "villages": [
+  {
+   "n": "Kitzbühel",
+   "box": [
+    47.436,
+    12.372,
+    47.462,
+    12.412
+   ]
+  },
+  {
+   "n": "Kirchberg in Tirol",
+   "box": [
+    47.438,
+    12.295,
+    47.458,
+    12.335
+   ]
+  },
+  {
+   "n": "Jochberg",
+   "box": [
+    47.368,
+    12.405,
+    47.392,
+    12.435
+   ]
+  },
+  {
+   "n": "Hollersbach and Mittersill",
+   "box": [
+    47.262,
+    12.405,
+    47.285,
+    12.5
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Kitzbühel",
+   "lat": 47.4464,
+   "lon": 12.3919,
+   "e": 762,
+   "k": "town"
+  },
+  {
+   "n": "Kirchberg in Tirol",
+   "lat": 47.45,
+   "lon": 12.3167,
+   "e": 837,
+   "k": "town"
+  },
+  {
+   "n": "Jochberg",
+   "lat": 47.38,
+   "lon": 12.4197,
+   "e": 923,
+   "k": "town"
+  },
+  {
+   "n": "Mittersill",
+   "lat": 47.2667,
+   "lon": 12.4667,
+   "e": 790,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1200,
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 18,
+ "peakSpacingM": 1800,
+ "stopWords": [
+  "skiweg",
+  "skiroute",
+  "variante",
+  "piste",
+  "abfahrt",
+  "talabfahrt",
+  "run",
+  "skiroute"
+ ]
+}
