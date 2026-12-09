@@ -294,6 +294,10 @@ body:not([data-mode="over"]) #lyr{left:auto!important;right:16px;bottom:calc(var
 #listp .tbtn.ab{background:#e31c5f}
 #listp .tbtn.off{opacity:.45}
 #listp .tfoot{margin:6px 0 4px;color:var(--sub)}
+#listp .tf[hidden]{display:none}
+#listp #tLvRow .tseg button{padding:0 4px;font-size:13px}
+#listp .tfit{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-top:4px}
+#listp .tmore{width:100%;min-height:44px;border-radius:22px;background:var(--tint);color:var(--accent);box-shadow:none;font-weight:700;margin:4px 0 8px}
 
 /* trip finder in the glass look */
 #listp .tseg,#listp .tstep{background:rgba(255,255,255,.55);box-shadow:var(--g-soft-shadow)}
