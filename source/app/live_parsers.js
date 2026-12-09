@@ -222,9 +222,16 @@ function matchSaalbach(items,lifts,runs){const out={lifts:new Map(),runs:new Map
 // .../FacilityApi/List.api&…&typeIDs=1 (lifts, 83) and typeIDs=2&pageSize=300 (runs, 227). Items {number, title, location, state: opened|closed,
 // facilityTypeIdentifier, operatingTimes}; meta.lastUpdate. Lift numbers are unique; run numbers are not (one number can be a run and its
 // variants), so runs are matched by number + name. Rows {src:'skiwelt', kind, no, name, area, open, state, type}.
-function skiwelt(body,kind){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+// Hours: operatingTimes[] {dateFrom, dateTo, timeFrom, timeTo, weekdays} are the published periods; today's hours come from the periods
+// that cover today (Vienna date) with weekdays 127 (every day), the latest-starting one winning (the 12 Feb 07:30 early-bird period
+// overrides the season one). Periods for some weekdays only (8, 119) are skipped: which bit is which day is not documented.
+function skiweltHrs(times,day){const c=(times||[]).filter(t=>t&&t.weekdays===127&&/^\d\d:\d\d$/.test(t.timeFrom||'')&&/^\d\d:\d\d$/.test(t.timeTo||'')
+  &&String(t.dateFrom||'').slice(0,10)<=day&&day<=String(t.dateTo||'').slice(0,10)).sort((a,b)=>String(b.dateFrom).localeCompare(String(a.dateFrom)));
+ return c.length?c[0].timeFrom+' - '+c[0].timeTo:''}
+function skiwelt(body,kind,now){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ let day='';try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(now||new Date())}catch(e){}
  return((j&&j.items)||[]).map(it=>({src:'skiwelt',kind,no:String(it.number==null?'':it.number).trim(),name:un(it.title),area:it.location||'',
-  open:it.state==='opened'?true:it.state==='closed'?false:null,state:String(it.state||''),hrs:'',type:it.facilityTypeIdentifier||''}))}
+  open:it.state==='opened'?true:it.state==='closed'?false:null,state:String(it.state||''),hrs:kind==='lifts'&&it.state==='opened'&&day?skiweltHrs(it.operatingTimes,day):'',type:it.facilityTypeIdentifier||''}))}
 // Matching for SkiWelt (pure): lifts [{i, no}] by number; runs [{i, no, name}] by number + name (accents, case and punctuation ignored), else by
 // name alone where the feed has that name once. Rows with the same key and different states are left out (no guess).
 function matchSkiwelt(items,lifts,runs){const nrm=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),
@@ -351,5 +358,5 @@ function matchV4V(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),us
  (runs||[]).forEach(r=>{const c=(rs.get(v4vNm(r.name))||[]).filter(x=>v4vOk(x.diff,r.diff)),x=c.find(y=>y.diff!=='C')||c[0];if(x){out.runs.set(r.i,x);out.used.add(x)}});
  return out}
 
-return{mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
+return{skiweltHrs,mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;

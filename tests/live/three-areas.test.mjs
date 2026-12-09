@@ -100,3 +100,20 @@ test('region.json live config of the three areas: daily, trip API adapters that 
     assert.ok(new RegExp('[{,]' + ad + '[:,}]').test(st.match(/LIVE_ADAPTERS=\{[^}]*\}/)[0]), ad + ' in LIVE_ADAPTERS');
   }
 });
+
+// SkiWelt hours (added 9 Dec 2026): today's scheduled time from the feed's operatingTimes, as published for "6er Gondelbahn Hochbrixen"
+// plus a 12 Feb early-bird period (07:30) and a weekdays-only period that must be ignored.
+test('SkiWelt lifts carry today\'s scheduled hours from operatingTimes', () => {
+  const ot = [{ dateFrom: '2026-12-05T08:30:00', dateTo: '2027-01-29T16:00:00', timeFrom: '08:30', timeTo: '16:00', weekdays: 127 },
+    { dateFrom: '2027-01-30T08:30:00', dateTo: '2027-03-29T16:15:00', timeFrom: '08:30', timeTo: '16:15', weekdays: 127 },
+    { dateFrom: '2027-02-12T07:30:00', dateTo: '2027-03-29T16:15:00', timeFrom: '07:30', timeTo: '16:15', weekdays: 127 },
+    { dateFrom: '2027-02-12T07:00:00', dateTo: '2027-03-29T16:15:00', timeFrom: '07:00', timeTo: '16:15', weekdays: 8 }];
+  const body = st => JSON.stringify({ items: [{ number: 1, title: '6er Gondelbahn Hochbrixen', state: st, operatingTimes: ot }] });
+  const at = d => LP.skiwelt(body('opened'), 'lifts', new Date(d + 'T10:00:00Z'))[0].hrs;
+  assert.equal(at('2026-12-09'), '08:30 - 16:00');
+  assert.equal(at('2027-02-01'), '08:30 - 16:15');
+  assert.equal(at('2027-02-20'), '07:30 - 16:15');
+  assert.equal(at('2027-05-01'), '');
+  assert.equal(LP.skiwelt(body('closed'), 'lifts', new Date('2026-12-09T10:00:00Z'))[0].hrs, '');
+  assert.equal(LP.skiwelt(body('opened'), 'slopes', new Date('2026-12-09T10:00:00Z'))[0].hrs, '');
+});
