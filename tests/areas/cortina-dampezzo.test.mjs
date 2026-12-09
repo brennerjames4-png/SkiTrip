@@ -12,8 +12,8 @@ const D = new URL('../../source/regions/cortina-dampezzo/', import.meta.url);
 const J = f => JSON.parse(fs.readFileSync(new URL(f, D), 'utf8'));
 const REG = J('region.json'), DATA = J('data.json'), RF = J('run_facts.json'), SL = J('slope.json'), RO = J('research/runs_official.json'), LO = J('research/lifts_official.json'), ROADS = J('roads.json');
 
-test('region.json: hidden, Italy, 10 weather points inside the box, one booking town with two stays, four areas', () => {
-  assert.equal(REG.slug, 'cortina-dampezzo'); assert.equal(REG.hidden, true); assert.equal(REG.country, 'IT'); assert.equal(REG.tz, 'Europe/Rome'); assert.equal(REG.currency, 'EUR');
+test('region.json: live (not hidden), Italy, 10 weather points inside the box, one booking town with two stays, four areas', () => {
+  assert.equal(REG.slug, 'cortina-dampezzo'); assert.equal(REG.hidden, false); assert.equal(REG.country, 'IT'); assert.equal(REG.tz, 'Europe/Rome'); assert.equal(REG.currency, 'EUR');
   assert.equal(REG.difficulty, 'it'); assert.equal(REG.showUnconfirmed, true);
   assert.equal(REG.weather.points.length, 10); assert.ok(REG.weather.model);
   for (const p of REG.weather.points) assert.ok(p.lat > REG.bbox.s && p.lat < REG.bbox.n && p.lon > REG.bbox.w && p.lon < REG.bbox.e, p.name);
