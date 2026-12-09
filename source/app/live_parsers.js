@@ -222,9 +222,16 @@ function matchSaalbach(items,lifts,runs){const out={lifts:new Map(),runs:new Map
 // .../FacilityApi/List.api&…&typeIDs=1 (lifts, 83) and typeIDs=2&pageSize=300 (runs, 227). Items {number, title, location, state: opened|closed,
 // facilityTypeIdentifier, operatingTimes}; meta.lastUpdate. Lift numbers are unique; run numbers are not (one number can be a run and its
 // variants), so runs are matched by number + name. Rows {src:'skiwelt', kind, no, name, area, open, state, type}.
-function skiwelt(body,kind){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+// Hours: operatingTimes[] {dateFrom, dateTo, timeFrom, timeTo, weekdays} are the published periods; today's hours come from the periods
+// that cover today (Vienna date) with weekdays 127 (every day), the latest-starting one winning (the 12 Feb 07:30 early-bird period
+// overrides the season one). Periods for some weekdays only (8, 119) are skipped: which bit is which day is not documented.
+function skiweltHrs(times,day){const c=(times||[]).filter(t=>t&&t.weekdays===127&&/^\d\d:\d\d$/.test(t.timeFrom||'')&&/^\d\d:\d\d$/.test(t.timeTo||'')
+  &&String(t.dateFrom||'').slice(0,10)<=day&&day<=String(t.dateTo||'').slice(0,10)).sort((a,b)=>String(b.dateFrom).localeCompare(String(a.dateFrom)));
+ return c.length?c[0].timeFrom+' - '+c[0].timeTo:''}
+function skiwelt(body,kind,now){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ let day='';try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(now||new Date())}catch(e){}
  return((j&&j.items)||[]).map(it=>({src:'skiwelt',kind,no:String(it.number==null?'':it.number).trim(),name:un(it.title),area:it.location||'',
-  open:it.state==='opened'?true:it.state==='closed'?false:null,state:String(it.state||''),hrs:'',type:it.facilityTypeIdentifier||''}))}
+  open:it.state==='opened'?true:it.state==='closed'?false:null,state:String(it.state||''),hrs:kind==='lifts'&&it.state==='opened'&&day?skiweltHrs(it.operatingTimes,day):'',type:it.facilityTypeIdentifier||''}))}
 // Matching for SkiWelt (pure): lifts [{i, no}] by number; runs [{i, no, name}] by number + name (accents, case and punctuation ignored), else by
 // name alone where the feed has that name once. Rows with the same key and different states are left out (no guess).
 function matchSkiwelt(items,lifts,runs){const nrm=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),
@@ -351,5 +358,23 @@ function matchV4V(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),us
  (runs||[]).forEach(r=>{const c=(rs.get(v4vNm(r.name))||[]).filter(x=>v4vOk(x.diff,r.diff)),x=c.find(y=>y.diff!=='C')||c[0];if(x){out.runs.set(r.i,x);out.used.add(x)}});
  return out}
 
-return{mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
+// Bansko: banskoski.com (operator Yulen AD), the "Lifts and ski slopes" block (div.lifts-menu) that every page carries, read from
+// /en/page/lifts-and-ski-slopes (robots.txt disallows nothing; site terms silent on reuse, so once a day, owner's choice 09/12/2026).
+// Rows: icon, English title, open.png / close.png. No ids, no hours. Run rows' icon file is the run number (16-new = 16, 1-road = 17,
+// 2-road = 18, as on the map). Lift rows are matched by name; "Cabin" is the gondola (both sections on the map). Rows {src:'bansko', kind, no, name, open, state}.
+function bansko(html){const h=String(html||''),i=h.indexOf('lifts-menu');if(i<0)return[];const b=h.slice(i),out=[];
+ const sl=b.indexOf('<h3>Ski slopes'),cut=sl<0?Infinity:sl;
+ for(const m of b.matchAll(/icons\/([\w-]+)\.png"[^>]*><\/span>\s*<span class="title">([^<]*)<\/span>\s*(?:<span class="status"><img[^>]*icons\/(open|close)\.png)?/g)){
+  const kind=m.index<cut?'lifts':'slopes',ic=m[1],st=m[3]||'';let no='';
+  if(kind==='slopes'){const r=ic.match(/^(\d+)-road$/);no=r?String(16+ +r[1]):(ic.match(/^(\d+)/)||[])[1]||''}
+  out.push({src:'bansko',kind,no,name:un(m[2]),open:st==='open'?true:st==='close'?false:null,state:st,hrs:''})}
+ return out}
+function matchBansko(items,lifts,runs){const nrm=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,''),out={lifts:new Map(),runs:new Map(),used:new Set()};
+ const L=new Map(),R=new Map();items.forEach(x=>{if(x.kind==='lifts')L.set(nrm(x.name),x);else if(x.no)R.set(x.no,x)});
+ const AKA={shiligarnika:'shiligarnik'};   // map name (operator's lift table) -> the status list's spelling
+ lifts.forEach(o=>{const k=nrm(o.name),x=o.type==='g'?L.get('cabin'):L.get(k)||L.get(AKA[k]);if(x){out.lifts.set(o.i,x);out.used.add(x)}});
+ runs.forEach(o=>{if(o.no==null||!/^\d+$/.test(String(o.no)))return;const x=R.get(String(o.no));if(x){out.runs.set(o.i,x);out.used.add(x)}});
+ return out}
+
+return{bansko,matchBansko,skiweltHrs,mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
 if(typeof module!=='undefined')module.exports=LiveParsers;

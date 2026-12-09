@@ -100,3 +100,37 @@ test('region.json live config of the three areas: daily, trip API adapters that 
     assert.ok(new RegExp('[{,]' + ad + '[:,}]').test(st.match(/LIVE_ADAPTERS=\{[^}]*\}/)[0]), ad + ' in LIVE_ADAPTERS');
   }
 });
+
+// SkiWelt hours (added 9 Dec 2026): today's scheduled time from the feed's operatingTimes, as published for "6er Gondelbahn Hochbrixen"
+// plus a 12 Feb early-bird period (07:30) and a weekdays-only period that must be ignored.
+test('SkiWelt lifts carry today\'s scheduled hours from operatingTimes', () => {
+  const ot = [{ dateFrom: '2026-12-05T08:30:00', dateTo: '2027-01-29T16:00:00', timeFrom: '08:30', timeTo: '16:00', weekdays: 127 },
+    { dateFrom: '2027-01-30T08:30:00', dateTo: '2027-03-29T16:15:00', timeFrom: '08:30', timeTo: '16:15', weekdays: 127 },
+    { dateFrom: '2027-02-12T07:30:00', dateTo: '2027-03-29T16:15:00', timeFrom: '07:30', timeTo: '16:15', weekdays: 127 },
+    { dateFrom: '2027-02-12T07:00:00', dateTo: '2027-03-29T16:15:00', timeFrom: '07:00', timeTo: '16:15', weekdays: 8 }];
+  const body = st => JSON.stringify({ items: [{ number: 1, title: '6er Gondelbahn Hochbrixen', state: st, operatingTimes: ot }] });
+  const at = d => LP.skiwelt(body('opened'), 'lifts', new Date(d + 'T10:00:00Z'))[0].hrs;
+  assert.equal(at('2026-12-09'), '08:30 - 16:00');
+  assert.equal(at('2027-02-01'), '08:30 - 16:15');
+  assert.equal(at('2027-02-20'), '07:30 - 16:15');
+  assert.equal(at('2027-05-01'), '');
+  assert.equal(LP.skiwelt(body('closed'), 'lifts', new Date('2026-12-09T10:00:00Z'))[0].hrs, '');
+  assert.equal(LP.skiwelt(body('opened'), 'slopes', new Date('2026-12-09T10:00:00Z'))[0].hrs, '');
+});
+
+// Bansko (added 9 Dec 2026, owner's choice: once a day): banskoski.com's lifts-and-slopes block, fixture
+// bansko_lifts_menu_2026-12-09.html (rows and states as read that morning), matched against the built map.
+test('Bansko: parses the lifts menu and matches every map lift and numbered run', () => {
+  const it = LP.bansko(fs.readFileSync(new URL('bansko_lifts_menu_2026-12-09.html', FX), 'utf8'));
+  const lifts = it.filter(x => x.kind === 'lifts'), runs = it.filter(x => x.kind === 'slopes');
+  assert.equal(lifts.length, 14); assert.equal(runs.length, 17);
+  assert.deepEqual(lifts.filter(x => x.open).map(x => x.name), ['Cabin', 'Kolarski', 'Stara kotva', 'Detska kotva', 'Panitsa B']);
+  assert.deepEqual(runs.map(x => x.no), ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '14', '15', '16', '17', '18']);
+  const d = json(new URL('bansko/data.json', REGS));
+  const m = LP.matchBansko(it, d.lifts.map((L, i) => ({ i, name: L.n, type: L.t })), d.runs.map((r, i) => ({ i, no: r.no })).filter((o, i) => d.runs[i].n));
+  const missed = d.lifts.filter((L, i) => !m.lifts.has(i)).map(L => L.n);
+  assert.deepEqual(missed.sort(), ['Baby Drag (Bansko gondola base)', 'Panitsa A', 'Panitsa C', 'Panitsa D']);   // not on the operator's list
+  assert.equal(m.lifts.get(d.lifts.findIndex(L => L.n === 'Gondola Chalin Valog - Banderishka Poliana')).name, 'Cabin');
+  assert.deepEqual(it.filter(x => !m.used.has(x)).map(x => x.no + ' ' + x.name), ['14 Tsarna Mogila']);   // run 14 is not drawn (closed all season)
+  assert.equal(LP.bansko('<html>no block</html>').length, 0);
+});

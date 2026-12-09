@@ -32,7 +32,7 @@ where r.slug = 'alpe-dhuez'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('bansko', 'Bansko', 'BG', 'Europe/Sofia', 41.795, 23.45, 41.735, 23.375, 41.855, 23.52, 'c9712d12ed39')
+values ('bansko', 'Bansko', 'BG', 'Europe/Sofia', 41.795, 23.45, 41.735, 23.375, 41.855, 23.52, 'e94673c32984')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;
@@ -222,7 +222,7 @@ where r.slug = 'portes-du-soleil'
 on conflict (region_id, name) do update set season_open = excluded.season_open, season_close = excluded.season_close, notes = excluded.notes;
 
 insert into regions (slug, name, country, timezone, center_lat, center_lon, bbox_minlat, bbox_minlon, bbox_maxlat, bbox_maxlon, map_version)
-values ('sella-ronda', 'Sella Ronda', 'IT', 'Europe/Rome', 46.52, 11.795, 46.415, 11.645, 46.625, 11.945, 'a3e6610d764b')
+values ('sella-ronda', 'Sella Ronda', 'IT', 'Europe/Rome', 46.52, 11.795, 46.415, 11.645, 46.625, 11.945, 'fee338b04ca7')
 on conflict (slug) do update set name = excluded.name, country = excluded.country, timezone = excluded.timezone, center_lat = excluded.center_lat,
   center_lon = excluded.center_lon, bbox_minlat = excluded.bbox_minlat, bbox_minlon = excluded.bbox_minlon, bbox_maxlat = excluded.bbox_maxlat,
   bbox_maxlon = excluded.bbox_maxlon, map_version = excluded.map_version;

@@ -229,6 +229,11 @@ const mtaLive={parse:j=>LiveParsers.mta(j,REG.tz),fetch:viaApiDaily,
    ...runs.filter(o=>o.r.n).map(o=>({kind:'slopes',i:o.i,name:o.r.n,area:o.r.a,diff:o.r.k}))],cfg);
   return dailyResult(m,items,x=>x.name)}};
 
+// Bansko: banskoski.com's lifts and slopes block, once a day through the trip API (owner's choice 09/12/2026), lifts by name, runs by number.
+const banskoLive={parse:h=>LiveParsers.bansko(h),fetch:viaApiDaily,
+ match(items){const m=LiveParsers.matchBansko(items,liftObjs.map((o,i)=>({i,name:o.L.n,type:o.L.t})),runs.filter(o=>o.r.n).map(o=>({i:o.i,no:o.r.no})));
+  return dailyResult(m,items,x=>(x.no?x.no+' ':'')+x.name)}};
+
 // area: obertauern
 // ---------- obertauern.com (Obertauern: the tourist board's lift table, 26 lifts, open or closed per lift; no hours, no runs) ----------
 // Every 10 minutes (owner decision pending at the joint Check; policy: research/terms.md). Matched by the lift number on the page (lifts_official live_id, "01"-"26").
@@ -287,7 +292,7 @@ const verbier4vallees={urls:['https://verbier4vallees.ch/en/useful-information/l
   rep.forEach(o=>{const v=rs.get(o.i);c.slopes[1]++;if(v?v.open:runOpen(o,day))c.slopes[0]++});
   c.unmatched=items.filter(x=>!m.used.has(x)&&x.open!=null).map(x=>x.valley+': '+x.name);
   return{lifts,runs:rs,counts:c}}};
-const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,odhdss,soelden,verbier4vallees,saalbach:saalbachLive,skiwelt:skiweltLive,pds:pdsLive,mta:mtaLive};
+const LIVE_ADAPTERS={obertauern,skiit,skipasslivigno,skiarlberg,ischgl,lumiplan,les3vallees,paradiski,zermattCervinia,kitzbuehel,odhdss,soelden,verbier4vallees,saalbach:saalbachLive,skiwelt:skiweltLive,pds:pdsLive,mta:mtaLive,bansko:banskoLive};
 const LIVE_AD=LIVE_CFG&&LIVE_ADAPTERS[LIVE_CFG.adapter]&&(LIVE_CFG.adapter!=='odhdss'||(LIVE_CFG.regionIds&&LIVE_CFG.regionIds.length))?LIVE_ADAPTERS[LIVE_CFG.adapter]:null; // odhdss needs the area's own regionIds: an area that names it without them (Sella Ronda) stays without live status, it never reads another area's region
 // A trip API reply: rows for this area only (the released API, without a region field, answers for Campiglio).
 const liveRows=r=>r&&(r.region||'campiglio-dolomiti')===REG.slug?r.items||[]:[];

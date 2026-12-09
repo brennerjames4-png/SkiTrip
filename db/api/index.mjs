@@ -385,9 +385,16 @@ function matchSaalbach(items,lifts,runs){const out={lifts:new Map(),runs:new Map
 // .../FacilityApi/List.api&…&typeIDs=1 (lifts, 83) and typeIDs=2&pageSize=300 (runs, 227). Items {number, title, location, state: opened|closed,
 // facilityTypeIdentifier, operatingTimes}; meta.lastUpdate. Lift numbers are unique; run numbers are not (one number can be a run and its
 // variants), so runs are matched by number + name. Rows {src:'skiwelt', kind, no, name, area, open, state, type}.
-function skiwelt(body,kind){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+// Hours: operatingTimes[] {dateFrom, dateTo, timeFrom, timeTo, weekdays} are the published periods; today's hours come from the periods
+// that cover today (Vienna date) with weekdays 127 (every day), the latest-starting one winning (the 12 Feb 07:30 early-bird period
+// overrides the season one). Periods for some weekdays only (8, 119) are skipped: which bit is which day is not documented.
+function skiweltHrs(times,day){const c=(times||[]).filter(t=>t&&t.weekdays===127&&/^\d\d:\d\d$/.test(t.timeFrom||'')&&/^\d\d:\d\d$/.test(t.timeTo||'')
+  &&String(t.dateFrom||'').slice(0,10)<=day&&day<=String(t.dateTo||'').slice(0,10)).sort((a,b)=>String(b.dateFrom).localeCompare(String(a.dateFrom)));
+ return c.length?c[0].timeFrom+' - '+c[0].timeTo:''}
+function skiwelt(body,kind,now){let j=body;if(typeof body==='string'){try{j=JSON.parse(body)}catch(e){return[]}}
+ let day='';try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(now||new Date())}catch(e){}
  return((j&&j.items)||[]).map(it=>({src:'skiwelt',kind,no:String(it.number==null?'':it.number).trim(),name:un(it.title),area:it.location||'',
-  open:it.state==='opened'?true:it.state==='closed'?false:null,state:String(it.state||''),hrs:'',type:it.facilityTypeIdentifier||''}))}
+  open:it.state==='opened'?true:it.state==='closed'?false:null,state:String(it.state||''),hrs:kind==='lifts'&&it.state==='opened'&&day?skiweltHrs(it.operatingTimes,day):'',type:it.facilityTypeIdentifier||''}))}
 // Matching for SkiWelt (pure): lifts [{i, no}] by number; runs [{i, no, name}] by number + name (accents, case and punctuation ignored), else by
 // name alone where the feed has that name once. Rows with the same key and different states are left out (no guess).
 function matchSkiwelt(items,lifts,runs){const nrm=s=>String(s==null?'':s).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''),
@@ -514,7 +521,25 @@ function matchV4V(items,lifts,runs){const out={lifts:new Map(),runs:new Map(),us
  (runs||[]).forEach(r=>{const c=(rs.get(v4vNm(r.name))||[]).filter(x=>v4vOk(x.diff,r.diff)),x=c.find(y=>y.diff!=='C')||c[0];if(x){out.runs.set(r.i,x);out.used.add(x)}});
  return out}
 
-return{mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
+// Bansko: banskoski.com (operator Yulen AD), the "Lifts and ski slopes" block (div.lifts-menu) that every page carries, read from
+// /en/page/lifts-and-ski-slopes (robots.txt disallows nothing; site terms silent on reuse, so once a day, owner's choice 09/12/2026).
+// Rows: icon, English title, open.png / close.png. No ids, no hours. Run rows' icon file is the run number (16-new = 16, 1-road = 17,
+// 2-road = 18, as on the map). Lift rows are matched by name; "Cabin" is the gondola (both sections on the map). Rows {src:'bansko', kind, no, name, open, state}.
+function bansko(html){const h=String(html||''),i=h.indexOf('lifts-menu');if(i<0)return[];const b=h.slice(i),out=[];
+ const sl=b.indexOf('<h3>Ski slopes'),cut=sl<0?Infinity:sl;
+ for(const m of b.matchAll(/icons\/([\w-]+)\.png"[^>]*><\/span>\s*<span class="title">([^<]*)<\/span>\s*(?:<span class="status"><img[^>]*icons\/(open|close)\.png)?/g)){
+  const kind=m.index<cut?'lifts':'slopes',ic=m[1],st=m[3]||'';let no='';
+  if(kind==='slopes'){const r=ic.match(/^(\d+)-road$/);no=r?String(16+ +r[1]):(ic.match(/^(\d+)/)||[])[1]||''}
+  out.push({src:'bansko',kind,no,name:un(m[2]),open:st==='open'?true:st==='close'?false:null,state:st,hrs:''})}
+ return out}
+function matchBansko(items,lifts,runs){const nrm=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,''),out={lifts:new Map(),runs:new Map(),used:new Set()};
+ const L=new Map(),R=new Map();items.forEach(x=>{if(x.kind==='lifts')L.set(nrm(x.name),x);else if(x.no)R.set(x.no,x)});
+ const AKA={shiligarnika:'shiligarnik'};   // map name (operator's lift table) -> the status list's spelling
+ lifts.forEach(o=>{const k=nrm(o.name),x=o.type==='g'?L.get('cabin'):L.get(k)||L.get(AKA[k]);if(x){out.lifts.set(o.i,x);out.used.add(x)}});
+ runs.forEach(o=>{if(o.no==null||!/^\d+$/.test(String(o.no)))return;const x=R.get(String(o.no));if(x){out.runs.set(o.i,x);out.used.add(x)}});
+ return out}
+
+return{bansko,matchBansko,skiweltHrs,mta,pds,saalbach,matchSaalbach,skiwelt,matchSkiwelt,matchZC,cervinoImpianti,matterhornTab,skipasslivigno,skiarlberg,ischgl,lumiplay,tignesnet,les3vallees,match3v,l3vName,hrsOf,un,paradiskiLumi,paradiskiArcs,obertauern,kitzbuehel,soelden,odhdss,v4v,matchV4V}})();
 // ---- end live_parsers.js ----
 const UA = { 'Accept-Language': 'en', 'User-Agent': 'SkiTrip (live status)' };
 const getText = (u, o = {}) => fetch(u, { ...o, headers: { ...UA, ...(o.headers || {}) } }).then(r => r.ok ? r.text() : '');
@@ -608,6 +633,11 @@ const LIVE_SOURCES = {
   gudauri: { every: 'daily', after: '10:15', tz: 'Asia/Tbilisi', tries: 2, retryMin: 60,
     ok: rows => rows.filter(x => x.kind === 'lifts').length >= 15 && rows.filter(x => x.kind === 'slopes').length >= 30,
     read: async () => LiveParsers.mta(await getText('https://mta.ski/api/operations-inventory?slug=gudauri-kobi&locale=en', { signal: AbortSignal.timeout(20000), headers: { Accept: 'application/json' } }), 'Asia/Tbilisi') },
+  // Bansko: banskoski.com lifts and slopes block (robots.txt allows all; terms silent on reuse), once a day after 09:15 Sofia (lifts open 08:30-08:45),
+  // owner's choice 09/12/2026. 14 lifts and 17 runs on the page.
+  bansko: { every: 'daily', after: '09:15', tz: 'Europe/Sofia', tries: 2, retryMin: 60,
+    ok: rows => rows.filter(x => x.kind === 'lifts').length >= 10 && rows.filter(x => x.kind === 'slopes').length >= 12,
+    read: async () => LiveParsers.bansko(await getText('https://www.banskoski.com/en/page/lifts-and-ski-slopes', { signal: AbortSignal.timeout(20000), headers: { 'Accept-Language': 'en' } })) },
   'zermatt-cervinia': { minItems: 40, read: async () => {
     const it = LiveParsers.cervinoImpianti(await getText('https://www.cervinia.it/en/impianti', { signal: AbortSignal.timeout(20000) }));
     let z = [];
@@ -626,6 +656,16 @@ const LIVE_SOURCES = {
   // sides and the ski-bus record (same lists as region.json live). Two GETs; the importer runs every few hours, so 'open' = open today.
   'cortina-dampezzo': { minItems: 20, read: async () => {
     const cfg = { regionIds: ['1'], skipPids: ['101', '56', '57'], skipIds: ['1_219'] };
+    const url = tag => 'https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=' + tag + '&pagesize=' + (tag === 'pisten' ? 1000 : 500)
+      + '&rawfilter=' + encodeURIComponent('in(Mapping.dss.regionId,' + cfg.regionIds.map(r => '"' + r + '"').join(',') + ')')
+      + '&fields=' + encodeURIComponent('Id,Number,IsOpen,LastChange,Mapping.dss,Detail.it.Title');
+    const [l, s] = await Promise.all(['aufstiegsanlagen', 'pisten'].map(t => getText(url(t), { headers: { Accept: '*/*' }, signal: AbortSignal.timeout(20000) })));
+    return [...LiveParsers.odhdss(l, cfg), ...LiveParsers.odhdss(s, cfg)];
+  } },
+  // area: sella-ronda. Same Open Data Hub import (CC0), Dolomiti Superski regions 3-6 (Val Gardena/Alpe di Siusi, Alta Badia,
+  // Val di Fassa/Carezza, Arabba/Marmolada); rows for lifts outside the map are ignored by the app's id match.
+  'sella-ronda': { minItems: 100, read: async () => {
+    const cfg = { regionIds: ['3', '4', '5', '6'] };
     const url = tag => 'https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&odhtagfilter=' + tag + '&pagesize=' + (tag === 'pisten' ? 1000 : 500)
       + '&rawfilter=' + encodeURIComponent('in(Mapping.dss.regionId,' + cfg.regionIds.map(r => '"' + r + '"').join(',') + ')')
       + '&fields=' + encodeURIComponent('Id,Number,IsOpen,LastChange,Mapping.dss,Detail.it.Title');
