@@ -76,3 +76,15 @@ Changes: SLF: of the 133 bulletins only those for the regions listed were kept, 
 | `test-at-salzburg.region.json` | the mixed-source fixture area, KitzSki-like (not a real area; `avalanche.source: ["euregio","at-05"]`; IDs illustrative, the Kitzbühel builder proves the real ones by polygon) | | | | |
 
 Changes: at-05 and IT-34: unchanged files. `test-at-salzburg-calm.json`: of the Euregio file only the bulletin covering AT-07-17-02/AT-07-18 kept, of the Salzburg file only the bulletin covering AT-05-15; each bulletin unchanged (re-indented).
+
+## West areas Phase 0 (7 Dec 2026, docs/areas-west/AVALANCHE.md)
+
+| Fixture | Valid (ski day) | Issued | Max danger | Region IDs in file | Source URL |
+|---|---|---|---|---|---|
+| `ad-sma-eaws-2026-02-17.json` | 2026-02-17 (valid 16 Feb 16:00 to 17 Feb 15:59 local) | `publicationTime` 2026-02-16T00:00+01:00 (a date only) | 4 in AD-01, 3 in AD-02/AD-03 | AD-01, AD-02, AD-03 (SMA, Andorra) | https://static.avalanche.report/eaws_bulletins/2026-02-17/2026-02-17-AD.json |
+| `ad-sma-eaws-2026-12-07.json` | 2026-12-07 (pre-season) | 2026-12-06T00:00+01:00 | `no_snow` everywhere (the source XML says idstate 0) | AD-01, AD-02, AD-03 | https://static.avalanche.report/eaws_bulletins/2026-12-07/2026-12-07-AD.json |
+| `fr-west-2026-12-07.json` | 2026-12-07 | 2026-12-06T16:00+01:00 | FR-03 2 (moderate above, low below), FR-12 1 | FR-03 Mont-Blanc (Chamonix), FR-12 Grandes-Rousses (Alpe d'Huez) | https://static.avalanche.report/eaws_bulletins/2026-12-07/2026-12-07-FR.json |
+| `test-ad.region.json`, `test-bg.region.json` | fixture areas for Andorra and Bulgaria, both not rated (no `avalanche` key) | | | | |
+| `test-alpe-fr12.region.json` | fixture area on FR-12 (`meteofrance`) | | | | |
+
+Changes: the two AD files are unchanged. FR: of the 35 bulletins only the two covering FR-03 and FR-12 were kept, each unchanged. The AD files are kept to prove why no Andorra source is wired (the 24 h gate), not as bulletins the app shows.

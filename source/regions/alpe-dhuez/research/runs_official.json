@@ -1,0 +1,2091 @@
+{
+ "area": "alpe-dhuez",
+ "checked": "2026-12-07",
+ "researcher": "E1 Runs",
+ "scope": "Alpe d'Huez Grand Domaine (Espace Alpe d'Huez): Alpe d'Huez, Auris-en-Oisans, Oz-en-Oisans, Vaujany, Villard-Reculas, up to Pic Blanc 3,330 m incl. Sarenne. Downhill pistes only.",
+ "status": "INCOMPLETE: official totals and 3 sourced runs plus 8 aggregator-coloured runs; the full per-run list with colour/length/drop could not be read from any fetchable official page (see gaps).",
+ "numbering": {
+  "answer": "No. The official map labels runs by name only, no numbers. Key = <sub-area-slug>:<name-slug>. Same names repeat across sectors (Col, Village, Fare/La Fare), so the builder must match by name inside a sector."
+ },
+ "official_totals": {
+  "url": "https://skipass.alpedhuez.com/hiver/domaine-skiable/plan-des-pistes/",
+  "runs": 111,
+  "km": 250,
+  "by_colour": {
+   "green": 34,
+   "blue": 31,
+   "red": 30,
+   "black": 16
+  },
+  "altitude_m": [
+   1300,
+   3330
+  ],
+  "drop_m": 2000,
+  "note": "Operator's piste-map page states 111 marked runs and the colour split (sums to 111). It gives no lift count there.",
+  "conflicts": [
+   "Travelski: 111 runs (matches).",
+   "Club Med page: 135 runs, 17 black / 39 red / 37 blue / 38 green; skiinfo.fr: 137 runs (31/28/28/12 %); weski: 131; one aggregator: 128; pistesalpedhuez.com (unofficial fan site): 105 referenced. Same 250 km. None official; the operator's 111 is used.",
+   "Operator's own pistes-mythiques/summary pages: SeeAlpedhuez says 27 red and 17 black, vs operator 30 red / 16 black. Operator page wins; confirm in the app.",
+   "Operator main page says 52 runs and 39 lifts open for the 5-6 Dec 2026 opening weekend (partial opening); the plan's 67 lifts is the operator's full figure, not re-checked here (E2)."
+  ],
+  "confirm": true
+ },
+ "piste_maps": {
+  "main_pdf": "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf",
+  "fun_pdf": "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-ludique-2026-27.pdf (image only, no text layer, not parsed)",
+  "local_copy": "source/reference/alpe-dhuez/plan-des-pistes-2026-27.pdf, plan-ludique-2026-27.pdf",
+  "map_legend": "Colours on the map: very easy green, easy blue, difficult red, very difficult black, ungroomed dotted, iconic runs star. Map has run NAMES only: no numbers, lengths or per-run colour in its text layer (colour is a drawn line colour)."
+ },
+ "counts": {
+  "official_total_runs": 111,
+  "runs_in_file": 11,
+  "by_colour_in_file": {
+   "black": 7,
+   "red": 3,
+   "blue": 1
+  },
+  "map_label_inventory": 95,
+  "with_official_length": 2,
+  "with_official_drop": 2,
+  "reconciliation": "Not possible yet: only 11 of 111 runs have a colour, 3 from the operator. The map label inventory (95 candidate labels incl. duplicates and non-runs) is of the same order as 111 but is NOT a verified run list."
+ },
+ "runs": [
+  {
+   "key": "pic-blanc:sarenne",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Sarenne",
+   "colour": "black",
+   "kind": "K",
+   "length_m": 16000,
+   "drop_m": 1820,
+   "top_m": 3330,
+   "bottom_m": 1510,
+   "valley_run": false,
+   "status": "current",
+   "osm_names": [
+    "Sarenne"
+   ],
+   "in_osm": null,
+   "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/",
+   "confirm": true,
+   "confirm_note": "Length 16 km and 3,330 m start/1,820 m drop from the operator's iconic-slopes page; bottom 1,510 m = start minus drop (also 1,510 m in a Lyon Capitale article, not official). Exact metres not published: confirm against OSM length.",
+   "osm_names_research": []
+  },
+  {
+   "key": "pic-blanc:le-tunnel",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Le Tunnel",
+   "colour": "black",
+   "kind": "K",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": 3000,
+   "bottom_m": null,
+   "valley_run": false,
+   "status": "current",
+   "osm_names": [
+    "Tunnel"
+   ],
+   "in_osm": null,
+   "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/",
+   "confirm": true,
+   "confirm_note": "Operator gives start 3,000 m and a 200 m traverse inside the mountain, no total length or drop",
+   "osm_names_research": []
+  },
+  {
+   "key": "oz-vaujany:la-fare",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "La Fare",
+   "colour": "black",
+   "kind": "K",
+   "length_m": 4700,
+   "drop_m": 720,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": true,
+   "status": "current",
+   "osm_names": [
+    "La Fare"
+   ],
+   "in_osm": null,
+   "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/",
+   "confirm": true,
+   "confirm_note": "Operator gives 4.7 km and 720 m drop; no start altitude. Sub-area (Oz / Vaujany) comes from an aggregator that says it runs from Chalets to Vaujany village",
+   "osm_names_research": [],
+   "sub_area_research": "Oz Vaujany"
+  },
+  {
+   "key": "marmottes:balcons",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Balcons",
+   "colour": "black",
+   "kind": "K",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "Balcons"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": [],
+   "sub_area_research": "Marmottes"
+  },
+  {
+   "key": "marmottes:clocher-de-macle",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Clocher de Macle",
+   "colour": "black",
+   "kind": "K",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "Clocher de Mâcle"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": [],
+   "sub_area_research": "Marmottes"
+  },
+  {
+   "key": "pic-blanc:combe-charbonniere",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Combe Charbonnière",
+   "colour": "black",
+   "kind": "K",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "Combe Charbonnière"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": []
+  },
+  {
+   "key": "auris:la-fuma",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "La Fuma",
+   "colour": "black",
+   "kind": "K",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "La Fuma"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": [],
+   "sub_area_research": "Auris"
+  },
+  {
+   "key": "auris:fontfroide",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Fontfroide",
+   "colour": "red",
+   "kind": "R",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "Fontfroide"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": [],
+   "sub_area_research": "Auris"
+  },
+  {
+   "key": "oz-vaujany:poutran",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Poutran",
+   "colour": "red",
+   "kind": "R",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "Poutran"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": [],
+   "sub_area_research": "Oz Vaujany"
+  },
+  {
+   "key": "pic-blanc:campanules",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Campanules",
+   "colour": "red",
+   "kind": "R",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "Campanules"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": []
+  },
+  {
+   "key": "oz-vaujany:chalets",
+   "sub_area": "Oz-en-Oisans",
+   "no": null,
+   "name": "Chalets",
+   "colour": "blue",
+   "kind": "B",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": null,
+   "bottom_m": null,
+   "valley_run": null,
+   "status": "current",
+   "osm_names": [
+    "Chalets"
+   ],
+   "in_osm": null,
+   "source": "https://seealpedhuez.com/ski-area/advanced",
+   "confirm": true,
+   "confirm_note": "Colour from an aggregator (seealpedhuez.com, a travel site), not an operator list; sector approximate. No length/drop published there. Confirm on the official app or map",
+   "osm_names_research": [],
+   "sub_area_research": "Oz Vaujany"
+  },
+  {
+   "key": "auto:glacier",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Glacier",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Glacier"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:cassini",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Cassini",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Cassini"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:cristaux",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Cristaux",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Cristaux"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:breche",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Brèche",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "La Brèche"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:col-cluy",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Col de Cluy",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Col de Cluy"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:bergeries",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Bergerie",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Bergeries"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:balme",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "La Balme",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "La Balme"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:roche-noire",
+   "sub_area": "Oz-en-Oisans",
+   "no": null,
+   "name": "Roche Noire",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Roche Noire"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:foret",
+   "sub_area": "Villard-Reculas",
+   "no": null,
+   "name": "La Forêt",
+   "colour": "black",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "La Forêt"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:hermine",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Hermine",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Hermine"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:belvedere",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Belvédère",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Le Belvédère"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:dome",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Dôme",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Le Dôme"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:bartavelles",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Bartavelles",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Bartavelles"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:rousses",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Rousses",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Rousses"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:alpette",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Alpette",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "L'Alpette"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:lievre-blanc",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Lièvre Blanc",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Lièvre Blanc"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:deversoir",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Déversoir",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Deversoir",
+    "Déversoir"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:signal",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Signal",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Signal"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:petite-sure",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Petite Sure",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Petite Sure"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:huez",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Huez",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Huez"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:rhodos",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Rhodos",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Les Rhodos"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:rosai",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Le Rosai",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Le Rosai"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:escapade",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Escapade",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Escapade"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:olympique",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Olympique",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Olympique"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:dahut",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Dahut",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Dahut"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:chamois",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Chamois",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Chamois"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:chavannus",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Chavanus",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Chavannus"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:olmet",
+   "sub_area": "Oz-en-Oisans",
+   "no": null,
+   "name": "Olmet",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "L'Olmet"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:mur",
+   "sub_area": "Villard-Reculas",
+   "no": null,
+   "name": "Mur",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Mur"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:vaujaniate",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Vaujaniate",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Vaujaniate"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:mine",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "La Mine",
+   "colour": "red",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "La Mine"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:travers",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Travers",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Les Travers"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:cascade",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Cascade",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Cascade"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:etourneaux",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Étourneaux",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Étourneaux"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:edelweiss",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Edelweiss",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Edelweiss"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:herpie",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Herpie",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Herpie"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:cristalliere",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Cristallière",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Cristalliere"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:myrtilles",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Myrtilles",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Myrtilles"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:couloir",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Couloir",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Couloir"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:boulevard-marmottes",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Bd des Marmottes",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Boulevard des Marmottes"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:ancolies",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Ancolies",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Ancolies"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:bergers",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Bergers",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Bergers",
+    "Les Bergers"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:agneaux",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Agneaux",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Agneaux"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:village",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Village",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Village"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:gua",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Gua",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Le Gua"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:lys",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Lys",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Lys"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:pre-rond",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Pré-Rond",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Pré-rond"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:eterlous",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Éterlous",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Éterlous"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:col",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Col",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Col"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:farcis",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Farcis",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Farcis"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:gentianes",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Gentianes",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Gentianes",
+    "Les Gentianes"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:champ-clotury",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Champclotury",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Champ Clotury"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:chevreuils",
+   "sub_area": "Oz-en-Oisans",
+   "no": null,
+   "name": "Chevreuils",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Chevreuils"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:boulevard-lacs",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Boulevard des Lacs",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Boulevard des Lacs"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:petit-prince",
+   "sub_area": "Villard-Reculas",
+   "no": null,
+   "name": "Petit Prince",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Petit Prince"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:villard",
+   "sub_area": "Villard-Reculas",
+   "no": null,
+   "name": "Villard",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Villard"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:brebis",
+   "sub_area": "Villard-Reculas",
+   "no": null,
+   "name": "Brebis",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Brebis"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:dolines",
+   "sub_area": "Vaujany",
+   "no": null,
+   "name": "Les Dolines",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Les Dolines"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:carrelet",
+   "sub_area": "Oz-en-Oisans",
+   "no": null,
+   "name": "Carrelet",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Carrelet"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:chardons",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Chardons",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Chardons"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:babars",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Babars",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Babars"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:jeux",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Les Jeux",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Jeux"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:lac-blanc",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Lac Blanc",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Lac Blanc"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:loup-blanc",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Loup Blanc",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Loup Blanc"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:altiport",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Altiport",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Altiport"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:cloudit",
+   "sub_area": "Villard-Reculas",
+   "no": null,
+   "name": "Cloudit",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Cloudit"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:chevreaux",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Chevreau",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Chevreaux"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:erables",
+   "sub_area": "Villard-Reculas",
+   "no": null,
+   "name": "Érables",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Erables",
+    "Érables"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:crocus",
+   "sub_area": "Auris-en-Oisans",
+   "no": null,
+   "name": "Crocus",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Crocus"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:chemin-demoiselles",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Ch. des Demoiselles",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Chemin des Demoiselles"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:lutins",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Lutins",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Lutins"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:clos-pre",
+   "sub_area": "Oz-en-Oisans",
+   "no": null,
+   "name": "Clos du Pré",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Clos du Pré"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:canetons",
+   "sub_area": "Oz-en-Oisans",
+   "no": null,
+   "name": "Canetons",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Canetons"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:violettes",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Violettes",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Violettes"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:ecole",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "École",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "École"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:melezes",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Mélèzes",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Mélèzes"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:clarines",
+   "sub_area": "Pic Blanc",
+   "no": null,
+   "name": "Clarines",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Les Clarines"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:rifnel",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Rif Nel",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Le Rifnel"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:alouette",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Alouette",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Alouette"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:moutons",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Moutons",
+   "colour": "green",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Moutons"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  },
+  {
+   "key": "auto:ecureuils",
+   "sub_area": "Alpe d'Huez",
+   "no": null,
+   "name": "Écureuil",
+   "colour": "blue",
+   "kind": null,
+   "length_m": null,
+   "drop_m": null,
+   "status": "current",
+   "osm_names": [
+    "Ecureuils"
+   ],
+   "in_osm": true,
+   "builder_added": true,
+   "source": "map label: https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (research/runs_official.json map_label_inventory); colour: OSM piste:difficulty",
+   "confirm": true,
+   "confirm_note": "the operator publishes no per-run list: name from the official map labels, colour from OSM (novice green, easy blue, intermediate red, advanced and expert black); no length"
+  }
+ ],
+ "map_label_inventory": {
+  "source": "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf",
+  "what": "Lower-case piste labels read from the official map's text layer (pdftotext), fragments joined by hand. Includes duplicates/segment labels (Fare vs La Fare, Tunnel, Combe Charbonnière) and may include route or area names; omits any label printed on an image. No colour/length. Use only as a cross-check list for the OSM name match.",
+  "names": [
+   "Sarenne",
+   "Glacier",
+   "Cassini",
+   "Cristaux",
+   "Brèche",
+   "Clocher de Macle",
+   "Balcons",
+   "La Fuma",
+   "Col de Cluy",
+   "Bergerie",
+   "La Balme",
+   "Roche Noire",
+   "La Forêt",
+   "Hermine",
+   "Belvédère",
+   "Dôme",
+   "Bartavelles",
+   "Rousses",
+   "Alpette",
+   "Lièvre Blanc",
+   "Déversoir",
+   "Signal",
+   "Petite Sure",
+   "Huez",
+   "Rhodos",
+   "Le Rosai",
+   "Escapade",
+   "Fontfroide",
+   "Campanules",
+   "Olympique",
+   "Poutran",
+   "Dahut",
+   "Chamois",
+   "Chavanus",
+   "Olmet",
+   "Mur",
+   "Vaujaniate",
+   "La Mine",
+   "Travers",
+   "Cascade",
+   "Étourneaux",
+   "Edelweiss",
+   "Herpie",
+   "Cristallière",
+   "Chalets",
+   "Myrtilles",
+   "Couloir",
+   "Bd des Marmottes",
+   "Ancolies",
+   "Bergers",
+   "Agneaux",
+   "Village",
+   "Gua",
+   "Lys",
+   "Pré-Rond",
+   "Éterlous",
+   "Col",
+   "Farcis",
+   "Gentianes",
+   "Champclotury",
+   "Chevreuils",
+   "Boulevard des Lacs",
+   "Petit Prince",
+   "Villard",
+   "Brebis",
+   "Les Dolines",
+   "Carrelet",
+   "Chardons",
+   "Babars",
+   "Les Jeux",
+   "Premier Tronçon",
+   "Lac Blanc",
+   "Loup Blanc",
+   "Altiport",
+   "Cloudit",
+   "Chevreau",
+   "Érables",
+   "Crocus",
+   "Ch. des Demoiselles",
+   "Lutins",
+   "Clos du Pré",
+   "Canetons",
+   "Violettes",
+   "École",
+   "Mélèzes",
+   "Clarines",
+   "Rif Nel",
+   "Alouette",
+   "Moutons",
+   "Épicéa",
+   "Retours",
+   "Écureuil",
+   "Fare",
+   "Combe Charbonnière",
+   "Tunnel"
+  ],
+  "confirm": true
+ },
+ "ski_routes": {
+  "count": null,
+  "note": "Map legend has 'ungroomed slopes' (dotted); not counted in the 111. Which names are dotted is not readable from text: confirm.",
+  "confirm": true
+ },
+ "parks": [
+  {
+   "name": "DVA Park",
+   "note": "Avalanche-training area on the map legend, not a run"
+  },
+  {
+   "name": "Boardercross",
+   "source": "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf",
+   "note": "Listed in the map's activity legend; name, location and length not read",
+   "confirm": true
+  }
+ ],
+ "left_out": {
+  "luge_sledding": "Sledging areas, bob run, luge on rail on the map",
+  "learning_areas": "Green-shaded learning areas (Rousses, Signal, Alpette, Villard, Vaujany, Auris etc.)",
+  "nordic_pedestrian": "separate PDFs on operator site",
+  "freeride": "Gorges de Sarenne off-piste itineraries are not runs"
+ },
+ "validation_runs": [
+  {
+   "name": "Sarenne",
+   "key": "pic-blanc:sarenne",
+   "sub_area": "Pic Blanc",
+   "colour": "black",
+   "length_m": 16000,
+   "drop_m": 1820,
+   "top_m": 3330,
+   "bottom_m": 1510,
+   "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/",
+   "note": "Operator: black, 16 km, start 3,330 m (Pic Blanc), 1,820 m drop. Bottom 1,510 m derived. Official map shows the lower part as a path past Les Bergers to Auris: check where the OSM way ends.",
+   "confirm": true
+  },
+  {
+   "name": "La Fare",
+   "key": "oz-vaujany:la-fare",
+   "sub_area": "Vaujany",
+   "colour": "black",
+   "length_m": 4700,
+   "drop_m": 720,
+   "top_m": null,
+   "bottom_m": null,
+   "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/",
+   "note": "Operator: black, 4.7 km, 720 m drop.",
+   "confirm": true,
+   "sub_area_research": "Oz / Vaujany"
+  },
+  {
+   "name": "Le Tunnel",
+   "key": "pic-blanc:le-tunnel",
+   "sub_area": "Pic Blanc",
+   "colour": "black",
+   "length_m": null,
+   "drop_m": null,
+   "top_m": 3000,
+   "bottom_m": null,
+   "source": "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/",
+   "note": "Operator: starts 3,000 m, 200 m traverse inside the mountain. No official length: use only the start height and the tunnel as a shape check.",
+   "confirm": true
+  }
+ ],
+ "validation_note": "Only 3 validation runs found with official numbers; the brief asked for 2-3 more with length and drop. Operator 'pistes ludiques' page and the app were not readable as text.",
+ "flags": {
+  "official_not_in_osm": null,
+  "osm_not_official": null,
+  "osm_check": "Not done (no Overpass in this run). Build step to match map_label_inventory names to OSM.",
+  "notes": [
+   "Sarenne: operator 16 km; aggregators say 16-17 km and 'longest black in Europe/world'. Use operator's 16 km."
+  ]
+ },
+ "gaps": [
+  "No fetchable official page lists all 111 runs with colour/length/drop. skipass.alpedhuez.com status page shows lift hours as an image; /wp-json is disallowed by robots.txt (not used).",
+  "The operator app (Lumiplan, com.lumiplan.montagne.alpedhuez) and any interactive map feed were not read: likely the real source of the full list (ask owner to approve one sample read, E5-style).",
+  "Per-run colour is only a drawn line on the map PDF: not recoverable from text. Needs a person to read the map or the OSM piste:difficulty tags (builder).",
+  "Runs by village (Auris, Oz, Vaujany, Villard-Reculas) cannot be assigned without the list."
+ ],
+ "blocked_sources": [
+  {
+   "url": "https://www.pistesalpedhuez.com",
+   "why": "Unofficial fan site with 105 runs and per-run pages, but its robots.txt/meta reserve rights against AI collection (tdm-reservation). One page was fetched before this was seen; its listing was NOT used and not saved. Not used further.",
+   "status": "declined"
+  },
+  {
+   "url": "https://skipass.alpedhuez.com/wp-json/",
+   "why": "Disallowed in robots.txt"
+  },
+  {
+   "url": "winter.intermaps.com",
+   "why": "Known robots block, not tried"
+  }
+ ],
+ "sources": [
+  {
+   "id": "operator_piste_map_page",
+   "url": "https://skipass.alpedhuez.com/hiver/domaine-skiable/plan-des-pistes/",
+   "what": "111 runs, colour split, 250 km, PDF map links"
+  },
+  {
+   "id": "operator_iconic_slopes",
+   "url": "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/",
+   "what": "Sarenne, Le Tunnel, La Fare facts"
+  },
+  {
+   "id": "operator_map_pdf",
+   "url": "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf",
+   "what": "Run name labels"
+  },
+  {
+   "id": "operator_home",
+   "url": "https://skipass.alpedhuez.com/hiver/",
+   "what": "Season 5 Dec 2026 - 25 Apr 2027; 52 runs/39 lifts at opening"
+  },
+  {
+   "id": "aggregator",
+   "url": "https://seealpedhuez.com/ski-area/advanced",
+   "what": "Colours of 8 runs (confirm)"
+  }
+ ],
+ "builder_note": "Add the 111 runs from OSM (piste:difficulty), then use runs[] and validation_runs[] for checks. Colour totals to hit: green 34, blue 31, red 30, black 16. Do not treat map_label_inventory as a run list.",
+ "builder_edits": [
+  "runs: 81 rows added from the official map label list (OSM name match); 3 labels with no OSM downhill name: Premier Tronçon, Épicéa, Retours"
+ ],
+ "builder_totals": {
+  "rows_by_colour": {
+   "black": 16,
+   "red": 25,
+   "blue": 27,
+   "green": 24
+  },
+  "operator": {
+   "green": 34,
+   "blue": 31,
+   "red": 30,
+   "black": 16
+  },
+  "rows": 92,
+  "operator_runs": 111
+ }
+}

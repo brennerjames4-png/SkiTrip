@@ -1,0 +1,617 @@
+{
+  "area": "grandvalira",
+  "checked": "2026-12-07",
+  "by": "E5 Live & Transport",
+  "summary": "National bus lines L2, L3, L4, L4b from the Govern d'Andorra 'Temporada alta, 2 novembre 2026' PDF (text layer read), the Grandvalira free inter-sector ski bus (example days only) and the Funibus. Only terminus times are published; per-stop first/last are null with confirm. Stop order is taken from the line diagrams (one direction; the L4/L4b diagrams in the PDF mix tags, so the L4 mid-stop list is partly confirm). No GTFS found. Stop coordinates not collected (no OSM pass).",
+  "free_rule": {
+    "text": "Grandvalira free bus: free for a valid ski pass, runs only between sectors when ski connections are closed (weather/safety). Funibus Encamp: free parking validation with same-day ski pass. National lines L2-L4b are public paid buses (fares not read, confirm); no free-with-ski-pass rule found.",
+    "source": [
+      "https://www.grandvalira.com/en/free-bus",
+      "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+      "https://www.bus.ad"
+    ]
+  },
+  "gtfs_note": {
+    "found": false,
+    "note": "No open GTFS for the Andorran national bus network found (bus.ad and govern.ad link only a PDF booklet and the sig.govern.ad map). MobilityData mdb-2825 is the ALSA cross-border feed, not national lines. Licence: n/a.",
+    "sources": [
+      "https://www.bus.ad",
+      "https://mobilitydatabase.org/feeds/gtfs/mdb-2825"
+    ]
+  },
+  "lines": [
+    {
+      "id": "ad-l3",
+      "name": "L3 Andorra la Vella - Soldeu",
+      "ref": "L3",
+      "kind": "bus",
+      "operator": "Coopalsa (per bus.ad: operator of L2-L7)",
+      "free": false,
+      "season": {
+        "from": "2026-11-02",
+        "to": null,
+        "label": "Temporada alta (from 2 Nov 2026)",
+        "confirm": true
+      },
+      "first": "06:50",
+      "last": "21:50",
+      "every_min": 20,
+      "every_note": "daily Mon-Sun, from Andorra la Vella (C. de Na Maria Pla); from Soldeu 06:50-22:10 every 20 min. Line gained a Roc de Sant Miquel stop in Jan 2026 (alto.ad). Stops in order Andorra la Vella to Soldeu (ids from PDF: Soldeu 171/172, El Tarter 151/152, Cruilla dels Cortals 259/260).",
+      "direction": "Andorra la Vella -> Soldeu",
+      "stops": [
+        {
+          "name": "Estació Nacional",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Els Marginets",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Central de FEDA",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cruïlla dels Cortals",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Rosaleda",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "La Molina",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Prada de Moles",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Meritxell",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Mereig",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Palau de Gel",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Plaça de l'Areny",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Aina",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cascada de Moles",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "La Creu de l'Aldosa",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "La Costa",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cruïlla de Ransol",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "El Tarter",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Moles",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Vall d'Incles II",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Roc de Sant Miquel",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Soldeu",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Plaça Sant Bartomeu",
+          "first": null,
+          "confirm": true
+        }
+      ],
+      "source": "https://www.govern.ad/documents/d/guest/bus_linies_nacionals"
+    },
+    {
+      "id": "ad-l4",
+      "name": "L4 Andorra la Vella - Pas de la Casa",
+      "ref": "L4",
+      "kind": "bus",
+      "operator": "Coopalsa",
+      "free": false,
+      "season": {
+        "from": "2026-11-02",
+        "to": null,
+        "label": "Temporada alta",
+        "confirm": true
+      },
+      "first": "05:55",
+      "last": "21:25",
+      "every_min": 30,
+      "every_note": "Mon-Fri from Andorra la Vella, extras 22:00 and 23:00; Sat same plus 15:40 extra (ski season only); Sun/holidays 06:25-21:25 plus 23:00. From Pas de la Casa Mon-Fri 06:40-21:40 (extras 05:50, 06:35, 22:35), Sat same (extras 05:50, 22:35, 16:55 ski season only), Sun 06:40-21:40 (extra 05:50).",
+      "direction": "Andorra la Vella -> Pas de la Casa",
+      "stops": [
+        {
+          "name": "Estació Nacional",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Els Marginets",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Central de FEDA",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cruïlla dels Cortals",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Meritxell",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Mereig",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Palau de Gel",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Plaça de l'Areny",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Aina",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cascada de Moles",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "La Creu de l'Aldosa",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "La Costa",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cruïlla de Ransol",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "El Tarter",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Moles",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Vall d'Incles II",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Roc de Sant Miquel",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Soldeu",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Plaça Sant Bartomeu",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Peretol",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Bordes d'Envalira",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Túnel d'Envalira",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Parada de l'Església (Pas de la Casa)",
+          "first": null,
+          "confirm": true
+        }
+      ],
+      "source": "https://www.govern.ad/documents/d/guest/bus_linies_nacionals",
+      "confirm": true,
+      "confirm_note": "L4 vs L4b stop tags mixed in the PDF text layer (Aldosa, Sant Joan de Caselles, La Trava, Riu Blanc look L4b only); L4 stop list above is the shared core. Pas de la Casa terminus name: PDF 'Parada de l'Església', 201."
+    },
+    {
+      "id": "ad-l4b",
+      "name": "L4b Encamp - Pas de la Casa (commuter)",
+      "ref": "L4b",
+      "kind": "bus",
+      "operator": "Coopalsa",
+      "free": false,
+      "season": {
+        "from": "2026-11-02",
+        "to": null,
+        "label": "Temporada alta",
+        "confirm": true
+      },
+      "first": "07:10",
+      "last": "18:40",
+      "every_min": 30,
+      "every_note": "Mon-Fri only, no weekend/holiday service. From Encamp 07:10-09:10 and 14:40-18:40; from Pas de la Casa 06:55-09:25 and 14:55-19:25. Which of L4 / L4b the PDF diagram labelled 'L4b' is: confirm (matches bus.ad: Encamp - Pas de la Casa).",
+      "direction": "Encamp -> Pas de la Casa",
+      "stops": [
+        {
+          "name": "Parada de l'Església (Encamp?)",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Rosaleda",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "La Molina",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cruïlla dels Cortals",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Meritxell",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Soldeu",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Bordes d'Envalira",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Túnel d'Envalira",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Pas de la Casa",
+          "first": null,
+          "confirm": true
+        }
+      ],
+      "source": "https://www.govern.ad/documents/d/guest/bus_linies_nacionals",
+      "confirm": true,
+      "confirm_note": "Stop list is a reduced guess from the diagram, check against the PDF graphic."
+    },
+    {
+      "id": "ad-l2",
+      "name": "L2 Andorra la Vella - Encamp (Funicamp)",
+      "ref": "L2",
+      "kind": "bus",
+      "operator": "Coopalsa",
+      "free": false,
+      "season": {
+        "from": "2026-11-02",
+        "to": null,
+        "label": "Temporada alta",
+        "confirm": true
+      },
+      "first": "06:40",
+      "last": "22:05",
+      "every_min": 11,
+      "every_note": "Mon-Fri from Andorra la Vella 06:40-08:30 and 15:30-19:32 every 11 min, 08:30-15:30 and 19:32-21:32 every 15; extra 22:05. From Encamp Mon-Fri 06:45-09:07 and 16:07-20:24 every 11, then every 15 to 21:39 (extras 06:30, 06:45). Sat every 20-30 min 06:50-21:40; Sun every 30 min 06:50-21:20. Jan 2026 extra buses on weekdays (alto.ad).",
+      "direction": "Andorra la Vella -> Encamp (Cruilla dels Cortals / Funicamp)",
+      "stops": [
+        {
+          "name": "Estació Nacional",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Les Costes",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Central de FEDA",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Ràdio Andorra",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "El Clos",
+          "first": null,
+          "confirm": true
+        },
+        {
+          "name": "Cruïlla dels Cortals (Funicamp)",
+          "first": null,
+          "confirm": true
+        }
+      ],
+      "source": "https://www.govern.ad/documents/d/guest/bus_linies_nacionals",
+      "confirm": true,
+      "confirm_note": "Stop list partial; Encamp urban stops (Rosaleda, La Molina, Prada de Moles, Riu Blanc) also on L2."
+    },
+    {
+      "id": "ad-gv-freebus-1",
+      "name": "Grandvalira free bus: Funicamp - Canillo - El Tarter - Soldeu - Grau Roig (example day 31 Mar)",
+      "ref": "Free bus",
+      "kind": "bus",
+      "operator": null,
+      "free": true,
+      "free_note": "free with a valid ski pass; runs only when ski connections are closed",
+      "season": {
+        "from": null,
+        "to": null,
+        "confirm": true
+      },
+      "first": "16:05",
+      "last": "17:55",
+      "every_min": null,
+      "every_note": "Example schedule on the page, times approximate, not a season timetable. Outbound from Pont parking Cubil 15:10; Funicamp 16:05, El Moli Canillo 16:15, El Tarter 16:30, Soldeu 16:40, Bordes d'Envalira 16:50, Grau Roig ticket parking 17:00. Return: Grau Roig 15:15 and 17:10, Bordes 15:20/17:15, Soldeu 15:30/17:25, El Tarter 15:40/17:35, Placa de l'Areny 15:50/17:45, Funicamp 16:00/17:55.",
+      "direction": "Funicamp -> Grau Roig",
+      "stops": [
+        {
+          "name": "Cruïlla dels Cortals (Funicamp)",
+          "first": "16:05"
+        },
+        {
+          "name": "El Molí (Canillo)",
+          "first": "16:15"
+        },
+        {
+          "name": "El Tarter",
+          "first": "16:30"
+        },
+        {
+          "name": "Soldeu",
+          "first": "16:40"
+        },
+        {
+          "name": "Bordes d'Envalira",
+          "first": "16:50"
+        },
+        {
+          "name": "Pàrquing Grau Roig - Taquilles",
+          "first": "17:00"
+        }
+      ],
+      "source": "https://www.grandvalira.com/en/free-bus",
+      "confirm": true,
+      "confirm_note": "Dates 31 Mar / 1 Apr, no year; probably last season's examples."
+    },
+    {
+      "id": "ad-gv-freebus-2",
+      "name": "Grandvalira free bus: El Tarter - Soldeu - Grau Roig (example day 1 Apr)",
+      "ref": "Free bus",
+      "kind": "bus",
+      "operator": null,
+      "free": true,
+      "season": {
+        "from": null,
+        "to": null,
+        "confirm": true
+      },
+      "first": "10:00",
+      "last": "15:00",
+      "every_min": 60,
+      "every_note": "Hourly from El Tarter 10:00-15:00 (Soldeu +10, Bordes +20, Grau Roig tickets +25, turnaround Pont parking Cubil +30); return from Grau Roig 10:35-14:35, last arrives El Tarter 15:00. Indicative.",
+      "direction": "El Tarter -> Grau Roig",
+      "stops": [
+        {
+          "name": "El Tarter",
+          "first": "10:00",
+          "last": "15:00"
+        },
+        {
+          "name": "Soldeu",
+          "first": "10:10",
+          "last": "15:10"
+        },
+        {
+          "name": "Bordes d'Envalira",
+          "first": "10:20",
+          "last": "15:20"
+        },
+        {
+          "name": "Pàrquing Grau Roig - Taquilles",
+          "first": "10:25",
+          "last": "15:25"
+        }
+      ],
+      "source": "https://www.grandvalira.com/en/free-bus",
+      "confirm": true,
+      "confirm_note": "Example day only."
+    },
+    {
+      "id": "ad-funibus",
+      "name": "Funibus Encamp",
+      "ref": "Funibus",
+      "kind": "bus",
+      "operator": null,
+      "free": null,
+      "season": {
+        "from": null,
+        "to": null,
+        "confirm": true
+      },
+      "first": "08:30",
+      "last": "18:00",
+      "every_min": 20,
+      "every_note": "Stops close to the Encamp car parks; same-day ski pass plus parking ticket validates free parking.",
+      "stops": [],
+      "source": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+      "confirm": true,
+      "confirm_note": "Stops and fare not published on the page; encamp.ad free bus page unreadable (certificate error)."
+    }
+  ],
+  "lift_access": [
+    {
+      "lift": "Funicamp 1",
+      "stop": "Cruïlla dels Cortals (Funicamp)",
+      "lines": [
+        "ad-l2",
+        "ad-l3",
+        "ad-l4",
+        "ad-l4b",
+        "ad-gv-freebus-1",
+        "ad-funibus"
+      ],
+      "confirm": false,
+      "source": "https://www.govern.ad/documents/d/guest/bus_linies_nacionals",
+      "lift_research": "Funicamp"
+    },
+    {
+      "lift": "Pla de les Pedres Encamp",
+      "stop": "Cruïlla dels Cortals (Funicamp)",
+      "lines": [
+        "ad-l2"
+      ],
+      "confirm": true,
+      "confirm_note": "nearest stop is a guess",
+      "lift_research": "TSD6 Pla de les Pedres (Encamp)"
+    },
+    {
+      "lift": "Canillo",
+      "stop": "Plaça de l'Areny",
+      "lines": [
+        "ad-l3",
+        "ad-l4",
+        "ad-gv-freebus-1"
+      ],
+      "confirm": true,
+      "confirm_note": "gondola base vs stop distance not checked (PDF 114/115 El Molí)",
+      "lift_research": "Canillo"
+    },
+    {
+      "lift": "Tarter TC10",
+      "stop": "El Tarter",
+      "lines": [
+        "ad-l3",
+        "ad-l4",
+        "ad-gv-freebus-1",
+        "ad-gv-freebus-2"
+      ],
+      "confirm": true,
+      "lift_research": "TC10 Tarter"
+    },
+    {
+      "lift": "Soldeu gondola",
+      "stop": "Soldeu",
+      "lines": [
+        "ad-l3",
+        "ad-l4",
+        "ad-l4b",
+        "ad-gv-freebus-1",
+        "ad-gv-freebus-2"
+      ],
+      "confirm": true,
+      "lift_research": "Soldeu"
+    },
+    {
+      "lift": "Les Antenes / Cubil",
+      "stop": "Pàrquing Grau Roig - Taquilles",
+      "lines": [
+        "ad-gv-freebus-1",
+        "ad-gv-freebus-2"
+      ],
+      "confirm": true,
+      "confirm_note": "no national line stops at Grau Roig",
+      "lift_research": "TSD4 Les Antenes / TSD4 Cubil (Grau Roig)"
+    },
+    {
+      "lift": "Pas de la Casa",
+      "stop": "Parada de l'Església (Pas de la Casa)",
+      "lines": [
+        "ad-l4",
+        "ad-l4b"
+      ],
+      "confirm": true,
+      "confirm_note": "walking distance to base lifts not checked",
+      "lift_research": "TSD4 Pas de la Casa"
+    }
+  ],
+  "avalanche_pointer": "see live_and_transport.md section 3"
+}

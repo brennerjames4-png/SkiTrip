@@ -1,0 +1,152 @@
+{
+ "_doc": "build_region.py settings (pipeline input only; the app never reads this). step: terrain grid (m). villages: boxes [s, w, n, e] for OSM buildings and streets. towns: town labels (routing endpoints). walkLinkM: walk links between lift bottom stations up to this distance. trainWays: the Montenvers rack railway (OSM railway ways, filled in by build step 2).",
+ "step": 50,
+ "liftAreas": {},
+ "numberedAreas": [],
+ "runSubAreaLevel": "area",
+ "liftCloseDefault": "16:30",
+ "villages": [
+  {
+   "n": "Chamonix",
+   "box": [
+    45.913,
+    6.858,
+    45.933,
+    6.884
+   ]
+  },
+  {
+   "n": "Les Praz",
+   "box": [
+    45.935,
+    6.878,
+    45.946,
+    6.896
+   ]
+  },
+  {
+   "n": "Argentière",
+   "box": [
+    45.972,
+    6.915,
+    45.992,
+    6.94
+   ]
+  },
+  {
+   "n": "Le Tour",
+   "box": [
+    45.997,
+    6.936,
+    46.008,
+    6.956
+   ]
+  },
+  {
+   "n": "Vallorcine",
+   "box": [
+    46.025,
+    6.918,
+    46.04,
+    6.945
+   ]
+  },
+  {
+   "n": "Les Houches",
+   "box": [
+    45.884,
+    6.785,
+    45.898,
+    6.812
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "n": "Chamonix",
+   "lat": 45.9231,
+   "lon": 6.8697,
+   "k": "town"
+  },
+  {
+   "n": "Les Praz",
+   "lat": 45.9394,
+   "lon": 6.8887,
+   "k": "town"
+  },
+  {
+   "n": "Argentière",
+   "lat": 45.9819,
+   "lon": 6.9265,
+   "k": "town"
+  },
+  {
+   "n": "Le Tour",
+   "lat": 46.0039,
+   "lon": 6.9467,
+   "k": "town"
+  },
+  {
+   "n": "Vallorcine",
+   "lat": 46.0325,
+   "lon": 6.9327,
+   "k": "town"
+  },
+  {
+   "n": "Les Houches",
+   "lat": 45.8908,
+   "lon": 6.7992,
+   "k": "town"
+  }
+ ],
+ "walkLinkM": 1000,
+ "fastLoad": {
+  "bufferM": 1000
+ },
+ "phantomUnnamedM": 5000,
+ "maxPeaks": 22,
+ "peakSpacingM": 2000,
+ "stopWords": [
+  "piste",
+  "liaison",
+  "retour",
+  "variante",
+  "acces"
+ ],
+ "trainWays": [
+  {
+   "lift": "Montenvers rack railway (Chamonix–Montenvers/Mer de Glace)",
+   "ways": [
+    25286028,
+    793507642,
+    346330729,
+    793507644,
+    793507643,
+    177843450,
+    482115689,
+    482115688,
+    183149764,
+    482115693,
+    482115692,
+    482115696,
+    482115695,
+    363363617,
+    363363614,
+    363363619,
+    363363618,
+    585398022,
+    585398023,
+    363363620,
+    363363622,
+    363363623,
+    363363624,
+    363363626,
+    363363625,
+    363363628,
+    363363627,
+    242518313,
+    1416510172
+   ]
+  }
+ ]
+}

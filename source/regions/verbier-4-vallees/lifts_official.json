@@ -1,0 +1,1708 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Trabanta",
+   "no": null,
+   "bottom": 1797,
+   "top": 2184,
+   "minutes": 6.7,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Veysonnaz",
+   "no": null,
+   "bottom": 1360,
+   "top": 2115,
+   "minutes": 9.1,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Le Rouge",
+   "no": "302",
+   "bottom": 1575,
+   "top": 1749,
+   "minutes": 4.7,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Les Attelas",
+   "no": "112",
+   "bottom": 2225,
+   "top": 2709,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Lac des Vaux 2",
+   "no": "118",
+   "bottom": 2549,
+   "top": 2739,
+   "minutes": 3.6,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Tortin–Chassoure",
+   "no": "119",
+   "bottom": 2045,
+   "top": 2740,
+   "minutes": 7.9,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass (confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Tortin (Siviez–Tortin)",
+   "no": null,
+   "bottom": 1737,
+   "top": 2044,
+   "minutes": 11,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ],
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "La Chaux 2",
+   "no": "114",
+   "bottom": 2267,
+   "top": 2475,
+   "minutes": 5.0,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Jumbo",
+   "no": "3",
+   "bottom": 2262,
+   "top": 2892,
+   "minutes": 8.7,
+   "type": "g",
+   "open": "09:05",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "09:05",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "open": "09:05",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass (the operator does not state coverage per sector: confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Mont-Fort",
+   "no": "2",
+   "bottom": 2886,
+   "top": 3290,
+   "minutes": 5.3,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "09:15",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "open": "09:15",
+     "close": "15:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass (the operator does not state coverage per sector: confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Tortin–Gentianes",
+   "no": "1",
+   "bottom": 2045,
+   "top": 2885,
+   "minutes": 11.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "15:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "open": "09:00",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass (the operator does not state coverage per sector: confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Le Nord",
+   "no": "205",
+   "bottom": 2026,
+   "top": 2335,
+   "minutes": 5.1,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Taillay",
+   "no": "204",
+   "bottom": 1911,
+   "top": 2244,
+   "minutes": 6.2,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "09:15",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Le Châble–Verbier",
+   "no": "100",
+   "bottom": 824,
+   "top": 1527,
+   "minutes": 8.2,
+   "type": "g",
+   "open": "05:10",
+   "lastRide": "23:55",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "minutesEstimated": true,
+   "rideDown": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "closed": [
+    {
+     "from": "2026-12-08",
+     "to": "2026-12-09",
+     "note": "Maintenance: closed from 21:15 on 8 Dec, reopens 05:15 on 9 Dec 2026; replacement buses"
+    }
+   ],
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt"
+   ]
+  },
+  {
+   "n": "Médran 4",
+   "no": "101",
+   "bottom": 1531,
+   "top": 2190,
+   "minutes": 5.9,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Funispace",
+   "no": "104",
+   "bottom": 2198,
+   "top": 2720,
+   "minutes": 5.6,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "08:50",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "open": "08:50",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Chaux-Express",
+   "no": "113",
+   "bottom": 2204,
+   "top": 2268,
+   "minutes": 6.2,
+   "type": "g",
+   "open": "08:50",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "08:50",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "open": "08:50",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Lac des Vaux 1",
+   "no": "116",
+   "bottom": 2550,
+   "top": 2720,
+   "minutes": 2.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Combatseline",
+   "no": null,
+   "bottom": 1733,
+   "top": 2232,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Médran 2",
+   "no": "102",
+   "bottom": 1529,
+   "top": 2193,
+   "minutes": 6.0,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-25",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "La Pasay",
+   "no": "502",
+   "bottom": 1617,
+   "top": 2152,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Bruson pass or 4 Vallées pass. Bruson has its own ticket (one seller says the Verbier-La Tzoumaz pass covers it: confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Moay",
+   "no": "501",
+   "bottom": 1544,
+   "top": 1702,
+   "minutes": 3.2,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Bruson pass or 4 Vallées pass. Bruson has its own ticket (one seller says the Verbier-La Tzoumaz pass covers it: confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Grand-Tsai",
+   "no": "503",
+   "bottom": 2031,
+   "top": 2240,
+   "minutes": 3.9,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "09:15",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "open": "09:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Bruson pass or 4 Vallées pass. Bruson has its own ticket (one seller says the Verbier-La Tzoumaz pass covers it: confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Mont-Gelé",
+   "no": "106",
+   "bottom": 2715,
+   "top": 2975,
+   "minutes": 3.4,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass (confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Les Moulins",
+   "no": "300",
+   "bottom": 1493,
+   "top": 1543,
+   "minutes": 2.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass. From 19 Dec 2026, with a lunch break.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Les Esserts",
+   "no": "303",
+   "bottom": 1613,
+   "top": 1683,
+   "minutes": 2.7,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "La Tournelle",
+   "no": "207",
+   "bottom": 2144,
+   "top": 2359,
+   "minutes": 3.8,
+   "type": "c",
+   "open": "09:05",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "09:05",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:05",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "La Tzoumaz–Savoleyres (La Tzoumaz)",
+   "no": "201",
+   "bottom": 1528,
+   "top": 2333,
+   "minutes": 9.8,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Greppon Blanc 1 & 2",
+   "no": null,
+   "bottom": 2184,
+   "top": 2637,
+   "minutes": 8.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Les Masses",
+   "no": null,
+   "bottom": 1506,
+   "top": 1941,
+   "minutes": 5.5,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Etherolla",
+   "no": null,
+   "bottom": 1881,
+   "top": 2407,
+   "minutes": 7.3,
+   "type": "c",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Tsa",
+   "no": null,
+   "bottom": 2161,
+   "top": 2305,
+   "minutes": 3.6,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "16:00",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:15",
+     "close": "16:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:15",
+     "close": "16:15"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "La Meina",
+   "no": null,
+   "bottom": 2126,
+   "top": 2383,
+   "minutes": 6.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:15",
+   "season": null,
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Prarion (télémixte)",
+   "no": null,
+   "bottom": 1837,
+   "top": 2186,
+   "minutes": 5.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Tracouet",
+   "no": null,
+   "bottom": 1391,
+   "top": 2194,
+   "minutes": 8.0,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Muraz",
+   "no": null,
+   "bottom": 1940,
+   "top": 2230,
+   "minutes": 6.1,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:15",
+   "season": null,
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Mayens de l'Ours (L'Ours)",
+   "no": null,
+   "bottom": 1476,
+   "top": 2122,
+   "minutes": 7.3,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-11-28",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Cheminée",
+   "no": null,
+   "bottom": 2116,
+   "top": 2375,
+   "minutes": 6.6,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass. Weekends only before the daily period.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Piccolo",
+   "no": null,
+   "bottom": 2073,
+   "top": 2127,
+   "minutes": 1.6,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Les Etablons",
+   "no": "203",
+   "bottom": 1642,
+   "top": 2127,
+   "minutes": 6.5,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass. Runs in peak periods and weekends only.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "La Combyre",
+   "no": null,
+   "bottom": 1600,
+   "top": 2121,
+   "minutes": 11.4,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:15",
+   "season": null,
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Drus",
+   "no": null,
+   "bottom": 1973,
+   "top": 2115,
+   "minutes": 3.1,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Inalpe",
+   "no": null,
+   "bottom": 2027,
+   "top": 2122,
+   "minutes": 3.2,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass. Weekends only before the daily period.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Theytaz 2",
+   "no": null,
+   "bottom": 1937,
+   "top": 2212,
+   "minutes": 6.2,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Bambino 1 & 2",
+   "no": null,
+   "bottom": 2104,
+   "top": 2139,
+   "minutes": 1.5,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Joc",
+   "no": null,
+   "bottom": 1851,
+   "top": 2139,
+   "minutes": 6.9,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Gentianes",
+   "no": "6",
+   "bottom": 2818,
+   "top": 2891,
+   "minutes": 2.8,
+   "type": "s",
+   "open": "09:15",
+   "lastRide": "15:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "09:15",
+     "close": "15:45"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "open": "09:15",
+     "close": "16:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass (the operator does not state coverage per sector: confirm).",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Mayentzet",
+   "no": "107",
+   "bottom": 1727,
+   "top": 2236,
+   "minutes": 6.6,
+   "type": "c",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-05",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Alpage",
+   "no": null,
+   "bottom": 1899,
+   "top": 2186,
+   "minutes": 5.9,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass. Runs in peak season and at weekends.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Dent",
+   "no": null,
+   "bottom": 2175,
+   "top": 2257,
+   "minutes": 2.4,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Jean-Pierre",
+   "no": null,
+   "bottom": 2108,
+   "top": 2193,
+   "minutes": 2.3,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "open": "09:00",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Vallon ski tow (Petit Vallon)",
+   "no": null,
+   "bottom": 1852,
+   "top": 1916,
+   "minutes": 2.3,
+   "type": "s",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Télécorde Mayentzet",
+   "no": "301",
+   "bottom": 1728,
+   "top": 1737,
+   "minutes": 1.1,
+   "type": "s",
+   "open": "08:45",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:45"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "Châble–Bruson",
+   "no": "500",
+   "bottom": 824,
+   "top": 1648,
+   "minutes": 9.1,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:45"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-04",
+     "open": "08:45",
+     "close": "17:00"
+    }
+   ],
+   "minutesEstimated": true,
+   "rideDown": true,
+   "note": "Pass: Bruson pass or 4 Vallées pass. Bruson has its own ticket (one seller says the Verbier-La Tzoumaz pass covers it: confirm).",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Siviez–Plan du Fou",
+   "no": null,
+   "bottom": 1735,
+   "top": 2432,
+   "minutes": 6,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Prarion–Plan du Fou",
+   "no": null,
+   "bottom": 1843,
+   "top": 2431,
+   "minutes": 5.8,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass. Weekends only before the daily period.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Aviation",
+   "no": null,
+   "bottom": 2142,
+   "top": 2173,
+   "minutes": 1.8,
+   "type": "s",
+   "open": "09:00",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:00",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-09",
+     "open": "09:00",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true
+  },
+  {
+   "n": "La Matze",
+   "no": null,
+   "bottom": 1864,
+   "top": 2091,
+   "minutes": 3.5,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass.",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Esserts–Planards–Savoleyres",
+   "no": "208",
+   "bottom": 1720,
+   "top": 2334,
+   "minutes": 9.9,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "hours": [
+    {
+     "from": "2026-12-12",
+     "to": "2027-02-12",
+     "open": "08:45",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "08:45",
+     "close": "16:30"
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-04-18",
+     "open": "08:45",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: Verbier-La Tzoumaz pass or 4 Vallées pass. Opening date depends on construction (operator PDF footnote 5).",
+   "altitudesFromTerrain": true,
+   "u": [
+    "hrs"
+   ]
+  },
+  {
+   "n": "Les Chottes (new)",
+   "no": null,
+   "bottom": 2141,
+   "top": 2606,
+   "minutes": 7.8,
+   "type": "c",
+   "open": "09:15",
+   "lastRide": "16:15",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "hours": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-02-12",
+     "open": "09:15",
+     "close": "16:15"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "open": "09:15",
+     "close": "16:30"
+    }
+   ],
+   "minutesEstimated": true,
+   "note": "Pass: 4 Vallées pass. New 6-seat bubble chair Nendaz-Veysonnaz, planned in service 19 Dec 2026 (replaces two drags and a 2-seat chair).",
+   "altitudesFromTerrain": true
+  }
+ ]
+}

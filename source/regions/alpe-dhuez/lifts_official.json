@@ -1,0 +1,1171 @@
+{
+ "_doc": "Official lifts from research/lifts_official.json: number, bottom and top altitude (m), ride minutes (minutesEstimated: from length and a typical speed), type (g gondola, c chairlift, s drag), first and last ride, season, hours by date range (hours: [{from, to, open, close}] when they change through the season; the app uses the range for the day). Built by build_region.py.",
+ "lifts": [
+  {
+   "n": "Le Villarais",
+   "no": null,
+   "bottom": 1555,
+   "top": 2101,
+   "minutes": 8.2,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:40",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Villard-Reculas 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Romains",
+   "no": null,
+   "bottom": 1812,
+   "top": 2142,
+   "minutes": 7.3,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Marmottes 1",
+   "no": null,
+   "bottom": 1810,
+   "top": 2332,
+   "minutes": 7.9,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Pic Blanc 2",
+   "no": null,
+   "bottom": 2102,
+   "top": 2609,
+   "minutes": 7.3,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Pic Blanc",
+   "no": null,
+   "bottom": 2613,
+   "top": 3307,
+   "minutes": 7.8,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "L'Alpette",
+   "no": null,
+   "bottom": 1373,
+   "top": 2049,
+   "minutes": 7.1,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Poutran 1",
+   "no": null,
+   "bottom": 1351,
+   "top": 1883,
+   "minutes": 5.9,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Marmottes 2",
+   "no": null,
+   "bottom": 2333,
+   "top": 2759,
+   "minutes": 5.4,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Marmottes 3",
+   "no": null,
+   "bottom": 2766,
+   "top": 3067,
+   "minutes": 3.2,
+   "type": "g",
+   "open": "09:15",
+   "lastRide": "15:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Lièvre Blanc",
+   "no": null,
+   "bottom": 2089,
+   "top": 2540,
+   "minutes": 6.8,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Alpette-Rousses",
+   "no": null,
+   "bottom": 2045,
+   "top": 2801,
+   "minutes": 6.5,
+   "type": "g",
+   "open": "09:10",
+   "lastRide": "16:10",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "L'Alpette (drag)",
+   "no": null,
+   "bottom": 1930,
+   "top": 2048,
+   "minutes": 3.8,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Olmet",
+   "no": null,
+   "bottom": 1365,
+   "top": 1395,
+   "minutes": 1.4,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Champ Clotury",
+   "no": null,
+   "bottom": 1839,
+   "top": 1875,
+   "minutes": 1.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Herpie",
+   "no": null,
+   "bottom": 2737,
+   "top": 3064,
+   "minutes": 4.6,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Télécentre",
+   "no": null,
+   "bottom": 1779,
+   "top": 1861,
+   "minutes": 3.0,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Lac Blanc",
+   "no": null,
+   "bottom": 2531,
+   "top": 2635,
+   "minutes": 1.5,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Lama",
+   "no": null,
+   "bottom": 2028,
+   "top": 2045,
+   "minutes": 1.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Petit Prince 2",
+   "no": null,
+   "bottom": 1879,
+   "top": 2103,
+   "minutes": 6.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Alpauris",
+   "no": null,
+   "bottom": 1704,
+   "top": 1808,
+   "minutes": 5.9,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:20",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Louvets",
+   "no": null,
+   "bottom": 1700,
+   "top": 1864,
+   "minutes": 4.0,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Auris Express",
+   "no": null,
+   "bottom": 1601,
+   "top": 1861,
+   "minutes": 7.7,
+   "type": "c",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Fontfroide",
+   "no": null,
+   "bottom": 1700,
+   "top": 2145,
+   "minutes": 6.0,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vaujany-Enversin",
+   "no": null,
+   "bottom": 1125,
+   "top": 1234,
+   "minutes": 2.4,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vaujany-Villette",
+   "no": null,
+   "bottom": 1230,
+   "top": 1290,
+   "minutes": 3.7,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Villette-Montfrais",
+   "no": null,
+   "bottom": 1290,
+   "top": 1656,
+   "minutes": 3.3,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Montfrais",
+   "no": null,
+   "bottom": 1658,
+   "top": 1957,
+   "minutes": 4.2,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vallonnet",
+   "no": null,
+   "bottom": 1651,
+   "top": 2025,
+   "minutes": 5.1,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Clos du Pré",
+   "no": null,
+   "bottom": 1327,
+   "top": 1377,
+   "minutes": 1.9,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Maronne",
+   "no": null,
+   "bottom": 1434,
+   "top": 1772,
+   "minutes": 4.4,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Babars",
+   "no": null,
+   "bottom": 1878,
+   "top": 1979,
+   "minutes": 4.9,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "La Grande Sûre",
+   "no": null,
+   "bottom": 1768,
+   "top": 2113,
+   "minutes": 4.2,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Lombards",
+   "no": null,
+   "bottom": 1563,
+   "top": 1820,
+   "minutes": 3.2,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Vaujany-Alpette",
+   "no": null,
+   "bottom": 1231,
+   "top": 2045,
+   "minutes": 8.7,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:35",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Pic Blanc 1",
+   "no": null,
+   "bottom": 1862,
+   "top": 2102,
+   "minutes": 5.4,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates; Pic Blanc has no own published dates and runs weather permitting"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Cloudit",
+   "no": null,
+   "bottom": 1483,
+   "top": 1560,
+   "minutes": 2.3,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Langaret",
+   "no": null,
+   "bottom": 1561,
+   "top": 1719,
+   "minutes": 3.8,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Rif Nel",
+   "no": null,
+   "bottom": 1813,
+   "top": 2094,
+   "minutes": 6.2,
+   "type": "g",
+   "open": "08:45",
+   "lastRide": "17:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Tortue",
+   "no": null,
+   "bottom": 1560,
+   "top": 1597,
+   "minutes": 1.4,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Stade",
+   "no": null,
+   "bottom": 1858,
+   "top": 2057,
+   "minutes": 4.2,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Ecole 1",
+   "no": null,
+   "bottom": 1870,
+   "top": 1914,
+   "minutes": 2.3,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Ecole 2",
+   "no": null,
+   "bottom": 1870,
+   "top": 1889,
+   "minutes": 1.5,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Clos Giraud",
+   "no": null,
+   "bottom": 1684,
+   "top": 2051,
+   "minutes": 8.8,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Les Jeux",
+   "no": null,
+   "bottom": 1864,
+   "top": 2093,
+   "minutes": 4.9,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Sagnes",
+   "no": null,
+   "bottom": 1880,
+   "top": 1892,
+   "minutes": 1.2,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Poutran (drag)",
+   "no": null,
+   "bottom": 1889,
+   "top": 2006,
+   "minutes": 4.8,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Piégut",
+   "no": null,
+   "bottom": 1601,
+   "top": 1648,
+   "minutes": 2.3,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Forêt",
+   "no": null,
+   "bottom": 1694,
+   "top": 1768,
+   "minutes": 2.6,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Le Signal",
+   "no": null,
+   "bottom": 1866,
+   "top": 2111,
+   "minutes": 3.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:45",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Eau d'Olle Express",
+   "no": null,
+   "bottom": 725,
+   "top": 1375,
+   "minutes": 9.7,
+   "type": "g",
+   "open": "08:30",
+   "lastRide": "18:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "rideDown": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Poutran 2",
+   "no": null,
+   "bottom": 1883,
+   "top": 2098,
+   "minutes": 4.2,
+   "type": "g",
+   "open": "09:00",
+   "lastRide": "16:25",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Montfrais 1",
+   "no": null,
+   "bottom": 1687,
+   "top": 1724,
+   "minutes": 2.1,
+   "type": "s",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "operator blog: Oz-Vaujany 5 Dec 2026 - 25 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Chalvet Express",
+   "no": null,
+   "bottom": 1590,
+   "top": 2217,
+   "minutes": 7.1,
+   "type": "c",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Les Sures",
+   "no": null,
+   "bottom": 1601,
+   "top": 1862,
+   "minutes": 2.8,
+   "type": "g",
+   "open": null,
+   "lastRide": "16:30",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18",
+    "note": "operator blog: Auris-en-Oisans 5 Dec 2026 - 18 Apr 2027"
+   },
+   "minutesEstimated": true,
+   "altitudesFromTerrain": true,
+   "u": [
+    "alt",
+    "hrs",
+    "min"
+   ]
+  },
+  {
+   "n": "Huez Express",
+   "no": null,
+   "bottom": 1468,
+   "top": 1775,
+   "minutes": 4.5,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "18:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  },
+  {
+   "n": "Alpe Express",
+   "no": null,
+   "bottom": 1779,
+   "top": 1808,
+   "minutes": 3.4,
+   "type": "g",
+   "open": "08:00",
+   "lastRide": "18:00",
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25",
+    "note": "domain dates from the operator blog; the blog gives no separate Alpe d'Huez sector date, only 'different closing dates by sector'"
+   },
+   "minutesEstimated": true,
+   "u": [
+    "alt",
+    "min"
+   ]
+  }
+ ]
+}

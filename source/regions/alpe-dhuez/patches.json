@@ -1,0 +1,42 @@
+{
+ "huts": [],
+ "streetRenames": [],
+ "removeRuns": [
+  {
+   "name": "Mont-de-Lans",
+   "why": "OSM piste of Les 2 Alpes (Mont-de-Lans chair, 45.03 N 6.127 E) in the south of the terrain box, not Alpe d'Huez Grand Domaine"
+  },
+  {
+   "name": "ancienne piste intermédiare \"Bons\"",
+   "why": "old freeride line (45.03 N 6.108 E) south of Auris, in the Les 2 Alpes direction, not an Alpe d'Huez run"
+  }
+ ],
+ "forceFlipLifts": [],
+ "nameRuns": [
+  {
+   "osm": [
+    1083211646
+   ],
+   "run": "Sarenne",
+   "sub_area": "Pic Blanc",
+   "why": "the unnamed 276 m easy way that continues the Sarenne chain from its last named piece (OSM 335328406, 1,649 m) down to 1,638 m near the Chalvet base: the only unnamed way at that node, the chain ends there (round 2 trace, NOTES.md)"
+  }
+ ],
+ "extendLift": [
+  {
+   "lift": "Alpette-Rousses",
+   "end": "top",
+   "why": "OSM line ends 26 m below the official top station (2,801 m); the Belvédère and Dôme runs start 65 m beyond it, so the top was not joined to the runs (island in the routing check)"
+  },
+  {
+   "lift": "Pic Blanc",
+   "end": "top",
+   "why": "OSM line ends 27 m below the official top (3,307 m, Pic Blanc summit station)"
+  },
+  {
+   "lift": "Marmottes 3",
+   "end": "top",
+   "why": "OSM line ends 21 m below the official top (3,067 m)"
+  }
+ ]
+}

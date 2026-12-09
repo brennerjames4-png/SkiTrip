@@ -63,6 +63,11 @@ def piste_schemes():
     m = re.search(r'^SCHEMES = \{([^}]*)\}', (pathlib.Path(__file__).parent / 'regionkit/pistes.py').read_text(), re.M)
     return set(re.findall(r"'([a-z]+)':", m.group(1))) if m else set()
 
+def wx_models():
+    """The weather model names of app/wxpoint.js CHAIN (the trip API turns any other name into best_match without a word)."""
+    m = re.search(r'const CHAIN=\{(.*?)\};', (R / 'app/wxpoint.js').read_text(), re.S)
+    return set(re.findall(r'([a-z0-9_]+):\[', m.group(1))) if m else set()
+
 def validate_multi(reg, bad):
     """countries / country codes, piste colour schemes, avalanche sources and region-id ownership, currency."""
     cc = re.compile(r'^[A-Z]{2}$')
@@ -87,6 +92,8 @@ def validate_multi(reg, bad):
         for i in ids:
             own = [k for k in src if k in S and S[k].search(i)]
             if len(own) != 1: bad(f'avalanche region {i} must be owned by exactly one listed source (owned by {own or "none"} of {src})')
+    wm = (reg.get('weather') or {}).get('model') if isinstance(reg.get('weather'), dict) else None
+    if wm is not None and wm not in wx_models(): bad(f'weather.model {wm!r} is not in app/wxpoint.js CHAIN ({", ".join(sorted(wx_models()))}): the trip API would silently use best_match')
     if 'currency' in reg and reg['currency'] not in ISO4217: bad(f'currency {reg["currency"]!r} is not an ISO 4217 code (EUR, CHF, GEL)')
     tp = reg.get('tripPrice')
     if tp is not None and not (isinstance(tp, dict) and isinstance(tp.get('price'), (int, float)) and tp['price'] > 0 and isinstance(tp.get('pm', 0), (int, float)) and tp.get('pm', 0) >= 0): bad('tripPrice needs a price > 0 and pm >= 0')
