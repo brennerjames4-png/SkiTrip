@@ -63,5 +63,5 @@ test('status.js has the soelden adapter block, listed in LIVE_ADAPTERS, with the
   const s = fs.readFileSync(new URL('../../source/app/status.js', import.meta.url), 'utf8');
   assert.match(s, /\/\/ area: soelden/);
   assert.match(s, /const soelden=\{urls:\['https:\/\/www\.soelden\.com\/en\/live-information\/status'\]/);
-  assert.match(s, /LIVE_ADAPTERS=\{[^}]*soelden\}/);
+  assert.match(s, /LIVE_ADAPTERS=\{[^}]*\bsoelden\b[^}]*\}/);
 });
