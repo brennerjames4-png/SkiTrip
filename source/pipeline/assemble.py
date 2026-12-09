@@ -154,6 +154,26 @@ def validate(d, reg, files):
     if reg.get('minApp', 1) > APP_BUILD: warn.append(f'area {n}: needs app build {reg["minApp"]}, this code is build {APP_BUILD}')
     return warn
 
+def trip_mix(reg, data):
+    """Each booking town's level mix (region.json bookingTowns), worked out like app/trip.js tripMix: share of named run
+    length per colour (G green, B blue, R red, K black, U ski route, O other = ski paths and snowpark), km of named runs
+    and the number of lifts in the town's sub-areas. The trip finder ranks towns in every area by it ("All areas"),
+    without downloading each area's data.json. {town key: {G, B, R, K, U, O, km, lifts}}"""
+    out = {}
+    for t in reg.get('bookingTowns') or []:
+        if not isinstance(t, dict) or not isinstance(t.get('key'), str): continue
+        areas = set(t.get('subAreas') or [])
+        m = dict.fromkeys('GBRKUO', 0.0)
+        for r in data.get('runs', []):
+            if not r.get('n') or r.get('a') not in areas: continue
+            m[r.get('k') if r.get('k') in m else 'O'] += r.get('L') or 0
+        tot = sum(m.values()) or 1
+        e = {k: int(m[k] / tot * 100 + 0.5) for k in 'GBRKUO'}   # JS Math.round, not Python's banker's rounding
+        e['km'] = round(tot / 1000, 1)
+        e['lifts'] = sum(1 for l in data.get('lifts', []) if l.get('a') in areas)
+        out[t['key']] = e
+    return out
+
 def regions(warnings=None):
     out = []
     for d in sorted((R / 'regions').iterdir()):
@@ -168,6 +188,8 @@ def regions(warnings=None):
         for f in ['region.json'] + files: h.update(f.encode() + b'\0' + (d / f).read_bytes())
         reg['v'] = h.hexdigest()[:12]; reg['files'] = files
         reg['sizes'] = {f: (d / f).stat().st_size for f in ['region.json'] + files}
+        tm = trip_mix(reg, json.loads((d / 'data.json').read_text()))
+        if tm: reg['tripMix'] = tm   # derived, not in region.json: the trip finder's "All areas" search reads it
         out.append(reg)
     # the default area (opened when nothing else is asked for) first: region.json "default": true, else the first visible one
     out.sort(key=lambda r: (not r.get('default'), bool(r.get('hidden')), r.get('sort', 0)))
