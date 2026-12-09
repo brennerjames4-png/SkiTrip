@@ -222,6 +222,7 @@ Sources: [les3vallees.com](https://www.les3vallees.com/en/ski-area/ski-in-les-3-
 - Switching area works on the website and in the iOS app, and works offline for areas already opened.
 - iPhone performance on the biggest area (Les 3 Vallées) is acceptable on `perf_bench.mjs`, and no worse for Campiglio than before.
 - The DB has a region, its areas with season dates, and all places seeded for each new area.
+- `docs/REMOTE_AREAS_FEASIBILITY.md` is written and the owner has had its summary (section 10). The phase isn't finished until then.
 
 ---
 
@@ -397,6 +398,36 @@ Area slugs: `livigno`, `ski-arlberg`, `tignes-val-disere`, `les-3-vallees`, `sel
 3. **Pipeline (D)** generalises the build; **Area Builder (F)** builds Livigno with it, watched by the Livigno Area Head. The head signs off; **Verifier (G)** checks Livigno. **Perf (H)** runs. Lead merges and sends the owner screenshots.
 4. Each Area Head starts its **Area Builder (F)** for Ski Arlberg, Tignes–Val d'Isère, Les 3 Vallées and Sella Ronda run in parallel worktrees. **Perf (H)** starts its Les 3 Vallées early warning.
 5. For each area in order: Area Head signs off → **Verifier (G)** → fixes, watched by the Area Head → **Perf (H)** → the Lead reviews the head's work → Lead merges → screenshots to the owner.
+6. **Automatically, straight after step 5 finishes for the last area:** the Lead starts the **Remote Areas Investigator (I)**. Don't stop to ask the owner first; he asked for this on 2 Dec 2026 to start by itself. See section 10.
+
+---
+
+## 10. Straight after the five areas: can areas load from the server?
+
+**The owner's idea, 2 Dec 2026:** add new areas without shipping an app update. Today an area is baked into the app. The website updates on every merge, but the iOS app carries its own copy and needs a new release. The owner wants new areas to reach the app the moment a branch is merged.
+
+**What was already agreed in chat:**
+- This only works once adding an area needs **no code changes**, only data. That is why it waits until the five areas are done.
+- Host area files **on the website** (GitHub Pages), not in the Neon database. Area files are large (heightmap, lifts, runs, forest); Postgres suits small rows. The database may still hold small extras, such as a per-area on/off switch.
+
+**When it starts:** by itself, with no prompt from the owner, as soon as all five areas have:
+- passed the Verifier (`VERIFY.md` all pass, or the remaining gaps accepted by the Lead), and
+- had their Perf (H) run.
+
+### I. Remote Areas Investigator (one agent, fresh)
+**Job:** find out whether, and how, the app (website and iOS) can get new or updated areas from the server with no app update. Investigate and report; don't ship anything.
+- **Answer these, with evidence from the code and the docs:**
+  1. After the five areas, does adding an area really need zero code changes? List every area that still needed a code change during this phase, and why.
+  2. The design: a small area list on the website, area files fetched on first open, and kept on the phone for offline use (service worker / app storage).
+  3. Offline: an area once opened must work with no signal on the mountain.
+  4. Old app versions: a "needs app version X or later" field per area, so older apps hide areas they can't draw.
+  5. Safety: an automatic check that rejects a broken area before it goes live, plus the existing hidden flag.
+  6. Apple's rules: downloading map data is allowed, but downloading code that changes how the app works is not. Check the current App Store Review Guidelines (2.5.2 and 4.7) and say exactly where the line falls for this app.
+  7. What needs to change in `sw.js`, `publish.py`, `build-www.mjs` and the iOS build (Capacitor `public/`).
+- **May do:** a small proof of concept on its own **local** branch (`local/remote-areas`), e.g. the iOS app loading one area from a local server.
+- **Must not:** push, open a PR, merge, change the live site or the Neon database, or submit to the App Store.
+- **Output:** `docs/REMOTE_AREAS_FEASIBILITY.md`, with a clear verdict (possible / possible with conditions / not worth it), the work it would take in small steps, and the risks. The Lead sends the owner a short, plain summary and waits for his go-ahead before anything is built for real.
+- **Done when:** the report is written and the owner has had the summary.
 
 ### 9.4 Leave a trail for later review
 The work will be reviewed later, outside this session. So everything the agents decide must be in the repo, not only in chat:
