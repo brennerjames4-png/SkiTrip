@@ -81,3 +81,18 @@ Decisions already taken: base on main `8cfa4d4`; Cortina is rated (AINEVA IT-34)
 4. Merge to main / Pages deploy after the joint Check.
 5. Un-hiding each area (owner's call, by DB row and `hidden`).
 6. Sella Ronda guard (D4) already in `aust/shared` `2bcfc7e`; nothing to do unless Sella Ronda gets live status.
+
+## Joint Check results
+
+Joint Check, 09/12/2026 (Opus, medium), branch `release/ten-more-areas` (local, nothing live). Full report and the one
+combined go-live list: `docs/ten-more-areas/JOINT-CHECK.md`.
+- Both release branches merged onto origin/main `97fd321` (main had moved: five-more-areas go-live); 5 additive conflicts
+  resolved by hand (live_parsers.js, status.js, terrain_src.py, runfacts test, fixtures README).
+- Trip API `LIVE_SOURCES` entries for Obertauern, Kitzbühel, Sölden, Cortina and Verbier (code only); three syncs re-run,
+  all `--check` pass.
+- App feature level 5; `minApp: 5` on Obertauern, Kitzbühel, Zell am See–Kaprun, Cortina (new at-05 / IT-34 sources).
+- Release 2.2 build 5 prepared (version.json, CHANGELOG, publish.py: ten hidden catalogue rows, 009 seed, built page).
+- Tests 288 / 283 pass / 4 known `pg` / 1 skipped; app.check all passed; perf_verify 24 PASS + 2 known; screenshots
+  Campiglio and Les 3 Vallées 0.000%; perf_bench Verbier 22 fps gesture / 2.3 s load, Alpe d'Huez 25.2 / 1.7 s vs
+  Les 3 Vallées 26.5 / 2.8 s and Paradiski 18.7 / 2.5 s; iOS Release device build succeeded (2.2, 5).
+- Waiting for the owner to confirm the go-live list.

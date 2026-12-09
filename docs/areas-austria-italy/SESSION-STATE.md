@@ -4,6 +4,8 @@ Plan: `docs/areas-austria-italy/ski-app-areas-austria-italy.md`. Research brief 
 Sister plan (same Mac, same time): `docs/areas-west/` in `.worktrees/areas-west`, branches `release/areas-west`, `west/shared`. Never touch them.
 
 ## Current session
+**Joint Check done 09/12/2026** on `release/ten-more-areas` (`.worktrees/ten-more-areas`, local): both plans merged, published hidden, all checks passed (`docs/ten-more-areas/JOINT-CHECK.md`). **Waiting for the owner to confirm the go-live list.** Nothing is live.
+
 **Session 4 finished 8 Dec 2026** (Lead: Sonnet 5.5, high effort, as section 14): Cortina d'Ampezzo (`cortina-dampezzo`, live adapter as code only) built (F, 3 rounds), verified (Verifier G: PASS with defects, no blockers, D1–D3, D5–D10 fixed), merged into `release/areas-austria-italy`, hidden, nothing live; QA H Merge 6 (`REGRESSION.md`). Readiness of all five areas checked; handback written: `ski-app-areas-austria-italy-handback.md`.
 
 **Ready for joint Check.** The joint Check starts only when the West plan's `docs/areas-west/SESSION-STATE.md` also says "Ready for joint Check" (it was at "Session 3 next" on 8 Dec). Whoever finishes second starts it. (Session 1: 7 Dec, Opus; Session 2: Obertauern, Kitzbühel; Session 3: Sölden, Zell am See–Kaprun.)

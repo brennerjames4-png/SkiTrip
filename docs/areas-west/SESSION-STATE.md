@@ -3,6 +3,8 @@
 Plan: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria.md`. Research brief for E1–E6: `docs/areas-west/RESEARCH_BRIEF.md`.
 
 ## Current session
+**Joint Check done 09/12/2026** on `release/ten-more-areas` (`.worktrees/ten-more-areas`, local): both plans merged, published hidden, all checks passed (`docs/ten-more-areas/JOINT-CHECK.md`). **Waiting for the owner to confirm the go-live list.** Nothing is live.
+
 **Ready for joint Check** (Session 4 finished 8 Dec 2026, Lead: Sonnet 5.5, high, as plan section 14): Bansko built (hidden), verified by a fresh Verifier (PASS with fixes), fixed, merged into `release/areas-west` (`a438f1d`), QA (H) after the merge. `bookingTowns`, `tripPrice` and re-runnable seeds checked for all five areas. Handback written: `docs/areas-west/ski-app-areas-france-switzerland-andorra-bulgaria-handback.md`. **Next: the joint Check** (Opus, medium) once the Austria-Italy plan also says "Ready for joint Check"; nothing is live.
 **Session 3 finished 8 Dec 2026**: Verbier 4 Vallées and Chamonix built (hidden), each verified (PASS with fixes), fixed, merged, QA after each merge.
 Session 2 (7 Dec 2026): Grandvalira and Alpe d'Huez built (hidden), verified, merged, QA after each merge.
