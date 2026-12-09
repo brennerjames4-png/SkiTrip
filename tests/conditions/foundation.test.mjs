@@ -18,7 +18,8 @@ const AP = { skill: 'advanced_plus', accepted: true };
 const legacySourceFor = (av, id) => { const L = A.srcList(av.source); if (L.length === 1) return L[0]; if (/^AT-08/.test(id) && L.includes('at-08')) return 'at-08'; return L.find(s => s !== 'at-08') || L[0]; };
 const legacyCredit = av => [...new Set(A.srcList(av.source).map(s => A.SOURCES[s] && A.SOURCES[s].credit).filter(Boolean))];
 // the five areas of the five-more-areas phase use two-source configs on purpose: the legacy routing below only describes the nine that were live before
-const FIVE_NEW = ['ischgl-samnaun', 'paradiski', 'zermatt-cervinia', 'mayrhofen', 'gudauri'];
+// (and the three that got their first avalanche config on 9 Dec 2026: SkiWelt, Skicircus Saalbach with LWD Salzburg, Portes du Soleil)
+const FIVE_NEW = ['ischgl-samnaun', 'paradiski', 'zermatt-cervinia', 'mayrhofen', 'gudauri', 'skiwelt', 'skicircus-saalbach', 'portes-du-soleil'];
 // the Austria–Italy areas (docs/areas-austria-italy) are new too: Salzburg (at-05), Euregio + at-05 (KitzSki) and AINEVA IT-34 configs
 const AUST_IT = ['obertauern', 'kitzbuehel', 'soelden', 'zell-am-see-kaprun', 'cortina-dampezzo'];
 const live = fs.readdirSync(REGS).filter(s => fs.existsSync(new URL(s + '/region.json', REGS))).map(s => [s, JSON.parse(fs.readFileSync(new URL(s + '/region.json', REGS), 'utf8'))]).filter(([s, r]) => r.avalanche && !FIVE_NEW.includes(s) && !AUST_IT.includes(s));
