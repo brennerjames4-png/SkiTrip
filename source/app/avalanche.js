@@ -58,6 +58,15 @@ const Avalanche=(()=>{
    issuer:()=>'Avalanche Warning Service of Vorarlberg (LWD, Landeswarnzentrale Vorarlberg)',link:()=>'https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_en.html',
    lic:{name:'facts only; read the full report on its site',url:'https://warnung.vorarlberg.at/vtgdb/dist/index.html#//lwd_lagebericht_en.html'},
    credit:'Avalanche danger facts for Lech, Zürs, Stuben and Warth: © Landeswarnzentrale Vorarlberg (LWD Vorarlberg); only the ratings are shown, read the full report on its site.'},
+  // LWD Salzburg (Skicircus Saalbach: Glemmtal, Leogang). Same ALBINA platform as Vorarlberg, but its imprint licenses the
+  // avalanche report under CC BY 4.0 with this attribution (https://lawine.salzburg.at/en/translate-to-english-impressum, read
+  // 9 Dec 2026), so the prose may be shown. The feed is the one lawine.salzburg.at itself loads; the static.lawinen-warnung.eu
+  // host (no "at-05.") answers 404 for AT-05.
+  'at-05':{name:'LWD Salzburg',prose:true,ids:/^AT-05(-|$)/,
+   urls:()=>['https://static.at-05.lawinen-warnung.eu/bulletins/latest/AT-05_en_CAAMLv6.json'],
+   issuer:()=>'Avalanche Warning Service of the State of Salzburg (LWD Salzburg)',link:()=>'https://lawine.salzburg.at/en',
+   lic:{name:'CC BY 4.0',url:'https://lawine.salzburg.at/en/translate-to-english-impressum'},
+   credit:'Avalanche bulletin: State of Salzburg, Salzburg Avalanche Warning Service, CC BY 4.0, shown unchanged; not endorsed by them.'},
   // Météo-France has no keyless API (its DonneesPubliquesBRA API needs an account the owner creates). Until then: the keyless
   // EAWS aggregate, a CAAMLv6 conversion of the BRA (danger by elevation and the most exposed aspects; no problems, no
   // tendency). Never files.data.gouv.fr (robots.txt disallows it). A Météo-France API adapter would plug in here: a source
@@ -77,7 +86,7 @@ const Avalanche=(()=>{
    lic:{name:'CC BY 4.0',url:'https://www.slf.ch/en/services-and-products/slf-data-service/'},
    credit:'Avalanche bulletin: WSL Institute for Snow and Avalanche Research SLF (www.slf.ch), CC BY 4.0, shown unchanged; not endorsed by them.'}};
  // names for regions a feed gives without one (the EAWS aggregate's French massifs)
- const RNAME={'FR-06':'Haute-Tarentaise','FR-09':'Maurienne','FR-10':'Vanoise','FR-11':'Haute-Maurienne'};
+ const RNAME={'FR-01':'Chablais','FR-06':'Haute-Tarentaise','FR-09':'Maurienne','FR-10':'Vanoise','FR-11':'Haute-Maurienne'};
  const srcList=s=>Array.isArray(s)?s:s?[s]:[];
  // which of the area's listed feeds covers a region ID (Arlberg uses two, Ischgl–Samnaun euregio + slf): the one whose `ids`
  // own it, else null = no bulletin for that region (fail closed: the area shows "No current avalanche bulletin")

@@ -44,7 +44,7 @@ def version():
 
 def live_adapters():
     m = re.search(r'LIVE_ADAPTERS=\{([^}]*)\}', (R / 'app/status.js').read_text())
-    return {a.strip() for a in m.group(1).split(',')} if m else set()
+    return {a.split(':')[0].strip() for a in m.group(1).split(',')} if m else set()   # 'key' or 'key:adapterObject'
 
 # region.json checks for multi-country areas (five-more-areas Phase 0). ISO 4217 active codes (2026) for `currency`.
 ISO4217 = set("""AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP
